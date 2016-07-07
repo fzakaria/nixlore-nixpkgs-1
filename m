@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "amosbird" <amosbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Any way for LD_LIBRARY_PATH to *not* break nix-env's absolute paths for dynamic libs
-Date: Thu, 19 May 2016 13:45:22 +0000
-Message-ID: <327854.c2232712814@nixpkgs.nixlore.dev>
+Date: Thu, 07 Jul 2016 03:49:07 +0000
+Message-ID: <327854.c2232712828@nixpkgs.nixlore.dev>
 In-Reply-To: <327854@nixpkgs.nixlore.dev>
 References: <327854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327854#issuecomment-2232712814
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327854#issuecomment-2232712828
+X-GitHub-Login: amosbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, we could document that.
+Can I add a post install hook that change all RUNPATH to RPATH? I have customized toolchain that relies on `LD_LIBRARY_PATH` while I still want to use binaries from nix-env like cmake and ninja.

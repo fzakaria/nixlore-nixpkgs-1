@@ -1,18 +1,15 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Generate documentation for language specific libraries in nixpkgs manual
-Date: Wed, 09 Jun 2021 15:39:43 +0000
-Message-ID: <126375.c857811074@nixpkgs.nixlore.dev>
+Date: Wed, 09 Jun 2021 17:09:22 +0000
+Message-ID: <126375.c857877027@nixpkgs.nixlore.dev>
 In-Reply-To: <126375@nixpkgs.nixlore.dev>
 References: <126375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126375#issuecomment-857811074
-X-GitHub-Login: CohenCyril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126375#issuecomment-857877027
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FTR coq `extra-lib` is general purpose and I mean it to be fully integrated into the general `lib`.
-See https://github.com/NixOS/nixpkgs/pull/113661 where the `extra-lib` file disappears completely, so I prefer working towards integration rather than a specific means to generate the documentation.
-
-CC @Zimmi48 @vbgl
+Right, I remember. Since `haskell.lib` is mostly helpers for overriding the haskell package set, this approach makes less sense for us, but for Coq this seems a sensible way forward.

@@ -1,22 +1,17 @@
-From: "Donaim" <Donaim@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: How to remove base packages?
-Date: Sat, 07 Aug 2021 12:31:09 +0000
-Message-ID: <349852@nixpkgs.nixlore.dev>
+Subject: Re: How to remove base packages?
+Date: Sun, 08 Aug 2021 03:32:58 +0000
+Message-ID: <349852.c2424185428@nixpkgs.nixlore.dev>
+In-Reply-To: <349852@nixpkgs.nixlore.dev>
+References: <349852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349852
-X-GitHub-Login: Donaim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349852#issuecomment-2424185428
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like to remove all unused programs from my nixos installation, including the ones install by default.
+This belongs into NixOS/nixpkgs and is a question.
 
-**Describe the solution you'd like**
-Clear instructions on how to remove `coreutils`, `vi`, `wget`, `curl` and whatever else is installed by default.
-
-**Additional context**
-Only applicable to NixOS I think.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/349852
+Just remove them from your system packages.

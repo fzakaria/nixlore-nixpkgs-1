@@ -1,42 +1,22 @@
-From: "Skye Soss" <skye@soss.website>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] docker-sbx: add llmman support to Linux builds
-Date: Sat, 12 Dec 2026 12:47:09 +0000
-Message-ID: <601324.patch.3f27a8b4de24@nixpkgs.nixlore.dev>
-In-Reply-To: <601324@nixpkgs.nixlore.dev>
-References: <601324@nixpkgs.nixlore.dev>
+Subject: Inconsistent override mechanisms
+Date: Mon, 18 Jul 2022 20:15:26 +0000
+Message-ID: <295046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601324/commits/3f27a8b4de24c74377e9996e73a856de128d1c77
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295046
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The aarch64-darwin tarball includes the llmman binary, but the linux
-tarballs do not. Symlink the nixpkgs llmman binary to get sbx to
-recognize it.
----
- pkgs/by-name/do/docker-sbx/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+**Issue description**
 
-diff --git a/pkgs/by-name/do/docker-sbx/package.nix b/pkgs/by-name/do/docker-sbx/package.nix
-index 58fb5ca745e8..6e6ebd1bd528 100644
---- a/pkgs/by-name/do/docker-sbx/package.nix
-+++ b/pkgs/by-name/do/docker-sbx/package.nix
-@@ -11,6 +11,7 @@
-   xxhash,
-   zlib,
-   zstd,
-+  llmman,
-   versionCheckHook,
- }:
- let
-@@ -79,6 +80,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-         wrapProgram $out/bin/sbx \
-           --prefix PATH : ${lib.makeBinPath [ e2fsprogs ]}
- 
-+        ln -s ${lib.getExe llmman} $out/bin/llmman
-+
-         ${lib.optionalString (stdenvNoCC.buildPlatform.canExecute stdenvNoCC.hostPlatform) ''
-           export HOME=$TMPDIR
-           $out/bin/sbx completion bash > sbx.bash
+There's too many ways to override packages and they're confusing users. This includes overlays, `.override`, `.overrideAttrs`, `.extend`, `.overrideScope'`, `overrideDerivation`, `packageOverrides` and probably more, each of which is needed for very specific use cases. Knowing which one is the right one to use is very hard and typically requires reading the nixpkgs source code.
+
+**Goal**
+
+This issue is done when users aren't confused anymore about overrides.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/295046

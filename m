@@ -1,12 +1,12 @@
 From: "aameen-tulip" <aameen-tulip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unify pkg.override and drv.overrideAttrs
-Date: Wed, 24 Aug 2022 15:43:46 +0000
-Message-ID: <295039.c1988794168@nixpkgs.nixlore.dev>
-In-Reply-To: <295039@nixpkgs.nixlore.dev>
-References: <295039@nixpkgs.nixlore.dev>
+Subject: Re: Inconsistent override mechanisms
+Date: Wed, 24 Aug 2022 15:54:15 +0000
+Message-ID: <295046.c1988795219@nixpkgs.nixlore.dev>
+In-Reply-To: <295046@nixpkgs.nixlore.dev>
+References: <295046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295039#issuecomment-1988794168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295046#issuecomment-1988795219
 X-GitHub-Login: aameen-tulip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,5 +21,3 @@ metaSet: https://github.com/aameen-tulip/at-node-nix/blob/292ba02b88e3251e3828c2
 
 These are used for my Node.js routines that dynamically generate derivations from various types of Node.js metadata ( `package[-lock].json`, `manifest.json`, etc ).
 https://github.com/aameen-tulip/at-node-nix/blob/224bdf7de6556e36f58b351699062726bf6298bf/pkgs/node-pkg-set.nix#L151 ( this is a branch with a slightly older definition of the "meta" constructs; but it illustrates the usage ).
-
-EDIT: I just realized I meant to post this in the other issue: "inconsistent override mechanisms". I can't delete this comment for whatever reason though.

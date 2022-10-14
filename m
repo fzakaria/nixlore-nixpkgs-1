@@ -1,22 +1,18 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: API surface and deprecation policy
-Date: Wed, 12 Oct 2022 11:22:08 +0000
-Message-ID: <295036@nixpkgs.nixlore.dev>
+Subject: Re: Package structure
+Date: Fri, 14 Oct 2022 13:03:40 +0000
+Message-ID: <295042.c1988794688@nixpkgs.nixlore.dev>
+In-Reply-To: <295042@nixpkgs.nixlore.dev>
+References: <295042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295036
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295042#issuecomment-1988794688
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Issue description**
+> That person deserves their name attached to this insight.
 
-Currently there is no clear nixpkgs policy has regarding stability and deprecation. This was discussed a bit [in meeting NixOS/nixpkgs-architecture-issues#12](https://discourse.nixos.org/t/nixpkgs-architecture-team-meeting-12/22212/2#agenda-2). There is also [a NAT wiki article](https://github.com/nixpkgs-architecture/issues/wiki/Deprecation) on deprecation.
-
-Previous efforts:
-- https://github.com/NixOS/rfcs/pull/33
-- https://github.com/NixOS/rfcs/pull/127
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/295036
+I've checked the youtube transcripts of NixCon '18, but couldn't find it with (the non-[ ]) words like knowledge [system], expert [system], [knowledge] base, database, information [system]. Might have been a lightning talk, none of which were published.
+:(

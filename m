@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Generate documentation for language specific libraries in nixpkgs manual
-Date: Wed, 09 Jun 2021 17:09:22 +0000
-Message-ID: <126375.c857877027@nixpkgs.nixlore.dev>
+Date: Sat, 22 Oct 2022 14:39:35 +0000
+Message-ID: <126375.c1287812961@nixpkgs.nixlore.dev>
 In-Reply-To: <126375@nixpkgs.nixlore.dev>
 References: <126375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126375#issuecomment-857877027
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126375#issuecomment-1287812961
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, I remember. Since `haskell.lib` is mostly helpers for overriding the haskell package set, this approach makes less sense for us, but for Coq this seems a sensible way forward.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/2022-10-22-documentation-team-meeting-notes-12-nixcon-edition/22689/1

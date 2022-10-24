@@ -1,18 +1,21 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package structure
-Date: Fri, 14 Oct 2022 13:03:40 +0000
-Message-ID: <295042.c1988794688@nixpkgs.nixlore.dev>
-In-Reply-To: <295042@nixpkgs.nixlore.dev>
-References: <295042@nixpkgs.nixlore.dev>
+Subject: Re: Inconsistent package versioning
+Date: Mon, 24 Oct 2022 09:36:33 +0000
+Message-ID: <295045.c1988795045@nixpkgs.nixlore.dev>
+In-Reply-To: <295045@nixpkgs.nixlore.dev>
+References: <295045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295042#issuecomment-1988794688
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295045#issuecomment-1988795045
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That person deserves their name attached to this insight.
+> Related?
+> 
+> [NixOS/rfcs#107](https://github.com/NixOS/rfcs/pull/107)
 
-I've checked the youtube transcripts of NixCon '18, but couldn't find it with (the non-[ ]) words like knowledge [system], expert [system], [knowledge] base, database, information [system]. Might have been a lightning talk, none of which were published.
-:(
+There is both the version attribute and the attribute name to consider.
+
+In Nixpkgs Python packages set the guideline is that attributes names have to be lowercase and can have dashes. To indicate a variant an underscore should be used between the original attribute name and the variant suffix. Note this isn't used throughout yet.

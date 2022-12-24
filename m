@@ -1,21 +1,29 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Legacy `stdenv.mkDerivation`
-Date: Fri, 18 Nov 2022 10:44:47 +0000
-Message-ID: <295044.c1988794985@nixpkgs.nixlore.dev>
-In-Reply-To: <295044@nixpkgs.nixlore.dev>
-References: <295044@nixpkgs.nixlore.dev>
+Subject: Re: Switch to a different default builder language
+Date: Sat, 24 Dec 2022 14:12:54 +0000
+Message-ID: <295040.c1988794333@nixpkgs.nixlore.dev>
+In-Reply-To: <295040@nixpkgs.nixlore.dev>
+References: <295040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295044#issuecomment-1988794985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295040#issuecomment-1988794333
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> "it does not change the hash with existing implementations"
+Compatibility ideas
 
-This is not the case yet, as it depends on the fate of https://github.com/NixOS/nixpkgs/pull/201131
+### Static environment variables
 
-> "after we close this issue we will ensure that empty/default args will no longer change the hash"
+`direnv` has an interesting approach, supporting multiple shells by running bash "in isolation" so to speak and returning the relevant environment variables from that.
 
-I would say yes, but I don't think this issue is well categorized, as a modular `mkDerivation` is quite breaking, has a lot of contact area with NixOS/nixpkgs#295039 and doesn't necessarily require `stdenv` changes like some of the other suggestions here. I think these broad issues are somewhat suitable for gathering requirements and ideas, but not necessarily as a project management tool.
+### Bash functions
+
+Example: `wrapProgram`.
+The can be wrapped into `$PATH` commands.
+
+### Stateful bash functions
+
+Example: hook registration.
+These could be turned into an RPC interface. The RPC interface could wrap the existing bash-based logic (essentially a shell backdoor) or the stdenv interfaces could be ~ossified~ standardized into a well-defined api.

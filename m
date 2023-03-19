@@ -1,17 +1,56 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `name` should be package name, not store path name
-Date: Mon, 06 Mar 2023 12:26:29 +0000
-Message-ID: <295034.c1988793312@nixpkgs.nixlore.dev>
-In-Reply-To: <295034@nixpkgs.nixlore.dev>
-References: <295034@nixpkgs.nixlore.dev>
+Subject: Store derivation src data in a json file
+Date: Sun, 19 Mar 2023 10:12:03 +0000
+Message-ID: <295033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295034#issuecomment-1988793312
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295033
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do we even need to have a package name for anything other then legacy commands like `nix-env`? Why not just use the attribute path as the canonical package name?
+**Issue description**
 
-We do need something to base the store path on (as a convenience when looking at store entries) but keeping the `name` an opaque string with no codified relation to package/project name will be sufficient for that.
+There are many different tools to generate updates for nixpkgs ([nixpkgs-update](https://github.com/ryantm/nixpkgs-update), update-source-version, custom script in `passthru.updateScript`, [nurl](https://github.com/nix-community/nurl), ... ) Many of this tools are scanning nix files, and doing string substitution, which is quite fragile.
+
+**Goal**
+
+To make it easier to consume and manipulate the `src` data, I propose to move the [fetchers](https://nixos.org/manual/nixpkgs/stable/#chap-pkgs-fetchers) data to a json file.  Moving from this:
+
+```nix
+{ stdenv }:
+stdenv.mkDerivation {
+  src = fetchFromGitHub {
+    owner = "owner";
+    repo = "repo";
+    rev = "1.0";
+    hash = "sha256-B3Yd4lxdwqfCnfmZdp+i/Mzwn/aEuZ0ovagDxuR6lxo=";
+  }; 
+}
+```
+to this: 
+
+```nix
+{ stdenv }:
+stdenv.mkDerivation { 
+  src = stdenv.srcFromJSON ./src.json;
+}
+```
+
+```json
+{
+  "fetcher": "fetchFromGitHub",
+  "fetcherArgs" : {
+    "owner": "owner",
+    "repo": "repo",
+    "rev": "1.0",
+    "hash": "sha256-B3Yd4lxdwqfCnfmZdp+i/Mzwn/aEuZ0ovagDxuR6lxo="
+  }
+}
+```
+
+Details about the implementation are up for discussion, the main idea is to store fetcher's data as data in a JSON file.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/295033

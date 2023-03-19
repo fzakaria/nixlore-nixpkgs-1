@@ -1,56 +1,21 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Store derivation src data in a json file
-Date: Sun, 19 Mar 2023 10:12:03 +0000
-Message-ID: <295033@nixpkgs.nixlore.dev>
+Subject: Re: Store derivation src data in a json file
+Date: Sun, 19 Mar 2023 12:30:34 +0000
+Message-ID: <295033.c1988793097@nixpkgs.nixlore.dev>
+In-Reply-To: <295033@nixpkgs.nixlore.dev>
+References: <295033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295033
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295033#issuecomment-1988793097
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Issue description**
+We did this in GNOME package set in the past and it made doing updates manually annoying, having to change multiple files at the same time.
 
-There are many different tools to generate updates for nixpkgs ([nixpkgs-update](https://github.com/ryantm/nixpkgs-update), update-source-version, custom script in `passthru.updateScript`, [nurl](https://github.com/nix-community/nurl), ... ) Many of this tools are scanning nix files, and doing string substitution, which is quite fragile.
+And tools would still need to scan Nix files to find `stdenv.srcFromJSON` (in case multiple sources are used, or if `stdenv.srcFromJSON` did not expose the file path in `src` attribute).
 
-**Goal**
+Or we would need to rely on a fragile convention that source is always stored in `src.json`. And if we added support for multiple sources, JSON would require it to be denormalized, which would make it easier to use inconsistent sources for packages like https://github.com/NixOS/nixpkgs/blob/bb16729664944850472d40b1c30012c17d45134e/pkgs/tools/graphics/gmic/default.nix#L53.
 
-To make it easier to consume and manipulate the `src` data, I propose to move the [fetchers](https://nixos.org/manual/nixpkgs/stable/#chap-pkgs-fetchers) data to a json file.  Moving from this:
-
-```nix
-{ stdenv }:
-stdenv.mkDerivation {
-  src = fetchFromGitHub {
-    owner = "owner";
-    repo = "repo";
-    rev = "1.0";
-    hash = "sha256-B3Yd4lxdwqfCnfmZdp+i/Mzwn/aEuZ0ovagDxuR6lxo=";
-  }; 
-}
-```
-to this: 
-
-```nix
-{ stdenv }:
-stdenv.mkDerivation { 
-  src = stdenv.srcFromJSON ./src.json;
-}
-```
-
-```json
-{
-  "fetcher": "fetchFromGitHub",
-  "fetcherArgs" : {
-    "owner": "owner",
-    "repo": "repo",
-    "rev": "1.0",
-    "hash": "sha256-B3Yd4lxdwqfCnfmZdp+i/Mzwn/aEuZ0ovagDxuR6lxo="
-  }
-}
-```
-
-Details about the implementation are up for discussion, the main idea is to store fetcher's data as data in a JSON file.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/295033
+If we are to fix the fragility, the best way forward is probably making the updating tools AST-based.

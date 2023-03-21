@@ -1,17 +1,23 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Interface for optional unfree dependencies
-Date: Tue, 21 Mar 2023 19:07:12 +0000
-Message-ID: <295032.c1988792937@nixpkgs.nixlore.dev>
+Date: Tue, 21 Mar 2023 22:49:24 +0000
+Message-ID: <295032.c1988792951@nixpkgs.nixlore.dev>
 In-Reply-To: <295032@nixpkgs.nixlore.dev>
 References: <295032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295032#issuecomment-1988792937
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295032#issuecomment-1988792951
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think we need a documented way to handle this, so packages behave consistently.
+let's talk about UX first and then about implementation detail
 
-As far as I can tell, we are already handling this consistently.  There are no packages in Nixpkgs that I can find that modify their behaviour based on `config.allowUnfree`, and there's a good reason for that: if they did, people with `allowUnfree` enabled wouldn't benefit from Hydra builds.  I really don't think there's anything to do here, other than to document the reality that we don't modify packages based on `config.allowUnfree`.
+my suggestion is that there should be an option to change the default of `allowUnfree` for **all packages** (that have that option) at once, similar to how `hardware.enableAllFirmware` does it for firmware. `nixpkgs.config.allowUnfree` might have a different purpose (just allowing it, but not actually enabling), so we need a new option for that
+
+With that people that have no problem with unfree software can enable this one checkbox in the nixos installer and get all the unfree stuff we have to offer. There could also be a second checkbox to "Use optional unfree dependencies" with a warning about the local rebuilds and a link to instructions how to enable it per package otherwise.
+
+![Screenshot from 2023-03-21 23-28-47](https://user-images.githubusercontent.com/91113/226756508-48c84cfe-83da-4a2f-9527-d849b9a73e9b.png)
+
+That would be aligned with a goal to empower the user to use their computer as they want, but conflicts with a goal to push free software (by making it hard to use unfree stuff).

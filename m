@@ -1,23 +1,24 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Interface for optional unfree dependencies
-Date: Tue, 21 Mar 2023 22:49:24 +0000
-Message-ID: <295032.c1988792951@nixpkgs.nixlore.dev>
+Date: Tue, 21 Mar 2023 23:30:33 +0000
+Message-ID: <295032.c1988792960@nixpkgs.nixlore.dev>
 In-Reply-To: <295032@nixpkgs.nixlore.dev>
 References: <295032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295032#issuecomment-1988792951
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295032#issuecomment-1988792960
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-let's talk about UX first and then about implementation detail
+With the current nixpkgs, this seems quite hard to achieve without some sort of overlay which would replace each free version with the closest unfree version of a software.
+With a future nixpkgs relying on a module system, this is somewhat trivial.
 
-my suggestion is that there should be an option to change the default of `allowUnfree` for **all packages** (that have that option) at once, similar to how `hardware.enableAllFirmware` does it for firmware. `nixpkgs.config.allowUnfree` might have a different purpose (just allowing it, but not actually enabling), so we need a new option for that
+In all the cases, before discussing "unfree" dependencies, there must be probably a discussion on how a end-user discovers optional dependencies for a tool beyond reading the source code and how to present the multiple options.
 
-With that people that have no problem with unfree software can enable this one checkbox in the nixos installer and get all the unfree stuff we have to offer. There could also be a second checkbox to "Use optional unfree dependencies" with a warning about the local rebuilds and a link to instructions how to enable it per package otherwise.
+Then, once we have a solution taking into account this problem, we can solve the optional *unfree* dependency problem by applying this policy thing.
 
-![Screenshot from 2023-03-21 23-28-47](https://user-images.githubusercontent.com/91113/226756508-48c84cfe-83da-4a2f-9527-d849b9a73e9b.png)
+Though, it will introduce an extra headache and something that I suppose will be annoying for end-users: there is no cache for those packages, so it means rebuilding most of the time each time the dependency has to be rebuilt. I personally want to avoid this.
 
-That would be aligned with a goal to empower the user to use their computer as they want, but conflicts with a goal to push free software (by making it hard to use unfree stuff).
+So any policy should reflect the tension between local rebuilds and "optional unfree" or unfree packages.

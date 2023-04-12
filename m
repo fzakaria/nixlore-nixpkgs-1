@@ -1,17 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Interface for optional unfree dependencies
-Date: Tue, 04 Apr 2023 20:47:17 +0000
-Message-ID: <295032.c1988792986@nixpkgs.nixlore.dev>
-In-Reply-To: <295032@nixpkgs.nixlore.dev>
-References: <295032@nixpkgs.nixlore.dev>
+Subject: Re: Legacy `stdenv.mkDerivation`
+Date: Wed, 12 Apr 2023 13:01:19 +0000
+Message-ID: <295044.c1988795011@nixpkgs.nixlore.dev>
+In-Reply-To: <295044@nixpkgs.nixlore.dev>
+References: <295044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295032#issuecomment-1988792986
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295044#issuecomment-1988795011
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A point that may not be accurate: if there is an global option to turn on "enableUnfree" for all packages (if the option exists), the name of the option should be "preferUnfree", not "enableUnfree" or "allowUnfree". As NixOS is a community-driven distribution, not a commercial one, it's probably not one of the development goals to prefer opting in proprietary source. On the contrary, "enableUnfree" just provides a little convenience for the user, making it easier to fill in the lack of functionality (and this lack may not affect the use of other users).
+The lack of package-local variables came up again [here](https://github.com/NixOS/nixpkgs/pull/194475/files#r1164096035) when supporting overlay-style `mkDerivation` in a language integration.
 
-By the way, I don't think anyone will actually say "hey, if there are proprietary sources, please try to bring them, the more complete the better", right?
+Whatever we use to construct packages should have a namespace where generic code can put or look for information that doesn't automatically end up in the build sandbox and affecting hashes.

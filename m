@@ -1,52 +1,40 @@
-From: "dish" <pyrox@pyrox.dev>
+From: "viperML" <viperML@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rauthy: 0.38.2 -> 0.38.3
-Date: Sat, 12 Dec 2026 04:00:51 +0000
-Message-ID: <601156.patch.5248d0de774d@nixpkgs.nixlore.dev>
-In-Reply-To: <601156@nixpkgs.nixlore.dev>
-References: <601156@nixpkgs.nixlore.dev>
+Subject: Using and documenting the module system outside NixOS
+Date: Wed, 02 Aug 2023 16:02:47 +0000
+Message-ID: <338959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601156/commits/5248d0de774dbd8492746c6dcec451c27c275e1f
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338959
+X-GitHub-Login: viperML
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sebadob/rauthy/releases/tag/v0.38.3
----
- pkgs/by-name/ra/rauthy/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+NixOS, home-manager, nix-darwin (and some others) use the NixOS module system. As it can be used outside NixOS, I'll refer to it as the module system.
 
-diff --git a/pkgs/by-name/ra/rauthy/package.nix b/pkgs/by-name/ra/rauthy/package.nix
-index 5e2ec0339b80..2a93fabce4a0 100644
---- a/pkgs/by-name/ra/rauthy/package.nix
-+++ b/pkgs/by-name/ra/rauthy/package.nix
-@@ -19,13 +19,13 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rauthy";
--  version = "0.38.2";
-+  version = "0.38.3";
- 
-   src = fetchFromGitHub {
-     owner = "sebadob";
-     repo = "rauthy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-tLIMasWYufv8k4xCct0I2Gsa+hQZZKrGHfcKqxSITDQ=";
-+    hash = "sha256-xjFe4P1YY2s87a65d44AQCTcLSBSjVeOxtgon8TCFuk=";
-   };
- 
-   nativeBuildInputs = [
-@@ -49,10 +49,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   npmDeps = fetchNpmDeps {
-     src = "${finalAttrs.src}/frontend";
--    hash = "sha256-WbZRLzf/Z53dY9BlY4GMLF+O5KNPQsf34XVlxZOEQ1Q=";
-+    hash = "sha256-IjYGvzo1XEQMxmxXPi8mzrDZw/oedNMgn+S19yiMPww=";
-   };
- 
--  cargoHash = "sha256-kGvofa7AW7dM2yEr5j62U71wVINkMjsyhpIwhjFbVZ8=";
-+  cargoHash = "sha256-IlBdiLy8D4Y61Q4SHP6NwnaP21EP2msQ3m1unHUz3qI=";
- 
-   # Fetch the FIDO MDS blob from archive.org as it's otherwise unversioned and heavily ratelimited.
-   fidoMdsBlob = fetchurl {
+### Instatiating `eval-modules` 
+
+Creating your own module system evaluation begins as a simple task. All you need is `lib.evalModules` and supply it your module list. I believe this is not documented anywhere, but it is easy enough to put together.
+
+### Documenting your own module system
+
+I believe a step forward towards having better documentation for the nix ecosystem is providing the users with tools for documenting their work. Unfortunately this is not the case for `eval-modules`. The tools to document the module system, are not documented anywhere! (or at least I didn't find any doc)
+
+By digging the source code, NixOS uses `pkgs.nixosOptionsDoc` which can be used to generate markdown or asciidoc, or other intermediate representation formats like JSON. It would be nicer to have some pre-made solution to output some static webpage ready to publish on GitHub pages or similar.
+
+And to this day, I don't know how I can generate man-pages out of a module system implementation.
+
+### Example
+
+Last month I created [wrapper-manager](https://github.com/viperML/wrapper-manager), which uses the module system. I had to go through reading source code of the nixos and HM manuals to put together a solution. Even after that, I am left with some raw markdown that I have to [wire up into hugo](https://github.com/viperML/wrapper-manager/tree/master/doc), with this result: https://viperml.github.io/wrapper-manager/docs/module
+
+
+### Proposal
+
+- Document how to use `eval-modules` for a custom module implementation.
+- Provide tools for easily documenting a `eval-modules` result
+
+Add :+1: to [issues you find important](https://github.com/NixOS/nix.dev/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/338959

@@ -1,21 +1,39 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unify pkg.override and drv.overrideAttrs
-Date: Sat, 22 Apr 2023 05:07:06 +0000
-Message-ID: <295039.c1988794205@nixpkgs.nixlore.dev>
-In-Reply-To: <295039@nixpkgs.nixlore.dev>
-References: <295039@nixpkgs.nixlore.dev>
+Subject: Package set standardization
+Date: Fri, 04 Aug 2023 14:04:34 +0000
+Message-ID: <295031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295039#issuecomment-1988794205
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295031
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Open question: how does cross compilation splicing fit into this picture?
+# Package Set Standardization
+Ensure the package sets in Nixpkgs use a common interface and implementation.
 
-I think there may be [some problems](https://gist.github.com/roberth/940dff88ca5f5f95949dc309dbe60a65?permalink_comment_id=4544895#gistcomment-4544895), but perhaps some of them will cease to exist before they are encountered.
+## Problem
+Package sets are a concept used in Nixpkgs, but not often documented and explained. This is the mechanism that is used to create a scope (https://github.com/NixOS/nixpkgs/blob/master/lib/customisation.nix) and supports the callPackage design pattern. There are a few of these in Nixpkgs, top-level, pythonPackages, perlPackages, etc. Any attempt to manipulate these in a common manner runs into issue where they concept is used/implemented/exposed in a slightly different way. Eg perlPackages and phpPackages are constructed differently:
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/php-packages.nix
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/perl-packages.nix
+Another place of complexity is pythonPackages.
 
-Enough people seem to be getting frustrated with splicing that there is [talk](https://github.com/NixOS/nixpkgs/issues/204303#issuecomment-1403662186) of providing a much simpler alternative and seeing if people are willing to switch.  Some of those alternatives [fit very nicely](https://github.com/NixOS/nixpkgs/issues/227327#issuecomment-1518505771) with the "let `.overrideAttrs` do `.override`'s job"[^1] solution described at the top of this issue.
+Many of the package sets do seem to follow a common pattern:
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/octave-packages.nix#L24
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/qt6-packages.nix#L13
 
-[^1]: Credit where due: apparently [RFC 3](https://github.com/NixOS/rfcs/pull/3) was the first to propose this, but in the context of much much larger changes to nixpkgs (including new Nix syntax).
+
+## Consequences
+The mechanism is often discussed and confused with overlays.
+The mechanism can be confusing, but also helpful: https://summer.nixos.org/blog/callpackage-a-tool-for-the-lazy/
+
+Tooling to manage and manipulate these package sets become more awkward.
+
+## Potential issues
+Cross-compilation and makeScopeWithSplicing are more complex: https://github.com/NixOS/nixpkgs/blob/master/lib/customisation.nix#L282
+Picking an implementation that can accommodate the various needs. (what are they?)
+Duplicate of https://github.com/nixpkgs-architecture/issues/issues/1 ?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/295031

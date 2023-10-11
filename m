@@ -1,40 +1,50 @@
-From: "3JlOy-PYCCKUi" <3JlOy-PYCCKUi@users.noreply.github.com>
+From: "3JlOy_PYCCKUI" <3jl0y_pycckui@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/syncthing: get api key before each curl call
-Date: Wed, 11 Oct 2023 23:45:37 +0000
-Message-ID: <260556@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/syncthing: get api key before each curl call
+Date: Wed, 11 Oct 2023 23:45:38 +0000
+Message-ID: <260556.patch.7d04c6a047d3@nixpkgs.nixlore.dev>
+In-Reply-To: <260556@nixpkgs.nixlore.dev>
+References: <260556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260556/commits/7d04c6a047d3a74984acfdc5fdeb12ae8350e03c
 X-GitHub-Login: 3JlOy-PYCCKUi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 fixes #260262
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260556
-base-commit: b11ced7a9c1fc44392358e337c0d8f58efc97c89
+ .../modules/services/networking/syncthing.nix  | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
+index d3f6853424c8..ed7a417cb4ed 100644
+--- a/nixos/modules/services/networking/syncthing.nix
++++ b/nixos/modules/services/networking/syncthing.nix
+@@ -36,17 +36,17 @@ let
+     # be careful not to leak secrets in the filesystem or in process listings
+     umask 0077
+ 
+-    # get the api key by parsing the config.xml
+-    while
+-        ! ${pkgs.libxml2}/bin/xmllint \
+-            --xpath 'string(configuration/gui/apikey)' \
+-            ${cfg.configDir}/config.xml \
+-            >"$RUNTIME_DIRECTORY/api_key"
+-    do sleep 1; done
++    curl() {
++        # get the api key by parsing the config.xml
++        while
++            ! ${pkgs.libxml2}/bin/xmllint \
++                --xpath 'string(configuration/gui/apikey)' \
++                ${cfg.configDir}/config.xml \
++                >"$RUNTIME_DIRECTORY/api_key"
++        do sleep 1; done
+ 
+-    (printf "X-API-Key: "; cat "$RUNTIME_DIRECTORY/api_key") >"$RUNTIME_DIRECTORY/headers"
++        (printf "X-API-Key: "; cat "$RUNTIME_DIRECTORY/api_key") >"$RUNTIME_DIRECTORY/headers"
+ 
+-    curl() {
+         ${pkgs.curl}/bin/curl -sSLk -H "@$RUNTIME_DIRECTORY/headers" \
+             --retry 1000 --retry-delay 1 --retry-all-errors \
+             "$@"

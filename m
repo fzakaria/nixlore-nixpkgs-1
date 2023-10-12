@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] odo: 3.14.0 -> 3.15.0
-Date: Thu, 12 Oct 2023 03:32:49 +0000
-Message-ID: <260585.patch.f48871ccabfb@nixpkgs.nixlore.dev>
-In-Reply-To: <260585@nixpkgs.nixlore.dev>
-References: <260585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bat: 0.23.0 -> 0.24.0
+Date: Thu, 12 Oct 2023 03:34:21 +0000
+Message-ID: <260560.rc1356018759@nixpkgs.nixlore.dev>
+In-Reply-To: <260560.patch.bbbf613ed244@nixpkgs.nixlore.dev>
+References: <260560@nixpkgs.nixlore.dev> <260560.patch.bbbf613ed244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260585/commits/f48871ccabfb02da435b91dc78d9b8f274818bbb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260560#discussion_r1356018759
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/odo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ba/bat/package.nix b/pkgs/by-name/ba/bat/package.nix
+> @@ -38,7 +38,20 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> +    "--skip=pager_basic"
+> +    "--skip=pager_basic_arg"
+> +    "--skip=pager_env_bat_pager_override_config"
+> +    "--skip=pager_env_pager_nooverride_config"
+> +    "--skip=pager_more"
+> +    "--skip=pager_most"
+> +    "--skip=pager_overwrite"
+> +  ];
 
-diff --git a/pkgs/applications/networking/cluster/odo/default.nix b/pkgs/applications/networking/cluster/odo/default.nix
-index 630b64b4c19e..e94e3772c8dd 100644
---- a/pkgs/applications/networking/cluster/odo/default.nix
-+++ b/pkgs/applications/networking/cluster/odo/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "odo";
--  version = "3.14.0";
-+  version = "3.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "redhat-developer";
-     repo = "odo";
-     rev = "v${version}";
--    sha256 = "sha256-d6C+nOz60CPnEsSf74+WBTaeIXGKtysVELg0+dXM1cU=";
-+    sha256 = "sha256-UPq211Lo95r2b/Ov/a7uhb5p9M3MlNd72VwkMXPHy2Y=";
-   };
- 
-   vendorHash = null;
+This is a lot of tests failing, perhaps that should be mentioned to upstream?

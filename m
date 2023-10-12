@@ -1,72 +1,40 @@
-From: "Tochiaha" <tochipreciousahan@gmail.com>
+From: "luisnquin" <luisnquin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firewalk: init at 5.0
-Date: Thu, 12 Oct 2023 03:56:18 +0000
-Message-ID: <260590.patch.f91a92016e4d@nixpkgs.nixlore.dev>
-In-Reply-To: <260590@nixpkgs.nixlore.dev>
-References: <260590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] panicparse: missing package call in top-level
+Date: Thu, 12 Oct 2023 04:01:31 +0000
+Message-ID: <260591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260590/commits/f91a92016e4d217f3b593d58875f2a5ee480217d
-X-GitHub-Login: Tochiaha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260591
+X-GitHub-Login: luisnquin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix      |  6 ++++++
- pkgs/by-name/fi/firewalk/package.nix | 29 ++++++++++++++++++++++++++++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/by-name/fi/firewalk/package.nix
+## Description of changes
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index bfbf5aa4ccaf..c15ea22a491a 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -17664,6 +17664,12 @@
-     githubId = 858790;
-     name = "Tobias Mayer";
-   };
-+  tochiaha = {
-+    email = "tochiahan@proton.me";
-+    github = "tochiaha";
-+    githubId = 74688871;
-+    name = "Tochukwu Ahanonu";
-+  };
-   tokudan = {
-     email = "git@danielfrank.net";
-     github = "tokudan";
-diff --git a/pkgs/by-name/fi/firewalk/package.nix b/pkgs/by-name/fi/firewalk/package.nix
-new file mode 100644
-index 000000000000..d77278dec7ec
---- /dev/null
-+++ b/pkgs/by-name/fi/firewalk/package.nix
-@@ -0,0 +1,29 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, libnet
-+, libpcap
-+, libdnet
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "firewalk";
-+  version = "5.0";
-+
-+  src = fetchurl {
-+    url = "https://salsa.debian.org/pkg-security-team/firewalk/-/archive/debian/5.0-5/firewalk-debian-5.0-5.tar.gz";
-+    sha256 = "luFTi4DnXbiNDI2uPgbtF4Y9m/SdxQBs+Dfdmck7mFU=";
-+  };
-+
-+  buildInputs = [ libnet libpcap libdnet ];
-+
-+  meta = with lib; {
-+    description = "Gateway ACL scanner";
-+    homepage = "http://www.packetfactory.net/projects/firewalk/";
-+    platforms = platforms.linux;
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ tochiaha ];
-+    mainprogram = "firewalk";
-+  };
-+}
-+
+The package is being maintained but not called in the top-level so, this MR is about it
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/260591
+base-commit: d4e6bfe2972da4f69b48db2b36be70db8c1503f5

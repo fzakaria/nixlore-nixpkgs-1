@@ -1,54 +1,40 @@
-From: "winny-" <winny-@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gnucash missing on-line help documentation
-Date: Thu, 12 Oct 2023 00:49:09 +0000
-Message-ID: <260564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers/teams: add alejandrosame to minimal-bootstrap team
+Date: Thu, 12 Oct 2023 00:57:45 +0000
+Message-ID: <260565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/260564
-X-GitHub-Login: winny-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260565
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Cannot load gnucash documentation (Help->Contents, Help->Tutorials & Concepts Guide) because it does not appear to be installed in the derivation.
+## Description of changes
 
-Compare with the debian gnucash package for documentation: https://packages.debian.org/bookworm/all/gnucash-docs/filelist
+@alejandrosame will be helping with documentation on the minimal-bootstrap project.
 
-Compare to what is shipped with the built derivation (notice the missing tutorials, guides, online help files): https://gist.github.com/winny-/0c6ab89f39a5e177194700788eb35bd5
+## Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Set up gnucash, make sure to enable dconf too!
-2. Try to access local on-line documentation via the Help menu.
-
-### Expected behavior
-Documentation appears in the user's preferred documentation viewer.  (On KDE it appears to be "Help Center").
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-![Screenshot_20231011_194113](https://github.com/NixOS/nixpkgs/assets/3893828/ba47a385-eae4-4c9f-924c-7fe585659ca6)
-
-![image](https://github.com/NixOS/nixpkgs/assets/3893828/6b4e5313-1135-49ec-a7e1-2379fcd7849d)
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
- @domenkozar @AndersonTorres @rski @nevivurn
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-winston@icarus ~ $ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.55, NixOS, 23.05 (Stoat), 23.05.20230927.e3f57c8`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.5`
- - nixpkgs: `/nix/store/x87x8b1dfvmzwgapjqphkgw27am77b37-source`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/260564
+GitHub: https://github.com/NixOS/nixpkgs/pull/260565
+base-commit: 052489e6175d81633df034210a73ec0fc5e33c98

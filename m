@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] octoprint: 1.9.2 -> 1.9.3
-Date: Thu, 12 Oct 2023 03:25:46 +0000
-Message-ID: <260583.patch.e20c1dc1b4b7@nixpkgs.nixlore.dev>
-In-Reply-To: <260583@nixpkgs.nixlore.dev>
-References: <260583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] llvmPackages: remove the confusing `extend` attribute
+Date: Thu, 12 Oct 2023 03:32:04 +0000
+Message-ID: <260584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260583/commits/e20c1dc1b4b71094e53198e156be013ab030714e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260584
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/octoprint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #236203.
 
-diff --git a/pkgs/applications/misc/octoprint/default.nix b/pkgs/applications/misc/octoprint/default.nix
-index 5f5c2b897a02..aa918ddce9e2 100644
---- a/pkgs/applications/misc/octoprint/default.nix
-+++ b/pkgs/applications/misc/octoprint/default.nix
-@@ -80,13 +80,13 @@ let
-           self: super: {
-             octoprint = self.buildPythonPackage rec {
-               pname = "OctoPrint";
--              version = "1.9.2";
-+              version = "1.9.3";
- 
-               src = fetchFromGitHub {
-                 owner = "OctoPrint";
-                 repo = "OctoPrint";
-                 rev = version;
--                hash = "sha256-DSngV8nWHNqfPEBIfGq3HQeC1p9s6Q+GX+LcJiAiS4E=";
-+                hash = "sha256-SYN/BrcukHMDwk70XGu/pO45fSPr/KOEyd4wxtz2Fo0=";
-               };
- 
-               propagatedBuildInputs = with self; [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/260584
+base-commit: ea972ba0bc16cfebc7b84fa85e06127bfe20f4bf

@@ -1,44 +1,172 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python311Packages.bip-utils: 2.7.0 -> 2.7.1; rename from bip_utils
-Date: Thu, 12 Oct 2023 01:21:25 +0000
-Message-ID: <260567@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python311Packages.bip-utils: rename from bip_utils
+Date: Thu, 12 Oct 2023 01:21:26 +0000
+Message-ID: <260567.patch.bd116dc04933@nixpkgs.nixlore.dev>
+In-Reply-To: <260567@nixpkgs.nixlore.dev>
+References: <260567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260567/commits/bd116dc04933b8c54937a9f8a1a11d0e2b76c00b
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Diff: https://github.com/ebellocchia/bip_utils/compare/refs/tags/v2.7.0...v2.7.1
-
-Changelog: https://github.com/ebellocchia/bip_utils/blob/v2.7.1/CHANGELOG.md
-
-part of #245383
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260567
-base-commit: 249fef3d848e45037eaf9fb2f3e8a8ef8652bfde
+ .../python-modules/bip-utils/default.nix      | 56 +++++++++++++++++++
+ .../python-modules/bip_utils/default.nix      | 56 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 4 files changed, 58 insertions(+), 57 deletions(-)
+ create mode 100644 pkgs/development/python-modules/bip-utils/default.nix
+ delete mode 100644 pkgs/development/python-modules/bip_utils/default.nix
+
+diff --git a/pkgs/development/python-modules/bip-utils/default.nix b/pkgs/development/python-modules/bip-utils/default.nix
+new file mode 100644
+index 000000000000..16786b2e0189
+--- /dev/null
++++ b/pkgs/development/python-modules/bip-utils/default.nix
+@@ -0,0 +1,56 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, ecdsa
++, coincurve
++, pynacl
++, crcmod
++, ed25519-blake2b
++, py-sr25519-bindings
++, cbor2
++, pycryptodome
++}:
++
++buildPythonPackage rec {
++  pname = "bip-utils";
++  version = "2.7.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.6";
++
++  src = fetchFromGitHub {
++    owner = "ebellocchia";
++    repo = "bip_utils";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-m7/CC5/T6qR2Ot4y5WQlzOAR0czz6XHCjJskES+2nns=";
++  };
++
++  postPatch = ''
++    substituteInPlace requirements.txt \
++      --replace "coincurve>=15.0.1,<18.0.0" "coincurve"
++  '';
++
++  propagatedBuildInputs = [
++    ecdsa
++    cbor2
++    pynacl
++    coincurve
++    crcmod
++    ed25519-blake2b
++    py-sr25519-bindings
++    pycryptodome
++  ];
++
++  pythonImportsCheck = [
++    "bip_utils"
++  ];
++
++  meta = with lib; {
++    description = "Implementation of BIP39, BIP32, BIP44, BIP49 and BIP84 for wallet seeds, keys and addresses generation";
++    homepage = "https://github.com/ebellocchia/bip_utils";
++    changelog = "https://github.com/ebellocchia/bip_utils/blob/v${version}/CHANGELOG.md";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ prusnak stargate01 ];
++  };
++}
+diff --git a/pkgs/development/python-modules/bip_utils/default.nix b/pkgs/development/python-modules/bip_utils/default.nix
+deleted file mode 100644
+index 16786b2e0189..000000000000
+--- a/pkgs/development/python-modules/bip_utils/default.nix
++++ /dev/null
+@@ -1,56 +0,0 @@
+-{ lib
+-, buildPythonPackage
+-, fetchFromGitHub
+-, pythonOlder
+-, ecdsa
+-, coincurve
+-, pynacl
+-, crcmod
+-, ed25519-blake2b
+-, py-sr25519-bindings
+-, cbor2
+-, pycryptodome
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "bip-utils";
+-  version = "2.7.0";
+-  format = "setuptools";
+-
+-  disabled = pythonOlder "3.6";
+-
+-  src = fetchFromGitHub {
+-    owner = "ebellocchia";
+-    repo = "bip_utils";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-m7/CC5/T6qR2Ot4y5WQlzOAR0czz6XHCjJskES+2nns=";
+-  };
+-
+-  postPatch = ''
+-    substituteInPlace requirements.txt \
+-      --replace "coincurve>=15.0.1,<18.0.0" "coincurve"
+-  '';
+-
+-  propagatedBuildInputs = [
+-    ecdsa
+-    cbor2
+-    pynacl
+-    coincurve
+-    crcmod
+-    ed25519-blake2b
+-    py-sr25519-bindings
+-    pycryptodome
+-  ];
+-
+-  pythonImportsCheck = [
+-    "bip_utils"
+-  ];
+-
+-  meta = with lib; {
+-    description = "Implementation of BIP39, BIP32, BIP44, BIP49 and BIP84 for wallet seeds, keys and addresses generation";
+-    homepage = "https://github.com/ebellocchia/bip_utils";
+-    changelog = "https://github.com/ebellocchia/bip_utils/blob/v${version}/CHANGELOG.md";
+-    license = with licenses; [ mit ];
+-    maintainers = with maintainers; [ prusnak stargate01 ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 74e3d05a3bb2..983bec0049ba 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -57,6 +57,7 @@ mapAliases ({
+   backports_unittest-mock = throw "backports_unittest-mock has been removed, since we no longer need to backport to python3.2"; # added 2023-07-28
+   backports_weakref = throw "backports_weakref has been removed, since we no longer need to backport to python3.3"; # added 2023-07-28
+   bedup = throw "bedup was removed because it was broken and abandoned upstream"; # added 2023-02-04
++  bip_utils = bip-utils; # 2023-10-08
+   bitcoin-price-api = throw "bitcoin-price-api has been removed, it was using setuptools 2to3 translation feautre, which has been removed in setuptools 58"; # added 2022-02-15
+   BlinkStick = blinkstick; # added 2023-02-19
+   blockdiagcontrib-cisco = throw "blockdiagcontrib-cisco is not compatible with blockdiag 2.0.0 and has been removed."; # added 2020-11-29
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8768daa8771e..619fd9ef09e6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1434,7 +1434,7 @@ self: super: with self; {
+ 
+   biplist = callPackage ../development/python-modules/biplist { };
+ 
+-  bip_utils = callPackage ../development/python-modules/bip_utils { };
++  bip-utils = callPackage ../development/python-modules/bip-utils { };
+ 
+   bitarray = callPackage ../development/python-modules/bitarray { };
+ 

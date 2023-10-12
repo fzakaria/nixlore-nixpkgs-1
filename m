@@ -1,86 +1,44 @@
-From: "Scott Worley" <scottworley@scottworley.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pico-sdk: Make full SDK available. The old pico-sdk is now pico-sdk-minimal
-Date: Thu, 12 Oct 2023 01:14:43 +0000
-Message-ID: <260566.patch.1030856f6633@nixpkgs.nixlore.dev>
-In-Reply-To: <260566@nixpkgs.nixlore.dev>
-References: <260566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python311Packages.bip-utils: 2.7.0 -> 2.7.1; rename from bip_utils
+Date: Thu, 12 Oct 2023 01:21:25 +0000
+Message-ID: <260567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260566/commits/1030856f663356caf7bc14f9b644a60410904b0a
-X-GitHub-Login: chkno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260567
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/pico-sdk/default.nix | 11 +++++++++--
- pkgs/development/tools/picotool/default.nix     |  6 +++---
- pkgs/top-level/all-packages.nix                 |  1 +
- 3 files changed, 13 insertions(+), 5 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/pico-sdk/default.nix b/pkgs/development/libraries/pico-sdk/default.nix
-index cd860c3629f0..8699d2c7d1fe 100644
---- a/pkgs/development/libraries/pico-sdk/default.nix
-+++ b/pkgs/development/libraries/pico-sdk/default.nix
-@@ -1,4 +1,5 @@
--{ lib, stdenv, fetchFromGitHub, cmake }:
-+{ lib, stdenv, fetchFromGitHub, cmake
-+, minimal ? false, }:
- 
- stdenv.mkDerivation rec {
-   pname = "pico-sdk";
-@@ -8,7 +9,11 @@ stdenv.mkDerivation rec {
-     owner = "raspberrypi";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-JNcxd86XNNiPkvipVFR3X255boMmq+YcuJXUP4JwInU=";
-+    fetchSubmodules = !minimal;
-+    sha256 = if minimal then
-+      "sha256-JNcxd86XNNiPkvipVFR3X255boMmq+YcuJXUP4JwInU="
-+    else
-+      "sha256-GY5jjJzaENL3ftuU5KpEZAmEZgyFRtLwGVg3W1e/4Ho=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
-@@ -31,5 +36,7 @@ stdenv.mkDerivation rec {
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ muscaln ];
-     platforms = platforms.unix;
-+    # Only minimal on hydra: non-minimal is too big.
-+    hydraPlatforms = optionals minimal platforms.unix;
-   };
- }
-diff --git a/pkgs/development/tools/picotool/default.nix b/pkgs/development/tools/picotool/default.nix
-index 0f4300fc67ce..6306e86aecca 100644
---- a/pkgs/development/tools/picotool/default.nix
-+++ b/pkgs/development/tools/picotool/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, libusb1, pico-sdk }:
-+{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, libusb1, pico-sdk-minimal }:
- 
- stdenv.mkDerivation rec {
-   pname = "picotool";
-@@ -11,9 +11,9 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-OcQJeiva6X2rUyh1rJ+w4O2dWxaR7MwMfbHlnWuBVb8=";
-   };
- 
--  buildInputs = [ libusb1 pico-sdk ];
-+  buildInputs = [ libusb1 pico-sdk-minimal ];
-   nativeBuildInputs = [ cmake pkg-config ];
--  cmakeFlags = [ "-DPICO_SDK_PATH=${pico-sdk}/lib/pico-sdk" ];
-+  cmakeFlags = [ "-DPICO_SDK_PATH=${pico-sdk-minimal}/lib/pico-sdk" ];
- 
-   meta = with lib; {
-     homepage = "https://github.com/raspberrypi/picotool";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cf4c27b27168..1299f5d29e7a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24689,6 +24689,7 @@ with pkgs;
-     physfs;
- 
-   pico-sdk = callPackage ../development/libraries/pico-sdk { };
-+  pico-sdk-minimal = pico-sdk.override { minimal = true; };
- 
-   pinocchio = callPackage ../development/libraries/pinocchio { };
- 
+Diff: https://github.com/ebellocchia/bip_utils/compare/refs/tags/v2.7.0...v2.7.1
+
+Changelog: https://github.com/ebellocchia/bip_utils/blob/v2.7.1/CHANGELOG.md
+
+part of #245383
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/260567
+base-commit: 249fef3d848e45037eaf9fb2f3e8a8ef8652bfde

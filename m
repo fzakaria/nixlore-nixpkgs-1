@@ -1,42 +1,57 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/lxc-container: enable udev-trigger for nested containers
-Date: Thu, 12 Oct 2023 03:50:42 +0000
-Message-ID: <260589@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/lxc-container: enable udev-trigger for nested containers
+Date: Thu, 12 Oct 2023 03:50:43 +0000
+Message-ID: <260589.patch.dbeeeb8e0651@nixpkgs.nixlore.dev>
+In-Reply-To: <260589@nixpkgs.nixlore.dev>
+References: <260589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/260589/commits/dbeeeb8e0651837137e50f0c4a323831e295effd
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Refactor of #255116 . Thanks to @mkg20001 for the suggestion on what is a much better implementation.
-
-This fixes systemd-networkd, which does not work correctly inside an LXC/LXD container without systemd-udev-trigger
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/260589
-base-commit: d48c7318283b64de6a41b2c68e28fc292a755ca0
+ .../modules/virtualisation/lxc-container.nix  | 21 +++++++++++--------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
+
+diff --git a/nixos/modules/virtualisation/lxc-container.nix b/nixos/modules/virtualisation/lxc-container.nix
+index 9402d3bf37d0..c40c7bee1886 100644
+--- a/nixos/modules/virtualisation/lxc-container.nix
++++ b/nixos/modules/virtualisation/lxc-container.nix
+@@ -9,15 +9,16 @@ in {
+ 
+   options = {
+     virtualisation.lxc = {
+-      privilegedContainer = lib.mkOption {
+-        type = lib.types.bool;
+-        default = false;
+-        description = lib.mdDoc ''
+-          Whether this LXC container will be running as a privileged container or not. If set to `true` then
+-          additional configuration will be applied to the `systemd` instance running within the container as
+-          recommended by [distrobuilder](https://linuxcontainers.org/distrobuilder/introduction/).
+-        '';
+-      };
++      nestedContainer = lib.mkEnableOption (lib.mdDoc ''
++        Whether this container is configured as a nested container. On LXD containers this is recommended
++        for all containers and is enabled with `security.nesting = true`.
++      '');
++
++      privilegedContainer = lib.mkEnableOption (lib.mdDoc ''
++        Whether this LXC container will be running as a privileged container or not. If set to `true` then
++        additional configuration will be applied to the `systemd` instance running within the container as
++        recommended by [distrobuilder](https://linuxcontainers.org/distrobuilder/introduction/).
++      '');
+     };
+   };
+ 
+@@ -68,6 +69,8 @@ in {
+       ln -fs "$1/init" /sbin/init
+     '';
+ 
++    systemd.additionalUpstreamSystemUnits = lib.mkIf cfg.nestedContainer ["systemd-udev-trigger.service"];
++
+     # Add the overrides from lxd distrobuilder
+     # https://github.com/lxc/distrobuilder/blob/05978d0d5a72718154f1525c7d043e090ba7c3e0/distrobuilder/main.go#L630
+     systemd.packages = [

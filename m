@@ -1,40 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "0n-s" <0n-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.model-bakery: 1.15.0 -> 1.16.0
-Date: Sat, 14 Oct 2023 17:01:03 +0000
-Message-ID: <261094.patch.16a4fa03147e@nixpkgs.nixlore.dev>
-In-Reply-To: <261094@nixpkgs.nixlore.dev>
-References: <261094@nixpkgs.nixlore.dev>
+Subject: libadwaita: demo's desktop file is in out
+Date: Sat, 14 Oct 2023 17:09:00 +0000
+Message-ID: <261095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261094/commits/16a4fa03147ead590ea18aef9b832757d6f807df
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261095
+X-GitHub-Login: 0n-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/model-bakery/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+~~The libadwaita demo application's binary is missing from the libadwaita package. Notably, only the binary is missing; e.g. the desktop file is there, & it obviously fails to launch.~~
 
-diff --git a/pkgs/development/python-modules/model-bakery/default.nix b/pkgs/development/python-modules/model-bakery/default.nix
-index 12f47a9e80d0..d03bcb2c50e0 100644
---- a/pkgs/development/python-modules/model-bakery/default.nix
-+++ b/pkgs/development/python-modules/model-bakery/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "model-bakery";
--  version = "1.15.0";
-+  version = "1.16.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "model-bakers";
-     repo = "model_bakery";
-     rev = "refs/tags/${version}";
--    hash = "sha256-gB6lcLymkajRoeOQ70kmZVlBI7oeZgQo1VySfPGeQLQ=";
-+    hash = "sha256-pLGSrwRsbxB5no9nQr1THr9wXrtISOMqHrW+FeZ24Bw=";
-   };
- 
-   nativeBuildInputs = [
+The libadwaita demo's binary is in the `devdoc` output of libadwaita, but the desktop file for it is in `out`, resulting in a broken desktop file.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install `libadwaita`.
+2. It installs the desktop file for `adwaita-1-demo`, the actual binary for which is part of the `devdoc` output.
+
+### Expected behavior
+The libadwaita demo application's desktop file should be packaged in the `devdoc` output.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@bobby285271
+@hedning
+@jtojnar
+@dasj19
+@amaxine
+@dotlambda
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.0-rc5, NixOS, 23.11 (Tapir), 23.11pre534806.5e4c2ada4fcd`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.0`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/261095

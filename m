@@ -1,23 +1,44 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "Endle" <Endle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastfetch: 2.1.0 -> 2.1.1
-Date: Sat, 14 Oct 2023 14:42:06 +0000
-Message-ID: <261063.r1678153578@nixpkgs.nixlore.dev>
-In-Reply-To: <261063@nixpkgs.nixlore.dev>
-References: <261063@nixpkgs.nixlore.dev>
+Subject: mpv crashed on macOS 14 Sonoma (aarch64-darwin)
+Date: Sat, 14 Oct 2023 14:42:19 +0000
+Message-ID: <261072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261063#pullrequestreview-1678153578
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261072
+X-GitHub-Login: Endle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Describe the bug
+A clear and concise description of what the bug is.
 
-Result of `nixpkgs-review pr 261063` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Steps To Reproduce
+1. add `pkgs.mpv` to `darwin-configuration.nix` then `darwin-rebuild switch`
+2. I can see `/Applications/Nix Apps/mpv.app/`
+3. I can play a video by typing in terminal `"/Applications/Nix Apps/mpv.app/Contents/MacOS/mpv" video.mp4` and it works perfect
+4. I right-clicked the video file, Get Info, Open With, select mpv, Click Change All
+5. I double-clicked the video file, the mpv player disappeared within one second
 
-  1 package built:
+### Additional context
 
-- fastfetch
+[This question has been discussed at Matrix](https://matrix.to/#/!lheuhImcToQZYTQTuI:nixos.org/$ZsUQH38c1LkOph_y1Jh4yVMgekP_Pg8iwYumSl8VFeE?via=nixos.org&via=matrix.org&via=nixos.dev)
 
-Reviewed-by: Gerg-L <Gerg-L@users.noreply.github.com>
+### Notify maintainers
+
+@doronbehar
+
+### Metadata
+```
+bash-3.2$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 23.0.0, macOS 14.0`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.17.0`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/261072

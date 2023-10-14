@@ -1,42 +1,31 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "Isidor Zeuner" <nix@quidecco.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] retroarchFull: fix pcsx2 core installation
-Date: Sat, 14 Oct 2023 14:18:35 +0000
-Message-ID: <261068@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] retroarchFull: fix pcsx2 core installation (porting https://github.com/NixOS/nixpkgs/pull/259024)
+Date: Sat, 14 Oct 2023 14:18:36 +0000
+Message-ID: <261068.patch.cd2739733741@nixpkgs.nixlore.dev>
+In-Reply-To: <261068@nixpkgs.nixlore.dev>
+References: <261068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261068/commits/cd2739733741b92c85bfa06b319c4d3178d44ee7
 X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixed the installation of the `pcsx2` core by changing to the correct directory after building. The previous code would only work if the build directory would be fixed at `/build`, which is often not the case.
-
-Backports https://github.com/NixOS/nixpkgs/pull/259024
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261068
-base-commit: c2893a48e51da09c8026dca551664da0ad84fcc5
+ pkgs/applications/emulators/retroarch/cores.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
+index 5da2ad763187..baf9f43b991c 100644
+--- a/pkgs/applications/emulators/retroarch/cores.nix
++++ b/pkgs/applications/emulators/retroarch/cores.nix
+@@ -714,7 +714,7 @@ in
+       # remove ccache
+       substituteInPlace CMakeLists.txt --replace "ccache" ""
+     '';
+-    postBuild = "cd /build/source/build/pcsx2";
++    postBuild = "cd $NIX_BUILD_TOP/source/build/pcsx2";
+     meta = {
+       description = "Port of PCSX2 to libretro";
+       license = lib.licenses.gpl3Plus;

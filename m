@@ -1,46 +1,42 @@
-From: "wladmis" <wladmis@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: aa-logprof crashed
-Date: Sat, 14 Oct 2023 13:49:44 +0000
-Message-ID: <261059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tui-journal: 0.3.3 -> 0.4.0
+Date: Sat, 14 Oct 2023 13:55:06 +0000
+Message-ID: <261060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261059
-X-GitHub-Login: wladmis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261060
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-aa-logprof crashed with the following python traceback:
-```console
-Traceback (most recent call last):
-  File "/nix/store/wwflplyq7blip223cydg01zhs4qyjngp-apparmor-utils-3.1.6/bin/.aa-logprof-wrapped", line 17, in <module>
-    import apparmor.aa as apparmor
-ModuleNotFoundError: No module named 'apparmor'
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Nix 23.05 installed.
-2. security.apparmor.enabled = true is set, apparmor-utils is in environment.systemPackages.
-3. Run aa-logprof as a superuser.
+Diff: https://github.com/AmmarAbouZor/tui-journal/compare/v0.3.3...v0.4.0
 
-### Expected behavior
-aa-logprof produces reports of AppArmor profiles incidents.
+Changelog: https://github.com/AmmarAbouZor/tui-journal/blob/v0.4.0/CHANGELOG.ron
 
-### Notify maintainers
+## Description of changes
 
-@julm @thoughtpolice @ajs124
+## Things done
 
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.51, NixOS, 23.05 (Stoat), 23.05.3242.da5adce0ffaf`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.5`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/261059
+GitHub: https://github.com/NixOS/nixpkgs/pull/261060
+base-commit: d3fd2777ee1d07919a83e14148708072adb5e669

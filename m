@@ -1,31 +1,46 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "wladmis" <wladmis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "firefox: default to speech synthesis enabled"
-Date: Sat, 14 Oct 2023 13:35:13 +0000
-Message-ID: <261058.patch.55c591963b6a@nixpkgs.nixlore.dev>
-In-Reply-To: <261058@nixpkgs.nixlore.dev>
-References: <261058@nixpkgs.nixlore.dev>
+Subject: aa-logprof crashed
+Date: Sat, 14 Oct 2023 13:49:44 +0000
+Message-ID: <261059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261058/commits/55c591963b6a8886cf54084d82a72bb77c11bd08
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261059
+X-GitHub-Login: wladmis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/firefox/wrapper.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Describe the bug
+aa-logprof crashed with the following python traceback:
+```console
+Traceback (most recent call last):
+  File "/nix/store/wwflplyq7blip223cydg01zhs4qyjngp-apparmor-utils-3.1.6/bin/.aa-logprof-wrapped", line 17, in <module>
+    import apparmor.aa as apparmor
+ModuleNotFoundError: No module named 'apparmor'
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Nix 23.05 installed.
+2. security.apparmor.enabled = true is set, apparmor-utils is in environment.systemPackages.
+3. Run aa-logprof as a superuser.
 
-diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-index 6561e51d7d95..123d597031cd 100644
---- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
-+++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-@@ -84,7 +84,7 @@ let
-             ++ lib.optional sndioSupport sndio
-             ++ lib.optional jackSupport libjack2
-             ++ lib.optional smartcardSupport opensc
--            ++ lib.optional (cfg.speechSynthesisSupport or true) speechd
-+            ++ lib.optional (cfg.speechSynthesisSupport or false) speechd
-             ++ pkcs11Modules
-             ++ gtk_modules;
-       gtk_modules = [ libcanberra-gtk3 ];
+### Expected behavior
+aa-logprof produces reports of AppArmor profiles incidents.
+
+### Notify maintainers
+
+@julm @thoughtpolice @ajs124
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.51, NixOS, 23.05 (Stoat), 23.05.3242.da5adce0ffaf`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.5`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/261059

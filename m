@@ -1,40 +1,52 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] mupdf: 1.23.0 -> 1.23.5; only build and install shared libraries
-Date: Sat, 14 Oct 2023 20:58:44 +0000
-Message-ID: <261113@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] mupdf: only build and install shared libraries
+Date: Sat, 14 Oct 2023 20:58:45 +0000
+Message-ID: <261113.patch.caa1f0b814d8@nixpkgs.nixlore.dev>
+In-Reply-To: <261113@nixpkgs.nixlore.dev>
+References: <261113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261113/commits/caa1f0b814d85af9b5034d766093ecff5023d2a2
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Second attempt at #237199
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux (only direct dependents of mupdf and tested that they function)
-  - [x] aarch64-linux (all reverse dependencies via nixpkgs-review and confirmed no regressions against master)
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261113
-base-commit: 6cc772a6fa213f2624f490735f4cf49426bcc0e0
+ pkgs/applications/misc/mupdf/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/misc/mupdf/default.nix b/pkgs/applications/misc/mupdf/default.nix
+index 606649d5bb12..77fa02fa5d34 100644
+--- a/pkgs/applications/misc/mupdf/default.nix
++++ b/pkgs/applications/misc/mupdf/default.nix
+@@ -1,7 +1,6 @@
+ { stdenv
+ , lib
+ , fetchurl
+-, fetchpatch
+ , fetchFromGitHub
+ , copyDesktopItems
+ , makeDesktopItem
+@@ -70,11 +69,9 @@ stdenv.mkDerivation rec {
+     substituteInPlace Makerules --replace "(shell pkg-config" "(shell $PKG_CONFIG"
+   '';
+ 
+-  # Use shared libraries to decrease size
+-  buildFlags = [ "shared" ];
+-
+   makeFlags = [
+     "prefix=$(out)"
++    "shared=yes"
+     "USE_SYSTEM_LIBS=yes"
+     "PKG_CONFIG=${buildPackages.pkg-config}/bin/${buildPackages.pkg-config.targetPrefix}pkg-config"
+   ] ++ lib.optionals (!enableX11) [ "HAVE_X11=no" ]
+@@ -136,7 +133,7 @@ stdenv.mkDerivation rec {
+     Name: mupdf
+     Description: Library for rendering PDF documents
+     Version: ${version}
+-    Libs: -L$out/lib -lmupdf -lmupdf-third
++    Libs: -L$out/lib -lmupdf
+     Cflags: -I$dev/include
+     EOF
+ 

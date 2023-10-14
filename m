@@ -1,33 +1,44 @@
-From: "Rhys Davies" <rhys@memes.nz>
+From: "mattmelling" <mattmelling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] microsoft-edge: Only run updates on the stable branch
-Date: Sat, 14 Oct 2023 22:28:27 +0000
-Message-ID: <261121.patch.03e097c3deba@nixpkgs.nixlore.dev>
-In-Reply-To: <261121@nixpkgs.nixlore.dev>
-References: <261121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gridtracker: 1.23.0402 -> 1.23.1019
+Date: Sat, 14 Oct 2023 22:34:06 +0000
+Message-ID: <261122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261121/commits/03e097c3deba774816881d23d0b1b7737e0c9f24
-X-GitHub-Login: rhysmdnz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261122
+X-GitHub-Login: mattmelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/microsoft-edge/browser.nix            | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/browsers/microsoft-edge/browser.nix b/pkgs/applications/networking/browsers/microsoft-edge/browser.nix
-index d6898e9d86c2..f432dee60084 100644
---- a/pkgs/applications/networking/browsers/microsoft-edge/browser.nix
-+++ b/pkgs/applications/networking/browsers/microsoft-edge/browser.nix
-@@ -182,7 +182,9 @@ stdenv.mkDerivation rec {
-       --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.pname}-${gtk3.version}"
-   '';
- 
--  passthru.updateScript = ./update.py;
-+  # We only want automatic updates for stable, beta and dev will get updated by the same script
-+  # and are only used for testing.
-+  passthru = {} // lib.optionalAttrs (channel == "stable") { updateScript = ./update.py; };
- 
-   meta = with lib; {
-     homepage = "https://www.microsoft.com/en-us/edge";
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- gridtracker
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/261122
+base-commit: a707831d980aa428d049f8bf298a7c4f0a054d49

@@ -1,38 +1,41 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xournalpp: build on darwin
-Date: Sat, 14 Oct 2023 20:51:37 +0000
-Message-ID: <261111@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xournalpp: build on darwin
+Date: Sat, 14 Oct 2023 20:51:38 +0000
+Message-ID: <261111.patch.151d40081ce1@nixpkgs.nixlore.dev>
+In-Reply-To: <261111@nixpkgs.nixlore.dev>
+References: <261111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261111/commits/151d40081ce157b618d9d9b224434fa9e37dda9b
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261111
-base-commit: ee5fa083ee02dbcae97cf0608c6442dceda69ecf
+ pkgs/applications/graphics/xournalpp/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/xournalpp/default.nix b/pkgs/applications/graphics/xournalpp/default.nix
+index 6742b770cab1..923ee5deda13 100644
+--- a/pkgs/applications/graphics/xournalpp/default.nix
++++ b/pkgs/applications/graphics/xournalpp/default.nix
+@@ -36,8 +36,9 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ cmake gettext pkg-config wrapGAppsHook ];
+   buildInputs =
+-    [
++    lib.optionals stdenv.isLinux [
+       alsa-lib
++    ] ++ [
+       glib
+       gsettings-desktop-schemas
+       gtk3
+@@ -63,6 +64,6 @@ stdenv.mkDerivation rec {
+     changelog   = "https://github.com/xournalpp/xournalpp/blob/v${version}/CHANGELOG.md";
+     license     = licenses.gpl2Plus;
+     maintainers = with maintainers; [ andrew-d sikmir ];
+-    platforms   = platforms.linux;
++    platforms   = platforms.unix;
+   };
+ }

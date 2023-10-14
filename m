@@ -1,102 +1,45 @@
-From: "con-f-use" <con-f-use@gmx.net>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] writeShellApplication: exclude shell checks
-Date: Sat, 14 Oct 2023 21:18:46 +0000
-Message-ID: <261115.patch.0f3fa9e6ef7e@nixpkgs.nixlore.dev>
-In-Reply-To: <261115@nixpkgs.nixlore.dev>
-References: <261115@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luaPackages.toml-edit: don't propagate rust toolchain build inputs
+Date: Sat, 14 Oct 2023 21:20:11 +0000
+Message-ID: <261116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261115/commits/0f3fa9e6ef7eb6e4421656199651bdacc70b2442
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261116
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../trivial-builders/default.nix              |  6 +++-
- .../trivial-builders/test/default.nix         |  1 +
- .../test/writeShellApplication.nix            | 29 +++++++++++++++++++
- 3 files changed, 35 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/build-support/trivial-builders/test/writeShellApplication.nix
+## Description of changes
 
-diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
-index 8b8732af0656..f7adfad455bd 100644
---- a/pkgs/build-support/trivial-builders/default.nix
-+++ b/pkgs/build-support/trivial-builders/default.nix
-@@ -311,6 +311,8 @@ rec {
-     Similar to writeShellScriptBin and writeScriptBin.
-     Writes an executable Shell script to /nix/store/<store path>/bin/<name> and
-     checks its syntax with shellcheck and the shell's -n option.
-+    Individual checks can be foregone by putting them in the excludeShellChecks
-+    list, e.g. [ "SC2016" ].
-     Automatically includes sane set of shellopts (errexit, nounset, pipefail)
-     and handles creation of PATH based on runtimeInputs
- 
-@@ -338,6 +340,7 @@ rec {
-     , runtimeInputs ? [ ]
-     , meta ? { }
-     , checkPhase ? null
-+    , excludeShellChecks ? [  ]
-     }:
-     writeTextFile {
-       inherit name meta;
-@@ -363,10 +366,11 @@ rec {
-         # but we still want to use writeShellApplication on those platforms
-         let
-           shellcheckSupported = lib.meta.availableOn stdenv.buildPlatform shellcheck.compiler;
-+          excludeOption = lib.optionalString (excludeShellChecks != [  ]) "--exclude '${lib.concatStringsSep "," excludeShellChecks}'";
-           shellcheckCommand = lib.optionalString shellcheckSupported ''
-             # use shellcheck which does not include docs
-             # pandoc takes long to build and documentation isn't needed for just running the cli
--            ${lib.getExe (haskell.lib.compose.justStaticExecutables shellcheck.unwrapped)} "$target"
-+            ${lib.getExe (haskell.lib.compose.justStaticExecutables shellcheck.unwrapped)} ${excludeOption} "$target"
-           '';
-         in
-         if checkPhase == null then ''
-diff --git a/pkgs/build-support/trivial-builders/test/default.nix b/pkgs/build-support/trivial-builders/test/default.nix
-index 683f4b9fd04f..cbd1b388ef66 100644
---- a/pkgs/build-support/trivial-builders/test/default.nix
-+++ b/pkgs/build-support/trivial-builders/test/default.nix
-@@ -25,6 +25,7 @@ recurseIntoAttrs {
-     then callPackage ./references.nix {}
-     else null;
-   writeCBin = callPackage ./writeCBin.nix {};
-+  writeShellApplication = callPackage ./writeShellApplication.nix {};
-   writeScriptBin = callPackage ./writeScriptBin.nix {};
-   writeShellScript = callPackage ./write-shell-script.nix {};
-   writeShellScriptBin = callPackage ./writeShellScriptBin.nix {};
-diff --git a/pkgs/build-support/trivial-builders/test/writeShellApplication.nix b/pkgs/build-support/trivial-builders/test/writeShellApplication.nix
-new file mode 100644
-index 000000000000..6ce6f0720fcf
---- /dev/null
-+++ b/pkgs/build-support/trivial-builders/test/writeShellApplication.nix
-@@ -0,0 +1,29 @@
-+/*
-+  Run with:
-+
-+      cd nixpkgs
-+      nix-build -A tests.trivial-builders.writeShellApplication
-+*/
-+
-+{ lib, writeShellApplication, runCommand }:
-+let
-+  pkg = writeShellApplication {
-+    name = "test-script";
-+    excludeShellChecks = [ "SC2016" ];
-+    text = ''
-+      echo -e '#!/usr/bin/env bash\n' \
-+       'echo "$SHELL"' > /tmp/something.sh  # this line would normally
-+                                            # ...cause shellcheck error
-+    '';
-+  };
-+in
-+  assert pkg.meta.mainProgram == "test-script";
-+  runCommand "test-writeShellApplication" { } ''
-+
-+    echo Testing if writeShellApplication builds without shellcheck error...
-+
-+    target=${lib.getExe pkg}
-+
-+    touch $out
-+  ''
-+
+@teto
+
+Propagating the rust toolchain build inputs of `toml-edit` leads to a "do not know how to unpack source archive"
+failure when building a luarocks package that depends on toml-edit.
+
+Using the `nativeBuildInputs` attr instead fixes that.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/261116
+base-commit: e36211cb358bda15b9ed467ff4b1e2af0ccea270

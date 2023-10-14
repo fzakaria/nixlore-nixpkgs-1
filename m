@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pywam: init at 0.0.1
-Date: Sat, 14 Oct 2023 16:34:26 +0000
-Message-ID: <261087.closed.1697301266@nixpkgs.nixlore.dev>
-In-Reply-To: <261087@nixpkgs.nixlore.dev>
-References: <261087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-23.05] gccCrossStageStatic: enable dynamic libraries, rename it
+Date: Sat, 14 Oct 2023 16:40:57 +0000
+Message-ID: <261076.c1763035848@nixpkgs.nixlore.dev>
+In-Reply-To: <261076@nixpkgs.nixlore.dev>
+References: <261076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261087
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261076#issuecomment-1763035848
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Well, I was too optimistic, at least mingw cross for gcc12 is broken

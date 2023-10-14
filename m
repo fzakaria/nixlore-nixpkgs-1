@@ -1,33 +1,15 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "matrss" <matrss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] squid: mark with known vulnerabilities
-Date: Sat, 14 Oct 2023 16:15:31 +0000
-Message-ID: <261091.patch.761d125ae2cd@nixpkgs.nixlore.dev>
-In-Reply-To: <261091@nixpkgs.nixlore.dev>
-References: <261091@nixpkgs.nixlore.dev>
+Subject: Re: paperless: provide a way to set `PAPERLESS_SECRET_KEY` safely
+Date: Sat, 14 Oct 2023 16:21:23 +0000
+Message-ID: <261085.c1763031821@nixpkgs.nixlore.dev>
+In-Reply-To: <261085@nixpkgs.nixlore.dev>
+References: <261085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261091/commits/761d125ae2cd0341183de99af31d3f38c41e9754
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261085#issuecomment-1763031821
+X-GitHub-Login: matrss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://megamansec.github.io/Squid-Security-Audit/
-
-It does not look like the vulnerabilities are going to be fixed anytime
-soon.
----
- pkgs/servers/squid/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/servers/squid/default.nix b/pkgs/servers/squid/default.nix
-index 3ce09c88a848..5205115f8349 100644
---- a/pkgs/servers/squid/default.nix
-+++ b/pkgs/servers/squid/default.nix
-@@ -55,5 +55,6 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl2Plus;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ raskin ];
-+    knownVulnerabilities = [ "Squid has multiple unresolved security vulnerabilities, for more information see https://megamansec.github.io/Squid-Security-Audit/" ];
-   };
- }
+Now that I thought about this a bit more I think I could use systemd's `EnvironmentFile` to load the secret safely (from sops-nix). That the "path of least resistance" is rather unsafe is still suboptimal though, in my opinion.

@@ -1,36 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "firefox: default to speech synthesis enabled"
-Date: Sat, 14 Oct 2023 13:35:12 +0000
-Message-ID: <261058@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "firefox: default to speech synthesis enabled"
+Date: Sat, 14 Oct 2023 13:35:13 +0000
+Message-ID: <261058.patch.55c591963b6a@nixpkgs.nixlore.dev>
+In-Reply-To: <261058@nixpkgs.nixlore.dev>
+References: <261058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261058/commits/55c591963b6a8886cf54084d82a72bb77c11bd08
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverts NixOS/nixpkgs#259534
-
-speech-dispatcher is 0.7 GB big mostly due to embrola-voices.
-
-
-with:
-```
- ➜ nix path-info -hS $(which firefox)
-/nix/store/36gd5ak5kzj99fla99mbnsw1bwja2820-firefox-bin-118.0.1    2.8G
-```
-
-without:
-```
- ➜ nix path-info -hS $(which firefox)
-/nix/store/n5vdac59hffc8bvsy0yjbg4h61rp3349-firefox-bin-118.0.1    2.1G
-``` 
-
-So when speechd support is enabled, 25% of the closure size are taken by an optional feature the majority of people are not going to use, which is IMO way way to big.
-
-A solution to this extreme closure size increase would be to split mbrola-voices into one package per language and make that depended on the configured locale. I do not have time to work on this, so I'd rather like to revert this than that every firefox user downloads a potential unused 0.7 GB.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261058
-base-commit: 94b909b50fe08132b84177493a01fe5e76ae2bb3
+ pkgs/applications/networking/browsers/firefox/wrapper.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+index 6561e51d7d95..123d597031cd 100644
+--- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
++++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+@@ -84,7 +84,7 @@ let
+             ++ lib.optional sndioSupport sndio
+             ++ lib.optional jackSupport libjack2
+             ++ lib.optional smartcardSupport opensc
+-            ++ lib.optional (cfg.speechSynthesisSupport or true) speechd
++            ++ lib.optional (cfg.speechSynthesisSupport or false) speechd
+             ++ pkcs11Modules
+             ++ gtk_modules;
+       gtk_modules = [ libcanberra-gtk3 ];

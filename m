@@ -1,37 +1,15 @@
-From: "techknowlogick" <techknowlogick@gitea.io>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] teleport_12: 12.4.7 -> 12.4.20
-Date: Sat, 14 Oct 2023 21:05:38 +0000
-Message-ID: <261114.patch.bb4cdcb09464@nixpkgs.nixlore.dev>
-In-Reply-To: <261114@nixpkgs.nixlore.dev>
-References: <261114@nixpkgs.nixlore.dev>
+Subject: Re: hardware.nvidia.forceFullCompositionPipeline disables second monitor
+Date: Sat, 14 Oct 2023 21:09:26 +0000
+Message-ID: <261112.c1763181356@nixpkgs.nixlore.dev>
+In-Reply-To: <261112@nixpkgs.nixlore.dev>
+References: <261112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261114/commits/bb4cdcb09464d12722e6b5a0fb1c9cea422b3821
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261112#issuecomment-1763181356
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7fdf2b5b8656523f3d3506104a9d0b3fd10fa1f4)
----
- pkgs/servers/teleport/12/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/servers/teleport/12/default.nix b/pkgs/servers/teleport/12/default.nix
-index fd4082a215b4..6f7276f9d129 100644
---- a/pkgs/servers/teleport/12/default.nix
-+++ b/pkgs/servers/teleport/12/default.nix
-@@ -1,9 +1,9 @@
- { callPackage, ... }@args:
- callPackage ../generic.nix ({
--  version = "12.4.7";
--  hash = "sha256-Ut+IOLEfRNWmI0G4CPm76SEvhYdAbwtHDSsc+tcGDqA=";
--  vendorHash = "sha256-GZmMjIyYNQ6dr8jvB9TjFjnK5iY5FFH/54Qhfp1/ZYY=";
--  yarnHash = "sha256-bcozPAIWUWSiANEd98veBtWMvf1EfE6CCBxZhCHOQ7k=";
-+  version = "12.4.20";
-+  hash = "sha256-Qz+JOS4YPj2865Fkj7eVJMdilHMOGbTD179bQ5wHY7A=";
-+  vendorHash = "sha256-cS8ylLujgp9Is+D2JjoK4yGgWRCVRyRw3NPQAAuE2vY=";
-+  yarnHash = "sha256-tOdT7X8jM+tl1GZ7lBN2aW8KRiVW/zWK9fZIU7CSHVE=";
-   cargoLock = {
-     lockFile = ./Cargo.lock;
-     outputHashes = {
+Changing settings in the GUI doesn't preserve between reboots. Is there a nix option for controlling nvidia-settings?

@@ -1,38 +1,20 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fastfetch: 2.1.0 -> 2.1.1
-Date: Sat, 14 Oct 2023 14:00:57 +0000
-Message-ID: <261063.patch.6e3e2acb8f78@nixpkgs.nixlore.dev>
-In-Reply-To: <261063@nixpkgs.nixlore.dev>
-References: <261063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] nixos/release: don't block on firefox tests
+Date: Sat, 14 Oct 2023 14:01:53 +0000
+Message-ID: <261064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261063/commits/6e3e2acb8f78c4154d2ee5bd0e04873ec5b404a2
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261064
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/fastfetch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #260185.
 
-diff --git a/pkgs/tools/misc/fastfetch/default.nix b/pkgs/tools/misc/fastfetch/default.nix
-index da47c960ea3f..a88b45239a21 100644
---- a/pkgs/tools/misc/fastfetch/default.nix
-+++ b/pkgs/tools/misc/fastfetch/default.nix
-@@ -42,13 +42,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fastfetch";
--  version = "2.1.0";
-+  version = "2.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "fastfetch-cli";
-     repo = "fastfetch";
-     rev = finalAttrs.version;
--    hash = "sha256-4FkBq7UxwZ2YuC4t/siC3CXqyP3Lff4jW3xheAQ9M6o=";
-+    hash = "sha256-I1Ej7VVhzerQowGIOmxE6pDdWbOU7x35Xmia+A2ba6s=";
-   };
- 
-   nativeBuildInputs = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/261064
+base-commit: f8f05a7845bfb7ae59ffb86b5b29c57527db815b

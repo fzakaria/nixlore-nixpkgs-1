@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dmd: Fix druntime imports
-Date: Sat, 14 Oct 2023 22:42:15 +0000
-Message-ID: <261096.merged.1697323335@nixpkgs.nixlore.dev>
-In-Reply-To: <261096@nixpkgs.nixlore.dev>
-References: <261096@nixpkgs.nixlore.dev>
+Subject: Re: Package request: apple-color-emoji
+Date: Sat, 14 Oct 2023 22:46:07 +0000
+Message-ID: <261100.c1763200161@nixpkgs.nixlore.dev>
+In-Reply-To: <261100@nixpkgs.nixlore.dev>
+References: <261100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261096
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261100#issuecomment-1763200161
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de8d828e0a40faf11b5dbeb5433b12c45ce43cd4.
+whatever happens in the AUR is immaterial here, as this is not the AUR. that is basically unmoderated user content.

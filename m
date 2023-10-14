@@ -1,37 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ninjapanzer" <ninjapanzer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.mplhep: 0.3.28 -> 0.3.31
-Date: Sat, 14 Oct 2023 17:35:11 +0000
-Message-ID: <261097.patch.627b1eff3ee9@nixpkgs.nixlore.dev>
-In-Reply-To: <261097@nixpkgs.nixlore.dev>
-References: <261097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aws-sam-cli: 1.90 -> 1.98 for fix of `sam init`
+Date: Sat, 14 Oct 2023 17:36:08 +0000
+Message-ID: <261098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261097/commits/627b1eff3ee93e98060529a3d37fc4026a3a9a12
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261098
+X-GitHub-Login: ninjapanzer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mplhep/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/mplhep/default.nix b/pkgs/development/python-modules/mplhep/default.nix
-index 63a81c47e303..c39b24a17f31 100644
---- a/pkgs/development/python-modules/mplhep/default.nix
-+++ b/pkgs/development/python-modules/mplhep/default.nix
-@@ -16,12 +16,12 @@
- 
- buildPythonPackage rec {
-   pname = "mplhep";
--  version = "0.3.28";
-+  version = "0.3.31";
-   format = "pyproject";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-/7nfjIdlYoouDOI1vXdr9BSml5gpE0gad7ONAUmOCiE=";
-+    hash = "sha256-aZwazbDljRncB2p7qD95Cms0uQBU8tciUrXcKpsyVTM=";
-   };
- 
-   nativeBuildInputs = [
+Change Logs from 1.90
+https://github.com/aws/aws-sam-cli/releases/tag/v1.98.0
+https://github.com/aws/aws-sam-cli/releases/tag/v1.97.0
+https://github.com/aws/aws-sam-cli/releases/tag/v1.96.0
+https://github.com/aws/aws-sam-cli/releases/tag/v1.95.0
+https://github.com/aws/aws-sam-cli/releases/tag/v1.94.0
+https://github.com/aws/aws-sam-cli/releases/tag/v1.93.0
+https://github.com/aws/aws-sam-cli/releases/tag/v1.92.0
+https://github.com/aws/aws-sam-cli/releases/tag/v1.91.0
+
+There is a multiplatform bug in versions of `sam init` below 1.98 which causes it fail unable to find an architecture for the AWS template.
+
+## Things done
+
+This is just a proxy for the pip build process that AWS manages so as far as updating this package I have only updated the version and sha for the downloaded artifact.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/261098
+base-commit: 398ac823a115d87bce3ea84787d5f1cd856f1b7a

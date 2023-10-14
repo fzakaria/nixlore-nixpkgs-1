@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mpv crashed on macOS 14 Sonoma (aarch64-darwin)
-Date: Sat, 14 Oct 2023 18:24:18 +0000
-Message-ID: <261072.c1763108973@nixpkgs.nixlore.dev>
-In-Reply-To: <261072@nixpkgs.nixlore.dev>
-References: <261072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.rdkit: 2023.03.3 -> 2023.09.1
+Date: Sat, 14 Oct 2023 18:30:54 +0000
+Message-ID: <261082.r1678361688@nixpkgs.nixlore.dev>
+In-Reply-To: <261082@nixpkgs.nixlore.dev>
+References: <261082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261072#issuecomment-1763108973
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261082#pullrequestreview-1678361688
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm sorry but I can't help to debug this, as I'm using x86_64-linux. Try to ask for help on discourse, I added the `6.topic: darwin` label. Feel free to ping me for any PR for review.
+Approved.
+
+Reviewed-by: rmcgibbo <rmcgibbo@users.noreply.github.com>

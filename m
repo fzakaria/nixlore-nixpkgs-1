@@ -1,356 +1,160 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] gcc: use hasSharedLibraries instead of isStatic
-Date: Sat, 14 Oct 2023 14:50:41 +0000
-Message-ID: <261076.patch.d1a0db3f68bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] gccCrossStageStatic: enable dynamic libraries, rename to gccWithoutTargetLibc
+Date: Sat, 14 Oct 2023 14:50:42 +0000
+Message-ID: <261076.patch.59148c1f1696@nixpkgs.nixlore.dev>
 In-Reply-To: <261076@nixpkgs.nixlore.dev>
 References: <261076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261076/commits/d1a0db3f68bfaa24d4f70905a9f0527ca17d5ecf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261076/commits/59148c1f1696b71c9f1c6f0162116d8a51b15650
 X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e41f217257cf34d1328cad141cfb01c6f8093b37)
----
- pkgs/development/compilers/gcc/10/default.nix    | 11 +++++++----
- pkgs/development/compilers/gcc/11/default.nix    |  6 +++---
- pkgs/development/compilers/gcc/12/default.nix    |  6 +++---
- pkgs/development/compilers/gcc/13/default.nix    |  6 +++---
- pkgs/development/compilers/gcc/4.8/default.nix   | 11 +++++++----
- pkgs/development/compilers/gcc/4.9/default.nix   | 11 +++++++----
- pkgs/development/compilers/gcc/6/default.nix     | 11 +++++++----
- pkgs/development/compilers/gcc/7/default.nix     | 11 +++++++----
- pkgs/development/compilers/gcc/8/default.nix     | 11 +++++++----
- pkgs/development/compilers/gcc/9/default.nix     | 10 ++++++----
- pkgs/development/compilers/gcc/common/libgcc.nix |  8 ++++++++
- 11 files changed, 65 insertions(+), 37 deletions(-)
+This commit allows `gccCrossStageStatic` to build dynamically-linked
+libraries.  Since is no longer restricted to building static
+libraries its name is no longer appropriate, and this commit also
+renames it to the more-accurate `gccWithoutTargetLibc`.
 
-diff --git a/pkgs/development/compilers/gcc/10/default.nix b/pkgs/development/compilers/gcc/10/default.nix
-index f45e08439062..df8c693b2552 100644
---- a/pkgs/development/compilers/gcc/10/default.nix
-+++ b/pkgs/development/compilers/gcc/10/default.nix
-@@ -9,8 +9,8 @@
- , profiledCompiler ? false
+By default, you can't build a gcc that knows how to create dynamic
+libraries unless you have already built the targetPlatform libc.
+
+Because of this, our gcc cross-compiler is built in two stages:
+
+  1. Build a cross-compiler (gccCrossStageStatic) that can build
+     only static libraries.
+
+  2. Use gccCrossStageStatic to compile the targetPlatform libc.
+
+  3. Use the targetPlatform libc to build a fully-capable cross
+     compiler.
+
+You might notice that this pattern looks very similar to what we do
+with `xgcc` in the stdenv bootstrap.  Indeed it is!  I would like to
+work towards getting the existing stdenv bootstrap to handle cross
+compilers as well.  However we don't want to cripple `stdenv.xgcc`
+by taking away its ability to build dynamic libraries.
+
+It turns out that the only thing gcc needs the targetPlatform libc
+for is to emit a DT_NEEDED for `-lc` into `libgcc.so`.  That's it!
+And since we don't use `gccCrossStageStatic` to build anything other
+than libc, it's safe to omit the `DT_NEEDED` because that `libgcc`
+will never be loaded by anything other than `libc`.  So `libc` will
+already be in the process's address space.
+
+Other people have noticed this; crosstool-ng has been using this
+approach for a very long time:
+
+  https://github.com/crosstool-ng/crosstool-ng/blob/36ad0b17a732aaffe4701d5d8d410d6e3e3abba9/scripts/build/cc/gcc.sh#L638-L640
+
+(cherry picked from commit 2affd455a40a28825f356307ce5bd8fa2f202217)
+---
+ .../compilers/gcc/common/configure-flags.nix   |  1 -
+ .../compilers/gcc/common/pre-configure.nix     | 18 ++++++++++++++++--
+ pkgs/os-specific/windows/default.nix           |  2 +-
+ pkgs/top-level/all-packages.nix                |  7 +++----
+ 4 files changed, 20 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/compilers/gcc/common/configure-flags.nix b/pkgs/development/compilers/gcc/common/configure-flags.nix
+index 6e5a2f206e04..106352fd09cb 100644
+--- a/pkgs/development/compilers/gcc/common/configure-flags.nix
++++ b/pkgs/development/compilers/gcc/common/configure-flags.nix
+@@ -66,7 +66,6 @@ let
+       "--disable-threads"
+       "--disable-libgomp"
+       "--disable-libquadmath"
+-      "--disable-shared"
+       "--disable-libatomic" # requires libc
+       "--disable-decimal-float" # requires libc
+       "--disable-libmpx" # requires libc
+diff --git a/pkgs/development/compilers/gcc/common/pre-configure.nix b/pkgs/development/compilers/gcc/common/pre-configure.nix
+index 406e3cfb7af5..4c9cce59e908 100644
+--- a/pkgs/development/compilers/gcc/common/pre-configure.nix
++++ b/pkgs/development/compilers/gcc/common/pre-configure.nix
+@@ -1,10 +1,13 @@
+-{ lib, version, buildPlatform, hostPlatform, targetPlatform
++{ lib
++, stdenv
++, version, buildPlatform, hostPlatform, targetPlatform
+ , gnat-bootstrap ? null
+ , langAda ? false
+ , langJava ? false
  , langJit ? false
- , staticCompiler ? false
--, enableShared ? !stdenv.targetPlatform.isStatic
--, enableLTO ? !stdenv.hostPlatform.isStatic
-+, enableShared ? stdenv.targetPlatform.hasSharedLibraries
-+, enableLTO ? stdenv.hostPlatform.hasSharedLibraries
- , texinfo ? null
- , perl ? null # optional, for texi2pod (then pod2man)
- , gmp, mpfr, libmpc, gettext, which, patchelf, binutils
-@@ -144,7 +144,7 @@ let majorVersion = "10";
- 
- in
- 
--stdenv.mkDerivation ({
-+lib.pipe (stdenv.mkDerivation ({
-   pname = "${crossNameAddon}${name}";
-   inherit version;
- 
-@@ -295,4 +295,7 @@ stdenv.mkDerivation ({
- }
- 
- // optionalAttrs (enableMultilib) { dontMoveLib64 = true; }
--)
-+))
-+[
-+  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform enableShared crossStageStatic; })
-+]
-diff --git a/pkgs/development/compilers/gcc/11/default.nix b/pkgs/development/compilers/gcc/11/default.nix
-index 97716ecd88b1..fcc520708e68 100644
---- a/pkgs/development/compilers/gcc/11/default.nix
-+++ b/pkgs/development/compilers/gcc/11/default.nix
-@@ -9,8 +9,8 @@
- , profiledCompiler ? false
- , langJit ? false
- , staticCompiler ? false
--, enableShared ? !stdenv.targetPlatform.isStatic
--, enableLTO ? !stdenv.hostPlatform.isStatic
-+, enableShared ? stdenv.targetPlatform.hasSharedLibraries
-+, enableLTO ? stdenv.hostPlatform.hasSharedLibraries
- , texinfo ? null
- , perl ? null # optional, for texi2pod (then pod2man)
- , gmp, mpfr, libmpc, gettext, which, patchelf, binutils
-@@ -311,6 +311,6 @@ lib.pipe (stdenv.mkDerivation ({
- // optionalAttrs (enableMultilib) { dontMoveLib64 = true; }
- ))
- [
--  (callPackage ../common/libgcc.nix   { inherit langC langCC langJit; })
-+  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform enableShared crossStageStatic; })
-   (callPackage ../common/checksum.nix { inherit langC langCC; })
- ]
-diff --git a/pkgs/development/compilers/gcc/12/default.nix b/pkgs/development/compilers/gcc/12/default.nix
-index c20351f32ad9..ed97c800834c 100644
---- a/pkgs/development/compilers/gcc/12/default.nix
-+++ b/pkgs/development/compilers/gcc/12/default.nix
-@@ -9,8 +9,8 @@
- , profiledCompiler ? false
- , langJit ? false
- , staticCompiler ? false
--, enableShared ? !stdenv.targetPlatform.isStatic
--, enableLTO ? !stdenv.hostPlatform.isStatic
-+, enableShared ? stdenv.targetPlatform.hasSharedLibraries
-+, enableLTO ? stdenv.hostPlatform.hasSharedLibraries
- , texinfo ? null
- , perl ? null # optional, for texi2pod (then pod2man)
- , gmp, mpfr, libmpc, gettext, which, patchelf, binutils
-@@ -352,7 +352,7 @@ lib.pipe (stdenv.mkDerivation ({
- // optionalAttrs (enableMultilib) { dontMoveLib64 = true; }
- ))
- [
--  (callPackage ../common/libgcc.nix   { inherit langC langCC langJit; })
-+  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform enableShared crossStageStatic; })
-   (callPackage ../common/checksum.nix { inherit langC langCC; })
- ]
- 
-diff --git a/pkgs/development/compilers/gcc/13/default.nix b/pkgs/development/compilers/gcc/13/default.nix
-index b48e37758f08..51b50d4f907b 100644
---- a/pkgs/development/compilers/gcc/13/default.nix
-+++ b/pkgs/development/compilers/gcc/13/default.nix
-@@ -9,8 +9,8 @@
- , profiledCompiler ? false
- , langJit ? false
- , staticCompiler ? false
--, enableShared ? !stdenv.targetPlatform.isStatic
--, enableLTO ? !stdenv.hostPlatform.isStatic
-+, enableShared ? stdenv.targetPlatform.hasSharedLibraries
-+, enableLTO ? stdenv.hostPlatform.hasSharedLibraries
- , texinfo ? null
- , perl ? null # optional, for texi2pod (then pod2man)
- , gmp, mpfr, libmpc, gettext, which, patchelf, binutils
-@@ -351,7 +351,7 @@ lib.pipe (stdenv.mkDerivation ({
- // optionalAttrs (enableMultilib) { dontMoveLib64 = true; }
- ))
- [
--  (callPackage ../common/libgcc.nix   { inherit langC langCC langJit; })
-+  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform enableShared crossStageStatic; })
-   (callPackage ../common/checksum.nix { inherit langC langCC; })
- ]
- 
-diff --git a/pkgs/development/compilers/gcc/4.8/default.nix b/pkgs/development/compilers/gcc/4.8/default.nix
-index fd69725ec7ec..da7eea61411c 100644
---- a/pkgs/development/compilers/gcc/4.8/default.nix
-+++ b/pkgs/development/compilers/gcc/4.8/default.nix
-@@ -8,8 +8,8 @@
- , profiledCompiler ? false
- , langJit ? false
- , staticCompiler ? false
--, enableShared ? !stdenv.targetPlatform.isStatic
--, enableLTO ? !stdenv.hostPlatform.isStatic
-+, enableShared ? stdenv.targetPlatform.hasSharedLibraries
-+, enableLTO ? stdenv.hostPlatform.hasSharedLibraries
- , texinfo ? null
- , perl ? null # optional, for texi2pod (then pod2man); required for Java
- , gmp, mpfr, libmpc, gettext, which, patchelf, binutils
-@@ -193,7 +193,7 @@ in
- # We need all these X libraries when building AWT with GTK.
- assert x11Support -> (filter (x: x == null) ([ gtk2 libart_lgpl ] ++ xlibs)) == [];
- 
--stdenv.mkDerivation ({
-+lib.pipe (stdenv.mkDerivation ({
-   pname = "${crossNameAddon}${name}";
-   inherit version;
- 
-@@ -323,4 +323,7 @@ stdenv.mkDerivation ({
- }
- 
- // optionalAttrs (enableMultilib) { dontMoveLib64 = true; }
--)
-+))
-+[
-+  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform enableShared crossStageStatic; })
-+]
-diff --git a/pkgs/development/compilers/gcc/4.9/default.nix b/pkgs/development/compilers/gcc/4.9/default.nix
-index 38f43058b9cf..199b6baddaeb 100644
---- a/pkgs/development/compilers/gcc/4.9/default.nix
-+++ b/pkgs/development/compilers/gcc/4.9/default.nix
-@@ -8,8 +8,8 @@
- , profiledCompiler ? false
- , langJit ? false
- , staticCompiler ? false
--, enableShared ? !stdenv.targetPlatform.isStatic
--, enableLTO ? !stdenv.hostPlatform.isStatic
-+, enableShared ? stdenv.targetPlatform.hasSharedLibraries
-+, enableLTO ? stdenv.hostPlatform.hasSharedLibraries
- , texinfo ? null
- , perl ? null # optional, for texi2pod (then pod2man); required for Java
- , gmp, mpfr, libmpc, gettext, which, patchelf, binutils
-@@ -210,7 +210,7 @@ in
- # We need all these X libraries when building AWT with GTK.
- assert x11Support -> (filter (x: x == null) ([ gtk2 libart_lgpl ] ++ xlibs)) == [];
- 
--stdenv.mkDerivation ({
-+lib.pipe (stdenv.mkDerivation ({
-   pname = "${crossNameAddon}${name}";
-   inherit version;
- 
-@@ -350,4 +350,7 @@ stdenv.mkDerivation ({
-        target="$(echo "$out/libexec/gcc"/*/*/ecj*)"
-        patchelf --set-rpath "$(patchelf --print-rpath "$target"):$out/lib" "$target"
-      '';}
--)
-+))
-+[
-+  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform enableShared crossStageStatic; })
-+]
-diff --git a/pkgs/development/compilers/gcc/6/default.nix b/pkgs/development/compilers/gcc/6/default.nix
-index a89895c0223d..4addfd296aa5 100644
---- a/pkgs/development/compilers/gcc/6/default.nix
-+++ b/pkgs/development/compilers/gcc/6/default.nix
-@@ -9,8 +9,8 @@
- , profiledCompiler ? false
- , langJit ? false
- , staticCompiler ? false
--, enableShared ? !stdenv.targetPlatform.isStatic
--, enableLTO ? !stdenv.hostPlatform.isStatic
-+, enableShared ? stdenv.targetPlatform.hasSharedLibraries
-+, enableLTO ? stdenv.hostPlatform.hasSharedLibraries
- , texinfo ? null
- , flex
- , perl ? null # optional, for texi2pod (then pod2man); required for Java
-@@ -199,7 +199,7 @@ in
- # We need all these X libraries when building AWT with GTK.
- assert x11Support -> (filter (x: x == null) ([ gtk2 libart_lgpl ] ++ xlibs)) == [];
- 
--stdenv.mkDerivation ({
-+lib.pipe (stdenv.mkDerivation ({
-   pname = "${crossNameAddon}${name}";
-   inherit version;
- 
-@@ -368,4 +368,7 @@ stdenv.mkDerivation ({
-        target="$(echo "$out/libexec/gcc"/*/*/ecj*)"
-        patchelf --set-rpath "$(patchelf --print-rpath "$target"):$out/lib" "$target"
-      '';}
--)
-+))
-+[
-+  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform enableShared crossStageStatic; })
-+]
-diff --git a/pkgs/development/compilers/gcc/7/default.nix b/pkgs/development/compilers/gcc/7/default.nix
-index 42dbaef52a88..6ff83e928645 100644
---- a/pkgs/development/compilers/gcc/7/default.nix
-+++ b/pkgs/development/compilers/gcc/7/default.nix
-@@ -7,8 +7,8 @@
- , profiledCompiler ? false
- , langJit ? false
- , staticCompiler ? false
--, enableShared ? !stdenv.targetPlatform.isStatic
--, enableLTO ? !stdenv.hostPlatform.isStatic
-+, enableShared ? stdenv.targetPlatform.hasSharedLibraries
-+, enableLTO ? stdenv.hostPlatform.hasSharedLibraries
- , texinfo ? null
- , perl ? null # optional, for texi2pod (then pod2man)
- , gmp, mpfr, libmpc, gettext, which, patchelf, binutils
-@@ -149,7 +149,7 @@ let majorVersion = "7";
- 
- in
- 
--stdenv.mkDerivation ({
-+lib.pipe (stdenv.mkDerivation ({
-   pname = "${crossNameAddon}${name}";
-   inherit version;
- 
-@@ -302,4 +302,7 @@ stdenv.mkDerivation ({
- }
- 
- // optionalAttrs (enableMultilib) { dontMoveLib64 = true; }
--)
-+))
-+[
-+  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform enableShared crossStageStatic; })
-+]
-diff --git a/pkgs/development/compilers/gcc/8/default.nix b/pkgs/development/compilers/gcc/8/default.nix
-index b109f72e421b..088a78f3b867 100644
---- a/pkgs/development/compilers/gcc/8/default.nix
-+++ b/pkgs/development/compilers/gcc/8/default.nix
-@@ -7,8 +7,8 @@
- , profiledCompiler ? false
- , langJit ? false
- , staticCompiler ? false
--, enableShared ? !stdenv.targetPlatform.isStatic
--, enableLTO ? !stdenv.hostPlatform.isStatic
-+, enableShared ? stdenv.targetPlatform.hasSharedLibraries
-+, enableLTO ? stdenv.hostPlatform.hasSharedLibraries
- , texinfo ? null
- , perl ? null # optional, for texi2pod (then pod2man)
- , gmp, mpfr, libmpc, gettext, which, patchelf, binutils
-@@ -130,7 +130,7 @@ let majorVersion = "8";
- 
- in
- 
--stdenv.mkDerivation ({
-+lib.pipe (stdenv.mkDerivation ({
-   pname = "${crossNameAddon}${name}";
-   inherit version;
- 
-@@ -277,4 +277,7 @@ stdenv.mkDerivation ({
- }
- 
- // optionalAttrs (enableMultilib) { dontMoveLib64 = true; }
--)
-+))
-+[
-+  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform enableShared crossStageStatic; })
-+]
-diff --git a/pkgs/development/compilers/gcc/9/default.nix b/pkgs/development/compilers/gcc/9/default.nix
-index 80eb24062847..b9cff303a30e 100644
---- a/pkgs/development/compilers/gcc/9/default.nix
-+++ b/pkgs/development/compilers/gcc/9/default.nix
-@@ -9,8 +9,8 @@
- , profiledCompiler ? false
- , langJit ? false
- , staticCompiler ? false
--, enableShared ? !stdenv.targetPlatform.isStatic
--, enableLTO ? !stdenv.hostPlatform.isStatic
-+, enableShared ? stdenv.targetPlatform.hasSharedLibraries
-+, enableLTO ? stdenv.hostPlatform.hasSharedLibraries
- , texinfo ? null
- , perl ? null # optional, for texi2pod (then pod2man)
- , gmp, mpfr, libmpc, gettext, which, patchelf, binutils
-@@ -144,7 +144,7 @@ let majorVersion = "9";
- 
- in
- 
--stdenv.mkDerivation ({
-+lib.pipe (stdenv.mkDerivation ({
-   pname = "${crossNameAddon}${name}";
-   inherit version;
- 
-@@ -291,4 +291,6 @@ stdenv.mkDerivation ({
- }
- 
- // optionalAttrs (enableMultilib) { dontMoveLib64 = true; }
--)
-+)) [
-+  (callPackage ../common/libgcc.nix   { inherit version langC langCC langJit targetPlatform hostPlatform enableShared crossStageStatic; })
-+]
-diff --git a/pkgs/development/compilers/gcc/common/libgcc.nix b/pkgs/development/compilers/gcc/common/libgcc.nix
-index 422239262b75..21b504156af1 100644
---- a/pkgs/development/compilers/gcc/common/libgcc.nix
-+++ b/pkgs/development/compilers/gcc/common/libgcc.nix
-@@ -1,13 +1,21 @@
- { lib
- , stdenv
-+, version
- , langC
- , langCC
- , langJit
-+, targetPlatform
-+, hostPlatform
-+, crossStageStatic
+ , langGo
+-, crossStageStatic
++, withoutTargetLibc
 +, enableShared
+ , enableMultilib
  }:
  
-+assert !stdenv.targetPlatform.hasSharedLibraries -> !enableShared;
+@@ -105,6 +108,17 @@ in lib.optionalString (hostPlatform.isSunOS && hostPlatform.is64bit) ''
+   export inhibit_libc=true
+ ''
+ 
++# Trick to build a gcc that is capable of emitting shared libraries *without* having the
++# targetPlatform libc available beforehand.  Taken from:
++#   https://web.archive.org/web/20170222224855/http://frank.harvard.edu/~coldwell/toolchain/
++#   https://web.archive.org/web/20170224235700/http://frank.harvard.edu/~coldwell/toolchain/t-linux.diff
+++ lib.optionalString (targetPlatform != hostPlatform && withoutTargetLibc && enableShared)
++  (lib.optionalString (!stdenv.targetPlatform.isPower) ''
++    echo 'libgcc.a: crti.o crtn.o' >> libgcc/Makefile.in
++  '' + ''
++    echo 'SHLIB_LC=' >> libgcc/Makefile.in
++  '')
 +
- let
-   enableLibGccOutput =
-     (with stdenv; targetPlatform == hostPlatform) &&
-+    lib.versionAtLeast version "11.0" && # nixpkgs did not add the "libgcc" output until gcc11.
-     !langJit &&
-     !stdenv.hostPlatform.isDarwin &&
-     !stdenv.hostPlatform.isStatic;
+ + lib.optionalString (!enableMultilib && hostPlatform.is64bit && !hostPlatform.isMips64n32) ''
+   export linkLib64toLib=1
+ ''
+diff --git a/pkgs/os-specific/windows/default.nix b/pkgs/os-specific/windows/default.nix
+index c34f97a17db2..a656a1bbd01d 100644
+--- a/pkgs/os-specific/windows/default.nix
++++ b/pkgs/os-specific/windows/default.nix
+@@ -20,7 +20,7 @@ lib.makeScope newScope (self: with self; {
+   crossThreadsStdenv = overrideCC crossLibcStdenv
+     (if stdenv.hostPlatform.useLLVM or false
+      then buildPackages.llvmPackages_8.clangNoLibcxx
+-     else buildPackages.gccCrossStageStatic.override (old: {
++     else buildPackages.gccWithoutTargetLibc.override (old: {
+        bintools = old.bintools.override {
+          libc = libcCross;
+        };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7aed8315a663..072e6031e154 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14081,7 +14081,7 @@ with pkgs;
+   xbursttools = callPackage ../tools/misc/xburst-tools {
+     # It needs a cross compiler for mipsel to build the firmware it will
+     # load into the Ben Nanonote
+-    gccCross = pkgsCross.ben-nanonote.buildPackages.gccCrossStageStatic;
++    gccCross = pkgsCross.ben-nanonote.buildPackages.gccWithoutTargetLibc;
+     autoconf = buildPackages.autoconf269;
+   };
+ 
+@@ -14988,7 +14988,7 @@ with pkgs;
+     dontStrip = true;
+   })));
+ 
+-  gccCrossLibcStdenv = overrideCC stdenv buildPackages.gccCrossStageStatic;
++  gccCrossLibcStdenv = overrideCC stdenv buildPackages.gccWithoutTargetLibc;
+ 
+   crossLibcStdenv =
+     if stdenv.hostPlatform.useLLVM or false || stdenv.hostPlatform.isDarwin
+@@ -14997,7 +14997,7 @@ with pkgs;
+ 
+   # The GCC used to build libc for the target platform. Normal gccs will be
+   # built with, and use, that cross-compiled libc.
+-  gccCrossStageStatic = assert stdenv.targetPlatform != stdenv.hostPlatform; let
++  gccWithoutTargetLibc = assert stdenv.targetPlatform != stdenv.hostPlatform; let
+     libcCross1 = binutilsNoLibc.libc;
+     in wrapCCWith {
+       cc = gccFun {
+@@ -15014,7 +15014,6 @@ with pkgs;
+         langCC = false;
+         libcCross = libcCross1;
+         targetPackages.stdenv.cc.bintools = binutilsNoLibc;
+-        enableShared = false;
+       };
+       bintools = binutilsNoLibc;
+       libc = libcCross1;

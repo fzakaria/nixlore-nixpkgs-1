@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xournalpp: build on darwin
-Date: Sat, 14 Oct 2023 20:58:55 +0000
-Message-ID: <261111.c1763179076@nixpkgs.nixlore.dev>
-In-Reply-To: <261111@nixpkgs.nixlore.dev>
-References: <261111@nixpkgs.nixlore.dev>
+Subject: Re: hardware.nvidia.forceFullCompositionPipeline disables second monitor
+Date: Sat, 14 Oct 2023 20:59:19 +0000
+Message-ID: <261112.c1763179134@nixpkgs.nixlore.dev>
+In-Reply-To: <261112@nixpkgs.nixlore.dev>
+References: <261112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261111#issuecomment-1763179076
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261112#issuecomment-1763179134
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build xournalpp
+Nevermind, I can enable second monitor in nvidia settings. Still weird that forceFullCompositionPipeline disables it.

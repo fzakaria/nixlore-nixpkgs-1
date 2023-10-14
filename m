@@ -1,15 +1,19 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: apple-color-emoji
-Date: Sat, 14 Oct 2023 22:46:07 +0000
-Message-ID: <261100.c1763200161@nixpkgs.nixlore.dev>
-In-Reply-To: <261100@nixpkgs.nixlore.dev>
-References: <261100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: Honour NIX_BUILD_CORES in kernel module build
+Date: Sat, 14 Oct 2023 22:46:33 +0000
+Message-ID: <261078.r1678509744@nixpkgs.nixlore.dev>
+In-Reply-To: <261078@nixpkgs.nixlore.dev>
+References: <261078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261100#issuecomment-1763200161
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261078#pullrequestreview-1678509744
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-whatever happens in the AUR is immaterial here, as this is not the AUR. that is basically unmoderated user content.
+Approved.
+
+Untested
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>

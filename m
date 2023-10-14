@@ -1,64 +1,172 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ProminentRetail" <me@jakepark.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lunarvim: init at 1.3.0
-Date: Sat, 14 Oct 2023 18:39:46 +0000
-Message-ID: <261103@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lunarvim: init at 1.3.0
+Date: Sat, 14 Oct 2023 18:39:47 +0000
+Message-ID: <261103.patch.1d6f7bfae983@nixpkgs.nixlore.dev>
+In-Reply-To: <261103@nixpkgs.nixlore.dev>
+References: <261103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261103/commits/1d6f7bfae9839fdacbda4f56738403a96a60ee86
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Follow-up to #257063. Closes NixOS/nixpkgs#178488 and LunarVim/LunarVim#1507.
-
-**Differences to the original PR:**
-
-* Implemented `globalConfig` to replicate [neovimRcContent](https://github.com/NixOS/nixpkgs/blob/266e0f99a483d8e699f32b050c55981fd950de70/pkgs/applications/editors/neovim/wrapper.nix#L33)) by inserting a line [here](https://github.com/LunarVim/LunarVim/blob/15dc5292922b8b6009db645225bfee1f26796a68/lua/lvim/config/init.lua#L69) prior to the post-load hook for the configuration.
-* Implemented `nvimAlias`, `viAlias` and `vimAlias` by mimicking [neovim](https://github.com/NixOS/nixpkgs/blob/266e0f99a483d8e699f32b050c55981fd950de70/pkgs/applications/editors/neovim/wrapper.nix#L97).
-* Instead of invoking `install_bin.sh`, I generate the launch script manually. This turns out to be simpler since I need to replace the `nvim` call to be compatible with `nvimAlias` anyway.
-* I include `cargo`, `make` and `nodejs` as per [LunarVim's prerequisites](https://www.lunarvim.org/docs/installation#prerequisites).
-* I include `curl`, `gzip`, `gnutar` and `unzip` as per [mason.nvim's requirements](https://github.com/williamboman/mason.nvim/blob/cd7835b15f5a4204fc37e0aa739347472121a54c/README.md#requirements).
-* LunarVim (mason.nvim) will automatically pull `lua-language-server` out of the box as soon as a Lua file is opened; this will happen for virtually every user since the configuration is in Lua. However, the mason.nvim installation is not functional, as the Nixpkgs derivation does some [extra stuff](https://github.com/NixOS/nixpkgs/blob/nixos-23.05/pkgs/development/tools/language-servers/lua-language-server/default.nix) to make things work. I'm solving this by adding `lua-language-server` manually and giving our version priority by causing the mason.nvim binary path to be appended rather than prepended. This will also allow users to easily override any other language server binaries causing problems.
-* I include `stdenv.cc` to get nvim-treesitter to work.
-* I generate the [default configuration](https://github.com/NixOS/nixpkgs/pull/257063#issuecomment-1762467047).
-* I'm pulling in a [patch to fix Nerd Fonts](https://github.com/NixOS/nixpkgs/pull/257063#issuecomment-1745611597) until the next release is pushed.
-
-<del>
-
-**Considerations:**
-
-* [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim/tree/74ce793a60759e3db0d265174f137fb627430355#getting-started) technically does not declare `fd` and `ripgrep` as required dependencies, but we're including them by default anyway (also see LunarVim/lunarvim.org#333). This makes sense to me since LunarVim's philosophy is to have "sane defaults", but I have no real conviction here.
-* Following this logic, should we also include `lazygit` by default as per LunarVim's [optional feature prerequisites](https://www.lunarvim.org/docs/installation#optional-feature-prerequisites)?
-* I also agree with the logic [here](https://github.com/NixOS/nixpkgs/pull/257063#issuecomment-1760334474) that installing all the optional dependencies for [mason.nvim](https://github.com/williamboman/mason.nvim/blob/cd7835b15f5a4204fc37e0aa739347472121a54c/lua/mason/health.lua#L177) would be overkill.
-
-</del>
-
-Thanks! :smile_cat:
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261103
-base-commit: a3708ce91cb36b05a57bb900f567ea6d567949bf
+ pkgs/by-name/lu/lunarvim/package.nix | 147 +++++++++++++++++++++++++++
+ 1 file changed, 147 insertions(+)
+ create mode 100644 pkgs/by-name/lu/lunarvim/package.nix
+
+diff --git a/pkgs/by-name/lu/lunarvim/package.nix b/pkgs/by-name/lu/lunarvim/package.nix
+new file mode 100644
+index 000000000000..5dcd5585ea2e
+--- /dev/null
++++ b/pkgs/by-name/lu/lunarvim/package.nix
+@@ -0,0 +1,147 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, fetchpatch
++, makeWrapper
++, cargo
++, curl
++, fd
++, fzf
++, git
++, gnumake
++, gnused
++, gnutar
++, gzip
++, lua-language-server
++, neovim
++, nodejs
++, nodePackages
++, ripgrep
++, tree-sitter
++, unzip
++, nvimAlias ? false
++, viAlias ? false
++, vimAlias ? false
++, globalConfig ? ""
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  inherit nvimAlias viAlias vimAlias globalConfig;
++
++  pname = "lunarvim";
++  version = "1.3.0";
++
++  src = fetchFromGitHub {
++    owner = "LunarVim";
++    repo = "LunarVim";
++    rev = "refs/tags/${finalAttrs.version}";
++    hash = "sha256-z1Cw3wGpFDmlrAIy7rrjlMtzcW7a6HWSjI+asEDcGPA=";
++  };
++
++  # Pull in the fix for Nerd Fonts until the next release
++  patches = [
++    (
++      fetchpatch {
++        url = "https://github.com/LunarVim/LunarVim/commit/d187cbd03fbc8bd1b59250869e0e325518bf8798.patch";
++        sha256 = "sha256-ktkQ2GiIOhbVOMjy1u5Bf8dJP4SXHdG4j9OEFa9Fm7w=";
++      }
++    )
++  ];
++
++  nativeBuildInputs = [
++    gnused
++    makeWrapper
++  ];
++
++  runtimeDeps = [
++    stdenv.cc
++    cargo
++    curl
++    fd
++    fzf
++    git
++    gnumake
++    gnutar
++    gzip
++    lua-language-server
++    neovim
++    nodejs
++    nodePackages.neovim
++    ripgrep
++    tree-sitter
++    unzip
++  ];
++
++  buildPhase = ''
++    runHook preBuild
++
++    mkdir -p share/lvim
++    cp init.lua utils/installer/config.example.lua share/lvim
++    cp -r lua snapshots share/lvim
++
++    mkdir bin
++    cp utils/bin/lvim.template bin/lvim
++    chmod +x bin/lvim
++
++    # LunarVim automatically copies config.example.lua, but we need to make it writable.
++    sed -i "2 i\\
++            if [ ! -f \$HOME/.config/lvim/config.lua ]; then \\
++              cp $out/share/lvim/config.example.lua \$HOME/.config/lvim/config.lua \\
++              chmod +w \$HOME/.config/lvim/config.lua \\
++            fi
++    " bin/lvim
++
++    substituteInPlace bin/lvim \
++      --replace NVIM_APPNAME_VAR lvim \
++      --replace RUNTIME_DIR_VAR \$HOME/.local/share/lvim \
++      --replace CONFIG_DIR_VAR \$HOME/.config/lvim \
++      --replace CACHE_DIR_VAR \$HOME/.cache/lvim \
++      --replace BASE_DIR_VAR $out/share/lvim \
++      --replace nvim ${neovim}/bin/nvim
++
++    # Allow language servers to be overridden by appending instead of prepending
++    # the mason.nvim path.
++    echo "lvim.builtin.mason.PATH = \"append\"" > share/lvim/global.lua
++    echo ${ lib.strings.escapeShellArg finalAttrs.globalConfig } >> share/lvim/global.lua
++    sed -i "s/add_to_path()/add_to_path(true)/" share/lvim/lua/lvim/core/mason.lua
++    sed -i "/Log:set_level/idofile(\"$out/share/lvim/global.lua\")" share/lvim/lua/lvim/config/init.lua
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out
++    cp -r bin share $out
++
++    for iconDir in utils/desktop/*/; do
++      install -Dm444 $iconDir/lvim.svg -t $out/share/icons/hicolor/$(basename $iconDir)/apps
++    done
++
++    install -Dm444 utils/desktop/lvim.desktop -t $out/share/applications
++
++    wrapProgram $out/bin/lvim --prefix PATH : ${ lib.makeBinPath finalAttrs.runtimeDeps } \
++      --prefix LD_LIBRARY_PATH : ${stdenv.cc.cc.lib} \
++      --prefix CC : ${stdenv.cc.targetPrefix}cc
++  '' + lib.optionalString finalAttrs.nvimAlias ''
++    ln -s $out/bin/lvim $out/bin/nvim
++  '' + lib.optionalString finalAttrs.viAlias ''
++    ln -s $out/bin/lvim $out/bin/vi
++  '' + lib.optionalString finalAttrs.vimAlias ''
++    ln -s $out/bin/lvim $out/bin/vim
++  '' + ''
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "IDE layer for Neovim";
++    homepage = "https://www.lunarvim.org/";
++    changelog = "https://github.com/LunarVim/LunarVim/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    sourceProvenance = with sourceTypes; [ fromSource ];
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ prominentretail ];
++    platforms = platforms.unix;
++    mainProgram = "lvim";
++  };
++})

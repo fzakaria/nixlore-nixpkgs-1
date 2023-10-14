@@ -1,59 +1,40 @@
-From: "Henner Zeller" <h.zeller@acm.org>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] surelog: 1.73 -> 1.76
-Date: Sat, 14 Oct 2023 23:51:12 +0000
-Message-ID: <261128.patch.9772b539f527@nixpkgs.nixlore.dev>
-In-Reply-To: <261128@nixpkgs.nixlore.dev>
-References: <261128@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iosevka: 27.2.0 -> 27.2.1
+Date: Sat, 14 Oct 2023 23:59:00 +0000
+Message-ID: <261129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261128/commits/9772b539f527add5241261116f6c57e2f9f4a02f
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261129
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/surelog/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/science/logic/surelog/default.nix b/pkgs/applications/science/logic/surelog/default.nix
-index d8c762de60c1..5c7be408bf4a 100644
---- a/pkgs/applications/science/logic/surelog/default.nix
-+++ b/pkgs/applications/science/logic/surelog/default.nix
-@@ -11,17 +11,18 @@
- , uhdm
- , antlr4
- , capnproto
-+, nlohmann_json
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "surelog";
--  version = "1.73";
-+  version = "1.76";
- 
-   src = fetchFromGitHub {
-     owner = "chipsalliance";
-     repo = finalAttrs.pname;
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-z47Eqs3fP53pbEb3s66CqMiO4UpEwox+fKakxtRBakQ=";
-+    hash = "sha256-Vg9NZrgzFRVIsEbZQe8DItDhFOVG1XZoQWBrLzVNwLU=";
-     fetchSubmodules = false;  # we use all dependencies from nix
-   };
- 
-@@ -43,6 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
-     uhdm
-     capnproto
-     antlr4.runtime.cpp
-+    nlohmann_json
-   ];
- 
-   cmakeFlags = [
-@@ -50,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "-DSURELOG_USE_HOST_UHDM=On"
-     "-DSURELOG_USE_HOST_GTEST=On"
-     "-DSURELOG_USE_HOST_ANTLR=On"
-+    "-DSURELOG_USE_HOST_JSON=On"
-     "-DANTLR_JAR_LOCATION=${antlr4.jarLocation}"
-   ];
- 
+Diff: https://github.com/be5invis/iosevka/compare/v27.2.0...v27.2.1
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/261129
+base-commit: df03dd002c44039032485a70de4ff04e909a8251

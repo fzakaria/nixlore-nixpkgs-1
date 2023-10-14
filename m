@@ -1,20 +1,15 @@
-From: "hughobrien" <hughobrien@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: signal-desktop not using wayland when available
-Date: Sat, 14 Oct 2023 18:22:03 +0000
-Message-ID: <261101@nixpkgs.nixlore.dev>
+Subject: Re: mpv crashed on macOS 14 Sonoma (aarch64-darwin)
+Date: Sat, 14 Oct 2023 18:24:18 +0000
+Message-ID: <261072.c1763108973@nixpkgs.nixlore.dev>
+In-Reply-To: <261072@nixpkgs.nixlore.dev>
+References: <261072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261101
-X-GitHub-Login: hughobrien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261072#issuecomment-1763108973
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If `signal-desktop` is started without args it runs under `Xwayland`, starting with the magic flags `--enable-features=UseOzonePlatform --ozone-platform=wayland` will prevent this.
-
-Is there a way for it to determine the presence of a wayland session automatically?
-
-https://github.com/NixOS/nixpkgs/blob/5e4c2ada4fcd54b99d56d7bd62f384511a7e2593/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix#L116
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/261101
+I'm sorry but I can't help to debug this, as I'm using x86_64-linux. Try to ask for help on discourse, I added the `6.topic: darwin` label. Feel free to ping me for any PR for review.

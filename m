@@ -1,46 +1,40 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: hardware.nvidia.forceFullCompositionPipeline disables second monitor
-Date: Sat, 14 Oct 2023 20:54:43 +0000
-Message-ID: <261112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] mupdf: 1.23.0 -> 1.23.5; only build and install shared libraries
+Date: Sat, 14 Oct 2023 20:58:44 +0000
+Message-ID: <261113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261112
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261113
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-By enabling `hardware.nvidia.forceFullCompositionPipeline`, it fixes the screen tearing as expected, but disables a 2nd monitor.
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Copy the default nvidia settings from the wiki
-2. Change `open` to `false` and `forceFullCompositionPipeline` to `true`
-3. Rebuild and reboot
-4. Observe that only one screen is turned on and detected by nvidia
+Second attempt at #237199
 
-### Expected behavior
-Second monitor works as before.
+## Things done
 
-### Screenshots
-
-### Additional context
-Both monitors work when `hardware.nvidia.forceFullCompositionPipeline = false`.
-
-### Notify maintainers
-@schuelermine
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.55, NixOS, 23.11 (Tapir), 23.11.20231006.87828a0`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.0`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux (only direct dependents of mupdf and tested that they function)
+  - [x] aarch64-linux (all reverse dependencies via nixpkgs-review and confirmed no regressions against master)
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/261112
+GitHub: https://github.com/NixOS/nixpkgs/pull/261113
+base-commit: 6cc772a6fa213f2624f490735f4cf49426bcc0e0

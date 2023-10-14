@@ -1,122 +1,191 @@
 From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] python3Packages.libclang: init
-Date: Sat, 14 Oct 2023 20:58:51 +0000
-Message-ID: <261113.patch.09ab507c1624@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] mupdf: 1.23.0 -> 1.23.5; add support for ocr, cxx, python bindings
+Date: Sat, 14 Oct 2023 20:58:52 +0000
+Message-ID: <261113.patch.1aa0c11d7826@nixpkgs.nixlore.dev>
 In-Reply-To: <261113@nixpkgs.nixlore.dev>
 References: <261113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261113/commits/09ab507c16244b41f960f6681d1f3d8cab2909b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261113/commits/1aa0c11d782653b908ab96f8459de778b1a348a0
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/libclang/default.nix       | 56 +++++++++++++++++++
- pkgs/development/tools/hotdoc/default.nix     |  8 +--
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 62 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/development/python-modules/libclang/default.nix
+ .../misc/mupdf/0003-Fix-cpp-build.patch       | 13 ++++
+ pkgs/applications/misc/mupdf/default.nix      | 69 ++++++++++++++-----
+ 2 files changed, 66 insertions(+), 16 deletions(-)
+ create mode 100644 pkgs/applications/misc/mupdf/0003-Fix-cpp-build.patch
 
-diff --git a/pkgs/development/python-modules/libclang/default.nix b/pkgs/development/python-modules/libclang/default.nix
+diff --git a/pkgs/applications/misc/mupdf/0003-Fix-cpp-build.patch b/pkgs/applications/misc/mupdf/0003-Fix-cpp-build.patch
 new file mode 100644
-index 000000000000..24d0e287ea03
+index 000000000000..c658b237dddb
 --- /dev/null
-+++ b/pkgs/development/python-modules/libclang/default.nix
-@@ -0,0 +1,56 @@
-+{ lib
-+, buildPythonPackage
-+, llvmPackages
-+, setuptools
-+, writeText
-+}:
++++ b/pkgs/applications/misc/mupdf/0003-Fix-cpp-build.patch
+@@ -0,0 +1,13 @@
++diff --git a/scripts/wrap/cpp.py b/scripts/wrap/cpp.py
++index 51ac5f1..b5c0b5a 100644
++--- a/scripts/wrap/cpp.py
+++++ b/scripts/wrap/cpp.py
++@@ -4595,7 +4595,7 @@ def cpp_source(
++                     */
++                     typedef unsigned long size_t;
++                     '''))
++-            if state.state_.macos:
+++            if state.state_.linux or state.state_.macos:
++                 f.write( textwrap.dedent('''
++                     /*
++                     Workaround on MacOS: we need to define fixed-size int types
+diff --git a/pkgs/applications/misc/mupdf/default.nix b/pkgs/applications/misc/mupdf/default.nix
+index 77fa02fa5d34..438134981499 100644
+--- a/pkgs/applications/misc/mupdf/default.nix
++++ b/pkgs/applications/misc/mupdf/default.nix
+@@ -25,19 +25,26 @@
+ , enableGL ? true
+ , freeglut
+ , libGLU
++, enableOcr ? false
++, leptonica
++, tesseract
++, enableCxx ? false
++, python3
++, enablePython ? false
++, which
++, swig
+ , xcbuild
+ , gitUpdater
+ 
+ # for passthru.tests
+ , cups-filters
+-, python3
+ , zathura
++, mupdf
+ }:
+-let
+ 
+-  # OpenJPEG version is hardcoded in package source
+-  openJpegVersion = with stdenv;
+-    lib.versions.majorMinor (lib.getVersion openjpeg);
++assert enablePython -> enableCxx;
 +
 +let
-+  libclang = llvmPackages.libclang;
-+
-+  pyproject_toml = writeText "pyproject.toml" ''
-+    [build-system]
-+    requires = ["setuptools>=42", "wheel"]
-+    build-backend = "setuptools.build_meta"
-+  '';
-+
-+  setup_cfg = writeText "setup.cfg" ''
-+    [metadata]
-+    name = clang
-+    version = ${libclang.version}
-+
-+    [options]
-+    packages = clang
-+  '';
-+in buildPythonPackage {
-+  pname = "libclang";
-+  format = "pyproject";
-+
-+  inherit (libclang) version src;
-+
-+  buildInputs = [ setuptools ];
-+
-+  postUnpack = ''
-+    # set source root to python bindings
-+    if [ -e "$sourceRoot/clang/bindings/python" ]; then
-+      # LLVM 13+ puts clang sources in subdirectory instead of plain tarball
-+      sourceRoot="$sourceRoot/clang/bindings/python"
-+    else
-+      sourceRoot="$sourceRoot/bindings/python"
-+    fi
-+  '';
-+
-+  postPatch = ''
-+    # link in our own build info to build as a python package
-+    ln -s ${pyproject_toml} ./pyproject.toml
-+    ln -s ${setup_cfg} ./setup.cfg
-+
-+    # set passed libclang for runtime
-+    echo 'Config.set_library_path("${lib.getLib libclang}/lib")' >>./clang/cindex.py
-+  '';
-+
-+  meta = libclang.meta // {
-+    description = "Python bindings for the C language family frontend for LLVM";
-+    maintainers = with lib.maintainers; [ lilyinstarlight ];
-+  };
-+}
-diff --git a/pkgs/development/tools/hotdoc/default.nix b/pkgs/development/tools/hotdoc/default.nix
-index b649310214fb..6758f1b44e9b 100644
---- a/pkgs/development/tools/hotdoc/default.nix
-+++ b/pkgs/development/tools/hotdoc/default.nix
-@@ -22,7 +22,7 @@
- , setuptools
- , toposort
- , wheezy-template
--, libclang
-+, llvmPackages
- , gst_all_1
- }:
  
-@@ -100,9 +100,9 @@ buildPythonApplication rec {
-   postPatch = ''
-     substituteInPlace hotdoc/extensions/c/c_extension.py \
-       --replace "shutil.which('llvm-config')" 'True' \
--      --replace "subprocess.check_output(['llvm-config', '--version']).strip().decode()" '"${libclang.version}"' \
--      --replace "subprocess.check_output(['llvm-config', '--prefix']).strip().decode()" '"${libclang.lib}"' \
--      --replace "subprocess.check_output(['llvm-config', '--libdir']).strip().decode()" '"${libclang.lib}/lib"'
-+      --replace "subprocess.check_output(['llvm-config', '--version']).strip().decode()" '"${llvmPackages.libclang.version}"' \
-+      --replace "subprocess.check_output(['llvm-config', '--prefix']).strip().decode()" '"${llvmPackages.libclang.lib}"' \
-+      --replace "subprocess.check_output(['llvm-config', '--libdir']).strip().decode()" '"${llvmPackages.libclang.lib}/lib"'
-   '';
+   freeglut-mupdf = freeglut.overrideAttrs (old: rec {
+     pname = "freeglut-mupdf";
+@@ -52,21 +59,31 @@ let
  
-   # Make pytest run from a temp dir to have it pick up installed package for cmark
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5ed0fa146e23..ac8f47f4475c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6121,6 +6121,8 @@ self: super: with self; {
-     inherit (pkgs) libasyncns;
+ in
+ stdenv.mkDerivation rec {
+-  version = "1.23.0";
++  version = "1.23.5";
+   pname = "mupdf";
+ 
+   src = fetchurl {
+     url = "https://mupdf.com/downloads/archive/${pname}-${version}-source.tar.gz";
+-    sha256 = "sha256-3kFAaS5pMULDEeAwrBVuOO4XXXq2wb4QxcmuljhGFk4=";
++    sha256 = "sha256-blZ5zfqu+cfoniljlSIM4sEz7T3K1RpHhmczbG6uxwY=";
    };
  
-+  libclang = callPackage ../development/python-modules/libclang { };
-+
-   libcloud = callPackage ../development/python-modules/libcloud { };
+   patches = [ ./0001-Use-command-v-in-favor-of-which.patch
+               ./0002-Add-Darwin-deps.patch
++              ./0003-Fix-cpp-build.patch
+             ];
  
-   libcst = callPackage ../development/python-modules/libcst { };
+   postPatch = ''
+-    sed -i "s/__OPENJPEG__VERSION__/${openJpegVersion}/" source/fitz/load-jpx.c
+     substituteInPlace Makerules --replace "(shell pkg-config" "(shell $PKG_CONFIG"
++
++    patchShebangs scripts/mupdfwrap.py
++
++    # slip in makeFlags when building bindings
++    sed -i -e 's/^\( *make_args *=\)/\1 """ $(echo ''${makeFlagsArray[@]@Q})"""/' scripts/wrap/__main__.py
++
++    # fix libclang unnamed struct format
++    for wrapper in ./scripts/wrap/{cpp,state}.py; do
++      substituteInPlace "$wrapper" --replace 'struct (unnamed' '(unnamed struct'
++    done
+   '';
+ 
+   makeFlags = [
+@@ -75,10 +92,13 @@ stdenv.mkDerivation rec {
+     "USE_SYSTEM_LIBS=yes"
+     "PKG_CONFIG=${buildPackages.pkg-config}/bin/${buildPackages.pkg-config.targetPrefix}pkg-config"
+   ] ++ lib.optionals (!enableX11) [ "HAVE_X11=no" ]
+-    ++ lib.optionals (!enableGL) [ "HAVE_GLUT=no" ];
++    ++ lib.optionals (!enableGL) [ "HAVE_GLUT=no" ]
++    ++ lib.optionals (enableOcr) [ "USE_TESSERACT=yes" ];
+ 
+   nativeBuildInputs = [ pkg-config ]
+     ++ lib.optional (enableGL || enableX11) copyDesktopItems
++    ++ lib.optionals (enableCxx || enablePython) [ python3 python3.pkgs.setuptools python3.pkgs.libclang ]
++    ++ lib.optionals (enablePython) [ which swig ]
+     ++ lib.optional stdenv.isDarwin desktopToDarwinBundle;
+ 
+   buildInputs = [ freetype harfbuzz openjpeg jbig2dec libjpeg gumbo ]
+@@ -86,11 +106,12 @@ stdenv.mkDerivation rec {
+     ++ lib.optionals enableX11 [ libX11 libXext libXi libXrandr ]
+     ++ lib.optionals enableCurl [ curl openssl ]
+     ++ lib.optionals enableGL (
+-    if stdenv.isDarwin then
+-      with darwin.apple_sdk.frameworks; [ GLUT OpenGL ]
+-    else
+-      [ freeglut-mupdf libGLU ]
+-  )
++      if stdenv.isDarwin then
++        with darwin.apple_sdk.frameworks; [ GLUT OpenGL ]
++      else
++        [ freeglut-mupdf libGLU ]
++    )
++    ++ lib.optionals enableOcr [ leptonica tesseract ]
+   ;
+   outputs = [ "bin" "dev" "out" "man" "doc" ];
+ 
+@@ -99,6 +120,12 @@ stdenv.mkDerivation rec {
+     rm -rf thirdparty/{curl,freetype,glfw,harfbuzz,jbig2dec,libjpeg,openjpeg,zlib}
+   '';
+ 
++  postBuild = lib.optionalString (enableCxx || enablePython) ''
++    for dir in build/*; do
++      ./scripts/mupdfwrap.py -d "$dir" -b ${lib.optionalString (enableCxx) "01"}${lib.optionalString (enablePython) "23"}
++    done
++  '';
++
+   desktopItems = [
+     (makeDesktopItem {
+       name = pname;
+@@ -145,7 +172,16 @@ stdenv.mkDerivation rec {
+     ln -s "$bin/bin/mupdf-gl" "$bin/bin/mupdf"
+   '' else lib.optionalString (enableX11) ''
+     ln -s "$bin/bin/mupdf-x11" "$bin/bin/mupdf"
+-  '');
++  '') + (lib.optionalString (enableCxx) ''
++    cp platform/c++/include/mupdf/*.h $out/include/mupdf
++    cp build/*/libmupdfcpp.so $out/lib
++  '') + (lib.optionalString (enablePython) (''
++    mkdir -p $out/${python3.sitePackages}/mupdf
++    cp build/*/_mupdf.so $out/${python3.sitePackages}
++    cp build/*/mupdf.py $out/${python3.sitePackages}/mupdf/__init__.py
++  '' + lib.optionalString (stdenv.isDarwin) ''
++    install_name_tool -add_rpath $out/lib $out/${python3.sitePackages}/_mupdf.so
++  ''));
+ 
+   enableParallelBuilding = true;
+ 
+@@ -153,6 +189,7 @@ stdenv.mkDerivation rec {
+     tests = {
+       inherit cups-filters zathura;
+       inherit (python3.pkgs) pikepdf pymupdf;
++      mupdf-all = mupdf.override { enableCurl = true; enableGL = true; enableOcr = true; enableCxx = true; enablePython = true; };
+     };
+ 
+     updateScript = gitUpdater {
+@@ -166,7 +203,7 @@ stdenv.mkDerivation rec {
+     description = "Lightweight PDF, XPS, and E-book viewer and toolkit written in portable C";
+     changelog = "https://git.ghostscript.com/?p=mupdf.git;a=blob_plain;f=CHANGES;hb=${version}";
+     license = licenses.agpl3Plus;
+-    maintainers = with maintainers; [ vrthra fpletz ];
++    maintainers = with maintainers; [ vrthra fpletz lilyinstarlight ];
+     platforms = platforms.unix;
+     mainProgram = "mupdf";
+   };

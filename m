@@ -1,49 +1,44 @@
-From: "auxves" <me@auxves.dev>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yabai: 5.0.9 -> 6.0.0
-Date: Sat, 14 Oct 2023 23:37:05 +0000
-Message-ID: <261127.patch.8de225d11e73@nixpkgs.nixlore.dev>
-In-Reply-To: <261127@nixpkgs.nixlore.dev>
-References: <261127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] uhdm: 1.74 -> 1.76, surelog: 1.73 -> 1.76
+Date: Sat, 14 Oct 2023 23:51:10 +0000
+Message-ID: <261128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261127/commits/8de225d11e73555dda77001ca801d4b8c5497b8d
-X-GitHub-Login: auxves
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261128
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/darwin/yabai/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/os-specific/darwin/yabai/default.nix b/pkgs/os-specific/darwin/yabai/default.nix
-index 585891b13cd9..5474e8345c1a 100644
---- a/pkgs/os-specific/darwin/yabai/default.nix
-+++ b/pkgs/os-specific/darwin/yabai/default.nix
-@@ -17,7 +17,7 @@
- 
- let
-   pname = "yabai";
--  version = "5.0.9";
-+  version = "6.0.0";
- 
-   test-version = testers.testVersion {
-     package = yabai;
-@@ -53,7 +53,7 @@ in
- 
-     src = fetchzip {
-       url = "https://github.com/koekeishiya/yabai/releases/download/v${version}/yabai-v${version}.tar.gz";
--      hash = "sha256-6dqQ+kau/aUAM4oPSkcgZJlJModcjKOXPlTB32MvoLQ=";
-+      hash = "sha256-KeZ5srx9dfQN9u6Fgg9BtIhLhFWp975iz72m78bWINo=";
-     };
- 
-     nativeBuildInputs = [
-@@ -89,7 +89,7 @@ in
-       owner = "koekeishiya";
-       repo = "yabai";
-       rev = "v${version}";
--      hash = "sha256-uy1KOBJa9BNK5bd+5q5okMouAV0H3DUXrG3Mvr5U6oc=";
-+      hash = "sha256-BQhFTn9KDBv9oG8kT2TFFpPZGHARg7DfN+IeQNNDE84=";
-     };
- 
-     nativeBuildInputs = [
+Version update of both UHDM and Surelog. Surelog and UHDM are developed alongside, so Surelog should typically be the same version as UHDM fore compatibility.
+
+One pull request, but two separate commits to update
+  * UHDM 1.74 -> 1.76
+  * Surelog 1.73 -> 1.76
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/261128
+base-commit: 982b24c40e743793c966b47b3bb3699881489ae0

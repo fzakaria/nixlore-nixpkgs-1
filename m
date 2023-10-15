@@ -1,39 +1,38 @@
-From: "laalsaas" <laalsaas@systemli.org>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mbidled: unstable-2022-10-30 -> 2023-09-30
-Date: Sun, 15 Oct 2023 18:34:21 +0000
-Message-ID: <261257.patch.0a8a7a7f3f11@nixpkgs.nixlore.dev>
-In-Reply-To: <261257@nixpkgs.nixlore.dev>
-References: <261257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] kemai: wayland support, set mainProgram, update
+Date: Sun, 15 Oct 2023 18:49:39 +0000
+Message-ID: <261258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261257/commits/0a8a7a7f3f112ff6e46676ddefc55ffe5ee28b30
-X-GitHub-Login: laalsaas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261258
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/mbidled/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/networking/mbidled/default.nix b/pkgs/tools/networking/mbidled/default.nix
-index 8d8eb73c0b91..389e1cad5500 100644
---- a/pkgs/tools/networking/mbidled/default.nix
-+++ b/pkgs/tools/networking/mbidled/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation {
-   pname = "mbidled";
--  version = "unstable-2022-10-30";
-+  version = "unstable-2023-09-30";
- 
-   src = fetchFromGitHub {
-     owner = "zsugabubus";
-     repo = "mbidled";
--    rev = "b06152f015a470876b042e538804ebb1ac247c09";
--    sha256 = "sha256-eHm10onJ7v6fhvJiGXZhuN3c9cj+NoVIW2XQb2fdmuA=";
-+    rev = "c724a34cc01b829b19a60655fc1652a378db7f27";
-+    sha256 = "sha256-XQXLPjEEesBd+bATsKE2nvoNcuqtRA1JIsV7306CssA=";
-   };
- 
-   preConfigure = ''
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/261258
+base-commit: e6a024b572fb705f6dc1817a5ec276eecca7be69

@@ -1,45 +1,53 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "Tobias Mayer" <tobim@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lynx: 2.8.9 -> 2.9.0dev.12
-Date: Sun, 15 Oct 2023 17:45:12 +0000
-Message-ID: <261253@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lynx: 2.8.9 -> 2.9.0dev.12
+Date: Sun, 15 Oct 2023 17:45:13 +0000
+Message-ID: <261253.patch.e510b3b28243@nixpkgs.nixlore.dev>
+In-Reply-To: <261253@nixpkgs.nixlore.dev>
+References: <261253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261253/commits/e510b3b282439baced07e84614d9fca9a120f66a
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Continuation of #259762.
-
-The 2.8.9 release is pretty dated and fails to compile with newer clang versions.
-https://lynx.invisible-island.net/current/CHANGES.html
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @toonn
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261253
-base-commit: 1471dfec60a1113ed2c2f08df96c322e876c288b
+ .../networking/browsers/lynx/default.nix             | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/lynx/default.nix b/pkgs/applications/networking/browsers/lynx/default.nix
+index 0a41ad0feb26..a31dc94117ff 100644
+--- a/pkgs/applications/networking/browsers/lynx/default.nix
++++ b/pkgs/applications/networking/browsers/lynx/default.nix
+@@ -13,28 +13,20 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "lynx";
+-  version = "2.8.9rel.1";
++  version = "2.9.0dev.12";
+ 
+   src = fetchurl {
+     urls = [
+       "ftp://ftp.invisible-island.net/lynx/tarballs/lynx${version}.tar.bz2"
+       "https://invisible-mirror.net/archives/lynx/tarballs/lynx${version}.tar.bz2"
+     ];
+-    sha256 = "15cmyyma2kz1hfaa6mwjgli8zwdzq3jv0q2cl6nwzycjfwyijzrq";
++    hash = "sha256-pkVbFZ0Ad22OwQUShcly3B8MVS0FcaDP8Coj7BRu6OU=";
+   };
+ 
+   enableParallelBuilding = true;
+ 
+   hardeningEnable = [ "pie" ];
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "CVE-2021-38165.patch";
+-      url = "https://git.alpinelinux.org/aports/plain/main/lynx/CVE-2021-38165.patch?id=3400945dbbb8a87065360963e4caa0e17d3dcc61";
+-      sha256 = "1aykb9y2g2vdpbbpvjlm4r40x7py2yv6jbywwcqcxrlciqcw4x57";
+-    })
+-  ];
+-
+   configureFlags = [
+     "--enable-default-colors"
+     "--enable-widec"

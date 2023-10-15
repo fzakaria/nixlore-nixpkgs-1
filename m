@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.pre-commit-hooks: 4.4.0 -> 4.5.0
-Date: Sun, 15 Oct 2023 04:56:41 +0000
-Message-ID: <261151.patch.af218debcc6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.pre-commit-hooks: update disabled
+Date: Sun, 15 Oct 2023 04:56:42 +0000
+Message-ID: <261151.patch.5b992a5d1a9b@nixpkgs.nixlore.dev>
 In-Reply-To: <261151@nixpkgs.nixlore.dev>
 References: <261151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261151/commits/af218debcc6ed3421b9ce816bd6f9307c3240138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261151/commits/5b992a5d1a9b5e8b050f5aa23f9f2b917d0d807c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pre-commit-hooks/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pre-commit-hooks/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/pre-commit-hooks/default.nix b/pkgs/development/python-modules/pre-commit-hooks/default.nix
-index b795be68e485..9c6b07cbd181 100644
+index 9c6b07cbd181..aa8722e56ff4 100644
 --- a/pkgs/development/python-modules/pre-commit-hooks/default.nix
 +++ b/pkgs/development/python-modules/pre-commit-hooks/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "pre-commit-hooks";
--  version = "4.4.0";
-+  version = "4.5.0";
+@@ -14,7 +14,7 @@ buildPythonPackage rec {
+   version = "4.5.0";
    format = "setuptools";
  
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "pre-commit";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-V23pgHQ9GdZ2mukFEMAhkp+dl/CQTGxWHAhF7s1VvHo=";
-+    hash = "sha256-EiPGdrpD4e9izRNJCjHRp+gR+ClzFtLjs6P57WXDs7I=";
-   };
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
  
-   propagatedBuildInputs = [
+   src = fetchFromGitHub {
+     owner = "pre-commit";

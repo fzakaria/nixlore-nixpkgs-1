@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] air: 1.45.0 -> 1.46.0
-Date: Sun, 15 Oct 2023 12:48:01 +0000
-Message-ID: <261204.patch.563c61fe99c1@nixpkgs.nixlore.dev>
-In-Reply-To: <261204@nixpkgs.nixlore.dev>
-References: <261204@nixpkgs.nixlore.dev>
+Subject: Package request: vscode-with-profile
+Date: Sun, 15 Oct 2023 12:51:01 +0000
+Message-ID: <261205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261204/commits/563c61fe99c141f59bbbf8e484e2e5af7ed04208
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261205
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/air/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/development/tools/air/default.nix b/pkgs/development/tools/air/default.nix
-index b42fe4c16c59..5c35251a9025 100644
---- a/pkgs/development/tools/air/default.nix
-+++ b/pkgs/development/tools/air/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "air";
--  version = "1.45.0";
-+  version = "1.46.0";
- 
-   src = fetchFromGitHub {
-     owner = "cosmtrek";
-     repo = "air";
-     rev = "v${version}";
--    hash = "sha256-q1BnY0ztnhtsks1+GC1awR9o6nodXyb8rf1waVAs3gM=";
-+    hash = "sha256-Y5tvCKpcqCkjUOs6awSE5giRKmtofhGypWN1pT7BEXU=";
-   };
- 
-   vendorHash = "sha256-vyuXmQEjy5kPk9cKosHx0JZSZxstYtCNyfLIlRt2bnk=";
+Declaratively manage a VSCode instance's profile
+
+### The problem
+
+1. When opening up multiple instances of VSCode, each with their own extension overrides using `vscode-with-extensions`, only the extensions found for the first instance are persisted and all the other instances use those instead of overriding their own. This is likely due to `vscode-with-extensions` using a common extensions path here:
+
+https://github.com/NixOS/nixpkgs/blob/5e4c2ada4fcd54b99d56d7bd62f384511a7e2593/pkgs/applications/editors/vscode/with-extensions.nix#L60-L62
+
+2. There is no declarative way of defining custom settings for VSCode (I can use `.vscode/settings.json` within each folder, but that's not ideal)
+3. The same goes for snippets.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/261205

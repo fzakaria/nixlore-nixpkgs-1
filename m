@@ -1,40 +1,102 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "Janik H." <janik@aq0.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] octodns: init at 1.4.0
-Date: Sun, 15 Oct 2023 20:21:04 +0000
-Message-ID: <261266@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] octodns: init at 1.4.0
+Date: Sun, 15 Oct 2023 20:21:05 +0000
+Message-ID: <261266.patch.87c91fb4b64f@nixpkgs.nixlore.dev>
+In-Reply-To: <261266@nixpkgs.nixlore.dev>
+References: <261266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261266/commits/87c91fb4b64fc13def863f776246c5ec6185b7d5
 X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR adds [octodns](https://github.com/octodns) and some of it's [providers](https://github.com/octodns/octodns#providers)
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261266
-base-commit: 2709babda61d9618d0d59cd22600351e0e1459f8
+ pkgs/tools/networking/octodns/default.nix | 63 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 +
+ 2 files changed, 65 insertions(+)
+ create mode 100644 pkgs/tools/networking/octodns/default.nix
+
+diff --git a/pkgs/tools/networking/octodns/default.nix b/pkgs/tools/networking/octodns/default.nix
+new file mode 100644
+index 000000000000..56226c29d0e9
+--- /dev/null
++++ b/pkgs/tools/networking/octodns/default.nix
+@@ -0,0 +1,63 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, setuptools
++, wheel
++, pytestCheckHook
++, dnspython
++, fqdn
++, idna
++, natsort
++, python-dateutil
++, pyyaml
++, python
++, runCommand
++}:
++
++buildPythonPackage rec {
++  pname = "octodns";
++  version = "1.4.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "octodns";
++    repo = "octodns";
++    rev = "v${version}";
++    hash = "sha256-l4JGodbUmFxHFeEaxgClEozHcbyYP0F2yj5gDqV88IA=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++    wheel
++    pytestCheckHook
++  ];
++
++  propagatedBuildInputs = [
++    dnspython
++    fqdn
++    idna
++    natsort
++    python-dateutil
++    pyyaml
++  ];
++
++  pythonImportsCheck = [ "octodns" ];
++
++  passthru.withProviders = ps: let
++    pyEnv = python.withPackages ps;
++  in runCommand "octodns-with-providers" { } ''
++    mkdir -p $out/bin
++    ln -st $out/bin ${pyEnv}/bin/octodns-*
++  '';
++
++  meta = with lib; {
++    description = "Tools for managing DNS across multiple providers";
++    homepage = "https://github.com/octodns/octodns";
++    changelog = "https://github.com/octodns/octodns/blob/${src.rev}/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [ janik ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d86b30b3a4de..51f45881f7bf 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -823,6 +823,8 @@ with pkgs;
+ 
+   oauth2c = callPackage ../tools/security/oauth2c { };
+ 
++  octodns = python3Packages.callPackage ../tools/networking/octodns { };
++
+   octosuite = callPackage ../tools/security/octosuite { };
+ 
+   octosql = callPackage ../tools/misc/octosql { };

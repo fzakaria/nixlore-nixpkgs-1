@@ -1,40 +1,50 @@
-From: "liketechnik" <liketechnik@users.noreply.github.com>
+From: "Florian Warzecha" <liketechnik@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] vpn-slice: add iproute2,iptables to propagatedBuildInputs
-Date: Sun, 15 Oct 2023 13:35:00 +0000
-Message-ID: <261216@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] vpn-slice: add iproute2,iptables to propagatedBuildInputs
+Date: Sun, 15 Oct 2023 13:35:01 +0000
+Message-ID: <261216.patch.d14eb443838f@nixpkgs.nixlore.dev>
+In-Reply-To: <261216@nixpkgs.nixlore.dev>
+References: <261216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261216/commits/d14eb443838fde37ee33123618d9ee63dac18321
 X-GitHub-Login: liketechnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Those executables are needed for correct operation of vpn-slice during runtime. Otherwise the error message "cannot execute /sbin/ip" / "cannot execute /sbin/iptables" occurrs.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Those executables are needed for correct operation of vpn-slice
+during runtime. Otherwise the error message "cannot execute
+/sbin/ip" / "cannot execute /sbin/iptables" occurrs.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261216
-base-commit: cb44be3b012215051430b812592574fa23f72643
+ pkgs/tools/networking/vpn-slice/default.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/vpn-slice/default.nix b/pkgs/tools/networking/vpn-slice/default.nix
+index 3d883dca5b11..2bcb526b8670 100644
+--- a/pkgs/tools/networking/vpn-slice/default.nix
++++ b/pkgs/tools/networking/vpn-slice/default.nix
+@@ -1,4 +1,11 @@
+-{ lib, buildPythonApplication, nix-update-script, python3Packages, fetchFromGitHub }:
++{ lib
++, buildPythonApplication
++, nix-update-script
++, python3Packages
++, fetchFromGitHub
++, iproute2
++, iptables
++}:
+ 
+ buildPythonApplication rec {
+   pname = "vpn-slice";
+@@ -11,7 +18,10 @@ buildPythonApplication rec {
+     sha256 = "sha256-T6VULLNRLWO4OcAsuTmhty6H4EhinyxQSg0dfv2DUJs=";
+   };
+ 
+-  propagatedBuildInputs = with python3Packages; [ setproctitle dnspython ];
++  propagatedBuildInputs = with python3Packages; [ setproctitle dnspython ] ++ [
++    iproute2
++    iptables
++  ];
+ 
+   doCheck = false;
+ 

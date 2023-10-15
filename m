@@ -1,40 +1,34 @@
-From: "TimTechDev" <TimTechDev@users.noreply.github.com>
+From: "TimTechDev" <github@timtechdev.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] minecraft-server: 1.20.1 -> 1.20.2
-Date: Sun, 15 Oct 2023 20:18:30 +0000
-Message-ID: <261264@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] minecraft-server: 1.20.1 -> 1.20.2
+Date: Sun, 15 Oct 2023 20:18:31 +0000
+Message-ID: <261264.patch.b992e7a73107@nixpkgs.nixlore.dev>
+In-Reply-To: <261264@nixpkgs.nixlore.dev>
+References: <261264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261264/commits/b992e7a7310721a224d589ee9869173e97bb2256
 X-GitHub-Login: TimTechDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[Changelog](https://www.minecraft.net/en-us/article/minecraft-java-edition-1-20-2)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261264
-base-commit: 4db2aa2accad842370602741b7636934eaf1dc1b
+ pkgs/games/minecraft-servers/versions.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/games/minecraft-servers/versions.json b/pkgs/games/minecraft-servers/versions.json
+index 142ef4e51c5d..67d2f4cab635 100644
+--- a/pkgs/games/minecraft-servers/versions.json
++++ b/pkgs/games/minecraft-servers/versions.json
+@@ -1,8 +1,8 @@
+ {
+   "1.20": {
+-    "url": "https://piston-data.mojang.com/v1/objects/84194a2f286ef7c14ed7ce0090dba59902951553/server.jar",
+-    "sha1": "84194a2f286ef7c14ed7ce0090dba59902951553",
+-    "version": "1.20.1",
++    "url": "https://piston-data.mojang.com/v1/objects/5b868151bd02b41319f54c8d4061b8cae84e665c/server.jar",
++    "sha1": "5b868151bd02b41319f54c8d4061b8cae84e665c",
++    "version": "1.20.2",
+     "javaVersion": 17
+   },
+   "1.19": {

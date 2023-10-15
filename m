@@ -1,43 +1,59 @@
-From: "totoroot" <totoroot@users.noreply.github.com>
+From: "Matthias Thym" <git@thym.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fluxcd: 2.1.1 -> 2.1.2
-Date: Sun, 15 Oct 2023 20:16:34 +0000
-Message-ID: <261263@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fluxcd: 2.1.1 -> 2.1.2
+Date: Sun, 15 Oct 2023 20:16:35 +0000
+Message-ID: <261263.patch.3ec56f6636c2@nixpkgs.nixlore.dev>
+In-Reply-To: <261263@nixpkgs.nixlore.dev>
+References: <261263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261263/commits/3ec56f6636c2753571cac4616a16743e0810b93e
 X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Update package `fluxcd` from version 2.1.1 to 2.1.2.
-- Add meta attributes.
-
-Ping maintainers @bryanasdev000 @jlesquembre and @marcusramberg (last update made)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261263
-base-commit: 85663ae462a7ca95cc9fc8d38299042a58f100f6
+ .../networking/cluster/fluxcd/default.nix       | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/fluxcd/default.nix b/pkgs/applications/networking/cluster/fluxcd/default.nix
+index a45b86ba55d2..821921d418bf 100644
+--- a/pkgs/applications/networking/cluster/fluxcd/default.nix
++++ b/pkgs/applications/networking/cluster/fluxcd/default.nix
+@@ -1,9 +1,15 @@
+-{ lib, buildGoModule, fetchFromGitHub, fetchzip, installShellFiles, stdenv }:
++{ lib
++, stdenv
++, buildGoModule
++, fetchFromGitHub
++, fetchzip
++, installShellFiles
++}:
+ 
+ let
+-  version = "2.1.1";
+-  sha256 = "11g7zkzx28xi81qk00frpxn9qsp4m0pr7m1zm61p2in3i9qxrqjn";
+-  manifestsSha256 = "1zpw9yh5j9ymhj771ccr7a3zm37h3igcrl0xnzyzzrkg754wdv9s";
++  version = "2.1.2";
++  sha256 = "1k47wjfyhkfn4v5cpfwfgb8ypcsiaml2cxwbwasis926wda37gzk";
++  manifestsSha256 = "1imwvm85p5m9s05vmjvqql2hbkrj4m5cy87212ghybaricklcx6a";
+ 
+   manifests = fetchzip {
+     url =
+@@ -23,7 +29,7 @@ in buildGoModule rec {
+     inherit sha256;
+   };
+ 
+-  vendorHash = "sha256-CQt8GbUUUOLUExysZK2H6YZzMx+pXEroGj30BXAhPRY=";
++  vendorHash = "sha256-4srEYBI/Qay9F0JxEIT0HyOtF29V9dzdB1ei4tZYJbs=";
+ 
+   postUnpack = ''
+     cp -r ${manifests} source/cmd/flux/manifests
+@@ -65,6 +71,7 @@ in buildGoModule rec {
+       updates to configuration when there is new code to deploy.
+     '';
+     homepage = "https://fluxcd.io";
++    downloadPage = "https://github.com/fluxcd/flux2/releases/tag/v${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ bryanasdev000 jlesquembre ];
+     mainProgram = "flux";

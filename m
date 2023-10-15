@@ -1,47 +1,39 @@
-From: "Armando Ramirez" <armando.m.ramirez@gmail.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] lager builds
-Date: Sun, 15 Oct 2023 03:03:44 +0000
-Message-ID: <261146.patch.635e94b0bd1c@nixpkgs.nixlore.dev>
-In-Reply-To: <261146@nixpkgs.nixlore.dev>
-References: <261146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] janet: 1.31 -> 1.32.1
+Date: Sun, 15 Oct 2023 03:05:08 +0000
+Message-ID: <261147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261146/commits/635e94b0bd1cbab7c967d3f2e668114d830c6b78
-X-GitHub-Login: ramirez7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261147
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/lager/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+## Description of changes
+Changelog: https://github.com/janet-lang/janet/releases/tag/v1.32.0
 
-diff --git a/pkgs/development/libraries/lager/default.nix b/pkgs/development/libraries/lager/default.nix
-index 45c859181a93..6cdade66bef0 100644
---- a/pkgs/development/libraries/lager/default.nix
-+++ b/pkgs/development/libraries/lager/default.nix
-@@ -2,6 +2,10 @@
- , stdenv
- , fetchFromGitHub
- , cmake
-+, sass
-+, boost
-+, immer
-+, zug
- }:
- 
- stdenv.mkDerivation rec {
-@@ -17,6 +21,13 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake ];
- 
-+  buildInputs = [ boost immer zug ];
-+
-+  cmakeFlags = [
-+    "-Dlager_BUILD_TESTS=OFF"
-+    "-Dlager_BUILD_EXAMPLES=OFF"
-+  ];
-+
-   meta = with lib; {
-     description = "C++ library for value-oriented design using the unidirectional data-flow architecture — Redux for C++";
-     homepage = "https://github.com/arximboldi/lager";
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/261147
+base-commit: 9ce032513e38d5fc7b489f2951e998f739cf3c46

@@ -1,42 +1,87 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Federico_Dami=C3=A1n_Schonborn?= <fdschonborn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] budgiePlugins.budgie-media-player-applet: init at 1.0.0-unstable-2023-12-31
-Date: Sun, 15 Oct 2023 05:07:28 +0000
-Message-ID: <261152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] budgiePlugins.budgie-media-player-applet: init at unstable-2023-12-31
+Date: Sun, 15 Oct 2023 05:07:29 +0000
+Message-ID: <261152.patch.7a77b67af31e@nixpkgs.nixlore.dev>
+In-Reply-To: <261152@nixpkgs.nixlore.dev>
+References: <261152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261152/commits/7a77b67af31ea52d5ddbc68db0e89b74fb924903
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Sets `PYTHONPATH` in the wrapper for Python plugins and adds the `budgie-media-player-applet` plugin.
-
-I am not sure if the way I'm exposing (the `passthru.requiredPythonModules` bit) and merging (the `lib.forEach plugins ...` bit) the Python dependencies is idiomatic enough, the rest of the code is taken from all the other `libpeas`-based apps but as far as I have seen no Python-based plugin is actually packaged for them yet.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Federico Damián Schonborn <fdschonborn@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261152
-base-commit: a64d9bf4fd139ceda4b4ab2a2d01ee175a6946f1
+ .../budgie-media-player-applet/default.nix    | 50 +++++++++++++++++++
+ pkgs/desktops/budgie/plugins/default.nix      |  1 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/desktops/budgie/plugins/budgie-media-player-applet/default.nix
+
+diff --git a/pkgs/desktops/budgie/plugins/budgie-media-player-applet/default.nix b/pkgs/desktops/budgie/plugins/budgie-media-player-applet/default.nix
+new file mode 100644
+index 000000000000..ffa7669c692d
+--- /dev/null
++++ b/pkgs/desktops/budgie/plugins/budgie-media-player-applet/default.nix
+@@ -0,0 +1,50 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, glib
++, meson
++, ninja
++, python3Packages
++}:
++
++stdenv.mkDerivation {
++  pname = "budgie-media-player-applet";
++  version = "unstable-2023-12-31";
++
++  src = fetchFromGitHub {
++    owner = "zalesyc";
++    repo = "budgie-media-player-applet";
++    rev = "24500be1e0a1f92968df80f8befdf896723ba8ee";
++    hash = "sha256-jQgkE6vv8PIcB0MJgfsQvzMRkkMU51Gqefoa2G6YJCw=";
++  };
++
++  nativeBuildInputs = [
++    glib # glib-compile-schemas
++    meson
++    ninja
++    python3Packages.wrapPython
++  ];
++
++  pythonPath = with python3Packages; [
++    pillow
++    requests
++  ];
++
++  postPatch = ''
++    substituteInPlace meson.build --replace "/usr" "$out"
++    substituteInPlace meson_post_install.py --replace '"/", "usr"' "\"$out\""
++  '';
++
++  postFixup = ''
++    buildPythonPath "$out $pythonPath"
++    patchPythonScript "$out/lib/budgie-desktop/plugins/budgie-media-player-applet/applet.py"
++  '';
++
++  meta = {
++    description = "Media Control Applet for the Budgie Panel";
++    homepage = "https://github.com/zalesyc/budgie-media-player-applet";
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ federicoschonborn ];
++  };
++}
+diff --git a/pkgs/desktops/budgie/plugins/default.nix b/pkgs/desktops/budgie/plugins/default.nix
+index e096802b6600..1958a8ef9ea2 100644
+--- a/pkgs/desktops/budgie/plugins/default.nix
++++ b/pkgs/desktops/budgie/plugins/default.nix
+@@ -1,4 +1,5 @@
+ { callPackage }: {
+   budgie-analogue-clock-applet = callPackage ./budgie-analogue-clock-applet { };
++  budgie-media-player-applet = callPackage ./budgie-media-player-applet { };
+   budgie-user-indicator-redux = callPackage ./budgie-user-indicator-redux { };
+ }

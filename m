@@ -1,43 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.types-requests: 2.31.0.8 -> 2.31.0.9
-Date: Sun, 15 Oct 2023 08:53:00 +0000
-Message-ID: <261173.c1763325371@nixpkgs.nixlore.dev>
-In-Reply-To: <261173@nixpkgs.nixlore.dev>
-References: <261173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cbmbasic: init at unstable-2022-12-18
+Date: Sun, 15 Oct 2023 08:54:09 +0000
+Message-ID: <261153.rc1359836167@nixpkgs.nixlore.dev>
+In-Reply-To: <261153.rc1359800116@nixpkgs.nixlore.dev>
+References: <261153@nixpkgs.nixlore.dev> <261153.rc1359800116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261173#issuecomment-1763325371
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261153#discussion_r1359836167
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 261173` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/cb/cbmbasic/package.nix b/pkgs/by-name/cb/cbmbasic/package.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +      echo 'PRINT"Hello, World!"' >> hello.bas;
+> +      chmod +x hello.bas
+> +
+> +      diff -U3 --color=auto <(cbmbasic ./hello.bas) <(echo -e "Hello, World!\r");
+> +
+> +      touch $out;
+> +    '';
+> +    interpreter = "${finalAttrs.finalPackage}/bin/cbmbasic";
 
-  4 packages failed to build:
-
-- python310Packages.pyarr
-- python310Packages.pyarr.dist
-- python311Packages.pyarr
-- python311Packages.pyarr.dist
-
-  18 packages built:
-
-- gphotos-sync
-- gphotos-sync.dist
-- python310Packages.djangorestframework-stubs
-- python310Packages.djangorestframework-stubs.dist
-- python310Packages.tabcmd
-- python310Packages.tabcmd.dist
-- python310Packages.types-requests
-- python310Packages.types-requests.dist
-- python310Packages.unstructured-api-tools
-- python310Packages.unstructured-api-tools.dist
-- python311Packages.djangorestframework-stubs
-- python311Packages.djangorestframework-stubs.dist
-- python311Packages.tabcmd
-- python311Packages.tabcmd.dist
-- python311Packages.types-requests
-- python311Packages.types-requests.dist
-- python311Packages.unstructured-api-tools
-- python311Packages.unstructured-api-tools.dist
+Which way is best? Does `.interpreter` have other uses?

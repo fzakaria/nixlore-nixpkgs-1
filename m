@@ -1,17 +1,19 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "Wulfsta" <Wulfsta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] krita: 5.1.5 -> 5.2.0
-Date: Sun, 15 Oct 2023 02:22:53 +0000
-Message-ID: <261138.r1678561108@nixpkgs.nixlore.dev>
-In-Reply-To: <261138@nixpkgs.nixlore.dev>
-References: <261138@nixpkgs.nixlore.dev>
+Subject: Feature request: libfive Python bindings
+Date: Sun, 15 Oct 2023 02:31:36 +0000
+Message-ID: <261141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261138#pullrequestreview-1678561108
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261141
+X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Currently, [libfive](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/libfive/default.nix) is not built with its Python bindings. Can these be built and exposed as a module?
 
-also relevant: #246247, #247777, fixes #261012
+@Hodapp87
+@KoviRobi
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/261141

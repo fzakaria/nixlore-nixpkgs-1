@@ -1,40 +1,66 @@
-From: "soyouzpanda" <soyouzpanda@users.noreply.github.com>
+From: "soyouzpanda" <soyouzpanda@soyouzpanda.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emulationstation: 2.0.1a -> 2.11.2
-Date: Sun, 15 Oct 2023 20:43:52 +0000
-Message-ID: <261276@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emulationstation: 2.0.1a -> 2.11.2
+Date: Sun, 15 Oct 2023 20:43:53 +0000
+Message-ID: <261276.patch.5610ab2caef2@nixpkgs.nixlore.dev>
+In-Reply-To: <261276@nixpkgs.nixlore.dev>
+References: <261276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261276/commits/5610ab2caef2d4fe489dbbdfab098e86a40a60e6
 X-GitHub-Login: soyouzpanda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updated emulationstation package from Aloshi's emulationstation (unmaintained) to RetroPie's emulationstation (lastest stable release)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261276
-base-commit: ca012a02bf8327be9e488546faecae5e05d7d749
+ .../emulators/emulationstation/default.nix    | 27 +++++++------------
+ 1 file changed, 9 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/applications/emulators/emulationstation/default.nix b/pkgs/applications/emulators/emulationstation/default.nix
+index 170a3c30e547..f0434ecdedf4 100644
+--- a/pkgs/applications/emulators/emulationstation/default.nix
++++ b/pkgs/applications/emulators/emulationstation/default.nix
+@@ -1,34 +1,25 @@
+ { lib, stdenv, fetchFromGitHub, pkg-config, cmake, curl, boost, eigen
+-, freeimage, freetype, libGLU, libGL, SDL2, alsa-lib, libarchive
+-, fetchpatch }:
++, freeimage, freetype, libGLU, libGL, rapidjson, SDL2, alsa-lib
++, vlc }:
+ 
+ stdenv.mkDerivation {
+   pname = "emulationstation";
+-  version = "2.0.1a";
++  version = "2.11.2";
+ 
+   src = fetchFromGitHub {
+-    owner = "Aloshi";
++    fetchSubmodules = true;
++    owner = "RetroPie";
+     repo = "EmulationStation";
+-    rev = "646bede3d9ec0acf0ae378415edac136774a66c5";
+-    sha256 = "0cm0sq2wri2l9cvab1l0g02za59q7klj0h3p028vr96n6njj4w9v";
++    rev = "cda7de687924c4c1ab83d6b0ceb88aa734fe6cfe";
++    hash = "sha256-J5h/578FVe4DXJx/AvpRnCIUpqBeFtmvFhUDYH5SErQ=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/Aloshi/EmulationStation/commit/49ccd8fc7a7b1dfd974fc57eb13317c42842f22c.patch";
+-      sha256 = "1v5d81l7bav0k5z4vybrc3rjcysph6lkm5pcfr6m42wlz7jmjw0p";
+-    })
+-  ];
+-
+-  postPatch = ''
+-    sed -i "7i #include <stack>" es-app/src/views/gamelist/ISimpleGameListView.h
+-  '';
+-
+   nativeBuildInputs = [ pkg-config cmake ];
+-  buildInputs = [ alsa-lib boost curl eigen freeimage freetype libarchive libGLU libGL SDL2 ];
++  buildInputs = [ alsa-lib boost curl eigen freeimage freetype libGLU libGL rapidjson SDL2 vlc ];
+ 
+   installPhase = ''
+     install -D ../emulationstation $out/bin/emulationstation
++    cp -r ../resources/ $out/bin/resources/
+   '';
+ 
+   meta = {

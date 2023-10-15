@@ -1,27 +1,27 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] teleport_13: 13.4.1 -> 13.4.3
-Date: Sun, 15 Oct 2023 20:34:00 +0000
-Message-ID: <261271.patch.fb9413b9402c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] teleport: 14.0.1 -> 14.0.3
+Date: Sun, 15 Oct 2023 20:34:01 +0000
+Message-ID: <261271.patch.433fdf4b78a4@nixpkgs.nixlore.dev>
 In-Reply-To: <261271@nixpkgs.nixlore.dev>
 References: <261271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261271/commits/fb9413b9402c687ce4b9bbd8d32cb5d307d08e2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261271/commits/433fdf4b78a47de96b275dfe4446baa13bf9ab51
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/teleport/13/Cargo.lock  | 4 ++--
- pkgs/servers/teleport/13/default.nix | 8 ++++----
+ pkgs/servers/teleport/14/Cargo.lock  | 4 ++--
+ pkgs/servers/teleport/14/default.nix | 8 ++++----
  2 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/servers/teleport/13/Cargo.lock b/pkgs/servers/teleport/13/Cargo.lock
-index b82c0b0e435f..d22467c3e7dc 100644
---- a/pkgs/servers/teleport/13/Cargo.lock
-+++ b/pkgs/servers/teleport/13/Cargo.lock
-@@ -1786,9 +1786,9 @@ dependencies = [
+diff --git a/pkgs/servers/teleport/14/Cargo.lock b/pkgs/servers/teleport/14/Cargo.lock
+index 8b18ac74ae70..c9b50a388b0b 100644
+--- a/pkgs/servers/teleport/14/Cargo.lock
++++ b/pkgs/servers/teleport/14/Cargo.lock
+@@ -1789,9 +1789,9 @@ dependencies = [
  
  [[package]]
  name = "webpki"
@@ -33,21 +33,21 @@ index b82c0b0e435f..d22467c3e7dc 100644
  dependencies = [
   "ring",
   "untrusted 0.7.1",
-diff --git a/pkgs/servers/teleport/13/default.nix b/pkgs/servers/teleport/13/default.nix
-index 58d682f52ac2..65cbed70d9cc 100644
---- a/pkgs/servers/teleport/13/default.nix
-+++ b/pkgs/servers/teleport/13/default.nix
+diff --git a/pkgs/servers/teleport/14/default.nix b/pkgs/servers/teleport/14/default.nix
+index 15a594ef13e6..71036da070ef 100644
+--- a/pkgs/servers/teleport/14/default.nix
++++ b/pkgs/servers/teleport/14/default.nix
 @@ -1,9 +1,9 @@
  { callPackage, ... }@args:
  callPackage ../generic.nix ({
--  version = "13.4.1";
--  hash = "sha256-wgSaek4eq5Jx9SZFenvdRSU1wEtfJHzTz9GdczzUU2w=";
--  vendorHash = "sha256-DesT18nV/SxOsKCC+Nt0hgtH7CRtRL0B5FQhE1J148I=";
--  yarnHash = "sha256-iyMcP9L6dwBhN8JL9eSVEzsXI2EOjfyxjF9Dm4Gs04s=";
-+  version = "13.4.3";
-+  hash = "sha256-x8G94jKycK3nYwqDA5RPc63GHIk9y4pHfSwSBqGBINk=";
-+  vendorHash = "sha256-Pb3eO9zqLgTD7otM7yGRWicQjvpIXg7xKV8Oc4yh8PA=";
-+  yarnHash = "sha256-GnoiLqzqGV0UZm5zePCDBUUX63NTIIo1dcxtiWQDPqc=";
+-  version = "14.0.1";
+-  hash = "sha256-esQwk2PFnk3/REzLr3ExtzEcUs2q4Tn/2KpfFWAx5uU=";
+-  vendorHash = "sha256-lzwrkW0dHxCHBSJjzNhXgq3Av8Zj8xEn3kfTRtT/q04=";
+-  yarnHash = "sha256-Y2dVxRyKPLD2xjwr0QqrKHf/4gnMCErmDzievu5zTGg=";
++  version = "14.0.3";
++  hash = "sha256-X+vekYmuTE7n22SH/z2GWO3wnBsIef1GEjR7WOJpjc8=";
++  vendorHash = "sha256-+R6f2HrlN/RLec83YutccDFJW6gq6HXbxoJVtxMgdp8=";
++  yarnHash = "sha256-udM4DNaTGiMkqfkllJjmT+Nk6PNbGUzT34ixQOhmScw=";
    cargoLock = {
      lockFile = ./Cargo.lock;
      outputHashes = {

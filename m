@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mailsend: fix parallel build failures
-Date: Sun, 15 Oct 2023 07:33:11 +0000
-Message-ID: <261169@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mailsend: fix parallel build failures
+Date: Sun, 15 Oct 2023 07:33:12 +0000
+Message-ID: <261169.patch.ae4f9722d95e@nixpkgs.nixlore.dev>
+In-Reply-To: <261169@nixpkgs.nixlore.dev>
+References: <261169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261169/commits/ae4f9722d95e1704efdbdb6154935ada9de24d40
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,30 +17,40 @@ Without the change parallel build fails as:
        > install flags: -j16 install
        > install -c -m 644 doc/mailsend.1.gz $out/share/man/man1
        > install: cannot create regular file '$out/share/man/man1': No such file or directory
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261169
-base-commit: f1e433beb824b1a537bf682ca408cfb4d1b25ff5
+ pkgs/tools/networking/mailsend/default.nix | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/networking/mailsend/default.nix b/pkgs/tools/networking/mailsend/default.nix
+index 13a6dc005dd8..ab1717da651a 100644
+--- a/pkgs/tools/networking/mailsend/default.nix
++++ b/pkgs/tools/networking/mailsend/default.nix
+@@ -1,4 +1,9 @@
+-{ lib, stdenv, fetchurl, openssl }:
++{ lib
++, stdenv
++, fetchurl
++, fetchpatch
++, openssl
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "mailsend";
+@@ -21,7 +26,17 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/muquit/mailsend/commit/960df6d7a11eef90128dc2ae660866b27f0e4336.patch";
+       sha256 = "0vz373zcfl19inflybfjwshcq06rvhx0i5g0f4b021cxfhyb1sm0";
+     })
++    # Pull fix pending upstream inclusion for parallel build failures:
++    #   https://github.com/muquit/mailsend/pull/165
++    (fetchpatch {
++      name = "parallel-install.patch";
++      url = "https://github.com/muquit/mailsend/commit/acd4ebedbce0e4af3c7b6632f905f73e642ca38c.patch";
++      hash = "sha256-p8tNnkU6cMopuP63kVtRbD9aenhzL1EAXlvvFh4fucE=";
++    })
+   ];
++
++  enableParallelBuilding = true;
++
+   meta = with lib; {
+     description = "CLI email sending tool";
+     license = licenses.bsd3;

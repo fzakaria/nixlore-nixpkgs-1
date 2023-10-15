@@ -1,30 +1,31 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] ddclient: set meta.mainProgram
-Date: Sun, 15 Oct 2023 16:01:57 +0000
-Message-ID: <261241.patch.6796985bbd6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nixos/ddclient: simplify with lib.getExe
+Date: Sun, 15 Oct 2023 16:01:58 +0000
+Message-ID: <261241.patch.d5b573520470@nixpkgs.nixlore.dev>
 In-Reply-To: <261241@nixpkgs.nixlore.dev>
 References: <261241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261241/commits/6796985bbd6c005a6d1383379dd750f0eae969e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261241/commits/d5b573520470256cc292a331286e7e96fa17098d
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To silence warning from lib.getExe.
 ---
- pkgs/tools/networking/ddclient/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/modules/services/networking/ddclient.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/networking/ddclient/default.nix b/pkgs/tools/networking/ddclient/default.nix
-index 9d8aa47e2552..6477c5b185c0 100644
---- a/pkgs/tools/networking/ddclient/default.nix
-+++ b/pkgs/tools/networking/ddclient/default.nix
-@@ -48,5 +48,6 @@ perlPackages.buildPerlPackage rec {
-     license = licenses.gpl2Plus;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ bjornfor ];
-+    mainProgram = "ddclient";
-   };
- }
+diff --git a/nixos/modules/services/networking/ddclient.nix b/nixos/modules/services/networking/ddclient.nix
+index 4985a2dd4b21..8f4fb0bc78d4 100644
+--- a/nixos/modules/services/networking/ddclient.nix
++++ b/nixos/modules/services/networking/ddclient.nix
+@@ -218,7 +218,7 @@ with lib;
+         inherit StateDirectory;
+         Type = "oneshot";
+         ExecStartPre = "!${pkgs.writeShellScript "ddclient-prestart" preStart}";
+-        ExecStart = "${lib.getBin cfg.package}/bin/ddclient -file /run/${RuntimeDirectory}/ddclient.conf";
++        ExecStart = "${lib.getExe cfg.package} -file /run/${RuntimeDirectory}/ddclient.conf";
+       };
+     };
+ 

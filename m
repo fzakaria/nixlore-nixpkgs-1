@@ -1,37 +1,55 @@
-From: "K900" <me@0upti.me>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsForQt5.sonnet: also build the hunspell backend
-Date: Sun, 15 Oct 2023 17:08:48 +0000
-Message-ID: <261249.patch.22dc5c7ee055@nixpkgs.nixlore.dev>
-In-Reply-To: <261249@nixpkgs.nixlore.dev>
-References: <261249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] woodpecker: 1.0.2 -> 1.0.3
+Date: Sun, 15 Oct 2023 17:08:51 +0000
+Message-ID: <261235.r1678831745@nixpkgs.nixlore.dev>
+In-Reply-To: <261235@nixpkgs.nixlore.dev>
+References: <261235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261249/commits/22dc5c7ee0558956faabf04cd035fa7f6408721c
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261235#pullrequestreview-1678831745
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are languages that don't have aspell dictionaries, so let's also build hunspell to cover both.
----
- pkgs/development/libraries/kde-frameworks/sonnet.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/kde-frameworks/sonnet.nix b/pkgs/development/libraries/kde-frameworks/sonnet.nix
-index 78aa189559fc..c0ed3f7d79ba 100644
---- a/pkgs/development/libraries/kde-frameworks/sonnet.nix
-+++ b/pkgs/development/libraries/kde-frameworks/sonnet.nix
-@@ -1,11 +1,11 @@
- { mkDerivation
- , extra-cmake-modules
--, aspell, qtbase, qttools
-+, aspell, hunspell, qtbase, qttools
- }:
- 
- mkDerivation {
-   pname = "sonnet";
-   nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [ aspell qttools ];
-+  buildInputs = [ aspell hunspell qttools ];
-   propagatedBuildInputs = [ qtbase ];
- }
+Result of `nixpkgs-review pr 261235` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- woodpecker-agent
+- woodpecker-cli
+- woodpecker-server
+
+-----
+
+Result of `nixpkgs-review pr 261235` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- woodpecker-agent
+- woodpecker-cli
+- woodpecker-server
+
+-----
+
+Result of `nixpkgs-review pr 261235` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- woodpecker-agent
+- woodpecker-cli
+- woodpecker-server
+
+-----
+
+Result of `nixpkgs-review pr 261235` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- woodpecker-agent
+- woodpecker-cli
+- woodpecker-server
+
+Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>

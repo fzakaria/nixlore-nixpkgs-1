@@ -1,15 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] retroarchFull: fix pcsx2 core installation
-Date: Sun, 15 Oct 2023 01:09:43 +0000
-Message-ID: <261068.merged.1697332183@nixpkgs.nixlore.dev>
-In-Reply-To: <261068@nixpkgs.nixlore.dev>
-References: <261068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: Honour NIX_BUILD_CORES in kernel module build
+Date: Sun, 15 Oct 2023 03:50:36 +0000
+Message-ID: <261078.r1678626425@nixpkgs.nixlore.dev>
+In-Reply-To: <261078@nixpkgs.nixlore.dev>
+References: <261078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261068
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261078#pullrequestreview-1678626425
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 0e1cff585c1a85aeab059d3109f66134a8f76935.
+Approved.
+
+https://github.com/search?q=repo%3Aopenzfs%2Fzfs%20TEST_JOBS&type=code
+
+Reviewed-by: Artturin <Artturin@users.noreply.github.com>

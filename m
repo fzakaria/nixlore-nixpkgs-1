@@ -1,15 +1,26 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/release: fixup evaluation of tested job (firefox)
-Date: Sun, 15 Oct 2023 06:56:41 +0000
-Message-ID: <261161.merged.1697353001@nixpkgs.nixlore.dev>
-In-Reply-To: <261161@nixpkgs.nixlore.dev>
-References: <261161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add auto-epp-go
+Date: Sun, 15 Oct 2023 06:56:43 +0000
+Message-ID: <261156.rc1359795637@nixpkgs.nixlore.dev>
+In-Reply-To: <261156.patch.f11793a088a8@nixpkgs.nixlore.dev>
+References: <261156@nixpkgs.nixlore.dev> <261156.patch.f11793a088a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261161
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261156#discussion_r1359795637
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5fba5181895efcd3ba79f89a5b8110a6cd41bc79.
+> diff --git a/pkgs/tools/system/auto-epp-go/default.nix b/pkgs/tools/system/auto-epp-go/default.nix
+> @@ -0,0 +1,28 @@
+> +{ stdenv, lib, fetchurl, autoPatchelfHook }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "auto-epp-go";
+> +  version = "0.1.1-1";
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/tfkhdyt/auto-epp-go/releases/download/v${version}/auto-epp-go-v${version}-linux-amd64.tar.gz";
+
+it's preferred to build from source, rather than package binaries

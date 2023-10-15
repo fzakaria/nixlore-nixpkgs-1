@@ -1,17 +1,21 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webcord: 4.4.3 -> 4.5.0
-Date: Sun, 15 Oct 2023 13:42:19 +0000
-Message-ID: <261143.c1763393666@nixpkgs.nixlore.dev>
-In-Reply-To: <261143@nixpkgs.nixlore.dev>
-References: <261143@nixpkgs.nixlore.dev>
+Subject: Re: buildNpmPackage: incomplete caching when a dep with same name is repeated in the lockfile
+Date: Sun, 15 Oct 2023 13:42:25 +0000
+Message-ID: <261137.c1763393692@nixpkgs.nixlore.dev>
+In-Reply-To: <261137@nixpkgs.nixlore.dev>
+References: <261137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261143#issuecomment-1763393666
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261137#issuecomment-1763393692
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks good
+I ran your tool on a parallel branch then pointed that PR to that branch.
 
-working webcord is good webcord
+The tool ran successfully and added integrity and resolved without issues but the same error still happens on build.
+
+I started the hashing from scratch commenting all out and letting nix show the right one then set and run again until everything was fetched.
+
+I submit these changes to the linked PR with the exact commit I used in my fork. Not much idea about what to try next.

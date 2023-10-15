@@ -1,91 +1,41 @@
-From: =?utf-8?q?Christina_S=C3=B8rensen?= <christina@cafkafk.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cbmbasic: init at unstable-2022-12-18
-Date: Sun, 15 Oct 2023 05:09:48 +0000
-Message-ID: <261153.patch.721c07b75082@nixpkgs.nixlore.dev>
-In-Reply-To: <261153@nixpkgs.nixlore.dev>
-References: <261153@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yosys-symbiflow: 1.20230808 -> 1.20230906
+Date: Sun, 15 Oct 2023 05:11:58 +0000
+Message-ID: <261154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261153/commits/721c07b7508237452aff16065995e5ae69d63e38
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261154
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Christina Sørensen <christina@cafkafk.com>
----
- pkgs/by-name/cb/cbmbasic/package.nix | 65 ++++++++++++++++++++++++++++
- 1 file changed, 65 insertions(+)
- create mode 100644 pkgs/by-name/cb/cbmbasic/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/cb/cbmbasic/package.nix b/pkgs/by-name/cb/cbmbasic/package.nix
-new file mode 100644
-index 000000000000..a7d6d841012f
---- /dev/null
-+++ b/pkgs/by-name/cb/cbmbasic/package.nix
-@@ -0,0 +1,65 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, runCommand
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "cbmbasic";
-+  version = "unstable-2022-12-18";
-+
-+  src = fetchFromGitHub {
-+    owner = "mist64";
-+    repo = "cbmbasic";
-+    rev = "352a313313dd0a15a47288c8f8031b54ac8c92a2";
-+    hash = "sha256-aA/ivRap+aDd2wi6KWXam9eP/21lOn6OWTeZ4i/S9Bs=";
-+  };
-+
-+  installPhase = ''
-+  runHook preInstall
-+
-+  mkdir -p $out/bin/
-+  mv cbmbasic $out/bin/
-+
-+  runHook postInstall
-+  '';
-+
-+  # NOTE: cbmbasic uses microsoft style linebreaks `\r\n`, and testing has to
-+  # accommodate that, else you get very cryptic diffs
-+  passthru = {
-+    tests.run = runCommand "cbmbasic-test-run" {
-+      nativeBuildInputs = [finalAttrs.finalPackage];
-+    } ''
-+      echo '#!${lib.getExe finalAttrs.finalPackage}' > helloI.bas;
-+      echo 'PRINT"Hello, World!"' >> helloI.bas;
-+      chmod +x helloI.bas
-+
-+      diff -U3 --color=auto <(./helloI.bas) <(echo -e "Hello, World!\r");
-+
-+      echo '#!/usr/bin/env cbmbasic' > hello.bas;
-+      echo 'PRINT"Hello, World!"' >> hello.bas;
-+      chmod +x hello.bas
-+
-+      diff -U3 --color=auto <(cbmbasic ./hello.bas) <(echo -e "Hello, World!\r");
-+
-+      touch $out;
-+    '';
-+  };
-+
-+  meta = with lib; {
-+    description = "Portable version of Commodore's version of Microsoft BASIC 6502 as found on the Commodore 64";
-+    longDescription = ''
-+      "Commodore BASIC" (cbmbasic) is a 100% compatible version of Commodore's
-+      version of Microsoft BASIC 6502 as found on the Commodore 64. You can use
-+      it in interactive mode or pass a BASIC file as a command line parameter.
-+
-+      This source does not emulate 6502 code; all code is completely native. On
-+      a 1 GHz CPU you get about 1000x speed compared to a 1 MHz 6502.
-+    '';
-+    homepage =  "https://github.com/mist64/cbmbasic";
-+    license = licenses.bsd2;
-+    maintainers = [ maintainers.cafkafk ];
-+    mainProgram = "cbmbasic";
-+    platforms = platforms.all;
-+  };
-+})
+The systemverilog plugin moved to a different project (synlig; I am preparing a [yosys-synlig plugin](https://github.com/hzeller/nixpkgs/commit/086ea3c4721e8bbde32bdaf07a72f8a6ee07044f) once #261128 is in).
+Difference in upstream since the last version is mostly just that the systemverilog is removed there (also, it does not compile anymore with latest yosys).
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/261154
+base-commit: 982b24c40e743793c966b47b3bb3699881489ae0

@@ -1,38 +1,196 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doublecmd: 1.1.2 -> 1.1.3
-Date: Sun, 15 Oct 2023 04:03:30 +0000
-Message-ID: <261149@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doublecmd: 1.1.2 -> 1.1.3
+Date: Sun, 15 Oct 2023 04:03:31 +0000
+Message-ID: <261149.patch.e09f478bb1bc@nixpkgs.nixlore.dev>
+In-Reply-To: <261149@nixpkgs.nixlore.dev>
+References: <261149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261149/commits/e09f478bb1bc6e64e47bc18875c9b131e067a258
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261149
-base-commit: 4a6dff8f83dd36e26e2c5771c9939cdd44fd292e
+ .../file-managers/doublecmd/default.nix       | 74 ------------------
+ pkgs/by-name/do/doublecmd/package.nix         | 75 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 3 files changed, 76 insertions(+), 75 deletions(-)
+ delete mode 100644 pkgs/applications/file-managers/doublecmd/default.nix
+ create mode 100644 pkgs/by-name/do/doublecmd/package.nix
+
+diff --git a/pkgs/applications/file-managers/doublecmd/default.nix b/pkgs/applications/file-managers/doublecmd/default.nix
+deleted file mode 100644
+index a7aafbbf3dbe..000000000000
+--- a/pkgs/applications/file-managers/doublecmd/default.nix
++++ /dev/null
+@@ -1,74 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, dbus
+-, fpc
+-, getopt
+-, glib
+-, lazarus
+-, libX11
+-, libqt5pas
+-, wrapQtAppsHook
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "doublecmd";
+-  version = "1.1.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "doublecmd";
+-    repo = "doublecmd";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-hRBF0Xl1SSoW+vbp9c1iCuFBVIzLtueNJaqoFMF8lJ4=";
+-  };
+-
+-  nativeBuildInputs = [
+-    fpc
+-    getopt
+-    lazarus
+-    wrapQtAppsHook
+-  ];
+-
+-  buildInputs = [
+-    dbus
+-    glib
+-    libX11
+-    libqt5pas
+-  ];
+-
+-  NIX_LDFLAGS = "--as-needed -rpath ${lib.makeLibraryPath finalAttrs.buildInputs}";
+-
+-  postPatch = ''
+-    patchShebangs build.sh install/linux/install.sh
+-    substituteInPlace build.sh \
+-      --replace '$(which lazbuild)' '"${lazarus}/bin/lazbuild --lazarusdir=${lazarus}/share/lazarus"'
+-    substituteInPlace install/linux/install.sh \
+-      --replace '$DC_INSTALL_PREFIX/usr' '$DC_INSTALL_PREFIX'
+-  '';
+-
+-  buildPhase = ''
+-    runHook preBuild
+-
+-    export HOME=$(mktemp -d)
+-    ./build.sh release qt5
+-
+-    runHook postBuild
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    install/linux/install.sh -I $out
+-
+-    runHook postInstall
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://doublecmd.sourceforge.io/";
+-    description = "Two-panel graphical file manager written in Pascal";
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ AndersonTorres ];
+-    platforms = with platforms; linux;
+-  };
+-})
+-# TODO: deal with other platforms too
+diff --git a/pkgs/by-name/do/doublecmd/package.nix b/pkgs/by-name/do/doublecmd/package.nix
+new file mode 100644
+index 000000000000..6135efc73c5d
+--- /dev/null
++++ b/pkgs/by-name/do/doublecmd/package.nix
+@@ -0,0 +1,75 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, dbus
++, fpc
++, getopt
++, glib
++, lazarus
++, libX11
++, libqt5pas
++, wrapQtAppsHook
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "doublecmd";
++  version = "1.1.3";
++
++  src = fetchFromGitHub {
++    owner = "doublecmd";
++    repo = "doublecmd";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-RKAIZNty+iXeMfsjDOlOyvngx4XU5CSEi0Wap21lFAI=";
++  };
++
++  nativeBuildInputs = [
++    fpc
++    getopt
++    lazarus
++    wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    dbus
++    glib
++    libX11
++    libqt5pas
++  ];
++
++  env.NIX_LDFLAGS = "--as-needed -rpath ${lib.makeLibraryPath finalAttrs.buildInputs}";
++
++  postPatch = ''
++    patchShebangs build.sh install/linux/install.sh
++    substituteInPlace build.sh \
++      --replace '$(which lazbuild)' '"${lazarus}/bin/lazbuild --lazarusdir=${lazarus}/share/lazarus"'
++    substituteInPlace install/linux/install.sh \
++      --replace '$DC_INSTALL_PREFIX/usr' '$DC_INSTALL_PREFIX'
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    export HOME=$(mktemp -d)
++    ./build.sh release qt5
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    install/linux/install.sh -I $out
++
++    runHook postInstall
++  '';
++
++  meta = {
++    homepage = "https://doublecmd.sourceforge.io/";
++    description = "Two-panel graphical file manager written in Pascal";
++    license = lib.licenses.gpl2Plus;
++    mainProgram = "doublecmd";
++    maintainers = with lib.maintainers; [ AndersonTorres ];
++    platforms = lib.platforms.linux;
++  };
++})
++# TODO: deal with other platforms too
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3ca4484cc844..1ba1c9759b6d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2917,7 +2917,7 @@ with pkgs;
+ 
+   clifm = callPackage ../applications/file-managers/clifm { };
+ 
+-  doublecmd = callPackage  ../applications/file-managers/doublecmd {
++  doublecmd = callPackage ../by-name/do/doublecmd/package.nix {
+     inherit (qt5) wrapQtAppsHook;
+   };
+ 

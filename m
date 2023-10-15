@@ -1,34 +1,24 @@
-From: "TimTechDev" <github@timtechdev.de>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minecraft-server: 1.20.1 -> 1.20.2
-Date: Sun, 15 Oct 2023 20:18:31 +0000
-Message-ID: <261264.patch.b992e7a73107@nixpkgs.nixlore.dev>
-In-Reply-To: <261264@nixpkgs.nixlore.dev>
-References: <261264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ldc: 1.34.0 -> 1.35.0, bump LLVM to 16
+Date: Sun, 15 Oct 2023 20:19:22 +0000
+Message-ID: <261247.c1763494330@nixpkgs.nixlore.dev>
+In-Reply-To: <261247@nixpkgs.nixlore.dev>
+References: <261247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261264/commits/b992e7a7310721a224d589ee9869173e97bb2256
-X-GitHub-Login: TimTechDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261247#issuecomment-1763494330
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/minecraft-servers/versions.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 261247` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/games/minecraft-servers/versions.json b/pkgs/games/minecraft-servers/versions.json
-index 142ef4e51c5d..67d2f4cab635 100644
---- a/pkgs/games/minecraft-servers/versions.json
-+++ b/pkgs/games/minecraft-servers/versions.json
-@@ -1,8 +1,8 @@
- {
-   "1.20": {
--    "url": "https://piston-data.mojang.com/v1/objects/84194a2f286ef7c14ed7ce0090dba59902951553/server.jar",
--    "sha1": "84194a2f286ef7c14ed7ce0090dba59902951553",
--    "version": "1.20.1",
-+    "url": "https://piston-data.mojang.com/v1/objects/5b868151bd02b41319f54c8d4061b8cae84e665c/server.jar",
-+    "sha1": "5b868151bd02b41319f54c8d4061b8cae84e665c",
-+    "version": "1.20.2",
-     "javaVersion": 17
-   },
-   "1.19": {
+  6 packages built:
+
+- Literate
+- dtools
+- dub
+- gtkd
+- ldc
+- rund

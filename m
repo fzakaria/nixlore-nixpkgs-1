@@ -1,15 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] samba: 4.18.6 -> 4.19.1, ldb: 2.7.2 -> 2.8.0
-Date: Sun, 15 Oct 2023 14:50:02 +0000
-Message-ID: <261079.c1763413257@nixpkgs.nixlore.dev>
-In-Reply-To: <261079@nixpkgs.nixlore.dev>
-References: <261079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] caprine-bin: 2.58.3 -> 2.59.1
+Date: Sun, 15 Oct 2023 15:06:02 +0000
+Message-ID: <261089.merged.1697382362@nixpkgs.nixlore.dev>
+In-Reply-To: <261089@nixpkgs.nixlore.dev>
+References: <261089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261079#issuecomment-1763413257
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261089
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, now I see. It is provided by `ldb` which is still at 2.7.2 and needs a bump to 2.8.0 to make it build again.
+Merged into release-23.05 as ad9a253a0d34f313707f9c25fb8c95c65b1c8882.

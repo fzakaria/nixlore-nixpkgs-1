@@ -1,39 +1,27 @@
-From: =?utf-8?q?Christina_S=C3=B8rensen?= <christina@cafkafk.com>
+From: "ramirez7" <ramirez7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] janet: 1.32.0 -> 1.32.1
-Date: Sun, 15 Oct 2023 03:05:13 +0000
-Message-ID: <261147.patch.39c060e64a49@nixpkgs.nixlore.dev>
-In-Reply-To: <261147@nixpkgs.nixlore.dev>
-References: <261147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] krita: 5.1.5 -> 5.2.0
+Date: Sun, 15 Oct 2023 03:05:45 +0000
+Message-ID: <261138.rc1359738484@nixpkgs.nixlore.dev>
+In-Reply-To: <261138.patch.7a40fdc288e6@nixpkgs.nixlore.dev>
+References: <261138@nixpkgs.nixlore.dev> <261138.patch.7a40fdc288e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261147/commits/39c060e64a49ead4c4bb136423966627c1ac47b4
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261138#discussion_r1359738484
+X-GitHub-Login: ramirez7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Christina Sørensen <christina@cafkafk.com>
----
- pkgs/development/interpreters/janet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/la/lager/package.nix b/pkgs/by-name/la/lager/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    cereal
+> +    immer
+> +    zug
+> +  ];
+> +  meta = with lib; {
+> +    homepage    = "https://github.com/arximboldi/lager";
+> +    description = "library for functional interactive c++ programs";
+> +    license     = licenses.lgpl3Plus;
 
-diff --git a/pkgs/development/interpreters/janet/default.nix b/pkgs/development/interpreters/janet/default.nix
-index 75d603050222..f186021eb3d6 100644
---- a/pkgs/development/interpreters/janet/default.nix
-+++ b/pkgs/development/interpreters/janet/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "janet";
--  version = "1.32.0";
-+  version = "1.32.1";
- 
-   src = fetchFromGitHub {
-     owner = "janet-lang";
-     repo = "janet";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-mdcaYRzoH+eAiVm5F54C2xU8iqNdxWFFufFg4/WbpTA=";
-+    hash = "sha256-24d9N59pTfQATWmAZN4dAFT8RTTlUlBPKokcQ/Fd2No=";
-   };
- 
-   postPatch = ''
+This is the Nix from the `lager` repo, but the license they have there is wrong (the library is MIT)

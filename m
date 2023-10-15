@@ -1,17 +1,15 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] github-runner: 2.309.0 -> 2.310.2
-Date: Sun, 15 Oct 2023 19:24:22 +0000
-Message-ID: <261254.r1678848924@nixpkgs.nixlore.dev>
-In-Reply-To: <261254@nixpkgs.nixlore.dev>
-References: <261254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Gerbil 0.18
+Date: Sun, 15 Oct 2023 19:27:35 +0000
+Message-ID: <261120.c1763482357@nixpkgs.nixlore.dev>
+In-Reply-To: <261120@nixpkgs.nixlore.dev>
+References: <261120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261254#pullrequestreview-1678848924
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261120#issuecomment-1763482357
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: newAM <newAM@users.noreply.github.com>
+Well, you have the power to make a choice from both sides. If on the upstream side you want to support OS version of find on macOS anyway in a bugfix release, then we can just use the same in Nixpkgs. If on the upstream side you prefer to recommend installing `gfind`, we can follow this and pass it on Nixpkgs side.

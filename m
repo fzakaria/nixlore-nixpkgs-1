@@ -1,31 +1,15 @@
-From: "liketechnik" <liketechnik@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mktemp: fix parallel installing
-Date: Sun, 15 Oct 2023 09:58:09 +0000
-Message-ID: <261170.r1678763710@nixpkgs.nixlore.dev>
-In-Reply-To: <261170@nixpkgs.nixlore.dev>
-References: <261170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treefmt: 0.6.0 -> 0.6.1
+Date: Sun, 15 Oct 2023 10:26:52 +0000
+Message-ID: <261178.merged.1697365612@nixpkgs.nixlore.dev>
+In-Reply-To: <261178@nixpkgs.nixlore.dev>
+References: <261178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261170#pullrequestreview-1678763710
-X-GitHub-Login: liketechnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261178
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-##### Reviewed points
-
-- [x] package build on x86_64-linux
-- [x] executables tested on x86_64-linux
-- [x] all depending packages build
-- [x] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed
-- [x] patches that are remotely available are fetched rather than vendored
-
-##### Possible improvements
-
-- package has no maintainer
-
-##### Comments
-
-Reviewed-by: liketechnik <liketechnik@users.noreply.github.com>
+Merged into master as 7c3f01bd16864061d95a6310bd911311f744860d.

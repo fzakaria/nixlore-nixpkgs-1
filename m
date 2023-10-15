@@ -1,128 +1,45 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "nek0" <nek0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: buildNpmPackage: incomplete caching when a dep with same name is repeated in the lockfile
-Date: Sun, 15 Oct 2023 02:05:15 +0000
-Message-ID: <261137@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] krita: 5.1.5 -> 5.2.0
+Date: Sun, 15 Oct 2023 02:09:10 +0000
+Message-ID: <261138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261137
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261138
+X-GitHub-Login: nek0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-A clear and concise description of what the bug is.
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Try to build bruno (I will show my partial derivation right below)
-2. See that it fails with ENOTCACHED for js-yaml
+This Pull request bumps the version of `krita` to the newest stable version (5.2.0).
+Additionally the following dependencies have been initialized in the following version:
 
-### Expected behavior
-Build not failing at npm install time
+- `zug` at 0.1.0
+- `lager` at 0.1.0
+- `kseexpr`at 4.0.4.0
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
+## Things done
 
-### Additional context
-
-Code for bruno (would be stored in `pkgs/by-name/br/bruno/package.nix`
-```nix
-{ lib
-
-, fetchFromGitHub
-, buildNpmPackage
-, nix-update-script
-, electron_25-bin
-}:
-
-buildNpmPackage rec {
-  pname = "bruno";
-  version = "0.20.0";
-
-  src = fetchFromGitHub {
-    owner = "usebruno";
-    repo = "bruno";
-    rev = "master";
-    hash = "sha256-jwFzvOQhUDDK/5BK2rKdTB6xuFkvzQnGBTTXIifajUE=";
-    # rev = "v${version}";
-    # hash = "sha256-NaA7WO/DfETnFEDKRdojcZgSgNrNTbFFIffSxXxbBG4=";
-  };
-
-  buildInputs = [
-    electron_25-bin
-  ];
-
-  npmDepsHash = "sha256-13gHlz+MjPRHiy/fvauSxoHVHJ7pULLAL9/r77ZLYWk=";
-  # npmDepsHash = "sha256-s/BqHfpZJu1kB8FCXcPTyUCeduaFbt0Tuk959YL4mvA=";
-  npmWorkspace = "packages/bruno-electron";
-  # npmPackFlags = [ "--ignore-scripts" ];
-
-  # installPhase = ''
-  #   runHook preInstall
-  #   mkdir -p "$out/bin"
-  #   cp -R opt $out
-  #   cp -R "usr/share" "$out/share"
-  #   ln -s "$out/opt/Bruno/bruno" "$out/bin/bruno"
-  #   chmod -R g-w "$out"
-  #   runHook postInstall
-  # '';
-
-  postFixup = ''
-    substituteInPlace "$out/share/applications/bruno.desktop" \
-      --replace "/opt/Bruno/bruno" "$out/bin/bruno"
-  '';
-
-  passthru.updateScript = nix-update-script { };
-
-  meta = with lib; {
-    description = "Open-source IDE For exploring and testing APIs.";
-    homepage = "https://www.usebruno.com";
-    license = licenses.mit;
-    maintainers = with maintainers; [ water-sucks lucasew ];
-    platforms = [ "x86_64-linux" ];
-  };
-}
-```
-Logs of the derivation:
-```
-unpacking sources
-unpacking source archive /nix/store/ba8cq54na1ayg5f40lgbdvp21q170r9r-source
-source root is source
-patching sources
-Executing npmConfigHook
-Configuring npm
-Validating consistency between /build/source/package-lock.json and /nix/store/fzmdc4kw06yrrd2bz124s83idd8hfmx2-bruno-0.20.0-npm-deps/package-lock.json
-Installing dependencies
-npm ERR! code ENOTCACHED
-npm ERR! request to https://registry.npmjs.org/js-yaml failed: cache mode is 'only-if-cached' but no cached response is available.
-
-npm ERR! Log files were not written due to an error writing to the directory: /nix/store/fzmdc4kw06yrrd2bz124s83idd8hfmx2-bruno-0.20.0-npm-deps/_logs
-npm ERR! You can rerun the command with `--loglevel=verbose` to see the logs in your terminal
-
-ERROR: npm failed to install dependencies
-
-Here are a few things you can try, depending on the error:
-1. Set `makeCacheWritable = true`
-  Note that this won't help if npm is complaining about not being able to write to the logs directory -- look above that for the actual error.
-2. Set `npmFlags = [ "--legacy-peer-deps" ]`
-```
-Note that `js-yaml` is referenced 6 times in the lockfile.
-
-I tested with a few versions from 0.18 to master. Same issue.
-
-### Notify maintainers
-@water-sucks as also a maintainer of bruno
-@winterqt from git blame
-@sternenseemann from git blame
-@lilyinstarlight from git blame
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/261137
+GitHub: https://github.com/NixOS/nixpkgs/pull/261138
+base-commit: c1778d5d16fc2004b2cecfc714bd75c2bc758234

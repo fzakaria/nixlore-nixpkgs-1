@@ -1,43 +1,42 @@
 From: "Janik H." <janik@aq0.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] octodns-providers.powerdns: init at 0.0.5
-Date: Sun, 15 Oct 2023 20:21:07 +0000
-Message-ID: <261266.patch.fa8bd5fd41ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] octodns-providers.bind: init at 0.0.5
+Date: Sun, 15 Oct 2023 20:21:08 +0000
+Message-ID: <261266.patch.b063d25df60d@nixpkgs.nixlore.dev>
 In-Reply-To: <261266@nixpkgs.nixlore.dev>
 References: <261266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261266/commits/fa8bd5fd41ea279b55d205ec03fa197ca5935e6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261266/commits/b063d25df60d1636bee05ff88dbd3607b078c44b
 X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../octodns/providers/powerdns/default.nix    | 53 +++++++++++++++++++
+ .../octodns/providers/bind/default.nix        | 51 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/tools/networking/octodns/providers/powerdns/default.nix
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/tools/networking/octodns/providers/bind/default.nix
 
-diff --git a/pkgs/tools/networking/octodns/providers/powerdns/default.nix b/pkgs/tools/networking/octodns/providers/powerdns/default.nix
+diff --git a/pkgs/tools/networking/octodns/providers/bind/default.nix b/pkgs/tools/networking/octodns/providers/bind/default.nix
 new file mode 100644
-index 000000000000..68ddc56112b2
+index 000000000000..46631ebd8e15
 --- /dev/null
-+++ b/pkgs/tools/networking/octodns/providers/powerdns/default.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/tools/networking/octodns/providers/bind/default.nix
+@@ -0,0 +1,51 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
 +, octodns
 +, pytestCheckHook
 +, pythonOlder
-+, requests
-+, requests-mock
++, dnspython
 +, setuptools
 +, wheel
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "octodns-powerdns";
++  pname = "octodns-bind";
 +  version = "0.0.5";
 +  pyproject = true;
 +
@@ -45,9 +44,9 @@ index 000000000000..68ddc56112b2
 +
 +  src = fetchFromGitHub {
 +    owner = "octodns";
-+    repo = "octodns-powerdns";
++    repo = "octodns-bind";
 +    rev = "v${version}";
-+    hash = "sha256-jt0+JnpCgvsoqMcC9mANX7uq2WPTiI2JQjwQi7LGWj0=";
++    hash = "sha256-0ia/xYarrOiLZa8KU0s5wtCGtXIyxSl6OcwNkSJb/rA=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -57,35 +56,34 @@ index 000000000000..68ddc56112b2
 +
 +  propagatedBuildInputs = [
 +    octodns
-+    requests
++    dnspython
 +  ];
 +
 +  env.OCTODNS_RELEASE = 1;
 +
-+  pythonImportsCheck = [ "octodns_powerdns" ];
++  pythonImportsCheck = [ "octodns_bind" ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+    requests-mock
 +  ];
 +
 +  meta = with lib; {
-+    description = "PowerDNS API provider for octoDNS";
-+    homepage = "https://github.com/octodns/octodns-powerdns/";
-+    changelog = "https://github.com/octodns/octodns-powerdns/blob/${src.rev}/CHANGELOG.md";
++    description = " RFC compliant (Bind9) provider for octoDNS";
++    homepage = "https://github.com/octodns/octodns-bind";
++    changelog = "https://github.com/octodns/octodns-bind/blob/${src.rev}/CHANGELOG.md";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ janik ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 65f67ecff6a4..fcb02a786960 100644
+index fcb02a786960..a332cd7faacf 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -827,6 +827,7 @@ with pkgs;
+@@ -826,6 +826,7 @@ with pkgs;
+   octodns = python3Packages.callPackage ../tools/networking/octodns { };
  
    octodns-providers = recurseIntoAttrs {
++    bind = python3Packages.callPackage ../tools/networking/octodns/providers/bind { };
      hetzner = python3Packages.callPackage ../tools/networking/octodns/providers/hetzner { };
-+    powerdns = python3Packages.callPackage ../tools/networking/octodns/providers/powerdns { };
+     powerdns = python3Packages.callPackage ../tools/networking/octodns/providers/powerdns { };
    };
- 
-   octosuite = callPackage ../tools/security/octosuite { };

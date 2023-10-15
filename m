@@ -1,45 +1,82 @@
-From: "nek0" <nek0@users.noreply.github.com>
+From: "nek0" <nek0@nek0.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] krita: 5.1.5 -> 5.2.0
-Date: Sun, 15 Oct 2023 02:09:10 +0000
-Message-ID: <261138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] kseexpr: init at 4.0.4.0
+Date: Sun, 15 Oct 2023 02:09:11 +0000
+Message-ID: <261138.patch.a0dd067cb360@nixpkgs.nixlore.dev>
+In-Reply-To: <261138@nixpkgs.nixlore.dev>
+References: <261138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261138/commits/a0dd067cb3602cf46cb70eb51b4a2efa30128c01
 X-GitHub-Login: nek0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This Pull request bumps the version of `krita` to the newest stable version (5.2.0).
-Additionally the following dependencies have been initialized in the following version:
-
-- `zug` at 0.1.0
-- `lager` at 0.1.0
-- `kseexpr`at 4.0.4.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261138
-base-commit: c1778d5d16fc2004b2cecfc714bd75c2bc758234
+ pkgs/by-name/ks/kseexpr/cmake_libdir.patch | 13 ++++++++
+ pkgs/by-name/ks/kseexpr/package.nix        | 36 ++++++++++++++++++++++
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/by-name/ks/kseexpr/cmake_libdir.patch
+ create mode 100644 pkgs/by-name/ks/kseexpr/package.nix
+
+diff --git a/pkgs/by-name/ks/kseexpr/cmake_libdir.patch b/pkgs/by-name/ks/kseexpr/cmake_libdir.patch
+new file mode 100644
+index 000000000000..f98d5bab93cc
+--- /dev/null
++++ b/pkgs/by-name/ks/kseexpr/cmake_libdir.patch
+@@ -0,0 +1,13 @@
++diff --git a/cmake/kseexpr.pc.in b/cmake/kseexpr.pc.in
++index 4b9f15f..fc76153 100644
++--- a/cmake/kseexpr.pc.in
+++++ b/cmake/kseexpr.pc.in
++@@ -5,7 +5,7 @@
++ 
++ # pkg-config file for KSeExpr
++ prefix=@CMAKE_INSTALL_PREFIX@
++-libdir=${prefix}/@CMAKE_INSTALL_LIBDIR@
+++libdir=@CMAKE_INSTALL_FULL_LIBDIR@
++ includedir=${prefix}/include
++ 
++ Name: KSeExpr
+diff --git a/pkgs/by-name/ks/kseexpr/package.nix b/pkgs/by-name/ks/kseexpr/package.nix
+new file mode 100644
+index 000000000000..59eb61a4e02e
+--- /dev/null
++++ b/pkgs/by-name/ks/kseexpr/package.nix
+@@ -0,0 +1,36 @@
++{ stdenv, lib
++, fetchFromGitLab
++, sd
++, cmake
++, qt5
++, libsForQt5
++, bison, flex, llvm, extra-cmake-modules
++}:
++
++
++stdenv.mkDerivation rec {
++  pname = "kseexpr";
++  version = "4.0.4.0";
++  src = fetchFromGitLab {
++    domain = "invent.kde.org";
++    owner = "graphics";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-XjFGAN7kK2b0bLouYG3OhajhOQk4AgC4EQRzseccGCE=";
++  };
++  patches = [
++    # see https://github.com/NixOS/nixpkgs/issues/144170
++    ./cmake_libdir.patch
++  ];
++  buildInputs = [
++    qt5.qtbase
++    bison flex llvm libsForQt5.ki18n
++  ];
++  nativeBuildInputs = [ cmake qt5.wrapQtAppsHook extra-cmake-modules ];
++  meta = with lib; {
++    homepage    = "https://invent.kde.org/graphics/kseexpr";
++    description = "An embeddable expression evaluation engine";
++    maintainers = with maintainers; [ nek0 ];
++    license     = licenses.lgpl3Plus;
++  };
++}

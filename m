@@ -1,55 +1,70 @@
 From: "Armando Ramirez" <armando.m.ramirez@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] immer
-Date: Sun, 15 Oct 2023 03:03:39 +0000
-Message-ID: <261146.patch.375b02346ad0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] zug
+Date: Sun, 15 Oct 2023 03:03:40 +0000
+Message-ID: <261146.patch.c4d42f389568@nixpkgs.nixlore.dev>
 In-Reply-To: <261146@nixpkgs.nixlore.dev>
 References: <261146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261146/commits/375b02346ad08ddb7951f58e710b9e56d85719d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261146/commits/c4d42f3895683b831b7efd33a59cb4ceadfcbeec
 X-GitHub-Login: ramirez7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/krita/generic.nix | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
+https://github.com/NixOS/nixpkgs/pull/247777
 
-diff --git a/pkgs/applications/graphics/krita/generic.nix b/pkgs/applications/graphics/krita/generic.nix
-index 507aaf0f7686..68b4a3c434bf 100644
---- a/pkgs/applications/graphics/krita/generic.nix
-+++ b/pkgs/applications/graphics/krita/generic.nix
-@@ -1,8 +1,8 @@
--{ mkDerivation, lib, stdenv, fetchpatch, makeWrapper, fetchurl, cmake, extra-cmake-modules
-+{ mkDerivation, lib, stdenv, makeWrapper, fetchurl, cmake, extra-cmake-modules
- , karchive, kconfig, kwidgetsaddons, kcompletion, kcoreaddons
- , kguiaddons, ki18n, kitemmodels, kitemviews, kwindowsystem
- , kio, kcrash, breeze-icons
--, boost, libraw, fftw, eigen, exiv2, libheif, lcms2, gsl, openexr, giflib, libjxl
-+, boost, immer, libraw, fftw, eigen, exiv2, libheif, lcms2, gsl, openexr, giflib, libjxl
- , openjpeg, opencolorio, xsimd, poppler, curl, ilmbase, libmypaint, libwebp
- , qtmultimedia, qtx11extras, quazip
- , python3Packages
-@@ -21,20 +21,12 @@ mkDerivation rec {
-     inherit sha256;
-   };
+cherry-picked from cd804caf4899fa3d1dd364e8349b978eb694f440
+---
+ pkgs/development/libraries/zug/default.nix | 28 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/libraries/zug/default.nix
+
+diff --git a/pkgs/development/libraries/zug/default.nix b/pkgs/development/libraries/zug/default.nix
+new file mode 100644
+index 000000000000..86ffaa693325
+--- /dev/null
++++ b/pkgs/development/libraries/zug/default.nix
+@@ -0,0 +1,28 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++}:
++
++stdenv.mkDerivation rec {
++  pname = "zug";
++  version = "0.1.0";
++
++  src = fetchFromGitHub {
++    owner = "arximboldi";
++    repo = "zug";
++    rev = "v${version}";
++    hash = "sha256-7xTMDhPIx1I1PiYNanGUsK8pdrWuemMWM7BW+NQs2BQ=";
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  meta = with lib; {
++    description = "Transducers for C++ — Clojure style higher order push/pull sequence transformations";
++    homepage = "https://github.com/arximboldi/zug";
++    changelog = "https://github.com/arximboldi/zug/releases/tag/v${version}";
++    license = licenses.boost;
++    maintainers = with maintainers; [ sifmelcara ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8f3087038877..5cde7425d9c4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25741,6 +25741,8 @@ with pkgs;
  
--  patches = [
--    (fetchpatch {
--      name = "exiv2-0.28.patch";
--      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/krita/-/raw/acd9a818660e86b14a66fceac295c2bab318c671/exiv2-0.28.patch";
--      hash = "sha256-iD2pyid513ThJVeotUlVDrwYANofnEiZmWINNUm/saw=";
--    })
--  ];
--
-   nativeBuildInputs = [ cmake extra-cmake-modules python3Packages.sip makeWrapper ];
+   zix = callPackage ../development/libraries/audio/zix { };
  
-   buildInputs = [
-     karchive kconfig kwidgetsaddons kcompletion kcoreaddons kguiaddons
-     ki18n kitemmodels kitemviews kwindowsystem kio kcrash breeze-icons
--    boost libraw fftw eigen exiv2 lcms2 gsl openexr libheif giflib libjxl
-+    boost immer libraw fftw eigen exiv2 lcms2 gsl openexr libheif giflib libjxl
-     openjpeg opencolorio poppler curl ilmbase libmypaint libwebp
-     qtmultimedia qtx11extras quazip
-     python3Packages.pyqt5
++  zug = callPackage ../development/libraries/zug { };
++
+   zz = callPackage ../development/compilers/zz { };
+ 
+   zziplib = callPackage ../development/libraries/zziplib { };

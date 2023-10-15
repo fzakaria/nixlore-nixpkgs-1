@@ -1,40 +1,91 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnufdisk: 2.0.0a -> 2.0.0a1
-Date: Sun, 15 Oct 2023 21:21:26 +0000
-Message-ID: <261283@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnufdisk: 2.0.0a -> 2.0.0a1
+Date: Sun, 15 Oct 2023 21:21:27 +0000
+Message-ID: <261283.patch.3ef85e7ba962@nixpkgs.nixlore.dev>
+In-Reply-To: <261283@nixpkgs.nixlore.dev>
+References: <261283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261283/commits/3ef85e7ba96296cea87233868e62232d4c1b54df
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Well, it was released in 2011... Should I just drop the package?
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261283
-base-commit: 41103bd7b8ee35d11c3b217ad6e0e0b64b4a87e6
+ pkgs/tools/system/fdisk/default.nix | 49 ++++++++++++++++++++++-------
+ 1 file changed, 38 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/tools/system/fdisk/default.nix b/pkgs/tools/system/fdisk/default.nix
+index e12fedd6eec9..b48108ea76c4 100644
+--- a/pkgs/tools/system/fdisk/default.nix
++++ b/pkgs/tools/system/fdisk/default.nix
+@@ -1,30 +1,57 @@
+-{ fetchurl, lib, stdenv, parted, libuuid, gettext, guile }:
++{ lib
++, stdenv
++, fetchurl
++, gettext
++, guile
++, libuuid
++, parted
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnufdisk";
+-  version = "2.0.0a"; # .0a1 seems broken, see https://lists.gnu.org/archive/html/bug-fdisk/2012-09/msg00000.html
++  version = "2.0.0a1";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/fdisk/gnufdisk-${version}.tar.gz";
+-    sha256 = "04nd7civ561x2lwcmxhsqbprml3178jfc58fy1v7hzqg5k4nbhy3";
++    hash = "sha256-yWPYTf8RxBIQ//mUdC6fkKct/csEgbzEtTAiPtNRH7U=";
+   };
+ 
+-  buildInputs = [ parted libuuid gettext guile ];
++  postPatch = ''
++    sed -i "s/gnufdisk-common.h .*/\n/g" backend/configure
++  '';
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    gettext
++    guile
++  ];
++
++  buildInputs = [
++    guile
++    libuuid
++    parted
++  ];
++
++  env.NIX_CFLAGS_COMPILE = lib.concatStringsSep " " [
++    "-I../common/include"
++    "-I../debug/include"
++    "-I../exception/include"
++  ];
+ 
+   doCheck = true;
+ 
+   meta = {
+     description = "A command-line disk partitioning tool";
+-
+     longDescription = ''
+-      GNU fdisk provides alternatives to util-linux fdisk and util-linux
+-      cfdisk.  It uses GNU Parted.
++      GNU fdisk provides a GNU version of the common disk partitioning tool
++      fdisk.  fdisk is used for the creation and manipulation of disk partition
++      tables, and it understands a variety of different formats.
+     '';
+-
+-    license = lib.licenses.gpl3Plus;
+-
+     homepage = "https://www.gnu.org/software/fdisk/";
+-
++    license = lib.licenses.gpl3Plus;
++    mainProgram = "gnufdisk";
++    maintainers = [ lib.maintainers.wegank ];
+     platforms = lib.platforms.linux;
+   };
+ }

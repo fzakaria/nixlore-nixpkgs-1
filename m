@@ -1,56 +1,55 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] catppuccin: add plymouth
-Date: Sun, 15 Oct 2023 15:28:47 +0000
-Message-ID: <261233.patch.de49edcaa4b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] catppuccin: add hyprland
+Date: Sun, 15 Oct 2023 15:28:48 +0000
+Message-ID: <261233.patch.ae8c7194091c@nixpkgs.nixlore.dev>
 In-Reply-To: <261233@nixpkgs.nixlore.dev>
 References: <261233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261233/commits/de49edcaa4b543bafaa88b9c5d58714ac773269a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261233/commits/ae8c7194091c46e710dd96a608f530d9642e887a
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/themes/catppuccin/default.nix | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+ pkgs/data/themes/catppuccin/default.nix | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/data/themes/catppuccin/default.nix b/pkgs/data/themes/catppuccin/default.nix
-index a84f10451412..ab3711f9315a 100644
+index ab3711f9315a..64e42b856819 100644
 --- a/pkgs/data/themes/catppuccin/default.nix
 +++ b/pkgs/data/themes/catppuccin/default.nix
 @@ -1,5 +1,5 @@
  let
--  validThemes = [ "bat" "bottom" "btop" "k9s" "kvantum" "lazygit" ];
-+  validThemes = [ "bat" "bottom" "btop" "k9s" "kvantum" "lazygit" "plymouth" ];
+-  validThemes = [ "bat" "bottom" "btop" "k9s" "kvantum" "lazygit" "plymouth" ];
++  validThemes = [ "bat" "bottom" "btop" "hyprland" "k9s" "kvantum" "lazygit" "plymouth" ];
  in
  { fetchFromGitHub
  , lib
-@@ -63,6 +63,14 @@ let
-       rev = "0543c28e8af1a935f8c512ad9451facbcc17d8a8";
-       hash = "sha256-OVihY5E+elPKag2H4RyWiSv+MdIqHtfGNM3/1u2ik6U=";
+@@ -40,6 +40,14 @@ let
+       hash = "sha256-J3UezOQMDdxpflGax0rGBF/XMiKqdqZXuX4KMVGTxFk=";
      };
-+
-+    plymouth = fetchFromGitHub {
-+      name = "plymouth";
-+      owner = "catppuccin";
-+      repo = "plymouth";
-+      rev = "d4105cf336599653783c34c4a2d6ca8c93f9281c";
-+      hash = "sha256-quBSH8hx3gD7y1JNWAKQdTk3CmO4t1kVo4cOGbeWlNE=";
-+    };
-   };
- in
- lib.checkListOfEnum "${pname}: variant" validVariants [ variant ]
-@@ -113,6 +121,11 @@ stdenvNoCC.mkDerivation {
-     cp "${sources.lazygit}/themes/${variant}/${variant}-${accent}.yml" "$out/lazygit/themes/"
-     cp "${sources.lazygit}/themes-mergable/${variant}/${variant}-${accent}.yml" "$out/lazygit/themes-mergable/"
  
-+  '' + lib.optionalString (lib.elem "plymouth" themeList) ''
-+    mkdir -p $out/share/plymouth/themes/catppuccin-${variant}
-+    cp ${sources.plymouth}/themes/catppuccin-${variant}/* $out/share/plymouth/themes/catppuccin-${variant}
-+    sed -i 's:\(^ImageDir=\)/usr:\1'"$out"':' $out/share/plymouth/themes/catppuccin-${variant}/catppuccin-${variant}.plymouth
++    hyprland = fetchFromGitHub {
++      name = "hyprland";
++      owner = "catppuccin";
++      repo = "hyprland";
++      rev = "v1.2";
++      hash = "sha256-07B5QmQmsUKYf38oWU3+2C6KO4JvinuTwmW1Pfk8CT8=";
++    };
 +
-   '' + ''
-     runHook postInstall
-   '';
+     k9s = fetchFromGitHub {
+       name = "k9s";
+       owner = "catppuccin";
+@@ -108,6 +116,10 @@ stdenvNoCC.mkDerivation {
+     mkdir -p $out/bottom
+     cp "${sources.bottom}/themes/${variant}.toml" "$out/bottom/"
+ 
++  '' + lib.optionalString (lib.elem "hyprland" themeList) ''
++    mkdir -p $out/hyprland
++    cp "${sources.hyprland}/themes/${variant}.conf" "$out/hyprland/"
++
+   '' + lib.optionalString (lib.elem "k9s" themeList) ''
+     mkdir -p $out/k9s
+     cp "${sources.k9s}/dist/${variant}.yml" "$out/k9s/"

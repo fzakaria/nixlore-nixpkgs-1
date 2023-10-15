@@ -1,15 +1,20 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildNpmPackage: incomplete caching when a dep with same name is repeated in the lockfile
-Date: Sun, 15 Oct 2023 13:43:33 +0000
-Message-ID: <261137.c1763393925@nixpkgs.nixlore.dev>
-In-Reply-To: <261137@nixpkgs.nixlore.dev>
-References: <261137@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] nixos/prometheus: fix cross-compilation
+Date: Sun, 15 Oct 2023 13:44:17 +0000
+Message-ID: <261221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261137#issuecomment-1763393925
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261221
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, alright. I'll take a look at your PR a bit later today then. Thanks!
+Bot-based backport to `release-23.05`, triggered by a label in #261074.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/261221
+base-commit: 768247bd83c10b9858996d41113f3d974b539902

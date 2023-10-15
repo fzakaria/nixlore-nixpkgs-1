@@ -1,25 +1,17 @@
-From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: syncat
-Date: Sun, 15 Oct 2023 13:41:12 +0000
-Message-ID: <261220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webcord: 4.4.3 -> 4.5.0
+Date: Sun, 15 Oct 2023 13:42:19 +0000
+Message-ID: <261143.c1763393666@nixpkgs.nixlore.dev>
+In-Reply-To: <261143@nixpkgs.nixlore.dev>
+References: <261143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261220
-X-GitHub-Login: Freed-Wu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261143#issuecomment-1763393666
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+looks good
 
-syncat is a pager like bat, however, it uses tree-sitter to parse.
-
-**Metadata**
-
-* homepage URL: https://github.com/foxfriends/syncat
-* source URL: https://github.com/foxfriends/syncat
-* license: mit, bsd, gpl2+ , ...
-* platforms: unix, linux, darwin, ...
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/261220
+working webcord is good webcord

@@ -1,18 +1,20 @@
-From: "keldu" <keldu@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ginkgo-hpc: init at 1.6.0
-Date: Sun, 15 Oct 2023 12:07:19 +0000
-Message-ID: <261155.c1763369127@nixpkgs.nixlore.dev>
-In-Reply-To: <261155@nixpkgs.nixlore.dev>
-References: <261155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] janet: 1.31 -> 1.32.1
+Date: Sun, 15 Oct 2023 12:18:18 +0000
+Message-ID: <261147.c1763371843@nixpkgs.nixlore.dev>
+In-Reply-To: <261147@nixpkgs.nixlore.dev>
+References: <261147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261155#issuecomment-1763369127
-X-GitHub-Login: keldu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261147#issuecomment-1763371843
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gladly taking the maintainer role here.  
-My derivation file used in the issue https://github.com/NixOS/nixpkgs/issues/216655 regarding hip was more meant to debug the issue with hip I kept having in nixos-23.05 with the future intent of doing this PR. I guess it got fast tracked a little bit.  
+Result of `nixpkgs-review pr 261147` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks for your work.
+  2 packages built:
+
+- janet
+- jpm

@@ -1,38 +1,67 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] guile-lint: refactor
-Date: Sun, 15 Oct 2023 22:01:15 +0000
-Message-ID: <261286@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] guile-lint: refactor
+Date: Sun, 15 Oct 2023 22:01:16 +0000
+Message-ID: <261286.patch.92438f5df208@nixpkgs.nixlore.dev>
+In-Reply-To: <261286@nixpkgs.nixlore.dev>
+References: <261286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261286/commits/92438f5df2081785072549e00511bb9944a9e8da
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261286
-base-commit: 252412c2b8598aa8cbf9be7737ad520e784d233b
+ .../tools/guile/guile-lint/default.nix        | 23 ++++++++++++-------
+ 1 file changed, 15 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/tools/guile/guile-lint/default.nix b/pkgs/development/tools/guile/guile-lint/default.nix
+index 6de9e48ae667..1b9f11c8e72d 100644
+--- a/pkgs/development/tools/guile/guile-lint/default.nix
++++ b/pkgs/development/tools/guile/guile-lint/default.nix
+@@ -1,4 +1,8 @@
+-{ lib, stdenv, fetchurl, guile }:
++{ lib
++, stdenv
++, fetchurl
++, guile
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "guile-lint";
+@@ -6,24 +10,27 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://download.tuxfamily.org/user42/${pname}-${version}.tar.bz2";
+-    sha256 = "1gnhnmki05pkmzpbfc07vmb2iwza6vhy75y03bw2x2rk4fkggz2v";
++    hash = "sha256-W/z3piMziy74GsCX4+E26vMoVt0HMLfur/MWEGe10L4=";
+   };
+ 
+-  buildInputs = [ guile ];
+-
+-  unpackPhase = ''tar xjvf "$src" && sourceRoot="$PWD/${pname}-${version}"'';
+-
+-  prePatch = ''
++  postPatch = ''
+     substituteInPlace guile-lint.in --replace \
+       "exec guile" "exec ${guile}/bin/guile"
+   '';
+ 
+-  doCheck = !stdenv.isDarwin;
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    guile
++  ];
++
++  doCheck = true;
+ 
+   meta = with lib; {
+     description = "Checks syntax and semantics in a Guile program or module";
+     homepage = "https://user42.tuxfamily.org/guile-lint/index.html";
+     license = licenses.gpl3Plus;
++    mainProgram = "guile-lint";
+     maintainers = with maintainers; [ vyp ];
+     platforms = platforms.all;
+   };

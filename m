@@ -1,17 +1,15 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webcord: 4.4.3 -> 4.5.0
-Date: Sun, 15 Oct 2023 13:42:37 +0000
-Message-ID: <261143.r1678797430@nixpkgs.nixlore.dev>
-In-Reply-To: <261143@nixpkgs.nixlore.dev>
-References: <261143@nixpkgs.nixlore.dev>
+Subject: Re: buildNpmPackage: incomplete caching when a dep with same name is repeated in the lockfile
+Date: Sun, 15 Oct 2023 13:43:33 +0000
+Message-ID: <261137.c1763393925@nixpkgs.nixlore.dev>
+In-Reply-To: <261137@nixpkgs.nixlore.dev>
+References: <261137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261143#pullrequestreview-1678797430
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261137#issuecomment-1763393925
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>
+Hmm, alright. I'll take a look at your PR a bit later today then. Thanks!

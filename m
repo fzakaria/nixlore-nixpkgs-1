@@ -1,38 +1,65 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Catppuccin: add more themes
-Date: Sun, 15 Oct 2023 15:28:45 +0000
-Message-ID: <261233@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] catppuccin: add kvantum
+Date: Sun, 15 Oct 2023 15:28:46 +0000
+Message-ID: <261233.patch.7cf9a6d61c97@nixpkgs.nixlore.dev>
+In-Reply-To: <261233@nixpkgs.nixlore.dev>
+References: <261233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261233/commits/7cf9a6d61c9777e112cf34a0ea51702a9de0aa36
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261233
-base-commit: 48a3353e78c4289e769abbc9eff6799f1248639f
+ pkgs/data/themes/catppuccin/default.nix | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/data/themes/catppuccin/default.nix b/pkgs/data/themes/catppuccin/default.nix
+index 16befcd06b81..a84f10451412 100644
+--- a/pkgs/data/themes/catppuccin/default.nix
++++ b/pkgs/data/themes/catppuccin/default.nix
+@@ -1,5 +1,5 @@
+ let
+-  validThemes = [ "bat" "bottom" "btop" "k9s" "lazygit" ];
++  validThemes = [ "bat" "bottom" "btop" "k9s" "kvantum" "lazygit" ];
+ in
+ { fetchFromGitHub
+ , lib
+@@ -48,6 +48,14 @@ let
+       hash = "sha256-PtBJRBNbLkj7D2ko7ebpEjbfK9Ywjs7zbE+Y8FQVEfA=";
+     };
+ 
++    kvantum = fetchFromGitHub {
++      name = "kvantum";
++      owner = "catppuccin";
++      repo = "Kvantum";
++      rev = "d1e174c85311de9715aefc1eba4b8efd6b2730fc";
++      sha256 = "sha256-IrHo8pnR3u90bq12m7FEXucUF79+iub3I9vgH5h86Lk=";
++    };
++
+     lazygit = fetchFromGitHub {
+       name = "lazygit";
+       owner = "catppuccin";
+@@ -77,6 +85,9 @@ stdenvNoCC.mkDerivation {
+   installPhase = ''
+     runHook preInstall
+ 
++    local capitalizedVariant=$(sed 's/^\(.\)/\U\1/' <<< "${variant}")
++    local capitalizedAccent=$(sed 's/^\(.\)/\U\1/' <<< "${accent}")
++
+   '' + lib.optionalString (lib.elem "bat" themeList) ''
+     mkdir -p $out/bat
+     cp "${sources.bat}/Catppuccin-${variant}.tmTheme" "$out/bat/"
+@@ -93,6 +104,10 @@ stdenvNoCC.mkDerivation {
+     mkdir -p $out/k9s
+     cp "${sources.k9s}/dist/${variant}.yml" "$out/k9s/"
+ 
++  '' + lib.optionalString (lib.elem "kvantum" themeList) ''
++    mkdir -p $out/share/Kvantum
++    cp -r ${sources.kvantum}/src/Catppuccin-"$capitalizedVariant"-"$capitalizedAccent" $out/share/Kvantum
++
+   '' + lib.optionalString (lib.elem "lazygit" themeList) ''
+     mkdir -p $out/lazygit/{themes,themes-mergable}
+     cp "${sources.lazygit}/themes/${variant}/${variant}-${accent}.yml" "$out/lazygit/themes/"

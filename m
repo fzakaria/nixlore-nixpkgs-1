@@ -1,20 +1,25 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] janet: 1.31 -> 1.32.1
-Date: Sun, 15 Oct 2023 03:17:22 +0000
-Message-ID: <261147.c1763252931@nixpkgs.nixlore.dev>
-In-Reply-To: <261147@nixpkgs.nixlore.dev>
-References: <261147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webcord: 4.4.3 -> 4.5.0
+Date: Sun, 15 Oct 2023 03:20:44 +0000
+Message-ID: <261143.rc1359743659@nixpkgs.nixlore.dev>
+In-Reply-To: <261143.rc1359736097@nixpkgs.nixlore.dev>
+References: <261143@nixpkgs.nixlore.dev> <261143.rc1359736097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261147#issuecomment-1763252931
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261143#discussion_r1359743659
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 261147` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/networking/instant-messengers/webcord/default.nix b/pkgs/applications/networking/instant-messengers/webcord/default.nix
+> @@ -6,23 +6,23 @@
+>  , pipewire
+>  , libpulseaudio
+>  , xdg-utils
+> -, electron_25
+> +, electron
 
-  2 packages built:
+`electron` is `electron_27`
 
-- janet
-- jpm
+i can specify electron_27 yes

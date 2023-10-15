@@ -1,101 +1,92 @@
 From: "Janik H." <janik@aq0.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] octodns: init at 1.4.0
-Date: Sun, 15 Oct 2023 20:21:05 +0000
-Message-ID: <261266.patch.87c91fb4b64f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] octodns-providers.hetzner: init at 0.0.2
+Date: Sun, 15 Oct 2023 20:21:06 +0000
+Message-ID: <261266.patch.548841426b8f@nixpkgs.nixlore.dev>
 In-Reply-To: <261266@nixpkgs.nixlore.dev>
 References: <261266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261266/commits/87c91fb4b64fc13def863f776246c5ec6185b7d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261266/commits/548841426b8f6b82b7a62d1646fc1b1f7affd804
 X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/octodns/default.nix | 63 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 +
- 2 files changed, 65 insertions(+)
- create mode 100644 pkgs/tools/networking/octodns/default.nix
+ .../octodns/providers/hetzner/default.nix     | 52 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 ++
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/tools/networking/octodns/providers/hetzner/default.nix
 
-diff --git a/pkgs/tools/networking/octodns/default.nix b/pkgs/tools/networking/octodns/default.nix
+diff --git a/pkgs/tools/networking/octodns/providers/hetzner/default.nix b/pkgs/tools/networking/octodns/providers/hetzner/default.nix
 new file mode 100644
-index 000000000000..56226c29d0e9
+index 000000000000..eb0903964b71
 --- /dev/null
-+++ b/pkgs/tools/networking/octodns/default.nix
-@@ -0,0 +1,63 @@
++++ b/pkgs/tools/networking/octodns/providers/hetzner/default.nix
+@@ -0,0 +1,52 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
++, octodns
++, pytestCheckHook
 +, pythonOlder
++, requests
++, requests-mock
 +, setuptools
 +, wheel
-+, pytestCheckHook
-+, dnspython
-+, fqdn
-+, idna
-+, natsort
-+, python-dateutil
-+, pyyaml
-+, python
-+, runCommand
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "octodns";
-+  version = "1.4.0";
++  pname = "octodns-hetzner";
++  # the latest release tag is over a year behind.
++  version = "0.0.2-unstable-2023-09-29";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.8";
 +
 +  src = fetchFromGitHub {
 +    owner = "octodns";
-+    repo = "octodns";
-+    rev = "v${version}";
-+    hash = "sha256-l4JGodbUmFxHFeEaxgClEozHcbyYP0F2yj5gDqV88IA=";
++    repo = "octodns-hetzner";
++    rev = "620840593a520dac9e365240b3ab361ded309c8e";
++    hash = "sha256-WdYy8tc0+PYsKuyp3uqOzbxwhLSZ+06L3JVaTSATEKM=";
 +  };
 +
 +  nativeBuildInputs = [
 +    setuptools
 +    wheel
-+    pytestCheckHook
 +  ];
 +
 +  propagatedBuildInputs = [
-+    dnspython
-+    fqdn
-+    idna
-+    natsort
-+    python-dateutil
-+    pyyaml
++    octodns
++    requests
 +  ];
 +
-+  pythonImportsCheck = [ "octodns" ];
++  pythonImportsCheck = [ "octodns_hetzner" ];
 +
-+  passthru.withProviders = ps: let
-+    pyEnv = python.withPackages ps;
-+  in runCommand "octodns-with-providers" { } ''
-+    mkdir -p $out/bin
-+    ln -st $out/bin ${pyEnv}/bin/octodns-*
-+  '';
++  nativeCheckInputs = [
++    pytestCheckHook
++    requests-mock
++  ];
 +
 +  meta = with lib; {
-+    description = "Tools for managing DNS across multiple providers";
-+    homepage = "https://github.com/octodns/octodns";
-+    changelog = "https://github.com/octodns/octodns/blob/${src.rev}/CHANGELOG.md";
++    description = "Hetzner DNS provider for octoDNS";
++    homepage = "https://github.com/octodns/octodns-hetzner/";
++    changelog = "https://github.com/octodns/octodns-hetzner/blob/${src.rev}/CHANGELOG.md";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ janik ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d86b30b3a4de..51f45881f7bf 100644
+index 51f45881f7bf..65f67ecff6a4 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -823,6 +823,8 @@ with pkgs;
+@@ -825,6 +825,10 @@ with pkgs;
  
-   oauth2c = callPackage ../tools/security/oauth2c { };
+   octodns = python3Packages.callPackage ../tools/networking/octodns { };
  
-+  octodns = python3Packages.callPackage ../tools/networking/octodns { };
++  octodns-providers = recurseIntoAttrs {
++    hetzner = python3Packages.callPackage ../tools/networking/octodns/providers/hetzner { };
++  };
 +
    octosuite = callPackage ../tools/security/octosuite { };
  

@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.vmware: workstation-17.0.2-2023-08-12 -> workstation-17.0.2-2023-09-29
-Date: Sun, 15 Oct 2023 00:55:27 +0000
-Message-ID: <261066.merged.1697331327@nixpkgs.nixlore.dev>
-In-Reply-To: <261066@nixpkgs.nixlore.dev>
-References: <261066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] retroarchFull: fix pcsx2 core installation
+Date: Sun, 15 Oct 2023 01:09:43 +0000
+Message-ID: <261068.merged.1697332183@nixpkgs.nixlore.dev>
+In-Reply-To: <261068@nixpkgs.nixlore.dev>
+References: <261068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261066
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261068
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e89936d319df9b72aa027834062a4efb12d50fa0.
+Merged into release-23.05 as 0e1cff585c1a85aeab059d3109f66134a8f76935.

@@ -1,41 +1,86 @@
-From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
+From: "jfvillablanca" <31008330+jfvillablanca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.geocat-viz: init at 2023.10.0
-Date: Sun, 15 Oct 2023 06:02:16 +0000
-Message-ID: <261160@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.geocat-viz: init at 2023.10.0
+Date: Sun, 15 Oct 2023 06:02:17 +0000
+Message-ID: <261160.patch.8988ef40edf6@nixpkgs.nixlore.dev>
+In-Reply-To: <261160@nixpkgs.nixlore.dev>
+References: <261160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261160/commits/8988ef40edf60a9943fb52a12170c7b9b1a57c98
 X-GitHub-Login: jfvillablanca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Resolves https://github.com/NixOS/nixpkgs/issues/225310
-Can someone check if this works in actual?
-I placed `numpy`, `xarray`, `matplotlib`, `cartopy` in `nativeBuildInputs` because I assume its only needed for building and testing: [Installation Guide](https://geocat-viz.readthedocs.io/en/latest/installation.html)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261160
-base-commit: 1cd27ac7b4b52a3280e4757b13eed546b23cd9a1
+ .../python-modules/geocat-viz/default.nix     | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/geocat-viz/default.nix
+
+diff --git a/pkgs/development/python-modules/geocat-viz/default.nix b/pkgs/development/python-modules/geocat-viz/default.nix
+new file mode 100644
+index 000000000000..19a74a7bf5d6
+--- /dev/null
++++ b/pkgs/development/python-modules/geocat-viz/default.nix
+@@ -0,0 +1,47 @@
++{ lib
++, fetchPypi
++, buildPythonPackage
++, pythonOlder
++, setuptools
++, numpy
++, xarray
++, matplotlib
++, cartopy
++, pip
++, setuptools-scm
++}:
++
++let
++  pname = "geocat.viz";
++  version = "2023.10.0";
++in
++buildPythonPackage {
++  inherit pname version;
++  format = "pyproject";
++  disabled = pythonOlder "3.9";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-IX/c82KGGsNr25FNKF7EqI8GYzv/b45Pqn9csqnfYtU=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++    pip
++    setuptools-scm
++  ];
++
++  propagatedBuildInputs = [
++    numpy
++    xarray
++    matplotlib
++    cartopy
++  ];
++
++  meta = with lib; {
++    description = "The GeoCAT-viz repo contains tools to help plot data, including convenience and plotting functions that are used to facilitate plotting geosciences data with Matplotlib, Cartopy, and possibly other Python ecosystem plotting packages";
++    homepage = "https://github.com/NCAR/geocat-viz";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ jfvillablanca ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index de7c4271612a..da73cc625935 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4325,6 +4325,8 @@ self: super: with self; {
+ 
+   geocachingapi = callPackage ../development/python-modules/geocachingapi { };
+ 
++  geocat-viz = callPackage ../development/python-modules/geocat-viz { };
++
+   geographiclib = callPackage ../development/python-modules/geographiclib { };
+ 
+   geoip2 = callPackage ../development/python-modules/geoip2 { };

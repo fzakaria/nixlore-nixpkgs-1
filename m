@@ -1,65 +1,15 @@
-From: "Joachim Breitner" <mail@joachim-breitner.de>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Unbreak cabal-plan-bounds on 9.6, add myself as maintainer
-Date: Sun, 15 Oct 2023 19:20:22 +0000
-Message-ID: <261261.patch.b2d2b9e5f4f3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Unbreak cabal-plan-bounds on 9.6, add myself as maintainer
+Date: Sun, 15 Oct 2023 19:21:03 +0000
+Message-ID: <261261.c1763480852@nixpkgs.nixlore.dev>
 In-Reply-To: <261261@nixpkgs.nixlore.dev>
 References: <261261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261261/commits/b2d2b9e5f4f3659e4ef6b11a31028a90771d943b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261261#issuecomment-1763480852
 X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix  | 4 ++++
- .../haskell-modules/configuration-hackage2nix/main.yaml       | 3 ++-
- pkgs/development/haskell-modules/hackage-packages.nix         | 1 +
- 3 files changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-index a23364a73149..981511df48f1 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-@@ -80,6 +80,10 @@ self: super: {
-   aeson = doJailbreak super.aeson;
-   free = doJailbreak super.free;
- 
-+  # Because we bumped the version of base-compat above.^
-+  cabal-plan = unmarkBroken super.cabal-plan;
-+  cabal-plan-bounds = unmarkBroken super.cabal-plan-bounds;
-+
-   # Requires filepath >= 1.4.100.0 <=> GHC >= 9.6
-   file-io = unmarkBroken super.file-io;
- 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index 8f6af23747f3..7c327fbf5012 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -325,11 +325,12 @@ package-maintainers:
-   ncfavier:
-     - lambdabot
-   nomeata:
-+    - cabal-plan-bounds
-     - candid
-     - leb128-cereal
--    - tasty-expected-failure
-     - lhs2tex
-     - rec-def
-+    - tasty-expected-failure
-   peti:
-     - cabal2spec
-     - funcmp
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 8d163fd8d22e..ec3e48a41972 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -57233,6 +57233,7 @@ self: {
-        license = lib.licenses.bsd2;
-        hydraPlatforms = lib.platforms.none;
-        mainProgram = "cabal-plan-bounds";
-+       maintainers = [ lib.maintainers.nomeata ];
-      }) {};
- 
-   "cabal-progdeps" = callPackage
+Not quite sure if this is a sensible thing to do, but these build fine with 9.6.

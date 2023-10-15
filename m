@@ -1,41 +1,49 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "Hraban Luyat" <hraban@0brg.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clisp: enable ASDF module
-Date: Sun, 15 Oct 2023 21:13:47 +0000
-Message-ID: <261280@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clisp: enable ASDF module
+Date: Sun, 15 Oct 2023 21:13:48 +0000
+Message-ID: <261280.patch.9fd11c68d731@nixpkgs.nixlore.dev>
+In-Reply-To: <261280@nixpkgs.nixlore.dev>
+References: <261280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261280/commits/9fd11c68d731289f86938c168065c8675c674089
 X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This is useful and expected by most downstream packages
-
-## Description of changes
-allow users of clisp to directly call `(require :asdf)` without having to bring their own ASDF.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261280
-base-commit: 41103bd7b8ee35d11c3b217ad6e0e0b64b4a87e6
+ pkgs/development/interpreters/clisp/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/clisp/default.nix b/pkgs/development/interpreters/clisp/default.nix
+index ac6257164cb7..14b436375420 100644
+--- a/pkgs/development/interpreters/clisp/default.nix
++++ b/pkgs/development/interpreters/clisp/default.nix
+@@ -29,6 +29,7 @@
+ , x11Support ? (stdenv.hostPlatform.isx86 && ! stdenv.hostPlatform.isDarwin)
+ , dllSupport ? true
+ , withModules ? [
++    "asdf"
+     "pcre"
+     "rawsock"
+   ]
+@@ -41,6 +42,8 @@ assert x11Support -> (libX11 != null && libXau != null && libXt != null
+ 
+ let
+   ffcallAvailable = stdenv.isLinux && (libffcall != null);
++  # Some modules need autoreconf called in their directory.
++  shouldReconfModule = name: name != "asdf";
+ in
+ 
+ stdenv.mkDerivation {
+@@ -92,7 +95,7 @@ stdenv.mkDerivation {
+       cd modules/${x}
+       autoreconf -f -i -I "$root/src" -I "$root/src/m4" -I "$root/src/glm4"
+     )
+-  '') withModules);
++  '') (builtins.filter shouldReconfModule withModules));
+ 
+   configureFlags = [ "builddir" ]
+   ++ lib.optional (!dllSupport) "--without-dynamic-modules"

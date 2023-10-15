@@ -1,95 +1,77 @@
 From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] pmix_5: init at 5.0.1
-Date: Sun, 15 Oct 2023 05:31:42 +0000
-Message-ID: <261155.patch.67a2e006bc0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] ucx: add rocm support
+Date: Sun, 15 Oct 2023 05:31:43 +0000
+Message-ID: <261155.patch.bbd6e34c4b89@nixpkgs.nixlore.dev>
 In-Reply-To: <261155@nixpkgs.nixlore.dev>
 References: <261155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261155/commits/67a2e006bc0c5a3e969f6e0dd30bd12c637506b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261155/commits/bbd6e34c4b89e6916fdb891785e6428df4282d1b
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Move pmix to pmix_3, and make pmix_3 the default
 ---
- pkgs/development/libraries/pmix/5.nix | 51 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  6 +++-
- 2 files changed, 56 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/libraries/pmix/5.nix
+ pkgs/development/libraries/ucx/default.nix |  4 ++--
+ pkgs/top-level/all-packages.nix            | 18 ++++++++++++++----
+ 2 files changed, 16 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/pmix/5.nix b/pkgs/development/libraries/pmix/5.nix
-new file mode 100644
-index 000000000000..afb351dfa34d
---- /dev/null
-+++ b/pkgs/development/libraries/pmix/5.nix
-@@ -0,0 +1,51 @@
-+{ lib, stdenv, fetchFromGitHub, perl, autoconf, automake
-+, libtool, flex, libevent, hwloc, munge, zlib, pandoc, git
-+, python3
-+} :
-+
-+stdenv.mkDerivation rec {
-+  pname = "pmix";
-+  version = "5.0.1";
-+
-+  src = fetchFromGitHub {
-+    repo = "openpmix";
-+    owner = "openpmix";
-+    rev = "v${version}";
-+    sha256 = "sha256-ZuuzQ8j5zqQ/9mBFEODAaoX9/doWB9Nt9Sl75JkJyqU=";
-+    fetchSubmodules = true;
-+  };
-+
-+  postPatch = ''
-+    patchShebangs ./autogen.pl
-+    patchShebangs ./config
-+  '';
-+
-+  nativeBuildInputs = [ pandoc perl autoconf automake libtool flex git python3 ];
-+  buildInputs = [ libevent hwloc munge zlib ];
-+
-+  configureFlags = [
-+    "--with-libevent=${lib.getDev libevent}"
-+    "--with-libevent-libdir=${libevent}/lib"
-+    "--with-munge=${munge}"
-+    "--with-hwloc=${lib.getDev hwloc}"
-+    "--with-hwloc-libdir=${lib.getLib hwloc}/lib"
-+  ];
-+
-+  preConfigure = ''
-+    ./autogen.pl
-+  '';
-+
-+  postInstall = ''
-+    find $out/lib/ -name "*.la" -exec rm -f \{} \;
-+  '';
-+
-+  enableParallelBuilding = true;
-+
-+  meta = with lib; {
-+    description = "Process Management Interface for HPC environments";
-+    homepage = "https://openpmix.github.io/";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ Madouura ];
-+    platforms = platforms.linux;
-+  };
-+}
+diff --git a/pkgs/development/libraries/ucx/default.nix b/pkgs/development/libraries/ucx/default.nix
+index 4c2855185b0c..77c7f6d794b6 100644
+--- a/pkgs/development/libraries/ucx/default.nix
++++ b/pkgs/development/libraries/ucx/default.nix
+@@ -14,7 +14,7 @@ let
+     paths = [ cudatoolkit cudatoolkit.lib ];
+   };
+ 
+-  rocmList = with rocmPackages; [ rocm-core rocm-runtime rocm-device-libs clr ];
++  rocmList = with rocmPackages; [ rocm-core rocm-thunk rocm-runtime rocm-device-libs clr ];
+ 
+   rocm = symlinkJoin {
+     name = "rocm";
+@@ -54,7 +54,7 @@ stdenv.mkDerivation rec {
+     "--with-dm"
+     "--with-verbs=${lib.getDev rdma-core}"
+   ] ++ lib.optional enableCuda "--with-cuda=${cudatoolkit'}"
+-  ++ lib.optional enableRocm "--with-rocm=${rocm}";
++  ++ lib.optionals enableRocm [ "--with-rocm=${rocm}" "--without-knem" ];
+ 
+   postInstall = ''
+     find $out/lib/ -name "*.la" -exec rm -f \{} \;
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dc7243a5db8e..1aa590ba1f56 100644
+index 1aa590ba1f56..36a06d6c2389 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12305,7 +12305,11 @@ with pkgs;
+@@ -12446,10 +12446,6 @@ with pkgs;
  
-   pmacct = callPackage ../tools/networking/pmacct { };
+   openmpi = callPackage ../development/libraries/openmpi { };
  
--  pmix = callPackage ../development/libraries/pmix { };
-+  pmix = pmix_3;
+-  ouch = callPackage ../tools/compression/ouch { };
+-
+-  outils = callPackage ../tools/misc/outils { };
+-
+   mpi = openmpi; # this attribute should used to build MPI applications
+   mpiCheckPhaseHook = callPackage ../build-support/setup-hooks/mpi-check-hook { };
+ 
+@@ -12457,6 +12453,20 @@ with pkgs;
+ 
+   ucx = callPackage ../development/libraries/ucx { };
+ 
++  ucx-cuda = ucx.override {
++    enableCuda = true;
++    enableRocm = false;
++  };
 +
-+  pmix_3 = callPackage ../development/libraries/pmix { };
++  ucx-rocm = ucx.override {
++    enableCuda = false;
++    enableRocm = true;
++  };
 +
-+  pmix_5 = callPackage ../development/libraries/pmix/5.nix { };
++  ouch = callPackage ../tools/compression/ouch { };
++
++  outils = callPackage ../tools/misc/outils { };
++
+   openmodelica = recurseIntoAttrs (callPackage ../applications/science/misc/openmodelica {});
  
-   polygraph = callPackage ../tools/networking/polygraph { };
- 
+   prowlarr = callPackage ../servers/prowlarr { };

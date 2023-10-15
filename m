@@ -1,31 +1,24 @@
-From: "Matthias Thym" <git@thym.at>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Update pkgs/tools/misc/google-cloud-bigtable-tool/default.nix
-Date: Sun, 15 Oct 2023 19:04:29 +0000
-Message-ID: <261259.patch.0365ed6aab62@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] google-cloud-bigtable-tool: init at 0.12.0
+Date: Sun, 15 Oct 2023 19:12:43 +0000
+Message-ID: <261259.c1763478778@nixpkgs.nixlore.dev>
 In-Reply-To: <261259@nixpkgs.nixlore.dev>
 References: <261259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261259/commits/0365ed6aab6231410f731778d87a7acdec015f50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261259#issuecomment-1763478778
 X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove platforms meta attribute.
----
- pkgs/tools/misc/google-cloud-sql-proxy/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+Result of `nixpkgs-review pr 261259` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/google-cloud-sql-proxy/default.nix b/pkgs/tools/misc/google-cloud-sql-proxy/default.nix
-index aa93c5be935f..7257f411d521 100644
---- a/pkgs/tools/misc/google-cloud-sql-proxy/default.nix
-+++ b/pkgs/tools/misc/google-cloud-sql-proxy/default.nix
-@@ -35,7 +35,6 @@ buildGoModule rec {
-     homepage = "https://github.com/GoogleCloudPlatform/cloud-sql-proxy";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ nicknovitski totoroot ];
--    platforms = platforms.all;
-     mainProgram = "cloud-sql-proxy";
-   };
- }
+  1 package blacklisted:
+
+- nixos-install-tools
+
+  2 packages built:
+
+- google-cloud-bigtable-tool
+- google-cloud-sql-proxy

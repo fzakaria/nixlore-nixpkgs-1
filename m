@@ -1,40 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.python-lsp-server: 1.8.1 -> 1.8.2
-Date: Sun, 15 Oct 2023 21:44:19 +0000
-Message-ID: <261284.patch.682f9453d261@nixpkgs.nixlore.dev>
-In-Reply-To: <261284@nixpkgs.nixlore.dev>
-References: <261284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ginkgo-hpc: init at 1.6.0
+Date: Sun, 15 Oct 2023 21:51:09 +0000
+Message-ID: <261155.c1763513575@nixpkgs.nixlore.dev>
+In-Reply-To: <261155@nixpkgs.nixlore.dev>
+References: <261155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261284/commits/682f9453d261ae7c3a79a9bf647008b26b847cbb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261155#issuecomment-1763513575
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-lsp-server/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> To clarify a bit further; openmpi 5.0 requires pmix 5.0
 
-diff --git a/pkgs/development/python-modules/python-lsp-server/default.nix b/pkgs/development/python-modules/python-lsp-server/default.nix
-index 66293eaa30db..4886ba27bad6 100644
---- a/pkgs/development/python-modules/python-lsp-server/default.nix
-+++ b/pkgs/development/python-modules/python-lsp-server/default.nix
-@@ -35,7 +35,7 @@
- 
- buildPythonPackage rec {
-   pname = "python-lsp-server";
--  version = "1.8.1";
-+  version = "1.8.2";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -44,7 +44,7 @@ buildPythonPackage rec {
-     owner = "python-lsp";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-8wFLZuGWt3qIRUkprxzFgxh+rtmIyMBjeCnzCNTbXzA=";
-+    hash = "sha256-jD/8Xy/o9U/qtjz5FABg5krMIvbnrT+MlK0OvXFTJkI=";
-   };
- 
-   postPatch = ''
+I have been preparing openmpi-5.0 (https://github.com/markuskowa/nixpkgs/tree/openmpi-5.0), so once it is released, were are actually ready to update.
+
+> As for the multiple PRs thing, normally I would but everything here's pretty tightly integrated with maybe the exception of kokkos only being needed for making examples.
+
+The additions of rocm to ucc, ucx, and openmpi could be its own PR first, for example.

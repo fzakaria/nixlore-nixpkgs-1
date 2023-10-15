@@ -1,27 +1,27 @@
 From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/21] comictagger: init at 1.5.5
-Date: Sun, 15 Oct 2023 20:15:07 +0000
-Message-ID: <261218.rc1359943287@nixpkgs.nixlore.dev>
-In-Reply-To: <261218.patch.ce0e07e9c9be@nixpkgs.nixlore.dev>
-References: <261218@nixpkgs.nixlore.dev> <261218.patch.ce0e07e9c9be@nixpkgs.nixlore.dev>
+Date: Sun, 15 Oct 2023 20:15:48 +0000
+Message-ID: <261218.rc1359943346@nixpkgs.nixlore.dev>
+In-Reply-To: <261218.patch.aebb76f99c1f@nixpkgs.nixlore.dev>
+References: <261218@nixpkgs.nixlore.dev> <261218.patch.aebb76f99c1f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261218#discussion_r1359943287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261218#discussion_r1359943346
 X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/py7zr/default.nix b/pkgs/development/python-modules/py7zr/default.nix
-> @@ -0,0 +1,55 @@
+> diff --git a/pkgs/by-name/co/comictagger/package.nix b/pkgs/by-name/co/comictagger/package.nix
+> @@ -0,0 +1,68 @@
 > [...]
-> +    setuptools-scm
-> +  ];
+> +}:
 > +
+> +python3.pkgs.buildPythonApplication rec {
+> +  pname = "comictagger";
+> +  version = "1.5.5";
+> +  format = "pyproject";
 > +
-> +
-> +  meta = with lib; {
-> +    description = "Pure python 7-zip library";
-> +    homepage = "";
+> +  src = fetchgit {
 
-A homepage would be nice to find.
+can you use `fetchFromGitHub` ?

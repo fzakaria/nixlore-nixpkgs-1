@@ -1,25 +1,17 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webcord: 4.4.3 -> 4.5.0
-Date: Sun, 15 Oct 2023 03:20:44 +0000
-Message-ID: <261143.rc1359743659@nixpkgs.nixlore.dev>
-In-Reply-To: <261143.rc1359736097@nixpkgs.nixlore.dev>
-References: <261143@nixpkgs.nixlore.dev> <261143.rc1359736097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] janet: 1.31 -> 1.32.1
+Date: Sun, 15 Oct 2023 03:21:22 +0000
+Message-ID: <261147.c1763253833@nixpkgs.nixlore.dev>
+In-Reply-To: <261147@nixpkgs.nixlore.dev>
+References: <261147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261143#discussion_r1359743659
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261147#issuecomment-1763253833
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/webcord/default.nix b/pkgs/applications/networking/instant-messengers/webcord/default.nix
-> @@ -6,23 +6,23 @@
->  , pipewire
->  , libpulseaudio
->  , xdg-utils
-> -, electron_25
-> +, electron
+> BTW r-ryantm can take over next time with this:
 
-`electron` is `electron_27`
-
-i can specify electron_27 yes
+Ohh, cool, applied patch in https://github.com/NixOS/nixpkgs/pull/261147/commits/40ee8349089b9a4cc2f4be8a3be79038c6664203

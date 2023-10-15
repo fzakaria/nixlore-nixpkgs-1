@@ -1,52 +1,30 @@
 From: "Vinicius Provenzano" <vinicius@provenzano.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/21] py7zr: init at 0.20.6
-Date: Sun, 15 Oct 2023 13:38:33 +0000
-Message-ID: <261218.patch.ce0e07e9c9be@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/21] pyinstaller: init at 6.0
+Date: Sun, 15 Oct 2023 13:38:34 +0000
+Message-ID: <261218.patch.118d8809c91b@nixpkgs.nixlore.dev>
 In-Reply-To: <261218@nixpkgs.nixlore.dev>
 References: <261218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261218/commits/ce0e07e9c9be403f156a40a7087e438aa1b478e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261218/commits/118d8809c91b9ff5814ca370a46a13fe531b44e4
 X-GitHub-Login: nodupe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-py7zr -- a 7z library on python - py7zr is a library and utility to support 7zip archive compression, decompression, encryption and decryption written by Python programming language.
+PyInstaller bundles a Python application and all its dependencies into a single package. The user can run the packaged app without installing a Python interpreter or any modules.
 ---
- pkgs/development/python-modules/py7zr/default.nix | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/pyinstaller/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/py7zr/default.nix b/pkgs/development/python-modules/py7zr/default.nix
-index 8db4103a3d29..a892871f10bb 100644
---- a/pkgs/development/python-modules/py7zr/default.nix
-+++ b/pkgs/development/python-modules/py7zr/default.nix
-@@ -4,17 +4,12 @@
- , brotli
- , brotlicffi
- , importlib-metadata
--#, inflate64
--#, multivolumefile
- , psutil
--#, pybcj
- , pycryptodomex
--#, pyppmd
--#, pyzstd
- , texttable
- , poetry-core
- , setuptools
--,setuptools-scm
-+, setuptools-scm
- }:
- 
- buildPythonPackage rec {
-@@ -48,8 +43,8 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Pure python 7-zip library";
--    homepage = "";
-+    homepage = "https://github.com/miurahr/py7zr";
-     license = licenses.lgpl2;
+diff --git a/pkgs/development/python-modules/pyinstaller/default.nix b/pkgs/development/python-modules/pyinstaller/default.nix
+index 1315a5b2927a..2100f030f559 100644
+--- a/pkgs/development/python-modules/pyinstaller/default.nix
++++ b/pkgs/development/python-modules/pyinstaller/default.nix
+@@ -50,6 +50,6 @@ buildPythonPackage rec {
+     description = "PyInstaller bundles a Python application and all its dependencies into a single package";
+     homepage = "https://www.pyinstaller.org/";
+     license = licenses.gpl2;
 -    maintainers = with maintainers; [  ];
 +    maintainers = with maintainers; [ provenzano ];
    };

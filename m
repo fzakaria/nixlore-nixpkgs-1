@@ -1,50 +1,30 @@
 From: "Vinicius Provenzano" <vinicius@provenzano.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/21] Moved to pyproject module settngs
-Date: Sun, 15 Oct 2023 13:38:29 +0000
-Message-ID: <261218.patch.f64ce5c17b54@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/21] Restrict the platform for x64_64-linux
+Date: Sun, 15 Oct 2023 13:38:30 +0000
+Message-ID: <261218.patch.a60768500247@nixpkgs.nixlore.dev>
 In-Reply-To: <261218@nixpkgs.nixlore.dev>
 References: <261218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261218/commits/f64ce5c17b5407a7c169c7b65bbdc9fdc8dd2c73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261218/commits/a60768500247607ac845d67421381bc73b318de3
 X-GitHub-Login: nodupe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/settngs/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/by-name/co/comictagger/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/settngs/default.nix b/pkgs/development/python-modules/settngs/default.nix
-index b70d9eab6ce5..508187a2963e 100644
---- a/pkgs/development/python-modules/settngs/default.nix
-+++ b/pkgs/development/python-modules/settngs/default.nix
-@@ -2,13 +2,15 @@
- , buildPythonPackage
- , fetchPypi
- , typing-extensions
--  ,python3Packages
-+, python3Packages
-+, setuptools-scm
+diff --git a/pkgs/by-name/co/comictagger/package.nix b/pkgs/by-name/co/comictagger/package.nix
+index be744b0cb3d4..93988daf5043 100644
+--- a/pkgs/by-name/co/comictagger/package.nix
++++ b/pkgs/by-name/co/comictagger/package.nix
+@@ -62,5 +62,7 @@ python3.pkgs.buildPythonApplication rec {
+     homepage = "https://github.com/comictagger/comictagger";
+     license = licenses.asl20;
+     maintainers =  [ maintainers.provenzano ];
++    platforms = [ "x86_64-linux" ];
+   };
 +
- }:
- 
- buildPythonPackage rec {
-   pname = "settngs";
-   version = "0.7.2";
--  format = "setuptools";
-+  format = "pyproject";
- 
-   src = fetchPypi {
-     inherit pname version;
-@@ -17,7 +19,8 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [
-     typing-extensions
--python3Packages.pytest
-+    python3Packages.pytest
-+    setuptools-scm
-   ];
- 
- #  pythonImportsCheck = [ "settngs" ];
+ }

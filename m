@@ -1,41 +1,32 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rocmPackages.rocsolver: increase hydra timeout
-Date: Sun, 15 Oct 2023 09:42:57 +0000
-Message-ID: <261180@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rocmPackages.rocsolver: increase hydra timeout
+Date: Sun, 15 Oct 2023 09:42:58 +0000
+Message-ID: <261180.patch.5d55af476804@nixpkgs.nixlore.dev>
+In-Reply-To: <261180@nixpkgs.nixlore.dev>
+References: <261180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261180/commits/5d55af476804e4c7b68c2b0ead95bd63a83c5ca2
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://hydra.nixos.org/build/237860747
-It doesn't take more than 2 hours on my machine, but I could see it taking longer on a xeon or whatever the hydra servers are using.
-Yes, the linking times are **insanely** long for ``rocSolver``
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Set maximum time with no output to 4 hours as well
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261180
-base-commit: a3dacf1dc84dccad702f2b0bd68c901635db0900
+ pkgs/development/rocm-modules/5/rocsolver/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/rocm-modules/5/rocsolver/default.nix b/pkgs/development/rocm-modules/5/rocsolver/default.nix
+index 48bf0950351c..6490870ea48a 100644
+--- a/pkgs/development/rocm-modules/5/rocsolver/default.nix
++++ b/pkgs/development/rocm-modules/5/rocsolver/default.nix
+@@ -93,6 +93,8 @@ stdenv.mkDerivation (finalAttrs: {
+     license = with licenses; [ bsd2 ];
+     maintainers = teams.rocm.members;
+     platforms = platforms.linux;
++    timeout = 14400; # 4 hours
++    maxSilent = 14400; # 4 hours
+     broken = versions.minor finalAttrs.version != versions.minor stdenv.cc.version;
+   };
+ })

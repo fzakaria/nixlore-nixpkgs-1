@@ -1,119 +1,61 @@
-From: "MayNiklas" <info@niklas-steffen.de>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] woodpecker: 1.0.2 -> 1.0.3
-Date: Sun, 15 Oct 2023 15:33:27 +0000
-Message-ID: <261235.patch.72b7fe23d499@nixpkgs.nixlore.dev>
-In-Reply-To: <261235@nixpkgs.nixlore.dev>
-References: <261235@nixpkgs.nixlore.dev>
+Subject: fish error with ``su -`` but not with ``su``
+Date: Sun, 15 Oct 2023 15:34:59 +0000
+Message-ID: <261236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261235/commits/72b7fe23d499449b76137d65c89f93ad3abe16f2
-X-GitHub-Login: MayNiklas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261236
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../woodpecker/common.nix                     |  8 ++++----
- .../woodpecker/woodpecker-package.json        |  3 ++-
- .../woodpecker/yarn.lock                      | 20 +++++++++----------
- 3 files changed, 16 insertions(+), 15 deletions(-)
+### Describe the bug
+When I become root with ``su -``, I get the following error from fish shell:
+```fish
+set: : invalid variable name. See `help identifiers`
 
-diff --git a/pkgs/development/tools/continuous-integration/woodpecker/common.nix b/pkgs/development/tools/continuous-integration/woodpecker/common.nix
-index f44f48d6e2ad..1cacff7b32f4 100644
---- a/pkgs/development/tools/continuous-integration/woodpecker/common.nix
-+++ b/pkgs/development/tools/continuous-integration/woodpecker/common.nix
-@@ -1,9 +1,9 @@
- { lib, fetchFromGitHub }:
- let
--  version = "1.0.2";
--  srcHash = "sha256-OeOKR9lTGXU2qumyXq3s/CI56IX4XiI/ZTRHNoY6MEI=";
--  vendorHash = "sha256-+2wQKNyCb9xtB1TeE1/oSMEvKoXVX9ARZxsNqE2rfrg=";
--  yarnHash = "sha256-QNeQwWU36A05zaARWmqEOhfyZRW68OgF4wTonQLYQfs=";
-+  version = "1.0.3";
-+  srcHash = "sha256-P1ODGxHkrh8o+RMxxu7OCuHkShfLyQcF9KVNYw45T5A=";
-+  vendorHash = "sha256-j2C66oTv0RY8VGDEivrj/p2PtGAhrDhi9oBvNXATurI=";
-+  yarnHash = "sha256-TrcTc5svLLSedRC8gCwIBW7/mtHo+uSNZGImtRiVJ0w=";
- in
- {
-   inherit version yarnHash vendorHash;
-diff --git a/pkgs/development/tools/continuous-integration/woodpecker/woodpecker-package.json b/pkgs/development/tools/continuous-integration/woodpecker/woodpecker-package.json
-index b92624a01c27..565c05aa8c2d 100644
---- a/pkgs/development/tools/continuous-integration/woodpecker/woodpecker-package.json
-+++ b/pkgs/development/tools/continuous-integration/woodpecker/woodpecker-package.json
-@@ -70,7 +70,8 @@
-   },
-   "pnpm": {
-     "overrides": {
--      "semver@<7.5.2": ">=7.5.2"
-+      "semver@<7.5.2": ">=7.5.2",
-+      "postcss@<8.4.31": ">=8.4.31"
-     }
-   }
- }
-diff --git a/pkgs/development/tools/continuous-integration/woodpecker/yarn.lock b/pkgs/development/tools/continuous-integration/woodpecker/yarn.lock
-index 22790763a429..cf7c076e748b 100644
---- a/pkgs/development/tools/continuous-integration/woodpecker/yarn.lock
-+++ b/pkgs/development/tools/continuous-integration/woodpecker/yarn.lock
-@@ -784,7 +784,7 @@
-     "@vue/shared" "3.3.4"
-     "estree-walker" "2.0.2"
-     "magic-string" "0.30.0"
--    "postcss" "8.4.24"
-+    "postcss" "8.4.31"
-     "source-map-js" "1.0.2"
- 
- "@vue/compiler-ssr@3.3.4":
-@@ -1548,7 +1548,7 @@
-     "eslint" "8.44.0"
-     "eslint-utils" "3.0.0"
-     "lodash" "4.17.21"
--    "postcss" "8.4.24"
-+    "postcss" "8.4.31"
-     "postcss-safe-parser" "6.0.0"
-     "postcss-scss" "4.0.6"
-     "postcss-selector-parser" "6.0.13"
-@@ -2583,14 +2583,14 @@
-   resolved "https://registry.npmjs.org/postcss-safe-parser/-/postcss-safe-parser-6.0.0.tgz"
-   integrity "sha512-FARHN8pwH+WiS2OPCxJI8FuRJpTVnn6ZNFiqAM2aeW2LwTHWWmWgIyKC6cUo0L8aeKiF/14MNvnpls6R2PBeMQ=="
-   dependencies:
--    "postcss" "8.4.24"
-+    "postcss" "8.4.31"
- 
- "postcss-scss@4.0.6":
-   version "4.0.6"
-   resolved "https://registry.npmjs.org/postcss-scss/-/postcss-scss-4.0.6.tgz"
-   integrity "sha512-rLDPhJY4z/i4nVFZ27j9GqLxj1pwxE80eAzUNRMXtcpipFYIeowerzBgG3yJhMtObGEXidtIgbUpQ3eLDsf5OQ=="
-   dependencies:
--    "postcss" "8.4.24"
-+    "postcss" "8.4.31"
- 
- "postcss-selector-parser@6.0.13":
-   version "6.0.13"
-@@ -2608,13 +2608,13 @@
-     "debug" "4.3.4"
-     "fast-diff" "1.3.0"
-     "lodash.sortedlastindex" "4.1.0"
--    "postcss" "8.4.24"
-+    "postcss" "8.4.31"
-     "stylus" "0.57.0"
- 
--"postcss@8.4.24":
--  version "8.4.24"
--  resolved "https://registry.npmjs.org/postcss/-/postcss-8.4.24.tgz"
--  integrity "sha512-M0RzbcI0sO/XJNucsGjvWU9ERWxb/ytp1w6dKtxTKgixdtQDq4rmx/g8W1hnaheq9jgwL/oyEdH5Bc4WwJKMqg=="
-+"postcss@8.4.31":
-+  version "8.4.31"
-+  resolved "https://registry.npmjs.org/postcss/-/postcss-8.4.31.tgz"
-+  integrity "sha512-PS08Iboia9mts/2ygV3eLpY5ghnUcfLV/EXTOW1E2qYxJKGGBUtNjN76FYHnMs36RmARn41bC0AZmn+rR0OVpQ=="
-   dependencies:
-     "nanoid" "3.3.6"
-     "picocolors" "1.0.0"
-@@ -3055,7 +3055,7 @@
-   dependencies:
-     "@types/node" "18.16.19"
-     "esbuild" "0.17.19"
--    "postcss" "8.4.24"
-+    "postcss" "8.4.31"
-     "rollup" "3.26.0"
- 
- "vue-demi@0.14.5":
+/nix/store/czssfn5bm6930w407gyvhbx8qdqm4rxw-fishplugin-foreign-env-unstable-2020-02-09/share/fish/vendor_functions.d/fenv.apply.fish (line 39):
+          set -g -x $key $value
+          ^
+in function 'fenv.apply' with arguments 'XDG_CONFIG_DIRS=/etc/xdg:/root/.nix-profile/etc/xdg:/root/.local/state/nix/profile/etc/xdg:/etc/profiles/per-user/root/etc/xdg:/nix/var/nix/profiles/default/etc/xdg:/run/current-system/sw/etc/xdg VDPAU_DRIVER=va_gl XCURSOR_PATH=/root/.icons:/root/.local/share/icons:/root/.nix-profile/share/icons:/root/.nix-profile/share/pixmaps:/root/.local/state/nix/profile/share/icons:/root/.local/state/nix/profile/share/pixmaps:/etc/profiles/per-user/root/share/icons:/etc/profiles/per-user/root/share/pixmaps:/nix/var/nix/profiles/default/share/icons:/nix/var/nix/profiles/default/share/pixmaps:/run/current-system/sw/share/icons:/run/current-system/sw/share/pixmaps NO_AT_BRIDGE=1 EDITOR=emacseditor NIX_PROFILES=/run/current-system/sw\ /nix/var/nix/profiles/default\ /etc/profiles/per-user/root\ /root/.local/state/nix/profile\ /root/.nix-profile DSSI_PATH=/root/.dssi:/root/.nix-profile/lib/dssi:/run/current-system/sw/lib/dssi LXVST_PATH=/root/.lxvst:/root/.nix-profile/lib/lxvst:/run/current-system/sw/lib/lxvst NIX_PATH=/root/.nix-defexpr/channels:nixpkgs=/nix/var/nix/profiles/per-user/root/channels/nixos:nixos-config=/etc/nixos/configuration.nix:/nix/var/nix/profiles/per-user/root/channels NIXPKGS_CONFIG=/etc/nix/nixpkgs-config.nix SSH_ASKPASS= VST_PATH=/root/.vst:/root/.nix-profile/lib/vst:/run/current-system/sw/lib/vst FZF_CTRL_R_OPTS=--preview\ echo\ \{\}\ \|\ sed\ \'s/\ \*\[0-9\]\*\ \*//\'\ \|\ highlight\ --syntax=zsh\ --out-format=ansi\ --preview-window\ down:10:wrap GTK_A11Y=none NIX_USER_PROFILE_DIR=/nix/var/nix/profiles/per-user/root INFOPATH=/root/.nix-profile/info:/root/.nix-profile/share/info:/root/.local/state/nix/profile/info:/root/.local/state/nix/profile/share/info:/etc/profiles/per-user/root/info:/etc/profiles/per-user/root/share/info:/nix/var/nix/profiles/default/info:/nix/var/nix/profiles/default/share/info:/run/current-system/sw/info:/run/current-system/sw/share/info GTK_PATH=/root/.nix-profile/lib/gtk-2.0:/root/.nix-profile/lib/gtk-3.0:/root/.nix-profile/lib/gtk-4.0:/root/.local/state/nix/profile/lib/gtk-2.0:/root/.local/state/nix/profile/lib/gtk-3.0:/root/.local/state/nix/profile/lib/gtk-4.0:/etc/profiles/per-user/root/lib/gtk-2.0:/etc/profiles/per-user/root/lib/gtk-3.0:/etc/profiles/per-user/root/lib/gtk-4.0:/nix/var/nix/profiles/default/lib/gtk-2.0:/nix/var/nix/profiles/default/lib/gtk-3.0:/nix/var/nix/profiles/default/lib/gtk-4.0:/run/current-system/sw/lib/gtk-2.0:/run/current-system/sw/lib/gtk-3.0:/run/current-system/sw/lib/gtk-4.0 LESSOPEN=\|/nix/store/71qviqb9ffjq00kiq5gclzf5zqgra3s4-lesspipe-2.08/bin/lesspipe.sh\ \%s QTWEBKIT_PLUGIN_PATH=/root/.nix-profile/lib/mozilla/plugins/:/root/.local/state/nix/profile/lib/mozilla/plugins/:/etc/profiles/per-user/root/lib/mozilla/plugins/:/nix/var/nix/profiles/default/lib/mozilla/plugins/:/run/current-system/sw/lib/mozilla/plugins/ __NIXOS_SET_ENVIRONMENT_DONE=1 LESSKEYIN_SYSTEM=/nix/store/0hxrf704qq87r0x8kd76yshj7l4jk32z-lessconfig TERMINFO_DIRS=/run/current-system/sw/share/terminfo:/root/.nix-profile/share/terminfo:/root/.local/state/nix/profile/share/terminfo:/etc/profiles/per-user/root/share/terminfo:/nix/var/nix/profiles/default/share/terminfo:/run/current-system/sw/share/terminfo GTK3_MODULES=/nix/store/l0zghlya1j290ccmhv01wdijswc6nl20-plotinus-0.2.0/lib/libplotinus.so XDG_DATA_DIRS=/nix/store/nq9wm4fl5395h78b6bk718nm1inrjsvy-desktops/share:/nix/store/l0zghlya1j290ccmhv01wdijswc6nl20-plotinus-0.2.0/share/gsettings-schemas/plotinus-0.2.0:/root/.nix-profile/share:/root/.local/state/nix/profile/share:/etc/profiles/per-user/root/share:/nix/var/nix/profiles/default/share:/run/current-system/sw/share LIBEXEC_PATH=/root/.nix-profile/lib/libexec:/root/.local/state/nix/profile/lib/libexec:/etc/profiles/per-user/root/lib/libexec:/nix/var/nix/profiles/default/lib/libexec:/run/current-system/sw/lib/libexec PATH=/run/wrappers/bin:/root/.nix-profile/bin:/root/.local/state/nix/profile/bin:/etc/profiles/per-user/root/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin FZF_DEFAULT_OPTS=--exact\ --reverse\ --cycle\ --multi\ --select-1\ --exit-0\ --no-height\ --ansi\ --bind=alt-z:toggle-preview\ --bind=alt-w:toggle-preview-wrap\ --bind=alt-s:toggle-sort\ --bind=alt-a:toggle-all\ --bind=ctrl-a:select-all\ --bind\ \'alt-y:execute:realpath\ \{\}\ \|\ xclip\'\ --preview=\'\~/.local/bin/preview.sh\ \{\}\'\ --header\ \'alt-z:toggle-preview\ alt-w:toggle-preview-wrap\ alt-s:toggle-sort\ alt-a:toggle-all\ ctrl-a:select-all\ alt-y:yank\ path\' "" LV2_PATH=/root/.lv2:/root/.nix-profile/lib/lv2:/run/current-system/sw/lib/lv2 LADSPA_PATH=/root/.ladspa:/root/.nix-profile/lib/ladspa:/run/current-system/sw/lib/ladspa'
+        called on line 48 of file /nix/store/czssfn5bm6930w407gyvhbx8qdqm4rxw-fishplugin-foreign-env-unstable-2020-02-09/share/fish/vendor_functions.d/fenv.main.fish
+in function 'fenv.main' with arguments 'source /nix/store/l2zfcbkgw3yi4ck8myjh22wm34bdcdf6-set-environment'
+        called on line 30 of file /nix/store/czssfn5bm6930w407gyvhbx8qdqm4rxw-fishplugin-foreign-env-unstable-2020-02-09/share/fish/vendor_functions.d/fenv.fish
+in function 'fenv' with arguments 'source /nix/store/l2zfcbkgw3yi4ck8myjh22wm34bdcdf6-set-environment'
+        called on line 7 of file /etc/fish/nixos-env-preinit.fish
+from sourcing file /etc/fish/nixos-env-preinit.fish
+        called on line 16 of file /nix/store/mnmy8xws1zxblajvnal6v11i32ji4qp6-fish-3.6.1/share/fish/__fish_build_paths.fish
+from sourcing file /nix/store/mnmy8xws1zxblajvnal6v11i32ji4qp6-fish-3.6.1/share/fish/__fish_build_paths.fish
+        called on line 40 of file /nix/store/mnmy8xws1zxblajvnal6v11i32ji4qp6-fish-3.6.1/share/fish/config.fish
+from sourcing file /nix/store/mnmy8xws1zxblajvnal6v11i32ji4qp6-fish-3.6.1/share/fish/config.fish
+        called during startup
+
+(Type 'help set' for related documentation)
+```
+
+This does not happen with ``su`` without the ``-``.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. in your config, set ``users.defaultUserShell = pkgs.fish;``
+2. become root with ``su -``
+3. see above error
+
+### Expected behavior
+No error.
+
+ ### Notify maintainers
+
+@cole-h @winter @srapenne
+### Metadata
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.56, NixOS, 23.11 (Tapir), 23.11pre534224.f99e5f03cc0a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.0`
+ - channels(root): `"nixos, nixos-hardware"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/261236

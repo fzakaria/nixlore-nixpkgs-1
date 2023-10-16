@@ -1,43 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] python311Packages.rns: 0.6.5 -> 0.6.6
-Date: Mon, 16 Oct 2023 13:01:00 +0000
-Message-ID: <261410.patch.132dadc9f5eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] python311Packages.publicsuffixlist: 0.10.0.20231104 -> 0.10.0.20231105
+Date: Mon, 16 Oct 2023 13:01:01 +0000
+Message-ID: <261410.patch.d836219cf805@nixpkgs.nixlore.dev>
 In-Reply-To: <261410@nixpkgs.nixlore.dev>
 References: <261410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261410/commits/132dadc9f5eb78df3123f6530fa60eca67e8cdec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261410/commits/d836219cf80566344afafdebf5bc85e1ffddbb57
 X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/markqvist/Reticulum/compare/refs/tags/0.6.5...0.6.6
-
-Changelog: https://github.com/markqvist/Reticulum/releases/tag/0.6.6
 ---
- pkgs/development/python-modules/rns/default.nix | 4 ++--
+ pkgs/development/python-modules/publicsuffixlist/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rns/default.nix b/pkgs/development/python-modules/rns/default.nix
-index 141276717c62..d326963dc8aa 100644
---- a/pkgs/development/python-modules/rns/default.nix
-+++ b/pkgs/development/python-modules/rns/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/publicsuffixlist/default.nix b/pkgs/development/python-modules/publicsuffixlist/default.nix
+index 78ffc8ebed80..613222d5089e 100644
+--- a/pkgs/development/python-modules/publicsuffixlist/default.nix
++++ b/pkgs/development/python-modules/publicsuffixlist/default.nix
+@@ -10,14 +10,14 @@
  
  buildPythonPackage rec {
-   pname = "rns";
--  version = "0.6.5";
-+  version = "0.6.6";
-   format = "setuptools";
+   pname = "publicsuffixlist";
+-  version = "0.10.0.20231104";
++  version = "0.10.0.20231105";
+   pyproject = true;
  
    disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "markqvist";
-     repo = "Reticulum";
-     rev = "refs/tags/${version}";
--    hash = "sha256-Ro8glYHzekuk85DQgRwvrmhbez37EEIiLSMrN5AziB8=";
-+    hash = "sha256-GKvtplzvSHCsSA4KJvtltzDy/gKpeFx05Ib1j69c09g=";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-p+sOaRfp2IDdXL6eotCrSHu91i+mAwavmqELa5nDB7c=";
++    hash = "sha256-+/r2gVtA0j+aY827B0wZCOlogil7921V94/bay8/dVg=";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [

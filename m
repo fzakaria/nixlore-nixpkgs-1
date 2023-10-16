@@ -1,35 +1,32 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Scott Worley" <scottworley@scottworley.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python311Packages.gitpython: 3.1.32 -> 3.1.33
-Date: Mon, 16 Oct 2023 20:54:18 +0000
-Message-ID: <261490.patch.36e749cbca16@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.gitpython: 3.1.33 -> 3.1.37
+Date: Mon, 16 Oct 2023 20:54:19 +0000
+Message-ID: <261490.patch.7e5d124c5893@nixpkgs.nixlore.dev>
 In-Reply-To: <261490@nixpkgs.nixlore.dev>
 References: <261490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261490/commits/36e749cbca16b153dc6a1a14305fbd401941e044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261490/commits/7e5d124c58933e9686d85270af99b163f7a896dc
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/gitpython-developers/GitPython/compare/refs/tags/3.1.32...3.1.33
-
-Changelog: https://github.com/gitpython-developers/GitPython/blob/3.1.33/doc/source/changes.rst
-(cherry picked from commit 7b42c82b10ba6097389842c610118f9a32875a45)
+(cherry picked from commit da787051f25bdcef6cb5bb775b8f217269cd4e30)
 ---
  pkgs/development/python-modules/gitpython/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/gitpython/default.nix b/pkgs/development/python-modules/gitpython/default.nix
-index 79cefa48656c..8721df4bf36a 100644
+index 8721df4bf36a..43925e357a90 100644
 --- a/pkgs/development/python-modules/gitpython/default.nix
 +++ b/pkgs/development/python-modules/gitpython/default.nix
 @@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
    pname = "gitpython";
--  version = "3.1.32";
-+  version = "3.1.33";
+-  version = "3.1.33";
++  version = "3.1.37";
    format = "setuptools";
  
    disabled = pythonOlder "3.7";
@@ -37,8 +34,8 @@ index 79cefa48656c..8721df4bf36a 100644
      owner = "gitpython-developers";
      repo = "GitPython";
      rev = "refs/tags/${version}";
--    hash = "sha256-Bhgu57w5QYfq5hlTh5gCJhbdwUMU+u0nrova/2V2ed0=";
-+    hash = "sha256-SqpoI8QnynHRHUdenMrOAGib/SDpix4rSXfEes4xt/Y=";
+-    hash = "sha256-SqpoI8QnynHRHUdenMrOAGib/SDpix4rSXfEes4xt/Y=";
++    hash = "sha256-w3aSgIaD6tkxhYctkvvsdKlWXS8xU4+F0cCYeYTNHig=";
    };
  
    propagatedBuildInputs = [

@@ -1,38 +1,39 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/systemd-repart: remove superfluous gpt manipulation
-Date: Mon, 16 Oct 2023 17:04:39 +0000
-Message-ID: <261452@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd-repart: remove superfluous gpt manipulation
+Date: Mon, 16 Oct 2023 17:04:40 +0000
+Message-ID: <261452.patch.e8b4e945ddfd@nixpkgs.nixlore.dev>
+In-Reply-To: <261452@nixpkgs.nixlore.dev>
+References: <261452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261452/commits/e8b4e945ddfdbe221242131475711e487e1b2eb6
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261452
-base-commit: f370c02b4de9b532e128630a34a82d1151de4d1e
+ nixos/tests/systemd-repart.nix | 10 ----------
+ 1 file changed, 10 deletions(-)
+
+diff --git a/nixos/tests/systemd-repart.nix b/nixos/tests/systemd-repart.nix
+index 22ea8fbd2271..3914d5b32397 100644
+--- a/nixos/tests/systemd-repart.nix
++++ b/nixos/tests/systemd-repart.nix
+@@ -29,16 +29,6 @@ let
+       "+32M",
+     ])
+ 
+-    # Fix the GPT table by moving the backup table to the end of the enlarged
+-    # disk image. This is necessary because we increased the size of the disk
+-    # before. The disk needs to be a raw disk because sgdisk can only run on
+-    # raw images.
+-    subprocess.run([
+-      "${pkgs.gptfdisk}/bin/sgdisk",
+-      "--move-second-header",
+-      tmp_disk_image.name,
+-    ])
+-
+     # Set NIX_DISK_IMAGE so that the qemu script finds the right disk image.
+     os.environ['NIX_DISK_IMAGE'] = tmp_disk_image.name
+   '';

@@ -1,37 +1,44 @@
-From: "liketechnik" <liketechnik@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vpn-slice: add iproute2,iptables to propagatedBuildInputs
-Date: Mon, 16 Oct 2023 11:26:34 +0000
-Message-ID: <261216.c1764264849@nixpkgs.nixlore.dev>
-In-Reply-To: <261216@nixpkgs.nixlore.dev>
-References: <261216@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cowsql: 0.15.2 -> 1.15.3
+Date: Mon, 16 Oct 2023 11:30:56 +0000
+Message-ID: <261387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261216#issuecomment-1764264849
-X-GitHub-Login: liketechnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261387
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't know the procedure for handing over maintainership and can't find anything with a cursory search, but I'll see what we can do to get this sorted.
+## Description of changes
 
-I also didn't find anything specific to "handing over", but the [maintainers readme](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) seems to indicate that it's as simple as removing the current maintainer from `meta.maintainers` and adding the new one:
+tag v0.15.2 seems to have vanished and replaced by v1.15.3. Let's use commit refs instead of tags here.
 
-> ### [How to lose maintainer status](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md#how-to-lose-maintainer-status)
->
-> Maintainers who have become inactive on a given package can be removed. This helps us keep an accurate view of the state of maintenance in Nixpkgs.
->
-> The inactivity measure is currently not strictly enforced. We would typically look at it if we notice that the author hasn't reacted to package-related notifications for more than 3 months.
->
-> Removing the maintainer happens by making a PR on the package, adding that person as a reviewer, and then waiting a week for a reaction.
->
-> The maintainer is welcome to come back at any time.
+The archive hash is exactly the same.
+
+Failing hydra build: https://hydra.nixos.org/build/238289174/nixlog/5
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-
-> Would you be interested in becoming the maintainer of this package?
-
-Yes.
-
----
-
-P.S.: Thank you for taking the time to sort this out, even though you're not actively using NixOs anymore!
+GitHub: https://github.com/NixOS/nixpkgs/pull/261387
+base-commit: 0188c8758f8a6f00ef4a3ffc60111b19828e1ee9

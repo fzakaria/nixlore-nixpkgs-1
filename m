@@ -1,45 +1,15 @@
-From: "Charlotte Van Petegem" <charlotte@vanpetegem.me>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mautrix-whatsapp: 0.10.2 -> 0.10.3
-Date: Mon, 16 Oct 2023 11:35:00 +0000
-Message-ID: <261392.patch.2db9a056858c@nixpkgs.nixlore.dev>
-In-Reply-To: <261392@nixpkgs.nixlore.dev>
-References: <261392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg-rgb: 1.0.6 -> 1.1.0
+Date: Mon, 16 Oct 2023 11:37:28 +0000
+Message-ID: <261348.merged.1697456248@nixpkgs.nixlore.dev>
+In-Reply-To: <261348@nixpkgs.nixlore.dev>
+References: <261348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261392/commits/2db9a056858c97d495efa39aaf8cfd069c317490
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261348
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mautrix/whatsapp/releases/tag/v0.10.3
----
- pkgs/servers/mautrix-whatsapp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/mautrix-whatsapp/default.nix b/pkgs/servers/mautrix-whatsapp/default.nix
-index e0db6f3c0841..8d201624a642 100644
---- a/pkgs/servers/mautrix-whatsapp/default.nix
-+++ b/pkgs/servers/mautrix-whatsapp/default.nix
-@@ -2,18 +2,18 @@
- 
- buildGoModule rec {
-   pname = "mautrix-whatsapp";
--  version = "0.10.2";
-+  version = "0.10.3";
- 
-   src = fetchFromGitHub {
-     owner = "mautrix";
-     repo = "whatsapp";
-     rev = "v${version}";
--    hash = "sha256-GWtci/OiipaUFzzha3GvkoKmN1lb9Fg3i+X1ZFkGKtc=";
-+    hash = "sha256-lBseLxxk+3/eoJMdq4muOrA0TgEhwIReGtQO1OzqBFc=";
-   };
- 
-   buildInputs = [ olm ];
- 
--  vendorHash = "sha256-IEBSY61Bjuc42GqQUvChqLayO1hiDEDBxlMoAKJo12E=";
-+  vendorHash = "sha256-QUZ9x9BDlhoWLvdt8BTIKxHcsclT6arGICeJnOafs1g=";
- 
-   doCheck = false;
- 
+Merged into master as 11ab1183fb68bf00a8c56a3b76b1fac20074fbb4.

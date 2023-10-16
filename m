@@ -1,38 +1,31 @@
-From: "Philip Munksgaard" <philip@munksgaard.me>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] smlfmt: 1.0.0 -> 1.1.0
-Date: Mon, 16 Oct 2023 13:00:04 +0000
-Message-ID: <261410.patch.825e89dc57c3@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_008/100]_ocamlPackages.sodium:_disable_for_OCaml_?= =?utf-8?q?=E2=89=A5_5.0?=
+Date: Mon, 16 Oct 2023 13:00:05 +0000
+Message-ID: <261410.patch.af801efe5dfc@nixpkgs.nixlore.dev>
 In-Reply-To: <261410@nixpkgs.nixlore.dev>
 References: <261410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261410/commits/825e89dc57c3a4e6b6c88bceeacb7b957f7c2a6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261410/commits/af801efe5dfc7fed1e6346b7a32689175f44ae34
 X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/smlfmt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/ocaml-modules/sodium/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/tools/smlfmt/default.nix b/pkgs/development/tools/smlfmt/default.nix
-index 1475de94193d..2094cde2ffcb 100644
---- a/pkgs/development/tools/smlfmt/default.nix
-+++ b/pkgs/development/tools/smlfmt/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/ocaml-modules/sodium/default.nix b/pkgs/development/ocaml-modules/sodium/default.nix
+index 74983fef3e77..87fb82adcbeb 100644
+--- a/pkgs/development/ocaml-modules/sodium/default.nix
++++ b/pkgs/development/ocaml-modules/sodium/default.nix
+@@ -1,5 +1,8 @@
+ { lib, stdenv, fetchFromGitHub, ocaml, findlib, ocamlbuild, ctypes, libsodium }:
  
++lib.throwIf (lib.versionAtLeast ocaml.version "5.0")
++  "sodium is not available for OCaml ${ocaml.version}"
++
  stdenv.mkDerivation rec {
-   pname = "smlfmt";
--  version = "1.0.0";
-+  version = "1.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "shwestrick";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-7CTfMiEvuOena5SOE0qKpFPq6ARxmkE6d+loznZNbC0=";
-+    hash = "sha256-qwhYOZrck028NliPDnqFZel3IxopQzouhHq6R7DkfPE=";
-   };
- 
-   nativeBuildInputs = [ mlton ];
+   pname = "ocaml${ocaml.version}-sodium";
+   version = "0.6.0";

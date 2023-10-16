@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] perlPackages.PodSimple: 3.42 -> 3.45
-Date: Mon, 16 Oct 2023 23:02:36 +0000
-Message-ID: <261516.patch.e369c39c200f@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] perlPackages.PodSpell: 1.20 -> 1.26
+Date: Mon, 16 Oct 2023 23:02:37 +0000
+Message-ID: <261516.patch.0c3d3996f17b@nixpkgs.nixlore.dev>
 In-Reply-To: <261516@nixpkgs.nixlore.dev>
 References: <261516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261516/commits/e369c39c200f7524a6016ece6ba0a354bad7c915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261516/commits/0c3d3996f17b4db1c046465d223787a37b360c2f
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index a1e0e58c82ca..f1ae54abf131 100644
+index f1ae54abf131..440e782063ad 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -20928,10 +20928,10 @@ with self; {
+@@ -20941,10 +20941,10 @@ with self; {
  
-   PodSimple = buildPerlPackage {
-     pname = "Pod-Simple";
--    version = "3.42";
-+    version = "3.45";
+   PodSpell = buildPerlPackage {
+     pname = "Pod-Spell";
+-    version = "1.20";
++    version = "1.26";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/K/KH/KHW/Pod-Simple-3.42.tar.gz";
--      hash = "sha256-qfzrLgMY43hlJea/IF4+FD8M82InQIGcq18FjmV+isU=";
-+      url = "mirror://cpan/authors/id/K/KH/KHW/Pod-Simple-3.45.tar.gz";
-+      hash = "sha256-hIO7lc0+QwfWbe8JKjd5+EOvdySCv9wCTj4A0MTbDPo=";
+-      url = "mirror://cpan/authors/id/D/DO/DOLMEN/Pod-Spell-1.20.tar.gz";
+-      hash = "sha256-Y4P3v+IrwNg5oIBXoM54BpiwRhhK6pNb5IM9lJht0Dw=";
++      url = "mirror://cpan/authors/id/H/HA/HAARG/Pod-Spell-1.26.tar.gz";
++      hash = "sha256-LwW/yc+wS5b8v6LIVE0eaukIWW02lsRuDiZVa3UK+78=";
      };
-     meta = {
-       description = "Framework for parsing Pod";
+     propagatedBuildInputs = [ ClassTiny FileShareDir LinguaENInflect PathTiny PodParser ];
+     buildInputs = [ FileShareDirInstall TestDeep ];

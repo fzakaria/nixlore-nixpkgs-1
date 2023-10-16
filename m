@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.vispy: 0.14.0 -> 0.14.1
-Date: Mon, 16 Oct 2023 15:19:42 +0000
-Message-ID: <261428.patch.f66ea2325093@nixpkgs.nixlore.dev>
-In-Reply-To: <261428@nixpkgs.nixlore.dev>
-References: <261428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncrclone: init at unstable-2023-03-23
+Date: Mon, 16 Oct 2023 15:22:00 +0000
+Message-ID: <261425.rc1360851195@nixpkgs.nixlore.dev>
+In-Reply-To: <261425.patch.05e563196114@nixpkgs.nixlore.dev>
+References: <261425@nixpkgs.nixlore.dev> <261425.patch.05e563196114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261428/commits/f66ea232509331f6d23a1fe670359dd4ef8ceca7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261425#discussion_r1360851195
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/vispy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/sy/syncrclone/package.nix b/pkgs/by-name/sy/syncrclone/package.nix
+> @@ -0,0 +1,31 @@
+> +{ lib
+> +, python3
+> +, fetchFromGitHub
+> +}:
+> +
+> +python3.pkgs.buildPythonApplication {
+> +  pname = "syncrclone";
+> +  version = "20230310.0.BETA";
 
-diff --git a/pkgs/development/python-modules/vispy/default.nix b/pkgs/development/python-modules/vispy/default.nix
-index 67c34776ff1a..ae52494d78cd 100644
---- a/pkgs/development/python-modules/vispy/default.nix
-+++ b/pkgs/development/python-modules/vispy/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "vispy";
--  version = "0.14.0";
-+  version = "0.14.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-3vcn528rZd7YhmSoPaUN2peWOWHBbxOk2FCr3UWTD5Q=";
-+    hash = "sha256-JJpQl5/ACotlEJKDNU3PEs9BXBpdz5gh4RP25ZC5uTw=";
-   };
- 
-   patches = [
+```suggestion
+  version = "unstable-2023-03-23";
+```
+
+This is the exact date the rev 137c9c4cc737a383b23cd9a5a21bb079e6a8fc59 was released.

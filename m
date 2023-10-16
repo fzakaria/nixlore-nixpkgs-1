@@ -1,70 +1,65 @@
 From: "jfvillablanca" <31008330+jfvillablanca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.potracer: init at 0.0.4
-Date: Mon, 16 Oct 2023 02:43:38 +0000
-Message-ID: <261311.patch.06ad090686a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] supernote-tool: init at 0.4.3
+Date: Mon, 16 Oct 2023 02:43:39 +0000
+Message-ID: <261311.patch.d0ed2391be90@nixpkgs.nixlore.dev>
 In-Reply-To: <261311@nixpkgs.nixlore.dev>
 References: <261311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261311/commits/06ad090686a2afdd9bc253e5db698744304b8f6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261311/commits/d0ed2391be90b82d8bf097a97c3788e74dc0702a
 X-GitHub-Login: jfvillablanca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/potracer/default.nix       | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/potracer/default.nix
+ pkgs/by-name/su/supernote-tool/package.nix | 40 ++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/su/supernote-tool/package.nix
 
-diff --git a/pkgs/development/python-modules/potracer/default.nix b/pkgs/development/python-modules/potracer/default.nix
+diff --git a/pkgs/by-name/su/supernote-tool/package.nix b/pkgs/by-name/su/supernote-tool/package.nix
 new file mode 100644
-index 000000000000..a27f3b0d5760
+index 000000000000..b63724079869
 --- /dev/null
-+++ b/pkgs/development/python-modules/potracer/default.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/by-name/su/supernote-tool/package.nix
+@@ -0,0 +1,40 @@
 +{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, numpy
++, fetchFromGitHub
++, python3
 +}:
 +
 +let
-+  pname = "potracer";
-+  version = "0.0.4";
++  pname = "supernote-tool";
++  version = "0.4.3";
 +in
-+buildPythonPackage {
++python3.pkgs.buildPythonApplication {
 +  inherit pname version;
-+  format = "setuptools";
++  format = "pyproject";
++  disabled = python3.pythonOlder "3.6";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-MsvbmERGBmvPvotgAUKlS5D6baJ0tpIZRzIF1uTAlxM=";
++  src = fetchFromGitHub {
++    owner = "jya-dev";
++    repo = "supernote-tool";
++    rev = "v${version}";
++    hash = "sha256-mtFkxur61sXEbwu/erKAOzxSkQM8jJXlKvE49W976do=";
 +  };
 +
-+  propagatedBuildInputs = [ numpy ];
++  nativeBuildInputs = with python3.pkgs; [ setuptools hatchling ];
++  propagatedBuildInputs = with python3.pkgs; [
++    colour
++    pillow
++    potracer
++    pypng
++    svglib
++    svgwrite
++  ];
 +
-+  # no upstream tests
-+  doCheck = false;
-+
-+  meta = {
-+    description = "Pure Python Port of Potrace";
-+    homepage = "https://github.com/tatarize/potrace";
-+    license = lib.licenses.gpl2Only;
-+    maintainers = with lib.maintainers; [ jfvillablanca ];
++  meta = with lib; {
++    description = "Unofficial python tool for Supernote";
++    license = licenses.asl20;
++    homepage = "https://github.com/jya-dev/supernote-tool";
++    maintainers = with maintainers; [ jfvillablanca ];
++    mainProgram = "supernote-tool";
++    platforms = platforms.all;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 06d5d17d87b8..29d067270fb7 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9398,6 +9398,8 @@ self: super: with self; {
- 
-   potr = callPackage ../development/python-modules/potr { };
- 
-+  potracer = callPackage ../development/python-modules/potracer { };
-+
-   power = callPackage ../development/python-modules/power { };
- 
-   powerline = callPackage ../development/python-modules/powerline { };

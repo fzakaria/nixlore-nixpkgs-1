@@ -1,25 +1,17 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: swipeGuess
-Date: Mon, 16 Oct 2023 22:47:57 +0000
-Message-ID: <261514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [23.05]: teleport: 11.3.10 -> 11.3.25, 12.1.5 -> 12.4.20
+Date: Mon, 16 Oct 2023 22:49:15 +0000
+Message-ID: <261114.r1681069454@nixpkgs.nixlore.dev>
+In-Reply-To: <261114@nixpkgs.nixlore.dev>
+References: <261114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261514
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261114#pullrequestreview-1681069454
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
- Turn swipes into words -- "plugin" for wvkbd to enable swipe-typing under wayland SXMO.
-
-**Metadata**
-
-* homepage URL: https://git.sr.ht/~earboxer/swipeGuess
-* source URL: https://git.sr.ht/~earboxer/swipeGuess
-* license: agpl3
-* platforms: at least `aarch64-linux`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/261514
+Reviewed-by: justinas <justinas@users.noreply.github.com>

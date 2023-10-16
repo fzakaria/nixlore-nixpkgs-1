@@ -1,17 +1,25 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "the-furry-hubofeverything" <the-furry-hubofeverything@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kokkos: init at 4.1.00
-Date: Mon, 16 Oct 2023 21:08:39 +0000
-Message-ID: <261316.r1680963548@nixpkgs.nixlore.dev>
-In-Reply-To: <261316@nixpkgs.nixlore.dev>
-References: <261316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/virt-manager: init module (option 1)
+Date: Mon, 16 Oct 2023 21:10:09 +0000
+Message-ID: <261474.rc1361269086@nixpkgs.nixlore.dev>
+In-Reply-To: <261474.rc1361263793@nixpkgs.nixlore.dev>
+References: <261474@nixpkgs.nixlore.dev> <261474.rc1361263793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261316#pullrequestreview-1680963548
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261474#discussion_r1361269086
+X-GitHub-Login: the-furry-hubofeverything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/programs/virt-manager.nix b/nixos/modules/programs/virt-manager.nix
+> @@ -0,0 +1,16 @@
+> +{ config, lib, pkgs, ... }:
+> +
+> +let
+> +  cfg = config.programs.virt-manager;
+> +in {
+> +  options.programs.virt-manager = {
+> +    enable = lib.mkEnableOption ("virt-manager, an UI for managing virtual machines in libvirt");
 
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+nit picked

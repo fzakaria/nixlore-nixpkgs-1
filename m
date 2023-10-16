@@ -1,42 +1,155 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-mobile2: rename from tauri-mobile and update to 0.7.0
-Date: Mon, 16 Oct 2023 08:47:58 +0000
-Message-ID: <261355@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-mobile2: rename from tauri-mobile and update to 0.7.0
+Date: Mon, 16 Oct 2023 08:47:59 +0000
+Message-ID: <261355.patch.b0716323bace@nixpkgs.nixlore.dev>
+In-Reply-To: <261355@nixpkgs.nixlore.dev>
+References: <261355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261355/commits/b0716323bace41e870768c2a50f9f436dd49498e
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-the package was renamed and this was updated to latest
-
-I don't think this needs an alias for the renaming. I would rather not clutter alias with another one for this.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261355
-base-commit: e5cfe9ee44d6b9f06ed38d7ebd9f74cd665fe27b
+ .../tools/rust/cargo-mobile2/default.nix      | 54 +++++++++++++++++++
+ .../tools/rust/tauri-mobile/default.nix       | 54 -------------------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 3 files changed, 55 insertions(+), 55 deletions(-)
+ create mode 100644 pkgs/development/tools/rust/cargo-mobile2/default.nix
+ delete mode 100644 pkgs/development/tools/rust/tauri-mobile/default.nix
+
+diff --git a/pkgs/development/tools/rust/cargo-mobile2/default.nix b/pkgs/development/tools/rust/cargo-mobile2/default.nix
+new file mode 100644
+index 000000000000..3564862e19fc
+--- /dev/null
++++ b/pkgs/development/tools/rust/cargo-mobile2/default.nix
+@@ -0,0 +1,54 @@
++{ lib
++, stdenv
++, rustPlatform
++, fetchFromGitHub
++, pkg-config
++, openssl
++, git
++, darwin
++, makeWrapper
++}:
++
++let
++  inherit (darwin.apple_sdk.frameworks) CoreServices;
++  pname = "cargo-mobile2";
++  version = "0.7.0";
++in
++rustPlatform.buildRustPackage {
++  inherit pname version;
++  src = fetchFromGitHub {
++    owner = "tauri-apps";
++    repo = pname;
++    rev = "cargo-mobile2-v${version}";
++    hash = "sha256-aJPiPhDbu7Nwnd65kPMxeULrcjdSu0EF34ma3n/NTYI=";
++  };
++
++  # Manually specify the sourceRoot since this crate depends on other crates in the workspace. Relevant info at
++  # https://discourse.nixos.org/t/difficulty-using-buildrustpackage-with-a-src-containing-multiple-cargo-workspaces/10202
++  # sourceRoot = "${src.name}/tooling/cli";
++
++  cargoHash = "sha256-Inc+PWJO+PM99YYwQEG1J0/17RkLauraFVzO2CO15rQ=";
++
++  preBuild = ''
++    mkdir -p $out/share/
++    # during the install process tauri-mobile puts templates and commit information in CARGO_HOME
++    export CARGO_HOME=$out/share/
++  '';
++
++  buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ CoreServices ];
++  nativeBuildInputs = [ pkg-config git makeWrapper ];
++
++  preFixup = ''
++    for bin in $out/bin/cargo-*; do
++      wrapProgram $bin \
++        --set CARGO_HOME "$out/share"
++    done
++  '';
++
++  meta = with lib; {
++    description = "Rust on mobile made easy! ";
++    homepage = "https://tauri.app/";
++    license = with licenses; [ asl20 /* or */ mit ];
++    maintainers = with maintainers; [ happysalada ];
++  };
++}
+diff --git a/pkgs/development/tools/rust/tauri-mobile/default.nix b/pkgs/development/tools/rust/tauri-mobile/default.nix
+deleted file mode 100644
+index 7bdf412ebe79..000000000000
+--- a/pkgs/development/tools/rust/tauri-mobile/default.nix
++++ /dev/null
+@@ -1,54 +0,0 @@
+-{ lib
+-, stdenv
+-, rustPlatform
+-, fetchFromGitHub
+-, pkg-config
+-, openssl
+-, git
+-, darwin
+-, makeWrapper
+-}:
+-
+-let
+-  inherit (darwin.apple_sdk.frameworks) CoreServices;
+-  pname = "tauri-mobile";
+-  version = "unstable-2023-06-06";
+-in
+-rustPlatform.buildRustPackage {
+-  inherit pname version;
+-  src = fetchFromGitHub {
+-    owner = "tauri-apps";
+-    repo = pname;
+-    rev = "43b2a3ba3a05b9ca3d3c9d8d7eafbeb4f24bf396";
+-    hash = "sha256-fVQmhtUn2Lwtr/id/qWtgnHQdXkf0jAOg4apOgnLD4Y=";
+-  };
+-
+-  # Manually specify the sourceRoot since this crate depends on other crates in the workspace. Relevant info at
+-  # https://discourse.nixos.org/t/difficulty-using-buildrustpackage-with-a-src-containing-multiple-cargo-workspaces/10202
+-  # sourceRoot = "${src.name}/tooling/cli";
+-
+-  cargoHash = "sha256-MtLfcDJcLVhsIGD6pjpomuu9GYGqa7L8xnaQ++f+0H4=";
+-
+-  preBuild = ''
+-    mkdir -p $out/share/
+-    # during the install process tauri-mobile puts templates and commit information in CARGO_HOME
+-    export CARGO_HOME=$out/share/
+-  '';
+-
+-  buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ CoreServices ];
+-  nativeBuildInputs = [ pkg-config git makeWrapper ];
+-
+-  preFixup = ''
+-    for bin in $out/bin/cargo-*; do
+-      wrapProgram $bin \
+-        --set CARGO_HOME "$out/share"
+-    done
+-  '';
+-
+-  meta = with lib; {
+-    description = "Rust on mobile made easy! ";
+-    homepage = "https://tauri.app/";
+-    license = with licenses; [ asl20 /* or */ mit ];
+-    maintainers = with maintainers; [ happysalada ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9924148af401..ffe84b48c918 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17168,7 +17168,7 @@ with pkgs;
+   cargo-unused-features = callPackage ../development/tools/rust/cargo-unused-features { };
+ 
+   cargo-tauri = callPackage ../development/tools/rust/cargo-tauri { };
+-  tauri-mobile = callPackage ../development/tools/rust/tauri-mobile { };
++  cargo-mobile2 = callPackage ../development/tools/rust/cargo-mobile2 { };
+ 
+   cargo-valgrind = callPackage ../development/tools/rust/cargo-valgrind { };
+   cargo-vet = callPackage ../development/tools/rust/cargo-vet {

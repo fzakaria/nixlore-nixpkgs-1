@@ -1,40 +1,91 @@
-From: "john-rodewald" <john-rodewald@users.noreply.github.com>
+From: "John Rodewald" <jnrodewald99@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] `tflint-plugins.tflint-ruleset-google`: init
-Date: Mon, 16 Oct 2023 15:29:37 +0000
-Message-ID: <261430@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] `tflint-plugins.tflint-ruleset-google`: init
+Date: Mon, 16 Oct 2023 15:29:38 +0000
+Message-ID: <261430.patch.41e9f51a78e9@nixpkgs.nixlore.dev>
+In-Reply-To: <261430@nixpkgs.nixlore.dev>
+References: <261430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261430/commits/41e9f51a78e9a75095936f52f748e214d495f7ae
 X-GitHub-Login: john-rodewald
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds `tflint`'s GCP plugin to nixpkgs.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261430
-base-commit: fd33c0a3bcbbe4afcdaf534b4410d66e2c486943
+ maintainers/maintainer-list.nix               |  6 +++
+ .../tools/analysis/tflint-plugins/default.nix |  1 +
+ .../tflint-plugins/tflint-ruleset-google.nix  | 38 +++++++++++++++++++
+ 3 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/tools/analysis/tflint-plugins/tflint-ruleset-google.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 61cffc8c8d93..3f323d231a37 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8502,6 +8502,12 @@
+     githubId = 6321578;
+     name = "John Rinehart";
+   };
++  john-rodewald = {
++    email = "jnrodewald99@gmail.com";
++    github = "john-rodewald";
++    githubId = 51028009;
++    name = "John Rodewald";
++  };
+   john-shaffer = {
+     email = "jdsha@proton.me";
+     github = "john-shaffer";
+diff --git a/pkgs/development/tools/analysis/tflint-plugins/default.nix b/pkgs/development/tools/analysis/tflint-plugins/default.nix
+index 409d7d1e4684..1f4d50a90d10 100644
+--- a/pkgs/development/tools/analysis/tflint-plugins/default.nix
++++ b/pkgs/development/tools/analysis/tflint-plugins/default.nix
+@@ -1,3 +1,4 @@
+ { callPackage, ... }: {
+   tflint-ruleset-aws = callPackage ./tflint-ruleset-aws.nix { };
++  tflint-ruleset-google = callPackage ./tflint-ruleset-google.nix { };
+ }
+diff --git a/pkgs/development/tools/analysis/tflint-plugins/tflint-ruleset-google.nix b/pkgs/development/tools/analysis/tflint-plugins/tflint-ruleset-google.nix
+new file mode 100644
+index 000000000000..fefd319523ca
+--- /dev/null
++++ b/pkgs/development/tools/analysis/tflint-plugins/tflint-ruleset-google.nix
+@@ -0,0 +1,38 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "tflint-ruleset-google";
++  version = "0.24.0";
++
++  src = fetchFromGitHub {
++    owner = "terraform-linters";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-1eF/uzOYP/gi+ooHN8OfCR2nz+/z98theO0Lr/BBhWM=";
++  };
++
++  vendorHash = "sha256-owpNcsxuP+sG27vv9V7ArMK1NLBNbnw11KpdpVyWAD0=";
++
++  # upstream Makefile also does a go test $(go list ./... | grep -v integration)
++  preCheck = ''
++    rm integration/integration_test.go
++  '';
++
++  subPackages = [ "." ];
++
++  postInstall = ''
++    mkdir -p $out/github.com/terraform-linters/${pname}/${version}
++    mv $out/bin/${pname} $out/github.com/terraform-linters/${pname}/${version}/
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/terraform-linters/tflint-ruleset-google";
++    description = "TFLint ruleset plugin for Terraform Google Provider";
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ john-rodewald ];
++    license = with licenses; [ mpl20 ];
++  };
++}

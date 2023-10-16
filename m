@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "jakehamilton" <jakehamilton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.lazy-imports: rename from lazy_imports
-Date: Mon, 16 Oct 2023 06:54:44 +0000
-Message-ID: <261332.merged.1697439284@nixpkgs.nixlore.dev>
-In-Reply-To: <261332@nixpkgs.nixlore.dev>
-References: <261332@nixpkgs.nixlore.dev>
+Subject: Re: writefreely: writefreely-sqlite-init-start fails to create the default admin user
+Date: Mon, 16 Oct 2023 06:55:33 +0000
+Message-ID: <261304.c1763844739@nixpkgs.nixlore.dev>
+In-Reply-To: <261304@nixpkgs.nixlore.dev>
+References: <261304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261332
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261304#issuecomment-1763844739
+X-GitHub-Login: jakehamilton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a31db09aaaf5e6412537b434b2bc92c49d7f6e7d.
+Interesting, I’ll try and take a look when I next get a chance. Are these logs from you running switch multiple times? Or is the unit constantly restarting?

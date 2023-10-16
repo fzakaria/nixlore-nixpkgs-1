@@ -1,30 +1,19 @@
-From: "Alexis (Poliorcetics) Bourget" <ab_github@poliorcetiq.eu>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] just: 1.14.0 -> 1.15.0
-Date: Mon, 16 Oct 2023 09:09:53 +0000
-Message-ID: <261360.patch.da026afb637e@nixpkgs.nixlore.dev>
-In-Reply-To: <261360@nixpkgs.nixlore.dev>
-References: <261360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.siuba: 0.4.2 -> 0.4.4
+Date: Mon, 16 Oct 2023 09:10:31 +0000
+Message-ID: <261325.r1679496485@nixpkgs.nixlore.dev>
+In-Reply-To: <261325@nixpkgs.nixlore.dev>
+References: <261325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261360/commits/da026afb637e6ee39eabeed0efbfa6a6c8d97eff
-X-GitHub-Login: poliorcetics
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261325#pullrequestreview-1679496485
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/just/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/tools/just/default.nix b/pkgs/development/tools/just/default.nix
-index f95483c144a2..041491aec738 100644
---- a/pkgs/development/tools/just/default.nix
-+++ b/pkgs/development/tools/just/default.nix
-@@ -3,7 +3,6 @@
- , fetchFromGitHub
- , rustPlatform
- , coreutils
--, bash
- , installShellFiles
- , libiconv
- , mdbook
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

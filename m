@@ -1,19 +1,31 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signalbackup-tools: 20231011-1 -> 20231015
-Date: Mon, 16 Oct 2023 17:40:27 +0000
-Message-ID: <261456.c1764963023@nixpkgs.nixlore.dev>
-In-Reply-To: <261456@nixpkgs.nixlore.dev>
-References: <261456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] auto-epp: init at 1.2.1
+Date: Mon, 16 Oct 2023 17:40:37 +0000
+Message-ID: <261378.rc1361041949@nixpkgs.nixlore.dev>
+In-Reply-To: <261378.patch.b034425636a7@nixpkgs.nixlore.dev>
+References: <261378@nixpkgs.nixlore.dev> <261378.patch.b034425636a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261456#issuecomment-1764963023
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261378#discussion_r1361041949
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 261456` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/hardware/auto-epp.nix b/nixos/modules/services/hardware/auto-epp.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +        ExecStart = "${package}/bin/auto-epp";
+> +        Restart = "on-failure";
+> +      };
+> +
+> +      wantedBy  = [ "multi-user.target" ];
+> +    };
+> +
+> +  };
 
-  1 package built:
-
-- signalbackup-tools
+```suggestion
+  };
+  
+  meta.maintainers = with lib.maintainers; [ lamarios ];
+```

@@ -1,19 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "lamarios" <lamarios@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] speech-tools: fix darwin build
-Date: Mon, 16 Oct 2023 09:05:01 +0000
-Message-ID: <261329.c1764040922@nixpkgs.nixlore.dev>
-In-Reply-To: <261329@nixpkgs.nixlore.dev>
-References: <261329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add auto-epp-go
+Date: Mon, 16 Oct 2023 09:06:09 +0000
+Message-ID: <261156.c1764042794@nixpkgs.nixlore.dev>
+In-Reply-To: <261156@nixpkgs.nixlore.dev>
+References: <261156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261329#issuecomment-1764040922
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261156#issuecomment-1764042794
+X-GitHub-Login: lamarios
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 261329` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- speech-tools
+Upstream told me to [use the rust version of the software](https://github.com/tfkhdyt/auto-epp-go/issues/1), will make another PR . Thanks !

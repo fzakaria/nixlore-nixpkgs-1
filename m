@@ -1,40 +1,22 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "soyouzpanda" <soyouzpanda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] linux/hardened/patches/4.14: 4.14.326-hardened1 -> 4.14.327-hardened1
-Date: Mon, 16 Oct 2023 09:47:21 +0000
-Message-ID: <261367.patch.6a7210c43138@nixpkgs.nixlore.dev>
-In-Reply-To: <261367@nixpkgs.nixlore.dev>
-References: <261367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emulationstation: 2.0.1a -> 2.11.2
+Date: Mon, 16 Oct 2023 09:51:17 +0000
+Message-ID: <261276.rc1360411417@nixpkgs.nixlore.dev>
+In-Reply-To: <261276.rc1360390962@nixpkgs.nixlore.dev>
+References: <261276@nixpkgs.nixlore.dev> <261276.rc1360390962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261367/commits/6a7210c43138bd337d68e2072d455f4ccd6195a4
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261276#discussion_r1360411417
+X-GitHub-Login: soyouzpanda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/applications/emulators/emulationstation/default.nix b/pkgs/applications/emulators/emulationstation/default.nix
+> @@ -1,31 +1,21 @@
+>  { lib, stdenv, fetchFromGitHub, pkg-config, cmake, curl, boost, eigen
+> -, freeimage, freetype, libGLU, libGL, SDL2, alsa-lib, libarchive
+> +, freeimage, freetype, libGLU, libGL, rapidjson, SDL2, alsa-lib, vlc
+>  , fetchpatch }:
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 4539d639b499..1981ad96b551 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -2,12 +2,12 @@
-     "4.14": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-4.14.326-hardened1.patch",
--            "sha256": "08jq0v7i5aghynscvhv3v3sgqbd2yyn6daqc9qg9cw02lxmvnjzz",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/4.14.326-hardened1/linux-hardened-4.14.326-hardened1.patch"
-+            "name": "linux-hardened-4.14.327-hardened1.patch",
-+            "sha256": "0183jgdvp20mk6vmmn62mdmy75xp816lm3gg5dlpvg4aw9n5hiz9",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/4.14.327-hardened1/linux-hardened-4.14.327-hardened1.patch"
-         },
--        "sha256": "0y0lvzidw775mgx211wnc1c6223iqv8amz5y9jkz9h7l3l7y8p2m",
--        "version": "4.14.326"
-+        "sha256": "0nharfyxlr17yan86zrhlbq7idm0g3zvvvmy2zbw7m9dhgc8bw5z",
-+        "version": "4.14.327"
-     },
-     "4.19": {
-         "patch": {
+Fixed.

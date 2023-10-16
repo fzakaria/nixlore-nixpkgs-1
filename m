@@ -1,40 +1,39 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: =?utf-8?q?F=C3=A9lix_Baylac_Jacqu=C3=A9?= <felix@alternativebit.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sockdump: unstable-2022-10-12 -> unstable-2023-09-16
-Date: Mon, 16 Oct 2023 10:34:38 +0000
-Message-ID: <261379@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sockdump: unstable-2022-10-12 -> unstable-2023-09-16
+Date: Mon, 16 Oct 2023 10:34:39 +0000
+Message-ID: <261379.patch.337ddeb935ed@nixpkgs.nixlore.dev>
+In-Reply-To: <261379@nixpkgs.nixlore.dev>
+References: <261379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261379/commits/337ddeb935edf54d6f6ca59ea4b6073b33cd9838
 X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Bump sockdump to current master. Upstream has no clear versionning process, using the commit date as version.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261379
-base-commit: ed99fa27ac5cb0413ee73fe6cc04a8dc016b90cd
+ pkgs/tools/networking/sockdump/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/networking/sockdump/default.nix b/pkgs/tools/networking/sockdump/default.nix
+index db9edba0b229..95920a91eef3 100644
+--- a/pkgs/tools/networking/sockdump/default.nix
++++ b/pkgs/tools/networking/sockdump/default.nix
+@@ -2,13 +2,13 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "sockdump";
+-  version = "unstable-2022-10-12";
++  version = "unstable-2023-09-16";
+ 
+   src = fetchFromGitHub {
+     owner = "mechpen";
+     repo = pname;
+-    rev = "005dcb056238c2e37ff378aef27c953208ffa08f";
+-    hash = "sha256-X8PIUDxlcdPoD7+aLDWzlWV++P3mmu52BwY7irhypww=";
++    rev = "713759e383366feae76863881e851a6411c73b68";
++    hash = "sha256-q6jdwFhl2G9o2C0BVU6Xz7xizO00yaSQ2KSR/z4fixY=";
+   };
+ 
+   propagatedBuildInputs = [ bcc ];

@@ -1,24 +1,31 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `buildEnv`: not referencing all of its inputs
-Date: Mon, 16 Oct 2023 17:37:57 +0000
-Message-ID: <261454.c1764959735@nixpkgs.nixlore.dev>
-In-Reply-To: <261454@nixpkgs.nixlore.dev>
-References: <261454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] auto-epp: init at 1.2.1
+Date: Mon, 16 Oct 2023 17:38:39 +0000
+Message-ID: <261378.rc1361038445@nixpkgs.nixlore.dev>
+In-Reply-To: <261378.r1680570706@nixpkgs.nixlore.dev>
+References: <261378@nixpkgs.nixlore.dev> <261378.r1680570706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261454#issuecomment-1764959735
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261378#discussion_r1361038445
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The only solution to this problem I see would be to bind all inputs to the output like (or whatever the equivalent is with perl):
-```
-mkdir $out/.inputs
-for input in inputs; do
-   ln -s $input $out/.inputs
-done
-```
-I'd be happy to make that behavior was optional and opt-in.
+> diff --git a/pkgs/tools/system/auto-epp/default.nix b/pkgs/tools/system/auto-epp/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "jothi-prasath";
+> +    repo = "auto-epp";
+> +    rev = "refs/tags/v${version}";
+> +    hash = "sha256-7sI8K+7ZAdzBN/XOzYQQZ1f9t+fFo6fcXYzX6abNyQ8=";
+> +  };
+> +
+> +  buildInputs = [ pkgs.python3 ];
 
-But I'd love ideas here!
+I'm not entirely convinced this is supposed to be a normal `buildInputs`. I think maybe it should be wrapped somehow?
+
+```suggestion
+  buildInputs = [ python3 ];
+```

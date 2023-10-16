@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] perlPackages.TextBalanced: 2.04 -> 2.06
-Date: Mon, 16 Oct 2023 23:04:00 +0000
-Message-ID: <261516.patch.c7ced26468f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] perlPackages.TextBibTeX: 0.88 -> 0.89
+Date: Mon, 16 Oct 2023 23:04:01 +0000
+Message-ID: <261516.patch.18eb314e80e3@nixpkgs.nixlore.dev>
 In-Reply-To: <261516@nixpkgs.nixlore.dev>
 References: <261516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261516/commits/c7ced26468f94d6425c9569a6acc624f31a44a27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261516/commits/18eb314e80e3917dee6240fa84d5404f8a4272ce
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,21 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index c8e4e0bf8f94..1994bc0a8556 100644
+index 1994bc0a8556..e1854af81e76 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -25479,10 +25479,10 @@ with self; {
+@@ -25492,11 +25492,11 @@ with self; {
  
-   TextBalanced = buildPerlPackage {
-     pname = "Text-Balanced";
--    version = "2.04";
-+    version = "2.06";
+   TextBibTeX = buildPerlModule {
+     pname = "Text-BibTeX";
+-    version = "0.88";
++    version = "0.89";
+     buildInputs = [ CaptureTiny ConfigAutoConf ExtUtilsLibBuilder ];
      src = fetchurl {
--      url = "mirror://cpan/authors/id/S/SH/SHAY/Text-Balanced-2.04.tar.gz";
--      hash = "sha256-9JxAi4XIC6dieFQoqHWZvtItwP1rt2XJ+m3fqjLk5+I=";
-+      url = "mirror://cpan/authors/id/S/SH/SHAY/Text-Balanced-2.06.tar.gz";
-+      hash = "sha256-dz4PDyHAyyz2ZM7muij/cCWbq8yJL5tlD5y9oAvgkq0=";
+-      url = "mirror://cpan/authors/id/A/AM/AMBS/Text-BibTeX-0.88.tar.gz";
+-      hash = "sha256-sBRYbmi9vK+wos+gQB6woE6l3oxNW8Nt0Pf66ras9Cw=";
++      url = "mirror://cpan/authors/id/A/AM/AMBS/Text-BibTeX-0.89.tar.gz";
++      hash = "sha256-iKeOvwiOx1AvQBxaKxOMhiz1RYU0t3MiO786r0EiQZY=";
      };
-     meta = {
-       description = "Extract delimited text sequences from strings";
+     # libbtparse.so: cannot open shared object file
+     patches = [ ../development/perl-modules/TextBibTeX-use-lib.patch ];

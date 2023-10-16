@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] perlPackages.TestXPath: 0.19 -> 0.20
-Date: Mon, 16 Oct 2023 23:03:59 +0000
-Message-ID: <261516.patch.2bd4a58c9a27@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] perlPackages.TextBalanced: 2.04 -> 2.06
+Date: Mon, 16 Oct 2023 23:04:00 +0000
+Message-ID: <261516.patch.c7ced26468f9@nixpkgs.nixlore.dev>
 In-Reply-To: <261516@nixpkgs.nixlore.dev>
 References: <261516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261516/commits/2bd4a58c9a271155c503f4e4570f84d08156753c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261516/commits/c7ced26468f94d6425c9569a6acc624f31a44a27
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 12e7aa624ecf..c8e4e0bf8f94 100644
+index c8e4e0bf8f94..1994bc0a8556 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -25404,10 +25404,10 @@ with self; {
+@@ -25479,10 +25479,10 @@ with self; {
  
-   TestXPath = buildPerlModule {
-     pname = "Test-XPath";
--    version = "0.19";
-+    version = "0.20";
+   TextBalanced = buildPerlPackage {
+     pname = "Text-Balanced";
+-    version = "2.04";
++    version = "2.06";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/M/MA/MANWAR/Test-XPath-0.19.tar.gz";
--      hash = "sha256-3vzMDBRY569dkrxzAD5oZ8Z+L6SVWqccVLOE5xEiwPM=";
-+      url = "mirror://cpan/authors/id/M/MA/MANWAR/Test-XPath-0.20.tar.gz";
-+      hash = "sha256-36phHnFGrZyXabW89oiUmXa4Ny3354ekC5M6FI2JIDk=";
+-      url = "mirror://cpan/authors/id/S/SH/SHAY/Text-Balanced-2.04.tar.gz";
+-      hash = "sha256-9JxAi4XIC6dieFQoqHWZvtItwP1rt2XJ+m3fqjLk5+I=";
++      url = "mirror://cpan/authors/id/S/SH/SHAY/Text-Balanced-2.06.tar.gz";
++      hash = "sha256-dz4PDyHAyyz2ZM7muij/cCWbq8yJL5tlD5y9oAvgkq0=";
      };
-     propagatedBuildInputs = [ XMLLibXML ];
      meta = {
+       description = "Extract delimited text sequences from strings";

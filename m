@@ -1,31 +1,27 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cbmbasic: init at unstable-2022-12-18
-Date: Mon, 16 Oct 2023 04:19:00 +0000
-Message-ID: <261153.rc1360087093@nixpkgs.nixlore.dev>
-In-Reply-To: <261153.rc1359800116@nixpkgs.nixlore.dev>
-References: <261153@nixpkgs.nixlore.dev> <261153.rc1359800116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] octodns: init at 1.4.0
+Date: Mon, 16 Oct 2023 04:19:02 +0000
+Message-ID: <261266.rc1360087107@nixpkgs.nixlore.dev>
+In-Reply-To: <261266@nixpkgs.nixlore.dev>
+References: <261266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261153#discussion_r1360087093
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261266#discussion_r1360087107
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cb/cbmbasic/package.nix b/pkgs/by-name/cb/cbmbasic/package.nix
-> @@ -0,0 +1,66 @@
+> diff --git a/pkgs/development/python-modules/octodns-powerdns/default.nix b/pkgs/development/python-modules/octodns-powerdns/default.nix
+> @@ -0,0 +1,65 @@
 > [...]
-> +      echo 'PRINT"Hello, World!"' >> hello.bas;
-> +      chmod +x hello.bas
+> +    pyyaml
+> +    requests
+> +    six
+> +    urllib3
+> +  ];
 > +
-> +      diff -U3 --color=auto <(cbmbasic ./hello.bas) <(echo -e "Hello, World!\r");
+> +  pythonImportsCheck = [ "octodns_powerdns" ];
 > +
-> +      touch $out;
-> +    '';
-> +    interpreter = "${finalAttrs.finalPackage}/bin/cbmbasic";
 
-I went with:
-```diff
--      echo '#!${finalAttrs.finalPackage.interpreter}' > helloI.bas;
-+      echo '#!${lib.getExe finalAttrs.finalPackage}' > helloI.bas;
-```
+Please enable checkPhase.

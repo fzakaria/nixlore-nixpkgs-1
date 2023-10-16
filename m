@@ -1,15 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kemai: wayland support, set mainProgram, update
-Date: Mon, 16 Oct 2023 16:34:47 +0000
-Message-ID: <261258.c1764860776@nixpkgs.nixlore.dev>
-In-Reply-To: <261258@nixpkgs.nixlore.dev>
-References: <261258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins: update
+Date: Mon, 16 Oct 2023 16:34:53 +0000
+Message-ID: <261262.c1764860948@nixpkgs.nixlore.dev>
+In-Reply-To: <261262@nixpkgs.nixlore.dev>
+References: <261262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261258#issuecomment-1764860776
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261262#issuecomment-1764860948
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's an issue where LICENSE.txt ends up in `/bin`, but it seems to be an upstream cmake thing that existed before this PR.
+> I can't manage to build `vimPlugins.sg-nvim`: [sourcegraph/sg.nvim#163](https://github.com/sourcegraph/sg.nvim/issues/163)
+
+The error message looks like it's it tried to use perl (but failed because it's not in $PATH) when building openssl from source because they started using the vendored version of openssl in https://github.com/sourcegraph/sg.nvim/commit/e9c09ed953568b36409188ac19e819d1bd71229e. Setting `env.OPENSSL_NO_VENDOR = true;` should be able to fix the build.

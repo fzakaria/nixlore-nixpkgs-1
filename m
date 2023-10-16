@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] perlPackages.PodWeaver: 4.015 -> 4.019
-Date: Mon, 16 Oct 2023 23:02:39 +0000
-Message-ID: <261516.patch.d5d11176c1f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] perlPackages.ProcBackground: 1.21 -> 1.32
+Date: Mon, 16 Oct 2023 23:02:40 +0000
+Message-ID: <261516.patch.aa519b51e8a8@nixpkgs.nixlore.dev>
 In-Reply-To: <261516@nixpkgs.nixlore.dev>
 References: <261516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261516/commits/d5d11176c1f9ce097991981a3428cad72938ccf5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261516/commits/aa519b51e8a8c898e07507ea751c322ca8aeb4c1
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 922c71bfe291..b0ae7fe79537 100644
+index b0ae7fe79537..796e242edb2a 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -20988,10 +20988,10 @@ with self; {
+@@ -20348,10 +20348,10 @@ with self; {
  
-   PodWeaver = buildPerlPackage {
-     pname = "Pod-Weaver";
--    version = "4.015";
-+    version = "4.019";
+   ProcBackground = buildPerlPackage {
+     pname = "Proc-Background";
+-    version = "1.21";
++    version = "1.32";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/R/RJ/RJBS/Pod-Weaver-4.015.tar.gz";
--      hash = "sha256-WvJbKaVXg+SVqd9e9ikyQOLJqwJ2RhPXnx7VCxLexa4=";
-+      url = "mirror://cpan/authors/id/R/RJ/RJBS/Pod-Weaver-4.019.tar.gz";
-+      hash = "sha256-aUatHwTq+aoR8kzFRJTh1Xli9Y4FkS82S3T5WT595/c=";
+-      url = "mirror://cpan/authors/id/N/NE/NERDVANA/Proc-Background-1.21.tar.gz";
+-      hash = "sha256-kbalrrhBscMTSYx4+tCON9F1lXAtxiBbWtOO9plJt+4=";
++      url = "mirror://cpan/authors/id/N/NE/NERDVANA/Proc-Background-1.32.tar.gz";
++      hash = "sha256-Wxp4DduSnKQnJeuQtRgyFCX/d4tKE3+G+sldn7nNKWc=";
      };
-     buildInputs = [ PPI SoftwareLicense TestDifferences ];
-     propagatedBuildInputs = [ ConfigMVPReaderINI DateTime ListMoreUtils LogDispatchouli PodElemental ];
+     meta = {
+       description = "Run asynchronous child processes under Unix or Windows";

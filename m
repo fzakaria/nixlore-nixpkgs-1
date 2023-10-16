@@ -1,131 +1,30 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] xosview2: migrate to by-name
-Date: Mon, 16 Oct 2023 13:01:31 +0000
-Message-ID: <261410.patch.bbb40f170590@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] xosview2: set meta.mainProgram
+Date: Mon, 16 Oct 2023 13:01:32 +0000
+Message-ID: <261410.patch.512cd28980d8@nixpkgs.nixlore.dev>
 In-Reply-To: <261410@nixpkgs.nixlore.dev>
 References: <261410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261410/commits/bbb40f1705905ce0abaff24a721e0b44a7bae550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261410/commits/512cd28980d819e77dbebbe93a5ea22d45971434
 X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xo/xosview2/package.nix | 42 ++++++++++++++++++++++++++++
- pkgs/tools/X11/xosview2/default.nix  | 42 ----------------------------
- pkgs/top-level/all-packages.nix      |  2 --
- 3 files changed, 42 insertions(+), 44 deletions(-)
- create mode 100644 pkgs/by-name/xo/xosview2/package.nix
- delete mode 100644 pkgs/tools/X11/xosview2/default.nix
+ pkgs/by-name/xo/xosview2/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/xo/xosview2/package.nix b/pkgs/by-name/xo/xosview2/package.nix
-new file mode 100644
-index 000000000000..bd4234bae190
---- /dev/null
+index bd4234bae190..7df6f8385939 100644
+--- a/pkgs/by-name/xo/xosview2/package.nix
 +++ b/pkgs/by-name/xo/xosview2/package.nix
-@@ -0,0 +1,42 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, libX11
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "xosview2";
-+  version = "2.3.2";
-+
-+  src = fetchurl {
-+    url = "mirror://sourceforge/xosview/${finalAttrs.pname}-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-ex1GDBgx9Zzx5tOkZ2IRYskmBh/bUYpRTXHWRoE30vA=";
-+  };
-+
-+  buildInputs = [ libX11 ];
-+
-+  meta = with lib; {
-+    homepage = "https://xosview.sourceforge.net/index.html";
-+    description = "Lightweight graphical operating system monitor";
-+    longDescription = ''
-+      xosview is a lightweight program that gathers information from your
-+      operating system and displays it in graphical form. It attempts to show
-+      you in a quick glance an overview of how your system resources are being
-+      utilized.
-+
-+      It can be configured to be nothing more than a small strip showing a
-+      couple of parameters on a desktop task bar. Or it can display dozens of
-+      meters and rolling graphical charts over your entire screen.
-+
-+      Since xosview renders all graphics with core X11 drawing methods, you can
-+      run it on one machine and display it on another. This works even if your
-+      other host is an operating system not running an X server inside a
-+      virtual machine running on a physically different host. If you can
-+      connect to it on a network, then you can popup an xosview instance and
-+      monitor what is going on.
-+    '';
-+    license = with licenses; [ gpl2 bsdOriginal ];
-+    maintainers = with maintainers; [ AndersonTorres ];
-+    platforms = platforms.all;
-+  };
-+})
-diff --git a/pkgs/tools/X11/xosview2/default.nix b/pkgs/tools/X11/xosview2/default.nix
-deleted file mode 100644
-index bd4234bae190..000000000000
---- a/pkgs/tools/X11/xosview2/default.nix
-+++ /dev/null
-@@ -1,42 +0,0 @@
--{ lib
--, stdenv
--, fetchurl
--, libX11
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "xosview2";
--  version = "2.3.2";
--
--  src = fetchurl {
--    url = "mirror://sourceforge/xosview/${finalAttrs.pname}-${finalAttrs.version}.tar.gz";
--    hash = "sha256-ex1GDBgx9Zzx5tOkZ2IRYskmBh/bUYpRTXHWRoE30vA=";
--  };
--
--  buildInputs = [ libX11 ];
--
--  meta = with lib; {
--    homepage = "https://xosview.sourceforge.net/index.html";
--    description = "Lightweight graphical operating system monitor";
--    longDescription = ''
--      xosview is a lightweight program that gathers information from your
--      operating system and displays it in graphical form. It attempts to show
--      you in a quick glance an overview of how your system resources are being
--      utilized.
--
--      It can be configured to be nothing more than a small strip showing a
--      couple of parameters on a desktop task bar. Or it can display dozens of
--      meters and rolling graphical charts over your entire screen.
--
--      Since xosview renders all graphics with core X11 drawing methods, you can
--      run it on one machine and display it on another. This works even if your
--      other host is an operating system not running an X server inside a
--      virtual machine running on a physically different host. If you can
--      connect to it on a network, then you can popup an xosview instance and
--      monitor what is going on.
--    '';
--    license = with licenses; [ gpl2 bsdOriginal ];
--    maintainers = with maintainers; [ AndersonTorres ];
--    platforms = platforms.all;
--  };
--})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 62cbc7611bab..88f7ae1c0d45 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -41498,8 +41498,6 @@ with pkgs;
- 
-   xosd = callPackage ../misc/xosd { };
- 
--  xosview2 = callPackage ../tools/X11/xosview2 { };
--
-   xow_dongle-firmware = callPackage ../os-specific/linux/firmware/xow_dongle-firmware { };
- 
-   xpad = callPackage ../applications/misc/xpad { };
+@@ -36,6 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
+       monitor what is going on.
+     '';
+     license = with licenses; [ gpl2 bsdOriginal ];
++    mainProgram = "xosview2";
+     maintainers = with maintainers; [ AndersonTorres ];
+     platforms = platforms.all;
+   };

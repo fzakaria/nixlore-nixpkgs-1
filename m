@@ -1,40 +1,118 @@
-From: "nowittynamesleft" <nowittynamesleft@users.noreply.github.com>
+From: "Meet Barot" <nowittynamesleft@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] More pkg config modules
-Date: Mon, 16 Oct 2023 04:44:02 +0000
-Message-ID: <261323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] libpng, libpng12: Add `meta.pkgConfigModules` and test
+Date: Mon, 16 Oct 2023 04:44:03 +0000
+Message-ID: <261323.patch.21e3645a9c6f@nixpkgs.nixlore.dev>
+In-Reply-To: <261323@nixpkgs.nixlore.dev>
+References: <261323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261323/commits/21e3645a9c6f1fbce6ed699d86ab9b966ce31a9e
 X-GitHub-Login: nowittynamesleft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-See https://discourse.nixos.org/t/adding-pkg-config-metadata-to-nixpkgs-packages/25281 for big picture, and each commit for details. Added metadata to gsasl, geos, libidn, python3, postgresql, file, taglib, libsass, libpng, libpng12
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261323
-base-commit: e32293d545f4cb84313e0b0da1281ae00d9a06dc
+ pkgs/development/libraries/libpng/12.nix      | 19 +++++++++++++------
+ pkgs/development/libraries/libpng/default.nix | 17 ++++++++++++-----
+ 2 files changed, 25 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/libraries/libpng/12.nix b/pkgs/development/libraries/libpng/12.nix
+index a76a1ada6c87..e94bd026a7a6 100644
+--- a/pkgs/development/libraries/libpng/12.nix
++++ b/pkgs/development/libraries/libpng/12.nix
+@@ -1,13 +1,15 @@
+-{ lib, stdenv, fetchurl, zlib }:
++{ lib, stdenv, fetchurl, zlib
++, testers
++}:
+ 
+ assert stdenv.hostPlatform == stdenv.buildPlatform -> zlib != null;
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "libpng";
+   version = "1.2.59";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/libpng/libpng-${version}.tar.xz";
++    url = "mirror://sourceforge/libpng/libpng-${finalAttrs.version}.tar.xz";
+     sha256 = "1izw9ybm27llk8531w6h4jp4rk2rxy2s9vil16nwik5dp0amyqxl";
+   };
+ 
+@@ -15,18 +17,23 @@ stdenv.mkDerivation rec {
+ 
+   propagatedBuildInputs = [ zlib ];
+ 
+-  passthru = { inherit zlib; };
+-
+   configureFlags = [ "--enable-static" ];
+ 
+   postInstall = ''mv "$out/bin" "$dev/bin"'';
+ 
++  passthru = {
++    inherit zlib;
++
++    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++  };
++
+   meta = with lib; {
+     description = "The official reference implementation for the PNG file format";
+     homepage = "http://www.libpng.org/pub/png/libpng.html";
+     license = licenses.libpng;
+     maintainers = [ ];
+     branch = "1.2";
++    pkgConfigModules = [ "libpng" "libpng12" ];
+     platforms = platforms.unix;
+   };
+-}
++})
+diff --git a/pkgs/development/libraries/libpng/default.nix b/pkgs/development/libraries/libpng/default.nix
+index f8ae5b828c25..e1d412b5006e 100644
+--- a/pkgs/development/libraries/libpng/default.nix
++++ b/pkgs/development/libraries/libpng/default.nix
+@@ -1,4 +1,6 @@
+-{ lib, stdenv, fetchurl, zlib, apngSupport ? true }:
++{ lib, stdenv, fetchurl, zlib, apngSupport ? true
++, testers
++}:
+ 
+ assert zlib != null;
+ 
+@@ -10,12 +12,12 @@ let
+   };
+   whenPatched = lib.optionalString apngSupport;
+ 
+-in stdenv.mkDerivation rec {
++in stdenv.mkDerivation (finalAttrs: {
+   pname = "libpng" + whenPatched "-apng";
+   version = "1.6.40";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/libpng/libpng-${version}.tar.xz";
++    url = "mirror://sourceforge/libpng/libpng-${finalAttrs.version}.tar.xz";
+     hash = "sha256-U1tHmyRn/yMaPsbZKlJZBvuO8nl4vk9m2+BdPzoBs6E=";
+   };
+   postPatch = whenPatched "gunzip < ${patch_src} | patch -Np1";
+@@ -27,14 +29,19 @@ in stdenv.mkDerivation rec {
+ 
+   doCheck = true;
+ 
+-  passthru = { inherit zlib; };
++  passthru = {
++    inherit zlib;
++
++    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++  };
+ 
+   meta = with lib; {
+     description = "The official reference implementation for the PNG file format" + whenPatched " with animation patch";
+     homepage = "http://www.libpng.org/pub/png/libpng.html";
+     changelog = "https://github.com/glennrp/libpng/blob/v1.6.40/CHANGES";
+     license = licenses.libpng2;
++    pkgConfigModules = [ "libpng" "libpng16" ];
+     platforms = platforms.all;
+     maintainers = with maintainers; [ vcunat ];
+   };
+-}
++})

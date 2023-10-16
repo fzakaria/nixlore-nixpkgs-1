@@ -1,15 +1,15 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/virt-manager: init module (option 1)
-Date: Mon, 16 Oct 2023 19:57:40 +0000
-Message-ID: <261474.c1765178646@nixpkgs.nixlore.dev>
-In-Reply-To: <261474@nixpkgs.nixlore.dev>
-References: <261474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] indent: skip tests that can fail due to upstream bug 64751
+Date: Mon, 16 Oct 2023 19:57:58 +0000
+Message-ID: <261462.merged.1697486278@nixpkgs.nixlore.dev>
+In-Reply-To: <261462@nixpkgs.nixlore.dev>
+References: <261462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261474#issuecomment-1765178646
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261462
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should at least have a `package` option IMO
+Merged into staging-next as a53f752568e5474fdad6b17f8648291f223853f3.

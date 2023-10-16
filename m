@@ -1,43 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] python311Packages.plugwise: 0.34.4 -> 0.34.5
-Date: Mon, 16 Oct 2023 13:01:02 +0000
-Message-ID: <261410.patch.ad9ec542d931@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] python311Packages.pyoverkiz: 1.12.1 -> 1.12.2
+Date: Mon, 16 Oct 2023 13:01:03 +0000
+Message-ID: <261410.patch.c14537f6b34e@nixpkgs.nixlore.dev>
 In-Reply-To: <261410@nixpkgs.nixlore.dev>
 References: <261410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261410/commits/ad9ec542d93124abf02a323e89c5f00ef62a6ded
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261410/commits/c14537f6b34e67eeef6c707ed4fa4740ceb140c3
 X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/plugwise/python-plugwise/compare/refs/tags/v0.34.4...v0.34.5
+Diff: https://github.com/iMicknl/python-overkiz-api/compare/refs/tags/v1.12.1...v1.12.2
 
-Changelog: https://github.com/plugwise/python-plugwise/releases/tag/v0.34.5
+Changelog: https://github.com/iMicknl/python-overkiz-api/releases/tag/v1.12.2
 ---
- pkgs/development/python-modules/plugwise/default.nix | 4 ++--
+ pkgs/development/python-modules/pyoverkiz/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/plugwise/default.nix b/pkgs/development/python-modules/plugwise/default.nix
-index 5ca8bf74a56e..0802156dcd3a 100644
---- a/pkgs/development/python-modules/plugwise/default.nix
-+++ b/pkgs/development/python-modules/plugwise/default.nix
-@@ -20,7 +20,7 @@
+diff --git a/pkgs/development/python-modules/pyoverkiz/default.nix b/pkgs/development/python-modules/pyoverkiz/default.nix
+index c9d4922501e3..facbdbc1bb83 100644
+--- a/pkgs/development/python-modules/pyoverkiz/default.nix
++++ b/pkgs/development/python-modules/pyoverkiz/default.nix
+@@ -16,7 +16,7 @@
  
  buildPythonPackage rec {
-   pname = "plugwise";
--  version = "0.34.4";
-+  version = "0.34.5";
-   format = "setuptools";
+   pname = "pyoverkiz";
+-  version = "1.12.1";
++  version = "1.12.2";
+   format = "pyproject";
  
    disabled = pythonOlder "3.7";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = pname;
-     repo = "python-plugwise";
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+     owner = "iMicknl";
+     repo = "python-overkiz-api";
      rev = "refs/tags/v${version}";
--    hash = "sha256-lyQE3+ZRZgKTZiv6p+cLZRe26M9BnM59fvLjWwFiE8E=";
-+    hash = "sha256-Lg8oNFb0nc6T8E0fksv2w/bkHB/7PPXipMDGC0i8Kc0=";
+-    hash = "sha256-PmdCFeKk2Lz9sKDKcRqNkItpASIaFs9hvGvA1gE1c0E=";
++    hash = "sha256-TmdiUca87ViuBHB3ZvD3kv1VjKSmYx1G78Uowf3/w5Q=";
    };
  
-   propagatedBuildInputs = [
+   postPatch = ''

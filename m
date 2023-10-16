@@ -1,19 +1,15 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "spacefault" <spacefault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xwaylandvideobridge: init at 0.2
-Date: Mon, 16 Oct 2023 09:38:35 +0000
-Message-ID: <261302.r1679550284@nixpkgs.nixlore.dev>
-In-Reply-To: <261302@nixpkgs.nixlore.dev>
-References: <261302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add spacefault
+Date: Mon, 16 Oct 2023 09:40:29 +0000
+Message-ID: <261362.closed.1697449229@nixpkgs.nixlore.dev>
+In-Reply-To: <261362@nixpkgs.nixlore.dev>
+References: <261362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261302#pullrequestreview-1679550284
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261362
+X-GitHub-Login: spacefault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good!
-
-Reviewed-by: Gerg-L <Gerg-L@users.noreply.github.com>
+Closed without merging.

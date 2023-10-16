@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] perlPackages.SQLTranslator: 1.62 -> 1.63
-Date: Mon, 16 Oct 2023 23:02:53 +0000
-Message-ID: <261516.patch.970f59ee1e2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] perlPackages.ScalarListUtils: 1.55 -> 1.63
+Date: Mon, 16 Oct 2023 23:02:54 +0000
+Message-ID: <261516.patch.51026fe6e231@nixpkgs.nixlore.dev>
 In-Reply-To: <261516@nixpkgs.nixlore.dev>
 References: <261516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261516/commits/970f59ee1e2aec6d2e690bd20c4483d65df14ca6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261516/commits/51026fe6e23121d1d33f402287f43b71691119f7
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index ed78f8948f0f..c24aaae2e081 100644
+index c24aaae2e081..947f28c7e527 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -22093,10 +22093,10 @@ with self; {
+@@ -21471,10 +21471,10 @@ with self; {
  
-   SQLTranslator = buildPerlPackage {
-     pname = "SQL-Translator";
--    version = "1.62";
+   ScalarListUtils = buildPerlPackage {
+     pname = "Scalar-List-Utils";
+-    version = "1.55";
 +    version = "1.63";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/I/IL/ILMARI/SQL-Translator-1.62.tar.gz";
--      hash = "sha256-Cs1P+aw6L41dZxmarALNwSfgOIjkecUce73CG4XBziQ=";
-+      url = "mirror://cpan/authors/id/V/VE/VEESH/SQL-Translator-1.63.tar.gz";
-+      hash = "sha256-WIWwTJNJi+MqGX3JcjlHUdXeYJNBiTqWZW3oikJgMTM=";
+-      url = "mirror://cpan/authors/id/P/PE/PEVANS/Scalar-List-Utils-1.55.tar.gz";
+-      hash = "sha256-TSvcHHKnvE1p1qXMhbx1Zkl8Oxg8YXW4MnhDKdWP60s=";
++      url = "mirror://cpan/authors/id/P/PE/PEVANS/Scalar-List-Utils-1.63.tar.gz";
++      hash = "sha256-yvvfIS9oJ9yaDdO1e27lDoYFhtcZgiijMmLVXFWesqk=";
      };
-     buildInputs = [ FileShareDirInstall JSONMaybeXS TestDifferences TestException XMLWriter YAML ];
-     propagatedBuildInputs = [ CarpClan DBI FileShareDir Moo PackageVariant ParseRecDescent TryTiny GraphViz GD ];
+     meta = {
+       description = "Common Scalar and List utility subroutines";

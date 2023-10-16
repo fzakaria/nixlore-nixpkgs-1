@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] perlPackages.TermProgressBar: 2.22 -> 2.23
-Date: Mon, 16 Oct 2023 23:03:26 +0000
-Message-ID: <261516.patch.e8b718e7e8cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] perlPackages.TermReadLineGnu: 1.36 -> 1.46
+Date: Mon, 16 Oct 2023 23:03:27 +0000
+Message-ID: <261516.patch.3fe1f5f14475@nixpkgs.nixlore.dev>
 In-Reply-To: <261516@nixpkgs.nixlore.dev>
 References: <261516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261516/commits/e8b718e7e8cb59fb54f006eb69842ab353cc210a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261516/commits/3fe1f5f14475ef216390298f3790b7f52f2e4128
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 32e0f78a868d..f24e81f26972 100644
+index f24e81f26972..49f17f78d7d5 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -23416,10 +23416,10 @@ with self; {
+@@ -23491,10 +23491,10 @@ with self; {
  
-   TermProgressBar = buildPerlPackage {
-     pname = "Term-ProgressBar";
--    version = "2.22";
-+    version = "2.23";
+   TermReadLineGnu = buildPerlPackage {
+     pname = "Term-ReadLine-Gnu";
+-    version = "1.36";
++    version = "1.46";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/M/MA/MANWAR/Term-ProgressBar-2.22.tar.gz";
--      hash = "sha256-JkLsylsLA4wUgSvK06lhH/eRHcWckQTSIHl/g3qIDEk=";
-+      url = "mirror://cpan/authors/id/M/MA/MANWAR/Term-ProgressBar-2.23.tar.gz";
-+      hash = "sha256-3vwD+59KwcnfE1nTEr/zwIZd3vvzq6ZM1CppqGIV1J0=";
+-      url = "mirror://cpan/authors/id/H/HA/HAYASHI/Term-ReadLine-Gnu-1.36.tar.gz";
+-      hash = "sha256-mgj3pAE8m4ZVQcENu6EhB3nrkSi5YSULdG0mcCuraSU=";
++      url = "mirror://cpan/authors/id/H/HA/HAYASHI/Term-ReadLine-Gnu-1.46.tar.gz";
++      hash = "sha256-sTgyEy5QNmw0/qwSzoKDfAqds0ylMK5dJ9uXz5yWTHs=";
      };
-     buildInputs = [ CaptureTiny TestException TestWarnings ];
-     propagatedBuildInputs = [ ClassMethodMaker TermReadKey ];
+     buildInputs = [ pkgs.readline pkgs.ncurses ];
+     NIX_CFLAGS_LINK = "-lreadline -lncursesw";

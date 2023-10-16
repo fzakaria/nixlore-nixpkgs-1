@@ -1,22 +1,23 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] janet: 1.31 -> 1.32.1
-Date: Mon, 16 Oct 2023 20:00:53 +0000
-Message-ID: <261147.rc1361206502@nixpkgs.nixlore.dev>
-In-Reply-To: <261147.rc1359799857@nixpkgs.nixlore.dev>
-References: <261147@nixpkgs.nixlore.dev> <261147.rc1359799857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.gcal-sync: 4.2.1 -> 5.0.0
+Date: Mon, 16 Oct 2023 20:02:37 +0000
+Message-ID: <261482.c1765185524@nixpkgs.nixlore.dev>
+In-Reply-To: <261482@nixpkgs.nixlore.dev>
+References: <261482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261147#discussion_r1361206502
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261482#issuecomment-1765185524
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/janet/default.nix b/pkgs/development/interpreters/janet/default.nix
-> @@ -29,11 +36,26 @@ stdenv.mkDerivation rec {
->      $out/bin/janet -e '(+ 1 2 3)'
->    '';
+Result of `nixpkgs-review pr 261482` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Let's disable that test on darwin 
+  5 packages built:
 
-Removing this line https://github.com/janet-lang/janet/blob/cc5beda0d26c0b91fb28540291e950392cf59fc4/meson.build#L246 should work, There's no other mention of `suite-ev.janet` in the repo.
+- home-assistant-component-tests.google
+- python310Packages.gcal-sync
+- python310Packages.gcal-sync.dist
+- python311Packages.gcal-sync
+- python311Packages.gcal-sync.dist

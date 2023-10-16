@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl: 3.0.11 -> 3.1.3
-Date: Mon, 16 Oct 2023 18:51:01 +0000
-Message-ID: <261469.c1765091309@nixpkgs.nixlore.dev>
-In-Reply-To: <261469@nixpkgs.nixlore.dev>
-References: <261469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] More pkg config modules
+Date: Mon, 16 Oct 2023 18:51:50 +0000
+Message-ID: <261323.merged.1697482310@nixpkgs.nixlore.dev>
+In-Reply-To: <261323@nixpkgs.nixlore.dev>
+References: <261323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261469#issuecomment-1765091309
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261323
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So far I saw only one (already fixed) `openssl-3.1` related breakage based on version number check: https://github.com/NixOS/nixpkgs/pull/261034
+Merged into master as c00c5163d211afa077872a6ffa038a35b5afeb42.

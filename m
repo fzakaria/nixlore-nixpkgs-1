@@ -1,62 +1,42 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] auto-epp: init at 1.2.1
-Date: Mon, 16 Oct 2023 17:26:55 +0000
-Message-ID: <261378.rc1361021816@nixpkgs.nixlore.dev>
-In-Reply-To: <261378.patch.b034425636a7@nixpkgs.nixlore.dev>
-References: <261378@nixpkgs.nixlore.dev> <261378.patch.b034425636a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] signalbackup-tools: 20231011-1 -> 20231015
+Date: Mon, 16 Oct 2023 17:27:04 +0000
+Message-ID: <261456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261378#discussion_r1361021816
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261456
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/auto-epp.nix b/nixos/modules/services/hardware/auto-epp.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +        description = lib.mdDoc "energy_performance_preference when on battery";
-> +      };
-> +
-> +     acState= mkOption {
-> +        type = types.str;
-> +        default = "balance_performance";
-> +        description = lib.mdDoc "energy_performance_preference when plugged in";
-> +      };
+## Description of changes
 
-Although there are just 2 settings at the moment, I'd still recommend following RFC 42 with `format = pkgs.formats.ini { };`
+Update to latest version. No changes that effect build.
 
-```suggestion
-      settings = types.submodule {
-        freeformType = format.type;
-        options = {
-          settings = {
-            epp_state_for_AC = mkOption {
-              type = types.str;
-              default = "power";
-              description = lib.mdDoc ''
-                energy_performance_preference when on battery
+Diff: https://github.com/bepaald/signalbackup-tools/compare/20231011-1...20231015
 
-								::: {.note}
-								See available epp states by running:
-								{command}`cat /sys/devices/system/cpu/cpu0/cpufreq/energy_performance_available_preferences`
-								:::
-              '';
-            };
+## Things done
 
-            epp_state_for_BAT = mkOption {
-              type = types.str;
-              default = "balance_performance";
-              description = lib.mdDoc ''
-                `energy_performance_preference` when plugged in
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-								::: {.note}
-								See available epp states by running:
-								{command}`cat /sys/devices/system/cpu/cpu0/cpufreq/energy_performance_available_preferences`
-								:::
-              '';
-            };
-          };
-        };
-      };
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/261456
+base-commit: 232473893c3d367e7161dfa7b33424fc07b6582b

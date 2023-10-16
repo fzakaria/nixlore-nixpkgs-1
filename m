@@ -1,22 +1,17 @@
-From: "PanicKk" <PanicKk@users.noreply.github.com>
+From: "Vinetos" <Vinetos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: JetBrains Rider: no usable version of libssl found
-Date: Mon, 16 Oct 2023 14:41:07 +0000
-Message-ID: <261408.c1764631129@nixpkgs.nixlore.dev>
-In-Reply-To: <261408@nixpkgs.nixlore.dev>
-References: <261408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.altair: unstable-2023-08-12 -> 5.1.2
+Date: Mon, 16 Oct 2023 14:42:14 +0000
+Message-ID: <261350.r1680160493@nixpkgs.nixlore.dev>
+In-Reply-To: <261350@nixpkgs.nixlore.dev>
+References: <261350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261408#issuecomment-1764631129
-X-GitHub-Login: PanicKk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261350#pullrequestreview-1680160493
+X-GitHub-Login: Vinetos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe PATH is not meant to be defined via `shellHook`! 
+Approved.
 
-I changed it to this and it seems to be working fine now:
-```nix
-LD_LIBRARY_PATH = nixpkgs.lib.makeLibraryPath [
-    pkgs.openssl
-];
-```
+Reviewed-by: Vinetos <Vinetos@users.noreply.github.com>

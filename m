@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.zigpy-znp: 0.11.5 -> 0.11.6
-Date: Mon, 16 Oct 2023 19:57:11 +0000
-Message-ID: <261467.merged.1697486231@nixpkgs.nixlore.dev>
-In-Reply-To: <261467@nixpkgs.nixlore.dev>
-References: <261467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/virt-manager: init module (option 1)
+Date: Mon, 16 Oct 2023 19:57:40 +0000
+Message-ID: <261474.c1765178646@nixpkgs.nixlore.dev>
+In-Reply-To: <261474@nixpkgs.nixlore.dev>
+References: <261474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261467
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261474#issuecomment-1765178646
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae6b643db2cb6f636d854d9c0b979a5c192036a6.
+Should at least have a `package` option IMO

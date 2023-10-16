@@ -1,33 +1,43 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildNpmPackage: incomplete caching when a dep with same name is repeated in the lockfile
-Date: Mon, 16 Oct 2023 14:58:54 +0000
-Message-ID: <261137.c1764673816@nixpkgs.nixlore.dev>
-In-Reply-To: <261137@nixpkgs.nixlore.dev>
-References: <261137@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] home-assistant: 2023.10.1 -> 2023.10.3
+Date: Mon, 16 Oct 2023 15:04:44 +0000
+Message-ID: <261426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261137#issuecomment-1764673816
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261426
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is a long term solution to just integrate https://github.com/jeslie0/npm-lockfile-fix into `buildNpmPackage`?
+https://github.com/home-assistant/core/releases/tag/2023.10.2
+https://github.com/home-assistant/core/releases/tag/2023.10.3
 
-We have a different solution for that in the works. I'm rewriting the lockfile fixup code to allow for it, but basically we'll be able to inject that data in without having to fix the lockfile manually and then vendor a whole fixed lockfile. This will also be related to implementing `importCargoLock`-like functionality for npm
+https://github.com/gurumitts/pylutron-caseta/blob/v0.18.3/CHANGELOG.md
 
-> But long term it should be better to have this be sorted automatically. I actually don't understand why the `package-lock.json` is so non-deterministic.
+## Description of changes
 
-Because the npm project does not always consider non-reproducibility a bug 🫠
+## Things done
 
-> But ideally, these lock changes should be sent upstream, and even more ideally, npm solve this bug.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-We've tried :(
-
-> Maybe to reduce closure the utility should be implemented using Javascript directly so the derivation could use the same node using in the builder to also run the script.
-
-We could do this, but given @winterqt and I are the ones developing it, we felt more comfortable with it in Rust
-
-> And the extra: it's possible to parallize downloads and hashing using promises if desirable.
-
-It already is parallel using rayon
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/261426
+base-commit: 6b37f75089f6589d67dabc0dd80b177d95ca3003

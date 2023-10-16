@@ -1,40 +1,123 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] texmacs: 2.1 -> 2.1.2
-Date: Mon, 16 Oct 2023 16:38:09 +0000
-Message-ID: <261441@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] texmacs: 2.1 -> 2.1.2
+Date: Mon, 16 Oct 2023 16:38:10 +0000
+Message-ID: <261441.patch.e414a727dfdd@nixpkgs.nixlore.dev>
+In-Reply-To: <261441@nixpkgs.nixlore.dev>
+References: <261441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261441/commits/e414a727dfdd0336fbf7f2be6a4b5c5ebe112864
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/texmacs/texmacs/releases/tag/v2.1.2
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261441
-base-commit: f3fce3e60ab93bcf1fd27fd0526e6e2577c3afc9
+ pkgs/applications/editors/texmacs/default.nix | 42 ++++++++++++++-----
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 32 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/editors/texmacs/default.nix b/pkgs/applications/editors/texmacs/default.nix
+index 427d0aa3ace8..00372c1cab8b 100644
+--- a/pkgs/applications/editors/texmacs/default.nix
++++ b/pkgs/applications/editors/texmacs/default.nix
+@@ -1,5 +1,5 @@
+-{ lib, mkDerivation, callPackage, fetchurl,
+-  guile_1_8, qtbase, xmodmap, which, freetype,
++{ lib, stdenv, callPackage, fetchurl,
++  guile_1_8, xmodmap, which, freetype,
+   libjpeg,
+   sqlite,
+   tex ? null,
+@@ -8,6 +8,11 @@
+   python3 ? null,
+   cmake,
+   pkg-config,
++  wrapQtAppsHook,
++  xdg-utils,
++  qtbase,
++  qtsvg,
++  qtmacextras,
+   ghostscriptX ? null,
+   extraFonts ? false,
+   chineseFonts ? false,
+@@ -15,32 +20,49 @@
+   koreanFonts ? false }:
+ 
+ let
+-  pname = "TeXmacs";
+-  version = "2.1";
++  pname = "texmacs";
++  version = "2.1.2";
+   common = callPackage ./common.nix {
+     inherit tex extraFonts chineseFonts japaneseFonts koreanFonts;
+   };
+ in
+-mkDerivation {
++stdenv.mkDerivation {
+   inherit pname version;
+ 
+   src = fetchurl {
+     url = "https://www.texmacs.org/Download/ftp/tmftp/source/TeXmacs-${version}-src.tar.gz";
+-    sha256 = "1gl6k1bwrk1y7hjyl4xvlqvmk5crl4jvsk8wrfp7ynbdin6n2i48";
++    hash = "sha256-Ds9gxOwMYSttEWrawgxLHGxHyMBvt8WmyPIwBP2g/CM=";
+   };
+ 
+-  nativeBuildInputs = [ cmake pkg-config ];
++  postPatch = common.postPatch + ''
++    substituteInPlace configure \
++      --replace "-mfpmath=sse -msse2" ""
++  '';
++
++  nativeBuildInputs = [
++    guile_1_8
++    pkg-config
++    wrapQtAppsHook
++    xdg-utils
++  ] ++ lib.optionals (!stdenv.isDarwin) [
++    cmake
++  ];
++
+   buildInputs = [
+     guile_1_8
+     qtbase
++    qtsvg
+     ghostscriptX
+     freetype
+     libjpeg
+     sqlite
+     git
+     python3
++  ] ++ lib.optionals stdenv.isDarwin [
++    qtmacextras
+   ];
+-  NIX_LDFLAGS = "-lz";
++
++  env.NIX_LDFLAGS = "-lz";
+ 
+   qtWrapperArgs = [
+     "--suffix" "PATH" ":" (lib.makeBinPath [
+@@ -58,10 +80,8 @@ mkDerivation {
+     wrapQtApp $out/bin/texmacs
+   '';
+ 
+-  inherit (common) postPatch;
+-
+   meta = common.meta // {
+     maintainers = [ lib.maintainers.roconnor ];
+-    platforms = lib.platforms.gnu ++ lib.platforms.linux;  # arbitrary choice
++    platforms = lib.platforms.all;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8f3087038877..de9a8283f2e4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13799,6 +13799,7 @@ with pkgs;
+   tewisay = callPackage ../tools/misc/tewisay { };
+ 
+   texmacs = libsForQt5.callPackage ../applications/editors/texmacs {
++    stdenv = if stdenv.isDarwin then darwin.apple_sdk_11_0.stdenv else stdenv;
+     tex = texlive.combined.scheme-small;
+     extraFonts = true;
+   };

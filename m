@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.tskit: 0.5.5 -> 0.5.6
-Date: Mon, 16 Oct 2023 10:14:16 +0000
-Message-ID: <261372.patch.a3d5a40c275f@nixpkgs.nixlore.dev>
-In-Reply-To: <261372@nixpkgs.nixlore.dev>
-References: <261372@nixpkgs.nixlore.dev>
+Subject: vcluster: incorrect version reported
+Date: Mon, 16 Oct 2023 10:15:12 +0000
+Message-ID: <261373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261372/commits/a3d5a40c275f0b1f8f1a413984e62037fc06a5c7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261373
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tskit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+```
+$ nix run github:nixos/nixpkgs/nixpkgs-unstable#vcluster -- version
+vcluster version 0.0.1
+```
+Expected this to show 0.15.6 instead of 0.0.1
 
-diff --git a/pkgs/development/python-modules/tskit/default.nix b/pkgs/development/python-modules/tskit/default.nix
-index bb5139b425b0..522d4a57adbc 100644
---- a/pkgs/development/python-modules/tskit/default.nix
-+++ b/pkgs/development/python-modules/tskit/default.nix
-@@ -10,13 +10,13 @@
- 
- buildPythonPackage rec {
-   pname = "tskit";
--  version = "0.5.5";
-+  version = "0.5.6";
-   format = "pyproject";
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-phhBTAHAPlBnmzSiLmPYDMg1Mui85NZacni3WuYAc6c=";
-+    hash = "sha256-3f4hPxywY822mCF3IwooBezX38fM1zAm4Th4q//SzkY=";
-   };
- 
-   nativeBuildInputs = [
+### Notify maintainers
+
+@peterromfeldhk @berryp @QJoly
+
+### Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.2.0-34-generic, Ubuntu, 22.04.3 LTS (Jammy Jellyfish), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.12.0`
+ - channels(root): `"nixpkgs"`
+ - channels(mauricio): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/261373

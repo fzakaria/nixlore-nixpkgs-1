@@ -1,43 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] python311Packages.tldextract: 5.0.1 -> 5.1.0
-Date: Mon, 16 Oct 2023 13:01:07 +0000
-Message-ID: <261410.patch.758ebe76e27a@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] pb: 0.1.0 -> 0.2.0
+Date: Mon, 16 Oct 2023 13:01:08 +0000
+Message-ID: <261410.patch.ffe3a8533b37@nixpkgs.nixlore.dev>
 In-Reply-To: <261410@nixpkgs.nixlore.dev>
 References: <261410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261410/commits/758ebe76e27a04a29cc189957665650095aecad2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261410/commits/ffe3a8533b377af3dc58dad84557919c277d66c7
 X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/john-kurkowski/tldextract/compare/refs/tags/5.0.1...5.1.0
-
-Changelog: https://github.com/john-kurkowski/tldextract/blob/5.1.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/tldextract/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/pb/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tldextract/default.nix b/pkgs/development/python-modules/tldextract/default.nix
-index 37136608e89b..7788bd00fb05 100644
---- a/pkgs/development/python-modules/tldextract/default.nix
-+++ b/pkgs/development/python-modules/tldextract/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/tools/misc/pb/default.nix b/pkgs/tools/misc/pb/default.nix
+index 84e92b79088b..dfe4d7e291af 100644
+--- a/pkgs/tools/misc/pb/default.nix
++++ b/pkgs/tools/misc/pb/default.nix
+@@ -2,16 +2,16 @@
  
- buildPythonPackage rec {
-   pname = "tldextract";
--  version = "5.0.1";
-+  version = "5.1.0";
-   pyproject = true;
+ buildGoModule rec {
+   pname = "pb";
+-  version = "0.1.0";
++  version = "0.2.0";
  
-   disabled = pythonOlder "3.8";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "john-kurkowski";
-     repo = "tldextract";
-     rev = "refs/tags/${version}";
--    hash = "sha256-+JZnSIjG1avQ14NxbYF5on2ukJtTWTq+hVIqYCvPjsQ=";
-+    hash = "sha256-x5SJcbTUrqG7mMUPXIhR1rEu3PZ+VA00dFYeoGnX5l0=";
+   src = fetchFromGitHub {
+     owner = "parseablehq";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-MCWDCFW37OTy6Hd9pVem+gwKGdZ7htIXFbdUciqAjU8=";
++    hash = "sha256-jnMGBwwsQJnbvTTLxhpwORQ5m8xZxLA0PQVhW/MjMto=";
    };
  
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+-  vendorHash = "sha256-WDBjAAaeKeMJOwX8w9PLq9Y8IX2o5yzH2o+MNFSgYc4=";
++  vendorHash = "sha256-jC3P0b8fLZbL1hyWTnA/w3Uk4uqWSxpWDs6nQv55/0c=";
+ 
+   ldflags = [
+     "-s"

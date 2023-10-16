@@ -1,30 +1,31 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] octodns: init at 1.4.0
-Date: Mon, 16 Oct 2023 04:18:46 +0000
-Message-ID: <261266.rc1360087020@nixpkgs.nixlore.dev>
-In-Reply-To: <261266@nixpkgs.nixlore.dev>
-References: <261266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cbmbasic: init at unstable-2022-12-18
+Date: Mon, 16 Oct 2023 04:19:00 +0000
+Message-ID: <261153.rc1360087093@nixpkgs.nixlore.dev>
+In-Reply-To: <261153.rc1359800116@nixpkgs.nixlore.dev>
+References: <261153@nixpkgs.nixlore.dev> <261153.rc1359800116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261266#discussion_r1360087020
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261153#discussion_r1360087093
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/octodns-powerdns/default.nix b/pkgs/development/python-modules/octodns-powerdns/default.nix
-> @@ -0,0 +1,65 @@
+> diff --git a/pkgs/by-name/cb/cbmbasic/package.nix b/pkgs/by-name/cb/cbmbasic/package.nix
+> @@ -0,0 +1,66 @@
 > [...]
-> +    octodns
-> +    python-dateutil
-> +    pyyaml
-> +    requests
-> +    six
-> +    urllib3
-> +  ];
+> +      echo 'PRINT"Hello, World!"' >> hello.bas;
+> +      chmod +x hello.bas
 > +
+> +      diff -U3 --color=auto <(cbmbasic ./hello.bas) <(echo -e "Hello, World!\r");
+> +
+> +      touch $out;
+> +    '';
+> +    interpreter = "${finalAttrs.finalPackage}/bin/cbmbasic";
 
-```suggestion
-  env.OCTODNS_RELEASE = 1;
+I went with:
+```diff
+-      echo '#!${finalAttrs.finalPackage.interpreter}' > helloI.bas;
++      echo '#!${lib.getExe finalAttrs.finalPackage}' > helloI.bas;
 ```
-https://github.com/octodns/octodns-powerdns/blob/6caaf910f20f77142ec9a1ce6c7a2b8ac712caa2/setup.py#L22-L25

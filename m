@@ -1,42 +1,84 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] guile-lint: drop
-Date: Mon, 16 Oct 2023 06:37:01 +0000
-Message-ID: <261336@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] guile-lint: drop
+Date: Mon, 16 Oct 2023 06:37:02 +0000
+Message-ID: <261336.patch.c83550340bf3@nixpkgs.nixlore.dev>
+In-Reply-To: <261336@nixpkgs.nixlore.dev>
+References: <261336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261336/commits/c83550340bf3ca7d6f2b470d18eaa5bae0ba5a47
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://logs.guix.gnu.org/guix/2019-09-30.log
-
-`guile-lint` was designed for Guile 1.6.4 and is unlikely to have future updates. Just use `guild lint` instead.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261336
-base-commit: 4ef910059530798af9f36376f812488edf39d751
+ .../tools/guile/guile-lint/default.nix        | 30 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  4 ---
+ 3 files changed, 1 insertion(+), 34 deletions(-)
+ delete mode 100644 pkgs/development/tools/guile/guile-lint/default.nix
+
+diff --git a/pkgs/development/tools/guile/guile-lint/default.nix b/pkgs/development/tools/guile/guile-lint/default.nix
+deleted file mode 100644
+index 6de9e48ae667..000000000000
+--- a/pkgs/development/tools/guile/guile-lint/default.nix
++++ /dev/null
+@@ -1,30 +0,0 @@
+-{ lib, stdenv, fetchurl, guile }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "guile-lint";
+-  version = "14";
+-
+-  src = fetchurl {
+-    url = "https://download.tuxfamily.org/user42/${pname}-${version}.tar.bz2";
+-    sha256 = "1gnhnmki05pkmzpbfc07vmb2iwza6vhy75y03bw2x2rk4fkggz2v";
+-  };
+-
+-  buildInputs = [ guile ];
+-
+-  unpackPhase = ''tar xjvf "$src" && sourceRoot="$PWD/${pname}-${version}"'';
+-
+-  prePatch = ''
+-    substituteInPlace guile-lint.in --replace \
+-      "exec guile" "exec ${guile}/bin/guile"
+-  '';
+-
+-  doCheck = !stdenv.isDarwin;
+-
+-  meta = with lib; {
+-    description = "Checks syntax and semantics in a Guile program or module";
+-    homepage = "https://user42.tuxfamily.org/guile-lint/index.html";
+-    license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ vyp ];
+-    platforms = platforms.all;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 737389444634..630ea474ff5d 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -328,6 +328,7 @@ mapAliases ({
+   gr-rds = throw "'gr-rds' has been renamed to/replaced by 'gnuradio3_7.pkgs.rds'"; # Converted to throw 2023-09-10
+   grub2_full = grub2; # Added 2022-11-18
+   grub = throw "grub1 was removed after not being maintained upstream for a decade. Please switch to another bootloader"; # Added 2023-04-11
++  guile-lint = throw "'guile-lint' has been removed, please use 'guild lint' instead"; # Added 2023-10-16
+ 
+   ### H ###
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8f3087038877..7e599eec0726 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19359,10 +19359,6 @@ with pkgs;
+ 
+   guile-hall = callPackage ../development/tools/guile/guile-hall { };
+ 
+-  guile-lint = callPackage ../development/tools/guile/guile-lint {
+-    guile = guile_1_8;
+-  };
+-
+   gwrap = callPackage ../development/tools/guile/g-wrap {
+     guile = guile_2_2;
+   };

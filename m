@@ -1,43 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.lxmf: 0.3.4 -> 0.3.6
-Date: Mon, 16 Oct 2023 20:35:13 +0000
-Message-ID: <261486.patch.e57ec15ac42c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.nomadnet: 0.3.9 -> 0.4.0
+Date: Mon, 16 Oct 2023 20:35:14 +0000
+Message-ID: <261486.patch.3ceb956fd8a2@nixpkgs.nixlore.dev>
 In-Reply-To: <261486@nixpkgs.nixlore.dev>
 References: <261486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261486/commits/e57ec15ac42c53b62d5fef671188b7545e0e90b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261486/commits/3ceb956fd8a28f4fb29609ce0d7d3c9bfbae7718
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/markqvist/lxmf/compare/refs/tags/0.3.4...0.3.6
+Diff: https://github.com/markqvist/NomadNet/compare/refs/tags/0.3.9...0.4.0
 
-Changelog: https://github.com/markqvist/LXMF/releases/tag/0.3.6
+Changelog: https://github.com/markqvist/NomadNet/releases/tag/0.4.0
 ---
- pkgs/development/python-modules/lxmf/default.nix | 4 ++--
+ pkgs/development/python-modules/nomadnet/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/lxmf/default.nix b/pkgs/development/python-modules/lxmf/default.nix
-index 0deabb0661e6..b41e21c83e0c 100644
---- a/pkgs/development/python-modules/lxmf/default.nix
-+++ b/pkgs/development/python-modules/lxmf/default.nix
-@@ -7,7 +7,7 @@
+diff --git a/pkgs/development/python-modules/nomadnet/default.nix b/pkgs/development/python-modules/nomadnet/default.nix
+index 567c78d68f5d..62af8da7eb62 100644
+--- a/pkgs/development/python-modules/nomadnet/default.nix
++++ b/pkgs/development/python-modules/nomadnet/default.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "lxmf";
--  version = "0.3.4";
-+  version = "0.3.6";
+   pname = "nomadnet";
+-  version = "0.3.9";
++  version = "0.4.0";
    format = "setuptools";
  
    disabled = pythonOlder "3.7";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
      owner = "markqvist";
-     repo = "lxmf";
+     repo = "NomadNet";
      rev = "refs/tags/${version}";
--    hash = "sha256-JQgeujIfVJrIQ5Z0znqYPiKFocEDgF2Fo89QwgS+gfw=";
-+    hash = "sha256-s5+hfn/NfuL7B5c1LElZ10B+O5xr98D0eBYfLhPt6uU=";
+-    hash = "sha256-dElqneeZ9S1n+q0VidprZV0M+sWNgdRcts7L1is8r/o=";
++    hash = "sha256-xXVur2ibctRCfQ1zKnPeLrNoukTmFT8exTbm2ukByYY=";
    };
  
    propagatedBuildInputs = [

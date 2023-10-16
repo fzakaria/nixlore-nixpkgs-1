@@ -1,33 +1,36 @@
-From: "ProminentRetail" <me@jakepark.me>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] monero-gui: fix desktop icon
-Date: Mon, 16 Oct 2023 01:29:35 +0000
-Message-ID: <261307.patch.cba56553798b@nixpkgs.nixlore.dev>
-In-Reply-To: <261307@nixpkgs.nixlore.dev>
-References: <261307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xwaylandvideobridge: init at 0.2
+Date: Mon, 16 Oct 2023 01:30:36 +0000
+Message-ID: <261302.rc1360008470@nixpkgs.nixlore.dev>
+In-Reply-To: <261302.patch.8bd1f2dbb3a1@nixpkgs.nixlore.dev>
+References: <261302@nixpkgs.nixlore.dev> <261302.patch.8bd1f2dbb3a1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261307/commits/cba56553798b7f65e92f5811880c8fd8ac16625f
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261302#discussion_r1360008470
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/monero-gui/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/wayland/xwaylandvideobridge/default.nix b/pkgs/tools/wayland/xwaylandvideobridge/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "Utility to allow streaming Wayland windows to X applications";
+> +    homepage = "https://invent.kde.org/system/xwaylandvideobridge";
+> +    license = licenses.gpl2Plus;
+> +    maintainers = with maintainers; [ stepbrobd ];
+> +    platforms = platforms.linux;
+> +  };
 
-diff --git a/pkgs/applications/blockchains/monero-gui/default.nix b/pkgs/applications/blockchains/monero-gui/default.nix
-index 1b2e073fca14..c78fa74fb68e 100644
---- a/pkgs/applications/blockchains/monero-gui/default.nix
-+++ b/pkgs/applications/blockchains/monero-gui/default.nix
-@@ -88,8 +88,8 @@ stdenv.mkDerivation rec {
-     for n in 16 24 32 48 64 96 128 256; do
-       size=$n"x"$n
-       install -Dm644 \
--        -t $out/share/icons/hicolor/$size/apps/monero.png \
--        $src/images/appicons/$size.png
-+        $src/images/appicons/$size.png \
-+        $out/share/icons/hicolor/$size/apps/monero.png
-     done;
-   '';
- 
+```suggestion
+  meta = {
+    description = "Utility to allow streaming Wayland windows to X applications";
+    homepage = "https://invent.kde.org/system/xwaylandvideobridge";
+    license = lib.licenses.gpl2Plus;
+    maintainers = with lib.maintainers; [ stepbrobd ];
+    platforms = lib.platforms.linux;
+    mainProgram = "xwaylandvideobridge";
+  };
+```

@@ -1,29 +1,23 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/grow-partition: Resize partition online instead of in initrd
-Date: Mon, 16 Oct 2023 19:54:42 +0000
-Message-ID: <261449.rc1361201173@nixpkgs.nixlore.dev>
-In-Reply-To: <261449.patch.80a578580fae@nixpkgs.nixlore.dev>
-References: <261449@nixpkgs.nixlore.dev> <261449.patch.80a578580fae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.velbus-aio: 2023.5.0 -> 2023.10.0
+Date: Mon, 16 Oct 2023 19:54:57 +0000
+Message-ID: <261477.c1765174934@nixpkgs.nixlore.dev>
+In-Reply-To: <261477@nixpkgs.nixlore.dev>
+References: <261477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261449#discussion_r1361201173
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261477#issuecomment-1765174934
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/grow-partition.nix b/nixos/modules/system/boot/grow-partition.nix
-> @@ -16,29 +16,22 @@ with lib;
-> [...]
-> +        Type = "oneshot";
-> +        RemainAfterExit = true;
-> +        TimeoutSec = "infinity";
-> +        SuccessExitStatus = "0 1";
-> +      };
-> +
-> +      script = ''
-> +        rootDevice="${config.fileSystems."/".device}"
+Result of `nixpkgs-review pr 261477` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I wonder if we should do like systemd does and use something like `stat --format="%t %T" /` to just get the major/minor device numbers of whatever is mounted on root, rather than pulling the device path from the nix configuration? Would have the added benefit of working with stuff like `device = "LABEL=foo";`.
+  5 packages built:
 
-Not really a big deal; just a thought I had.
+- home-assistant-component-tests.velbus
+- python310Packages.velbus-aio
+- python310Packages.velbus-aio.dist
+- python311Packages.velbus-aio
+- python311Packages.velbus-aio.dist

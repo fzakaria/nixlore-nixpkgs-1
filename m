@@ -1,43 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] python311Packages.meshtastic: 2.2.11 -> 2.2.12
-Date: Mon, 16 Oct 2023 13:00:58 +0000
-Message-ID: <261410.patch.8c931598f1f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] python311Packages.lsassy: 3.1.8 -> 3.1.9
+Date: Mon, 16 Oct 2023 13:00:59 +0000
+Message-ID: <261410.patch.05a969ac9867@nixpkgs.nixlore.dev>
 In-Reply-To: <261410@nixpkgs.nixlore.dev>
 References: <261410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261410/commits/8c931598f1f7643129b340b011349ac1148f58c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261410/commits/05a969ac9867b4bcd0288d0c671bb96d6d48363c
 X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/meshtastic/Meshtastic-python/compare/refs/tags/2.2.11...2.2.12
+Diff: https://github.com/Hackndo/lsassy/compare/refs/tags/v3.1.8...v3.1.9
 
-Changelog: https://github.com/meshtastic/python/releases/tag/2.2.12
+Changelog: https://github.com/Hackndo/lsassy/releases/tag/v3.1.9
 ---
- pkgs/development/python-modules/meshtastic/default.nix | 4 ++--
+ pkgs/development/python-modules/lsassy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/meshtastic/default.nix b/pkgs/development/python-modules/meshtastic/default.nix
-index 43ae7bd1aa3d..8bfb65056f16 100644
---- a/pkgs/development/python-modules/meshtastic/default.nix
-+++ b/pkgs/development/python-modules/meshtastic/default.nix
-@@ -20,7 +20,7 @@
+diff --git a/pkgs/development/python-modules/lsassy/default.nix b/pkgs/development/python-modules/lsassy/default.nix
+index 702f6257b79f..a7860e91542e 100644
+--- a/pkgs/development/python-modules/lsassy/default.nix
++++ b/pkgs/development/python-modules/lsassy/default.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "meshtastic";
--  version = "2.2.11";
-+  version = "2.2.12";
+   pname = "lsassy";
+-  version = "3.1.8";
++  version = "3.1.9";
    format = "setuptools";
  
    disabled = pythonOlder "3.7";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = "meshtastic";
-     repo = "Meshtastic-python";
-     rev = "refs/tags/${version}";
--    hash = "sha256-8iR1OWFtgS15eezRacz6NjZTHXKCvn+4NpfnCfSHOV8=";
-+    hash = "sha256-W//mDKtTWjcKT43n82OU3h4yKrNZMAVzLzQCjsmkJP0=";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "Hackndo";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-refOq/QWRv1naCskVm6h1QmCH9/YkDJ90HU3Hzc2w4A=";
++    hash = "sha256-VGLSVv/+UpgeSTHoOTjEfQSAYfXA3bAI+yKjcKBI1Z4=";
    };
  
    propagatedBuildInputs = [

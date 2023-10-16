@@ -1,42 +1,95 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.pubnub: 7.2.0 -> 7.3.0
-Date: Mon, 16 Oct 2023 20:54:41 +0000
-Message-ID: <261491@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.busypie: init at 0.5.1
+Date: Mon, 16 Oct 2023 20:54:42 +0000
+Message-ID: <261491.patch.280e0e1afa67@nixpkgs.nixlore.dev>
+In-Reply-To: <261491@nixpkgs.nixlore.dev>
+References: <261491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261491/commits/280e0e1afa679c06afd6e25d1166ba6069ab3f8a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pubnub/python/compare/refs/tags/v7.2.0...v7.3.0
+Easy and expressive busy-waiting for Python
 
-Changelog: https://github.com/pubnub/python/releases/tag/v7.3.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/rockem/busypie
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261491
-base-commit: de635523b04b7e3087a85b3de59a71244e52ebb2
+ .../python-modules/busypie/default.nix        | 53 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/busypie/default.nix
+
+diff --git a/pkgs/development/python-modules/busypie/default.nix b/pkgs/development/python-modules/busypie/default.nix
+new file mode 100644
+index 000000000000..9539d3f4371e
+--- /dev/null
++++ b/pkgs/development/python-modules/busypie/default.nix
+@@ -0,0 +1,53 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytest-asyncio
++, pytest-timeout
++, pytestCheckHook
++, pythonOlder
++, setuptools
++, wheel
++}:
++
++buildPythonPackage rec {
++  pname = "busypie";
++  version = "0.5.1";
++  pyproject = true;
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "rockem";
++    repo = "busypie";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-dw0Sc/a27/EYY7LVMQqDkYuxrUFYK+N6XLk6A7A/eS8=";
++  };
++
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "pytest-runner" ""
++  '';
++
++  nativeBuildInputs = [
++    setuptools
++    wheel
++  ];
++
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytest-timeout
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "busypie"
++  ];
++
++  meta = with lib; {
++    description = "Expressive busy wait for Python";
++    homepage = "https://github.com/rockem/busypie";
++    changelog = "https://github.com/rockem/busypie/releases/tag/v${version}";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7351988a0fcb..386396d3d0dc 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1697,6 +1697,8 @@ self: super: with self; {
+ 
+   bundlewrap = callPackage ../development/python-modules/bundlewrap { };
+ 
++  busypie = callPackage ../development/python-modules/busypie { };
++
+   bx-py-utils = callPackage ../development/python-modules/bx-py-utils { };
+ 
+   bx-python = callPackage ../development/python-modules/bx-python { };

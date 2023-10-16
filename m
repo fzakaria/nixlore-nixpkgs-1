@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] perlPackages.PerlPrereqScannerNotQuiteLite: 0.9913 -> 0.9917
-Date: Mon, 16 Oct 2023 23:02:27 +0000
-Message-ID: <261516.patch.b5c078a0742e@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] perlPackages.PerlTidy: 20211029 -> 20230912
+Date: Mon, 16 Oct 2023 23:02:28 +0000
+Message-ID: <261516.patch.669b84e8b851@nixpkgs.nixlore.dev>
 In-Reply-To: <261516@nixpkgs.nixlore.dev>
 References: <261516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261516/commits/b5c078a0742e11645c7754da6861e98313ff17cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261516/commits/669b84e8b851bf221f3fb157ddd02fed2f9e2674
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index be35a61a5449..75a745f2becb 100644
+index 75a745f2becb..d6173e66d6d1 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -20606,10 +20606,10 @@ with self; {
+@@ -19928,10 +19928,10 @@ with self; {
  
-   PerlPrereqScannerNotQuiteLite = buildPerlPackage {
-     pname = "Perl-PrereqScanner-NotQuiteLite";
--    version = "0.9913";
-+    version = "0.9917";
+   PerlTidy = buildPerlPackage rec {
+     pname = "Perl-Tidy";
+-    version = "20211029";
++    version = "20230912";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/I/IS/ISHIGAKI/Perl-PrereqScanner-NotQuiteLite-0.9913.tar.gz";
--      hash = "sha256-lw2fxeFJOMDxdA+M/tCU1c+kxL2NR/qAxZqbATnPVI0=";
-+      url = "mirror://cpan/authors/id/I/IS/ISHIGAKI/Perl-PrereqScanner-NotQuiteLite-0.9917.tar.gz";
-+      hash = "sha256-O6fuF9lfDJqNkqLkwYVLZKcH0cAihGIm3Q36Qvfeud0=";
+-      url = "mirror://cpan/authors/id/S/SH/SHANCOCK/Perl-Tidy-20211029.tar.gz";
+-      hash = "sha256-7AOx42pX0JRWmjAIJoj3IiU0AcfMk0rGTS4+tN6IDto=";
++      url = "mirror://cpan/authors/id/S/SH/SHANCOCK/Perl-Tidy-20230912.tar.gz";
++      hash = "sha256-DFeIjyBvmHd34WZA5yV0qgp3eEZxn44+0EE8NTJfVUA=";
      };
-     propagatedBuildInputs = [ DataDump ModuleCPANfile ModuleFind RegexpTrie URIcpan ];
-     buildInputs = [ ExtUtilsMakeMakerCPANfile TestFailWarnings TestUseAllModules ];
+     meta = {
+       description = "Indent and reformat perl scripts";

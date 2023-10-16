@@ -1,38 +1,78 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] panotools: refactor
-Date: Mon, 16 Oct 2023 20:58:09 +0000
-Message-ID: <261492@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] panotools: refactor
+Date: Mon, 16 Oct 2023 20:58:10 +0000
+Message-ID: <261492.patch.90c8c1bd406a@nixpkgs.nixlore.dev>
+In-Reply-To: <261492@nixpkgs.nixlore.dev>
+References: <261492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261492/commits/90c8c1bd406af93ca247bb8bc22a0b3ba1270448
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261492
-base-commit: de635523b04b7e3087a85b3de59a71244e52ebb2
+ .../graphics/panotools/default.nix            | 42 +++++++++++++------
+ 1 file changed, 30 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/graphics/panotools/default.nix b/pkgs/applications/graphics/panotools/default.nix
+index 9448e0b17213..365996aaf591 100644
+--- a/pkgs/applications/graphics/panotools/default.nix
++++ b/pkgs/applications/graphics/panotools/default.nix
+@@ -1,25 +1,43 @@
+-{ fetchurl, lib, stdenv, libjpeg, libpng, libtiff, perl, cmake }:
++{ lib
++, stdenv
++, fetchurl
++, cmake
++, libjpeg
++, libpng
++, libtiff
++, perl
++, darwin
++}:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "libpano13";
+   version = "2.9.22";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/panotools/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-r/xoMM2+ccKNJzHcv43qKs2m2f/UYJxtvzugxoRAqOM=";
++    url = "mirror://sourceforge/panotools/libpano13-${finalAttrs.version}.tar.gz";
++    hash = "sha256-r/xoMM2+ccKNJzHcv43qKs2m2f/UYJxtvzugxoRAqOM=";
+   };
+ 
+-  buildInputs = [ perl libjpeg libpng libtiff ];
+-  nativeBuildInputs = [ cmake ];
++  strictDeps = true;
+ 
+-  # one of the tests succeeds on my machine but fails on Hydra (no idea why)
+-  #doCheck = true;
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  buildInputs = [
++    libjpeg
++    libpng
++    libtiff
++    perl
++  ] ++ lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.Carbon
++  ];
+ 
+   meta = {
+-    homepage = "https://panotools.sourceforge.net/";
+     description = "Free software suite for authoring and displaying virtual reality panoramas";
++    homepage = "https://panotools.sourceforge.net/";
+     license = lib.licenses.gpl2Plus;
+-
+-    platforms = lib.platforms.gnu ++ lib.platforms.linux;  # arbitrary choice
++    maintainers = [ lib.maintainers.wegank ];
++    platforms = lib.platforms.unix;
+   };
+-}
++})

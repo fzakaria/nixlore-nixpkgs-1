@@ -1,42 +1,38 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phpExtensions.opcache: use valgrind only where supported
-Date: Mon, 16 Oct 2023 18:50:51 +0000
-Message-ID: <261470@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpExtensions.opcache: use valgrind only where supported
+Date: Mon, 16 Oct 2023 18:50:52 +0000
+Message-ID: <261470.patch.4a4991d33bf2@nixpkgs.nixlore.dev>
+In-Reply-To: <261470@nixpkgs.nixlore.dev>
+References: <261470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261470/commits/4a4991d33bf221319af902952a0a25d70e2385c8
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
-opcache is a default extension, so this fixes eval of php on platforms where valgrind is not supported, such as risc-v.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-  - [x] riscv64-linux
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+opcache is a default extension, so this fixes eval of php on platforms
+where valgrind is not supported, such as risc-v.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261470
-base-commit: d62ebb37d4845ab57c67260ea29b4afe8c1ced3a
+ pkgs/top-level/php-packages.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index f60ae14cf585..cf73f7156ffd 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -440,9 +440,10 @@ lib.makeScope pkgs.newScope (self: with self; {
+         }
+         {
+           name = "opcache";
+-          buildInputs = [ pcre2 ] ++ lib.optionals (!stdenv.isDarwin) [
+-            valgrind.dev
+-          ];
++          buildInputs = [ pcre2 ] ++
++            lib.optional
++              (!stdenv.isDarwin && lib.meta.availableOn stdenv.hostPlatform valgrind)
++              valgrind.dev;
+           zendExtension = true;
+           postPatch = lib.optionalString stdenv.isDarwin ''
+             # Tests are flaky on darwin

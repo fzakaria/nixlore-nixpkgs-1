@@ -1,41 +1,40 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "Alex Martens" <alex@thinglab.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] svdtools: 0.3.3 -> 0.3.4
-Date: Mon, 16 Oct 2023 09:01:43 +0000
-Message-ID: <261357@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] svdtools: 0.3.3 -> 0.3.4
+Date: Mon, 16 Oct 2023 09:01:44 +0000
+Message-ID: <261357.patch.2bf8e468f915@nixpkgs.nixlore.dev>
+In-Reply-To: <261357@nixpkgs.nixlore.dev>
+References: <261357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261357/commits/2bf8e468f9159cabed243dea0d04a0c843cb5001
 X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Release notes: https://github.com/rust-embedded/svdtools/releases/tag/v0.3.4
-diff: https://github.com/rust-embedded/svdtools/compare/v0.3.3...v0.3.4
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261357
-base-commit: 733302ed155d2044c89666059730dee5b32de5a6
+ pkgs/development/embedded/svdtools/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/embedded/svdtools/default.nix b/pkgs/development/embedded/svdtools/default.nix
+index 199845598acb..4ff90b4f85a6 100644
+--- a/pkgs/development/embedded/svdtools/default.nix
++++ b/pkgs/development/embedded/svdtools/default.nix
+@@ -5,14 +5,14 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "svdtools";
+-  version = "0.3.3";
++  version = "0.3.4";
+ 
+   src = fetchCrate {
+     inherit version pname;
+-    hash = "sha256-pZufVz7m91MiD1TfzTzS6mL0eBxawcr43GAfvDJVqfU=";
++    hash = "sha256-rdBUEOyE4bHqPXZs3MxT/oivagKmJIVE/hI9mp0RY0k=";
+   };
+ 
+-  cargoHash = "sha256-FAJZ/3eNhxPvIKXnE9lpejQuMi+yeBaA5ra9Peb2yIM=";
++  cargoHash = "sha256-mPz8m/9VGKSqXan/R1k1JTZ9a44CwCL6JefVyeeREeE=";
+ 
+   meta = with lib; {
+     description = "Tools to handle vendor-supplied, often buggy SVD files";

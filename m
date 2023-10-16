@@ -1,35 +1,22 @@
-From: "the-furry-hubofeverything" <53921912+the-furry-hubofeverything@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: add hubble
-Date: Mon, 16 Oct 2023 23:21:37 +0000
-Message-ID: <261521.patch.cf7cadb5afb8@nixpkgs.nixlore.dev>
-In-Reply-To: <261521@nixpkgs.nixlore.dev>
-References: <261521@nixpkgs.nixlore.dev>
+Subject: Re: minimal install cd.iso can't be built with `nixpkgs.config.contentAddressedByDefault = true;`
+Date: Mon, 16 Oct 2023 23:21:50 +0000
+Message-ID: <261512.c1765416073@nixpkgs.nixlore.dev>
+In-Reply-To: <261512@nixpkgs.nixlore.dev>
+References: <261512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261521/commits/cf7cadb5afb8059b94ba27c8894abc28bef98333
-X-GitHub-Login: the-furry-hubofeverything
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261512#issuecomment-1765416073
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+I wonder if something like
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 655fbd744c1d..145d32c2a8b9 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7206,6 +7206,12 @@
-       fingerprint = "731A 7A05 AD8B 3AE5 956A  C227 4A03 18E0 4E55 5DE5";
-     }];
-   };
-+  hubble = {
-+    name = "Hubble the Wolverine";
-+    matrix = "@hubofeverything:bark.lgbt";
-+    github = "the-furry-hubofeverything";
-+    githubId = 53921912;
-+  };
-   hufman = {
-     email = "hufman@gmail.com";
-     github = "hufman";
+```
+nix-repl> pkgs.lib.isDerivation pkgs.busybox
+true
+```
+
+would be a reasonable short-cut to allow as well.

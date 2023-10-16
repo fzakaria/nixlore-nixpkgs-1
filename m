@@ -1,12 +1,12 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/14] vscode-extensions.redhat.vscode-xml: 0.25.2023032304 -> 0.26.2023092519
-Date: Mon, 16 Oct 2023 18:15:19 +0000
-Message-ID: <261464.patch.7c9588c2594d@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/14] vscode-extensions.redhat.vscode-yaml: 1.12.0 -> 1.14.0
+Date: Mon, 16 Oct 2023 18:15:20 +0000
+Message-ID: <261464.patch.934385133ce6@nixpkgs.nixlore.dev>
 In-Reply-To: <261464@nixpkgs.nixlore.dev>
 References: <261464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261464/commits/7c9588c2594d32ddaf99602096c324b69952f44b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261464/commits/934385133ce6875432bb53ea2a08a5497c7e40a1
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 08b563bd7dfc..5b7a34690d54 100644
+index 5b7a34690d54..3625a9ce2364 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2900,8 +2900,8 @@ let
+@@ -2910,8 +2910,8 @@ let
          mktplcRef = {
-           name = "vscode-xml";
+           name = "vscode-yaml";
            publisher = "redhat";
--          version = "0.25.2023032304";
--          sha256 = "sha256-3hU/MZU9dP91p2PVycFL6yg/nf4/x8tt76vmlkiHnE8=";
-+          version = "0.26.2023092519";
-+          sha256 = "00p98qihw7ndwl4h18jx8n0lmrqsn1vab7h2k3cbjdz0b623j773";
+-          version = "1.12.0";
+-          sha256 = "sha256-r/me14KonxnQeensIYyWU4dQrhomc8h2ntYoiZ+Y7jE=";
++          version = "1.14.0";
++          sha256 = "0pww9qndd2vsizsibjsvscz9fbfx8srrj67x4vhmwr581q674944";
          };
-         meta.license = lib.licenses.epl20;
-       };
+         meta = {
+           license = lib.licenses.mit;

@@ -1,53 +1,19 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Remove restriction on PhysicalDevice being int; reformat and document the Type field
-Date: Mon, 16 Oct 2023 22:07:36 +0000
-Message-ID: <261505.patch.173a3a25f030@nixpkgs.nixlore.dev>
-In-Reply-To: <261505@nixpkgs.nixlore.dev>
-References: <261505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.harpoon: 2023-05-28 -> 2023-10-10
+Date: Mon, 16 Oct 2023 22:10:16 +0000
+Message-ID: <261468.r1681037724@nixpkgs.nixlore.dev>
+In-Reply-To: <261468@nixpkgs.nixlore.dev>
+References: <261468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261505/commits/173a3a25f03045d97290e796d87dde5e2259903d
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261468#pullrequestreview-1681037724
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/networkd.nix | 21 ++++++++++++++++-----
- 1 file changed, 16 insertions(+), 5 deletions(-)
+Approved.
 
-diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-index 717f7ab23635..cbb521f0b037 100644
---- a/nixos/modules/system/boot/networkd.nix
-+++ b/nixos/modules/system/boot/networkd.nix
-@@ -471,14 +471,25 @@ let
- 
-       sectionWLAN = checkUnitConfig "WLAN" [
-         (assertOnlyFields [
--          "PhysicalDevice"
-+          "PhysicalDevice"  # systemd supports both strings ("phy0") and indexes (0) here.
-           "Type"
-           "WDS"
-         ])
--        # systemd supports strings here too ("phy0") but index is good enough
--        (assertInt "PhysicalDevice")
--        (assertMinimum "PhysicalDevice" 0)
--        (assertValueOneOf "Type" ["ad-hoc" "station" "ap" "ap-vlan" "wds" "monitor" "mesh-point" "p2p-client" "p2p-go" "p2p-device" "ocb" "nan"])
-+        # See https://github.com/systemd/systemd/blob/main/src/basic/linux/nl80211.h#L3382
-+        (assertValueOneOf "Type" [
-+          "ad-hoc"
-+          "station"
-+          "ap"
-+          "ap-vlan"
-+          "wds"
-+          "monitor"
-+          "mesh-point"
-+          "p2p-client"
-+          "p2p-go"
-+          "p2p-device"
-+          "ocb"
-+          "nan"
-+        ])
-         (assertValueOneOf "WDS" boolValues)
-       ];
- 
+Thanks! Maybe is worth mentioning that the harpoon version on nixpkgs doesn't work with the latest neovim.
+
+Reviewed-by: jlesquembre <jlesquembre@users.noreply.github.com>

@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mask: 0.11.3 -> 0.11.4
-Date: Mon, 16 Oct 2023 16:54:18 +0000
-Message-ID: <261447@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mask: 0.11.3 -> 0.11.4
+Date: Mon, 16 Oct 2023 16:54:19 +0000
+Message-ID: <261447.patch.7c9a9ae044e2@nixpkgs.nixlore.dev>
+In-Reply-To: <261447@nixpkgs.nixlore.dev>
+References: <261447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261447/commits/7c9a9ae044e2f76f5b99439e340fe75e277acc2a
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,43 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/jacobdeichert/mask/compare/v0.11.3...mask/0.11.4
 
 Changelog: https://github.com/jacobdeichert/mask/blob/mask/0.11.4/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261447
-base-commit: cdec797398eb94456da6d2c3f589261bdba91c0d
+ pkgs/development/tools/mask/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/mask/default.nix b/pkgs/development/tools/mask/default.nix
+index 0856a8373881..e936535779b5 100644
+--- a/pkgs/development/tools/mask/default.nix
++++ b/pkgs/development/tools/mask/default.nix
+@@ -1,17 +1,17 @@
+-{ fetchFromGitHub, lib, rustPlatform }:
++{ lib, fetchFromGitHub, rustPlatform }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "mask";
+-  version = "0.11.3";
++  version = "0.11.4";
+ 
+   src = fetchFromGitHub {
+     owner = "jacobdeichert";
+     repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-mPnykI3scTBzGjDa8nawWYRvZBkq74/t5WMbMbs3zVE=";
++    rev = "mask/${version}";
++    hash = "sha256-pi8dD4Fko39yn1maXNOqm+aDWYJhxE/b4kH7H18InbY=";
+   };
+ 
+-  cargoSha256 = "sha256-h58MA3F4UA4gp64UPnK6Tvlvr4PFvrVKmjp48lZjH68=";
++  cargoHash = "sha256-zbvYSTR0m7S4m0WFQrCqCrMXqMcDW2oIMznD5PDdeHE=";
+ 
+   # tests require mask to be installed
+   doCheck = false;
+@@ -19,7 +19,7 @@ rustPlatform.buildRustPackage rec {
+   meta = with lib; {
+     description = "A CLI task runner defined by a simple markdown file";
+     homepage = "https://github.com/jacobdeichert/mask";
+-    changelog = "https://github.com/jacobdeichert/mask/blob/v${version}/CHANGELOG.md";
++    changelog = "https://github.com/jacobdeichert/mask/blob/mask/${version}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ figsoda ];
+   };

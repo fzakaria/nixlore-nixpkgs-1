@@ -1,77 +1,96 @@
 From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] ucx: add rocm support
-Date: Mon, 16 Oct 2023 03:01:32 +0000
-Message-ID: <261315.patch.96bae22d6c9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] ucc: add rocm support
+Date: Mon, 16 Oct 2023 03:01:33 +0000
+Message-ID: <261315.patch.d390a1bf6869@nixpkgs.nixlore.dev>
 In-Reply-To: <261315@nixpkgs.nixlore.dev>
 References: <261315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261315/commits/96bae22d6c9e5dec7fb1910129fdcb821284aecc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261315/commits/d390a1bf6869c48cbc393aae58865c425315c1ab
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/ucx/default.nix |  4 ++--
- pkgs/top-level/all-packages.nix            | 18 ++++++++++++++----
- 2 files changed, 16 insertions(+), 6 deletions(-)
+ pkgs/development/libraries/ucc/default.nix | 19 ++++++++++++++++---
+ pkgs/top-level/all-packages.nix            | 12 ++++++++++++
+ 2 files changed, 28 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/ucx/default.nix b/pkgs/development/libraries/ucx/default.nix
-index 4c2855185b0c..77c7f6d794b6 100644
---- a/pkgs/development/libraries/ucx/default.nix
-+++ b/pkgs/development/libraries/ucx/default.nix
-@@ -14,7 +14,7 @@ let
-     paths = [ cudatoolkit cudatoolkit.lib ];
-   };
+diff --git a/pkgs/development/libraries/ucc/default.nix b/pkgs/development/libraries/ucc/default.nix
+index a92c6bea37d7..e3d5f4e3f76d 100644
+--- a/pkgs/development/libraries/ucc/default.nix
++++ b/pkgs/development/libraries/ucc/default.nix
+@@ -2,12 +2,22 @@
+ , config
+ , enableCuda ? config.cudaSupport
+ , cudatoolkit
++, enableRocm ? false
++, symlinkJoin
++, rocmPackages
+ , enableAvx ? stdenv.hostPlatform.avxSupport
+ , enableSse41 ? stdenv.hostPlatform.sse4_1Support
+ , enableSse42 ? stdenv.hostPlatform.sse4_2Support
+ } :
  
--  rocmList = with rocmPackages; [ rocm-core rocm-runtime rocm-device-libs clr ];
+-stdenv.mkDerivation rec {
++let
 +  rocmList = with rocmPackages; [ rocm-core rocm-thunk rocm-runtime rocm-device-libs clr ];
++
++  rocm = symlinkJoin {
++    name = "rocm";
++    paths = rocmList;
++  };
++in stdenv.mkDerivation rec {
+   pname = "ucc";
+   version = "1.2.0";
  
-   rocm = symlinkJoin {
-     name = "rocm";
-@@ -54,7 +54,7 @@ stdenv.mkDerivation rec {
-     "--with-dm"
-     "--with-verbs=${lib.getDev rdma-core}"
-   ] ++ lib.optional enableCuda "--with-cuda=${cudatoolkit'}"
--  ++ lib.optional enableRocm "--with-rocm=${rocm}";
-+  ++ lib.optionals enableRocm [ "--with-rocm=${rocm}" "--without-knem" ];
+@@ -23,6 +33,7 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
+ 
+   postPatch = ''
++    patchShebangs cuda_lt.sh
+ 
+     for comp in $(find src/components -name Makefile.am); do
+       substituteInPlace $comp \
+@@ -36,13 +47,15 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ libtool automake autoconf ];
+   buildInputs = [ ucx ]
+-    ++ lib.optional enableCuda cudatoolkit;
++    ++ lib.optional enableCuda cudatoolkit
++    ++ lib.optionals enableRocm rocmList;
+ 
+   configureFlags = [ ]
+    ++ lib.optional enableSse41 "--with-sse41"
+    ++ lib.optional enableSse42 "--with-sse42"
+    ++ lib.optional enableAvx "--with-avx"
+-   ++ lib.optional enableCuda "--with-cuda=${cudatoolkit}";
++   ++ lib.optionals enableCuda [ "--with-cuda=${cudatoolkit}" "--with-ucx=${lib.getDev ucx}" "--with-ucx-libdir=${ucx}/lib" ]
++   ++ lib.optionals enableRocm [ "--with-rocm=${rocm}" "--with-ucx=${lib.getDev ucx}" "--with-ucx-libdir=${ucx}/lib" ];
  
    postInstall = ''
      find $out/lib/ -name "*.la" -exec rm -f \{} \;
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 19f35934551c..89b443322e8f 100644
+index 89b443322e8f..8c52fbf39464 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12444,10 +12444,6 @@ with pkgs;
+@@ -12449,6 +12449,18 @@ with pkgs;
  
-   openmpi = callPackage ../development/libraries/openmpi { };
+   ucc = callPackage ../development/libraries/ucc { };
  
--  ouch = callPackage ../tools/compression/ouch { };
--
--  outils = callPackage ../tools/misc/outils { };
--
-   mpi = openmpi; # this attribute should used to build MPI applications
-   mpiCheckPhaseHook = callPackage ../build-support/setup-hooks/mpi-check-hook { };
- 
-@@ -12455,6 +12451,20 @@ with pkgs;
- 
-   ucx = callPackage ../development/libraries/ucx { };
- 
-+  ucx-cuda = ucx.override {
++  ucc-cuda = ucc.override {
 +    enableCuda = true;
 +    enableRocm = false;
++    ucx = ucx-cuda;
 +  };
 +
-+  ucx-rocm = ucx.override {
++  ucc-rocm = ucc.override {
 +    enableCuda = false;
 +    enableRocm = true;
++    ucx = ucx-rocm;
 +  };
 +
-+  ouch = callPackage ../tools/compression/ouch { };
-+
-+  outils = callPackage ../tools/misc/outils { };
-+
-   openmodelica = recurseIntoAttrs (callPackage ../applications/science/misc/openmodelica {});
+   ucx = callPackage ../development/libraries/ucx { };
  
-   prowlarr = callPackage ../servers/prowlarr { };
+   ucx-cuda = ucx.override {

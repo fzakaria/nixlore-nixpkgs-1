@@ -1,31 +1,19 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] auto-epp: init at 1.2.1
-Date: Mon, 16 Oct 2023 17:38:39 +0000
-Message-ID: <261378.rc1361038445@nixpkgs.nixlore.dev>
-In-Reply-To: <261378.r1680570706@nixpkgs.nixlore.dev>
-References: <261378@nixpkgs.nixlore.dev> <261378.r1680570706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20231011-1 -> 20231015
+Date: Mon, 16 Oct 2023 17:40:00 +0000
+Message-ID: <261456.c1764962414@nixpkgs.nixlore.dev>
+In-Reply-To: <261456@nixpkgs.nixlore.dev>
+References: <261456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261378#discussion_r1361038445
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261456#issuecomment-1764962414
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/auto-epp/default.nix b/pkgs/tools/system/auto-epp/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "jothi-prasath";
-> +    repo = "auto-epp";
-> +    rev = "refs/tags/v${version}";
-> +    hash = "sha256-7sI8K+7ZAdzBN/XOzYQQZ1f9t+fFo6fcXYzX6abNyQ8=";
-> +  };
-> +
-> +  buildInputs = [ pkgs.python3 ];
+Result of `nixpkgs-review pr 261456` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I'm not entirely convinced this is supposed to be a normal `buildInputs`. I think maybe it should be wrapped somehow?
+  1 package built:
 
-```suggestion
-  buildInputs = [ python3 ];
-```
+- signalbackup-tools

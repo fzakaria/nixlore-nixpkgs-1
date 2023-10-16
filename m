@@ -1,65 +1,36 @@
-From: "jfvillablanca" <31008330+jfvillablanca@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] supernote-tool: init at 0.4.3
-Date: Mon, 16 Oct 2023 02:43:39 +0000
-Message-ID: <261311.patch.d0ed2391be90@nixpkgs.nixlore.dev>
-In-Reply-To: <261311@nixpkgs.nixlore.dev>
-References: <261311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xwaylandvideobridge: init at 0.2
+Date: Mon, 16 Oct 2023 02:48:21 +0000
+Message-ID: <261302.rc1360045044@nixpkgs.nixlore.dev>
+In-Reply-To: <261302.rc1360005723@nixpkgs.nixlore.dev>
+References: <261302@nixpkgs.nixlore.dev> <261302.rc1360005723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261311/commits/d0ed2391be90b82d8bf097a97c3788e74dc0702a
-X-GitHub-Login: jfvillablanca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261302#discussion_r1360045044
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/supernote-tool/package.nix | 40 ++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/su/supernote-tool/package.nix
+> diff --git a/pkgs/tools/wayland/xwaylandvideobridge/default.nix b/pkgs/tools/wayland/xwaylandvideobridge/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    libsForQt5.kpipewire
+> +  ];
+> +
+> +  dontWrapQtApps = true;
+> +
+> +  preFixup = ''
+> +    wrapQtApp "$out/bin/xwaylandvideobridge"
+> +  '';
 
-diff --git a/pkgs/by-name/su/supernote-tool/package.nix b/pkgs/by-name/su/supernote-tool/package.nix
-new file mode 100644
-index 000000000000..b63724079869
---- /dev/null
-+++ b/pkgs/by-name/su/supernote-tool/package.nix
-@@ -0,0 +1,40 @@
-+{ lib
-+, fetchFromGitHub
-+, python3
-+}:
-+
-+let
-+  pname = "supernote-tool";
-+  version = "0.4.3";
-+in
-+python3.pkgs.buildPythonApplication {
-+  inherit pname version;
-+  format = "pyproject";
-+  disabled = python3.pythonOlder "3.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "jya-dev";
-+    repo = "supernote-tool";
-+    rev = "v${version}";
-+    hash = "sha256-mtFkxur61sXEbwu/erKAOzxSkQM8jJXlKvE49W976do=";
-+  };
-+
-+  nativeBuildInputs = with python3.pkgs; [ setuptools hatchling ];
-+  propagatedBuildInputs = with python3.pkgs; [
-+    colour
-+    pillow
-+    potracer
-+    pypng
-+    svglib
-+    svgwrite
-+  ];
-+
-+  meta = with lib; {
-+    description = "Unofficial python tool for Supernote";
-+    license = licenses.asl20;
-+    homepage = "https://github.com/jya-dev/supernote-tool";
-+    maintainers = with maintainers; [ jfvillablanca ];
-+    mainProgram = "supernote-tool";
-+    platforms = platforms.all;
-+  };
-+}
+Yours worked without
+```nix
+  dontWrapQtApps = true;
+
+  preFixup = ''
+    wrapQtApp "$out/bin/xwaylandvideobridge"
+  '';
+  ```
+
+Then I went back and removed these lines from my version, it also worked. I'm curious what caused this inconsistency 😂. I'll add `mainProgram = "xwaylandvideobridge";`, then figure out if xwaylandvideobridge can be built with [Qt6](https://nixos.wiki/wiki/Qt#:~:text=when%20it%27s%20required.%0A%20%20%27%27%3B%0A%7D-,Migrating%20apps%20from%20Qt5%20to%20Qt6,-Replace%20libsForQt5.callPackage).

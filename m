@@ -1,23 +1,18 @@
 From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] octodns: init at 1.4.0
-Date: Mon, 16 Oct 2023 10:44:43 +0000
-Message-ID: <261266.rc1360470870@nixpkgs.nixlore.dev>
-In-Reply-To: <261266.rc1360087221@nixpkgs.nixlore.dev>
-References: <261266@nixpkgs.nixlore.dev> <261266.rc1360087221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emulationstation: 2.0.1a -> 2.11.2
+Date: Mon, 16 Oct 2023 10:46:05 +0000
+Message-ID: <261276.c1764204030@nixpkgs.nixlore.dev>
+In-Reply-To: <261276@nixpkgs.nixlore.dev>
+References: <261276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261266#discussion_r1360470870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261276#issuecomment-1764204030
 X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -8263,6 +8263,9 @@ self: super: with self; {
->      tesseract = pkgs.tesseract5;
->    };
->  
-> +  octodns-hetzner = callPackage ../development/python-modules/octodns-hetzner { };
-> +  octodns-powerdns = callPackage ../development/python-modules/octodns-powerdns { };
+![image](https://github.com/NixOS/nixpkgs/assets/80165193/6e7675a5-45c9-42ec-8df0-959258c150c6)
+the changes look good but I'm also experiencing a core dump :(
 
-I can change this if this is a blocker for you but would prefer to leave it this way because those packages are quite related and there is multiple instances of this in package sets.
+feel free to re-request review once that's fixed.

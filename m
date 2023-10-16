@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] raxml-mpi: 8.2.12 -> 8.2.13
-Date: Mon, 16 Oct 2023 22:45:01 +0000
-Message-ID: <261513.patch.72a4e28a3e05@nixpkgs.nixlore.dev>
-In-Reply-To: <261513@nixpkgs.nixlore.dev>
-References: <261513@nixpkgs.nixlore.dev>
+Subject: Package request: swipeGuess
+Date: Mon, 16 Oct 2023 22:47:57 +0000
+Message-ID: <261514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261513/commits/72a4e28a3e05784ee61b64719727b90918ac0ea5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261514
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/raxml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/applications/science/biology/raxml/default.nix b/pkgs/applications/science/biology/raxml/default.nix
-index d02d47266297..0cc20b063503 100644
---- a/pkgs/applications/science/biology/raxml/default.nix
-+++ b/pkgs/applications/science/biology/raxml/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "RAxML${lib.optionalString useMpi "-mpi"}";
--  version = "8.2.12";
-+  version = "8.2.13";
- 
-   src = fetchFromGitHub {
-     owner = "stamatak";
-     repo = "standard-RAxML";
-     rev = "v${version}";
--    sha256 = "1jqjzhch0rips0vp04prvb8vmc20c5pdmsqn8knadcf91yy859fh";
-+    sha256 = "sha256-w+Eqi0GhVira1H6ZnMNeZGBMzDjiGT7JSFpQEVXONyk=";
-   };
- 
-   buildInputs = lib.optionals useMpi [ mpi ];
+ Turn swipes into words -- "plugin" for wvkbd to enable swipe-typing under wayland SXMO.
+
+**Metadata**
+
+* homepage URL: https://git.sr.ht/~earboxer/swipeGuess
+* source URL: https://git.sr.ht/~earboxer/swipeGuess
+* license: agpl3
+* platforms: at least `aarch64-linux`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/261514

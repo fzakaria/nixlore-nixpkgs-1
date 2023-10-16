@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] perlPackages.PodParser: 1.63 -> 1.66
-Date: Mon, 16 Oct 2023 23:02:35 +0000
-Message-ID: <261516.patch.8ade1c0fd943@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] perlPackages.PodSimple: 3.42 -> 3.45
+Date: Mon, 16 Oct 2023 23:02:36 +0000
+Message-ID: <261516.patch.e369c39c200f@nixpkgs.nixlore.dev>
 In-Reply-To: <261516@nixpkgs.nixlore.dev>
 References: <261516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261516/commits/8ade1c0fd943157a60800252e5e2329c1c0625db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261516/commits/e369c39c200f7524a6016ece6ba0a354bad7c915
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 93bfe22c11df..a1e0e58c82ca 100644
+index a1e0e58c82ca..f1ae54abf131 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -20744,10 +20744,10 @@ with self; {
+@@ -20928,10 +20928,10 @@ with self; {
  
-   PodParser = buildPerlPackage {
-     pname = "Pod-Parser";
--    version = "1.63";
-+    version = "1.66";
+   PodSimple = buildPerlPackage {
+     pname = "Pod-Simple";
+-    version = "3.42";
++    version = "3.45";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/M/MA/MAREKR/Pod-Parser-1.63.tar.gz";
--      hash = "sha256-2+C1YSmXWy+DoChB6ODtR76A8GBobGbqN+Up2XqnDM0=";
-+      url = "mirror://cpan/authors/id/M/MA/MAREKR/Pod-Parser-1.66.tar.gz";
-+      hash = "sha256-IpKKe//mG0UsBbu7j1IW1LnPn+KoSbd2wlUA0k0g33w=";
+-      url = "mirror://cpan/authors/id/K/KH/KHW/Pod-Simple-3.42.tar.gz";
+-      hash = "sha256-qfzrLgMY43hlJea/IF4+FD8M82InQIGcq18FjmV+isU=";
++      url = "mirror://cpan/authors/id/K/KH/KHW/Pod-Simple-3.45.tar.gz";
++      hash = "sha256-hIO7lc0+QwfWbe8JKjd5+EOvdySCv9wCTj4A0MTbDPo=";
      };
      meta = {
-       description = "Modules for parsing/translating POD format documents";
+       description = "Framework for parsing Pod";

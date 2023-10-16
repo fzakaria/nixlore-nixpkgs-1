@@ -1,29 +1,26 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/virt-manager: init module (option 1)
-Date: Mon, 16 Oct 2023 20:34:18 +0000
-Message-ID: <261474.rc1361236566@nixpkgs.nixlore.dev>
-In-Reply-To: <261474.rc1361230038@nixpkgs.nixlore.dev>
-References: <261474@nixpkgs.nixlore.dev> <261474.rc1361230038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.weconnect: 0.58.3 -> 0.59.1, python311Packages.weconnect-mqtt: 0.46.0 -> 0.47.0
+Date: Mon, 16 Oct 2023 20:34:37 +0000
+Message-ID: <261480.c1765229715@nixpkgs.nixlore.dev>
+In-Reply-To: <261480@nixpkgs.nixlore.dev>
+References: <261480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261474#discussion_r1361236566
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261480#issuecomment-1765229715
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/virt-manager.nix b/nixos/modules/programs/virt-manager.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +      type = lib.types.bool;
-> +      default = false;
-> +      description = lib.mdDoc ''
-> +        Enables virt-manager, an UI for managing virtual machines in libvirt.
-> +      '';
-> +    };
-> +
-> +    package = lib.mkOption {
+Result of `nixpkgs-review pr 261480` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> Please consider `lib.mkPackageOptionMD`
+  8 packages built:
 
-No need for `MD` as 23.11 is coming up soon and I doubt this will need backported before then
+- python310Packages.weconnect
+- python310Packages.weconnect-mqtt
+- python310Packages.weconnect-mqtt.dist
+- python310Packages.weconnect.dist
+- python311Packages.weconnect
+- python311Packages.weconnect-mqtt
+- python311Packages.weconnect-mqtt.dist
+- python311Packages.weconnect.dist

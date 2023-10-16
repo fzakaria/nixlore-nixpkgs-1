@@ -1,40 +1,48 @@
-From: "skykanin" <skykanin@users.noreply.github.com>
+From: "skykanin" <3789764+skykanin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uiua386: init at 0.0.19
-Date: Mon, 16 Oct 2023 19:09:30 +0000
-Message-ID: <261475@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uiua386: init at 0.0.19
+Date: Mon, 16 Oct 2023 19:09:31 +0000
+Message-ID: <261475.patch.0c0b23b1d0ce@nixpkgs.nixlore.dev>
+In-Reply-To: <261475@nixpkgs.nixlore.dev>
+References: <261475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261475/commits/0c0b23b1d0ce1c4594e759be456f6106a977b2f8
 X-GitHub-Login: skykanin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add the uiua386 font for the [uiua](https://uiua.org/) programming language.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261475
-base-commit: 121fcf0d765aa14439ab95f33b11b06ef2feee57
+ pkgs/by-name/ui/uiua386/package.nix | 23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+ create mode 100644 pkgs/by-name/ui/uiua386/package.nix
+
+diff --git a/pkgs/by-name/ui/uiua386/package.nix b/pkgs/by-name/ui/uiua386/package.nix
+new file mode 100644
+index 000000000000..fefec669b7ba
+--- /dev/null
++++ b/pkgs/by-name/ui/uiua386/package.nix
+@@ -0,0 +1,23 @@
++{ lib, stdenvNoCC, uiua }:
++
++stdenvNoCC.mkDerivation {
++  pname = "uiua386";
++
++  inherit (uiua) src version;
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm444 -t $out/share/fonts/truetype ./site/Uiua386.ttf
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "An Uiua font";
++    homepage = "https://uiua.org/";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ skykanin ];
++    platforms = lib.platforms.all;
++  };
++}

@@ -1,48 +1,80 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "Travis A. Everett" <travis.a.everett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] speech-tools: fix darwin build
-Date: Mon, 16 Oct 2023 05:55:47 +0000
-Message-ID: <261329@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] speech-tools: fix darwin build
+Date: Mon, 16 Oct 2023 05:55:48 +0000
+Message-ID: <261329.patch.d56b19e2fcc0@nixpkgs.nixlore.dev>
+In-Reply-To: <261329@nixpkgs.nixlore.dev>
+References: <261329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261329/commits/d56b19e2fcc0ba9ad66e63929925c1773ca17c6d
 X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- speech-tools
-
-Result of `nixpkgs-review` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- pcaudiolib
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261329
-base-commit: 4ef910059530798af9f36376f812488edf39d751
+ .../libraries/speech-tools/default.nix        | 24 ++++++++++++++++---
+ pkgs/top-level/all-packages.nix               |  4 +++-
+ 2 files changed, 24 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/speech-tools/default.nix b/pkgs/development/libraries/speech-tools/default.nix
+index 3b34ab928295..5f52f394a002 100644
+--- a/pkgs/development/libraries/speech-tools/default.nix
++++ b/pkgs/development/libraries/speech-tools/default.nix
+@@ -1,4 +1,12 @@
+-{ lib, stdenv, fetchurl, alsa-lib, ncurses }:
++{ lib
++, stdenv
++, fetchurl
++, ncurses
++, alsa-lib
++, CoreServices
++, AudioUnit
++, Cocoa
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "speech_tools";
+@@ -9,7 +17,17 @@ stdenv.mkDerivation rec {
+     sha256 = "1k2xh13miyv48gh06rgsq2vj25xwj7z6vwq9ilsn8i7ig3nrgzg4";
+   };
+ 
+-  buildInputs = [ alsa-lib ncurses ];
++  buildInputs = [
++    ncurses
++  ] ++ lib.optionals stdenv.isLinux [
++    alsa-lib
++  ] ++ lib.optionals stdenv.isDarwin [
++    CoreServices
++    AudioUnit
++    Cocoa
++  ];
++
++  makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" "CXX=${stdenv.cc.targetPrefix}c++" ];
+ 
+   # Workaround build failure on -fno-common toolchains:
+   #   ld: libestools.a(editline.o):(.bss+0x28): multiple definition of
+@@ -42,7 +60,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Text-to-speech engine";
+     maintainers = with maintainers; [ raskin ];
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+     license = licenses.free;
+   };
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c552da5d8a59..170df2027e18 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25104,7 +25104,9 @@ with pkgs;
+ 
+   speechd = callPackage ../development/libraries/speechd { };
+ 
+-  speech-tools = callPackage ../development/libraries/speech-tools { };
++  speech-tools = callPackage ../development/libraries/speech-tools {
++    inherit (darwin.apple_sdk.frameworks) CoreServices AudioUnit Cocoa;
++  };
+ 
+   speex = callPackage ../development/libraries/speex {
+     fftw = fftwFloat;

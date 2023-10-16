@@ -1,45 +1,45 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] chromiumBeta: 115.0.5790.98 -> 117.0.5938.22
-Date: Mon, 16 Oct 2023 12:47:40 +0000
-Message-ID: <261406.patch.f9ecad638d2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] chromiumDev: 116.0.5845.42 -> 118.0.5966.0
+Date: Mon, 16 Oct 2023 12:47:41 +0000
+Message-ID: <261406.patch.c9b535ba4811@nixpkgs.nixlore.dev>
 In-Reply-To: <261406@nixpkgs.nixlore.dev>
 References: <261406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261406/commits/f9ecad638d2b06806357af7a1f7dfac8e8b9fb41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261406/commits/c9b535ba4811f6609b5102e198b4851178aca4d9
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6f74163d4a5887b5079e246601a7e4b71209033e)
+(cherry picked from commit 7ce7e093e850face3bfa81bb177c90aa3be3c2c7)
 ---
  .../networking/browsers/chromium/upstream-info.nix   | 12 ++++++------
  1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index f2ae658381b8..1c65eb1875bf 100644
+index 1c65eb1875bf..b180e08add9b 100644
 --- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
 +++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -2,15 +2,15 @@
-   beta = {
-     deps = {
-       gn = {
--        rev = "e9e83d9095d3234adf68f3e2866f25daf766d5c7";
--        sha256 = "0y07c18xskq4mclqiz3a63fz8jicz2kqridnvdhqdf75lhp61f8a";
-+        rev = "811d332bd90551342c5cbd39e133aa276022d7f8";
-+        sha256 = "0jlg3d31p346na6a3yk0x29pm6b7q03ck423n5n6mi8nv4ybwajq";
-         url = "https://gn.googlesource.com/gn";
--        version = "2023-05-19";
-+        version = "2023-08-01";
-       };
-     };
--    sha256 = "1wbasmwdqkg5jcmzpidvzjsq2n2dr73bxz85pr8a5j4grw767gpz";
--    sha256bin64 = "0xbizb3d539h1cw1kj9ahd8azmkcdfjdmqb5bpp8cr21bh2qbqp5";
--    version = "115.0.5790.98";
-+    sha256 = "1wf0j189cxpayy6ffmj5j6h5yg3amivryilimjc2ap0jkyj4xrbi";
-+    sha256bin64 = "11w1di146mjb9ql30df9yk9x4b9amc6514jzyfbf09mqsrw88dvr";
-+    version = "117.0.5938.22";
-   };
+@@ -15,15 +15,15 @@
    dev = {
      deps = {
+       gn = {
+-        rev = "4bd1a77e67958fb7f6739bd4542641646f264e5d";
+-        sha256 = "14h9jqspb86sl5lhh6q0kk2rwa9zcak63f8drp7kb3r4dx08vzsw";
++        rev = "cc56a0f98bb34accd5323316e0292575ff17a5d4";
++        sha256 = "1ly7z48v147bfdb1kqkbc98myxpgqq3g6vgr8bjx1ikrk17l82ab";
+         url = "https://gn.googlesource.com/gn";
+-        version = "2023-06-09";
++        version = "2023-08-10";
+       };
+     };
+-    sha256 = "1fvhh8fvm0rkb41mhsh4p3bahf4fk3gixan2x1bappm3hdcixffb";
+-    sha256bin64 = "1zq4vyvm0vij03rc0zwzknm17108ka8bl1lsayp1133y2fgbl9f8";
+-    version = "116.0.5845.42";
++    sha256 = "1z01b6w4sgndrlcd26jgimk3rhv3wzpn67nv1fd5ln7dwfwkyq20";
++    sha256bin64 = "11y09hsy7y1vg65xfilq44ffsmn15dqy80fa57psj1kin4a52v2x";
++    version = "118.0.5966.0";
+   };
+   stable = {
+     chromedriver = {

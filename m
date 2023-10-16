@@ -1,15 +1,31 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] czkawka: 6.0.0 -> 6.1.0
-Date: Mon, 16 Oct 2023 03:09:52 +0000
-Message-ID: <261188.merged.1697425792@nixpkgs.nixlore.dev>
-In-Reply-To: <261188@nixpkgs.nixlore.dev>
-References: <261188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xwaylandvideobridge: init at 0.2
+Date: Mon, 16 Oct 2023 03:17:03 +0000
+Message-ID: <261302.rc1360059828@nixpkgs.nixlore.dev>
+In-Reply-To: <261302.rc1360005723@nixpkgs.nixlore.dev>
+References: <261302@nixpkgs.nixlore.dev> <261302.rc1360005723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261188
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261302#discussion_r1360059828
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17c847f2b94f01c8469153d41a9596f89686780e.
+> diff --git a/pkgs/tools/wayland/xwaylandvideobridge/default.nix b/pkgs/tools/wayland/xwaylandvideobridge/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    libsForQt5.kpipewire
+> +  ];
+> +
+> +  dontWrapQtApps = true;
+> +
+> +  preFixup = ''
+> +    wrapQtApp "$out/bin/xwaylandvideobridge"
+> +  '';
+
+Thanks for the explanation!
+
+Should we use `libsForQt5.callPackage` with `stdenv.mkDerivation` + `finalAttrs` pattern here, or `libsForQt5.mkDerivation`?
+
+The wrapping bits can be removed with either way.

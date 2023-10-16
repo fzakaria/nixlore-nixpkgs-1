@@ -1,15 +1,19 @@
 From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] google-cloud-bigtable-tool: init at 0.12.0
-Date: Mon, 16 Oct 2023 10:35:13 +0000
-Message-ID: <261259.merged.1697452513@nixpkgs.nixlore.dev>
-In-Reply-To: <261259@nixpkgs.nixlore.dev>
-References: <261259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emulationstation: 2.0.1a -> 2.11.2
+Date: Mon, 16 Oct 2023 10:41:29 +0000
+Message-ID: <261276.c1764197086@nixpkgs.nixlore.dev>
+In-Reply-To: <261276@nixpkgs.nixlore.dev>
+References: <261276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261276#issuecomment-1764197086
 X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb6be0baba2540b495769d5590362d85febffb0d.
+Result of `nixpkgs-review pr 261276` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- emulationstation

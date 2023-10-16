@@ -1,59 +1,58 @@
 From: "Meet Barot" <nowittynamesleft@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] python3*: Add `meta.pkgConfigModules` and test
-Date: Mon, 16 Oct 2023 04:44:08 +0000
-Message-ID: <261323.patch.a76390f69cbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] libidn: Add `meta.pkgConfigModules` and test
+Date: Mon, 16 Oct 2023 04:44:09 +0000
+Message-ID: <261323.patch.bda5a3e229d9@nixpkgs.nixlore.dev>
 In-Reply-To: <261323@nixpkgs.nixlore.dev>
 References: <261323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261323/commits/a76390f69cbc559d7e10f42850d4d318a361f357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261323/commits/bda5a3e229d97f0a0c12d8614edb080cceae2950
 X-GitHub-Login: nowittynamesleft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/python/cpython/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libidn/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-index 4e60b15ba4cb..e48c8334ff07 100644
---- a/pkgs/development/interpreters/python/cpython/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/default.nix
-@@ -58,6 +58,7 @@
- , reproducibleBuild ? false
- , pythonAttr ? "python${sourceVersion.major}${sourceVersion.minor}"
- , noldconfigPatch ? ./. + "/${sourceVersion.major}.${sourceVersion.minor}/no-ldconfig.patch"
+diff --git a/pkgs/development/libraries/libidn/default.nix b/pkgs/development/libraries/libidn/default.nix
+index 83f69cfaa02b..9e1d9e55c16a 100644
+--- a/pkgs/development/libraries/libidn/default.nix
++++ b/pkgs/development/libraries/libidn/default.nix
+@@ -1,11 +1,13 @@
+-{ fetchurl, lib, stdenv, libiconv }:
++{ fetchurl, lib, stdenv, libiconv
 +, testers
- } @ inputs:
++}:
  
- # Note: this package is used for bootstrapping fetchurl, and thus
-@@ -232,7 +233,7 @@ let
-   '';
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "libidn";
+   version = "1.41";
  
-   execSuffix = stdenv.hostPlatform.extensions.executable;
--in with passthru; stdenv.mkDerivation {
-+in with passthru; stdenv.mkDerivation (finalAttrs: {
-   pname = "python3";
-   inherit src version;
- 
-@@ -579,6 +580,8 @@ in with passthru; stdenv.mkDerivation {
- 
-       nativeBuildInputs = with pkgsBuildBuild.python3.pkgs; [ sphinxHook python_docs_theme ];
-     };
-+
-+    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+   src = fetchurl {
+-    url = "mirror://gnu/libidn/${pname}-${version}.tar.gz";
++    url = "mirror://gnu/libidn/${finalAttrs.pname}-${finalAttrs.version}.tar.gz";
+     sha256 = "sha256-iE1wY2S4Gr3Re+6Whtj/KudDHFoUZRBHxorfizH9iUU=";
    };
  
-   enableParallelBuilding = true;
-@@ -604,8 +607,9 @@ in with passthru; stdenv.mkDerivation {
-       high level dynamic data types.
+@@ -15,6 +17,8 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = lib.optional stdenv.isDarwin libiconv;
+ 
++  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++
+   meta = {
+     homepage = "https://www.gnu.org/software/libidn/";
+     description = "Library for internationalized domain names";
+@@ -36,7 +40,8 @@ stdenv.mkDerivation rec {
      '';
-     license = licenses.psfl;
-+    pkgConfigModules = [ "python3" ];
-     platforms = platforms.linux ++ platforms.darwin ++ platforms.windows;
-     maintainers = with maintainers; [ fridh ];
-     mainProgram = executable;
+ 
+     license = lib.licenses.lgpl2Plus;
++    pkgConfigModules = [ "libidn" ];
+     platforms = lib.platforms.all;
+     maintainers = with lib.maintainers; [ lsix ];
    };
 -}
 +})

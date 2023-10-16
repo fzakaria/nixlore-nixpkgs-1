@@ -1,28 +1,40 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "secufoe" <secufoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `hardware.pulseaudio.enable` defaults to false, but I get assertion error if I remove the explicitly-set option from configuration file.
-Date: Mon, 16 Oct 2023 10:22:53 +0000
-Message-ID: <261320.c1764168757@nixpkgs.nixlore.dev>
-In-Reply-To: <261320@nixpkgs.nixlore.dev>
-References: <261320@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rshim-user-space: add bfb-install
+Date: Mon, 16 Oct 2023 10:24:28 +0000
+Message-ID: <261376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261320#issuecomment-1764168757
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261376
+X-GitHub-Login: secufoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you are not explicitely enabling pulseaudio, likely something else does.
+Make bfb-install script available for convenient bootstream installation including log output and progress feedback.
 
-A lot of desktop environments seem to enable pulseaudio by default:
+## Description of changes
 
-```
-$ git grep -l 'pulseaudio.enable = mkDefault true'
-nixos/modules/services/x11/desktop-managers/budgie.nix
-nixos/modules/services/x11/desktop-managers/cinnamon.nix
-nixos/modules/services/x11/desktop-managers/deepin.nix
-nixos/modules/services/x11/desktop-managers/gnome.nix
-nixos/modules/services/x11/desktop-managers/pantheon.nix
-```
+## Things done
 
-If pipewire can act as substitute of pulseaudio, maybe it would be possible to generalise these settings such that pulseaudio is enabled only if pipewire isn't.  On the other hand, I'm not sure whether desktop environemnts should care about the conflict of pulseaudio and pipewire.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/261376
+base-commit: bda90b865005f2a2a1660124c3e75960a2f0096b

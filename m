@@ -1,12 +1,12 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/14] vscode-extensions.PKief.material-icon-theme: 4.29.0 -> 4.31.0
-Date: Mon, 16 Oct 2023 18:15:18 +0000
-Message-ID: <261464.patch.e01c318ded08@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] vscode-extensions.redhat.vscode-xml: 0.25.2023032304 -> 0.26.2023092519
+Date: Mon, 16 Oct 2023 18:15:19 +0000
+Message-ID: <261464.patch.7c9588c2594d@nixpkgs.nixlore.dev>
 In-Reply-To: <261464@nixpkgs.nixlore.dev>
 References: <261464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261464/commits/e01c318ded084317019f6b50f26a6a1a85638f71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261464/commits/7c9588c2594d32ddaf99602096c324b69952f44b
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index fcc8dbfd1b64..08b563bd7dfc 100644
+index 08b563bd7dfc..5b7a34690d54 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2834,8 +2834,8 @@ let
+@@ -2900,8 +2900,8 @@ let
          mktplcRef = {
-           name = "material-icon-theme";
-           publisher = "PKief";
--          version = "4.29.0";
--          sha256 = "sha256-YqleqYSpZuhGFGkNo3FRLjiglxX+iUCJl69CRCY/oWM=";
-+          version = "4.31.0";
-+          sha256 = "0rn4dyqr46wbgi4k27ni6a6i3pa83gyaprhds5rlndjaw90iakb4";
+           name = "vscode-xml";
+           publisher = "redhat";
+-          version = "0.25.2023032304";
+-          sha256 = "sha256-3hU/MZU9dP91p2PVycFL6yg/nf4/x8tt76vmlkiHnE8=";
++          version = "0.26.2023092519";
++          sha256 = "00p98qihw7ndwl4h18jx8n0lmrqsn1vab7h2k3cbjdz0b623j773";
          };
-         meta = {
-           license = lib.licenses.mit;
+         meta.license = lib.licenses.epl20;
+       };

@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] perlPackages.TAPParserSourceHandlerpgTAP: 3.35 -> 3.36
-Date: Mon, 16 Oct 2023 23:03:23 +0000
-Message-ID: <261516.patch.4d94b3edf880@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] perlPackages.TclpTk: 1.10 -> 1.11
+Date: Mon, 16 Oct 2023 23:03:24 +0000
+Message-ID: <261516.patch.e81e1c3ab339@nixpkgs.nixlore.dev>
 In-Reply-To: <261516@nixpkgs.nixlore.dev>
 References: <261516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261516/commits/4d94b3edf88017e62469fcafdcadbb0817e7b68d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261516/commits/e81e1c3ab3390f87f4868963ff062fdb98587742
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index f1dd80483377..2ff58a279e18 100644
+index 2ff58a279e18..cd88180c4025 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -23130,10 +23130,10 @@ with self; {
+@@ -23242,10 +23242,10 @@ with self; {
  
-   TAPParserSourceHandlerpgTAP = buildPerlModule {
-     pname = "TAP-Parser-SourceHandler-pgTAP";
--    version = "3.35";
-+    version = "3.36";
+   TclpTk = buildPerlPackage {
+     pname = "Tcl-pTk";
+-    version = "1.10";
++    version = "1.11";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/D/DW/DWHEELER/TAP-Parser-SourceHandler-pgTAP-3.35.tar.gz";
--      hash = "sha256-hO45b6fOw9EfD172hB1f6wl80Mz8ACAMPs2zQM8YpZg=";
-+      url = "mirror://cpan/authors/id/D/DW/DWHEELER/TAP-Parser-SourceHandler-pgTAP-3.36.tar.gz";
-+      hash = "sha256-B75RUy4GPqxu2OWBUFRw7ryB1VBkQa8tzzK8Dr7pjGc=";
+-      url = "mirror://cpan/authors/id/C/CA/CAC/Tcl-pTk-1.10.tar.gz";
+-      hash = "sha256-sMb4KXzTL7KhkF17OSbWMb8p+iM/jYTNHtb+2J85/QQ=";
++      url = "mirror://cpan/authors/id/C/CA/CAC/Tcl-pTk-1.11.tar.gz";
++      hash = "sha256-05PxKxzN7I8ZbN27WJHZSEx5qpQQWmN22f+cRg2CDN0=";
      };
-     doCheck = !stdenv.isDarwin;
-     meta = {
+     propagatedBuildInputs = [
+       ClassISA

@@ -1,32 +1,40 @@
-From: "Ivan Petkov" <ivanppetkov@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] syncoid: disable PrivateUsers in systemd unit
-Date: Mon, 16 Oct 2023 13:01:16 +0000
-Message-ID: <261410.patch.49f444897b1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] python310Packages.greeneye-monitor: 5.0 -> 5.0.1
+Date: Mon, 16 Oct 2023 13:01:17 +0000
+Message-ID: <261410.patch.45b43c95ae6f@nixpkgs.nixlore.dev>
 In-Reply-To: <261410@nixpkgs.nixlore.dev>
 References: <261410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261410/commits/49f444897b1d53e7a0408449773f66f830532a61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261410/commits/45b43c95ae6f92289c9d0d11629ad08a166d468e
 X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* leaving PrivateUsers=true appears to break when using zfs-2.2.0
 ---
- nixos/modules/services/backup/syncoid.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/greeneye-monitor/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/backup/syncoid.nix b/nixos/modules/services/backup/syncoid.nix
-index 0f375455e7ed..1a1df38617b5 100644
---- a/nixos/modules/services/backup/syncoid.nix
-+++ b/nixos/modules/services/backup/syncoid.nix
-@@ -369,7 +369,7 @@ in
-               PrivateDevices = true;
-               PrivateMounts = true;
-               PrivateNetwork = mkDefault false;
--              PrivateUsers = true;
-+              PrivateUsers = false; # Enabling this breaks on zfs-2.2.0
-               ProtectClock = true;
-               ProtectControlGroups = true;
-               ProtectHome = true;
+diff --git a/pkgs/development/python-modules/greeneye-monitor/default.nix b/pkgs/development/python-modules/greeneye-monitor/default.nix
+index 38f9dea75455..3b6e9f6f0f23 100644
+--- a/pkgs/development/python-modules/greeneye-monitor/default.nix
++++ b/pkgs/development/python-modules/greeneye-monitor/default.nix
+@@ -10,7 +10,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "greeneye-monitor";
+-  version = "5.0";
++  version = "5.0.1";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.10";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "jkeljo";
+     repo = "greeneye-monitor";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-HU+GWO08caKfQZ0tIDmJYAML4CKUM0CPukm7wD6uSEA=";
++    hash = "sha256-zNGizNOuZuPRdz82y8IaVvwrTos4lZSqTP5FwOlnRao=";
+   };
+ 
+   nativeBuildInputs = [

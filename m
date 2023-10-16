@@ -1,93 +1,41 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: php: `buildComposerProject` using wrong PHP package?
-Date: Mon, 16 Oct 2023 21:23:23 +0000
-Message-ID: <261500@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] spotifywm: ensure all files are propagated
+Date: Mon, 16 Oct 2023 21:25:39 +0000
+Message-ID: <261501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261500
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261501
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I might be misunderstanding, but I believe that there's a bug in `php.buildComposerProject` (or below), since I don't get the `php` I expect in my build script.
+closes: #261433
+Ensures all files from spotify are brought to userspace (icons and `.desktop` entries)
 
-### Steps To Reproduce
-Try to build the following:
+## Description of changes
 
-```nix
-{ lib, php, runCommand, which }: let
-  phpWithExtensions = php.withExtensions ({ enabled, all }: enabled ++ [all.redis]);
-in
-phpWithExtensions.buildComposerProject (finalAttrs: {
-  pname = "test";
-  version = "0.0.1";
-  src = runCommand "test" {} ''
-    mkdir -p $out
-    echo """
-    {
-      \"name\": \"test/test\",
-      \"description\": \"test\",
-      \"license\": \"GPL-3.0-or-later\"
-    }
-    """ > $out/composer.json
-    echo """
-    {
-      \"_readme\": [
-        \"This file locks the dependencies of your project to a known state\",
-        \"Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies\",
-        \"This file is @generated automatically\"
-      ],
-      \"content-hash\": \"2f3a1ed4816797820ab9fdbc67c25cc8\",
-      \"packages\": [],
-      \"packages-dev\": [],
-      \"aliases\": [],
-      \"minimum-stability\": \"stable\",
-      \"stability-flags\": [],
-      \"prefer-stable\": false,
-      \"prefer-lowest\": false,
-      \"platform\": [],
-      \"platform-dev\": [],
-      \"plugin-api-version\": \"2.3.0\"
-    }
-    """ > $out/composer.lock
-  '';
-  vendorHash = "sha256-xuPbVsNwIpVVsXw++0bvevNGwDYZbFvKQNvUauN+Zx8=";
+## Things done
 
-  # Un-commenting this does not help.
-  #php = phpWithExtensions;
-
-  nativeBuildInputs = [ which ];
-  buildPhase = ''
-    # The following two lines are different?!
-    echo $(readlink -f $(which php))
-    echo ${lib.getExe phpWithExtensions}
-
-    # Missing extension is how I discovered this bug.
-    php --ri redis
-  '';
-})
-```
-
-### Expected behavior
-`php` inside the derivation should be the same as `phpWithExtensions`, and `php --ri redis` should succeed.
-
-### Notify maintainers
-
-@drupol
-
-### Metadata
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.44, NixOS, 23.05 (Stoat)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.0`
- - channels(root): `"nixos-20.09.2674.a058d005b3c"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/261500
+GitHub: https://github.com/NixOS/nixpkgs/pull/261501
+base-commit: 715f3a0a44a9a508e7a80e8dfdb04b0d557a02b4

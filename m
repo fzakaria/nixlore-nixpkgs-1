@@ -1,19 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.riscv-config: 3.13.1 -> 3.13.3
-Date: Mon, 16 Oct 2023 06:46:07 +0000
-Message-ID: <261309.r1679225452@nixpkgs.nixlore.dev>
-In-Reply-To: <261309@nixpkgs.nixlore.dev>
-References: <261309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: delete unused paths in source tarball
+Date: Mon, 16 Oct 2023 06:46:09 +0000
+Message-ID: <261285.rc1360186303@nixpkgs.nixlore.dev>
+In-Reply-To: <261285.patch.97738d7a1715@nixpkgs.nixlore.dev>
+References: <261285@nixpkgs.nixlore.dev> <261285.patch.97738d7a1715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261309#pullrequestreview-1679225452
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261285#discussion_r1360186303
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+> @@ -152,9 +153,30 @@ let
+> [...]
+> +
+> +        echo moving remains out of \$out
+> +        mv $out source
+> +
+> +        echo recompressing final contents into new tarball
+> +        # try to make a deterministic tarball
+> +        tar \
+> +          --use-compress-program "zstd -T0" \
 
-Change looks good to me.
+Please don't use blind auto-detection of cores.  Here I'd suggest simply `-T$NIX_BUILD_CORES`
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+You know, the issue is when you have many-core machine.  For example, on Hydra we have 80-core machines with --max-jobs 40, so 40*80 is quite a lot.

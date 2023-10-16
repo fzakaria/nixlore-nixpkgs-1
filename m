@@ -1,41 +1,64 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] swipe-guess: init at 0.2.1
-Date: Mon, 16 Oct 2023 23:59:25 +0000
-Message-ID: <261525@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] swipe-guess: init at 0.2.1
+Date: Mon, 16 Oct 2023 23:59:26 +0000
+Message-ID: <261525.patch.d1d5ce7bd431@nixpkgs.nixlore.dev>
+In-Reply-To: <261525@nixpkgs.nixlore.dev>
+References: <261525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261525/commits/d1d5ce7bd431c027e56c90d4a2c2300570271ae1
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds swipe-guess, see https://git.sr.ht/~earboxer/swipeGuess.
-Fixes #261514
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261525
-base-commit: 2dc99487cabf2b485158d8b9e74b855a2ab1052a
+ pkgs/by-name/sw/swipe-guess/package.nix | 39 +++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/sw/swipe-guess/package.nix
+
+diff --git a/pkgs/by-name/sw/swipe-guess/package.nix b/pkgs/by-name/sw/swipe-guess/package.nix
+new file mode 100644
+index 000000000000..2f6d5f8fe9a5
+--- /dev/null
++++ b/pkgs/by-name/sw/swipe-guess/package.nix
+@@ -0,0 +1,39 @@
++{ lib
++, stdenv
++, fetchFromSourcehut
++}:
++
++stdenv.mkDerivation rec {
++  pname = "swipe-guess";
++  version = "0.2.1";
++
++  src = fetchFromSourcehut {
++    owner = "~earboxer";
++    repo = "swipeGuess";
++    rev = "v${version}";
++    hash = "sha256-8bPsnqjLeeZ7btTre9j1T93VWY9+FdBdJdxyvBVt34s=";
++  };
++
++  dontConfigure = true;
++
++  buildPhase = ''
++    runHook preBuild
++
++    ${lib.getExe stdenv.cc} swipeGuess.c -o swipeGuess
++
++    runHook postBuild
++  '';
++
++  postInstall = ''
++    install -Dm555 swipeGuess -t $out/bin
++  '';
++
++  meta = {
++    description = "Completion plugin for touchscreen-keyboards on mobile devices";
++    homepage = "https://git.sr.ht/~earboxer/swipeGuess/";
++    license = lib.licenses.agpl3Only;
++    mainProgram = "swipeGuess";
++    maintainers = with lib.maintainers; [ eclairevoyant ];
++    platforms = lib.platforms.all;
++  };
++}

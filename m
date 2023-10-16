@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] perlPackages.TermUI: 0.46 -> 0.50
-Date: Mon, 16 Oct 2023 23:03:30 +0000
-Message-ID: <261516.patch.9506629d7fde@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] perlPackages.Test2Harness: 1.000152 -> 1.000155
+Date: Mon, 16 Oct 2023 23:03:31 +0000
+Message-ID: <261516.patch.7725b114abcb@nixpkgs.nixlore.dev>
 In-Reply-To: <261516@nixpkgs.nixlore.dev>
 References: <261516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261516/commits/9506629d7fde33886ea174cad0ec20c919690f56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261516/commits/7725b114abcb28fc1ff3f0b60920afed71c56726
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 67725c0c3f89..b4e278598b8b 100644
+index b4e278598b8b..4fdda167200c 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -23638,10 +23638,10 @@ with self; {
+@@ -23693,10 +23693,10 @@ with self; {
  
-   TermUI = buildPerlPackage {
-     pname = "Term-UI";
--    version = "0.46";
-+    version = "0.50";
+   Test2Harness = buildPerlPackage {
+     pname = "Test2-Harness";
+-    version = "1.000152";
++    version = "1.000155";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/B/BI/BINGOS/Term-UI-0.46.tar.gz";
--      hash = "sha256-kZRsgNf0qrDKS/7cO74KdbN8qxopvXvKOzt0VtQX6aY=";
-+      url = "mirror://cpan/authors/id/B/BI/BINGOS/Term-UI-0.50.tar.gz";
-+      hash = "sha256-YL/dbUwVi4jTcBM/xlsgSFo2pFsS2QYAC4HHjKUkFj0=";
+-      url = "mirror://cpan/authors/id/E/EX/EXODIST/Test2-Harness-1.000152.tar.gz";
+-      hash = "sha256-iIqWAdvTPuuaSTcdZmK7JE8Ad/QJlM4gvJClvlSRqls=";
++      url = "mirror://cpan/authors/id/E/EX/EXODIST/Test2-Harness-1.000155.tar.gz";
++      hash = "sha256-Hvi/euDKALaHu24RXzq4yVBI5ICsmuUylzabxpSkc4s=";
      };
-     propagatedBuildInputs = [ LogMessageSimple ];
-     meta = {
+ 
+     checkPhase = ''

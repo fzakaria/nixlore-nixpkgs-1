@@ -1,42 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rbspy: 0.17.0 -> 0.17.1
-Date: Mon, 16 Oct 2023 22:51:53 +0000
-Message-ID: <261515.patch.ade1c405d2df@nixpkgs.nixlore.dev>
-In-Reply-To: <261515@nixpkgs.nixlore.dev>
-References: <261515@nixpkgs.nixlore.dev>
+Subject: Re: minimal install cd.iso can't be built with `nixpkgs.config.contentAddressedByDefault = true;`
+Date: Mon, 16 Oct 2023 23:01:49 +0000
+Message-ID: <261512.c1765400100@nixpkgs.nixlore.dev>
+In-Reply-To: <261512@nixpkgs.nixlore.dev>
+References: <261512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261515/commits/ade1c405d2df1daeebb093b90c7099cc7f0242f3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261512#issuecomment-1765400100
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rbspy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/NixOS/nixpkgs/pull/237259 Broke it
 
-diff --git a/pkgs/development/tools/rbspy/default.nix b/pkgs/development/tools/rbspy/default.nix
-index f31ec6d8c1d4..23daf7a8369f 100644
---- a/pkgs/development/tools/rbspy/default.nix
-+++ b/pkgs/development/tools/rbspy/default.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rbspy";
--  version = "0.17.0";
-+  version = "0.17.1";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-NshDX7sbXnmK6k/EDD5thUcNKvSV4bNdJ5N2hNLlsnA=";
-+    hash = "sha256-stZWTzrRk+dyscV+OtL5aEOv+MLrN3bMSIrhrZXmCfc=";
-   };
- 
--  cargoHash = "sha256-JzspNL4T28awa/1Uajw0gLM3bYyUBYTjnfCXn9qG7SY=";
-+  cargoHash = "sha256-pexYgL3gSeuglAQWn09nXgxQCUX+TFvnFU0uiwHEfzk=";
- 
-   # error: linker `aarch64-linux-gnu-gcc` not found
-   postPatch = ''
+https://github.com/NixOS/nixpkgs/blob/f9ac2c657d28c9db12184904ef4febbacae33a4c/lib/types.nix#L497-L503
+
+The match isn't working because
+
+```
+nix-repl> pkgs = import ./. { config = { contentAddressedByDefault = true; }; }
+
+nix-repl> toString pkgs.busybox
+"/083nm0nmzng04dzx05w8zbc4ha70674wc1slfbk09ng69a28fgg2"
+```

@@ -1,17 +1,24 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] samba: 4.18.6 -> 4.19.1, ldb: 2.7.2 -> 2.8.0
-Date: Mon, 16 Oct 2023 00:23:05 +0000
-Message-ID: <261079.c1763553164@nixpkgs.nixlore.dev>
-In-Reply-To: <261079@nixpkgs.nixlore.dev>
-References: <261079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.rdkit: 2023.03.3 -> 2023.09.1
+Date: Mon, 16 Oct 2023 03:53:51 +0000
+Message-ID: <261082.c1763684676@nixpkgs.nixlore.dev>
+In-Reply-To: <261082@nixpkgs.nixlore.dev>
+References: <261082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261079#issuecomment-1763553164
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261082#issuecomment-1763684676
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review` happy, macos 10.15.
+Result of `nixpkgs-review pr 261082` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Package builds, nixos x86_64 inc `pkgsi686Linux` and `pkgsCross.aarch64-multiplatform` variants.
+  6 packages built:
+
+- python310Packages.meeko
+- python310Packages.meeko.dist
+- python310Packages.rdkit
+- python311Packages.meeko
+- python311Packages.meeko.dist
+- python311Packages.rdkit

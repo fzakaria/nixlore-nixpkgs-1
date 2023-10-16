@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] perlPackages.TestMockModule: 0.175.0 -> 0.177.0
-Date: Mon, 16 Oct 2023 23:03:44 +0000
-Message-ID: <261516.patch.092c1abb0031@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] perlPackages.TestMost: 0.37 -> 0.38
+Date: Mon, 16 Oct 2023 23:03:45 +0000
+Message-ID: <261516.patch.2dd1bdbb02d8@nixpkgs.nixlore.dev>
 In-Reply-To: <261516@nixpkgs.nixlore.dev>
 References: <261516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261516/commits/092c1abb003167b600fe7434ce39b77d2756c8e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261516/commits/2dd1bdbb02d8bd10d0a019e7a35c3379d97ff3d4
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 0598b9fcc29d..9b3c34dcb736 100644
+index 9b3c34dcb736..1f47ece43685 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -24517,10 +24517,10 @@ with self; {
+@@ -24618,10 +24618,10 @@ with self; {
  
-   TestMockModule = buildPerlModule {
-     pname = "Test-MockModule";
--    version = "0.175.0";
-+    version = "0.177.0";
+   TestMost = buildPerlPackage {
+     pname = "Test-Most";
+-    version = "0.37";
++    version = "0.38";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/G/GF/GFRANKS/Test-MockModule-v0.175.0.tar.gz";
--      hash = "sha256-B7KE1xPdgs7RtCxgzLFiGjx3xUshsTuGlKdZRcBF7v4=";
-+      url = "mirror://cpan/authors/id/G/GF/GFRANKS/Test-MockModule-v0.177.0.tar.gz";
-+      hash = "sha256-G9p6SdzqdgdtQKe2psPz4V5rGchLYXHfRFNNkROPEEU=";
+-      url = "mirror://cpan/authors/id/O/OV/OVID/Test-Most-0.37.tar.gz";
+-      hash = "sha256-UzNwFB658Yz0rDgPbe0qtXgCpuGEAIqA/SMEv8xHT8c=";
++      url = "mirror://cpan/authors/id/O/OV/OVID/Test-Most-0.38.tar.gz";
++      hash = "sha256-CJ64lPe6zkw3xjNODikOsgM47hAiOvDILL5ygceDgt8=";
      };
-     propagatedBuildInputs = [ SUPER ];
-     buildInputs = [ TestWarnings ];
+     propagatedBuildInputs = [ ExceptionClass ];
+     buildInputs = [ TestDeep TestDifferences TestException TestWarn ];

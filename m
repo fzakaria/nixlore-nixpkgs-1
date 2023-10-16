@@ -1,15 +1,20 @@
-From: "soyouzpanda" <soyouzpanda@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emulationstation: 2.0.1a -> 2.11.2
-Date: Mon, 16 Oct 2023 12:18:33 +0000
-Message-ID: <261276.c1764352348@nixpkgs.nixlore.dev>
-In-Reply-To: <261276@nixpkgs.nixlore.dev>
-References: <261276@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] monero-gui: fix desktop icon
+Date: Mon, 16 Oct 2023 12:18:52 +0000
+Message-ID: <261401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261276#issuecomment-1764352348
-X-GitHub-Login: soyouzpanda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261401
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, so it should work as expected now. I cannot run `nixpkgs-review` to confirm it because it keeps crashing...
+Bot-based backport to `release-23.05`, triggered by a label in #261307.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/261401
+base-commit: 6f87c4d764f400d76bafab0f2d940e93aff91a73

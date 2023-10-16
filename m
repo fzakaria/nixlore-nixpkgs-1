@@ -1,39 +1,30 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] python311Packages.amqp: 5.1.1 -> 5.2.0
-Date: Mon, 16 Oct 2023 13:00:53 +0000
-Message-ID: <261410.patch.bf6b60a5da8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] python311Packages.amqp: add changelog to meta
+Date: Mon, 16 Oct 2023 13:00:54 +0000
+Message-ID: <261410.patch.82672ae0d5d3@nixpkgs.nixlore.dev>
 In-Reply-To: <261410@nixpkgs.nixlore.dev>
 References: <261410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261410/commits/bf6b60a5da8dd72bef72cd61cdd791adc7cf781c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261410/commits/82672ae0d5d3f3ca300554a3c69c9a1d31b71b02
 X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/amqp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/amqp/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/amqp/default.nix b/pkgs/development/python-modules/amqp/default.nix
-index bad99ab8f02a..d3be2005fd07 100644
+index d3be2005fd07..1ab3aefdd00d 100644
 --- a/pkgs/development/python-modules/amqp/default.nix
 +++ b/pkgs/development/python-modules/amqp/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "amqp";
--  version = "5.1.1";
-+  version = "5.2.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-LBsT/swIk+lGxly9XzZCeGHP+k6iIB2Pb8oi4qNzteI=";
-+    hash = "sha256-oez/QlrQY61CpIbJAoB9FIIxFIHIrZWnJpSyl1519/0=";
+@@ -44,6 +44,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python client for the Advanced Message Queuing Procotol (AMQP). This is a fork of amqplib which is maintained by the Celery project";
+     homepage = "https://github.com/celery/py-amqp";
++    changelog = "https://github.com/celery/py-amqp/releases/tag/v${version}";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ fab ];
    };
- 
-   propagatedBuildInputs = [

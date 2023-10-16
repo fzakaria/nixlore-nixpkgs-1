@@ -1,39 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] python311Packages.publicsuffixlist: 0.10.0.20231104 -> 0.10.0.20231105
-Date: Mon, 16 Oct 2023 13:01:01 +0000
-Message-ID: <261410.patch.d836219cf805@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] python311Packages.plugwise: 0.34.4 -> 0.34.5
+Date: Mon, 16 Oct 2023 13:01:02 +0000
+Message-ID: <261410.patch.ad9ec542d931@nixpkgs.nixlore.dev>
 In-Reply-To: <261410@nixpkgs.nixlore.dev>
 References: <261410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261410/commits/d836219cf80566344afafdebf5bc85e1ffddbb57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261410/commits/ad9ec542d93124abf02a323e89c5f00ef62a6ded
 X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/plugwise/python-plugwise/compare/refs/tags/v0.34.4...v0.34.5
+
+Changelog: https://github.com/plugwise/python-plugwise/releases/tag/v0.34.5
 ---
- pkgs/development/python-modules/publicsuffixlist/default.nix | 4 ++--
+ pkgs/development/python-modules/plugwise/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/publicsuffixlist/default.nix b/pkgs/development/python-modules/publicsuffixlist/default.nix
-index 78ffc8ebed80..613222d5089e 100644
---- a/pkgs/development/python-modules/publicsuffixlist/default.nix
-+++ b/pkgs/development/python-modules/publicsuffixlist/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/plugwise/default.nix b/pkgs/development/python-modules/plugwise/default.nix
+index 5ca8bf74a56e..0802156dcd3a 100644
+--- a/pkgs/development/python-modules/plugwise/default.nix
++++ b/pkgs/development/python-modules/plugwise/default.nix
+@@ -20,7 +20,7 @@
  
  buildPythonPackage rec {
-   pname = "publicsuffixlist";
--  version = "0.10.0.20231104";
-+  version = "0.10.0.20231105";
-   pyproject = true;
+   pname = "plugwise";
+-  version = "0.34.4";
++  version = "0.34.5";
+   format = "setuptools";
  
    disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-p+sOaRfp2IDdXL6eotCrSHu91i+mAwavmqELa5nDB7c=";
-+    hash = "sha256-+/r2gVtA0j+aY827B0wZCOlogil7921V94/bay8/dVg=";
+@@ -29,7 +29,7 @@ buildPythonPackage rec {
+     owner = pname;
+     repo = "python-plugwise";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-lyQE3+ZRZgKTZiv6p+cLZRe26M9BnM59fvLjWwFiE8E=";
++    hash = "sha256-Lg8oNFb0nc6T8E0fksv2w/bkHB/7PPXipMDGC0i8Kc0=";
    };
  
-   nativeBuildInputs = [
+   propagatedBuildInputs = [

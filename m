@@ -1,33 +1,38 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tusc-sh: init at 1.0.2
-Date: Mon, 16 Oct 2023 16:54:57 +0000
-Message-ID: <261434.rc1360973530@nixpkgs.nixlore.dev>
-In-Reply-To: <261434.patch.827d4dd9ae69@nixpkgs.nixlore.dev>
-References: <261434@nixpkgs.nixlore.dev> <261434.patch.827d4dd9ae69@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anki-sync-server: init at 2.1.66
+Date: Mon, 16 Oct 2023 16:57:32 +0000
+Message-ID: <261166.rc1360985054@nixpkgs.nixlore.dev>
+In-Reply-To: <261166.patch.c305510073b8@nixpkgs.nixlore.dev>
+References: <261166@nixpkgs.nixlore.dev> <261166.patch.c305510073b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261434#discussion_r1360973530
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261166#discussion_r1360985054
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tu/tusc-sh/package.nix b/pkgs/by-name/tu/tusc-sh/package.nix
-> @@ -0,0 +1,38 @@
-> +{ lib
-> +, stdenvNoCC
-> +, fetchFromGitHub
-> +}:
+> diff --git a/pkgs/games/anki/sync-server.nix b/pkgs/games/anki/sync-server.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  buildInputs = [ openssl ];
 > +
-> +stdenvNoCC.mkDerivation rec {
+> +  meta = with lib; {
+> +    description = "Standalone official anki sync server";
+> +    homepage = "https://apps.ankiweb.net";
+> +    license = with licenses; [ agpl3Plus ];
+> +    maintainers = with maintainers; [ martinetd ];
+> +  };
 
-You can use
+Seems as if it should be possible to build on all platforms.
 
-```nix
-stdenvNoCC.mkDerivation (finalAttrs: {
-  src = {
-    rev = "v${finalAttrs.version}";
-  }
-})
+```suggestion
+  meta = with lib; {
+    description = "Standalone official anki sync server";
+    homepage = "https://apps.ankiweb.net";
+    license = with licenses; [ agpl3Plus ];
+    platforms = platforms.all;
+    maintainers = with maintainers; [ martinetd ];
+    mainProgram = "anki-sync-server";
+  };
 ```
-to avoid `rec`.

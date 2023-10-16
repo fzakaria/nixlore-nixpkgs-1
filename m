@@ -1,28 +1,42 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cowsql: 0.15.2 -> 1.15.3
-Date: Mon, 16 Oct 2023 12:52:49 +0000
-Message-ID: <261387.rc1360621708@nixpkgs.nixlore.dev>
-In-Reply-To: <261387.patch.1097302bf2af@nixpkgs.nixlore.dev>
-References: <261387@nixpkgs.nixlore.dev> <261387.patch.1097302bf2af@nixpkgs.nixlore.dev>
+Subject: Re: Package request: syncat
+Date: Mon, 16 Oct 2023 12:53:25 +0000
+Message-ID: <261220.c1764423872@nixpkgs.nixlore.dev>
+In-Reply-To: <261220@nixpkgs.nixlore.dev>
+References: <261220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261387#discussion_r1360621708
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261220#issuecomment-1764423872
+X-GitHub-Login: jfvillablanca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cowsql/package.nix b/pkgs/by-name/co/cowsql/package.nix
-> @@ -10,14 +10,15 @@
-> [...]
-> -  version = "0.15.2";
-> +  version = "1.15.3";
->  
->    src = fetchFromGitHub {
->      owner = "cowsql";
->      repo = "cowsql";
-> -    rev = "refs/tags/v${version}";
-> +    # this project seems to delete tags, use commit ref instead
-
-```suggestion
+Hi, I tried packaging this but I always get a problem with openssl not being found. I already set nativeBuildInputs to use pkg-config, buildInputs to openssl.
+I tried this
+```nix
+  preBuild = ''
+     export OPENSSL_DIR=${lib.getLib openssl}
+  '';
 ```
+
+```
+  --- stdout
+  cargo:rustc-cfg=const_fn
+  cargo:rerun-if-env-changed=X86_64_UNKNOWN_LINUX_GNU_OPENSSL_LIB_DIR
+  X86_64_UNKNOWN_LINUX_GNU_OPENSSL_LIB_DIR unset
+  cargo:rerun-if-env-changed=OPENSSL_LIB_DIR
+  OPENSSL_LIB_DIR unset
+  cargo:rerun-if-env-changed=X86_64_UNKNOWN_LINUX_GNU_OPENSSL_INCLUDE_DIR
+  X86_64_UNKNOWN_LINUX_GNU_OPENSSL_INCLUDE_DIR unset
+  cargo:rerun-if-env-changed=OPENSSL_INCLUDE_DIR
+  OPENSSL_INCLUDE_DIR unset
+  cargo:rerun-if-env-changed=X86_64_UNKNOWN_LINUX_GNU_OPENSSL_DIR
+  X86_64_UNKNOWN_LINUX_GNU_OPENSSL_DIR unset
+  cargo:rerun-if-env-changed=OPENSSL_DIR
+  OPENSSL_DIR = /nix/store/y2hmc1ypa5yw54jsizxbn9gjag0d468k-openssl-3.0.10
+
+  --- stderr
+  thread 'main' panicked at 'OpenSSL include directory does not exist:
+```
+maybe that gives someone some clue

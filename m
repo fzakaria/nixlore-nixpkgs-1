@@ -1,20 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] static-web-server: 2.22.1 -> 2.23.0
+Subject: [PATCH 0/2] hyprwm: update hyprland and xdph
 Date: Mon, 16 Oct 2023 17:03:39 +0000
-Message-ID: <261450@nixpkgs.nixlore.dev>
+Message-ID: <261451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261450
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261451
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/static-web-server/static-web-server/compare/v2.22.1...v2.23.0
-
-Changelog: https://github.com/static-web-server/static-web-server/blob/v2.23.0/CHANGELOG.md
-
 ## Description of changes
+
+- hyprland: 0.30.0 -> 0.31.0
+- xdg-desktop-portal-hyprland: 1.1.0 -> 1.2.3
 
 ## Things done
 
@@ -24,7 +23,7 @@ Changelog: https://github.com/static-web-server/static-web-server/blob/v2.23.0/C
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
 - [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
+- [ ] Tested, as applicable:
   - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
   - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
   - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
@@ -38,5 +37,5 @@ Changelog: https://github.com/static-web-server/static-web-server/blob/v2.23.0/C
 - [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261450
-base-commit: f370c02b4de9b532e128630a34a82d1151de4d1e
+GitHub: https://github.com/NixOS/nixpkgs/pull/261451
+base-commit: 5f29c230e7ffd4bc2f42fb4f094b97af1d2e85f4

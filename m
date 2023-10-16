@@ -1,42 +1,40 @@
-From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
+From: "PanicKk" <PanicKk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: syncat
-Date: Mon, 16 Oct 2023 12:53:25 +0000
-Message-ID: <261220.c1764423872@nixpkgs.nixlore.dev>
-In-Reply-To: <261220@nixpkgs.nixlore.dev>
-References: <261220@nixpkgs.nixlore.dev>
+Subject: JetBrains Rider: no usable version of libssl found
+Date: Mon, 16 Oct 2023 12:53:55 +0000
+Message-ID: <261408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261220#issuecomment-1764423872
-X-GitHub-Login: jfvillablanca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261408
+X-GitHub-Login: PanicKk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, I tried packaging this but I always get a problem with openssl not being found. I already set nativeBuildInputs to use pkg-config, buildInputs to openssl.
-I tried this
-```nix
-  preBuild = ''
-     export OPENSSL_DIR=${lib.getLib openssl}
-  '';
+I have a .NET Core 7 Background Service, but when I try to start it, I get "no usable libssl version found".
+
+I tried with the latest version of openssl and with openssl_1_1, but no luck so far.
+
+I also tried using a devShell, running Rider from the CLI within that shell, but that didn't work either:
+```
+devShells.x86_64-linux = 
+    let
+      pkgs = nixpkgs.legacyPackages.x86_64-linux;
+    in {
+      "dotnet_shell" = pkgs.mkShell {
+        shellHook = ''
+          LD_LIBRARY_PATH=${pkgs.openssl}/lib/
+        '';
+        packages = [ pkgs.openssl pkgs.openssl ];
+      };
+    };
 ```
 
-```
-  --- stdout
-  cargo:rustc-cfg=const_fn
-  cargo:rerun-if-env-changed=X86_64_UNKNOWN_LINUX_GNU_OPENSSL_LIB_DIR
-  X86_64_UNKNOWN_LINUX_GNU_OPENSSL_LIB_DIR unset
-  cargo:rerun-if-env-changed=OPENSSL_LIB_DIR
-  OPENSSL_LIB_DIR unset
-  cargo:rerun-if-env-changed=X86_64_UNKNOWN_LINUX_GNU_OPENSSL_INCLUDE_DIR
-  X86_64_UNKNOWN_LINUX_GNU_OPENSSL_INCLUDE_DIR unset
-  cargo:rerun-if-env-changed=OPENSSL_INCLUDE_DIR
-  OPENSSL_INCLUDE_DIR unset
-  cargo:rerun-if-env-changed=X86_64_UNKNOWN_LINUX_GNU_OPENSSL_DIR
-  X86_64_UNKNOWN_LINUX_GNU_OPENSSL_DIR unset
-  cargo:rerun-if-env-changed=OPENSSL_DIR
-  OPENSSL_DIR = /nix/store/y2hmc1ypa5yw54jsizxbn9gjag0d468k-openssl-3.0.10
+It is worth to mention that the same configuration worked fine on another machine. I am using Flake and HM for my NixOS setup.
 
-  --- stderr
-  thread 'main' panicked at 'OpenSSL include directory does not exist:
-```
-maybe that gives someone some clue
+![image](https://github.com/NixOS/nixpkgs/assets/60987556/85c925d4-4af8-41ff-b21c-8776daec8542)
+![image](https://github.com/NixOS/nixpkgs/assets/60987556/95d28629-5f6e-468d-b56e-0b70606719e6)
+
+![image](https://github.com/NixOS/nixpkgs/assets/60987556/3c528c74-d504-4fba-888e-1866cf1f9bd4)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/261408

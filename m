@@ -1,22 +1,38 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "alexandru0-dev" <alexandru0-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emulationstation: 2.0.1a -> 2.11.2
+Subject: sway 1.8.1 crashed randomly on NixOs 23.11
 Date: Mon, 16 Oct 2023 10:02:36 +0000
-Message-ID: <261276.c1764136292@nixpkgs.nixlore.dev>
-In-Reply-To: <261276@nixpkgs.nixlore.dev>
-References: <261276@nixpkgs.nixlore.dev>
+Message-ID: <261369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261276#issuecomment-1764136292
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261369
+X-GitHub-Login: alexandru0-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@soyouzpanda any suggestion on how to test this ?
+### Describe the bug
+Sway 1.8.1 crashed randomly, sway is installed from the nixos module enable from stable and not using home-manager or unstable repo.
 
-```
-[nix-shell:~/.cache/nixpkgs-review/pr-261276-3]$ ./results/emulationstation/bin/emulationstation 
-Oct 16 21:01:34 lvl0: 	Error - File type unknown!
-Segmentation fault (core dumped)
+### Steps To Reproduce
+I don't know if it's reproducible as I only opened a terminal and crashed.
 
+### Additional context
+[Stacktrace here](https://pastebin.com/3R2RUw1Y)
+
+### Notify maintainers
+@primeos 
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.5.4, NixOS, 23.11 (Tapir), 23.11.20230922.e35dcc0`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.0`
+ - channels(root): `"home-manager-23.05.tar.gz, nixos-23.05, nixos-hardware, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 ```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/261369

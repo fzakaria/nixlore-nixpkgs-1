@@ -1,38 +1,45 @@
-From: "HimajPatil" <HimajPatil@users.noreply.github.com>
+From: "Himaj Patil" <78681144+HimajPatil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Added tableview in README.md
-Date: Mon, 16 Oct 2023 04:51:13 +0000
-Message-ID: <261324@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Added tableview in README.md
+Date: Mon, 16 Oct 2023 04:51:14 +0000
+Message-ID: <261324.patch.d11f0eb93421@nixpkgs.nixlore.dev>
+In-Reply-To: <261324@nixpkgs.nixlore.dev>
+References: <261324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261324/commits/d11f0eb93421a2421e6c050face94c35c60780aa
 X-GitHub-Login: HimajPatil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261324
-base-commit: b64a221abf3c4d01fd926d80bbb266327e1ac45a
+ README.md | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
+
+diff --git a/README.md b/README.md
+index 7284d39a4c13..fb537dc7b17d 100644
+--- a/README.md
++++ b/README.md
+@@ -37,13 +37,15 @@ The sources of all official Nix-related projects are in the [NixOS
+ organization on GitHub](https://github.com/NixOS/). Here are some of
+ the main ones:
+ 
+-* [Nix](https://github.com/NixOS/nix) - the purely functional package manager
+-* [NixOps](https://github.com/NixOS/nixops) - the tool to remotely deploy NixOS machines
+-* [nixos-hardware](https://github.com/NixOS/nixos-hardware) - NixOS profiles to optimize settings for different hardware
+-* [Nix RFCs](https://github.com/NixOS/rfcs) - the formal process for making substantial changes to the community
+-* [NixOS homepage](https://github.com/NixOS/nixos-homepage) - the [NixOS.org](https://nixos.org) website
+-* [hydra](https://github.com/NixOS/hydra) - our continuous integration system
+-* [NixOS Artwork](https://github.com/NixOS/nixos-artwork) - NixOS artwork
++| Repository                                   | Description                                      |
++|---------------------------------------------|--------------------------------------------------|
++| [Nix](https://github.com/NixOS/nix)         | The purely functional package manager            |
++| [NixOps](https://github.com/NixOS/nixops)   | The tool to remotely deploy NixOS machines       |
++| [nixos-hardware](https://github.com/NixOS/nixos-hardware) | NixOS profiles to optimize settings for different hardware |
++| [Nix RFCs](https://github.com/NixOS/rfcs)   | The formal process for making substantial changes to the community |
++| [NixOS homepage](https://github.com/NixOS/nixos-homepage) | The [NixOS.org](https://nixos.org) website |
++| [hydra](https://github.com/NixOS/hydra)     | Our continuous integration system                 |
++| [NixOS Artwork](https://github.com/NixOS/nixos-artwork) | NixOS artwork |
+ 
+ # Continuous Integration and Distribution
+ 

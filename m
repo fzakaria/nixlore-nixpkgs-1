@@ -1,38 +1,70 @@
 From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add kachick
-Date: Mon, 16 Oct 2023 12:01:08 +0000
-Message-ID: <261397.patch.6faa74b47849@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pinact: init at 0.1.2
+Date: Mon, 16 Oct 2023 12:01:09 +0000
+Message-ID: <261397.patch.59e6b6195509@nixpkgs.nixlore.dev>
 In-Reply-To: <261397@nixpkgs.nixlore.dev>
 References: <261397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261397/commits/6faa74b47849a3d161bf7747c3505c8185a82334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261397/commits/59e6b6195509cafcf43d9b2e735e144df0c787d7
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/pi/pinact/package.nix | 45 ++++++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/by-name/pi/pinact/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 655fbd744c1d..82813ca559bc 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8930,6 +8930,15 @@
-     githubId = 386765;
-     matrix = "@k900:0upti.me";
-   };
-+  kachick = {
-+    email = "kachick1@gmail.com";
-+    github = "kachick";
-+    githubId = 1180335;
-+    name = "Kenichi Kamiya";
-+    keys = [{
-+      fingerprint = "9121 5D87 20CA B405 C63F  24D2 EF6E 574D 040A E2A5";
-+    }];
+diff --git a/pkgs/by-name/pi/pinact/package.nix b/pkgs/by-name/pi/pinact/package.nix
+new file mode 100644
+index 000000000000..7e5b90100ee3
+--- /dev/null
++++ b/pkgs/by-name/pi/pinact/package.nix
+@@ -0,0 +1,45 @@
++{ lib
++, fetchFromGitHub
++, buildGo120Module
++, testers
++, pinact
++}:
++
++let
++  pname = "pinact";
++  version = "0.1.2";
++  src = fetchFromGitHub {
++    owner = "suzuki-shunsuke";
++    repo = "pinact";
++    rev = "v${version}";
++    hash = "sha256-OQo21RHk0c+eARKrA2qB4NAWWanb94DOZm4b9lqDz8o=";
 +  };
-   kaction = {
-     name = "Dmitry Bogatov";
-     email = "KAction@disroot.org";
++in
++buildGo120Module {
++  inherit pname version src;
++
++  vendorHash = "sha256-g7rdIE+w/pn70i8fOmAo/QGjpla3AUWm7a9MOhNmrgE=";
++
++  doCheck = true;
++
++  passthru.tests.version = testers.testVersion {
++    package = pinact;
++    command = "pinact --version";
++    version = src.rev;
++  };
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.version=${version} -X main.commit=${src.rev}"
++  ];
++
++  meta = with lib; {
++    description = "Pin GitHub Actions versions";
++    homepage = "https://github.com/suzuki-shunsuke/pinact";
++    changelog = "https://github.com/suzuki-shunsuke/pinact/releases/tag/${src.rev}";
++    license = licenses.mit;
++    maintainers = [ maintainers.kachick ];
++    mainProgram = "pinact";
++  };
++}

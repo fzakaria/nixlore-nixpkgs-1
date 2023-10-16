@@ -1,41 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] python311Packages.tplink-omada-client: 1.3.5 -> 1.3.6
-Date: Mon, 16 Oct 2023 13:01:06 +0000
-Message-ID: <261410.patch.4854a49301dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] python311Packages.tldextract: 5.0.1 -> 5.1.0
+Date: Mon, 16 Oct 2023 13:01:07 +0000
+Message-ID: <261410.patch.758ebe76e27a@nixpkgs.nixlore.dev>
 In-Reply-To: <261410@nixpkgs.nixlore.dev>
 References: <261410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261410/commits/4854a49301ddb6d232c5f785e94a2177104f4309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261410/commits/758ebe76e27a04a29cc189957665650095aecad2
 X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/MarkGodwin/tplink-omada-api/releases/tag/release%2Fv1.3.6
+Diff: https://github.com/john-kurkowski/tldextract/compare/refs/tags/5.0.1...5.1.0
+
+Changelog: https://github.com/john-kurkowski/tldextract/blob/5.1.0/CHANGELOG.md
 ---
- .../python-modules/tplink-omada-client/default.nix            | 4 ++--
+ pkgs/development/python-modules/tldextract/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tplink-omada-client/default.nix b/pkgs/development/python-modules/tplink-omada-client/default.nix
-index b2be7b6f3e7a..8dcb2cda2cea 100644
---- a/pkgs/development/python-modules/tplink-omada-client/default.nix
-+++ b/pkgs/development/python-modules/tplink-omada-client/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/development/python-modules/tldextract/default.nix b/pkgs/development/python-modules/tldextract/default.nix
+index 37136608e89b..7788bd00fb05 100644
+--- a/pkgs/development/python-modules/tldextract/default.nix
++++ b/pkgs/development/python-modules/tldextract/default.nix
+@@ -15,7 +15,7 @@
  
  buildPythonPackage rec {
-   pname = "tplink-omada-client";
--  version = "1.3.5";
-+  version = "1.3.6";
-   format = "pyproject";
+   pname = "tldextract";
+-  version = "5.0.1";
++  version = "5.1.0";
+   pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "tplink_omada_client";
-     inherit version;
--    hash = "sha256-tCyYaYJIkuJBGgE3xxc/jMir1mc7UDRXZ3i1Ai1/mxs=";
-+    hash = "sha256-8NP+5qBdWiBUPf5DJWMrHJfZwpRNkCewjrjTbvgD3AA=";
+   disabled = pythonOlder "3.8";
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+     owner = "john-kurkowski";
+     repo = "tldextract";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-+JZnSIjG1avQ14NxbYF5on2ukJtTWTq+hVIqYCvPjsQ=";
++    hash = "sha256-x5SJcbTUrqG7mMUPXIhR1rEu3PZ+VA00dFYeoGnX5l0=";
    };
  
-   nativeBuildInputs = [
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;

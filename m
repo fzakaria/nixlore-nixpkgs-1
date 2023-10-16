@@ -1,118 +1,64 @@
 From: "Meet Barot" <nowittynamesleft@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] libpng, libpng12: Add `meta.pkgConfigModules` and test
-Date: Mon, 16 Oct 2023 04:44:03 +0000
-Message-ID: <261323.patch.21e3645a9c6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] libsass: Add `meta.pkgConfigModules` and test
+Date: Mon, 16 Oct 2023 04:44:04 +0000
+Message-ID: <261323.patch.3ddd9da3e329@nixpkgs.nixlore.dev>
 In-Reply-To: <261323@nixpkgs.nixlore.dev>
 References: <261323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261323/commits/21e3645a9c6f1fbce6ed699d86ab9b966ce31a9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261323/commits/3ddd9da3e3292db92e8c3c5ed4a7e895fc7b7f11
 X-GitHub-Login: nowittynamesleft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libpng/12.nix      | 19 +++++++++++++------
- pkgs/development/libraries/libpng/default.nix | 17 ++++++++++++-----
- 2 files changed, 25 insertions(+), 11 deletions(-)
+ pkgs/development/libraries/libsass/default.nix | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/libpng/12.nix b/pkgs/development/libraries/libpng/12.nix
-index a76a1ada6c87..e94bd026a7a6 100644
---- a/pkgs/development/libraries/libpng/12.nix
-+++ b/pkgs/development/libraries/libpng/12.nix
+diff --git a/pkgs/development/libraries/libsass/default.nix b/pkgs/development/libraries/libsass/default.nix
+index f4293952b9f4..92f3853b5f71 100644
+--- a/pkgs/development/libraries/libsass/default.nix
++++ b/pkgs/development/libraries/libsass/default.nix
 @@ -1,13 +1,15 @@
--{ lib, stdenv, fetchurl, zlib }:
-+{ lib, stdenv, fetchurl, zlib
+-{ lib, stdenv, fetchFromGitHub, autoreconfHook }:
++{ lib, stdenv, fetchFromGitHub, autoreconfHook
 +, testers
 +}:
- 
- assert stdenv.hostPlatform == stdenv.buildPlatform -> zlib != null;
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "libpng";
-   version = "1.2.59";
+   pname = "libsass";
+   version = "3.6.5"; # also check sassc for updates
  
-   src = fetchurl {
--    url = "mirror://sourceforge/libpng/libpng-${version}.tar.xz";
-+    url = "mirror://sourceforge/libpng/libpng-${finalAttrs.version}.tar.xz";
-     sha256 = "1izw9ybm27llk8531w6h4jp4rk2rxy2s9vil16nwik5dp0amyqxl";
+   src = fetchFromGitHub {
+     owner = "sass";
+-    repo = pname;
+-    rev = version;
++    repo = finalAttrs.pname;
++    rev = finalAttrs.version;
+     sha256 = "1cxj6r85d5f3qxdwzxrmkx8z875hig4cr8zsi30w6vj23cyds3l2";
+     # Remove unicode file names which leads to different checksums on HFS+
+     # vs. other filesystems because of unicode normalisation.
+@@ -17,16 +19,19 @@ stdenv.mkDerivation rec {
    };
  
-@@ -15,18 +17,23 @@ stdenv.mkDerivation rec {
+   preConfigure = ''
+-    export LIBSASS_VERSION=${version}
++    export LIBSASS_VERSION=${finalAttrs.version}
+   '';
  
-   propagatedBuildInputs = [ zlib ];
+   nativeBuildInputs = [ autoreconfHook ];
  
--  passthru = { inherit zlib; };
--
-   configureFlags = [ "--enable-static" ];
- 
-   postInstall = ''mv "$out/bin" "$dev/bin"'';
- 
-+  passthru = {
-+    inherit zlib;
-+
-+    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+  };
++  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 +
    meta = with lib; {
-     description = "The official reference implementation for the PNG file format";
-     homepage = "http://www.libpng.org/pub/png/libpng.html";
-     license = licenses.libpng;
-     maintainers = [ ];
-     branch = "1.2";
-+    pkgConfigModules = [ "libpng" "libpng12" ];
+     description = "A C/C++ implementation of a Sass compiler";
+     homepage = "https://github.com/sass/libsass";
+     license = licenses.mit;
+     maintainers = with maintainers; [ codyopel offline ];
++    pkgConfigModules = [ "libsass" ];
      platforms = platforms.unix;
-   };
--}
-+})
-diff --git a/pkgs/development/libraries/libpng/default.nix b/pkgs/development/libraries/libpng/default.nix
-index f8ae5b828c25..e1d412b5006e 100644
---- a/pkgs/development/libraries/libpng/default.nix
-+++ b/pkgs/development/libraries/libpng/default.nix
-@@ -1,4 +1,6 @@
--{ lib, stdenv, fetchurl, zlib, apngSupport ? true }:
-+{ lib, stdenv, fetchurl, zlib, apngSupport ? true
-+, testers
-+}:
- 
- assert zlib != null;
- 
-@@ -10,12 +12,12 @@ let
-   };
-   whenPatched = lib.optionalString apngSupport;
- 
--in stdenv.mkDerivation rec {
-+in stdenv.mkDerivation (finalAttrs: {
-   pname = "libpng" + whenPatched "-apng";
-   version = "1.6.40";
- 
-   src = fetchurl {
--    url = "mirror://sourceforge/libpng/libpng-${version}.tar.xz";
-+    url = "mirror://sourceforge/libpng/libpng-${finalAttrs.version}.tar.xz";
-     hash = "sha256-U1tHmyRn/yMaPsbZKlJZBvuO8nl4vk9m2+BdPzoBs6E=";
-   };
-   postPatch = whenPatched "gunzip < ${patch_src} | patch -Np1";
-@@ -27,14 +29,19 @@ in stdenv.mkDerivation rec {
- 
-   doCheck = true;
- 
--  passthru = { inherit zlib; };
-+  passthru = {
-+    inherit zlib;
-+
-+    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+  };
- 
-   meta = with lib; {
-     description = "The official reference implementation for the PNG file format" + whenPatched " with animation patch";
-     homepage = "http://www.libpng.org/pub/png/libpng.html";
-     changelog = "https://github.com/glennrp/libpng/blob/v1.6.40/CHANGES";
-     license = licenses.libpng2;
-+    pkgConfigModules = [ "libpng" "libpng16" ];
-     platforms = platforms.all;
-     maintainers = with maintainers; [ vcunat ];
    };
 -}
 +})

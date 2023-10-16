@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] perlPackages.SubQuote: 2.006006 -> 2.006008
-Date: Mon, 16 Oct 2023 23:03:20 +0000
-Message-ID: <261516.patch.19a95eabac37@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] perlPackages.SyntaxKeywordTry: 0.27 -> 0.29
+Date: Mon, 16 Oct 2023 23:03:21 +0000
+Message-ID: <261516.patch.4d72a0857be9@nixpkgs.nixlore.dev>
 In-Reply-To: <261516@nixpkgs.nixlore.dev>
 References: <261516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261516/commits/19a95eabac37bbb722643d9444d7e5b31c09658f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261516/commits/4d72a0857be971135ed59cd653ead9c098f61ec7
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 9c16584fb2a6..8db78999ac89 100644
+index 8db78999ac89..f4c534976a26 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -22808,10 +22808,10 @@ with self; {
+@@ -22983,10 +22983,10 @@ with self; {
  
-   SubQuote = buildPerlPackage {
-     pname = "Sub-Quote";
--    version = "2.006006";
-+    version = "2.006008";
+   SyntaxKeywordTry = buildPerlModule {
+     pname = "Syntax-Keyword-Try";
+-    version = "0.27";
++    version = "0.29";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/H/HA/HAARG/Sub-Quote-2.006006.tar.gz";
--      hash = "sha256-bk4q9COI+m0mCeDoJBfefMa+RyI/V2WSxlbHPHUk2J0=";
-+      url = "mirror://cpan/authors/id/H/HA/HAARG/Sub-Quote-2.006008.tar.gz";
-+      hash = "sha256-lL69UAr1V2LoPqLyvFlNh6+CgHI3DHEQxgwjioANFbI=";
+-      url = "mirror://cpan/authors/id/P/PE/PEVANS/Syntax-Keyword-Try-0.27.tar.gz";
+-      hash = "sha256-JG4bAz4/8i/VQgVQ1Lbg1WtDjNy7nTXL6LG1uhV03iM=";
++      url = "mirror://cpan/authors/id/P/PE/PEVANS/Syntax-Keyword-Try-0.29.tar.gz";
++      hash = "sha256-zDIHGdNgjaqVFHQ6Q9rCvpnLjM2Ymx/vooUpDLHVnY8=";
      };
-     buildInputs = [ TestFatal ];
-     meta = {
+     propagatedBuildInputs = [ XSParseKeyword ];
+     perlPreHook = lib.optionalString stdenv.isDarwin "export LD=$CC";

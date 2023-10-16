@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-nextcloud-exporter: 0.6.1 -> 0.6.2
-Date: Mon, 16 Oct 2023 12:50:39 +0000
-Message-ID: <261407.patch.ce498282e672@nixpkgs.nixlore.dev>
-In-Reply-To: <261407@nixpkgs.nixlore.dev>
-References: <261407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cowsql: 0.15.2 -> 1.15.3
+Date: Mon, 16 Oct 2023 12:52:49 +0000
+Message-ID: <261387.rc1360621708@nixpkgs.nixlore.dev>
+In-Reply-To: <261387.patch.1097302bf2af@nixpkgs.nixlore.dev>
+References: <261387@nixpkgs.nixlore.dev> <261387.patch.1097302bf2af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261407/commits/ce498282e672b28ff2733269fc646adb3a10b255
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261387#discussion_r1360621708
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/prometheus/nextcloud-exporter.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/co/cowsql/package.nix b/pkgs/by-name/co/cowsql/package.nix
+> @@ -10,14 +10,15 @@
+> [...]
+> -  version = "0.15.2";
+> +  version = "1.15.3";
+>  
+>    src = fetchFromGitHub {
+>      owner = "cowsql";
+>      repo = "cowsql";
+> -    rev = "refs/tags/v${version}";
+> +    # this project seems to delete tags, use commit ref instead
 
-diff --git a/pkgs/servers/monitoring/prometheus/nextcloud-exporter.nix b/pkgs/servers/monitoring/prometheus/nextcloud-exporter.nix
-index a0984b510260..2ca413c20af8 100644
---- a/pkgs/servers/monitoring/prometheus/nextcloud-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/nextcloud-exporter.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "prometheus-nextcloud-exporter";
--  version = "0.6.1";
-+  version = "0.6.2";
- 
-   src = fetchFromGitHub {
-     owner = "xperimental";
-     repo = "nextcloud-exporter";
-     rev = "v${version}";
--    sha256 = "sha256-8Pz1Xa8P0T+5P4qCoyRyRqPtAaSiZw4BV+rSZf4exC0=";
-+    sha256 = "sha256-OiuhxawEpD29EhbzA9DYeJ1J1/uMQGgBTZR9m/5egHI=";
-   };
- 
--  vendorHash = "sha256-NIJH5Ya+fZ+37y+Lim/WizNCOYk1lpPRf6u70IoiFZk=";
-+  vendorHash = "sha256-QlMj4ATpJATlQAsrxIHG/1vrD5E/4brsda3BoGGzDgk=";
- 
-   passthru.tests = { inherit (nixosTests.prometheus-exporters) nextcloud; };
- 
+```suggestion
+```

@@ -1,40 +1,103 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.reptor: 0.4 -> 0.5
-Date: Mon, 16 Oct 2023 21:13:20 +0000
-Message-ID: <261496@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.reptor: 0.4 -> 0.5
+Date: Mon, 16 Oct 2023 21:13:21 +0000
+Message-ID: <261496.patch.3ee39d8ee9c9@nixpkgs.nixlore.dev>
+In-Reply-To: <261496@nixpkgs.nixlore.dev>
+References: <261496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261496/commits/3ee39d8ee9c9d400835d4fac7f4e61ca20e61687
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/Syslifters/reptor/releases/tag/0.5
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261496
-base-commit: de635523b04b7e3087a85b3de59a71244e52ebb2
+ .../python-modules/reptor/default.nix          | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/reptor/default.nix b/pkgs/development/python-modules/reptor/default.nix
+index 6375f811af0b..8ff2d984a4b7 100644
+--- a/pkgs/development/python-modules/reptor/default.nix
++++ b/pkgs/development/python-modules/reptor/default.nix
+@@ -3,6 +3,7 @@
+ , buildPythonPackage
+ , certifi
+ , charset-normalizer
++, cvss
+ , deepl
+ , django
+ , fetchFromGitHub
+@@ -22,13 +23,14 @@
+ , sqlparse
+ , termcolor
+ , toml
++, tomli-w
+ , urllib3
+ , xmltodict
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "reptor";
+-  version = "0.4";
++  version = "0.5";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.8";
+@@ -37,7 +39,7 @@ buildPythonPackage rec {
+     owner = "Syslifters";
+     repo = "reptor";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-3FRMdiSKWlEUmggtSDea9w386uwAn/VUzXiD1xRNuxQ=";
++    hash = "sha256-TN4ti860bMegxsCMhSxVQwiTLCB9nl+CJ+xDzJQcRuE=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -48,6 +50,7 @@ buildPythonPackage rec {
+     asgiref
+     certifi
+     charset-normalizer
++    cvss
+     django
+     idna
+     markdown-it-py
+@@ -59,6 +62,7 @@ buildPythonPackage rec {
+     sqlparse
+     termcolor
+     toml
++    tomli-w
+     urllib3
+     xmltodict
+   ];
+@@ -66,7 +70,7 @@ buildPythonPackage rec {
+   passthru.optional-dependencies = {
+     ghostwriter = [
+       gql
+-    ];
++    ] ++ gql.optional-dependencies.aiohttp;
+     translate = [
+       deepl
+     ];
+@@ -78,6 +82,7 @@ buildPythonPackage rec {
+ 
+   preCheck = ''
+     export HOME=$(mktemp -d)
++    export PATH="$PATH:$out/bin";
+   '';
+ 
+   pythonImportsCheck = [
+@@ -89,6 +94,13 @@ buildPythonPackage rec {
+     "reptor/plugins/importers/GhostWriter/tests/test_ghostwriter.py"
+   ];
+ 
++  disabledTests = [
++    # Tests need network access
++    "TestDummy"
++    "TestIntegration"
++
++  ];
++
+   meta = with lib; {
+     description = "Module to do automated pentest reporting with SysReptor";
+     homepage = "https://github.com/Syslifters/reptor";

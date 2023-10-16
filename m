@@ -1,38 +1,86 @@
-From: "Tochiaha" <Tochiaha@users.noreply.github.com>
+From: "Tochiaha" <tochipreciousahan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] seclists: init at 2023.3
-Date: Mon, 16 Oct 2023 04:39:08 +0000
-Message-ID: <261322@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] seclists: init at 2023.3
+Date: Mon, 16 Oct 2023 04:39:09 +0000
+Message-ID: <261322.patch.c17509a14238@nixpkgs.nixlore.dev>
+In-Reply-To: <261322@nixpkgs.nixlore.dev>
+References: <261322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261322/commits/c17509a14238e755d277b020da0f0f2e7e5edc94
 X-GitHub-Login: Tochiaha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261322
-base-commit: 5bf82c5a0be600bf8129bc27977205e0806e5a8b
+ maintainers/maintainer-list.nix          |  6 +++++
+ pkgs/tools/security/seclists/default.nix | 31 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 3 files changed, 39 insertions(+)
+ create mode 100644 pkgs/tools/security/seclists/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index bfbf5aa4ccaf..42562d477b7b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -17664,6 +17664,12 @@
+     githubId = 858790;
+     name = "Tobias Mayer";
+   };
++  tochiaha = {
++    email = "tochiahan@proton.me";
++    github = "Tochiaha";
++    githubId = "74688871";
++    name = "Tochukwu Ahanonu";
++  };
+   tokudan = {
+     email = "git@danielfrank.net";
+     github = "tokudan";
+diff --git a/pkgs/tools/security/seclists/default.nix b/pkgs/tools/security/seclists/default.nix
+new file mode 100644
+index 000000000000..087e281595c9
+--- /dev/null
++++ b/pkgs/tools/security/seclists/default.nix
+@@ -0,0 +1,31 @@
++{ lib, fetchFromGitHub, stdenv }:
++
++stdenv.mkDerivation rec {
++  pname = "seclists";
++  version = "2023.3";
++
++  src = fetchFromGitHub {
++    owner = "danielmiessler";
++    repo = "SecLists";
++    rev = "2023.3";
++    sha256 = "sha256-mJgCzp8iKzSWf4Tud5xDpnuY4aNJmnEo/hTcuGTaOWM=";
++  };
++
++  # Use a more user-friendly output directory
++  outputs = [ "out" ];
++
++  # Use postInstall to copy the files to the wordlists directory
++  postInstall = ''
++    mkdir -p $out/share/seclists
++    cp -R * $out/share/seclists
++  '';
++
++  meta = with lib; {
++    description = "Collection of useful security lists";
++    homepage = "https://github.com/danielmiessler/SecLists";
++    license = licenses.mit;
++    maintainers = with maintainers; [ tochiaha ];
++    platforms = platforms.all;
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f6ca8b1f03f2..69edd7d0f253 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -42344,4 +42344,6 @@ with pkgs;
+   ssl-proxy = callPackage ../tools/networking/ssl-proxy { };
+ 
+   code-maat = callPackage ../development/tools/code-maat {};
++
++  seclists = callPackage ../tools/security/seclists {};
+ }

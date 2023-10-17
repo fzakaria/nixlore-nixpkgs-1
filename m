@@ -1,27 +1,24 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ginkgo-hpc: init at 1.6.0
-Date: Tue, 17 Oct 2023 06:23:46 +0000
-Message-ID: <261155.rc1361562607@nixpkgs.nixlore.dev>
-In-Reply-To: <261155.patch.f81dcaa5b184@nixpkgs.nixlore.dev>
-References: <261155@nixpkgs.nixlore.dev> <261155.patch.f81dcaa5b184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pygitguardian: 1.10.0 -> 1.11.0
+Date: Tue, 17 Oct 2023 06:26:16 +0000
+Message-ID: <261497.c1765747821@nixpkgs.nixlore.dev>
+In-Reply-To: <261497@nixpkgs.nixlore.dev>
+References: <261497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261155#discussion_r1361562607
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261497#issuecomment-1765747821
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/ginkgo-hpc/package.nix b/pkgs/by-name/gi/ginkgo-hpc/package.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +  passthru = {
-> +    inherit mpi;
-> +    inherit (llvmPackages) openmp;
-> +    cuda = finalAttrs.finalPackage.overrideAttrs (callPackage ./overlays/cuda.nix { });
-> +    hip = finalAttrs.finalPackage.overrideAttrs (callPackage ./overlays/hip.nix { inherit rocmUnfree; });
-> +    dpc = finalAttrs.finalPackage.overrideAttrs (callPackage ./overlays/dpc.nix { });
-> +    doc = finalAttrs.finalPackage.overrideAttrs (callPackage ./overlays/doc.nix { });
-> +    test = finalAttrs.finalPackage.overrideAttrs (callPackage ./overlays/test.nix { });
+Result of `nixpkgs-review pr 261497` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-tests should be in `passthru.tests` attrset
+  6 packages built:
+
+- ggshield
+- ggshield.dist
+- python310Packages.pygitguardian
+- python310Packages.pygitguardian.dist
+- python311Packages.pygitguardian
+- python311Packages.pygitguardian.dist

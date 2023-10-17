@@ -1,30 +1,43 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] cudaPackages: redist: mark as prebuilt binary
-Date: Tue, 17 Oct 2023 21:14:52 +0000
-Message-ID: <261720.patch.f0b2c50f9435@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] lib.licenses: nvidia*: add shortName-s
+Date: Tue, 17 Oct 2023 21:14:53 +0000
+Message-ID: <261720.patch.4eada881138c@nixpkgs.nixlore.dev>
 In-Reply-To: <261720@nixpkgs.nixlore.dev>
 References: <261720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261720/commits/f0b2c50f943545f81b57728a7954406acc064e7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261720/commits/4eada881138c2dbac233b8cb49ae3c9f42e80cf2
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/cudatoolkit/redist/build-cuda-redist-package.nix   | 1 +
- 1 file changed, 1 insertion(+)
+ lib/licenses.nix                                          | 1 +
+ pkgs/development/libraries/science/math/cudnn/generic.nix | 1 +
+ 2 files changed, 2 insertions(+)
 
-diff --git a/pkgs/development/compilers/cudatoolkit/redist/build-cuda-redist-package.nix b/pkgs/development/compilers/cudatoolkit/redist/build-cuda-redist-package.nix
-index 85c3182c052c..4b0f57faffc9 100644
---- a/pkgs/development/compilers/cudatoolkit/redist/build-cuda-redist-package.nix
-+++ b/pkgs/development/compilers/cudatoolkit/redist/build-cuda-redist-package.nix
-@@ -168,6 +168,7 @@ backendStdenv.mkDerivation {
-     license = lib.licenses.nvidiaCudaRedist // {
-       url = "https://developer.download.nvidia.com/compute/cuda/redist/${releaseAttrs.license_path or "${pname}/LICENSE.txt"}";
-     };
-+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-     maintainers = lib.teams.cuda.members;
-     # Force the use of the default, fat output by default (even though `dev` exists, which
-     # causes Nix to prefer that output over the others if outputSpecified isn't set).
+diff --git a/lib/licenses.nix b/lib/licenses.nix
+index f8f596a66cdb..a90bab0b15dd 100644
+--- a/lib/licenses.nix
++++ b/lib/licenses.nix
+@@ -878,6 +878,7 @@ in mkLicense lset) ({
+   };
+ 
+   nvidiaCuda = {
++    shortName = "CUDA EULA";
+     fullName = "CUDA Toolkit End User License Agreement (EULA)";
+     url = "https://docs.nvidia.com/cuda/eula/index.html#cuda-toolkit-supplement-license-agreement";
+     free = false;
+diff --git a/pkgs/development/libraries/science/math/cudnn/generic.nix b/pkgs/development/libraries/science/math/cudnn/generic.nix
+index b34dbae336dc..b9f101d80fa3 100644
+--- a/pkgs/development/libraries/science/math/cudnn/generic.nix
++++ b/pkgs/development/libraries/science/math/cudnn/generic.nix
+@@ -154,6 +154,7 @@ in
+       homepage = "https://developer.nvidia.com/cudnn";
+       sourceProvenance = with sourceTypes; [binaryNativeCode];
+       license = {
++        shortName = "cuDNN EULA";
+         fullName = "NVIDIA cuDNN Software License Agreement (EULA)";
+         url = "https://docs.nvidia.com/deeplearning/sdk/cudnn-sla/index.html#supplement";
+         free = false;

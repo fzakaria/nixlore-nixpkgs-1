@@ -1,36 +1,42 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_ocamlPackages.yojson:_2.1.0_=E2=86=92_2.1.1?=
-Date: Tue, 17 Oct 2023 05:18:12 +0000
-Message-ID: <261563.patch.2bf8be9598a6@nixpkgs.nixlore.dev>
-In-Reply-To: <261563@nixpkgs.nixlore.dev>
-References: <261563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python311Packages.augmax: unstable-2022-02-19 -> 0.3.1
+Date: Tue, 17 Oct 2023 05:20:17 +0000
+Message-ID: <261564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261563/commits/2bf8be9598a6b2254a2f313d8dc0d4e1e1249cd7
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261564
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/yojson/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/ocaml-modules/yojson/default.nix b/pkgs/development/ocaml-modules/yojson/default.nix
-index ca7b893ebc8e..38a920ae865c 100644
---- a/pkgs/development/ocaml-modules/yojson/default.nix
-+++ b/pkgs/development/ocaml-modules/yojson/default.nix
-@@ -2,11 +2,11 @@
- 
- buildDunePackage rec {
-   pname = "yojson";
--  version = "2.1.0";
-+  version = "2.1.1";
- 
-   src = fetchurl {
-     url = "https://github.com/ocaml-community/yojson/releases/download/${version}/yojson-${version}.tbz";
--    sha256 = "sha256-n8sf8ttYqyWfkih5awraR5Tq6XF3sYMzcTgMTk+QsV0=";
-+    hash = "sha256-1YGDIHsZjcBlhmI5Bm4HTDT54TnA2cQXWjiAl5DogXM=";
-   };
- 
-   nativeBuildInputs = [ cppo ];
+Diff: https://github.com/khdlr/augmax/compare/3e5d85d6921a1e519987d33f226bc13f61e04d04...v0.3.1
+
+Changelog: https://github.com/khdlr/augmax/blob/v0.3.1/CHANGELOG.md
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/261564
+base-commit: af421ccb0ab04bf1b7b0f8f73ca278e5863f63a4

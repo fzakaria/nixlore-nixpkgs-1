@@ -1,41 +1,31 @@
 From: "Tyler Benster" <tbenst@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] lib.licenses: add NVIDIA licenses
-Date: Tue, 17 Oct 2023 21:14:47 +0000
-Message-ID: <261720.patch.f5b455ef3eff@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] cudatoolkit: add NVIDIA license
+Date: Tue, 17 Oct 2023 21:14:48 +0000
+Message-ID: <261720.patch.f1c4730108ff@nixpkgs.nixlore.dev>
 In-Reply-To: <261720@nixpkgs.nixlore.dev>
 References: <261720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261720/commits/f5b455ef3eff6d13c50dcf5af7d848644fe77442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261720/commits/f1c4730108ff684eaa7f50d55e1f4a200a60cab1
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/licenses.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/development/compilers/cudatoolkit/common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/lib/licenses.nix b/lib/licenses.nix
-index d9555ca66cb9..e6005c3baef7 100644
---- a/lib/licenses.nix
-+++ b/lib/licenses.nix
-@@ -877,6 +877,18 @@ in mkLicense lset) ({
-     fullName = "Non-Profit Open Software License 3.0";
+diff --git a/pkgs/development/compilers/cudatoolkit/common.nix b/pkgs/development/compilers/cudatoolkit/common.nix
+index 1f934ef5d460..681549fa62db 100644
+--- a/pkgs/development/compilers/cudatoolkit/common.nix
++++ b/pkgs/development/compilers/cudatoolkit/common.nix
+@@ -361,7 +361,7 @@ backendStdenv.mkDerivation rec {
+     description = "A compiler for NVIDIA GPUs, math libraries, and tools";
+     homepage = "https://developer.nvidia.com/cuda-toolkit";
+     platforms = [ "x86_64-linux" ];
+-    license = licenses.unfree;
++    license = licenses.nvidiaCuda;
+     maintainers = teams.cuda.members;
    };
- 
-+  nvidiaCuda = {
-+    fullName = "CUDA Toolkit Supplement to Software License Agreement for NVIDIA Software Development Kits";
-+    url = "https://docs.nvidia.com/cuda/eula/index.html#cuda-toolkit-supplement-license-agreement";
-+    free = false;
-+  };
-+
-+  nvidiaCudnn = {
-+    fullName = "cuDNN Supplement to Software License Agreement for NVIDIA Software Development Kits";
-+    url = "https://docs.nvidia.com/deeplearning/sdk/cudnn-sla/index.html#supplement";
-+    free = false;
-+  };
-+
-   obsidian = {
-     fullName = "Obsidian End User Agreement";
-     url = "https://obsidian.md/eula";
+ }

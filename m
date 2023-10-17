@@ -1,15 +1,22 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.jinja2-git: unstable-2021-07-20 -> 1.3.0
-Date: Tue, 17 Oct 2023 20:55:58 +0000
-Message-ID: <261559.merged.1697576158@nixpkgs.nixlore.dev>
-In-Reply-To: <261559@nixpkgs.nixlore.dev>
-References: <261559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.notifications-python-client: 8.0.1 -> 8.1.0
+Date: Tue, 17 Oct 2023 20:56:14 +0000
+Message-ID: <261712.c1767166826@nixpkgs.nixlore.dev>
+In-Reply-To: <261712@nixpkgs.nixlore.dev>
+References: <261712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261559
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261712#issuecomment-1767166826
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2ac4b859971a191200b7640e2fcba87477c35d3.
+Result of `nixpkgs-review pr 261712` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.notifications-python-client
+- python310Packages.notifications-python-client.dist
+- python311Packages.notifications-python-client
+- python311Packages.notifications-python-client.dist

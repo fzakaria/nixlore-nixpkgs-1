@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.griffe: 0.36.5 -> 0.36.6
-Date: Tue, 17 Oct 2023 06:37:07 +0000
-Message-ID: <261498.merged.1697524627@nixpkgs.nixlore.dev>
-In-Reply-To: <261498@nixpkgs.nixlore.dev>
-References: <261498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] furtherance: 1.8.1 -> 1.8.2
+Date: Tue, 17 Oct 2023 06:37:31 +0000
+Message-ID: <261308.r1681467926@nixpkgs.nixlore.dev>
+In-Reply-To: <261308@nixpkgs.nixlore.dev>
+References: <261308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261498
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261308#pullrequestreview-1681467926
+X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc67bfdcc71638ebb1373a47ebd72ee2c2822840.
+Approved.
+
+Reviewed-by: foo-dogsquared <foo-dogsquared@users.noreply.github.com>

@@ -1,42 +1,67 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "Arthur Gautier" <arthur.gautier@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dublin-traceroute: init at 2023.04.12
-Date: Tue, 17 Oct 2023 20:02:24 +0000
-Message-ID: <261704@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dublin-traceroute: init at 0.4.2-unstable-2023-04-12
+Date: Tue, 17 Oct 2023 20:02:25 +0000
+Message-ID: <261704.patch.48db4edfe212@nixpkgs.nixlore.dev>
+In-Reply-To: <261704@nixpkgs.nixlore.dev>
+References: <261704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261704/commits/48db4edfe212c7f6a324dba0d011f8b1e7c3680f
 X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-dublin-traceroute is a tool to help debug ECMP networks.
-
-Although dublin-traceroute had a couple of releases, the latest one is a bit outdated now so I'm getting an unstable and pining it to a git commit.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+dublin-traceroute is a tool to help debug ECMP networks
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261704
-base-commit: 6fc4c1c40c98de86565acdb3fe43c6ba3efb3115
+ pkgs/by-name/du/dublin-traceroute/package.nix | 41 +++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/du/dublin-traceroute/package.nix
+
+diff --git a/pkgs/by-name/du/dublin-traceroute/package.nix b/pkgs/by-name/du/dublin-traceroute/package.nix
+new file mode 100644
+index 000000000000..fedb585fc6a2
+--- /dev/null
++++ b/pkgs/by-name/du/dublin-traceroute/package.nix
+@@ -0,0 +1,41 @@
++{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, jsoncpp, libtins, libpcap, openssl, unstableGitUpdater, nixosTests }:
++
++stdenv.mkDerivation {
++  pname = "dublin-traceroute";
++  version = "0.4.2-unstable-2023-04-12";
++
++  src = fetchFromGitHub {
++    owner = "insomniacslk";
++    repo = "dublin-traceroute";
++    rev = "2fb78ea05596dfdf8f7764b497eb8d3a812cb695";
++    hash = "sha256-E1HYMd0wDTfAZ0TamQFazh8CPhMa2lNIbF4aEBf5qhk=";
++  };
++
++  nativeBuildInputs = [ cmake pkg-config ];
++
++  buildInputs = [ jsoncpp libtins libpcap openssl ];
++
++  outputs = [
++    "out"
++    "lib"
++    "dev"
++  ];
++
++  passthru = {
++    # 0.4.2 was tagged in 2017
++    updateScript = unstableGitUpdater { };
++
++    tests = {
++      inherit (nixosTests) dublin-traceroute;
++    };
++  };
++
++  meta = with lib; {
++    description = "NAT-aware multipath traceroute tool";
++    homepage = "https://dublin-traceroute.net/";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ baloo ];
++    platforms = platforms.unix;
++    mainProgram = "dublin-traceroute";
++  };
++}

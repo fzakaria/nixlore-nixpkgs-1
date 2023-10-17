@@ -1,53 +1,777 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treewide: use `mkPackageOption`
-Date: Tue, 17 Oct 2023 19:58:39 +0000
-Message-ID: <261702@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treewide: use `mkPackageOption`
+Date: Tue, 17 Oct 2023 19:58:40 +0000
+Message-ID: <261702.patch.0a37316d6cfe@nixpkgs.nixlore.dev>
+In-Reply-To: <261702@nixpkgs.nixlore.dev>
+References: <261702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261702/commits/0a37316d6cfea44280f4470b6867a711a24606bd
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This commit replaces a lot of usages of `mkOption` with the package type, to be `mkPackageOptionMD`, in order to reduce the amount of code.
-
-I haven't changed all of these, but this is a good amount of them. Maybe we could just start with this, and do another PR later? I might add on stuff as time goes if it doesn't seem to get merged anytime soon.
-
-Also, I haven't used any tool for this, I've just manually gone through them all. There might be some human errors due to that.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-  **[Module Updates](https://github.com/NixOS/nixpkgs/blob/master/nixos/README.md#module-updates)**
-  - [x] changes are backward compatible
-  - [x] removed options are declared with `mkRemovedOptionModule`
-  - [x] changes that are not backward compatible are documented in release notes
-  - [ ] ~module tests succeed on ARCHITECTURE~ This is probably too large for me to build, not entirely sure how I would go about doing this.
-  - [x] options types are appropriate
-  - [x] options description is set
-  - [ ] ~options example is provided~ I've transferred the examples where the option already had one
-  - [x] documentation affected by the changes is updated
-
+This commit replaces a lot of usages of `mkOption` with the package
+type, to be `mkPackageOption`, in order to reduce the amount of code.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261702
-base-commit: e47087ddbed7b0dfe3783011ff6f0b576b12350c
+ nixos/modules/hardware/ckb-next.nix           |  9 +----
+ nixos/modules/hardware/digitalbitbox.nix      |  9 +++--
+ nixos/modules/hardware/opentabletdriver.nix   |  9 +----
+ nixos/modules/misc/locate.nix                 | 10 ++----
+ nixos/modules/programs/atop.nix               |  9 +----
+ nixos/modules/programs/captive-browser.nix    | 10 ++----
+ .../programs/digitalbitbox/default.nix        |  9 +++--
+ nixos/modules/programs/dmrconfig.nix          |  7 +---
+ nixos/modules/programs/evince.nix             |  7 +---
+ nixos/modules/programs/feedbackd.nix          |  9 +----
+ nixos/modules/programs/file-roller.nix        |  7 +---
+ nixos/modules/programs/flexoptix-app.nix      |  7 +---
+ nixos/modules/programs/gamescope.nix          |  9 +----
+ nixos/modules/programs/git.nix                | 15 ++------
+ nixos/modules/programs/gnupg.nix              |  9 +----
+ nixos/modules/programs/htop.nix               |  9 +----
+ nixos/modules/programs/i3lock.nix             | 14 +++-----
+ nixos/modules/programs/java.nix               |  9 ++---
+ nixos/modules/programs/k40-whisperer.nix      | 10 +-----
+ nixos/modules/programs/kdeconnect.nix         | 10 ++----
+ nixos/modules/programs/mtr.nix                |  9 +----
+ nixos/modules/programs/neovim.nix             |  7 +---
+ nixos/modules/programs/nix-index.nix          |  7 +---
+ nixos/modules/programs/nncp.nix               |  7 +---
+ nixos/modules/programs/noisetorch.nix         |  9 +----
+ nixos/modules/programs/npm.nix                |  8 ++---
+ nixos/modules/programs/proxychains.nix        |  4 +--
+ nixos/modules/programs/singularity.nix        | 10 ++----
+ nixos/modules/programs/ssh.nix                |  9 +----
+ nixos/modules/programs/tsm-client.nix         | 13 +++----
+ nixos/modules/programs/vim.nix                | 10 ++----
+ nixos/modules/programs/wayland/river.nix      |  9 ++---
+ nixos/modules/programs/weylus.nix             |  7 +---
+ nixos/modules/programs/wireshark.nix          |  9 ++---
+ nixos/modules/programs/xonsh.nix              | 10 ++----
+ nixos/modules/programs/zsh/oh-my-zsh.nix      | 10 +-----
+ nixos/modules/programs/zsh/zsh-autoenv.nix    | 10 +-----
+ nixos/modules/security/please.nix             |  9 +----
+ nixos/modules/security/sudo-rs.nix            |  9 +----
+ nixos/modules/services/admin/meshcentral.nix  |  7 +---
+ nixos/modules/services/amqp/rabbitmq.nix      |  9 +----
+ nixos/modules/services/audio/botamusique.nix  |  7 +---
+ nixos/modules/services/audio/jack.nix         | 11 ++----
+ nixos/modules/services/audio/jmusicbot.nix    |  7 +---
+ nixos/modules/services/audio/slimserver.nix   |  7 +---
+ .../backup/postgresql-wal-receiver.nix        |  8 ++---
+ .../services/backup/restic-rest-server.nix    |  7 +---
+ nixos/modules/services/backup/restic.nix      |  9 +----
+ nixos/modules/services/backup/zrepl.nix       |  7 +---
+ .../services/blockchain/ethereum/geth.nix     |  7 +---
+ .../services/cluster/corosync/default.nix     |  7 +---
+ .../services/cluster/hadoop/default.nix       |  7 +---
+ .../modules/services/cluster/hadoop/hbase.nix |  7 +---
+ .../modules/services/cluster/k3s/default.nix  |  7 +---
+ .../services/cluster/kubernetes/default.nix   |  7 +---
+ .../services/cluster/pacemaker/default.nix    |  7 +---
+ .../services/cluster/spark/default.nix        | 24 ++++++-------
+ .../services/computing/boinc/client.nix       | 10 ++----
+ .../computing/foldingathome/client.nix        |  9 +----
+ .../services/computing/slurm/slurm.nix        | 10 ++----
+ .../buildbot/master.nix                       |  8 ++---
+ .../buildbot/worker.nix                       |  8 ++---
+ .../github-runner/options.nix                 |  9 +----
+ .../continuous-integration/gitlab-runner.nix  |  8 ++---
+ .../hercules-ci-agent/common.nix              | 11 ++----
+ .../continuous-integration/hydra/default.nix  |  7 +---
+ .../jenkins/default.nix                       |  7 +---
+ .../continuous-integration/jenkins/slave.nix  |  9 +----
+ .../modules/services/databases/aerospike.nix  |  7 +---
+ .../modules/services/databases/cassandra.nix  | 11 ++----
+ .../modules/services/databases/clickhouse.nix |  9 +----
+ .../services/databases/cockroachdb.nix        |  9 ++---
+ nixos/modules/services/databases/couchdb.nix  |  9 +----
+ nixos/modules/services/databases/firebird.nix | 10 ++----
+ .../services/databases/hbase-standalone.nix   | 10 +-----
+ nixos/modules/services/databases/influxdb.nix |  7 +---
+ .../modules/services/databases/influxdb2.nix  |  8 ++---
+ nixos/modules/services/databases/monetdb.nix  |  7 +---
+ nixos/modules/services/databases/mongodb.nix  |  9 +----
+ nixos/modules/services/databases/neo4j.nix    |  9 +----
+ nixos/modules/services/databases/openldap.nix |  9 ++---
+ nixos/modules/services/databases/opentsdb.nix |  9 +----
+ .../modules/services/databases/pgbouncer.nix  |  9 +----
+ nixos/modules/services/databases/pgmanage.nix |  9 +----
+ .../modules/services/databases/postgresql.nix |  8 ++---
+ nixos/modules/services/databases/redis.nix    |  7 +---
+ .../modules/services/databases/surrealdb.nix  |  9 +----
+ .../services/databases/victoriametrics.nix    |  9 +----
+ nixos/modules/services/desktops/gvfs.nix      |  7 +---
+ .../services/desktops/pipewire/pipewire.nix   |  9 +----
+ .../modules/services/development/distccd.nix  |  9 +----
+ .../services/development/jupyter/default.nix  | 15 +++-----
+ .../development/rstudio-server/default.nix    | 10 ++----
+ nixos/modules/services/development/zammad.nix |  7 +---
+ .../services/display-managers/greetd.nix      |  7 +---
+ nixos/modules/services/editors/emacs.nix      |  9 +----
+ nixos/modules/services/editors/infinoted.nix  |  9 +----
+ nixos/modules/services/finance/odoo.nix       |  7 +---
+ nixos/modules/services/games/asf.nix          | 25 ++++++-------
+ .../services/games/crossfire-server.nix       | 12 +++----
+ .../services/games/deliantra-server.nix       | 12 +++----
+ nixos/modules/services/games/factorio.nix     | 10 ++----
+ nixos/modules/services/games/mchprs.nix       |  7 +---
+ .../services/games/minecraft-server.nix       |  8 ++---
+ nixos/modules/services/hardware/bluetooth.nix | 11 ++----
+ nixos/modules/services/hardware/freefall.nix  |  9 +----
+ nixos/modules/services/hardware/fwupd.nix     |  9 +----
+ nixos/modules/services/hardware/joycond.nix   |  9 +----
+ nixos/modules/services/hardware/kanata.nix    | 13 +++----
+ nixos/modules/services/hardware/openrgb.nix   |  7 +---
+ nixos/modules/services/hardware/sane.nix      | 11 +++---
+ nixos/modules/services/hardware/thermald.nix  |  7 +---
+ nixos/modules/services/hardware/undervolt.nix |  9 +----
+ nixos/modules/services/hardware/upower.nix    |  9 +----
+ nixos/modules/services/hardware/vdr.nix       |  8 ++---
+ .../services/home-automation/esphome.nix      |  7 +---
+ .../services/home-automation/zigbee2mqtt.nix  |  9 +----
+ .../services/logging/SystemdJournal2Gelf.nix  |  9 +----
+ nixos/modules/services/logging/filebeat.nix   | 11 ++----
+ nixos/modules/services/logging/fluentd.nix    |  7 +---
+ nixos/modules/services/logging/heartbeat.nix  | 10 ++----
+ .../modules/services/logging/journalbeat.nix  |  9 +----
+ nixos/modules/services/logging/logstash.nix   |  7 +---
+ nixos/modules/services/logging/syslog-ng.nix  |  9 +----
+ nixos/modules/services/mail/exim.nix          | 10 ++----
+ nixos/modules/services/mail/offlineimap.nix   |  7 +---
+ nixos/modules/services/mail/opensmtpd.nix     |  7 +---
+ nixos/modules/services/mail/public-inbox.nix  |  7 +---
+ nixos/modules/services/mail/roundcube.nix     | 15 ++------
+ .../services/matrix/appservice-discord.nix    |  9 +----
+ nixos/modules/services/matrix/conduit.nix     |  9 +----
+ nixos/modules/services/misc/airsonic.nix      | 11 +++---
+ nixos/modules/services/misc/ananicy.nix       | 18 +++-------
+ nixos/modules/services/misc/ankisyncd.nix     |  7 +---
+ nixos/modules/services/misc/apache-kafka.nix  |  7 +---
+ nixos/modules/services/misc/bcg.nix           |  7 +---
+ nixos/modules/services/misc/cgminer.nix       |  7 +---
+ nixos/modules/services/misc/clipcat.nix       |  7 +---
+ nixos/modules/services/misc/clipmenu.nix      |  7 +---
+ nixos/modules/services/misc/confd.nix         |  7 +---
+ nixos/modules/services/misc/disnix.nix        |  7 +---
+ .../modules/services/misc/docker-registry.nix |  8 ++---
+ nixos/modules/services/misc/dwm-status.nix    | 10 ++----
+ nixos/modules/services/misc/freeswitch.nix    |  9 +----
+ nixos/modules/services/misc/gitea.nix         |  7 +---
+ nixos/modules/services/misc/gitlab.nix        | 36 ++++---------------
+ nixos/modules/services/misc/gollum.nix        |  9 +----
+ nixos/modules/services/misc/greenclip.nix     |  7 +---
+ nixos/modules/services/misc/heisenbridge.nix  |  9 +----
+ nixos/modules/services/misc/jackett.nix       |  7 +---
+ nixos/modules/services/misc/jellyfin.nix      |  9 +----
+ nixos/modules/services/misc/klipper.nix       |  7 +---
+ nixos/modules/services/misc/libreddit.nix     |  7 +---
+ nixos/modules/services/misc/lidarr.nix        |  7 +---
+ nixos/modules/services/misc/mbpfan.nix        |  7 +---
+ nixos/modules/services/misc/mediatomb.nix     |  9 +----
+ nixos/modules/services/misc/moonraker.nix     |  9 ++---
+ nixos/modules/services/misc/nitter.nix        |  7 +---
+ nixos/modules/services/misc/ntfy-sh.nix       |  7 +---
+ nixos/modules/services/misc/nzbhydra2.nix     |  7 +---
+ nixos/modules/services/misc/paperless.nix     |  7 +---
+ nixos/modules/services/misc/plex.nix          | 11 +++---
+ nixos/modules/services/misc/portunus.nix      |  7 +---
+ nixos/modules/services/misc/radarr.nix        |  8 +----
+ nixos/modules/services/misc/readarr.nix       |  7 +---
+ nixos/modules/services/misc/redmine.nix       | 11 +++---
+ nixos/modules/services/misc/rippled.nix       |  7 +---
+ nixos/modules/services/misc/rmfakecloud.nix   | 11 +++---
+ nixos/modules/services/misc/sickbeard.nix     |  9 ++---
+ nixos/modules/services/misc/sonarr.nix        |  9 +----
+ .../services/misc/sourcehut/default.nix       | 19 ++--------
+ nixos/modules/services/misc/spice-webdavd.nix |  7 +---
+ .../modules/services/misc/tandoor-recipes.nix |  7 +---
+ nixos/modules/services/misc/tautulli.nix      |  9 +----
+ nixos/modules/services/misc/tp-auto-kbbl.nix  |  7 +---
+ nixos/modules/services/misc/xmrig.nix         |  8 ++---
+ nixos/modules/services/misc/zookeeper.nix     |  7 +---
+ nixos/modules/services/monitoring/arbtt.nix   |  9 +----
+ nixos/modules/services/monitoring/bosun.nix   |  9 +----
+ .../modules/services/monitoring/collectd.nix  |  9 +----
+ .../services/monitoring/datadog-agent.nix     | 15 ++++----
+ nixos/modules/services/monitoring/grafana.nix |  7 +---
+ .../modules/services/monitoring/heapster.nix  |  7 +---
+ nixos/modules/services/monitoring/karma.nix   |  9 +----
+ nixos/modules/services/monitoring/kthxbye.nix |  9 +----
+ .../services/monitoring/metricbeat.nix        | 11 ++----
+ nixos/modules/services/monitoring/mimir.nix   |  9 ++---
+ nixos/modules/services/monitoring/netdata.nix |  7 +---
+ .../monitoring/opentelemetry-collector.nix    |  9 ++---
+ .../prometheus/alertmanager-irc-relay.nix     |  7 +---
+ .../monitoring/prometheus/alertmanager.nix    |  9 +----
+ .../monitoring/prometheus/default.nix         |  9 +----
+ .../monitoring/prometheus/exporters/pve.nix   | 10 +-----
+ .../monitoring/prometheus/pushgateway.nix     |  9 +----
+ .../services/monitoring/scollector.nix        |  9 +----
+ .../modules/services/monitoring/telegraf.nix  |  7 +---
+ .../services/monitoring/uptime-kuma.nix       |  7 +---
+ nixos/modules/services/monitoring/vmagent.nix |  9 +----
+ nixos/modules/services/monitoring/vmalert.nix |  9 +----
+ .../services/monitoring/zabbix-agent.nix      |  9 ++---
+ .../services/network-filesystems/kubo.nix     |  7 +---
+ .../litestream/default.nix                    |  7 +---
+ .../network-filesystems/openafs/server.nix    |  9 ++---
+ .../services/network-filesystems/samba.nix    | 10 ++----
+ .../services/network-filesystems/tahoe.nix    | 18 ++--------
+ .../modules/services/networking/asterisk.nix  |  7 +---
+ .../services/networking/avahi-daemon.nix      |  9 +----
+ nixos/modules/services/networking/bee.nix     |  8 ++---
+ nixos/modules/services/networking/bind.nix    |  7 +---
+ nixos/modules/services/networking/bird-lg.nix |  7 +---
+ .../services/networking/birdwatcher.nix       |  7 +---
+ .../modules/services/networking/bitcoind.nix  |  7 +---
+ .../networking/blockbook-frontend.nix         |  7 +---
+ .../services/networking/cloudflared.nix       |  7 +---
+ nixos/modules/services/networking/consul.nix  | 17 ++-------
+ nixos/modules/services/networking/coredns.nix |  7 +---
+ nixos/modules/services/networking/corerad.nix |  7 +---
+ .../modules/services/networking/ejabberd.nix  |  7 +---
+ nixos/modules/services/networking/epmd.nix    | 10 +-----
+ nixos/modules/services/networking/ferm.nix    |  7 +---
+ nixos/modules/services/networking/flannel.nix |  7 +---
+ .../services/networking/ghostunnel.nix        |  8 ++---
+ nixos/modules/services/networking/gnunet.nix  |  8 ++---
+ .../modules/services/networking/headscale.nix |  9 +----
+ nixos/modules/services/networking/i2pd.nix    |  9 +----
+ .../services/networking/icecream/daemon.nix   |  7 +---
+ .../networking/icecream/scheduler.nix         |  7 +---
+ .../services/networking/iscsi/initiator.nix   |  7 +---
+ nixos/modules/services/networking/iwd.nix     | 11 ++----
+ nixos/modules/services/networking/knot.nix    |  9 +----
+ nixos/modules/services/networking/kresd.nix   | 10 ++----
+ .../modules/services/networking/lambdabot.nix |  7 +---
+ nixos/modules/services/networking/lokinet.nix |  7 +---
+ nixos/modules/services/networking/miredo.nix  |  9 +----
+ nixos/modules/services/networking/morty.nix   |  7 +---
+ .../modules/services/networking/mosquitto.nix |  9 +----
+ .../services/networking/mtr-exporter.nix      | 16 ++-------
+ .../services/networking/mullvad-vpn.nix       | 10 +++---
+ .../modules/services/networking/multipath.nix |  7 +---
+ nixos/modules/services/networking/murmur.nix  |  7 +---
+ nixos/modules/services/networking/mxisd.nix   |  7 +---
+ nixos/modules/services/networking/nebula.nix  |  7 +---
+ nixos/modules/services/networking/netbird.nix |  7 +---
+ nixos/modules/services/networking/ngircd.nix  |  9 +----
+ .../modules/services/networking/nix-serve.nix |  9 +----
+ nixos/modules/services/networking/nomad.nix   |  9 +----
+ .../services/networking/ntp/chrony.nix        |  9 +----
+ nixos/modules/services/networking/pleroma.nix |  7 +---
+ nixos/modules/services/networking/pppd.nix    |  7 +---
+ nixos/modules/services/networking/prosody.nix |  8 ++---
+ nixos/modules/services/networking/quassel.nix |  9 +----
+ nixos/modules/services/networking/radvd.nix   |  9 +----
+ .../modules/services/networking/routedns.nix  |  7 +---
+ nixos/modules/services/networking/sabnzbd.nix |  7 +---
+ nixos/modules/services/networking/seafile.nix |  7 +---
+ nixos/modules/services/networking/searx.nix   |  7 +---
+ nixos/modules/services/networking/skydns.nix  |  7 +---
+ .../modules/services/networking/smokeping.nix |  7 +---
+ .../modules/services/networking/softether.nix |  9 +----
+ .../services/networking/spacecookie.nix       | 11 ++----
+ nixos/modules/services/networking/squid.nix   |  7 +---
+ .../networking/strongswan-swanctl/module.nix  |  9 +----
+ .../modules/services/networking/syncthing.nix |  9 +----
+ nixos/modules/services/networking/tayga.nix   |  7 +---
+ .../modules/services/networking/teleport.nix  |  8 ++---
+ nixos/modules/services/networking/tinc.nix    |  9 +----
+ .../services/networking/tmate-ssh-server.nix  |  7 +---
+ .../modules/services/networking/trickster.nix |  9 +----
+ .../modules/services/networking/trust-dns.nix | 12 +++----
+ nixos/modules/services/networking/ucarp.nix   |  9 ++---
+ nixos/modules/services/networking/unbound.nix |  7 +---
+ nixos/modules/services/networking/unifi.nix   | 23 +++++-------
+ nixos/modules/services/networking/v2ray.nix   |  9 +----
+ .../modules/services/networking/xandikos.nix  |  7 +---
+ nixos/modules/services/networking/xray.nix    |  9 +----
+ nixos/modules/services/networking/xrdp.nix    |  9 +----
+ .../modules/services/networking/yggdrasil.nix |  7 +---
+ nixos/modules/services/networking/zeronet.nix | 10 ++----
+ .../services/networking/zerotierone.nix       |  9 +----
+ .../modules/services/search/elasticsearch.nix |  7 +---
+ nixos/modules/services/search/hound.nix       |  9 +----
+ nixos/modules/services/search/meilisearch.nix |  9 +++--
+ nixos/modules/services/security/authelia.nix  |  7 +---
+ nixos/modules/services/security/certmgr.nix   |  7 +---
+ nixos/modules/services/security/fail2ban.nix  |  8 ++---
+ nixos/modules/services/security/haka.nix      |  9 +----
+ nixos/modules/services/security/nginx-sso.nix |  9 +----
+ .../services/security/oauth2_proxy.nix        |  9 +----
+ .../services/security/pass-secret-service.nix |  8 ++---
+ nixos/modules/services/security/sks.nix       |  7 +---
+ nixos/modules/services/security/tor.nix       |  7 +---
+ nixos/modules/services/security/usbguard.nix  | 10 ++----
+ nixos/modules/services/security/vault.nix     |  7 +---
+ .../services/security/vaultwarden/default.nix |  7 +---
+ .../services/security/yubikey-agent.nix       |  9 +----
+ .../services/system/automatic-timezoned.nix   |  9 +----
+ .../services/system/cachix-agent/default.nix  |  7 +---
+ .../services/system/cachix-watch-store.nix    |  8 +----
+ nixos/modules/services/system/saslauthd.nix   |  7 +---
+ nixos/modules/services/torrent/deluge.nix     |  8 +----
+ .../modules/services/torrent/opentracker.nix  |  9 +----
+ nixos/modules/services/torrent/rtorrent.nix   |  9 +----
+ .../services/video/epgstation/default.nix     |  8 ++---
+ nixos/modules/services/video/frigate.nix      |  9 ++---
+ nixos/modules/services/video/unifi-video.nix  | 27 +++-----------
+ nixos/modules/services/web-apps/akkoma.nix    |  7 +---
+ .../web-apps/atlassian/confluence.nix         | 20 +++++------
+ .../services/web-apps/atlassian/crowd.nix     | 20 +++++------
+ .../services/web-apps/atlassian/jira.nix      | 20 +++++------
+ nixos/modules/services/web-apps/coder.nix     |  9 +----
+ nixos/modules/services/web-apps/documize.nix  |  9 +----
+ nixos/modules/services/web-apps/dokuwiki.nix  | 18 +++-------
+ .../modules/services/web-apps/engelsystem.nix |  9 ++---
+ nixos/modules/services/web-apps/ethercalc.nix |  7 +---
+ nixos/modules/services/web-apps/fluidd.nix    |  7 +---
+ nixos/modules/services/web-apps/freshrss.nix  |  7 +---
+ nixos/modules/services/web-apps/galene.nix    |  9 +----
+ nixos/modules/services/web-apps/gerrit.nix    | 14 ++------
+ .../services/web-apps/healthchecks.nix        |  7 +---
+ nixos/modules/services/web-apps/invidious.nix |  7 +---
+ nixos/modules/services/web-apps/jirafeau.nix  |  7 +---
+ nixos/modules/services/web-apps/keycloak.nix  | 10 ++----
+ nixos/modules/services/web-apps/mainsail.nix  |  7 +---
+ nixos/modules/services/web-apps/matomo.nix    | 11 +-----
+ .../modules/services/web-apps/mattermost.nix  | 14 ++------
+ nixos/modules/services/web-apps/mediawiki.nix |  9 ++---
+ .../services/web-apps/meme-bingo-web.nix      |  9 ++---
+ nixos/modules/services/web-apps/miniflux.nix  |  7 +---
+ nixos/modules/services/web-apps/moodle.nix    |  9 ++---
+ nixos/modules/services/web-apps/nextcloud.nix |  9 ++---
+ nixos/modules/services/web-apps/node-red.nix  |  7 +---
+ .../modules/services/web-apps/onlyoffice.nix  |  7 +---
+ nixos/modules/services/web-apps/openwebrx.nix |  7 +---
+ .../services/web-apps/pgpkeyserver-lite.nix   |  9 +----
+ .../modules/services/web-apps/phylactery.nix  |  7 +---
+ nixos/modules/services/web-apps/pict-rs.nix   |  8 +----
+ .../services/web-apps/plantuml-server.nix     | 12 +++----
+ nixos/modules/services/web-apps/sftpgo.nix    |  9 +----
+ nixos/modules/services/web-apps/shiori.nix    |  7 +---
+ nixos/modules/services/web-apps/vikunja.nix   | 14 ++------
+ .../modules/services/web-apps/whitebophir.nix |  7 +---
+ nixos/modules/services/web-apps/wordpress.nix |  7 +---
+ nixos/modules/services/web-apps/youtrack.nix  |  9 +----
+ nixos/modules/services/web-apps/zabbix.nix    |  9 ++---
+ nixos/modules/services/web-servers/agate.nix  |  7 +---
+ .../web-servers/apache-httpd/default.nix      | 18 ++--------
+ .../services/web-servers/caddy/default.nix    |  9 +----
+ .../services/web-servers/lighttpd/default.nix |  9 +----
+ nixos/modules/services/web-servers/minio.nix  |  7 +---
+ .../services/web-servers/phpfpm/default.nix   |  9 +----
+ nixos/modules/services/web-servers/tomcat.nix |  6 ++--
+ .../modules/services/web-servers/traefik.nix  |  7 +---
+ .../services/web-servers/unit/default.nix     |  7 +---
+ .../services/web-servers/varnish/default.nix  |  9 +----
+ .../services/x11/desktop-managers/kodi.nix    | 10 ++----
+ .../services/x11/desktop-managers/phosh.nix   | 10 +-----
+ .../x11/desktop-managers/retroarch.nix        |  8 ++---
+ nixos/modules/services/x11/redshift.nix       |  9 +----
+ nixos/modules/services/x11/touchegg.nix       |  7 +---
+ .../modules/services/x11/unclutter-xfixes.nix |  7 +---
+ nixos/modules/services/x11/unclutter.nix      |  7 +---
+ nixos/modules/services/x11/urxvtd.nix         |  9 +----
+ .../services/x11/window-managers/awesome.nix  |  7 +---
+ .../services/x11/window-managers/bspwm.nix    | 20 +++--------
+ .../services/x11/window-managers/clfswm.nix   |  9 +----
+ .../services/x11/window-managers/dwm.nix      | 10 ++----
+ .../x11/window-managers/herbstluftwm.nix      |  9 +----
+ .../services/x11/window-managers/i3.nix       |  9 +----
+ .../services/x11/window-managers/ragnarwm.nix |  9 +----
+ .../virtualisation/docker-rootless.nix        |  9 +----
+ nixos/modules/virtualisation/docker.nix       |  9 +----
+ nixos/modules/virtualisation/ecs-agent.nix    |  7 +---
+ nixos/modules/virtualisation/libvirtd.nix     | 26 +++-----------
+ nixos/modules/virtualisation/openvswitch.nix  |  9 +----
+ .../virtualisation/qemu-guest-agent.nix       |  7 +---
+ .../virtualisation/virtualbox-host.nix        |  9 +----
+ nixos/modules/virtualisation/vmware-host.nix  |  7 +---
+ 377 files changed, 610 insertions(+), 2790 deletions(-)
+
+[nixlore: this patch is 314149 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/nixos/modules/hardware/ckb-next.nix b/nixos/modules/hardware/ckb-next.nix
+diff --git a/nixos/modules/hardware/digitalbitbox.nix b/nixos/modules/hardware/digitalbitbox.nix
+diff --git a/nixos/modules/hardware/opentabletdriver.nix b/nixos/modules/hardware/opentabletdriver.nix
+diff --git a/nixos/modules/misc/locate.nix b/nixos/modules/misc/locate.nix
+diff --git a/nixos/modules/programs/atop.nix b/nixos/modules/programs/atop.nix
+diff --git a/nixos/modules/programs/captive-browser.nix b/nixos/modules/programs/captive-browser.nix
+diff --git a/nixos/modules/programs/digitalbitbox/default.nix b/nixos/modules/programs/digitalbitbox/default.nix
+diff --git a/nixos/modules/programs/dmrconfig.nix b/nixos/modules/programs/dmrconfig.nix
+diff --git a/nixos/modules/programs/evince.nix b/nixos/modules/programs/evince.nix
+diff --git a/nixos/modules/programs/feedbackd.nix b/nixos/modules/programs/feedbackd.nix
+diff --git a/nixos/modules/programs/file-roller.nix b/nixos/modules/programs/file-roller.nix
+diff --git a/nixos/modules/programs/flexoptix-app.nix b/nixos/modules/programs/flexoptix-app.nix
+diff --git a/nixos/modules/programs/gamescope.nix b/nixos/modules/programs/gamescope.nix
+diff --git a/nixos/modules/programs/git.nix b/nixos/modules/programs/git.nix
+diff --git a/nixos/modules/programs/gnupg.nix b/nixos/modules/programs/gnupg.nix
+diff --git a/nixos/modules/programs/htop.nix b/nixos/modules/programs/htop.nix
+diff --git a/nixos/modules/programs/i3lock.nix b/nixos/modules/programs/i3lock.nix
+diff --git a/nixos/modules/programs/java.nix b/nixos/modules/programs/java.nix
+diff --git a/nixos/modules/programs/k40-whisperer.nix b/nixos/modules/programs/k40-whisperer.nix
+diff --git a/nixos/modules/programs/kdeconnect.nix b/nixos/modules/programs/kdeconnect.nix
+diff --git a/nixos/modules/programs/mtr.nix b/nixos/modules/programs/mtr.nix
+diff --git a/nixos/modules/programs/neovim.nix b/nixos/modules/programs/neovim.nix
+diff --git a/nixos/modules/programs/nix-index.nix b/nixos/modules/programs/nix-index.nix
+diff --git a/nixos/modules/programs/nncp.nix b/nixos/modules/programs/nncp.nix
+diff --git a/nixos/modules/programs/noisetorch.nix b/nixos/modules/programs/noisetorch.nix
+diff --git a/nixos/modules/programs/npm.nix b/nixos/modules/programs/npm.nix
+diff --git a/nixos/modules/programs/proxychains.nix b/nixos/modules/programs/proxychains.nix
+diff --git a/nixos/modules/programs/singularity.nix b/nixos/modules/programs/singularity.nix
+diff --git a/nixos/modules/programs/ssh.nix b/nixos/modules/programs/ssh.nix
+diff --git a/nixos/modules/programs/tsm-client.nix b/nixos/modules/programs/tsm-client.nix
+diff --git a/nixos/modules/programs/vim.nix b/nixos/modules/programs/vim.nix
+diff --git a/nixos/modules/programs/wayland/river.nix b/nixos/modules/programs/wayland/river.nix
+diff --git a/nixos/modules/programs/weylus.nix b/nixos/modules/programs/weylus.nix
+diff --git a/nixos/modules/programs/wireshark.nix b/nixos/modules/programs/wireshark.nix
+diff --git a/nixos/modules/programs/xonsh.nix b/nixos/modules/programs/xonsh.nix
+diff --git a/nixos/modules/programs/zsh/oh-my-zsh.nix b/nixos/modules/programs/zsh/oh-my-zsh.nix
+diff --git a/nixos/modules/programs/zsh/zsh-autoenv.nix b/nixos/modules/programs/zsh/zsh-autoenv.nix
+diff --git a/nixos/modules/security/please.nix b/nixos/modules/security/please.nix
+diff --git a/nixos/modules/security/sudo-rs.nix b/nixos/modules/security/sudo-rs.nix
+diff --git a/nixos/modules/services/admin/meshcentral.nix b/nixos/modules/services/admin/meshcentral.nix
+diff --git a/nixos/modules/services/amqp/rabbitmq.nix b/nixos/modules/services/amqp/rabbitmq.nix
+diff --git a/nixos/modules/services/audio/botamusique.nix b/nixos/modules/services/audio/botamusique.nix
+diff --git a/nixos/modules/services/audio/jack.nix b/nixos/modules/services/audio/jack.nix
+diff --git a/nixos/modules/services/audio/jmusicbot.nix b/nixos/modules/services/audio/jmusicbot.nix
+diff --git a/nixos/modules/services/audio/slimserver.nix b/nixos/modules/services/audio/slimserver.nix
+diff --git a/nixos/modules/services/backup/postgresql-wal-receiver.nix b/nixos/modules/services/backup/postgresql-wal-receiver.nix
+diff --git a/nixos/modules/services/backup/restic-rest-server.nix b/nixos/modules/services/backup/restic-rest-server.nix
+diff --git a/nixos/modules/services/backup/restic.nix b/nixos/modules/services/backup/restic.nix
+diff --git a/nixos/modules/services/backup/zrepl.nix b/nixos/modules/services/backup/zrepl.nix
+diff --git a/nixos/modules/services/blockchain/ethereum/geth.nix b/nixos/modules/services/blockchain/ethereum/geth.nix
+diff --git a/nixos/modules/services/cluster/corosync/default.nix b/nixos/modules/services/cluster/corosync/default.nix
+diff --git a/nixos/modules/services/cluster/hadoop/default.nix b/nixos/modules/services/cluster/hadoop/default.nix
+diff --git a/nixos/modules/services/cluster/hadoop/hbase.nix b/nixos/modules/services/cluster/hadoop/hbase.nix
+diff --git a/nixos/modules/services/cluster/k3s/default.nix b/nixos/modules/services/cluster/k3s/default.nix
+diff --git a/nixos/modules/services/cluster/kubernetes/default.nix b/nixos/modules/services/cluster/kubernetes/default.nix
+diff --git a/nixos/modules/services/cluster/pacemaker/default.nix b/nixos/modules/services/cluster/pacemaker/default.nix
+diff --git a/nixos/modules/services/cluster/spark/default.nix b/nixos/modules/services/cluster/spark/default.nix
+diff --git a/nixos/modules/services/computing/boinc/client.nix b/nixos/modules/services/computing/boinc/client.nix
+diff --git a/nixos/modules/services/computing/foldingathome/client.nix b/nixos/modules/services/computing/foldingathome/client.nix
+diff --git a/nixos/modules/services/computing/slurm/slurm.nix b/nixos/modules/services/computing/slurm/slurm.nix
+diff --git a/nixos/modules/services/continuous-integration/buildbot/master.nix b/nixos/modules/services/continuous-integration/buildbot/master.nix
+diff --git a/nixos/modules/services/continuous-integration/buildbot/worker.nix b/nixos/modules/services/continuous-integration/buildbot/worker.nix
+diff --git a/nixos/modules/services/continuous-integration/github-runner/options.nix b/nixos/modules/services/continuous-integration/github-runner/options.nix
+diff --git a/nixos/modules/services/continuous-integration/gitlab-runner.nix b/nixos/modules/services/continuous-integration/gitlab-runner.nix
+diff --git a/nixos/modules/services/continuous-integration/hercules-ci-agent/common.nix b/nixos/modules/services/continuous-integration/hercules-ci-agent/common.nix
+diff --git a/nixos/modules/services/continuous-integration/hydra/default.nix b/nixos/modules/services/continuous-integration/hydra/default.nix
+diff --git a/nixos/modules/services/continuous-integration/jenkins/default.nix b/nixos/modules/services/continuous-integration/jenkins/default.nix
+diff --git a/nixos/modules/services/continuous-integration/jenkins/slave.nix b/nixos/modules/services/continuous-integration/jenkins/slave.nix
+diff --git a/nixos/modules/services/databases/aerospike.nix b/nixos/modules/services/databases/aerospike.nix
+diff --git a/nixos/modules/services/databases/cassandra.nix b/nixos/modules/services/databases/cassandra.nix
+diff --git a/nixos/modules/services/databases/clickhouse.nix b/nixos/modules/services/databases/clickhouse.nix
+diff --git a/nixos/modules/services/databases/cockroachdb.nix b/nixos/modules/services/databases/cockroachdb.nix
+diff --git a/nixos/modules/services/databases/couchdb.nix b/nixos/modules/services/databases/couchdb.nix
+diff --git a/nixos/modules/services/databases/firebird.nix b/nixos/modules/services/databases/firebird.nix
+diff --git a/nixos/modules/services/databases/hbase-standalone.nix b/nixos/modules/services/databases/hbase-standalone.nix
+diff --git a/nixos/modules/services/databases/influxdb.nix b/nixos/modules/services/databases/influxdb.nix
+diff --git a/nixos/modules/services/databases/influxdb2.nix b/nixos/modules/services/databases/influxdb2.nix
+diff --git a/nixos/modules/services/databases/monetdb.nix b/nixos/modules/services/databases/monetdb.nix
+diff --git a/nixos/modules/services/databases/mongodb.nix b/nixos/modules/services/databases/mongodb.nix
+diff --git a/nixos/modules/services/databases/neo4j.nix b/nixos/modules/services/databases/neo4j.nix
+diff --git a/nixos/modules/services/databases/openldap.nix b/nixos/modules/services/databases/openldap.nix
+diff --git a/nixos/modules/services/databases/opentsdb.nix b/nixos/modules/services/databases/opentsdb.nix
+diff --git a/nixos/modules/services/databases/pgbouncer.nix b/nixos/modules/services/databases/pgbouncer.nix
+diff --git a/nixos/modules/services/databases/pgmanage.nix b/nixos/modules/services/databases/pgmanage.nix
+diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+diff --git a/nixos/modules/services/databases/redis.nix b/nixos/modules/services/databases/redis.nix
+diff --git a/nixos/modules/services/databases/surrealdb.nix b/nixos/modules/services/databases/surrealdb.nix
+diff --git a/nixos/modules/services/databases/victoriametrics.nix b/nixos/modules/services/databases/victoriametrics.nix
+diff --git a/nixos/modules/services/desktops/gvfs.nix b/nixos/modules/services/desktops/gvfs.nix
+diff --git a/nixos/modules/services/desktops/pipewire/pipewire.nix b/nixos/modules/services/desktops/pipewire/pipewire.nix
+diff --git a/nixos/modules/services/development/distccd.nix b/nixos/modules/services/development/distccd.nix
+diff --git a/nixos/modules/services/development/jupyter/default.nix b/nixos/modules/services/development/jupyter/default.nix
+diff --git a/nixos/modules/services/development/rstudio-server/default.nix b/nixos/modules/services/development/rstudio-server/default.nix
+diff --git a/nixos/modules/services/development/zammad.nix b/nixos/modules/services/development/zammad.nix
+diff --git a/nixos/modules/services/display-managers/greetd.nix b/nixos/modules/services/display-managers/greetd.nix
+diff --git a/nixos/modules/services/editors/emacs.nix b/nixos/modules/services/editors/emacs.nix
+diff --git a/nixos/modules/services/editors/infinoted.nix b/nixos/modules/services/editors/infinoted.nix
+diff --git a/nixos/modules/services/finance/odoo.nix b/nixos/modules/services/finance/odoo.nix
+diff --git a/nixos/modules/services/games/asf.nix b/nixos/modules/services/games/asf.nix
+diff --git a/nixos/modules/services/games/crossfire-server.nix b/nixos/modules/services/games/crossfire-server.nix
+diff --git a/nixos/modules/services/games/deliantra-server.nix b/nixos/modules/services/games/deliantra-server.nix
+diff --git a/nixos/modules/services/games/factorio.nix b/nixos/modules/services/games/factorio.nix
+diff --git a/nixos/modules/services/games/mchprs.nix b/nixos/modules/services/games/mchprs.nix
+diff --git a/nixos/modules/services/games/minecraft-server.nix b/nixos/modules/services/games/minecraft-server.nix
+diff --git a/nixos/modules/services/hardware/bluetooth.nix b/nixos/modules/services/hardware/bluetooth.nix
+diff --git a/nixos/modules/services/hardware/freefall.nix b/nixos/modules/services/hardware/freefall.nix
+diff --git a/nixos/modules/services/hardware/fwupd.nix b/nixos/modules/services/hardware/fwupd.nix
+diff --git a/nixos/modules/services/hardware/joycond.nix b/nixos/modules/services/hardware/joycond.nix
+diff --git a/nixos/modules/services/hardware/kanata.nix b/nixos/modules/services/hardware/kanata.nix
+diff --git a/nixos/modules/services/hardware/openrgb.nix b/nixos/modules/services/hardware/openrgb.nix
+diff --git a/nixos/modules/services/hardware/sane.nix b/nixos/modules/services/hardware/sane.nix
+diff --git a/nixos/modules/services/hardware/thermald.nix b/nixos/modules/services/hardware/thermald.nix
+diff --git a/nixos/modules/services/hardware/undervolt.nix b/nixos/modules/services/hardware/undervolt.nix
+diff --git a/nixos/modules/services/hardware/upower.nix b/nixos/modules/services/hardware/upower.nix
+diff --git a/nixos/modules/services/hardware/vdr.nix b/nixos/modules/services/hardware/vdr.nix
+diff --git a/nixos/modules/services/home-automation/esphome.nix b/nixos/modules/services/home-automation/esphome.nix
+diff --git a/nixos/modules/services/home-automation/zigbee2mqtt.nix b/nixos/modules/services/home-automation/zigbee2mqtt.nix
+diff --git a/nixos/modules/services/logging/SystemdJournal2Gelf.nix b/nixos/modules/services/logging/SystemdJournal2Gelf.nix
+diff --git a/nixos/modules/services/logging/filebeat.nix b/nixos/modules/services/logging/filebeat.nix
+diff --git a/nixos/modules/services/logging/fluentd.nix b/nixos/modules/services/logging/fluentd.nix
+diff --git a/nixos/modules/services/logging/heartbeat.nix b/nixos/modules/services/logging/heartbeat.nix
+diff --git a/nixos/modules/services/logging/journalbeat.nix b/nixos/modules/services/logging/journalbeat.nix
+diff --git a/nixos/modules/services/logging/logstash.nix b/nixos/modules/services/logging/logstash.nix
+diff --git a/nixos/modules/services/logging/syslog-ng.nix b/nixos/modules/services/logging/syslog-ng.nix
+diff --git a/nixos/modules/services/mail/exim.nix b/nixos/modules/services/mail/exim.nix
+diff --git a/nixos/modules/services/mail/offlineimap.nix b/nixos/modules/services/mail/offlineimap.nix
+diff --git a/nixos/modules/services/mail/opensmtpd.nix b/nixos/modules/services/mail/opensmtpd.nix
+diff --git a/nixos/modules/services/mail/public-inbox.nix b/nixos/modules/services/mail/public-inbox.nix
+diff --git a/nixos/modules/services/mail/roundcube.nix b/nixos/modules/services/mail/roundcube.nix
+diff --git a/nixos/modules/services/matrix/appservice-discord.nix b/nixos/modules/services/matrix/appservice-discord.nix
+diff --git a/nixos/modules/services/matrix/conduit.nix b/nixos/modules/services/matrix/conduit.nix
+diff --git a/nixos/modules/services/misc/airsonic.nix b/nixos/modules/services/misc/airsonic.nix
+diff --git a/nixos/modules/services/misc/ananicy.nix b/nixos/modules/services/misc/ananicy.nix
+diff --git a/nixos/modules/services/misc/ankisyncd.nix b/nixos/modules/services/misc/ankisyncd.nix
+diff --git a/nixos/modules/services/misc/apache-kafka.nix b/nixos/modules/services/misc/apache-kafka.nix
+diff --git a/nixos/modules/services/misc/bcg.nix b/nixos/modules/services/misc/bcg.nix
+diff --git a/nixos/modules/services/misc/cgminer.nix b/nixos/modules/services/misc/cgminer.nix
+diff --git a/nixos/modules/services/misc/clipcat.nix b/nixos/modules/services/misc/clipcat.nix
+diff --git a/nixos/modules/services/misc/clipmenu.nix b/nixos/modules/services/misc/clipmenu.nix
+diff --git a/nixos/modules/services/misc/confd.nix b/nixos/modules/services/misc/confd.nix
+diff --git a/nixos/modules/services/misc/disnix.nix b/nixos/modules/services/misc/disnix.nix
+diff --git a/nixos/modules/services/misc/docker-registry.nix b/nixos/modules/services/misc/docker-registry.nix
+diff --git a/nixos/modules/services/misc/dwm-status.nix b/nixos/modules/services/misc/dwm-status.nix
+diff --git a/nixos/modules/services/misc/freeswitch.nix b/nixos/modules/services/misc/freeswitch.nix
+diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
+diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+diff --git a/nixos/modules/services/misc/gollum.nix b/nixos/modules/services/misc/gollum.nix
+diff --git a/nixos/modules/services/misc/greenclip.nix b/nixos/modules/services/misc/greenclip.nix
+diff --git a/nixos/modules/services/misc/heisenbridge.nix b/nixos/modules/services/misc/heisenbridge.nix
+diff --git a/nixos/modules/services/misc/jackett.nix b/nixos/modules/services/misc/jackett.nix
+diff --git a/nixos/modules/services/misc/jellyfin.nix b/nixos/modules/services/misc/jellyfin.nix
+diff --git a/nixos/modules/services/misc/klipper.nix b/nixos/modules/services/misc/klipper.nix
+diff --git a/nixos/modules/services/misc/libreddit.nix b/nixos/modules/services/misc/libreddit.nix
+diff --git a/nixos/modules/services/misc/lidarr.nix b/nixos/modules/services/misc/lidarr.nix
+diff --git a/nixos/modules/services/misc/mbpfan.nix b/nixos/modules/services/misc/mbpfan.nix
+diff --git a/nixos/modules/services/misc/mediatomb.nix b/nixos/modules/services/misc/mediatomb.nix
+diff --git a/nixos/modules/services/misc/moonraker.nix b/nixos/modules/services/misc/moonraker.nix
+diff --git a/nixos/modules/services/misc/nitter.nix b/nixos/modules/services/misc/nitter.nix
+diff --git a/nixos/modules/services/misc/ntfy-sh.nix b/nixos/modules/services/misc/ntfy-sh.nix
+diff --git a/nixos/modules/services/misc/nzbhydra2.nix b/nixos/modules/services/misc/nzbhydra2.nix
+diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
+diff --git a/nixos/modules/services/misc/plex.nix b/nixos/modules/services/misc/plex.nix
+diff --git a/nixos/modules/services/misc/portunus.nix b/nixos/modules/services/misc/portunus.nix
+diff --git a/nixos/modules/services/misc/radarr.nix b/nixos/modules/services/misc/radarr.nix
+diff --git a/nixos/modules/services/misc/readarr.nix b/nixos/modules/services/misc/readarr.nix
+diff --git a/nixos/modules/services/misc/redmine.nix b/nixos/modules/services/misc/redmine.nix
+diff --git a/nixos/modules/services/misc/rippled.nix b/nixos/modules/services/misc/rippled.nix
+diff --git a/nixos/modules/services/misc/rmfakecloud.nix b/nixos/modules/services/misc/rmfakecloud.nix
+diff --git a/nixos/modules/services/misc/sickbeard.nix b/nixos/modules/services/misc/sickbeard.nix
+diff --git a/nixos/modules/services/misc/sonarr.nix b/nixos/modules/services/misc/sonarr.nix
+diff --git a/nixos/modules/services/misc/sourcehut/default.nix b/nixos/modules/services/misc/sourcehut/default.nix
+diff --git a/nixos/modules/services/misc/spice-webdavd.nix b/nixos/modules/services/misc/spice-webdavd.nix
+diff --git a/nixos/modules/services/misc/tandoor-recipes.nix b/nixos/modules/services/misc/tandoor-recipes.nix
+diff --git a/nixos/modules/services/misc/tautulli.nix b/nixos/modules/services/misc/tautulli.nix
+diff --git a/nixos/modules/services/misc/tp-auto-kbbl.nix b/nixos/modules/services/misc/tp-auto-kbbl.nix
+diff --git a/nixos/modules/services/misc/xmrig.nix b/nixos/modules/services/misc/xmrig.nix
+diff --git a/nixos/modules/services/misc/zookeeper.nix b/nixos/modules/services/misc/zookeeper.nix
+diff --git a/nixos/modules/services/monitoring/arbtt.nix b/nixos/modules/services/monitoring/arbtt.nix
+diff --git a/nixos/modules/services/monitoring/bosun.nix b/nixos/modules/services/monitoring/bosun.nix
+diff --git a/nixos/modules/services/monitoring/collectd.nix b/nixos/modules/services/monitoring/collectd.nix
+diff --git a/nixos/modules/services/monitoring/datadog-agent.nix b/nixos/modules/services/monitoring/datadog-agent.nix
+diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
+diff --git a/nixos/modules/services/monitoring/heapster.nix b/nixos/modules/services/monitoring/heapster.nix
+diff --git a/nixos/modules/services/monitoring/karma.nix b/nixos/modules/services/monitoring/karma.nix
+diff --git a/nixos/modules/services/monitoring/kthxbye.nix b/nixos/modules/services/monitoring/kthxbye.nix
+diff --git a/nixos/modules/services/monitoring/metricbeat.nix b/nixos/modules/services/monitoring/metricbeat.nix
+diff --git a/nixos/modules/services/monitoring/mimir.nix b/nixos/modules/services/monitoring/mimir.nix
+diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
+diff --git a/nixos/modules/services/monitoring/opentelemetry-collector.nix b/nixos/modules/services/monitoring/opentelemetry-collector.nix
+diff --git a/nixos/modules/services/monitoring/prometheus/alertmanager-irc-relay.nix b/nixos/modules/services/monitoring/prometheus/alertmanager-irc-relay.nix
+diff --git a/nixos/modules/services/monitoring/prometheus/alertmanager.nix b/nixos/modules/services/monitoring/prometheus/alertmanager.nix
+diff --git a/nixos/modules/services/monitoring/prometheus/default.nix b/nixos/modules/services/monitoring/prometheus/default.nix
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/pve.nix b/nixos/modules/services/monitoring/prometheus/exporters/pve.nix
+diff --git a/nixos/modules/services/monitoring/prometheus/pushgateway.nix b/nixos/modules/services/monitoring/prometheus/pushgateway.nix
+diff --git a/nixos/modules/services/monitoring/scollector.nix b/nixos/modules/services/monitoring/scollector.nix
+diff --git a/nixos/modules/services/monitoring/telegraf.nix b/nixos/modules/services/monitoring/telegraf.nix
+diff --git a/nixos/modules/services/monitoring/uptime-kuma.nix b/nixos/modules/services/monitoring/uptime-kuma.nix
+diff --git a/nixos/modules/services/monitoring/vmagent.nix b/nixos/modules/services/monitoring/vmagent.nix
+diff --git a/nixos/modules/services/monitoring/vmalert.nix b/nixos/modules/services/monitoring/vmalert.nix
+diff --git a/nixos/modules/services/monitoring/zabbix-agent.nix b/nixos/modules/services/monitoring/zabbix-agent.nix
+diff --git a/nixos/modules/services/network-filesystems/kubo.nix b/nixos/modules/services/network-filesystems/kubo.nix
+diff --git a/nixos/modules/services/network-filesystems/litestream/default.nix b/nixos/modules/services/network-filesystems/litestream/default.nix
+diff --git a/nixos/modules/services/network-filesystems/openafs/server.nix b/nixos/modules/services/network-filesystems/openafs/server.nix
+diff --git a/nixos/modules/services/network-filesystems/samba.nix b/nixos/modules/services/network-filesystems/samba.nix
+diff --git a/nixos/modules/services/network-filesystems/tahoe.nix b/nixos/modules/services/network-filesystems/tahoe.nix
+diff --git a/nixos/modules/services/networking/asterisk.nix b/nixos/modules/services/networking/asterisk.nix
+diff --git a/nixos/modules/services/networking/avahi-daemon.nix b/nixos/modules/services/networking/avahi-daemon.nix
+diff --git a/nixos/modules/services/networking/bee.nix b/nixos/modules/services/networking/bee.nix
+diff --git a/nixos/modules/services/networking/bind.nix b/nixos/modules/services/networking/bind.nix
+diff --git a/nixos/modules/services/networking/bird-lg.nix b/nixos/modules/services/networking/bird-lg.nix
+diff --git a/nixos/modules/services/networking/birdwatcher.nix b/nixos/modules/services/networking/birdwatcher.nix
+diff --git a/nixos/modules/services/networking/bitcoind.nix b/nixos/modules/services/networking/bitcoind.nix
+diff --git a/nixos/modules/services/networking/blockbook-frontend.nix b/nixos/modules/services/networking/blockbook-frontend.nix
+diff --git a/nixos/modules/services/networking/cloudflared.nix b/nixos/modules/services/networking/cloudflared.nix
+diff --git a/nixos/modules/services/networking/consul.nix b/nixos/modules/services/networking/consul.nix
+diff --git a/nixos/modules/services/networking/coredns.nix b/nixos/modules/services/networking/coredns.nix
+diff --git a/nixos/modules/services/networking/corerad.nix b/nixos/modules/services/networking/corerad.nix
+diff --git a/nixos/modules/services/networking/ejabberd.nix b/nixos/modules/services/networking/ejabberd.nix
+diff --git a/nixos/modules/services/networking/epmd.nix b/nixos/modules/services/networking/epmd.nix
+diff --git a/nixos/modules/services/networking/ferm.nix b/nixos/modules/services/networking/ferm.nix
+diff --git a/nixos/modules/services/networking/flannel.nix b/nixos/modules/services/networking/flannel.nix
+diff --git a/nixos/modules/services/networking/ghostunnel.nix b/nixos/modules/services/networking/ghostunnel.nix
+diff --git a/nixos/modules/services/networking/gnunet.nix b/nixos/modules/services/networking/gnunet.nix
+diff --git a/nixos/modules/services/networking/headscale.nix b/nixos/modules/services/networking/headscale.nix
+diff --git a/nixos/modules/services/networking/i2pd.nix b/nixos/modules/services/networking/i2pd.nix
+diff --git a/nixos/modules/services/networking/icecream/daemon.nix b/nixos/modules/services/networking/icecream/daemon.nix
+diff --git a/nixos/modules/services/networking/icecream/scheduler.nix b/nixos/modules/services/networking/icecream/scheduler.nix
+diff --git a/nixos/modules/services/networking/iscsi/initiator.nix b/nixos/modules/services/networking/iscsi/initiator.nix
+diff --git a/nixos/modules/services/networking/iwd.nix b/nixos/modules/services/networking/iwd.nix
+diff --git a/nixos/modules/services/networking/knot.nix b/nixos/modules/services/networking/knot.nix
+diff --git a/nixos/modules/services/networking/kresd.nix b/nixos/modules/services/networking/kresd.nix
+diff --git a/nixos/modules/services/networking/lambdabot.nix b/nixos/modules/services/networking/lambdabot.nix
+diff --git a/nixos/modules/services/networking/lokinet.nix b/nixos/modules/services/networking/lokinet.nix
+diff --git a/nixos/modules/services/networking/miredo.nix b/nixos/modules/services/networking/miredo.nix
+diff --git a/nixos/modules/services/networking/morty.nix b/nixos/modules/services/networking/morty.nix
+diff --git a/nixos/modules/services/networking/mosquitto.nix b/nixos/modules/services/networking/mosquitto.nix
+diff --git a/nixos/modules/services/networking/mtr-exporter.nix b/nixos/modules/services/networking/mtr-exporter.nix
+diff --git a/nixos/modules/services/networking/mullvad-vpn.nix b/nixos/modules/services/networking/mullvad-vpn.nix
+diff --git a/nixos/modules/services/networking/multipath.nix b/nixos/modules/services/networking/multipath.nix
+diff --git a/nixos/modules/services/networking/murmur.nix b/nixos/modules/services/networking/murmur.nix
+diff --git a/nixos/modules/services/networking/mxisd.nix b/nixos/modules/services/networking/mxisd.nix
+diff --git a/nixos/modules/services/networking/nebula.nix b/nixos/modules/services/networking/nebula.nix
+diff --git a/nixos/modules/services/networking/netbird.nix b/nixos/modules/services/networking/netbird.nix
+diff --git a/nixos/modules/services/networking/ngircd.nix b/nixos/modules/services/networking/ngircd.nix
+diff --git a/nixos/modules/services/networking/nix-serve.nix b/nixos/modules/services/networking/nix-serve.nix
+diff --git a/nixos/modules/services/networking/nomad.nix b/nixos/modules/services/networking/nomad.nix
+diff --git a/nixos/modules/services/networking/ntp/chrony.nix b/nixos/modules/services/networking/ntp/chrony.nix
+diff --git a/nixos/modules/services/networking/pleroma.nix b/nixos/modules/services/networking/pleroma.nix
+diff --git a/nixos/modules/services/networking/pppd.nix b/nixos/modules/services/networking/pppd.nix
+diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
+diff --git a/nixos/modules/services/networking/quassel.nix b/nixos/modules/services/networking/quassel.nix
+diff --git a/nixos/modules/services/networking/radvd.nix b/nixos/modules/services/networking/radvd.nix
+diff --git a/nixos/modules/services/networking/routedns.nix b/nixos/modules/services/networking/routedns.nix
+diff --git a/nixos/modules/services/networking/sabnzbd.nix b/nixos/modules/services/networking/sabnzbd.nix
+diff --git a/nixos/modules/services/networking/seafile.nix b/nixos/modules/services/networking/seafile.nix
+diff --git a/nixos/modules/services/networking/searx.nix b/nixos/modules/services/networking/searx.nix
+diff --git a/nixos/modules/services/networking/skydns.nix b/nixos/modules/services/networking/skydns.nix
+diff --git a/nixos/modules/services/networking/smokeping.nix b/nixos/modules/services/networking/smokeping.nix
+diff --git a/nixos/modules/services/networking/softether.nix b/nixos/modules/services/networking/softether.nix
+diff --git a/nixos/modules/services/networking/spacecookie.nix b/nixos/modules/services/networking/spacecookie.nix
+diff --git a/nixos/modules/services/networking/squid.nix b/nixos/modules/services/networking/squid.nix
+diff --git a/nixos/modules/services/networking/strongswan-swanctl/module.nix b/nixos/modules/services/networking/strongswan-swanctl/module.nix
+diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
+diff --git a/nixos/modules/services/networking/tayga.nix b/nixos/modules/services/networking/tayga.nix
+diff --git a/nixos/modules/services/networking/teleport.nix b/nixos/modules/services/networking/teleport.nix
+diff --git a/nixos/modules/services/networking/tinc.nix b/nixos/modules/services/networking/tinc.nix
+diff --git a/nixos/modules/services/networking/tmate-ssh-server.nix b/nixos/modules/services/networking/tmate-ssh-server.nix
+diff --git a/nixos/modules/services/networking/trickster.nix b/nixos/modules/services/networking/trickster.nix
+diff --git a/nixos/modules/services/networking/trust-dns.nix b/nixos/modules/services/networking/trust-dns.nix
+diff --git a/nixos/modules/services/networking/ucarp.nix b/nixos/modules/services/networking/ucarp.nix
+diff --git a/nixos/modules/services/networking/unbound.nix b/nixos/modules/services/networking/unbound.nix
+diff --git a/nixos/modules/services/networking/unifi.nix b/nixos/modules/services/networking/unifi.nix
+diff --git a/nixos/modules/services/networking/v2ray.nix b/nixos/modules/services/networking/v2ray.nix
+diff --git a/nixos/modules/services/networking/xandikos.nix b/nixos/modules/services/networking/xandikos.nix
+diff --git a/nixos/modules/services/networking/xray.nix b/nixos/modules/services/networking/xray.nix
+diff --git a/nixos/modules/services/networking/xrdp.nix b/nixos/modules/services/networking/xrdp.nix
+diff --git a/nixos/modules/services/networking/yggdrasil.nix b/nixos/modules/services/networking/yggdrasil.nix
+diff --git a/nixos/modules/services/networking/zeronet.nix b/nixos/modules/services/networking/zeronet.nix
+diff --git a/nixos/modules/services/networking/zerotierone.nix b/nixos/modules/services/networking/zerotierone.nix
+diff --git a/nixos/modules/services/search/elasticsearch.nix b/nixos/modules/services/search/elasticsearch.nix
+diff --git a/nixos/modules/services/search/hound.nix b/nixos/modules/services/search/hound.nix
+diff --git a/nixos/modules/services/search/meilisearch.nix b/nixos/modules/services/search/meilisearch.nix
+diff --git a/nixos/modules/services/security/authelia.nix b/nixos/modules/services/security/authelia.nix
+diff --git a/nixos/modules/services/security/certmgr.nix b/nixos/modules/services/security/certmgr.nix
+diff --git a/nixos/modules/services/security/fail2ban.nix b/nixos/modules/services/security/fail2ban.nix
+diff --git a/nixos/modules/services/security/haka.nix b/nixos/modules/services/security/haka.nix
+diff --git a/nixos/modules/services/security/nginx-sso.nix b/nixos/modules/services/security/nginx-sso.nix
+diff --git a/nixos/modules/services/security/oauth2_proxy.nix b/nixos/modules/services/security/oauth2_proxy.nix
+diff --git a/nixos/modules/services/security/pass-secret-service.nix b/nixos/modules/services/security/pass-secret-service.nix
+diff --git a/nixos/modules/services/security/sks.nix b/nixos/modules/services/security/sks.nix
+diff --git a/nixos/modules/services/security/tor.nix b/nixos/modules/services/security/tor.nix
+diff --git a/nixos/modules/services/security/usbguard.nix b/nixos/modules/services/security/usbguard.nix
+diff --git a/nixos/modules/services/security/vault.nix b/nixos/modules/services/security/vault.nix
+diff --git a/nixos/modules/services/security/vaultwarden/default.nix b/nixos/modules/services/security/vaultwarden/default.nix
+diff --git a/nixos/modules/services/security/yubikey-agent.nix b/nixos/modules/services/security/yubikey-agent.nix
+diff --git a/nixos/modules/services/system/automatic-timezoned.nix b/nixos/modules/services/system/automatic-timezoned.nix
+diff --git a/nixos/modules/services/system/cachix-agent/default.nix b/nixos/modules/services/system/cachix-agent/default.nix
+diff --git a/nixos/modules/services/system/cachix-watch-store.nix b/nixos/modules/services/system/cachix-watch-store.nix
+diff --git a/nixos/modules/services/system/saslauthd.nix b/nixos/modules/services/system/saslauthd.nix
+diff --git a/nixos/modules/services/torrent/deluge.nix b/nixos/modules/services/torrent/deluge.nix
+diff --git a/nixos/modules/services/torrent/opentracker.nix b/nixos/modules/services/torrent/opentracker.nix
+diff --git a/nixos/modules/services/torrent/rtorrent.nix b/nixos/modules/services/torrent/rtorrent.nix
+diff --git a/nixos/modules/services/video/epgstation/default.nix b/nixos/modules/services/video/epgstation/default.nix
+diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
+diff --git a/nixos/modules/services/video/unifi-video.nix b/nixos/modules/services/video/unifi-video.nix
+diff --git a/nixos/modules/services/web-apps/akkoma.nix b/nixos/modules/services/web-apps/akkoma.nix
+diff --git a/nixos/modules/services/web-apps/atlassian/confluence.nix b/nixos/modules/services/web-apps/atlassian/confluence.nix
+diff --git a/nixos/modules/services/web-apps/atlassian/crowd.nix b/nixos/modules/services/web-apps/atlassian/crowd.nix
+diff --git a/nixos/modules/services/web-apps/atlassian/jira.nix b/nixos/modules/services/web-apps/atlassian/jira.nix
+diff --git a/nixos/modules/services/web-apps/coder.nix b/nixos/modules/services/web-apps/coder.nix
+diff --git a/nixos/modules/services/web-apps/documize.nix b/nixos/modules/services/web-apps/documize.nix
+diff --git a/nixos/modules/services/web-apps/dokuwiki.nix b/nixos/modules/services/web-apps/dokuwiki.nix
+diff --git a/nixos/modules/services/web-apps/engelsystem.nix b/nixos/modules/services/web-apps/engelsystem.nix
+diff --git a/nixos/modules/services/web-apps/ethercalc.nix b/nixos/modules/services/web-apps/ethercalc.nix
+diff --git a/nixos/modules/services/web-apps/fluidd.nix b/nixos/modules/services/web-apps/fluidd.nix
+diff --git a/nixos/modules/services/web-apps/freshrss.nix b/nixos/modules/services/web-apps/freshrss.nix
+diff --git a/nixos/modules/services/web-apps/galene.nix b/nixos/modules/services/web-apps/galene.nix
+diff --git a/nixos/modules/services/web-apps/gerrit.nix b/nixos/modules/services/web-apps/gerrit.nix
+diff --git a/nixos/modules/services/web-apps/healthchecks.nix b/nixos/modules/services/web-apps/healthchecks.nix
+diff --git a/nixos/modules/services/web-apps/invidious.nix b/nixos/modules/services/web-apps/invidious.nix
+diff --git a/nixos/modules/services/web-apps/jirafeau.nix b/nixos/modules/services/web-apps/jirafeau.nix
+diff --git a/nixos/modules/services/web-apps/keycloak.nix b/nixos/modules/services/web-apps/keycloak.nix
+diff --git a/nixos/modules/services/web-apps/mainsail.nix b/nixos/modules/services/web-apps/mainsail.nix
+diff --git a/nixos/modules/services/web-apps/matomo.nix b/nixos/modules/services/web-apps/matomo.nix
+diff --git a/nixos/modules/services/web-apps/mattermost.nix b/nixos/modules/services/web-apps/mattermost.nix
+diff --git a/nixos/modules/services/web-apps/mediawiki.nix b/nixos/modules/services/web-apps/mediawiki.nix
+diff --git a/nixos/modules/services/web-apps/meme-bingo-web.nix b/nixos/modules/services/web-apps/meme-bingo-web.nix
+diff --git a/nixos/modules/services/web-apps/miniflux.nix b/nixos/modules/services/web-apps/miniflux.nix
+diff --git a/nixos/modules/services/web-apps/moodle.nix b/nixos/modules/services/web-apps/moodle.nix
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+diff --git a/nixos/modules/services/web-apps/node-red.nix b/nixos/modules/services/web-apps/node-red.nix
+diff --git a/nixos/modules/services/web-apps/onlyoffice.nix b/nixos/modules/services/web-apps/onlyoffice.nix
+diff --git a/nixos/modules/services/web-apps/openwebrx.nix b/nixos/modules/services/web-apps/openwebrx.nix
+diff --git a/nixos/modules/services/web-apps/pgpkeyserver-lite.nix b/nixos/modules/services/web-apps/pgpkeyserver-lite.nix
+diff --git a/nixos/modules/services/web-apps/phylactery.nix b/nixos/modules/services/web-apps/phylactery.nix
+diff --git a/nixos/modules/services/web-apps/pict-rs.nix b/nixos/modules/services/web-apps/pict-rs.nix
+diff --git a/nixos/modules/services/web-apps/plantuml-server.nix b/nixos/modules/services/web-apps/plantuml-server.nix
+diff --git a/nixos/modules/services/web-apps/sftpgo.nix b/nixos/modules/services/web-apps/sftpgo.nix
+diff --git a/nixos/modules/services/web-apps/shiori.nix b/nixos/modules/services/web-apps/shiori.nix
+diff --git a/nixos/modules/services/web-apps/vikunja.nix b/nixos/modules/services/web-apps/vikunja.nix
+diff --git a/nixos/modules/services/web-apps/whitebophir.nix b/nixos/modules/services/web-apps/whitebophir.nix
+diff --git a/nixos/modules/services/web-apps/wordpress.nix b/nixos/modules/services/web-apps/wordpress.nix
+diff --git a/nixos/modules/services/web-apps/youtrack.nix b/nixos/modules/services/web-apps/youtrack.nix
+diff --git a/nixos/modules/services/web-apps/zabbix.nix b/nixos/modules/services/web-apps/zabbix.nix
+diff --git a/nixos/modules/services/web-servers/agate.nix b/nixos/modules/services/web-servers/agate.nix
+diff --git a/nixos/modules/services/web-servers/apache-httpd/default.nix b/nixos/modules/services/web-servers/apache-httpd/default.nix
+diff --git a/nixos/modules/services/web-servers/caddy/default.nix b/nixos/modules/services/web-servers/caddy/default.nix
+diff --git a/nixos/modules/services/web-servers/lighttpd/default.nix b/nixos/modules/services/web-servers/lighttpd/default.nix
+diff --git a/nixos/modules/services/web-servers/minio.nix b/nixos/modules/services/web-servers/minio.nix
+diff --git a/nixos/modules/services/web-servers/phpfpm/default.nix b/nixos/modules/services/web-servers/phpfpm/default.nix
+diff --git a/nixos/modules/services/web-servers/tomcat.nix b/nixos/modules/services/web-servers/tomcat.nix
+diff --git a/nixos/modules/services/web-servers/traefik.nix b/nixos/modules/services/web-servers/traefik.nix
+diff --git a/nixos/modules/services/web-servers/unit/default.nix b/nixos/modules/services/web-servers/unit/default.nix
+diff --git a/nixos/modules/services/web-servers/varnish/default.nix b/nixos/modules/services/web-servers/varnish/default.nix
+diff --git a/nixos/modules/services/x11/desktop-managers/kodi.nix b/nixos/modules/services/x11/desktop-managers/kodi.nix
+diff --git a/nixos/modules/services/x11/desktop-managers/phosh.nix b/nixos/modules/services/x11/desktop-managers/phosh.nix
+diff --git a/nixos/modules/services/x11/desktop-managers/retroarch.nix b/nixos/modules/services/x11/desktop-managers/retroarch.nix
+diff --git a/nixos/modules/services/x11/redshift.nix b/nixos/modules/services/x11/redshift.nix
+diff --git a/nixos/modules/services/x11/touchegg.nix b/nixos/modules/services/x11/touchegg.nix
+diff --git a/nixos/modules/services/x11/unclutter-xfixes.nix b/nixos/modules/services/x11/unclutter-xfixes.nix
+diff --git a/nixos/modules/services/x11/unclutter.nix b/nixos/modules/services/x11/unclutter.nix
+diff --git a/nixos/modules/services/x11/urxvtd.nix b/nixos/modules/services/x11/urxvtd.nix
+diff --git a/nixos/modules/services/x11/window-managers/awesome.nix b/nixos/modules/services/x11/window-managers/awesome.nix
+diff --git a/nixos/modules/services/x11/window-managers/bspwm.nix b/nixos/modules/services/x11/window-managers/bspwm.nix
+diff --git a/nixos/modules/services/x11/window-managers/clfswm.nix b/nixos/modules/services/x11/window-managers/clfswm.nix
+diff --git a/nixos/modules/services/x11/window-managers/dwm.nix b/nixos/modules/services/x11/window-managers/dwm.nix
+diff --git a/nixos/modules/services/x11/window-managers/herbstluftwm.nix b/nixos/modules/services/x11/window-managers/herbstluftwm.nix
+diff --git a/nixos/modules/services/x11/window-managers/i3.nix b/nixos/modules/services/x11/window-managers/i3.nix
+diff --git a/nixos/modules/services/x11/window-managers/ragnarwm.nix b/nixos/modules/services/x11/window-managers/ragnarwm.nix
+diff --git a/nixos/modules/virtualisation/docker-rootless.nix b/nixos/modules/virtualisation/docker-rootless.nix
+diff --git a/nixos/modules/virtualisation/docker.nix b/nixos/modules/virtualisation/docker.nix
+diff --git a/nixos/modules/virtualisation/ecs-agent.nix b/nixos/modules/virtualisation/ecs-agent.nix
+diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
+diff --git a/nixos/modules/virtualisation/openvswitch.nix b/nixos/modules/virtualisation/openvswitch.nix
+diff --git a/nixos/modules/virtualisation/qemu-guest-agent.nix b/nixos/modules/virtualisation/qemu-guest-agent.nix
+diff --git a/nixos/modules/virtualisation/virtualbox-host.nix b/nixos/modules/virtualisation/virtualbox-host.nix
+diff --git a/nixos/modules/virtualisation/vmware-host.nix b/nixos/modules/virtualisation/vmware-host.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/0a37316d6cfea44280f4470b6867a711a24606bd.patch

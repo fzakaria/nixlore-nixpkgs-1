@@ -1,40 +1,40 @@
-From: "plarpoon" <plarpoon@users.noreply.github.com>
+From: "Alessandro Suha" <github@plarp.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] add the -lts and -sts aliases to dotnet
-Date: Tue, 17 Oct 2023 19:11:46 +0000
-Message-ID: <261695@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Update all-packages.nix
+Date: Tue, 17 Oct 2023 19:11:47 +0000
+Message-ID: <261695.patch.426d611a356c@nixpkgs.nixlore.dev>
+In-Reply-To: <261695@nixpkgs.nixlore.dev>
+References: <261695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261695/commits/426d611a356c393390ab2799b2cbdd3bd9223829
 X-GitHub-Login: plarpoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-add the **-lts** and **-sts** aliases to the dotnet packages
-
-Related Issue: https://github.com/NixOS/nixpkgs/issues/260915
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+add sts and lts
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261695
-base-commit: 4fbaf23959d6c54c56740e75fd9b1aff623899a7
+ pkgs/top-level/all-packages.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 33244626ea97..a8d5f9792c86 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -913,9 +913,13 @@ with pkgs;
+   dotnet-aspnetcore_7 = dotnetCorePackages.aspnetcore_7_0;
+   dotnet-aspnetcore_8 = dotnetCorePackages.aspnetcore_8_0;
+ 
+-  dotnet-sdk = dotnetCorePackages.sdk_6_0;
+-  dotnet-runtime = dotnetCorePackages.runtime_6_0;
+-  dotnet-aspnetcore = dotnetCorePackages.aspnetcore_6_0;
++  dotnet-sdk-sts = dotnetCorePackages.sdk_7_0;
++  dotnet-runtime-sts = dotnetCorePackages.runtime_7_0;
++  dotnet-aspnetcore-sts = dotnetCorePackages.aspnetcore_7_0;
++
++  dotnet-sdk-lts = dotnetCorePackages.sdk_6_0;
++  dotnet-runtime-lts = dotnetCorePackages.runtime_6_0;
++  dotnet-aspnetcore-lts = dotnetCorePackages.aspnetcore_6_0;
+ 
+   buildDotnetModule = callPackage ../build-support/dotnet/build-dotnet-module { };
+   nuget-to-nix = callPackage ../build-support/dotnet/nuget-to-nix { };

@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "benneti" <benneti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.moderngl-window: 2.4.4 -> 2.4.5, manim: 0.16.0.post0 -> 0.17.3
-Date: Tue, 17 Oct 2023 16:10:54 +0000
-Message-ID: <261666.c1766735747@nixpkgs.nixlore.dev>
-In-Reply-To: <261666@nixpkgs.nixlore.dev>
-References: <261666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] projecteur: 0.9.2 -> 0.10
+Date: Tue, 17 Oct 2023 16:11:37 +0000
+Message-ID: <261643.c1766737307@nixpkgs.nixlore.dev>
+In-Reply-To: <261643@nixpkgs.nixlore.dev>
+References: <261643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261666#issuecomment-1766735747
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261643#issuecomment-1766737307
+X-GitHub-Login: benneti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python310Packages.moderngl-window python311Packages.moderngl-window
+looks good but nixpkgs-review fails, it might be due to me using `nix-path = nixpkgs=flake:nixpkgs` (I did not do a review since changing the nixpath to use the flake). Does it build for you?

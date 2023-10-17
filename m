@@ -1,40 +1,63 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.openant: 2017-02-11 -> 1.2.1
-Date: Tue, 17 Oct 2023 06:47:39 +0000
-Message-ID: <261581@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.openant: 2017-02-11 -> 1.2.1
+Date: Tue, 17 Oct 2023 06:47:40 +0000
+Message-ID: <261581.patch.eec6c0ef265e@nixpkgs.nixlore.dev>
+In-Reply-To: <261581@nixpkgs.nixlore.dev>
+References: <261581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261581/commits/eec6c0ef265e7a34c1e969d126ae659f37e747bc
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Diff: https://github.com/Tigge/openant/compare/ed89281e37f65d768641e87356cef38877952397...v1.2.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261581
-base-commit: 22e61b14022b261a83fbb7e38c4b3c6760e840af
+ .../python-modules/openant/default.nix        | 20 +++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/openant/default.nix b/pkgs/development/python-modules/openant/default.nix
+index 71f699e0552a..7a2949264d3c 100644
+--- a/pkgs/development/python-modules/openant/default.nix
++++ b/pkgs/development/python-modules/openant/default.nix
+@@ -1,29 +1,29 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, setuptools
+ , pyusb
+ }:
+ 
+-buildPythonPackage {
++buildPythonPackage rec {
+   pname = "openant-unstable";
+-  version = "2017-02-11";
++  version = "1.2.1";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Tigge";
+     repo = "openant";
+-    rev = "ed89281e37f65d768641e87356cef38877952397";
+-    sha256 = "1g81l9arqdy09ijswn3sp4d6i3z18d44lzyb78bwnvdb14q22k19";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-Ook9dwcyWvpaGylVDjBxQ2bnXRUBPYQHo6Wub+ISpwE=";
+   };
+ 
+-  # Removes some setup.py hacks intended to install udev rules.
+-  # We do the job ourselves in postInstall below.
+-  postPatch = ''
+-    sed -i -e '/cmdclass=.*/d' setup.py
+-  '';
++  nativeBuildInputs = [
++    setuptools
++  ];
+ 
+   postInstall = ''
+     install -dm755 "$out/etc/udev/rules.d"
+-    install -m644 resources/ant-usb-sticks.rules "$out/etc/udev/rules.d/99-ant-usb-sticks.rules"
++    install -m644 resources/42-ant-usb-sticks.rules "$out/etc/udev/rules.d/99-ant-usb-sticks.rules"
+   '';
+ 
+   propagatedBuildInputs = [ pyusb ];

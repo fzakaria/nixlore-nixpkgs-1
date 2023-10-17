@@ -1,40 +1,56 @@
-From: "lucperkins" <lucperkins@users.noreply.github.com>
+From: "Luc Perkins" <lucperkins@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prox: init at 0.5.2
-Date: Tue, 17 Oct 2023 11:39:53 +0000
-Message-ID: <261621@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prox: init at 0.5.2
+Date: Tue, 17 Oct 2023 11:39:54 +0000
+Message-ID: <261621.patch.df45fe1ce445@nixpkgs.nixlore.dev>
+In-Reply-To: <261621@nixpkgs.nixlore.dev>
+References: <261621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261621/commits/df45fe1ce445ce70352db1faade8414bd7ae3fbd
 X-GitHub-Login: lucperkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds the [prox](https://github.com/fgrosse/prox) package to Nixpkgs, at v0.5.2. prox is a process runner for Procfile-based applications.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261621
-base-commit: bab9ed9e26c244ce2d5b2e27f7e943df743c1c46
+ pkgs/by-name/pr/prox/package.nix | 31 +++++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+ create mode 100644 pkgs/by-name/pr/prox/package.nix
+
+diff --git a/pkgs/by-name/pr/prox/package.nix b/pkgs/by-name/pr/prox/package.nix
+new file mode 100644
+index 000000000000..7c49551423f7
+--- /dev/null
++++ b/pkgs/by-name/pr/prox/package.nix
+@@ -0,0 +1,31 @@
++{ buildGoModule
++, fetchFromGitHub
++, lib
++}:
++
++buildGoModule rec {
++  pname = "prox";
++  # While upstream did release a v1.0.0, v0.5.2 is actually newer: https://github.com/fgrosse/prox/releases/tag/v0.5.2
++  version = "0.5.2";
++
++  src = fetchFromGitHub {
++    owner = "fgrosse";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-mqx8ICne0NnyW0N1Jeu+PJXWDBr12OASLxlePI6v6Bc=";
++  };
++
++  vendorHash = "sha256-4gZfEbyAzAzxtOR6FhP7eUSdln+fANn87+duCq1aq5A=";
++
++  postPatch = ''
++    substituteInPlace cmd/prox/version.go \
++      --replace '0.0.0-unknown' '${version}'
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/fgrosse/prox";
++    description = "A process runner for Procfile-based applications ";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ lucperkins ];
++  };
++}

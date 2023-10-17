@@ -1,41 +1,23 @@
-From: "serguei-at-bemaximus" <63605639+serguei-at-bemaximus@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Update ruby-packages.nix
-Date: Tue, 17 Oct 2023 13:31:38 +0000
-Message-ID: <261645.patch.776282e5e8d4@nixpkgs.nixlore.dev>
-In-Reply-To: <261645@nixpkgs.nixlore.dev>
-References: <261645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.opower: 0.0.35 -> 0.0.36
+Date: Tue, 17 Oct 2023 13:32:41 +0000
+Message-ID: <261636.c1766429076@nixpkgs.nixlore.dev>
+In-Reply-To: <261636@nixpkgs.nixlore.dev>
+References: <261636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261645/commits/776282e5e8d487b839cab18fdb7b3069e7f781d9
-X-GitHub-Login: serguei-at-bemaximus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261636#issuecomment-1766429076
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-add a gem called `rubocop-rails`
----
- pkgs/top-level/ruby-packages.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+Result of `nixpkgs-review pr 261636` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/top-level/ruby-packages.nix b/pkgs/top-level/ruby-packages.nix
-index f5aaec79deda..968bcbfaab6c 100644
---- a/pkgs/top-level/ruby-packages.nix
-+++ b/pkgs/top-level/ruby-packages.nix
-@@ -3022,6 +3022,17 @@
-     };
-     version = "1.28.1";
-   };
-+  rubocop-rails = {
-+    dependencies = ["rubocop", "rack", "activesupport"];
-+    groups = ["default"];
-+    platforms = [];
-+    source = {
-+      remotes = ["https://rubygems.org"];
-+      sha256 = "fddf8336cdbd18094c5ac841903d0c3106b42d31d68945679b3009df56c1415d";
-+      type = "gem";
-+    };
-+    version = "2.21.2";
-+  };
-   rubocop-performance = {
-     dependencies = ["rubocop" "rubocop-ast"];
-     groups = ["default"];
+  5 packages built:
+
+- home-assistant-component-tests.opower
+- python310Packages.opower
+- python310Packages.opower.dist
+- python311Packages.opower
+- python311Packages.opower.dist

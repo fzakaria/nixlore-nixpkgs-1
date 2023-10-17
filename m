@@ -1,41 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.types-awscrt: 0.19.2 -> 0.19.3
-Date: Tue, 17 Oct 2023 20:35:37 +0000
-Message-ID: <261709.patch.a112f8f53b7d@nixpkgs.nixlore.dev>
-In-Reply-To: <261709@nixpkgs.nixlore.dev>
-References: <261709@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.adlfs: 2023.9.0 -> 2023.10.0
+Date: Tue, 17 Oct 2023 20:35:55 +0000
+Message-ID: <261710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261709/commits/a112f8f53b7dfa8b9d28ee4de623b5f35855ad9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261710
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/youtype/types-awscrt/releases/tag/0.19.3
----
- pkgs/development/python-modules/types-awscrt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/fsspec/adlfs/compare/refs/tags/2023.9.0...2023.10.0
 
-diff --git a/pkgs/development/python-modules/types-awscrt/default.nix b/pkgs/development/python-modules/types-awscrt/default.nix
-index ce82a75f52d4..f3d881debdb3 100644
---- a/pkgs/development/python-modules/types-awscrt/default.nix
-+++ b/pkgs/development/python-modules/types-awscrt/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "types-awscrt";
--  version = "0.19.2";
-+  version = "0.19.3";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "types_awscrt";
-     inherit version;
--    hash = "sha256-2MN5QgunWx5DaH0SsLdypbsX81KFmivvaqjwq94SP1U=";
-+    hash = "sha256-miHKrEKHwRPdUmZXB3hcRbsdMkK3oriutXxJ6edJozA=";
-   };
- 
-   nativeBuildInputs = [
+Changelog: https://github.com/fsspec/adlfs/blob/2023.10.0/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/261710
+base-commit: 0c6f367b5eeb800bf38bb23426315c3db423fc84

@@ -1,10 +1,12 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.yojson: 2.1.0 -> 2.1.1
-Date: Tue, 17 Oct 2023 01:30:56 +0000
-Message-ID: <261539@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.yojson: 2.1.0 -> 2.1.1
+Date: Tue, 17 Oct 2023 01:30:57 +0000
+Message-ID: <261539.patch.7c0c7a061b2d@nixpkgs.nixlore.dev>
+In-Reply-To: <261539@nixpkgs.nixlore.dev>
+References: <261539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261539/commits/7c0c7a061b2df50d03d39aadddd5f47cd23df2dc
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,25 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/ocaml-community/yojson/compare/2.1.0...2.1.1
 
 Changelog: https://github.com/ocaml-community/yojson/releases/tag/2.1.1
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261539
-base-commit: d4336495483d1ce514cdab8e5494213fed3d4e68
+ pkgs/development/ocaml-modules/yojson/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/yojson/default.nix b/pkgs/development/ocaml-modules/yojson/default.nix
+index ca7b893ebc8e..9a0478551c0c 100644
+--- a/pkgs/development/ocaml-modules/yojson/default.nix
++++ b/pkgs/development/ocaml-modules/yojson/default.nix
+@@ -2,11 +2,11 @@
+ 
+ buildDunePackage rec {
+   pname = "yojson";
+-  version = "2.1.0";
++  version = "2.1.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/ocaml-community/yojson/releases/download/${version}/yojson-${version}.tbz";
+-    sha256 = "sha256-n8sf8ttYqyWfkih5awraR5Tq6XF3sYMzcTgMTk+QsV0=";
++    sha256 = "sha256-1YGDIHsZjcBlhmI5Bm4HTDT54TnA2cQXWjiAl5DogXM=";
+   };
+ 
+   nativeBuildInputs = [ cppo ];

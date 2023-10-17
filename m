@@ -1,44 +1,38 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "mdarocha" <git@mdarocha.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fsautocomplete: 0.64.1 -> 0.66.1
-Date: Tue, 17 Oct 2023 07:10:14 +0000
-Message-ID: <261585@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fsautocomplete: 0.64.1 -> 0.66.1
+Date: Tue, 17 Oct 2023 07:10:15 +0000
+Message-ID: <261585.patch.c14646f78bf2@nixpkgs.nixlore.dev>
+In-Reply-To: <261585@nixpkgs.nixlore.dev>
+References: <261585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261585/commits/c14646f78bf2e47078a1cf7e7b9f0d44bf5988ae
 X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/fsharp/FsAutoComplete/releases/tag/v0.65.0
-
-https://github.com/fsharp/FsAutoComplete/releases/tag/v0.66.0
-
-https://github.com/fsharp/FsAutoComplete/releases/tag/v0.66.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261585
-base-commit: 22e61b14022b261a83fbb7e38c4b3c6760e840af
+ pkgs/development/tools/fsautocomplete/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/fsautocomplete/default.nix b/pkgs/development/tools/fsautocomplete/default.nix
+index caba7da6411c..21ab0a93ab20 100644
+--- a/pkgs/development/tools/fsautocomplete/default.nix
++++ b/pkgs/development/tools/fsautocomplete/default.nix
+@@ -5,13 +5,13 @@ let
+ in
+ buildDotnetModule rec {
+   pname = "fsautocomplete";
+-  version = "0.64.1";
++  version = "0.66.1";
+ 
+   src = fetchFromGitHub {
+     owner = "fsharp";
+     repo = "FsAutoComplete";
+     rev = "v${version}";
+-    sha256 = "sha256-/1XJ09NKOlTjBLe3PvAceIIhk1AiSXenBOFjERKDZko=";
++    sha256 = "sha256-9kuGteoWbYoqgFA11qH+MEjhLMk/23bXXiGG8Lsr1MA=";
+   };
+ 
+   nugetDeps = ./deps.nix;

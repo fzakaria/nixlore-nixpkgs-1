@@ -1,18 +1,42 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "nixith" <nixith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pmix_5: init at 5.0.1, {ucx,ucc,openmpi}: add rocm support
-Date: Tue, 17 Oct 2023 01:54:49 +0000
-Message-ID: <261315.c1765531729@nixpkgs.nixlore.dev>
-In-Reply-To: <261315@nixpkgs.nixlore.dev>
-References: <261315@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rosie: 1.3.0 -> 1.4.0
+Date: Tue, 17 Oct 2023 01:56:45 +0000
+Message-ID: <261541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261315#issuecomment-1765531729
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261541
+X-GitHub-Login: nixith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is going to end up a mass rebuild.
-I need to do some big changes to ``rocmPackages`` and include ``config.rocmSupport``.
-I think I'll do one PR that does the whole of ``rocmPackages``, and several other smaller PRs for adding proper rocm support like ``cudaSupport``.
-Putting this on hold for a while, thanks for the review.
+https://gitlab.com/rosie-pattern-language/rosie/-/blob/master/CHANGELOG
+
+## Description of changes
+update rosie to version 1.4.0
+https://gitlab.com/rosie-pattern-language/rosie/-/blob/master/CHANGELOG
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/261541
+base-commit: 0ef7eac2171048c8a4853a195cc1f9123b4906d6

@@ -1,40 +1,58 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glade: add darwin support
-Date: Tue, 17 Oct 2023 06:43:47 +0000
-Message-ID: <261580@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glade: add darwin support
+Date: Tue, 17 Oct 2023 06:43:48 +0000
+Message-ID: <261580.patch.7e7cf31eac1d@nixpkgs.nixlore.dev>
+In-Reply-To: <261580@nixpkgs.nixlore.dev>
+References: <261580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261580/commits/7e7cf31eac1d2d149c6157fd496b5dc997211249
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://formulae.brew.sh/formula/glade#default
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261580
-base-commit: 22e61b14022b261a83fbb7e38c4b3c6760e840af
+ pkgs/development/tools/glade/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/glade/default.nix b/pkgs/development/tools/glade/default.nix
+index b7803843c345..97e1cea9c6cd 100644
+--- a/pkgs/development/tools/glade/default.nix
++++ b/pkgs/development/tools/glade/default.nix
+@@ -9,6 +9,7 @@
+ , gtk3
+ , glib
+ , gjs
++, enableWebkit2gtk ? stdenv.isLinux
+ , webkitgtk_4_1
+ , gobject-introspection
+ , wrapGAppsHook
+@@ -49,13 +50,18 @@ stdenv.mkDerivation rec {
+     gtk3
+     glib
+     gjs
+-    webkitgtk_4_1
+     libxml2
+     python3
+     python3.pkgs.pygobject3
+     gsettings-desktop-schemas
+     gdk-pixbuf
+     gnome.adwaita-icon-theme
++  ] ++ lib.optionals enableWebkit2gtk [
++    webkitgtk_4_1
++  ];
++
++  mesonFlags = [
++    (lib.mesonEnable "webkit2gtk" enableWebkit2gtk)
+   ];
+ 
+   postPatch = ''
+@@ -74,6 +80,6 @@ stdenv.mkDerivation rec {
+     description = "User interface designer for GTK applications";
+     maintainers = teams.gnome.members;
+     license = licenses.lgpl2;
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+   };
+ }

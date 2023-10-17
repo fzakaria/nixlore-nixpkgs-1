@@ -1,40 +1,60 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_ocamlPackages.yojson:_2.1.0_=E2=86=92_2.1.1?=
-Date: Tue, 17 Oct 2023 05:18:10 +0000
-Message-ID: <261563@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_ocamlPackages.core:_mark_version_0.15_as_broken_for?= =?utf-8?q?_OCaml_=E2=89=A5_5.1?=
+Date: Tue, 17 Oct 2023 05:18:11 +0000
+Message-ID: <261563.patch.abca3fe11cbd@nixpkgs.nixlore.dev>
+In-Reply-To: <261563@nixpkgs.nixlore.dev>
+References: <261563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261563/commits/abca3fe11cbd4d637b84fbeee0f4266cd5bfebfc
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/ocaml-community/yojson/blob/2.1.1/CHANGES.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261563
-base-commit: 57b4f546d5ec6b285563186a3d50250da83d14c2
+ pkgs/development/ocaml-modules/janestreet/0.15.nix | 2 ++
+ pkgs/top-level/ocaml-packages.nix                  | 3 ++-
+ 2 files changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/ocaml-modules/janestreet/0.15.nix b/pkgs/development/ocaml-modules/janestreet/0.15.nix
+index f9612c0c011d..ccd2d4eab299 100644
+--- a/pkgs/development/ocaml-modules/janestreet/0.15.nix
++++ b/pkgs/development/ocaml-modules/janestreet/0.15.nix
+@@ -3,6 +3,7 @@
+ , fetchpatch
+ , fzf
+ , lib
++, ocaml
+ , openssl
+ , zstd
+ }:
+@@ -264,6 +265,7 @@ with self;
+     buildInputs = [ jst-config ];
+     propagatedBuildInputs = [ base base_bigstring base_quickcheck ppx_jane time_now ];
+     doCheck = false; # circular dependency with core_kernel
++    meta.broken = lib.versionAtLeast ocaml.version "5.1";
+   };
+ 
+   core_bench = janePackage {
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index ae48af74bc0b..1737575a0315 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -740,7 +740,7 @@ let
+       }
+       else if lib.versionOlder "4.10.2" ocaml.version
+       then import ../development/ocaml-modules/janestreet/0.15.nix {
+-        inherit self;
++        inherit self ocaml;
+         inherit (pkgs) bash fetchpatch fzf lib openssl zstd;
+       }
+       else if lib.versionOlder "4.08" ocaml.version
+@@ -792,6 +792,7 @@ let
+ 
+       janeStreet = import ../development/ocaml-modules/janestreet/0.15.nix {
+         self = self' // jsDeps;
++        inherit ocaml;
+         inherit (pkgs) bash fetchpatch fzf lib openssl zstd;
+       };
+ 

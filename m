@@ -1,53 +1,70 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] php/build-support: fix usage of diff condition
-Date: Tue, 17 Oct 2023 06:49:52 +0000
-Message-ID: <261582.patch.207d5b4910b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] php/build-support: fix usage of environment variables
+Date: Tue, 17 Oct 2023 06:49:53 +0000
+Message-ID: <261582.patch.839498d572a1@nixpkgs.nixlore.dev>
 In-Reply-To: <261582@nixpkgs.nixlore.dev>
 References: <261582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261582/commits/207d5b4910b17b08b47a85d417bdbae00c6febf2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261582/commits/839498d572a194efc02e811142024e10f598d33e
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove double brackets and replace `diff` with `cmp`
 ---
- pkgs/build-support/php/hooks/composer-install-hook.sh | 2 +-
- pkgs/build-support/php/hooks/default.nix              | 3 ++-
- 2 files changed, 3 insertions(+), 2 deletions(-)
+ pkgs/build-support/php/build-composer-project.nix        | 4 ++++
+ pkgs/build-support/php/hooks/composer-install-hook.sh    | 4 ----
+ pkgs/build-support/php/hooks/composer-repository-hook.sh | 1 -
+ 3 files changed, 4 insertions(+), 5 deletions(-)
 
+diff --git a/pkgs/build-support/php/build-composer-project.nix b/pkgs/build-support/php/build-composer-project.nix
+index 1386fc6188c4..9f28b66b7892 100644
+--- a/pkgs/build-support/php/build-composer-project.nix
++++ b/pkgs/build-support/php/build-composer-project.nix
+@@ -70,6 +70,10 @@ let
+         composerNoScripts = previousAttrs.composerNoScripts or true;
+       };
+ 
++      COMPOSER_CACHE_DIR="/dev/null";
++      COMPOSER_DISABLE_NETWORK="1";
++      COMPOSER_MIRROR_PATH_REPOS="1";
++
+       meta = previousAttrs.meta or { } // {
+         platforms = lib.platforms.all;
+       };
 diff --git a/pkgs/build-support/php/hooks/composer-install-hook.sh b/pkgs/build-support/php/hooks/composer-install-hook.sh
-index 49ff0449719a..09bd19e69b27 100644
+index 09bd19e69b27..ab7756aef4f1 100644
 --- a/pkgs/build-support/php/hooks/composer-install-hook.sh
 +++ b/pkgs/build-support/php/hooks/composer-install-hook.sh
-@@ -49,7 +49,7 @@ composerInstallConfigureHook() {
-     fi
+@@ -88,7 +88,6 @@ composerInstallBuildHook() {
  
-     echo "Validating consistency between composer.lock and ${composerRepository}/composer.lock"
--    if [[! @diff@ composer.lock "${composerRepository}/composer.lock"]]; then
-+    if ! @cmp@ -s "composer.lock" "${composerRepository}/composer.lock"; then
-         echo
-         echo "ERROR: vendorHash is out of date"
-         echo
-diff --git a/pkgs/build-support/php/hooks/default.nix b/pkgs/build-support/php/hooks/default.nix
-index c19bc757581f..4bd95f856d98 100644
---- a/pkgs/build-support/php/hooks/default.nix
-+++ b/pkgs/build-support/php/hooks/default.nix
-@@ -1,5 +1,6 @@
- { lib
- , makeSetupHook
-+, diffutils
- , jq
- , moreutils
- , makeBinaryWrapper
-@@ -23,7 +24,7 @@
-       substitutions = {
-         # Specify the stdenv's `diff` by abspath to ensure that the user's build
-         # inputs do not cause us to find the wrong `diff`.
--        diff = "${lib.getBin buildPackages.diffutils}/bin/diff";
-+        cmp = "${lib.getBin buildPackages.diffutils}/bin/cmp";
-       };
-     } ./composer-install-hook.sh;
- }
+     # Since the composer.json file has been modified in the previous step, the
+     # composer.lock file needs to be updated.
+-    COMPOSER_DISABLE_NETWORK=1 \
+     COMPOSER_ROOT_VERSION="${version}" \
+     composer \
+       --lock \
+@@ -118,10 +117,7 @@ composerInstallInstallHook() {
+     # the autoloader.
+     # The COMPOSER_ROOT_VERSION environment variable is needed only for
+     # vimeo/psalm.
+-    COMPOSER_CACHE_DIR=/dev/null \
+-    COMPOSER_DISABLE_NETWORK=1 \
+     COMPOSER_ROOT_VERSION="${version}" \
+-    COMPOSER_MIRROR_PATH_REPOS="1" \
+     composer \
+       --no-ansi \
+       --no-interaction \
+diff --git a/pkgs/build-support/php/hooks/composer-repository-hook.sh b/pkgs/build-support/php/hooks/composer-repository-hook.sh
+index 3aae1f9fa85d..2c35b11b73b4 100644
+--- a/pkgs/build-support/php/hooks/composer-repository-hook.sh
++++ b/pkgs/build-support/php/hooks/composer-repository-hook.sh
+@@ -55,7 +55,6 @@ composerRepositoryBuildHook() {
+     # Build the local composer repository
+     # The command 'build-local-repo' is provided by the Composer plugin
+     # nix-community/composer-local-repo-plugin.
+-    COMPOSER_CACHE_DIR=/dev/null \
+     composer-local-repo-plugin --no-ansi build-local-repo ${composerNoDev:+--no-dev} -r repository
+ 
+     echo "Finished composerRepositoryBuildHook"

@@ -1,15 +1,15 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firewalk: init at 5.0
-Date: Tue, 17 Oct 2023 15:09:09 +0000
-Message-ID: <261547.c1766617610@nixpkgs.nixlore.dev>
-In-Reply-To: <261547@nixpkgs.nixlore.dev>
-References: <261547@nixpkgs.nixlore.dev>
+Subject: Re: erofs-utils 1.7 is broken
+Date: Tue, 17 Oct 2023 15:12:18 +0000
+Message-ID: <261394.c1766623637@nixpkgs.nixlore.dev>
+In-Reply-To: <261394@nixpkgs.nixlore.dev>
+References: <261394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261547#issuecomment-1766617610
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261394#issuecomment-1766623637
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This supersedes #260590. @Tochiaha it's not really helpful if you repeatedly close and re-open PRs like this.
+@hsiangkao The fix works! :pray:  I'll open a PR for the fix in nixpkgs.

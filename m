@@ -1,43 +1,77 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.klein: unstable-2022-06-26 -> 23.5.0
-Date: Tue, 17 Oct 2023 05:03:26 +0000
-Message-ID: <261562.patch.6b3cc8375ae1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.klein: refactor
+Date: Tue, 17 Oct 2023 05:03:27 +0000
+Message-ID: <261562.patch.fec354b432e0@nixpkgs.nixlore.dev>
 In-Reply-To: <261562@nixpkgs.nixlore.dev>
 References: <261562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261562/commits/6b3cc8375ae14d25e358fa7f3b49d2cc9f25acf5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261562/commits/fec354b432e05761ff0b1de685cfd236d5ef241b
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/twisted/klein/compare/d8c2b92a3c77aa64c596696fb6f07172ecf94a74...23.5.0
+- remove an unused input
+- use a new parameter, pyproject
+- add runHooks to checkPhase
 ---
- pkgs/development/python-modules/klein/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/klein/default.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/klein/default.nix b/pkgs/development/python-modules/klein/default.nix
-index 641388fbdd57..1abf1ea53161 100644
+index 1abf1ea53161..f6f00109c733 100644
 --- a/pkgs/development/python-modules/klein/default.nix
 +++ b/pkgs/development/python-modules/klein/default.nix
-@@ -18,7 +18,7 @@
+@@ -1,5 +1,4 @@
+ { lib
+-, stdenv
+ , attrs
+ , buildPythonPackage
+ , fetchFromGitHub
+@@ -8,18 +7,20 @@
+ , incremental
+ , python
+ , pythonOlder
++, setuptools
+ , treq
+ , tubes
+ , twisted
+ , typing-extensions
+ , werkzeug
++, wheel
+ , zope_interface
+ }:
  
  buildPythonPackage rec {
    pname = "klein";
--  version = "unstable-2022-06-26";
-+  version = "23.5.0";
-   format = "setuptools";
+   version = "23.5.0";
+-  format = "setuptools";
++  pyproject = true;
  
    disabled = pythonOlder "3.7";
-@@ -26,8 +26,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "twisted";
-     repo = pname;
--    rev = "d8c2b92a3c77aa64c596696fb6f07172ecf94a74";
--    hash = "sha256-RDZqavkteUbARV78OctZtLIrE4RoYDVAanjwE5i/ZeM=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-2oU1HGBkBXjrpMvsiHgbAJ4M/5650ZjJkwo/Yk4nz3I=";
+ 
+@@ -30,6 +31,11 @@ buildPythonPackage rec {
+     hash = "sha256-2oU1HGBkBXjrpMvsiHgbAJ4M/5650ZjJkwo/Yk4nz3I=";
    };
  
++  nativeBuildInputs = [
++    setuptools
++    wheel
++  ];
++
    propagatedBuildInputs = [
+     attrs
+     hyperlink
+@@ -48,7 +54,11 @@ buildPythonPackage rec {
+   ];
+ 
+   checkPhase = ''
++    runHook preCheck
++
+     ${python.interpreter} -m twisted.trial klein
++
++    runHook postCheck
+   '';
+ 
+   pythonImportsCheck = [

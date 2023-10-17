@@ -1,35 +1,38 @@
-From: "Joseph Stahl" <1269177+josephst@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/lxc-container: use absolute path for ln in install-lxc-sbin-init.sh
-Date: Tue, 17 Oct 2023 19:05:25 +0000
-Message-ID: <261692.patch.d156ab6c9c98@nixpkgs.nixlore.dev>
-In-Reply-To: <261692@nixpkgs.nixlore.dev>
-References: <261692@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] workflows/check-by-name: print failed command output
+Date: Tue, 17 Oct 2023 19:05:50 +0000
+Message-ID: <261693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261692/commits/d156ab6c9c98a5ac94d52989cb178bb2e26658af
-X-GitHub-Login: josephst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261693
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Recent change to nixos-rebuild (https://github.com/NixOS/nixpkgs/pull/258571)
-adds systemd-run, which brings with it a cleaner environment
-(ie $PATH not available).
-Workaround: use absolute path for ln to avoid command-not-found error
----
- nixos/modules/virtualisation/lxc-container.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/nixos/modules/virtualisation/lxc-container.nix b/nixos/modules/virtualisation/lxc-container.nix
-index c40c7bee1886..1034c699629d 100644
---- a/nixos/modules/virtualisation/lxc-container.nix
-+++ b/nixos/modules/virtualisation/lxc-container.nix
-@@ -66,7 +66,7 @@ in {
- 
-     system.build.installBootLoader = pkgs.writeScript "install-lxd-sbin-init.sh" ''
-       #!${pkgs.runtimeShell}
--      ln -fs "$1/init" /sbin/init
-+      ${pkgs.coreutils}/bin/ln -fs "$1/init" /sbin/init
-     '';
- 
-     systemd.additionalUpstreamSystemUnits = lib.mkIf cfg.nestedContainer ["systemd-udev-trigger.service"];
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/261693
+base-commit: caf5ba6d92d748f683cc7b4176c55cc7b760c15d

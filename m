@@ -1,17 +1,25 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "xkkx3" <xkkx3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME's Search Result for Settings app is broken
-Date: Tue, 17 Oct 2023 19:45:08 +0000
-Message-ID: <261679.c1767058541@nixpkgs.nixlore.dev>
-In-Reply-To: <261679@nixpkgs.nixlore.dev>
-References: <261679@nixpkgs.nixlore.dev>
+Subject: Package request: Thorium-browser
+Date: Tue, 17 Oct 2023 19:52:13 +0000
+Message-ID: <261700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261679#issuecomment-1767058541
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261700
+X-GitHub-Login: xkkx3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there anything in the journal?
+**Project description**
 
-Mouse might be #253928 but I am not aware of any issue with Displays.
+It's a super fast chromium-based browser. Apparently, it's the fastest browser out there.
+
+**Metadata**
+
+* homepage URL: https://thorium.rocks/
+* source URL: https://github.com/Alex313031/thorium
+* license: mit, bsd, gpl2+ , ...
+* platforms: unix, linux, darwin, ...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/261700

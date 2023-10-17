@@ -1,21 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uiua386: init at 0.0.19
-Date: Tue, 17 Oct 2023 23:03:15 +0000
-Message-ID: <261475.rc1362905242@nixpkgs.nixlore.dev>
-In-Reply-To: <261475.patch.0c0b23b1d0ce@nixpkgs.nixlore.dev>
-References: <261475@nixpkgs.nixlore.dev> <261475.patch.0c0b23b1d0ce@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [23.05]: teleport: 11.3.10 -> 11.3.25, 12.1.5 -> 12.4.20
+Date: Tue, 17 Oct 2023 23:03:33 +0000
+Message-ID: <261114.merged.1697583813@nixpkgs.nixlore.dev>
+In-Reply-To: <261114@nixpkgs.nixlore.dev>
+References: <261114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261475#discussion_r1362905242
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261114
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ui/uiua386/package.nix b/pkgs/by-name/ui/uiua386/package.nix
-> @@ -0,0 +1,29 @@
-> +{ lib, stdenvNoCC, fetchFromGitHub }:
-
-```suggestion
-{ lib, stdenvNoCC, uiua }:
-```
+Merged into release-23.05 as b5f8ec6be261dfc44c3b56b220e2793d1b61512b.

@@ -1,15 +1,21 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "szlend" <szlend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencc: 1.1.6 -> 1.1.7
-Date: Tue, 17 Oct 2023 22:28:29 +0000
-Message-ID: <261631.merged.1697581709@nixpkgs.nixlore.dev>
-In-Reply-To: <261631@nixpkgs.nixlore.dev>
-References: <261631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] separateDebugInfo: use CARGO_BUILD_RUSTFLAGS
+Date: Tue, 17 Oct 2023 22:29:47 +0000
+Message-ID: <261727.c1767292745@nixpkgs.nixlore.dev>
+In-Reply-To: <261727@nixpkgs.nixlore.dev>
+References: <261727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261631
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261727#issuecomment-1767292745
+X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f3ebc605b28abd31e7ed3cd33acbf9dc72b5501.
+> There are four mutually exclusive sources of extra flags. They are checked in order, with the first one being used:
+> - CARGO_ENCODED_RUSTFLAGS environment variable.
+> - RUSTFLAGS environment variable.
+> - All matching target.<triple>.rustflags and target.<cfg>.rustflags config entries joined together.
+> - build.rustflags config value.
+
+Actually, I guess this _sort of_ implies that `CARGO_BUILD_RUSTFLAGS` is not one of the mutually exclusive ways to specify rustflags.

@@ -1,17 +1,30 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.opentelemetry: 1.0.0beta7 -> 1.0.0RC2
-Date: Tue, 17 Oct 2023 13:20:28 +0000
-Message-ID: <261641.r1682346608@nixpkgs.nixlore.dev>
-In-Reply-To: <261641@nixpkgs.nixlore.dev>
-References: <261641@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mpvScripts.chapterskip: init at unstable-2022-09-08
+Date: Tue, 17 Oct 2023 13:21:07 +0000
+Message-ID: <261642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261641#pullrequestreview-1682346608
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261642
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Description of changes
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Add new derivation `mpvScripts.chapterskip`.
+
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/261642
+base-commit: 91b5a18f769f8b8adcc1c14e72753f375c644a1e

@@ -1,56 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python311Packages.social-auth-app-django: add changelog to meta
-Date: Tue, 17 Oct 2023 22:35:28 +0000
-Message-ID: <261734.patch.6679012e6656@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python311Packages.social-auth-app-django: add format
+Date: Tue, 17 Oct 2023 22:35:29 +0000
+Message-ID: <261734.patch.d7ee0417aa6a@nixpkgs.nixlore.dev>
 In-Reply-To: <261734@nixpkgs.nixlore.dev>
 References: <261734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261734/commits/6679012e6656a3b0e7e29c7278e8903e8bb1f3db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261734/commits/d7ee0417aa6a88cc5ab6b7454846eda32a950732
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- disable on unsupported Python releases
 ---
- .../social-auth-app-django/default.nix            | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ .../python-modules/social-auth-app-django/default.nix         | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/python-modules/social-auth-app-django/default.nix b/pkgs/development/python-modules/social-auth-app-django/default.nix
-index c62cb9f5650a..b9372f196a80 100644
+index b9372f196a80..a8fd2503dbe0 100644
 --- a/pkgs/development/python-modules/social-auth-app-django/default.nix
 +++ b/pkgs/development/python-modules/social-auth-app-django/default.nix
-@@ -1,4 +1,10 @@
--{ lib, buildPythonPackage, fetchFromGitHub, social-auth-core, django, python }:
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, social-auth-core
-+, django
-+, python
-+}:
+@@ -4,11 +4,15 @@
+ , social-auth-core
+ , django
+ , python
++, pythonOlder
+ }:
  
  buildPythonPackage rec {
    pname = "social-auth-app-django";
-@@ -15,7 +21,9 @@ buildPythonPackage rec {
-     social-auth-core
-   ];
+   version = "5.4.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.8";
  
--  pythonImportsCheck = [ "social_django" ];
-+  pythonImportsCheck = [
-+    "social_django"
-+  ];
- 
-   nativeCheckInputs = [
-     django
-@@ -26,8 +34,9 @@ buildPythonPackage rec {
-   '';
- 
-   meta = with lib; {
-+    description = "Module for social authentication/registration mechanism";
-     homepage = "https://github.com/python-social-auth/social-app-django";
--    description = "Python Social Auth - Application - Django";
-+    changelog = "https://github.com/python-social-auth/social-app-django/blob/${version}/CHANGELOG.md";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ n0emis ];
-   };
+   src = fetchFromGitHub {
+     owner = "python-social-auth";

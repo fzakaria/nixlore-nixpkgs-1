@@ -1,45 +1,64 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.ppscore: unstable-2021-11-25 -> 1.3.0
-Date: Tue, 17 Oct 2023 06:34:23 +0000
-Message-ID: <261577.patch.5fdd7d77d1c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.ppscore: refactor
+Date: Tue, 17 Oct 2023 06:34:24 +0000
+Message-ID: <261577.patch.d57b19b88b42@nixpkgs.nixlore.dev>
 In-Reply-To: <261577@nixpkgs.nixlore.dev>
 References: <261577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261577/commits/5fdd7d77d1c2f140e36170268634fa269174cbcf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261577/commits/d57b19b88b42057926d9c46df7c7222c02347836
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/8080labs/ppscore/compare/c9268c16b6305c5c38e2fe2fd84f43d97ec1aaca...1.3.0
-
-Changelog: https://github.com/8080labs/ppscore/blob/1.3.0/CHANGELOG.md
+- adopt `pyproject = true`
+- add changelog to meta
 ---
- pkgs/development/python-modules/ppscore/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/ppscore/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/ppscore/default.nix b/pkgs/development/python-modules/ppscore/default.nix
-index c817fc390ead..23d2cdddbd08 100644
+index 23d2cdddbd08..b87e0e4c9839 100644
 --- a/pkgs/development/python-modules/ppscore/default.nix
 +++ b/pkgs/development/python-modules/ppscore/default.nix
-@@ -9,7 +9,7 @@
- 
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, setuptools
+ , pandas
+ , pytestCheckHook
+ , pythonOlder
+@@ -10,17 +11,21 @@
  buildPythonPackage rec {
    pname = "ppscore";
--  version = "unstable-2021-11-25";
-+  version = "1.3.0";
-   format = "setuptools";
+   version = "1.3.0";
+-  format = "setuptools";
++  pyproject = true;
  
    disabled = pythonOlder "3.6";
-@@ -17,8 +17,8 @@ buildPythonPackage rec {
+ 
    src = fetchFromGitHub {
      owner = "8080labs";
-     repo = pname;
--    rev = "c9268c16b6305c5c38e2fe2fd84f43d97ec1aaca";
--    hash = "sha256-qiogjUgcLFauAMpVf2CKNC27c9xR9q7nY69n8/go1ms=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-gJStsL8fN17kvXO8EH/NHGIBelPknJzYw5WEvHsFooU=";
+-    repo = pname;
++    repo = "ppscore";
+     rev = "refs/tags/${version}";
+     hash = "sha256-gJStsL8fN17kvXO8EH/NHGIBelPknJzYw5WEvHsFooU=";
    };
  
++  nativeBuildInputs = [
++    setuptools
++  ];
++
    propagatedBuildInputs = [
+     pandas
+     scikit-learn
+@@ -37,6 +42,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python implementation of the Predictive Power Score (PPS)";
+     homepage = "https://github.com/8080labs/ppscore/";
++    changelog = "https://github.com/8080labs/ppscore/blob/${src.rev}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ evax ];
+   };

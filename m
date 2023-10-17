@@ -1,45 +1,156 @@
-From: "JulianJacobi" <JulianJacobi@users.noreply.github.com>
+From: "Julian Jacobi" <julian.jacobi@wobcom.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/prometheus-snmp-exporter: add generator options
-Date: Tue, 17 Oct 2023 10:47:03 +0000
-Message-ID: <261613@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/prometheus-snmp-exporter: add generator options
+Date: Tue, 17 Oct 2023 10:47:04 +0000
+Message-ID: <261613.patch.606ff6fdf60c@nixpkgs.nixlore.dev>
+In-Reply-To: <261613@nixpkgs.nixlore.dev>
+References: <261613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261613/commits/606ff6fdf60cfb39e45ee62f40b5160b7104d91a
 X-GitHub-Login: JulianJacobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-## Description of changes
 
 Add following options
   - services.prometheus.exporters.snmp.generator.configuration
   - services.prometheus.exporters.snmp.generator.configurationPath
   - services.promethesu.exporters.snmp.generator.mibDirs
 
-Allows users to use snmp-exporter's config file generator in nix build process. When generator options set run generator at build time to generate snmp-exporter config from generator config file and provided directories containing the corresponding MIB files.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Allows users to use snmp-exporter's config file generator in nix build
+process. When generator options set run generator at build time to
+generate snmp-exporter config from generator config file and provided
+directories containing the corresponding MIB files.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261613
-base-commit: 65d4bf9e2c3685785b22da0d69fde407e05ebec1
+ .../monitoring/prometheus/exporters.nix       |  2 +-
+ .../monitoring/prometheus/exporters/snmp.nix  | 81 ++++++++++++++++++-
+ 2 files changed, 79 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
+index 305f235054be..aa10f3a0ff47 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters.nix
+@@ -278,7 +278,7 @@ in
+       '';
+     } {
+       assertion = cfg.snmp.enable -> (
+-        (cfg.snmp.configurationPath == null) != (cfg.snmp.configuration == null)
++        ((cfg.snmp.configurationPath == null) != (cfg.snmp.configuration == null)) != ((cfg.snmp.generator.configurationPath == null) != (cfg.snmp.generator.configuration == null))
+       );
+       message = ''
+         Please ensure you have either `services.prometheus.exporters.snmp.configuration'
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/snmp.nix b/nixos/modules/services/monitoring/prometheus/exporters/snmp.nix
+index edc6e4b5022a..bd96b7fdbf27 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters/snmp.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters/snmp.nix
+@@ -12,7 +12,7 @@ in
+       type = types.nullOr types.path;
+       default = null;
+       description = lib.mdDoc ''
+-        Path to a snmp exporter configuration file. Mutually exclusive with 'configuration' option.
++        Path to a snmp exporter configuration file. Mutually exclusive with 'configuration', 'generator.configurationPath' and 'generator.configuration' options.
+       '';
+       example = literalExpression "./snmp.yml";
+     };
+@@ -21,7 +21,7 @@ in
+       type = types.nullOr types.attrs;
+       default = null;
+       description = lib.mdDoc ''
+-        Snmp exporter configuration as nix attribute set. Mutually exclusive with 'configurationPath' option.
++        Snmp exporter configuration as nix attribute set. Mutually exclusive with 'configurationPath' and 'generator.configuration' options.
+       '';
+       example = {
+         "default" = {
+@@ -33,6 +33,68 @@ in
+       };
+     };
+ 
++    generator = {
++      configurationPath = mkOption {
++        type = types.nullOr types.path;
++        default = null;
++        description = lib.mdDoc ''
++          Path to a snmp exporter configuration generator configuration. Mutually exclusive with 'configurationPath', 'configuration' and 'generator.configuration' options.
++        '';
++        example = literalExpression "./generator.yml";
++      };
++
++      configuration = mkOption {
++        type = types.nullOr types.attrs;
++        default = null;
++        description = lib.mdDoc ''
++          Snmp exporter configuration generator configuration as nix attribute set. Mutually exclusive with 'configurationPath', 'configuration' and 'generator.configurationPath' options.
++        '';
++        example = {
++          "modules" = {
++            "if_mib" = {
++              "walk" = [ "sysUpTime" "interfaces" "ifXTable" ];
++              "lookups" = [
++                {
++                  "source_indexes" = [ "ifIndex" ];
++                  "lookup" = "ifAlias";
++                }
++                {
++                  "source_indexes" = [ "ifIndex" ];
++                  "lookup" = "1.3.6.1.2.1.2.2.1.2";
++                }
++                {
++                  "source_indexes" = [ "ifIndex" ];
++                  "lookup" = "1.3.6.1.2.1.31.1.1.1.1";
++                }
++              ];
++              "overrides" = {
++                "ifAlias" = {
++                  "ignore" = true;
++                };
++                "ifDescr" = {
++                  "ignore" = true;
++                };
++                "ifName" = {
++                  "ignore" = true;
++                };
++                "ifType" = {
++                  "type" = "EnumAsInfo";
++                };
++              };
++            };
++          };
++        };
++      };
++
++      mibDirs = mkOption {
++        type = types.listOf types.path;
++        default = [];
++        description = lib.mdDoc ''
++          Snmp exporter configuration generator MIBs directories as list of paths.
++        '';
++      };
++    };
++
+     logFormat = mkOption {
+       type = types.enum ["logfmt" "json"];
+       default = "logfmt";
+@@ -50,9 +112,22 @@ in
+     };
+   };
+   serviceOpts = let
++    generatorConfigFile = if cfg.generator.configurationPath != null
++                          then cfg.generator.configurationPath
++                          else "${pkgs.writeText "snmp-exporter-generator.yml" (builtins.toJSON cfg.generator.configuration)}";
++
++    generatedConfigFile = pkgs.runCommand "snmp.yml" { MIBDIRS = concatStringsSep ":" cfg.generator.mibDirs; } ''
++      ln -s ${generatorConfigFile} ./generator.yml
++      ${pkgs.prometheus-snmp-exporter.outPath}/bin/generator generate && mv snmp.yml $out
++    '';
++
+     configFile = if cfg.configurationPath != null
+                  then cfg.configurationPath
+-                 else "${pkgs.writeText "snmp-exporter-conf.yml" (builtins.toJSON cfg.configuration)}";
++                 else (
++                   if cfg.configuration != null
++                   then "${pkgs.writeText "snmp-exporter-conf.yml" (builtins.toJSON cfg.configuration)}"
++                   else generatedConfigFile
++                 );
+     in {
+     serviceConfig = {
+       ExecStart = ''

@@ -1,38 +1,111 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fm-tune: migrate to by-name
-Date: Tue, 17 Oct 2023 04:11:19 +0000
-Message-ID: <261556@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fm-tune: migrate to by-name
+Date: Tue, 17 Oct 2023 04:11:20 +0000
+Message-ID: <261556.patch.ea8ed233faa9@nixpkgs.nixlore.dev>
+In-Reply-To: <261556@nixpkgs.nixlore.dev>
+References: <261556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261556/commits/ea8ed233faa9751b7ac54f7547e47de9e9c60e1a
 X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261556
-base-commit: 108a0952039146aefa1a03c911e88f7880cc0d3b
+ pkgs/applications/radio/fm-tune/default.nix | 32 ---------------------
+ pkgs/by-name/fm/fm-tune/package.nix         | 32 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 --
+ 3 files changed, 32 insertions(+), 34 deletions(-)
+ delete mode 100644 pkgs/applications/radio/fm-tune/default.nix
+ create mode 100644 pkgs/by-name/fm/fm-tune/package.nix
+
+diff --git a/pkgs/applications/radio/fm-tune/default.nix b/pkgs/applications/radio/fm-tune/default.nix
+deleted file mode 100644
+index 59c61dc4ed5b..000000000000
+--- a/pkgs/applications/radio/fm-tune/default.nix
++++ /dev/null
+@@ -1,32 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, pkg-config, liquid-dsp, soapysdr }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "fm-tune";
+-  version = "1.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "viraptor";
+-    repo = "fm_tune";
+-    rev = version;
+-    sha256 = "pwL2G1Ni1Ixw/N0diSoGGIoVrtmF92mWZ5i57OOvkX4=";
+-  };
+-
+-  nativeBuildInputs = [ pkg-config ];
+-
+-  buildInputs = [ liquid-dsp soapysdr ];
+-
+-  meta = with lib; {
+-    description = "Find initial calibration offset for SDR devices";
+-    longDescription = ''
+-      fm_tune finds the initial offset for calibrating an SDR device. This is
+-      based a given FM radio station frequency. The offset given by this tool is
+-      not precise, but can be useful as a starting point for other tools which
+-      cannot correct for very large errors.
+-    '';
+-    homepage = "https://github.com/viraptor/fm_tune";
+-    license = licenses.asl20;
+-    platforms = platforms.unix;
+-    maintainers = with maintainers; [ viraptor ];
+-    mainProgram = "fm_tune";
+-  };
+-}
+diff --git a/pkgs/by-name/fm/fm-tune/package.nix b/pkgs/by-name/fm/fm-tune/package.nix
+new file mode 100644
+index 000000000000..59c61dc4ed5b
+--- /dev/null
++++ b/pkgs/by-name/fm/fm-tune/package.nix
+@@ -0,0 +1,32 @@
++{ lib, stdenv, fetchFromGitHub, pkg-config, liquid-dsp, soapysdr }:
++
++stdenv.mkDerivation rec {
++  pname = "fm-tune";
++  version = "1.1";
++
++  src = fetchFromGitHub {
++    owner = "viraptor";
++    repo = "fm_tune";
++    rev = version;
++    sha256 = "pwL2G1Ni1Ixw/N0diSoGGIoVrtmF92mWZ5i57OOvkX4=";
++  };
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ liquid-dsp soapysdr ];
++
++  meta = with lib; {
++    description = "Find initial calibration offset for SDR devices";
++    longDescription = ''
++      fm_tune finds the initial offset for calibrating an SDR device. This is
++      based a given FM radio station frequency. The offset given by this tool is
++      not precise, but can be useful as a starting point for other tools which
++      cannot correct for very large errors.
++    '';
++    homepage = "https://github.com/viraptor/fm_tune";
++    license = licenses.asl20;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ viraptor ];
++    mainProgram = "fm_tune";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6441e432e539..c1ac7813dc01 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1846,8 +1846,6 @@ with pkgs;
+ 
+   fm = callPackage ../applications/file-managers/fm { };
+ 
+-  fm-tune = callPackage ../applications/radio/fm-tune { };
+-
+   fwbuilder = libsForQt5.callPackage ../tools/security/fwbuilder { };
+ 
+   hblock = callPackage ../tools/networking/hblock { };

@@ -1,60 +1,42 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.jinja2-git: refactor
-Date: Tue, 17 Oct 2023 04:51:25 +0000
-Message-ID: <261559.patch.ab78f5523e25@nixpkgs.nixlore.dev>
-In-Reply-To: <261559@nixpkgs.nixlore.dev>
-References: <261559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python311Packages.docx2python: unstable-2020-11-15 -> 2.11.0
+Date: Tue, 17 Oct 2023 04:52:06 +0000
+Message-ID: <261560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261559/commits/ab78f5523e25062da2f37cd2909eb48d06cb2625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261560
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/jinja2-git/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/jinja2-git/default.nix b/pkgs/development/python-modules/jinja2-git/default.nix
-index c4b7e6cde0fa..518f62c54030 100644
---- a/pkgs/development/python-modules/jinja2-git/default.nix
-+++ b/pkgs/development/python-modules/jinja2-git/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, pythonOlder
- , jinja2
- , poetry-core
- }:
-@@ -8,7 +9,9 @@
- buildPythonPackage rec {
-   pname = "jinja2-git";
-   version = "1.3.0";
--  format = "pyproject";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "wemake-services";
-@@ -18,12 +21,18 @@ buildPythonPackage rec {
-   };
- 
-   nativeBuildInputs = [ poetry-core ];
-+
-   propagatedBuildInputs = [ jinja2 ];
-+
-+  # the tests need to be run on the git repository
-+  doCheck = false;
-+
-   pythonImportsCheck = [ "jinja2_git" ];
- 
-   meta = with lib; {
-     homepage = "https://github.com/wemake-services/jinja2-git";
-     description = "Jinja2 extension to handle git-specific things";
-+    changelog = "https://github.com/wemake-services/jinja2-git/blob/${src.rev}/CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [ cpcloud ];
-   };
+Diff: https://github.com/ShayHill/docx2python/compare/21b2edafc0a01a6cfb73aefc61747a65917e2cad...2.11.0
+
+Changelog: https://github.com/ShayHill/docx2python/blob/2.11.0/CHANGELOG.md
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/261560
+base-commit: 28b90e27f8383189a7e2f02ba0164aa8ddad86dd

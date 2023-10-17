@@ -1,58 +1,27 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.pilkit: change the license to BSD3
-Date: Tue, 17 Oct 2023 06:58:28 +0000
-Message-ID: <261583.patch.8113dbcf2e25@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.pilkit: unstable-2022-02-17 -> 3.0
+Date: Tue, 17 Oct 2023 07:03:57 +0000
+Message-ID: <261583.c1765793395@nixpkgs.nixlore.dev>
 In-Reply-To: <261583@nixpkgs.nixlore.dev>
 References: <261583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261583/commits/8113dbcf2e2544236cba28d359cb32b809dd0a59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261583#issuecomment-1765793395
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and adopt `pyproject = true`
----
- pkgs/development/python-modules/pilkit/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 261583` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/pilkit/default.nix b/pkgs/development/python-modules/pilkit/default.nix
-index 2ca211f75c9c..76f6238349a5 100644
---- a/pkgs/development/python-modules/pilkit/default.nix
-+++ b/pkgs/development/python-modules/pilkit/default.nix
-@@ -5,12 +5,13 @@
- , pillow
- , pytestCheckHook
- , pythonOlder
-+, setuptools
- }:
- 
- buildPythonPackage rec {
-   pname = "pilkit";
-   version = "3.0";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-@@ -21,6 +22,10 @@ buildPythonPackage rec {
-     hash = "sha256-NmD9PFCkz3lz4AnGoQUpkt35q0zvDVm+kx7lVDFBcHk=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     pillow
-   ];
-@@ -44,7 +49,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "A collection of utilities and processors for the Python Imaging Library";
-     homepage = "https://github.com/matthewwithanm/pilkit/";
--    license = licenses.bsd0;
-+    license = licenses.bsd3;
-     maintainers = with maintainers; [ domenkozar ];
-   };
- }
+  2 packages failed to build:
+
+- sigal
+- sigal.dist
+
+  4 packages built:
+
+- python310Packages.pilkit
+- python310Packages.pilkit.dist
+- python311Packages.pilkit
+- python311Packages.pilkit.dist

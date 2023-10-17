@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] vscode-extensions: bumping some extensions
-Date: Tue, 17 Oct 2023 05:39:43 +0000
-Message-ID: <261464.merged.1697521183@nixpkgs.nixlore.dev>
-In-Reply-To: <261464@nixpkgs.nixlore.dev>
-References: <261464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tulip: 5.6.1 -> 5.7.2
+Date: Tue, 17 Oct 2023 05:48:32 +0000
+Message-ID: <261506.c1765711092@nixpkgs.nixlore.dev>
+In-Reply-To: <261506@nixpkgs.nixlore.dev>
+References: <261506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261464
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261506#issuecomment-1765711092
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f155c4d4fbdd33c0ed646abdd54716ac17c54149.
+Result of `nixpkgs-review pr 261506` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- tulip

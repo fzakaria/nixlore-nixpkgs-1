@@ -1,15 +1,27 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.05] erofs-utils: fix filesystem corruption issues
-Date: Tue, 17 Oct 2023 22:51:04 +0000
-Message-ID: <261738.merged.1697583064@nixpkgs.nixlore.dev>
-In-Reply-To: <261738@nixpkgs.nixlore.dev>
-References: <261738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.rust-lang.rust-analyzer 2023-07-31 -> 2023-10-16
+Date: Tue, 17 Oct 2023 22:51:19 +0000
+Message-ID: <261703.rc1362898825@nixpkgs.nixlore.dev>
+In-Reply-To: <261703.patch.a5f967b661d9@nixpkgs.nixlore.dev>
+References: <261703@nixpkgs.nixlore.dev> <261703.patch.a5f967b661d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261738
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261703#discussion_r1362898825
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 84c24bbbca16a50a5f50cf14799541e02c8bb6fe.
+> diff --git a/pkgs/applications/editors/vscode/extensions/rust-lang.rust-analyzer/default.nix b/pkgs/applications/editors/vscode/extensions/rust-lang.rust-analyzer/default.nix
+> @@ -39,9 +39,12 @@ let
+> [...]
+> -      jq moreutils esbuild
+> +      jq
+> +      moreutils
+> +      esbuild
+>        # Required by `keytar`, which is a dependency of `vsce`.
+> -      pkg-config libsecret
+> +      pkg-config
+> +      libsecret
+
+Maybe you could put these formatting changes in it's own commit, as they are not relevant to the update and clutters the diff?

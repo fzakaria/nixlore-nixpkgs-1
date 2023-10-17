@@ -1,46 +1,99 @@
-From: "jul1u5" <jul1u5@users.noreply.github.com>
+From: "Julius Marozas" <marozas.julius@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] key: 2.10.0 -> 2.12.1
-Date: Tue, 17 Oct 2023 03:27:41 +0000
-Message-ID: <261549@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] key: 2.10.0 -> 2.12.1
+Date: Tue, 17 Oct 2023 03:27:42 +0000
+Message-ID: <261549.patch.f555240fcecf@nixpkgs.nixlore.dev>
+In-Reply-To: <261549@nixpkgs.nixlore.dev>
+References: <261549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261549/commits/f555240fcecfd5bb35f189a08f2927130d4dea41
 X-GitHub-Login: jul1u5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Changelog:
-- [KeY-2.12.1](https://github.com/KeYProject/key/releases/tag/KEY-2.12.1)
-- [KeY-2.12.0](https://github.com/KeYProject/key/releases/tag/KeY-2.12.0)
-
-Changes in the derivaiton:
-- Added `--console plain` option to gradle invocations which disables the progress bar.
-- Changed gradle task from "build" to "assemble" (which effectively disables the tests). I couldn't make the tests works due to the [spotless](https://github.com/diffplug/spotless) plugin failing. Seems like, in the fixed output derivation (deps), `gradle classes testClasses` is not enough to cache plugin dependencies. More info on Java Gradle tasks is [here](https://docs.gradle.org/current/userguide/java_plugin.html#sec:java_tasks).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261549
-base-commit: 62b54d329292fb870b392296c82858b831fb10a4
+ .../science/logic/key/default.nix             | 25 +++++++++----------
+ 1 file changed, 12 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/key/default.nix b/pkgs/applications/science/logic/key/default.nix
+index 5a48abfc4aa4..b00d5680a6dd 100644
+--- a/pkgs/applications/science/logic/key/default.nix
++++ b/pkgs/applications/science/logic/key/default.nix
+@@ -1,7 +1,8 @@
+ { lib, stdenv
+ , fetchurl
+ , jdk
+-, gradle_7
++, gradle
++, git
+ , perl
+ , jre
+ , makeWrapper
+@@ -13,23 +14,23 @@
+ 
+ let
+   pname = "key";
+-  version = "2.10.0";
++  version = "2.12.1";
+   src = fetchurl {
+-    url = "https://www.key-project.org/dist/${version}/key-${version}-sources.tgz";
+-    sha256 = "1f201cbcflqd1z6ysrkh3mff5agspw3v74ybdc3s2lfdyz3b858w";
++    url = "https://github.com/KeYProject/key/archive/refs/tags/KEY-${version}.tar.gz";
++    sha256 = "sha256-yH64KZITKJuVVh9yVDp4rjS4KQg7ZL0txRZ497MfYq0=";
+   };
+-  sourceRoot = "key-${version}/key";
++  sourceRoot = "key-KEY-${version}";
+ 
+   # fake build to pre-download deps into fixed-output derivation
+   deps = stdenv.mkDerivation {
+     pname = "${pname}-deps";
+     inherit version src sourceRoot;
+-    nativeBuildInputs = [ gradle_7 perl ];
++    nativeBuildInputs = [ gradle perl git ];
+     buildPhase = ''
+       export GRADLE_USER_HOME=$(mktemp -d)
+       # https://github.com/gradle/gradle/issues/4426
+       ${lib.optionalString stdenv.isDarwin "export TERM=dumb"}
+-      gradle --no-daemon classes testClasses
++      gradle --console plain --no-daemon classes testClasses
+     '';
+     # perl code mavenizes pathes (com.squareup.okio/okio/1.13.0/a9283170b7305c8d92d25aff02a6ab7e45d06cbe/okio-1.13.0.jar -> com/squareup/okio/okio/1.13.0/okio-1.13.0.jar)
+     installPhase = ''
+@@ -39,14 +40,15 @@ let
+     '';
+     outputHashMode = "recursive";
+     outputHashAlgo = "sha256";
+-    outputHash = "sha256-GjBUwJxeyJA6vGrPQVtNpcHb4CJlNlY4kHt1PT21xjo=";
++    outputHash = "sha256-DiwqRCrgJtNYGrOABAHbmSyZcRzrFMtAmS+d0DaD6f4=";
+   };
+ in stdenv.mkDerivation rec {
+   inherit pname version src sourceRoot;
+ 
+   nativeBuildInputs = [
+     jdk
+-    gradle_7
++    gradle
++    git
+     makeWrapper
+     copyDesktopItems
+   ];
+@@ -65,9 +67,6 @@ in stdenv.mkDerivation rec {
+     })
+   ];
+ 
+-  # disable tests (broken on darwin)
+-  gradleAction = if stdenv.isDarwin then "assemble" else "build";
+-
+   buildPhase = ''
+     runHook preBuild
+ 
+@@ -78,7 +77,7 @@ in stdenv.mkDerivation rec {
+     sed -ie "s#repositories {#repositories { maven { url '${deps}' }#g" build.gradle
+     cat <(echo "pluginManagement { repositories { maven { url '${deps}' } } }") settings.gradle > settings_new.gradle
+     mv settings_new.gradle settings.gradle
+-    gradle --offline --no-daemon ${gradleAction}
++    gradle --console plain --offline --no-daemon assemble
+ 
+     runHook postBuild
+   '';

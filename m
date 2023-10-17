@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] indent: skip tests that can fail due to upstream bug 64751
-Date: Tue, 17 Oct 2023 05:29:10 +0000
-Message-ID: <261462.c1765694758@nixpkgs.nixlore.dev>
-In-Reply-To: <261462@nixpkgs.nixlore.dev>
-References: <261462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-support/php: fix support of vcs repositories
+Date: Tue, 17 Oct 2023 05:29:42 +0000
+Message-ID: <261413.merged.1697520582@nixpkgs.nixlore.dev>
+In-Reply-To: <261413@nixpkgs.nixlore.dev>
+References: <261413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261462#issuecomment-1765694758
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261413
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged fast, so we "lost" only about 3k succeeding builds.  `indent` is a huge rebuild on darwin.
+Merged into master as 54952f4668027b8768ebe0ec983c6bec45c856d1.

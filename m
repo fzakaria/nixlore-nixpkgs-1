@@ -1,15 +1,30 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] erofs-utils: fix filesystem corruption issues
-Date: Tue, 17 Oct 2023 20:43:57 +0000
-Message-ID: <261661.c1767146223@nixpkgs.nixlore.dev>
-In-Reply-To: <261661@nixpkgs.nixlore.dev>
-References: <261661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.adlfs: 2023.9.0 -> 2023.10.0
+Date: Tue, 17 Oct 2023 20:44:19 +0000
+Message-ID: <261710.c1767147169@nixpkgs.nixlore.dev>
+In-Reply-To: <261710@nixpkgs.nixlore.dev>
+References: <261710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261661#issuecomment-1767146223
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261710#issuecomment-1767147169
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yu-re-ka In your original log, it looks like the label can't be found. Weird. Maybe @hsiangkao can help?
+Result of `nixpkgs-review pr 261710` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  12 packages built:
+
+- browsr
+- browsr.dist
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- python310Packages.adlfs
+- python310Packages.adlfs.dist
+- python310Packages.dvc-azure
+- python310Packages.dvc-azure.dist
+- python311Packages.adlfs
+- python311Packages.adlfs.dist
+- python311Packages.dvc-azure
+- python311Packages.dvc-azure.dist

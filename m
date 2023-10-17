@@ -1,27 +1,27 @@
 From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] pmix_5: init at 5.0.1, {ucx,ucc,openmpi}: add rocm support
-Date: Tue, 17 Oct 2023 01:28:27 +0000
-Message-ID: <261315.rc1361409847@nixpkgs.nixlore.dev>
-In-Reply-To: <261315.rc1360914393@nixpkgs.nixlore.dev>
-References: <261315@nixpkgs.nixlore.dev> <261315.rc1360914393@nixpkgs.nixlore.dev>
+Date: Tue, 17 Oct 2023 01:29:29 +0000
+Message-ID: <261315.rc1361410272@nixpkgs.nixlore.dev>
+In-Reply-To: <261315.rc1360911679@nixpkgs.nixlore.dev>
+References: <261315@nixpkgs.nixlore.dev> <261315.rc1360911679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261315#discussion_r1361409847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261315#discussion_r1361410272
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -12440,17 +12444,73 @@ with pkgs;
+> diff --git a/pkgs/development/libraries/openmpi/default.nix b/pkgs/development/libraries/openmpi/default.nix
+> @@ -78,21 +98,11 @@ in stdenv.mkDerivation rec {
 > [...]
-> +    rocmSupport = false;
-> +    ucx = ucx-cuda;
-> +    ucc = ucc-cuda;
-> +  };
->  
-> -  outils = callPackage ../tools/misc/outils { };
-> +  # We need to use the 5.0.x branch until it is released
-> +  openmpi-rocm = (openmpi.overrideAttrs (final: prev: {
+> -
+> -    sed -i 's:compiler=.*:compiler=${targetPackages.stdenv.cc}/bin/${targetPackages.stdenv.cc.targetPrefix}c++:' \
+> -       $out/share/openmpi/mpic++-wrapper-data.txt
+> -  '' + lib.optionalString fortranSupport ''
+> -
+> -    sed -i 's:compiler=.*:compiler=${gfortran}/bin/${gfortran.targetPrefix}gfortran:'  \
+> -       $out/share/openmpi/mpifort-wrapper-data.txt
+> +    # Default compilers should be identical to the compilers at build time
 
-A separate file like pmix may be for the best. I kind of threw these overrides together.
+Weird. I thought I put ``2>/dev/null`` at the end. I'll fix that.

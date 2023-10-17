@@ -1,38 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.social-auth-app-django: 5.3.0 -> 5.4.0
-Date: Tue, 17 Oct 2023 22:35:27 +0000
-Message-ID: <261734.patch.69b41146f1d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python311Packages.social-auth-app-django: add changelog to meta
+Date: Tue, 17 Oct 2023 22:35:28 +0000
+Message-ID: <261734.patch.6679012e6656@nixpkgs.nixlore.dev>
 In-Reply-To: <261734@nixpkgs.nixlore.dev>
 References: <261734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261734/commits/69b41146f1d5bb64dfacc282de42a673320aa84a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261734/commits/6679012e6656a3b0e7e29c7278e8903e8bb1f3db
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/social-auth-app-django/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../social-auth-app-django/default.nix            | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/social-auth-app-django/default.nix b/pkgs/development/python-modules/social-auth-app-django/default.nix
-index ea35dfed1b16..c62cb9f5650a 100644
+index c62cb9f5650a..b9372f196a80 100644
 --- a/pkgs/development/python-modules/social-auth-app-django/default.nix
 +++ b/pkgs/development/python-modules/social-auth-app-django/default.nix
-@@ -2,13 +2,13 @@
+@@ -1,4 +1,10 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, social-auth-core, django, python }:
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, social-auth-core
++, django
++, python
++}:
  
  buildPythonPackage rec {
    pname = "social-auth-app-django";
--  version = "5.3.0";
-+  version = "5.4.0";
+@@ -15,7 +21,9 @@ buildPythonPackage rec {
+     social-auth-core
+   ];
  
-   src = fetchFromGitHub {
-     owner = "python-social-auth";
-     repo = "social-app-django";
-     rev = "refs/tags/${version}";
--    hash = "sha256-YJsE8YfLaUsBjwehheic6YG+6robWeBzKL3T7V0c8E8=";
-+    hash = "sha256-CZF1DA4UUnmGfdmWlBJ0zJIYx1E03a7Z7Y6WJNFU68M=";
+-  pythonImportsCheck = [ "social_django" ];
++  pythonImportsCheck = [
++    "social_django"
++  ];
+ 
+   nativeCheckInputs = [
+     django
+@@ -26,8 +34,9 @@ buildPythonPackage rec {
+   '';
+ 
+   meta = with lib; {
++    description = "Module for social authentication/registration mechanism";
+     homepage = "https://github.com/python-social-auth/social-app-django";
+-    description = "Python Social Auth - Application - Django";
++    changelog = "https://github.com/python-social-auth/social-app-django/blob/${version}/CHANGELOG.md";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ n0emis ];
    };
- 
-   propagatedBuildInputs = [

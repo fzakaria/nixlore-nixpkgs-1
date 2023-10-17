@@ -1,86 +1,38 @@
-From: "Madoura" <madouura@gmail.com>
+From: "JerrySM64" <JerrySM64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] rocmPackages.roctracer: make roctracer free again
-Date: Tue, 17 Oct 2023 06:37:35 +0000
-Message-ID: <261578.patch.6f3f5b64f2cb@nixpkgs.nixlore.dev>
-In-Reply-To: <261578@nixpkgs.nixlore.dev>
-References: <261578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxKernel.kernels.linux_zen: 6.5.7-zen1 -> 6.5.7-zen2
+Date: Tue, 17 Oct 2023 06:39:39 +0000
+Message-ID: <261579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261578/commits/6f3f5b64f2cb52294097f9b2b74762cb7776c95e
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261579
+X-GitHub-Login: JerrySM64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/torch/default.nix     | 3 +--
- pkgs/development/rocm-modules/5/default.nix           | 3 +--
- pkgs/development/rocm-modules/5/roctracer/default.nix | 6 ++----
- 3 files changed, 4 insertions(+), 8 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
-index 65131548e5db..9dcb9c6c266c 100644
---- a/pkgs/development/python-modules/torch/default.nix
-+++ b/pkgs/development/python-modules/torch/default.nix
-@@ -95,8 +95,7 @@ let
- 
-     paths = with rocmPackages; [
-       rocm-core clr rccl miopen miopengemm rocrand rocblas
--      rocsparse hipsparse rocthrust rocprim hipcub
--      roctracer # Unfree at the moment due to hsa-amd-aqlprofile hard dependency in rocprofiler
-+      rocsparse hipsparse rocthrust rocprim hipcub roctracer
-       rocfft rocsolver hipfft hipsolver hipblas
-       rocminfo rocm-thunk rocm-comgr rocm-device-libs
-       rocm-runtime clr.icd hipify
-diff --git a/pkgs/development/rocm-modules/5/default.nix b/pkgs/development/rocm-modules/5/default.nix
-index 6e263998dbe6..3229d7b077a0 100644
---- a/pkgs/development/rocm-modules/5/default.nix
-+++ b/pkgs/development/rocm-modules/5/default.nix
-@@ -111,8 +111,7 @@ in rec {
- 
-   # Needs GCC
-   roctracer = callPackage ./roctracer {
--    inherit rocmUpdateScript rocm-device-libs rocm-runtime rocprofiler clr;
--    inherit (llvm) clang;
-+    inherit rocmUpdateScript rocm-device-libs rocm-runtime clr;
-   };
- 
-   # Needs GCC
-diff --git a/pkgs/development/rocm-modules/5/roctracer/default.nix b/pkgs/development/rocm-modules/5/roctracer/default.nix
-index 41491bc22345..7be3ea0f7505 100644
---- a/pkgs/development/rocm-modules/5/roctracer/default.nix
-+++ b/pkgs/development/rocm-modules/5/roctracer/default.nix
-@@ -3,14 +3,13 @@
- , fetchFromGitHub
- , rocmUpdateScript
- , cmake
--, clang
- , clr
- , rocm-device-libs
--, rocprofiler
- , libxml2
- , doxygen
- , graphviz
- , gcc-unwrapped
-+, libbacktrace
- , rocm-runtime
- , python3Packages
- , buildDocs ? false # Nothing seems to be generated, so not making the output
-@@ -38,7 +37,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [
-     cmake
--    clang
-     clr
-   ] ++ lib.optionals buildDocs [
-     doxygen
-@@ -46,8 +44,8 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   buildInputs = [
--    rocprofiler
-     libxml2
-+    libbacktrace
-     python3Packages.python
-     python3Packages.cppheaderparser
-   ];
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/261579
+base-commit: fc67bfdcc71638ebb1373a47ebd72ee2c2822840

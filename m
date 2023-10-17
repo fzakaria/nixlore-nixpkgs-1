@@ -1,38 +1,153 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cpu-x: migrate to by-name
-Date: Tue, 17 Oct 2023 03:59:51 +0000
-Message-ID: <261555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cpu-x: migrate to by-name
+Date: Tue, 17 Oct 2023 03:59:52 +0000
+Message-ID: <261555.patch.48b03a940915@nixpkgs.nixlore.dev>
+In-Reply-To: <261555@nixpkgs.nixlore.dev>
+References: <261555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261555/commits/48b03a94091578e4f9bcf3d2bd06cc0e78585ca5
 X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261555
-base-commit: 108a0952039146aefa1a03c911e88f7880cc0d3b
+ pkgs/applications/misc/cpu-x/default.nix | 53 ------------------------
+ pkgs/by-name/cp/cpu-x/package.nix        | 53 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 -
+ 3 files changed, 53 insertions(+), 55 deletions(-)
+ delete mode 100644 pkgs/applications/misc/cpu-x/default.nix
+ create mode 100644 pkgs/by-name/cp/cpu-x/package.nix
+
+diff --git a/pkgs/applications/misc/cpu-x/default.nix b/pkgs/applications/misc/cpu-x/default.nix
+deleted file mode 100644
+index 5e15b860db3c..000000000000
+--- a/pkgs/applications/misc/cpu-x/default.nix
++++ /dev/null
+@@ -1,53 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, gtk3, ncurses
+-, libcpuid, pciutils, procps, wrapGAppsHook, nasm, makeWrapper
+-, opencl-headers, ocl-icd
+-, vulkan-headers, vulkan-loader, glfw
+-, libXdmcp, pcre, util-linux
+-, libselinux, libsepol
+-, libthai, libdatrie, libxkbcommon, libepoxy
+-, dbus, at-spi2-core
+-, libXtst
+-}:
+-
+-# Known issues:
+-# - The daemon can't be started from the GUI, because pkexec requires a shell
+-#   registered in /etc/shells. The nix's bash is not in there when running
+-#   cpu-x from nixpkgs.
+-
+-stdenv.mkDerivation rec {
+-  pname = "cpu-x";
+-  version = "5.0.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "X0rg";
+-    repo = "CPU-X";
+-    rev = "v${version}";
+-    sha256 = "sha256-mykN+E2ghp2+a06WLYXg9oaQQ2SJDyxIVQSUM00zrCo=";
+-  };
+-
+-  nativeBuildInputs = [ cmake pkg-config wrapGAppsHook nasm makeWrapper ];
+-  buildInputs = [
+-    gtk3 ncurses libcpuid pciutils procps
+-    vulkan-headers vulkan-loader glfw
+-    opencl-headers ocl-icd
+-    libXdmcp pcre util-linux
+-    libselinux libsepol
+-    libthai libdatrie libxkbcommon libepoxy
+-    dbus at-spi2-core
+-    libXtst
+-  ];
+-
+-  postInstall = ''
+-    wrapProgram $out/bin/cpu-x \
+-      --prefix PATH : ${lib.makeBinPath [ stdenv.cc ]} \
+-      --prefix LD_LIBRARY_PATH : ${vulkan-loader}/lib
+-  '';
+-
+-  meta = with lib; {
+-    description = "Free software that gathers information on CPU, motherboard and more";
+-    homepage = "https://thetumultuousunicornofdarkness.github.io/CPU-X";
+-    license = licenses.gpl3Plus;
+-    platforms = [ "x86_64-linux" ];
+-    maintainers = with maintainers; [ viraptor ];
+-  };
+-}
+diff --git a/pkgs/by-name/cp/cpu-x/package.nix b/pkgs/by-name/cp/cpu-x/package.nix
+new file mode 100644
+index 000000000000..5e15b860db3c
+--- /dev/null
++++ b/pkgs/by-name/cp/cpu-x/package.nix
+@@ -0,0 +1,53 @@
++{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, gtk3, ncurses
++, libcpuid, pciutils, procps, wrapGAppsHook, nasm, makeWrapper
++, opencl-headers, ocl-icd
++, vulkan-headers, vulkan-loader, glfw
++, libXdmcp, pcre, util-linux
++, libselinux, libsepol
++, libthai, libdatrie, libxkbcommon, libepoxy
++, dbus, at-spi2-core
++, libXtst
++}:
++
++# Known issues:
++# - The daemon can't be started from the GUI, because pkexec requires a shell
++#   registered in /etc/shells. The nix's bash is not in there when running
++#   cpu-x from nixpkgs.
++
++stdenv.mkDerivation rec {
++  pname = "cpu-x";
++  version = "5.0.0";
++
++  src = fetchFromGitHub {
++    owner = "X0rg";
++    repo = "CPU-X";
++    rev = "v${version}";
++    sha256 = "sha256-mykN+E2ghp2+a06WLYXg9oaQQ2SJDyxIVQSUM00zrCo=";
++  };
++
++  nativeBuildInputs = [ cmake pkg-config wrapGAppsHook nasm makeWrapper ];
++  buildInputs = [
++    gtk3 ncurses libcpuid pciutils procps
++    vulkan-headers vulkan-loader glfw
++    opencl-headers ocl-icd
++    libXdmcp pcre util-linux
++    libselinux libsepol
++    libthai libdatrie libxkbcommon libepoxy
++    dbus at-spi2-core
++    libXtst
++  ];
++
++  postInstall = ''
++    wrapProgram $out/bin/cpu-x \
++      --prefix PATH : ${lib.makeBinPath [ stdenv.cc ]} \
++      --prefix LD_LIBRARY_PATH : ${vulkan-loader}/lib
++  '';
++
++  meta = with lib; {
++    description = "Free software that gathers information on CPU, motherboard and more";
++    homepage = "https://thetumultuousunicornofdarkness.github.io/CPU-X";
++    license = licenses.gpl3Plus;
++    platforms = [ "x86_64-linux" ];
++    maintainers = with maintainers; [ viraptor ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6441e432e539..afb09cb2b686 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -559,8 +559,6 @@ with pkgs;
+ 
+   cpm-cmake = callPackage ../development/tools/cpm-cmake { };
+ 
+-  cpu-x = callPackage ../applications/misc/cpu-x { };
+-
+   crackle = callPackage ../tools/networking/crackle { };
+ 
+   crackql = callPackage ../tools/security/crackql { };

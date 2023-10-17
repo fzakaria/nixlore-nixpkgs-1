@@ -1,23 +1,43 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "josephst" <josephst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torch: relax CUDA version requirements
-Date: Tue, 17 Oct 2023 19:04:24 +0000
-Message-ID: <261656.rc1362629861@nixpkgs.nixlore.dev>
-In-Reply-To: <261656.patch.fedb6672ff64@nixpkgs.nixlore.dev>
-References: <261656@nixpkgs.nixlore.dev> <261656.patch.fedb6672ff64@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/lxc-container: use absolute path for ln in install-lxc-sbin-init.sh
+Date: Tue, 17 Oct 2023 19:05:24 +0000
+Message-ID: <261692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261656#discussion_r1362629861
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261692
+X-GitHub-Login: josephst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
-> @@ -111,7 +111,7 @@ let
->    brokenConditions = attrsets.filterAttrs (_: cond: cond) {
->      "CUDA and ROCm are not mutually exclusive" = cudaSupport && rocmSupport;
->      "CUDA is not targeting Linux" = cudaSupport && !stdenv.isLinux;
-> -    "Unsupported CUDA version" = cudaSupport && (cudaPackages.cudaMajorVersion != "11");
-> +    "Unsupported CUDA version" = cudaSupport && !(cudaPackages.cudaMajorVersion == "11" || cudaPackages.cudaMajorVersion == "12");
+Recent change to nixos-rebuild (https://github.com/NixOS/nixpkgs/pull/258571) adds systemd-run, which brings with it a cleaner environment (ie $PATH not available).
+Workaround: use absolute path for ln to avoid command-not-found error
 
-Maybe `!(builtins.elem cudaMajorVersion [ "11" "12" ])`
+Fixes #261691
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/261692
+base-commit: 9aa726b4481455bc8508e2721b0ee183e1ff7e47

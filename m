@@ -1,40 +1,31 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] CODEOWNERS: Fix check-by-name workflow file name
-Date: Tue, 17 Oct 2023 19:18:03 +0000
-Message-ID: <261698@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] CODEOWNERS: Fix check-by-name workflow file name
+Date: Tue, 17 Oct 2023 19:18:04 +0000
+Message-ID: <261698.patch.d67dae29ac83@nixpkgs.nixlore.dev>
+In-Reply-To: <261698@nixpkgs.nixlore.dev>
+References: <261698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261698/commits/d67dae29ac8356bd2202f9401f22397250f3e5b5
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-So that's why it's not pinging me! GitHub apparently didn't detect that as an invalid codeowners file..
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261698
-base-commit: 72e453f6ce9dc95f089c47a40034b647c5097553
+ .github/CODEOWNERS | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index ea2da0a5fe1f..6344ca3902ee 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -53,7 +53,7 @@
+ /pkgs/test/nixpkgs-check-by-name @infinisil
+ /pkgs/by-name/README.md @infinisil
+ /pkgs/top-level/by-name-overlay.nix @infinisil
+-/.github/workflows/check-by-name.nix @infinisil
++/.github/workflows/check-by-name.yml @infinisil
+ 
+ # Nixpkgs build-support
+ /pkgs/build-support/writers @lassulus @Profpatsch

@@ -1,35 +1,74 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "Lorenz Leutgeb" <lorenz@leutgeb.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] build-support/php: `phpDrv` in `nativeBuildInputs`
-Date: Tue, 17 Oct 2023 09:21:41 +0000
-Message-ID: <261595@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] build-support/php: `phpDrv` in `nativeBuildInputs`
+Date: Tue, 17 Oct 2023 09:21:42 +0000
+Message-ID: <261595.patch.e7076170f049@nixpkgs.nixlore.dev>
+In-Reply-To: <261595@nixpkgs.nixlore.dev>
+References: <261595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261595/commits/e7076170f04907a1b64a906ce16ba734f8bd5c27
 X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes NixOS/nixpkgs#261500
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md)) (does not apply)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261595
-base-commit: cb990a2783fb2e104a98d4f55530ff14a60a3ea4
+ pkgs/build-support/php/build-composer-project.nix    | 1 +
+ pkgs/build-support/php/build-composer-repository.nix | 1 +
+ pkgs/build-support/php/hooks/default.nix             | 5 ++---
+ 3 files changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/build-support/php/build-composer-project.nix b/pkgs/build-support/php/build-composer-project.nix
+index 1386fc6188c4..f244f5b6ac32 100644
+--- a/pkgs/build-support/php/build-composer-project.nix
++++ b/pkgs/build-support/php/build-composer-project.nix
+@@ -17,6 +17,7 @@ let
+       nativeBuildInputs = (previousAttrs.nativeBuildInputs or [ ]) ++ [
+         composer
+         composer-local-repo-plugin
++        phpDrv
+         phpDrv.composerHooks.composerInstallHook
+       ];
+ 
+diff --git a/pkgs/build-support/php/build-composer-repository.nix b/pkgs/build-support/php/build-composer-repository.nix
+index 55f427bbca72..9487b61e16cb 100644
+--- a/pkgs/build-support/php/build-composer-repository.nix
++++ b/pkgs/build-support/php/build-composer-repository.nix
+@@ -41,6 +41,7 @@ let
+       nativeBuildInputs = (previousAttrs.nativeBuildInputs or [ ]) ++ [
+         composer
+         composer-local-repo-plugin
++        phpDrv
+         phpDrv.composerHooks.composerRepositoryHook
+       ];
+ 
+diff --git a/pkgs/build-support/php/hooks/default.nix b/pkgs/build-support/php/hooks/default.nix
+index c19bc757581f..7b56cd6d8b80 100644
+--- a/pkgs/build-support/php/hooks/default.nix
++++ b/pkgs/build-support/php/hooks/default.nix
+@@ -3,7 +3,6 @@
+ , jq
+ , moreutils
+ , makeBinaryWrapper
+-, php
+ , cacert
+ , buildPackages
+ }:
+@@ -12,14 +11,14 @@
+   composerRepositoryHook = makeSetupHook
+     {
+       name = "composer-repository-hook.sh";
+-      propagatedBuildInputs = [ jq moreutils php cacert ];
++      propagatedBuildInputs = [ jq moreutils cacert ];
+       substitutions = { };
+     } ./composer-repository-hook.sh;
+ 
+   composerInstallHook = makeSetupHook
+     {
+       name = "composer-install-hook.sh";
+-      propagatedBuildInputs = [ jq makeBinaryWrapper moreutils php cacert ];
++      propagatedBuildInputs = [ jq makeBinaryWrapper moreutils cacert ];
+       substitutions = {
+         # Specify the stdenv's `diff` by abspath to ensure that the user's build
+         # inputs do not cause us to find the wrong `diff`.

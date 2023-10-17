@@ -1,10 +1,12 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lib: CA fixes
-Date: Tue, 17 Oct 2023 05:56:25 +0000
-Message-ID: <261571@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib: CA fixes
+Date: Tue, 17 Oct 2023 05:56:26 +0000
+Message-ID: <261571.patch.7fdddacda8b9@nixpkgs.nixlore.dev>
+In-Reply-To: <261571@nixpkgs.nixlore.dev>
+References: <261571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261571/commits/7fdddacda8b925c8014b8721cdf3459ecd407d46
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +18,9 @@ nix-repl> pkgs = import ./. { config = { contentAddressedByDefault = true; }; }
 nix-repl> toString pkgs.busybox
 "/083nm0nmzng04dzx05w8zbc4ha70674wc1slfbk09ng69a28fgg2"
 ```
+
 `iso.nix`
+
 ```
 { config, pkgs, ... }:
 {
@@ -27,35 +31,55 @@ nix-repl> toString pkgs.busybox
   nixpkgs.config.contentAddressedByDefault = true;
 }
 ```
+
 ```
 nix repl -I nixos-config=iso.nix --file ./nixos/.
 nix-repl> config.system.extraDependencies
   error: A definition for option `system.extraDependencies."[definition 1-entry 1]"' is not of type `path in the Nix store'. Definition values:
        - In `/nix/store/m90lvfa50gc7s1ysa9zzx2drdm10pmyc-source/nixos/modules/profiles/installation-device.nix': <derivation stdenv-linux>
 ```
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261571
-base-commit: 935f21595130a9336dbecc99d8577f18e4c65d0f
+ lib/strings.nix | 15 ++++++++++-----
+ lib/types.nix   |  2 +-
+ 2 files changed, 11 insertions(+), 6 deletions(-)
+
+diff --git a/lib/strings.nix b/lib/strings.nix
+index 628669d86bbd..fe1ca9efb9a7 100644
+--- a/lib/strings.nix
++++ b/lib/strings.nix
+@@ -993,12 +993,17 @@ rec {
+        => false
+   */
+   isStorePath = x:
+-    if isStringLike x then
+-      let str = toString x; in
+-      substring 0 1 str == "/"
+-      && dirOf str == storeDir
++    # Derivations can be assumed to be store paths
++    # When CA is used `toString bash` will give a path like "/1gbwc5nl0k01hg0n8ggqrgyz52babwivwyn01isd7cghw7bhd0kv"
++    if lib.isDerivation x then
++      true
+     else
+-      false;
++      if isStringLike x then
++        let str = toString x; in
++        substring 0 1 str == "/"
++        && dirOf str == storeDir
++      else
++        false;
+ 
+   /* Parse a string as an int. Does not support parsing of integers with preceding zero due to
+   ambiguity between zero-padded and octal numbers. See toIntBase10.
+diff --git a/lib/types.nix b/lib/types.nix
+index 5ffbecda5db3..07c66e986958 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -498,7 +498,7 @@ rec {
+       name = "pathInStore";
+       description = "path in the Nix store";
+       descriptionClass = "noun";
+-      check = x: isStringLike x && builtins.match "${builtins.storeDir}/[^.].*" (toString x) != null;
++      check = x: (isStringLike x && builtins.match "${builtins.storeDir}/[^.].*" (toString x) != null) || lib.isDerivation x;
+       merge = mergeEqualOption;
+     };
+ 

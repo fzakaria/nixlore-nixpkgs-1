@@ -1,40 +1,42 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openfpgaloader: add darwin support
-Date: Tue, 17 Oct 2023 10:55:24 +0000
-Message-ID: <261615@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openfpgaloader: add darwin support
+Date: Tue, 17 Oct 2023 10:55:25 +0000
+Message-ID: <261615.patch.ca5af55422f0@nixpkgs.nixlore.dev>
+In-Reply-To: <261615@nixpkgs.nixlore.dev>
+References: <261615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261615/commits/ca5af55422f01b819c2cb93d86e8ab132dc7818b
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Supersedes #240830.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261615
-base-commit: 65d4bf9e2c3685785b22da0d69fde407e05ebec1
+ pkgs/development/embedded/fpga/openfpgaloader/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/embedded/fpga/openfpgaloader/default.nix b/pkgs/development/embedded/fpga/openfpgaloader/default.nix
+index eb44e39c49a9..615000e6eec1 100644
+--- a/pkgs/development/embedded/fpga/openfpgaloader/default.nix
++++ b/pkgs/development/embedded/fpga/openfpgaloader/default.nix
+@@ -31,16 +31,16 @@ stdenv.mkDerivation (finalAttrs: {
+     hidapi
+     libftdi1
+     libusb1
+-    udev
+     zlib
++  ] ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform udev) [
++    udev
+   ];
+ 
+   meta = {
+-    broken = stdenv.isDarwin; # error: Package ‘systemd-253.6’ is not available on the requested Darwin platform.
+     description = "Universal utility for programming FPGAs";
+     homepage = "https://github.com/trabucayre/openFPGALoader";
+     license = lib.licenses.agpl3Only;
+     maintainers = with lib.maintainers; [ danderson ];
+-    platforms = lib.platforms.linux;
++    platforms = lib.platforms.unix;
+   };
+ })

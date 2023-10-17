@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.sonnet: also build the hunspell backend
-Date: Tue, 17 Oct 2023 20:51:45 +0000
-Message-ID: <261249.merged.1697575905@nixpkgs.nixlore.dev>
-In-Reply-To: <261249@nixpkgs.nixlore.dev>
-References: <261249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firewalk: init at 5.0
+Date: Tue, 17 Oct 2023 20:54:10 +0000
+Message-ID: <261547.r1683368614@nixpkgs.nixlore.dev>
+In-Reply-To: <261547@nixpkgs.nixlore.dev>
+References: <261547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261249
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261547#pullrequestreview-1683368614
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 699d03a2d132c54923afa7e95d5445543cf9fbb2.
+Approved.
+
+Ping me 24h to merge
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

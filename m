@@ -1,37 +1,36 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] roundcube: 1.6.3 -> 1.6.4
-Date: Tue, 17 Oct 2023 21:43:42 +0000
-Message-ID: <261725.patch.51eaa6521c80@nixpkgs.nixlore.dev>
-In-Reply-To: <261725@nixpkgs.nixlore.dev>
-References: <261725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python311Packages.angr: 9.2.72 -> 9.2.73
+Date: Tue, 17 Oct 2023 21:48:52 +0000
+Message-ID: <261719.c1767243346@nixpkgs.nixlore.dev>
+In-Reply-To: <261719@nixpkgs.nixlore.dev>
+References: <261719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261725/commits/51eaa6521c808f4588dbbee0cbccaba0a3d4a2eb
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261719#issuecomment-1767243346
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/roundcube/roundcubemail/releases/tag/1.6.4
----
- pkgs/servers/roundcube/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 261719` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/roundcube/default.nix b/pkgs/servers/roundcube/default.nix
-index 26dab5953811..a7e71c722fb5 100644
---- a/pkgs/servers/roundcube/default.nix
-+++ b/pkgs/servers/roundcube/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "roundcube";
--  version = "1.6.3";
-+  version = "1.6.4";
- 
-   src = fetchurl {
-     url = "https://github.com/roundcube/roundcubemail/releases/download/${version}/roundcubemail-${version}-complete.tar.gz";
--    sha256 = "sha256-XmDM1Q9i+wDEPTNewIqb2vvyvdAlUiVsxACZCLOa2Y8=";
-+    sha256 = "sha256-peq8fggo4CYYea7JCp1KbcAgPpiOFN4vk9bAYeZIkcg=";
-   };
- 
-   patches = [ ./0001-Don-t-resolve-symlinks-when-trying-to-find-INSTALL_P.patch ];
+  18 packages built:
+
+- python310Packages.archinfo
+- python310Packages.archinfo.dist
+- python311Packages.ailment
+- python311Packages.ailment.dist
+- python311Packages.angr
+- python311Packages.angr.dist
+- python311Packages.angrcli
+- python311Packages.angrcli.dist
+- python311Packages.angrop
+- python311Packages.angrop.dist
+- python311Packages.archinfo
+- python311Packages.archinfo.dist
+- python311Packages.claripy
+- python311Packages.claripy.dist
+- python311Packages.cle
+- python311Packages.cle.dist
+- python311Packages.pyvex
+- python311Packages.pyvex.dist

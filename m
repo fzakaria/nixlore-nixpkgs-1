@@ -1,38 +1,59 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] cargo-llvm-cov: 0.5.33 -> 0.5.35
-Date: Tue, 17 Oct 2023 14:18:41 +0000
-Message-ID: <261650@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] cargo-llvm-cov: 0.5.33 -> 0.5.34
+Date: Tue, 17 Oct 2023 14:18:42 +0000
+Message-ID: <261650.patch.5d3069812aa1@nixpkgs.nixlore.dev>
+In-Reply-To: <261650@nixpkgs.nixlore.dev>
+References: <261650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261650/commits/5d3069812aa1fc8462bd5bb43228c94c089da890
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261650
-base-commit: 4db9219553cedaf63134519d029dc24e24b4ea3d
+ pkgs/development/tools/rust/cargo-llvm-cov/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-llvm-cov/default.nix b/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
+index f591540785cd..3fb97e158ec2 100644
+--- a/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
++++ b/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
+@@ -25,7 +25,7 @@
+ 
+ let
+   pname = "cargo-llvm-cov";
+-  version = "0.5.33";
++  version = "0.5.34";
+ 
+   owner = "taiki-e";
+   homepage = "https://github.com/${owner}/${pname}";
+@@ -36,7 +36,7 @@ let
+   cargoLock = fetchurl {
+     name = "Cargo.lock";
+     url = "https://crates.io/api/v1/crates/${pname}/${version}/download";
+-    sha256 = "sha256-FDr1Yx2k9yTqnQbtkT8h8DErPe54/lswfbzZKM0Knpk=";
++    sha256 = "sha256-lPcJ266XeslaxGOb88RbmZKJrg0YlD4HGPqBEkr4bKI=";
+     downloadToTemp = true;
+     postFetch = ''
+       tar xzf $downloadedFile ${pname}-${version}/Cargo.lock
+@@ -54,7 +54,7 @@ rustPlatform.buildRustPackage {
+     inherit owner;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-nlrQIzQc63XdUqWiHFXqjwzzNhgpEba7Rw4VE1d0yBU=";
++    sha256 = "sha256-8F+ZH/BXVisX7upcpsA5IZrQdcXG9QCXxPQLBI0Cxu0=";
+   };
+ 
+   # Upstream doesn't include the lockfile so we need to add it back
+@@ -62,7 +62,7 @@ rustPlatform.buildRustPackage {
+     cp ${cargoLock} source/Cargo.lock
+   '';
+ 
+-  cargoSha256 = "sha256-etMpCnbdSzaZnlzGlVnTL84VxInYFpuA4xrt8qNqbsQ=";
++  cargoSha256 = "sha256-7zXLLF3HL6fA1DVwwilOZ9D+iCnRKvSORl6O0wd+vw0=";
+ 
+   # `cargo-llvm-cov` reads these environment variables to find these binaries,
+   # which are needed to run the tests

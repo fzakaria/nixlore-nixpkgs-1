@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_betterbird_102.15.1_=E2=86=92_115.3.2?=
-Date: Tue, 17 Oct 2023 13:51:53 +0000
-Message-ID: <261422.closed.1697550713@nixpkgs.nixlore.dev>
-In-Reply-To: <261422@nixpkgs.nixlore.dev>
-References: <261422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bibata-cursors: 2.0.3 -> 2.0.6; move to `pkgs/by-name` and fix `meta`
+Date: Tue, 17 Oct 2023 13:51:59 +0000
+Message-ID: <261532.c1766465622@nixpkgs.nixlore.dev>
+In-Reply-To: <261532@nixpkgs.nixlore.dev>
+References: <261532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261422
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261532#issuecomment-1766465622
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Meant to draft this, apologies

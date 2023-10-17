@@ -1,37 +1,41 @@
-From: "Anthony Roussel" <anthony@roussel.dev>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] autosuspend: add anthonyroussel to maintainers
-Date: Tue, 17 Oct 2023 22:42:18 +0000
-Message-ID: <261737.patch.3dcbe6436539@nixpkgs.nixlore.dev>
-In-Reply-To: <261737@nixpkgs.nixlore.dev>
-References: <261737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minecraftia: init at 1.0
+Date: Tue, 17 Oct 2023 22:44:56 +0000
+Message-ID: <261705.r1683589446@nixpkgs.nixlore.dev>
+In-Reply-To: <261705@nixpkgs.nixlore.dev>
+References: <261705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261737/commits/3dcbe6436539e3e3914541d0711b6eaeb72ac3f4
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261705#pullrequestreview-1683589446
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/autosuspend/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/autosuspend/default.nix b/pkgs/os-specific/linux/autosuspend/default.nix
-index 21cbbf9ef668..200021024aab 100644
---- a/pkgs/os-specific/linux/autosuspend/default.nix
-+++ b/pkgs/os-specific/linux/autosuspend/default.nix
-@@ -52,12 +52,12 @@ python3.pkgs.buildPythonApplication rec {
- 
-   doCheck = true;
- 
--  meta = with lib ; {
-+  meta = with lib; {
-     description = "A daemon to automatically suspend and wake up a system";
-     homepage = "https://autosuspend.readthedocs.io";
-     changelog = "https://github.com/languitar/autosuspend/releases/tag/v${version}";
-     license = licenses.gpl2Only;
--    maintainers = [ maintainers.bzizou ];
-+    maintainers = with maintainers; [ bzizou anthonyroussel ];
-     mainProgram = "autosuspend";
-     platforms = platforms.linux;
-   };
+First time in quite a while I haven't found anything to comment on. Good work!
+
+- [X] package path fits guidelines
+- [X] package name fits guidelines
+- [X] package version fits guidelines
+- [X] package build on x86_64-linux
+- [X] executables tested on x86_64-linux
+- [X] `meta.description` is set and fits guidelines
+- [X] `meta.license` fits upstream license
+- [X] `meta.platforms` is set
+- [X] `meta.maintainers` is set
+- [X] build time only dependencies are declared in `nativeBuildInputs`
+- [X] source is fetched using the appropriate function
+- [X] the list of `phases` is not overridden
+- [X] when a phase (like `installPhase`) is overridden it starts with `runHook preInstall` and ends with `runHook postInstall`.
+- [X] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed
+- [X] patches that are remotely available are fetched rather than vendored
+
+Result of `nixpkgs-review pr 261705` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- minecraftia
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>

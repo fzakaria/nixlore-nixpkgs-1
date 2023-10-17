@@ -1,22 +1,25 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.docx2python: unstable-2020-11-15 -> 2.11.0
-Date: Tue, 17 Oct 2023 06:01:16 +0000
-Message-ID: <261560.c1765722493@nixpkgs.nixlore.dev>
-In-Reply-To: <261560@nixpkgs.nixlore.dev>
-References: <261560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib: CA fixes
+Date: Tue, 17 Oct 2023 06:04:42 +0000
+Message-ID: <261571.rc1361548102@nixpkgs.nixlore.dev>
+In-Reply-To: <261571.patch.7fdddacda8b9@nixpkgs.nixlore.dev>
+References: <261571@nixpkgs.nixlore.dev> <261571.patch.7fdddacda8b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261560#issuecomment-1765722493
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261571#discussion_r1361548102
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 261560` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/lib/types.nix b/lib/types.nix
+> @@ -498,7 +498,7 @@ rec {
+>        name = "pathInStore";
+>        description = "path in the Nix store";
+>        descriptionClass = "noun";
+> -      check = x: isStringLike x && builtins.match "${builtins.storeDir}/[^.].*" (toString x) != null;
+> +      check = x: (isStringLike x && builtins.match "${builtins.storeDir}/[^.].*" (toString x) != null) || lib.isDerivation x;
 
-  4 packages built:
+Regex for here is a bit more complicated so help needed
 
-- python310Packages.docx2python
-- python310Packages.docx2python.dist
-- python311Packages.docx2python
-- python311Packages.docx2python.dist
+Here's a tester https://regex101.com/r/gnF7RQ/1

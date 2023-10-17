@@ -1,74 +1,38 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.openant: enable tests
-Date: Tue, 17 Oct 2023 06:47:41 +0000
-Message-ID: <261581.patch.d3201462f95b@nixpkgs.nixlore.dev>
-In-Reply-To: <261581@nixpkgs.nixlore.dev>
-References: <261581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] php/build-support: fix `diff` command and env. variables
+Date: Tue, 17 Oct 2023 06:49:51 +0000
+Message-ID: <261582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261581/commits/d3201462f95b91fe2d4ec45f124e1748146d76b9
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261582
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and add optional-dependencies
----
- .../python-modules/openant/default.nix        | 24 ++++++++++++++++++-
- 1 file changed, 23 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/openant/default.nix b/pkgs/development/python-modules/openant/default.nix
-index 7a2949264d3c..ed142826160b 100644
---- a/pkgs/development/python-modules/openant/default.nix
-+++ b/pkgs/development/python-modules/openant/default.nix
-@@ -1,8 +1,12 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, pythonOlder
- , setuptools
- , pyusb
-+, influxdb-client
-+, pyserial
-+, pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-@@ -10,6 +14,8 @@ buildPythonPackage rec {
-   version = "1.2.1";
-   pyproject = true;
- 
-+  disabled = pythonOlder "3.7";
-+
-   src = fetchFromGitHub {
-     owner = "Tigge";
-     repo = "openant";
-@@ -28,11 +34,27 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [ pyusb ];
- 
-+  passthru.optional-dependencies = {
-+    serial = [
-+      pyserial
-+    ];
-+    influx = [
-+      influxdb-client
-+    ];
-+  };
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "openant"
-+  ];
-+
-   meta = with lib; {
-     homepage = "https://github.com/Tigge/openant";
-     description = "ANT and ANT-FS Python Library";
-     license = licenses.mit;
--    platforms = platforms.unix;
-   };
- 
- }
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/261582
+base-commit: 22e61b14022b261a83fbb7e38c4b3c6760e840af

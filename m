@@ -1,43 +1,50 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] lib.licenses: nvidia*: add shortName-s
-Date: Tue, 17 Oct 2023 21:14:53 +0000
-Message-ID: <261720.patch.4eada881138c@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] cudaPackages: redist: EULA notice in the description
+Date: Tue, 17 Oct 2023 21:14:54 +0000
+Message-ID: <261720.patch.4b3fd5f65f4f@nixpkgs.nixlore.dev>
 In-Reply-To: <261720@nixpkgs.nixlore.dev>
 References: <261720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261720/commits/4eada881138c2dbac233b8cb49ae3c9f42e80cf2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261720/commits/4b3fd5f65f4f256b5b7916609b8ec4dc8a242250
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+...to be displayed on search.nixos.org &c; this is the same notice as
+included by conda-forge per agreement with nvidia; cf. comments in
+https://github.com/NixOS/nixpkgs/pull/76233
 ---
- lib/licenses.nix                                          | 1 +
- pkgs/development/libraries/science/math/cudnn/generic.nix | 1 +
- 2 files changed, 2 insertions(+)
+ .../cudatoolkit/redist/build-cuda-redist-package.nix       | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/lib/licenses.nix b/lib/licenses.nix
-index f8f596a66cdb..a90bab0b15dd 100644
---- a/lib/licenses.nix
-+++ b/lib/licenses.nix
-@@ -878,6 +878,7 @@ in mkLicense lset) ({
-   };
+diff --git a/pkgs/development/compilers/cudatoolkit/redist/build-cuda-redist-package.nix b/pkgs/development/compilers/cudatoolkit/redist/build-cuda-redist-package.nix
+index 4b0f57faffc9..1e4a3ab17855 100644
+--- a/pkgs/development/compilers/cudatoolkit/redist/build-cuda-redist-package.nix
++++ b/pkgs/development/compilers/cudatoolkit/redist/build-cuda-redist-package.nix
+@@ -39,7 +39,7 @@ let
+   inherit (lib.meta) getExe;
+   inherit (lib.strings) optionalString;
+ in
+-backendStdenv.mkDerivation {
++backendStdenv.mkDerivation (finalAttrs: {
+   # NOTE: Even though there's no actual buildPhase going on here, the derivations of the
+   # redistributables are sensitive to the compiler flags provided to stdenv. The patchelf package
+   # is sensitive to the compiler flags provided to stdenv, and we depend on it. As such, we are
+@@ -164,7 +164,8 @@ backendStdenv.mkDerivation {
+   outputSpecified = true;
  
-   nvidiaCuda = {
-+    shortName = "CUDA EULA";
-     fullName = "CUDA Toolkit End User License Agreement (EULA)";
-     url = "https://docs.nvidia.com/cuda/eula/index.html#cuda-toolkit-supplement-license-agreement";
-     free = false;
-diff --git a/pkgs/development/libraries/science/math/cudnn/generic.nix b/pkgs/development/libraries/science/math/cudnn/generic.nix
-index b34dbae336dc..b9f101d80fa3 100644
---- a/pkgs/development/libraries/science/math/cudnn/generic.nix
-+++ b/pkgs/development/libraries/science/math/cudnn/generic.nix
-@@ -154,6 +154,7 @@ in
-       homepage = "https://developer.nvidia.com/cudnn";
-       sourceProvenance = with sourceTypes; [binaryNativeCode];
-       license = {
-+        shortName = "cuDNN EULA";
-         fullName = "NVIDIA cuDNN Software License Agreement (EULA)";
-         url = "https://docs.nvidia.com/deeplearning/sdk/cudnn-sla/index.html#supplement";
-         free = false;
+   meta = {
+-    inherit description platforms;
++    inherit platforms;
++    description = "${description}. By downloading and using the packages you accept the terms and conditions of the ${finalAttrs.meta.license.shortName}";
+     license = lib.licenses.nvidiaCudaRedist // {
+       url = "https://developer.download.nvidia.com/compute/cuda/redist/${releaseAttrs.license_path or "${pname}/LICENSE.txt"}";
+     };
+@@ -174,4 +175,4 @@ backendStdenv.mkDerivation {
+     # causes Nix to prefer that output over the others if outputSpecified isn't set).
+     outputsToInstall = [ "out" ];
+   };
+-}
++})

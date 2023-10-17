@@ -1,40 +1,53 @@
-From: "j4ng5y" <j4ng5y@users.noreply.github.com>
+From: "Jordan Gregory" <jordan@j4ng5y.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] update go1.21 to 1.21.3
-Date: Tue, 17 Oct 2023 22:13:33 +0000
-Message-ID: <261730@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] update go1.21 to 1.21.3
+Date: Tue, 17 Oct 2023 22:13:34 +0000
+Message-ID: <261730.patch.e424f3e4f64a@nixpkgs.nixlore.dev>
+In-Reply-To: <261730@nixpkgs.nixlore.dev>
+References: <261730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261730/commits/e424f3e4f64a65d6f597da89a6c5a2e67df3f213
 X-GitHub-Login: j4ng5y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Signed-off-by: Jordan Gregory <jordan@j4ng5y.dev>
 
-Update Go_1_21 from go1.21.1 to go1.21.3
+add sha
 
-## Things done
+Signed-off-by: Jordan Gregory <jordan@j4ng5y.dev>
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+junk hash
 
+Signed-off-by: Jordan Gregory <jordan@j4ng5y.dev>
+
+real hash
+
+Signed-off-by: Jordan Gregory <jordan@j4ng5y.dev>
+
+lol
+
+Signed-off-by: Jordan Gregory <jordan@j4ng5y.dev>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261730
-base-commit: c5936544a8ea77706d11132a4226563e09b8b648
+ pkgs/development/compilers/go/1.21.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/go/1.21.nix b/pkgs/development/compilers/go/1.21.nix
+index e0562ad32b98..7806cf074438 100644
+--- a/pkgs/development/compilers/go/1.21.nix
++++ b/pkgs/development/compilers/go/1.21.nix
+@@ -46,11 +46,11 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "go";
+-  version = "1.21.1";
++  version = "1.21.3";
+ 
+   src = fetchurl {
+     url = "https://go.dev/dl/go${finalAttrs.version}.src.tar.gz";
+-    hash = "sha256-v6Nr916aHpy725q8+dFwfkeb06B4gKiuNWTK7lcRy5k=";
++    hash = "sha256-GG8rb4yLcE5paCGwmrIEGlwe4T3LwxVqE63PdZMe5Ig=";
+   };
+ 
+   strictDeps = true;

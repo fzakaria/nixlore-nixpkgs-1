@@ -1,77 +1,54 @@
 From: "Rebecca Kelly" <bk@ancilla.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/munin: fix key-context error when using extraAutoPlugins
-Date: Tue, 17 Oct 2023 02:09:56 +0000
-Message-ID: <261544.patch.313d1b7ebc09@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/munin: fix internAndFixPlugins mangling store paths
+Date: Tue, 17 Oct 2023 02:09:57 +0000
+Message-ID: <261544.patch.b78816eda2f1@nixpkgs.nixlore.dev>
 In-Reply-To: <261544@nixpkgs.nixlore.dev>
 References: <261544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261544/commits/313d1b7ebc09061a4b768ccf8145dfac1d7b8b96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261544/commits/b78816eda2f1d6cc6d2702b4d5ccf67bfd28c4b4
 X-GitHub-Login: ToxicFrog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If extraAutoPlugins contains values that carry context (e.g. it comes
-from a flake input), the keys generated from them using baseNameOf
-inherit that context and the config doesn't compile.
-
-This doesn't actually need to be an attrset anyways, so a bit of
-internal refactoring lets us fix this without changing the visible API.
+The previous implementation works fine when the plugins do not already
+contain store paths, which is the case for stuff from munin-contrib.
+However, for plugins generated via nix (e.g. with writeShellScriptBin),
+it tries to fix the paths in it which already point to the nix store,
+ruining everything.
 ---
- nixos/modules/services/monitoring/munin.nix | 23 +++++++++------------
- 1 file changed, 10 insertions(+), 13 deletions(-)
+ nixos/modules/services/monitoring/munin.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
 diff --git a/nixos/modules/services/monitoring/munin.nix b/nixos/modules/services/monitoring/munin.nix
-index f37f2689927e..34df7a2ff2d7 100644
+index 34df7a2ff2d7..90a51181ac30 100644
 --- a/nixos/modules/services/monitoring/munin.nix
 +++ b/nixos/modules/services/monitoring/munin.nix
-@@ -83,14 +83,15 @@ let
-   # Copy one Munin plugin into the Nix store with a specific name.
-   # This is suitable for use with plugins going directly into /etc/munin/plugins,
-   # i.e. munin.extraPlugins.
--  internOnePlugin = name: path:
-+  internOnePlugin = { name, path }:
-     "cp -a '${path}' '${name}'";
- 
-   # Copy an entire tree of Munin plugins into a single directory in the Nix
--  # store, with no renaming.
--  # This is suitable for use with munin-node-configure --suggest, i.e.
--  # munin.extraAutoPlugins.
--  internManyPlugins = name: path:
-+  # store, with no renaming. The output is suitable for use with
-+  # munin-node-configure --suggest, i.e. munin.extraAutoPlugins.
-+  # Note that this flattens the input; this is intentional, as
-+  # munin-node-configure won't recurse into subdirectories.
-+  internManyPlugins = path:
-     "find '${path}' -type f -perm /a+x -exec cp -a -t . '{}' '+'";
+@@ -96,15 +96,23 @@ let
  
    # Use the appropriate intern-fn to copy the plugins into the store and patch
-@@ -99,8 +100,7 @@ let
+   # them afterwards in an attempt to get them to run on NixOS.
++  # This is a bit hairy because we can't just fix shebangs; lots of munin plugins
++  # hardcode paths like /sbin/mount rather than trusting $PATH, so we have to
++  # look for and update those throughout the script. At the same time, if the
++  # plugin comes from a package that is already nixified, we don't want to
++  # rewrite paths like /nix/store/foo/sbin/mount.
++  # For now we make the simplifying assumption that no file will contain lines
++  # which mix store paths and FHS paths, and thus run our substitution only on
++  # lines which do not contain store paths.
+   internAndFixPlugins = name: intern-fn: paths:
      pkgs.runCommand name {} ''
        mkdir -p "$out"
        cd "$out"
--      ${lib.concatStringsSep "\n"
--          (lib.attrsets.mapAttrsToList intern-fn paths)}
-+      ${lib.concatStringsSep "\n" (map intern-fn paths)}
+       ${lib.concatStringsSep "\n" (map intern-fn paths)}
        chmod -R u+w .
-       find . -type f -exec sed -E -i '
-         s,(/usr)?/s?bin/,/run/current-system/sw/bin/,g
-@@ -111,14 +111,11 @@ let
-   # you can just refer to them by name rather than needing to include a copy
-   # of munin-contrib in your nixos configuration.
-   extraPluginDir = internAndFixPlugins "munin-extra-plugins.d"
--    internOnePlugin nodeCfg.extraPlugins;
-+    internOnePlugin
-+    (lib.attrsets.mapAttrsToList (k: v: { name = k; path = v; }) nodeCfg.extraPlugins);
+-      find . -type f -exec sed -E -i '
+-        s,(/usr)?/s?bin/,/run/current-system/sw/bin/,g
+-      ' '{}' '+'
++      ${pkgs.findutils}/bin/find . -type f -exec ${pkgs.gnused}/bin/sed -E -i "
++        \%''${NIX_STORE}/%! s,(/usr)?/s?bin/,/run/current-system/sw/bin/,g
++      " '{}' '+'
+     '';
  
-   extraAutoPluginDir = internAndFixPlugins "munin-extra-auto-plugins.d"
--    internManyPlugins
--    (builtins.listToAttrs
--      (map
--        (path: { name = baseNameOf path; value = path; })
--        nodeCfg.extraAutoPlugins));
-+    internManyPlugins nodeCfg.extraAutoPlugins;
- 
-   customStaticDir = pkgs.runCommand "munin-custom-static-data" {} ''
-     cp -a "${pkgs.munin}/etc/opt/munin/static" "$out"
+   # TODO: write a derivation for munin-contrib, so that for contrib plugins

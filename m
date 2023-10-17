@@ -1,53 +1,40 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] minecraftia: init at 1.0
-Date: Tue, 17 Oct 2023 20:04:33 +0000
-Message-ID: <261705.patch.7e6d25866416@nixpkgs.nixlore.dev>
-In-Reply-To: <261705@nixpkgs.nixlore.dev>
-References: <261705@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] firefox-unwrapped: 118.0.1 -> 118.0.2
+Date: Tue, 17 Oct 2023 20:06:43 +0000
+Message-ID: <261706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261705/commits/7e6d2586641682d068bdcb5fbb0d2091ac6a388c
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261706
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/minecraftia/package.nix | 28 +++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
- create mode 100644 pkgs/by-name/mi/minecraftia/package.nix
+https://www.mozilla.org/en-US/firefox/118.0.2/releasenotes/
 
-diff --git a/pkgs/by-name/mi/minecraftia/package.nix b/pkgs/by-name/mi/minecraftia/package.nix
-new file mode 100644
-index 000000000000..584730ea8df3
---- /dev/null
-+++ b/pkgs/by-name/mi/minecraftia/package.nix
-@@ -0,0 +1,28 @@
-+{ lib, fetchzip, stdenvNoCC }:
-+
-+stdenvNoCC.mkDerivation {
-+  pname = "minecraftia";
-+  version = "1.0";
-+
-+  src = fetchzip {
-+    url = "https://fontlibrary.org/assets/downloads/minecraftia/71962a7e3d4a70435c030466a12f1d63/minecraftia.zip";
-+    hash = "sha256-AZFSts0GpBttbhl1LHMORiqqc9o7ZWhh5hbjhSnxAlA=";
-+    stripRoot = false;
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -D -m444 -t $out/share/fonts/truetype $src/Minecraftia.ttf
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://fontlibrary.org/en/font/minecraftia";
-+    description = "Cool Minecraft font";
-+    license = licenses.cc-by-sa-30;
-+    platforms = platforms.all;
-+    maintainers = with lib.maintainers; [ gepbird ];
-+  };
-+}
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/261706
+base-commit: 0c6f367b5eeb800bf38bb23426315c3db423fc84

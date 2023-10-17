@@ -1,31 +1,39 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] erofs-utils: fix filesystem corruption issues
-Date: Tue, 17 Oct 2023 18:31:43 +0000
-Message-ID: <261661.c1766952031@nixpkgs.nixlore.dev>
-In-Reply-To: <261661@nixpkgs.nixlore.dev>
-References: <261661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nushell: 0.85.0 -> 0.86.0
+Date: Tue, 17 Oct 2023 18:33:05 +0000
+Message-ID: <261685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261661#issuecomment-1766952031
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261685
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-# current nixos-unstable-small
-$ git checkout 982b24c40e743793c966b47b3bb3699881489ae0
-$ nix build -f . nixosTests.gitlab
-=> https://termbin.com/8y0ka # Structure needs cleaning
+## Description of changes
+https://www.nushell.sh/blog/2023-10-17-nushell_0_86.html#breaking-changes-toc
 
-# erofs-utils: fix filesystem corruption issues (This PR)
-$ git checkout 8b157ab1b572ab907644322a2590906da7d5ff21
-$ nix build -f . nixosTests.gitlab
-=> https://termbin.com/vylj # Timed out waiting for device /dev/disk/by-label/nix-store
+## Things done
 
-# revert to erofs-utils 1.6
-$ git checkout 982b24c40e743793c966b47b3bb3699881489ae0
-$ git revert --no-g --no-e 943da8b1a78bc1701666d9c6b34e555af4ac04b1
-=> https://termbin.com/vki2 # works fine
-```
-The erofs image generated with erofs-utils from this PR is broken in a different way than the one from master, but it is still broken, while the image generated with erofs-utils 1.6 works.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/261685
+base-commit: caf5ba6d92d748f683cc7b4176c55cc7b760c15d

@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.awscrt: 0.19.2 -> 0.19.3
-Date: Tue, 17 Oct 2023 19:12:45 +0000
-Message-ID: <261663.merged.1697569965@nixpkgs.nixlore.dev>
-In-Reply-To: <261663@nixpkgs.nixlore.dev>
-References: <261663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aws-lambda-builders: 1.37.0 -> 1.40.0
+Date: Tue, 17 Oct 2023 19:13:08 +0000
+Message-ID: <261658.r1683177909@nixpkgs.nixlore.dev>
+In-Reply-To: <261658@nixpkgs.nixlore.dev>
+References: <261658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261658#pullrequestreview-1683177909
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b21d82819db9e324b9a50e11629565316ca20c3.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

@@ -1,43 +1,68 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] etcher: 1.18.12 -> 1.19.3
-Date: Tue, 17 Oct 2023 11:46:13 +0000
-Message-ID: <261626@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] etcher: 1.18.12 -> 1.18.13
+Date: Tue, 17 Oct 2023 11:46:14 +0000
+Message-ID: <261626.patch.7586afc3194f@nixpkgs.nixlore.dev>
+In-Reply-To: <261626@nixpkgs.nixlore.dev>
+References: <261626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261626/commits/7586afc3194f6e1e1f26517c3b917be5e9be72f8
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/balena-io/etcher/releases/tag/v1.19.3
-
-1.18.13 doesn't work on my machine, nor on other distros: balena-io/etcher#4138
-1.19.0+ either: balena-io/etcher#4150
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261626
-base-commit: dd60e62b1a4326dd714ff815a4ced6c570d90385
+ pkgs/tools/misc/etcher/default.nix | 8 +++-----
+ pkgs/top-level/all-packages.nix    | 2 +-
+ 2 files changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/misc/etcher/default.nix b/pkgs/tools/misc/etcher/default.nix
+index 4b27f35cf53c..766e2fd3e13d 100644
+--- a/pkgs/tools/misc/etcher/default.nix
++++ b/pkgs/tools/misc/etcher/default.nix
+@@ -2,7 +2,6 @@
+ , stdenv
+ , fetchurl
+ , bash
+-, util-linux
+ , autoPatchelfHook
+ , dpkg
+ , makeWrapper
+@@ -12,11 +11,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "etcher";
+-  version = "1.18.12";
++  version = "1.18.13";
+ 
+   src = fetchurl {
+     url = "https://github.com/balena-io/etcher/releases/download/v${version}/balena-etcher_${version}_amd64.deb";
+-    hash = "sha256-Ucs187xTpbRJ7P32hCl8cHPxO3HCs44ZneAas043FXk=";
++    hash = "sha256-1lfm8RdmDJixx4i0ru8Isd9sHrpU6t6lZFKP9tPN5ig=";
+   };
+ 
+   # sudo-prompt has hardcoded binary paths on Linux and we patch them here
+@@ -24,8 +23,7 @@ stdenv.mkDerivation rec {
+   postPatch = ''
+     substituteInPlace opt/balenaEtcher/resources/app/generated/gui.js \
+       --replace '/usr/bin/pkexec' '/usr/bin/pkexec", "/run/wrappers/bin/pkexec' \
+-      --replace '/bin/bash' '${bash}/bin/bash' \
+-      --replace '"lsblk"' '"${util-linux}/bin/lsblk"'
++      --replace '/bin/bash' '${bash}/bin/bash'
+   '';
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 682b40f2a307..6acbd68aa142 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8051,7 +8051,7 @@ with pkgs;
+   esshader = callPackage ../tools/graphics/esshader { };
+ 
+   etcher = callPackage ../tools/misc/etcher {
+-    electron = electron_19;
++    electron = electron_25;
+   };
+ 
+   ethercalc = callPackage ../servers/web-apps/ethercalc { };

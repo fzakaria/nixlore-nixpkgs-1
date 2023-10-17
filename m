@@ -1,46 +1,60 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.jinja2-git: unstable-2021-07-20 -> 1.3.0
-Date: Tue, 17 Oct 2023 04:51:24 +0000
-Message-ID: <261559.patch.92c6003ad687@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.jinja2-git: refactor
+Date: Tue, 17 Oct 2023 04:51:25 +0000
+Message-ID: <261559.patch.ab78f5523e25@nixpkgs.nixlore.dev>
 In-Reply-To: <261559@nixpkgs.nixlore.dev>
 References: <261559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261559/commits/92c6003ad6877cdea48278684fca4f16ecfa86f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261559/commits/ab78f5523e25062da2f37cd2909eb48d06cb2625
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/wemake-services/jinja2-git/compare/c6d19b207eb6ac07182dc8fea35251d286c82512...1.3.0
-
-Changelog: https://github.com/wemake-services/jinja2-git/blob/1.3.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/jinja2-git/default.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ .../development/python-modules/jinja2-git/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/jinja2-git/default.nix b/pkgs/development/python-modules/jinja2-git/default.nix
-index 59b34f6a4fb3..c4b7e6cde0fa 100644
+index c4b7e6cde0fa..518f62c54030 100644
 --- a/pkgs/development/python-modules/jinja2-git/default.nix
 +++ b/pkgs/development/python-modules/jinja2-git/default.nix
-@@ -7,17 +7,14 @@
- 
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, pythonOlder
+ , jinja2
+ , poetry-core
+ }:
+@@ -8,7 +9,9 @@
  buildPythonPackage rec {
    pname = "jinja2-git";
--  version = "unstable-2021-07-20";
-+  version = "1.3.0";
-   format = "pyproject";
+   version = "1.3.0";
+-  format = "pyproject";
++  pyproject = true;
++
++  disabled = pythonOlder "3.7";
  
    src = fetchFromGitHub {
      owner = "wemake-services";
-     repo = "jinja2-git";
--    # this is master, we can't patch because of poetry.lock :(
--    # luckily, there appear to have been zero API changes since then, only
--    # dependency upgrades
--    rev = "c6d19b207eb6ac07182dc8fea35251d286c82512";
--    sha256 = "0yw0318w57ksn8azmdyk3zmyzfhw0k281fddnxyf4115bx3aph0g";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-XuN2L3/HLcZ/WPWiCtufDOmkxj+q4I6IOgjrGQHfNLk=";
+@@ -18,12 +21,18 @@ buildPythonPackage rec {
    };
  
    nativeBuildInputs = [ poetry-core ];
++
+   propagatedBuildInputs = [ jinja2 ];
++
++  # the tests need to be run on the git repository
++  doCheck = false;
++
+   pythonImportsCheck = [ "jinja2_git" ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/wemake-services/jinja2-git";
+     description = "Jinja2 extension to handle git-specific things";
++    changelog = "https://github.com/wemake-services/jinja2-git/blob/${src.rev}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ cpcloud ];
+   };

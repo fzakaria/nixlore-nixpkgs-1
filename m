@@ -1,64 +1,44 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.ppscore: refactor
-Date: Tue, 17 Oct 2023 06:34:24 +0000
-Message-ID: <261577.patch.d57b19b88b42@nixpkgs.nixlore.dev>
-In-Reply-To: <261577@nixpkgs.nixlore.dev>
-References: <261577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] rocmPackages: 5.7.0 -> 5.7.1
+Date: Tue, 17 Oct 2023 06:37:30 +0000
+Message-ID: <261578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261577/commits/d57b19b88b42057926d9c46df7c7222c02347836
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261578
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- adopt `pyproject = true`
-- add changelog to meta
----
- pkgs/development/python-modules/ppscore/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+## Description of changes
+Tracking: #197885
+Update the ROCm packages.
+Change ``rocmUpdateScript`` to use ``releases/latest`` by default.
+~~Preliminary support for ``config.rocmSupport`` - an analogue to ``config.cudaSupport``.~~
 
-diff --git a/pkgs/development/python-modules/ppscore/default.nix b/pkgs/development/python-modules/ppscore/default.nix
-index 23d2cdddbd08..b87e0e4c9839 100644
---- a/pkgs/development/python-modules/ppscore/default.nix
-+++ b/pkgs/development/python-modules/ppscore/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, setuptools
- , pandas
- , pytestCheckHook
- , pythonOlder
-@@ -10,17 +11,21 @@
- buildPythonPackage rec {
-   pname = "ppscore";
-   version = "1.3.0";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "8080labs";
--    repo = pname;
-+    repo = "ppscore";
-     rev = "refs/tags/${version}";
-     hash = "sha256-gJStsL8fN17kvXO8EH/NHGIBelPknJzYw5WEvHsFooU=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     pandas
-     scikit-learn
-@@ -37,6 +42,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python implementation of the Predictive Power Score (PPS)";
-     homepage = "https://github.com/8080labs/ppscore/";
-+    changelog = "https://github.com/8080labs/ppscore/blob/${src.rev}/CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [ evax ];
-   };
+resolves #261546, resolves #261551, resolves #261558, resolves #261561, resolves #261566, resolves #261575, resolves #261587, resolves #261592, resolves #261912, resolves #261916, resolves #261918,  resolves #261935, resolves #261921, resolves #261922, resolves #261928, resolves #261932
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/261578
+base-commit: f0363a57d312d8c9fbe0999a0a03bc902a8164d1

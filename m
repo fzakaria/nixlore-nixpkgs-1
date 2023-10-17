@@ -1,187 +1,38 @@
-From: "isabel" <isabel@isabelroses.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] thorium-browser: init at 117.0.5938.157
-Date: Tue, 17 Oct 2023 21:09:22 +0000
-Message-ID: <261718.patch.9061eb95a8ca@nixpkgs.nixlore.dev>
-In-Reply-To: <261718@nixpkgs.nixlore.dev>
-References: <261718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] python311Packages.angr: 9.2.72 -> 9.2.73
+Date: Tue, 17 Oct 2023 21:12:42 +0000
+Message-ID: <261719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261718/commits/9061eb95a8ca4bfd96ce7ddd24ba7afbac1c088a
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261719
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/th/thorium-browser/package.nix | 162 ++++++++++++++++++++
- 1 file changed, 162 insertions(+)
- create mode 100644 pkgs/by-name/th/thorium-browser/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/th/thorium-browser/package.nix b/pkgs/by-name/th/thorium-browser/package.nix
-new file mode 100644
-index 000000000000..d41566a4e454
---- /dev/null
-+++ b/pkgs/by-name/th/thorium-browser/package.nix
-@@ -0,0 +1,162 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  autoPatchelfHook,
-+  dpkg,
-+  wrapGAppsHook,
-+  alsa-lib,
-+  at-spi2-atk,
-+  at-spi2-core,
-+  cairo,
-+  cups,
-+  curl,
-+  dbus,
-+  expat,
-+  ffmpeg,
-+  fontconfig,
-+  freetype,
-+  glib,
-+  glibc,
-+  gtk3,
-+  gtk4,
-+  libcanberra,
-+  liberation_ttf,
-+  libexif,
-+  libglvnd,
-+  libkrb5,
-+  libnotify,
-+  libpulseaudio,
-+  libu2f-host,
-+  libva,
-+  libxkbcommon,
-+  mesa,
-+  nspr,
-+  nss,
-+  pango,
-+  pciutils,
-+  pipewire,
-+  qt6,
-+  speechd,
-+  udev,
-+  _7zz,
-+  vaapiVdpau,
-+  vulkan-loader,
-+  wayland,
-+  wget,
-+  xdg-utils,
-+  xfce,
-+  xorg,
-+}:
-+stdenv.mkDerivation rec {
-+  pname = "thorium-browser";
-+  version = "117.0.5938.157";
-+
-+  src = fetchurl {
-+    url = "https://github.com/Alex313031/thorium/releases/download/M${version}/thorium-browser_${version}_amd64.deb";
-+    hash = "sha256-muNBYP6832PmP0et9ESaRpd/BIwYZmwdkHhsMNBLQE4=";
-+  };
-+
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    dpkg
-+    wrapGAppsHook
-+    qt6.wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    stdenv.cc.cc.lib
-+    alsa-lib
-+    at-spi2-atk
-+    at-spi2-core
-+    cairo
-+    cups
-+    curl
-+    dbus
-+    expat
-+    ffmpeg
-+    fontconfig
-+    freetype
-+    glib
-+    glibc
-+    gtk3
-+    gtk4
-+    libcanberra
-+    liberation_ttf
-+    libexif
-+    libglvnd
-+    libkrb5
-+    libnotify
-+    libpulseaudio
-+    libu2f-host
-+    libva
-+    libxkbcommon
-+    mesa
-+    nspr
-+    nss
-+    qt6.qtbase
-+    pango
-+    pciutils
-+    pipewire
-+    speechd
-+    udev
-+    _7zz
-+    vaapiVdpau
-+    vulkan-loader
-+    wayland
-+    wget
-+    xdg-utils
-+    xfce.exo
-+    xorg.libxcb
-+    xorg.libX11
-+    xorg.libXcursor
-+    xorg.libXcomposite
-+    xorg.libXdamage
-+    xorg.libXext
-+    xorg.libXfixes
-+    xorg.libXi
-+    xorg.libXrandr
-+    xorg.libXrender
-+    xorg.libXtst
-+    xorg.libXxf86vm
-+  ];
-+
-+  autoPatchelfIgnoreMissingDeps = [
-+    "libQt5Widgets.so.5"
-+    "libQt5Gui.so.5"
-+    "libQt5Core.so.5"
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out
-+    cp -vr usr/* $out
-+    cp -vr etc $out
-+    cp -vr opt $out
-+    ln -sf $out/opt/chromium.org/thorium/thorium-browser $out/bin/thorium-browser
-+    substituteInPlace $out/share/applications/thorium-shell.desktop \
-+      --replace /usr/bin $out/bin \
-+      --replace /opt $out/opt
-+    substituteInPlace $out/share/applications/thorium-browser.desktop \
-+      --replace /usr/bin $out/bin \
-+      --replace StartupWMClass=thorium StartupWMClass=thorium-browser \
-+      --replace Icon=thorium-browser Icon=$out/opt/chromium.org/thorium/product_logo_256.png
-+    addAutoPatchelfSearchPath $out/chromium.org/thorium
-+    addAutoPatchelfSearchPath $out/chromium.org/thorium/lib
-+    substituteInPlace $out/opt/chromium.org/thorium/thorium-browser \
-+      --replace 'export LD_LIBRARY_PATH' "export LD_LIBRARY_PATH=\$LD_LIBRARY_PATH:${lib.makeLibraryPath buildInputs}:$out/chromium.org/thorium:$out/chromium.org/thorium/lib"
-+    makeWrapper "$out/opt/chromium.org/thorium/thorium-browser" "$out/bin/thorium-browser" \
-+      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Compiler-optimized Chromium fork";
-+    homepage = "https://thorium.rocks";
-+    sourceProvenance = with sourceTypes; [binaryNativeCode];
-+    maintainers = with maintainers; [isabelroses];
-+    license = licenses.bsd3;
-+    platforms = ["x86_64-linux"];
-+    mainProgram = "thorium-browser";
-+  };
-+}
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/261719
+base-commit: ae7ea401ed172891b2fff5d44ac372f93a68f4b9

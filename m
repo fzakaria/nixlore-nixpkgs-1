@@ -1,47 +1,49 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "Julian Stecklina" <js@alien8.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] erofs-utils: fix filesystem corruption issues
-Date: Tue, 17 Oct 2023 15:19:03 +0000
-Message-ID: <261661@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] erofs-utils: fix filesystem corruption issues
+Date: Tue, 17 Oct 2023 15:19:04 +0000
+Message-ID: <261661.patch.8b157ab1b572@nixpkgs.nixlore.dev>
+In-Reply-To: <261661@nixpkgs.nixlore.dev>
+References: <261661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261661/commits/8b157ab1b572ab907644322a2590906da7d5ff21
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 When packaging a Nix store, erofs hits a bug in version 1.7:
-```
+
  [36640.475349] erofs: (device loop0): erofs_read_inode: bogus i_mode (0) @ nid 0
  cannot access '.../-tzdata-2023c/share/zoneinfo/Brazil/Acre': Structure needs cleaning
-```
+
 Backport the fix from erofs master.
-
-Fixes #261394.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261661
-base-commit: 9183ed1b95df5103af274445b5f75c73ed398a1c
+ pkgs/tools/filesystems/erofs-utils/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/filesystems/erofs-utils/default.nix b/pkgs/tools/filesystems/erofs-utils/default.nix
+index 163439c903ed..68dd0b9fc26c 100644
+--- a/pkgs/tools/filesystems/erofs-utils/default.nix
++++ b/pkgs/tools/filesystems/erofs-utils/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, autoreconfHook, pkg-config, fuse, util-linux, lz4, zlib
++{ lib, stdenv, fetchurl, fetchpatch, autoreconfHook, pkg-config, fuse, util-linux, lz4, zlib
+ , fuseSupport ? stdenv.isLinux
+ }:
+ 
+@@ -13,6 +13,14 @@ stdenv.mkDerivation rec {
+     hash = "sha256-tutSm7Qj6y3XecnanCYyhVSItLkeI1U6Mc4j8Rycziw=";
+   };
+ 
++  patches = [
++    # Fixes #261394. Can be dropped with the next erofs version.
++    (fetchpatch {
++      url = "https://github.com/erofs/erofs-utils/commit/8cbc205185a18b9510f4c1fbd54957354f696321.patch";
++      hash = "sha256-CQ5hxav5+HGnBVJW66St9FaVgkuqhkv89rjC/4cmXLs=";
++    })
++  ];
++
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
+   buildInputs = [ util-linux lz4 zlib ]
+     ++ lib.optionals fuseSupport [ fuse ];

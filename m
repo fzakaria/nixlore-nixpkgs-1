@@ -1,50 +1,16 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] geda: drop xorn
-Date: Tue, 17 Oct 2023 08:20:53 +0000
-Message-ID: <261588.patch.773a8314ef05@nixpkgs.nixlore.dev>
-In-Reply-To: <261588@nixpkgs.nixlore.dev>
-References: <261588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] rocmPackages: 5.7.0 -> 5.7.1
+Date: Tue, 17 Oct 2023 08:23:53 +0000
+Message-ID: <261578.c1765916990@nixpkgs.nixlore.dev>
+In-Reply-To: <261578@nixpkgs.nixlore.dev>
+References: <261578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261588/commits/773a8314ef05364d856e46299722a9d849aacf8b
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261578#issuecomment-1765916990
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/electronics/geda/default.nix             | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/science/electronics/geda/default.nix b/pkgs/applications/science/electronics/geda/default.nix
-index 775bae981339..160928633a3c 100644
---- a/pkgs/applications/science/electronics/geda/default.nix
-+++ b/pkgs/applications/science/electronics/geda/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, groff, pkg-config, python2, guile, gtk2, flex, gawk, perl }:
-+{ lib, stdenv, fetchurl, fetchpatch, autoreconfHook, groff, pkg-config, guile, gtk2, flex, gawk, perl }:
- 
- stdenv.mkDerivation rec {
-   pname = "geda";
-@@ -9,12 +9,20 @@ stdenv.mkDerivation rec {
-     hash = "sha256-6GKrJBUoU4+jvuJzkmH1aAERArYMXjmi8DWGY8BCyKQ=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "geda-1.10.2-drop-xorn.patch";
-+      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/sci-electronics/geda/files/geda-1.10.2-drop-xorn.patch?id=5589cc7bc6c4f18f75c40725a550b8d76e7f5ca1";
-+      hash = "sha256-jPQaHjEDwCEfZqDGku+xyIMl5WlWlVcpPv1W6Xf8Grs=";
-+    })
-+  ];
-+
-   configureFlags = [
-     "--disable-update-xdg-database"
-     "--without-libfam"
-   ];
- 
--  nativeBuildInputs = [ groff pkg-config python2 ];
-+  nativeBuildInputs = [ autoreconfHook groff pkg-config ];
-   buildInputs = [ guile gtk2 flex gawk perl ];
- 
-   meta = with lib; {
+The gentoo guys are/were talking about [replacing ``rocprofiler``](https://wiki.gentoo.org/wiki/Rocprofiler#Performance_Counters) with [radeon_compute_profiler](https://github.com/GPUOpen-Tools/radeon_compute_profiler), which apparently has deprecated ``rocprofiler``, despite ``rocprofiler`` having more recent commits.
+In the meantime, in another PR, I'll see what I can do about a patch for ``rocprofiler``, so we can at least by default not have to include ``hsa-amd-aqlprofile``.

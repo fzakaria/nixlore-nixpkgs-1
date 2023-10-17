@@ -1,36 +1,52 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dbrgn" <dbrgn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python311Packages.angr: 9.2.72 -> 9.2.73
-Date: Tue, 17 Oct 2023 21:48:52 +0000
-Message-ID: <261719.c1767243346@nixpkgs.nixlore.dev>
-In-Reply-To: <261719@nixpkgs.nixlore.dev>
-References: <261719@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/networkd: add netdev bridge config section
+Date: Tue, 17 Oct 2023 21:49:52 +0000
+Message-ID: <261726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261719#issuecomment-1767243346
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261726
+X-GitHub-Login: dbrgn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 261719` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  18 packages built:
+The `[Bridge]` section in the netdev config was entirely missing.
 
-- python310Packages.archinfo
-- python310Packages.archinfo.dist
-- python311Packages.ailment
-- python311Packages.ailment.dist
-- python311Packages.angr
-- python311Packages.angr.dist
-- python311Packages.angrcli
-- python311Packages.angrcli.dist
-- python311Packages.angrop
-- python311Packages.angrop.dist
-- python311Packages.archinfo
-- python311Packages.archinfo.dist
-- python311Packages.claripy
-- python311Packages.claripy.dist
-- python311Packages.cle
-- python311Packages.cle.dist
-- python311Packages.pyvex
-- python311Packages.pyvex.dist
+Option validation information taken from systemd 253 man page `systemd.netdev(5)`.
+
+The only value for which I did not add validation is `DefaultPVID`, since this accepts an integer in the range 1...4094 or the string "none". I did not find out how to do that kind of validation.
+
+It might be worthwhile to backport this change to the current stable release (if possible), since right now bridge port VLAN PVID config cannot be set at all on NixOS if `VLANFiltering` cannot be enabled in the netdev.
+
+## Things done
+
+I did not test the change, since I do not know how to do it. However, the change was fairly mechanical copy-paste & edit, so testing in CI might be suffficient(?).
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+## Other notes
+
+This is my first nixos/nixpkgs contribution, let me know if I overlooked something in the contribution guidelines!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/261726
+base-commit: 928882261e573c62d246a3a157b69af940ae1b4c

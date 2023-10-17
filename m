@@ -1,46 +1,47 @@
-From: "Greg Pfeil" <greg@technomadic.org>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Expose some additional nixosModules
-Date: Tue, 17 Oct 2023 15:13:27 +0000
-Message-ID: <261660.patch.a9aec83148d3@nixpkgs.nixlore.dev>
-In-Reply-To: <261660@nixpkgs.nixlore.dev>
-References: <261660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] erofs-utils: fix filesystem corruption issues
+Date: Tue, 17 Oct 2023 15:19:03 +0000
+Message-ID: <261661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261660/commits/a9aec83148d3a583d4d0c97ca59e47c84c4da956
-X-GitHub-Login: sellout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261661
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are “general” modules that provide options without config and are already
-relied on by other projects (such as home-manager). Exposing them this way makes
-them an explicit part of the nixpkgs flake interface and can allow other
-projects to use, e.g.,
+## Description of changes
 
-    nixpkgs.nixosModules.assertions
+When packaging a Nix store, erofs hits a bug in version 1.7:
+```
+ [36640.475349] erofs: (device loop0): erofs_read_inode: bogus i_mode (0) @ nid 0
+ cannot access '.../-tzdata-2023c/share/zoneinfo/Brazil/Acre': Structure needs cleaning
+```
+Backport the fix from erofs master.
 
-rather than something like
+Fixes #261394.
 
-    (pkgs.path + "/nixos/modules/misc/assertions.nix")
+## Things done
 
-which is bad not only because it treats the directory structure of nixpkgs as an
-interface, but also because it shouldn’t be necessary to have `pkgs` at the
-point modules are loaded (as opposed to when they are applied).
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- flake.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/flake.nix b/flake.nix
-index fa00bffcdf92..8716fd16b4e3 100644
---- a/flake.nix
-+++ b/flake.nix
-@@ -56,6 +56,9 @@
-       legacyPackages = forAllSystems (system: import ./. { inherit system; });
- 
-       nixosModules = {
-+        assertions = ./nixos/modules/misc/assertions.nix;
-+        lib = ./nixos/modules/misc/lib.nix;
-+        meta = ./nixos/modules/misc/meta.nix;
-         notDetected = ./nixos/modules/installer/scan/not-detected.nix;
- 
-         /*
+GitHub: https://github.com/NixOS/nixpkgs/pull/261661
+base-commit: 9183ed1b95df5103af274445b5f75c73ed398a1c

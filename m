@@ -1,15 +1,25 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: php: `buildComposerProject` using wrong PHP package?
-Date: Tue, 17 Oct 2023 06:51:39 +0000
-Message-ID: <261500.c1765777627@nixpkgs.nixlore.dev>
-In-Reply-To: <261500@nixpkgs.nixlore.dev>
-References: <261500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] telepathy-*: add darwin support
+Date: Tue, 17 Oct 2023 07:25:17 +0000
+Message-ID: <261511.c1765821429@nixpkgs.nixlore.dev>
+In-Reply-To: <261511@nixpkgs.nixlore.dev>
+References: <261511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261500#issuecomment-1765777627
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261511#issuecomment-1765821429
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While trying to understand this issue, I found another one and I fixed it here: https://github.com/NixOS/nixpkgs/pull/261582
+Result of `nixpkgs-review pr 261511` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages built:
+
+- telepathy-gabble
+- telepathy-haze
+- telepathy-idle
+- telepathy-logger
+- telepathy-mission-control
+- telepathy-mission-control.dev
+- telepathy-mission-control.lib

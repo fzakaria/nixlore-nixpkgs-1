@@ -1,17 +1,19 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-loki: 2.9.1 -> 2.9.2
-Date: Tue, 17 Oct 2023 11:03:10 +0000
-Message-ID: <261606.r1682024036@nixpkgs.nixlore.dev>
-In-Reply-To: <261606@nixpkgs.nixlore.dev>
-References: <261606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tracy: 0.9.1 -> 0.10 + build and install more
+Date: Tue, 17 Oct 2023 11:03:26 +0000
+Message-ID: <261589.c1766183909@nixpkgs.nixlore.dev>
+In-Reply-To: <261589@nixpkgs.nixlore.dev>
+References: <261589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261606#pullrequestreview-1682024036
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261589#issuecomment-1766183909
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 261589` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
+  1 package built:
+
+- tracy

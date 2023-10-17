@@ -1,23 +1,18 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coursier: Fix LD path for libz.so.1
-Date: Tue, 17 Oct 2023 20:27:12 +0000
-Message-ID: <261616.rc1362727400@nixpkgs.nixlore.dev>
-In-Reply-To: <261616.rc1362208255@nixpkgs.nixlore.dev>
-References: <261616@nixpkgs.nixlore.dev> <261616.rc1362208255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vlang: weekly.2023.19 -> weekly.2023.42
+Date: Tue, 17 Oct 2023 20:31:06 +0000
+Message-ID: <261670.c1767124074@nixpkgs.nixlore.dev>
+In-Reply-To: <261670@nixpkgs.nixlore.dev>
+References: <261670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261616#discussion_r1362727400
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261670#issuecomment-1767124074
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/coursier/default.nix b/pkgs/development/tools/coursier/default.nix
-> @@ -33,6 +38,10 @@ stdenv.mkDerivation rec {
->      fi
->    '';
->  
-> +  postInstall = ''
-> +    wrapProgram $out/bin/cs --prefix "LD_LIBRARY_PATH" : "${libPath}"
+> > > I have made the same changes locally but when I try to build it with `nix-build -A vlang`. I got this:
+> > 
 
-Wait, I can't believe `autoPatchelfHook` can work. I'm going back to your previous commit.
+I don't know what changes you made but it's building `weekly-2023.28` which is not the version I've put in my build. Suggest you try using this build and report any errors if you still get them.

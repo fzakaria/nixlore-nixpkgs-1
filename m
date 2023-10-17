@@ -1,33 +1,31 @@
 From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] rocmPackages.rocmUpdateScript: use 'releases/latest' by default
-Date: Tue, 17 Oct 2023 06:37:31 +0000
-Message-ID: <261578.patch.57db0508e65f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] rocmPackages.rocm-cmake: no need to specify page/filter now
+Date: Tue, 17 Oct 2023 06:37:32 +0000
+Message-ID: <261578.patch.79b7cbd55d0f@nixpkgs.nixlore.dev>
 In-Reply-To: <261578@nixpkgs.nixlore.dev>
 References: <261578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261578/commits/57db0508e65f41ce9c248d67880d7d90b80fb686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261578/commits/79b7cbd55d0f0cf517069d6447227c1b9b11a1da
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/rocm-modules/5/update.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/rocm-modules/5/rocm-cmake/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/rocm-modules/5/update.nix b/pkgs/development/rocm-modules/5/update.nix
-index 1cc7e354d240..e20697675c11 100644
---- a/pkgs/development/rocm-modules/5/update.nix
-+++ b/pkgs/development/rocm-modules/5/update.nix
-@@ -5,8 +5,8 @@
- { name ? ""
- , owner ? ""
- , repo ? ""
--, page ? "releases?per_page=1"
--, filter ? ".[0].tag_name | split(\"-\") | .[1]"
-+, page ? "releases/latest"
-+, filter ? ".tag_name | split(\"-\") | .[1]"
- }:
+diff --git a/pkgs/development/rocm-modules/5/rocm-cmake/default.nix b/pkgs/development/rocm-modules/5/rocm-cmake/default.nix
+index 04ae947d3a4a..9e9cf3caf12e 100644
+--- a/pkgs/development/rocm-modules/5/rocm-cmake/default.nix
++++ b/pkgs/development/rocm-modules/5/rocm-cmake/default.nix
+@@ -22,8 +22,6 @@ stdenv.mkDerivation (finalAttrs: {
+     name = finalAttrs.pname;
+     owner = finalAttrs.src.owner;
+     repo = finalAttrs.src.repo;
+-    page = "releases?per_page=2";
+-    filter = ".[1].tag_name | split(\"-\") | .[1]";
+   };
  
- let
+   meta = with lib; {

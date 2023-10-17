@@ -1,39 +1,68 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: =?utf-8?q?Miguel_Madrid-Menc=C3=ADa?= <miguel.madrid.mencia@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coursier: Fix LD path for libz.so.1
-Date: Tue, 17 Oct 2023 11:10:26 +0000
-Message-ID: <261616@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coursier: Fix LD path for libz.so.1
+Date: Tue, 17 Oct 2023 11:10:27 +0000
+Message-ID: <261616.patch.2bffcc4f2843@nixpkgs.nixlore.dev>
+In-Reply-To: <261616@nixpkgs.nixlore.dev>
+References: <261616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261616/commits/2bffcc4f2843c297febed82384d5c7bc616d53da
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fix ~/.local/share/coursier/bin/.cs.aux: error while loading shared libraries: libz.so.1: cannot open shared object file: No such file or directory
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261616
-base-commit: 0c6f367b5eeb800bf38bb23426315c3db423fc84
+ pkgs/development/tools/coursier/default.nix | 22 +++++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/coursier/default.nix b/pkgs/development/tools/coursier/default.nix
+index f768064fbe87..61aec684a1ec 100644
+--- a/pkgs/development/tools/coursier/default.nix
++++ b/pkgs/development/tools/coursier/default.nix
+@@ -1,21 +1,34 @@
+ { lib, stdenv, fetchurl, makeWrapper, jre, writeScript, common-updater-scripts
+-, coreutils, git, gnused, nix, nixfmt }:
++, coreutils, git, gnused, nix, zlib }:
+ 
++let
++  libPath = lib.makeLibraryPath [
++    zlib # libz.so.1
++  ];
++in
+ stdenv.mkDerivation rec {
+   pname = "coursier";
+   version = "2.1.7";
+ 
+   src = fetchurl {
+     url = "https://github.com/coursier/coursier/releases/download/v${version}/coursier";
+-    sha256 = "aih4gkfSFTyZtw61NfB2JcNjfmxYWi1kWNGooI+110E=";
++    hash = "sha256-aih4gkfSFTyZtw61NfB2JcNjfmxYWi1kWNGooI+110E=";
+   };
+ 
++  dontUnpack = true;
++
+   nativeBuildInputs = [ makeWrapper ];
+ 
+-  buildCommand = ''
++  installPhase = ''
++    runHook preInstall
++
+     install -Dm555 $src $out/bin/cs
+     patchShebangs $out/bin/cs
+-    wrapProgram $out/bin/cs --prefix PATH ":" ${jre}/bin
++    wrapProgram $out/bin/cs \
++      --prefix PATH ":" ${lib.makeBinPath [ jre ]} \
++      --prefix LD_LIBRARY_PATH ":" ${libPath}
++
++    runHook postInstall
+   '';
+ 
+   passthru.updateScript = writeScript "update.sh" ''
+@@ -38,5 +51,6 @@ stdenv.mkDerivation rec {
+     description = "Scala library to fetch dependencies from Maven / Ivy repositories";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ adelbertc nequissimus ];
++    platforms = platforms.all;
+   };
+ }

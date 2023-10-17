@@ -1,38 +1,101 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "Jan Solanti" <jhs@psonet.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] pocl: init at 6.0
-Date: Tue, 17 Oct 2023 22:39:41 +0000
-Message-ID: <261736@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] pocl: init at 4.0
+Date: Tue, 17 Oct 2023 22:39:42 +0000
+Message-ID: <261736.patch.6e19b55a552b@nixpkgs.nixlore.dev>
+In-Reply-To: <261736@nixpkgs.nixlore.dev>
+References: <261736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261736/commits/6e19b55a552bb6d621b68f3064fe85bba4502ad2
 X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dropping `pkgs.pocl` into `hardware.graphics.extraPackages` makes my (znver3) CPU it show in `clinfo` and device properties etc are listed correctly. Hashcat works if PoCL is the only OpenCL platform it can see, e.g. because of `OCL_ICD_VENDORS`, or because there are no others installed.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261736
-base-commit: 3893c0652674e99ee9aacd1a746ee561e045c025
+ pkgs/development/libraries/pocl/default.nix | 62 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 +
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/development/libraries/pocl/default.nix
+
+diff --git a/pkgs/development/libraries/pocl/default.nix b/pkgs/development/libraries/pocl/default.nix
+new file mode 100644
+index 000000000000..6f4dc022485a
+--- /dev/null
++++ b/pkgs/development/libraries/pocl/default.nix
+@@ -0,0 +1,62 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, nix-update-script
++, cmake
++, pkg-config
++, hwloc
++, llvmPackages_16
++, lttng-ust
++, ocl-icd
++, python3
++}:
++
++let
++  llvmPackages = llvmPackages_16;
++  clang = llvmPackages.clangUseLLVM;
++in stdenv.mkDerivation (finalAttrs: {
++  pname = "pocl";
++  version = "4.0";
++
++  src = fetchFromGitHub {
++    owner = "pocl";
++    repo = "pocl";
++    rev = "v${finalAttrs.version}";
++    sha256 = "sha256-Uo4Np4io1s/NMK+twX36PLBFP0j5j/0NkkBvS2Zv9ng=";
++  };
++
++  cmakeFlags = [
++    "-DKERNELLIB_HOST_CPU_VARIANTS=distro"
++    # avoid the runtime linker pulling in a different llvm e.g. from graphics drivers
++    "-DLLVM_STATIC=ON"
++    "-DENABLE_POCL_BUILDING=OFF"
++    "-DPOCL_ICD_ABSOLUTE_PATH=ON"
++    "-DENABLE_ICD=ON"
++    "-DCLANG=${clang}/bin/clang"
++    "-DCLANGXX=${clang}/bin/clang++"
++  ];
++
++  nativeBuildInputs = [
++    cmake pkg-config
++    clang
++    python3
++  ];
++
++  buildInputs = [
++    hwloc
++    llvmPackages.llvm
++    llvmPackages.libclang
++    lttng-ust
++    ocl-icd
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = with lib; {
++    description = "A portable open source (MIT-licensed) implementation of the OpenCL standard";
++    homepage = "http://portablecl.org";
++    license = licenses.mit;
++    maintainers = with maintainers; [ jansol ];
++    platforms = platforms.linux ++ platforms.darwin;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 30fde6924b01..616328d39ff0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23647,6 +23647,8 @@ with pkgs;
+ 
+   plib = callPackage ../development/libraries/plib { };
+ 
++  pocl = callPackage ../development/libraries/pocl { };
++
+   poco = callPackage ../development/libraries/poco { };
+ 
+   podofo = callPackage ../development/libraries/podofo { };

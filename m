@@ -1,153 +1,40 @@
-From: "Arthur Gautier" <arthur.gautier@arista.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/dublin-traceroute: init
-Date: Tue, 17 Oct 2023 20:02:26 +0000
-Message-ID: <261704.patch.070bcf9da438@nixpkgs.nixlore.dev>
-In-Reply-To: <261704@nixpkgs.nixlore.dev>
-References: <261704@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] minecraftia: init at 1.0
+Date: Tue, 17 Oct 2023 20:04:31 +0000
+Message-ID: <261705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261704/commits/070bcf9da438a76495f624fc31b2be8036ee7a30
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261705
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/module-list.nix                |  1 +
- nixos/modules/programs/dublin-traceroute.nix | 31 ++++++++++
- nixos/tests/all-tests.nix                    |  1 +
- nixos/tests/dublin-traceroute.nix            | 63 ++++++++++++++++++++
- 4 files changed, 96 insertions(+)
- create mode 100644 nixos/modules/programs/dublin-traceroute.nix
- create mode 100644 nixos/tests/dublin-traceroute.nix
+## Description of changes
+Add Minecraftia.ttf, the font used in the game Minecraft.
+Description for this package was taken from the host website: https://fontlibrary.org/en/font/minecraftia
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 2ef049beeca4..0c7c85dd9160 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -167,6 +167,7 @@
-   ./programs/direnv.nix
-   ./programs/dmrconfig.nix
-   ./programs/droidcam.nix
-+  ./programs/dublin-traceroute.nix
-   ./programs/ecryptfs.nix
-   ./programs/environment.nix
-   ./programs/evince.nix
-diff --git a/nixos/modules/programs/dublin-traceroute.nix b/nixos/modules/programs/dublin-traceroute.nix
-new file mode 100644
-index 000000000000..cfcd6e8308ff
---- /dev/null
-+++ b/nixos/modules/programs/dublin-traceroute.nix
-@@ -0,0 +1,31 @@
-+{ config, lib, pkgs, ... }:
-+
-+with lib;
-+
-+let
-+  cfg = config.programs.dublin-traceroute;
-+
-+in {
-+  meta.maintainers = pkgs.dublin-traceroute.meta.maintainers;
-+
-+  options = {
-+    programs.dublin-traceroute = {
-+      enable = mkEnableOption (mdDoc ''
-+      dublin-traceroute, add it to the global environment and configure a setcap wrapper for it.
-+      '');
-+
-+      package = mkPackageOption pkgs "dublin-traceroute" { };
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+    environment.systemPackages = [ cfg.package ];
-+
-+    security.wrappers.dublin-traceroute = {
-+      owner = "root";
-+      group = "root";
-+      capabilities = "cap_net_raw+p";
-+      source = getExe cfg.package;
-+    };
-+  };
-+}
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 1e11cc220805..c0944a391479 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -253,6 +253,7 @@ in {
-   domination = handleTest ./domination.nix {};
-   dovecot = handleTest ./dovecot.nix {};
-   drbd = handleTest ./drbd.nix {};
-+  dublin-traceroute = handleTest ./dublin-traceroute.nix {};
-   earlyoom = handleTestOn ["x86_64-linux"] ./earlyoom.nix {};
-   early-mount-options = handleTest ./early-mount-options.nix {};
-   ec2-config = (handleTestOn ["x86_64-linux"] ./ec2.nix {}).boot-ec2-config or {};
-diff --git a/nixos/tests/dublin-traceroute.nix b/nixos/tests/dublin-traceroute.nix
-new file mode 100644
-index 000000000000..b359b7fcdd6f
---- /dev/null
-+++ b/nixos/tests/dublin-traceroute.nix
-@@ -0,0 +1,63 @@
-+# This is a simple distributed test involving a topology with two
-+# separate virtual networks - the "inside" and the "outside" - with a
-+# client on the inside network, a server on the outside network, and a
-+# router connected to both that performs Network Address Translation
-+# for the client.
-+import ./make-test-python.nix ({ pkgs, lib, ... }:
-+  let
-+    routerBase =
-+      lib.mkMerge [
-+        { virtualisation.vlans = [ 2 1 ];
-+          networking.nftables.enable = true;
-+          networking.nat.internalIPs = [ "192.168.1.0/24" ];
-+          networking.nat.externalInterface = "eth1";
-+        }
-+      ];
-+  in
-+  {
-+    name = "dublin-traceroute";
-+    meta = with pkgs.lib.maintainers; {
-+      maintainers = [ baloo ];
-+    };
-+
-+    nodes.client = { nodes, ... }: {
-+      imports = [ ./common/user-account.nix ];
-+      virtualisation.vlans = [ 1 ];
-+
-+      networking.defaultGateway =
-+        (builtins.head nodes.router.networking.interfaces.eth2.ipv4.addresses).address;
-+      networking.nftables.enable = true;
-+
-+      programs.dublin-traceroute.enable = true;
-+    };
-+
-+    nodes.router = { ... }: {
-+      virtualisation.vlans = [ 2 1 ];
-+      networking.nftables.enable = true;
-+      networking.nat.internalIPs = [ "192.168.1.0/24" ];
-+      networking.nat.externalInterface = "eth1";
-+      networking.nat.enable = true;
-+    };
-+
-+    nodes.server = { ... }: {
-+      virtualisation.vlans = [ 2 ];
-+      networking.firewall.enable = false;
-+      services.httpd.enable = true;
-+      services.httpd.adminAddr = "foo@example.org";
-+      services.vsftpd.enable = true;
-+      services.vsftpd.anonymousUser = true;
-+    };
-+
-+    testScript = ''
-+      client.start()
-+      router.start()
-+      server.start()
-+
-+      server.wait_for_unit("network.target")
-+      router.wait_for_unit("network.target")
-+      client.wait_for_unit("network.target")
-+
-+      # Make sure we can trace from an unprivileged user
-+      client.succeed("sudo -u alice dublin-traceroute server")
-+    '';
-+  })
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/261705
+base-commit: b0015dc064518e6eba64336182a2b6aae2d53e8c

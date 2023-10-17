@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] mautrix-whatsapp: 0.10.2 -> 0.10.3
-Date: Tue, 17 Oct 2023 22:47:31 +0000
-Message-ID: <261724.merged.1697582851@nixpkgs.nixlore.dev>
-In-Reply-To: <261724@nixpkgs.nixlore.dev>
-References: <261724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] erofs-utils: fix filesystem corruption issues
+Date: Tue, 17 Oct 2023 22:48:05 +0000
+Message-ID: <261661.merged.1697582885@nixpkgs.nixlore.dev>
+In-Reply-To: <261661@nixpkgs.nixlore.dev>
+References: <261661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261724
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261661
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 178b54f21b16ca58419f5e0eb4508b6666e72b61.
+Merged into master as 5893e60936e07575a16f407c12b342181b9800c0.

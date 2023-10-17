@@ -1,51 +1,69 @@
 From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] pocl: cleanup, add changelog
-Date: Tue, 17 Oct 2023 22:39:48 +0000
-Message-ID: <261736.patch.b9b9fbe5aa19@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] pocl: format with nixfmt-rfc-style
+Date: Tue, 17 Oct 2023 22:39:49 +0000
+Message-ID: <261736.patch.16284101b8e7@nixpkgs.nixlore.dev>
 In-Reply-To: <261736@nixpkgs.nixlore.dev>
 References: <261736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261736/commits/b9b9fbe5aa1967777feeb61ecfa82b648403c135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261736/commits/16284101b8e76c392569bdabd8a9974fca5e59c4
 X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/po/pocl/package.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/by-name/po/pocl/package.nix | 36 +++++++++++++++++---------------
+ 1 file changed, 19 insertions(+), 17 deletions(-)
 
 diff --git a/pkgs/by-name/po/pocl/package.nix b/pkgs/by-name/po/pocl/package.nix
-index 9d9aaf24ef08..18d2c7c3a078 100644
+index 18d2c7c3a078..d3c58c00e21e 100644
 --- a/pkgs/by-name/po/pocl/package.nix
 +++ b/pkgs/by-name/po/pocl/package.nix
-@@ -40,7 +40,7 @@ in stdenv.mkDerivation (finalAttrs: {
-     owner = "pocl";
-     repo = "pocl";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-NHR9yrI6Odb/s/OBnEVifdcLEXvwqzAMZWpGViv2cJg=";
-+    hash = "sha256-NHR9yrI6Odb/s/OBnEVifdcLEXvwqzAMZWpGViv2cJg=";
-   };
+@@ -1,19 +1,20 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, nix-update-script
+-, cmake
+-, pkg-config
+-, hwloc
+-, llvmPackages
+-, libxml2 # required for statically linked llvm
+-, spirv-llvm-translator
+-, spirv-tools
+-, lttng-ust
+-, ocl-icd
+-, python3
+-, runCommand
+-, makeWrapper
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  nix-update-script,
++  cmake,
++  pkg-config,
++  hwloc,
++  llvmPackages,
++  libxml2, # required for statically linked llvm
++  spirv-llvm-translator,
++  spirv-tools,
++  lttng-ust,
++  ocl-icd,
++  python3,
++  runCommand,
++  makeWrapper,
+ }:
  
-   cmakeFlags = [
-@@ -76,14 +76,15 @@ in stdenv.mkDerivation (finalAttrs: {
+ let
+@@ -32,7 +33,8 @@ let
+         --add-flags "-L${stdenv.cc.cc.lib}/lib"
+     done
+   '';
+-in stdenv.mkDerivation (finalAttrs: {
++in
++stdenv.mkDerivation (finalAttrs: {
+   pname = "pocl";
+   version = "6.0";
  
-   passthru.updateScript = nix-update-script { };
- 
--  meta = with lib; {
-+  meta = {
-     description = "A portable open source (MIT-licensed) implementation of the OpenCL standard";
-     homepage = "http://portablecl.org";
--    license = licenses.mit;
--    maintainers = with maintainers; [
-+    changelog = "https://github.com/pocl/pocl/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-       jansol
-       xddxdd
-     ];
--    platforms = platforms.linux ++ platforms.darwin;
-+    platforms = lib.platforms.unix;
-   };
- })

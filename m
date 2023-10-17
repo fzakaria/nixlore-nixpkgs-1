@@ -1,67 +1,42 @@
-From: "John Garcia" <jgarcia3788@yahoo.co.uk>
+From: "tomkoid" <tomkoid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vlang: weekly.2023.19 -> weekly.2023.42
-Date: Tue, 17 Oct 2023 16:39:12 +0000
-Message-ID: <261670.patch.bc9aa093999a@nixpkgs.nixlore.dev>
-In-Reply-To: <261670@nixpkgs.nixlore.dev>
-References: <261670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mdhtml: init at 0.2.2
+Date: Tue, 17 Oct 2023 16:45:16 +0000
+Message-ID: <261671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261670/commits/bc9aa093999a2410163450122bf2cb0a09b8953e
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261671
+X-GitHub-Login: tomkoid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/vlang/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/compilers/vlang/default.nix b/pkgs/development/compilers/vlang/default.nix
-index bfc90c76fe08..8ce57eef9a75 100644
---- a/pkgs/development/compilers/vlang/default.nix
-+++ b/pkgs/development/compilers/vlang/default.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, fetchFromGitHub, glfw, freetype, openssl, makeWrapper, upx, boehmgc, xorg, binaryen, darwin }:
- 
- let
--  version = "weekly.2023.19";
-+  version = "weekly.2023.42";
-   ptraceSubstitution = ''
-     #include <sys/types.h>
-     #include <sys/ptrace.h>
-@@ -9,12 +9,12 @@ let
-   # Required for bootstrap.
-   vc = stdenv.mkDerivation {
-     pname = "v.c";
--    version = "unstable-2023-05-14";
-+    version = "unstable-2023-10-17";
-     src = fetchFromGitHub {
-       owner = "vlang";
-       repo = "vc";
--      rev = "f7c2b5f2a0738d0d236161c9de9f31dd0280ac86";
--      sha256 = "sha256-xU3TvyNgc0o4RCsHtoC6cZTNaue2yuAiolEOvP37TKA=";
-+      rev = "bbfdece2ef5cab8a52b03c4df1ca0f803639069b";
-+      hash = "sha256-UdifiUDTivqJ94NJB25mF/xXeiEAE55QaIUwWwdAllQ=";
-     };
- 
-     # patch the ptrace reference for darwin
-@@ -30,8 +30,8 @@ let
-   markdown = fetchFromGitHub {
-     owner = "vlang";
-     repo = "markdown";
--    rev = "6e970bd0a7459ad7798588f1ace4aa46c5e789a2";
--    hash = "sha256-hFf7c8ZNMU1j7fgmDakuO7tBVr12Wq0dgQddJnkMajE=";
-+    rev = "3a173bee57a48dcfc1c0177555e45116befac48e";
-+    hash = "sha256-TWiCUMzAzHidtzXEYtUQ7uuksW+EIjE/fZ+s2Mr+uWI=";
-   };
-   boehmgcStatic = boehmgc.override {
-     enableStatic = true;
-@@ -45,7 +45,7 @@ stdenv.mkDerivation {
-     owner = "vlang";
-     repo = "v";
-     rev = version;
--    sha256 = "sha256-fHn1z2q3LmSycCOa1ii4DoHvbEW4uJt3Psq3/VuZNVQ=";
-+    hash = "sha256-sQ3M6tMufL560lvtWoa5f5MpOT4D8K5uq4kDPHNmUog=";
-   };
- 
-   propagatedBuildInputs = [ glfw freetype openssl ]
+mdhtml is a simple CLI Markdown to HTML converter with styling support.
+
+https://codeberg.org/Tomkoid/mdhtml
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/261671
+base-commit: e6910fd16e77f1f5f15cd5e22d725d6afd6ef5ee

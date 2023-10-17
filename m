@@ -1,15 +1,15 @@
-From: "scalavision" <scalavision@users.noreply.github.com>
+From: "bitfoo1" <bitfoo1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: deeptools interferes with jupyter lab (problem with propagated inputs?)
-Date: Tue, 17 Oct 2023 07:33:48 +0000
-Message-ID: <261552.c1765833728@nixpkgs.nixlore.dev>
-In-Reply-To: <261552@nixpkgs.nixlore.dev>
-References: <261552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.exiasr.hadolint: init at 1.1.2
+Date: Tue, 17 Oct 2023 07:35:15 +0000
+Message-ID: <261353.c1765836068@nixpkgs.nixlore.dev>
+In-Reply-To: <261353@nixpkgs.nixlore.dev>
+References: <261353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261552#issuecomment-1765833728
-X-GitHub-Login: scalavision
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261353#issuecomment-1765836068
+X-GitHub-Login: bitfoo1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think your are right, I can reproduce the issue. Do you have any more pointers to what's wrong? Is it mix of different python versions used by the tools and jupyter lab? Deeptools is a fairly complex build. I can try to upgrade the tool during the next day, maybe it helps?
+Hi, despite my contribution, I found the [nix-vscode-extensions](https://github.com/nix-community/nix-vscode-extensions) in the nix-community organisation. It has a lot of extensions available, maybe this is a better point for extensions?

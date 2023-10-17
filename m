@@ -1,39 +1,45 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: =?utf-8?q?Christina_S=C3=B8rensen?= <christina@cafkafk.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nushell: 0.85.0 -> 0.86.0
-Date: Tue, 17 Oct 2023 18:33:05 +0000
-Message-ID: <261685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nushell: 0.85.0 -> 0.86.0
+Date: Tue, 17 Oct 2023 18:33:06 +0000
+Message-ID: <261685.patch.b95a5587922c@nixpkgs.nixlore.dev>
+In-Reply-To: <261685@nixpkgs.nixlore.dev>
+References: <261685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261685/commits/b95a5587922c776450b14892defa5f8ad27a9fab
 X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://www.nushell.sh/blog/2023-10-17-nushell_0_86.html#breaking-changes-toc
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Christina Sørensen <christina@cafkafk.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261685
-base-commit: caf5ba6d92d748f683cc7b4176c55cc7b760c15d
+ pkgs/shells/nushell/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/shells/nushell/default.nix b/pkgs/shells/nushell/default.nix
+index 34b8f9504f8b..acd7494fd3cc 100644
+--- a/pkgs/shells/nushell/default.nix
++++ b/pkgs/shells/nushell/default.nix
+@@ -22,7 +22,7 @@
+ }:
+ 
+ let
+-  version = "0.85.0";
++  version = "0.86.0";
+ in
+ 
+ rustPlatform.buildRustPackage {
+@@ -33,10 +33,10 @@ rustPlatform.buildRustPackage {
+     owner = "nushell";
+     repo = "nushell";
+     rev = version;
+-    hash = "sha256-/c3JTgIT+T41D0S7irQ0jq2MDzmx3os4pYpVr10cL3E=";
++    hash = "sha256-jUZKqsu0/RO4mc+hzjis1mNrohj1JzM17Z8e2Ggxlfs=";
+   };
+ 
+-  cargoHash = "sha256-lBipwX72j0Af3PCat18s9NIjJiKZFZTcU9Utwt+eQzI=";
++  cargoHash = "sha256-WDGhuc2ZGDwfh7X/oRTZLzmKPj1jSnQFL4sy7KYt5Js=";
+ 
+   nativeBuildInputs = [ pkg-config ]
+     ++ lib.optionals (withDefaultFeatures && stdenv.isLinux) [ python3 ]

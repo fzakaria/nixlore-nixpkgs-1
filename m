@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "plarpoon" <plarpoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.aws-lambda-builders: 1.37.0 -> 1.40.0
-Date: Tue, 17 Oct 2023 19:13:15 +0000
-Message-ID: <261658.merged.1697569995@nixpkgs.nixlore.dev>
-In-Reply-To: <261658@nixpkgs.nixlore.dev>
-References: <261658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add the -lts and -sts aliases to dotnet
+Date: Tue, 17 Oct 2023 19:13:20 +0000
+Message-ID: <261695.c1767009671@nixpkgs.nixlore.dev>
+In-Reply-To: <261695@nixpkgs.nixlore.dev>
+References: <261695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261658
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261695#issuecomment-1767009671
+X-GitHub-Login: plarpoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17f9766e1c6b2b98aa97c878a327dfac5b97a443.
+This is my very first PR, please if I forgot something or I did something wrong feel free to tell me, I am here to fix it!

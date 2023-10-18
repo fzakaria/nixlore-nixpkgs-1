@@ -1,87 +1,40 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] windowmaker.dockapps.wmcube: init
-Date: Wed, 18 Oct 2023 23:00:54 +0000
-Message-ID: <261925.patch.477be43b910c@nixpkgs.nixlore.dev>
-In-Reply-To: <261925@nixpkgs.nixlore.dev>
-References: <261925@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lightstep-tracer-cpp: drop
+Date: Wed, 18 Oct 2023 23:00:58 +0000
+Message-ID: <261926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261925/commits/477be43b910c506114c347352bf16473709eaa4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261926
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../wi/windowmaker/dockapps/default.nix       |  2 +
- .../wi/windowmaker/dockapps/wmcube.nix        | 48 +++++++++++++++++++
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/by-name/wi/windowmaker/dockapps/wmcube.nix
+OpenTracing projects are basically dead.
 
-diff --git a/pkgs/by-name/wi/windowmaker/dockapps/default.nix b/pkgs/by-name/wi/windowmaker/dockapps/default.nix
-index 5649c618f9d4..84cfe01bddf3 100644
---- a/pkgs/by-name/wi/windowmaker/dockapps/default.nix
-+++ b/pkgs/by-name/wi/windowmaker/dockapps/default.nix
-@@ -21,6 +21,8 @@ lib.makeScope pkgs.newScope (self: {
- 
-   wmCalClock = self.callPackage ./wmCalClock.nix { };
- 
-+  wmcube = self.callPackage ./wmcube.nix { };
-+
-   wmsm-app = self.callPackage ./wmsm-app.nix { };
- 
-   wmsystemtray = self.callPackage ./wmsystemtray.nix { };
-diff --git a/pkgs/by-name/wi/windowmaker/dockapps/wmcube.nix b/pkgs/by-name/wi/windowmaker/dockapps/wmcube.nix
-new file mode 100644
-index 000000000000..5aaa00e23e34
---- /dev/null
-+++ b/pkgs/by-name/wi/windowmaker/dockapps/wmcube.nix
-@@ -0,0 +1,48 @@
-+{ lib
-+, stdenv
-+, dockapps-sources
-+, libX11
-+, libXpm
-+, libXext
-+, libdockapp
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "wmcube";
-+
-+  inherit (dockapps-sources) version src;
-+
-+  sourceRoot = "${finalAttrs.src.name}/wmcube/wmcube";
-+
-+  buildInputs = [
-+    libX11
-+    libXext
-+    libXpm
-+    libdockapp
-+  ];
-+
-+  env.NIX_CFLAGS_COMPILE = "-std=gnu89";
-+
-+  preBuild = ''
-+    makeFlagsArray=(
-+      CC="${stdenv.cc.targetPrefix}cc"
-+      PREFIX="${placeholder "out"}"
-+      VERSION="${finalAttrs.version}"
-+      LIBDIR="-L${lib.getLib libX11}/lib -L${lib.getLib libXext}/lib \
-+-L${lib.getLib libXpm}/lib -L${lib.getLib libdockapp}/lib"
-+      INCDIR="-I${lib.getDev libX11}/lib -I${lib.getDev libXext}/lib \
-+-I${lib.getDev libXpm}/lib -I${lib.getDev libdockapp}/lib"
-+      LIBS="-lm -lXpm -lXext -lX11 -ldockapp"
-+    )
-+  '';
-+
-+  preInstall = ''
-+    mkdir -pv $out/{bin,doc/wmcube-${finalAttrs.version},share/wmcube,man/man1}
-+  '';
-+
-+  meta = {
-+    description = "System monitor for Windowmaker";
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = [ ];
-+  };
-+})
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/261926
+base-commit: 86dd779e027be7d293f352cfe736672145a61226

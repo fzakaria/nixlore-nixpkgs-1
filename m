@@ -1,12 +1,12 @@
 From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] python3Packages.flask: 2.2.5 -> 2.3.2
-Date: Wed, 18 Oct 2023 12:30:03 +0000
-Message-ID: <261821.patch.659af9effdd7@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] python3Packages.flask-security-too: 5.1.2 -> 5.3.1
+Date: Wed, 18 Oct 2023 12:30:04 +0000
+Message-ID: <261821.patch.93b0614fce00@nixpkgs.nixlore.dev>
 In-Reply-To: <261821@nixpkgs.nixlore.dev>
 References: <261821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261821/commits/659af9effdd7d8e84c4095df326f2532e3153270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261821/commits/93b0614fce00464eed1eb330b74730a018216bac
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,51 +14,83 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
- .../development/python-modules/flask/default.nix | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ .../flask-security-too/default.nix             | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flask/default.nix b/pkgs/development/python-modules/flask/default.nix
-index b7914ad3777e..eee943685efa 100644
---- a/pkgs/development/python-modules/flask/default.nix
-+++ b/pkgs/development/python-modules/flask/default.nix
-@@ -10,6 +10,9 @@
- , werkzeug
- , pytestCheckHook
- , pythonOlder
-+, flit-core
-+, setuptools
-+, blinker
-   # used in passthru.tests
- , flask-limiter
- , flask-restful
-@@ -19,19 +22,28 @@
+diff --git a/pkgs/development/python-modules/flask-security-too/default.nix b/pkgs/development/python-modules/flask-security-too/default.nix
+index e18cc8579ba9..17fa73c37b8e 100644
+--- a/pkgs/development/python-modules/flask-security-too/default.nix
++++ b/pkgs/development/python-modules/flask-security-too/default.nix
+@@ -21,6 +21,7 @@
+ # extras: mfa
+ , cryptography
+ , phonenumbers
++, webauthn
+ 
+ # propagates
+ , blinker
+@@ -31,10 +32,10 @@
+ , flask-wtf
+ , itsdangerous
+ , passlib
++, importlib-resources
+ 
+ # tests
+ , argon2-cffi
+-, flask-mongoengine
+ , mongoengine
+ , mongomock
+ , peewee
+@@ -46,15 +47,15 @@
  
  buildPythonPackage rec {
-   pname = "flask";
--  version = "2.2.5";
-+  version = "2.3.2";
+   pname = "flask-security-too";
+-  version = "5.1.2";
+-  format = "setuptools";
++  version = "5.3.1";
 +  format = "pyproject";
  
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
    src = fetchPypi {
-     pname = "Flask";
+     pname = "Flask-Security-Too";
      inherit version;
--    hash = "sha256-7e6bCn/yZiG9WowQ/0hK4oc3okENmbC7mmhQx/uXeqA=";
-+    hash = "sha256-jC+avUep6N9/DD8JHOlJfQEdw7Me/89MhabitQ9BFO8=";
+-    hash = "sha256-lZzm43m30y+2qjxNddFEeg9HDlQP9afq5VtuR25zaLc=";
++    hash = "sha256-Ha/gDGEc44Eef+Fobs13UJOIBqHsPFongYXzGViJXTw=";
    };
  
-+  disabled = pythonOlder "3.8";
-+
-+  nativeBuildInputs = [
-+    flit-core
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     click
+   postPatch = ''
+@@ -71,6 +72,7 @@ buildPythonPackage rec {
+     flask-wtf
      itsdangerous
-     jinja2
-     werkzeug
-+    blinker
-   ] ++ lib.optional (pythonOlder "3.10") importlib-metadata;
+     passlib
++    importlib-resources
+   ];
+ 
+   passthru.optional-dependencies = {
+@@ -92,12 +94,12 @@ buildPythonPackage rec {
+     mfa = [
+       cryptography
+       phonenumbers
++      webauthn
+     ];
+   };
  
    nativeCheckInputs = [
+     argon2-cffi
+-    flask-mongoengine
+     mongoengine
+     mongomock
+     peewee
+@@ -111,6 +113,10 @@ buildPythonPackage rec {
+   ++ passthru.optional-dependencies.fsqla
+   ++ passthru.optional-dependencies.mfa;
+ 
++  disabledTests = [
++    # needs a /etc/resolv.conf present
++    "test_login_email_whatever"
++  ];
+ 
+   pythonImportsCheck = [
+     "flask_security"

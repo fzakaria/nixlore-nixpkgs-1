@@ -1,39 +1,46 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "Niko Cantero" <97130632+Nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] headphones-toolbox: 0.0.4 -> 0.0.5
-Date: Wed, 18 Oct 2023 14:19:26 +0000
-Message-ID: <261845@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] headphones-toolbox: 0.0.4 -> 0.0.5
+Date: Wed, 18 Oct 2023 14:19:27 +0000
+Message-ID: <261845.patch.68500e056305@nixpkgs.nixlore.dev>
+In-Reply-To: <261845@nixpkgs.nixlore.dev>
+References: <261845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261845/commits/68500e056305ed9e6093c945fd900013067397a3
 X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Update headphones-toolbox to 0.0.5
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261845
-base-commit: d26b6de226ec3248acdd930f7228f9bfd0f1e101
+ pkgs/by-name/he/headphones-toolbox/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/he/headphones-toolbox/package.nix b/pkgs/by-name/he/headphones-toolbox/package.nix
+index ceaa22bb66f7..9f520d7c4875 100644
+--- a/pkgs/by-name/he/headphones-toolbox/package.nix
++++ b/pkgs/by-name/he/headphones-toolbox/package.nix
+@@ -8,11 +8,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   name = "headphones-toolbox";
+-  version = "0.0.4";
++  version = "0.0.5";
+ 
+   src = fetchurl {
+-    url = "https://github.com/george-norton/headphones-toolbox/releases/download/headphones-toolbox-beta-v5/ploopy-headphones-toolbox_${finalAttrs.version}_amd64.deb";
+-    hash = "sha256-47F/bTi7ctIbfRnYVbksYUsHmL+3KYWccNg5dKPGR/U=";
++    url = "https://github.com/ploopyco/headphones-toolbox/releases/download/app-v${finalAttrs.version}/ploopy-headphones-toolbox_${finalAttrs.version}_amd64.deb";
++    hash = "sha256-lWjmpybGcL3sbBng8zCTUtwYhlrQ6cCrKkhiu+g9MsE=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = with lib; {
+     description = "A UI for configuring Ploopy Headphones";
+-    homepage = "https://github.com/george-norton/headphones-toolbox";
++    homepage = "https://github.com/ploopyco/headphones-toolbox/";
+     maintainers = with maintainers; [ knarkzel nyanbinary ];
+     license = licenses.gpl3Only;
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];

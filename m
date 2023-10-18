@@ -1,19 +1,29 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vpn-slice: switch maintainer to liketechnik
-Date: Wed, 18 Oct 2023 20:53:15 +0000
-Message-ID: <261911.r1686124715@nixpkgs.nixlore.dev>
-In-Reply-To: <261911@nixpkgs.nixlore.dev>
-References: <261911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] presenterm: init at 0.2.0
+Date: Wed, 18 Oct 2023 20:57:37 +0000
+Message-ID: <261909.rc1364527120@nixpkgs.nixlore.dev>
+In-Reply-To: <261909.patch.3d06297aca04@nixpkgs.nixlore.dev>
+References: <261909@nixpkgs.nixlore.dev> <261909.patch.3d06297aca04@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261911#pullrequestreview-1686124715
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261909#discussion_r1364527120
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pr/presenterm/package.nix b/pkgs/by-name/pr/presenterm/package.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "presenterm";
+> +  version = "0.2.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "mfontanini";
+> +    repo = pname;
 
-Previous maintainer has approved this in the linked PR. Should be good to merge once ofborg-eval has completed.
-
-Reviewed-by: delroth <delroth@users.noreply.github.com>
+```suggestion
+    repo = "presenterm";
+```

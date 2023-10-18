@@ -1,19 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.bespon: 0.6.0 -> 0.7.0
-Date: Wed, 18 Oct 2023 20:26:25 +0000
-Message-ID: <261822.r1686079039@nixpkgs.nixlore.dev>
-In-Reply-To: <261822@nixpkgs.nixlore.dev>
-References: <261822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tang: add to release notes
+Date: Wed, 18 Oct 2023 20:38:18 +0000
+Message-ID: <261884.r1686102776@nixpkgs.nixlore.dev>
+In-Reply-To: <261884@nixpkgs.nixlore.dev>
+References: <261884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261822#pullrequestreview-1686079039
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261884#pullrequestreview-1686102776
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Only change in this update is the switch to pyproject.toml
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>

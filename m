@@ -1,38 +1,36 @@
-From: "Tochiaha" <Tochiaha@users.noreply.github.com>
+From: "Ashvith10" <Ashvith10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] Rainbowcrack: init at 1.8
-Date: Wed, 18 Oct 2023 03:09:35 +0000
-Message-ID: <261760@nixpkgs.nixlore.dev>
+Subject: Re: GNOME's Search Result for Settings app is broken
+Date: Wed, 18 Oct 2023 03:15:15 +0000
+Message-ID: <261679.c1767556145@nixpkgs.nixlore.dev>
+In-Reply-To: <261679@nixpkgs.nixlore.dev>
+References: <261679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261760
-X-GitHub-Login: Tochiaha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261679#issuecomment-1767556145
+X-GitHub-Login: Ashvith10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Looks like none of the entries in the "Setting" search result are working.
 
-## Things done
+I am not sure if this fixed it, but I tried reordering the duplicated setting list, making sure to drag on entry before the other, and it was working for some time. But I am not able to replicate it - post probably, it was because the Settings app was already opened?
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+#253928 probably forgot to document the rest of the entries.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/261760
-base-commit: 070b5326de4c9b6e7a27fadc03513527a76fa6d9
+This is what I was able to find from `journalctl`:
+```
+Oct 18 08:33:43 lenovo-s540 .gnome-control-[3354]: GstPlay: 'playbin' element not found, please check your setup
+Oct 18 08:33:43 lenovo-s540 systemd-coredump[3383]: Process 3354 (.gnome-control-) of user 1000 dumped core.
+                                                    #20 0x00000000004d0680 cc_split_row_set_default_illustration_resource (.gnome-control-center-wrapped + 0xd0680)
+                                                    #21 0x00000000004a1a04 setup_illustrations (.gnome-control-center-wrapped + 0xa1a04)
+                                                    #26 0x000000000045e89c cc_panel_loader_load_by_name (.gnome-control-center-wrapped + 0x5e89c)
+                                                    #27 0x0000000000462c0a set_active_panel_from_id.constprop.0 (.gnome-control-center-wrapped + 0x62c0a)
+                                                    #32 0x0000000000460d56 row_activated_cb (.gnome-control-center-wrapped + 0x60d56)
+                                                    #40 0x000000000046137a cc_panel_list_set_active_panel (.gnome-control-center-wrapped + 0x6137a)
+                                                    #41 0x00000000004626c4 cc_window_constructed (.gnome-control-center-wrapped + 0x626c4)
+                                                    #45 0x000000000046321e cc_window_new (.gnome-control-center-wrapped + 0x6321e)
+                                                    #46 0x000000000045c604 cc_application_startup (.gnome-control-center-wrapped + 0x5c604)
+                                                    #53 0x000000000045bcab main (.gnome-control-center-wrapped + 0x5bcab)
+                                                    #56 0x000000000045bf65 _start (.gnome-control-center-wrapped + 0x5bf65)
+```

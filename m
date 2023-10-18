@@ -1,44 +1,33 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] netbox: 3.6.3 -> 3.6.6
-Date: Wed, 18 Oct 2023 11:24:43 +0000
-Message-ID: <261812@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] netbox: 3.6.3 -> 3.6.4
+Date: Wed, 18 Oct 2023 11:24:44 +0000
+Message-ID: <261812.patch.431710116593@nixpkgs.nixlore.dev>
+In-Reply-To: <261812@nixpkgs.nixlore.dev>
+References: <261812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261812/commits/43171011659348d6e60824d97483942f508c3dd1
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Release notes:
-
-- https://github.com/netbox-community/netbox/releases/tag/v3.6.4
-- https://github.com/netbox-community/netbox/releases/tag/v3.6.5
-- https://github.com/netbox-community/netbox/releases/tag/v3.6.6
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261812
-base-commit: 18f875916745f288c653c6720195a0c82a58828e
+ pkgs/servers/web-apps/netbox/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/web-apps/netbox/default.nix b/pkgs/servers/web-apps/netbox/default.nix
+index ab648d7daa7b..9a5d1750ca14 100644
+--- a/pkgs/servers/web-apps/netbox/default.nix
++++ b/pkgs/servers/web-apps/netbox/default.nix
+@@ -22,8 +22,8 @@ lib.fix (self: {
+   };
+ 
+   netbox_3_6 = callPackage generic {
+-    version = "3.6.3";
+-    hash = "sha256-8Xir2Gvwh2cllHu5qVAzumuH0lknMMtjd8BuFuuf9A0=";
++    version = "3.6.4";
++    hash = "sha256-Qc6/36j63c6xJ4Uh4sziJ3WZ8R9PwFDv8DWyXjOM4io=";
+     extraPatches = [
+       # Allow setting the STATIC_ROOT from within the configuration and setting a custom redis URL
+       ./config.patch

@@ -1,15 +1,27 @@
-From: "frontsideair" <frontsideair@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] turso-cli: 0.85.3 -> 0.86.3
-Date: Wed, 18 Oct 2023 13:36:13 +0000
-Message-ID: <261729.c1768477238@nixpkgs.nixlore.dev>
-In-Reply-To: <261729@nixpkgs.nixlore.dev>
-References: <261729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.openai-triton: narrow the definition of broken
+Date: Wed, 18 Oct 2023 13:43:39 +0000
+Message-ID: <261654.rc1363909375@nixpkgs.nixlore.dev>
+In-Reply-To: <261654.rc1363586215@nixpkgs.nixlore.dev>
+References: <261654@nixpkgs.nixlore.dev> <261654.rc1363586215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261729#issuecomment-1768477238
-X-GitHub-Login: frontsideair
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261654#discussion_r1363909375
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Fryuni  Tried with the last commit, can confirm that login and other authenticated commands that I tried all worked. Thanks!
+> diff --git a/pkgs/development/python-modules/openai-triton/llvm.nix b/pkgs/development/python-modules/openai-triton/llvm.nix
+> @@ -67,24 +68,33 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +        ++ lib.optionals stdenv.isAarch64 [ "AArch64" ]
+> +        ++ lib.optionals stdenv.isx86_64 [ "X86" ];
+> +    in
+> +    [
+> +      "-DLLVM_TARGETS_TO_BUILD=${lib.concatStringsSep ";" llvmTargets}"
+> +      "-DLLVM_ENABLE_PROJECTS=llvm;mlir"
+> +      "-DLLVM_INSTALL_UTILS=ON"
+> +    ] ++ lib.optionals (buildDocs || buildMan) [
+
+Fixed in latest -- inlined it into the string ;)

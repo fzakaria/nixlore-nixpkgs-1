@@ -1,63 +1,110 @@
 From: "Richard Marko" <srk@48.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] extlinux-conf-builder: don't emit MENU when timeout is zero
-Date: Wed, 18 Oct 2023 07:51:54 +0000
-Message-ID: <261775.patch.f40701a57375@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] nixos/tests/uboot: add timeout tests
+Date: Wed, 18 Oct 2023 07:51:55 +0000
+Message-ID: <261775.patch.b6aa363fff52@nixpkgs.nixlore.dev>
 In-Reply-To: <261775@nixpkgs.nixlore.dev>
 References: <261775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261775/commits/f40701a57375747563c73c6b95c4313a0882e4d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261775/commits/b6aa363fff52131a4f329c8cdde8b4896e50aa58
 X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../extlinux-conf-builder.sh                       | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ nixos/tests/uboot.nix | 73 +++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 71 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.sh b/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.sh
-index 1a0da0050291..96d96e3cf62c 100644
---- a/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.sh
-+++ b/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.sh
-@@ -11,18 +11,24 @@ usage() {
- }
- 
- timeout=                # Timeout in centiseconds
-+menu=1                  # Enable menu by default
- default=                # Default configuration
- target=/boot            # Target directory
- numGenerations=0        # Number of other generations to include in the menu
- 
- while getopts "t:c:d:g:n:r" opt; do
-     case "$opt" in
--        t) # U-Boot interprets '0' as infinite and negative as instant boot
-+        t) # U-Boot interprets '0' as infinite
-             if [ "$OPTARG" -lt 0 ]; then
-+                # When negative (or null coerced to -1), disable timeout which means that we wait forever for input
-                 timeout=0
-             elif [ "$OPTARG" = 0 ]; then
--                timeout=-10
-+                # When zero, which means disabled in Nix module, disable menu which results in instant boot of the default item
-+                # .. timeout is actually ignored by u-Boot but set here for the rest of the script
-+                timeout=1
-+                menu=0
-             else
-+                # Positive results in centi-seconds of timeout, which when passed with no input results in boot of the default item
-                 timeout=$((OPTARG * 10))
-             fi
-             ;;
-@@ -126,10 +132,12 @@ cat > $tmpFile <<EOF
- # Change this to e.g. nixos-42 to temporarily boot to an older configuration.
- DEFAULT nixos-default
- 
--MENU TITLE ------------------------------------------------------------
- TIMEOUT $timeout
- EOF
- 
-+[ "$menu" == "1" ] \
-+  && echo "MENU TITLE ------------------------------------------------------------" >> $tmpFile
+diff --git a/nixos/tests/uboot.nix b/nixos/tests/uboot.nix
+index f898373a32b4..37ca32ca8da1 100644
+--- a/nixos/tests/uboot.nix
++++ b/nixos/tests/uboot.nix
+@@ -4,11 +4,12 @@
+ }:
+ let
+   testing = import ../lib/testing-python.nix { inherit system pkgs; };
+-  biosBin = pkgs.runCommand "u-boot.rom" {}
++  makeBiosBin = pkg: pkgs.runCommand "u-boot.rom" {}
+   ''
+     mkdir $out
+-    cp ${pkgs.ubootQemuX86}/u-boot.rom $out/bios.bin
++    cp ${pkg}/u-boot.rom $out/bios.bin
+   '';
++  biosBin = makeBiosBin pkgs.ubootQemuX86;
+ in {
+   extlinuxSimple = testing.makeTest {
+     name = "ubootExtlinuxSimple";
+@@ -62,4 +63,72 @@ in {
+         machine.wait_for_unit("multi-user.target")
+       '';
+   };
 +
- addEntry $default default >> $tmpFile
- 
- if [ "$numGenerations" -gt 0 ]; then
++  # test for boot.loader.timeout = null
++  # which should cause uboot to display menu
++  # until selection is made
++  extlinuxNullTimeout = testing.makeTest {
++    name = "ubootExtlinuxNullTimeout";
++
++    nodes.machine = { ... }: {
++      boot.loader.grub.enable = false;
++      boot.loader.generic-extlinux-compatible.enable = true;
++      boot.loader.timeout = null;
++
++      virtualisation.bios = biosBin;
++      virtualisation.useBootLoader = true;
++      virtualisation.qemu.options = [ "-accel tcg" ];
++    };
++
++    testScript =
++      ''
++        start_all()
++        machine.wait_for_console_text("NixOS - Default")
++        machine.send_monitor_command("sendkey 1")
++        machine.send_monitor_command("sendkey ret")
++        machine.wait_for_unit("multi-user.target")
++      '';
++  };
++
++  # test for boot.loader.timeout = 0
++  # which should cause uboot to skip menu
++  # and boot instantly
++  extlinuxZeroTimeout = testing.makeTest {
++    name = "ubootExtlinuxZeroTimeout";
++
++    nodes.machine = { ... }:
++    let
++      # we use a customized uboot here
++      # that won't allow breaking boot w/o Ctrl-C
++      unbreakable = pkgs.ubootQemuX86.override {
++        extraConfig =
++          pkgs.ubootQemuX86.extraConfig +
++          ''
++            CONFIG_BOOTDELAY=0
++            CONFIG_AUTOBOOT_KEYED=y
++            CONFIG_AUTOBOOT_KEYED_CTRLC=y
++            CONFIG_AUTOBOOT_PROMPT="Hit Ctrl-C to abort in %d\n"
++          '';
++      };
++      unbreakableBiosBin = makeBiosBin unbreakable;
++    in
++    {
++      boot.loader.grub.enable = false;
++      boot.loader.generic-extlinux-compatible.enable = true;
++      boot.loader.timeout = 0;
++
++      virtualisation.bios = unbreakableBiosBin;
++      virtualisation.useBootLoader = true;
++      virtualisation.qemu.options = [ "-accel tcg" ];
++    };
++
++    testScript =
++      ''
++        start_all()
++        for i in range(100):
++          machine.send_monitor_command("sendkey ret")
++        machine.wait_for_unit("multi-user.target")
++      '';
++  };
++
+ }

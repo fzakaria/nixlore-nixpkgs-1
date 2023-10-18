@@ -1,12 +1,12 @@
 From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python3Packages.blinker: 1.5 -> 1.6.2
-Date: Wed, 18 Oct 2023 12:30:01 +0000
-Message-ID: <261821.patch.fe762683a6a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] python3Packages.flask-login: 0.6.2 -> unstable-2023-10-17
+Date: Wed, 18 Oct 2023 12:30:02 +0000
+Message-ID: <261821.patch.3077815d7184@nixpkgs.nixlore.dev>
 In-Reply-To: <261821@nixpkgs.nixlore.dev>
 References: <261821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261821/commits/fe762683a6a728bd8f74c7e4a1abe9666a9e049d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261821/commits/3077815d71847dab8a0b2e15a11f595a40688b25
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,49 +14,43 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
- .../python-modules/blinker/default.nix        | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
+ .../python-modules/flask-login/default.nix        | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/blinker/default.nix b/pkgs/development/python-modules/blinker/default.nix
-index 88bd08c92554..01da528a2d15 100644
---- a/pkgs/development/python-modules/blinker/default.nix
-+++ b/pkgs/development/python-modules/blinker/default.nix
-@@ -2,23 +2,34 @@
+diff --git a/pkgs/development/python-modules/flask-login/default.nix b/pkgs/development/python-modules/flask-login/default.nix
+index c1b8c15bea03..7c44e212ca53 100644
+--- a/pkgs/development/python-modules/flask-login/default.nix
++++ b/pkgs/development/python-modules/flask-login/default.nix
+@@ -2,7 +2,7 @@
+ , asgiref
+ , blinker
  , buildPythonPackage
- , fetchPypi
+-, fetchPypi
++, fetchFromGitHub
+ , flask
  , pytestCheckHook
-+, pythonOlder
-+, setuptools
-+, flit-core
-+, pytest-asyncio
- }:
+ , pythonAtLeast
+@@ -13,15 +13,18 @@
  
  buildPythonPackage rec {
-   pname = "blinker";
--  version = "1.5";
-+  version = "1.6.2";
-+  format = "pyproject";
-+  disabled = pythonOlder "3.8";
+   pname = "flask-login";
+-  version = "0.6.2";
++  version = "unstable-2023-10-17";
+   format = "setuptools";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-kj5eL2nBVfLMQtr7vXDhbj/eJNLUqiq3L744YjiJJGI=";
-+    hash = "sha256-Sv095m7zqfgGdVn7ehy+VVwX3L4VlxsF0bYlw+er4hM=";
+   disabled = pythonOlder "3.6";
+ 
+-  src = fetchPypi {
+-    pname = "Flask-Login";
+-    inherit version;
+-    hash = "sha256-wKe6qf3ESM3T3W8JOd9y7sUXey96vmy4L8k00pyqycM=";
++  src = fetchFromGitHub {
++    owner = "maxcountryman";
++    repo = pname;
++    # no new release since Jul 2022
++    # newer release needed for compatibility with newer flask
++    rev = "2204b4eee7b215977ba5a1bf85e2061f7fa65e20";
++    hash = "sha256-7QVPrD5AF1jb5czOh8FxAE778eyLDVhKIH5Mg77kiR4=";
    };
  
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeBuildInputs = [
-+    setuptools
-+    flit-core
-+  ];
-+
-+  nativeCheckInputs = [ pytestCheckHook pytest-asyncio ];
- 
-   pythonImportsCheck = [ "blinker" ];
- 
-   meta = with lib; {
--    homepage = "https://pythonhosted.org/blinker/";
-+    homepage = "https://github.com/pallets-eco/blinker";
-     description = "Fast, simple object-to-object and broadcast signaling";
-     license = licenses.mit;
-     maintainers = with maintainers; [ ];
+   propagatedBuildInputs = [

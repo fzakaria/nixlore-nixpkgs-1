@@ -1,18 +1,19 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sd-image: remove populateFirmwareCommands in favor of firmwarePartitionContents
-Date: Wed, 18 Oct 2023 16:16:52 +0000
-Message-ID: <261857.c1768882926@nixpkgs.nixlore.dev>
-In-Reply-To: <261857@nixpkgs.nixlore.dev>
-References: <261857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openfpgaloader: add darwin support
+Date: Wed, 18 Oct 2023 16:19:03 +0000
+Message-ID: <261615.c1768888825@nixpkgs.nixlore.dev>
+In-Reply-To: <261615@nixpkgs.nixlore.dev>
+References: <261615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261857#issuecomment-1768882926
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261615#issuecomment-1768888825
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cool, looks promising. I also tried it with `aarch64-linux` and it generates some familiar stuff!
-But I'm not good enough with this to put down a firm approval.
+Result of `nixpkgs-review pr 261615` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-If I understand it correctly, the 'manual' update process would now be to build this derivation and copy everything to the boot/firmware partition?
+  1 package built:
+
+- openfpgaloader

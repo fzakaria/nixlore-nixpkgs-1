@@ -1,23 +1,15 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Avoid Two Sets of systemd Binaries in System Closure
-Date: Wed, 18 Oct 2023 17:48:23 +0000
-Message-ID: <261798.rc1364295921@nixpkgs.nixlore.dev>
-In-Reply-To: <261798.rc1363885623@nixpkgs.nixlore.dev>
-References: <261798@nixpkgs.nixlore.dev> <261798.rc1363885623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbytesize: 2.9 -> 2.10
+Date: Wed, 18 Oct 2023 17:54:22 +0000
+Message-ID: <261871.merged.1697651662@nixpkgs.nixlore.dev>
+In-Reply-To: <261871@nixpkgs.nixlore.dev>
+References: <261871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261798#discussion_r1364295921
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261871
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-> @@ -435,7 +437,7 @@ stdenv.mkDerivation (finalAttrs: {
->      ++ lib.optional withUkify (python3Packages.python.withPackages (ps: with ps; [ pefile ]))
->    ;
->  
-> -  #dontAddPrefix = true;
-> +  mesonBuildType = "release";
-
-The default is 'plain'. I wonder whether we should change it.
+Merged into master as 841c786d523d136b387a303cfbd28385e2488d0d.

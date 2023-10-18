@@ -1,38 +1,40 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_coqPackages.corn:_8.16.0_=E2=86=92_8.18.0?=
-Date: Wed, 18 Oct 2023 07:06:00 +0000
-Message-ID: <261771.patch.db85cbbde4b9@nixpkgs.nixlore.dev>
-In-Reply-To: <261771@nixpkgs.nixlore.dev>
-References: <261771@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/modules: add missing projecteur entry
+Date: Wed, 18 Oct 2023 07:09:28 +0000
+Message-ID: <261772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261771/commits/db85cbbde4b9fba64198c95ece4d270bc6810e6c
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261772
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/coq-modules/corn/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Follow up of #260702
 
-diff --git a/pkgs/development/coq-modules/corn/default.nix b/pkgs/development/coq-modules/corn/default.nix
-index 7a745a3df34a..a33fd8b87e27 100644
---- a/pkgs/development/coq-modules/corn/default.nix
-+++ b/pkgs/development/coq-modules/corn/default.nix
-@@ -5,6 +5,7 @@ mkCoqDerivation rec {
-   inherit version;
-   defaultVersion = with lib.versions; lib.switch coq.coq-version [
-     { case = "8.6"; out = "8.8.1"; }
-+    { case = (range "8.14" "8.18"); out = "8.18.0"; }
-     { case = (range "8.11" "8.17"); out = "8.16.0"; }
-     { case = (range "8.7"  "8.15"); out = "8.13.0"; }
-   ] null;
-@@ -13,6 +14,7 @@ mkCoqDerivation rec {
-     "8.12.0".sha256 = "0b92vhyzn1j6cs84z2182fn82hxxj0bqq7hk6cs4awwb3vc7dkhi";
-     "8.13.0".sha256 = "1wzr7mdsnf1rq7q0dvmv55vxzysy85b00ahwbs868bl7m8fk8x5b";
-     "8.16.0".sha256 = "sha256-ZE/EEIndxHfo/9Me5NX4ZfcH0ZAQ4sRfZY7LRZfLXBQ=";
-+    "8.18.0".sha256 = "sha256-ow3mfarZ1PvBGf5WLnI8LdF3E+8A6fN7cOcXHrZJLo0=";
-   };
- 
-   preConfigure = "patchShebangs ./configure.sh";
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/261772
+base-commit: dea3a72fcc36abd866437d67612a237fa81fce8d

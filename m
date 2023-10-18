@@ -1,91 +1,40 @@
-From: "3JlOy_PYCCKUI" <3jl0y_pycckui@riseup.net>
+From: "3JlOy-PYCCKUi" <3JlOy-PYCCKUi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/torrentstream: init
-Date: Wed, 18 Oct 2023 00:52:15 +0000
-Message-ID: <261745.patch.35e26176f1b6@nixpkgs.nixlore.dev>
-In-Reply-To: <261745@nixpkgs.nixlore.dev>
-References: <261745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] anilibria-winmaclinux: build with libvlc
+Date: Wed, 18 Oct 2023 00:54:48 +0000
+Message-ID: <261746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261745/commits/35e26176f1b656674b6d3dbedf3815831e2a005c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261746
 X-GitHub-Login: 3JlOy-PYCCKUi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/module-list.nix                 |  1 +
- .../services/torrent/torrentstream.nix        | 53 +++++++++++++++++++
- 2 files changed, 54 insertions(+)
- create mode 100644 nixos/modules/services/torrent/torrentstream.nix
+## Description of changes
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index f7549a6a0b0f..806762e11e2f 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1198,6 +1198,7 @@
-   ./services/torrent/peerflix.nix
-   ./services/torrent/rtorrent.nix
-   ./services/torrent/transmission.nix
-+  ./services/torrent/torrentstream.nix
-   ./services/tracing/tempo.nix
-   ./services/ttys/getty.nix
-   ./services/ttys/gpm.nix
-diff --git a/nixos/modules/services/torrent/torrentstream.nix b/nixos/modules/services/torrent/torrentstream.nix
-new file mode 100644
-index 000000000000..bd0917c83cc3
---- /dev/null
-+++ b/nixos/modules/services/torrent/torrentstream.nix
-@@ -0,0 +1,53 @@
-+{ config, lib, pkgs, ... }:
-+
-+let
-+  cfg = config.services.torrentstream;
-+  dataDir = "/var/lib/torrentstream/";
-+in
-+{
-+  options.services.torrentstream = {
-+    enable = lib.mkEnableOption (lib.mdDoc "TorrentStream daemon");
-+    package = lib.mkPackageOptionMD pkgs "torrentstream" { };
-+    port = lib.mkOption {
-+      type = lib.types.port;
-+      default = 5082;
-+      description = lib.mdDoc ''
-+        TorrentStream port.
-+      '';
-+    };
-+    openFirewall = lib.mkOption {
-+      type = lib.types.bool;
-+      default = false;
-+      description = lib.mdDoc ''
-+        Open ports in the firewall for TorrentStream daemon.
-+      '';
-+    };
-+    address = lib.mkOption {
-+      type = lib.types.str;
-+      default = "0.0.0.0";
-+      description = lib.mdDoc ''
-+        Address to listen on.
-+      '';
-+    };
-+  };
-+  config = lib.mkIf cfg.enable {
-+    systemd.services.torrentstream = {
-+      after = [ "network.target" ];
-+      description = "TorrentStream Daemon";
-+      wantedBy = [ "multi-user.target" ];
-+      serviceConfig = {
-+        ExecStart = lib.getExe cfg.package;
-+        Restart = "on-failure";
-+        UMask = "077";
-+        StateDirectory = "torrentstream";
-+        DynamicUser = true;
-+      };
-+      environment = {
-+        WEB_PORT = toString cfg.port;
-+        DOWNLOAD_PATH = "%S/torrentstream";
-+        LISTEN_ADDR = cfg.address;
-+      };
-+    };
-+    networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall [ cfg.port ];
-+  };
-+}
+Building with libvlc gives the ability to use [TorrentStream](https://github.com/trueromanus/TorrentStream)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/261746
+base-commit: 55b7c77df29efdde3e93fe0930eb56d338e56934

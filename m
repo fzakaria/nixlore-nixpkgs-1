@@ -1,27 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] windmill: 1.160.0 -> 1.184.0
-Date: Wed, 18 Oct 2023 15:02:38 +0000
-Message-ID: <261813.rc1364041753@nixpkgs.nixlore.dev>
-In-Reply-To: <261813.rc1363927467@nixpkgs.nixlore.dev>
-References: <261813@nixpkgs.nixlore.dev> <261813.rc1363927467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.nix_2_17: 2.17 -> 2.17.1
+Date: Wed, 18 Oct 2023 15:02:56 +0000
+Message-ID: <261662.r1685336840@nixpkgs.nixlore.dev>
+In-Reply-To: <261662@nixpkgs.nixlore.dev>
+References: <261662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261813#discussion_r1364041753
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261662#pullrequestreview-1685336840
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/windmill/default.nix b/pkgs/servers/windmill/default.nix
-> @@ -43,7 +43,11 @@ let
-> [...]
->      sourceRoot = "${fullSrc.name}/frontend";
->  
-> -    npmDepsHash = "sha256-GUrOfN3SyxkvQllgHXDao8JFl5zY4DBxftelsX0Rkqo=";
-> +    npmDepsHash = "sha256-pGTJfVXo7nPIzwVIVxOm1pTd+7CbnKCnaQMYC+GkSAI=";
-> +
-> +    # without these you get a
-> +    # FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
-> +    NODE_OPTIONS="--max-old-space-size=8192";
+Approved.
 
-done, thank you for the suggestion.
+Reviewed-by: cole-h <cole-h@users.noreply.github.com>

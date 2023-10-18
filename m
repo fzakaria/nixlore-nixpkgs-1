@@ -1,15 +1,17 @@
-From: "Fryuni" <Fryuni@users.noreply.github.com>
+From: "szlend" <szlend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] turso-cli: 0.85.3 -> 0.86.3
-Date: Wed, 18 Oct 2023 10:23:35 +0000
-Message-ID: <261729.c1768145112@nixpkgs.nixlore.dev>
-In-Reply-To: <261729@nixpkgs.nixlore.dev>
-References: <261729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] separateDebugInfo: use CARGO_BUILD_RUSTFLAGS
+Date: Wed, 18 Oct 2023 10:25:53 +0000
+Message-ID: <261727.c1768148494@nixpkgs.nixlore.dev>
+In-Reply-To: <261727@nixpkgs.nixlore.dev>
+References: <261727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261729#issuecomment-1768145112
-X-GitHub-Login: Fryuni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261727#issuecomment-1768148494
+X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If someone else could try it out to see if the login is working then it would mean it is something on my machine, we can merge this in that case.
+> Then we'd have to separately implement the same thing for Cargo, Meson, the kernel, who knows what else?
+
+A wrapper or a builder setting these, whatever makes the most sense and avoids setting these globally. Otherwise we'll eventually be setting flags for dozens of other build systems that are irrelevant to what you're actually building. I think the same goes for CC flags which could probably go to the cc wrapper as well.

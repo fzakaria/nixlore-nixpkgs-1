@@ -1,41 +1,25 @@
-From: "Julian Stecklina" <js@alien8.de>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] pcsclite: depend on systemd libraries only
-Date: Wed, 18 Oct 2023 10:33:28 +0000
-Message-ID: <261798.patch.dd97082f1609@nixpkgs.nixlore.dev>
-In-Reply-To: <261798@nixpkgs.nixlore.dev>
-References: <261798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Avoid Two Sets of systemd Binaries in System Closure
+Date: Wed, 18 Oct 2023 10:35:06 +0000
+Message-ID: <261798.rc1363643197@nixpkgs.nixlore.dev>
+In-Reply-To: <261798.patch.79f60450063e@nixpkgs.nixlore.dev>
+References: <261798@nixpkgs.nixlore.dev> <261798.patch.79f60450063e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261798/commits/dd97082f16096cc46e3c42247a193a31dc0a333a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261798#discussion_r1363643197
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pcsclite only depends on libsystemd and libudev.
----
- pkgs/tools/security/pcsclite/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -697,7 +699,13 @@ stdenv.mkDerivation (finalAttrs: {
+>      export DESTDIR=/
+>    '';
+>  
+> -  postInstall = ''
+> +  installPhase = ''
+> +    runHook preInstall
+> +    meson install ${lib.optionalString onlyLibs "--tags devel,libudev,libsystemd"}
 
-diff --git a/pkgs/tools/security/pcsclite/default.nix b/pkgs/tools/security/pcsclite/default.nix
-index 478cca8be0e2..a4ae25715c3f 100644
---- a/pkgs/tools/security/pcsclite/default.nix
-+++ b/pkgs/tools/security/pcsclite/default.nix
-@@ -8,7 +8,7 @@
- , python3
- , dbus
- , polkit
--, systemdMinimal
-+, systemdLibs
- , IOKit
- , pname ? "pcsclite"
- , polkitSupport ? false
-@@ -59,7 +59,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ autoreconfHook autoconf-archive pkg-config perl ];
- 
-   buildInputs = [ python3 ]
--    ++ lib.optionals stdenv.isLinux [ systemdMinimal ]
-+    ++ lib.optionals stdenv.isLinux [ systemdLibs ]
-     ++ lib.optionals stdenv.isDarwin [ IOKit ]
-     ++ lib.optionals polkitSupport [ dbus polkit ];
- 
+This should probably go into `pkgs/development/tools/build-managers/meson/setup-hook.sh`.

@@ -1,19 +1,35 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "felixsanz" <felixsanz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blobfuse: 1.3.7 -> 2.1.0
-Date: Wed, 18 Oct 2023 17:42:11 +0000
-Message-ID: <261878.c1769035445@nixpkgs.nixlore.dev>
-In-Reply-To: <261878@nixpkgs.nixlore.dev>
-References: <261878@nixpkgs.nixlore.dev>
+Subject: Package request: traccar-server + traccar-web
+Date: Wed, 18 Oct 2023 17:44:14 +0000
+Message-ID: <261879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261878#issuecomment-1769035445
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261879
+X-GitHub-Login: felixsanz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 261878` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  1 package built:
+Traccar is the leading GPS tracking software. Vehicle and personal tracking. Real time view, reports, notifications.
 
-- blobfuse
+It's a self hosted server + web app to track devices like phones or other GPS devices.
+
+It uses Maven.
+
+Dockerfiles available and looks like is not that hard!
+
+https://github.com/traccar/traccar-docker/blob/master/Dockerfile.alpine
+https://github.com/traccar/traccar-docker/blob/master/Dockerfile.ubuntu
+https://github.com/traccar/traccar-docker/blob/master/Dockerfile.debian
+
+**Metadata**
+
+* homepage URL: https://www.traccar.org/ - https://www.traccar.org/server/
+* source URL: https://github.com/traccar/traccar - https://github.com/traccar/traccar-web
+* license: Apache License 2.0
+* platforms: unix, linux, darwin, ...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/261879

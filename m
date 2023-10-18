@@ -1,27 +1,22 @@
-From: "3JlOy-PYCCKUi" <3JlOy-PYCCKUi@users.noreply.github.com>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] torrentstream: init at 1.0.1.6
-Date: Wed, 18 Oct 2023 01:12:27 +0000
-Message-ID: <261745.rc1362975204@nixpkgs.nixlore.dev>
-In-Reply-To: <261745.rc1362968453@nixpkgs.nixlore.dev>
-References: <261745@nixpkgs.nixlore.dev> <261745.rc1362968453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nordic: complement buildInputs
+Date: Wed, 18 Oct 2023 01:14:35 +0000
+Message-ID: <261742.c1767443999@nixpkgs.nixlore.dev>
+In-Reply-To: <261742@nixpkgs.nixlore.dev>
+References: <261742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261745#discussion_r1362975204
-X-GitHub-Login: 3JlOy-PYCCKUi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261742#issuecomment-1767443999
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/torrent/torrentstream.nix b/nixos/modules/services/torrent/torrentstream.nix
-> @@ -0,0 +1,72 @@
-> [...]
-> +      };
-> +    };
-> +    networking.firewall = lib.mkIf cfg.openFirewall {
-> +      allowedTCPPorts = [ cfg.port ];
-> +    };
-> +    systemd.tmpfiles.rules = [
-> +      "d '${dataDir}' 0770 torrentstream torrentstream"
-> +    ];
+1 package built:
+nordic
 
-I didn't specify cleanup-age, so I believe systemd-tmpfiles only creates this directory if it is missing
+Result of `nixpkgs-review pr 261742` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- nordic

@@ -1,50 +1,84 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] homeassistant-satellite: init at 2.3.0
-Date: Wed, 18 Oct 2023 23:43:20 +0000
-Message-ID: <261931@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python311Packages.pasimple: init at 0.0.2
+Date: Wed, 18 Oct 2023 23:43:21 +0000
+Message-ID: <261931.patch.e271139378f3@nixpkgs.nixlore.dev>
+In-Reply-To: <261931@nixpkgs.nixlore.dev>
+References: <261931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261931/commits/e271139378f334c7813b1caf1f77bfb51911cc30
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Packages up a few things
-
-- pasimple
-  - Play/record audio via PulseAudio/PipeWire. A PulseAudio "simple API" wrapper.
-- homeassistant-satellite
-  - Streaming audio satellite for Home Assistant voice pipelines.
-
-Creates a module for the homeassistant-satellite.
-- [x] Tested with `pulseaudio.enable` against `pipewire-pulse`.
-
-Relaxes hardening on the wyoming-openwakeword module.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Play/record audio via PulseAudio/PipeWire. A PulseAudio "simple API" wrapper.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261931
-base-commit: 142074c2a84ea2f018ed729e9ff6ee97c4f022b8
+ .../python-modules/pasimple/default.nix       | 44 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pasimple/default.nix
+
+diff --git a/pkgs/development/python-modules/pasimple/default.nix b/pkgs/development/python-modules/pasimple/default.nix
+new file mode 100644
+index 000000000000..6dc52b210158
+--- /dev/null
++++ b/pkgs/development/python-modules/pasimple/default.nix
+@@ -0,0 +1,44 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, setuptools
++, pulseaudio
++}:
++
++buildPythonPackage rec {
++  pname = "pasimple";
++  version = "0.0.2";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "henrikschnor";
++    repo = "pasimple";
++    rev = "v${version}";
++    hash = "sha256-Z271FdBCqPFcQzVqGidL74nO85rO9clNvP4czAHmdEw=";
++  };
++
++  postPatch = ''
++    substituteInPlace pasimple/pa_simple.py --replace \
++      "_libpulse_simple = ctypes.CDLL('libpulse-simple.so.0')" \
++      "_libpulse_simple = ctypes.CDLL('${lib.getLib pulseaudio}/lib/libpulse-simple.so.0')"
++  '';
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  pythonImportsCheck = [
++    "pasimple"
++    "pasimple.pa_simple"
++  ];
++
++  # no tests
++  doCheck = false;
++
++  meta = with lib; {
++    description = "A python wrapper for the \"PulseAudio simple API\". Supports playing and recording audio via PulseAudio and PipeWire";
++    homepage = "https://github.com/henrikschnor/pasimple";
++    license = licenses.mit;
++    maintainers = with maintainers; [ hexa ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 67123ec5a10d..325300ca9081 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8710,6 +8710,8 @@ self: super: with self; {
+   parver = callPackage ../development/python-modules/parver { };
+   arpeggio = callPackage ../development/python-modules/arpeggio { };
+ 
++  pasimple = callPackage ../development/python-modules/pasimple { };
++
+   passlib = callPackage ../development/python-modules/passlib { };
+ 
+   paste = callPackage ../development/python-modules/paste { };

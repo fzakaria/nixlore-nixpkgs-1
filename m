@@ -1,12 +1,12 @@
 From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] python3Packages.pymongo: 4.3.3 -> 4.5.0
-Date: Wed, 18 Oct 2023 12:30:00 +0000
-Message-ID: <261821.patch.039b70a4ad87@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] python3Packages.blinker: 1.5 -> 1.6.2
+Date: Wed, 18 Oct 2023 12:30:01 +0000
+Message-ID: <261821.patch.fe762683a6a7@nixpkgs.nixlore.dev>
 In-Reply-To: <261821@nixpkgs.nixlore.dev>
 References: <261821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261821/commits/039b70a4ad871d2e783a09f5b87b1a76311a083f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261821/commits/fe762683a6a728bd8f74c7e4a1abe9666a9e049d
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,27 +14,49 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
- pkgs/development/python-modules/pymongo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/blinker/default.nix        | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pymongo/default.nix b/pkgs/development/python-modules/pymongo/default.nix
-index 292e7fceead6..bb6196f775a2 100644
---- a/pkgs/development/python-modules/pymongo/default.nix
-+++ b/pkgs/development/python-modules/pymongo/default.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/development/python-modules/blinker/default.nix b/pkgs/development/python-modules/blinker/default.nix
+index 88bd08c92554..01da528a2d15 100644
+--- a/pkgs/development/python-modules/blinker/default.nix
++++ b/pkgs/development/python-modules/blinker/default.nix
+@@ -2,23 +2,34 @@
+ , buildPythonPackage
+ , fetchPypi
+ , pytestCheckHook
++, pythonOlder
++, setuptools
++, flit-core
++, pytest-asyncio
+ }:
  
  buildPythonPackage rec {
-   pname = "pymongo";
--  version = "4.3.3";
-+  version = "4.5.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
+   pname = "blinker";
+-  version = "1.5";
++  version = "1.6.2";
++  format = "pyproject";
++  disabled = pythonOlder "3.8";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-NOlf+wpov/vDtDfy0fJfyRb+899c3u0JktpfQvrpuAc=";
-+    hash = "sha256-aB8lLkOz7wVMqRYWNfgbcw9NjK3Siz8rIAT1py+FOYI=";
+-    hash = "sha256-kj5eL2nBVfLMQtr7vXDhbj/eJNLUqiq3L744YjiJJGI=";
++    hash = "sha256-Sv095m7zqfgGdVn7ehy+VVwX3L4VlxsF0bYlw+er4hM=";
    };
  
-   propagatedBuildInputs = [
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeBuildInputs = [
++    setuptools
++    flit-core
++  ];
++
++  nativeCheckInputs = [ pytestCheckHook pytest-asyncio ];
+ 
+   pythonImportsCheck = [ "blinker" ];
+ 
+   meta = with lib; {
+-    homepage = "https://pythonhosted.org/blinker/";
++    homepage = "https://github.com/pallets-eco/blinker";
+     description = "Fast, simple object-to-object and broadcast signaling";
+     license = licenses.mit;
+     maintainers = with maintainers; [ ];

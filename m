@@ -1,171 +1,63 @@
 From: "Richard Marko" <srk@48.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] nixos/tests/uboot: (re)init
-Date: Wed, 18 Oct 2023 07:51:53 +0000
-Message-ID: <261775.patch.e86d1f620992@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] extlinux-conf-builder: don't emit MENU when timeout is zero
+Date: Wed, 18 Oct 2023 07:51:54 +0000
+Message-ID: <261775.patch.f40701a57375@nixpkgs.nixlore.dev>
 In-Reply-To: <261775@nixpkgs.nixlore.dev>
 References: <261775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261775/commits/e86d1f62099281dedc202f074d17fd8a641c9c9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261775/commits/f40701a57375747563c73c6b95c4313a0882e4d7
 X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Move from boot tests, modernize, add test w/o sd-card image.
 ---
- .../installer/sd-card/sd-image-x86_64.nix     |  2 +-
- nixos/tests/all-tests.nix                     |  1 +
- nixos/tests/boot.nix                          | 36 ----------
- nixos/tests/uboot.nix                         | 65 +++++++++++++++++++
- 4 files changed, 67 insertions(+), 37 deletions(-)
- create mode 100644 nixos/tests/uboot.nix
+ .../extlinux-conf-builder.sh                       | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/installer/sd-card/sd-image-x86_64.nix b/nixos/modules/installer/sd-card/sd-image-x86_64.nix
-index b44c0a4eeca5..387246d8d030 100644
---- a/nixos/modules/installer/sd-card/sd-image-x86_64.nix
-+++ b/nixos/modules/installer/sd-card/sd-image-x86_64.nix
-@@ -1,7 +1,7 @@
- # To build, use:
- # nix-build nixos -I nixos-config=nixos/modules/installer/sd-card/sd-image-x86_64.nix -A config.system.build.sdImage
- 
--# This image is primarily used in NixOS tests (boot.nix) to test `boot.loader.generic-extlinux-compatible`.
-+# This image is primarily used in NixOS tests (uboot.nix) to test `boot.loader.generic-extlinux-compatible`.
- { config, lib, pkgs, ... }:
- 
- {
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 2d774bc19579..c4f35645dbb3 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -844,6 +844,7 @@ in {
-   tuxguitar = handleTest ./tuxguitar.nix {};
-   twingate = runTest ./twingate.nix;
-   typesense = handleTest ./typesense.nix {};
-+  uboot = handleTestOn ["x86_64-linux"] ./uboot.nix {};
-   ucarp = handleTest ./ucarp.nix {};
-   udisks2 = handleTest ./udisks2.nix {};
-   ulogd = handleTest ./ulogd/ulogd.nix {};
-diff --git a/nixos/tests/boot.nix b/nixos/tests/boot.nix
-index ec2a9f6527c9..0a6a276c8008 100644
---- a/nixos/tests/boot.nix
-+++ b/nixos/tests/boot.nix
-@@ -18,16 +18,6 @@ let
-       ];
-     }).config.system.build.isoImage;
- 
--  sd =
--    (import ../lib/eval-config.nix {
--      inherit system;
--      modules = [
--        ../modules/installer/sd-card/sd-image-x86_64.nix
--        ../modules/testing/test-instrumentation.nix
--        { sdImage.compressImage = false; }
--      ];
--    }).config.system.build.sdImage;
--
-   pythonDict = params: "\n    {\n        ${concatStringsSep ",\n        " (mapAttrsToList (name: param: "\"${name}\": \"${param}\"") params)},\n    }\n";
- 
-   makeBootTest = name: extraConfig:
-@@ -119,30 +109,4 @@ in {
-     };
- 
-     biosNetboot = makeNetbootTest "bios" {};
--
--    ubootExtlinux = let
--      sdImage = "${sd}/sd-image/${sd.imageName}";
--      mutableImage = "/tmp/linked-image.qcow2";
--
--      machineConfig = pythonDict {
--        bios = "${pkgs.ubootQemuX86}/u-boot.rom";
--        qemuFlags = "-m 768 -machine type=pc,accel=tcg -drive file=${mutableImage},if=ide,format=qcow2";
--      };
--    in makeTest {
--      name = "boot-uboot-extlinux";
--      nodes = { };
--      testScript = ''
--        import os
--
--        # Create a mutable linked image backed by the read-only SD image
--        if os.system("qemu-img create -f qcow2 -F raw -b ${sdImage} ${mutableImage}") != 0:
--            raise RuntimeError("Could not create mutable linked image")
--
--        machine = create_machine(${machineConfig})
--        machine.start()
--        machine.wait_for_unit("multi-user.target")
--        machine.succeed("nix store verify -r --no-trust --option experimental-features nix-command /run/current-system")
--        machine.shutdown()
--      '';
--    };
+diff --git a/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.sh b/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.sh
+index 1a0da0050291..96d96e3cf62c 100644
+--- a/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.sh
++++ b/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.sh
+@@ -11,18 +11,24 @@ usage() {
  }
-diff --git a/nixos/tests/uboot.nix b/nixos/tests/uboot.nix
-new file mode 100644
-index 000000000000..f898373a32b4
---- /dev/null
-+++ b/nixos/tests/uboot.nix
-@@ -0,0 +1,65 @@
-+{ system ? builtins.currentSystem,
-+  config ? {},
-+  pkgs ? import ../.. { inherit system config; }
-+}:
-+let
-+  testing = import ../lib/testing-python.nix { inherit system pkgs; };
-+  biosBin = pkgs.runCommand "u-boot.rom" {}
-+  ''
-+    mkdir $out
-+    cp ${pkgs.ubootQemuX86}/u-boot.rom $out/bios.bin
-+  '';
-+in {
-+  extlinuxSimple = testing.makeTest {
-+    name = "ubootExtlinuxSimple";
+ 
+ timeout=                # Timeout in centiseconds
++menu=1                  # Enable menu by default
+ default=                # Default configuration
+ target=/boot            # Target directory
+ numGenerations=0        # Number of other generations to include in the menu
+ 
+ while getopts "t:c:d:g:n:r" opt; do
+     case "$opt" in
+-        t) # U-Boot interprets '0' as infinite and negative as instant boot
++        t) # U-Boot interprets '0' as infinite
+             if [ "$OPTARG" -lt 0 ]; then
++                # When negative (or null coerced to -1), disable timeout which means that we wait forever for input
+                 timeout=0
+             elif [ "$OPTARG" = 0 ]; then
+-                timeout=-10
++                # When zero, which means disabled in Nix module, disable menu which results in instant boot of the default item
++                # .. timeout is actually ignored by u-Boot but set here for the rest of the script
++                timeout=1
++                menu=0
+             else
++                # Positive results in centi-seconds of timeout, which when passed with no input results in boot of the default item
+                 timeout=$((OPTARG * 10))
+             fi
+             ;;
+@@ -126,10 +132,12 @@ cat > $tmpFile <<EOF
+ # Change this to e.g. nixos-42 to temporarily boot to an older configuration.
+ DEFAULT nixos-default
+ 
+-MENU TITLE ------------------------------------------------------------
+ TIMEOUT $timeout
+ EOF
+ 
++[ "$menu" == "1" ] \
++  && echo "MENU TITLE ------------------------------------------------------------" >> $tmpFile
 +
-+    nodes.machine = { ... }: {
-+      boot.loader.grub.enable = false;
-+      boot.loader.generic-extlinux-compatible.enable = true;
-+
-+      virtualisation.bios = biosBin;
-+      virtualisation.useBootLoader = true;
-+      virtualisation.qemu.options = [ "-accel tcg" ];
-+    };
-+
-+    testScript =
-+      ''
-+        start_all()
-+        machine.wait_for_unit("multi-user.target")
-+      '';
-+  };
-+
-+  extlinuxSD = testing.makeTest {
-+    name = "ubootExtlinuxSD";
-+
-+    nodes.machine = { ... }:
-+
-+    {
-+      virtualisation.bios = biosBin;
-+      virtualisation.qemu.options = [ "-accel tcg" ];
-+    };
-+
-+    testScript =
-+    let
-+      sd =
-+        (import ../lib/eval-config.nix {
-+          inherit system;
-+          modules = [
-+            ../modules/installer/sd-card/sd-image-x86_64.nix
-+            ../modules/testing/test-instrumentation.nix
-+            { sdImage.compressImage = false; }
-+          ];
-+        }).config.system.build.sdImage;
-+      sdImage = "${sd}/sd-image/${sd.imageName}";
-+      mutableImage = "/tmp/linked-image.qcow2";
-+    in
-+      ''
-+        import os
-+        if os.system("qemu-img create -f qcow2 -F raw -b ${sdImage} ${mutableImage}") != 0:
-+            raise RuntimeError("Could not create mutable linked image")
-+        os.environ['NIX_DISK_IMAGE'] = '${mutableImage}'
-+        start_all()
-+        machine.wait_for_unit("multi-user.target")
-+      '';
-+  };
-+}
+ addEntry $default default >> $tmpFile
+ 
+ if [ "$numGenerations" -gt 0 ]; then

@@ -1,16 +1,19 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sd-image: remove populateFirmwareCommands in favor of firmwarePartitionContents
-Date: Wed, 18 Oct 2023 16:25:31 +0000
-Message-ID: <261857.c1768904971@nixpkgs.nixlore.dev>
-In-Reply-To: <261857@nixpkgs.nixlore.dev>
-References: <261857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] turso-cli: 0.85.3 -> 0.86.3
+Date: Wed, 18 Oct 2023 16:25:48 +0000
+Message-ID: <261729.c1768905627@nixpkgs.nixlore.dev>
+In-Reply-To: <261729@nixpkgs.nixlore.dev>
+References: <261729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261857#issuecomment-1768904971
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261729#issuecomment-1768905627
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Somewhat of a side note: if you are going to move towards a proper update mechanism, would it make sense to add an equivalent to `boot.loader.raspberryPi.firmwareConfig` again - i.e. some parameter that can append to `config.txt`?
-Although I (hopefully) have my RPi LED customization sorted with device tree overlays, the dtparams approach was a lot more user friendly (and more widely documented if you search for a way to do it).
+Result of `nixpkgs-review pr 261729` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- turso-cli

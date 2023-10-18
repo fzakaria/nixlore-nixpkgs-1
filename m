@@ -1,31 +1,44 @@
-From: =?utf-8?q?L=C6=B0=C6=A1ng_Vi=E1=BB=87t_Ho=C3=A0ng?= <tcm4095@gmail.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] qView: fix failed build when x11Support is false
-Date: Wed, 18 Oct 2023 17:23:35 +0000
-Message-ID: <261875.patch.5b689b360b87@nixpkgs.nixlore.dev>
-In-Reply-To: <261875@nixpkgs.nixlore.dev>
-References: <261875@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] losslesscut-bin: 3.55.2 -> 3.58.0
+Date: Wed, 18 Oct 2023 17:26:13 +0000
+Message-ID: <261876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261875/commits/5b689b360b87d6192e4a252d908510660d364e04
-X-GitHub-Login: player131007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261876
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/qview/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/applications/graphics/qview/default.nix b/pkgs/applications/graphics/qview/default.nix
-index b52431e723e8..9bba92a2b5b7 100644
---- a/pkgs/applications/graphics/qview/default.nix
-+++ b/pkgs/applications/graphics/qview/default.nix
-@@ -21,6 +21,8 @@ mkDerivation rec {
-     hash = "sha256-h1K1Smfy875NoHtgUrOvZZp0IgcQdbyuQhXU9ndM4bA=";
-   };
- 
-+  qmakeFlags = lib.optionals (!x11Support) [ "CONFIG+=NO_X11" ];
-+
-   nativeBuildInputs = [ qmake ];
- 
-   buildInputs = [
+Provide Electron update against CVE-2023-4863 and CVE-2023-5129.
+
+Address #254798 and #258048.
+
+Let's backport this security version bump.
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/261876
+base-commit: 770d1c5bcdd664f5be3b74b8b0d0cdbb21da139b

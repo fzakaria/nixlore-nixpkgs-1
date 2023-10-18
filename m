@@ -1,28 +1,19 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Systemd Bootstrap Complexity
-Date: Wed, 18 Oct 2023 10:26:58 +0000
-Message-ID: <261795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-23.05] tor-browser: 12.5.6 -> 13.0
+Date: Wed, 18 Oct 2023 10:27:01 +0000
+Message-ID: <261782.r1684689659@nixpkgs.nixlore.dev>
+In-Reply-To: <261782@nixpkgs.nixlore.dev>
+References: <261782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261795
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261782#pullrequestreview-1684689659
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Approved.
 
-systemd depends on libraries (e.g. libfido2) which in turn depend on systemd. This cycle is currently broken by using `systemdMinimal`, a systemd version with all optional dependencies disabled. This has these problems:
+LGTM
 
-- people have to manually opt-in to `systemdMinimal` when they need udev or libsystemd or risk a dependency cycle
-- people misuse `systemdMinimal` to get a minimal systemd (which it is not really intended)
-- everyone gets two copies of systemd binaries and libraries in their system closure wasting 10-15 MiB.
-
-@RaitoBezarius suggested that this could use a real bootstrap flow. Another solution would be to split building systemd libraries into a separate derivation. One wrinkle here is that libsystemd.so seems to hardcode the systemd `bin/` path...
-
-### Notify maintainers
-
-@RaitoBezarius @flokli @Mic92 @Kloenk
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/261795
+Reviewed-by: felschr <felschr@users.noreply.github.com>

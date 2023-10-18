@@ -1,24 +1,17 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Fryuni" <Fryuni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] tomb: 2.9 -> 2.10
-Date: Wed, 18 Oct 2023 10:21:19 +0000
-Message-ID: <261750.rc1363624808@nixpkgs.nixlore.dev>
-In-Reply-To: <261750.rc1363198306@nixpkgs.nixlore.dev>
-References: <261750@nixpkgs.nixlore.dev> <261750.rc1363198306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] turso-cli: 0.85.3 -> 0.86.3
+Date: Wed, 18 Oct 2023 10:22:23 +0000
+Message-ID: <261729.c1768143285@nixpkgs.nixlore.dev>
+In-Reply-To: <261729@nixpkgs.nixlore.dev>
+References: <261729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261750#discussion_r1363624808
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261729#issuecomment-1768143285
+X-GitHub-Login: Fryuni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/tomb/default.nix b/pkgs/os-specific/linux/tomb/default.nix
-> @@ -1,16 +1,18 @@
->  { stdenv, lib, fetchFromGitHub, makeWrapper
-> -, gettext, zsh, pinentry, cryptsetup, gnupg, util-linux, e2fsprogs, sudo
-> +, gettext, zsh, pinentry, cryptsetup, gnupg, libargon2, util-linux, e2fsprogs, sudo
-> +, testers
-> +, nix-update-script
->  }:
+All the CLI commands are working, _except_ the login.
 
-Indeed, thanks for the review. I applied formatting on this file using `nixpkgs-fmt`.
+I'm talking with the turso team to see if it is something we are doing here. I'll keep this in draft while figuring that out.

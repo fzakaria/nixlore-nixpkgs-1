@@ -1,19 +1,15 @@
-From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] microsoft-edge-beta: 118.0.2088.17 -> 118.0.2088.46
-Date: Wed, 18 Oct 2023 02:19:56 +0000
-Message-ID: <261109.r1683786079@nixpkgs.nixlore.dev>
-In-Reply-To: <261109@nixpkgs.nixlore.dev>
-References: <261109@nixpkgs.nixlore.dev>
+Subject: Re: sway 1.8.1 crashed randomly on NixOs 23.11
+Date: Wed, 18 Oct 2023 04:04:29 +0000
+Message-ID: <261369.c1767602115@nixpkgs.nixlore.dev>
+In-Reply-To: <261369@nixpkgs.nixlore.dev>
+References: <261369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261109#pullrequestreview-1683786079
-X-GitHub-Login: rhysmdnz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261369#issuecomment-1767602115
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Did some quick browsing, works
-
-Reviewed-by: rhysmdnz <rhysmdnz@users.noreply.github.com>
+Probably not a nixpkgs issue, report it upstream with debug symbols only if you can reproduce it

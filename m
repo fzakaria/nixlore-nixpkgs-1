@@ -1,17 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uiua386: init at 0.0.19
-Date: Wed, 18 Oct 2023 16:17:15 +0000
-Message-ID: <261475.r1685528120@nixpkgs.nixlore.dev>
-In-Reply-To: <261475@nixpkgs.nixlore.dev>
-References: <261475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd.network.netdev: add support for WLAN devices
+Date: Wed, 18 Oct 2023 16:37:09 +0000
+Message-ID: <261505.c1768932186@nixpkgs.nixlore.dev>
+In-Reply-To: <261505@nixpkgs.nixlore.dev>
+References: <261505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261475#pullrequestreview-1685528120
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261505#issuecomment-1768932186
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @arianvp do you think we need a nixos test for this? I have no idea if we even _can_ test virtual wifi hardware.
 
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+It looks like it's possible. https://linuxembedded.fr/2021/01/emulating-wlan-in-linux-part-ii-mac80211hwsim
+
+Looks pretty complicated though.

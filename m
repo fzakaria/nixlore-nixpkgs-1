@@ -1,29 +1,17 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_adw-gtk3_4.9_=E2=86=92_5.1?=
-Date: Wed, 18 Oct 2023 12:50:52 +0000
-Message-ID: <261826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] windmill: 1.160.0 -> 1.184.0
+Date: Wed, 18 Oct 2023 12:51:20 +0000
+Message-ID: <261813.c1768387308@nixpkgs.nixlore.dev>
+In-Reply-To: <261813@nixpkgs.nixlore.dev>
+References: <261813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261826
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261813#issuecomment-1768387308
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: adw-gtk3
-- Latest released version: 5.1
-
-- Current version on the unstable channel: 4.9
-- Current version on the stable/release channel: 4.5
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-@ciferkey
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/261826
+@dit7ya I've managed to get it working.
+I've also added myself as a maintainer if you don't mind.
+let me know if anything.

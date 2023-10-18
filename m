@@ -1,15 +1,19 @@
-From: "networkException" <networkException@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium{Beta,Dev},google-chrome-{beta,dev}: drop
-Date: Wed, 18 Oct 2023 21:45:31 +0000
-Message-ID: <261870.c1769369893@nixpkgs.nixlore.dev>
-In-Reply-To: <261870@nixpkgs.nixlore.dev>
-References: <261870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Avoid Two Sets of systemd Binaries in System Closure
+Date: Wed, 18 Oct 2023 21:54:24 +0000
+Message-ID: <261798.rc1364579274@nixpkgs.nixlore.dev>
+In-Reply-To: <261798.rc1364308417@nixpkgs.nixlore.dev>
+References: <261798@nixpkgs.nixlore.dev> <261798.rc1364308417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261870#issuecomment-1769369893
-X-GitHub-Login: networkException
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261798#discussion_r1364579274
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Besides @emilylange I'm currently more or less the only active maintainer. I don't have the capacity to maintain dev or beta myself (I've been doing stable bumps pretty much exclusively) and don't see any real interest from other maintainers or outside contributors, as such I support this removal.
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -697,7 +699,13 @@ stdenv.mkDerivation (finalAttrs: {
+>      export DESTDIR=/
+
+It is Needed. Please keep reviews on topic and only on the patch at hand

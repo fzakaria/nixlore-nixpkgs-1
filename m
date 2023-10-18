@@ -1,15 +1,16 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "claudiiii" <claudiiii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pleroma mogrify upload filter doesn't work together with other filters
-Date: Wed, 18 Oct 2023 10:13:06 +0000
-Message-ID: <261779.c1768127771@nixpkgs.nixlore.dev>
-In-Reply-To: <261779@nixpkgs.nixlore.dev>
-References: <261779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: 1.4.14 -> 1.4.16
+Date: Wed, 18 Oct 2023 10:14:53 +0000
+Message-ID: <261649.c1768130711@nixpkgs.nixlore.dev>
+In-Reply-To: <261649@nixpkgs.nixlore.dev>
+References: <261649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261779#issuecomment-1768127771
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261649#issuecomment-1768130711
+X-GitHub-Login: claudiiii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you think this bug is related to the NixOS pleroma integration? If so, could you point out the specifics that makes you think it is the case?
+@sdht0 Good catch! 
+Obsidian wants Electron 25 since 1.4.13. ([changelog](https://obsidian.md/changelog/2023-09-15-desktop-v1.4.13/)). Added it to the commit.

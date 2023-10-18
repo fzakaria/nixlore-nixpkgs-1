@@ -1,30 +1,32 @@
-From: "decagondev" <decagondev@users.noreply.github.com>
+From: "Tom Tarpey" <tom.tarpey@lambdaschool.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] update to fix logmein-hamachi/default.nix
-Date: Wed, 18 Oct 2023 13:12:42 +0000
-Message-ID: <261829@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update default.nix
+Date: Wed, 18 Oct 2023 13:12:43 +0000
+Message-ID: <261829.patch.533bb81d05eb@nixpkgs.nixlore.dev>
+In-Reply-To: <261829@nixpkgs.nixlore.dev>
+References: <261829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261829/commits/533bb81d05ebeab30484158a59a71528c46be58f
 X-GitHub-Login: decagondev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Problem Description
-I recently tried to install the package `logmein-hamachi` in NixOS unstable and it kept telling me that it could not download the tgz file for the x64 linux file so i did some poking around and found that for some reason the `www.vpn.net` points to a diferent address  and the `vpn.net` points to the correct ip address so as a temporary workaround I added the ip to my hosts file and pointing the name `www.vpn.net` to the ip of `ven.net` fixed the issue locally as a quick hacky fix.
-
-
-## Description of changes
-changed the hard coded portion of the web address from `www.vpn.net` to `vpn.net`
-
-## Things done
-the changes were done on line 20 inside the `pkgs/tools/networking/logmein-hamachi/default.nix ` file in the `nixos-unstable` branch.
-- This was the old line `url = "https://www.vpn.net/installers/${pname}-${version}-${arch}.tgz";`
-- This is the fixed line `url = "https://vpn.net/installers/${pname}-${version}-${arch}.tgz";`
-
-- Built on platform(s)
-  - [x] x86_64-linux
-
+fixing an issue where having the www prefix does not find the file
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261829
-base-commit: ca012a02bf8327be9e488546faecae5e05d7d749
+ pkgs/tools/networking/logmein-hamachi/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/networking/logmein-hamachi/default.nix b/pkgs/tools/networking/logmein-hamachi/default.nix
+index 30a400df0a1a..aef393c91937 100644
+--- a/pkgs/tools/networking/logmein-hamachi/default.nix
++++ b/pkgs/tools/networking/logmein-hamachi/default.nix
+@@ -17,7 +17,7 @@ in stdenv.mkDerivation rec {
+   version = "2.1.0.203";
+ 
+   src = fetchurl {
+-    url = "https://www.vpn.net/installers/${pname}-${version}-${arch}.tgz";
++    url = "https://vpn.net/installers/${pname}-${version}-${arch}.tgz";
+     inherit sha256;
+   };
+ 

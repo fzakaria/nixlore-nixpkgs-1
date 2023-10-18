@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] starlark-rust: 0.9.0 -> 0.10.0
-Date: Wed, 18 Oct 2023 14:32:43 +0000
-Message-ID: <261849@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] starlark-rust: 0.9.0 -> 0.10.0
+Date: Wed, 18 Oct 2023 14:32:44 +0000
+Message-ID: <261849.patch.4fe4f51ed348@nixpkgs.nixlore.dev>
+In-Reply-To: <261849@nixpkgs.nixlore.dev>
+References: <261849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261849/commits/4fe4f51ed3486a47146df0aff1bc8b8f8e819e55
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,57 @@ Content-Transfer-Encoding: 8bit
 Diff: https://diff.rs/starlark_bin/0.9.0/0.10.0
 
 Changelog: https://github.com/facebookexperimental/starlark-rust/blob/v0.10.0/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261849
-base-commit: 1b7ad031b04aa7bedec6dab71b2f9e3d1ee85f99
+ .../interpreters/starlark-rust/default.nix    | 26 +++++--------------
+ 1 file changed, 7 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/development/interpreters/starlark-rust/default.nix b/pkgs/development/interpreters/starlark-rust/default.nix
+index c83f6195bc64..bd30fb4f85ae 100644
+--- a/pkgs/development/interpreters/starlark-rust/default.nix
++++ b/pkgs/development/interpreters/starlark-rust/default.nix
+@@ -1,31 +1,19 @@
+ { lib
+ , rustPlatform
+ , fetchCrate
+-, fetchpatch
+-, stdenv
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+-  pname = "starlark";
+-  version = "0.9.0";
++  pname = "starlark-rust";
++  version = "0.10.0";
+ 
+   src = fetchCrate {
+-    inherit pname version;
+-    hash = "sha256-h8TBWWw94Ka9C0W0i0aHACq6jO0QOLnLW+wTRzorHcc=";
++    pname = "starlark_bin";
++    inherit version;
++    hash = "sha256-7AoNRTLyTYsUass9bMJMBUN+GrfUzEGM9cED5VsRESs=";
+   };
+ 
+-  cargoHash = "sha256-OLzotKyiG0JmtjH0ckRImHMPPxfQZ+8IHZtXlo1f8+Y=";
+-
+-  patches = [
+-    # fix test broken due to using `fetchCrate`
+-    # https://github.com/facebookexperimental/starlark-rust/pull/78
+-    (fetchpatch {
+-      name = "fix-test-rust-loc-when-tested-from-the-crate.patch";
+-      url = "https://github.com/facebookexperimental/starlark-rust/commit/0e4f90c77868e506268fcb6c9d37368e5b2b8cf5.patch";
+-      hash = "sha256-c8irAyS2IQ5C6s+0t4+hbW8aFptkwvCu9JHLyZqZsW4=";
+-      stripLen = 1;
+-    })
+-  ];
++  cargoHash = "sha256-Q00JJRiubrxnI0nFQqUTbxTTB70XV93HJycjdlvV+74=";
+ 
+   meta = with lib; {
+     description = "A Rust implementation of the Starlark language";
+@@ -33,6 +21,6 @@ rustPlatform.buildRustPackage rec {
+     changelog = "https://github.com/facebookexperimental/starlark-rust/blob/v${version}/CHANGELOG.md";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ figsoda ];
+-    broken = stdenv.isAarch64 || stdenv.isDarwin;
++    mainProgram = "starlark";
+   };
+ }

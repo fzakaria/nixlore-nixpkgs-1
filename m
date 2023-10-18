@@ -1,43 +1,46 @@
 From: "Pavel Sobolev" <paveloom@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] stdenvAdapters.useMoldLinker: set `allowedRequisites` to `null`
-Date: Wed, 18 Oct 2023 15:18:01 +0000
-Message-ID: <261856.patch.17acba4cd1bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] mold: make some of the tests Linux only
+Date: Wed, 18 Oct 2023 15:18:02 +0000
+Message-ID: <261856.patch.061c8d6d3ee6@nixpkgs.nixlore.dev>
 In-Reply-To: <261856@nixpkgs.nixlore.dev>
 References: <261856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261856/commits/17acba4cd1bb63c174b48a0b7bedb103f08e1eba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261856/commits/061c8d6d3ee66d63d19af5b4b9ba214c92a0cf0c
 X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/stdenv/adapters.nix | 14 ++++----------
- 1 file changed, 4 insertions(+), 10 deletions(-)
+ pkgs/development/tools/mold/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
-index 1024bf2ce4d8..f7d7053c77a9 100644
---- a/pkgs/stdenv/adapters.nix
-+++ b/pkgs/stdenv/adapters.nix
-@@ -197,16 +197,10 @@ rec {
-       '';
-     };
-   in stdenv.override (old: {
--    cc = stdenv.cc.override {
--      inherit bintools;
--    };
--    allowedRequisites =
--      (lib.optional (stdenv.allowedRequisites or null != null) stdenv.allowedRequisites)
--        ++ [ bintools pkgs.mold ]
--        # need to `outputSpecified = false` to make getLib work
--        ++ (builtins.map (p: lib.getLib (p // { outputSpecified = false; })) pkgs.mold.buildInputs);
--      # gcc >12.1.0 supports '-fuse-ld=mold'
--      # the wrap ld above in bintools supports gcc <12.1.0 and shouldn't harm >12.1.0
-+    allowedRequisites = null;
-+    cc = stdenv.cc.override { inherit bintools; };
-+    # gcc >12.1.0 supports '-fuse-ld=mold'
-+    # the wrap ld above in bintools supports gcc <12.1.0 and shouldn't harm >12.1.0
-     # https://github.com/rui314/mold#how-to-use
-     } // lib.optionalAttrs (stdenv.cc.isClang || (stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.version "12")) {
-     mkDerivationFromStdenv = extendMkDerivationArgs old (args: {
+diff --git a/pkgs/development/tools/mold/default.nix b/pkgs/development/tools/mold/default.nix
+index d3d1303edeef..530fbb1666c7 100644
+--- a/pkgs/development/tools/mold/default.nix
++++ b/pkgs/development/tools/mold/default.nix
+@@ -11,6 +11,8 @@
+ , zstd
+ 
+ , buildPackages
++, clangStdenv
++, gccStdenv
+ , hello
+ , mold
+ , mold-wrapped
+@@ -89,11 +91,13 @@ stdenv.mkDerivation rec {
+       in
+       {
+         version = testers.testVersion { package = mold; };
++      } // lib.optionalAttrs stdenv.isLinux {
++        adapter-gcc = helloTest "adapter-gcc" (hello.override (old: { stdenv = useMoldLinker gccStdenv; }));
++        adapter-llvm = helloTest "adapter-llvm" (hello.override (old: { stdenv = useMoldLinker clangStdenv; }));
+         wrapped = helloTest "wrapped" (hello.overrideAttrs (previousAttrs: {
+           nativeBuildInputs = (previousAttrs.nativeBuildInputs or [ ]) ++ [ mold-wrapped ];
+           NIX_CFLAGS_LINK = toString (previousAttrs.NIX_CFLAGS_LINK or "") + " -fuse-ld=mold";
+         }));
+-        adapter = helloTest "adapter" (hello.override (old: { stdenv = useMoldLinker old.stdenv; }));
+       };
+   };
+ 

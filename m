@@ -1,30 +1,43 @@
-From: "Fryuni" <Fryuni@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] turso-cli: 0.85.3 -> 0.86.3
-Date: Wed, 18 Oct 2023 13:26:27 +0000
-Message-ID: <261729.c1768459188@nixpkgs.nixlore.dev>
-In-Reply-To: <261729@nixpkgs.nixlore.dev>
-References: <261729@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.mmcv: 2.0.1 -> 2.1.0
+Date: Wed, 18 Oct 2023 13:27:25 +0000
+Message-ID: <261834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261729#issuecomment-1768459188
-X-GitHub-Login: Fryuni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261834
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, progress on this is on [this thread on their discord](https://canary.discord.com/channels/933071162680958986/1163943641874694214)
+## Description of changes
 
-TL;DR:
+Update `mmcv`.
+Changelog: https://github.com/open-mmlab/mmcv/releases/tag/v2.1.0
 
-- The problem is really on our derivation.
-- I checked out a commit from two months ago and login was working fine (other things were not because old version)
-- I bisected to find out when it started breaking, it was on f0a8d6145eb704e46c5bf48edaab719e527bb47c, from my PR #257627. At that point, everything works _except_ logging in, which I forgot to test at the time because I was already logged in.
-- Testing each change individually, enabling the `prod` build tag is what makes the login break. AFAICT that build tag is used only to embed the version instead of using a hard-coded `"dev"` value.
+cc @asl20
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-
-I have no idea _why_ enabling the `prod` build tag breaks. It does not seem to be just because of embedding since there are other filed that get embedded even on dev build, but then it works fine.
-
-Following the suggestion @kashw2 made from the beginning (https://github.com/NixOS/nixpkgs/pull/257627#discussion_r1339228065) works. I was against it because I though the build tag would be used elsewhere. It isn't, but it could be.
-
-Also, my point [here](https://github.com/NixOS/nixpkgs/pull/257627#discussion_r1340651046) about `-X` ldflag not working for unexported variable is wrong, I don't know why it failed when I tested, probably I did something else incorrectly.
+GitHub: https://github.com/NixOS/nixpkgs/pull/261834
+base-commit: bb3f93edaa91907c33f27f591761e5a139106cc7

@@ -1,15 +1,17 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemd.network.netdev: add support for WLAN devices
-Date: Tue, 17 Oct 2023 23:23:53 +0000
-Message-ID: <261505.c1767346677@nixpkgs.nixlore.dev>
-In-Reply-To: <261505@nixpkgs.nixlore.dev>
-References: <261505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/virt-manager: init module (option 1)
+Date: Wed, 18 Oct 2023 00:28:16 +0000
+Message-ID: <261474.r1683683911@nixpkgs.nixlore.dev>
+In-Reply-To: <261474@nixpkgs.nixlore.dev>
+References: <261474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261505#issuecomment-1767346677
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261474#pullrequestreview-1683683911
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@arianvp do you think we need a nixos test for this? I have no idea if we even *can* test virtual wifi hardware.
+Approved.
+
+Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>

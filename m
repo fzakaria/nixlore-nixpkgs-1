@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] slippy: 0.1.0 -> 0.1.1
-Date: Wed, 18 Oct 2023 17:30:45 +0000
-Message-ID: <261877@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] slippy: 0.1.0 -> 0.1.1
+Date: Wed, 18 Oct 2023 17:30:46 +0000
+Message-ID: <261877.patch.d05b3dd0c77f@nixpkgs.nixlore.dev>
+In-Reply-To: <261877@nixpkgs.nixlore.dev>
+References: <261877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261877/commits/d05b3dd0c77fe7ae2905728639675e7b0461777a
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,43 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/axodotdev/slippy/compare/v0.1.0...v0.1.1
 
 Changelog: https://github.com/axodotdev/slippy/releases/tag/v0.1.1
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261877
-base-commit: de4e1b49ccfad4edb322609c2d9ce4cb19f2f17d
+ pkgs/applications/misc/slippy/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/slippy/default.nix b/pkgs/applications/misc/slippy/default.nix
+index 85e162ec58a8..f599c4f47cfd 100644
+--- a/pkgs/applications/misc/slippy/default.nix
++++ b/pkgs/applications/misc/slippy/default.nix
+@@ -11,16 +11,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "slippy";
+-  version = "0.1.0";
++  version = "0.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "axodotdev";
+     repo = "slippy";
+     rev = "v${version}";
+-    hash = "sha256-oxXmfvdnYmmKXvKHpJC23cvHaVdh5cpfQ1q5GPLskfY=";
++    hash = "sha256-7Uvo5+saxwTMQjfDliyOYC6j6LbpMf/FiONfX38xepI=";
+   };
+ 
+-  cargoHash = "sha256-4MMTWhyi2/n9ESX2KJFERsXQHyGZunvArbYQmKiV7Eg=";
++  cargoHash = "sha256-6nB+rHBJU9qhA7azz2ynaBw1UJdwE+T7pgpoPzhD5Bk=";
+ 
+   # the dependency css-minify contains both README.md and Readme.md,
+   # which causes a hash mismatch on systems with a case-insensitive filesystem
+@@ -53,6 +53,11 @@ rustPlatform.buildRustPackage rec {
+     darwin.apple_sdk.frameworks.Security
+   ];
+ 
++  # Cargo.lock is outdated
++  postConfigure = ''
++    cargo metadata --offline
++  '';
++
+   meta = with lib; {
+     description = "Markdown slideshows in Rust";
+     homepage = "https://github.com/axodotdev/slippy";

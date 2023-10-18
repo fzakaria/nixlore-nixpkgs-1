@@ -1,72 +1,73 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] windowmaker.dockapps.libdockapp: refactor
-Date: Wed, 18 Oct 2023 23:00:48 +0000
-Message-ID: <261925.patch.2a3b18287930@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] windowmaker.dockapps.wmCalClock: refactor
+Date: Wed, 18 Oct 2023 23:00:49 +0000
+Message-ID: <261925.patch.5b915a0a0e3c@nixpkgs.nixlore.dev>
 In-Reply-To: <261925@nixpkgs.nixlore.dev>
 References: <261925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261925/commits/2a3b18287930283ae7015021dd2222ddc60fe3ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261925/commits/5b915a0a0e3c6c8a6ed19edf03e7c6705a7651e4
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../wi/windowmaker/dockapps/libdockapp.nix    | 32 +++++++++++--------
- 1 file changed, 19 insertions(+), 13 deletions(-)
+ .../wi/windowmaker/dockapps/wmCalClock.nix    | 36 +++++++++++--------
+ 1 file changed, 21 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/by-name/wi/windowmaker/dockapps/libdockapp.nix b/pkgs/by-name/wi/windowmaker/dockapps/libdockapp.nix
-index aaf99ec932e6..12446bfc7262 100644
---- a/pkgs/by-name/wi/windowmaker/dockapps/libdockapp.nix
-+++ b/pkgs/by-name/wi/windowmaker/dockapps/libdockapp.nix
-@@ -1,30 +1,36 @@
--{ lib, stdenv, dockapps-sources, autoreconfHook, pkg-config
--, libX11, libXext, libXpm, mkfontdir, fontutil }:
+diff --git a/pkgs/by-name/wi/windowmaker/dockapps/wmCalClock.nix b/pkgs/by-name/wi/windowmaker/dockapps/wmCalClock.nix
+index 9f49b4508c1c..1dc130971ded 100644
+--- a/pkgs/by-name/wi/windowmaker/dockapps/wmCalClock.nix
++++ b/pkgs/by-name/wi/windowmaker/dockapps/wmCalClock.nix
+@@ -1,17 +1,23 @@
+-{ lib, stdenv, dockapps-sources
+-, libX11, libXpm, libXext }:
+-
+-stdenv.mkDerivation rec {
 +{ lib
 +, stdenv
-+, autoreconfHook
 +, dockapps-sources
-+, fontutil
 +, libX11
 +, libXext
 +, libXpm
-+, mkfontdir
-+, pkg-config
 +}:
- 
--stdenv.mkDerivation rec {
++
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "libdockapp";
--  version = "0.7.3";
+   pname = "wmCalClock";
+-  version = "1.25";
  
 -  src = dockapps-sources;
 +  inherit (dockapps-sources) version src;
-+
-+  sourceRoot = "${finalAttrs.src.name}/libdockapp";
  
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
- 
-   buildInputs = [ libX11 libXext libXpm fontutil mkfontdir ];
+-  buildInputs = [ libX11 libXpm libXext ];
++  sourceRoot = "${finalAttrs.src.name}/wmCalClock";
  
 -  setSourceRoot = ''
--    export sourceRoot=$(echo */${pname})
+-    export sourceRoot=$(echo */${pname}/Src)
 -  '';
--
-   # There is a bug on --with-font
-   configureFlags = [
-     "--with-examples=no"
-     "--with-font=no"
-   ];
++  buildInputs = [
++    libX11
++    libXpm
++    libXext
++  ];
+ 
+   preBuild = ''
+     makeFlagsArray+=(
+@@ -28,11 +34,11 @@ stdenv.mkDerivation rec {
+ 
+   installFlags = [ "DESTDIR=${placeholder "out"}" ];
  
 -  meta = with lib; {
 +  meta = {
-     description = "A library providing a framework for dockapps";
-     homepage = "https://www.dockapps.net/libdockapp";
+     description = "A Calendar clock with antialiased text";
+     homepage = "https://www.dockapps.net/wmcalclock";
 -    license = licenses.gpl2Plus;
 -    maintainers = [ maintainers.bstrik ];
+-    platforms = platforms.linux;
 +    license = lib.licenses.gpl2Plus;
 +    maintainers = [ ];
++    platforms = lib.platforms.linux;
    };
 -}
 +})

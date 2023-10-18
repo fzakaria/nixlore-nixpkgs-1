@@ -1,18 +1,38 @@
-From: "Fryuni" <Fryuni@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] turso-cli: 0.85.3 -> 0.86.3
+Subject: [PATCH 1/1] roundcube: 1.6.3 -> 1.6.4
 Date: Wed, 18 Oct 2023 14:24:54 +0000
-Message-ID: <261729.c1768580780@nixpkgs.nixlore.dev>
-In-Reply-To: <261729@nixpkgs.nixlore.dev>
-References: <261729@nixpkgs.nixlore.dev>
+Message-ID: <261847.patch.4e30668a9b22@nixpkgs.nixlore.dev>
+In-Reply-To: <261847@nixpkgs.nixlore.dev>
+References: <261847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261729#issuecomment-1768580780
-X-GitHub-Login: Fryuni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261847/commits/4e30668a9b222f8f5c910a0a5c8514de31227744
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I figured out why the auth it wasn't working before, it uses the embedded version on the request to the server, but `echo "v${version}" > internal/cmd/version.txt` adds a newline at the end of the file. So the embedded version was `"v0.85.3\n"`.
+ChangeLog: https://github.com/roundcube/roundcubemail/releases/tag/1.6.4
+(cherry picked from commit 51eaa6521c808f4588dbbee0cbccaba0a3d4a2eb)
+---
+ pkgs/servers/roundcube/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Turso uses `printf` for that, which doesn't add a newline:
-https://github.com/tursodatabase/turso-cli/blob/main/internal/cmd/version_prod.go#L11
+diff --git a/pkgs/servers/roundcube/default.nix b/pkgs/servers/roundcube/default.nix
+index 26dab5953811..a7e71c722fb5 100644
+--- a/pkgs/servers/roundcube/default.nix
++++ b/pkgs/servers/roundcube/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "roundcube";
+-  version = "1.6.3";
++  version = "1.6.4";
+ 
+   src = fetchurl {
+     url = "https://github.com/roundcube/roundcubemail/releases/download/${version}/roundcubemail-${version}-complete.tar.gz";
+-    sha256 = "sha256-XmDM1Q9i+wDEPTNewIqb2vvyvdAlUiVsxACZCLOa2Y8=";
++    sha256 = "sha256-peq8fggo4CYYea7JCp1KbcAgPpiOFN4vk9bAYeZIkcg=";
+   };
+ 
+   patches = [ ./0001-Don-t-resolve-symlinks-when-trying-to-find-INSTALL_P.patch ];

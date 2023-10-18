@@ -1,24 +1,15 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] NixOS Integration Tests on macOS: Remove some obstacles (ulimit, requiredSystemFeatures)
-Date: Wed, 18 Oct 2023 08:02:14 +0000
-Message-ID: <261694.rc1363425229@nixpkgs.nixlore.dev>
-In-Reply-To: <261694.patch.0020e46c8b1c@nixpkgs.nixlore.dev>
-References: <261694@nixpkgs.nixlore.dev> <261694.patch.0020e46c8b1c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modules: add missing projecteur entry
+Date: Wed, 18 Oct 2023 08:06:46 +0000
+Message-ID: <261772.merged.1697616406@nixpkgs.nixlore.dev>
+In-Reply-To: <261772@nixpkgs.nixlore.dev>
+References: <261772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261694#discussion_r1363425229
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261772
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/testing/run.nix b/nixos/lib/testing/run.nix
-> @@ -33,7 +33,8 @@ in
->        derivation = hostPkgs.stdenv.mkDerivation {
->          name = "vm-test-run-${config.name}";
->  
-> -        requiredSystemFeatures = [ "kvm" "nixos-test" ];
-> +        requiredSystemFeatures =
-> +          lib.optionals hostPkgs.stdenv.hostPlatform.isLinux [ "kvm" "nixos-test" ];
-
-`nix show-config system-features` on my M1 Mac includes `nixos-test`
+Merged into master as 2898e563b47726da4450232b861c9e8f9d9daf7e.

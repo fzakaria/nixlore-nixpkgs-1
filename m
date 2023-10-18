@@ -1,62 +1,32 @@
 From: "Richard Marko" <srk@48.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] uboot: add passthru.tests
-Date: Wed, 18 Oct 2023 07:51:56 +0000
-Message-ID: <261775.patch.aa07843a7c0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] extlinux-conf-builder: silence error when there are no profiles
+Date: Wed, 18 Oct 2023 07:51:57 +0000
+Message-ID: <261775.patch.3b3f88956d6b@nixpkgs.nixlore.dev>
 In-Reply-To: <261775@nixpkgs.nixlore.dev>
 References: <261775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261775/commits/aa07843a7c0c4bcacb7b434512f515812f1cd4e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261775/commits/3b3f88956d6b9f20b0d5ba9dbcf021bfc19767c6
 X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+e.g. when used to build sd-image.
 ---
- pkgs/misc/uboot/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../loader/generic-extlinux-compatible/extlinux-conf-builder.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-index d47deae68542..edef186b29bc 100644
---- a/pkgs/misc/uboot/default.nix
-+++ b/pkgs/misc/uboot/default.nix
-@@ -12,6 +12,7 @@
- , libuuid
- , meson-tools
- , ncurses
-+, nixosTests
- , openssl
- , swig
- , which
-@@ -40,6 +41,7 @@ let
-   , extraPatches ? []
-   , extraMakeFlags ? []
-   , extraMeta ? {}
-+  , passthru ? {}
-   , ... } @ args: stdenv.mkDerivation ({
-     pname = "uboot-${defconfig}";
+diff --git a/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.sh b/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.sh
+index 96d96e3cf62c..f2cba0148baf 100644
+--- a/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.sh
++++ b/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.sh
+@@ -140,7 +140,7 @@ EOF
  
-@@ -126,12 +128,15 @@ let
+ addEntry $default default >> $tmpFile
  
-     dontStrip = true;
- 
-+    inherit passthru;
-+
-     meta = with lib; {
-       homepage = "https://www.denx.de/wiki/U-Boot/";
-       description = "Boot loader for embedded systems";
-       license = licenses.gpl2;
-       maintainers = with maintainers; [ bartsch dezgeg samueldr lopsided98 ];
-     } // extraMeta;
-+
-   } // removeAttrs args [ "extraMeta" ]));
- in {
-   inherit buildUBoot;
-@@ -446,6 +451,7 @@ in {
-       CONFIG_USB_EHCI_GENERIC=y
-       CONFIG_USB_XHCI_HCD=y
-     '';
-+    passthru.tests = nixosTests.uboot;
-     extraMeta.platforms = [ "i686-linux" "x86_64-linux" ];
-     filesToInstall = [ "u-boot.rom" ];
-   };
+-if [ "$numGenerations" -gt 0 ]; then
++if [ "$numGenerations" -gt 0 ] && test -d /nix/var/nix/profiles; then
+     # Add up to $numGenerations generations of the system profile to the menu,
+     # in reverse (most recent to least recent) order.
+     for generation in $(

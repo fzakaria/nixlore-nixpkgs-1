@@ -1,38 +1,113 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] haskell-language-server: allow specifying a set of formatters that should be included
-Date: Wed, 18 Oct 2023 14:28:53 +0000
-Message-ID: <261848@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] haskell-language-server: reformat code a bit & document better
+Date: Wed, 18 Oct 2023 14:28:54 +0000
+Message-ID: <261848.patch.811db8c616bd@nixpkgs.nixlore.dev>
+In-Reply-To: <261848@nixpkgs.nixlore.dev>
+References: <261848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261848/commits/811db8c616bd17836fdbd99b0e62f20fa0efde8c
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261848
-base-commit: dab5c7b1673fbc66c799559e99d00173db57bf2d
+ .../haskell-language-server/withWrapper.nix   | 53 +++++++++++++------
+ 1 file changed, 38 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix b/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix
+index a6f287c37b3f..ea5fe88d11f6 100644
+--- a/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix
++++ b/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix
+@@ -1,9 +1,18 @@
+ { lib
+ , stdenv
+-, supportedGhcVersions ? [ "94" ]
+-, dynamic ? true
+ , haskellPackages
+ , haskell
++
++# Which GHC versions this hls can support.
++# These are looked up in nixpkgs as `pkgs.haskell.packages."ghc${version}`.
++# Run
++#  $ nix-instantiate --eval -E 'with import <nixpkgs> {}; builtins.attrNames pkgs.haskell.packages'
++# to list for your nixpkgs version.
++, supportedGhcVersions ? [ "94" ]
++
++# Whether to build hls with the dynamic run-time system.
++# See https://haskell-language-server.readthedocs.io/en/latest/troubleshooting.html#static-binaries for more information.
++, dynamic ? true
+ }:
+ #
+ # The recommended way to override this package is
+@@ -13,9 +22,15 @@
+ # for example. Read more about this in the haskell-language-server section of the nixpkgs manual.
+ #
+ let
+-  inherit (lib) concatStringsSep concatMapStringsSep take splitString pipe optionals;
+-  inherit (haskell.lib.compose) justStaticExecutables overrideCabal enableCabalFlag disableCabalFlag;
++  inherit (haskell.lib.compose)
++    justStaticExecutables
++    overrideCabal
++    enableCabalFlag
++    disableCabalFlag
++    ;
++
+   getPackages = version: haskell.packages."ghc${version}";
++
+   tunedHls = hsPkgs:
+     lib.pipe hsPkgs.haskell-language-server ([
+       (haskell.lib.compose.overrideCabal (old: {
+@@ -27,32 +42,40 @@ let
+         '';
+       }))
+       ((if dynamic then enableCabalFlag else disableCabalFlag) "dynamic")
+-    ] ++ optionals (!dynamic) [
++    ]
++    ++ lib.optionals (!dynamic) [
+       justStaticExecutables
+     ]);
++
+   targets = version:
+     let packages = getPackages version;
+-    in [
+-      "haskell-language-server-${packages.ghc.version}"
+-    ];
++    in [ "haskell-language-server-${packages.ghc.version}" ];
++
+   makeSymlinks = version:
+-    concatMapStringsSep "\n" (x:
+-      "ln -s ${
+-        tunedHls (getPackages version)
+-      }/bin/haskell-language-server $out/bin/${x}") (targets version);
+-in assert supportedGhcVersions != []; stdenv.mkDerivation {
++    lib.concatMapStringsSep "\n"
++      (x:
++        "ln -s ${
++          tunedHls (getPackages version)
++        }/bin/haskell-language-server $out/bin/${x}")
++      (targets version);
++
++in
++assert supportedGhcVersions != []; stdenv.mkDerivation
++{
+   pname = "haskell-language-server";
+   version = haskellPackages.haskell-language-server.version;
++
+   buildCommand = ''
+     mkdir -p $out/bin
+     ln -s ${tunedHls (getPackages (builtins.head supportedGhcVersions))}/bin/haskell-language-server-wrapper $out/bin/haskell-language-server-wrapper
+-    ${concatMapStringsSep "\n" makeSymlinks supportedGhcVersions}
++    ${lib.concatMapStringsSep "\n" makeSymlinks supportedGhcVersions}
+   '';
++
+   meta = haskellPackages.haskell-language-server.meta // {
+     maintainers = [ lib.maintainers.maralorn ];
+     longDescription = ''
+       This package provides the executables ${
+-        concatMapStringsSep ", " (x: concatStringsSep ", " (targets x))
++        lib.concatMapStringsSep ", " (x: lib.concatStringsSep ", " (targets x))
+         supportedGhcVersions
+       } and haskell-language-server-wrapper.
+       You can choose for which ghc versions to install hls with pkgs.haskell-language-server.override { supportedGhcVersions = [ "90" "92" ]; }.

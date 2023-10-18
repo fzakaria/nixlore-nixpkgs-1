@@ -1,16 +1,22 @@
-From: "Elinvention" <Elinvention@users.noreply.github.com>
+From: "nrabulinski" <nrabulinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pleroma mogrify upload filter doesn't work together with other filters
-Date: Wed, 18 Oct 2023 14:55:46 +0000
-Message-ID: <261779.c1768645176@nixpkgs.nixlore.dev>
-In-Reply-To: <261779@nixpkgs.nixlore.dev>
-References: <261779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bemoji: init at 0.3.0
+Date: Wed, 18 Oct 2023 14:56:27 +0000
+Message-ID: <261852.rc1364032530@nixpkgs.nixlore.dev>
+In-Reply-To: <261852.r1685314568@nixpkgs.nixlore.dev>
+References: <261852@nixpkgs.nixlore.dev> <261852.r1685314568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261779#issuecomment-1768645176
-X-GitHub-Login: Elinvention
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261852#discussion_r1364032530
+X-GitHub-Login: nrabulinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the problem is in NixOS because this kind of config was working for me before I moved to NixOS and I know it works with other people's setup without NixOS.
-Specifically, I don't know what could lead to this strange behavior.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -40537,6 +40537,8 @@ with pkgs;
+>  
+>    bemenu = callPackage ../applications/misc/bemenu { };
+>  
+> +  bemoji = callPackage ../applications/misc/bemoji { };
+
+New top-level package with no special requirements. Should just be in `by-name`

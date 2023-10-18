@@ -1,17 +1,17 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "gmemstr" <gmemstr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf: fix fish integration
-Date: Wed, 18 Oct 2023 08:23:06 +0000
-Message-ID: <261778.c1767938785@nixpkgs.nixlore.dev>
-In-Reply-To: <261778@nixpkgs.nixlore.dev>
-References: <261778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushell: 0.85.0 -> 0.86.0
+Date: Wed, 18 Oct 2023 08:23:12 +0000
+Message-ID: <261685.r1684422879@nixpkgs.nixlore.dev>
+In-Reply-To: <261685@nixpkgs.nixlore.dev>
+References: <261685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261778#issuecomment-1767938785
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261685#pullrequestreview-1684422879
+X-GitHub-Login: gmemstr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@infinisil there seems to be an issue with the `pkgs/by-name` check here? According to GH there is no merge conflict.
+Approved.
 
-Is this another instance of the issue that would be solved by #261741 ?
+Reviewed-by: gmemstr <gmemstr@users.noreply.github.com>

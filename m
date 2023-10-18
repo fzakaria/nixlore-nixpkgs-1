@@ -1,15 +1,15 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] tomb: 2.9 -> 2.10
-Date: Wed, 18 Oct 2023 05:24:53 +0000
-Message-ID: <261750.r1684045748@nixpkgs.nixlore.dev>
-In-Reply-To: <261750@nixpkgs.nixlore.dev>
-References: <261750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minimal-bootstrap.gcc{8,-latest}: prune dependency on previous compiler
+Date: Wed, 18 Oct 2023 05:43:40 +0000
+Message-ID: <261751.merged.1697607820@nixpkgs.nixlore.dev>
+In-Reply-To: <261751@nixpkgs.nixlore.dev>
+References: <261751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261750#pullrequestreview-1684045748
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261751
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 4a050e58da503910a83c53d7c1fe03efa3914f80.

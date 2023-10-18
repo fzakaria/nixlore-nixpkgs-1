@@ -1,30 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "sdht0" <sdht0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bemoji: init at 0.3.0
-Date: Wed, 18 Oct 2023 17:05:10 +0000
-Message-ID: <261852.rc1364238664@nixpkgs.nixlore.dev>
-In-Reply-To: <261852.rc1364028537@nixpkgs.nixlore.dev>
-References: <261852@nixpkgs.nixlore.dev> <261852.rc1364028537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: 1.4.14 -> 1.4.16
+Date: Wed, 18 Oct 2023 17:05:58 +0000
+Message-ID: <261649.c1768980085@nixpkgs.nixlore.dev>
+In-Reply-To: <261649@nixpkgs.nixlore.dev>
+References: <261649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261852#discussion_r1364238664
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261649#issuecomment-1768980085
+X-GitHub-Login: sdht0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/bemoji/default.nix b/pkgs/applications/misc/bemoji/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  };
-> +
-> +  strictDeps = true;
-> +  dontBuild = true;
-> +
-> +  installPhase = ''
-> +    chmod +x bemoji
-> +    install -D bemoji $out/bin/bemoji
+> electron building....
 
-```suggestion
-    install -Dm555 bemoji -t $out/bin
-```
-and the `chmod` can be removed
+Yes for me as well. Shouldn't the cache already have it built?

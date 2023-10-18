@@ -1,15 +1,24 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui: 8.10.16 -> 8.10.18
-Date: Wed, 18 Oct 2023 10:19:28 +0000
-Message-ID: <261690.merged.1697624368@nixpkgs.nixlore.dev>
-In-Reply-To: <261690@nixpkgs.nixlore.dev>
-References: <261690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] tomb: 2.9 -> 2.10
+Date: Wed, 18 Oct 2023 10:21:19 +0000
+Message-ID: <261750.rc1363624808@nixpkgs.nixlore.dev>
+In-Reply-To: <261750.rc1363198306@nixpkgs.nixlore.dev>
+References: <261750@nixpkgs.nixlore.dev> <261750.rc1363198306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261690
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261750#discussion_r1363624808
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e66eee8768f823c08356fc7effc622feccf20105.
+> diff --git a/pkgs/os-specific/linux/tomb/default.nix b/pkgs/os-specific/linux/tomb/default.nix
+> @@ -1,16 +1,18 @@
+>  { stdenv, lib, fetchFromGitHub, makeWrapper
+> -, gettext, zsh, pinentry, cryptsetup, gnupg, util-linux, e2fsprogs, sudo
+> +, gettext, zsh, pinentry, cryptsetup, gnupg, libargon2, util-linux, e2fsprogs, sudo
+> +, testers
+> +, nix-update-script
+>  }:
+
+Indeed, thanks for the review. I applied formatting on this file using `nixpkgs-fmt`.

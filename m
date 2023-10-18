@@ -1,15 +1,15 @@
-From: "nrabulinski" <nrabulinski@users.noreply.github.com>
+From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bemoji: init at 0.3.0
-Date: Wed, 18 Oct 2023 14:57:22 +0000
-Message-ID: <261852.r1685314568@nixpkgs.nixlore.dev>
-In-Reply-To: <261852@nixpkgs.nixlore.dev>
-References: <261852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alpine-make-rootfs: init
+Date: Wed, 18 Oct 2023 14:57:34 +0000
+Message-ID: <261828.c1768648547@nixpkgs.nixlore.dev>
+In-Reply-To: <261828@nixpkgs.nixlore.dev>
+References: <261828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261852#pullrequestreview-1685314568
-X-GitHub-Login: nrabulinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261828#issuecomment-1768648547
+X-GitHub-Login: DanielSidhion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Learned about `by-name` just now. I was following the stable version of the nixpkgs manual for this contribution. Just checked the unstable version and `pkgs/README.md` and I think I got everything right now :)

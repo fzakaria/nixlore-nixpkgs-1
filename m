@@ -1,26 +1,17 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rocmPackages: 5.7.0 -> 5.7.1
-Date: Wed, 18 Oct 2023 10:39:01 +0000
-Message-ID: <261578.rc1363647147@nixpkgs.nixlore.dev>
-In-Reply-To: <261578.rc1362051710@nixpkgs.nixlore.dev>
-References: <261578@nixpkgs.nixlore.dev> <261578.rc1362051710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/auto-merge{,-enable,-abort}: init
+Date: Wed, 18 Oct 2023 10:40:10 +0000
+Message-ID: <261800.c1768172587@nixpkgs.nixlore.dev>
+In-Reply-To: <261800@nixpkgs.nixlore.dev>
+References: <261800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261578#discussion_r1363647147
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261800#issuecomment-1768172587
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
-> @@ -123,6 +123,12 @@ let
->        feature = "build packages with CUDA support by default";
->      };
->  
-> +    rocmSupport = mkMassRebuild {
-> +      type = types.bool;
-> +      default = false;
-> +      feature = "build packages with ROCm support by default";
-> +    };
+> @delroth shared this idea on Matrix: https://matrix.to/#/!kjdutkOsheZdjqYmqp:nixos.org/$CdzV5mNDPxohBv_NMz6zrwmIgTR5EQ3pYoiPn364LpU?via=nixos.org&via=matrix.org&via=nixos.dev
 
-removed for now
+To expand on the rationale: I've noticed that I very commonly have to tell people "this PR seems fine, I'll merge it once ofborg is green". Then I either forget, or I have to context switch at some later point in the future when I hope that ofborg will have completed :-) I'd much rather this be automated to save on that context switch and decrease merge latency.

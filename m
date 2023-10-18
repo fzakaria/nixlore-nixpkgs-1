@@ -1,50 +1,132 @@
-From: "NovaViper" <NovaViper@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Switching to nixpkgs-unstable breaks keyboard special function shortcut for rfkill
-Date: Wed, 18 Oct 2023 18:08:50 +0000
-Message-ID: <261880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Xfce updates 2023-10-18
+Date: Wed, 18 Oct 2023 18:10:25 +0000
+Message-ID: <261843.c1769076887@nixpkgs.nixlore.dev>
+In-Reply-To: <261843@nixpkgs.nixlore.dev>
+References: <261843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261880
-X-GitHub-Login: NovaViper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261843#issuecomment-1769076887
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Hey I noticed when I switch from NixOS 23.05 to the latest unstable nixpkgs version (currently ca012a0), the special function shortcut for rfkill (The XF86RFKill keycode, which is F8 on my Lenovo Yoga 7i 16IRL8) is no longer functions. It functions when I'm on the stable NixOS version 23.05 it works fine, but switching over to the unstable version is what breaks it.
+Result of `nixpkgs-review pr 261843` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install NixOS 23.05 with KDE Plasma
-2. Switch the channels from `nixos-23.05` to `nixos-unstable` and update the system to use the packages from the unstable channels
-4. Press the key that sends the XF86RFKill keycode (in my case, it's F8)
-5. The bug occurs
+  3 packages marked as broken and skipped:
 
-### Expected behavior
-Pressing the key that sends the XF86RFKill keycode should make rfkill run and toggle the wifi and bluetooth card.
+- xfce.xfce4-embed-plugin
+- xfce.xfce4-namebar-plugin
+- xmonad_log_applet_xfce
 
-### Screenshots
-N/A
+  108 packages built:
 
-### Additional context
-My system is running KDE Plasma 5.27.8, but this could also be present on other desktop environments
-
-### Notify maintainers
-KDE Plasma: @ttuegel @nyanloutre
-util-linux: ?
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[novaviper@yoganova:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.5.7, NixOS, 23.11 (Tapir), 23.11.20231016.ca012a0`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.0`
- - nixpkgs: `/nix/store/4smdp3v5a9bcg1hpdhl2hs70rq385ykq-source`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/261880
+- caffeine-ng
+- fastfetch
+- lightdm-gtk-greeter
+- pragha
+- xfce.catfish
+- xfce.catfish.dist
+- xfce.exo
+- xfce.exo.dev
+- xfce.garcon
+- xfce.garcon.dev
+- xfce.gigolo
+- xfce.gigolo.dev
+- xfce.libxfce4ui
+- xfce.libxfce4ui.dev
+- xfce.libxfce4util
+- xfce.libxfce4util.dev
+- xfce.mousepad
+- xfce.mousepad.dev
+- xfce.orage
+- xfce.orage.dev
+- xfce.parole
+- xfce.parole.dev
+- xfce.ristretto
+- xfce.ristretto.dev
+- xfce.thunar
+- xfce.thunar-archive-plugin
+- xfce.thunar-archive-plugin.dev
+- xfce.thunar-dropbox-plugin
+- xfce.thunar-media-tags-plugin
+- xfce.thunar-media-tags-plugin.dev
+- xfce.thunar-volman
+- xfce.thunar-volman.dev
+- xfce.thunar.dev
+- xfce.tumbler
+- xfce.tumbler.dev
+- xfce.xfburn
+- xfce.xfburn.dev
+- xfce.xfce4-appfinder
+- xfce.xfce4-appfinder.dev
+- xfce.xfce4-battery-plugin
+- xfce.xfce4-battery-plugin.dev
+- xfce.xfce4-clipman-plugin
+- xfce.xfce4-clipman-plugin.dev
+- xfce.xfce4-cpufreq-plugin
+- xfce.xfce4-cpufreq-plugin.dev
+- xfce.xfce4-cpugraph-plugin
+- xfce.xfce4-cpugraph-plugin.dev
+- xfce.xfce4-datetime-plugin
+- xfce.xfce4-datetime-plugin.dev
+- xfce.xfce4-dev-tools
+- xfce.xfce4-dev-tools.dev
+- xfce.xfce4-dict
+- xfce.xfce4-dict.dev
+- xfce.xfce4-dockbarx-plugin
+- xfce.xfce4-eyes-plugin
+- xfce.xfce4-fsguard-plugin
+- xfce.xfce4-genmon-plugin
+- xfce.xfce4-i3-workspaces-plugin
+- xfce.xfce4-mailwatch-plugin
+- xfce.xfce4-mpc-plugin
+- xfce.xfce4-netload-plugin
+- xfce.xfce4-netload-plugin.dev
+- xfce.xfce4-notes-plugin
+- xfce.xfce4-notifyd
+- xfce.xfce4-notifyd.dev
+- xfce.xfce4-panel
+- xfce.xfce4-panel-profiles
+- xfce.xfce4-panel-profiles.dev
+- xfce.xfce4-panel.dev
+- xfce.xfce4-power-manager
+- xfce.xfce4-power-manager.dev
+- xfce.xfce4-pulseaudio-plugin
+- xfce.xfce4-pulseaudio-plugin.dev
+- xfce.xfce4-screensaver
+- xfce.xfce4-screensaver.dev
+- xfce.xfce4-screenshooter
+- xfce.xfce4-screenshooter.dev
+- xfce.xfce4-sensors-plugin
+- xfce.xfce4-session
+- xfce.xfce4-session.dev
+- xfce.xfce4-settings
+- xfce.xfce4-settings.dev
+- xfce.xfce4-systemload-plugin
+- xfce.xfce4-taskmanager
+- xfce.xfce4-taskmanager.dev
+- xfce.xfce4-terminal
+- xfce.xfce4-terminal.dev
+- xfce.xfce4-time-out-plugin
+- xfce.xfce4-time-out-plugin.dev
+- xfce.xfce4-timer-plugin
+- xfce.xfce4-verve-plugin
+- xfce.xfce4-verve-plugin.dev
+- xfce.xfce4-volumed-pulse
+- xfce.xfce4-volumed-pulse.dev
+- xfce.xfce4-weather-plugin
+- xfce.xfce4-whiskermenu-plugin
+- xfce.xfce4-whiskermenu-plugin.dev
+- xfce.xfce4-windowck-plugin
+- xfce.xfce4-xkb-plugin
+- xfce.xfce4-xkb-plugin.dev
+- xfce.xfconf
+- xfce.xfconf.dev
+- xfce.xfdashboard
+- xfce.xfdashboard.dev
+- xfce.xfdesktop
+- xfce.xfdesktop.dev
+- xfce.xfwm4
+- xfce.xfwm4.dev

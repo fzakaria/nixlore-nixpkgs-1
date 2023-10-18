@@ -1,12 +1,12 @@
 From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] python3Packages.flask-login: 0.6.2 -> unstable-2023-10-17
-Date: Wed, 18 Oct 2023 12:30:02 +0000
-Message-ID: <261821.patch.3077815d7184@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] python3Packages.flask: 2.2.5 -> 2.3.2
+Date: Wed, 18 Oct 2023 12:30:03 +0000
+Message-ID: <261821.patch.659af9effdd7@nixpkgs.nixlore.dev>
 In-Reply-To: <261821@nixpkgs.nixlore.dev>
 References: <261821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261821/commits/3077815d71847dab8a0b2e15a11f595a40688b25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261821/commits/659af9effdd7d8e84c4095df326f2532e3153270
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,43 +14,51 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
- .../python-modules/flask-login/default.nix        | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ .../development/python-modules/flask/default.nix | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flask-login/default.nix b/pkgs/development/python-modules/flask-login/default.nix
-index c1b8c15bea03..7c44e212ca53 100644
---- a/pkgs/development/python-modules/flask-login/default.nix
-+++ b/pkgs/development/python-modules/flask-login/default.nix
-@@ -2,7 +2,7 @@
- , asgiref
- , blinker
- , buildPythonPackage
--, fetchPypi
-+, fetchFromGitHub
- , flask
+diff --git a/pkgs/development/python-modules/flask/default.nix b/pkgs/development/python-modules/flask/default.nix
+index b7914ad3777e..eee943685efa 100644
+--- a/pkgs/development/python-modules/flask/default.nix
++++ b/pkgs/development/python-modules/flask/default.nix
+@@ -10,6 +10,9 @@
+ , werkzeug
  , pytestCheckHook
- , pythonAtLeast
-@@ -13,15 +13,18 @@
+ , pythonOlder
++, flit-core
++, setuptools
++, blinker
+   # used in passthru.tests
+ , flask-limiter
+ , flask-restful
+@@ -19,19 +22,28 @@
  
  buildPythonPackage rec {
-   pname = "flask-login";
--  version = "0.6.2";
-+  version = "unstable-2023-10-17";
-   format = "setuptools";
+   pname = "flask";
+-  version = "2.2.5";
++  version = "2.3.2";
++  format = "pyproject";
  
-   disabled = pythonOlder "3.6";
- 
--  src = fetchPypi {
--    pname = "Flask-Login";
--    inherit version;
--    hash = "sha256-wKe6qf3ESM3T3W8JOd9y7sUXey96vmy4L8k00pyqycM=";
-+  src = fetchFromGitHub {
-+    owner = "maxcountryman";
-+    repo = pname;
-+    # no new release since Jul 2022
-+    # newer release needed for compatibility with newer flask
-+    rev = "2204b4eee7b215977ba5a1bf85e2061f7fa65e20";
-+    hash = "sha256-7QVPrD5AF1jb5czOh8FxAE778eyLDVhKIH5Mg77kiR4=";
+   src = fetchPypi {
+     pname = "Flask";
+     inherit version;
+-    hash = "sha256-7e6bCn/yZiG9WowQ/0hK4oc3okENmbC7mmhQx/uXeqA=";
++    hash = "sha256-jC+avUep6N9/DD8JHOlJfQEdw7Me/89MhabitQ9BFO8=";
    };
  
++  disabled = pythonOlder "3.8";
++
++  nativeBuildInputs = [
++    flit-core
++    setuptools
++  ];
++
    propagatedBuildInputs = [
+     click
+     itsdangerous
+     jinja2
+     werkzeug
++    blinker
+   ] ++ lib.optional (pythonOlder "3.10") importlib-metadata;
+ 
+   nativeCheckInputs = [

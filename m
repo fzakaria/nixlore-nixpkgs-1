@@ -1,36 +1,27 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "3JlOy-PYCCKUi" <3JlOy-PYCCKUi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qemu: 8.1.1 -> 8.1.2
-Date: Wed, 18 Oct 2023 01:47:21 +0000
-Message-ID: <261753.patch.fda60c836de5@nixpkgs.nixlore.dev>
-In-Reply-To: <261753@nixpkgs.nixlore.dev>
-References: <261753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] torrentstream: init at 1.0.1.6
+Date: Wed, 18 Oct 2023 01:57:15 +0000
+Message-ID: <261745.rc1363011755@nixpkgs.nixlore.dev>
+In-Reply-To: <261745.rc1362970380@nixpkgs.nixlore.dev>
+References: <261745@nixpkgs.nixlore.dev> <261745.rc1362970380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261753/commits/fda60c836de58664c9827ff9e79fae84db151369
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261745#discussion_r1363011755
+X-GitHub-Login: 3JlOy-PYCCKUi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/qemu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/torrent/torrentstream.nix b/nixos/modules/services/torrent/torrentstream.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +    services.torrentstream.package = lib.mkDefault pkgs.torrentstream;
+> +    users.groups.torrentstream = { };
+> +    users.users.torrentstream = {
+> +      isSystemUser = true;
+> +      group = "torrentstream";
+> +      description = "TorrentStream Daemon user";
+> +      home = dataDir;
+> +    };
 
-diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index 24d2e8dc217b..58221279e336 100644
---- a/pkgs/applications/virtualization/qemu/default.nix
-+++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -48,11 +48,11 @@ stdenv.mkDerivation (finalAttrs: {
-     + lib.optionalString xenSupport "-xen"
-     + lib.optionalString hostCpuOnly "-host-cpu-only"
-     + lib.optionalString nixosTestRunner "-for-vm-tests";
--  version = "8.1.1";
-+  version = "8.1.2";
- 
-   src = fetchurl {
-     url = "https://download.qemu.org/qemu-${finalAttrs.version}.tar.xz";
--    hash = "sha256-N84u9eUA+3UvaBEXxotFEYMD6kmn4mvVQIDO1U+rfe8=";
-+    hash = "sha256-VBUmp2RXbrSU0v9exGrrJT5i6ikDXRwjwKivTmzU8Ic=";
-   };
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ]
+That was a great suggestion, I didn't know about StateDirectory. I was able to use this in together with DynamicUser.

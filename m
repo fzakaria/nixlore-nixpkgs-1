@@ -1,20 +1,18 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Fryuni" <Fryuni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.05] roundcube: 1.6.3 -> 1.6.4
-Date: Wed, 18 Oct 2023 14:24:53 +0000
-Message-ID: <261847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] turso-cli: 0.85.3 -> 0.86.3
+Date: Wed, 18 Oct 2023 14:24:54 +0000
+Message-ID: <261729.c1768580780@nixpkgs.nixlore.dev>
+In-Reply-To: <261729@nixpkgs.nixlore.dev>
+References: <261729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261847
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261729#issuecomment-1768580780
+X-GitHub-Login: Fryuni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #261725.
+I figured out why the auth it wasn't working before, it uses the embedded version on the request to the server, but `echo "v${version}" > internal/cmd/version.txt` adds a newline at the end of the file. So the embedded version was `"v0.85.3\n"`.
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/261847
-base-commit: 2393e33e21591844e5ef2e9035984a6abaf2b0f4
+Turso uses `printf` for that, which doesn't add a newline:
+https://github.com/tursodatabase/turso-cli/blob/main/internal/cmd/version_prod.go#L11

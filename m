@@ -1,40 +1,80 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "Adrian Pistol" <vifino@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] syslogng: Late cleanup
-Date: Wed, 18 Oct 2023 15:52:15 +0000
-Message-ID: <261862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] syslogng: clean up build
+Date: Wed, 18 Oct 2023 15:52:16 +0000
+Message-ID: <261862.patch.1916a0cb9e97@nixpkgs.nixlore.dev>
+In-Reply-To: <261862@nixpkgs.nixlore.dev>
+References: <261862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261862/commits/1916a0cb9e97592ce22f6c3ca5e1febef1ca162b
 X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Late review of #257696 made me dig deeper into how the build process uses pip.
-This addresses the two points raised and also bumps the version in the module so it doesn't emit a warning.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261862
-base-commit: 121fcf0d765aa14439ab95f33b11b06ef2feee57
+ nixos/modules/services/logging/syslog-ng.nix | 2 +-
+ pkgs/tools/system/syslog-ng/default.nix      | 9 ++++-----
+ 2 files changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/modules/services/logging/syslog-ng.nix b/nixos/modules/services/logging/syslog-ng.nix
+index d22acbeaa70c..48d556b9459e 100644
+--- a/nixos/modules/services/logging/syslog-ng.nix
++++ b/nixos/modules/services/logging/syslog-ng.nix
+@@ -67,7 +67,7 @@ in {
+       configHeader = mkOption {
+         type = types.lines;
+         default = ''
+-          @version: 3.6
++          @version: 4.4
+           @include "scl.conf"
+         '';
+         description = lib.mdDoc ''
+diff --git a/pkgs/tools/system/syslog-ng/default.nix b/pkgs/tools/system/syslog-ng/default.nix
+index 3c387cf28708..f511323f9e55 100644
+--- a/pkgs/tools/system/syslog-ng/default.nix
++++ b/pkgs/tools/system/syslog-ng/default.nix
+@@ -34,7 +34,6 @@
+ }:
+ let
+   python-deps = ps: with ps; [
+-    pip
+     boto3
+     botocore
+     cachetools
+@@ -56,7 +55,7 @@ let
+     websocket-client
+     ply
+   ];
+-  myPy3 = (python3.withPackages python-deps);
++  py = python3.withPackages python-deps;
+ in
+ stdenv.mkDerivation rec {
+   pname = "syslog-ng";
+@@ -68,7 +67,7 @@ stdenv.mkDerivation rec {
+     rev = "syslog-ng-${version}";
+     hash = "sha256-NXwd4dyPfnHO3yjl3GPAMQYqenfpp7xFOil2G1e66w4=";
+   };
+-  nativeBuildInputs = [ autoreconfHook autoconf-archive pkg-config which bison flex libxslt perl myPy3 ];
++  nativeBuildInputs = [ autoreconfHook autoconf-archive pkg-config which bison flex libxslt perl ];
+ 
+   buildInputs = [
+     libcap
+@@ -76,7 +75,7 @@ stdenv.mkDerivation rec {
+     openssl
+     eventlog
+     glib
+-    myPy3
++    py
+     systemd
+     riemann_c_client
+     protobufc
+@@ -100,7 +99,7 @@ stdenv.mkDerivation rec {
+     "--enable-dynamic-linking"
+     "--enable-systemd"
+     "--enable-smtp"
+-    "--with-python-packages=system"
++    "--with-python-packages=none"
+     "--with-hiredis=system"
+     "--with-ivykis=system"
+     "--with-librabbitmq-client=system"

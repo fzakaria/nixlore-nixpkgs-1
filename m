@@ -1,40 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.unstructured: 0.10.23 -> 0.10.24
-Date: Wed, 18 Oct 2023 14:18:20 +0000
-Message-ID: <261844.patch.316953234865@nixpkgs.nixlore.dev>
-In-Reply-To: <261844@nixpkgs.nixlore.dev>
-References: <261844@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] headphones-toolbox: 0.0.4 -> 0.0.5
+Date: Wed, 18 Oct 2023 14:19:26 +0000
+Message-ID: <261845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261844/commits/316953234865d94c59078643fa196eb842819cf3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261845
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/unstructured/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
+Update headphones-toolbox to 0.0.5
 
-diff --git a/pkgs/development/python-modules/unstructured/default.nix b/pkgs/development/python-modules/unstructured/default.nix
-index 8b8ad8121706..acadf65a7529 100644
---- a/pkgs/development/python-modules/unstructured/default.nix
-+++ b/pkgs/development/python-modules/unstructured/default.nix
-@@ -56,7 +56,7 @@
- , grpcio
- }:
- let
--  version = "0.10.23";
-+  version = "0.10.24";
-   optional-dependencies = {
-     huggingflace = [
-       langdetect
-@@ -90,7 +90,7 @@ buildPythonPackage {
-     owner = "Unstructured-IO";
-     repo = "unstructured";
-     rev = "refs/tags/${version}";
--    hash = "sha256-MfnMu7YW8G1G0sKNvum4k6hvNMRmpXp9YwaDHEj/mYE=";
-+    hash = "sha256-C1rjZRNXFr3syPnq7uhKRYz9Xydmunc/0uQcLxfN6tU=";
-   };
- 
-   propagatedBuildInputs = [
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/261845
+base-commit: d26b6de226ec3248acdd930f7228f9bfd0f1e101

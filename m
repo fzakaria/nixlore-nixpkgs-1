@@ -1,29 +1,26 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "sdht0" <sdht0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] torrentstream: init at 1.0.1.6
-Date: Wed, 18 Oct 2023 01:01:26 +0000
-Message-ID: <261745.rc1362970688@nixpkgs.nixlore.dev>
-In-Reply-To: <261745.patch.083bc4ce3f57@nixpkgs.nixlore.dev>
-References: <261745@nixpkgs.nixlore.dev> <261745.patch.083bc4ce3f57@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: 1.4.14 -> 1.4.16
+Date: Wed, 18 Oct 2023 01:03:22 +0000
+Message-ID: <261649.r1683707883@nixpkgs.nixlore.dev>
+In-Reply-To: <261649@nixpkgs.nixlore.dev>
+References: <261649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261745#discussion_r1362970688
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261649#pullrequestreview-1683707883
+X-GitHub-Login: sdht0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/to/torrentstream/package.nix b/pkgs/by-name/to/torrentstream/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  pname = "torrentstream";
-> +  version = "1.0.1.6";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "trueromanus";
-> +    repo = "TorrentStream";
-> +    rev = version;
-> +    sha256 = "sha256-41zlzrQ+YGY2wEvq4Su/lp6lOmGW4u0F37ub2a3z+7o=";
+Approved.
 
-```suggestion
-    hash = "sha256-41zlzrQ+YGY2wEvq4Su/lp6lOmGW4u0F37ub2a3z+7o=";
-```
+Result of `nixpkgs-review pr 261649` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- obsidian
+
+I can run obsidian successfully. However, I'm still getting this notification, not sure why:
+![image](https://github.com/NixOS/nixpkgs/assets/867424/49154cc0-b0dc-41a7-a788-01df4bc43f30)
+
+Reviewed-by: sdht0 <sdht0@users.noreply.github.com>

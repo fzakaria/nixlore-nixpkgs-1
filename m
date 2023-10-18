@@ -1,17 +1,19 @@
-From: "Fryuni" <Fryuni@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] turso-cli: 0.85.3 -> 0.86.3
-Date: Wed, 18 Oct 2023 10:22:23 +0000
-Message-ID: <261729.c1768143285@nixpkgs.nixlore.dev>
-In-Reply-To: <261729@nixpkgs.nixlore.dev>
-References: <261729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcloud: 1.14.0 -> 1.14.1
+Date: Wed, 18 Oct 2023 10:22:32 +0000
+Message-ID: <261790.r1684680898@nixpkgs.nixlore.dev>
+In-Reply-To: <261790@nixpkgs.nixlore.dev>
+References: <261790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261729#issuecomment-1768143285
-X-GitHub-Login: Fryuni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261790#pullrequestreview-1684680898
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All the CLI commands are working, _except_ the login.
+Approved.
 
-I'm talking with the turso team to see if it is something we are doing here. I'll keep this in draft while figuring that out.
+🚀
+
+Reviewed-by: Patryk27 <Patryk27@users.noreply.github.com>

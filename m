@@ -1,40 +1,60 @@
-From: "Laurent2916" <Laurent2916@users.noreply.github.com>
+From: =?utf-8?q?Laure=CE=B7t?= <laurent@fainsin.bzh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bemoji: init at 0.3.0
-Date: Wed, 18 Oct 2023 14:34:30 +0000
-Message-ID: <261852@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bemoji: init at 0.3.0
+Date: Wed, 18 Oct 2023 14:34:31 +0000
+Message-ID: <261852.patch.dee28096a4ec@nixpkgs.nixlore.dev>
+In-Reply-To: <261852@nixpkgs.nixlore.dev>
+References: <261852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261852/commits/dee28096a4ec87e84a648dcc643ac27e65bacbd1
 X-GitHub-Login: Laurent2916
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/marty-oehme/bemoji/
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Anderson Torres <torres.anderson.85@protonmail.com>
+Co-authored-by: éclairevoyant <848000+eclairevoyant@users.noreply.github.com>
+Co-authored-by: Nikodem Rabuliński <nikodem@rabulinski.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261852
-base-commit: 770d1c5bcdd664f5be3b74b8b0d0cdbb21da139b
+ pkgs/by-name/be/bemoji/package.nix | 32 ++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/be/bemoji/package.nix
+
+diff --git a/pkgs/by-name/be/bemoji/package.nix b/pkgs/by-name/be/bemoji/package.nix
+new file mode 100644
+index 000000000000..68f83bf43287
+--- /dev/null
++++ b/pkgs/by-name/be/bemoji/package.nix
+@@ -0,0 +1,32 @@
++{ lib
++, stdenvNoCC
++, fetchFromGitHub
++}:
++
++stdenvNoCC.mkDerivation rec {
++  pname = "bemoji";
++  version = "0.3.0";
++
++  src = fetchFromGitHub {
++    owner = "marty-oehme";
++    repo = "bemoji";
++    rev = version;
++    hash = "sha256-XXNrUaS06UHF3cVfIfWjGF1sdPE709W2tFhfwTitzNs=";
++  };
++
++  strictDeps = true;
++  dontBuild = true;
++
++  postInstall = ''
++    install -Dm555 bemoji -t $out/bin
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/marty-oehme/bemoji/";
++    description = "Emoji picker with support for bemenu/wofi/rofi/dmenu and wayland/X11";
++    license = licenses.mit;
++    mainProgram = "bemoji";
++    platforms = platforms.all;
++    maintainers = with maintainers; [ laurent-f1z1 ];
++  };
++}

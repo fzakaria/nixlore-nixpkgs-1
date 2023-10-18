@@ -1,38 +1,73 @@
-From: "anthr76" <anthr76@users.noreply.github.com>
+From: "Anthony Rabbito" <hello@anthonyrabbito.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] feat(python-modules): mkdocs-monorepo-plugin init at 1.0.5
-Date: Wed, 18 Oct 2023 19:58:03 +0000
-Message-ID: <261899@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] feat(python-modules): mkdocs-monorepo-plugin init at 1.0.5
+Date: Wed, 18 Oct 2023 19:58:04 +0000
+Message-ID: <261899.patch.39302f4f0157@nixpkgs.nixlore.dev>
+In-Reply-To: <261899@nixpkgs.nixlore.dev>
+References: <261899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261899/commits/39302f4f0157c561c41e486c8dd41aed481c6de3
 X-GitHub-Login: anthr76
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261899
-base-commit: fea984568461c6fa709af00a42c652ad6c1a07d9
+ .../mkdocs-monorepo-plugin/default.nix        | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mkdocs-monorepo-plugin/default.nix
+
+diff --git a/pkgs/development/python-modules/mkdocs-monorepo-plugin/default.nix b/pkgs/development/python-modules/mkdocs-monorepo-plugin/default.nix
+new file mode 100644
+index 000000000000..a81f92c5182c
+--- /dev/null
++++ b/pkgs/development/python-modules/mkdocs-monorepo-plugin/default.nix
+@@ -0,0 +1,33 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, mkdocs
++, pymdown-extensions
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "mkdocs-monorepo-plugin";
++  version = "1.0.5";
++
++  src = fetchFromGitHub {
++    owner = "backstage";
++    repo = "mkdocs-monorepo-plugin";
++    rev = "c778b3010eb986a2f3b719bc7a3d29d86236c238";
++    hash = "sha256-IvQaItBglOXdXXqpklLvlxav+xeAWMdelWffY3evAX8=";
++  };
++
++  propagatedBuildInputs = [
++    mkdocs
++    pymdown-extensions
++  ];
++
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Build multiple documentation folders in a single Mkdocs.";
++    homepage = "https://github.com/backstage/mkdocs-monorepo-plugin";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ anthr76 ];
++  };
++}
+\ No newline at end of file
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index bc2b87870c49..2cfcb5271caf 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6850,6 +6850,8 @@ self: super: with self; {
+ 
+   mkdocs-mermaid2-plugin = callPackage ../development/python-modules/mkdocs-mermaid2-plugin { };
+ 
++  mkdocs-monorepo-plugin = callPackage ../development/python-modules/mkdocs-monorepo-plugin { };
++
+   mkl-service = callPackage ../development/python-modules/mkl-service { };
+ 
+   ml-collections = callPackage ../development/python-modules/ml-collections { };

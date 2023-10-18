@@ -1,18 +1,24 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] krita: 5.1.5 -> 5.2.0
-Date: Wed, 18 Oct 2023 12:42:34 +0000
-Message-ID: <261138.r1684964148@nixpkgs.nixlore.dev>
-In-Reply-To: <261138@nixpkgs.nixlore.dev>
-References: <261138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins: update
+Date: Wed, 18 Oct 2023 12:45:41 +0000
+Message-ID: <261262.c1768377465@nixpkgs.nixlore.dev>
+In-Reply-To: <261262@nixpkgs.nixlore.dev>
+References: <261262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261138#pullrequestreview-1684964148
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261262#issuecomment-1768377465
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> > @wegank could you please try to build `vimPlugins.sniprun` from this PR branch on aarch64-darwin ? The ofborg runner seems completely overwhelmed those past few days...
+> 
+> ```shell
+> $ nix-build -A vimPlugins.sniprun
+> /nix/store/7qg9y4ck913ygxvdlaassx4kqzgnrllc-vimplugin-sniprun-1.3.7
+> ```
 
-1. Could you please clean up the branch's commit history? e.g. make sure that the fixup commits are properly folded into the commit that they are fixing.
-2. The amount of rebuilds means this needs to go through staging. Can you re-target this PR? That's probably due to the fftw patch.
+Thanks !
+
+I guess we can merge now. @figsoda, do you have any more requests ?

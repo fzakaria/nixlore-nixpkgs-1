@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.aiovodafone: 0.3.1 -> 0.4.1
-Date: Wed, 18 Oct 2023 12:42:44 +0000
-Message-ID: <261823.patch.3ae8eb1e2fc9@nixpkgs.nixlore.dev>
-In-Reply-To: <261823@nixpkgs.nixlore.dev>
-References: <261823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sssd: 2.9.1 -> 2.9.2
+Date: Wed, 18 Oct 2023 12:43:20 +0000
+Message-ID: <261744.c1768373505@nixpkgs.nixlore.dev>
+In-Reply-To: <261744@nixpkgs.nixlore.dev>
+References: <261744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261823/commits/3ae8eb1e2fc909c92e7d86670b3318e8231039bb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261744#issuecomment-1768373505
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiovodafone/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/aiovodafone/default.nix b/pkgs/development/python-modules/aiovodafone/default.nix
-index ac9b87fb4eda..96f162fcbbf8 100644
---- a/pkgs/development/python-modules/aiovodafone/default.nix
-+++ b/pkgs/development/python-modules/aiovodafone/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiovodafone";
--  version = "0.3.1";
-+  version = "0.4.1";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.10";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "chemelli74";
-     repo = "aiovodafone";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Zitssjoe88T7gphfAQXyv2el7jbMLKTnr1GSe5LTWnI=";
-+    hash = "sha256-Tb/y8sAkL2DRM92KTAUCJwR90ZkueRGlV2Sx/su8THQ=";
-   };
- 
-   postPatch = ''
+Changes look good, tried building myself on x86_64-linux and aarch64-linux. Just need to wait for ofborg to confirm. Also, this is not required, but since you already have the PR open, could you please add aarch64-linux to the list of archs? It will be at lines 742 and 743 in `nixos/tests/all-tests.nix`. I've manually confirmed that they pass on aarch64-linux.

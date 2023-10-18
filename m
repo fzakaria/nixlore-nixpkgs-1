@@ -1,15 +1,16 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lightstep-tracer-cpp: drop
-Date: Wed, 18 Oct 2023 23:01:12 +0000
-Message-ID: <261926.c1769532331@nixpkgs.nixlore.dev>
-In-Reply-To: <261926@nixpkgs.nixlore.dev>
-References: <261926@nixpkgs.nixlore.dev>
+Subject: OpenTracing should be dropped
+Date: Wed, 18 Oct 2023 23:03:35 +0000
+Message-ID: <261927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261926#issuecomment-1769532331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261927
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/104567
+As said in [🛑 Deprecating OpenTracing #163](https://github.com/opentracing/specification/issues/163), OpenTracing is deprecated and should be dropped.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/261927

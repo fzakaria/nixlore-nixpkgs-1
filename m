@@ -1,12 +1,12 @@
 From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] python3Packages.werkzeug: 2.2.3 -> 2.3.3
-Date: Wed, 18 Oct 2023 12:29:59 +0000
-Message-ID: <261821.patch.21d428af0a89@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] python3Packages.pymongo: 4.3.3 -> 4.5.0
+Date: Wed, 18 Oct 2023 12:30:00 +0000
+Message-ID: <261821.patch.039b70a4ad87@nixpkgs.nixlore.dev>
 In-Reply-To: <261821@nixpkgs.nixlore.dev>
 References: <261821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261821/commits/21d428af0a8911e7327f365071a455cecd2ccd91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261821/commits/039b70a4ad871d2e783a09f5b87b1a76311a083f
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,46 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
- .../python-modules/werkzeug/default.nix        | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/pymongo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/werkzeug/default.nix b/pkgs/development/python-modules/werkzeug/default.nix
-index e5b6a93eae6d..1163a029acde 100644
---- a/pkgs/development/python-modules/werkzeug/default.nix
-+++ b/pkgs/development/python-modules/werkzeug/default.nix
-@@ -9,23 +9,29 @@
- , pytest-xprocess
- , pytestCheckHook
- , markupsafe
--# for passthru.tests
--, moto, sentry-sdk
-+, setuptools
-+  # for passthru.tests
-+, moto
-+, sentry-sdk
- }:
+diff --git a/pkgs/development/python-modules/pymongo/default.nix b/pkgs/development/python-modules/pymongo/default.nix
+index 292e7fceead6..bb6196f775a2 100644
+--- a/pkgs/development/python-modules/pymongo/default.nix
++++ b/pkgs/development/python-modules/pymongo/default.nix
+@@ -7,14 +7,14 @@
  
  buildPythonPackage rec {
-   pname = "werkzeug";
--  version = "2.2.3";
--  format = "setuptools";
-+  version = "2.3.3";
-+  format = "pyproject";
+   pname = "pymongo";
+-  version = "4.3.3";
++  version = "4.5.0";
+   format = "setuptools";
  
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
+   disabled = pythonOlder "3.7";
  
    src = fetchPypi {
-     pname = "Werkzeug";
-     inherit version;
--    hash = "sha256-LhzMlBfU2jWLnebxdOOsCUOR6h1PvvLWZ4ZdgZ39Cv4=";
-+    hash = "sha256-qYfK8Qku3HUj7bE57bIMcFccSo1e7QLgtUe0c5F00JE=";
+     inherit pname version;
+-    hash = "sha256-NOlf+wpov/vDtDfy0fJfyRb+899c3u0JktpfQvrpuAc=";
++    hash = "sha256-aB8lLkOz7wVMqRYWNfgbcw9NjK3Siz8rIAT1py+FOYI=";
    };
  
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
    propagatedBuildInputs = [
-     markupsafe
-   ] ++ lib.optionals (!stdenv.isDarwin) [

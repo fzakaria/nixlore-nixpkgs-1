@@ -1,17 +1,27 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "3JlOy-PYCCKUi" <3JlOy-PYCCKUi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidian: 1.4.14 -> 1.4.16
-Date: Wed, 18 Oct 2023 01:06:04 +0000
-Message-ID: <261649.r1683709501@nixpkgs.nixlore.dev>
-In-Reply-To: <261649@nixpkgs.nixlore.dev>
-References: <261649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] torrentstream: init at 1.0.1.6
+Date: Wed, 18 Oct 2023 01:12:27 +0000
+Message-ID: <261745.rc1362975204@nixpkgs.nixlore.dev>
+In-Reply-To: <261745.rc1362968453@nixpkgs.nixlore.dev>
+References: <261745@nixpkgs.nixlore.dev> <261745.rc1362968453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261649#pullrequestreview-1683709501
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261745#discussion_r1362975204
+X-GitHub-Login: 3JlOy-PYCCKUi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/torrent/torrentstream.nix b/nixos/modules/services/torrent/torrentstream.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +      };
+> +    };
+> +    networking.firewall = lib.mkIf cfg.openFirewall {
+> +      allowedTCPPorts = [ cfg.port ];
+> +    };
+> +    systemd.tmpfiles.rules = [
+> +      "d '${dataDir}' 0770 torrentstream torrentstream"
+> +    ];
 
-Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
+I didn't specify cleanup-age, so I believe systemd-tmpfiles only creates this directory if it is missing

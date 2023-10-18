@@ -1,39 +1,37 @@
 From: "piegames" <git@piegames.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] gnomeExtensions: Update for GNOME 45
-Date: Wed, 18 Oct 2023 13:18:27 +0000
-Message-ID: <261831.patch.6577b09a53ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] gnomeExtension: Reformat extension.json
+Date: Wed, 18 Oct 2023 13:18:28 +0000
+Message-ID: <261831.patch.a44cede2d721@nixpkgs.nixlore.dev>
 In-Reply-To: <261831@nixpkgs.nixlore.dev>
 References: <261831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261831/commits/6577b09a53aed6aa133e84616b770bd0fec34025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261831/commits/a44cede2d721e1b746829411051b97f6975ae470
 X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The idea of having one line per extension for diff reasons mostly worked out well.
+However, especially around major Gnome updates it happens that extensions only change
+in the set of supported versions. This information is currently a bit hard to track,
+since such a change would still result in a diff for the entire line, which can be pretty long.
+Additionally, it may happen that this applies to many extensions at once, and the way git
+renders diff (first all removals in a hunk, then all additions) makes it even harder
+to track because now the change is not local in the diff.
+
+Having one line per supported version per extension should solve this problem, while
+still providing a good compromise in overall line count of the file.
+It shall be noted that GitHub already refuses to render diffs on this file even for
+comparatively small updates, therefore this change cannot really make it worse here.
 ---
- .../desktops/gnome/extensions/collisions.json |   6 +
- pkgs/desktops/gnome/extensions/default.nix    |   3 +-
- .../gnome/extensions/extensionOverrides.nix   |  15 +-
- .../gtk4-ding_at_smedius.gitlab.com.patch     |  86 +--
- .../vitals_at_corecoding.com.patch            |  21 +-
- .../gnome/extensions/extensionRenames.nix     |  13 +-
- .../desktops/gnome/extensions/extensions.json | 569 +++++++++---------
- .../gnome/extensions/update-extensions.py     |   1 +
- pkgs/top-level/all-packages.nix               |   1 +
- 9 files changed, 355 insertions(+), 360 deletions(-)
+ .../desktops/gnome/extensions/extensions.json | 7155 ++++++++++++++---
+ .../gnome/extensions/update-extensions.py     |   36 +-
+ 2 files changed, 6143 insertions(+), 1048 deletions(-)
 
-[nixlore: this patch is 4663411 bytes, so its hunks are left out. The file headers below are complete.]
+[nixlore: this patch is 7827038 bytes, so its hunks are left out. The file headers below are complete.]
 
-diff --git a/pkgs/desktops/gnome/extensions/collisions.json b/pkgs/desktops/gnome/extensions/collisions.json
-diff --git a/pkgs/desktops/gnome/extensions/default.nix b/pkgs/desktops/gnome/extensions/default.nix
-diff --git a/pkgs/desktops/gnome/extensions/extensionOverrides.nix b/pkgs/desktops/gnome/extensions/extensionOverrides.nix
-diff --git a/pkgs/desktops/gnome/extensions/extensionOverridesPatches/gtk4-ding_at_smedius.gitlab.com.patch b/pkgs/desktops/gnome/extensions/extensionOverridesPatches/gtk4-ding_at_smedius.gitlab.com.patch
-diff --git a/pkgs/desktops/gnome/extensions/extensionOverridesPatches/vitals_at_corecoding.com.patch b/pkgs/desktops/gnome/extensions/extensionOverridesPatches/vitals_at_corecoding.com.patch
-diff --git a/pkgs/desktops/gnome/extensions/extensionRenames.nix b/pkgs/desktops/gnome/extensions/extensionRenames.nix
 diff --git a/pkgs/desktops/gnome/extensions/extensions.json b/pkgs/desktops/gnome/extensions/extensions.json
 diff --git a/pkgs/desktops/gnome/extensions/update-extensions.py b/pkgs/desktops/gnome/extensions/update-extensions.py
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/6577b09a53aed6aa133e84616b770bd0fec34025.patch
+The whole patch: https://github.com/NixOS/nixpkgs/commit/a44cede2d721e1b746829411051b97f6975ae470.patch

@@ -1,31 +1,26 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "networkException" <networkException@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt6.qtwebengine: fix platform detection on darwin
-Date: Wed, 18 Oct 2023 21:24:29 +0000
-Message-ID: <261920.patch.14c9544e25d4@nixpkgs.nixlore.dev>
-In-Reply-To: <261920@nixpkgs.nixlore.dev>
-References: <261920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium{Beta,Dev},google-chrome-{beta,dev}: drop
+Date: Wed, 18 Oct 2023 21:25:25 +0000
+Message-ID: <261870.rc1364559193@nixpkgs.nixlore.dev>
+In-Reply-To: <261870.patch.59719f787e94@nixpkgs.nixlore.dev>
+References: <261870@nixpkgs.nixlore.dev> <261870.patch.59719f787e94@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261920/commits/14c9544e25d4e2bf8f16741d27a5819a08acf364
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261870#discussion_r1364559193
+X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qt-6/modules/qtwebengine.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+> @@ -140,6 +140,10 @@
+> 
+>  - The `users.users.<name>.passwordFile` has been renamed to `users.users.<name>.hashedPasswordFile` to avoid possible confusions. The option is in fact the file-based version of `hashedPassword`, not `password`, and expects a file containing the {manpage}`crypt(3)` hash of the user password.
+> 
+> +- `chromiumBeta` and `chromiumDev` have been removed due to the lack of maintenance in nixpkgs. Consider using `chromium` instead.
+> +
+> +- `google-chrome-beta` and `google-chrome-dev` have been removed due to the lack of maintenance in nixpkgs. Consider using `chromium` instead.
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtwebengine.nix b/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
-index 5d9aa71e8537..9614dc2831b4 100644
---- a/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
-@@ -166,7 +166,7 @@ qtModule {
-       src/3rdparty/chromium/gpu/config/gpu_info_collector_linux.cc
-   ''
-   + lib.optionalString stdenv.isDarwin ''
--    substituteInPlace configure.cmake \
-+    substituteInPlace configure.cmake src/gn/CMakeLists.txt \
-       --replace "AppleClang" "Clang"
-     substituteInPlace cmake/Functions.cmake \
-       --replace "/usr/bin/xcrun" "${xcbuild}/bin/xcrun"
+```suggestion
+- `google-chrome-beta` and `google-chrome-dev` have been removed due to the lack of maintenance in nixpkgs. Consider using `google-chrome` instead.
+```

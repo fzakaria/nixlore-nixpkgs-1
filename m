@@ -1,15 +1,19 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxcd: 2.1.1 -> 2.1.2
-Date: Wed, 18 Oct 2023 14:21:26 +0000
-Message-ID: <261263.merged.1697638886@nixpkgs.nixlore.dev>
-In-Reply-To: <261263@nixpkgs.nixlore.dev>
-References: <261263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazarr: 1.3.0 -> 1.3.1
+Date: Wed, 18 Oct 2023 14:22:33 +0000
+Message-ID: <261185.c1768575847@nixpkgs.nixlore.dev>
+In-Reply-To: <261185@nixpkgs.nixlore.dev>
+References: <261185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261185#issuecomment-1768575847
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f5c280a32e9abc87eb38fc70a960bfde2ac5110.
+Result of `nixpkgs-review pr 261185` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- bazarr

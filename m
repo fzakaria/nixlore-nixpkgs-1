@@ -1,89 +1,98 @@
 From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] tor-browser: adjust update script for upcoming changes
-Date: Wed, 18 Oct 2023 09:16:13 +0000
-Message-ID: <261782.patch.142f3a880bae@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] tor-browser: 12.5.6 -> 13.0
+Date: Wed, 18 Oct 2023 09:16:14 +0000
+Message-ID: <261782.patch.fcc47702add7@nixpkgs.nixlore.dev>
 In-Reply-To: <261782@nixpkgs.nixlore.dev>
 References: <261782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261782/commits/142f3a880bae1e180e3369863f615f0f79aec558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261782/commits/fcc47702add7f255396f4e83ca1e985a46122e4d
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both Tor Browser & Mullvad Browser will use slightly different archive
-names beginnign with release 13.0. In addition to adjusting to those
-changes, the update script now supports prereleases via an argument.
+https://blog.torproject.org/new-release-tor-browser-130/
 
-(cherry picked from commit 08683fb768b3575bf0d2fe769476af6654ebb694)
+Also removes some workarounds for Tor sockets which are no longer
+needed.
+
+(cherry picked from commit 96dfb985cf016869c55ee090a9f6027cd2907b62)
 ---
- .../browsers/mullvad-browser/default.nix      |  2 +-
- .../tor-browser-bundle-bin/update.nix         | 21 +++++++++++--------
- 2 files changed, 13 insertions(+), 10 deletions(-)
+ .../tor-browser-bundle-bin/default.nix        | 34 ++++++-------------
+ 1 file changed, 11 insertions(+), 23 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/mullvad-browser/default.nix b/pkgs/applications/networking/browsers/mullvad-browser/default.nix
-index 9cabc9365d59..f88f81919ff6 100644
---- a/pkgs/applications/networking/browsers/mullvad-browser/default.nix
-+++ b/pkgs/applications/networking/browsers/mullvad-browser/default.nix
-@@ -232,7 +232,7 @@ stdenv.mkDerivation rec {
-     updateScript = callPackage ../tor-browser-bundle-bin/update.nix {
-       inherit pname version meta;
-       baseUrl = "https://cdn.mullvad.net/browser/";
--      prefix = "mullvad-browser-";
-+      name = "mullvad-browser";
+diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
+index 894357241113..83c946ce2fe9 100644
+--- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
++++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
+@@ -34,8 +34,6 @@
+ , mediaSupport ? true
+ , ffmpeg
+ 
+-, gmp
+-
+ # Wrapper runtime
+ , coreutils
+ , glibcLocales
+@@ -88,33 +86,27 @@ lib.warnIf (useHardenedMalloc != null)
+     ffmpeg
+   ];
+ 
+-  # Library search path for the fte transport
+-  fteLibPath = lib.makeLibraryPath [ stdenv.cc.cc gmp ];
+-
+-  # Upstream source
+-  version = "12.5.6";
+-
+-  lang = "ALL";
++  version = "13.0";
+ 
+   sources = {
+     x86_64-linux = fetchurl {
+       urls = [
+-        "https://archive.torproject.org/tor-package-archive/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
+-        "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
+-        "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
+-        "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
++        "https://archive.torproject.org/tor-package-archive/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
++        "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
++        "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
++        "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
+       ];
+-      hash = "sha256-lZlGhyGDT9Vxox3ghfFSIZd3sazNyL23k0UtipaIGR8=";
++      hash = "sha256-zdmPbmJo5FDoOjob+9TDCvCgKgLHvLi3bOMhcZg8DVM=";
+     };
+ 
+     i686-linux = fetchurl {
+       urls = [
+-        "https://archive.torproject.org/tor-package-archive/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
+-        "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
+-        "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
+-        "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
++        "https://archive.torproject.org/tor-package-archive/torbrowser/${version}/tor-browser-linux-i686-${version}.tar.xz"
++        "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux-i686-${version}.tar.xz"
++        "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux-i686-${version}.tar.xz"
++        "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux-i686-${version}.tar.xz"
+       ];
+-      hash = "sha256-3Z3S6P3wkZeC/lhgO7XDdDDQ6cpyOX+e3SBuh47aMl8=";
++      hash = "sha256-Hlvx2C4DF/wcHo9ES+g9UUgNFGDokW5OAX3FeOvR+fY=";
      };
    };
  
-diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/update.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/update.nix
-index f169bd3c4efa..4edb644d59f9 100644
---- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/update.nix
-+++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/update.nix
-@@ -13,13 +13,16 @@
- , version
- , meta
- , baseUrl ? "https://dist.torproject.org/torbrowser/"
--# prefix used to match published archive
--, prefix ? "tor-browser-"
--# suffix used to match published archive
--, suffix ? "_ALL.tar.xz"
-+# name used to match published archive
-+, name ? "tor-browser"
-+, prerelease ? false
- }:
+@@ -343,15 +335,11 @@ stdenv.mkDerivation rec {
+     # chance that TBB would continue using old font files.
+     rm -rf "\$HOME/.cache/fontconfig"
  
--writeShellScript "update-${pname}" ''
-+let
-+  versionMatch = if prerelease
-+    then ''[0-9]+(\.[0-9]+)*.*''
-+    else ''[0-9]+(\.[0-9]+)*'';
-+in writeShellScript "update-${pname}" ''
-   PATH="${lib.makeBinPath [ coreutils curl gnugrep gnused gnupg nix common-updater-scripts ]}"
-   set -euo pipefail
+-    # Workaround a bug in 12.0.X that Tor directories are not cleaned up and tor gets confused where its socket is
+-    rm -rf \$XDG_RUNTIME_DIR/Tor*
+-
+     # Manually specify data paths (by default TB attempts to create these in the store)
+     {
+       echo "user_pref(\"extensions.torlauncher.toronionauthdir_path\", \"\$HOME/TorBrowser/Data/Tor/onion-auth\");"
+       echo "user_pref(\"extensions.torlauncher.torrc_path\", \"\$HOME/TorBrowser/Data/Tor/torrc\");"
+       echo "user_pref(\"extensions.torlauncher.tordatadir_path\", \"\$HOME/TorBrowser/Data/Tor\");"
+-      echo "user_pref(\"network.proxy.socks\", \"file://\$XDG_RUNTIME_DIR/Tor/socks.socket\");"
+     } >> "\$HOME/TorBrowser/Data/Browser/profile.default/prefs.js"
  
-@@ -27,7 +30,7 @@ writeShellScript "update-${pname}" ''
- 
-   url=${baseUrl}
-   version=$(curl -s $url \
--            | sed -rne 's,^.*href="([0-9]+(\.[0-9]+)*)/".*,\1,p' \
-+            | sed -rne 's,^.*href="(${versionMatch})/".*,\1,p' \
-             | sort --version-sort | tail -1)
- 
-   if [[ "${version}" = "$version" ]]; then
-@@ -47,13 +50,13 @@ writeShellScript "update-${pname}" ''
-   gpgv --keyring=$HOME/tor.keyring $HOME/shasums.asc $HOME/shasums
- 
-   declare -A platforms=(
--    ['x86_64-linux']='linux64'
--    ['i686-linux']='linux32'
-+    ['x86_64-linux']='linux-x86_64'
-+    ['i686-linux']='linux-i686'
-   )
- 
-   for platform in ${lib.escapeShellArgs meta.platforms}; do
-     arch="''${platforms[$platform]}"
--    sha256=$(cat "$HOME/shasums" | grep "${prefix}""$arch-$version""${suffix}" | cut -d" " -f1)
-+    sha256=$(grep "${name}-$arch-$version.tar.xz" "$HOME/shasums" | cut -d" " -f1)
-     hash=$(nix hash to-sri --type sha256 "$sha256")
- 
-     update-source-version "${pname}" "0" "sha256-${lib.fakeSha256}" --source-key="sources.$platform"
+     # Lift-off

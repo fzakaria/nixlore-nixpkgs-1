@@ -1,17 +1,27 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/auto-merge{,-enable,-abort}: init
-Date: Wed, 18 Oct 2023 21:19:37 +0000
-Message-ID: <261800.c1769337870@nixpkgs.nixlore.dev>
-In-Reply-To: <261800@nixpkgs.nixlore.dev>
-References: <261800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] presenterm: init at 0.2.0
+Date: Wed, 18 Oct 2023 21:19:50 +0000
+Message-ID: <261909.rc1364553284@nixpkgs.nixlore.dev>
+In-Reply-To: <261909.rc1364527120@nixpkgs.nixlore.dev>
+References: <261909@nixpkgs.nixlore.dev> <261909.rc1364527120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261800#issuecomment-1769337870
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261909#discussion_r1364553284
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`auto-merge-enable` & `auto-merge-abort` work now, but `auto-merge` isn't being triggered for some reason.
+> diff --git a/pkgs/by-name/pr/presenterm/package.nix b/pkgs/by-name/pr/presenterm/package.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "presenterm";
+> +  version = "0.2.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "mfontanini";
+> +    repo = pname;
 
-I've been testing this over here: https://github.com/felschr-org/nixpkgs/pull/6
+example should be fixed then 😬

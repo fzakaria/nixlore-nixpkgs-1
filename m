@@ -1,39 +1,44 @@
-From: "rewine" <luhongxu@deepin.org>
+From: "Lagoja" <Lagoja@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qtcreator: 11.0.3 -> 12.0.0
-Date: Wed, 18 Oct 2023 03:22:45 +0000
-Message-ID: <261761.patch.448c524a5aa3@nixpkgs.nixlore.dev>
-In-Reply-To: <261761@nixpkgs.nixlore.dev>
-References: <261761@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] devbox: 0.6.0 -> 0.7.0
+Date: Wed, 18 Oct 2023 03:47:32 +0000
+Message-ID: <261762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261761/commits/448c524a5aa3b89d79cf134d1d978d88a07ba707
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261762
+X-GitHub-Login: Lagoja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://www.qt.io/blog/qt-creator-12-beta-released
-- https://www.qt.io/blog/qt-creator-12-beta2-released
-- https://www.qt.io/blog/qt-creator-12-released
----
- pkgs/development/tools/qtcreator/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/tools/qtcreator/default.nix b/pkgs/development/tools/qtcreator/default.nix
-index 1e138fec4420..e204a5136d0d 100644
---- a/pkgs/development/tools/qtcreator/default.nix
-+++ b/pkgs/development/tools/qtcreator/default.nix
-@@ -29,11 +29,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "qtcreator";
--  version = "11.0.3";
-+  version = "12.0.0";
- 
-   src = fetchurl {
-     url = "https://download.qt.io/official_releases/${pname}/${lib.versions.majorMinor version}/${version}/qt-creator-opensource-src-${version}.tar.xz";
--    hash = "sha256-X1AeZOg2t+PlC5iz68NFsgE5al/ZLklzjau14mjVzxw=";
-+    hash = "sha256-OZrg3O+jvZ4Bo/BouT2r6LOfm1ZGbDidFEblyEyPe58=";
-   };
- 
-   nativeBuildInputs = [
+devbox: 0.6.0 -> 0.7.0
+
+Updates version number, Github URL Hash, and Vendor Hash
+
+See release notes at https://github.com/jetpack-io/devbox/releases/tag/0.7.0
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/261762
+base-commit: 6f18106ea5b07e0242d7156728ed0864da593e28

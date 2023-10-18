@@ -1,20 +1,29 @@
-From: "frontsideair" <frontsideair@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] turso-cli: 0.85.3 -> 0.86.3
-Date: Wed, 18 Oct 2023 12:50:46 +0000
-Message-ID: <261729.c1768386381@nixpkgs.nixlore.dev>
-In-Reply-To: <261729@nixpkgs.nixlore.dev>
-References: <261729@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_adw-gtk3_4.9_=E2=86=92_5.1?=
+Date: Wed, 18 Oct 2023 12:50:52 +0000
+Message-ID: <261826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261729#issuecomment-1768386381
-X-GitHub-Login: frontsideair
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261826
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I checked out this PR and run `nix run .#turso-cli -- db create` with the token env var set, didn't work. Here's the error:
-```sh
-Error: failed to get groups: Get "https://api.turso.tech/v1/groups": net/http: invalid header field value for "Tursocliversion"
-```
+- Package name: adw-gtk3
+- Latest released version: 5.1
 
-List command didn't work either. Hope this is helpful in some way.
+- Current version on the unstable channel: 4.9
+- Current version on the stable/release channel: 4.5
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@ciferkey
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/261826

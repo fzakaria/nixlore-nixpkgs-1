@@ -1,85 +1,87 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] windowmaker.dockapps.cputnik: init
-Date: Wed, 18 Oct 2023 23:00:53 +0000
-Message-ID: <261925.patch.f964847e4b2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] windowmaker.dockapps.wmcube: init
+Date: Wed, 18 Oct 2023 23:00:54 +0000
+Message-ID: <261925.patch.477be43b910c@nixpkgs.nixlore.dev>
 In-Reply-To: <261925@nixpkgs.nixlore.dev>
 References: <261925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261925/commits/f964847e4b2dbdb06923918bcd504a6371c26e23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261925/commits/477be43b910c506114c347352bf16473709eaa4a
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../wi/windowmaker/dockapps/cputnik.nix       | 46 +++++++++++++++++++
  .../wi/windowmaker/dockapps/default.nix       |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/by-name/wi/windowmaker/dockapps/cputnik.nix
+ .../wi/windowmaker/dockapps/wmcube.nix        | 48 +++++++++++++++++++
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/by-name/wi/windowmaker/dockapps/wmcube.nix
 
-diff --git a/pkgs/by-name/wi/windowmaker/dockapps/cputnik.nix b/pkgs/by-name/wi/windowmaker/dockapps/cputnik.nix
+diff --git a/pkgs/by-name/wi/windowmaker/dockapps/default.nix b/pkgs/by-name/wi/windowmaker/dockapps/default.nix
+index 5649c618f9d4..84cfe01bddf3 100644
+--- a/pkgs/by-name/wi/windowmaker/dockapps/default.nix
++++ b/pkgs/by-name/wi/windowmaker/dockapps/default.nix
+@@ -21,6 +21,8 @@ lib.makeScope pkgs.newScope (self: {
+ 
+   wmCalClock = self.callPackage ./wmCalClock.nix { };
+ 
++  wmcube = self.callPackage ./wmcube.nix { };
++
+   wmsm-app = self.callPackage ./wmsm-app.nix { };
+ 
+   wmsystemtray = self.callPackage ./wmsystemtray.nix { };
+diff --git a/pkgs/by-name/wi/windowmaker/dockapps/wmcube.nix b/pkgs/by-name/wi/windowmaker/dockapps/wmcube.nix
 new file mode 100644
-index 000000000000..6ac10e374e0f
+index 000000000000..5aaa00e23e34
 --- /dev/null
-+++ b/pkgs/by-name/wi/windowmaker/dockapps/cputnik.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/by-name/wi/windowmaker/dockapps/wmcube.nix
+@@ -0,0 +1,48 @@
 +{ lib
 +, stdenv
 +, dockapps-sources
 +, libX11
-+, libXext
 +, libXpm
++, libXext
++, libdockapp
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "cputnik";
++  pname = "wmcube";
 +
 +  inherit (dockapps-sources) version src;
 +
-+  sourceRoot = "${finalAttrs.src.name}/cputnik/src";
++  sourceRoot = "${finalAttrs.src.name}/wmcube/wmcube";
 +
 +  buildInputs = [
 +    libX11
-+    libXpm
 +    libXext
++    libXpm
++    libdockapp
 +  ];
 +
++  env.NIX_CFLAGS_COMPILE = "-std=gnu89";
++
 +  preBuild = ''
-+    makeFlagsArray+=(
-+      INCS="-I${libX11.dev}/include -I${libXext.dev}/include -I${libXpm.dev}/include"
-+      LIBS="-L${libX11}/lib -L${libXext}/lib -L${libXpm}/lib -lX11 -lXpm -lXext"
++    makeFlagsArray=(
++      CC="${stdenv.cc.targetPrefix}cc"
++      PREFIX="${placeholder "out"}"
++      VERSION="${finalAttrs.version}"
++      LIBDIR="-L${lib.getLib libX11}/lib -L${lib.getLib libXext}/lib \
++-L${lib.getLib libXpm}/lib -L${lib.getLib libdockapp}/lib"
++      INCDIR="-I${lib.getDev libX11}/lib -I${lib.getDev libXext}/lib \
++-I${lib.getDev libXpm}/lib -I${lib.getDev libdockapp}/lib"
++      LIBS="-lm -lXpm -lXext -lX11 -ldockapp"
 +    )
 +  '';
 +
-+  hardeningDisable = [ "format" ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm755 -t $out/bin/ cputnik
-+
-+    runHook postInstall
++  preInstall = ''
++    mkdir -pv $out/{bin,doc/wmcube-${finalAttrs.version},share/wmcube,man/man1}
 +  '';
 +
 +  meta = {
-+    description = "A Calendar clock with antialiased text";
-+    homepage = "https://www.dockapps.net/wmcalclock";
++    description = "System monitor for Windowmaker";
 +    license = lib.licenses.gpl2Plus;
 +    maintainers = [ ];
-+    platforms = lib.platforms.linux;
 +  };
 +})
-diff --git a/pkgs/by-name/wi/windowmaker/dockapps/default.nix b/pkgs/by-name/wi/windowmaker/dockapps/default.nix
-index 4477413a2acd..5649c618f9d4 100644
---- a/pkgs/by-name/wi/windowmaker/dockapps/default.nix
-+++ b/pkgs/by-name/wi/windowmaker/dockapps/default.nix
-@@ -15,6 +15,8 @@ lib.makeScope pkgs.newScope (self: {
- 
-   AlsaMixer-app = self.callPackage ./AlsaMixer-app.nix { };
- 
-+  cputnik = self.callPackage ./cputnik.nix { };
-+
-   libdockapp = self.callPackage ./libdockapp.nix { };
- 
-   wmCalClock = self.callPackage ./wmCalClock.nix { };

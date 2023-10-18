@@ -1,46 +1,29 @@
-From: "Niko Cantero" <97130632+Nyabinary@users.noreply.github.com>
+From: "byrongibson" <byrongibson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] headphones-toolbox: 0.0.4 -> 0.0.5
-Date: Wed, 18 Oct 2023 14:19:27 +0000
-Message-ID: <261845.patch.68500e056305@nixpkgs.nixlore.dev>
-In-Reply-To: <261845@nixpkgs.nixlore.dev>
-References: <261845@nixpkgs.nixlore.dev>
+Subject: Package request: Microsoft Autogen
+Date: Wed, 18 Oct 2023 14:19:50 +0000
+Message-ID: <261846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261845/commits/68500e056305ed9e6093c945fd900013067397a3
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261846
+X-GitHub-Login: byrongibson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/headphones-toolbox/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+**Project description**
 
-diff --git a/pkgs/by-name/he/headphones-toolbox/package.nix b/pkgs/by-name/he/headphones-toolbox/package.nix
-index ceaa22bb66f7..9f520d7c4875 100644
---- a/pkgs/by-name/he/headphones-toolbox/package.nix
-+++ b/pkgs/by-name/he/headphones-toolbox/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   name = "headphones-toolbox";
--  version = "0.0.4";
-+  version = "0.0.5";
- 
-   src = fetchurl {
--    url = "https://github.com/george-norton/headphones-toolbox/releases/download/headphones-toolbox-beta-v5/ploopy-headphones-toolbox_${finalAttrs.version}_amd64.deb";
--    hash = "sha256-47F/bTi7ctIbfRnYVbksYUsHmL+3KYWccNg5dKPGR/U=";
-+    url = "https://github.com/ploopyco/headphones-toolbox/releases/download/app-v${finalAttrs.version}/ploopy-headphones-toolbox_${finalAttrs.version}_amd64.deb";
-+    hash = "sha256-lWjmpybGcL3sbBng8zCTUtwYhlrQ6cCrKkhiu+g9MsE=";
-   };
- 
-   nativeBuildInputs = [
-@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   meta = with lib; {
-     description = "A UI for configuring Ploopy Headphones";
--    homepage = "https://github.com/george-norton/headphones-toolbox";
-+    homepage = "https://github.com/ploopyco/headphones-toolbox/";
-     maintainers = with maintainers; [ knarkzel nyanbinary ];
-     license = licenses.gpl3Only;
-     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+This may not need to be separately packaged since it already exists as a [Python package](https://pypi.org/project/pyautogen/), but figure I'll submit it for consideration in case someone wants it as a nix pkg.
+
+AutoGen is a framework that enables development of LLM applications using multiple agents that can converse with each other to solve tasks. AutoGen agents are customizable, conversable, and seamlessly allow human participation. They can operate in various modes that employ combinations of LLMs, human inputs, and tools.
+
+Intro: https://www.microsoft.com/en-us/research/blog/autogen-enabling-next-generation-large-language-model-applications/
+
+**Metadata**
+
+* homepage URL:  https://microsoft.github.io/autogen/
+* source URL:  https://github.com/microsoft/autogen
+* license: mit
+* platforms: unix, linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/261846

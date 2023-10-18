@@ -1,21 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] separateDebugInfo: use CARGO_BUILD_RUSTFLAGS
-Date: Wed, 18 Oct 2023 09:25:43 +0000
-Message-ID: <261727.c1768045993@nixpkgs.nixlore.dev>
-In-Reply-To: <261727@nixpkgs.nixlore.dev>
-References: <261727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-23.05] tor-browser: 12.5.6 -> 13.0
+Date: Wed, 18 Oct 2023 09:27:56 +0000
+Message-ID: <261782.c1768049703@nixpkgs.nixlore.dev>
+In-Reply-To: <261782@nixpkgs.nixlore.dev>
+References: <261782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261727#issuecomment-1768045993
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261782#issuecomment-1768049703
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yes, I've been using this env var for a long time in a number of projects, typically to enable --cfg flags without which these rust projects would not compile under Nix. It's definitely not ignored and it merges fine with existing rustflags.
+Result of `nixpkgs-review pr 261782` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Okay.  Is the Cargo comment wrong, then, or am I misreading it?
+  1 package built:
 
-> A rustc wrapper would also work, but we wouldn't want to override user defined RUSTC_WRAPPERs either.
-
-RUSTC_WRAPPER wouldn't solve our problem anyway, since it's Cargo-specific.  We'd do what we do for the C compiler, which is to just make the `rustc` executable our wrapped rustc.
+- tor-browser-bundle-bin

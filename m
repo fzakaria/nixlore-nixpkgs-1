@@ -1,13 +1,13 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] presenterm: init at 0.2.0
-Date: Wed, 18 Oct 2023 21:19:50 +0000
-Message-ID: <261909.rc1364553284@nixpkgs.nixlore.dev>
-In-Reply-To: <261909.rc1364527120@nixpkgs.nixlore.dev>
-References: <261909@nixpkgs.nixlore.dev> <261909.rc1364527120@nixpkgs.nixlore.dev>
+Date: Wed, 18 Oct 2023 21:19:51 +0000
+Message-ID: <261909.rc1364553307@nixpkgs.nixlore.dev>
+In-Reply-To: <261909.rc1364527578@nixpkgs.nixlore.dev>
+References: <261909@nixpkgs.nixlore.dev> <261909.rc1364527578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261909#discussion_r1364553284
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261909#discussion_r1364553307
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/pr/presenterm/package.nix b/pkgs/by-name/pr/presenterm/package.nix
 > @@ -0,0 +1,23 @@
 > [...]
+> +    rev = version;
+> +    hash = "sha256-mNWnUUezKIffh5gMgMMdvApNZZTxxB8XrL0jFLyBxuk=";
+> +  };
 > +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "presenterm";
-> +  version = "0.2.0";
+> +  cargoHash = "sha256-JLPJLhWN/yXpPIHa+FJ2aQ/GDUFKtZ7t+/8rvR8WNKM=";
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "mfontanini";
-> +    repo = pname;
+> +  meta = with lib; {
+> +    description = "A terminal based slideshow tool.";
 
-example should be fixed then 😬
+Thanks 👍🏻

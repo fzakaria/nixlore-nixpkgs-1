@@ -1,19 +1,25 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/grow-partition: Resize partition online instead of in initrd
-Date: Wed, 18 Oct 2023 21:57:47 +0000
-Message-ID: <261449.rc1364581757@nixpkgs.nixlore.dev>
-In-Reply-To: <261449.patch.b756441de221@nixpkgs.nixlore.dev>
-References: <261449@nixpkgs.nixlore.dev> <261449.patch.b756441de221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfive: add python bindings
+Date: Wed, 18 Oct 2023 22:23:21 +0000
+Message-ID: <261150.rc1364623022@nixpkgs.nixlore.dev>
+In-Reply-To: <261150.patch.b3858cb6b8da@nixpkgs.nixlore.dev>
+References: <261150@nixpkgs.nixlore.dev> <261150.patch.b3858cb6b8da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261449#discussion_r1364581757
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261150#discussion_r1364623022
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/grow-partition.nix b/nixos/tests/grow-partition.nix
-> @@ -0,0 +1,79 @@
-> +# Tests that you can boot from an external disk image with the qemu-vm module.
+> diff --git a/pkgs/development/libraries/libfive/default.nix b/pkgs/development/libraries/libfive/default.nix
+> @@ -42,6 +43,10 @@ stdenv.mkDerivation {
+>        --replace "LIBFIVE_STDLIB_DIR=$<TARGET_FILE_DIR:libfive-stdlib>" \
+>                  "LIBFIVE_STDLIB_DIR=$out/lib"
+> 
+> +    substituteInPlace libfive/bind/python/CMakeLists.txt \
+> +      --replace ' ''${PYTHON_SITE_PACKAGES_DIR}' \
+> +                " $out/lib/python" \
+> +
 
-This comment is outdated
+This may not be needed with `toPythonModule`

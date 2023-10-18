@@ -1,27 +1,15 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "networkException" <networkException@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] syncat: init at 3.5.0
-Date: Wed, 18 Oct 2023 21:42:01 +0000
-Message-ID: <261889.rc1364571163@nixpkgs.nixlore.dev>
-In-Reply-To: <261889.rc1364448993@nixpkgs.nixlore.dev>
-References: <261889@nixpkgs.nixlore.dev> <261889.rc1364448993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium{Beta,Dev},google-chrome-{beta,dev}: drop
+Date: Wed, 18 Oct 2023 21:45:31 +0000
+Message-ID: <261870.c1769369893@nixpkgs.nixlore.dev>
+In-Reply-To: <261870@nixpkgs.nixlore.dev>
+References: <261870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261889#discussion_r1364571163
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261870#issuecomment-1769369893
+X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sy/syncat/package.nix b/pkgs/by-name/sy/syncat/package.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  pname = "syncat";
-> +  version = "3.4.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "foxfriends";
-> +    repo = "syncat";
-> +    rev = version;
-> +    sha256 = "sha256-tjl8qdC2MAGA5ap+ZOPoY7fubsFk7YMy3JVR77s6mxk=";
-
-Thanks 👍🏻
+Besides @emilylange I'm currently more or less the only active maintainer. I don't have the capacity to maintain dev or beta myself (I've been doing stable bumps pretty much exclusively) and don't see any real interest from other maintainers or outside contributors, as such I support this removal.

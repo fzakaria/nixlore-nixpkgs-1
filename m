@@ -1,40 +1,72 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "Elinvention" <Elinvention@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fzf: fix fish integration
-Date: Wed, 18 Oct 2023 08:17:47 +0000
-Message-ID: <261778.patch.a20c61401058@nixpkgs.nixlore.dev>
-In-Reply-To: <261778@nixpkgs.nixlore.dev>
-References: <261778@nixpkgs.nixlore.dev>
+Subject: Pleroma mogrify upload filter doesn't work together with other filters
+Date: Wed, 18 Oct 2023 08:18:39 +0000
+Message-ID: <261779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261778/commits/a20c614010580dfb6ac182bdb3661777bbe50955
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261779
+X-GitHub-Login: Elinvention
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since fzf 0.43.0, the fzf_key_bindings function is only defined when
-fish is running interactively, see [1].
-This caused errors when entering non-interactive fish shells since we
-called fzf_key_bindings during startup.
+### Describe the bug
+I enabled Mogrify filter together with Dedupe and AnonymizeFilename. If I upload an image, the mogrify filter is ignored and the full resolution image is published.
 
-[1]: https://github.com/junegunn/fzf/commit/7e89458a3b58c047c10494a5cb53d921fb08b4f3
+If I disable all other filters and leave only Mogrify anabled, then it works correctly, as expected.
+
+I couldn't find anything useful in the logs.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Enable [ Pleroma.Upload.Filter.Dedupe, Pleroma.Upload.Filter.AnonymizeFilename, Pleroma.Upload.Filter.Mogrify ] in that order.
+2. Set some mogrify arguments like: {"format", "jpg"}, {"define", "jpeg:extent=128kb"}
+3. upload a big image
+4. the image is not processed by mogrify and is still big
+
+### Expected behavior
+I would like to enable Dedupe, AnonymizeFilename and Mogrify together as normal.
+
+### Screenshots
+
+Part of my config:
+```
+config :pleroma, Pleroma.Upload,
+  uploader: Pleroma.Uploaders.Local,
+  filters: [
+    Pleroma.Upload.Filter.Dedupe,
+    Pleroma.Upload.Filter.AnonymizeFilename,
+    Pleroma.Upload.Filter.Mogrify
+  ],
+  link_name: true
+
+config :pleroma, Pleroma.Uploaders.Local, uploads: "/var/lib/pleroma/uploads/"
+
+config :pleroma, Pleroma.Upload.Filter.Mogrify,
+  args: [
+    "strip",
+    "auto-orient",
+    {"format", "jpg"},
+    {"resize", "2073600@>"},
+    {"define", "jpeg:extent=512kb"}
+  ]
+```
+### Notify maintainers
+
+@NinjaTrappeur @yu-re-ka @Kloenk @yayayayaka
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.57-hardened1, NixOS, 23.05 (Stoat), 23.05.4362.6f87c4d764f4`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.5`
+ - channels(root): `"nixos-23.05-small, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
 ---
- pkgs/tools/misc/fzf/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/misc/fzf/default.nix b/pkgs/tools/misc/fzf/default.nix
-index 29f87b4ffdd0..be7992f94af5 100644
---- a/pkgs/tools/misc/fzf/default.nix
-+++ b/pkgs/tools/misc/fzf/default.nix
-@@ -79,7 +79,10 @@ buildGoModule rec {
-     install -D shell/* -t $out/share/fzf/
-     install -D shell/key-bindings.fish $out/share/fish/vendor_functions.d/fzf_key_bindings.fish
-     mkdir -p $out/share/fish/vendor_conf.d
--    echo fzf_key_bindings > $out/share/fish/vendor_conf.d/load-fzf-key-bindings.fish
-+    cat << EOF > $out/share/fish/vendor_conf.d/load-fzf-key-bindings.fish
-+      status is-interactive; or exit 0
-+      fzf_key_bindings
-+    EOF
- 
-     cat <<SCRIPT > $out/bin/fzf-share
-     #!${runtimeShell}
+GitHub: https://github.com/NixOS/nixpkgs/issues/261779

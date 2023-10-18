@@ -1,15 +1,19 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] microsoft-edge-beta: 118.0.2088.17 -> 118.0.2088.46
-Date: Wed, 18 Oct 2023 14:15:46 +0000
-Message-ID: <261109.merged.1697638546@nixpkgs.nixlore.dev>
-In-Reply-To: <261109@nixpkgs.nixlore.dev>
-References: <261109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluxcd: 2.1.1 -> 2.1.2
+Date: Wed, 18 Oct 2023 14:20:50 +0000
+Message-ID: <261263.c1768572037@nixpkgs.nixlore.dev>
+In-Reply-To: <261263@nixpkgs.nixlore.dev>
+References: <261263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261109
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261263#issuecomment-1768572037
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 2393e33e21591844e5ef2e9035984a6abaf2b0f4.
+Result of `nixpkgs-review pr 261263` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- fluxcd

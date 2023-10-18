@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-loki: 2.9.1 -> 2.9.2
-Date: Wed, 18 Oct 2023 19:28:11 +0000
-Message-ID: <261606.c1769185880@nixpkgs.nixlore.dev>
-In-Reply-To: <261606@nixpkgs.nixlore.dev>
-References: <261606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kak-lsp: fix build on Darwin
+Date: Wed, 18 Oct 2023 19:29:08 +0000
+Message-ID: <261866.merged.1697657348@nixpkgs.nixlore.dev>
+In-Reply-To: <261866@nixpkgs.nixlore.dev>
+References: <261866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261606#issuecomment-1769185880
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261866
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- #261891
+Merged into master as cb611c70ceb9d8d44668a9e8370959f4f36eda2a.

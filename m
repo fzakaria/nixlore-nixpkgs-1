@@ -1,57 +1,42 @@
-From: "langfingaz" <langfingaz@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: signal-desktop-beta .desktop entry broken
-Date: Wed, 18 Oct 2023 15:16:45 +0000
-Message-ID: <261854@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] findomain: 9.0.1 -> 9.0.2
+Date: Wed, 18 Oct 2023 15:17:17 +0000
+Message-ID: <261855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261854
-X-GitHub-Login: langfingaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261855
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The `Exec` field of the `.desktop` entry of `signal-desktop-beta` contains an invalid value. The path to the binary and the first argumet are quoted. As a result, the whole quoted part is interpreted as executable and is thus not found.
+Diff: https://github.com/findomain/findomain/compare/refs/tags/9.0.1...9.0.2
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install signal-desktop-beta on NixOS for your user
-```nix
-  users.users.<your-username> = {
-    packages = with pkgs; [
-      signal-desktop-beta
-    ];
-  };
-```
-3. Inspect the .desktop entry: `cat /etc/profiles/per-user/<your-username>/share/applications/signal-desktop-beta.desktop| grep Exec`
-4. It contains an invalid value for the field `Exec`:
-```
-Exec="/nix/store/vfq708s0bxb3cha8qnng4hjymmvm2jhk-signal-desktop-beta-6.33.0-beta.1/bin/signal-desktop --use-tray-icon-beta" --no-sandbox %U
-```
-### Expected behavior
-The `Exec` field of the `.desktop` file should have no quotes. Here is a working example from the package `signal-desktop`:
-```
-Exec=/nix/store/z5a9j1fmbaq51407pp8p0cyqgqxzg8l5-signal-desktop-6.32.0/bin/signal-desktop --use-tray-icon --no-sandbox %U
-```
-### Additional context
-I am on nixpkgs stable (pinned with `niv`) at the following revision: https://github.com/NixOS/nixpkgs/archive/898cb2064b6e98b8c5499f37e81adbdf2925f7c5.tar.gz
+Changelog: https://github.com/Findomain/Findomain/releases/tag/9.0.2
 
-### Notify maintainers
+## Description of changes
 
-@Mic92 @equirosa @urandom2
+## Things done
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.5.7, NixOS, 23.05 (Stoat), 23.05pre-git`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.5`
- - channels(root): `"nixos-23.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/261854
+GitHub: https://github.com/NixOS/nixpkgs/pull/261855
+base-commit: b0015dc064518e6eba64336182a2b6aae2d53e8c

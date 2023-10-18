@@ -1,45 +1,25 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vscode-extensions.zainchen.json: init at 2.0.2
-Date: Tue, 17 Oct 2023 23:55:04 +0000
-Message-ID: <261740.patch.6c5c83340ba9@nixpkgs.nixlore.dev>
-In-Reply-To: <261740@nixpkgs.nixlore.dev>
-References: <261740@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] workflows/check-by-name: Improved mergeability check
+Date: Wed, 18 Oct 2023 00:02:58 +0000
+Message-ID: <261741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261740/commits/6c5c83340ba9f62714aec995bfd973c4c9305273
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261741
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/default.nix        | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 0747d1d32343..f2d9d2bde36e 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -4847,6 +4847,22 @@ let
-         };
-       };
- 
-+      zainchen.json = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          name = "json";
-+          publisher = "ZainChen";
-+          version = "2.0.2";
-+          sha256 = "sha256-nC3Q8KuCtn/jg1j/NaAxWGvnKe/ykrPm2PUjfsJz8aI=";
-+        };
-+        meta = {
-+          changelog = "https://marketplace.visualstudio.com/items/ZainChen.json/changelog";
-+          description = "A Visual Studio Code extension for JSON support";
-+          downloadPage = "https://marketplace.visualstudio.com/items?itemName=ZainChen.json";
-+          license = lib.licenses.mit;
-+          maintainers = [ lib.maintainers.rhoriguchi ];
-+        };
-+      };
-+
-       zhuangtongfa.material-theme = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "material-theme";
+This fixes https://github.com/NixOS/nixpkgs/issues/256756 by using GitHub's [recommended way of determining whether a PR can be merged](https://docs.github.com/en/rest/guides/using-the-rest-api-to-interact-with-your-git-database?apiVersion=2022-11-28#checking-mergeability-of-pull-requests).
+
+## Things done
+
+- [x] Tested:
+  - [x] A PR that's mergeable: https://github.com/tweag/nixpkgs/pull/75
+  - [x] A PR that's has a merge conflict: https://github.com/tweag/nixpkgs/pull/76
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/261741
+base-commit: a8840a945f9ea405928f67dcc52bfb3ff94c2b11

@@ -1,43 +1,40 @@
-From: "figsoda" <figsoda@pm.me>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-hack: 0.6.8 -> 0.6.11
-Date: Wed, 18 Oct 2023 14:02:23 +0000
-Message-ID: <261838.patch.8a8aa74fee78@nixpkgs.nixlore.dev>
-In-Reply-To: <261838@nixpkgs.nixlore.dev>
-References: <261838@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] utm: 4.3.5 -> 4.4.3
+Date: Wed, 18 Oct 2023 14:02:43 +0000
+Message-ID: <261839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261838/commits/8a8aa74fee78bcfa49a5f1b277ebdae22067b4f7
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261839
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://diff.rs/cargo-hack/0.6.8/0.6.11
+## Description of changes
 
-Changelog: https://github.com/taiki-e/cargo-hack/blob/v0.6.11/CHANGELOG.md
+https://github.com/utmapp/UTM/releases/tag/v4.4.3
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/rust/cargo-hack/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/rust/cargo-hack/default.nix b/pkgs/development/tools/rust/cargo-hack/default.nix
-index fbb3aeb7cc9d..94b64c8e6ce3 100644
---- a/pkgs/development/tools/rust/cargo-hack/default.nix
-+++ b/pkgs/development/tools/rust/cargo-hack/default.nix
-@@ -2,14 +2,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-hack";
--  version = "0.6.8";
-+  version = "0.6.11";
- 
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-ZFFrluvnm5kCOyIe4c+gT2N4W7aeg1Cv1666by92BJo=";
-+    hash = "sha256-lgrbqNK6CdrVo2u05CfVev+ZYa1BbhB4QVCGSMxAvO8=";
-   };
- 
--  cargoHash = "sha256-Nbs2pE9WqwsTJLV3nUAWVVz6gwcmhyk9hv/uaOoAkIQ=";
-+  cargoHash = "sha256-3tM84DHGEablj7B0SdX9LdjYh1tq5t5ORjkbp/iqUqg=";
- 
-   # some necessary files are absent in the crate version
-   doCheck = false;
+GitHub: https://github.com/NixOS/nixpkgs/pull/261839
+base-commit: d26b6de226ec3248acdd930f7228f9bfd0f1e101

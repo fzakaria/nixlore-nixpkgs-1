@@ -1,47 +1,26 @@
-From: "John Lago" <750845+Lagoja@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] devbox 0.6.0 -> 0.7.0
-Date: Wed, 18 Oct 2023 03:47:33 +0000
-Message-ID: <261762.patch.95dcd9027935@nixpkgs.nixlore.dev>
-In-Reply-To: <261762@nixpkgs.nixlore.dev>
-References: <261762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-ssm-agent: rename from ssm-agent
+Date: Wed, 18 Oct 2023 03:59:30 +0000
+Message-ID: <261722.c1767598882@nixpkgs.nixlore.dev>
+In-Reply-To: <261722@nixpkgs.nixlore.dev>
+References: <261722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261762/commits/95dcd9027935968d90b2a510be4e90cef79f8f70
-X-GitHub-Login: Lagoja
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261722#issuecomment-1767598882
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/devbox/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@h7x4 Hello, thanks for the review!
 
-diff --git a/pkgs/development/tools/devbox/default.nix b/pkgs/development/tools/devbox/default.nix
-index d51520a42c37..b3f7729e0a2f 100644
---- a/pkgs/development/tools/devbox/default.nix
-+++ b/pkgs/development/tools/devbox/default.nix
-@@ -5,13 +5,13 @@
- }:
- buildGoModule rec {
-   pname = "devbox";
--  version = "0.6.0";
-+  version = "0.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "jetpack-io";
-     repo = pname;
-     rev = version;
--    hash = "sha256-XZf8xJcWUY+OqT4Sjwes9o09//ToG7oMIhhyLSHDctM=";
-+    hash = "sha256-G3ThYV2rmczSyFNnshyHvKOTt4Rv7m7bryJSsT/KG+Q=";
-   };
- 
-   ldflags = [
-@@ -23,7 +23,7 @@ buildGoModule rec {
-   # integration tests want file system access
-   doCheck = false;
- 
--  vendorHash = "sha256-IwAZA0/i9I/Ylz7M5SZ/nJ6nMkiT6aEM9dAGPnCzyAk=";
-+  vendorHash = "sha256-fDh+6aBrHUqioNbgufFiD5c4i8SGAYrUuFXgTVmhrRE=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+> Just for context' sake, do you happen to know why it wasn't prefixed with `amazon-` in the first place?
+
+No, I don't know why it wasn't prefixed with `amazon-` in the first place.
+
+Looks like this has always been the case and the pname was already inconsistent with the package attribute name when it was created: https://github.com/nixos/nixpkgs/commit/4c0aae964c9e8d3f3e9361583a88c9c4561f6895
+
+> Did upstream undergo a name change or something?
+
+No, looks like the package has always been called `amazon-ssm-agent` on the upstream side: 
+https://github.com/aws/amazon-ssm-agent/tree/v2.0.633.0

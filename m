@@ -1,17 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: 8.1.1 -> 8.1.2
-Date: Wed, 18 Oct 2023 07:32:15 +0000
-Message-ID: <261753.r1684297903@nixpkgs.nixlore.dev>
-In-Reply-To: <261753@nixpkgs.nixlore.dev>
-References: <261753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qmmp: 2.1.4 -> 2.1.5
+Date: Wed, 18 Oct 2023 07:32:53 +0000
+Message-ID: <261756.r1684299121@nixpkgs.nixlore.dev>
+In-Reply-To: <261756@nixpkgs.nixlore.dev>
+References: <261756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261753#pullrequestreview-1684297903
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261756#pullrequestreview-1684299121
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

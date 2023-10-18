@@ -1,29 +1,25 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Avoid Two Sets of systemd Binaries in System Closure
-Date: Wed, 18 Oct 2023 17:56:45 +0000
-Message-ID: <261798.rc1364305992@nixpkgs.nixlore.dev>
+Date: Wed, 18 Oct 2023 17:58:35 +0000
+Message-ID: <261798.rc1364307789@nixpkgs.nixlore.dev>
 In-Reply-To: <261798.patch.79f60450063e@nixpkgs.nixlore.dev>
 References: <261798@nixpkgs.nixlore.dev> <261798.patch.79f60450063e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261798#discussion_r1364305992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261798#discussion_r1364307789
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-> @@ -134,6 +134,8 @@
->  , withUtmp ? !stdenv.hostPlatform.isMusl
->    # tests assume too much system access for them to be feasible for us right now
->  , withTests ? false
-> +  # build only libudev and libsystemd
-> +, onlyLibs ? false
+> @@ -371,7 +373,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      patchShebangs tools test src/!(rpm|kernel-install|ukify) src/kernel-install/test-kernel-install.sh
+>    '';
+>  
+> -  outputs = [ "out" "man" "dev" ];
+> +  outputs = [ "out" "dev" ] ++ (lib.optional (!onlyLibs) "man");
 
-A bit of nitpicking: what about
+Why building libraries should not allow installing manpages?
 
-```suggestion
-, buildLibsOnly ? false
-```
-
-Nix lang allows more descriptive attributes.
+Split outputs allow independent installation and garbage-collection.

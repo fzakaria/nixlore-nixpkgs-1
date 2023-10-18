@@ -1,25 +1,15 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Avoid Two Sets of systemd Binaries in System Closure
-Date: Wed, 18 Oct 2023 10:35:06 +0000
-Message-ID: <261798.rc1363643197@nixpkgs.nixlore.dev>
-In-Reply-To: <261798.patch.79f60450063e@nixpkgs.nixlore.dev>
-References: <261798@nixpkgs.nixlore.dev> <261798.patch.79f60450063e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] autosuspend: 4.3.0 -> 6.0.0
+Date: Wed, 18 Oct 2023 10:35:28 +0000
+Message-ID: <261737.merged.1697625328@nixpkgs.nixlore.dev>
+In-Reply-To: <261737@nixpkgs.nixlore.dev>
+References: <261737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261798#discussion_r1363643197
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261737
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-> @@ -697,7 +699,13 @@ stdenv.mkDerivation (finalAttrs: {
->      export DESTDIR=/
->    '';
->  
-> -  postInstall = ''
-> +  installPhase = ''
-> +    runHook preInstall
-> +    meson install ${lib.optionalString onlyLibs "--tags devel,libudev,libsystemd"}
-
-This should probably go into `pkgs/development/tools/build-managers/meson/setup-hook.sh`.
+Merged into master as 4d8c6676ac6edc81d141d8b03148e06d1ba7f2fd.

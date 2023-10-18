@@ -1,15 +1,17 @@
-From: "anthr76" <anthr76@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feat(python-modules): mkdocs-techdocs-core init at 1.2.3
-Date: Wed, 18 Oct 2023 20:08:29 +0000
-Message-ID: <261906.c1769243560@nixpkgs.nixlore.dev>
-In-Reply-To: <261906@nixpkgs.nixlore.dev>
-References: <261906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-du: 1.0.0 -> 1.1.0
+Date: Wed, 18 Oct 2023 20:09:15 +0000
+Message-ID: <261898.r1686052769@nixpkgs.nixlore.dev>
+In-Reply-To: <261898@nixpkgs.nixlore.dev>
+References: <261898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261906#issuecomment-1769243560
-X-GitHub-Login: anthr76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261898#pullrequestreview-1686052769
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depends on https://github.com/NixOS/nixpkgs/pull/261899
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

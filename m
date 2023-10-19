@@ -1,15 +1,29 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipget: 0.9.2 -> 0.10.0
-Date: Thu, 19 Oct 2023 00:59:55 +0000
-Message-ID: <261768.merged.1697677195@nixpkgs.nixlore.dev>
-In-Reply-To: <261768@nixpkgs.nixlore.dev>
-References: <261768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hexdino: 0.1.2 -> 0.1.3
+Date: Thu, 19 Oct 2023 01:00:58 +0000
+Message-ID: <261910.rc1364752246@nixpkgs.nixlore.dev>
+In-Reply-To: <261910.patch.760354bf972f@nixpkgs.nixlore.dev>
+References: <261910@nixpkgs.nixlore.dev> <261910.patch.760354bf972f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261910#discussion_r1364752246
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18e505d654892d057f308c817d220faf962dbf23.
+> diff --git a/pkgs/applications/editors/hexdino/default.nix b/pkgs/applications/editors/hexdino/default.nix
+> @@ -2,16 +2,16 @@
+> [...]
+> +  version = "0.1.3";
+>  
+>    src = fetchFromGitHub {
+>      owner = "Luz";
+>      repo = pname;
+>      rev = version;
+> -    sha256 = "sha256-OFtOa6StpOuLgkULnY5MlqDcSTEiMxogowHIBEiGr4E=";
+> +    sha256 = "sha256-glbyftCJiP0/5trW7DOcVCU2q4ZH3zFK96eyGuYR8eY=";
+
+```suggestion
+    hash = "sha256-glbyftCJiP0/5trW7DOcVCU2q4ZH3zFK96eyGuYR8eY=";
+```

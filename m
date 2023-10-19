@@ -1,15 +1,19 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmolcas: 23.06 -> 23.10
-Date: Thu, 19 Oct 2023 15:25:11 +0000
-Message-ID: <262058.merged.1697729111@nixpkgs.nixlore.dev>
-In-Reply-To: <262058@nixpkgs.nixlore.dev>
-References: <262058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] evil-winrm: 3.3 -> 3.5
+Date: Thu, 19 Oct 2023 15:33:59 +0000
+Message-ID: <262067.c1771231921@nixpkgs.nixlore.dev>
+In-Reply-To: <262067@nixpkgs.nixlore.dev>
+References: <262067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262058
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262067#issuecomment-1771231921
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bab9ed9e26c244ce2d5b2e27f7e943df743c1c46.
+Result of `nixpkgs-review pr 262067` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- evil-winrm

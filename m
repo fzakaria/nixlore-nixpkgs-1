@@ -1,17 +1,19 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: erofs-utils 1.7 is broken
-Date: Thu, 19 Oct 2023 10:17:13 +0000
-Message-ID: <261394.c1770508843@nixpkgs.nixlore.dev>
-In-Reply-To: <261394@nixpkgs.nixlore.dev>
-References: <261394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm-tools: 1.0.45 -> 1.0.48
+Date: Thu, 19 Oct 2023 12:52:05 +0000
+Message-ID: <261436.c1770927613@nixpkgs.nixlore.dev>
+In-Reply-To: <261436@nixpkgs.nixlore.dev>
+References: <261436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261394#issuecomment-1770508843
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261436#issuecomment-1770927613
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~@yu-re-ka has identified another problem: https://github.com/NixOS/nixpkgs/pull/261661#issuecomment-1766787027~~
+Result of `nixpkgs-review pr 261436` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Edit: I didn't refresh my page :D
+  1 package built:
+
+- wasm-tools

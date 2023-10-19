@@ -1,32 +1,48 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "Jeremy Kolb" <kjeremy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] Revert "gcc: use stdenv.cc.bintools instead of targetPackages_bintools in buildInputs"
-Date: Thu, 19 Oct 2023 18:30:46 +0000
-Message-ID: <262123.patch.ec58a9ef9e08@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] setuptools-rust-hook: Use correct python for cross
+Date: Thu, 19 Oct 2023 18:30:47 +0000
+Message-ID: <262123.patch.bf46f5e1a03a@nixpkgs.nixlore.dev>
 In-Reply-To: <262123@nixpkgs.nixlore.dev>
 References: <262123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262123/commits/ec58a9ef9e089642565706bd182b12cc37e52bfa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262123/commits/bf46f5e1a03a277348f83e3c5c004468203078ed
 X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 0899b6b8746790eec9dc49ea4f4a6c3def072e3b.
 ---
- pkgs/development/compilers/gcc/common/dependencies.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/interpreters/python/hooks/default.nix        | 2 ++
+ .../interpreters/python/hooks/setuptools-rust-hook.sh         | 4 +++-
+ 2 files changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/gcc/common/dependencies.nix b/pkgs/development/compilers/gcc/common/dependencies.nix
-index 6d46ef9fcba7..99a50305fe4a 100644
---- a/pkgs/development/compilers/gcc/common/dependencies.nix
-+++ b/pkgs/development/compilers/gcc/common/dependencies.nix
-@@ -77,7 +77,7 @@ in
-   ]
-   ++ optionals (lib.versionAtLeast version "10") [ libxcrypt ]
-   ++ [
--    stdenv.cc.bintools # For linking code at run-time
-+    targetPackages_bintools # For linking code at run-time
-   ]
-   ++ optionals (lib.versionOlder version "5" && cloog != null) [ cloog ]
-   ++ optionals (isl != null) [ isl ]
+diff --git a/pkgs/development/interpreters/python/hooks/default.nix b/pkgs/development/interpreters/python/hooks/default.nix
+index f7cc10274ae3..2a30d63fc98e 100644
+--- a/pkgs/development/interpreters/python/hooks/default.nix
++++ b/pkgs/development/interpreters/python/hooks/default.nix
+@@ -188,7 +188,9 @@ in {
+         name = "setuptools-rust-setup-hook";
+         propagatedBuildInputs = [ setuptools-rust ];
+         substitutions = {
++          pyIncludeDir = "${python}/include/${python.libPrefix}";
+           pyLibDir = "${python}/lib/${python.libPrefix}";
++          pyBin = python.interpreter;
+           cargoBuildTarget = stdenv.hostPlatform.rust.rustcTargetSpec;
+           cargoLinkerVar = stdenv.hostPlatform.rust.cargoEnvVarTarget;
+           targetLinker = "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc";
+diff --git a/pkgs/development/interpreters/python/hooks/setuptools-rust-hook.sh b/pkgs/development/interpreters/python/hooks/setuptools-rust-hook.sh
+index 917c19ef9b31..c2cda07d9bd1 100644
+--- a/pkgs/development/interpreters/python/hooks/setuptools-rust-hook.sh
++++ b/pkgs/development/interpreters/python/hooks/setuptools-rust-hook.sh
+@@ -7,7 +7,9 @@ setuptoolsRustSetup() {
+         exit 1
+     fi
+ 
+-    export PYO3_CROSS_LIB_DIR="@pyLibDir@"
++    export PYO3_CROSS_INCLUDE_DIR="@pyIncludeDir@";
++    export PYO3_CROSS_LIB_DIR="@pyLibDir@";
++    export PYO3_PYTHON="@pyBin@";
+     export CARGO_BUILD_TARGET=@cargoBuildTarget@
+     # TODO theoretically setting linker should not be required because it is
+     # already set in pkgs/build-support/rust/hooks/default.nix but build fails

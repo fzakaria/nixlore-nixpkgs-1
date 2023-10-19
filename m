@@ -1,29 +1,21 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] passExtensions.pass-file: init at 1.0.0
-Date: Thu, 19 Oct 2023 12:03:19 +0000
-Message-ID: <262046.rc1365399726@nixpkgs.nixlore.dev>
-In-Reply-To: <262046.patch.86498a74a769@nixpkgs.nixlore.dev>
-References: <262046@nixpkgs.nixlore.dev> <262046.patch.86498a74a769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tokyo-night-gtk: unstable-2023-01-17 -> unstable-2023-05-30
+Date: Thu, 19 Oct 2023 12:07:50 +0000
+Message-ID: <262049.c1770809749@nixpkgs.nixlore.dev>
+In-Reply-To: <262049@nixpkgs.nixlore.dev>
+References: <262049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262046#discussion_r1365399726
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262049#issuecomment-1770809749
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/pass/extensions/file.nix b/pkgs/tools/security/pass/extensions/file.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +
-> +  installFlags = [ "PREFIX=$(out)" ];
-> +
-> +  meta = with lib; {
-> +    description = "A pass extension that allows to add files to password-store.";
-> +    homepage = "https://github.com/dvogt23/pass-file";
-> +    license = licenses.gpl3Plus;
-> +    #maintainers = with maintainers; [ taranarmo ];
+Result of `nixpkgs-review pr 262049` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    maintainers = with maintainers; [ taranarmo ];
-```
+  3 packages built:
+
+- tokyo-night-gtk-packages.full
+- tokyo-night-gtk-packages.full.icon
+- tokyo-night-gtk-packages.full.theme

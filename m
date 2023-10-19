@@ -1,42 +1,42 @@
-From: "Zak B. Elep" <zakame@zakame.net>
+From: "zakame" <zakame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.CryptBcrypt: init at 0.011
-Date: Thu, 19 Oct 2023 15:17:21 +0000
-Message-ID: <262097.patch.9281941375e3@nixpkgs.nixlore.dev>
-In-Reply-To: <262097@nixpkgs.nixlore.dev>
-References: <262097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.CryptPassphraseBcrypt: 0.001 -> 0.007
+Date: Thu, 19 Oct 2023 15:19:00 +0000
+Message-ID: <262098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262097/commits/9281941375e3ace35af658945f2a70bfee5d77d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262098
 X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 67f2c91beabd..a2e52504af7b 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -4758,6 +4758,19 @@ with self; {
-     };
-   };
- 
-+  CryptBcrypt = buildPerlPackage {
-+    pname = "Crypt-Bcrypt";
-+    version = "0.011";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/L/LE/LEONT/Crypt-Bcrypt-0.011.tar.gz";
-+      hash = "sha256-Z/ymiwUm5zTi2VvGsyutAcMZ5Yer9j5M80Itpmu+o6A=";
-+    };
-+    meta = {
-+      description = "modern bcrypt implementation";
-+      license = with lib.licenses; [ artistic1 gpl1Plus ];
-+    };
-+  };
-+
-   CryptBlowfish = buildPerlPackage {
-     pname = "Crypt-Blowfish";
-     version = "2.14";
+https://metacpan.org/dist/Crypt-Passphrase-Bcrypt/changes#L3-20
+
+Needs https://github.com/NixOS/nixpkgs/pull/262097 first!
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262098
+base-commit: f743f021fccbccac6dbf38d3f6700002d839a3d4

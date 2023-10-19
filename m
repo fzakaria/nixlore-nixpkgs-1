@@ -1,13 +1,13 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "matrss" <matrss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/paperless: set PAPERLESS_SECRET_KEY
-Date: Thu, 19 Oct 2023 18:50:07 +0000
-Message-ID: <261867.rc1365975736@nixpkgs.nixlore.dev>
-In-Reply-To: <261867.patch.63ef0339923b@nixpkgs.nixlore.dev>
-References: <261867@nixpkgs.nixlore.dev> <261867.patch.63ef0339923b@nixpkgs.nixlore.dev>
+Date: Thu, 19 Oct 2023 19:06:49 +0000
+Message-ID: <261867.rc1365994611@nixpkgs.nixlore.dev>
+In-Reply-To: <261867.rc1365975736@nixpkgs.nixlore.dev>
+References: <261867@nixpkgs.nixlore.dev> <261867.rc1365975736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261867#discussion_r1365975736
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261867#discussion_r1365994611
+X-GitHub-Login: matrss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >        environment = env // {
 > -        PATH = mkForce pkg.path;
 
-It's not entirely clear to me how this change is relevant
+Overriding PATH there made it so that `head`, `tr` and `cat` were not in the path. Instead of prefixing all of those with pkgs.coreutils I tried if I could just remove this line and it seems to work.

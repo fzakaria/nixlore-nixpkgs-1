@@ -1,38 +1,92 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] drawio: unbreak on darwin
-Date: Thu, 19 Oct 2023 14:25:47 +0000
-Message-ID: <262081@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] drawio: unbreak on darwin
+Date: Thu, 19 Oct 2023 14:25:48 +0000
+Message-ID: <262081.patch.e59b866c4eed@nixpkgs.nixlore.dev>
+In-Reply-To: <262081@nixpkgs.nixlore.dev>
+References: <262081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262081/commits/e59b866c4eedd04f105aef2b908eb26c7ce01a99
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262081
-base-commit: 5883b305e7e0a32938805d3646f1ebd7e11aaab0
+ pkgs/applications/graphics/drawio/default.nix | 23 +++++++++++++++----
+ 1 file changed, 18 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/graphics/drawio/default.nix b/pkgs/applications/graphics/drawio/default.nix
+index 92414531522e..d0fb1280c342 100644
+--- a/pkgs/applications/graphics/drawio/default.nix
++++ b/pkgs/applications/graphics/drawio/default.nix
+@@ -4,7 +4,6 @@
+ , fetchYarnDeps
+ , makeDesktopItem
+ , copyDesktopItems
+-, desktopToDarwinBundle
+ , fixup_yarn_lock
+ , makeWrapper
+ , nodejs
+@@ -30,12 +29,13 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [
+-    copyDesktopItems
+     fixup_yarn_lock
+     makeWrapper
+     nodejs
+     yarn
+-  ] ++ lib.optional stdenv.isDarwin desktopToDarwinBundle;
++  ] ++ lib.optionals (!stdenv.isDarwin) [
++    copyDesktopItems
++  ];
+ 
+   ELECTRON_SKIP_BINARY_DOWNLOAD = true;
+ 
+@@ -54,9 +54,15 @@ stdenv.mkDerivation rec {
+   buildPhase = ''
+     runHook preBuild
+ 
++  '' + lib.optionalString stdenv.isDarwin ''
++    cp -R ${electron}/Applications/Electron.app Electron.app
++    chmod -R u+w Electron.app
++    export CSC_IDENTITY_AUTO_DISCOVERY=false
++    sed -i "/afterSign/d" electron-builder-linux-mac.json
++  '' + ''
+     yarn --offline run electron-builder --dir \
+       --config electron-builder-linux-mac.json \
+-      -c.electronDist=${electron}/libexec/electron \
++      -c.electronDist=${if stdenv.isDarwin then "." else "${electron}/libexec/electron"} \
+       -c.electronVersion=${electron.version}
+ 
+     runHook postBuild
+@@ -65,6 +71,13 @@ stdenv.mkDerivation rec {
+   installPhase = ''
+     runHook preInstall
+ 
++  '' + lib.optionalString stdenv.isDarwin ''
++    mkdir -p $out/{Applications,bin}
++    mv dist/mac*/draw.io.app $out/Applications
++
++    # Symlinking `draw.io` doesn't work; seems to look for files in the wrong place.
++    makeWrapper $out/Applications/draw.io.app/Contents/MacOS/draw.io $out/bin/drawio
++  '' + lib.optionalString (!stdenv.isDarwin) ''
+     mkdir -p "$out/share/lib/drawio"
+     cp -r dist/*-unpacked/{locales,resources{,.pak}} "$out/share/lib/drawio"
+ 
+@@ -74,6 +87,7 @@ stdenv.mkDerivation rec {
+       --add-flags "$out/share/lib/drawio/resources/app.asar" \
+       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
+       --inherit-argv0
++  '' + ''
+ 
+     runHook postInstall
+   '';
+@@ -98,6 +112,5 @@ stdenv.mkDerivation rec {
+     changelog = "https://github.com/jgraph/drawio-desktop/releases/tag/v${version}";
+     maintainers = with maintainers; [ qyliss darkonion0 ];
+     platforms = platforms.darwin ++ platforms.linux;
+-    broken = stdenv.isDarwin;
+   };
+ }

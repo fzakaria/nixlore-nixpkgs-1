@@ -1,23 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "0xB10C" <0xB10C@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] saga: 9.1.1 -> 9.2.0
-Date: Thu, 19 Oct 2023 11:02:25 +0000
-Message-ID: <261962.r1687363977@nixpkgs.nixlore.dev>
-In-Reply-To: <261962@nixpkgs.nixlore.dev>
-References: <261962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoin: 25.0 -> 25.1
+Date: Thu, 19 Oct 2023 11:03:10 +0000
+Message-ID: <262018.c1770582119@nixpkgs.nixlore.dev>
+In-Reply-To: <262018@nixpkgs.nixlore.dev>
+References: <262018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261962#pullrequestreview-1687363977
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262018#issuecomment-1770582119
+X-GitHub-Login: 0xB10C
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 261962` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- saga
-
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+ACK 53793ca0aecf67164c630ca34dbfde552a8ab085. The source hash looks good to me.

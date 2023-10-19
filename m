@@ -1,38 +1,71 @@
-From: "fwam" <fwam@users.noreply.github.com>
+From: "Legion Orsetti" <fwam@queereen.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vencord: 1.5.6 - > 1.5.7
-Date: Thu, 19 Oct 2023 18:58:46 +0000
-Message-ID: <262130@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vencord: 1.5.6 -> 1.5.7
+Date: Thu, 19 Oct 2023 18:58:47 +0000
+Message-ID: <262130.patch.0cf3d4b98faf@nixpkgs.nixlore.dev>
+In-Reply-To: <262130@nixpkgs.nixlore.dev>
+References: <262130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262130/commits/0cf3d4b98faf51a2b727898d79cf37e1383f697b
 X-GitHub-Login: fwam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262130
-base-commit: f8a1c0f7591c22d2c0a12a9f6f8dc3dbd7e95a2e
+ pkgs/misc/vencord/default.nix       | 8 ++++----
+ pkgs/misc/vencord/package-lock.json | 4 ++--
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/misc/vencord/default.nix b/pkgs/misc/vencord/default.nix
+index d26e13e95d7b..287799bcf1e0 100644
+--- a/pkgs/misc/vencord/default.nix
++++ b/pkgs/misc/vencord/default.nix
+@@ -6,8 +6,8 @@
+ , buildWebExtension ? false
+ }:
+ let
+-  version = "1.5.6";
+-  gitHash = "925d709";
++  version = "1.5.7";
++  gitHash = "5d7ede3";
+ in
+ buildNpmPackage rec {
+   pname = "vencord";
+@@ -17,7 +17,7 @@ buildNpmPackage rec {
+     owner = "Vendicated";
+     repo = "Vencord";
+     rev = "v${version}";
+-    hash = "sha256-0vYnhDy7J+JFg6uMtwK+uQsHtxoXi8QskIqyQm1HsqM=";
++    hash = "sha256-/LrM9lBxuM5+KQJqRlP/lBV+krwZIV2GjMi33N/s+V0=";
+   };
+ 
+   ESBUILD_BINARY_PATH = lib.getExe (esbuild.override {
+@@ -37,7 +37,7 @@ buildNpmPackage rec {
+   npmRebuildFlags = [ "|| true" ];
+ 
+   makeCacheWritable = true;
+-  npmDepsHash = "sha256-/oMQHIigAY7Jdy6S1lRXjzOnxYrvpzbyvP4z+s+k9Lw=";
++  npmDepsHash = "sha256-Moy7VlAgl31H8QO+aOVano92C4L/wclHhj+JTnbRM6c=";
+   npmFlags = [ "--legacy-peer-deps" ];
+   npmBuildScript = if buildWebExtension then "buildWeb" else "build";
+   npmBuildFlags = [ "--" "--standalone" "--disable-updater" ];
+diff --git a/pkgs/misc/vencord/package-lock.json b/pkgs/misc/vencord/package-lock.json
+index 26b54c655b08..eb01a29cb26c 100644
+--- a/pkgs/misc/vencord/package-lock.json
++++ b/pkgs/misc/vencord/package-lock.json
+@@ -1,12 +1,12 @@
+ {
+     "name": "vencord",
+-    "version": "1.5.6",
++    "version": "1.5.7",
+     "lockfileVersion": 3,
+     "requires": true,
+     "packages": {
+         "": {
+             "name": "vencord",
+-            "version": "1.5.6",
++            "version": "1.5.7",
+             "license": "GPL-3.0-or-later",
+             "dependencies": {
+                 "@sapphi-red/web-noise-suppressor": "0.3.3",

@@ -1,59 +1,52 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] aws-c-sdkutils: 0.1.11 -> 0.1.12
-Date: Thu, 19 Oct 2023 13:14:24 +0000
-Message-ID: <262060.patch.09260a2f46a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] aws-crt-cpp: 0.20.3 -> 0.24.3
+Date: Thu, 19 Oct 2023 13:14:25 +0000
+Message-ID: <262060.patch.f5dd539effc3@nixpkgs.nixlore.dev>
 In-Reply-To: <262060@nixpkgs.nixlore.dev>
 References: <262060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262060/commits/09260a2f46a1ae568b5bf7e299713bbd4ea8f15d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262060/commits/f5dd539effc395b50deb3201452f580578501bee
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/awslabs/aws-c-sdkutils/compare/refs/tags/v0.1.11...v0.1.12
+Diff: https://github.com/awslabs/aws-crt-cpp/compare/refs/tags/v0.20.3...v0.24.3
 
-Changelog: https://github.com/awslabs/aws-c-sdkutils/releases/tag/v0.1.12
+Changelog: https://github.com/awslabs/aws-crt-cpp/releases/tag/v0.24.3
 ---
- .../development/libraries/aws-c-sdkutils/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/aws-crt-cpp/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/aws-c-sdkutils/default.nix b/pkgs/development/libraries/aws-c-sdkutils/default.nix
-index df43976e6cf0..c80466245da0 100644
---- a/pkgs/development/libraries/aws-c-sdkutils/default.nix
-+++ b/pkgs/development/libraries/aws-c-sdkutils/default.nix
-@@ -1,19 +1,20 @@
--{ lib, stdenv
--, fetchFromGitHub
-+{ lib
-+, stdenv
- , aws-c-common
- , cmake
-+, fetchFromGitHub
- , nix
- }:
+diff --git a/pkgs/development/libraries/aws-crt-cpp/default.nix b/pkgs/development/libraries/aws-crt-cpp/default.nix
+index 0f44dab59db4..208395f126b9 100644
+--- a/pkgs/development/libraries/aws-crt-cpp/default.nix
++++ b/pkgs/development/libraries/aws-crt-cpp/default.nix
+@@ -17,15 +17,15 @@
  
  stdenv.mkDerivation rec {
-   pname = "aws-c-sdkutils";
--  version = "0.1.11";
-+  version = "0.1.12";
+   pname = "aws-crt-cpp";
+-  version = "0.20.3";
++  version = "0.24.3";
+ 
+   outputs = [ "out" "dev" ];
  
    src = fetchFromGitHub {
      owner = "awslabs";
-     repo = "aws-c-sdkutils";
+     repo = "aws-crt-cpp";
 -    rev = "v${version}";
--    sha256 = "sha256-xwPMuaaKzypxJK9mTKD4tJZjzl19pu60seGtS2QFjgI=";
+-    sha256 = "sha256-70AchkuhuyumwpBYaj9mOVPJ8+6VSLTLtr3ghwqG3wM=";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-4YuOC90FBcuNYGBsqw3wKYNGkg3MssezvR8bu6BNGeM=";
++    hash = "sha256-WbmesItKaOisOCP6bWGSrEz7OvmofgXTti2XyjYe2yM=";
    };
  
-   nativeBuildInputs = [
-@@ -37,6 +38,7 @@ stdenv.mkDerivation rec {
+   patches = [
+@@ -73,6 +73,7 @@ stdenv.mkDerivation rec {
    meta = with lib; {
-     description = "AWS SDK utility library";
-     homepage = "https://github.com/awslabs/aws-c-sdkutils";
-+    changelog = "https://github.com/awslabs/aws-c-sdkutils/releases/tag/v${version}";
+     description = "C++ wrapper around the aws-c-* libraries";
+     homepage = "https://github.com/awslabs/aws-crt-cpp";
++    changelog = "https://github.com/awslabs/aws-crt-cpp/releases/tag/v${version}";
      license = licenses.asl20;
      platforms = platforms.unix;
      maintainers = with maintainers; [ r-burns ];

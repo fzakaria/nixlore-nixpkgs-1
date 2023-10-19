@@ -1,17 +1,17 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mold: 2.2.0 -> 2.3.0 + set `allowedRequisites` to `null` for `useMoldLinker`
-Date: Thu, 19 Oct 2023 21:52:18 +0000
-Message-ID: <261856.r1688744718@nixpkgs.nixlore.dev>
-In-Reply-To: <261856@nixpkgs.nixlore.dev>
-References: <261856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] CUDA EULA references
+Date: Thu, 19 Oct 2023 22:10:18 +0000
+Message-ID: <261720.r1688761646@nixpkgs.nixlore.dev>
+In-Reply-To: <261720@nixpkgs.nixlore.dev>
+References: <261720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261856#pullrequestreview-1688744718
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261720#pullrequestreview-1688761646
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: azahi <azahi@users.noreply.github.com>
+Reviewed-by: samuela <samuela@users.noreply.github.com>

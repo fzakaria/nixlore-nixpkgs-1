@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] root: 6.28.06 -> 6.28.08
-Date: Thu, 19 Oct 2023 22:24:12 +0000
-Message-ID: <261941.c1771787678@nixpkgs.nixlore.dev>
-In-Reply-To: <261941@nixpkgs.nixlore.dev>
-References: <261941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] haskell-language-server: allow specifying a set of formatters that should be included
+Date: Thu, 19 Oct 2023 22:24:14 +0000
+Message-ID: <261848.c1771787715@nixpkgs.nixlore.dev>
+In-Reply-To: <261848@nixpkgs.nixlore.dev>
+References: <261848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261941#issuecomment-1771787678
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261848#issuecomment-1771787715
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @ShamrockLee
+This `lib` change looks fine to me :)

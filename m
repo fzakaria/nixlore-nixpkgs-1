@@ -1,27 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "langfingaz" <langfingaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.griffe: 0.36.6 -> 0.36.7
-Date: Thu, 19 Oct 2023 12:15:24 +0000
-Message-ID: <262026.c1770835014@nixpkgs.nixlore.dev>
-In-Reply-To: <262026@nixpkgs.nixlore.dev>
-References: <262026@nixpkgs.nixlore.dev>
+Subject: Re: signal-desktop-beta .desktop entry broken
+Date: Thu, 19 Oct 2023 12:17:31 +0000
+Message-ID: <261854.c1770841011@nixpkgs.nixlore.dev>
+In-Reply-To: <261854@nixpkgs.nixlore.dev>
+References: <261854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262026#issuecomment-1770835014
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261854#issuecomment-1770841011
+X-GitHub-Login: langfingaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 262026` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Since some nixpkgs updates, it is working again. The `--use-tray-icon-beta` switch disappeared and the quotes are now correct:
 
-  9 packages built:
+```
+Exec="/nix/store/47c3qvf4jgbznba91cs5y806vgwbhr87-signal-desktop-beta-6.33.0-beta.1/bin/signal-desktop-beta" --no-sandbox %U
+```
 
-- griffe (python310Packages.griffe)
-- griffe.dist (python310Packages.griffe.dist)
-- netbox (netbox_3_6)
-- python310Packages.mkdocstrings-python
-- python310Packages.mkdocstrings-python.dist
-- python311Packages.griffe
-- python311Packages.griffe.dist
-- python311Packages.mkdocstrings-python
-- python311Packages.mkdocstrings-python.dist
+Pinned nixpkgs version: https://github.com/NixOS/nixpkgs/archive/b5f8ec6be261dfc44c3b56b220e2793d1b61512b.tar.gz

@@ -1,49 +1,67 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/firefox: preserve old wrapper args when overriding
-Date: Thu, 19 Oct 2023 10:12:14 +0000
-Message-ID: <262017@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/firefox: preserve old wrapper args when overriding
+Date: Thu, 19 Oct 2023 10:12:15 +0000
+Message-ID: <262017.patch.23704cce1f1c@nixpkgs.nixlore.dev>
+In-Reply-To: <262017@nixpkgs.nixlore.dev>
+References: <262017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262017/commits/23704cce1f1c38fbf68e3ba76d80dad5199204bf
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Also some drive-by cleanups
-
-## Description of changes
-
-Fixes cases like
-```nix
-programs.firefox = {
-  enable = true;
-  package = pkgs.firefox.override { cfg.enableGnomeExtensions = true; };
-};
-```
-Previously the override for `cfg` would get silently eaten.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262017
-base-commit: f8826b4dad4a800786e9eb61b7951247950d18ab
+ nixos/modules/programs/firefox.nix | 25 +++++++++++--------------
+ 1 file changed, 11 insertions(+), 14 deletions(-)
+
+diff --git a/nixos/modules/programs/firefox.nix b/nixos/modules/programs/firefox.nix
+index 83a3edaf813e..99236f01c537 100644
+--- a/nixos/modules/programs/firefox.nix
++++ b/nixos/modules/programs/firefox.nix
+@@ -220,23 +220,20 @@ in
+ 
+   config = mkIf cfg.enable {
+     environment.systemPackages = [
+-      (cfg.package.override {
++      (cfg.package.override (old: {
+         extraPrefs = cfg.autoConfig;
+-        extraNativeMessagingHosts = with pkgs; optionals nmh.ff2mpv [
+-          ff2mpv
+-        ] ++ optionals nmh.euwebid [
+-          web-eid-app
+-        ] ++ optionals nmh.gsconnect [
+-          gnomeExtensions.gsconnect
+-        ] ++ optionals nmh.jabref [
+-          jabref
+-        ] ++ optionals nmh.passff [
+-          passff-host
+-        ];
++        extraNativeMessagingHosts =
++          old.extraNativeMessagingHosts or []
++          ++ optional nmh.ff2mpv ff2mpv
++          ++ optional nmh.euwebid web-eid-app
++          ++ optional nmh.gsconnect gnomeExtensions.gsconnect
++          ++ optional nmh.jabref jabref
++          ++ optional nmh.passff passff-host;
+         cfg = let
+           # copy-pasted from the wrapper; TODO: figure out fix
+           applicationName = cfg.package.binaryName or (lib.getName cfg.package);
+ 
++          oldCfg = old.cfg or {};
+           nixpkgsConfig = pkgs.config.${applicationName} or {};
+           optionConfig = cfg.wrapperConfig;
+           nmhConfig = {
+@@ -246,8 +243,8 @@ in
+             enableUgetIntegrator = nmh.ugetIntegrator;
+             enableFXCastBridge = nmh.fxCast;
+           };
+-        in nixpkgsConfig // optionConfig // nmhConfig;
+-      })
++        in oldCfg // nixpkgsConfig // optionConfig // nmhConfig;
++      }))
+     ];
+ 
+     environment.etc =

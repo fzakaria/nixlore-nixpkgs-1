@@ -1,15 +1,17 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "earldouglas" <earldouglas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svtplay-dl: 4.25 -> 4.28.1
-Date: Thu, 19 Oct 2023 14:30:10 +0000
-Message-ID: <262054.merged.1697725810@nixpkgs.nixlore.dev>
-In-Reply-To: <262054@nixpkgs.nixlore.dev>
-References: <262054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jenkins: 2.414.2 -> 2.414.3
+Date: Thu, 19 Oct 2023 14:31:05 +0000
+Message-ID: <262022.r1687908477@nixpkgs.nixlore.dev>
+In-Reply-To: <262022@nixpkgs.nixlore.dev>
+References: <262022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262054
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262022#pullrequestreview-1687908477
+X-GitHub-Login: earldouglas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8fd3a158bbaab50f00f8cd3d2733fe4e78d84fad.
+Approved.
+
+Reviewed-by: earldouglas <earldouglas@users.noreply.github.com>

@@ -1,39 +1,31 @@
-From: "Lurkki14" <Lurkki14@users.noreply.github.com>
+From: "Jussi Kuokkanen" <jussi.kuokkanen@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgs/README.md: clarify when meta.maintainers should be set
-Date: Thu, 19 Oct 2023 21:18:46 +0000
-Message-ID: <262143@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgs/README.md: clarify when meta.maintainers should be set
+Date: Thu, 19 Oct 2023 21:18:47 +0000
+Message-ID: <262143.patch.64db4d240e8f@nixpkgs.nixlore.dev>
+In-Reply-To: <262143@nixpkgs.nixlore.dev>
+References: <262143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262143/commits/64db4d240e8f199e9f44fe1e4d0a1a297a98e76a
 X-GitHub-Login: Lurkki14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-This reflects the actual situation better.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262143
-base-commit: d2c4f9a4fcf7fc7a4123719befc8c61aac8d3fa3
+ pkgs/README.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/README.md b/pkgs/README.md
+index bfa7e611255d..4845cfa31755 100644
+--- a/pkgs/README.md
++++ b/pkgs/README.md
+@@ -362,7 +362,7 @@ All versions of a package _must_ be included in `all-packages.nix` to make sure
+   * If there is no upstream license, `meta.license` should default to `lib.licenses.unfree`.
+   * If in doubt, try to contact the upstream developers for clarification.
+ * `meta.mainProgram` must be set when appropriate.
+-* `meta.maintainers` should be set.
++* `meta.maintainers` must be set for new packages.
+ 
+ See the Nixpkgs manual for more details on [standard meta-attributes](https://nixos.org/nixpkgs/manual/#sec-standard-meta-attributes).
+ 

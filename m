@@ -1,44 +1,80 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libayatana-common: Enable Lomiri features
-Date: Thu, 19 Oct 2023 17:59:16 +0000
-Message-ID: <262118@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libayatana-common: Enable Lomiri features
+Date: Thu, 19 Oct 2023 17:59:17 +0000
+Message-ID: <262118.patch.2e7ed08541b2@nixpkgs.nixlore.dev>
+In-Reply-To: <262118@nixpkgs.nixlore.dev>
+References: <262118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262118/commits/2e7ed08541b21a26e2e929a230b278b5eb15b39d
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Working towards #99090.
-
-Enable Lomiri features in `libayatana-common`. This will make even vanilla Ayatana indicators depend on LUD whose GUI tool depends on LUITK, which is not great for closure size: `61.4M` -> `847.9M`. We can introduce a `lib` output to LUD with only the library, which would solve this and bring it down to `61.5M`, but I haven't tested if I moved everything correctly with that change or if something might break somewhere - I needed to `moveToOutput` afew things out of `lib`.
-
-I plan to revisit this once Lomiri is far enough to build & launch into the DE on master, at which point testing the fallout of that should be easier for me. With nothing outside of Lomiri currently using `libayatana-common` anyway, this shouldn't be a problem for now. I've taken note of this in the Lomiri tracking issue.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262118
-base-commit: 039d3eb6fb2ae7c5b3e325fb8518dc83f214fbdf
+ pkgs/development/libraries/libayatana-common/default.nix | 9 +++++----
+ pkgs/top-level/all-packages.nix                          | 4 +---
+ 2 files changed, 6 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/libraries/libayatana-common/default.nix b/pkgs/development/libraries/libayatana-common/default.nix
+index 216e05f6709c..439cc45031f9 100644
+--- a/pkgs/development/libraries/libayatana-common/default.nix
++++ b/pkgs/development/libraries/libayatana-common/default.nix
+@@ -4,11 +4,11 @@
+ , gitUpdater
+ , testers
+ , cmake
+-, cmake-extras
+ , glib
+ , gobject-introspection
+ , gtest
+ , intltool
++, lomiri
+ , pkg-config
+ , systemd
+ , vala
+@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
+   postPatch = ''
+     # Queries via pkg_get_variable, can't override prefix
+     substituteInPlace data/CMakeLists.txt \
+-      --replace 'DESTINATION "''${SYSTEMD_USER_UNIT_DIR}"' 'DESTINATION "${placeholder "out"}/lib/systemd/user"'
++      --replace 'pkg_get_variable(SYSTEMD_USER_UNIT_DIR systemd systemd_user_unit_dir)' 'set(SYSTEMD_USER_UNIT_DIR ''${CMAKE_INSTALL_PREFIX}/lib/systemd/user)'
+   '';
+ 
+   strictDeps = true;
+@@ -42,8 +42,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
+-    cmake-extras
++    lomiri.cmake-extras
+     glib
++    lomiri.lomiri-url-dispatcher
+     systemd
+   ];
+ 
+@@ -53,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   cmakeFlags = [
+     "-DENABLE_TESTS=${lib.boolToString finalAttrs.finalPackage.doCheck}"
+-    "-DENABLE_LOMIRI_FEATURES=OFF"
++    "-DENABLE_LOMIRI_FEATURES=ON"
+     "-DGSETTINGS_LOCALINSTALL=ON"
+     "-DGSETTINGS_COMPILE=ON"
+   ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dadc9464cea4..d5888cbb05ae 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22437,9 +22437,7 @@ with pkgs;
+ 
+   libavif = callPackage ../development/libraries/libavif { };
+ 
+-  libayatana-common = callPackage ../development/libraries/libayatana-common {
+-    inherit (lomiri) cmake-extras;
+-  };
++  libayatana-common = callPackage ../development/libraries/libayatana-common { };
+ 
+   libb2 = callPackage ../development/libraries/libb2 { };
+ 

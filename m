@@ -1,15 +1,23 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ggshield: 1.19.1 -> 1.20.0
-Date: Thu, 19 Oct 2023 07:07:22 +0000
-Message-ID: <261769.merged.1697699242@nixpkgs.nixlore.dev>
-In-Reply-To: <261769@nixpkgs.nixlore.dev>
-References: <261769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aioopenexchangerates: 0.4.2 -> 0.4.3
+Date: Thu, 19 Oct 2023 07:08:11 +0000
+Message-ID: <261903.c1770192977@nixpkgs.nixlore.dev>
+In-Reply-To: <261903@nixpkgs.nixlore.dev>
+References: <261903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261903#issuecomment-1770192977
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed16b7e4e6bce3ada92bc11be6313ba331da317a.
+Result of `nixpkgs-review pr 261903` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- home-assistant-component-tests.openexchangerates
+- python310Packages.aioopenexchangerates
+- python310Packages.aioopenexchangerates.dist
+- python311Packages.aioopenexchangerates
+- python311Packages.aioopenexchangerates.dist

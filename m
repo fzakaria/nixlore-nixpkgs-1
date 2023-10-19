@@ -1,40 +1,46 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "Vonfry" <mail@vonfry.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nyxt: 3.7.0 -> 3.9.0
-Date: Thu, 19 Oct 2023 12:50:17 +0000
-Message-ID: <262057@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] sbclPackages.nkeymaps: 20230214-git -> 1.1.0
+Date: Thu, 19 Oct 2023 12:50:18 +0000
+Message-ID: <262057.patch.1c610c67f29e@nixpkgs.nixlore.dev>
+In-Reply-To: <262057@nixpkgs.nixlore.dev>
+References: <262057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262057/commits/1c610c67f29e72787f24393592d45db81c9722e5
 X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
--------
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262057
-base-commit: 44881e03af1c730cbb1d72a4d41274a2c957813a
+ pkgs/development/lisp-modules/packages.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/lisp-modules/packages.nix b/pkgs/development/lisp-modules/packages.nix
+index 590a1ea7797b..def74b6de966 100644
+--- a/pkgs/development/lisp-modules/packages.nix
++++ b/pkgs/development/lisp-modules/packages.nix
+@@ -329,14 +329,17 @@ let
+     lispLibs = with self; [ bordeaux-threads closer-mop serapeum ];
+   };
+ 
+-  nkeymaps = build-asdf-system {
++  nkeymaps = build-asdf-system rec {
+     pname = "nkeymaps";
+-    version = "20230214-git";
+-    src = pkgs.fetchzip {
+-      url = "http://beta.quicklisp.org/archive/nhooks/2023-02-14/nkeymaps-20230214-git.tgz";
+-      sha256 = "197vxqby87vnpgcwchs3dqihk1gimp2cx9cc201pkdzvnbrixji6";
++    version = "1.1.0";
++    src = pkgs.fetchFromGitHub {
++      owner = "atlas-engineer";
++      repo = "nkeymaps";
++      rev = version;
++      hash = "sha256-ewMu2IgEzCYY72vG91IA7l8X78Ph6jpQvbKeOFZdAyM=";
+     };
+-    lispLibs = with self; [ alexandria fset trivial-package-local-nicknames ];
++    lispLibs = with self; [ alexandria fset trivial-package-local-nicknames
++                            str ];
+   };
+ 
+ 

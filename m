@@ -1,15 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "JerrySM64" <JerrySM64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] vencord: 1.5.6 - > 1.5.7
-Date: Thu, 19 Oct 2023 22:53:57 +0000
-Message-ID: <262157.merged.1697756037@nixpkgs.nixlore.dev>
-In-Reply-To: <262157@nixpkgs.nixlore.dev>
-References: <262157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_lqx: 6.5.7-lqx1 -> 6.5.8-lqx1
+Date: Thu, 19 Oct 2023 22:54:49 +0000
+Message-ID: <262160.c1771811988@nixpkgs.nixlore.dev>
+In-Reply-To: <262160@nixpkgs.nixlore.dev>
+References: <262160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262157
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262160#issuecomment-1771811988
+X-GitHub-Login: JerrySM64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 34000951675a28f770ccbbe8613725fe7f5eb50b.
+I'm going to redo it. My Git client doesn't let me pick the right commit. Sorry, for that!

@@ -1,98 +1,46 @@
 From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/top-level: fail more helpfully on forbidden dependencies
-Date: Thu, 19 Oct 2023 11:47:28 +0000
-Message-ID: <262047.patch.b7bb6be46fbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/activation/test: check that the path to forbidden dependencies is shown
+Date: Thu, 19 Oct 2023 11:47:29 +0000
+Message-ID: <262047.patch.ff7ebe73618d@nixpkgs.nixlore.dev>
 In-Reply-To: <262047@nixpkgs.nixlore.dev>
 References: <262047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262047/commits/b7bb6be46fbc032ee2f60c3ca93f3908f80565f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262047/commits/ff7ebe73618dbfd8da5fd41ad849cf3014f3769e
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We now use nix why-depends in a terribly hacky way to show the paths
-from the non-overridden toplevel to each forbidden dependency.
-
-Note that this does not take into account dependencies from the build
-closure, even if these are brought in using
-system.includeBuildDependencies. I'm not sure if that's desirable or
-not.
 ---
- nixos/modules/system/activation/top-level.nix | 36 +++++++++++--------
- 1 file changed, 22 insertions(+), 14 deletions(-)
+ nixos/modules/system/activation/test.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
-index 1f9ad570db7d..8e66a3821eff 100644
---- a/nixos/modules/system/activation/top-level.nix
-+++ b/nixos/modules/system/activation/top-level.nix
-@@ -68,16 +68,23 @@ let
-     else showWarnings config.warnings baseSystem;
- 
-   # Replace runtime dependencies
--  system = foldr ({ oldDependency, newDependency }: drv:
-+  systemWithReplacedDependencies = foldr ({ oldDependency, newDependency }: drv:
-       pkgs.replaceDependency { inherit oldDependency newDependency drv; }
-     ) baseSystemAssertWarn config.system.replaceRuntimeDependencies;
- 
--  systemWithBuildDeps = system.overrideAttrs (o: {
--    systemBuildClosure = pkgs.closureInfo { rootPaths = [ system.drvPath ]; };
--    buildCommand = o.buildCommand + ''
--      ln -sn $systemBuildClosure $out/build-closure
--    '';
--  });
-+  system = systemWithReplacedDependencies.overrideAttrs (o:
-+    lib.optionalAttrs config.system.includeBuildDependencies {
-+      systemBuildClosure = pkgs.closureInfo { rootPaths = [ system.drvPath ]; };
-+      buildCommand = o.buildCommand + ''
-+        ln -sn $systemBuildClosure $out/build-closure
-+      '';
-+    } // lib.optionalAttrs (config.system.forbiddenDependenciesRegex != "") rec {
-+      systemWithoutExtraDependencies = systemWithReplacedDependencies.overrideAttrs (_: { systemWithoutExtraDependencies = null; extraDependencies = []; closureInfo = null; });
-+      closureInfo = pkgs.closureInfo { rootPaths = [
-+        # override to avoid infinite recursion (and to allow using extraDependencies to add forbidden dependencies)
-+        systemWithoutExtraDependencies
-+      ]; };
-+    });
- 
+diff --git a/nixos/modules/system/activation/test.nix b/nixos/modules/system/activation/test.nix
+index 8cf000451c6e..6b4bc3b8ad29 100644
+--- a/nixos/modules/system/activation/test.nix
++++ b/nixos/modules/system/activation/test.nix
+@@ -2,6 +2,7 @@
+ , nixos
+ , expect
+ , testers
++, runCommand
+ }:
+ let
+   node-forbiddenDependencies-fail = nixos ({ ... }: {
+@@ -21,7 +22,14 @@ let
+     boot.loader.grub.enable = false;
+   });
  in
- 
-@@ -167,6 +174,8 @@ in
-       description = lib.mdDoc ''
-         A POSIX Extended Regular Expression that matches store paths that
-         should not appear in the system closure, with the exception of {option}`system.extraDependencies`, which is not checked.
-+
-+        Similar to the disallowedRequisites field on derivations.
-       '';
-     };
- 
-@@ -293,7 +302,11 @@ in
-         ''
-           if [[ $forbiddenDependenciesRegex != "" && -n $closureInfo ]]; then
-             if forbiddenPaths="$(grep -E -- "$forbiddenDependenciesRegex" $closureInfo/store-paths)"; then
--              echo -e "System closure $out contains the following disallowed paths:\n$forbiddenPaths"
-+              ${config.nix.package}/bin/nix-store --load-db < $closureInfo/registration --store $PWD
-+              echo "System depends on paths forbidden by system.forbiddenDependenciesRegex:"
-+              for path in $forbiddenPaths; do
-+                PAGER= ${config.nix.package}/bin/nix --offline --store $PWD why-depends --experimental-features nix-command $systemWithoutExtraDependencies $path
-+              done
-               exit 1
-             fi
-           fi
-@@ -321,14 +334,9 @@ in
-     }
-     // lib.optionalAttrs (config.system.forbiddenDependenciesRegex != "") {
-       inherit (config.system) forbiddenDependenciesRegex;
--      closureInfo = pkgs.closureInfo { rootPaths = [
--        # override to avoid  infinite recursion (and to allow using extraDependencies to add forbidden dependencies)
--        (config.system.build.toplevel.overrideAttrs (_: { extraDependencies = []; closureInfo = null; }))
--      ]; };
-     };
- 
--
--    system.build.toplevel = if config.system.includeBuildDependencies then systemWithBuildDeps else system;
-+    system.build.toplevel = system;
- 
-   };
- 
+-lib.recurseIntoAttrs {
++lib.recurseIntoAttrs rec {
+   test-forbiddenDependencies-fail = testers.testBuildFailure node-forbiddenDependencies-fail.config.system.build.toplevel;
++  # The build log for the system with the forbidden dependency should
++  # show the path to the dependency, via the etc derivation.
++  test-forbiddenDependencies-fail-message = runCommand "check-failure-message" {} ''
++    grep ${node-forbiddenDependencies-fail.config.system.build.etc} ${test-forbiddenDependencies-fail}/testBuildFailure.log
++    grep ${expect.dev} ${test-forbiddenDependencies-fail}/testBuildFailure.log
++    touch $out
++  '';
+   test-forbiddenDependencies-succeed = node-forbiddenDependencies-succeed.config.system.build.toplevel;
+ }

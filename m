@@ -1,16 +1,17 @@
-From: "Hermitter" <Hermitter@users.noreply.github.com>
+From: "xgroleau" <xgroleau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "stack smashing detected" since recent 23.05 upstream change when entering nix-shell with buildFHSUserEnv
-Date: Thu, 19 Oct 2023 17:00:12 +0000
-Message-ID: <262080.c1771383363@nixpkgs.nixlore.dev>
-In-Reply-To: <262080@nixpkgs.nixlore.dev>
-References: <262080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slint-lsp: 1.1.1 -> 1.2.2
+Date: Thu, 19 Oct 2023 17:03:54 +0000
+Message-ID: <262086.r1688259077@nixpkgs.nixlore.dev>
+In-Reply-To: <262086@nixpkgs.nixlore.dev>
+References: <262086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262080#issuecomment-1771383363
-X-GitHub-Login: Hermitter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262086#pullrequestreview-1688259077
+X-GitHub-Login: xgroleau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![image](https://github.com/NixOS/nixpkgs/assets/17160717/45d2929f-db5a-404c-9ab6-f63e92fe4a05)
-I'm encountering the same issue when I use [`vscode-fhs`](https://search.nixos.org/packages?channel=23.05&show=vscode-fhs&from=0&size=50&sort=relevance&type=packages&query=vscode)
+Approved.
+
+Reviewed-by: xgroleau <xgroleau@users.noreply.github.com>

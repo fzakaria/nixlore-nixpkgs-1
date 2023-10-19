@@ -1,15 +1,17 @@
-From: "wrbbz" <wrbbz@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.harpoon: 2023-05-28 -> 2023-10-10
-Date: Thu, 19 Oct 2023 08:43:30 +0000
-Message-ID: <261468.closed.1697705010@nixpkgs.nixlore.dev>
-In-Reply-To: <261468@nixpkgs.nixlore.dev>
-References: <261468@nixpkgs.nixlore.dev>
+Subject: Re: erofs-utils 1.7 is broken
+Date: Thu, 19 Oct 2023 10:17:13 +0000
+Message-ID: <261394.c1770508843@nixpkgs.nixlore.dev>
+In-Reply-To: <261394@nixpkgs.nixlore.dev>
+References: <261394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261468
-X-GitHub-Login: wrbbz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261394#issuecomment-1770508843
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+~~@yu-re-ka has identified another problem: https://github.com/NixOS/nixpkgs/pull/261661#issuecomment-1766787027~~
+
+Edit: I didn't refresh my page :D

@@ -1,15 +1,15 @@
-From: "matrss" <matrss@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/paperless: set PAPERLESS_SECRET_KEY
-Date: Thu, 19 Oct 2023 18:35:04 +0000
-Message-ID: <261867.c1771515767@nixpkgs.nixlore.dev>
-In-Reply-To: <261867@nixpkgs.nixlore.dev>
-References: <261867@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: `iosevka` (with custom build plan)
+Date: Thu, 19 Oct 2023 18:35:29 +0000
+Message-ID: <261820.c1771516246@nixpkgs.nixlore.dev>
+In-Reply-To: <261820@nixpkgs.nixlore.dev>
+References: <261820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261867#issuecomment-1771515767
-X-GitHub-Login: matrss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261820#issuecomment-1771516246
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Had another bug confusing `[ -e ... ]` and `[ -z ... ]` because I didn't consult a manual when I wrote this if statement. Fixed now, this should be ready.
+I’ve opened PR that should fix this issue, but I won’t have enough time to properly test this until Saturday.

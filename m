@@ -1,95 +1,38 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] youtube-music: add darwin support
-Date: Thu, 19 Oct 2023 13:59:38 +0000
-Message-ID: <262070.patch.ef66682d7231@nixpkgs.nixlore.dev>
-In-Reply-To: <262070@nixpkgs.nixlore.dev>
-References: <262070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kmsvnc: init at 0.0.5
+Date: Thu, 19 Oct 2023 14:04:16 +0000
+Message-ID: <262071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262070/commits/ef66682d72316335dba3bc8af1ec833c940df2fb
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262071
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../audio/youtube-music/default.nix           | 23 ++++++++++++++-----
- 1 file changed, 17 insertions(+), 6 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/audio/youtube-music/default.nix b/pkgs/applications/audio/youtube-music/default.nix
-index 3ebcb823acba..18e6ba9e5c12 100644
---- a/pkgs/applications/audio/youtube-music/default.nix
-+++ b/pkgs/applications/audio/youtube-music/default.nix
-@@ -4,6 +4,7 @@
- , makeWrapper
- , electron_25
- , python3
-+, stdenv
- , copyDesktopItems
- , makeDesktopItem
- }:
-@@ -22,10 +23,11 @@ let
-   electron = electron_25;
- 
- in
--buildNpmPackage rec {
-+buildNpmPackage {
-   inherit pname version src;
- 
--  nativeBuildInputs = [ makeWrapper python3 copyDesktopItems ];
-+  nativeBuildInputs = [ makeWrapper python3 ]
-+    ++ lib.optionals (!stdenv.isDarwin) [ copyDesktopItems ];
- 
-   npmDepsHash = "sha256-XGV0mTywYYxpMitojzIILB/Eu/8dfk/aCvUxIkx4SDQ=";
-   makeCacheWritable = true;
-@@ -34,16 +36,24 @@ buildNpmPackage rec {
-     ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
-   };
- 
--  postBuild = ''
-+  postBuild = lib.optionalString stdenv.isDarwin ''
-+    cp -R ${electron}/Applications/Electron.app Electron.app
-+    chmod -R u+w Electron.app
-+  '' + ''
-     npm exec electron-builder -- \
-       --dir \
--      -c.electronDist=${electron}/libexec/electron \
-+      -c.electronDist=${if stdenv.isDarwin then "." else "${electron}/libexec/electron"} \
-       -c.electronVersion=${electron.version}
-   '';
- 
-   installPhase = ''
-     runHook preInstall
- 
-+  '' + lib.optionalString stdenv.isDarwin ''
-+    mkdir -p $out/{Applications,bin}
-+    mv pack/mac*/YouTube\ Music.app $out/Applications
-+    makeWrapper $out/Applications/YouTube\ Music.app/Contents/MacOS/YouTube\ Music $out/bin/youtube-music
-+  '' + lib.optionalString (!stdenv.isDarwin) ''
-     mkdir -p "$out/share/lib/youtube-music"
-     cp -r pack/*-unpacked/{locales,resources{,.pak}} "$out/share/lib/youtube-music"
- 
-@@ -52,11 +62,12 @@ buildNpmPackage rec {
-       install -Dm0644 $file $out/share/icons/hicolor/''${file//.png}/apps/youtube-music.png
-     done
-     popd
-+  '' + ''
- 
-     runHook postInstall
-   '';
- 
--  postFixup = ''
-+  postFixup = lib.optionalString (!stdenv.isDarwin) ''
-     makeWrapper ${electron}/bin/electron $out/bin/youtube-music \
-       --add-flags $out/share/lib/youtube-music/resources/app.asar \
-       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
-@@ -80,8 +91,8 @@ buildNpmPackage rec {
-     description = "Electron wrapper around YouTube Music";
-     homepage = "https://th-ch.github.io/youtube-music/";
-     license = licenses.mit;
--    inherit (electron.meta) platforms;
-     maintainers = [ maintainers.aacebedo ];
-     mainProgram = "youtube-music";
-+    platforms = platforms.all;
-   };
- }
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262071
+base-commit: 7c9cc5a6e5d38010801741ac830a3f8fd667a7a0

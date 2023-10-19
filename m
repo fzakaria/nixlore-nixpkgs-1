@@ -1,40 +1,39 @@
-From: "zakame" <zakame@users.noreply.github.com>
+From: "Zak B. Elep" <zakame@zakame.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.Future: 0.48 -> 0.50
-Date: Thu, 19 Oct 2023 15:39:34 +0000
-Message-ID: <262100@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.Future: 0.48 -> 0.50
+Date: Thu, 19 Oct 2023 15:39:35 +0000
+Message-ID: <262100.patch.085c3bac1042@nixpkgs.nixlore.dev>
+In-Reply-To: <262100@nixpkgs.nixlore.dev>
+References: <262100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262100/commits/085c3bac1042b1f30d1d42a0a80b3fd9d3d8fd52
 X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://metacpan.org/release/PEVANS/Future-0.50/source/Changes#L3-25
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262100
-base-commit: b1d6248d5b1c2cc1b1a9e567f61d78b818fbfded
+ pkgs/top-level/perl-packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 67f2c91beabd..dd6678205421 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -10115,12 +10115,12 @@ with self; {
+ 
+   Future = buildPerlModule {
+     pname = "Future";
+-    version = "0.48";
++    version = "0.50";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/P/PE/PEVANS/Future-0.48.tar.gz";
+-      hash = "sha256-D+ixXBQvKjBKMXGKIKEFA6m0TMASw69eN7i34koHUqM=";
++      url = "mirror://cpan/authors/id/P/PE/PEVANS/Future-0.50.tar.gz";
++      hash = "sha256-wDXj2eaaOvFEszrINN7p5lrTYPKlHbnxWNw0Ls3dX0Q=";
+     };
+-    buildInputs = [ TestFatal TestIdentity TestRefcount ];
++    buildInputs = [ Test2Suite ];
+     meta = {
+       description = "Represent an operation awaiting completion";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];

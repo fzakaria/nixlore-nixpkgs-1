@@ -1,12 +1,12 @@
 From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [WIP] syncat: init at 3.5.0
-Date: Thu, 19 Oct 2023 21:36:03 +0000
-Message-ID: <261889.rc1366150238@nixpkgs.nixlore.dev>
+Date: Thu, 19 Oct 2023 21:37:52 +0000
+Message-ID: <261889.rc1366151834@nixpkgs.nixlore.dev>
 In-Reply-To: <261889.rc1366077014@nixpkgs.nixlore.dev>
 References: <261889@nixpkgs.nixlore.dev> <261889.rc1366077014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261889#discussion_r1366150238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261889#discussion_r1366151834
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  doCheck = false;
 
-hmm if they explicitly say that then I can't argue with it. A comment would be good then.
+The original reasoning I had in mind was, if upstream adds tests, we won't know about it if it's disabled, and I doubt someone checks manually on every version bump. Seems like an additional maintenance burden imo.

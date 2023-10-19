@@ -1,42 +1,53 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "Morgan Helton" <mhelton@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aws-sso-cli: 1.14.0 -> 1.14.2
-Date: Thu, 19 Oct 2023 02:31:53 +0000
-Message-ID: <261946@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aws-sso-cli: 1.14.0 -> 1.14.2
+Date: Thu, 19 Oct 2023 02:31:54 +0000
+Message-ID: <261946.patch.e9ced3dc1236@nixpkgs.nixlore.dev>
+In-Reply-To: <261946@nixpkgs.nixlore.dev>
+References: <261946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261946/commits/e9ced3dc12367a9edf17ac58e5c03f1397cc280f
 X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/synfinatic/aws-sso-cli/releases/tag/v1.14.2
-
-- Skip new tests that require network access.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261946
-base-commit: fa804edfb7869c9fb230e174182a8a1a7e512c40
+ pkgs/tools/admin/aws-sso-cli/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/admin/aws-sso-cli/default.nix b/pkgs/tools/admin/aws-sso-cli/default.nix
+index 034f88ec732d..5ff20fd17b1d 100644
+--- a/pkgs/tools/admin/aws-sso-cli/default.nix
++++ b/pkgs/tools/admin/aws-sso-cli/default.nix
+@@ -6,15 +6,15 @@
+ }:
+ buildGoModule rec {
+   pname = "aws-sso-cli";
+-  version = "1.14.0";
++  version = "1.14.2";
+ 
+   src = fetchFromGitHub {
+     owner = "synfinatic";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-4LgTAoPly551vzZ8StF01+zpBGAO7fpcyq3IrSrDhlg=";
++    hash = "sha256-KtSmDBr2JRxyBUJ5UWMmnfN87oO1/TiCrtuxA2b9Ph0=";
+   };
+-  vendorHash = "sha256-YZ9/eqKZ0PDHZL6f3J7Obfq34Xk3swU/gGwzWJ2QsKs=";
++  vendorHash = "sha256-B7t1syBJjwaTM4Tgj/OhhmHJRAhJ/Ewg+g55AKpdj4c=";
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
+@@ -28,6 +28,11 @@ buildGoModule rec {
+       --suffix PATH : ${lib.makeBinPath [ xdg-utils ]}
+   '';
+ 
++  checkFlags = [
++    # requires network access
++    "-skip=TestAWSConsoleUrl|TestAWSFederatedUrl"
++  ];
++
+   meta = with lib; {
+     homepage = "https://github.com/synfinatic/aws-sso-cli";
+     description = "AWS SSO CLI is a secure replacement for using the aws configure sso wizard";

@@ -1,19 +1,27 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.unstable: 2.17 -> 2.18.1
-Date: Thu, 19 Oct 2023 11:45:58 +0000
-Message-ID: <261627.c1770730680@nixpkgs.nixlore.dev>
-In-Reply-To: <261627@nixpkgs.nixlore.dev>
-References: <261627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] themix-gui: init at 1.15.1
+Date: Thu, 19 Oct 2023 11:47:01 +0000
+Message-ID: <261960.rc1365381107@nixpkgs.nixlore.dev>
+In-Reply-To: <261960.rc1365027896@nixpkgs.nixlore.dev>
+References: <261960@nixpkgs.nixlore.dev> <261960.rc1365027896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261627#issuecomment-1770730680
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261960#discussion_r1365381107
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe you mean the maintainers listed in `pkgs/tools/package-management/nix/common.nix`?
+> diff --git a/pkgs/by-name/th/themix-gui/package.nix b/pkgs/by-name/th/themix-gui/package.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +}:
+> +
+> +let
+> +  py = python3.withPackages (p: [
+> +    p.pygobject3
+> +  ]);
+> +in
+> +stdenv.mkDerivation rec {
 
-At the very least. For the 23.05 release it felt like @infinisil and the Nixpkgs Architecture Team as well as @RaitoBezarius and the @NixOS/release-engineers (or @NixOS/nixos-release-managers? Why are there two teams?) were primarily involved in that decision.
-
-Nix maintainers should be consulted on a pull basis only when needed.
+I can convert it to a `let`-expr and remove `rec` if that reads better.

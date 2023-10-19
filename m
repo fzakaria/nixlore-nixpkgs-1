@@ -1,19 +1,15 @@
-From: "qjoly" <qjoly@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kaniko: 1.16.0 -> 1.17.0
-Date: Thu, 19 Oct 2023 10:17:25 +0000
-Message-ID: <261976.r1687282165@nixpkgs.nixlore.dev>
-In-Reply-To: <261976@nixpkgs.nixlore.dev>
-References: <261976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.types-requests: 2.31.0.9 -> 2.31.0.10
+Date: Thu, 19 Oct 2023 10:17:30 +0000
+Message-ID: <262008.merged.1697710650@nixpkgs.nixlore.dev>
+In-Reply-To: <262008@nixpkgs.nixlore.dev>
+References: <262008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261976#pullrequestreview-1687282165
-X-GitHub-Login: qjoly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262008
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: qjoly <qjoly@users.noreply.github.com>
+Merged into master as 5391c5df3e7c4b51da193ede6495744f12a56538.

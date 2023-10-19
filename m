@@ -1,29 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "lorenz" <lorenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hexdino: 0.1.2 -> 0.1.3
-Date: Thu, 19 Oct 2023 01:00:58 +0000
-Message-ID: <261910.rc1364752246@nixpkgs.nixlore.dev>
-In-Reply-To: <261910.patch.760354bf972f@nixpkgs.nixlore.dev>
-References: <261910@nixpkgs.nixlore.dev> <261910.patch.760354bf972f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium{Beta,Dev},google-chrome-{beta,dev}: drop
+Date: Thu, 19 Oct 2023 01:01:02 +0000
+Message-ID: <261870.c1769726996@nixpkgs.nixlore.dev>
+In-Reply-To: <261870@nixpkgs.nixlore.dev>
+References: <261870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261910#discussion_r1364752246
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261870#issuecomment-1769726996
+X-GitHub-Login: lorenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/hexdino/default.nix b/pkgs/applications/editors/hexdino/default.nix
-> @@ -2,16 +2,16 @@
-> [...]
-> +  version = "0.1.3";
->  
->    src = fetchFromGitHub {
->      owner = "Luz";
->      repo = pname;
->      rev = version;
-> -    sha256 = "sha256-OFtOa6StpOuLgkULnY5MlqDcSTEiMxogowHIBEiGr4E=";
-> +    sha256 = "sha256-glbyftCJiP0/5trW7DOcVCU2q4ZH3zFK96eyGuYR8eY=";
-
-```suggestion
-    hash = "sha256-glbyftCJiP0/5trW7DOcVCU2q4ZH3zFK96eyGuYR8eY=";
-```
+Not a maintainer, but I am also in favor of this. As these are not built by Hydra they are not useful for casual testing of newer versions and people who hack on Chromium or its packaging don't need them as they'll change the chromium derivation directly.

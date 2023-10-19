@@ -1,59 +1,73 @@
 From: "Hraban Luyat" <hraban@0brg.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/14] sbcl: allow overriding bootstrapLisp
-Date: Thu, 19 Oct 2023 16:03:41 +0000
-Message-ID: <262107.patch.949059e7c971@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/14] sbcl: allow overriding build flags from Nix
+Date: Thu, 19 Oct 2023 16:03:42 +0000
+Message-ID: <262107.patch.bf07f42487d3@nixpkgs.nixlore.dev>
 In-Reply-To: <262107@nixpkgs.nixlore.dev>
 References: <262107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262107/commits/949059e7c971468ca44a53f99f3d290ca98bd811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262107/commits/bf07f42487d37df20a4d839edabe7aae5820c205
 X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes development more pleasant because using your existing SBCL as a boostrap
-host is considerably faster.
+E.g.:
+
+sbcl.overrideAttrs (old: {
+  enableFeatures = old.enableFeatures ++ [ "foobar" ];
+})
 ---
- pkgs/development/compilers/sbcl/default.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/sbcl/default.nix | 21 +++++++++++++--------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/development/compilers/sbcl/default.nix b/pkgs/development/compilers/sbcl/default.nix
-index 5d50f4c97575..3d13d2e0ed05 100644
+index 3d13d2e0ed05..3b397a887894 100644
 --- a/pkgs/development/compilers/sbcl/default.nix
 +++ b/pkgs/development/compilers/sbcl/default.nix
-@@ -10,6 +10,12 @@
- , markRegionGC ? lib.versionAtLeast version "2.4.0"
- , texinfo
- , version
-+  # Set this to a lisp binary to use a custom bootstrap lisp compiler for
-+  # SBCL. Leave as null to use the default. This is useful for local development
-+  # of SBCL, because you can use your existing stock SBCL as a boostrap. On Hydra
-+  # of course we can’t do that because SBCL hasn’t been built yet, so we use
-+  # CLISP, but that’s much slower.
-+, bootstrapLisp ? null
- }:
+@@ -77,7 +77,7 @@ let
  
- let
-@@ -62,8 +68,10 @@ let
-   sbclBootstrap = callPackage ./bootstrap.nix {
-     cfg = bootstrapBinaries.${stdenv.hostPlatform.system};
-   };
--  bootstrapLisp =
--    if (builtins.hasAttr stdenv.hostPlatform.system bootstrapBinaries)
-+  bootstrapLisp' =
-+    if bootstrapLisp != null
-+    then bootstrapLisp
-+    else if (builtins.hasAttr stdenv.hostPlatform.system bootstrapBinaries)
-     then "${sbclBootstrap}/bin/sbcl --disable-debugger --no-userinit --no-sysinit"
-     else "${clisp}/bin/clisp -E UTF-8 --silent -norc";
+ in
  
-@@ -135,7 +143,7 @@ stdenv.mkDerivation rec {
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (self: rec {
+   pname = "sbcl";
+   inherit version;
+ 
+@@ -130,7 +130,16 @@ stdenv.mkDerivation rec {
+     optional (!threadSupport) "sb-thread" ++
+     optionals disableImmobileSpace [ "immobile-space" "immobile-code" "compact-instance-header" ];
+ 
+-  env.NIX_CFLAGS_COMPILE = toString (lib.optionals (lib.versionOlder version "2.1.10") [
++  buildArgs = [
++    "--prefix=$out"
++    "--xc-host=${lib.escapeShellArg bootstrapLisp'}"
++  ] ++ builtins.map (x: "--with-${x}") self.enableFeatures
++  ++ builtins.map (x: "--without-${x}") self.disableFeatures
++  ++ lib.optionals (stdenv.hostPlatform.system == "aarch64-darwin") [
++    "--arch=arm64"
++  ];
++
++  env.NIX_CFLAGS_COMPILE = toString (lib.optionals (lib.versionOlder self.version "2.1.10") [
+     # Workaround build failure on -fno-common toolchains like upstream
+     # clang-13. Without the change build fails as:
+     #   duplicate symbol '_static_code_space_free_pointer' in: alloc.o traceroot.o
+@@ -143,11 +152,7 @@ stdenv.mkDerivation rec {
    buildPhase = ''
      runHook preBuild
  
--    sh make.sh --prefix=$out --xc-host="${bootstrapLisp}" ${
-+    sh make.sh --prefix=$out --xc-host="${bootstrapLisp'}" ${
-                   lib.concatStringsSep " "
-                     (builtins.map (x: "--with-${x}") enableFeatures ++
-                      builtins.map (x: "--without-${x}") disableFeatures)
+-    sh make.sh --prefix=$out --xc-host="${bootstrapLisp'}" ${
+-                  lib.concatStringsSep " "
+-                    (builtins.map (x: "--with-${x}") enableFeatures ++
+-                     builtins.map (x: "--without-${x}") disableFeatures)
+-                } ${lib.optionalString (stdenv.hostPlatform.system == "aarch64-darwin") "--arch=arm64"}
++    sh make.sh ${lib.concatStringsSep " " self.buildArgs}
+     (cd doc/manual ; make info)
+ 
+     runHook postBuild
+@@ -197,4 +202,4 @@ stdenv.mkDerivation rec {
+       "aarch64-linux"
+     ];
+   };
+-}
++})

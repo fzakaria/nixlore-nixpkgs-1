@@ -1,77 +1,42 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nqptp: 1.2.3 -> 1.2.4
-Date: Thu, 19 Oct 2023 14:11:38 +0000
-Message-ID: <262074.patch.68829e6b035e@nixpkgs.nixlore.dev>
-In-Reply-To: <262074@nixpkgs.nixlore.dev>
-References: <262074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apacheHttpd: 2.4.57 -> 2.4.58
+Date: Thu, 19 Oct 2023 14:14:20 +0000
+Message-ID: <262075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262074/commits/68829e6b035e0cfba3e65f3ab2b73fc18de684f2
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262075
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/nqptp/default.nix         | 14 ++++++++++++--
- pkgs/tools/networking/nqptp/remove-setcap.patch | 13 +++++++++++++
- 2 files changed, 25 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/tools/networking/nqptp/remove-setcap.patch
+## Description of changes
 
-diff --git a/pkgs/tools/networking/nqptp/default.nix b/pkgs/tools/networking/nqptp/default.nix
-index 58594f848ac2..2db121e2d189 100644
---- a/pkgs/tools/networking/nqptp/default.nix
-+++ b/pkgs/tools/networking/nqptp/default.nix
-@@ -3,21 +3,31 @@
- , fetchFromGitHub
- , autoreconfHook
- , pkg-config
-+, gitUpdater
- }:
- 
- stdenv.mkDerivation rec {
--  version = "1.2.3";
-+  version = "1.2.4";
-   pname = "nqptp";
- 
-   src = fetchFromGitHub {
-     owner = "mikebrady";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-Ppsz3hDG6sEf6LJ2WdbTdJ8Gi53f0YmvaUU8TOfVMz4=";
-+    hash = "sha256-roTNcr3v2kzE6vQ5plAVtlw1+2yJplltOYsGGibtoZo=";
-   };
- 
-+  patches = [
-+    # this patch should be removed when > 1.2.4
-+    ./remove-setcap.patch
-+  ];
-+
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
- 
-+  passthru.updateScript = gitUpdater {
-+    ignoredVersions = ".*(-dev|d0)";
-+  };
-+
-   meta = {
-     homepage = "https://github.com/mikebrady/nqptp";
-     description = "Daemon and companion application to Shairport Sync that monitors timing data from any PTP clocks";
-diff --git a/pkgs/tools/networking/nqptp/remove-setcap.patch b/pkgs/tools/networking/nqptp/remove-setcap.patch
-new file mode 100644
-index 000000000000..2fa56ac0150a
---- /dev/null
-+++ b/pkgs/tools/networking/nqptp/remove-setcap.patch
-@@ -0,0 +1,13 @@
-+diff --git a/Makefile.am b/Makefile.am
-+index 78f36d7..8dc4e4f 100644
-+--- a/Makefile.am
-++++ b/Makefile.am
-+@@ -19,8 +19,6 @@ endif
-+ 
-+ install-exec-hook:
-+ if BUILD_FOR_LINUX
-+-# NQPTP runs as user/group nqptp/nqptp on Linux and uses setcap to access ports 319 and 320
-+-	setcap 'cap_net_bind_service=+ep' $(bindir)/nqptp
-+ # no installer for System V
-+ if INSTALL_SYSTEMD_STARTUP
-+ 	getent group nqptp &>/dev/null || groupadd -r nqptp &>/dev/null
+https://dlcdn.apache.org/httpd/CHANGES_2.4.58
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+cc maintainer @lovek323
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262075
+base-commit: 7c9cc5a6e5d38010801741ac830a3f8fd667a7a0

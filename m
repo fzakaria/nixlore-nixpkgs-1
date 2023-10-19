@@ -1,13 +1,13 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [WIP] syncat: init at 3.5.0
-Date: Thu, 19 Oct 2023 21:29:20 +0000
-Message-ID: <261889.rc1366140764@nixpkgs.nixlore.dev>
+Date: Thu, 19 Oct 2023 21:30:51 +0000
+Message-ID: <261889.rc1366146272@nixpkgs.nixlore.dev>
 In-Reply-To: <261889.rc1366077014@nixpkgs.nixlore.dev>
 References: <261889@nixpkgs.nixlore.dev> <261889.rc1366077014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261889#discussion_r1366140764
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261889#discussion_r1366146272
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  doCheck = false;
 
-Good idea. Give me a sec and I add the comment.
+No, please follow eclairevoyants advice. I think their option is better.

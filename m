@@ -1,40 +1,29 @@
-From: "K900" <me@0upti.me>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] linux/hardened/patches/6.1: 6.1.57-hardened1 -> 6.1.58-hardened1
-Date: Thu, 19 Oct 2023 22:06:34 +0000
-Message-ID: <262154.patch.056ec2e654b9@nixpkgs.nixlore.dev>
-In-Reply-To: <262154@nixpkgs.nixlore.dev>
-References: <262154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentelemetry-cpp: init at 1.13.0
+Date: Thu, 19 Oct 2023 22:10:14 +0000
+Message-ID: <262139.rc1366188659@nixpkgs.nixlore.dev>
+In-Reply-To: <262139.patch.6af690aaf118@nixpkgs.nixlore.dev>
+References: <262139@nixpkgs.nixlore.dev> <262139.patch.6af690aaf118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262154/commits/056ec2e654b9636c74ff8b21c262a653a9ad7916
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262139#discussion_r1366188659
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/by-name/op/opentelemetry-cpp/package.nix b/pkgs/by-name/op/opentelemetry-cpp/package.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +, fetchFromGitHub
+> +, cmake
+> +, gbenchmark
+> +, gtest
+> +, zlib
+> +, pkg-config
+> +, protobuf
+> +, abseil-cpp_202301
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 1981ad96b551..cadef31334df 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -52,12 +52,12 @@
-     "6.1": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-6.1.57-hardened1.patch",
--            "sha256": "0cjcjphl2val9kl9vn37yvgd1k02pn2qm6g7dnfpzph4mxg17ap4",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.1.57-hardened1/linux-hardened-6.1.57-hardened1.patch"
-+            "name": "linux-hardened-6.1.58-hardened1.patch",
-+            "sha256": "0xca1pf6hkipci7blly111cchfw58cj22b73nr38dks0xvyb4rx6",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.1.58-hardened1/linux-hardened-6.1.58-hardened1.patch"
-         },
--        "sha256": "1ccidrxswblxw9yaa45y6ds16pc7647f6fz36xxxhljivhyzxszr",
--        "version": "6.1.57"
-+        "sha256": "1b913ina3rcw4dx2s7n37kynv8rqsmrqa2ialsib6h7nsb9px66f",
-+        "version": "6.1.58"
-     },
-     "6.5": {
-         "patch": {
+Abseil is only needed for compatibility with old compilers and `protobuf`. The former is not necessary in current nixpkgs stdenvs and the latter propagates `abseil-cpp` itself.
+```suggestion
+```

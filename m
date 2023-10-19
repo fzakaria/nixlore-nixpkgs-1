@@ -1,43 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.griffe: 0.36.6 -> 0.36.7
-Date: Thu, 19 Oct 2023 10:42:17 +0000
-Message-ID: <262026.patch.ec0b3d1401ea@nixpkgs.nixlore.dev>
-In-Reply-To: <262026@nixpkgs.nixlore.dev>
-References: <262026@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.google-cloud-asset: 3.19.1 -> 3.20.0
+Date: Thu, 19 Oct 2023 10:42:25 +0000
+Message-ID: <262027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262026/commits/ec0b3d1401ea6b88dbb813e07899f6f539864f4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262027
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mkdocstrings/griffe/compare/refs/tags/0.36.6...0.36.7
+Changelog: https://github.com/googleapis/python-asset/blob/v3.20.0/CHANGELOG.md
 
-Changelog: https://github.com/mkdocstrings/griffe/blob/0.36.7/CHANGELOG.md
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/griffe/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/griffe/default.nix b/pkgs/development/python-modules/griffe/default.nix
-index 19a509d1a7db..17144972839c 100644
---- a/pkgs/development/python-modules/griffe/default.nix
-+++ b/pkgs/development/python-modules/griffe/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "griffe";
--  version = "0.36.6";
-+  version = "0.36.7";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "mkdocstrings";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-SSFTB/fVMxlOqtyv72YssJLc1KCGluMG68OabyMWWQU=";
-+    hash = "sha256-sxj/avPVmS2qHD+s5nsTWpnXjAMQ1RuBA9Z52Rx/X8k=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+GitHub: https://github.com/NixOS/nixpkgs/pull/262027
+base-commit: 5158d2ef4d3aba5080b128f4fc3387e7731ffb20

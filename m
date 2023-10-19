@@ -1,15 +1,19 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: 8.1.1 -> 8.1.2
-Date: Thu, 19 Oct 2023 01:42:25 +0000
-Message-ID: <261753.merged.1697679745@nixpkgs.nixlore.dev>
-In-Reply-To: <261753@nixpkgs.nixlore.dev>
-References: <261753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nng: 1.6.0-prerelease update for rPackages.nanonext
+Date: Thu, 19 Oct 2023 01:48:36 +0000
+Message-ID: <261763.c1769762787@nixpkgs.nixlore.dev>
+In-Reply-To: <261763@nixpkgs.nixlore.dev>
+References: <261763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261753
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261763#issuecomment-1769762787
+X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6eed4c2552c41690535d08a2e071bca005226a4a.
+Result of `nixpkgs-review pr 261763` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- nng

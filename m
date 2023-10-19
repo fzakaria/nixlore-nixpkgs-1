@@ -1,19 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trufflehog: 3.60.0 -> 3.60.1
-Date: Thu, 19 Oct 2023 07:14:20 +0000
-Message-ID: <261900.c1770201401@nixpkgs.nixlore.dev>
-In-Reply-To: <261900@nixpkgs.nixlore.dev>
-References: <261900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kube-bench: 0.6.17 -> 0.6.18
+Date: Thu, 19 Oct 2023 07:14:55 +0000
+Message-ID: <261863.r1686897311@nixpkgs.nixlore.dev>
+In-Reply-To: <261863@nixpkgs.nixlore.dev>
+References: <261863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261900#issuecomment-1770201401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261863#pullrequestreview-1686897311
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 261900` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Change looks good to me.
 
-- trufflehog
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

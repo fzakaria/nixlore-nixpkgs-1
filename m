@@ -1,31 +1,31 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] torrentstream: init at 1.0.1.6
-Date: Thu, 19 Oct 2023 21:51:23 +0000
-Message-ID: <261745.rc1366176744@nixpkgs.nixlore.dev>
-In-Reply-To: <261745.patch.35e26176f1b6@nixpkgs.nixlore.dev>
-References: <261745@nixpkgs.nixlore.dev> <261745.patch.35e26176f1b6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] haskell-language-server: allow specifying a set of formatters that should be included
+Date: Thu, 19 Oct 2023 21:51:32 +0000
+Message-ID: <261848.rc1366176843@nixpkgs.nixlore.dev>
+In-Reply-To: <261848.patch.2099ebdf593d@nixpkgs.nixlore.dev>
+References: <261848@nixpkgs.nixlore.dev> <261848.patch.2099ebdf593d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261745#discussion_r1366176744
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261848#discussion_r1366176843
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/torrent/torrentstream.nix b/nixos/modules/services/torrent/torrentstream.nix
-> @@ -0,0 +1,53 @@
+> diff --git a/lib/asserts.nix b/lib/asserts.nix
+> @@ -50,4 +50,33 @@ rec {
 > [...]
-> +        ExecStart = (lib.getExe cfg.package);
-> +        Restart = "on-failure";
-> +        UMask = "077";
-> +        StateDirectory = "torrentstream";
-> +        DynamicUser = true;
-> +      };
-> +      environment = {
-> +        WEB_PORT = (toString cfg.port);
+>          lib.generators.toPretty {} val}";
+>  
+> +  /* Specialized `assertMsg` for checking if every one of `vals` is one of the elements
+> +     of the list `xs`. Useful for checking lists of supported attributes.
+> +
+> +     Example:
+> +       let sslLibraries = [ "libressl" "bearssl" ];
+> +       in assertOneOf "sslLibraries" sslLibraries [ "openssl" "bearssl" ]
 
-nit:
+Am I reading this right?
 
 ```suggestion
-        WEB_PORT = cfg.port;
+       in assertEachOneOf "sslLibraries" sslLibraries [ "openssl" "bearssl" ]
 ```

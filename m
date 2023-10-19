@@ -1,15 +1,20 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vencord: 1.5.6 - > 1.5.7
-Date: Thu, 19 Oct 2023 22:15:42 +0000
-Message-ID: <262130.merged.1697753742@nixpkgs.nixlore.dev>
-In-Reply-To: <262130@nixpkgs.nixlore.dev>
-References: <262130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] vencord: 1.5.6 - > 1.5.7
+Date: Thu, 19 Oct 2023 22:16:17 +0000
+Message-ID: <262157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262130
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262157
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb7081284c87c236c6d6dc75b1a5aca69baf5d21.
+Bot-based backport to `release-23.05`, triggered by a label in #262130.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262157
+base-commit: f4cf0233c58eeb549531a1d096711909f3b0a546

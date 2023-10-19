@@ -1,27 +1,44 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "seberm" <seberm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sd-image: remove populateFirmwareCommands in favor of firmwarePartitionContents
-Date: Thu, 19 Oct 2023 09:38:39 +0000
-Message-ID: <261857.rc1365217259@nixpkgs.nixlore.dev>
-In-Reply-To: <261857.rc1364628297@nixpkgs.nixlore.dev>
-References: <261857@nixpkgs.nixlore.dev> <261857.rc1364628297@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] taproot-assets: 0.2.3 -> 0.3.0
+Date: Thu, 19 Oct 2023 09:39:09 +0000
+Message-ID: <262011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261857#discussion_r1365217259
-X-GitHub-Login: sorki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262011
+X-GitHub-Login: seberm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/sd-card/sd-image.nix b/nixos/modules/installer/sd-card/sd-image.nix
-> @@ -115,6 +115,20 @@ in
-> [...]
-> +      default = pkgs.runCommand "populateFirmware" {}
-> +      ''
-> +        mkdir firmware
-> +        ${config.sdImage.populateFirmwareCommands}
-> +        mkdir $out
-> +        mv firmware/* $out/
-> +      '';
-> +    };
+## Description of changes
 
-I've opted for the second option and it pans out nicely I think.
+Bump the version of taproot-assets (taro).
+
+- https://github.com/lightninglabs/taproot-assets/releases/tag/v0.3.0
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+CC: @prusnak
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262011
+base-commit: 2001590b377c46376efbadc92266ff5122bd0b39

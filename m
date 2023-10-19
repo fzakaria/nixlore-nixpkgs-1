@@ -1,15 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/paperless: set PAPERLESS_SECRET_KEY
-Date: Thu, 19 Oct 2023 17:37:50 +0000
-Message-ID: <261867.c1771435288@nixpkgs.nixlore.dev>
-In-Reply-To: <261867@nixpkgs.nixlore.dev>
-References: <261867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf: fix fish integration
+Date: Thu, 19 Oct 2023 17:46:27 +0000
+Message-ID: <261778.r1688327418@nixpkgs.nixlore.dev>
+In-Reply-To: <261778@nixpkgs.nixlore.dev>
+References: <261778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261867#issuecomment-1771435288
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261778#pullrequestreview-1688327418
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see. If only for user sessions, it might even make sense to just change out once in a while. Go ahead :+1:
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

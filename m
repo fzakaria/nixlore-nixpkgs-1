@@ -1,41 +1,103 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] themix-gui: init at 1.15.1
-Date: Thu, 19 Oct 2023 04:32:49 +0000
-Message-ID: <261960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] themix-gui: init at 1.15.1
+Date: Thu, 19 Oct 2023 04:32:50 +0000
+Message-ID: <261960.patch.37a543002cce@nixpkgs.nixlore.dev>
+In-Reply-To: <261960@nixpkgs.nixlore.dev>
+References: <261960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261960/commits/37a543002cce2fea56ab92ed46baef2abc9df6de
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds themix-gui, including oomox-gui; project page at https://github.com/themix-project/themix-gui.
-Fixes #151564.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261960
-base-commit: cebdb401b1176d3d9715d7fd0a58d2fc80a6bf13
+ pkgs/by-name/th/themix-gui/package.nix | 78 ++++++++++++++++++++++++++
+ 1 file changed, 78 insertions(+)
+ create mode 100644 pkgs/by-name/th/themix-gui/package.nix
+
+diff --git a/pkgs/by-name/th/themix-gui/package.nix b/pkgs/by-name/th/themix-gui/package.nix
+new file mode 100644
+index 000000000000..c73724a0ca27
+--- /dev/null
++++ b/pkgs/by-name/th/themix-gui/package.nix
+@@ -0,0 +1,78 @@
++{ lib
++, stdenv
++, sassc
++, gdk-pixbuf
++, glib
++, gobject-introspection
++, librsvg
++, gtk3
++, python3
++, fetchFromGitHub
++, wrapGAppsHook
++}:
++
++let
++  py = python3.withPackages (p: [
++    p.pygobject3
++  ]);
++  pname = "themix-gui";
++  version = "1.15.1";
++in
++stdenv.mkDerivation {
++  inherit pname version;
++
++  src = fetchFromGitHub {
++    owner = "themix-project";
++    repo = "themix-gui";
++    rev = version;
++    hash = "sha256-xFtwNx1c7Atb+9yorZhs/uVkkoxbZiELJ0SZ88L7KMs=";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [
++    gobject-introspection
++    py
++    sassc
++    wrapGAppsHook
++  ];
++
++  buildInputs = [
++    gdk-pixbuf
++    glib
++    gtk3
++    librsvg
++    py
++  ];
++
++  postPatch = ''
++    substituteInPlace gui.sh packaging/bin/{oomox,themix}-gui --replace python3 ${lib.getExe py}
++  '';
++
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    make DESTDIR=/ APPDIR=$out/opt/oomox PREFIX=$out install_gui install_import_xresources install_export_xresources
++    python -O -m compileall $out/opt/oomox/oomox_gui -d /opt/oomox/oomox_gui
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Graphical application for designing themes and exporting them using plugins";
++    longDescription = ''
++      Graphical application for generating different color variations of
++      Oomox (Numix-based) and Materia (ex-Flat-Plat) themes (GTK2, GTK3,
++      Cinnamon, GNOME, Openbox, Xfwm), Archdroid, Gnome-Color, Numix, Papirus
++      and Suru++ icon themes. Have a hack for HiDPI in gtk2. Its Base16 plugin
++      also allowing a lot of app themes support like Alacritty, Emacs, GTK4,
++      KDE, VIM and many more.
++    '';
++    homepage = "https://github.com/themix-project/themix-gui";
++    license = lib.licenses.gpl3Only;
++    mainProgram = "themix-gui";
++    maintainers = with lib.maintainers; [ eclairevoyant ];
++    platforms = lib.platforms.linux;
++  };
++}

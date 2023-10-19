@@ -1,21 +1,29 @@
-From: "raphaelr" <raphaelr@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dotnet-sdk_6: 6.0.414 -> 6.0.416, dotnet-sdk: 7.0.401 -> 7.0.403, dotnet-sdk_8: 8.0.100-rc.1.23455.8 -> 8.0.100-rc.2.23502.2
-Date: Thu, 19 Oct 2023 19:23:02 +0000
-Message-ID: <261689.r1688493373@nixpkgs.nixlore.dev>
-In-Reply-To: <261689@nixpkgs.nixlore.dev>
-References: <261689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/qt: multiple fixes
+Date: Thu, 19 Oct 2023 19:28:56 +0000
+Message-ID: <262051.rc1366017402@nixpkgs.nixlore.dev>
+In-Reply-To: <262051.patch.38623a80038f@nixpkgs.nixlore.dev>
+References: <262051@nixpkgs.nixlore.dev> <262051.patch.38623a80038f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261689#pullrequestreview-1688493373
-X-GitHub-Login: raphaelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262051#discussion_r1366017402
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/config/qt.nix b/nixos/modules/config/qt.nix
+> @@ -1,62 +1,66 @@
+> [...]
+> -    else if isLxqt then [ pkgs.lxqt.lxqt-qtplugin pkgs.lxqt.lxqt-config ]
+> -    else if isKde then [ pkgs.libsForQt5.plasma-integration pkgs.libsForQt5.systemsettings ]
+> -    else throw "`qt.platformTheme` ${cfg.platformTheme} and `qt.style` ${cfg.style} are not compatible.";
+> +  platformPackages = with pkgs; {
+> +    gnome = [ qgnomeplatform qgnomeplatform-qt6 ];
+> +    gtk2 = [ libsForQt5.qtstyleplugins qt6Packages.qt6gtk2 ];
+> +    kde = [ libsForQt5.plasma-integration libsForQt5.systemsettings ];
+> +    lxqt = [ lxqt.lxqt-qtplugin lxqt-lxqt-config ];
 
-LGTM
-
-Ofborg failures are because of a broken `dotnet-sdk_8.tests.smoke-test` (the _6 and _7 versions work), but it was already broken on master.
-
-Reviewed-by: raphaelr <raphaelr@users.noreply.github.com>
+```suggestion
+    lxqt = [ lxqt.lxqt-qtplugin lxqt.lxqt-config ];
+```

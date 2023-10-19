@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "matrss" <matrss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dotnet-sdk_6: 6.0.414 -> 6.0.416, dotnet-sdk: 7.0.401 -> 7.0.403, dotnet-sdk_8: 8.0.100-rc.1.23455.8 -> 8.0.100-rc.2.23502.2
-Date: Thu, 19 Oct 2023 17:33:03 +0000
-Message-ID: <261689.c1771428277@nixpkgs.nixlore.dev>
-In-Reply-To: <261689@nixpkgs.nixlore.dev>
-References: <261689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/paperless: set PAPERLESS_SECRET_KEY
+Date: Thu, 19 Oct 2023 17:35:30 +0000
+Message-ID: <261867.c1771431856@nixpkgs.nixlore.dev>
+In-Reply-To: <261867@nixpkgs.nixlore.dev>
+References: <261867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261689#issuecomment-1771428277
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261867#issuecomment-1771431856
+X-GitHub-Login: matrss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I initially forgot to account for file permissions. It now sets the umask in a way that the secret file should be created with read permissions for the paperless user and nothing else.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2782
+> I think it would be good to let the user be able to set this. It would make it easier to migrate the service between machines in case they are storing their secrets in something like sops-nix. In case it's unset we generate one?
+
+@mweinelt specifically objected to that in the related issue and I am inclined to agree with that. This secret key is only used for the django session parts and can be changed with the only caveat that existing things signed with it get invalidated, that is users get logged out.
+
+I feel like treating it as just a part of the service state is a good approach. Migrating between machines would probably include copying this state anyway.

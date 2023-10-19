@@ -1,23 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] tomb: 2.9 -> 2.10
-Date: Thu, 19 Oct 2023 17:29:13 +0000
-Message-ID: <261750.rc1365892527@nixpkgs.nixlore.dev>
-In-Reply-To: <261750.patch.db4c847f8697@nixpkgs.nixlore.dev>
-References: <261750@nixpkgs.nixlore.dev> <261750.patch.db4c847f8697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/paperless: set PAPERLESS_SECRET_KEY
+Date: Thu, 19 Oct 2023 17:29:22 +0000
+Message-ID: <261867.c1771423163@nixpkgs.nixlore.dev>
+In-Reply-To: <261867@nixpkgs.nixlore.dev>
+References: <261867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261750#discussion_r1365892527
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261867#issuecomment-1771423163
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/tomb/default.nix b/pkgs/os-specific/linux/tomb/default.nix
-> @@ -31,12 +31,13 @@ stdenv.mkDerivation rec {
->      install -Dm644 doc/tomb.1 $out/share/man/man1/tomb.1
->  
->      wrapProgram $out/bin/tomb \
-> -      --prefix PATH : $out/bin:${lib.makeBinPath [ cryptsetup gettext gnupg pinentry util-linux e2fsprogs ]}
-> +      --prefix PATH : $out/bin:${lib.makeBinPath [ cryptsetup gettext gnupg libargon2 pinentry sudo util-linux e2fsprogs ]}
-
-How does this sudo work? I think sudo generally has to be a setuid binary provided by the system (`/run/wrappers/bin/sudo` on NixOS).
+I think it would be good to let the user be able to set this. It would make it easier to migrate the service between machines in case they are storing their secrets in something like sops-nix. In case it's unset we generate one?

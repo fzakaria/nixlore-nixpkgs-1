@@ -1,13 +1,13 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [WIP] syncat: init at 3.5.0
-Date: Thu, 19 Oct 2023 21:37:52 +0000
-Message-ID: <261889.rc1366151834@nixpkgs.nixlore.dev>
+Date: Thu, 19 Oct 2023 21:38:27 +0000
+Message-ID: <261889.rc1366152759@nixpkgs.nixlore.dev>
 In-Reply-To: <261889.rc1366077014@nixpkgs.nixlore.dev>
 References: <261889@nixpkgs.nixlore.dev> <261889.rc1366077014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261889#discussion_r1366151834
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261889#discussion_r1366152759
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  doCheck = false;
 
-The original reasoning I had in mind was, if upstream adds tests, we won't know about it if it's disabled, and I doubt someone checks manually on every version bump. Seems like an additional maintenance burden imo.
+Cool, thanks. Still trying to get the hang of that is valid documentation and what not. I appreciate the help 😃

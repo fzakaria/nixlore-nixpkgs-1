@@ -1,58 +1,29 @@
-From: "catleeball" <catleeball@users.noreply.github.com>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: linuxKernel.kernels.linux_testing_bcachefs
-Date: Thu, 19 Oct 2023 00:33:53 +0000
-Message-ID: <261936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] feat(python-modules): mkdocs-monorepo-plugin init at 1.0.5
+Date: Thu, 19 Oct 2023 00:35:30 +0000
+Message-ID: <261899.rc1364740642@nixpkgs.nixlore.dev>
+In-Reply-To: <261899.patch.f87771c84c9b@nixpkgs.nixlore.dev>
+References: <261899@nixpkgs.nixlore.dev> <261899.patch.f87771c84c9b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261936
-X-GitHub-Login: catleeball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261899#discussion_r1364740642
+X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+> diff --git a/pkgs/development/python-modules/mkdocs-monorepo-plugin/default.nix b/pkgs/development/python-modules/mkdocs-monorepo-plugin/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +    mkdocs
+> +    pymdown-extensions
+> +  ];
+> +
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    description = "Build multiple documentation folders in a single Mkdocs.";
 
-Steps to reproduce the behavior:
-
-1. `nix-shell -p linuxKernel.kernels.linux_testing_bcachefs &> build.log`
-2. Build errors occur when trying to build `drivers/misc/cardreader/rts*`
-
-
-### Build log
-
-- https://gist.github.com/catleeball/34211c28ae81705f0fd987593aa3473d#file-build-log
-- https://gist.github.com/catleeball/34211c28ae81705f0fd987593aa3473d#file-full-log
-
-
-### Additional context
-
-This same error occurs when building things like `nixpkgs/nixos/modules/installer/cd-dvd/installation-cd-minimal-new-kernel-no-zfs.nix`
-
-
-### Notify maintainers
-
-@davidak
-@Madouura 
-@PedroHLC 
-@RaitoBezarius
-
-### Metadata
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.55, NixOS, 23.05 (Stoat), 23.05.4335.898cb2064b6e`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.5`
- - channels(cat): `"nixos-23.05-23.05, nixos-unstable"`
- - channels(root): `"nixos-23.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```suggestion
+    description = "Build multiple documentation folders in a single Mkdocs";
 ```
-
----
-
-Thank you! :)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/261936

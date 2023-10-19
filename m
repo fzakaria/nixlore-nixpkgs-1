@@ -1,19 +1,20 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "jfroche" <jfroche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] leetcode-cli: Add shell completions
-Date: Thu, 19 Oct 2023 23:48:49 +0000
-Message-ID: <262166.r1688860057@nixpkgs.nixlore.dev>
-In-Reply-To: <262166@nixpkgs.nixlore.dev>
-References: <262166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentelemetry-cpp: init at 1.13.0
+Date: Thu, 19 Oct 2023 23:53:15 +0000
+Message-ID: <262139.c1771855968@nixpkgs.nixlore.dev>
+In-Reply-To: <262139@nixpkgs.nixlore.dev>
+References: <262139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262166#pullrequestreview-1688860057
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262139#issuecomment-1771855968
+X-GitHub-Login: jfroche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 262139` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Built and confirmed the completions work. LGTM :+1:
+  2 packages built:
 
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+- opentelemetry-cpp
+- opentelemetry-cpp.dev

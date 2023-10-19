@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "sysvinit" <sysvinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Xfce updates 2023-10-18
-Date: Thu, 19 Oct 2023 12:12:09 +0000
-Message-ID: <261843.merged.1697717529@nixpkgs.nixlore.dev>
-In-Reply-To: <261843@nixpkgs.nixlore.dev>
-References: <261843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mailman: restart mailman service on failure
+Date: Thu, 19 Oct 2023 12:12:33 +0000
+Message-ID: <261770.c1770827700@nixpkgs.nixlore.dev>
+In-Reply-To: <261770@nixpkgs.nixlore.dev>
+References: <261770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261843
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261770#issuecomment-1770827700
+X-GitHub-Login: sysvinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1aff2bc09aa9860f37bd65d303a4d4b066cc6756.
+Having it not time out in the first place would indeed be better, however mailman only intermittently overruns the startup timeout in my setup, which makes it difficult to estimate a more appropriate timeout. My interest in setting the restart option is as a fallback "just in case" solution, to increase the chances that the service will eventually be started on best-effort basis.

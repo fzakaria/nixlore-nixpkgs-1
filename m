@@ -1,15 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5: update to latest upstream patchset
-Date: Thu, 19 Oct 2023 16:24:38 +0000
-Message-ID: <262042.merged.1697732678@nixpkgs.nixlore.dev>
-In-Reply-To: <262042@nixpkgs.nixlore.dev>
-References: <262042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dublin-traceroute: init at 2023.04.12
+Date: Thu, 19 Oct 2023 16:28:45 +0000
+Message-ID: <261704.rc1365824138@nixpkgs.nixlore.dev>
+In-Reply-To: <261704.rc1363042896@nixpkgs.nixlore.dev>
+References: <261704@nixpkgs.nixlore.dev> <261704.rc1363042896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262042
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261704#discussion_r1365824138
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 0526c109a755e09fa66cfa4501fc552482e7bb2b.
+> diff --git a/nixos/tests/dublin-traceroute.nix b/nixos/tests/dublin-traceroute.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +      router.start()
+> +      server.start()
+> +
+> +      server.wait_for_unit("network.target")
+> +      router.wait_for_unit("network.target")
+> +      client.wait_for_unit("network.target")
+> +
+> +      client.succeed("sudo -u alice dublin-traceroute server")
+
+Right, makes sense! Do you mind if I ask for a comment for clarification?

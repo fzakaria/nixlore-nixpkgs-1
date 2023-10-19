@@ -1,19 +1,20 @@
-From: "loewenheim" <loewenheim@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sentry-cli: 2.21.1 -> 2.21.2
-Date: Thu, 19 Oct 2023 11:53:17 +0000
-Message-ID: <262040.r1687488370@nixpkgs.nixlore.dev>
-In-Reply-To: <262040@nixpkgs.nixlore.dev>
-References: <262040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/top-level: fail more helpfully on forbidden dependencies
+Date: Thu, 19 Oct 2023 11:54:30 +0000
+Message-ID: <262047.c1770745800@nixpkgs.nixlore.dev>
+In-Reply-To: <262047@nixpkgs.nixlore.dev>
+References: <262047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262040#pullrequestreview-1687488370
-X-GitHub-Login: loewenheim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262047#issuecomment-1770745800
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> a more sophisticated solution
 
-Works on macOS
+What about [system.forbiddenDependenciesRegex](https://search.nixos.org/options?channel=unstable&show=system.forbiddenDependenciesRegex&from=0&size=50&sort=relevance&type=packages&query=system.forbidden)?
 
-Reviewed-by: loewenheim <loewenheim@users.noreply.github.com>
+I suppose we could improve the naming. "Dependencies" tends to be quite ambiguous - dependencies of what? The derivation or its outputs?
+Also forbidden -> disallowed I guess, for discoverability.

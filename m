@@ -1,52 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] aws-crt-cpp: 0.20.3 -> 0.24.3
-Date: Thu, 19 Oct 2023 13:14:25 +0000
-Message-ID: <262060.patch.f5dd539effc3@nixpkgs.nixlore.dev>
-In-Reply-To: <262060@nixpkgs.nixlore.dev>
-References: <262060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmolcas: 23.06 -> 23.10
+Date: Thu, 19 Oct 2023 13:16:20 +0000
+Message-ID: <262058.rc1365517408@nixpkgs.nixlore.dev>
+In-Reply-To: <262058.patch.b36fb3932cd9@nixpkgs.nixlore.dev>
+References: <262058@nixpkgs.nixlore.dev> <262058.patch.b36fb3932cd9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262060/commits/f5dd539effc395b50deb3201452f580578501bee
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262058#discussion_r1365517408
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/awslabs/aws-crt-cpp/compare/refs/tags/v0.20.3...v0.24.3
+> diff --git a/pkgs/applications/science/chemistry/openmolcas/default.nix b/pkgs/applications/science/chemistry/openmolcas/default.nix
+> @@ -43,14 +43,15 @@ let
+> [...]
+>    src = fetchFromGitLab {
+>      owner = "Molcas";
+>      repo = "OpenMolcas";
+>      # The tag keeps moving, fix a hash instead
+> -    rev = "1cda3772686cbf99a4af695929a12d563c795ca2"; # 2023-06-12
+> -    sha256 = "sha256-DLRQsRy2jt8V8q2sKmv2hLuKCuMihp/+zcMY/3sg1Fk=";
+> +    rev = "c74317e68572d1da82fdce4210b005c2c1b1de53"; # 2023-09-25
+> +    # sha256 = "sha256-DLRQsRy2jt8V8q2sKmv2hLuKCuMihp/+zcMY/3sg1Fk=";
 
-Changelog: https://github.com/awslabs/aws-crt-cpp/releases/tag/v0.24.3
----
- pkgs/development/libraries/aws-crt-cpp/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/libraries/aws-crt-cpp/default.nix b/pkgs/development/libraries/aws-crt-cpp/default.nix
-index 0f44dab59db4..208395f126b9 100644
---- a/pkgs/development/libraries/aws-crt-cpp/default.nix
-+++ b/pkgs/development/libraries/aws-crt-cpp/default.nix
-@@ -17,15 +17,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "aws-crt-cpp";
--  version = "0.20.3";
-+  version = "0.24.3";
- 
-   outputs = [ "out" "dev" ];
- 
-   src = fetchFromGitHub {
-     owner = "awslabs";
-     repo = "aws-crt-cpp";
--    rev = "v${version}";
--    sha256 = "sha256-70AchkuhuyumwpBYaj9mOVPJ8+6VSLTLtr3ghwqG3wM=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-WbmesItKaOisOCP6bWGSrEz7OvmofgXTti2XyjYe2yM=";
-   };
- 
-   patches = [
-@@ -73,6 +73,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "C++ wrapper around the aws-c-* libraries";
-     homepage = "https://github.com/awslabs/aws-crt-cpp";
-+    changelog = "https://github.com/awslabs/aws-crt-cpp/releases/tag/v${version}";
-     license = licenses.asl20;
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ r-burns ];
+```suggestion
+```

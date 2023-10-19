@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "loewenheim" <loewenheim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubevirt: 1.0.0 -> 1.0.1
-Date: Thu, 19 Oct 2023 12:47:09 +0000
-Message-ID: <261865.merged.1697719629@nixpkgs.nixlore.dev>
-In-Reply-To: <261865@nixpkgs.nixlore.dev>
-References: <261865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sentry-cli: 2.21.1 -> 2.21.2
+Date: Thu, 19 Oct 2023 12:48:47 +0000
+Message-ID: <262040.r1687642706@nixpkgs.nixlore.dev>
+In-Reply-To: <262040@nixpkgs.nixlore.dev>
+References: <262040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261865
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262040#pullrequestreview-1687642706
+X-GitHub-Login: loewenheim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d772796966bb9b0dd5007836ae7f1d2736c73b1.
+Approved.
+
+Reviewed-by: loewenheim <loewenheim@users.noreply.github.com>

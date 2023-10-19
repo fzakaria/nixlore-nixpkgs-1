@@ -1,17 +1,19 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.unstable: 2.17 -> 2.18.1
-Date: Thu, 19 Oct 2023 09:57:09 +0000
-Message-ID: <261627.c1770473641@nixpkgs.nixlore.dev>
-In-Reply-To: <261627@nixpkgs.nixlore.dev>
-References: <261627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyradios: 1.0.2 -> 2.0.0
+Date: Thu, 19 Oct 2023 09:57:16 +0000
+Message-ID: <261996.r1687243686@nixpkgs.nixlore.dev>
+In-Reply-To: <261996@nixpkgs.nixlore.dev>
+References: <261996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261627#issuecomment-1770473641
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261996#pullrequestreview-1687243686
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fricklerhandwerk Can you clarify what you mean by "Nixpkgs maintainers"? Maybe you mean the maintainers listed in `pkgs/tools/package-management/nix/common.nix`? If so, I'm happy to request reviews from them.
+Approved.
 
-Or maybe you mean the @NixOS/nix-team ? I tried asking about policy, etc in `#dev:matrix.org` and didn't get much of a firm answer other than semver-minor rev bumps for stable should be handled by @NixOS/nix-team.
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

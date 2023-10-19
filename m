@@ -1,24 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] NixOS Integration Tests on macOS: Remove some obstacles (ulimit, requiredSystemFeatures)
-Date: Thu, 19 Oct 2023 12:35:00 +0000
-Message-ID: <261694.rc1365453573@nixpkgs.nixlore.dev>
-In-Reply-To: <261694.patch.6c4c32cf9083@nixpkgs.nixlore.dev>
-References: <261694@nixpkgs.nixlore.dev> <261694.patch.6c4c32cf9083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] saga: 9.1.1 -> 9.2.0
+Date: Thu, 19 Oct 2023 12:35:34 +0000
+Message-ID: <261962.c1770891420@nixpkgs.nixlore.dev>
+In-Reply-To: <261962@nixpkgs.nixlore.dev>
+References: <261962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261694#discussion_r1365453573
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261962#issuecomment-1770891420
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/testing/macos-host.nix b/nixos/lib/testing/macos-host.nix
-> @@ -0,0 +1,17 @@
-> +{ config, lib, hostPkgs, ... }:
-> +
-> +{
-> +  config = lib.mkIf hostPkgs.stdenv.hostPlatform.isDarwin {
-> +    defaults = {
-> +      virtualisation.host.pkgs = hostPkgs;
-
-This line doesn't seem darwin-specific.
+It would be great to add some package test.

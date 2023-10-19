@@ -1,42 +1,77 @@
-From: "srounce" <srounce@users.noreply.github.com>
+From: "Samuel Rounce" <me@samuelrounce.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] oversteer: 0.7.2 -> 0.8.0
-Date: Thu, 19 Oct 2023 10:42:41 +0000
-Message-ID: <262029@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] oversteer: 0.7.2 -> 0.8.0
+Date: Thu, 19 Oct 2023 10:42:42 +0000
+Message-ID: <262029.patch.71e4159f447a@nixpkgs.nixlore.dev>
+In-Reply-To: <262029@nixpkgs.nixlore.dev>
+References: <262029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262029/commits/71e4159f447a70403426ae3e10968c30314f5aff
 X-GitHub-Login: srounce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updated Oversteer to 0.8.0
-
-https://github.com/berarma/oversteer/releases/tag/0.8.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262029
-base-commit: 6be2c349a30fcb489a3153dd331e9df387ab6449
+ pkgs/applications/misc/oversteer/default.nix        |  8 ++++----
+ .../misc/oversteer/fix-install-dir.patch            | 13 -------------
+ 2 files changed, 4 insertions(+), 17 deletions(-)
+ delete mode 100644 pkgs/applications/misc/oversteer/fix-install-dir.patch
+
+diff --git a/pkgs/applications/misc/oversteer/default.nix b/pkgs/applications/misc/oversteer/default.nix
+index 87c49c2cf7aa..7f7cf60836d1 100644
+--- a/pkgs/applications/misc/oversteer/default.nix
++++ b/pkgs/applications/misc/oversteer/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchFromGitHub, pkg-config, gettext, python3, python3Packages
+-, meson, cmake, ninja, udev, appstream, appstream-glib, desktop-file-utils, gtk3
++, meson, ninja, udev, appstream, appstream-glib, desktop-file-utils, gtk3
+ , wrapGAppsHook, gobject-introspection, bash, }:
+ let
+   python = python3.withPackages (p:
+@@ -14,7 +14,7 @@ let
+       pygobject3
+     ]);
+ 
+-  version = "0.7.2";
++  version = "0.8.0";
+ in stdenv.mkDerivation {
+   inherit version;
+ 
+@@ -24,7 +24,7 @@ in stdenv.mkDerivation {
+     owner = "berarma";
+     repo = "oversteer";
+     rev = version;
+-    sha256 = "sha256-9MWRb0NXUbB8c+pH0mjUzsz849PmEjsZMhQr4wsmlKI=";
++    sha256 = "sha256-fkf6sa4yYbxGOehyLzuFj5nZiPK3B1D/VVvobhKB4Uo=";
+   };
+ 
+   buildInputs = [ bash gtk3 ];
+@@ -64,7 +64,7 @@ in stdenv.mkDerivation {
+       --replace /bin/sh ${bash}/bin/sh
+   '';
+ 
+-  patches = [ ./fix-install-dir.patch ];
++  patches = [ ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/berarma/oversteer";
+diff --git a/pkgs/applications/misc/oversteer/fix-install-dir.patch b/pkgs/applications/misc/oversteer/fix-install-dir.patch
+deleted file mode 100644
+index 0d5fdec68982..000000000000
+--- a/pkgs/applications/misc/oversteer/fix-install-dir.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/meson.build b/meson.build
+-index 239acf9..6a06c83 100644
+---- a/meson.build
+-+++ b/meson.build
+-@@ -8,7 +8,7 @@ pymod = import('python')
+- prefix = get_option('prefix')
+- pkgdatadir = join_paths(prefix, get_option('datadir'), meson.project_name())
+- py_installation = pymod.find_installation(get_option('python'))
+--py_path = py_installation.get_path('purelib')
+-+py_path = py_installation.get_install_dir()
+- 
+- python3_required_modules = ['gi', 'pyudev', 'xdg', 'evdev', 'gettext', 'matplotlib', 'scipy', 'numpy']
+- foreach p : python3_required_modules

@@ -1,24 +1,30 @@
-From: "Guillaume Maudoux" <guillaume.maudoux@tweag.io>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/40] fixup! bazel_7: Check-in the main lockfile
-Date: Thu, 19 Oct 2023 22:05:24 +0000
-Message-ID: <262152.patch.7916e168a861@nixpkgs.nixlore.dev>
-In-Reply-To: <262152@nixpkgs.nixlore.dev>
-References: <262152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentelemetry-cpp: init at 1.13.0
+Date: Thu, 19 Oct 2023 22:05:43 +0000
+Message-ID: <262139.rc1366186066@nixpkgs.nixlore.dev>
+In-Reply-To: <262139.patch.6af690aaf118@nixpkgs.nixlore.dev>
+References: <262139@nixpkgs.nixlore.dev> <262139.patch.6af690aaf118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262152/commits/7916e168a86155befb8476796717a8dfddfab449
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262139#discussion_r1366186066
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../bazel/bazel_7/MODULE.bazel.lock           | 8657 +++++++++++++++++
- 1 file changed, 8657 insertions(+)
- create mode 100644 pkgs/development/tools/build-managers/bazel/bazel_7/MODULE.bazel.lock
+> diff --git a/pkgs/by-name/op/opentelemetry-cpp/package.nix b/pkgs/by-name/op/opentelemetry-cpp/package.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +    "-DWITH_OTLP_HTTP=ON"
+> +    "-DWITH_OTLP_GRPC=ON"
+> +    "-DWITH_ABSEIL=ON"
+> +    "-DWITH_USE_NLOHMANN_JSON=ON"
+> +    "-DWITH_PROMETHEUS=ON"
+> +    "-DWITH_ELASTICSEARCH=ON"
+> +    "-DWITH_ZIPKIN=ON"
+> +    "-DOTELCPP_PROTO_PATH=${opentelemetry-proto}"
 
-[nixlore: this patch is 548735 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/MODULE.bazel.lock b/pkgs/development/tools/build-managers/bazel/bazel_7/MODULE.bazel.lock
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/7916e168a86155befb8476796717a8dfddfab449.patch
+```suggestion
+    "-DWITH_BENCHMARK=OFF"
+    "-DOTELCPP_PROTO_PATH=${opentelemetry-proto}"
+```

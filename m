@@ -1,12 +1,12 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python310Packages.{jax,jaxlib,jaxlib-bin}: 0.4.18 -> 0.4.19
-Date: Thu, 19 Oct 2023 21:54:16 +0000
-Message-ID: <262149.rc1366178625@nixpkgs.nixlore.dev>
+Date: Thu, 19 Oct 2023 21:54:38 +0000
+Message-ID: <262149.rc1366178845@nixpkgs.nixlore.dev>
 In-Reply-To: <262149.rc1366174928@nixpkgs.nixlore.dev>
 References: <262149@nixpkgs.nixlore.dev> <262149.rc1366174928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262149#discussion_r1366178625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262149#discussion_r1366178845
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        x86_64-linux = "sha256-sn7p8FFHWIVdBWnsLsVj5jLiSaTlRm7s/qj2RqvQ3jU=";
 > +        aarch64-linux = "";
 
-So that's how people without the exotic architectures are able to version bump exotic hashes. Today I learnt :laughing:
+Feel free to mark as resolved

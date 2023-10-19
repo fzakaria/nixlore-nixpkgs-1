@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.nbdev: 2.3.12 -> 2.3.13
-Date: Thu, 19 Oct 2023 13:37:51 +0000
-Message-ID: <261984.merged.1697722671@nixpkgs.nixlore.dev>
-In-Reply-To: <261984@nixpkgs.nixlore.dev>
-References: <261984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trufflehog: 3.60.0 -> 3.60.1
+Date: Thu, 19 Oct 2023 13:37:56 +0000
+Message-ID: <261900.r1687767572@nixpkgs.nixlore.dev>
+In-Reply-To: <261900@nixpkgs.nixlore.dev>
+References: <261900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261984
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261900#pullrequestreview-1687767572
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7dd386181a3d75c15554b168ea4439951775e9b3.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

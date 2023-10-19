@@ -1,31 +1,27 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentelemetry-cpp: init at 1.13.0
-Date: Thu, 19 Oct 2023 21:53:38 +0000
-Message-ID: <262139.rc1366178229@nixpkgs.nixlore.dev>
-In-Reply-To: <262139.patch.6af690aaf118@nixpkgs.nixlore.dev>
-References: <262139@nixpkgs.nixlore.dev> <262139.patch.6af690aaf118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python310Packages.{jax,jaxlib,jaxlib-bin}: 0.4.18 -> 0.4.19
+Date: Thu, 19 Oct 2023 21:54:16 +0000
+Message-ID: <262149.rc1366178625@nixpkgs.nixlore.dev>
+In-Reply-To: <262149.rc1366174928@nixpkgs.nixlore.dev>
+References: <262149@nixpkgs.nixlore.dev> <262149.rc1366174928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262139#discussion_r1366178229
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262149#discussion_r1366178625
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opentelemetry-cpp/package.nix b/pkgs/by-name/op/opentelemetry-cpp/package.nix
-> @@ -0,0 +1,67 @@
+> diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
+> @@ -264,10 +264,10 @@ let
 > [...]
-> +    owner = "open-telemetry";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "sha256-9dXA6DynYYoZno3Vz9SRP4o84EJa/XeiwB3pYaw+axU=";
-> +    fetchSubmodules = true;
-> +  };
-> +
-> +  nativeBuildInputs = [ cmake pkg-config protobuf abseil-cpp_202301 grpc ];
+>        sha256 = (if cudaSupport then {
+> -        x86_64-linux = "sha256-0CfGWlwKsUFP1DHUN6+6wX3cHr5x3TE6NbqYlV5me1E=";
+> +        x86_64-linux = "sha256-Z5cSgdRxdKxidaz4b1RlUF4rVcQiUTmQ1OorlBWlpt0=";
+>        } else {
+> -        x86_64-linux = "sha256-sljmyIligXC7d9fdlpqR32xyMR0UslWs04gXJBD8FTA=";
+> -        aarch64-linux = "sha256-eJ4KIkHdcA2EVvyBoNum2cOPcHPFoBOtUTAGufO8FJA=";
+> +        x86_64-linux = "sha256-sn7p8FFHWIVdBWnsLsVj5jLiSaTlRm7s/qj2RqvQ3jU=";
+> +        aarch64-linux = "";
 
-The last two don't make much sense in as native inputs.
-
-```suggestion
-  nativeBuildInputs = [ cmake protobuf ];
-```
+So that's how people without the exotic architectures are able to version bump exotic hashes. Today I learnt :laughing:

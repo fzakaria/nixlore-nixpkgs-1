@@ -1,12 +1,12 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dublin-traceroute: init at 2023.04.12
-Date: Thu, 19 Oct 2023 16:28:45 +0000
-Message-ID: <261704.rc1365824138@nixpkgs.nixlore.dev>
+Date: Thu, 19 Oct 2023 16:29:36 +0000
+Message-ID: <261704.rc1365825275@nixpkgs.nixlore.dev>
 In-Reply-To: <261704.rc1363042896@nixpkgs.nixlore.dev>
 References: <261704@nixpkgs.nixlore.dev> <261704.rc1363042896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261704#discussion_r1365824138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261704#discussion_r1365825275
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +      client.succeed("sudo -u alice dublin-traceroute server")
 
-Right, makes sense! Do you mind if I ask for a comment for clarification?
+Ah, I was looking at the old diff. Feel free to just mark this comment as resolved

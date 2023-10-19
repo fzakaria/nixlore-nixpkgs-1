@@ -1,15 +1,18 @@
-From: "JerrySM64" <JerrySM64@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_lqx: 6.5.7-lqx1 -> 6.5.8-lqx1
-Date: Thu, 19 Oct 2023 22:35:20 +0000
-Message-ID: <262160.c1771796205@nixpkgs.nixlore.dev>
-In-Reply-To: <262160@nixpkgs.nixlore.dev>
-References: <262160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] convos: 7.02 -> 8.05
+Date: Thu, 19 Oct 2023 22:35:26 +0000
+Message-ID: <262104.c1771796281@nixpkgs.nixlore.dev>
+In-Reply-To: <262104@nixpkgs.nixlore.dev>
+References: <262104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262160#issuecomment-1771796205
-X-GitHub-Login: JerrySM64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262104#issuecomment-1771796281
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, there's a typo. Need to correct it real quick.
+Welcome back! :) The dependency bump PRs might conflict with commits in:
+- https://github.com/NixOS/nixpkgs/pull/261516
+
+I'll see if I can cherry-pick these in to prevent issues

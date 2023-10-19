@@ -1,26 +1,20 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eza: 0.14.2 -> 0.15.0
-Date: Thu, 19 Oct 2023 17:16:55 +0000
-Message-ID: <262072.r1688279731@nixpkgs.nixlore.dev>
-In-Reply-To: <262072@nixpkgs.nixlore.dev>
-References: <262072@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] nixos/lighttpd: add reload support
+Date: Thu, 19 Oct 2023 17:23:43 +0000
+Message-ID: <262114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262072#pullrequestreview-1688279731
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262114
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-23.05`, triggered by a label in #261792.
 
-Looks good to me! Binary works fine
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Result of `nixpkgs-review pr 262072` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- eza
-- eza.man
-
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262114
+base-commit: f4cf0233c58eeb549531a1d096711909f3b0a546

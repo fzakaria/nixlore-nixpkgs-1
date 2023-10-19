@@ -1,22 +1,15 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sd-image: remove populateFirmwareCommands in favor of firmwarePartitionContents
-Date: Thu, 19 Oct 2023 09:41:01 +0000
-Message-ID: <261857.rc1365220238@nixpkgs.nixlore.dev>
-In-Reply-To: <261857.rc1364634511@nixpkgs.nixlore.dev>
-References: <261857@nixpkgs.nixlore.dev> <261857.rc1364634511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rambox: 2.1.5 -> 2.2.0
+Date: Thu, 19 Oct 2023 09:43:17 +0000
+Message-ID: <261886.merged.1697708597@nixpkgs.nixlore.dev>
+In-Reply-To: <261886@nixpkgs.nixlore.dev>
+References: <261886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261857#discussion_r1365220238
-X-GitHub-Login: sorki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261886
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/sd-card/sd-image.nix b/nixos/modules/installer/sd-card/sd-image.nix
-> @@ -170,6 +184,7 @@ in
->  
->      sdImage.storePaths = [ config.system.build.toplevel ];
->  
-> +    system.build.firmware = config.sdImage.populateFirmware;
-
-I agree, dropped.
+Merged into master as 0fe5a69b162e54aa3243f774e24771ba66b83411.

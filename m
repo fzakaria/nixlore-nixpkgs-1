@@ -1,15 +1,27 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "matrss" <matrss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeek: fix zeekctl, zkg module
-Date: Thu, 19 Oct 2023 19:19:36 +0000
-Message-ID: <261883.c1771573544@nixpkgs.nixlore.dev>
-In-Reply-To: <261883@nixpkgs.nixlore.dev>
-References: <261883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/paperless: set PAPERLESS_SECRET_KEY
+Date: Thu, 19 Oct 2023 19:20:57 +0000
+Message-ID: <261867.rc1366009593@nixpkgs.nixlore.dev>
+In-Reply-To: <261867.patch.63ef0339923b@nixpkgs.nixlore.dev>
+References: <261867@nixpkgs.nixlore.dev> <261867.patch.63ef0339923b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261883#issuecomment-1771573544
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261867#discussion_r1366009593
+X-GitHub-Login: matrss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Based on https://github.com/NixOS/nixpkgs/pull/261203#issuecomment-1771269405 I changed the python input so that zkg now also works.
+> diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
+> @@ -326,18 +326,33 @@ in
+> [...]
+>        # during migrations
+>        bindsTo = [ "paperless-scheduler.service" ];
+>        after = [ "paperless-scheduler.service" ];
+> +      preStart = ''
+> +        if [ ! -f "${secretKeyFile}" ]; then
+> +          (
+> +            umask 0377
+> +            head /dev/urandom | tr -dc A-Za-z0-9 | head -c64 > "${secretKeyFile}"
+
+Now that I look at this again the first head should probably be a cat. The probability that this produces a string shorter than 64 characters should be very very low though.

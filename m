@@ -1,49 +1,64 @@
-From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
+From: "puzzlewolf" <mail@nora.pink>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.pysequoia: 0.1.14 -> 0.1.20
-Date: Thu, 19 Oct 2023 15:10:42 +0000
-Message-ID: <262091@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.pysequoia: 0.1.14 -> 0.1.20
+Date: Thu, 19 Oct 2023 15:10:43 +0000
+Message-ID: <262091.patch.32263858d897@nixpkgs.nixlore.dev>
+In-Reply-To: <262091@nixpkgs.nixlore.dev>
+References: <262091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262091/commits/32263858d897e70b8be62e6e70044d5337fa019c
 X-GitHub-Login: puzzlewolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The source has moved away from gitlab but keeps releasing on pypi, so use that source for the updated version. No packaging changes otherwise.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
- Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python310Packages.pysequoia
-- python310Packages.pysequoia.dist
-- python311Packages.pysequoia
-- python311Packages.pysequoia.dist
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262091
-base-commit: 6d4ef8fc2859c4998718b8747ff8eac60c07d6a2
+ .../python-modules/pysequoia/default.nix          | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pysequoia/default.nix b/pkgs/development/python-modules/pysequoia/default.nix
+index ffc7486cf20a..c35412383016 100644
+--- a/pkgs/development/python-modules/pysequoia/default.nix
++++ b/pkgs/development/python-modules/pysequoia/default.nix
+@@ -1,6 +1,6 @@
+ { lib
+ , buildPythonPackage
+-, fetchFromGitLab
++, fetchPypi
+ , pkg-config
+ , rustPlatform
+ , cargo
+@@ -15,20 +15,18 @@
+ 
+ buildPythonPackage rec {
+   pname = "pysequoia";
+-  version = "0.1.14";
++  version = "0.1.20";
+   format = "pyproject";
+ 
+-  src = fetchFromGitLab {
+-    owner = "sequoia-pgp";
+-    repo = "pysequoia";
+-    rev = "v${version}";
+-    hash = "sha256-63kUUxZTG33cB/IiD4AiDpLOI6Uew/fETgqhaGc7zp0=";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-KavsLp17e4ckX11B0pefiQ1Hma/O9x0VY/uVPiJm4Fs=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-S/j3bGgU46nvVQFs35ih05teVEIJrFN4Ryq4B7rLFDE=";
++    hash = "sha256-7Lw6gR6o2HJ/zyG4b0wz4nmU2AIIAhyK9zaQ6w+/RgE=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -54,6 +52,7 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     description = "This library provides OpenPGP facilities in Python through the Sequoia PGP library";
++    downloadPage = "https://codeberg.org/wiktor/pysequoia";
+     homepage = "https://sequoia-pgp.gitlab.io/pysequoia";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ doronbehar ];

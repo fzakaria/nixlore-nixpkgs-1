@@ -1,46 +1,40 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "zakame" <zakame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.pysequoia: mark as broken on Darwin
-Date: Thu, 19 Oct 2023 15:10:44 +0000
-Message-ID: <262091.patch.49dc08e4bc03@nixpkgs.nixlore.dev>
-In-Reply-To: <262091@nixpkgs.nixlore.dev>
-References: <262091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.MojoliciousPluginOpenAPI: 5.05 -> 5.09
+Date: Thu, 19 Oct 2023 15:12:11 +0000
+Message-ID: <262092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262091/commits/49dc08e4bc03f970cb919fa98cf9dff0f53e7edc
-X-GitHub-Login: puzzlewolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262092
+X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pysequoia/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/pysequoia/default.nix b/pkgs/development/python-modules/pysequoia/default.nix
-index c35412383016..4e48f1c49dd1 100644
---- a/pkgs/development/python-modules/pysequoia/default.nix
-+++ b/pkgs/development/python-modules/pysequoia/default.nix
-@@ -11,6 +11,7 @@
- , pcsclite
- , stdenv
- , darwin
-+, libiconv
- }:
- 
- buildPythonPackage rec {
-@@ -46,6 +47,7 @@ buildPythonPackage rec {
-   ] ++ lib.optionals stdenv.isDarwin [
-     darwin.apple_sdk.frameworks.CoreFoundation
-     darwin.apple_sdk.frameworks.Security
-+    libiconv
-   ];
- 
-   pythonImportsCheck = [ "pysequoia" ];
-@@ -56,5 +58,7 @@ buildPythonPackage rec {
-     homepage = "https://sequoia-pgp.gitlab.io/pysequoia";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ doronbehar ];
-+    # Broken since the 0.1.20 update according to ofborg. The errors are not clear...
-+    broken = stdenv.isDarwin;
-   };
- }
+https://metacpan.org/release/JHTHORSEN/Mojolicious-Plugin-OpenAPI-5.09/source/Changes#L3-17
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262092
+base-commit: fec9eb141c4a31535295eec74197a609041c0a67

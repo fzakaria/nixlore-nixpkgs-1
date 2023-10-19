@@ -1,16 +1,26 @@
-From: "hexisXz" <hexisXz@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: thorium
-Date: Thu, 19 Oct 2023 17:08:52 +0000
-Message-ID: <262113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eza: 0.14.2 -> 0.15.0
+Date: Thu, 19 Oct 2023 17:16:55 +0000
+Message-ID: <262072.r1688279731@nixpkgs.nixlore.dev>
+In-Reply-To: <262072@nixpkgs.nixlore.dev>
+References: <262072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262113
-X-GitHub-Login: hexisXz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262072#pullrequestreview-1688279731
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The kinda new Browser (thorium) is pretty cool and in a pretty good state. I have been using it for a week now and haven't had any bugs and it's pretty fast. so I was pretty bummed when i found out it's not in the nix repos and I have no idea how to make a nix package.. i have read everything and I feel like an idiot. That's why i am making this request. i have never done this before so if it helps i have the repo here: https://github.com/Alex313031/thorium
+Approved.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/262113
+Looks good to me! Binary works fine
+
+Result of `nixpkgs-review pr 262072` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- eza
+- eza.man
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>

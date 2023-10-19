@@ -1,15 +1,15 @@
-From: "dscottboggs" <dscottboggs@users.noreply.github.com>
+From: "kalekseev" <kalekseev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Element Desktop fails to load properly looking for i18n/strings/en-US.json
-Date: Thu, 19 Oct 2023 14:18:17 +0000
-Message-ID: <261997.closed.1697725097@nixpkgs.nixlore.dev>
-In-Reply-To: <261997@nixpkgs.nixlore.dev>
-References: <261997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff-lsp: 0.0.40 -> 0.0.41
+Date: Thu, 19 Oct 2023 14:18:19 +0000
+Message-ID: <261953.c1771089188@nixpkgs.nixlore.dev>
+In-Reply-To: <261953@nixpkgs.nixlore.dev>
+References: <261953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261997
-X-GitHub-Login: dscottboggs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261953#issuecomment-1771089188
+X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+needs pygls 1.1.0, the only effort of pygls update I found is https://github.com/NixOS/nixpkgs/pull/233862

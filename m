@@ -1,17 +1,15 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "kalekseev" <kalekseev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zeek: fix zeekctl, zkg module
-Date: Thu, 19 Oct 2023 14:23:48 +0000
-Message-ID: <261883.r1687888522@nixpkgs.nixlore.dev>
-In-Reply-To: <261883@nixpkgs.nixlore.dev>
-References: <261883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff-lsp: 0.0.40 -> 0.0.41
+Date: Thu, 19 Oct 2023 14:24:19 +0000
+Message-ID: <261953.c1771100461@nixpkgs.nixlore.dev>
+In-Reply-To: <261953@nixpkgs.nixlore.dev>
+References: <261953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261883#pullrequestreview-1687888522
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261953#issuecomment-1771100461
+X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: tobim <tobim@users.noreply.github.com>
+@kira-bruneau seems like you've tried to upgrade [pygls](https://github.com/NixOS/nixpkgs/pull/233862) and [typguard](https://github.com/NixOS/nixpkgs/pull/233870) in the past, can you provide context what problems you faced?

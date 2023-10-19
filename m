@@ -1,265 +1,55 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxmlb: 0.3.10 -> 0.3.14
-Date: Thu, 19 Oct 2023 20:12:07 +0000
-Message-ID: <262110.c1771638522@nixpkgs.nixlore.dev>
-In-Reply-To: <262110@nixpkgs.nixlore.dev>
-References: <262110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] doc/stdenv: rewrite manual build procedure to be closer to an auto-build
+Date: Thu, 19 Oct 2023 20:24:24 +0000
+Message-ID: <262137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262110#issuecomment-1771638522
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262137
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 262110` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This is based on
+<https://jade.fyi/blog/building-nix-derivations-manually/> plus some more original research.
 
-  247 packages built:
+The previous version of this section did not work for your choice of simple Haskell package, e.g. haskellPackages.hscolour, due to things like `compileBuildDriverPhase` and other custom phases that it does not address at all.
 
-- appstream
-- appstream.dev
-- appstream.installedTests
-- bookworm
-- bottles
-- bottles-unwrapped
-- breath-theme
-- cemu
-- denemo
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- diffoscopeMinimal
-- diffoscopeMinimal.dist
-- diffoscopeMinimal.man
-- evince
-- evince.dev
-- evince.devdoc
-- flatpak
-- flatpak-builder
-- flatpak-builder.doc
-- flatpak-builder.installedTests
-- flatpak-builder.man
-- flatpak.dev
-- flatpak.devdoc
-- flatpak.doc
-- flatpak.installedTests
-- flatpak.man
-- fractal-next
-- fwupd
-- fwupd.debug
-- fwupd.dev
-- fwupd.devdoc
-- fwupd.installedTests
-- fwupd.lib
-- fwupd.man
-- gamemode
-- gamemode.dev
-- gamemode.lib
-- gamemode.man
-- gamemode.static
-- giara
-- glom
-- glom.dev
-- glom.devdoc
-- glom.doc
-- glom.lib
-- gnome-builder
-- gnome-builder.devdoc
-- gnome-feeds
-- gnome-firmware
-- gnome.gnome-software
-- gnome.sushi
-- gnonograms
-- heroic
-- hqplayer-desktop
-- hqplayer-desktop.doc
-- kodiPackages.libretro-2048
-- kodiPackages.libretro-fuse
-- kodiPackages.libretro-genplus
-- kodiPackages.libretro-mgba
-- kodiPackages.libretro-nestopia
-- kodiPackages.libretro-snes9x
-- latte-dock
-- libretro.atari800
-- libretro.beetle-gba
-- libretro.beetle-lynx
-- libretro.beetle-ngp
-- libretro.beetle-pce
-- libretro.beetle-pce-fast
-- libretro.beetle-pcfx
-- libretro.beetle-psx
-- libretro.beetle-psx-hw
-- libretro.beetle-saturn
-- libretro.beetle-snes
-- libretro.beetle-supafaust
-- libretro.beetle-supergrafx
-- libretro.beetle-vb
-- libretro.beetle-wswan
-- libretro.blastem
-- libretro.bluemsx
-- libretro.bsnes
-- libretro.bsnes-hd
-- libretro.bsnes-mercury
-- libretro.bsnes-mercury-balanced
-- libretro.bsnes-mercury-performance
-- libretro.citra
-- libretro.desmume
-- libretro.desmume2015
-- libretro.dolphin
-- libretro.dosbox
-- libretro.dosbox-pure
-- libretro.eightyone
-- libretro.fbalpha2012
-- libretro.fbneo
-- libretro.fceumm
-- libretro.flycast
-- libretro.fmsx
-- libretro.freeintv
-- libretro.fuse
-- libretro.gambatte
-- libretro.genesis-plus-gx
-- libretro.gpsp
-- libretro.gw
-- libretro.handy
-- libretro.hatari
-- libretro.mame
-- libretro.mame2000
-- libretro.mame2003
-- libretro.mame2003-plus
-- libretro.mame2010
-- libretro.mame2015
-- libretro.mame2016
-- libretro.melonds
-- libretro.mesen
-- libretro.mesen-s
-- libretro.meteor
-- libretro.mgba
-- libretro.mupen64plus
-- libretro.neocd
-- libretro.nestopia
-- libretro.np2kai
-- libretro.nxengine
-- libretro.o2em
-- libretro.opera
-- libretro.parallel-n64
-- libretro.pcsx-rearmed
-- libretro.pcsx2
-- libretro.picodrive
-- libretro.play
-- libretro.ppsspp
-- libretro.prboom
-- libretro.prosystem
-- libretro.puae
-- libretro.quicknes
-- libretro.same_cdi
-- libretro.sameboy
-- libretro.scummvm
-- libretro.smsplus-gx
-- libretro.snes9x
-- libretro.snes9x2002
-- libretro.snes9x2005
-- libretro.snes9x2005-plus
-- libretro.snes9x2010
-- libretro.stella
-- libretro.stella2014
-- libretro.swanstation
-- libretro.tgbdual
-- libretro.thepowdertoy
-- libretro.tic80
-- libretro.twenty-fortyeight
-- libretro.vba-m
-- libretro.vba-next
-- libretro.vecx
-- libretro.virtualjaguar
-- libretro.yabause
-- libsForQt5.applet-window-appmenu
-- libsForQt5.appstream-qt
-- libsForQt5.appstream-qt.dev
-- libsForQt5.appstream-qt.installedTests
-- libsForQt5.bismuth
-- libsForQt5.discover
-- libsForQt5.flatpak-kcm
-- libsForQt5.kde-cli-tools
-- libsForQt5.kdeplasma-addons
-- libsForQt5.kdev-php
-- libsForQt5.kdev-python
-- libsForQt5.kdevelop
-- libsForQt5.kdevelop-unwrapped
-- libsForQt5.khotkeys
-- libsForQt5.khotkeys.bin
-- libsForQt5.khotkeys.dev
-- libsForQt5.kinfocenter
-- libsForQt5.kmenuedit
-- libsForQt5.krohnkite
-- libsForQt5.kwin-dynamic-workspaces
-- libsForQt5.kwin-tiling
-- libsForQt5.kzones
-- libsForQt5.parachute
-- libsForQt5.plasma-bigscreen
-- libsForQt5.plasma-browser-integration
-- libsForQt5.plasma-desktop
-- libsForQt5.plasma-disks
-- libsForQt5.plasma-disks.bin
-- libsForQt5.plasma-disks.dev
-- libsForQt5.plasma-mobile
-- libsForQt5.plasma-remotecontrollers
-- libsForQt5.plasma-workspace
-- libsForQt5.plasma-workspace.dev
-- libsForQt5.powerdevil
-- libsForQt5.systemsettings
-- libsForQt5.systemsettings.bin
-- libsForQt5.systemsettings.dev
-- libsForQt5.xdg-desktop-portal-kde
-- libxmlb
-- libxmlb.dev
-- libxmlb.devdoc
-- libxmlb.installedTests
-- libxmlb.lib
-- lightly-boehs
-- lightly-qt
-- malcontent-ui
-- malcontent-ui.dev
-- malcontent-ui.lib
-- mangohud
-- mangohud.doc
-- mangohud.man
-- metadata-cleaner
-- meteo
-- monitor
-- oversteer
-- pantheon.appcenter
-- pantheon.elementary-code
-- pantheon.elementary-feedback
-- pantheon.elementary-greeter
-- pantheon.elementary-onboarding
-- pantheon.elementary-photos
-- pantheon.elementary-settings-daemon
-- pantheon.sideload
-- pantheon.switchboard-plug-about
-- pantheon.switchboard-plug-applications
-- pantheon.switchboard-plug-pantheon-shell
-- pantheon.switchboard-plug-security-privacy
-- pantheon.switchboard-with-plugs
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-with-indicators
-- pentobi
-- phosh
-- phosh-mobile-settings
-- prismlauncher
-- prismlauncher-qt5
-- prismlauncher-qt5-unwrapped
-- prismlauncher-unwrapped
-- retroarch
-- retroarchBare
-- retroarchFull
-- setzer
-- snippetpixie
-- tilix
-- vala-language-server
-- wacomtablet
-- xdg-desktop-portal
-- xdg-desktop-portal-gnome
-- xdg-desktop-portal-gtk
-- xdg-desktop-portal-xapp
-- xdg-desktop-portal.installedTests
-- zrythm
+It seems more correct to use genericBuild in development to harmonize it with what is actually done.
+
+I feel a little bit like I am committing a sin by suggesting using the experimental CLI in the manual (afaict I am the first to do this), but I have given the old version of the command, and there are justifiable reasons to do it:
+* The noted limitations with env-vars are fixed. The one with the non-empty temp directory was one I ran into myself and oh boy was that not fun to debug.
+* Additionally the outputs are set *before* sourcing `setup.sh`: there is an issue with nix-shell where the original version of `$out` winds up in `NIX_LDFLAGS` due to _addRpathPrefix, which means that resulting executables may not run properly.
+
+It is sad that `nix develop` propagates a wrong value of `SHELL` to builders, though. It is equally sad that `nix-shell` is essentially abandoned upstream, with undocumented and not insignificant differences from `nix develop`.
+
+For the exact script differences:
+https://github.com/NixOS/nix/blob/17e6b85d05b3d32df244b1d4e89aa41fd8bdcae8/src/nix-build/nix-build.cc#L516-L551
+https://github.com/NixOS/nix/blob/db026103b18fb8b5a719594502edd0f89eb9c268/src/nix/get-env.sh
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262137
+base-commit: 9cbf28e806f152d3d03ab592af030ad72aa45bd8

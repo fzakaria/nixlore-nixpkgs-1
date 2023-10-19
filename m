@@ -1,17 +1,22 @@
-From: "autophagy" <autophagy@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.black: 23.9.1 -> 23.10.0
-Date: Thu, 19 Oct 2023 15:12:15 +0000
-Message-ID: <262063.r1688016317@nixpkgs.nixlore.dev>
-In-Reply-To: <262063@nixpkgs.nixlore.dev>
-References: <262063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreutils-full: avoid pulling in bootstrap openssl
+Date: Thu, 19 Oct 2023 15:12:24 +0000
+Message-ID: <262082.c1771193218@nixpkgs.nixlore.dev>
+In-Reply-To: <262082@nixpkgs.nixlore.dev>
+References: <262082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262063#pullrequestreview-1688016317
-X-GitHub-Login: autophagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262082#issuecomment-1771193218
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 262082` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: autophagy <autophagy@users.noreply.github.com>
+  4 packages built:
+
+- airgeddon
+- coreutils-full
+- coreutils-full.debug
+- coreutils-full.info

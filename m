@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sem: 0.28.3 -> 0.28.4
-Date: Thu, 19 Oct 2023 11:03:33 +0000
-Message-ID: <262039.patch.347632b4f87b@nixpkgs.nixlore.dev>
-In-Reply-To: <262039@nixpkgs.nixlore.dev>
-References: <262039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-builder: support `x86_64-linux` on `aarch64`
+Date: Thu, 19 Oct 2023 11:06:27 +0000
+Message-ID: <262021.c1770587726@nixpkgs.nixlore.dev>
+In-Reply-To: <262021@nixpkgs.nixlore.dev>
+References: <262021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262039/commits/347632b4f87b47ee8ec507e047192cbf9ee4e30b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262021#issuecomment-1770587726
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/sem/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I'm concerned that this might lock mac users into a solution with [worse](https://stackoverflow.com/questions/73605175/why-cant-qemu-get-even-close-to-rosetta-2s-performance-when-translating-x86-to) performance, only some people knowing that it's slower than necessary and even fewer people knowing how to fix it.
 
-diff --git a/pkgs/development/tools/sem/default.nix b/pkgs/development/tools/sem/default.nix
-index 144521a70f21..36afa5d74196 100644
---- a/pkgs/development/tools/sem/default.nix
-+++ b/pkgs/development/tools/sem/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "sem";
--  version = "0.28.3";
-+  version = "0.28.4";
- 
-   src = fetchFromGitHub {
-     owner = "semaphoreci";
-     repo = "cli";
-     rev = "v${version}";
--    sha256 = "sha256-g/OMkR3G3g6lp1lQn9L8QxOuUoQDsvxLBC7TYZ1Onsg=";
-+    sha256 = "sha256-T7f/yfzNITlU03N059y1B/I1H77Pji34EK+x0Qs6XwQ=";
-   };
- 
--  vendorHash = "sha256-GAYCdq4eHTyxQ5JaNYLd3mQ2LvgLHdmYdz4RN+Hpe70=";
-+  vendorHash = "sha256-CDjfhnnt4+ml8k/2QPGaSlJFpxDYWNjA5nzLXL2APX4=";
-   subPackages = [ "." ];
- 
-   ldflags = [ "-X main.version=${version}" "-X main.buildSource=nix" ];
+What I recall from @sandydoo is that Rosetta 2 can run in Apple Virtualization Framework but not QEMU. See [virtualisation.rosetta.enable](https://search.nixos.org/options?channel=unstable&show=virtualisation.rosetta.enable&from=0&size=50&sort=relevance&type=packages&query=utm).
+
+What if we could launch UTM instead of qemu? It [seems](https://ryan.himmelwright.net/post/utmctl-nearly-headless-vms/) to have gained a CLI recently.

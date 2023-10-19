@@ -1,46 +1,42 @@
 From: "Vonfry" <mail@vonfry.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] sbclPackages.nkeymaps: 20230214-git -> 1.1.0
-Date: Thu, 19 Oct 2023 12:50:18 +0000
-Message-ID: <262057.patch.1c610c67f29e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] sbclPackages.history-tree: 20230214-git -> 0.1.1
+Date: Thu, 19 Oct 2023 12:50:19 +0000
+Message-ID: <262057.patch.c9831d9b7e41@nixpkgs.nixlore.dev>
 In-Reply-To: <262057@nixpkgs.nixlore.dev>
 References: <262057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262057/commits/1c610c67f29e72787f24393592d45db81c9722e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262057/commits/c9831d9b7e4126b2502ad3bc3794c872399918d5
 X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/lisp-modules/packages.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ pkgs/development/lisp-modules/packages.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/lisp-modules/packages.nix b/pkgs/development/lisp-modules/packages.nix
-index 590a1ea7797b..def74b6de966 100644
+index def74b6de966..039abfcb7d4c 100644
 --- a/pkgs/development/lisp-modules/packages.nix
 +++ b/pkgs/development/lisp-modules/packages.nix
-@@ -329,14 +329,17 @@ let
-     lispLibs = with self; [ bordeaux-threads closer-mop serapeum ];
+@@ -343,12 +343,14 @@ let
    };
  
--  nkeymaps = build-asdf-system {
-+  nkeymaps = build-asdf-system rec {
-     pname = "nkeymaps";
+ 
+-  history-tree = build-asdf-system {
++  history-tree = build-asdf-system rec {
+     pname = "history-tree";
 -    version = "20230214-git";
 -    src = pkgs.fetchzip {
--      url = "http://beta.quicklisp.org/archive/nhooks/2023-02-14/nkeymaps-20230214-git.tgz";
--      sha256 = "197vxqby87vnpgcwchs3dqihk1gimp2cx9cc201pkdzvnbrixji6";
-+    version = "1.1.0";
+-      url = "http://beta.quicklisp.org/archive/history-tree/2023-02-14/history-tree-20230214-git.tgz";
+-      sha256 = "12kvnc8vcvg7nmgl5iqgbr4pj0vgb8f8avk9l5czz7f2hj91ysdp";
++    version = "0.1.1";
 +    src = pkgs.fetchFromGitHub {
 +      owner = "atlas-engineer";
-+      repo = "nkeymaps";
++      repo = "history-tree";
 +      rev = version;
-+      hash = "sha256-ewMu2IgEzCYY72vG91IA7l8X78Ph6jpQvbKeOFZdAyM=";
++      hash = "sha256-lOORalyTybdut/If+dBXS4PlZt2AnZrEI/qjQWS03pk=";
      };
--    lispLibs = with self; [ alexandria fset trivial-package-local-nicknames ];
-+    lispLibs = with self; [ alexandria fset trivial-package-local-nicknames
-+                            str ];
-   };
- 
- 
+     lispLibs = with self; [
+       alexandria

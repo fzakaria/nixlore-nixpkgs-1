@@ -1,20 +1,17 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/paperless: set PAPERLESS_SECRET_KEY
-Date: Thu, 19 Oct 2023 20:52:15 +0000
-Message-ID: <261867.c1771689434@nixpkgs.nixlore.dev>
-In-Reply-To: <261867@nixpkgs.nixlore.dev>
-References: <261867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libtiff: 4.5.1 -> 4.6.0
+Date: Thu, 19 Oct 2023 20:52:35 +0000
+Message-ID: <261791.c1771689841@nixpkgs.nixlore.dev>
+In-Reply-To: <261791@nixpkgs.nixlore.dev>
+References: <261791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261867#issuecomment-1771689434
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261791#issuecomment-1771689841
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Fixups](https://github.com/erikarvstedt/nixpkgs/commits/set-paperless-secret-key-ea).
+This is the release that (re)moves a bunch of tools, including `raw2tiff.c` which is what the above vulnerabilities are in.
 
-Fetch with:
-```bash
-git fetch https://github.com/erikarvstedt/nixpkgs set-paperless-secret-key-ea:set-paperless-secret-key-ea
-```
+Do we have a replacement package to supply these tools to those that need them?

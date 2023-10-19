@@ -1,38 +1,39 @@
-From: "fanquake" <fanquake@users.noreply.github.com>
+From: "fanquake" <fanquake@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bitcoin: 25.0 -> 25.1
-Date: Thu, 19 Oct 2023 10:15:49 +0000
-Message-ID: <262018@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bitcoin: 25.0 -> 25.1
+Date: Thu, 19 Oct 2023 10:15:50 +0000
+Message-ID: <262018.patch.53793ca0aecf@nixpkgs.nixlore.dev>
+In-Reply-To: <262018@nixpkgs.nixlore.dev>
+References: <262018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262018/commits/53793ca0aecf67164c630ca34dbfde552a8ab085
 X-GitHub-Login: fanquake
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262018
-base-commit: da1fc7ce62cf53c058f836e24ee4bef7865359cd
+ pkgs/applications/blockchains/bitcoin/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/bitcoin/default.nix b/pkgs/applications/blockchains/bitcoin/default.nix
+index 24f7d78e4f56..1d0736244b68 100644
+--- a/pkgs/applications/blockchains/bitcoin/default.nix
++++ b/pkgs/applications/blockchains/bitcoin/default.nix
+@@ -33,14 +33,14 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = if withGui then "bitcoin" else "bitcoind";
+-  version = "25.0";
++  version = "25.1";
+ 
+   src = fetchurl {
+     urls = [
+       "https://bitcoincore.org/bin/bitcoin-core-${version}/bitcoin-${version}.tar.gz"
+     ];
+     # hash retrieved from signed SHA256SUMS
+-    sha256 = "5df67cf42ca3b9a0c38cdafec5bbb517da5b58d251f32c8d2a47511f9be1ebc2";
++    sha256 = "bec2a598d8dfa8c2365b77f13012a733ec84b8c30386343b7ac1996e901198c9";
+   };
+ 
+   nativeBuildInputs =

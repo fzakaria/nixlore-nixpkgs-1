@@ -1,17 +1,27 @@
-From: "haslersn" <haslersn@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubevirt: 1.0.0 -> 1.0.1
-Date: Thu, 19 Oct 2023 12:30:45 +0000
-Message-ID: <261865.r1687580703@nixpkgs.nixlore.dev>
-In-Reply-To: <261865@nixpkgs.nixlore.dev>
-References: <261865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] NixOS Integration Tests on macOS: Remove some obstacles (ulimit, requiredSystemFeatures)
+Date: Thu, 19 Oct 2023 12:32:08 +0000
+Message-ID: <261694.rc1365448453@nixpkgs.nixlore.dev>
+In-Reply-To: <261694.patch.65b520171041@nixpkgs.nixlore.dev>
+References: <261694@nixpkgs.nixlore.dev> <261694.patch.65b520171041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261865#pullrequestreview-1687580703
-X-GitHub-Login: haslersn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261694#discussion_r1365448453
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/testers/default.nix b/pkgs/build-support/testers/default.nix
+> @@ -97,17 +97,23 @@
+> [...]
+>          nixos.runTest {
+>            _file = "pkgs.runNixOSTest implementation";
+>            imports = [
+>              (lib.setDefaultModuleLocation "the argument that was passed to pkgs.runNixOSTest" testModule)
+>            ];
+>            hostPkgs = pkgs;
+> -          node.pkgs = pkgs;
+> +          node.pkgs = guestPkgs;
 
-Reviewed-by: haslersn <haslersn@users.noreply.github.com>
+Maybe this could be automated in the testing modules instead? That way we'd have one place where this is implemented and documented (ie also for the `nixosTests` attribute, which doesn't use this entrypoint, and I'm not sure whether it should).

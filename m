@@ -1,27 +1,22 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/qt: multiple fixes
-Date: Thu, 19 Oct 2023 19:12:26 +0000
-Message-ID: <262051.c1771564568@nixpkgs.nixlore.dev>
-In-Reply-To: <262051@nixpkgs.nixlore.dev>
-References: <262051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/paperless: set PAPERLESS_SECRET_KEY
+Date: Thu, 19 Oct 2023 19:14:04 +0000
+Message-ID: <261867.rc1366002442@nixpkgs.nixlore.dev>
+In-Reply-To: <261867.rc1365975736@nixpkgs.nixlore.dev>
+References: <261867@nixpkgs.nixlore.dev> <261867.rc1365975736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262051#issuecomment-1771564568
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261867#discussion_r1366002442
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > This PR enables a bunch of new functionality:
-> > 
-> > ```
-> > qt = {
-> >   enable = true;
-> >   platformName = "qt5ct";
-> >   style = "kvantum";
-> > }
-> > ```
-> 
-> You mean `platformTheme`, right?
+> diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
+> @@ -349,7 +364,6 @@ in
+>          CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" ];
+>        };
+>        environment = env // {
+> -        PATH = mkForce pkg.path;
 
-Yes 😅.
+Right. Maybe it should be added back as `systemd.services.paperless.path = [ pkg ]`, just in case removing it breaks anything?

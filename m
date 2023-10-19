@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.aiowaqi: 2.0.0 -> 2.1.0
-Date: Thu, 19 Oct 2023 07:21:08 +0000
-Message-ID: <261982@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.aiowaqi: 2.0.0 -> 2.1.0
+Date: Thu, 19 Oct 2023 07:21:09 +0000
+Message-ID: <261982.patch.1dfc176350a3@nixpkgs.nixlore.dev>
+In-Reply-To: <261982@nixpkgs.nixlore.dev>
+References: <261982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261982/commits/1dfc176350a3f62057052925f8c6d61b1a05c014
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,29 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/joostlek/python-waqi/compare/refs/tags/v2.0.0...v2.1.0
 
 Changelog: https://github.com/joostlek/python-waqi/releases/tag/v2.1.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/261982
-base-commit: ce78c5989213ffeeccbe6615332e2a9af5694c1c
+ pkgs/development/python-modules/aiowaqi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiowaqi/default.nix b/pkgs/development/python-modules/aiowaqi/default.nix
+index 3b91ea1cc4e2..63e225130391 100644
+--- a/pkgs/development/python-modules/aiowaqi/default.nix
++++ b/pkgs/development/python-modules/aiowaqi/default.nix
+@@ -13,7 +13,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "aiowaqi";
+-  version = "2.0.0";
++  version = "2.1.0";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.11";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "joostlek";
+     repo = "python-waqi";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-WEcCv4PCJ1gmRkQbjhIxx8qi1zps2Z65iFrdBHXPPvA=";
++    hash = "sha256-wwpktevEh/ukb9ByV660BePyqYU49/W+lIcgXuEBcuQ=";
+   };
+ 
+   postPatch = ''

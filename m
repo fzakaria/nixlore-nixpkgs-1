@@ -1,13 +1,13 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [WIP] syncat: init at 3.5.0
-Date: Thu, 19 Oct 2023 21:25:38 +0000
-Message-ID: <261889.rc1366130341@nixpkgs.nixlore.dev>
+Date: Thu, 19 Oct 2023 21:27:11 +0000
+Message-ID: <261889.rc1366135956@nixpkgs.nixlore.dev>
 In-Reply-To: <261889.rc1366077014@nixpkgs.nixlore.dev>
 References: <261889@nixpkgs.nixlore.dev> <261889.rc1366077014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261889#discussion_r1366130341
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261889#discussion_r1366135956
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  doCheck = false;
 
-But I can just remove it if you think it is incorrect to disable it?
+by default we should enable tests unless we can't make the package build otherwise. (and that is in the manual)

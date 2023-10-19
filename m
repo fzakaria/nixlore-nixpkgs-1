@@ -1,19 +1,32 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-builder: support `x86_64-linux` on `aarch64`
-Date: Thu, 19 Oct 2023 11:06:27 +0000
-Message-ID: <262021.c1770587726@nixpkgs.nixlore.dev>
-In-Reply-To: <262021@nixpkgs.nixlore.dev>
-References: <262021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] alpine-make-rootfs: init
+Date: Thu, 19 Oct 2023 11:10:51 +0000
+Message-ID: <261828.rc1365323093@nixpkgs.nixlore.dev>
+In-Reply-To: <261828.patch.6e1ab5722448@nixpkgs.nixlore.dev>
+References: <261828@nixpkgs.nixlore.dev> <261828.patch.6e1ab5722448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262021#issuecomment-1770587726
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261828#discussion_r1365323093
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm concerned that this might lock mac users into a solution with [worse](https://stackoverflow.com/questions/73605175/why-cant-qemu-get-even-close-to-rosetta-2s-performance-when-translating-x86-to) performance, only some people knowing that it's slower than necessary and even fewer people knowing how to fix it.
+> diff --git a/pkgs/by-name/al/alpine-make-rootfs/package.nix b/pkgs/by-name/al/alpine-make-rootfs/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +      apk-tools coreutils findutils gnugrep gnused gnutar gzip rsync util-linux wget
+> +    ]}
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/alpinelinux/alpine-make-rootfs";
+> +    description = "Make customized Alpine Linux rootfs (base image) for containers";
+> +    maintainers = with maintainers; [ danielsidhion ];
 
-What I recall from @sandydoo is that Rosetta 2 can run in Apple Virtualization Framework but not QEMU. See [virtualisation.rosetta.enable](https://search.nixos.org/options?channel=unstable&show=virtualisation.rosetta.enable&from=0&size=50&sort=relevance&type=packages&query=utm).
+```suggestion
+    mainProgram = "alpine-make-rootfs";
+    maintainers = with maintainers; [ danielsidhion ];
+```
 
-What if we could launch UTM instead of qemu? It [seems](https://ryan.himmelwright.net/post/utmctl-nearly-headless-vms/) to have gained a CLI recently.
+best to set `meta.mainProgram` when there's a main binary

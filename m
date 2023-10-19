@@ -1,19 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hexdino: 0.1.2 -> 0.1.3
-Date: Thu, 19 Oct 2023 22:26:01 +0000
-Message-ID: <261910.c1771789101@nixpkgs.nixlore.dev>
-In-Reply-To: <261910@nixpkgs.nixlore.dev>
-References: <261910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.types-click: init at 7.1.8
+Date: Thu, 19 Oct 2023 22:31:25 +0000
+Message-ID: <262045.r1688795782@nixpkgs.nixlore.dev>
+In-Reply-To: <262045@nixpkgs.nixlore.dev>
+References: <262045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261910#issuecomment-1771789101
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262045#pullrequestreview-1688795782
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 261910` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- hexdino
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

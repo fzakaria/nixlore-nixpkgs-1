@@ -1,27 +1,21 @@
-From: "matrss" <matrss@users.noreply.github.com>
+From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/paperless: set PAPERLESS_SECRET_KEY
-Date: Thu, 19 Oct 2023 19:20:57 +0000
-Message-ID: <261867.rc1366009593@nixpkgs.nixlore.dev>
-In-Reply-To: <261867.patch.63ef0339923b@nixpkgs.nixlore.dev>
-References: <261867@nixpkgs.nixlore.dev> <261867.patch.63ef0339923b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnet-sdk_6: 6.0.414 -> 6.0.416, dotnet-sdk: 7.0.401 -> 7.0.403, dotnet-sdk_8: 8.0.100-rc.1.23455.8 -> 8.0.100-rc.2.23502.2
+Date: Thu, 19 Oct 2023 19:23:02 +0000
+Message-ID: <261689.r1688493373@nixpkgs.nixlore.dev>
+In-Reply-To: <261689@nixpkgs.nixlore.dev>
+References: <261689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261867#discussion_r1366009593
-X-GitHub-Login: matrss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261689#pullrequestreview-1688493373
+X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
-> @@ -326,18 +326,33 @@ in
-> [...]
->        # during migrations
->        bindsTo = [ "paperless-scheduler.service" ];
->        after = [ "paperless-scheduler.service" ];
-> +      preStart = ''
-> +        if [ ! -f "${secretKeyFile}" ]; then
-> +          (
-> +            umask 0377
-> +            head /dev/urandom | tr -dc A-Za-z0-9 | head -c64 > "${secretKeyFile}"
+Approved.
 
-Now that I look at this again the first head should probably be a cat. The probability that this produces a string shorter than 64 characters should be very very low though.
+LGTM
+
+Ofborg failures are because of a broken `dotnet-sdk_8.tests.smoke-test` (the _6 and _7 versions work), but it was already broken on master.
+
+Reviewed-by: raphaelr <raphaelr@users.noreply.github.com>

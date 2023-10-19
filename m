@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "3JlOy-PYCCKUi" <3JlOy-PYCCKUi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runme: 1.7.6 -> 1.7.7
-Date: Thu, 19 Oct 2023 00:27:11 +0000
-Message-ID: <261917.merged.1697675231@nixpkgs.nixlore.dev>
-In-Reply-To: <261917@nixpkgs.nixlore.dev>
-References: <261917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grun: init at 0.9.3
+Date: Thu, 19 Oct 2023 00:27:29 +0000
+Message-ID: <261810.rc1364732563@nixpkgs.nixlore.dev>
+In-Reply-To: <261810.rc1364486833@nixpkgs.nixlore.dev>
+References: <261810@nixpkgs.nixlore.dev> <261810.rc1364486833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261917
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261810#discussion_r1364732563
+X-GitHub-Login: 3JlOy-PYCCKUi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c188d91d1e79f9c76e09f504acff3b4236c0fd4.
+> diff --git a/pkgs/by-name/gr/grun/package.nix b/pkgs/by-name/gr/grun/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "grun";
+> +  version = "0.9.3";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "lrgc";
+> +    repo = "grun";
+> +    rev = "release_0_9_3";
+
+Done

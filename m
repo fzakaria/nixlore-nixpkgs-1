@@ -1,38 +1,68 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kmsvnc: init at 0.0.5
-Date: Thu, 19 Oct 2023 14:04:16 +0000
-Message-ID: <262071@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kmsvnc: init at 0.0.5
+Date: Thu, 19 Oct 2023 14:04:17 +0000
+Message-ID: <262071.patch.5c3f80c6ef5c@nixpkgs.nixlore.dev>
+In-Reply-To: <262071@nixpkgs.nixlore.dev>
+References: <262071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262071/commits/5c3f80c6ef5c7689a2133091828228b2efa22956
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262071
-base-commit: 7c9cc5a6e5d38010801741ac830a3f8fd667a7a0
+ pkgs/by-name/km/kmsvnc/package.nix | 43 ++++++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/km/kmsvnc/package.nix
+
+diff --git a/pkgs/by-name/km/kmsvnc/package.nix b/pkgs/by-name/km/kmsvnc/package.nix
+new file mode 100644
+index 000000000000..000dc8115b2b
+--- /dev/null
++++ b/pkgs/by-name/km/kmsvnc/package.nix
+@@ -0,0 +1,43 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, pkg-config
++, libdrm
++, libvncserver
++, libxkbcommon
++, libva
++}:
++
++stdenv.mkDerivation rec {
++  pname = "kmsvnc";
++  version = "0.0.5";
++
++  src = fetchFromGitHub {
++    owner = "isjerryxiao";
++    repo = "kmsvnc";
++    rev = "v${version}";
++    hash = "sha256-Dz1y4t8u9/rnmOiYMWMq6aEq3kV47uiIK7K4DSvjZNc=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++
++  buildInputs = [
++    libdrm
++    libvncserver
++    libxkbcommon
++    libva
++  ];
++
++  meta = with lib; {
++    description = "A VNC server for DRM/KMS capable GNU/Linux devices";
++    homepage = "https://github.com/isjerryxiao/kmsvnc";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ nickcao ];
++    mainProgram = "kmsvnc";
++    platforms = platforms.linux;
++  };
++}

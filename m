@@ -1,40 +1,66 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spotify: 1.2.13.661.ga588f749 -> 1.2.22.982.g794acc0a
-Date: Thu, 19 Oct 2023 18:21:26 +0000
-Message-ID: <262122@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spotify: 1.2.13.661.ga588f749 -> 1.2.22.982.g794acc0a
+Date: Thu, 19 Oct 2023 18:21:27 +0000
+Message-ID: <262122.patch.33c04d7d2de0@nixpkgs.nixlore.dev>
+In-Reply-To: <262122@nixpkgs.nixlore.dev>
+References: <262122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262122/commits/33c04d7d2de02219316c9b4a71ff92456e3a56e7
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updated to the latest version available on Linux. Also added two new libraries that were required for startup. Working fine on my machine now.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262122
-base-commit: 3f84dd89b87f5d648d015eb3a2ac59e1c36b3e70
+ pkgs/applications/audio/spotify/linux.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/audio/spotify/linux.nix b/pkgs/applications/audio/spotify/linux.nix
+index 239d03268245..16b3e7bdd5de 100644
+--- a/pkgs/applications/audio/spotify/linux.nix
++++ b/pkgs/applications/audio/spotify/linux.nix
+@@ -2,7 +2,7 @@
+ , glib, pango, cairo, atk, gdk-pixbuf, gtk3, cups, nspr, nss_latest, libpng, libnotify
+ , libgcrypt, systemd, fontconfig, dbus, expat, ffmpeg_4, curlWithGnuTls, zlib, gnome
+ , at-spi2-atk, at-spi2-core, libpulseaudio, libdrm, mesa, libxkbcommon
+-, pname, meta, harfbuzz
++, pname, meta, harfbuzz, libayatana-appindicator, libdbusmenu
+   # High-DPI support: Spotify's --force-device-scale-factor argument
+   # not added if `null`, otherwise, should be a number.
+ , deviceScaleFactor ? null
+@@ -14,14 +14,14 @@ let
+   # If an update breaks things, one of those might have valuable info:
+   # https://aur.archlinux.org/packages/spotify/
+   # https://community.spotify.com/t5/Desktop-Linux
+-  version = "1.2.13.661.ga588f749";
++  version = "1.2.22.982.g794acc0a";
+   # To get the latest stable revision:
+   # curl -H 'X-Ubuntu-Series: 16' 'https://api.snapcraft.io/api/v1/snaps/details/spotify?channel=stable' | jq '.download_url,.version,.last_updated'
+   # To get general information:
+   # curl -H 'Snap-Device-Series: 16' 'https://api.snapcraft.io/v2/snaps/info/spotify' | jq '.'
+   # More examples of api usage:
+   # https://github.com/canonical-websites/snapcraft.io/blob/master/webapp/publisher/snaps/views.py
+-  rev = "68";
++  rev = "70";
+ 
+   deps = [
+     alsa-lib
+@@ -40,6 +40,8 @@ let
+     glib
+     gtk3
+     harfbuzz
++    libayatana-appindicator
++    libdbusmenu
+     libdrm
+     libgcrypt
+     libnotify
+@@ -84,7 +86,7 @@ stdenv.mkDerivation {
+   # https://community.spotify.com/t5/Desktop-Linux/Redistribute-Spotify-on-Linux-Distributions/td-p/1695334
+   src = fetchurl {
+     url = "https://api.snapcraft.io/api/v1/snaps/download/pOBIoZ2LrCB3rDohMxoYGnbN14EHOgD7_${rev}.snap";
+-    hash = "sha512-THGSRx0sGOVEB6bOHWHiy1G0Acq0hUa94tG/v+i5DA+CluI58pqj8gYQ61k/ACLJXTUyM8SA92C8DK1Go18X8w==";
++    hash = "sha512-oxDUZqyMLxCbUBb1A+BBznByQ1rZAJcEIkaSUQ93/k1DX3rTaBHzEXmBtJhmN6L8L3fw1pa9GvE7eDaD8+jeGg==";
+   };
+ 
+   nativeBuildInputs = [ wrapGAppsHook makeShellWrapper squashfsTools ];

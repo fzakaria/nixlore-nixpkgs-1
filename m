@@ -1,39 +1,38 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] aws-c-s3: 0.3.18 -> 0.3.18
-Date: Thu, 19 Oct 2023 13:14:22 +0000
-Message-ID: <262060.patch.7e28ce391083@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] aws-c-auth: 0.7.0 -> 0.7.4
+Date: Thu, 19 Oct 2023 13:14:23 +0000
+Message-ID: <262060.patch.aa52038531f5@nixpkgs.nixlore.dev>
 In-Reply-To: <262060@nixpkgs.nixlore.dev>
 References: <262060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262060/commits/7e28ce391083613c6d0c4039bbca05fd78566e72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262060/commits/aa52038531f58bdfa058bb3f94949657a6f3150c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/awslabs/aws-c-s3/compare/refs/tags/v0.3.18...v0.3.18
+Diff: https://github.com/awslabs/aws-c-auth/compare/refs/tags/v0.7.0...v0.7.4
 
-Changelog: https://github.com/awslabs/aws-c-s3/releases/tag/v0.3.18
+Changelog: https://github.com/awslabs/aws-c-auth/releases/tag/v0.7.4
 ---
- pkgs/development/libraries/aws-c-s3/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/aws-c-auth/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/aws-c-s3/default.nix b/pkgs/development/libraries/aws-c-s3/default.nix
-index ca07b930109e..cacd1a5fe2b2 100644
---- a/pkgs/development/libraries/aws-c-s3/default.nix
-+++ b/pkgs/development/libraries/aws-c-s3/default.nix
-@@ -1,5 +1,5 @@
--{ lib, stdenv
+diff --git a/pkgs/development/libraries/aws-c-auth/default.nix b/pkgs/development/libraries/aws-c-auth/default.nix
+index 7a57315a5f4d..d96b83afca41 100644
+--- a/pkgs/development/libraries/aws-c-auth/default.nix
++++ b/pkgs/development/libraries/aws-c-auth/default.nix
+@@ -1,6 +1,5 @@
+ { lib
+ , stdenv
 -, fetchFromGitHub
-+{ lib
-+, stdenv
- , aws-c-auth
  , aws-c-cal
  , aws-c-common
-@@ -8,19 +8,20 @@
+ , aws-c-compression
+@@ -8,19 +7,20 @@
  , aws-c-io
- , aws-checksums
+ , aws-c-sdkutils
  , cmake
 +, fetchFromGitHub
  , nix
@@ -41,25 +40,25 @@ index ca07b930109e..cacd1a5fe2b2 100644
  }:
  
  stdenv.mkDerivation rec {
-   pname = "aws-c-s3";
--  version = "0.3.13";
-+  version = "0.3.18";
+   pname = "aws-c-auth";
+-  version = "0.7.0";
++  version = "0.7.4";
  
    src = fetchFromGitHub {
      owner = "awslabs";
-     repo = "aws-c-s3";
+     repo = "aws-c-auth";
 -    rev = "v${version}";
--    sha256 = "sha256-SXMDyzQ8hjPx9q9GhE11lYjj3IZY35mvUWELlYQmgGU=";
+-    sha256 = "sha256-DzUobQ8qZNb83CwVKK9E1V51uHHo22nlBGKdN55W7UY=";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-jJSQ8q/oPul3cQxqM/4BV7Xa+rLDdqvO8Ke32kXdAtQ=";
++    hash = "sha256-5bwfucurzUwNbeza/g5R7dwFv8WEnJpWSGWGio3DHQ4=";
    };
  
    nativeBuildInputs = [
-@@ -49,6 +50,7 @@ stdenv.mkDerivation rec {
+@@ -51,6 +51,7 @@ stdenv.mkDerivation rec {
    meta = with lib; {
-     description = "C99 library implementation for communicating with the S3 service";
-     homepage = "https://github.com/awslabs/aws-c-s3";
-+    changelog = "https://github.com/awslabs/aws-c-s3/releases/tag/v${version}";
+     description = "C99 library implementation of AWS client-side authentication";
+     homepage = "https://github.com/awslabs/aws-c-auth";
++    changelog = "https://github.com/awslabs/aws-c-auth/releases/tag/v${version}";
      license = licenses.asl20;
+     platforms = platforms.unix;
      maintainers = with maintainers; [ r-burns ];
-     mainProgram = "s3";

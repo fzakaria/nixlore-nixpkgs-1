@@ -1,27 +1,19 @@
-From: "ToxicFrog" <ToxicFrog@users.noreply.github.com>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/munin: fix two issues with extraAutoPlugins
-Date: Thu, 19 Oct 2023 01:52:54 +0000
-Message-ID: <261544.rc1364783461@nixpkgs.nixlore.dev>
-In-Reply-To: <261544.rc1363458405@nixpkgs.nixlore.dev>
-References: <261544@nixpkgs.nixlore.dev> <261544.rc1363458405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvscode-server: 1.79.2 -> 1.83.0
+Date: Thu, 19 Oct 2023 01:55:07 +0000
+Message-ID: <261125.c1769767289@nixpkgs.nixlore.dev>
+In-Reply-To: <261125@nixpkgs.nixlore.dev>
+References: <261125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261544#discussion_r1364783461
-X-GitHub-Login: ToxicFrog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261125#issuecomment-1769767289
+X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/munin.nix b/nixos/modules/services/monitoring/munin.nix
-> @@ -83,14 +83,15 @@ let
-> [...]
->    # Copy an entire tree of Munin plugins into a single directory in the Nix
-> -  # store, with no renaming.
-> -  # This is suitable for use with munin-node-configure --suggest, i.e.
-> -  # munin.extraAutoPlugins.
-> -  internManyPlugins = name: path:
-> +  # store, with no renaming. The output is suitable for use with
-> +  # munin-node-configure --suggest, i.e. munin.extraAutoPlugins.
-> +  # Note that this flattens the input; this is intentional, as node-configure
+Result of `nixpkgs-review pr 261125` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Whoops, done. Thanks.
+  1 package built:
+
+- openvscode-server

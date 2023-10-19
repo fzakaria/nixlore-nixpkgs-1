@@ -1,40 +1,31 @@
-From: "m1-s" <m1-s@users.noreply.github.com>
+From: "Michael Schneider" <michael.schneider@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] NixOS manual: replace `make` with `devmode`
-Date: Thu, 19 Oct 2023 11:29:06 +0000
-Message-ID: <262044@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/doc/manual/development/writing-documentation.xml: fix build command
+Date: Thu, 19 Oct 2023 11:29:07 +0000
+Message-ID: <262044.patch.37760f8bc8a1@nixpkgs.nixlore.dev>
+In-Reply-To: <262044@nixpkgs.nixlore.dev>
+References: <262044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262044/commits/37760f8bc8a119d4db51e389731a2bc01493754c
 X-GitHub-Login: m1-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Replaced documented `make` usage with `devmode`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262044
-base-commit: 4b5b27c7ca864ab7984b26ddc6f6ac6fdccb3626
+ nixos/doc/manual/development/writing-documentation.chapter.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/doc/manual/development/writing-documentation.chapter.md b/nixos/doc/manual/development/writing-documentation.chapter.md
+index 8d504dfb0b0a..8cb6823d0985 100644
+--- a/nixos/doc/manual/development/writing-documentation.chapter.md
++++ b/nixos/doc/manual/development/writing-documentation.chapter.md
+@@ -16,7 +16,7 @@ You can quickly validate your edits with `make`:
+ ```ShellSession
+ $ cd /path/to/nixpkgs/nixos/doc/manual
+ $ nix-shell
+-nix-shell$ make
++nix-shell$ devmode
+ ```
+ 
+ Once you are done making modifications to the manual, it's important to

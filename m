@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hifile: init at 0.9.9.5
-Date: Fri, 20 Oct 2023 17:41:10 +0000
-Message-ID: <261888.c1773142286@nixpkgs.nixlore.dev>
-In-Reply-To: <261888@nixpkgs.nixlore.dev>
-References: <261888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libtiff: 4.5.1 -> 4.6.0
+Date: Fri, 20 Oct 2023 17:58:58 +0000
+Message-ID: <261791.c1773166969@nixpkgs.nixlore.dev>
+In-Reply-To: <261791@nixpkgs.nixlore.dev>
+References: <261791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261888#issuecomment-1773142286
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261791#issuecomment-1773166969
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Indeed, upstream are disabling them because they deem them bugridden and are tired of CVEs for `tiffcrop` in particular appearing to affect all of libtiff.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2785
+Perhaps you're right and we should just let anyone who feels the urgent need to use one of those tools come up with the package when they do so.

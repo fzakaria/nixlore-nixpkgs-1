@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gromacs: 2023.2 -> 2023.3
-Date: Fri, 20 Oct 2023 09:37:33 +0000
-Message-ID: <262252.patch.1daf6722ed2a@nixpkgs.nixlore.dev>
-In-Reply-To: <262252@nixpkgs.nixlore.dev>
-References: <262252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.tvdb-api: rename from tvdb_api
+Date: Fri, 20 Oct 2023 09:44:30 +0000
+Message-ID: <262250.c1772415102@nixpkgs.nixlore.dev>
+In-Reply-To: <262250@nixpkgs.nixlore.dev>
+References: <262250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262252/commits/1daf6722ed2a12bc1eecc204313d04690c240945
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262250#issuecomment-1772415102
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/molecular-dynamics/gromacs/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 262250` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/science/molecular-dynamics/gromacs/default.nix b/pkgs/applications/science/molecular-dynamics/gromacs/default.nix
-index cb1dbc15b336..2ca47d812bbf 100644
---- a/pkgs/applications/science/molecular-dynamics/gromacs/default.nix
-+++ b/pkgs/applications/science/molecular-dynamics/gromacs/default.nix
-@@ -20,11 +20,11 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "gromacs";
--  version = "2023.2";
-+  version = "2023.3";
- 
-   src = fetchurl {
-     url = "ftp://ftp.gromacs.org/pub/gromacs/gromacs-${version}.tar.gz";
--    sha256 = "sha256-vOFIByfksruQBBO3XZmjJm81B4d9pPWy1JHfeY+fza4=";
-+    sha256 = "sha256-Tsj40MevdrE/j9FtuOLBIOdJ3kOa6VVNn2U/gS140cs=";
-   };
- 
-   patches = [ ./pkgconfig.patch ];
+  6 packages built:
+
+- python310Packages.tvdb-api
+- python310Packages.tvdb-api.dist
+- python311Packages.tvdb-api
+- python311Packages.tvdb-api.dist
+- tvnamer
+- tvnamer.dist

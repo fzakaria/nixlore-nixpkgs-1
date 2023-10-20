@@ -1,12 +1,12 @@
 From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] haskell-language-server: allow specifying a set of formatters that should be included
-Date: Fri, 20 Oct 2023 10:50:59 +0000
-Message-ID: <261848.rc1366817166@nixpkgs.nixlore.dev>
-In-Reply-To: <261848.rc1366229327@nixpkgs.nixlore.dev>
-References: <261848@nixpkgs.nixlore.dev> <261848.rc1366229327@nixpkgs.nixlore.dev>
+Date: Fri, 20 Oct 2023 10:51:05 +0000
+Message-ID: <261848.rc1366817242@nixpkgs.nixlore.dev>
+In-Reply-To: <261848.rc1366230328@nixpkgs.nixlore.dev>
+References: <261848@nixpkgs.nixlore.dev> <261848.rc1366230328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261848#discussion_r1366817166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261848#discussion_r1366817242
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix b/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix
 > @@ -13,9 +78,44 @@
 > [...]
-> +        lib.attrsToList
-> +      ];
-> +      # all flags to disable
-> +      flags = map (fmt: fmt.value.cabalFlag) unwanted;
-> +      # all dependencies to remove from hls
-> +      deps = lib.concatMap (fmt: fmt.value.packages) unwanted;
+> +      # remove nulls from a list
+> +      stripNulls = lib.filter (x: x != null);
 > +
-> +      # null out elements where the predicate is false
+> +      # remove all unwanted dependencies of formatters we don’t want
+> +      stripDeps = overrideCabal (drv: {
+> +        libraryHaskellDepends = lib.pipe (drv.libraryHaskellDepends or []) [
+> +          stripNulls
+> +          (nullElems (dep: lib.elem dep.pname deps))
 
-I removed the function and switched to `lib.filter`.
+did that

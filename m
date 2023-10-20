@@ -1,17 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zlib-ng: 2.1.3 -> 2.1.4
-Date: Fri, 20 Oct 2023 17:24:20 +0000
-Message-ID: <262267.r1690598961@nixpkgs.nixlore.dev>
-In-Reply-To: <262267@nixpkgs.nixlore.dev>
-References: <262267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] discord updates
+Date: Fri, 20 Oct 2023 17:26:07 +0000
+Message-ID: <262164.merged.1697822767@nixpkgs.nixlore.dev>
+In-Reply-To: <262164@nixpkgs.nixlore.dev>
+References: <262164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262267#pullrequestreview-1690598961
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262164
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
+Merged into master as e6910fd16e77f1f5f15cd5e22d725d6afd6ef5ee.

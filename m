@@ -1,28 +1,15 @@
-From: "n-marci" <n-marci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_openmodelica_1.18.0_=E2=86=92_1.21.2?=
-Date: Fri, 20 Oct 2023 09:28:38 +0000
-Message-ID: <262245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aiohomekit: 3.0.5 -> 3.0.6
+Date: Fri, 20 Oct 2023 09:28:59 +0000
+Message-ID: <262214.merged.1697794139@nixpkgs.nixlore.dev>
+In-Reply-To: <262214@nixpkgs.nixlore.dev>
+References: <262214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262245
-X-GitHub-Login: n-marci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262214
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: openmodelica.combined
-- Latest released version: 1.21.2
-- Current version on the unstable channel: 1.18.0
-- Current version on the stable/release channel: 1.18.0
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-balodja@gmail.com
-grrwlf@gmail.com
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/262245
+Merged into master as 513d33f624561b07c69641944eb650bd4bf880b8.

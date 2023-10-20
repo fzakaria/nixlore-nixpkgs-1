@@ -2,14 +2,14 @@ From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_Update_request:_bun_0.6.2_=E2=86=92_1.0.6?=
 Date: Fri, 20 Oct 2023 22:26:24 +0000
-Message-ID: <262396.c1773467148@nixpkgs.nixlore.dev>
+Message-ID: <262396.closed.1697840784@nixpkgs.nixlore.dev>
 In-Reply-To: <262396@nixpkgs.nixlore.dev>
 References: <262396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262396#issuecomment-1773467148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262396
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Breaking changes don't get backported to stable in general, per guidelines. If you need the current version, use unstable.
+Closed.

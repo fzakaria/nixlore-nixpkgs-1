@@ -1,26 +1,21 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texinfo: 7.0.3 -> 7.1
-Date: Fri, 20 Oct 2023 19:57:50 +0000
-Message-ID: <262276.rc1367438714@nixpkgs.nixlore.dev>
-In-Reply-To: <262276.rc1367286436@nixpkgs.nixlore.dev>
-References: <262276@nixpkgs.nixlore.dev> <262276.rc1367286436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aldente: 1.22.2 -> 1.22.3
+Date: Fri, 20 Oct 2023 20:00:53 +0000
+Message-ID: <262354.c1773324656@nixpkgs.nixlore.dev>
+In-Reply-To: <262354@nixpkgs.nixlore.dev>
+References: <262354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262276#discussion_r1367438714
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262354#issuecomment-1773324656
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -20289,7 +20289,8 @@ with pkgs;
->    texinfo6_5 = callPackage ../development/tools/misc/texinfo/6.5.nix { }; # needed for allegro
->    texinfo6_7 = callPackage ../development/tools/misc/texinfo/6.7.nix { }; # needed for gpm, iksemel and fwknop
->    texinfo6 = callPackage ../development/tools/misc/texinfo/6.8.nix { };
-> -  texinfo7 = callPackage ../development/tools/misc/texinfo/7.0.nix { };
-> +  texinfo7_0 = callPackage ../development/tools/misc/texinfo/7.0.nix { };
-> +  texinfo7 = callPackage ../development/tools/misc/texinfo/7.1.nix { };
+Result of `nixpkgs-review pr 262354` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-OK to me.
+1 package updated
+- aldente (1.22.2 → 1.22.3)
 
-https://stackoverflow.com/questions/73830689/error-when-using-suggest-mode-in-a-github-pull-request-large-file
+1 package built
+- aldente

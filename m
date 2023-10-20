@@ -1,27 +1,21 @@
-From: "3JlOy-PYCCKUi" <3JlOy-PYCCKUi@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] torrentstream: init at 1.0.1.6
-Date: Fri, 20 Oct 2023 01:03:45 +0000
-Message-ID: <261745.rc1366305978@nixpkgs.nixlore.dev>
-In-Reply-To: <261745.rc1366176744@nixpkgs.nixlore.dev>
-References: <261745@nixpkgs.nixlore.dev> <261745.rc1366176744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] passExtensions.pass-file: init at 1.0.0
+Date: Fri, 20 Oct 2023 01:22:49 +0000
+Message-ID: <262046.rc1366330102@nixpkgs.nixlore.dev>
+In-Reply-To: <262046.patch.86498a74a769@nixpkgs.nixlore.dev>
+References: <262046@nixpkgs.nixlore.dev> <262046.patch.86498a74a769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261745#discussion_r1366305978
-X-GitHub-Login: 3JlOy-PYCCKUi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262046#discussion_r1366330102
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/torrent/torrentstream.nix b/nixos/modules/services/torrent/torrentstream.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +        ExecStart = (lib.getExe cfg.package);
-> +        Restart = "on-failure";
-> +        UMask = "077";
-> +        StateDirectory = "torrentstream";
-> +        DynamicUser = true;
-> +      };
-> +      environment = {
-> +        WEB_PORT = (toString cfg.port);
+> diff --git a/pkgs/tools/security/pass/extensions/file.nix b/pkgs/tools/security/pass/extensions/file.nix
+> @@ -0,0 +1,25 @@
+> +{ lib, stdenv, fetchFromGitHub, pass, shellcheck }:
 
-already done that
+```suggestion
+{ lib, stdenv, fetchFromGitHub }:
+```

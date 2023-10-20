@@ -1,15 +1,26 @@
-From: "intergrav" <intergrav@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Vinegar
-Date: Fri, 20 Oct 2023 23:11:25 +0000
-Message-ID: <262407.closed.1697843485@nixpkgs.nixlore.dev>
-In-Reply-To: <262407@nixpkgs.nixlore.dev>
-References: <262407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texinfo: 7.0.3 -> 7.1
+Date: Fri, 20 Oct 2023 23:13:00 +0000
+Message-ID: <262276.rc1367545927@nixpkgs.nixlore.dev>
+In-Reply-To: <262276.rc1367286436@nixpkgs.nixlore.dev>
+References: <262276@nixpkgs.nixlore.dev> <262276.rc1367286436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262407
-X-GitHub-Login: intergrav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262276#discussion_r1367545927
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -20289,7 +20289,8 @@ with pkgs;
+>    texinfo6_5 = callPackage ../development/tools/misc/texinfo/6.5.nix { }; # needed for allegro
+>    texinfo6_7 = callPackage ../development/tools/misc/texinfo/6.7.nix { }; # needed for gpm, iksemel and fwknop
+>    texinfo6 = callPackage ../development/tools/misc/texinfo/6.8.nix { };
+> -  texinfo7 = callPackage ../development/tools/misc/texinfo/7.0.nix { };
+> +  texinfo7_0 = callPackage ../development/tools/misc/texinfo/7.0.nix { };
+> +  texinfo7 = callPackage ../development/tools/misc/texinfo/7.1.nix { };
+
+> Are you okay with me making the change locally and including you suggestion in a single commit?
+
+It should have been squashed anyway

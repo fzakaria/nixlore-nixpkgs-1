@@ -1,31 +1,40 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "zmitchell" <zmitchell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc/stdenv: rewrite manual build procedure to be closer to an auto-build
-Date: Fri, 20 Oct 2023 01:48:35 +0000
-Message-ID: <262137.rc1366347134@nixpkgs.nixlore.dev>
-In-Reply-To: <262137.patch.8f9e7321f312@nixpkgs.nixlore.dev>
-References: <262137@nixpkgs.nixlore.dev> <262137.patch.8f9e7321f312@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flip: init at 1.2
+Date: Fri, 20 Oct 2023 02:02:16 +0000
+Message-ID: <262183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262137#discussion_r1366347134
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262183
+X-GitHub-Login: zmitchell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-> @@ -101,25 +101,48 @@ genericBuild
-> [...]
-> +echo "$buildPhase"
-> +# Or, if that is empty, for instance, if it is using a function:
->  type buildPhase
->  ```
->  then change it in a text editor, and paste it back to the terminal.
-> 
-> +Note that this method may have some inconsistencies in environment variables compared to a normal build within the sandbox.
-> +The following are known limitations which are resolved by using `nix develop` in place of `nix-shell`:
+## Description of changes
 
-I'm very much not keen on casually advertising experimental features in authoritative documentation, for similar reasons as in the other comment: I observe that it produces cognitive dissonance for beginners about the state of maintenance and support of stable vs. experimental interfaces (and I'm dealing with the fallout regularly) and it seems to lead to people assuming it's the default thing to do, while that's clearly not intended by Nix maintainers: [users should not unwittingly rely on experimental features](https://nixos.org/manual/nix/unstable/contributing/experimental-features) but rather know what they're doing and why. We need feedback on the design, not more people's ingrained setups and habits to break when refining it.
+This package is developed by Nvidia to detect subtle changes in rendered images. It can be used in test suites for graphics applications.
 
-There's a still unwritten policy in Nixpkgs supporting that (help appreciates!), and this is why there is no mention of experimental features.
+## Things done
 
-I think it's good to have that bit of information *somewhere*, but this PR won't suffer if it's not right here. It may as well be in a Wiki page.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262183
+base-commit: 99acf3df68a8eea233ba38ac56fc059cc12fbfe5

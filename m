@@ -1,138 +1,37 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.tvdb-api: rename from tvdb_api
-Date: Fri, 20 Oct 2023 09:36:15 +0000
-Message-ID: <262250.patch.deef8ff2936e@nixpkgs.nixlore.dev>
-In-Reply-To: <262250@nixpkgs.nixlore.dev>
-References: <262250@nixpkgs.nixlore.dev>
+Subject: Build failure: nixosTests.nginx-sandbox
+Date: Fri, 20 Oct 2023 09:36:56 +0000
+Message-ID: <262251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262250/commits/deef8ff2936e9db2845c68d4ebb2bce8281ff76c
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262251
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/tvdb-api/default.nix       | 32 +++++++++++++++++++
- .../python-modules/tvdb_api/default.nix       | 32 -------------------
- pkgs/tools/misc/tvnamer/default.nix           |  2 +-
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 +-
- 5 files changed, 35 insertions(+), 34 deletions(-)
- create mode 100644 pkgs/development/python-modules/tvdb-api/default.nix
- delete mode 100644 pkgs/development/python-modules/tvdb_api/default.nix
+There's many of these
 
-diff --git a/pkgs/development/python-modules/tvdb-api/default.nix b/pkgs/development/python-modules/tvdb-api/default.nix
-new file mode 100644
-index 000000000000..bec0964acc0d
---- /dev/null
-+++ b/pkgs/development/python-modules/tvdb-api/default.nix
-@@ -0,0 +1,32 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, requests-cache
-+, pytest
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "tvdb-api";
-+  version = "3.2.0-beta";
-+
-+  src = fetchFromGitHub {
-+    owner = "dbr";
-+    repo = "tvdb_api";
-+    rev = "ce0382181a9e08a5113bfee0fed2c78f8b1e613f";
-+    hash = "sha256-poUuwySr6+8U9PIHhqFaR7nXzh8kSaW7mZkuKTUJKj8=";
-+  };
-+
-+  propagatedBuildInputs = [ requests-cache ];
-+
-+  nativeCheckInputs = [ pytest ];
-+
-+  # requires network access
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "Simple to use TVDB (thetvdb.com) API in Python";
-+    homepage = "https://github.com/dbr/tvdb_api";
-+    license = licenses.unlicense;
-+    maintainers = with maintainers; [ peterhoeg ];
-+  };
-+}
-diff --git a/pkgs/development/python-modules/tvdb_api/default.nix b/pkgs/development/python-modules/tvdb_api/default.nix
-deleted file mode 100644
-index 0e05aa041dba..000000000000
---- a/pkgs/development/python-modules/tvdb_api/default.nix
-+++ /dev/null
-@@ -1,32 +0,0 @@
--{ lib
--, buildPythonPackage
--, fetchFromGitHub
--, requests-cache
--, pytest
--}:
--
--buildPythonPackage rec {
--  pname = "tvdb_api";
--  version = "3.2.0-beta";
--
--  src = fetchFromGitHub {
--    owner = "dbr";
--    repo = "tvdb_api";
--    rev = "ce0382181a9e08a5113bfee0fed2c78f8b1e613f";
--    hash = "sha256-poUuwySr6+8U9PIHhqFaR7nXzh8kSaW7mZkuKTUJKj8=";
--  };
--
--  propagatedBuildInputs = [ requests-cache ];
--
--  nativeCheckInputs = [ pytest ];
--
--  # requires network access
--  doCheck = false;
--
--  meta = with lib; {
--    description = "Simple to use TVDB (thetvdb.com) API in Python";
--    homepage = "https://github.com/dbr/tvdb_api";
--    license = licenses.unlicense;
--    maintainers = with maintainers; [ peterhoeg ];
--  };
--}
-diff --git a/pkgs/tools/misc/tvnamer/default.nix b/pkgs/tools/misc/tvnamer/default.nix
-index 459e3889efc6..a2d5c9e87a4a 100644
---- a/pkgs/tools/misc/tvnamer/default.nix
-+++ b/pkgs/tools/misc/tvnamer/default.nix
-@@ -38,7 +38,7 @@ pypkgs.buildPythonApplication rec {
-     sha256 = "dc2ea8188df6ac56439343630466b874c57756dd0b2538dd8e7905048f425f04";
-   };
- 
--  propagatedBuildInputs = with pypkgs; [ tvdb_api ];
-+  propagatedBuildInputs = with pypkgs; [ tvdb-api ];
- 
-   # no tests from pypi
-   doCheck = false;
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 6d28fd6dc2f1..ea4214c5c790 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -402,6 +402,7 @@ mapAliases ({
-   TheanoWithoutCuda = theanoWithoutCuda; # added 2023-02-19
-   transip = throw "transip has been removed because it is no longer maintained. TransIP SOAP V5 API was marked as deprecated"; # added 2023-02-27
-   tumpa = throw "tumpa was promoted to a top-level attribute"; # added 2022-11-19
-+  tvdb_api = tvdb-api; # added 2023-10-20
-   tvnamer = throw "tvnamer was moved to pkgs.tvnamer"; # added 2021-07-05
-   types-cryptography = throw "types-cryptography has been removed because it is obsolete since cryptography version 3.4.4."; # added 2022-05-30
-   types-paramiko = throw "types-paramiko has been removed because it was unused."; # added 2022-05-30
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0dd42931c495..c37c339fbf33 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -14135,7 +14135,7 @@ self: super: with self; {
- 
-   tuyaha = callPackage ../development/python-modules/tuyaha { };
- 
--  tvdb_api = callPackage ../development/python-modules/tvdb_api { };
-+  tvdb-api = callPackage ../development/python-modules/tvdb-api { };
- 
-   tweedledum = callPackage ../development/python-modules/tweedledum { };
- 
+```
+vm-test-run-nginx-sandbox> machine # [   47.753580] nginx[1142]: nginx: [alert] detected a LuaJIT version which is not OpenResty's; many optimizations will be disabled and performance will be compromised (see https://github.com/openresty/luajit2 for OpenResty's LuaJIT or, even better, consider using the OpenResty releases from https://openresty.org/en/download.html)
+vm-test-run-nginx-sandbox> machine # [   47.756064] nginx[1142]: nginx: [alert] failed to load the 'resty.core' module (https://github.com/openresty/lua-resty-core); ensure you are using an OpenResty release from https://openresty.org/en/download.html (reason: module 'resty.core' not found:
+vm-test-run-nginx-sandbox> machine # [   47.757756] nginx[1142]:        no field package.preload['resty.core']
+vm-test-run-nginx-sandbox> machine # [   47.759275] nginx[1142]:        no file './share/lua/5.1/resty/core.lua'
+vm-test-run-nginx-sandbox> machine # [   47.759924] nginx[1142]:        no file './resty/core.lua'
+vm-test-run-nginx-sandbox> machine # [   47.760520] nginx[1142]:        no file './resty/core/init.lua'
+vm-test-run-nginx-sandbox> machine # [   47.761171] nginx[1142]:        no file './lib/lua/5.1/resty/core.so'
+vm-test-run-nginx-sandbox> machine # [   47.761799] nginx[1142]:        no file './resty/core.so'
+vm-test-run-nginx-sandbox> machine # [   47.762382] nginx[1142]:        no file './lib/lua/5.1/loadall.so'
+vm-test-run-nginx-sandbox> machine # [   47.762981] nginx[1142]:        no file './lib/lua/5.1/resty.so'
+vm-test-run-nginx-sandbox> machine # [   47.763601] nginx[1142]:        no file './resty.so'
+vm-test-run-nginx-sandbox> machine # [   47.764138] nginx[1142]:        no file './lib/lua/5.1/loadall.so') in /nix/store/v4z4x4w4rmj261vw9jcgwyay6ggqsc6m-nginx.conf:50
+vm-test-run-nginx-sandbox> machine # [   47.765782] systemd[1]: nginx.service: Main process exited, code=exited, status=1/FAILURE
+vm-test-run-nginx-sandbox> machine # [   47.766602] systemd[1]: nginx.service: Failed with result 'exit-code'.
+vm-test-run-nginx-sandbox> machine # [   57.906458] systemd[1]: nginx.service: Scheduled restart job, restart counter is at 5.
+vm-test-run-nginx-sandbox> machine # [   57.907267] systemd[1]: nginx.service: Start request repeated too quickly.
+vm-test-run-nginx-sandbox> machine # [   57.907994] systemd[1]: nginx.service: Failed with result 'exit-code'.
+vm-test-run-nginx-sandbox> machine # [   57.911766] systemd[1]: Failed to start Nginx Web Server.
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/262251

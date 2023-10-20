@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ArchiSteamFarm: 5.4.9.3 -> 5.4.12.3
-Date: Fri, 20 Oct 2023 14:52:00 +0000
-Message-ID: <261864.c1772890627@nixpkgs.nixlore.dev>
-In-Reply-To: <261864@nixpkgs.nixlore.dev>
-References: <261864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: fix bad mkEnableOption descriptions
+Date: Fri, 20 Oct 2023 15:17:55 +0000
+Message-ID: <261914.c1772934428@nixpkgs.nixlore.dev>
+In-Reply-To: <261914@nixpkgs.nixlore.dev>
+References: <261914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261864#issuecomment-1772890627
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261914#issuecomment-1772934428
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I need to fix the web ui hash (again). The update script is kinda broken.
+Merging in 2 days, unless someone beats me to it.

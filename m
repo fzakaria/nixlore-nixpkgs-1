@@ -1,42 +1,40 @@
-From: "idlip" <idlip@users.noreply.github.com>
+From: "Dilip" <igoldlip@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dra-cla: unstable-2023-03-10 -> unstable-2023-10-10
-Date: Fri, 20 Oct 2023 14:10:35 +0000
-Message-ID: <262305@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dra-cla: unstable-2023-03-10 -> unstable-2023-10-10
+Date: Fri, 20 Oct 2023 14:10:36 +0000
+Message-ID: <262305.patch.e8d988c99b9b@nixpkgs.nixlore.dev>
+In-Reply-To: <262305@nixpkgs.nixlore.dev>
+References: <262305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262305/commits/e8d988c99b9b8cb9acaf0e5d04a4d27866debbe9
 X-GitHub-Login: idlip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 - fix on main url, should be working now
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262305
-base-commit: 943552b42ab8ec766a2f55aaeb2b490db13b3de4
+ pkgs/applications/video/dra-cla/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/video/dra-cla/default.nix b/pkgs/applications/video/dra-cla/default.nix
+index d83c57ae9fff..3a097d3e130f 100644
+--- a/pkgs/applications/video/dra-cla/default.nix
++++ b/pkgs/applications/video/dra-cla/default.nix
+@@ -13,13 +13,13 @@
+ 
+ stdenvNoCC.mkDerivation {
+   pname = "dra-cla";
+-  version = "unstable-2023-03-10";
++  version = "unstable-2023-10-10";
+ 
+   src = fetchFromGitHub {
+     owner = "CoolnsX";
+     repo = "dra-cla";
+-    rev = "fd5e43bb32b5bc9013382917d1efacda9c3071a8";
+-    hash = "sha256-SMtuflVsxe0PWmzabSDy+vhIN2bTqyiYAT/T1ChY+xY=";
++    rev = "12e9557fb8dfdff7350e0102a625170bb69acf01";
++    hash = "sha256-cGY/FRV2BAS4fzJqIfD7FlIPIS0fCIIBenQYjB2dEsc=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];

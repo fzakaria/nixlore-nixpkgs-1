@@ -1,31 +1,42 @@
-From: "MyAiAd" <MyAiAd@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Thorium
-Date: Fri, 20 Oct 2023 09:35:18 +0000
-Message-ID: <262248@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.pyyardian: 1.1.1 -> 1.2.0
+Date: Fri, 20 Oct 2023 09:35:32 +0000
+Message-ID: <262249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262248
-X-GitHub-Login: MyAiAd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262249
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thorium -
-The fastest browser on Earth.
+Diff: https://github.com/h3l1o5/pyyardian/compare/refs/tags/1.1.1...1.2.0
 
-website: https://thorium.rocks/
-repo: https://github.com/Alex313031/Thorium
+## Description of changes
 
-Chromium fork for Linux, Windows, MacOS, Android, and Raspberry Pi named after radioactive element Thorium No. 90.
+## Things done
 
-Highlights:
-
-Compiler optimizations include SSE4.2, AVX, AES, and modifications to CFLAGS, LDFLAGS, thinLTO flags, import_instr_limit flags, and PGO, as well as other compiler flags.
-LLVM LOOP optimizations as -mllvm flags
-Learn more about these compiler optimizations and how they work: [https://thorium.rocks/optimizations](https://thorium.rocks/optimizations)
-UI Changes and Patches for Linux and Windows that fix bugs, enhance useability, and strengthen privacy/security.
-
-  Thorium nets a improvement over vanilla Chromium, depending on the benchmark and OS. See [PATCHES.md](https://github.com/Alex313031/Thorium/blob/main/infra/PATCHES.md) for a detailed overview of all modifications compared to vanilla Chromium regarding performance, security and useability.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/262248
+GitHub: https://github.com/NixOS/nixpkgs/pull/262249
+base-commit: e4712e89ff825e93ac7d02376458fdf2e59bb63a

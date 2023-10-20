@@ -1,19 +1,17 @@
-From: "matrss" <matrss@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/paperless: set PAPERLESS_SECRET_KEY
-Date: Fri, 20 Oct 2023 16:56:29 +0000
-Message-ID: <261867.c1773079731@nixpkgs.nixlore.dev>
-In-Reply-To: <261867@nixpkgs.nixlore.dev>
-References: <261867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hifile: init at 0.9.9.5
+Date: Fri, 20 Oct 2023 17:41:10 +0000
+Message-ID: <261888.c1773142286@nixpkgs.nixlore.dev>
+In-Reply-To: <261888@nixpkgs.nixlore.dev>
+References: <261888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261867#issuecomment-1773079731
-X-GitHub-Login: matrss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261888#issuecomment-1773142286
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [Fixups](https://github.com/erikarvstedt/nixpkgs/commits/set-paperless-secret-key-ea).
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I applied the fixup's to my commit and added you as a co-author, I hope that is what you had in mind.
-
-Thanks for the insightful comments, I didn't know about `sponge` yet and that seems perfectly suited for this use case. Also, I totally forgot about `exec`s existence.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2785

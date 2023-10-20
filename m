@@ -1,17 +1,23 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_mate.mate-indicator-applet:_Use_Ayatana_indicat?= =?utf-8?q?ors_instead,_fix_new-s=E2=80=A6?=
-Date: Fri, 20 Oct 2023 15:38:04 +0000
-Message-ID: <262172.r1690341185@nixpkgs.nixlore.dev>
-In-Reply-To: <262172@nixpkgs.nixlore.dev>
-References: <262172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.toonapi: 0.2.1 -> 0.3.0
+Date: Fri, 20 Oct 2023 15:39:56 +0000
+Message-ID: <262318.c1772973823@nixpkgs.nixlore.dev>
+In-Reply-To: <262318@nixpkgs.nixlore.dev>
+References: <262318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262172#pullrequestreview-1690341185
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262318#issuecomment-1772973823
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 262318` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: romildo <romildo@users.noreply.github.com>
+  5 packages built:
+
+- home-assistant-component-tests.toon
+- python310Packages.toonapi
+- python310Packages.toonapi.dist
+- python311Packages.toonapi
+- python311Packages.toonapi.dist

@@ -1,40 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.google-beta: 5.1.0 -> 5.2.0
-Date: Fri, 20 Oct 2023 17:31:22 +0000
-Message-ID: <262345.patch.06823f5cfe5b@nixpkgs.nixlore.dev>
-In-Reply-To: <262345@nixpkgs.nixlore.dev>
-References: <262345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Generate and refine documentation for `lib.customisation`
+Date: Fri, 20 Oct 2023 17:46:04 +0000
+Message-ID: <262301.rc1367328815@nixpkgs.nixlore.dev>
+In-Reply-To: <262301.patch.0695d3e8fe08@nixpkgs.nixlore.dev>
+References: <262301@nixpkgs.nixlore.dev> <262301.patch.0695d3e8fe08@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262345/commits/06823f5cfe5be4ac7fb5ac9b8acc130ed934ead7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262301#discussion_r1367328815
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/lib/customisation.nix b/lib/customisation.nix
+> @@ -55,6 +59,11 @@ rec {
+>       injects `override` attribute which can be used to override arguments of
+>       the function.
+> 
+> +     Please refer to "Nixpkgs Contributors Guide" section
+> +     "<pkg>.overrideDerivation" to learn about `overrideDerivation` and caveats
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 32f29dea87ca..44a34073aaf6 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -482,14 +482,14 @@
-     "vendorHash": "sha256-53eUL32N5ZPaKiplltP6upA/v6f7itu0UIuD6QhOJ0g="
-   },
-   "google-beta": {
--    "hash": "sha256-6e5SWf6GmCYGbC6fHBT65HxihS0OB2VcqvUW8vTx+MM=",
-+    "hash": "sha256-z8b77hlIcB1Uthkl+aWQH9bkkRb+A9Y/EEUxNTU4wR4=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/google-beta",
-     "owner": "hashicorp",
-     "proxyVendor": true,
-     "repo": "terraform-provider-google-beta",
--    "rev": "v5.1.0",
-+    "rev": "v5.2.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-53eUL32N5ZPaKiplltP6upA/v6f7itu0UIuD6QhOJ0g="
-+    "vendorHash": "sha256-aVJuAYF5S/fkFHRk34HIN9p+P9MgHGh0RpeqC3/gchY="
-   },
-   "googleworkspace": {
-     "hash": "sha256-dedYnsKHizxJZibuvJOMbJoux0W6zgKaK5fxIofKqCY=",
+```suggestion
+     Please refer to  documentation on [`<pkg>.overrideDerivation`](#sec-pkg-overrideDerivation) to learn about `overrideDerivation` and caveats
+```
+This should render cleanly in the HTML manual.

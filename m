@@ -1,54 +1,52 @@
-From: "chayleaf" <chayleaf-git@pavluk.org>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/akkoma: add services.akkoma.dist.extraFlags
-Date: Fri, 20 Oct 2023 10:44:34 +0000
-Message-ID: <262265.patch.e2b6ff83847e@nixpkgs.nixlore.dev>
-In-Reply-To: <262265@nixpkgs.nixlore.dev>
-References: <262265@nixpkgs.nixlore.dev>
+Subject: install-grub.sh: line 5: mktemp: command not found
+Date: Fri, 20 Oct 2023 10:46:22 +0000
+Message-ID: <262266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262265/commits/e2b6ff83847e2acf1e16cced9ecd54329bff013e
-X-GitHub-Login: chayleaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262266
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows configuring Erlang flags
----
- nixos/modules/services/web-apps/akkoma.nix | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+### Describe the bug
+When I try to ``nixos-rebuild switch``, I get:
+```console
+building Nix...
+building the system configuration...
+trace: warning: Text based config is deprecated, dnsmasq now supports `services.dnsmasq.settings` for an attribute-set based config
+updating GRUB 2 menu...
+/nix/store/k0yb1l11vn96cd6r42f22y31aph66gpz-install-grub.sh: line 5: mktemp: command not found
+warning: error(s) occurred while switching to the new configuration
+The connection is closed
+```
 
-diff --git a/nixos/modules/services/web-apps/akkoma.nix b/nixos/modules/services/web-apps/akkoma.nix
-index 8d1775258612..eaee70c712bb 100644
---- a/nixos/modules/services/web-apps/akkoma.nix
-+++ b/nixos/modules/services/web-apps/akkoma.nix
-@@ -282,11 +282,11 @@ let
-         AKKOMA_CONFIG_PATH="$RUNTIME_DIRECTORY/config.exs" \
-         ERL_EPMD_ADDRESS="${cfg.dist.address}" \
-         ERL_EPMD_PORT="${toString cfg.dist.epmdPort}" \
--        ERL_FLAGS="${concatStringsSep " " [
--          "-kernel inet_dist_use_interface '${erlAddr cfg.dist.address}'"
--          "-kernel inet_dist_listen_min ${toString cfg.dist.portMin}"
--          "-kernel inet_dist_listen_max ${toString cfg.dist.portMax}"
--        ]}" \
-+        ERL_FLAGS=${lib.escapeShellArg (lib.escapeShellArgs ([
-+          "-kernel" "inet_dist_use_interface" (erlAddr cfg.dist.address)
-+          "-kernel" "inet_dist_listen_min" (toString cfg.dist.portMin)
-+          "-kernel" "inet_dist_listen_max" (toString cfg.dist.portMax)
-+        ] ++ cfg.dist.extraFlags))} \
-         RELEASE_COOKIE="$(<"$RUNTIME_DIRECTORY/cookie")" \
-         RELEASE_NAME="akkoma" \
-           exec "${cfg.package}/bin/$(basename "$0")" "$@"
-@@ -553,6 +553,13 @@ in {
-           description = mdDoc "TCP port to bind Erlang Port Mapper Daemon to.";
-         };
- 
-+        extraFlags = mkOption {
-+          type = with types; listOf str;
-+          default = [ ];
-+          description = mdDoc "Extra flags to pass to Erlang";
-+          example = [ "+sbwt" "none" "+sbwtdcpu" "none" "+sbwtdio" "none" ];
-+        };
-+
-         portMin = mkOption {
-           type = types.port;
-           default = 49152;
+I also tried booting into older generations, but that doesn't fix the problem.
+Currently I'm in the process of running ``nix-store --verify --check-contents``.
+
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. run ``nixos-rebuild switch``
+2. see above error ? 
+
+
+### Expected behavior
+No error.
+
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.5.7, NixOS, 23.11 (Tapir), 23.11pre536534.ca012a02bf83`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.0`
+ - channels(root): `"nixos, nixos-hardware"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/262266

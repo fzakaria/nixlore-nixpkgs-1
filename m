@@ -1,41 +1,46 @@
-From: "henkery" <henkery@users.noreply.github.com>
+From: "henkery" <jim@reupload.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] starsector: 0.96a-RC8 -> 0.96a-RC10
-Date: Fri, 20 Oct 2023 18:50:18 +0000
-Message-ID: <262359@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] starsector: 0.96a-RC8 -> 0.96a-RC10
+Date: Fri, 20 Oct 2023 18:50:19 +0000
+Message-ID: <262359.patch.3b4df3d62e73@nixpkgs.nixlore.dev>
+In-Reply-To: <262359@nixpkgs.nixlore.dev>
+References: <262359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262359/commits/3b4df3d62e73be34c391bb79c9bb0551979edd73
 X-GitHub-Login: henkery
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Update starsector and fix url for updatescript as the URL has changed
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262359
-base-commit: 6392f18258adb0ce28e7c3fbadcbeb06b7c4d1f5
+ pkgs/games/starsector/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/games/starsector/default.nix b/pkgs/games/starsector/default.nix
+index 3951f36f83bf..e1bc4a8dbbcf 100644
+--- a/pkgs/games/starsector/default.nix
++++ b/pkgs/games/starsector/default.nix
+@@ -13,11 +13,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "starsector";
+-  version = "0.96a-RC8";
++  version = "0.96a-RC10";
+ 
+   src = fetchzip {
+-    url = "https://s3.amazonaws.com/fractalsoftworks/starsector/starsector_linux-${version}.zip";
+-    sha256 = "sha256-RDXqFqiWpBG3kasofzbOl7Zp0a9LiMpJKsHcFaJtm2Y=";
++    url = "https://f005.backblazeb2.com/file/fractalsoftworks/release/starsector_linux-${version}.zip";
++    sha256 = "sha256-RBSnms+QlKgTOhm3t2hDfv7OcMrQCk1rfkz9GaM74WM=";
+   };
+ 
+   nativeBuildInputs = [ copyDesktopItems makeWrapper ];
+@@ -82,7 +82,7 @@ stdenv.mkDerivation rec {
+     #!/usr/bin/env nix-shell
+     #!nix-shell -i bash -p curl gnugrep common-updater-scripts
+     set -eou pipefail;
+-    version=$(curl -s https://fractalsoftworks.com/preorder/ | grep -oP "https://s3.amazonaws.com/fractalsoftworks/starsector/starsector_linux-\K.*?(?=\.zip)" | head -1)
++    version=$(curl -s https://fractalsoftworks.com/preorder/ | grep -oP "https://f005.backblazeb2.com/file/fractalsoftworks/release/starsector_linux-\K.*?(?=\.zip)" | head -1)
+     update-source-version ${pname} "$version" --file=./pkgs/games/starsector/default.nix
+   '';
+ }

@@ -1,31 +1,43 @@
-From: "Robert Timis" <65460527+TimisRobert@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flink: fix, remove extra "
-Date: Fri, 20 Oct 2023 16:34:55 +0000
-Message-ID: <262335.patch.0fffb95d11bd@nixpkgs.nixlore.dev>
-In-Reply-To: <262335@nixpkgs.nixlore.dev>
-References: <262335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.lsprotocol: 2023.0.0a2 -> 2023.0.0b1
+Date: Fri, 20 Oct 2023 16:37:45 +0000
+Message-ID: <262205.c1773055144@nixpkgs.nixlore.dev>
+In-Reply-To: <262205@nixpkgs.nixlore.dev>
+References: <262205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262335/commits/0fffb95d11bda5ed4c7eb1be9d47675b7405d746
-X-GitHub-Login: TimisRobert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262205#issuecomment-1773055144
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/flink/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 262205` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/cluster/flink/default.nix b/pkgs/applications/networking/cluster/flink/default.nix
-index f0547dcf5609..70c70d9ead43 100644
---- a/pkgs/applications/networking/cluster/flink/default.nix
-+++ b/pkgs/applications/networking/cluster/flink/default.nix
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
-       --prefix PATH : ${jre}/bin
- 
-     cat <<EOF >> $out/opt/flink/conf/flink-conf.yaml
--    env.java.home: ${jre}"
-+    env.java.home: ${jre}
-     env.log.dir: /tmp/flink-logs
-     EOF
-   '';
+  25 packages built:
+
+- bitbake-language-server
+- bitbake-language-server.dist
+- cmake-language-server
+- cmake-language-server.dist
+- python310Packages.jedi-language-server
+- python310Packages.jedi-language-server.dist
+- python310Packages.lsprotocol
+- python310Packages.lsprotocol.dist
+- python310Packages.pygls
+- python310Packages.pygls.dist
+- python310Packages.python-lsp-ruff
+- python310Packages.python-lsp-ruff.dist
+- python311Packages.jedi-language-server
+- python311Packages.jedi-language-server.dist
+- python311Packages.lsprotocol
+- python311Packages.lsprotocol.dist
+- python311Packages.pygls
+- python311Packages.pygls.dist
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- ruff-lsp
+- ruff-lsp.dist
+- vimPlugins.YouCompleteMe
+- vscode-extensions.ms-python.python
+- ycmd

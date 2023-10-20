@@ -1,36 +1,32 @@
 From: "Claudio Bley" <claudio.bley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python3Packages.jaxlib: Update hashes after bazel_6 upgrade
-Date: Fri, 20 Oct 2023 08:55:42 +0000
-Message-ID: <262238.patch.ba0704979d88@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python3Packages.tensorflow-probability: invalidate hash since tensorflow is broken
+Date: Fri, 20 Oct 2023 08:55:43 +0000
+Message-ID: <262238.patch.7ea1c13fee47@nixpkgs.nixlore.dev>
 In-Reply-To: <262238@nixpkgs.nixlore.dev>
 References: <262238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262238/commits/ba0704979d88e12f56b614e25e44ce8a6f551b4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262238/commits/7ea1c13fee47894749f22910f05178c23ad48ad6
 X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jaxlib/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/tensorflow-probability/default.nix          | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
-index d02cb0aa5dee..82ef5a953d8f 100644
---- a/pkgs/development/python-modules/jaxlib/default.nix
-+++ b/pkgs/development/python-modules/jaxlib/default.nix
-@@ -264,10 +264,10 @@ let
-       ];
+diff --git a/pkgs/development/python-modules/tensorflow-probability/default.nix b/pkgs/development/python-modules/tensorflow-probability/default.nix
+index 677afda4f1ff..8e017cc55b0f 100644
+--- a/pkgs/development/python-modules/tensorflow-probability/default.nix
++++ b/pkgs/development/python-modules/tensorflow-probability/default.nix
+@@ -54,7 +54,8 @@ let
+     LIBTOOL = lib.optionalString stdenv.isDarwin "${cctools}/bin/libtool";
  
-       sha256 = (if cudaSupport then {
--        x86_64-linux = "sha256-Z5cSgdRxdKxidaz4b1RlUF4rVcQiUTmQ1OorlBWlpt0=";
-+        x86_64-linux = "sha256-Hw4uFvltH7nlNN3qAEcQ+IR2FAOjRkvwyWA3rCPi7Vo=";
-       } else {
--        x86_64-linux = "sha256-sn7p8FFHWIVdBWnsLsVj5jLiSaTlRm7s/qj2RqvQ3jU=";
--        aarch64-linux = "sha256-oAYF5AeuPHTlwtpDMs2+tAhRAJH0yeSVnB7Ni7wmzS8=";
-+        x86_64-linux = "sha256-LEugnFwTV3EyeTZWgMvXzHbgeDPdmuT3daXCXJRMYVY=";
-+        aarch64-linux = "sha256-0AYF5AeuPHTlwtpDMs2+tAhRAJH0yeSVnB7Ni7wmzS8=";
-       }).${stdenv.system} or (throw "jaxlib: unsupported system: ${stdenv.system}");
+     fetchAttrs = {
+-      sha256 = "sha256-XChXujA2XpnkybrraN3FIJA/QkxLCfX97id2jMFzFJk=";
++      # FIXME: tensorflow is currently marked as broken, update the hash once it's fixed
++      sha256 = "sha256-0ChXujA2XpnkybrraN3FIJA/QkxLCfX97id2jMFzFJk=";
      };
  
+     buildAttrs = {

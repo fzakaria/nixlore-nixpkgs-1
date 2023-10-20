@@ -1,38 +1,40 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phpExtensions.xdebug: 3.2.2 -> 3.3.0alpha3
-Date: Fri, 20 Oct 2023 09:17:31 +0000
-Message-ID: <262243@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpExtensions.xdebug: 3.2.2 -> 3.3.0alpha3
+Date: Fri, 20 Oct 2023 09:17:32 +0000
+Message-ID: <262243.patch.3dfbf3626444@nixpkgs.nixlore.dev>
+In-Reply-To: <262243@nixpkgs.nixlore.dev>
+References: <262243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262243/commits/3dfbf3626444cbd513e668f4130dacf9af65528b
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262243
-base-commit: 038b2922be3fc096e1d456f93f7d0f4090628729
+ pkgs/development/php-packages/xdebug/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/php-packages/xdebug/default.nix b/pkgs/development/php-packages/xdebug/default.nix
+index 61e83d918765..3aa24ce15e43 100644
+--- a/pkgs/development/php-packages/xdebug/default.nix
++++ b/pkgs/development/php-packages/xdebug/default.nix
+@@ -1,7 +1,7 @@
+ { buildPecl, lib, fetchFromGitHub }:
+ 
+ let
+-  version = "3.2.2";
++  version = "3.3.0alpha3";
+ in buildPecl {
+   inherit version;
+ 
+@@ -11,7 +11,7 @@ in buildPecl {
+     owner = "xdebug";
+     repo = "xdebug";
+     rev = version;
+-    hash = "sha256-zbgJw2oPzyUTK0UwLAqpShBi+toVsEQcjoG4tIBder0=";
++    hash = "sha256-LBrKQCR4qpV3yJpTknUNKX6mq+qSdBSveIoYmk5Vmoc=";
+   };
+ 
+   doCheck = true;

@@ -1,17 +1,15 @@
 From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flink: Extra " in configuration
-Date: Fri, 20 Oct 2023 22:21:01 +0000
-Message-ID: <262335.r1690960844@nixpkgs.nixlore.dev>
-In-Reply-To: <262335@nixpkgs.nixlore.dev>
-References: <262335@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_bun_0.6.2_=E2=86=92_1.0.6?=
+Date: Fri, 20 Oct 2023 22:22:12 +0000
+Message-ID: <262396.c1773464339@nixpkgs.nixlore.dev>
+In-Reply-To: <262396@nixpkgs.nixlore.dev>
+References: <262396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262335#pullrequestreview-1690960844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262396#issuecomment-1773464339
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/pull/260679 Bun is already at 1.0.6

@@ -1,42 +1,62 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] steam: allow setting extraBwrapArgs, remove unshare* options matching defaults
-Date: Fri, 20 Oct 2023 21:56:43 +0000
-Message-ID: <262393@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] steam: allow setting extraBwrapArgs, remove unshare* options matching defaults
+Date: Fri, 20 Oct 2023 21:56:44 +0000
+Message-ID: <262393.patch.700044610fce@nixpkgs.nixlore.dev>
+In-Reply-To: <262393@nixpkgs.nixlore.dev>
+References: <262393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262393/commits/700044610fce095620a1bbd75fcff8e1106ddeac
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Some small cleanups to make sandboxing Steam easier.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262393
-base-commit: 5c78e5b4aa516bd7c34718e219abfefe6bc62e55
+ pkgs/games/steam/fhsenv.nix | 15 ++++-----------
+ 1 file changed, 4 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
+index a6734b640638..78c669614c07 100644
+--- a/pkgs/games/steam/fhsenv.nix
++++ b/pkgs/games/steam/fhsenv.nix
+@@ -3,6 +3,7 @@
+ , extraPkgs ? pkgs: [ ] # extra packages to add to targetPkgs
+ , extraLibraries ? pkgs: [ ] # extra packages to add to multiPkgs
+ , extraProfile ? "" # string to append to profile
++, extraBwrapArgs ? [ ] # extra arguments to pass to bubblewrap
+ , extraArgs ? "" # arguments to always pass to steam
+ , extraEnv ? { } # Environment variables to pass to Steam
+ , withGameSpecificLibraries ? true # include game specific libraries
+@@ -277,6 +278,8 @@ in buildFHSEnv rec {
+     exec steam ${extraArgs} "$@"
+   '';
+ 
++  inherit extraBwrapArgs;
++
+   meta =
+     if steam != null
+     then
+@@ -287,21 +290,11 @@ in buildFHSEnv rec {
+       description = "Steam dependencies (dummy package, do not use)";
+     };
+ 
+-  # allows for some gui applications to share IPC
+-  # this fixes certain issues where they don't render correctly
+-  unshareIpc = false;
+-
+-  # Some applications such as Natron need access to MIT-SHM or other
+-  # shared memory mechanisms. Unsharing the pid namespace
+-  # breaks the ability for application to reference shared memory.
+-  unsharePid = false;
+-
+   passthru.run = buildFHSEnv {
+     name = "steam-run";
+ 
+     targetPkgs = commonTargetPkgs;
+-    inherit multiArch multiPkgs profile extraInstallCommands;
+-    inherit unshareIpc unsharePid;
++    inherit multiArch multiPkgs profile extraInstallCommands extraBwrapArgs;
+ 
+     runScript = writeShellScript "steam-run" ''
+       run="$1"

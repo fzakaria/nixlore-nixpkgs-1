@@ -1,16 +1,19 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {ungoogled-,}chromium: 118.0.5993.70 -> 118.0.5993.88, fix update.py
-Date: Fri, 20 Oct 2023 15:10:01 +0000
-Message-ID: <262147.c1772922214@nixpkgs.nixlore.dev>
-In-Reply-To: <262147@nixpkgs.nixlore.dev>
-References: <262147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nuclei: 2.9.15 -> 3.0.1
+Date: Fri, 20 Oct 2023 15:10:51 +0000
+Message-ID: <262171.c1772923470@nixpkgs.nixlore.dev>
+In-Reply-To: <262171@nixpkgs.nixlore.dev>
+References: <262171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262147#issuecomment-1772922214
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262171#issuecomment-1772923470
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport in
-- #262316
+Result of `nixpkgs-review pr 262171` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- nuclei

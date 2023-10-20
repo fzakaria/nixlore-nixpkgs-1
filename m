@@ -1,17 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "ciferkey" <ciferkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Avoid Two Sets of systemd Binaries in System Closure
-Date: Fri, 20 Oct 2023 12:27:25 +0000
-Message-ID: <261798.c1772649755@nixpkgs.nixlore.dev>
-In-Reply-To: <261798@nixpkgs.nixlore.dev>
-References: <261798@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_adw-gtk3_4.9_=E2=86=92_5.1?=
+Date: Fri, 20 Oct 2023 12:37:35 +0000
+Message-ID: <261826.c1772665296@nixpkgs.nixlore.dev>
+In-Reply-To: <261826@nixpkgs.nixlore.dev>
+References: <261826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261798#issuecomment-1772649755
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261826#issuecomment-1772665296
+X-GitHub-Login: ciferkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The problem is that some places actually use this as a "minimal systemd" and not as "libudev". :(
-
-Then this should be fixed :-)
+Thanks for opening this. Going to bump to 5.1 since that's now latest. [PR](https://github.com/NixOS/nixpkgs/pull/262288).

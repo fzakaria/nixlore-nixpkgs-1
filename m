@@ -1,40 +1,28 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpExtensions.xdebug: 3.2.2 -> 3.3.0alpha3
-Date: Fri, 20 Oct 2023 09:17:32 +0000
-Message-ID: <262243.patch.3dfbf3626444@nixpkgs.nixlore.dev>
-In-Reply-To: <262243@nixpkgs.nixlore.dev>
-References: <262243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.publicsuffixlist: 0.10.0.20231002 -> 0.10.0.20231020
+Date: Fri, 20 Oct 2023 09:23:22 +0000
+Message-ID: <262211.c1772384731@nixpkgs.nixlore.dev>
+In-Reply-To: <262211@nixpkgs.nixlore.dev>
+References: <262211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262243/commits/3dfbf3626444cbd513e668f4130dacf9af65528b
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262211#issuecomment-1772384731
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/xdebug/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 262211` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/php-packages/xdebug/default.nix b/pkgs/development/php-packages/xdebug/default.nix
-index 61e83d918765..3aa24ce15e43 100644
---- a/pkgs/development/php-packages/xdebug/default.nix
-+++ b/pkgs/development/php-packages/xdebug/default.nix
-@@ -1,7 +1,7 @@
- { buildPecl, lib, fetchFromGitHub }:
- 
- let
--  version = "3.2.2";
-+  version = "3.3.0alpha3";
- in buildPecl {
-   inherit version;
- 
-@@ -11,7 +11,7 @@ in buildPecl {
-     owner = "xdebug";
-     repo = "xdebug";
-     rev = version;
--    hash = "sha256-zbgJw2oPzyUTK0UwLAqpShBi+toVsEQcjoG4tIBder0=";
-+    hash = "sha256-LBrKQCR4qpV3yJpTknUNKX6mq+qSdBSveIoYmk5Vmoc=";
-   };
- 
-   doCheck = true;
+  10 packages built:
+
+- python310Packages.checkdmarc
+- python310Packages.checkdmarc.dist
+- python310Packages.publicsuffixlist
+- python310Packages.publicsuffixlist.dist
+- python311Packages.checkdmarc
+- python311Packages.checkdmarc.dist
+- python311Packages.publicsuffixlist
+- python311Packages.publicsuffixlist.dist
+- trustymail
+- trustymail.dist

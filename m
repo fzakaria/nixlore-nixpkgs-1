@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] perlPackages.TextBibTeX: 0.88 -> 0.89
-Date: Fri, 20 Oct 2023 14:02:23 +0000
-Message-ID: <262304.patch.aa13007f6bb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] perlPackages.TextCSV: 2.00 -> 2.03
+Date: Fri, 20 Oct 2023 14:02:24 +0000
+Message-ID: <262304.patch.e121d7205250@nixpkgs.nixlore.dev>
 In-Reply-To: <262304@nixpkgs.nixlore.dev>
 References: <262304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262304/commits/aa13007f6bb18202e30a27c18cadb8b37c2cb27a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262304/commits/e121d7205250414ff7807162b24966eecb4b3cd6
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,21 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index a38bd96b5e5e..9810540e4f77 100644
+index 9810540e4f77..20357aa0ad79 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -25569,11 +25569,11 @@ with self; {
+@@ -25622,10 +25622,10 @@ with self; {
  
-   TextBibTeX = buildPerlModule {
-     pname = "Text-BibTeX";
--    version = "0.88";
-+    version = "0.89";
-     buildInputs = [ CaptureTiny ConfigAutoConf ExtUtilsLibBuilder ];
+   TextCSV = buildPerlPackage {
+     pname = "Text-CSV";
+-    version = "2.00";
++    version = "2.03";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/A/AM/AMBS/Text-BibTeX-0.88.tar.gz";
--      hash = "sha256-sBRYbmi9vK+wos+gQB6woE6l3oxNW8Nt0Pf66ras9Cw=";
-+      url = "mirror://cpan/authors/id/A/AM/AMBS/Text-BibTeX-0.89.tar.gz";
-+      hash = "sha256-iKeOvwiOx1AvQBxaKxOMhiz1RYU0t3MiO786r0EiQZY=";
+-      url = "mirror://cpan/authors/id/I/IS/ISHIGAKI/Text-CSV-2.00.tar.gz";
+-      hash = "sha256-jMvZGVgFIi2ZWEQRTQ5ZW7JM4Yj4UoTb8lYIAxHLssI=";
++      url = "mirror://cpan/authors/id/I/IS/ISHIGAKI/Text-CSV-2.03.tar.gz";
++      hash = "sha256-SLvOnyNJNaiFlWGOBN0UFigkbWUPKnJgJN8cE34LZfs=";
      };
-     # libbtparse.so: cannot open shared object file
-     patches = [ ../development/perl-modules/TextBibTeX-use-lib.patch ];
+     meta = {
+       description = "Comma-separated values manipulator (using XS or PurePerl)";

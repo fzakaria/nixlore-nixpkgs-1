@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quickemu: 4.8 -> 4.9
-Date: Fri, 20 Oct 2023 14:50:16 +0000
-Message-ID: <262313.patch.81774f226a27@nixpkgs.nixlore.dev>
-In-Reply-To: <262313@nixpkgs.nixlore.dev>
-References: <262313@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ciscoPacketTracer: move to by-name
+Date: Fri, 20 Oct 2023 14:50:35 +0000
+Message-ID: <262314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262313/commits/81774f226a2790f010f2e5ebdd9c9f2840a5683b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262314
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/quickemu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
+- Follow the new standard of using `pkgs/by-name` for ciscoPacketTracer
+- 8.2.1 is still the latest version
 
-diff --git a/pkgs/development/quickemu/default.nix b/pkgs/development/quickemu/default.nix
-index 95043c7be482..801523a7acfb 100644
---- a/pkgs/development/quickemu/default.nix
-+++ b/pkgs/development/quickemu/default.nix
-@@ -50,13 +50,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "quickemu";
--  version = "4.8";
-+  version = "4.9";
- 
-   src = fetchFromGitHub {
-     owner = "quickemu-project";
-     repo = "quickemu";
-     rev = version;
--    hash = "sha256-QchY9inmBqAwNEhUL+uFCRX1laaM57ICbDJEBW7qTic=";
-+    hash = "sha256-ZCHGZb4mdtnNfFBcSqZJRW7fmkTBrWrVko3iwEhO1RY=";
-   };
- 
-   postPatch = ''
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262314
+base-commit: cc3defa453284a666bfc632c7f1616bf852b9d3c

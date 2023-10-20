@@ -1,38 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpvScripts.thumbnail: 0.5.2 -> 0.5.3
-Date: Fri, 20 Oct 2023 10:05:30 +0000
-Message-ID: <262256.patch.b43269b8cd3a@nixpkgs.nixlore.dev>
-In-Reply-To: <262256@nixpkgs.nixlore.dev>
-References: <262256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Pipewire 0.3.83
+Date: Fri, 20 Oct 2023 10:07:09 +0000
+Message-ID: <262148.rc1366764677@nixpkgs.nixlore.dev>
+In-Reply-To: <262148.rc1366756085@nixpkgs.nixlore.dev>
+References: <262148@nixpkgs.nixlore.dev> <262148.rc1366756085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262256/commits/b43269b8cd3ae4bcac7e78df5142cc5f06b86336
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262148#discussion_r1366764677
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/mpv/scripts/thumbnail.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
+> @@ -181,7 +167,6 @@ let
+>        "-Dgstreamer=${mesonEnableFeature gstreamerSupport}"
+>        "-Dsystemd-system-service=${mesonEnableFeature enableSystemd}"
+>        "-Dudev=${mesonEnableFeature (!enableSystemd)}"
+> -      "-Dudevrulesdir=${placeholder "out"}/lib/udev/rules.d"
 
-diff --git a/pkgs/applications/video/mpv/scripts/thumbnail.nix b/pkgs/applications/video/mpv/scripts/thumbnail.nix
-index 60b392a6aa27..291db71dc75f 100644
---- a/pkgs/applications/video/mpv/scripts/thumbnail.nix
-+++ b/pkgs/applications/video/mpv/scripts/thumbnail.nix
-@@ -2,13 +2,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "mpv-thumbnail-script";
--  version = "0.5.2";
-+  version = "0.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "marzzzello";
-     repo = "mpv_thumbnail_script";
-     rev = version;
--    sha256 = "sha256-6J1eeuSYyUJmWLIl9WsQ4NzQOBJNO3Cnl5jcPEal4vM=";
-+    sha256 = "sha256-J24Rou7BTE7zoiPlBkWuO9dtYJiuzkuwB4FROuzXzag=";
-   };
- 
-   nativeBuildInputs = [ python3 ];
+That is still necessary, I think it got lost in the rebases somewhere. I'll put it back when I'm back home in like an hour.

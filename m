@@ -1,15 +1,15 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.klein: unstable-2022-06-26 -> 23.5.0
-Date: Fri, 20 Oct 2023 09:06:17 +0000
-Message-ID: <261562.closed.1697792777@nixpkgs.nixlore.dev>
-In-Reply-To: <261562@nixpkgs.nixlore.dev>
-References: <261562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.optuna: 3.3.0 -> 3.4.0
+Date: Fri, 20 Oct 2023 09:11:16 +0000
+Message-ID: <261593.merged.1697793076@nixpkgs.nixlore.dev>
+In-Reply-To: <261593@nixpkgs.nixlore.dev>
+References: <261593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261593
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 038b2922be3fc096e1d456f93f7d0f4090628729.

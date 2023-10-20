@@ -1,15 +1,15 @@
 From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron-bin: add pciutils to electronLibPath
-Date: Fri, 20 Oct 2023 15:47:36 +0000
-Message-ID: <262153.merged.1697816856@nixpkgs.nixlore.dev>
-In-Reply-To: <262153@nixpkgs.nixlore.dev>
-References: <262153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] bitcoin: 25.0 -> 25.1
+Date: Fri, 20 Oct 2023 15:50:02 +0000
+Message-ID: <262322.merged.1697817002@nixpkgs.nixlore.dev>
+In-Reply-To: <262322@nixpkgs.nixlore.dev>
+References: <262322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262322
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 687ce113a09304befa62e61eef0d342caede27b8.
+Merged into release-23.05 as 5e477adbda521e6502d147da67064dc44db9aac0.

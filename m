@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swaykbdd: 1.1 -> 1.2
-Date: Fri, 20 Oct 2023 01:22:43 +0000
-Message-ID: <262180.patch.0cd1005986b0@nixpkgs.nixlore.dev>
-In-Reply-To: <262180@nixpkgs.nixlore.dev>
-References: <262180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc/stdenv: rewrite manual build procedure to be closer to an auto-build
+Date: Fri, 20 Oct 2023 01:23:13 +0000
+Message-ID: <262137.rc1366330294@nixpkgs.nixlore.dev>
+In-Reply-To: <262137.patch.8f9e7321f312@nixpkgs.nixlore.dev>
+References: <262137@nixpkgs.nixlore.dev> <262137.patch.8f9e7321f312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262180/commits/0cd1005986b083079228cdd28af2eeb679399338
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262137#discussion_r1366330294
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/wayland/swaykbdd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+> @@ -101,25 +101,48 @@ genericBuild
+> [...]
+>  ```bash
+> +echo "$buildPhase"
+> +# Or, if that is empty, for instance, if it is using a function:
+>  type buildPhase
+>  ```
+>  then change it in a text editor, and paste it back to the terminal.
+> 
+> +Note that this method may have some inconsistencies in environment variables compared to a normal build within the sandbox.
 
-diff --git a/pkgs/tools/wayland/swaykbdd/default.nix b/pkgs/tools/wayland/swaykbdd/default.nix
-index cb46519ac345..c6e59cec2a81 100644
---- a/pkgs/tools/wayland/swaykbdd/default.nix
-+++ b/pkgs/tools/wayland/swaykbdd/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "swaykbdd";
--  version = "1.1";
-+  version = "1.2";
- 
-   src = fetchFromGitHub {
-     owner = "artemsen";
-     repo = "swaykbdd";
-     rev = "v${version}";
--    sha256 = "sha256-umYPVkkYeu6TyVkjDsVBsRZLYh8WyseCPdih85kTz6A=";
-+    sha256 = "sha256-QHNUIFJb5XYjUC07NQo96oD57nU8jd8sUW32iJSW+SU=";
-   };
- 
-   strictDeps = true;
+I recommend using a highlighted note block here. This has two advantages:
+1. It makes the whole thing easier to scan for what one wants (plain text, examples), may want (note), or should have to (warning) know.
+1. You save readers the cognitive overhead of filtering out grammatical devices like "note that" which carries no factual information but still has to go through language processing.

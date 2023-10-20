@@ -1,24 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] CUDA EULA references
-Date: Fri, 20 Oct 2023 09:38:31 +0000
-Message-ID: <261720.c1772406608@nixpkgs.nixlore.dev>
-In-Reply-To: <261720@nixpkgs.nixlore.dev>
-References: <261720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] passExtensions.pass-file: init at 1.0.0
+Date: Fri, 20 Oct 2023 09:39:58 +0000
+Message-ID: <262046.c1772408661@nixpkgs.nixlore.dev>
+In-Reply-To: <262046@nixpkgs.nixlore.dev>
+References: <262046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261720#issuecomment-1772406608
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262046#issuecomment-1772408661
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why put these in lib.licenses when they all apply to only a single package?
-
-I'd be more than happy to inline all of these definitions! The question is, is it the declared purpose of `lib.licenses` to be the comprehensive index of all licenses referenced in the repo?
-
-E.g. @AndersonTorres just above:
-> Well, if there are two possibilities, then it should be an extra entry on the licenses - something like nvidiaCudaRedistributable
-
-This is also how @tbenst populated their own [PR](https://github.com/NixOS/nixpkgs/pull/76233)
-
-P.S. It's not a single package, but a single recipe/expression reused for a bunch of packages 🙃
+@robert-manchester, thank you so much for your comments, I should learn more about Nix and NixOS (I use it only couple of months and this is my first experience of creating a package anywhere). Following your steps I was able to connect the extension to the main program, seems to work properly. I updated the commit according to your last suggestions.

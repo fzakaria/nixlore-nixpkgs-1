@@ -1,45 +1,51 @@
-From: "Misaka13514" <Misaka13514@gmail.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nuclei: 3.0.0 -> 3.0.1
-Date: Fri, 20 Oct 2023 00:23:22 +0000
-Message-ID: <262171.patch.06d24ae55721@nixpkgs.nixlore.dev>
-In-Reply-To: <262171@nixpkgs.nixlore.dev>
-References: <262171@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_mate.mate-indicator-applet:_Use_Ayatana_indicators_?= =?utf-8?q?instead,_fix_new-s=E2=80=A6?=
+Date: Fri, 20 Oct 2023 00:25:33 +0000
+Message-ID: <262172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262171/commits/06d24ae5572171457a54d7a5728177e6503e785f
-X-GitHub-Login: Misaka13514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262172
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/projectdiscovery/nuclei/compare/v3.0.0...v3.0.1
+…tyle indicator finding
 
-Changelog: https://github.com/projectdiscovery/nuclei/releases/tag/v3.0.1
+## Description of changes
+
+Lets `mate-indicator-applet` use installed Ayatana indicators by:
+
+- Switching from old Unity indicators library to new Ayatana indicators one
+- Fixing hardcoded paths in the code so the applet can find symlinked new-style indicators under `/run/current-system/sw/share/ayatana/indicators`
+
+![Bildschirmfoto_2023-10-20_01-54-41](https://github.com/NixOS/nixpkgs/assets/23431373/6b3ef164-a567-4602-99a9-b5596f3cb2f9)
+
 ---
- pkgs/tools/security/nuclei/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/security/nuclei/default.nix b/pkgs/tools/security/nuclei/default.nix
-index 0797b739ea58..ae6e1d78f6fa 100644
---- a/pkgs/tools/security/nuclei/default.nix
-+++ b/pkgs/tools/security/nuclei/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "nuclei";
--  version = "3.0.0";
-+  version = "3.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-0/eyMDEE6RGkvGwreMkbv0kk48U6yi0NCCz8kfA8svk=";
-+    hash = "sha256-5Z40wc8ihN2UR3DyMCaD0MOKpgbUQX0OJMyZw2gVNYM=";
-   };
- 
--  vendorHash = "sha256-9BNmrg5gaILlb9V7A/oHe74CHxwkCBP6ybkzYVFqNUk=";
-+  vendorHash = "sha256-CaeYAw7QU/KySFDSkUr4oHrG3wyPHxty3KCZ6zlPqIk=";
- 
-   subPackages = [
-     "cmd/nuclei/"
+I'm submitting this in case the MATE maintainer(s) are interested in it. I figured this out for https://github.com/NixOS/nixpkgs/pull/243476#discussion_r1366231486 - the switch to Ayatana indicators removes support for the old indicator system, which was too out-of-scope for that PR. And I don't use MATE myself, but I don't know if anyone is currently successfully using this applet for old Unity indicators? Could be made configurable if desired.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262172
+base-commit: d042a296139c6a111be3e3d5dc9ef6783b5e7c16

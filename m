@@ -1,44 +1,57 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lutris: 0.5.13 -> 0.5.14
-Date: Fri, 20 Oct 2023 12:00:30 +0000
-Message-ID: <262281@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lutris: 0.5.13 -> 0.5.14
+Date: Fri, 20 Oct 2023 12:00:31 +0000
+Message-ID: <262281.patch.e27d402ea4d8@nixpkgs.nixlore.dev>
+In-Reply-To: <262281@nixpkgs.nixlore.dev>
+References: <262281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262281/commits/e27d402ea4d8129cf5466bd49f3792358baa4f16
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/lutris/lutris/releases/tag/v0.5.14
-
-Fixed the tests failing, submitted upstream as https://github.com/lutris/lutris/pull/5086
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262281
-base-commit: 800965ce8c3d8d7abb91267886f6b43e37f2bf18
+ pkgs/applications/misc/lutris/default.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/lutris/default.nix b/pkgs/applications/misc/lutris/default.nix
+index 730737a8bbb6..044553bbaba8 100644
+--- a/pkgs/applications/misc/lutris/default.nix
++++ b/pkgs/applications/misc/lutris/default.nix
+@@ -1,6 +1,7 @@
+ { buildPythonApplication
+ , lib
+ , fetchFromGitHub
++, fetchpatch
+ 
+   # build inputs
+ , atk
+@@ -75,15 +76,24 @@ let
+ in
+ buildPythonApplication rec {
+   pname = "lutris-unwrapped";
+-  version = "0.5.13";
++  version = "0.5.14";
+ 
+   src = fetchFromGitHub {
+     owner = "lutris";
+     repo = "lutris";
+     rev = "v${version}";
+-    hash = "sha256-ectrfbIkPhIqfhkavDpBCNdLPnGQhCnfFYwTf2IxB50=";
++    hash = "sha256-h7oHFVqMJU1HuuUgh5oKXxr9uaIPHz7Q4gf8ONLzric=";
+   };
+ 
++  # Backport patch to fix a failing test
++  # FIXME: remove in next release
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/lutris/lutris/commit/1f1d554df3b38da64fc65557ad619e55e050641e.patch";
++      hash = "sha256-kVK1RX6T1ijffWVU7VEt2fR62QpvI6VZebiKPgEE/N8=";
++    })
++  ];
++
+   nativeBuildInputs = [ wrapGAppsHook gobject-introspection ];
+   buildInputs = [
+     atk

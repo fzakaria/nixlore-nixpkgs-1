@@ -1,26 +1,27 @@
-From: "TheMenko" <TheMenko@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_protontricks_1.10.1_=E2=86=92_1.10.5?=
-Date: Fri, 20 Oct 2023 23:36:08 +0000
-Message-ID: <262414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] konbucase: init at 4.1.1
+Date: Fri, 20 Oct 2023 23:36:11 +0000
+Message-ID: <262315.rc1367558769@nixpkgs.nixlore.dev>
+In-Reply-To: <262315.rc1367251837@nixpkgs.nixlore.dev>
+References: <262315@nixpkgs.nixlore.dev> <262315.rc1367251837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262414
-X-GitHub-Login: TheMenko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262315#discussion_r1367558769
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: protontricks
-- Latest released version: 1.10.5
-- Current version on the unstable channel: 1.10.1
-- Current version on the stable/release channel: 1.10.1
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+> diff --git a/pkgs/by-name/ko/konbucase/package.nix b/pkgs/by-name/ko/konbucase/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/ryonakano/konbucase";
+> +    description = "A case converting app suitable for coding or typing";
+> +    license = licenses.gpl3Only;
+> +    maintainers = with maintainers; [ galaxy ];
+> +    platforms = platforms.linux;
 
-@kira-bruneau 
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/262414
+OK, I changed it

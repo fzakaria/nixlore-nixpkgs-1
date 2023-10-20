@@ -1,37 +1,19 @@
-From: "Matt Moriarity" <matt@mattmoriarity.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beeper: 3.80.17 -> 3.82.8
-Date: Fri, 20 Oct 2023 23:03:42 +0000
-Message-ID: <262405.patch.b37ae846453c@nixpkgs.nixlore.dev>
-In-Reply-To: <262405@nixpkgs.nixlore.dev>
-References: <262405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haproxy: 2.9.2 -> 2.9.3; Enable QUIC support
+Date: Fri, 20 Oct 2023 23:03:45 +0000
+Message-ID: <262401.c1773491332@nixpkgs.nixlore.dev>
+In-Reply-To: <262401@nixpkgs.nixlore.dev>
+References: <262401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262405/commits/b37ae846453c12b190c477f8849c5d0dc37e66f6
-X-GitHub-Login: mjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262401#issuecomment-1773491332
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/beeper/default.nix        | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I saw #202922, but that is IMO not the way to go.
+OpenSSL 3.X is **not recommended** for HAProxy.
+As a direct quote from [SSL Library Support Wiki Page](https://github.com/haproxy/wiki/wiki/SSL-Libraries-Support-Status#openssl):
 
-diff --git a/pkgs/applications/networking/instant-messengers/beeper/default.nix b/pkgs/applications/networking/instant-messengers/beeper/default.nix
-index 7de11d943101..bd5b0d904cc7 100644
---- a/pkgs/applications/networking/instant-messengers/beeper/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/beeper/default.nix
-@@ -11,11 +11,11 @@
- }:
- let
-   pname = "beeper";
--  version = "3.80.17";
-+  version = "3.82.8";
-   name = "${pname}-${version}";
-   src = fetchurl {
--    url = "https://download.todesktop.com/2003241lzgn20jd/beeper-3.80.17-build-231010czwkkgnej.AppImage";
--    hash = "sha256-cfzfeM1czhZKz0HbbJw2PD3laJFg9JWppA2fKUb5szU=";
-+    url = "https://download.todesktop.com/2003241lzgn20jd/beeper-3.82.8-build-231019pq0po3woq.AppImage";
-+    hash = "sha256-tXPmTpbzWU+sUJHhyP2lexcAb33YmJnRaxX08G4CTaE=";
-   };
-   appimage = appimageTools.wrapType2 {
-     inherit version pname src;
+> At this point, **OpenSSL 3.x is basically only usable for personal sites**. Users seeking anything serious performance-wise will need to **stay on version 1.1.1 provided by their vendor** or to recompile one of the alternate libraries below.

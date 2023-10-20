@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] perlPackages.TestNeeds: 0.002006 -> 0.002010
-Date: Fri, 20 Oct 2023 14:02:08 +0000
-Message-ID: <262304.patch.3ed335c6b418@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] perlPackages.TestNoWarnings: 1.04 -> 1.06
+Date: Fri, 20 Oct 2023 14:02:09 +0000
+Message-ID: <262304.patch.e8a30238daa9@nixpkgs.nixlore.dev>
 In-Reply-To: <262304@nixpkgs.nixlore.dev>
 References: <262304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262304/commits/3ed335c6b418e97760fb7468391080a65d801aff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262304/commits/e8a30238daa941c45896c37e381970fed13ee8fa
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 4acedd6858d8..4fb8aca5c312 100644
+index 4fb8aca5c312..c19a6190817e 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -24727,10 +24727,10 @@ with self; {
+@@ -24754,10 +24754,10 @@ with self; {
  
-   TestNeeds = buildPerlPackage {
-     pname = "Test-Needs";
--    version = "0.002006";
-+    version = "0.002010";
+   TestNoWarnings = buildPerlPackage {
+     pname = "Test-NoWarnings";
+-    version = "1.04";
++    version = "1.06";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/H/HA/HAARG/Test-Needs-0.002006.tar.gz";
--      hash = "sha256-d/n/8MlsXgnzTQQWs1M8Mxn3zQux9/6PgHKtWfQz8OU=";
-+      url = "mirror://cpan/authors/id/H/HA/HAARG/Test-Needs-0.002010.tar.gz";
-+      hash = "sha256-kj/9x4/LqWYJdT5LriawugGGiT3kpjzVI24BLHyQ4gg=";
+-      url = "mirror://cpan/authors/id/A/AD/ADAMK/Test-NoWarnings-1.04.tar.gz";
+-      hash = "sha256-Y4pXZYyxGa8f5bFec9R8JUTc/vhK8Maxsul/CCAraGw=";
++      url = "mirror://cpan/authors/id/H/HA/HAARG/Test-NoWarnings-1.06.tar.gz";
++      hash = "sha256-wtxRFDt+tjIxIQ4n3yDSyDk3cuCjM1R+yLeiBe1i9zc=";
      };
      meta = {
-       description = "Skip tests when modules not available";
+       description = "Make sure you didn't emit any warnings while testing";

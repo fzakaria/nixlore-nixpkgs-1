@@ -1,19 +1,15 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] discord updates
-Date: Fri, 20 Oct 2023 13:56:36 +0000
-Message-ID: <262164.r1690101910@nixpkgs.nixlore.dev>
-In-Reply-To: <262164@nixpkgs.nixlore.dev>
-References: <262164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc: Reword the system switch chapter
+Date: Fri, 20 Oct 2023 13:58:27 +0000
+Message-ID: <262300.r1690105852@nixpkgs.nixlore.dev>
+In-Reply-To: <262300@nixpkgs.nixlore.dev>
+References: <262300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262164#pullrequestreview-1690101910
-X-GitHub-Login: Infinidoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262300#pullrequestreview-1690105852
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. `discord-canary` builds and runs properly in my testing.
-
-Reviewed-by: Infinidoge <Infinidoge@users.noreply.github.com>
+Apart from some small typos, looks good!

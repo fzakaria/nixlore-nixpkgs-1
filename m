@@ -1,50 +1,78 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] devdash: init at 0.5.0
-Date: Fri, 20 Oct 2023 16:37:54 +0000
-Message-ID: <262336@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] devdash: init at 0.5.0
+Date: Fri, 20 Oct 2023 16:37:55 +0000
+Message-ID: <262336.patch.65134c4b7fa4@nixpkgs.nixlore.dev>
+In-Reply-To: <262336@nixpkgs.nixlore.dev>
+References: <262336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262336/commits/65134c4b7fa4f4a694bbb07a4ed5197597b63285
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-New package:
-
-> Highly Configurable Terminal Dashboard for Developers and Creators
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- devdash
-
+Co-authored-by: Peder Bergebakken Sundt <pbsds@hotmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262336
-base-commit: d6400c8a2a27e8ba20971d72c76793b7c684f9ec
+ pkgs/by-name/de/devdash/package.nix | 52 +++++++++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
+ create mode 100644 pkgs/by-name/de/devdash/package.nix
+
+diff --git a/pkgs/by-name/de/devdash/package.nix b/pkgs/by-name/de/devdash/package.nix
+new file mode 100644
+index 000000000000..210a016277f6
+--- /dev/null
++++ b/pkgs/by-name/de/devdash/package.nix
+@@ -0,0 +1,52 @@
++{
++  lib
++, buildGoModule
++, fetchFromGitHub
++, nix-update-script
++, coreutils
++}:
++
++buildGoModule rec {
++  pname = "devdash";
++  version = "0.5.0";
++
++  src = fetchFromGitHub {
++    owner = "Phantas0s";
++    repo = "devdash";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-RUPpgMVl9Cm8uhztdfKnuQ6KdMn9m9PewlT59NnTSiY=";
++  };
++
++  vendorHash = "sha256-xuc8rAkyCInNFxs5itwabqBe4CPg/sAuhcTJsapx7Q8=";
++
++  ldflags = [
++    "-s -w"
++    "-X github.com/Phantas0s/devdash/cmd.current=${version}"
++    "-X github.com/Phantas0s/devdash/cmd.buildDate=1970-01-01-00:00:01"
++  ];
++
++  patchPhase = ''
++    runHook prePatch
++
++    shopt -s globstar
++    substituteInPlace **/*.go --replace '"/bin/' '"/usr/bin/env '
++    shopt -u globstar
++
++    runHook postPatch
++  '';
++
++  runtimeDependencies = [
++    coreutils
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Highly configurable terminal dashboard for developers and creators";
++    homepage = "https://github.com/Phantas0s/devdash";
++    changelog = "https://github.com/Phantas0s/devdash/blob/v${version}/CHANGELOG.md";
++    maintainers = with lib.maintainers; [ h7x4 ];
++    license = lib.licenses.asl20;
++    mainProgram = "devdash";
++  };
++}

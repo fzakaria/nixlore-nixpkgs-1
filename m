@@ -1,42 +1,44 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "AlecsFerra" <AlecsFerra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-23.05] {ungoogled-,}chromium: 118.0.5993.70 -> 118.0.5993.88, fix update.py
-Date: Fri, 20 Oct 2023 20:53:38 +0000
-Message-ID: <262316.c1773380314@nixpkgs.nixlore.dev>
-In-Reply-To: <262316@nixpkgs.nixlore.dev>
-References: <262316@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] albert: make albert run correctly under wayland
+Date: Fri, 20 Oct 2023 20:53:59 +0000
+Message-ID: <262377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262316#issuecomment-1773380314
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262377
+X-GitHub-Login: AlecsFerra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 262316` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+closes #246841
 
-  17 packages built:
+Caused by #174946
 
-- chromium
-- chromium.sandbox
-- fast-cli
-- google-chrome
-- netflix
-- playwright-test
-- puppeteer-cli
-- python310Packages.pytest-playwright
-- python310Packages.pytest-playwright.dist
-- python311Packages.pytest-playwright
-- python311Packages.pytest-playwright.dist
-- reveal-md
-- sharedown
-- ungoogled-chromium
-- ungoogled-chromium.sandbox
-- vhs
-- wayback
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-```
-nix-build -A stable -A ungoogled nixos/tests/chromium.nix 
-/nix/store/f01v8vz7s63wqgpbzdclhrzwp61jja6v-vm-test-run-chromium-stable
-/nix/store/fd2141zxfa6mb40qkjcr3py23klgm8xv-vm-test-run-chromium-ungoogled
-```
+GitHub: https://github.com/NixOS/nixpkgs/pull/262377
+base-commit: 56720599ce446fddaa63cfd3f2ca0824646de8d2

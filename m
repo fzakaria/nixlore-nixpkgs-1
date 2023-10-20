@@ -1,28 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "gesperon" <gesperon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: install-grub.sh: line 5: mktemp: command not found
-Date: Fri, 20 Oct 2023 13:21:44 +0000
-Message-ID: <262266.c1772732128@nixpkgs.nixlore.dev>
-In-Reply-To: <262266@nixpkgs.nixlore.dev>
-References: <262266@nixpkgs.nixlore.dev>
+Subject: Re: Chromium does not show file dialogs under Sway
+Date: Fri, 20 Oct 2023 13:24:14 +0000
+Message-ID: <262286.c1772735925@nixpkgs.nixlore.dev>
+In-Reply-To: <262286@nixpkgs.nixlore.dev>
+References: <262286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262266#issuecomment-1772732128
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262286#issuecomment-1772735925
+X-GitHub-Login: gesperon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I do, I have:
-```bash
-  ESP_MIRROR=$(mktemp -d)
-  cp -r /boot/efi/EFI $ESP_MIRROR
-  for i in /boot/efis/*; do
-  cp -r $ESP_MIRROR/EFI $i
-  done
-  rm -rf $ESP_MIRROR
-```
-
-I'll investigate why I put that there, I forgot...
-Might be part of the zfs install howto I followed, not sure...
-
-Still; it worked before, what would cause it to not work anymore?
+Good to know. I have it disabled, so with or without it does not make a difference at least for the file dialogs.

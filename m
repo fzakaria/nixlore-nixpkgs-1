@@ -1,45 +1,75 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "Artemis Tosini" <me@artem.ist>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] minimal-bootstrap: fix build in flakes
-Date: Fri, 20 Oct 2023 23:25:45 +0000
-Message-ID: <262410@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] minimal-bootstrap: fix build in flakes
+Date: Fri, 20 Oct 2023 23:25:46 +0000
+Message-ID: <262410.patch.76d0d657d6b3@nixpkgs.nixlore.dev>
+In-Reply-To: <262410@nixpkgs.nixlore.dev>
+References: <262410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262410/commits/76d0d657d6b351d5428af1de984a1a6782132683
 X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The minimal bootstrap sources currently rely on builtins.currentSystem, which is not available in restricted evaluation mode.
-
-## Description of changes
-
-Replace `builtins.currentSystem` with `hostPlatform.system` in bootstrap-sources.nix
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] i686-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The minimal bootstrap sources currently rely on builtins.currentSystem,
+which is not available in restricted evaluation mode.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262410
-base-commit: 7cd0bd5cbb0f2f1aa24d91f8efc74c6f4b72db91
+ .../minimal-bootstrap/stage0-posix/bootstrap-sources.nix      | 4 ++--
+ .../minimal-bootstrap/stage0-posix/make-bootstrap-sources.nix | 3 ++-
+ pkgs/top-level/all-packages.nix                               | 4 +++-
+ 3 files changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/bootstrap-sources.nix b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/bootstrap-sources.nix
+index a0663c9dbe4f..715d261eea4f 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/bootstrap-sources.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/bootstrap-sources.nix
+@@ -1,4 +1,4 @@
+-{
++{ hostPlatform
+ }:
+ 
+ rec {
+@@ -65,7 +65,7 @@ rec {
+   */
+   minimal-bootstrap-sources = derivation {
+     inherit name;
+-    system = builtins.currentSystem;
++    system = hostPlatform.system;
+     outputHashMode = "recursive";
+     inherit outputHashAlgo outputHash;
+ 
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/make-bootstrap-sources.nix b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/make-bootstrap-sources.nix
+index 381902cd2c12..6cc7cddb82af 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/make-bootstrap-sources.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/make-bootstrap-sources.nix
+@@ -12,12 +12,13 @@
+ #
+ 
+ { lib
++, hostPlatform
+ , fetchFromGitHub
+ , fetchpatch
+ }:
+ 
+ let
+-  expected = import ./bootstrap-sources.nix { };
++  expected = import ./bootstrap-sources.nix { inherit hostPlatform; };
+ in
+ 
+ fetchFromGitHub {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9a56cba3b54a..1333d3cf7e42 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28322,7 +28322,9 @@ with pkgs;
+     checkMeta = callPackage ../stdenv/generic/check-meta.nix { };
+   });
+   minimal-bootstrap-sources = callPackage ../os-specific/linux/minimal-bootstrap/stage0-posix/bootstrap-sources.nix { };
+-  make-minimal-bootstrap-sources = callPackage ../os-specific/linux/minimal-bootstrap/stage0-posix/make-bootstrap-sources.nix { };
++  make-minimal-bootstrap-sources = callPackage ../os-specific/linux/minimal-bootstrap/stage0-posix/make-bootstrap-sources.nix {
++    inherit (stdenv) hostPlatform;
++  };
+ 
+   mingetty = callPackage ../os-specific/linux/mingetty { };
+ 

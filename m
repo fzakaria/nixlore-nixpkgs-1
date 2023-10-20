@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] perlPackages.Plack: 1.0048 -> 1.0050
-Date: Fri, 20 Oct 2023 14:00:51 +0000
-Message-ID: <262304.patch.9c0fb05c69fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] perlPackages.PodChecker: 1.74 -> 1.75
+Date: Fri, 20 Oct 2023 14:00:52 +0000
+Message-ID: <262304.patch.8deff4db8905@nixpkgs.nixlore.dev>
 In-Reply-To: <262304@nixpkgs.nixlore.dev>
 References: <262304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262304/commits/9c0fb05c69fc606845e9f688b4c5300f510a5f8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262304/commits/8deff4db8905c401887f9b6c3b9d177fddb706c2
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 49720c9704ab..cbc1a2bfa446 100644
+index cbc1a2bfa446..657ded1f1a09 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -20053,10 +20053,10 @@ with self; {
+@@ -20728,10 +20728,10 @@ with self; {
  
-   Plack = buildPerlPackage {
-     pname = "Plack";
--    version = "1.0048";
-+    version = "1.0050";
+   PodChecker = buildPerlPackage {
+     pname = "Pod-Checker";
+-    version = "1.74";
++    version = "1.75";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/M/MI/MIYAGAWA/Plack-1.0048.tar.gz";
--      hash = "sha256-MPXyXhm0N4WRVqJSb2HKmrcI1Q1XMMJ5GJQDqr/lQqY=";
-+      url = "mirror://cpan/authors/id/M/MI/MIYAGAWA/Plack-1.0050.tar.gz";
-+      hash = "sha256-0mUa3oLrv/er4KOhifyTLa3Ed5GGzolGjlbQGJ6qbtQ=";
+-      url = "mirror://cpan/authors/id/M/MA/MAREKR/Pod-Checker-1.74.tar.gz";
+-      hash = "sha256-LiFirwqIYORXAxiGbsGO++ezf+uNmQs0hIuffFJKpYg=";
++      url = "mirror://cpan/authors/id/M/MA/MAREKR/Pod-Checker-1.75.tar.gz";
++      hash = "sha256-82O1dOxmCvbtvT5dTJ/8UVodRsvxx8ytmkbO0oh5wiE=";
      };
-     buildInputs = [ AuthenSimplePasswd CGIEmulatePSGI FileShareDirInstall HTTPRequestAsCGI HTTPServerSimplePSGI IOHandleUtil LWP LWPProtocolhttp10 LogDispatchArray MIMETypes TestMockTimeHiRes TestRequires TestSharedFork TestTCP ];
-     propagatedBuildInputs = [ ApacheLogFormatCompiler CookieBaker DevelStackTraceAsHTML FileShareDir FilesysNotifySimple HTTPEntityParser HTTPHeadersFast HTTPMessage TryTiny ];
+     meta = {
+       description = "Verifies POD documentation contents for compliance with the POD format specifications";

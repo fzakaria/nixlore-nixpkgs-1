@@ -1,66 +1,40 @@
-From: "gesperon" <gesperon@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Chromium does not show file dialogs under Sway
-Date: Fri, 20 Oct 2023 12:26:51 +0000
-Message-ID: <262286@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bundler: 2.4.20 -> 2.4.21
+Date: Fri, 20 Oct 2023 12:35:41 +0000
+Message-ID: <262287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262286
-X-GitHub-Login: gesperon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262287
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Chromium does not show file dialogs under sway.  `/run/current-system/sw/share/xdg-desktop-portal/portals/gtk.portal` has:
-```
+## Description of changes
 
-[portal]
-DBusName=org.freedesktop.impl.portal.desktop.gtk
-Interfaces=org.freedesktop.impl.portal.FileChooser;org.freedesktop.impl.portal.Print;org.freedesktop.impl.portal.Notification;org.freedesktop.impl.portal.Inhibit;org.freedesktop.impl.portal.Access;org.freedesktop.impl.portal.Account;org.freedesktop.impl.portal.Email;org.freedesktop.impl.portal.DynamicLauncher;org.freedesktop.impl.portal.Lockdown;
-UseIn=gnome
-``` 
+## Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Have Gnome, Sway and Chromium installed (I am also running gdm and i3).
-2. Login into a Sway session.
-3. Launch Chromium and try to "Save as" an image or page. Or try to upload a file somewhere.
-4. The file dialog won't show up.
-
-### Expected behavior
-For a file dialog to show up.
-
-### Additional context
-I temporally fixed this behavior on my local PC forcing `UseIn=gnome;sway`:
-```
-nixpkgs.overlays = [ (self: super: {
-  xdg-desktop-portal-gtk = super.xdg-desktop-portal-gtk.overrideAttrs {
-    postInstall = ''
-      sed -i 's/UseIn=gnome/UseIn=gnome;sway/' $out/share/xdg-desktop-portal/portals/gtk.portal
-    '';
-  };
-} ) ];
-```
-
-but this is really ugly and dirty.
-
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-> nix-shell -p nix-info --run "nix-info -m"                                                                                                                                                                                                                                4m 39s todo 8
- - system: `"x86_64-linux"`
- - host os: `Linux 6.5.7, NixOS, 23.11 (Tapir), 23.11.20231019.8d77279`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.1`
- - channels(root): `"home-manager, nixos, nixpkgs, sops-nix"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-EDIT: 
-running: Chromium Version 118.0.5993.70 (Official Build) (64-bit) from `/nix/store/ykq2may73q4gvw6rdbrsngdnw98cwpbg-chromium-118.0.5993.70/bin/chromium`  (in case someone needs to compare hash).
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/262286
+GitHub: https://github.com/NixOS/nixpkgs/pull/262287
+base-commit: b0ec8bbe1d865a03e241ebe9e44ea54324c470d2

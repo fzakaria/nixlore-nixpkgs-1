@@ -1,15 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bruno: package from source
-Date: Fri, 20 Oct 2023 21:15:42 +0000
-Message-ID: <261139.c1773404573@nixpkgs.nixlore.dev>
-In-Reply-To: <261139@nixpkgs.nixlore.dev>
-References: <261139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Resurrect ddclient
+Date: Fri, 20 Oct 2023 21:49:18 +0000
+Message-ID: <261241.merged.1697838558@nixpkgs.nixlore.dev>
+In-Reply-To: <261241@nixpkgs.nixlore.dev>
+References: <261241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261139#issuecomment-1773404573
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261241
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 261139` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Merged into master as 5c78e5b4aa516bd7c34718e219abfefe6bc62e55.

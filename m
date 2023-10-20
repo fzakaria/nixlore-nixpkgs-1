@@ -1,66 +1,40 @@
-From: "seberm" <seberm@users.noreply.github.com>
+From: "alejandrosame" <alejandrosame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: deluge: deployment activation is failing when setting up the systemd-tmpfiles
-Date: Fri, 20 Oct 2023 13:05:10 +0000
-Message-ID: <262295@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Release notes generator
+Date: Fri, 20 Oct 2023 13:05:31 +0000
+Message-ID: <262296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262295
-X-GitHub-Login: seberm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262296
+X-GitHub-Login: alejandrosame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-My deluge deployment is failing when setting up the systemd-tmpfiles for `/mnt/downloads/deluge` (move_completed_path) and `/mnt/downloads/deluge/.incomplete` (download_location).
+## Description of changes
 
-The `/mnt/downloads` directory is mounted using NFS.
-```console
-$ mount | grep downloads
-hostname:/mnt/disk/downloads on /mnt/downloads type nfs4 (rw,relatime,vers=4.2,rsize=1048576,wsize=1048576,namlen=255,hard,proto=tcp,timeo=60,retrans=2,sec=sys,clientaddr=<addr>,local_lock=none,addr=<addr>)
-```
-```console
-$ ls -alhd /mnt/downloads/deluge
-drwxrwsr-x 28 deluge deluge 4.0K Oct 20 13:53 /mnt/downloads/deluge
-```
-```console
-$ colmena apply --on @prod
-...
-[ERROR]   stdout) setting up /etc...
-[ERROR]   stderr) reloading user units for root...
-[ERROR]   stderr) setting up tmpfiles
-[ERROR]   stderr) fchmod() of /mnt/downloads/deluge failed: Operation not permitted
-[ERROR]   stderr) fchmod() of /mnt/downloads/deluge/.incomplete failed: Operation not permitted
-[ERROR]  failure) Child process exited with error code: 3
-```
-### Steps To Reproduce
-By running `systemd-tmpfiles --create ` on a target host.
-```console
-$ systemd-tmpfiles --create
-fchmod() of /mnt/downloads/deluge failed: Operation not permitted
-fchmod() of /mnt/downloads/deluge/.incomplete failed: Operation not permitted
-```
-### Expected behavior
-The operation should not fail or I should be at least able to influence the behavior - I want to keep the permissions unchanged.
+## Things done
 
-If this should not be possible, could you please help me find some kind of workaround (e.g. overlay?) to not add these directories under the `systemd.tmpfiles.rules`?
-
-### Additional context
-Problematic lines in the deluge module:
-- https://github.com/NixOS/nixpkgs/blob/nixos-23.05/nixos/modules/services/torrent/deluge.nix#L200C5-L200C31
-
-### Notify maintainers
-@domenkozar @ebzzry
-
-### Metadata
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.58, NixOS, 23.05 (Stoat)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.6`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/262295
+GitHub: https://github.com/NixOS/nixpkgs/pull/262296
+base-commit: 4c56e390e88a88c2aaddbb6230fffd04e9968d8b

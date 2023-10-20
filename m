@@ -1,42 +1,41 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fetchdocker: fix missing lib
-Date: Fri, 20 Oct 2023 09:46:40 +0000
-Message-ID: <262253@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fetchdocker: fix missing lib
+Date: Fri, 20 Oct 2023 09:46:41 +0000
+Message-ID: <262253.patch.4b0c26515326@nixpkgs.nixlore.dev>
+In-Reply-To: <262253@nixpkgs.nixlore.dev>
+References: <262253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262253/commits/4b0c26515326d30faeefa7f4de5d82e21f235429
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regression from https://github.com/NixOS/nixpkgs/pull/214996
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262253
-base-commit: 9c30003e04cdf34d54f2e3995b32558c0d5d4d7f
+ pkgs/build-support/fetchdocker/credentials.nix     | 1 +
+ pkgs/build-support/fetchdocker/generic-fetcher.nix | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/fetchdocker/credentials.nix b/pkgs/build-support/fetchdocker/credentials.nix
+index da1984832684..f8a229ccb6bb 100644
+--- a/pkgs/build-support/fetchdocker/credentials.nix
++++ b/pkgs/build-support/fetchdocker/credentials.nix
+@@ -1,3 +1,4 @@
++{ lib }:
+ # We provide three paths to get the credentials into the builder's
+ # environment:
+ #
+diff --git a/pkgs/build-support/fetchdocker/generic-fetcher.nix b/pkgs/build-support/fetchdocker/generic-fetcher.nix
+index 6a7b977db29f..95b193490a82 100644
+--- a/pkgs/build-support/fetchdocker/generic-fetcher.nix
++++ b/pkgs/build-support/fetchdocker/generic-fetcher.nix
+@@ -1,7 +1,7 @@
+ { stdenv, lib, haskellPackages, writeText, gawk }:
+ let
+   awk                   = "${gawk}/bin/awk";
+-  dockerCredentialsFile = import ./credentials.nix;
++  dockerCredentialsFile = import ./credentials.nix { inherit lib; };
+ in
+ { fetcher
+ , name

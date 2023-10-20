@@ -1,15 +1,22 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scrypt: 1.3.1 -> 1.3.2
-Date: Fri, 20 Oct 2023 18:44:10 +0000
-Message-ID: <262016.merged.1697827450@nixpkgs.nixlore.dev>
-In-Reply-To: <262016@nixpkgs.nixlore.dev>
-References: <262016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Avoid Two Sets of systemd Binaries in System Closure
+Date: Fri, 20 Oct 2023 20:01:20 +0000
+Message-ID: <261798.rc1367441131@nixpkgs.nixlore.dev>
+In-Reply-To: <261798.patch.36eff4f43199@nixpkgs.nixlore.dev>
+References: <261798@nixpkgs.nixlore.dev> <261798.patch.36eff4f43199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262016
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261798#discussion_r1367441131
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f05e09aa74534bc4017f9d0a83d715ef26e2e1f9.
+> diff --git a/pkgs/development/tools/build-managers/meson/setup-hook.sh b/pkgs/development/tools/build-managers/meson/setup-hook.sh
+> @@ -38,6 +38,11 @@ mesonConfigurePhase() {
+>      runHook postConfigure
+>  }
+>  
+> +if [ -z "${dontUseMesonConfigure-}" -a -z "${configurePhase-}" ]; then
+
+Avoid stylistical reformatting

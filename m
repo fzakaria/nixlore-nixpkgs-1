@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hifile: init at 0.9.9.5
-Date: Fri, 20 Oct 2023 20:19:26 +0000
-Message-ID: <261888.r1690853057@nixpkgs.nixlore.dev>
-In-Reply-To: <261888@nixpkgs.nixlore.dev>
-References: <261888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.05] thunderbird*: 115.3.1 -> 115.3.2
+Date: Fri, 20 Oct 2023 21:05:57 +0000
+Message-ID: <261766.merged.1697835957@nixpkgs.nixlore.dev>
+In-Reply-To: <261766@nixpkgs.nixlore.dev>
+References: <261766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261888#pullrequestreview-1690853057
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261766
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-sadly we don't build from source
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into release-23.05 as bab8cdf3a71fb5979394b70a791c78e4af3803c9.

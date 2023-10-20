@@ -1,42 +1,54 @@
-From: "chayleaf" <chayleaf@users.noreply.github.com>
+From: "chayleaf" <chayleaf-git@pavluk.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/akkoma: add services.akkoma.dist.extraFlags
-Date: Fri, 20 Oct 2023 10:44:33 +0000
-Message-ID: <262265@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/akkoma: add services.akkoma.dist.extraFlags
+Date: Fri, 20 Oct 2023 10:44:34 +0000
+Message-ID: <262265.patch.e2b6ff83847e@nixpkgs.nixlore.dev>
+In-Reply-To: <262265@nixpkgs.nixlore.dev>
+References: <262265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262265/commits/e2b6ff83847e2acf1e16cced9ecd54329bff013e
 X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 This allows configuring Erlang flags
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262265
-base-commit: d7dc055d8938ed009954b0f2035759d7852af494
+ nixos/modules/services/web-apps/akkoma.nix | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/akkoma.nix b/nixos/modules/services/web-apps/akkoma.nix
+index 8d1775258612..eaee70c712bb 100644
+--- a/nixos/modules/services/web-apps/akkoma.nix
++++ b/nixos/modules/services/web-apps/akkoma.nix
+@@ -282,11 +282,11 @@ let
+         AKKOMA_CONFIG_PATH="$RUNTIME_DIRECTORY/config.exs" \
+         ERL_EPMD_ADDRESS="${cfg.dist.address}" \
+         ERL_EPMD_PORT="${toString cfg.dist.epmdPort}" \
+-        ERL_FLAGS="${concatStringsSep " " [
+-          "-kernel inet_dist_use_interface '${erlAddr cfg.dist.address}'"
+-          "-kernel inet_dist_listen_min ${toString cfg.dist.portMin}"
+-          "-kernel inet_dist_listen_max ${toString cfg.dist.portMax}"
+-        ]}" \
++        ERL_FLAGS=${lib.escapeShellArg (lib.escapeShellArgs ([
++          "-kernel" "inet_dist_use_interface" (erlAddr cfg.dist.address)
++          "-kernel" "inet_dist_listen_min" (toString cfg.dist.portMin)
++          "-kernel" "inet_dist_listen_max" (toString cfg.dist.portMax)
++        ] ++ cfg.dist.extraFlags))} \
+         RELEASE_COOKIE="$(<"$RUNTIME_DIRECTORY/cookie")" \
+         RELEASE_NAME="akkoma" \
+           exec "${cfg.package}/bin/$(basename "$0")" "$@"
+@@ -553,6 +553,13 @@ in {
+           description = mdDoc "TCP port to bind Erlang Port Mapper Daemon to.";
+         };
+ 
++        extraFlags = mkOption {
++          type = with types; listOf str;
++          default = [ ];
++          description = mdDoc "Extra flags to pass to Erlang";
++          example = [ "+sbwt" "none" "+sbwtdcpu" "none" "+sbwtdio" "none" ];
++        };
++
+         portMin = mkOption {
+           type = types.port;
+           default = 49152;

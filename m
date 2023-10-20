@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] perlPackages.PodElemental: 0.103005 -> 0.103006
-Date: Fri, 20 Oct 2023 14:00:54 +0000
-Message-ID: <262304.patch.3421c965d0ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] perlPackages.PodElementalPerlMunger: 0.200006 -> 0.200007
+Date: Fri, 20 Oct 2023 14:00:55 +0000
+Message-ID: <262304.patch.4d00865acb4c@nixpkgs.nixlore.dev>
 In-Reply-To: <262304@nixpkgs.nixlore.dev>
 References: <262304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262304/commits/3421c965d0ae58cdcc33f6f30b9c121fe226aa81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262304/commits/4d00865acb4cc8e7c2d1c5a097d359fe6b440156
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index b0099a10f98b..4bb2548231f7 100644
+index 4bb2548231f7..300409e3c6f0 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -20772,10 +20772,10 @@ with self; {
+@@ -20788,10 +20788,10 @@ with self; {
  
-   PodElemental = buildPerlPackage {
-     pname = "Pod-Elemental";
--    version = "0.103005";
-+    version = "0.103006";
+   PodElementalPerlMunger = buildPerlPackage {
+     pname = "Pod-Elemental-PerlMunger";
+-    version = "0.200006";
++    version = "0.200007";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/R/RJ/RJBS/Pod-Elemental-0.103005.tar.gz";
--      hash = "sha256-gkM27BgybjuXDngVkis5IbCoIdLuDlCwxbK8Mn+ZYV4=";
-+      url = "mirror://cpan/authors/id/R/RJ/RJBS/Pod-Elemental-0.103006.tar.gz";
-+      hash = "sha256-dQw6edjhgkdYpu99LdB33N3KUDVCuMNOzNWsu3edxCM=";
+-      url = "mirror://cpan/authors/id/R/RJ/RJBS/Pod-Elemental-PerlMunger-0.200006.tar.gz";
+-      hash = "sha256-Cf07XVMRlDegHc7Wa0Lq/c1TiVs8MqKw94Hzb9oPZls=";
++      url = "mirror://cpan/authors/id/R/RJ/RJBS/Pod-Elemental-PerlMunger-0.200007.tar.gz";
++      hash = "sha256-UYleTEGgeere+fJPXcSOMkWlwG40BO15yF+lzv63lak=";
      };
-     buildInputs = [ TestDeep TestDifferences ];
-     propagatedBuildInputs = [ MooseXTypes PodEventual StringRewritePrefix StringTruncate ];
+     buildInputs = [ TestDifferences ];
+     propagatedBuildInputs = [ PPI PodElemental ];

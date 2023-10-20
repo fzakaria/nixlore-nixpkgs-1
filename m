@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] CUDA EULA references
-Date: Fri, 20 Oct 2023 09:45:28 +0000
-Message-ID: <261720.c1772416458@nixpkgs.nixlore.dev>
-In-Reply-To: <261720@nixpkgs.nixlore.dev>
-References: <261720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] passExtensions.pass-file: init at 1.0.0
+Date: Fri, 20 Oct 2023 10:11:15 +0000
+Message-ID: <262046.r1689700317@nixpkgs.nixlore.dev>
+In-Reply-To: <262046@nixpkgs.nixlore.dev>
+References: <262046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261720#issuecomment-1772416458
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262046#pullrequestreview-1689700317
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, okay. I don't think single-package licenses necessarily need to live in lib.licenses, but it ends up being multiple packages it definitely makes sense for them to be in lib.licenses.
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

@@ -1,15 +1,17 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scheme-manpages: unstable-2023-08-13 -> unstable-2023-08-27
-Date: Fri, 20 Oct 2023 10:41:07 +0000
-Message-ID: <262013.merged.1697798467@nixpkgs.nixlore.dev>
-In-Reply-To: <262013@nixpkgs.nixlore.dev>
-References: <262013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redis: 7.2.1 -> 7.2.2
+Date: Fri, 20 Oct 2023 10:44:57 +0000
+Message-ID: <261869.r1689762518@nixpkgs.nixlore.dev>
+In-Reply-To: <261869@nixpkgs.nixlore.dev>
+References: <261869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261869#pullrequestreview-1689762518
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7dc055d8938ed009954b0f2035759d7852af494.
+Approved.
+
+Reviewed-by: marsam <marsam@users.noreply.github.com>

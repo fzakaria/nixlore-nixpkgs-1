@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] perlPackages.TestRoutine: 0.027 -> 0.031
-Date: Fri, 20 Oct 2023 14:02:12 +0000
-Message-ID: <262304.patch.096a5198d573@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] perlPackages.TestScript: 1.26 -> 1.29
+Date: Fri, 20 Oct 2023 14:02:13 +0000
+Message-ID: <262304.patch.b0b3bd6ac376@nixpkgs.nixlore.dev>
 In-Reply-To: <262304@nixpkgs.nixlore.dev>
 References: <262304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262304/commits/096a5198d573feb798bf74a5b3895f7edd25229d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262304/commits/b0b3bd6ac376d6e21179a64585a534a82d41dac9
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 70578e192e54..fea730eab504 100644
+index fea730eab504..fea44b93f9ff 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -24983,10 +24983,10 @@ with self; {
+@@ -25132,10 +25132,10 @@ with self; {
  
-   TestRoutine = buildPerlPackage {
-     pname = "Test-Routine";
--    version = "0.027";
-+    version = "0.031";
+   TestScript = buildPerlPackage {
+     pname = "Test-Script";
+-    version = "1.26";
++    version = "1.29";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/R/RJ/RJBS/Test-Routine-0.027.tar.gz";
--      hash = "sha256-utQOEupgikPogy9W5BqLSfNmN7L5wz3pQcdfsUEY01g=";
-+      url = "mirror://cpan/authors/id/R/RJ/RJBS/Test-Routine-0.031.tar.gz";
-+      hash = "sha256-f9kp7TPyVMoJkCJQGSYInHeU71d7uoYHbn2YFlYPXAc=";
+-      url = "mirror://cpan/authors/id/P/PL/PLICEASE/Test-Script-1.26.tar.gz";
+-      hash = "sha256-bUIjeuzi8NxB+mZTN5V0Z0BhhI8CCs1NY962uBtac7c=";
++      url = "mirror://cpan/authors/id/P/PL/PLICEASE/Test-Script-1.29.tar.gz";
++      hash = "sha256-iS5+bB6nsWcQkJlCz1wL2rcO7i79SqnBbqlS4rkPiVA=";
      };
-     buildInputs = [ TestAbortable TestFatal ];
-     propagatedBuildInputs = [ Moose namespaceautoclean ];
+ 
+     buildInputs = [ Test2Suite ];

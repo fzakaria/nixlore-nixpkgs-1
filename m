@@ -1,27 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] haskell-language-server: allow specifying a set of formatters that should be included
-Date: Fri, 20 Oct 2023 10:51:05 +0000
-Message-ID: <261848.rc1366817242@nixpkgs.nixlore.dev>
-In-Reply-To: <261848.rc1366230328@nixpkgs.nixlore.dev>
-References: <261848@nixpkgs.nixlore.dev> <261848.rc1366230328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shairport-sync: 4.3.1 -> 4.3.2
+Date: Fri, 20 Oct 2023 10:56:34 +0000
+Message-ID: <262050.merged.1697799394@nixpkgs.nixlore.dev>
+In-Reply-To: <262050@nixpkgs.nixlore.dev>
+References: <262050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261848#discussion_r1366817242
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262050
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix b/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix
-> @@ -13,9 +78,44 @@
-> [...]
-> +      # remove nulls from a list
-> +      stripNulls = lib.filter (x: x != null);
-> +
-> +      # remove all unwanted dependencies of formatters we don’t want
-> +      stripDeps = overrideCabal (drv: {
-> +        libraryHaskellDepends = lib.pipe (drv.libraryHaskellDepends or []) [
-> +          stripNulls
-> +          (nullElems (dep: lib.elem dep.pname deps))
-
-did that
+Merged into master as 8fd2b87b95c1e6110f3d2e252aa843670417d51d.

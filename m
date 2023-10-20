@@ -1,17 +1,153 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flip: init at 1.2
-Date: Fri, 20 Oct 2023 14:04:36 +0000
-Message-ID: <262183.r1690119959@nixpkgs.nixlore.dev>
-In-Reply-To: <262183@nixpkgs.nixlore.dev>
-References: <262183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python310Packages.{jax,jaxlib,jaxlib-bin}: 0.4.18 -> 0.4.19
+Date: Fri, 20 Oct 2023 14:04:59 +0000
+Message-ID: <262149.c1772803270@nixpkgs.nixlore.dev>
+In-Reply-To: <262149@nixpkgs.nixlore.dev>
+References: <262149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262183#pullrequestreview-1690119959
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262149#issuecomment-1772803270
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Yeah ! Everything builds !
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Result of `nixpkgs-review pr 262149` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages marked as broken and skipped:
+
+- python310Packages.treeo
+- python310Packages.treeo.dist
+- python311Packages.treeo
+- python311Packages.treeo.dist
+
+  126 packages built:
+
+- libretranslate (python310Packages.libretranslate)
+- libretranslate.dist (python310Packages.libretranslate.dist)
+- python310Packages.aeppl
+- python310Packages.aeppl.dist
+- python310Packages.aesara
+- python310Packages.aesara.dist
+- python310Packages.argos-translate-files
+- python310Packages.argos-translate-files.dist
+- python310Packages.argostranslate
+- python310Packages.argostranslate.dist
+- python310Packages.arviz
+- python310Packages.arviz.dist
+- python310Packages.augmax
+- python310Packages.augmax.dist
+- python310Packages.bambi
+- python310Packages.bambi.dist
+- python310Packages.blackjax
+- python310Packages.blackjax.dist
+- python310Packages.chex
+- python310Packages.chex.dist
+- python310Packages.ctranslate2
+- python310Packages.ctranslate2.dist
+- python310Packages.dm-haiku
+- python310Packages.dm-haiku.dist
+- python310Packages.dm-haiku.testsout
+- python310Packages.equinox
+- python310Packages.equinox.dist
+- python310Packages.faster-whisper
+- python310Packages.faster-whisper.dist
+- python310Packages.gymnasium
+- python310Packages.gymnasium.dist
+- python310Packages.jax
+- python310Packages.jax.dist
+- python310Packages.jaxlib (python310Packages.jaxlib-build ,python310Packages.jaxlibWithoutCuda)
+- python310Packages.jaxlib-bin
+- python310Packages.jaxlib-bin.dist
+- python310Packages.jaxlib.dist (python310Packages.jaxlib-build.dist ,python310Packages.jaxlibWithoutCuda.dist)
+- python310Packages.jaxlibWithCuda
+- python310Packages.jaxlibWithCuda.dist
+- python310Packages.jaxopt
+- python310Packages.jaxopt.dist
+- python310Packages.jmp
+- python310Packages.jmp.dist
+- python310Packages.numpyro
+- python310Packages.numpyro.dist
+- python310Packages.objax
+- python310Packages.objax.dist
+- python310Packages.optax
+- python310Packages.optax.dist
+- python310Packages.optax.testsout
+- python310Packages.pymc
+- python310Packages.pymc.dist
+- python310Packages.pytensor
+- python310Packages.pytensor.dist
+- python310Packages.skrl
+- python310Packages.skrl.dist
+- python310Packages.tensorflow-bin
+- python310Packages.tensorflow-bin.dist
+- python310Packages.translatehtml
+- python310Packages.translatehtml.dist
+- python311Packages.aeppl
+- python311Packages.aeppl.dist
+- python311Packages.aesara
+- python311Packages.aesara.dist
+- python311Packages.argos-translate-files
+- python311Packages.argos-translate-files.dist
+- python311Packages.argostranslate
+- python311Packages.argostranslate.dist
+- python311Packages.arviz
+- python311Packages.arviz.dist
+- python311Packages.augmax
+- python311Packages.augmax.dist
+- python311Packages.bambi
+- python311Packages.bambi.dist
+- python311Packages.blackjax
+- python311Packages.blackjax.dist
+- python311Packages.chex
+- python311Packages.chex.dist
+- python311Packages.ctranslate2
+- python311Packages.ctranslate2.dist
+- python311Packages.dm-haiku
+- python311Packages.dm-haiku.dist
+- python311Packages.dm-haiku.testsout
+- python311Packages.equinox
+- python311Packages.equinox.dist
+- python311Packages.faster-whisper
+- python311Packages.faster-whisper.dist
+- python311Packages.gymnasium
+- python311Packages.gymnasium.dist
+- python311Packages.jax
+- python311Packages.jax.dist
+- python311Packages.jaxlib (python311Packages.jaxlib-build ,python311Packages.jaxlibWithoutCuda)
+- python311Packages.jaxlib.dist (python311Packages.jaxlib-build.dist ,python311Packages.jaxlibWithoutCuda.dist)
+- python311Packages.jaxlibWithCuda
+- python311Packages.jaxlibWithCuda.dist
+- python311Packages.jaxopt
+- python311Packages.jaxopt.dist
+- python311Packages.jmp
+- python311Packages.jmp.dist
+- python311Packages.libretranslate
+- python311Packages.libretranslate.dist
+- python311Packages.numpyro
+- python311Packages.numpyro.dist
+- python311Packages.objax
+- python311Packages.objax.dist
+- python311Packages.optax
+- python311Packages.optax.dist
+- python311Packages.optax.testsout
+- python311Packages.pymc
+- python311Packages.pymc.dist
+- python311Packages.pytensor
+- python311Packages.pytensor.dist
+- python311Packages.skrl
+- python311Packages.skrl.dist
+- python311Packages.tensorflow-bin
+- python311Packages.tensorflow-bin.dist
+- python311Packages.translatehtml
+- python311Packages.translatehtml.dist
+- tts
+- tts.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+- wyoming-faster-whisper
+- wyoming-faster-whisper.dist
+- wyoming-openwakeword
+- wyoming-openwakeword.dist

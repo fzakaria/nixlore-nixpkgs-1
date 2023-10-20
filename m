@@ -1,17 +1,30 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "paveloom" <paveloom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Migrate from gcc 12 to gcc 13 as a default
-Date: Fri, 20 Oct 2023 08:29:57 +0000
-Message-ID: <262225.c1772306372@nixpkgs.nixlore.dev>
-In-Reply-To: <262225@nixpkgs.nixlore.dev>
-References: <262225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresqlPackages.tsja: init at 0.5.0
+Date: Fri, 20 Oct 2023 08:31:25 +0000
+Message-ID: <262224.rc1366653189@nixpkgs.nixlore.dev>
+In-Reply-To: <262224.patch.47646a34bae8@nixpkgs.nixlore.dev>
+References: <262224@nixpkgs.nixlore.dev> <262224.patch.47646a34bae8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262225#issuecomment-1772306372
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262224#discussion_r1366653189
+X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This certainly won't make it to NixOS 23.11.
+> diff --git a/pkgs/servers/sql/postgresql/ext/tsja.nix b/pkgs/servers/sql/postgresql/ext/tsja.nix
+> @@ -0,0 +1,39 @@
+> +{ lib
+> +, stdenv
+> +, postgresql
+> +, mecab
+> +}:
 
-Usual porting reference: https://gcc.gnu.org/gcc-13/porting_to.html
+```suggestion
+{ lib
+, stdenv
+, fetchurl
+
+, mecab
+, postgresql
+```

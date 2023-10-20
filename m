@@ -1,40 +1,63 @@
 From: "scalavision" <scalavision@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deeptools: 3.5.1 -> 3.5.4
-Date: Fri, 20 Oct 2023 14:32:35 +0000
-Message-ID: <262311@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deeptools: 3.5.1 -> 3.5.4
+Date: Fri, 20 Oct 2023 14:32:36 +0000
+Message-ID: <262311.patch.9fd3ea0f76e7@nixpkgs.nixlore.dev>
+In-Reply-To: <262311@nixpkgs.nixlore.dev>
+References: <262311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262311/commits/9fd3ea0f76e7b20a5a2331eddaeffcfaf097c098
 X-GitHub-Login: scalavision
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262311
-base-commit: 84211330c87b7dea42044892dcc3cf6407142764
+ .../science/biology/deeptools/default.nix             | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/science/biology/deeptools/default.nix b/pkgs/applications/science/biology/deeptools/default.nix
+index eaf0b5932726..a199e41d50aa 100644
+--- a/pkgs/applications/science/biology/deeptools/default.nix
++++ b/pkgs/applications/science/biology/deeptools/default.nix
+@@ -2,15 +2,17 @@
+ with python.pkgs;
+ buildPythonApplication rec {
+   pname = "deepTools";
+-  version = "3.5.1";
++  version = "3.5.4";
+ 
+   src = fetchFromGitHub {
+     owner = "deeptools";
+     repo = "deepTools";
+     rev = version;
+-    sha256 = "07v8vb2x4b0mgw0mvcj91vj1fqbcwizwsniysl2cvmv93gad8gbp";
++    sha256 = "sha256-A8YdlMptmJyxWW0EYLjXFIWjIO/mttEC7VYdlCe9MaI=";
+   };
+ 
++  format = "pyproject";
++
+   propagatedBuildInputs = [
+     numpy
+     numpydoc
+@@ -21,9 +23,10 @@ buildPythonApplication rec {
+     matplotlib
+     plotly
+     deeptoolsintervals
++    importlib-metadata
+   ];
+ 
+-  nativeCheckInputs = [ nose ];
++  nativeCheckInputs = [ pytest ];
+ 
+   meta = with lib; {
+     homepage = "https://deeptools.readthedocs.io/en/develop";
+@@ -36,7 +39,7 @@ buildPythonApplication rec {
+       publication-ready visualizations to identify enrichments and for functional
+       annotations of the genome.
+     '';
+-    license = licenses.gpl3;
++    license = with licenses; [ mit bsd3 ];
+     maintainers = with maintainers; [ scalavision ];
+   };
+ }

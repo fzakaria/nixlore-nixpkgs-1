@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "knightpp" <knightpp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.CryptPassphraseBcrypt: 0.001 -> 0.007
-Date: Fri, 20 Oct 2023 08:46:46 +0000
-Message-ID: <262098.c1772331226@nixpkgs.nixlore.dev>
-In-Reply-To: <262098@nixpkgs.nixlore.dev>
-References: <262098@nixpkgs.nixlore.dev>
+Subject: go-mockery is not overridable because of rec attrset
+Date: Fri, 20 Oct 2023 08:53:48 +0000
+Message-ID: <262237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262098#issuecomment-1772331226
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262237
+X-GitHub-Login: knightpp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like there has been an issue in Github, I deleted one of my comment (the previous one with @GrahamcOfBorg) and it deleted yours ! Weird !!!
+## Issue description
+See https://vid.bina.me/tools/nix/nix-set-laziness/ for context on rec attrset laziness.
+
+I propose moving version argument up to the top-level arguments of `go-mockery/default.nix`, which then will be easily overridable by using `go-mockery.override { version = "vN.N.N"; }`. I'm not aware of other ways to fix this.
+
+### Steps to reproduce
+Try to override version of the package, which produces binary with incorrect version.
+
+## Technical details
+
+## Package maintainer
+@cideM
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/262237

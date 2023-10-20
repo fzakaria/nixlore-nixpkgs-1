@@ -1,40 +1,38 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nftables: 1.0.8 -> 1.0.9
-Date: Fri, 20 Oct 2023 11:04:14 +0000
-Message-ID: <262270@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nftables: 1.0.8 -> 1.0.9
+Date: Fri, 20 Oct 2023 11:04:15 +0000
+Message-ID: <262270.patch.9f70c19a41f4@nixpkgs.nixlore.dev>
+In-Reply-To: <262270@nixpkgs.nixlore.dev>
+References: <262270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262270/commits/9f70c19a41f47f30c444e330a75196eba780dfd3
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 https://lwn.net/Articles/948274/
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262270
-base-commit: 8fd2b87b95c1e6110f3d2e252aa843670417d51d
+ pkgs/os-specific/linux/nftables/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/nftables/default.nix b/pkgs/os-specific/linux/nftables/default.nix
+index e84d6aa6ac5c..d4007158c818 100644
+--- a/pkgs/os-specific/linux/nftables/default.nix
++++ b/pkgs/os-specific/linux/nftables/default.nix
+@@ -11,12 +11,12 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.0.8";
++  version = "1.0.9";
+   pname = "nftables";
+ 
+   src = fetchurl {
+     url = "https://netfilter.org/projects/nftables/files/${pname}-${version}.tar.xz";
+-    hash = "sha256-k3N0DeQagtvJiBjgpGoHP664qNBon6T6GnQ5nDK/PVA=";
++    hash = "sha256-o8MEzZugYSOe4EdPmvuTipu5nYm5YCRvZvDDoKheFM0=";
+   };
+ 
+   nativeBuildInputs = [

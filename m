@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] perlPackages.Redis: 1.998 -> 2.000
-Date: Fri, 20 Oct 2023 14:01:08 +0000
-Message-ID: <262304.patch.d7bee086761b@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] perlPackages.RegexpGrammars: 1.057 -> 1.058
+Date: Fri, 20 Oct 2023 14:01:09 +0000
+Message-ID: <262304.patch.d969b9a90311@nixpkgs.nixlore.dev>
 In-Reply-To: <262304@nixpkgs.nixlore.dev>
 References: <262304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262304/commits/d7bee086761b0a914d49596486336ab22ae79eca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262304/commits/d969b9a90311f3506008e58c8fe77fc5823df869
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index f0409cadb84a..22ff8aeb6789 100644
+index 22ff8aeb6789..a94fc8c887a5 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -21218,10 +21218,10 @@ with self; {
+@@ -21303,10 +21303,10 @@ with self; {
  
-   Redis = buildPerlModule {
-     pname = "Redis";
--    version = "1.998";
-+    version = "2.000";
+   RegexpGrammars = buildPerlModule {
+     pname = "Regexp-Grammars";
+-    version = "1.057";
++    version = "1.058";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/D/DA/DAMS/Redis-1.998.tar.gz";
--      hash = "sha256-WfO7F2w6elTLN3lJe4mnuuH7IXVlxocR1YX8HwnXnIc=";
-+      url = "mirror://cpan/authors/id/D/DA/DAMS/Redis-2.000.tar.gz";
-+      hash = "sha256-FMuJl5chJhW06T+Rbcva+0jQHF6qsgOP5ssXm/lcb+s=";
+-      url = "mirror://cpan/authors/id/D/DC/DCONWAY/Regexp-Grammars-1.057.tar.gz";
+-      hash = "sha256-r1PBmBhGHNcBrrV8Sd/9tGPtxL+PZY2epObVNKwXcEE=";
++      url = "mirror://cpan/authors/id/D/DC/DCONWAY/Regexp-Grammars-1.058.tar.gz";
++      hash = "sha256-6ojVjiUWdPrjm0n007U0LqzLj8tVhWzTBKoaX/PUHJI=";
      };
-     buildInputs = [ IOString ModuleBuildTiny TestDeep TestFatal TestSharedFork TestTCP ];
-     propagatedBuildInputs = [ IOSocketTimeout TryTiny ];
+     meta = {
+       description = "Add grammatical parsing features to Perl 5.10 regexes";

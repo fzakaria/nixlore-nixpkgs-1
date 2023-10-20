@@ -1,44 +1,39 @@
-From: "AlecsFerra" <AlecsFerra@users.noreply.github.com>
+From: "Alessio" <35380179+AlecsFerra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] albert: make albert run correctly under wayland
-Date: Fri, 20 Oct 2023 20:53:59 +0000
-Message-ID: <262377@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] albert: make albert run correctly under wayland
+Date: Fri, 20 Oct 2023 20:54:00 +0000
+Message-ID: <262377.patch.acb0bfe16e6e@nixpkgs.nixlore.dev>
+In-Reply-To: <262377@nixpkgs.nixlore.dev>
+References: <262377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262377/commits/acb0bfe16e6e90db9919416b6bb11d7a8b3092f7
 X-GitHub-Login: AlecsFerra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 closes #246841
-
-Caused by #174946
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262377
-base-commit: 56720599ce446fddaa63cfd3f2ca0824646de8d2
+ pkgs/applications/misc/albert/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/misc/albert/default.nix b/pkgs/applications/misc/albert/default.nix
+index a9008283dd28..ceb74f7b0a32 100644
+--- a/pkgs/applications/misc/albert/default.nix
++++ b/pkgs/applications/misc/albert/default.nix
+@@ -10,6 +10,7 @@
+ , qtscxml
+ , qtsvg
+ , qtdeclarative
++, qtwayland
+ , qt5compat
+ , wrapQtAppsHook
+ , nix-update-script
+@@ -42,6 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
+     qtscxml
+     qtsvg
+     qtdeclarative
++    qtwayland
+     qt5compat
+   ] ++ (with python3Packages; [ python pybind11 ]);
+ 

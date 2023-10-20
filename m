@@ -1,27 +1,19 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] auto-epp: init at 1.2.1
-Date: Fri, 20 Oct 2023 07:49:56 +0000
-Message-ID: <261378.rc1366604955@nixpkgs.nixlore.dev>
-In-Reply-To: <261378.rc1365840239@nixpkgs.nixlore.dev>
-References: <261378@nixpkgs.nixlore.dev> <261378.rc1365840239@nixpkgs.nixlore.dev>
+Date: Fri, 20 Oct 2023 07:52:33 +0000
+Message-ID: <261378.rc1366607685@nixpkgs.nixlore.dev>
+In-Reply-To: <261378.rc1361037189@nixpkgs.nixlore.dev>
+References: <261378@nixpkgs.nixlore.dev> <261378.rc1361037189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261378#discussion_r1366604955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261378#discussion_r1366607685
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/auto-epp.nix b/nixos/modules/services/hardware/auto-epp.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +       };
-> +       default = {};
-> +       description = "Settings for auto-epp application";
-> +     };
-> +
-> +   };
-> +
-> +  };
+> diff --git a/pkgs/tools/system/auto-epp/default.nix b/pkgs/tools/system/auto-epp/default.nix
+> @@ -0,0 +1,30 @@
+> +{ stdenv, pkgs, lib , fetchFromGitHub }:
 
-While there are linters, I don't think this comment is a requirement for the most part. I know some people use [`nixpkgs-fmt`](https://nix-community.github.io/nixpkgs-fmt/)
+While you already changed this, I thought I'd just clarify that I learnt the other day that this is no longer the case. I was looking at the stable manual, but the unstable manual (and now part of the CONTRIBUTING.md docs), this recommendation has been explicitly removed

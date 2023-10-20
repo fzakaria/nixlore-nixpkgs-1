@@ -1,40 +1,40 @@
-From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
+From: =?utf-8?q?Ga=C3=ABl_Reyrol?= <me@gaelreyrol.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phpExtensions.opentelemetry: 1.0.0RC2 -> 1.0.0RC3
-Date: Fri, 20 Oct 2023 08:34:43 +0000
-Message-ID: <262233@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpExtensions.opentelemetry: 1.0.0RC2 -> 1.0.0RC3
+Date: Fri, 20 Oct 2023 08:34:44 +0000
+Message-ID: <262233.patch.7fb74fbf3fcc@nixpkgs.nixlore.dev>
+In-Reply-To: <262233@nixpkgs.nixlore.dev>
+References: <262233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262233/commits/7fb74fbf3fccdab75cc1db3c5e0f46f1e086a89e
 X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR updates PHP OpenTelemetry extension to its latest release candidate version: https://github.com/open-telemetry/opentelemetry-php-instrumentation/releases/tag/1.0.0RC3
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262233
-base-commit: f743f021fccbccac6dbf38d3f6700002d839a3d4
+ pkgs/development/php-packages/opentelemetry/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/php-packages/opentelemetry/default.nix b/pkgs/development/php-packages/opentelemetry/default.nix
+index 2bef82d8d8e9..346a3cb36951 100644
+--- a/pkgs/development/php-packages/opentelemetry/default.nix
++++ b/pkgs/development/php-packages/opentelemetry/default.nix
+@@ -1,7 +1,7 @@
+ { lib, buildPecl, fetchFromGitHub }:
+ 
+ let
+-  version = "1.0.0RC2";
++  version = "1.0.0RC3";
+ in buildPecl {
+   inherit version;
+   pname = "opentelemetry";
+@@ -10,7 +10,7 @@ in buildPecl {
+     owner = "open-telemetry";
+     repo = "opentelemetry-php-instrumentation";
+     rev = version;
+-    hash = "sha256-sCsJ4ZmQXTTG+ZxDzw3b6Su/8QUAVZv7vV6SuLBET+0=";
++    hash = "sha256-0jHXl+Amjv0vLSuSWhkGAU25pkRXbJgdx02N6o2dUyw=";
+   };
+ 
+   sourceRoot = "source/ext";

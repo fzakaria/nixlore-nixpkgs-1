@@ -1,40 +1,37 @@
-From: "sengaya" <sengaya@users.noreply.github.com>
+From: "Thilo Uttendorfer" <tlo@sengaya.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ansible-lint: 6.20.0 -> 6.21.1
-Date: Fri, 20 Oct 2023 06:59:15 +0000
-Message-ID: <262210@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ansible-lint: 6.20.0 -> 6.21.1
+Date: Fri, 20 Oct 2023 06:59:16 +0000
+Message-ID: <262210.patch.3ce0f400ca6c@nixpkgs.nixlore.dev>
+In-Reply-To: <262210@nixpkgs.nixlore.dev>
+References: <262210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262210/commits/3ce0f400ca6cb88dca7413dce6030380494dafca
 X-GitHub-Login: sengaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-New release: https://github.com/ansible/ansible-lint/releases/tag/v6.21.1
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262210
-base-commit: 680602e764930d0a0000f0959db395903c38214b
+ pkgs/tools/admin/ansible/lint.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/admin/ansible/lint.nix b/pkgs/tools/admin/ansible/lint.nix
+index bbdde0e60f72..fbac95d019ba 100644
+--- a/pkgs/tools/admin/ansible/lint.nix
++++ b/pkgs/tools/admin/ansible/lint.nix
+@@ -6,12 +6,12 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "ansible-lint";
+-  version = "6.20.0";
++  version = "6.21.1";
+   format = "pyproject";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-7BO/LrZUd/Rkq468YiNVKr/mjLP2WD3JEdhGAP0ZGts=";
++    hash = "sha256-Bf/G38jzy79W9/l3CzQ2/HkJutXB11Rw76BkUx8C324=";
+   };
+ 
+   postPatch = ''

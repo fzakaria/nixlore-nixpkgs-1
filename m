@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] perlPackages.StatisticsDescriptive: 3.0800 -> 3.0801
-Date: Fri, 20 Oct 2023 14:01:25 +0000
-Message-ID: <262304.patch.5830c49da4ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] perlPackages.StringCRC32: 2 -> 2.100
+Date: Fri, 20 Oct 2023 14:01:26 +0000
+Message-ID: <262304.patch.6239566aee17@nixpkgs.nixlore.dev>
 In-Reply-To: <262304@nixpkgs.nixlore.dev>
 References: <262304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262304/commits/5830c49da4ab1ec3f276a2229642acb0a7c63319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262304/commits/6239566aee17487a257c4dfd9a271d692e6f9d2d
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 6f1c2ee381d6..3ff7c4b4b110 100644
+index 3ff7c4b4b110..fbdd7a1d2d7d 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -22304,10 +22304,10 @@ with self; {
+@@ -22413,10 +22413,10 @@ with self; {
  
-   StatisticsDescriptive = buildPerlModule {
-     pname = "Statistics-Descriptive";
--    version = "3.0800";
-+    version = "3.0801";
+   StringCRC32 = buildPerlPackage {
+     pname = "String-CRC32";
+-    version = "2";
++    version = "2.100";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/S/SH/SHLOMIF/Statistics-Descriptive-3.0800.tar.gz";
--      hash = "sha256-sE7e6ia/7UNapgKZVnmMKB9/UtRUXz9Fsq1ElU6W+Tk=";
-+      url = "mirror://cpan/authors/id/S/SH/SHLOMIF/Statistics-Descriptive-3.0801.tar.gz";
-+      hash = "sha256-BHtwpj/cqpFhaOD/LVjhVeDrvGjtTMvXOnIT3KMCj2U=";
+-      url = "mirror://cpan/authors/id/L/LE/LEEJO/String-CRC32-2.tar.gz";
+-      hash = "sha256-7bf+rlDsn9cSV9j7IeH+1/9N/jDXmLGvIm0q96a92S0=";
++      url = "mirror://cpan/authors/id/L/LE/LEEJO/String-CRC32-2.100.tar.gz";
++      hash = "sha256-lwYJOy0Gi2cV01tMWPUVWON5YAgyAhKfuwClfhmnRxM=";
      };
-     propagatedBuildInputs = [ ListMoreUtils ];
      meta = {
+       description = "Perl interface for cyclic redundancy check generation";

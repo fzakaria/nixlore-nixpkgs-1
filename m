@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.peaqevcore: 19.5.4 -> 19.5.5
-Date: Fri, 20 Oct 2023 13:41:15 +0000
-Message-ID: <262302.patch.d0e54f342fb8@nixpkgs.nixlore.dev>
-In-Reply-To: <262302@nixpkgs.nixlore.dev>
-References: <262302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc: Reword the system switch chapter
+Date: Fri, 20 Oct 2023 13:46:21 +0000
+Message-ID: <262300.rc1366999625@nixpkgs.nixlore.dev>
+In-Reply-To: <262300.patch.20d2eee89c78@nixpkgs.nixlore.dev>
+References: <262300@nixpkgs.nixlore.dev> <262300.patch.20d2eee89c78@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262302/commits/d0e54f342fb846839c740278ed7632dabaf6551e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262300#discussion_r1366999625
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/peaqevcore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/doc/manual/development/unit-handling.section.md b/nixos/doc/manual/development/unit-handling.section.md
+> @@ -1,65 +1,65 @@
+> [...]
+> +  - `.mount` units will be **reload**ed if only their `Options` changed. If anything
+> +    else changed (like `What`), they will be **restart**ed unless they are the mount
+> +    unit for `/` or `/nix` in which case they will be reloaded to prevent the system
+>      from crashing. Note that this is the case for `.mount` units and not for
+>      mounts from `/etc/fstab`. These are explained in [](#sec-switching-systems).
+> 
+> -  - `.socket` units are currently ignored. This is to be fixed at a later
+> +  - `.socket` units will currently be ignored. This wilwill fixed at a later
 
-diff --git a/pkgs/development/python-modules/peaqevcore/default.nix b/pkgs/development/python-modules/peaqevcore/default.nix
-index 38397535c01f..33e65661f92e 100644
---- a/pkgs/development/python-modules/peaqevcore/default.nix
-+++ b/pkgs/development/python-modules/peaqevcore/default.nix
-@@ -6,14 +6,14 @@
- 
- buildPythonPackage rec {
-   pname = "peaqevcore";
--  version = "19.5.4";
-+  version = "19.5.5";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-AkVUYUZobQsnSfMfciiSbPwo0HCnlO3NLoUA1+wqBt4=";
-+    hash = "sha256-AgJT/VfNHcSuJhypBwqJkgXuvYDBlZ7eQp4nGva4z6U=";
-   };
- 
-   postPatch = ''
+wilwill -> will be?

@@ -1,35 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] catboost: adding option to build R library
-Date: Fri, 20 Oct 2023 03:52:55 +0000
-Message-ID: <261410.rc1366425539@nixpkgs.nixlore.dev>
-In-Reply-To: <261410@nixpkgs.nixlore.dev>
-References: <261410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] python3Packages.click-aliases: 1.0.1 -> 1.0.2
+Date: Fri, 20 Oct 2023 04:44:41 +0000
+Message-ID: <261405.merged.1697777081@nixpkgs.nixlore.dev>
+In-Reply-To: <261405@nixpkgs.nixlore.dev>
+References: <261405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261410#discussion_r1366425539
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261405
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/catboost/default.nix b/pkgs/development/libraries/catboost/default.nix
-> @@ -79,24 +97,45 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +
->    installPhase = ''
->      runHook preInstall
-> -
-> +  '' + lib.optionalString (!rLibrary) ''
->      mkdir $dev
->      cp -r catboost $dev
->      install -Dm555 catboost/app/catboost -t $out/bin
-
-```suggestion
-    mkdir $dev
-    cp -r catboost $dev
-  '' + lib.optionalString (!rLibrary) ''
-    install -Dm555 catboost/app/catboost -t $out/bin
-```
-I guess the python library is not built with `rLibrary=true; pythonSupport=true;`.
-
-I think the installPhase will need to be reconstructed later.
+Merged into release-23.05 as 679cadfdfed2b90311a247b2d6ef6dfd3d6cab73.

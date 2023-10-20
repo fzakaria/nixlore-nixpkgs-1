@@ -1,42 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ldeep: 1.0.41 -> 1.0.42
-Date: Fri, 20 Oct 2023 07:26:35 +0000
-Message-ID: <262223.patch.f3ea0054fcb7@nixpkgs.nixlore.dev>
-In-Reply-To: <262223@nixpkgs.nixlore.dev>
-References: <262223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aiohomekit: 3.0.5 -> 3.0.6
+Date: Fri, 20 Oct 2023 07:27:05 +0000
+Message-ID: <262214.c1772222137@nixpkgs.nixlore.dev>
+In-Reply-To: <262214@nixpkgs.nixlore.dev>
+References: <262214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262223/commits/f3ea0054fcb7ef206eda1d7e2c4c1e0c5e14ffef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262214#issuecomment-1772222137
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/franc-pentest/ldeep/compare/refs/tags/1.0.41...1.0.42
+Result of `nixpkgs-review pr 262214` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/franc-pentest/ldeep/releases/tag/1.0.42
----
- pkgs/tools/security/ldeep/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  5 packages built:
 
-diff --git a/pkgs/tools/security/ldeep/default.nix b/pkgs/tools/security/ldeep/default.nix
-index 3ed3d189ec49..ebc1ca5922e5 100644
---- a/pkgs/tools/security/ldeep/default.nix
-+++ b/pkgs/tools/security/ldeep/default.nix
-@@ -5,14 +5,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "ldeep";
--  version = "1.0.41";
-+  version = "1.0.42";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "franc-pentest";
-     repo = "ldeep";
-     rev = "refs/tags/${version}";
--    hash = "sha256-jiOZAoZx5KK/jpW/Cui1WgPhjyf5gglcgWZbzMw65Lw=";
-+    hash = "sha256-kXXZU4/nWUKAFJbcp9PFyPUxd+fRXJb6JbS/fybHh3g=";
-   };
- 
-   nativeBuildInputs = with python3.pkgs; [
+- home-assistant-component-tests.homekit_controller
+- python310Packages.aiohomekit
+- python310Packages.aiohomekit.dist
+- python311Packages.aiohomekit
+- python311Packages.aiohomekit.dist

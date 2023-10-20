@@ -1,36 +1,27 @@
-From: "Stig Palmquist" <git@stig.io>
+From: "zmitchell" <zmitchell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] perlPackages.RpcXML: 0.80 -> 0.82
-Date: Fri, 20 Oct 2023 14:01:13 +0000
-Message-ID: <262304.patch.fa0d65a3fd70@nixpkgs.nixlore.dev>
-In-Reply-To: <262304@nixpkgs.nixlore.dev>
-References: <262304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flip: init at 1.2
+Date: Fri, 20 Oct 2023 14:01:14 +0000
+Message-ID: <262183.rc1367017974@nixpkgs.nixlore.dev>
+In-Reply-To: <262183.rc1366363067@nixpkgs.nixlore.dev>
+References: <262183@nixpkgs.nixlore.dev> <262183.rc1366363067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262304/commits/fa0d65a3fd70c8f472b9916799e8dfa39470398e
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262183#discussion_r1367017974
+X-GitHub-Login: zmitchell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/fl/flip/package.nix b/pkgs/by-name/fl/flip/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  pname = "flip";
+> +  version = "1.2";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "NVlabs";
+> +    repo = "flip";
+> +    rev = "8303adb2060d69423d040453995f4ad1a030a1cc";
+> +    sha256 = "sha256-jSB79qOtnW/cjApIDcLRqGabnzCIwS7saA+aF1TcyV0=";
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index b988fe0336b6..8aafb6a6bbd4 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -21386,10 +21386,10 @@ with self; {
- 
-   RpcXML = buildPerlPackage {
-     pname = "RPC-XML";
--    version = "0.80";
-+    version = "0.82";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/R/RJ/RJRAY/RPC-XML-0.80.tar.gz";
--      hash = "sha256-6g18qHqrcMEoF99Yk/a/4Eks5j9uDmPAtFLjdTRMfvc=";
-+      url = "mirror://cpan/authors/id/R/RJ/RJRAY/RPC-XML-0.82.tar.gz";
-+      hash = "sha256-UnnrDRNsUz/4l/aTTDqtbyBQS5l/smBuUsXbvZJ1jnM=";
-     };
-     propagatedBuildInputs = [ XMLParser ];
-     doCheck = false;
+Fixed

@@ -1,24 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drawio: unbreak on darwin
-Date: Fri, 20 Oct 2023 14:08:39 +0000
-Message-ID: <262081.rc1367026784@nixpkgs.nixlore.dev>
-In-Reply-To: <262081.rc1366622553@nixpkgs.nixlore.dev>
-References: <262081@nixpkgs.nixlore.dev> <262081.rc1366622553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tela-circle-icon-theme: 2023-06-25 -> 2023-10-07
+Date: Fri, 20 Oct 2023 14:09:16 +0000
+Message-ID: <262201.merged.1697810956@nixpkgs.nixlore.dev>
+In-Reply-To: <262201@nixpkgs.nixlore.dev>
+References: <262201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262081#discussion_r1367026784
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262201
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/drawio/default.nix b/pkgs/applications/graphics/drawio/default.nix
-> @@ -54,9 +54,15 @@ stdenv.mkDerivation rec {
->    buildPhase = ''
->      runHook preBuild
->  
-> +  '' + lib.optionalString stdenv.isDarwin ''
-> +    cp -R ${electron}/Applications/Electron.app Electron.app
-> +    chmod -R u+w Electron.app
-
-`electron-builder` appears to build `dist/mac*/draw.io.app` directly on top of `Electron.app` by overwriting the files in the bundle. Not doing this results in an error when manipulating `Electron.app/Contents/Frameworks/Electron Helper.app/Contents/Info.plist`.
+Merged into master as b588a642cec3bf6029f36c7506e165a9c0b0e8ea.

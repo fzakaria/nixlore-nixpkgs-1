@@ -1,42 +1,39 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "The Galaxy" <galaxy@dmc.chat>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] konbucase: init at 4.1.1
-Date: Fri, 20 Oct 2023 14:59:44 +0000
-Message-ID: <262315@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add galaxy
+Date: Fri, 20 Oct 2023 14:59:45 +0000
+Message-ID: <262315.patch.424b94c7d56b@nixpkgs.nixlore.dev>
+In-Reply-To: <262315@nixpkgs.nixlore.dev>
+References: <262315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262315/commits/424b94c7d56b285063516a6be4b9a335c7ecabcd
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Add `galaxy` to maintainers list.
-Add new package `konbucase`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262315
-base-commit: 7cd0bd5cbb0f2f1aa24d91f8efc74c6f4b72db91
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 87687572f3f0..9d8297a0b234 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6190,6 +6190,16 @@
+     githubId = 45048741;
+     name = "Alwanga Oyango";
+   };
++  galaxy = {
++    email = "galaxy@dmc.chat";
++    matrix = "@galaxy:mozilla.org";
++    name = "The Galaxy";
++    github = "ga1aksy";
++    githubId = 148551648;
++    keys = [{
++      fingerprint = "48CA 3873 9E9F CA8E 76A0  835A E3DE CF85 4212 E1EA";
++    }];
++  };
+   gal_bolle = {
+     email = "florent.becker@ens-lyon.org";
+     github = "FlorentBecker";

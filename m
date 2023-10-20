@@ -1,29 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firewalk: init at 5.0
-Date: Fri, 20 Oct 2023 14:43:11 +0000
-Message-ID: <261547.rc1367072934@nixpkgs.nixlore.dev>
-In-Reply-To: <261547.patch.9873a6d4548f@nixpkgs.nixlore.dev>
-References: <261547@nixpkgs.nixlore.dev> <261547.patch.9873a6d4548f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] auto-epp: init at 1.2.1
+Date: Fri, 20 Oct 2023 15:35:24 +0000
+Message-ID: <261378.rc1367156553@nixpkgs.nixlore.dev>
+In-Reply-To: <261378.patch.b034425636a7@nixpkgs.nixlore.dev>
+References: <261378@nixpkgs.nixlore.dev> <261378.patch.b034425636a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261547#discussion_r1367072934
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261378#discussion_r1367156553
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/firewalk/package.nix b/pkgs/by-name/fi/firewalk/package.nix
-> @@ -0,0 +1,27 @@
+> diff --git a/nixos/modules/services/hardware/auto-epp.nix b/nixos/modules/services/hardware/auto-epp.nix
+> @@ -0,0 +1,79 @@
 > [...]
-> +  meta = with lib; {
-> +    description = "Gateway ACL scanner";
-> +    homepage = "http://packetfactory.openwall.net/projects/firewalk/";
-> +    platforms = platforms.linux;
-> +    license = licenses.bsd2;
-> +    maintainers = with maintainers; [ tochiaha ];
-> +  };
-> +}
+> +      "amd_pstate=active"
+> +    ];
+> +
+> +    environment.etc."auto-epp.conf".source = format.generate "auto-epp.conf" cfg.settings;
+> +    systemd.packages = [ cfg.package ];
+> +
+> +    systemd.services.auto-epp = lib.mkIf cfg.enable {
+> +      enable = true;
 
-```suggestion
-})
-```
+This is redundant, I think: https://github.com/NixOS/nixpkgs/blob/master/nixos/lib/systemd-unit-options.nix#L37-L38

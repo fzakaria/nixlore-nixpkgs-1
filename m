@@ -1,47 +1,98 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] build-support/php: make validation check a non blocking process
-Date: Fri, 20 Oct 2023 21:40:29 +0000
-Message-ID: <262388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] build-support/php: add colors in case of errors
+Date: Fri, 20 Oct 2023 21:40:30 +0000
+Message-ID: <262388.patch.921e3c16cc3b@nixpkgs.nixlore.dev>
+In-Reply-To: <262388@nixpkgs.nixlore.dev>
+References: <262388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262388/commits/921e3c16cc3bf5d67dcd47a6615b322c98123f33
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR:
-
-1. Add the color red for error messages, orange for warnings. Exemple:
-  ![image](https://github.com/NixOS/nixpkgs/assets/252042/185ead40-167f-4eab-8937-2da4b75900e2)
-2. Make the `composer validate` a step that can be skipped by the user by adding the `composerStrictValidation` set to `false`; by default and to preserve the current behaviour, it is set to `true`.
-3. The Grumphp update has been removed - after thinking twice, I won't provide the update until the upstream repo is updated.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262388
-base-commit: 26b3794e2db13802a09b4779e1f91d8dade51aee
+ .../php/hooks/composer-install-hook.sh        | 30 ++++++++++---------
+ .../php/hooks/composer-repository-hook.sh     | 16 +++++-----
+ 2 files changed, 25 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/build-support/php/hooks/composer-install-hook.sh b/pkgs/build-support/php/hooks/composer-install-hook.sh
+index ab7756aef4f1..3326f99b6dd4 100644
+--- a/pkgs/build-support/php/hooks/composer-install-hook.sh
++++ b/pkgs/build-support/php/hooks/composer-install-hook.sh
+@@ -35,14 +35,16 @@ composerInstallConfigureHook() {
+         cp composer.lock $out/
+ 
+         echo
+-        echo 'No composer.lock file found, consider adding one to your repository to ensure reproducible builds.'
+-        echo "In the meantime, a composer.lock file has been generated for you in $out/composer.lock"
++        echo -e "\e[31mERROR: No composer.lock found\e[0m"
+         echo
+-        echo 'To fix the issue:'
+-        echo "1. Copy the composer.lock file from $out/composer.lock to the project's source:"
+-        echo "  cp $out/composer.lock <path>"
+-        echo '2. Add the composerLock attribute, pointing to the copied composer.lock file:'
+-        echo '  composerLock = ./composer.lock;'
++        echo -e '\e[31mNo composer.lock file found, consider adding one to your repository to ensure reproducible builds.\e[0m'
++        echo -e "\e[31mIn the meantime, a composer.lock file has been generated for you in $out/composer.lock\e[0m"
++        echo
++        echo -e '\e[31mTo fix the issue:\e[0m'
++        echo -e "\e[31m1. Copy the composer.lock file from $out/composer.lock to the project's source:\e[0m"
++        echo -e "\e[31m  cp $out/composer.lock <path>\e[0m"
++        echo -e '\e[31m2. Add the composerLock attribute, pointing to the copied composer.lock file:\e[0m'
++        echo -e '\e[31m  composerLock = ./composer.lock;\e[0m'
+         echo
+ 
+         exit 1
+@@ -51,15 +53,15 @@ composerInstallConfigureHook() {
+     echo "Validating consistency between composer.lock and ${composerRepository}/composer.lock"
+     if ! @cmp@ -s "composer.lock" "${composerRepository}/composer.lock"; then
+         echo
+-        echo "ERROR: vendorHash is out of date"
++        echo -e "\e[31mERROR: vendorHash is out of date\e[0m"
+         echo
+-        echo "composer.lock is not the same in $composerRepository"
++        echo -e "\e[31mcomposer.lock is not the same in $composerRepository\e[0m"
+         echo
+-        echo "To fix the issue:"
+-        echo '1. Set vendorHash to an empty string: `vendorHash = "";`'
+-        echo '2. Build the derivation and wait for it to fail with a hash mismatch'
+-        echo '3. Copy the "got: sha256-..." value back into the vendorHash field'
+-        echo '   You should have: vendorHash = "sha256-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX=";'
++        echo -e "\e[31mTo fix the issue:\e[0m"
++        echo -e '\e[31m1. Set vendorHash to an empty string: `vendorHash = "";`\e[0m'
++        echo -e '\e[31m2. Build the derivation and wait for it to fail with a hash mismatch\e[0m'
++        echo -e '\e[31m3. Copy the "got: sha256-..." value back into the vendorHash field\e[0m'
++        echo -e '\e[31m   You should have: vendorHash = "sha256-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX=";\e[0m'
+         echo
+ 
+         exit 1
+diff --git a/pkgs/build-support/php/hooks/composer-repository-hook.sh b/pkgs/build-support/php/hooks/composer-repository-hook.sh
+index 2c35b11b73b4..d8f204e5df2f 100644
+--- a/pkgs/build-support/php/hooks/composer-repository-hook.sh
++++ b/pkgs/build-support/php/hooks/composer-repository-hook.sh
+@@ -31,14 +31,16 @@ composerRepositoryConfigureHook() {
+         cp composer.lock $out/
+ 
+         echo
+-        echo 'No composer.lock file found, consider adding one to your repository to ensure reproducible builds.'
+-        echo "In the meantime, a composer.lock file has been generated for you in $out/composer.lock"
++        echo -e "\e[31mERROR: No composer.lock found\e[0m"
+         echo
+-        echo 'To fix the issue:'
+-        echo "1. Copy the composer.lock file from $out/composer.lock to the project's source:"
+-        echo "  cp $out/composer.lock <path>"
+-        echo '2. Add the composerLock attribute, pointing to the copied composer.lock file:'
+-        echo '  composerLock = ./composer.lock;'
++        echo -e '\e[31mNo composer.lock file found, consider adding one to your repository to ensure reproducible builds.\e[0m'
++        echo -e "\e[31mIn the meantime, a composer.lock file has been generated for you in $out/composer.lock\e[0m"
++        echo
++        echo -e '\e[31mTo fix the issue:\e[0m'
++        echo -e "\e[31m1. Copy the composer.lock file from $out/composer.lock to the project's source:\e[0m"
++        echo -e "\e[31m  cp $out/composer.lock <path>\e[0m"
++        echo -e '\e[31m2. Add the composerLock attribute, pointing to the copied composer.lock file:\e[0m'
++        echo -e '\e[31m  composerLock = ./composer.lock;\e[0m'
+         echo
+ 
+         exit 1

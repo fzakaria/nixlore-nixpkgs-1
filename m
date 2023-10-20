@@ -1,15 +1,20 @@
-From: "gesperon" <gesperon@users.noreply.github.com>
+From: "FlafyDev" <FlafyDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Chromium does not show file dialogs under Sway
-Date: Fri, 20 Oct 2023 13:24:14 +0000
-Message-ID: <262286.c1772735925@nixpkgs.nixlore.dev>
-In-Reply-To: <262286@nixpkgs.nixlore.dev>
-References: <262286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Patch flutter 3.13.4
+Date: Fri, 20 Oct 2023 13:26:01 +0000
+Message-ID: <262188.r1689968487@nixpkgs.nixlore.dev>
+In-Reply-To: <262188@nixpkgs.nixlore.dev>
+References: <262188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262286#issuecomment-1772735925
-X-GitHub-Login: gesperon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262188#pullrequestreview-1689968487
+X-GitHub-Login: FlafyDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good to know. I have it disabled, so with or without it does not make a difference at least for the file dialogs.
+Changes requested.
+
+Thanks!
+
+I've left some comments.
+Also, could you explain under what conditions `flutter build apk` should work now? It still fails and I assume it's because of the 3 environment variables not being set? `FLUTTER_HOME`, `FLUTTER_GRADLE_PROJECT_CACHE`, and `FLUTTER_GRADLE_PLUGIN_BUILDDIR`.

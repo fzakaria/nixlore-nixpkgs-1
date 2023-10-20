@@ -1,15 +1,24 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rsbkb: 1.2 -> 1.2.1
-Date: Fri, 20 Oct 2023 04:05:53 +0000
-Message-ID: <261943.merged.1697774753@nixpkgs.nixlore.dev>
-In-Reply-To: <261943@nixpkgs.nixlore.dev>
-References: <261943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.agate-sql: 0.5.9 -> 0.7.0
+Date: Fri, 20 Oct 2023 04:20:30 +0000
+Message-ID: <261972.c1772055437@nixpkgs.nixlore.dev>
+In-Reply-To: <261972@nixpkgs.nixlore.dev>
+References: <261972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261943
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261972#issuecomment-1772055437
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c254a1b6a502d8b5a1d1b781bd0b77e05681aef3.
+Result of `nixpkgs-review pr 261972` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- csvkit
+- csvkit.dist
+- python310Packages.agate-sql
+- python310Packages.agate-sql.dist
+- python311Packages.agate-sql
+- python311Packages.agate-sql.dist

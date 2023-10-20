@@ -1,42 +1,138 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.tvdb-api: rename from tvdb_api
-Date: Fri, 20 Oct 2023 09:36:14 +0000
-Message-ID: <262250@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.tvdb-api: rename from tvdb_api
+Date: Fri, 20 Oct 2023 09:36:15 +0000
+Message-ID: <262250.patch.deef8ff2936e@nixpkgs.nixlore.dev>
+In-Reply-To: <262250@nixpkgs.nixlore.dev>
+References: <262250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262250/commits/deef8ff2936e9db2845c68d4ebb2bce8281ff76c
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-part of #245383
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262250
-base-commit: e4712e89ff825e93ac7d02376458fdf2e59bb63a
+ .../python-modules/tvdb-api/default.nix       | 32 +++++++++++++++++++
+ .../python-modules/tvdb_api/default.nix       | 32 -------------------
+ pkgs/tools/misc/tvnamer/default.nix           |  2 +-
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 5 files changed, 35 insertions(+), 34 deletions(-)
+ create mode 100644 pkgs/development/python-modules/tvdb-api/default.nix
+ delete mode 100644 pkgs/development/python-modules/tvdb_api/default.nix
+
+diff --git a/pkgs/development/python-modules/tvdb-api/default.nix b/pkgs/development/python-modules/tvdb-api/default.nix
+new file mode 100644
+index 000000000000..bec0964acc0d
+--- /dev/null
++++ b/pkgs/development/python-modules/tvdb-api/default.nix
+@@ -0,0 +1,32 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, requests-cache
++, pytest
++}:
++
++buildPythonPackage rec {
++  pname = "tvdb-api";
++  version = "3.2.0-beta";
++
++  src = fetchFromGitHub {
++    owner = "dbr";
++    repo = "tvdb_api";
++    rev = "ce0382181a9e08a5113bfee0fed2c78f8b1e613f";
++    hash = "sha256-poUuwySr6+8U9PIHhqFaR7nXzh8kSaW7mZkuKTUJKj8=";
++  };
++
++  propagatedBuildInputs = [ requests-cache ];
++
++  nativeCheckInputs = [ pytest ];
++
++  # requires network access
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Simple to use TVDB (thetvdb.com) API in Python";
++    homepage = "https://github.com/dbr/tvdb_api";
++    license = licenses.unlicense;
++    maintainers = with maintainers; [ peterhoeg ];
++  };
++}
+diff --git a/pkgs/development/python-modules/tvdb_api/default.nix b/pkgs/development/python-modules/tvdb_api/default.nix
+deleted file mode 100644
+index 0e05aa041dba..000000000000
+--- a/pkgs/development/python-modules/tvdb_api/default.nix
++++ /dev/null
+@@ -1,32 +0,0 @@
+-{ lib
+-, buildPythonPackage
+-, fetchFromGitHub
+-, requests-cache
+-, pytest
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "tvdb_api";
+-  version = "3.2.0-beta";
+-
+-  src = fetchFromGitHub {
+-    owner = "dbr";
+-    repo = "tvdb_api";
+-    rev = "ce0382181a9e08a5113bfee0fed2c78f8b1e613f";
+-    hash = "sha256-poUuwySr6+8U9PIHhqFaR7nXzh8kSaW7mZkuKTUJKj8=";
+-  };
+-
+-  propagatedBuildInputs = [ requests-cache ];
+-
+-  nativeCheckInputs = [ pytest ];
+-
+-  # requires network access
+-  doCheck = false;
+-
+-  meta = with lib; {
+-    description = "Simple to use TVDB (thetvdb.com) API in Python";
+-    homepage = "https://github.com/dbr/tvdb_api";
+-    license = licenses.unlicense;
+-    maintainers = with maintainers; [ peterhoeg ];
+-  };
+-}
+diff --git a/pkgs/tools/misc/tvnamer/default.nix b/pkgs/tools/misc/tvnamer/default.nix
+index 459e3889efc6..a2d5c9e87a4a 100644
+--- a/pkgs/tools/misc/tvnamer/default.nix
++++ b/pkgs/tools/misc/tvnamer/default.nix
+@@ -38,7 +38,7 @@ pypkgs.buildPythonApplication rec {
+     sha256 = "dc2ea8188df6ac56439343630466b874c57756dd0b2538dd8e7905048f425f04";
+   };
+ 
+-  propagatedBuildInputs = with pypkgs; [ tvdb_api ];
++  propagatedBuildInputs = with pypkgs; [ tvdb-api ];
+ 
+   # no tests from pypi
+   doCheck = false;
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 6d28fd6dc2f1..ea4214c5c790 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -402,6 +402,7 @@ mapAliases ({
+   TheanoWithoutCuda = theanoWithoutCuda; # added 2023-02-19
+   transip = throw "transip has been removed because it is no longer maintained. TransIP SOAP V5 API was marked as deprecated"; # added 2023-02-27
+   tumpa = throw "tumpa was promoted to a top-level attribute"; # added 2022-11-19
++  tvdb_api = tvdb-api; # added 2023-10-20
+   tvnamer = throw "tvnamer was moved to pkgs.tvnamer"; # added 2021-07-05
+   types-cryptography = throw "types-cryptography has been removed because it is obsolete since cryptography version 3.4.4."; # added 2022-05-30
+   types-paramiko = throw "types-paramiko has been removed because it was unused."; # added 2022-05-30
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0dd42931c495..c37c339fbf33 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -14135,7 +14135,7 @@ self: super: with self; {
+ 
+   tuyaha = callPackage ../development/python-modules/tuyaha { };
+ 
+-  tvdb_api = callPackage ../development/python-modules/tvdb_api { };
++  tvdb-api = callPackage ../development/python-modules/tvdb-api { };
+ 
+   tweedledum = callPackage ../development/python-modules/tweedledum { };
+ 

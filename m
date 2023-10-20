@@ -1,45 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fanquake" <fanquake@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.vehicle: 1.0.1 -> 2.0.0
+Subject: [PATCH 1/1] bitcoin: 25.0 -> 25.1
 Date: Fri, 20 Oct 2023 15:45:50 +0000
-Message-ID: <262321.patch.578731f51f7b@nixpkgs.nixlore.dev>
-In-Reply-To: <262321@nixpkgs.nixlore.dev>
-References: <262321@nixpkgs.nixlore.dev>
+Message-ID: <262322.patch.ae48c07dcb2d@nixpkgs.nixlore.dev>
+In-Reply-To: <262322@nixpkgs.nixlore.dev>
+References: <262322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262321/commits/578731f51f7b872fc796d356688ed59ce54e696c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262322/commits/ae48c07dcb2dc19b49a37e6798242049d637e4ce
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/frenck/python-vehicle/compare/refs/tags/v1.0.1...v2.0.0
-
-Changelog: https://github.com/frenck/python-vehicle/releases/tag/v2.0.0
+(cherry picked from commit 53793ca0aecf67164c630ca34dbfde552a8ab085)
 ---
- pkgs/development/python-modules/vehicle/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/blockchains/bitcoin/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/vehicle/default.nix b/pkgs/development/python-modules/vehicle/default.nix
-index e1d4531719b4..a233b51773ac 100644
---- a/pkgs/development/python-modules/vehicle/default.nix
-+++ b/pkgs/development/python-modules/vehicle/default.nix
-@@ -13,16 +13,16 @@
+diff --git a/pkgs/applications/blockchains/bitcoin/default.nix b/pkgs/applications/blockchains/bitcoin/default.nix
+index 24f7d78e4f56..1d0736244b68 100644
+--- a/pkgs/applications/blockchains/bitcoin/default.nix
++++ b/pkgs/applications/blockchains/bitcoin/default.nix
+@@ -33,14 +33,14 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = if withGui then "bitcoin" else "bitcoind";
+-  version = "25.0";
++  version = "25.1";
  
- buildPythonPackage rec {
-   pname = "vehicle";
--  version = "1.0.1";
-+  version = "2.0.0";
-   format = "pyproject";
- 
--  disabled = pythonOlder "3.10";
-+  disabled = pythonOlder "3.11";
- 
-   src = fetchFromGitHub {
-     owner = "frenck";
-     repo = "python-vehicle";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-nN7efkN59FCCjCk3svYCTGGdvr2RSM5VektuUkHy3Vo=";
-+    hash = "sha256-EbjrAfbqVY336RHBWq81KM+oHixen+38aUTnWZQ+nCs=";
+   src = fetchurl {
+     urls = [
+       "https://bitcoincore.org/bin/bitcoin-core-${version}/bitcoin-${version}.tar.gz"
+     ];
+     # hash retrieved from signed SHA256SUMS
+-    sha256 = "5df67cf42ca3b9a0c38cdafec5bbb517da5b58d251f32c8d2a47511f9be1ebc2";
++    sha256 = "bec2a598d8dfa8c2365b77f13012a733ec84b8c30386343b7ac1996e901198c9";
    };
  
-   nativeBuildInputs = [
+   nativeBuildInputs =

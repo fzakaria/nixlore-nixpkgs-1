@@ -1,43 +1,69 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] rpi-imager: 1.7.5 -> 1.8.1
-Date: Fri, 20 Oct 2023 11:46:28 +0000
-Message-ID: <262280@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] rpi-imager: 1.7.5 -> 1.8.1
+Date: Fri, 20 Oct 2023 11:46:29 +0000
+Message-ID: <262280.patch.e2e4463a976d@nixpkgs.nixlore.dev>
+In-Reply-To: <262280@nixpkgs.nixlore.dev>
+References: <262280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262280/commits/e2e4463a976d8e8c96a20b504322cf06673f4ba7
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 https://github.com/raspberrypi/rpi-imager/releases/tag/v1.8.1
 https://github.com/raspberrypi/rpi-imager/compare/v1.7.5...v1.8.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262280
-base-commit: d34b65eeb3e1529914a235297e9b951b9247a7f2
+ pkgs/tools/misc/rpi-imager/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/rpi-imager/default.nix b/pkgs/tools/misc/rpi-imager/default.nix
+index 61ca001563f5..f34161567ee6 100644
+--- a/pkgs/tools/misc/rpi-imager/default.nix
++++ b/pkgs/tools/misc/rpi-imager/default.nix
+@@ -3,6 +3,7 @@
+ , fetchFromGitHub
+ , wrapQtAppsHook
+ , cmake
++, pkg-config
+ , util-linux
+ , curl
+ , libarchive
+@@ -12,23 +13,25 @@
+ , qttools
+ , qtquickcontrols2
+ , qtgraphicaleffects
++, xz
+ , nix-update-script
+ , enableTelemetry ? false
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "rpi-imager";
+-  version = "1.7.5";
++  version = "1.8.1";
+ 
+   src = fetchFromGitHub {
+     owner = "raspberrypi";
+     repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-yB+H1zWL40KzxOrBuvg7nBC3zmWilsOgOW7ndiDWuDA=";
++    rev = "refs/tags/v${version}";
++    sha256 = "sha256-drHiZ0eYYvJg6/v3oEozGAbBKm1KLpec+kYZWwpT9yM=";
+   };
+ 
+   nativeBuildInputs = [
+     cmake
++    pkg-config
+     util-linux
+     wrapQtAppsHook
+   ];
+@@ -48,6 +51,7 @@ stdenv.mkDerivation rec {
+     qttools
+     qtquickcontrols2
+     qtgraphicaleffects
++    xz
+   ];
+ 
+   sourceRoot = "${src.name}/src";

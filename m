@@ -1,66 +1,42 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.wled: 0.16.0 -> 0.17.0
-Date: Fri, 20 Oct 2023 21:09:13 +0000
-Message-ID: <262380.patch.5a8428c6a18d@nixpkgs.nixlore.dev>
-In-Reply-To: <262380@nixpkgs.nixlore.dev>
-References: <262380@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ps3netsrv: replace with webman mod fork
+Date: Fri, 20 Oct 2023 21:13:35 +0000
+Message-ID: <262381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262380/commits/5a8428c6a18d716f0ed46959bed8ab4711bdfbbe
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262381
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/frenck/python-wled/releases/tag/v0.17.0
----
- .../python-modules/wled/default.nix           | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/wled/default.nix b/pkgs/development/python-modules/wled/default.nix
-index 3e9e35edeea8..c1a5f51956d1 100644
---- a/pkgs/development/python-modules/wled/default.nix
-+++ b/pkgs/development/python-modules/wled/default.nix
-@@ -15,18 +15,25 @@
- 
- buildPythonPackage rec {
-   pname = "wled";
--  version = "0.16.0";
-+  version = "0.17.0";
-   format = "pyproject";
- 
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.11";
- 
-   src = fetchFromGitHub {
-     owner = "frenck";
-     repo = "python-wled";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-esINtvctvgl8AqNwCDVnGU+3j/UzEHqY8H1Rws1kQfs=";
-+    hash = "sha256-y32zynkVsn5vWw+BZ6ZRf9zemGOWJMN4yfNQZ0bRpos=";
-   };
- 
-+  postPatch = ''
-+    # Upstream doesn't set a version for the pyproject.toml
-+    substituteInPlace pyproject.toml \
-+      --replace "0.0.0" "${version}" \
-+      --replace "--cov" ""
-+  '';
-+
-   nativeBuildInputs = [
-     poetry-core
-   ];
-@@ -45,13 +52,6 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  postPatch = ''
--    # Upstream doesn't set a version for the pyproject.toml
--    substituteInPlace pyproject.toml \
--      --replace "0.0.0" "${version}" \
--      --replace "--cov" ""
--  '';
--
-   pythonImportsCheck = [
-     "wled"
-   ];
+because the original project is not compatible with the latest cfw (https://github.com/dirkvdb/ps3netsrv--/issues/18) the package is replaced with the working fork. The package follows the AUR pkgbuild.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262381
+base-commit: 9f6e5994657d593b8a748f50b96eca5da819c025

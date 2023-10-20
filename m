@@ -1,8 +1,8 @@
 From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-23.05] nixVersions.nix_2_16: 2.16.1 -> 2.16.2
-Date: Fri, 20 Oct 2023 11:02:18 +0000
-Message-ID: <262259.closed.1697799738@nixpkgs.nixlore.dev>
+Date: Fri, 20 Oct 2023 11:02:49 +0000
+Message-ID: <262259.reopened.1697799769@nixpkgs.nixlore.dev>
 In-Reply-To: <262259@nixpkgs.nixlore.dev>
 References: <262259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

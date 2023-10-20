@@ -1,21 +1,15 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "goofansu" <goofansu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Avoid Two Sets of systemd Binaries in System Closure
-Date: Fri, 20 Oct 2023 13:11:32 +0000
-Message-ID: <261798.c1772716507@nixpkgs.nixlore.dev>
-In-Reply-To: <261798@nixpkgs.nixlore.dev>
-References: <261798@nixpkgs.nixlore.dev>
+Subject: Re: fish error when ``programs.fish.vendor.config.enable = true``
+Date: Fri, 20 Oct 2023 14:00:04 +0000
+Message-ID: <261777.c1772794208@nixpkgs.nixlore.dev>
+In-Reply-To: <261777@nixpkgs.nixlore.dev>
+References: <261777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261798#issuecomment-1772716507
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261777#issuecomment-1772794208
+X-GitHub-Login: goofansu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@flokli 
-
-> > The problem is that some places actually use this as a "minimal systemd" and not as "libudev". :(
-> 
-> Then this should be fixed :-)
-
-This PR sort of does this. `systemdMinimal` is now the minimal systemd people hope for and for dependency breaking there is `systemdLibs`.
+@magnetophon Sorry I was wrong, the error still happens, but only in git projects, so I wasn't noticed the problem. I installed `fzf` 0.40.0 in the 23.05 branch temporarily.

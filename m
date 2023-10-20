@@ -1,20 +1,28 @@
-From: "FlafyDev" <FlafyDev@users.noreply.github.com>
+From: "kampffrosch94" <kampffrosch94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Patch flutter 3.13.4
-Date: Fri, 20 Oct 2023 13:26:01 +0000
-Message-ID: <262188.r1689968487@nixpkgs.nixlore.dev>
-In-Reply-To: <262188@nixpkgs.nixlore.dev>
-References: <262188@nixpkgs.nixlore.dev>
+Subject: Re: install-grub.sh: line 5: mktemp: command not found
+Date: Fri, 20 Oct 2023 13:29:12 +0000
+Message-ID: <262266.c1772743499@nixpkgs.nixlore.dev>
+In-Reply-To: <262266@nixpkgs.nixlore.dev>
+References: <262266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262188#pullrequestreview-1689968487
-X-GitHub-Login: FlafyDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262266#issuecomment-1772743499
+X-GitHub-Login: kampffrosch94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+probably related to #241356 
 
-Thanks!
-
-I've left some comments.
-Also, could you explain under what conditions `flutter build apk` should work now? It still fails and I assume it's because of the 3 environment variables not being set? `FLUTTER_HOME`, `FLUTTER_GRADLE_PROJECT_CACHE`, and `FLUTTER_GRADLE_PLUGIN_BUILDDIR`.
+yeah I have that bit from the zfs install too
+worked around it for now by just doing
+```nix
+  boot.loader.grub.extraInstallCommands = ''
+    ESP_MIRROR=$(${pkgs.coreutils}/bin/mktemp -d)
+    ${pkgs.coreutils}/bin/cp -r /boot/efi/EFI $ESP_MIRROR
+    for i in /boot/efis/*; do
+     ${pkgs.coreutils}/bin/cp -r $ESP_MIRROR/EFI $i
+    done
+    ${pkgs.coreutils}/bin/rm -rf $ESP_MIRROR
+  '';
+```

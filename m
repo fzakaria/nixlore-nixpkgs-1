@@ -1,42 +1,40 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] slurm: 23.02.5.1 -> 23.02.6.1
-Date: Fri, 20 Oct 2023 11:10:36 +0000
-Message-ID: <262273@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] slurm: 23.02.5.1 -> 23.02.6.1
+Date: Fri, 20 Oct 2023 11:10:37 +0000
+Message-ID: <262273.patch.ee87e374c7a2@nixpkgs.nixlore.dev>
+In-Reply-To: <262273@nixpkgs.nixlore.dev>
+References: <262273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262273/commits/ee87e374c7a299e6356cbd404254fd03c39f36fb
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Changelog: https://github.com/SchedMD/slurm/blob/slurm-23-02-6-1/NEWS
-Fixes CVE-2023-41914
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262273
-base-commit: f069296255e1aa7703c76c277ca1e9cda205cd71
+ pkgs/servers/computing/slurm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/computing/slurm/default.nix b/pkgs/servers/computing/slurm/default.nix
+index 321e988af7f5..226755b14c9e 100644
+--- a/pkgs/servers/computing/slurm/default.nix
++++ b/pkgs/servers/computing/slurm/default.nix
+@@ -14,7 +14,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "slurm";
+-  version = "23.02.5.1";
++  version = "23.02.6.1";
+ 
+   # N.B. We use github release tags instead of https://www.schedmd.com/downloads.php
+   # because the latter does not keep older releases.
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+     repo = "slurm";
+     # The release tags use - instead of .
+     rev = "${pname}-${builtins.replaceStrings ["."] ["-"] version}";
+-    sha256 = "sha256-9VvZ8xySYFyBa5tZzf5WCShbEDpqE1/5t76jXX6t+bc=";
++    sha256 = "sha256-azgGM4qfS0xtUaiGfXtu8MNYdgpZRUfx+zBgAAlmt6g=";
+   };
+ 
+   outputs = [ "out" "dev" ];

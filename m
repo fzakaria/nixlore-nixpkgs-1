@@ -1,44 +1,31 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Revert "python3Packages.pyrate-limiter: 2.10.0 -> 3.1.0"
-Date: Sat, 21 Oct 2023 11:28:43 +0000
-Message-ID: <262519.patch.af9b9a10391b@nixpkgs.nixlore.dev>
-In-Reply-To: <262519@nixpkgs.nixlore.dev>
-References: <262519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tpm2-totp: init at 0.3.0
+Date: Sat, 21 Oct 2023 11:30:43 +0000
+Message-ID: <262511.rc1367714536@nixpkgs.nixlore.dev>
+In-Reply-To: <262511.patch.3e6c2c196e4e@nixpkgs.nixlore.dev>
+References: <262511@nixpkgs.nixlore.dev> <262511.patch.3e6c2c196e4e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262519/commits/af9b9a10391bee550a117b7899a389ec055b77a1
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262511#discussion_r1367714536
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 5c6cdad5fdf724168782cbab59c005a0744bb984.
+> diff --git a/pkgs/by-name/tp/tpm2-totp/package.nix b/pkgs/by-name/tp/tpm2-totp/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Attest the trustworthiness of a device against a human using time-based one-time passwords";
+> +    homepage = "https://github.com/tpm2-software/tpm2-totp";
+> +    changelog = "https://github.com/tpm2-software/tpm2-totp/blob/${src.rev}/CHANGELOG.md";
+> +    license = licenses.bsd3;
+> +    maintainers = with maintainers; [ raitobezarius ];
 
-All packages currently depending on pyrate-limiter require major version
-2.x, and fail with 3.x.
----
- pkgs/development/python-modules/pyrate-limiter/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pyrate-limiter/default.nix b/pkgs/development/python-modules/pyrate-limiter/default.nix
-index 0b3218e190a4..3aa0d42e2d50 100644
---- a/pkgs/development/python-modules/pyrate-limiter/default.nix
-+++ b/pkgs/development/python-modules/pyrate-limiter/default.nix
-@@ -6,14 +6,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyrate-limiter";
--  version = "3.1.0";
-+  version = "2.10.0";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "vutran1710";
-     repo = "PyrateLimiter";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-WL+nNk68NaK36Lwalj23ugiSuB5acSLumLJGQaXE06A=";
-+    rev = "v${version}";
-+    hash = "sha256-CPusPeyTS+QyWiMHsU0ii9ZxPuizsqv0wQy3uicrDw0=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+    license = lib.platforms.all;
+    mainProgram = "tpm2-totp";
+    maintainers = with maintainers; [ raitobezarius ];
+```

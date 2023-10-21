@@ -1,35 +1,66 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] nordic: replace duplicates with symbolic links instead of hard links
-Date: Sat, 21 Oct 2023 14:27:59 +0000
-Message-ID: <262552.patch.c16fc1ac3208@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] nordic: does not pass libsForqt5, but the individual needed packages
+Date: Sat, 21 Oct 2023 14:28:00 +0000
+Message-ID: <262552.patch.77313a5b05f7@nixpkgs.nixlore.dev>
 In-Reply-To: <262552@nixpkgs.nixlore.dev>
 References: <262552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262552/commits/c16fc1ac32083c43f35cbdb1c7cfb00960833d6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262552/commits/77313a5b05f7218646c9eb6fd89b8ecc37f1efc1
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/themes/nordic/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/data/themes/nordic/default.nix | 11 +++++++----
+ pkgs/top-level/all-packages.nix     |  4 +++-
+ 2 files changed, 10 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/data/themes/nordic/default.nix b/pkgs/data/themes/nordic/default.nix
-index daa4b91783ff..078a934836fd 100644
+index 078a934836fd..8768aee86a11 100644
 --- a/pkgs/data/themes/nordic/default.nix
 +++ b/pkgs/data/themes/nordic/default.nix
-@@ -123,9 +123,9 @@ stdenv.mkDerivation rec {
-     mv -v $out/share/themes/Nordic/kde/sddm/* $out/share/sddm/themes/
-     rm -rf $out/share/themes/Nordic/kde
+@@ -2,8 +2,11 @@
+ , stdenv
+ , fetchFromGitHub
+ , gtk-engine-murrine
++, breeze-icons
++, plasma-framework
++, plasma-workspace
++, qtgraphicaleffects
+ , jdupes
+-, libsForQt5
+ }:
  
--    # Replace duplicate files with hardlinks to the first file in each
--    # set of duplicates, reducing the installed size in about 65%
--    jdupes -L -r $out/share
-+    # Replace duplicate files with symbolic links to the first file in
-+    # each set of duplicates, reducing the installed size in about 53%
-+    jdupes --quiet --link-soft --recurse $out/share
+ stdenv.mkDerivation rec {
+@@ -80,11 +83,11 @@ stdenv.mkDerivation rec {
  
-     runHook postInstall
-   '';
+   nativeBuildInputs = [ jdupes ];
+ 
+-  buildInputs = with libsForQt5; [
++  buildInputs = [
++    breeze-icons
+     plasma-framework
+-    qtgraphicaleffects
+     plasma-workspace
+-    breeze-icons
++    qtgraphicaleffects
+   ];
+ 
+   dontWrapQtApps = true;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 235d9fe41ed6..e04e7fcdacf6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29745,7 +29745,9 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Foundation SystemConfiguration;
+   };
+ 
+-  nordic = callPackage ../data/themes/nordic { };
++  nordic = callPackage ../data/themes/nordic {
++    inherit (libsForQt5) breeze-icons plasma-framework plasma-workspace qtgraphicaleffects;
++  };
+ 
+   nordzy-cursor-theme = callPackage ../data/icons/nordzy-cursor-theme { };
+ 

@@ -1,12 +1,12 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] `qemu-utils`: reduce build closure size
-Date: Sat, 21 Oct 2023 19:46:30 +0000
-Message-ID: <262579.rc1367789265@nixpkgs.nixlore.dev>
+Date: Sat, 21 Oct 2023 19:46:49 +0000
+Message-ID: <262579.rc1367789292@nixpkgs.nixlore.dev>
 In-Reply-To: <262579.patch.0dd2112aa6fa@nixpkgs.nixlore.dev>
 References: <262579@nixpkgs.nixlore.dev> <262579.patch.0dd2112aa6fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262579#discussion_r1367789265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262579#discussion_r1367789292
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,8 +19,5 @@ Content-Transfer-Encoding: 8bit
 >  
 > -  qemu-utils = callPackage ../applications/virtualization/qemu/utils.nix { };
 > +  qemu-utils = callPackage ../applications/virtualization/qemu/utils.nix {
-> +    qemu = qemu.override (o: {
-> +      toolsOnly = true;
-> +      hostCpuTargets = [ ];
 
-Shouldn't this be implied by `toolsOnly`?
+Why do we still need utils.nix?  How much space are we saving?

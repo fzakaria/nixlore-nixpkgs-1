@@ -1,15 +1,20 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chatgpt: 26.1204.51411 -> 26.1209.32027
-Date: Sat, 12 Dec 2026 18:51:21 +0000
-Message-ID: <601335.merged.1797101481@nixpkgs.nixlore.dev>
-In-Reply-To: <601335@nixpkgs.nixlore.dev>
-References: <601335@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] electron_{22,24}-bin: Mark EOL
+Date: Sat, 21 Oct 2023 14:42:40 +0000
+Message-ID: <262556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601335
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262556
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f12452bee689c98dc78af495aa5c32c9a3e61b5d.
+Bot-based backport to `release-23.05`, triggered by a label in #260555.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262556
+base-commit: 228ef5abfa8d18d4b201a328eaa37ed1e1ceac73

@@ -1,42 +1,146 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.qds-sdk: rename from qds_sdk
-Date: Sat, 21 Oct 2023 01:49:29 +0000
-Message-ID: <262430@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.qds-sdk: rename from qds_sdk
+Date: Sat, 21 Oct 2023 01:49:30 +0000
+Message-ID: <262430.patch.d9dcbbdb884a@nixpkgs.nixlore.dev>
+In-Reply-To: <262430@nixpkgs.nixlore.dev>
+References: <262430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262430/commits/d9dcbbdb884a4669412409abe622760595a83c41
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-part of #245383
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262430
-base-commit: 0686263a235a394f96980d83e43d5ef371e83cf7
+ .../python-modules/qds-sdk/default.nix        | 43 +++++++++++++++++++
+ .../python-modules/qds_sdk/default.nix        | 43 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 4 files changed, 45 insertions(+), 44 deletions(-)
+ create mode 100644 pkgs/development/python-modules/qds-sdk/default.nix
+ delete mode 100644 pkgs/development/python-modules/qds_sdk/default.nix
+
+diff --git a/pkgs/development/python-modules/qds-sdk/default.nix b/pkgs/development/python-modules/qds-sdk/default.nix
+new file mode 100644
+index 000000000000..02359fe69978
+--- /dev/null
++++ b/pkgs/development/python-modules/qds-sdk/default.nix
+@@ -0,0 +1,43 @@
++{ lib,
++ fetchFromGitHub,
++ buildPythonPackage,
++ boto,
++ inflection,
++ pytest,
++ mock,
++ requests,
++ six,
++ urllib3 }:
++
++buildPythonPackage rec {
++  pname = "qds-sdk";
++  version = "1.16.1";
++
++  # pypi does not contain tests, using github sources instead
++  src = fetchFromGitHub {
++    owner = "qubole";
++    repo = "qds-sdk-py";
++    rev = "V${version}";
++    sha256 = "05c7g63rcvvi4fgkcfsxh2a6hwlffbs18dhki222s5rpc49wi8zi";
++  };
++
++  propagatedBuildInputs = [
++    boto
++    inflection
++    requests
++    six
++    urllib3
++  ];
++
++  nativeCheckInputs = [ pytest mock ];
++  checkPhase = ''
++    py.test --disable-pytest-warnings tests
++  '';
++
++  meta = with lib; {
++    description = "A Python module that provides the tools you need to authenticate with, and use the Qubole Data Service API";
++    homepage = "https://github.com/qubole/qds-sdk-py";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ shahrukh330 ];
++  };
++}
+diff --git a/pkgs/development/python-modules/qds_sdk/default.nix b/pkgs/development/python-modules/qds_sdk/default.nix
+deleted file mode 100644
+index b172f0e71816..000000000000
+--- a/pkgs/development/python-modules/qds_sdk/default.nix
++++ /dev/null
+@@ -1,43 +0,0 @@
+-{ lib,
+- fetchFromGitHub,
+- buildPythonPackage,
+- boto,
+- inflection,
+- pytest,
+- mock,
+- requests,
+- six,
+- urllib3 }:
+-
+-buildPythonPackage rec {
+-  pname = "qds_sdk";
+-  version = "1.16.1";
+-
+-  # pypi does not contain tests, using github sources instead
+-  src = fetchFromGitHub {
+-    owner = "qubole";
+-    repo = "qds-sdk-py";
+-    rev = "V${version}";
+-    sha256 = "05c7g63rcvvi4fgkcfsxh2a6hwlffbs18dhki222s5rpc49wi8zi";
+-  };
+-
+-  propagatedBuildInputs = [
+-    boto
+-    inflection
+-    requests
+-    six
+-    urllib3
+-  ];
+-
+-  nativeCheckInputs = [ pytest mock ];
+-  checkPhase = ''
+-    py.test --disable-pytest-warnings tests
+-  '';
+-
+-  meta = with lib; {
+-    description = "A Python module that provides the tools you need to authenticate with, and use the Qubole Data Service API";
+-    homepage = "https://github.com/qubole/qds-sdk-py";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ shahrukh330 ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 66be4900a11b..b3e697dc7d3d 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -350,6 +350,7 @@ mapAliases ({
+   PyVirtualDisplay = pyvirtualdisplay; # added 2023-02-19
+   pywick = throw "pywick has been removed, since it is no longer maintained"; # added 2023-07-01
+   qasm2image = throw "qasm2image is no longer maintained (since November 2018), and is not compatible with the latest pythonPackages.qiskit versions."; # added 2020-12-09
++  qds_sdk = qds-sdk; # added 2023-10-21
+   Quandl = quandl; # added 2023-02-19
+   qiskit-aqua = throw "qiskit-aqua has been removed due to deprecation, with its functionality moved to different qiskit packages";
+   rabbitpy = throw "rabbitpy has been removed, since it is unmaintained and broken"; # added 2023-07-01
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2ae3133dc39c..2d1c72e78ef9 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11828,7 +11828,7 @@ self: super: with self; {
+ 
+   qdrant-client = callPackage ../development/python-modules/qdrant-client { };
+ 
+-  qds_sdk = callPackage ../development/python-modules/qds_sdk { };
++  qds-sdk = callPackage ../development/python-modules/qds-sdk { };
+ 
+   qgrid = callPackage ../development/python-modules/qgrid { };
+ 

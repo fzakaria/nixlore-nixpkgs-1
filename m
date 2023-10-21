@@ -1,16 +1,19 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "FlafyDev" <FlafyDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazydocker: 0.23.0 -> 0.23.1
-Date: Sat, 21 Oct 2023 10:46:06 +0000
-Message-ID: <262448.c1773749927@nixpkgs.nixlore.dev>
-In-Reply-To: <262448@nixpkgs.nixlore.dev>
-References: <262448@nixpkgs.nixlore.dev>
+Subject: Re: `flutter build` tests
+Date: Sat, 21 Oct 2023 10:47:57 +0000
+Message-ID: <262507.c1773750342@nixpkgs.nixlore.dev>
+In-Reply-To: <262507@nixpkgs.nixlore.dev>
+References: <262507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262448#issuecomment-1773749927
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262507#issuecomment-1773750342
+X-GitHub-Login: FlafyDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [Release on GitHub](https://github.com/jesseduffield/lazydocker/releases/tag/v0.23.1)
-- [Compare changes on GitHub](https://github.com/jesseduffield/lazydocker/compare/v0.23.0...v0.23.1)
+I agree, there is a great need for tests.
+
+How should the tests work?
+
+We correctly have a builder for Linux, but I don't think this is enough testing for the Linux platform. I wonder if we could make some of the test derivations have internet access and be impure. This way we'd be able to mimic how the user will run and use flutter the best, and be able to test platforms we don't correctly have builders for.

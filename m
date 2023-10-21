@@ -1,26 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] darwin.CoreSymbolication: refactor, unstable-2018-04-08 -> unstable-2018-06-17
-Date: Sat, 21 Oct 2023 13:00:14 +0000
-Message-ID: <262363.rc1367725365@nixpkgs.nixlore.dev>
-In-Reply-To: <262363.patch.47a731673c55@nixpkgs.nixlore.dev>
-References: <262363@nixpkgs.nixlore.dev> <262363.patch.47a731673c55@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tpm2-totp: init at 0.3.0
+Date: Sat, 21 Oct 2023 13:04:21 +0000
+Message-ID: <262511.merged.1697893461@nixpkgs.nixlore.dev>
+In-Reply-To: <262511@nixpkgs.nixlore.dev>
+References: <262511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262363#discussion_r1367725365
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262511
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/CoreSymbolication/default.nix b/pkgs/os-specific/darwin/CoreSymbolication/default.nix
-> @@ -1,19 +1,23 @@
-> -{ fetchFromGitHub, stdenv }:
-> -
-> -# Reverse engineered CoreSymbolication to make dtrace buildable
-> +{ lib, fetchFromGitHub, stdenv }:
->  
->  stdenv.mkDerivation rec {
-
-```suggestion
-stdenv.mkDerivation {
-```
+Merged into master as 1e73f840f25a55f689d926aca5e6dd613dcd1594.

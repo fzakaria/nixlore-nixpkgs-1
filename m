@@ -1,42 +1,31 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "Vika" <vika@fireburn.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] systemd: properly wrap ukify by prefixing instead of overwriting PATH
-Date: Sat, 21 Oct 2023 19:04:39 +0000
-Message-ID: <262598@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systemd: properly wrap ukify by prefixing instead of overwriting PATH
+Date: Sat, 21 Oct 2023 19:04:40 +0000
+Message-ID: <262598.patch.afe9745edb8f@nixpkgs.nixlore.dev>
+In-Reply-To: <262598@nixpkgs.nixlore.dev>
+References: <262598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262598/commits/afe9745edb8f0643f0f889d64d561f3d4846f47e
 X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This allows running ukify from the command-line and allowing it to find utilities from `$PREFIX/lib/systemd` which it needs (and usually searches for in `/usr/lib/systemd`, if not found in `$PATH` — but we don't have that in NixOS!)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262598
-base-commit: 0987120ad269a54fe7163fb4d554a183aaac2499
+ pkgs/os-specific/linux/systemd/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index d96a6882d63c..c20b34b0e895 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -740,7 +740,7 @@ stdenv.mkDerivation (finalAttrs: {
+     # To cross compile a derivation that builds a UKI with ukify, we need to wrap
+     # ukify with the correct binutils. When wrapping, no splicing happens so we
+     # have to explicitly pull binutils from targetPackages.
+-    wrapProgram $out/lib/systemd/ukify --set PATH ${lib.makeBinPath [ targetPackages.stdenv.cc.bintools ] }
++    wrapProgram $out/lib/systemd/ukify --prefix PATH : ${lib.makeBinPath [ targetPackages.stdenv.cc.bintools ] }:${placeholder "out"}/lib/systemd
+   '';
+ 
+   disallowedReferences = lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform)

@@ -1,31 +1,29 @@
-From: "Vika" <vika@fireburn.ru>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemd: properly wrap ukify by prefixing instead of overwriting PATH
-Date: Sat, 21 Oct 2023 19:04:40 +0000
-Message-ID: <262598.patch.afe9745edb8f@nixpkgs.nixlore.dev>
-In-Reply-To: <262598@nixpkgs.nixlore.dev>
-References: <262598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wolfssl: ASM/AES-NI/SP Math support; easier variant override
+Date: Sat, 21 Oct 2023 19:18:41 +0000
+Message-ID: <262594.rc1367785196@nixpkgs.nixlore.dev>
+In-Reply-To: <262594.patch.3d808c4aa3e7@nixpkgs.nixlore.dev>
+References: <262594@nixpkgs.nixlore.dev> <262594.patch.3d808c4aa3e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262598/commits/afe9745edb8f0643f0f889d64d561f3d4846f47e
-X-GitHub-Login: vikanezrimaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262594#discussion_r1367785196
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/systemd/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/libraries/wolfssl/default.nix b/pkgs/development/libraries/wolfssl/default.nix
+> @@ -6,73 +6,102 @@
+> [...]
+> -    patchShebangs ./scripts
+> -    # ocsp tests require network access
+> -    sed -i -e '/ocsp\.test/d' -e '/ocsp-stapling\.test/d' scripts/include.am
+> -    # ensure test detects musl-based systems too
+> -    substituteInPlace scripts/ocsp-stapling2.test \
+> -      --replace '"linux-gnu"' '"linux-"'
+> -  '';
+> +  buildWolfSSL = lib.makeOverridable
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index d96a6882d63c..c20b34b0e895 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -740,7 +740,7 @@ stdenv.mkDerivation (finalAttrs: {
-     # To cross compile a derivation that builds a UKI with ukify, we need to wrap
-     # ukify with the correct binutils. When wrapping, no splicing happens so we
-     # have to explicitly pull binutils from targetPackages.
--    wrapProgram $out/lib/systemd/ukify --set PATH ${lib.makeBinPath [ targetPackages.stdenv.cc.bintools ] }
-+    wrapProgram $out/lib/systemd/ukify --prefix PATH : ${lib.makeBinPath [ targetPackages.stdenv.cc.bintools ] }:${placeholder "out"}/lib/systemd
-   '';
- 
-   disallowedReferences = lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform)
+Do you _actually_ want to do it this way? Adding a third level of overridability?
+
+Which is the bit of this that's not doable using a combination of the existing `callPackage`-level `.override` and `.overrideAttrs`?

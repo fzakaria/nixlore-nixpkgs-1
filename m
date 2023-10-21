@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.aioairzone-cloud: 0.2.4 -> 0.2.7
-Date: Sat, 21 Oct 2023 14:59:45 +0000
-Message-ID: <262481.merged.1697900385@nixpkgs.nixlore.dev>
-In-Reply-To: <262481@nixpkgs.nixlore.dev>
-References: <262481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nvidia: partially revert #181674
+Date: Sat, 21 Oct 2023 15:04:11 +0000
+Message-ID: <262135.c1773822399@nixpkgs.nixlore.dev>
+In-Reply-To: <262135@nixpkgs.nixlore.dev>
+References: <262135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262481
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262135#issuecomment-1773822399
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1e24b45bc2544293dbbb3a5826c26f18c7b1397.
+> @nrdxp Do you see any reason if this would break your original PR?
+
+Not that I see, I'll rebase my system with this patch and see how it goes soonish.

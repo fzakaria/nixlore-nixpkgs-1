@@ -1,33 +1,23 @@
-From: "netali" <me@netali.de>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] datasette: fix build
-Date: Sat, 21 Oct 2023 22:00:29 +0000
-Message-ID: <262618.patch.f07cf0210a21@nixpkgs.nixlore.dev>
-In-Reply-To: <262618@nixpkgs.nixlore.dev>
-References: <262618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] direwolf: add portaudio dependency and buildInput
+Date: Sat, 21 Oct 2023 22:01:55 +0000
+Message-ID: <262606.rc1367803562@nixpkgs.nixlore.dev>
+In-Reply-To: <262606.patch.9c8061aef55a@nixpkgs.nixlore.dev>
+References: <262606@nixpkgs.nixlore.dev> <262606.patch.9c8061aef55a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262618/commits/f07cf0210a215ef498a80272130f5e8701c561f5
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262606#discussion_r1367803562
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build of the package datasette was broken due a missing quote after
-substituteInPlace. This commit fixes this.
----
- pkgs/development/python-modules/datasette/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/radio/direwolf/default.nix b/pkgs/applications/radio/direwolf/default.nix
+> @@ -29,7 +30,8 @@ stdenv.mkDerivation rec {
+>  
+>    strictDeps = true;
+>  
+> -  buildInputs = lib.optionals stdenv.isLinux [ alsa-lib udev ]
+> +  buildInputs = [ portaudio ]
 
-diff --git a/pkgs/development/python-modules/datasette/default.nix b/pkgs/development/python-modules/datasette/default.nix
-index 55c9cd652aa8..e5d169b6d3cc 100644
---- a/pkgs/development/python-modules/datasette/default.nix
-+++ b/pkgs/development/python-modules/datasette/default.nix
-@@ -43,7 +43,7 @@ buildPythonPackage rec {
- 
-   postPatch = ''
-     substituteInPlace setup.py \
--      --replace '"pytest-runner"' "
-+      --replace '"pytest-runner"' ""
-   '';
- 
-   propagatedBuildInputs = [
+In looking at https://github.com/wb2osz/direwolf/blob/7d3c1d100ea38605bf5d11459f5a678be99fffab/CMakeLists.txt#L268-L292 It seems like `portaudio` is a darwin only requirement. Would you mind setting it as optional? `lib.optionals stdenv.isDarwin [ portaudio ]`

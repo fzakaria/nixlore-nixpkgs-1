@@ -1,37 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tmplt" <tmplt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tutanota-desktop: 3.118.8 -> 3.118.13
-Date: Sat, 21 Oct 2023 23:04:25 +0000
-Message-ID: <262628.patch.998ad4ce0c01@nixpkgs.nixlore.dev>
-In-Reply-To: <262628@nixpkgs.nixlore.dev>
-References: <262628@nixpkgs.nixlore.dev>
+Subject: MuJoCo: could not create window
+Date: Sat, 21 Oct 2023 23:08:58 +0000
+Message-ID: <262629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262628/commits/998ad4ce0c018230cf745e0207cc3b58e8e6166e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262629
+X-GitHub-Login: tmplt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/mailreaders/tutanota-desktop/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Executing the `simulate` example yields a `ERROR: could not create window`.
 
-diff --git a/pkgs/applications/networking/mailreaders/tutanota-desktop/default.nix b/pkgs/applications/networking/mailreaders/tutanota-desktop/default.nix
-index d7ee8754c91c..44eba5bc021e 100644
---- a/pkgs/applications/networking/mailreaders/tutanota-desktop/default.nix
-+++ b/pkgs/applications/networking/mailreaders/tutanota-desktop/default.nix
-@@ -3,12 +3,12 @@ electron, libsecret }:
- 
- stdenv.mkDerivation rec {
-   pname = "tutanota-desktop";
--  version = "3.118.8";
-+  version = "3.118.13";
- 
-   src = fetchurl {
-     url = "https://github.com/tutao/tutanota/releases/download/tutanota-desktop-release-${version}/${pname}-${version}-unpacked-linux.tar.gz";
-     name = "tutanota-desktop-${version}.tar.gz";
--    hash = "sha256-12R8g5U8p2lXNaSeJiCvEb6AgCC40jDXDKO8kyEvM6w=";
-+    hash = "sha256-3kpfF/XG7w6qUooS5UsntMKnggG1LhmV9f+R35kkmb0=";
-   };
- 
-   nativeBuildInputs = [
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix shell nixpkgs#mujoco -c simulate`
+2. Observe the below
+```
+MuJoCo version 2.3.7
+ERROR: could not create window
+
+Press Enter to exit ...
+```
+### Expected behavior
+Graphical window with empty MuJoCo scene should open (I surmise, from the project's documentation).
+
+### Additional context
+Looking up the error string in source points to GLFW failing to create a window. Adding error resolution calls and printouts points the error to [missing APIs](https://www.glfw.org/docs/3.3/group__errors.html#ga56882b290db23261cc6c053c40c2d08e).
+
+Running this on a NUC with a Ryzen 9 5900HX in KDE Plasma. Unsure if the hardware lacks support. But this is the first graphical issue I've stumbled upon so far.
+
+### Notify maintainers
+@samuela
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.56, NixOS, 23.05 (Stoat), 23.05.20231009.22723a1`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.5`
+ - channels(tmplt): `"nixos-23.05, nixos-23.05-23.05"`
+ - channels(root): `"nixos-23.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/262629

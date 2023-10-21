@@ -1,10 +1,12 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xorg.libpthreadstubs: 0.4 -> 0.5
-Date: Sat, 21 Oct 2023 09:15:39 +0000
-Message-ID: <262498@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xorg.libpthreadstubs: 0.4 -> 0.5
+Date: Sat, 21 Oct 2023 09:15:40 +0000
+Message-ID: <262498.patch.56d0ee47738e@nixpkgs.nixlore.dev>
+In-Reply-To: <262498@nixpkgs.nixlore.dev>
+References: <262498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262498/commits/56d0ee47738edddf257b55a1faca45db43ae85d1
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,37 +24,44 @@ Content-Transfer-Encoding: 8bit
  Cflags:
  Libs:
 ```
+
 This change was done 6 years ago! https://gitlab.freedesktop.org/xorg/lib/pthread-stubs/-/commit/aee2654afe4a3d82c9a82d42e857176cc379701d
 
 0.5 was released 3 months ago
 
 https://gitlab.freedesktop.org/xorg/lib/pthread-stubs/-/commits/libpthread-stubs-0.5
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262498
-base-commit: e5968ce78890712425ce023df88bcdb781130f02
+ pkgs/servers/x11/xorg/default.nix   | 6 +++---
+ pkgs/servers/x11/xorg/tarballs.list | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
+index 311606a40cc7..88414f664d57 100644
+--- a/pkgs/servers/x11/xorg/default.nix
++++ b/pkgs/servers/x11/xorg/default.nix
+@@ -1779,11 +1779,11 @@ self: with self; {
+   # THIS IS A GENERATED FILE.  DO NOT EDIT!
+   libpthreadstubs = callPackage ({ stdenv, pkg-config, fetchurl, testers }: stdenv.mkDerivation (finalAttrs: {
+     pname = "libpthread-stubs";
+-    version = "0.4";
++    version = "0.5";
+     builder = ./builder.sh;
+     src = fetchurl {
+-      url = "mirror://xorg/individual/xcb/libpthread-stubs-0.4.tar.bz2";
+-      sha256 = "0cz7s9w8lqgzinicd4g36rjg08zhsbyngh0w68c3np8nlc8mkl74";
++      url = "mirror://xorg/individual/xcb/libpthread-stubs-0.5.tar.xz";
++      sha256 = "1g224hyy694jch54357zc895z46r90xs193hg4m7rfnfxinmdnjr";
+     };
+     hardeningDisable = [ "bindnow" "relro" ];
+     strictDeps = true;
+diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
+index 9396899111be..46a387128503 100644
+--- a/pkgs/servers/x11/xorg/tarballs.list
++++ b/pkgs/servers/x11/xorg/tarballs.list
+@@ -1,5 +1,5 @@
+ https://invisible-mirror.net/archives/luit/luit-20190106.tgz
+-mirror://xorg/individual/xcb/libpthread-stubs-0.4.tar.bz2
++mirror://xorg/individual/xcb/libpthread-stubs-0.5.tar.xz
+ mirror://xorg/individual/xcb/xcb-util-0.4.1.tar.xz
+ mirror://xorg/individual/xcb/xcb-util-cursor-0.1.4.tar.xz
+ mirror://xorg/individual/xcb/xcb-util-errors-1.0.1.tar.xz

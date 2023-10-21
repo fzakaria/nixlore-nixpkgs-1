@@ -1,35 +1,44 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "realeinherjar" <realeinherjar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux: remove hack for old kernels
-Date: Sat, 21 Oct 2023 09:18:22 +0000
-Message-ID: <262499.patch.92e6dd637e4b@nixpkgs.nixlore.dev>
-In-Reply-To: <262499@nixpkgs.nixlore.dev>
-References: <262499@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] yazi: 0.1.4 -> 0.1.5
+Date: Sat, 21 Oct 2023 09:26:05 +0000
+Message-ID: <262500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262499/commits/92e6dd637e4b02af6da4330df0a8939c38226deb
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262500
+X-GitHub-Login: realeinherjar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The oldest kernel supported in Nixpkgs is now 4.19 LTS, so we don't
-need this any more.
----
- pkgs/os-specific/linux/kernel/manual-config.nix | 4 ----
- 1 file changed, 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-index 52216696848a..2b7ce0bcbd6c 100644
---- a/pkgs/os-specific/linux/kernel/manual-config.nix
-+++ b/pkgs/os-specific/linux/kernel/manual-config.nix
-@@ -120,10 +120,6 @@ let
-         # Ensure that depmod gets resolved through PATH
-         sed -i Makefile -e 's|= /sbin/depmod|= depmod|'
- 
--        # fixup for pre-4.15 kernels using the $(cd $foo && /bin/pwd) pattern
--        # FIXME: remove when no longer needed
--        substituteInPlace Makefile tools/scripts/Makefile.include --replace /bin/pwd pwd
--
-         # Don't include a (random) NT_GNU_BUILD_ID, to make the build more deterministic.
-         # This way kernels can be bit-by-bit reproducible depending on settings
-         # (e.g. MODULE_SIG and SECURITY_LOCKDOWN_LSM need to be disabled).
+https://github.com/sxyazi/yazi/releases/tag/v0.1.5
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Cc @XYenon (thanks for the work maintaining :))
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262500
+base-commit: cd6dcea8068eb6fb656df676fc7577b9b07ec8d3

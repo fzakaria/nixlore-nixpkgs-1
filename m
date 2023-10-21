@@ -1,15 +1,15 @@
-From: "devhell" <devhell@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {lib}mediainfo{-gui}: 23.07 -> 23.10
-Date: Sat, 21 Oct 2023 14:49:58 +0000
-Message-ID: <261818.c1773816659@nixpkgs.nixlore.dev>
-In-Reply-To: <261818@nixpkgs.nixlore.dev>
-References: <261818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update ruby-packages.nix
+Date: Sat, 21 Oct 2023 15:18:28 +0000
+Message-ID: <261645.closed.1697901508@nixpkgs.nixlore.dev>
+In-Reply-To: <261645@nixpkgs.nixlore.dev>
+References: <261645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261818#issuecomment-1773816659
-X-GitHub-Login: devhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261645
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Closed without merging.

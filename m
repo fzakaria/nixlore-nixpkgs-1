@@ -1,38 +1,42 @@
-From: "Lucas Chaim" <lpchaim@gmail.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.proxmox: init at 2.9.14
-Date: Sat, 21 Oct 2023 00:27:14 +0000
-Message-ID: <262420.patch.238f4a48c5eb@nixpkgs.nixlore.dev>
-In-Reply-To: <262420@nixpkgs.nixlore.dev>
-References: <262420@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] enable cardboard as a window-manager
+Date: Sat, 21 Oct 2023 00:29:31 +0000
+Message-ID: <262421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262420/commits/238f4a48c5eb470478b8363ae17fc42ac628c6c4
-X-GitHub-Login: lpchaim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262421
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../cluster/terraform-providers/providers.json           | 9 +++++++++
- 1 file changed, 9 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 32f29dea87ca..20e89b0f4973 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -961,6 +961,15 @@
-     "spdx": "Apache-2.0",
-     "vendorHash": "sha256-Tj+NefCIacwpPS9rNPPxV2lLeKsXJMZhf9Xo+Rzz6gI="
-   },
-+  "proxmox": {
-+    "hash": "sha256-ikXLLNoAjrnGGGI3fHTKFXm8YwqNazE/U39JTjOBsW4=",
-+    "homepage": "https://registry.terraform.io/providers/Telmate/proxmox",
-+    "owner": "Telmate",
-+    "repo": "terraform-provider-proxmox",
-+    "rev": "v2.9.14",
-+    "spdx": "MIT",
-+    "vendorHash": "sha256-um4iOwYO6ASv9wpu5Jua9anUZBKly4yVgI224Fk2dOM="
-+  },
-   "rabbitmq": {
-     "hash": "sha256-ArteHTNNUxgiBJamnR1bJFDrvNnqjbJ6D3mj1XlpVUA=",
-     "homepage": "https://registry.terraform.io/providers/cyrilgdn/rabbitmq",
+this PR adds the existing [`cardboard`](https://gitlab.com/cardboardwm/cardboard) wm package as an actual window manager.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262421
+base-commit: ac46dc76b6b3d62ed1b62cf48329c3d755f5a321

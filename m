@@ -1,47 +1,43 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] netdata-go-plugins: 0.56.1 -> 0.56.3
-Date: Sat, 21 Oct 2023 11:22:54 +0000
-Message-ID: <262517.patch.6b8979f0b702@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] netdata: 1.42.4 -> 1.43.0
+Date: Sat, 21 Oct 2023 11:22:55 +0000
+Message-ID: <262517.patch.f43cad2c26eb@nixpkgs.nixlore.dev>
 In-Reply-To: <262517@nixpkgs.nixlore.dev>
 References: <262517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262517/commits/6b8979f0b7020f4d7158c3fbc6a43b18e9156c1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262517/commits/f43cad2c26ebdf1c40cd669a863b87b592b83e82
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/netdata/go.d.plugin/releases/tag/v0.56.3
-https://github.com/netdata/go.d.plugin/releases/tag/v0.56.2
+https://github.com/netdata/netdata/releases/tag/v1.43.0
 ---
- pkgs/tools/system/netdata/go.d.plugin.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/tools/system/netdata/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/system/netdata/go.d.plugin.nix b/pkgs/tools/system/netdata/go.d.plugin.nix
-index 4fcb7a6d43ce..2114374bc61b 100644
---- a/pkgs/tools/system/netdata/go.d.plugin.nix
-+++ b/pkgs/tools/system/netdata/go.d.plugin.nix
-@@ -1,17 +1,17 @@
--{ lib, fetchFromGitHub, buildGoModule, nixosTests }:
-+{ lib, fetchFromGitHub, buildGo121Module, nixosTests }:
+diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
+index 5d9286a1c4d1..8f9f63db6d8d 100644
+--- a/pkgs/tools/system/netdata/default.nix
++++ b/pkgs/tools/system/netdata/default.nix
+@@ -18,7 +18,7 @@
  
--buildGoModule rec {
-+buildGo121Module rec {
-   pname = "netdata-go-plugins";
--  version = "0.56.1";
-+  version = "0.56.3";
+ stdenv.mkDerivation rec {
+   # Don't forget to update go.d.plugin.nix as well
+-  version = "1.42.4";
++  version = "1.43.0";
+   pname = "netdata";
  
    src = fetchFromGitHub {
-     owner = "netdata";
-     repo = "go.d.plugin";
+@@ -26,8 +26,8 @@ stdenv.mkDerivation rec {
+     repo = "netdata";
      rev = "v${version}";
--    hash = "sha256-OA//50j7MWCNyQ85DzSkk0kI8XonBOMpEmsIJ7QLbHY=";
-+    hash = "sha256-T7UB7qrcMTqIFRzBxbXmSqtcEFgZd0/z4EYuH/ydVi4=";
-   };
+     hash = if withCloudUi
+-      then "sha256-MaU9sOQD+Y03M+yoSWt1GuV+DrBlD7+r/Qm2JJ9s8EU="
+-      else "sha256-41QntBt0MoO1hAsDb8LhHgvvNMzt9R1ZdgiPaR7NrPU=";
++      then "sha256-hrwuJLO9/K5QT3j8d5RYHcpBHChpKvwajaCoUfikw88="
++      else "sha256-+bX6pVpW6N1ms04k63sJg0E9XMOai5K9IjEQPeVCzs8=";
+     fetchSubmodules = true;
  
--  vendorHash = "sha256-1ir6paAz4NyJDPivBrHyiTrNwJMJ00Q4/sWBLBnwqPM=";
-+  vendorHash = "sha256-N0p03urHC3d17VQ4TIs7mAemW9ZSpQw20EwwD6lSLLc=";
- 
-   doCheck = false;
- 
+     # Remove v2 dashboard distributed under NCUL1. Make sure an empty

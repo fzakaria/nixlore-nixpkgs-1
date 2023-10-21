@@ -1,42 +1,65 @@
-From: "muscaln" <muscaln@users.noreply.github.com>
+From: =?utf-8?q?Mustafa_=C3=87al=C4=B1=C5=9Fkan?= <muscaln@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] adriconf: 2.5.1 -> 2.7.1
-Date: Sat, 21 Oct 2023 03:55:25 +0000
-Message-ID: <262452@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] adriconf: 2.5.1 -> 2.7.1
+Date: Sat, 21 Oct 2023 03:55:26 +0000
+Message-ID: <262452.patch.8cc20316d03d@nixpkgs.nixlore.dev>
+In-Reply-To: <262452@nixpkgs.nixlore.dev>
+References: <262452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262452/commits/8cc20316d03d6884c8814225138a14992b6ed2cc
 X-GitHub-Login: muscaln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Bumped version
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262452
-base-commit: d5882b063a27787baa28b981e117c7ca2ed9b5f7
+ pkgs/tools/graphics/adriconf/default.nix | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/graphics/adriconf/default.nix b/pkgs/tools/graphics/adriconf/default.nix
+index e7ae7c28194f..35de292a36c8 100644
+--- a/pkgs/tools/graphics/adriconf/default.nix
++++ b/pkgs/tools/graphics/adriconf/default.nix
+@@ -7,7 +7,7 @@
+ , libGL
+ , atkmm
+ , pcre
+-, gtkmm3
++, gtkmm4
+ , pugixml
+ , mesa
+ , pciutils
+@@ -15,21 +15,30 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "adriconf";
+-  version = "2.5.1";
++  version = "2.7.1";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.freedesktop.org";
+     owner = "mesa";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-RhHmrjb5TvJnZ6R0aefqdmwMBpu4iTrxSHru7JAwrgs=";
++    sha256 = "sha256-GRmra4P30EW9/WrG84HXYC3Rk4RD+BhuWtsSXvY/5Rk=";
+   };
+ 
+   nativeBuildInputs = [ cmake pkg-config ];
+-  buildInputs = [ libdrm libGL atkmm pcre gtkmm3 pugixml mesa pciutils ];
++  buildInputs = [ libdrm libGL atkmm pcre gtkmm4 pugixml mesa pciutils ];
+ 
+   cmakeFlags = [ "-DENABLE_UNIT_TESTS=off" ];
+ 
++  postInstall = ''
++    install -Dm444 ../flatpak/org.freedesktop.adriconf.metainfo.xml \
++      -t $out/share/metainfo/
++    install -Dm444 ../flatpak/org.freedesktop.adriconf.desktop \
++      -t $out/share/applications/
++    install -Dm444 ../flatpak/org.freedesktop.adriconf.png \
++      -t $out/share/icons/hicolor/256x256/apps/
++  '';
++
+   meta = with lib; {
+     homepage = "https://gitlab.freedesktop.org/mesa/adriconf/";
+     description = "A GUI tool used to configure open source graphics drivers";

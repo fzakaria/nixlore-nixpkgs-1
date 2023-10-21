@@ -1,22 +1,17 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "realeinherjar" <realeinherjar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `flutter build` tests
-Date: Sat, 21 Oct 2023 10:11:02 +0000
-Message-ID: <262507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yazi: 0.1.4 -> 0.1.5
+Date: Sat, 21 Oct 2023 10:13:31 +0000
+Message-ID: <262500.c1773742693@nixpkgs.nixlore.dev>
+In-Reply-To: <262500@nixpkgs.nixlore.dev>
+References: <262500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262507
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262500#issuecomment-1773742693
+X-GitHub-Login: realeinherjar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> Yazi 0.1.5 added some shell completions, you can add them to nix like [XYenon/nur-packages@2c201c1](https://github.com/XYenon/nur-packages/commit/2c201c14ded01af4f7325d5cdaf14b7ffe9f232d)
 
-We should add tests to the `flutter` derivation that run `flutter build` for every supported platform (currently Android, Web, and Linux).
-
-This will avoid issues like #260278 - such an obvious and disruptive regression should never have made it past review.
-
-@NixOS/flutter
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/262507
+Thanks! I've added them, and amended to the commit.

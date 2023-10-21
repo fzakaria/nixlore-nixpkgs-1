@@ -1,17 +1,32 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox browserpass broken in unstable
-Date: Sat, 21 Oct 2023 19:29:33 +0000
-Message-ID: <262600.c1773902116@nixpkgs.nixlore.dev>
-In-Reply-To: <262600@nixpkgs.nixlore.dev>
-References: <262600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wolfssl: ASM/AES-NI/SP Math support; easier variant override
+Date: Sat, 21 Oct 2023 19:42:30 +0000
+Message-ID: <262594.rc1367788858@nixpkgs.nixlore.dev>
+In-Reply-To: <262594.rc1367785196@nixpkgs.nixlore.dev>
+References: <262594@nixpkgs.nixlore.dev> <262594.rc1367785196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262600#issuecomment-1773902116
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262594#discussion_r1367788858
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The new option is passed in as an override to the Firefox package: https://github.com/NixOS/nixpkgs/commit/d3c27efa36abeb7f65cc8764d73d7805128c5386#diff-2517ccea239f5cb479204bf923c5a91e8fb914de25c4493f16ed21ad4a346b97R223
+> diff --git a/pkgs/development/libraries/wolfssl/default.nix b/pkgs/development/libraries/wolfssl/default.nix
+> @@ -6,73 +6,102 @@
+> [...]
+> -    patchShebangs ./scripts
+> -    # ocsp tests require network access
+> -    sed -i -e '/ocsp\.test/d' -e '/ocsp-stapling\.test/d' scripts/include.am
+> -    # ensure test detects musl-based systems too
+> -    substituteInPlace scripts/ocsp-stapling2.test \
+> -      --replace '"linux-gnu"' '"linux-"'
+> -  '';
+> +  buildWolfSSL = lib.makeOverridable
 
-You want to be using `programs.firefox.enable` so the override is actually applied.
+I'm indecisive, really.
+
+My thought was to make it as ergonomic as possible to override the derivations, as the variants will grow a lot when more support is added to specific builds and one might want to override the feature flags quickly to add specific optimizations and such.
+
+But I think the `overrideAttrs` could suffice now that `buildWolfSSL` exists in general and one isn't forced to respecify all flags.
+Adding flags will be a bit more verbose, but if you prefer to not add this extra layer, I'll remove that bit.

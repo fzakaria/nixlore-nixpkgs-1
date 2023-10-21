@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moonlight-qt: 4.3.1 -> 5.0.0
-Date: Sat, 21 Oct 2023 13:28:06 +0000
-Message-ID: <262012.c1773791573@nixpkgs.nixlore.dev>
-In-Reply-To: <262012@nixpkgs.nixlore.dev>
-References: <262012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] requestly: 1.5.6 -> 1.5.12
+Date: Sat, 21 Oct 2023 13:42:17 +0000
+Message-ID: <261893.merged.1697895737@nixpkgs.nixlore.dev>
+In-Reply-To: <261893@nixpkgs.nixlore.dev>
+References: <261893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262012#issuecomment-1773791573
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261893
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2790
+Merged into master as d4a6e9603d78ecb5cb7ffd2770b37c4b3d36505c.

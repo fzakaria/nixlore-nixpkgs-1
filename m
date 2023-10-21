@@ -1,52 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python311Packages.aioesphomeapi: 17.2.0 -> 18.0.7
-Date: Sat, 21 Oct 2023 12:44:36 +0000
-Message-ID: <262534.patch.cdabf26e66ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python311Packages.dbus-fast: 2.11.1 -> 2.12.0
+Date: Sat, 21 Oct 2023 12:44:37 +0000
+Message-ID: <262534.patch.5a758d9d2c80@nixpkgs.nixlore.dev>
 In-Reply-To: <262534@nixpkgs.nixlore.dev>
 References: <262534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262534/commits/cdabf26e66ce4ef2ef65cc63abb9eab79813cf1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262534/commits/5a758d9d2c801bf0466d57f8d27346934b67fed6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/esphome/aioesphomeapi/releases/tag/v18.0.0
-https://github.com/esphome/aioesphomeapi/releases/tag/v18.0.1
-https://github.com/esphome/aioesphomeapi/releases/tag/v18.0.2
-https://github.com/esphome/aioesphomeapi/releases/tag/v18.0.3
-https://github.com/esphome/aioesphomeapi/releases/tag/v18.0.4
-https://github.com/esphome/aioesphomeapi/releases/tag/v18.0.5
-https://github.com/esphome/aioesphomeapi/releases/tag/v18.0.6
-https://github.com/esphome/aioesphomeapi/releases/tag/v18.0.7
-
-https://github.com/esphome/aioesphomeapi/compare/refs/tags/v17.2.0...v18.0.7
-
-Co-Authored-By: Martin Weinelt <hexa@darmstadt.ccc.de>
+https://github.com/Bluetooth-Devices/dbus-fast/releases/tag/v2.12.0
 ---
- pkgs/development/python-modules/aioesphomeapi/default.nix | 4 ++--
+ pkgs/development/python-modules/dbus-fast/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioesphomeapi/default.nix b/pkgs/development/python-modules/aioesphomeapi/default.nix
-index 79ef028fd36e..c77a4dfadda5 100644
---- a/pkgs/development/python-modules/aioesphomeapi/default.nix
-+++ b/pkgs/development/python-modules/aioesphomeapi/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/dbus-fast/default.nix b/pkgs/development/python-modules/dbus-fast/default.nix
+index b5d2ce8eef71..4394271f7ebd 100644
+--- a/pkgs/development/python-modules/dbus-fast/default.nix
++++ b/pkgs/development/python-modules/dbus-fast/default.nix
+@@ -13,7 +13,7 @@
  
  buildPythonPackage rec {
-   pname = "aioesphomeapi";
--  version = "17.2.0";
-+  version = "18.0.7";
-   format = "setuptools";
+   pname = "dbus-fast";
+-  version = "2.11.1";
++  version = "2.12.0";
+   format = "pyproject";
  
-   disabled = pythonOlder "3.9";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "esphome";
+   disabled = pythonOlder "3.7";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "Bluetooth-Devices";
      repo = pname;
      rev = "refs/tags/v${version}";
--    hash = "sha256-+yPHIXJ0vHaFO2X3xN+7WIQUlCvoYlGi1N7W+H/ng/0=";
-+    hash = "sha256-Jgu9NEFY74Z0mZ2Cz4uaHG0gfywa2nF/H8G1j9YAyrw=";
+-    hash = "sha256-oYBk+Rko5qK1k2TJdDNiN0rWdx7sdy6UpxMlDynKZ9Y=";
++    hash = "sha256-ZeDQn+/b6WBCodZ7Ow5IlC9XlWieAifCMJtM1yse5P8=";
    };
  
-   propagatedBuildInputs = [
+   # The project can build both an optimized cython version and an unoptimized

@@ -1,39 +1,42 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] utf8proc: 2.8.0 -> 2.9.0
-Date: Sat, 21 Oct 2023 19:03:36 +0000
-Message-ID: <262597.patch.456a1b9a9e11@nixpkgs.nixlore.dev>
-In-Reply-To: <262597@nixpkgs.nixlore.dev>
-References: <262597@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] systemd: properly wrap ukify by prefixing instead of overwriting PATH
+Date: Sat, 21 Oct 2023 19:04:39 +0000
+Message-ID: <262598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262597/commits/456a1b9a9e11e933bdf2a4e023dfe1afbd3110dd
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262598
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/JuliaStrings/utf8proc/releases/tag/v2.9.0
----
- pkgs/development/libraries/utf8proc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/utf8proc/default.nix b/pkgs/development/libraries/utf8proc/default.nix
-index f9a6bdd7002b..7bdb9747472b 100644
---- a/pkgs/development/libraries/utf8proc/default.nix
-+++ b/pkgs/development/libraries/utf8proc/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "utf8proc";
--  version = "2.8.0";
-+  version = "2.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "JuliaStrings";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-/lSD78kj133rpcSAOh8T8XFW/Z0c3JKkGQM5Z6DcMtU=";
-+    sha256 = "sha256-Sgh8vTbclUV+lFZdR29PtNUy8F+9L/OAXk647B+l2mg=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+This allows running ukify from the command-line and allowing it to find utilities from `$PREFIX/lib/systemd` which it needs (and usually searches for in `/usr/lib/systemd`, if not found in `$PATH` — but we don't have that in NixOS!)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262598
+base-commit: 0987120ad269a54fe7163fb4d554a183aaac2499

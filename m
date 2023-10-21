@@ -1,19 +1,40 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] build-support/php: make validation check a non blocking process
+Subject: [PATCH 1/1] nixos/release.nix: remove unused withs
 Date: Sat, 21 Oct 2023 09:12:19 +0000
-Message-ID: <262388.c1773727486@nixpkgs.nixlore.dev>
-In-Reply-To: <262388@nixpkgs.nixlore.dev>
-References: <262388@nixpkgs.nixlore.dev>
+Message-ID: <262497.patch.2e4decfd990e@nixpkgs.nixlore.dev>
+In-Reply-To: <262497@nixpkgs.nixlore.dev>
+References: <262497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262388#issuecomment-1773727486
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262497/commits/2e4decfd990ef81bd36615f422c27d36e9f7fb76
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's enabled by default, but can be disabled (and display a message to the user).
+---
+ nixos/release.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-In some situations such discrepancies may happen, have a look at the issue I opened on the project `grumphp-shim`.
-
-Fortunately, such things won't break the build and that's the reason why I made it optional, but enabled by default.
+diff --git a/nixos/release.nix b/nixos/release.nix
+index abaa7ef9a711..562a72f220a9 100644
+--- a/nixos/release.nix
++++ b/nixos/release.nix
+@@ -57,8 +57,6 @@ let
+   makeIso =
+     { module, type, system, ... }:
+ 
+-    with import ./.. { inherit system; };
+-
+     hydraJob ((import lib/eval-config.nix {
+       inherit system;
+       modules = makeModules module {
+@@ -81,8 +79,6 @@ let
+   makeSystemTarball =
+     { module, maintainers ? ["viric"], system }:
+ 
+-    with import ./.. { inherit system; };
+-
+     let
+ 
+       config = (import lib/eval-config.nix {

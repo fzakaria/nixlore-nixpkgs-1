@@ -1,15 +1,20 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd-stage-1: Use specific fs packages
-Date: Sat, 21 Oct 2023 11:25:43 +0000
-Message-ID: <262179.merged.1697887543@nixpkgs.nixlore.dev>
-In-Reply-To: <262179@nixpkgs.nixlore.dev>
-References: <262179@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] libspf2: 2.2.12 -> 2.2.13 and make deps strict
+Date: Sat, 21 Oct 2023 11:28:07 +0000
+Message-ID: <262518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262179
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262518
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6958acea7ee36e608803e47bd02f78deab38ca93.
+Bot-based backport to `release-23.05`, triggered by a label in #261633.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262518
+base-commit: 2281c1ca636ae9164b00e33f01190a01895282fc

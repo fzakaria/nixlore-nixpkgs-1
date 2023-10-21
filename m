@@ -1,35 +1,28 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/fail2ban: change bantime default to not be config breaking
-Date: Sat, 21 Oct 2023 00:39:06 +0000
-Message-ID: <262423.patch.7f94b9e9c6ee@nixpkgs.nixlore.dev>
-In-Reply-To: <262423@nixpkgs.nixlore.dev>
-References: <262423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devdash: init at 0.5.0
+Date: Sat, 21 Oct 2023 00:41:45 +0000
+Message-ID: <262336.c1773562174@nixpkgs.nixlore.dev>
+In-Reply-To: <262336@nixpkgs.nixlore.dev>
+References: <262336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262423/commits/7f94b9e9c6ee43233269ea42cc9863abd38254dd
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262336#issuecomment-1773562174
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/security/fail2ban.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Tried an example config, and it can't open `/bin/cat`
 
-diff --git a/nixos/modules/services/security/fail2ban.nix b/nixos/modules/services/security/fail2ban.nix
-index 7059284850a5..235f29ab8a6a 100644
---- a/nixos/modules/services/security/fail2ban.nix
-+++ b/nixos/modules/services/security/fail2ban.nix
-@@ -103,9 +103,9 @@ in
-       };
- 
-       bantime = mkOption {
--        default = null;
--        type = types.nullOr types.str;
--        example = "10m";
-+        default = "10m";
-+        type = types.str;
-+        example = "1h";
-         description = lib.mdDoc "Number of seconds that a host is banned.";
-       };
- 
+![image](https://github.com/NixOS/nixpkgs/assets/140964/e9f6e674-f845-40f9-8ce7-6491129416a6)
+
+edit: seems to be hardcoded?
+```shell
+$ fd -L . results/ --type x -x strings | grep .........bin/cat -o
+cstatus=/bin/cat
+evel] = /bin/cat
+aldomain/bin/cat
+/loadavg/bin/cat
+/meminfo/bin/cat
+_]+)\}?)/bin/cat
+```

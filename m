@@ -1,25 +1,21 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Patch flutter 3.13.4
-Date: Sat, 21 Oct 2023 09:59:11 +0000
-Message-ID: <262188.r1691223487@nixpkgs.nixlore.dev>
-In-Reply-To: <262188@nixpkgs.nixlore.dev>
-References: <262188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] updated bruno to v0.26.0
+Date: Sat, 21 Oct 2023 10:02:53 +0000
+Message-ID: <262453.c1773740298@nixpkgs.nixlore.dev>
+In-Reply-To: <262453@nixpkgs.nixlore.dev>
+References: <262453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262188#pullrequestreview-1691223487
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262453#issuecomment-1773740298
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I am working on packaging it from source but I am blocked on a upstream issue  [1]. I think this can be merged first before that gets solved then I rebase my PR to latest master when the first release after merging that PR happens.
 
-Thanks for the patch!
+BTW rename the commit (git commit --amend) and the PR to `bruno: 0.17.0 -> 0.26.0` as said in CONTRIBUTING.md.
 
-While the solutions may be non-ideal, the Flutter developers seem bent on making an immutable SDK directory as hard to maintain as possible. I'm not sure that there are any better solutions to be found.
+Then I will test and if OK then LGTM.
 
-I've added some minor comments and suggestions.
-
-I also think that the PR and commit titles could do with some improvement. Maybe mention that this fixes building for Android in particular?
-
-This is also [failing the editor configuration test](https://github.com/NixOS/nixpkgs/actions/runs/6582771674/job/17884770283). Please make sure you're using a formatter.
+[1] https://github.com/usebruno/bruno/pull/708

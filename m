@@ -1,15 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Melechtna" <Melechtna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] `qemu-utils`: reduce build closure size
-Date: Sat, 21 Oct 2023 17:58:04 +0000
-Message-ID: <262579.c1773878692@nixpkgs.nixlore.dev>
-In-Reply-To: <262579@nixpkgs.nixlore.dev>
-References: <262579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunshine: 0.20.0 -> 0.21.0
+Date: Sat, 21 Oct 2023 18:02:50 +0000
+Message-ID: <262591.r1691311523@nixpkgs.nixlore.dev>
+In-Reply-To: <262591@nixpkgs.nixlore.dev>
+References: <262591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262579#issuecomment-1773878692
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262591#pullrequestreview-1691311523
+X-GitHub-Login: Melechtna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Then we end up with yet another QEMU build.  I'm not sure that's an improvement.  (There's also the secret QEMU build defined in lib (eww) used for emulation.)
+Approved.
+
+Working for me
+
+Reviewed-by: Melechtna <Melechtna@users.noreply.github.com>

@@ -1,15 +1,25 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] darwin.CoreSymbolication: refactor, unstable-2018-04-08 -> unstable-2018-06-17
-Date: Sat, 21 Oct 2023 23:22:16 +0000
-Message-ID: <262363.r1691347469@nixpkgs.nixlore.dev>
-In-Reply-To: <262363@nixpkgs.nixlore.dev>
-References: <262363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drawio: unbreak on darwin
+Date: Sat, 21 Oct 2023 23:36:38 +0000
+Message-ID: <262081.rc1367811669@nixpkgs.nixlore.dev>
+In-Reply-To: <262081.rc1367531498@nixpkgs.nixlore.dev>
+References: <262081@nixpkgs.nixlore.dev> <262081.rc1367531498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262363#pullrequestreview-1691347469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262081#discussion_r1367811669
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/graphics/drawio/default.nix b/pkgs/applications/graphics/drawio/default.nix
+> @@ -65,6 +71,11 @@ stdenv.mkDerivation rec {
+>    installPhase = ''
+>      runHook preInstall
+>  
+> +  '' + lib.optionalString stdenv.isDarwin ''
+> +    mkdir -p $out/{Applications,bin}
+> +    mv dist/mac*/draw.io.app $out/Applications
+> +    makeWrapper $out/Applications/draw.io.app/Contents/MacOS/draw.io $out/bin/drawio
+
+Copied a comment from `utm`.

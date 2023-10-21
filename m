@@ -1,42 +1,92 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.connexion: 2.14.2 -> 3.0.1
-Date: Sat, 21 Oct 2023 13:29:13 +0000
-Message-ID: <262544@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.py-swagger-ui: init at 1.1.0
+Date: Sat, 21 Oct 2023 13:29:14 +0000
+Message-ID: <262544.patch.1cfa4d3222c0@nixpkgs.nixlore.dev>
+In-Reply-To: <262544@nixpkgs.nixlore.dev>
+References: <262544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262544/commits/1cfa4d3222c0964b6a7725d53624ace2930eaee0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updated to provide compatibility with flask 2.3.x.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Packaged as a dependency for connexion.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262544
-base-commit: b0e3e12d6c672ed87dd5a02501cc00c5412b1181
+ .../python-modules/py-swagger-ui/default.nix  | 52 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/py-swagger-ui/default.nix
+
+diff --git a/pkgs/development/python-modules/py-swagger-ui/default.nix b/pkgs/development/python-modules/py-swagger-ui/default.nix
+new file mode 100644
+index 000000000000..c62046d7fa37
+--- /dev/null
++++ b/pkgs/development/python-modules/py-swagger-ui/default.nix
+@@ -0,0 +1,52 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++
++# build-system
++, poetry-core
++
++# dependencies
++, importlib-resources
++, jinja2
++
++# tests
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "py-swagger-ui";
++  version = "1.1.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "spec-first";
++    repo = "py-swagger-ui";
++    rev = version;
++    hash = "sha256-XU+zrpefNW3+UA45P3wN5jNo8HWduG6T5krhqio92No=";
++  };
++
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
++  propagatedBuildInputs = [
++    importlib-resources
++    jinja2
++  ];
++
++  pythonImportsCheck = [
++    "py_swagger_ui"
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  meta = with lib; {
++    changelog = "https://github.com/spec-first/py-swagger-ui/releases/tag/${version}";
++    description = "Swagger UI bundled for usage with Python";
++    homepage = "https://github.com/spec-first/py-swagger-ui";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 51317d3dbaac..91272ceb82c0 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9662,6 +9662,8 @@ self: super: with self; {
+ 
+   py-ubjson = callPackage ../development/python-modules/py-ubjson { };
+ 
++  py-swagger-ui = callPackage ../development/python-modules/py-swagger-ui { };
++
+   py-zabbix = callPackage ../development/python-modules/py-zabbix { };
+ 
+   py17track = callPackage ../development/python-modules/py17track { };

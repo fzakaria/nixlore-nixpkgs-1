@@ -1,45 +1,33 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/qemu-vm: Rename nixos-disk-image -> nix-store-image
-Date: Sat, 21 Oct 2023 17:16:32 +0000
-Message-ID: <262582@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/qemu-vm: Rename nixos-disk-image -> nix-store-image
+Date: Sat, 21 Oct 2023 17:16:33 +0000
+Message-ID: <262582.patch.7096340f9e63@nixpkgs.nixlore.dev>
+In-Reply-To: <262582@nixpkgs.nixlore.dev>
+References: <262582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262582/commits/7096340f9e63c67bc18c2552ad66297f29488fa9
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
-Makes the derivation graph and build log slightly more informative.
-
-Trivial but nice change salvaged from a dead-end PR.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+For the image that's actually a store image only.
+Helps with visibility. The name "nixos-disk-image" has no special
+significance, by grepping nixpkgs.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262582
-base-commit: 95e6dfd5d9065feaa527eecb04f2fd49048bbca0
+ nixos/modules/virtualisation/qemu-vm.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+index e0004df6f6b2..737a935711ae 100644
+--- a/nixos/modules/virtualisation/qemu-vm.nix
++++ b/nixos/modules/virtualisation/qemu-vm.nix
+@@ -267,6 +267,7 @@ let
+   };
+ 
+   storeImage = import ../../lib/make-disk-image.nix {
++    name = "nix-store-image";
+     inherit pkgs config lib;
+     additionalPaths = [ regInfo ];
+     format = "qcow2";

@@ -1,22 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.CryptHSXKPasswd: fix deps and shebang for Darwin
-Date: Sat, 21 Oct 2023 13:22:41 +0000
-Message-ID: <262492.c1773790201@nixpkgs.nixlore.dev>
-In-Reply-To: <262492@nixpkgs.nixlore.dev>
-References: <262492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tremotesf: 2.4.0 -> 2.5.0
+Date: Sat, 21 Oct 2023 13:23:54 +0000
+Message-ID: <262460.merged.1697894634@nixpkgs.nixlore.dev>
+In-Reply-To: <262460@nixpkgs.nixlore.dev>
+References: <262460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262492#issuecomment-1773790201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262460
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 262492` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- perl536Packages.CryptHSXKPasswd
-- perl536Packages.CryptHSXKPasswd.devdoc
-- perl538Packages.CryptHSXKPasswd
-- perl538Packages.CryptHSXKPasswd.devdoc
+Merged into master as 71a72e75a6ab6d18069ff50ac3c9ff84604faae8.

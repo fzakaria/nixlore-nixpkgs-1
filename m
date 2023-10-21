@@ -1,40 +1,34 @@
-From: "stfnx" <stfnx@users.noreply.github.com>
+From: "Stefan Doe" <stefan@stfnx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add check to dhparams.nix
-Date: Sat, 21 Oct 2023 17:56:08 +0000
-Message-ID: <262590@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update dhparams.nix
+Date: Sat, 21 Oct 2023 17:56:09 +0000
+Message-ID: <262590.patch.7da087cb6a14@nixpkgs.nixlore.dev>
+In-Reply-To: <262590@nixpkgs.nixlore.dev>
+References: <262590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262590/commits/7da087cb6a14afada47688928f97ac730d7c5864
 X-GitHub-Login: stfnx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 If the target directory is a mountpoint (eg. when using Impermanence), the command will fail because "Device or resource busy". So check if its a mountpoint beforehand.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262590
-base-commit: 7c9cc5a6e5d38010801741ac830a3f8fd667a7a0
+ nixos/modules/security/dhparams.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/security/dhparams.nix b/nixos/modules/security/dhparams.nix
+index 9fed7e012b1e..84c9697cd64a 100644
+--- a/nixos/modules/security/dhparams.nix
++++ b/nixos/modules/security/dhparams.nix
+@@ -163,7 +163,9 @@ in {
+           # TODO: Ideally this would be removing the *former* cfg.path, though
+           # this does not seem really important as changes to it are quite
+           # unlikely
+-          rmdir --ignore-fail-on-non-empty ${cfg.path}
++          if ! mountpoint -q "${cfg.path}"; then
++            rmdir --ignore-fail-on-non-empty ${cfg.path}
++          fi
+         '';
+       };
+     } // lib.mapAttrs' (name: { bits, path, ... }: lib.nameValuePair "dhparams-gen-${name}" {

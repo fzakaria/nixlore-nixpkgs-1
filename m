@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nwjs: 0.54.1 -> 0.82.0
-Date: Sat, 21 Oct 2023 18:55:03 +0000
-Message-ID: <262424.c1773893992@nixpkgs.nixlore.dev>
-In-Reply-To: <262424@nixpkgs.nixlore.dev>
-References: <262424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: remove hack for old kernels
+Date: Sat, 21 Oct 2023 19:13:50 +0000
+Message-ID: <262499.merged.1697915630@nixpkgs.nixlore.dev>
+In-Reply-To: <262499@nixpkgs.nixlore.dev>
+References: <262499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262424#issuecomment-1773893992
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262499
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please move the formatting into a separate commit, thanks!
+Merged into staging as 96fe81f17ce8db2ca53533fb0a79374790552e71.

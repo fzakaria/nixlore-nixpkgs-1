@@ -1,15 +1,17 @@
-From: "zakame" <zakame@users.noreply.github.com>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] convos: 7.02 -> 8.05
-Date: Sat, 21 Oct 2023 08:08:39 +0000
-Message-ID: <262104.c1773713095@nixpkgs.nixlore.dev>
-In-Reply-To: <262104@nixpkgs.nixlore.dev>
-References: <262104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] topgrade: 12.0.2 -> 13.0.0
+Date: Sat, 21 Oct 2023 08:29:29 +0000
+Message-ID: <262419.r1691214877@nixpkgs.nixlore.dev>
+In-Reply-To: <262419@nixpkgs.nixlore.dev>
+References: <262419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262104#issuecomment-1773713095
-X-GitHub-Login: zakame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262419#pullrequestreview-1691214877
+X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test convos
+Approved.
+
+Reviewed-by: XYenon <XYenon@users.noreply.github.com>

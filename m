@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fail2ban: change bantime default to not be config breaking
-Date: Sat, 21 Oct 2023 00:57:08 +0000
-Message-ID: <262423.merged.1697849828@nixpkgs.nixlore.dev>
-In-Reply-To: <262423@nixpkgs.nixlore.dev>
-References: <262423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aldente: 1.22.2 -> 1.22.3
+Date: Sat, 21 Oct 2023 00:58:26 +0000
+Message-ID: <262354.c1773573069@nixpkgs.nixlore.dev>
+In-Reply-To: <262354@nixpkgs.nixlore.dev>
+References: <262354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262423
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262354#issuecomment-1773573069
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56d861942140bcb8952ee45c204863f16ffad394.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2787

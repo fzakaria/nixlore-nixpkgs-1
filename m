@@ -1,17 +1,15 @@
-From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] direwolf: add portaudio dependency and buildInput
-Date: Sat, 21 Oct 2023 22:04:04 +0000
-Message-ID: <262606.r1691342190@nixpkgs.nixlore.dev>
-In-Reply-To: <262606@nixpkgs.nixlore.dev>
-References: <262606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.timm: 0.9.7 -> 0.9.8
+Date: Sat, 21 Oct 2023 22:06:13 +0000
+Message-ID: <262610.c1773933053@nixpkgs.nixlore.dev>
+In-Reply-To: <262610@nixpkgs.nixlore.dev>
+References: <262610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262606#pullrequestreview-1691342190
-X-GitHub-Login: sarcasticadmin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262610#issuecomment-1773933053
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-@raylas good catch for Darwin! I had one suggestion for you :slightly_smiling_face:
+I will wait for the updates to land in `master`.

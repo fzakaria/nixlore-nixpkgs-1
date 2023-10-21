@@ -1,15 +1,15 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oelint-adv: 3.25.0 -> 3.26.1, python3Packages.oelint-parser: 2.11.3 -> 2.11.4
-Date: Sat, 21 Oct 2023 17:47:07 +0000
-Message-ID: <262531.c1773876029@nixpkgs.nixlore.dev>
-In-Reply-To: <262531@nixpkgs.nixlore.dev>
-References: <262531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.ratelimiter: remove
+Date: Sat, 21 Oct 2023 18:05:44 +0000
+Message-ID: <262533.merged.1697911544@nixpkgs.nixlore.dev>
+In-Reply-To: <262533@nixpkgs.nixlore.dev>
+References: <262533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262531#issuecomment-1773876029
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262533
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thiagokokada see https://github.com/NixOS/nixpkgs/pull/262588
+Merged into master as 8d3ab4e556a43e9c9fcd49212d6a02e25b08707e.

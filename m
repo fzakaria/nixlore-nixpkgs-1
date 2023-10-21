@@ -1,42 +1,35 @@
-From: "pks-t" <pks-t@users.noreply.github.com>
+From: "Patrick Steinhardt" <ps@pks.im>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kodi.packages.netflix: add pks as maintainer
-Date: Sat, 21 Oct 2023 10:57:10 +0000
-Message-ID: <262510@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add pks
+Date: Sat, 21 Oct 2023 10:57:11 +0000
+Message-ID: <262510.patch.15d241a40ad8@nixpkgs.nixlore.dev>
+In-Reply-To: <262510@nixpkgs.nixlore.dev>
+References: <262510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262510/commits/15d241a40ad8ca2f775cf2dc2791dbcf3c1f4338
 X-GitHub-Login: pks-t
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-As asked for by @aanderse in https://github.com/NixOS/nixpkgs/pull/262261#issuecomment-1773412886.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262510
-base-commit: cd6dcea8068eb6fb656df676fc7577b9b07ec8d3
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 855357675a8d..82720afe2e05 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -13916,6 +13916,12 @@
+     githubId = 610615;
+     name = "Chih-Mao Chen";
+   };
++  pks = {
++    email = "ps@pks.im";
++    github = "pks-t";
++    githubId = 4056630;
++    name = "Patrick Steinhardt";
++  };
+   plabadens = {
+     name = "Pierre Labadens";
+     email = "labadens.pierre+nixpkgs@gmail.com";

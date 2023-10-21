@@ -1,15 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nrabulinski" <nrabulinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clj-kondo: 2023.09.07 -> 2023.10.20
-Date: Sat, 21 Oct 2023 12:13:34 +0000
-Message-ID: <262474.merged.1697890414@nixpkgs.nixlore.dev>
-In-Reply-To: <262474@nixpkgs.nixlore.dev>
-References: <262474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.diffusers: init at 0.21.4
+Date: Sat, 21 Oct 2023 12:14:44 +0000
+Message-ID: <262469.rc1367719935@nixpkgs.nixlore.dev>
+In-Reply-To: <262469.patch.f29794f6f512@nixpkgs.nixlore.dev>
+References: <262469@nixpkgs.nixlore.dev> <262469.patch.f29794f6f512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262474
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262469#discussion_r1367719935
+X-GitHub-Login: nrabulinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10fcbdc0b4192b03ac4dbb6fae934ca1e9b80381.
+> diff --git a/pkgs/development/python-modules/diffusers/default.nix b/pkgs/development/python-modules/diffusers/default.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +    protobuf3
+> +    tensorboard
+> +  ];
+> +};
+> +
+> +  meta = with lib; {
+> +    description = "State-of-the-art diffusion in PyTorch and JAX";
+> +    homepage = https://github.com/huggingface/diffusers;
+
+Should be a string

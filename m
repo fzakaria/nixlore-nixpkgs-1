@@ -1,19 +1,19 @@
-From: "FlafyDev" <FlafyDev@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `flutter build` tests
-Date: Sat, 21 Oct 2023 10:47:57 +0000
-Message-ID: <262507.c1773750342@nixpkgs.nixlore.dev>
-In-Reply-To: <262507@nixpkgs.nixlore.dev>
-References: <262507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazydocker: 0.23.0 -> 0.23.1
+Date: Sat, 21 Oct 2023 10:49:21 +0000
+Message-ID: <262448.c1773750693@nixpkgs.nixlore.dev>
+In-Reply-To: <262448@nixpkgs.nixlore.dev>
+References: <262448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262507#issuecomment-1773750342
-X-GitHub-Login: FlafyDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262448#issuecomment-1773750693
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree, there is a great need for tests.
+Result of `nixpkgs-review pr 262448` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-How should the tests work?
+  1 package built:
 
-We correctly have a builder for Linux, but I don't think this is enough testing for the Linux platform. I wonder if we could make some of the test derivations have internet access and be impure. This way we'd be able to mimic how the user will run and use flutter the best, and be able to test platforms we don't correctly have builders for.
+- lazydocker

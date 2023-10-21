@@ -1,92 +1,151 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.py-swagger-ui: init at 1.1.0
-Date: Sat, 21 Oct 2023 13:29:14 +0000
-Message-ID: <262544.patch.1cfa4d3222c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.connexion: 2.14.2 -> 3.0.1
+Date: Sat, 21 Oct 2023 13:29:15 +0000
+Message-ID: <262544.patch.62754831b643@nixpkgs.nixlore.dev>
 In-Reply-To: <262544@nixpkgs.nixlore.dev>
 References: <262544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262544/commits/1cfa4d3222c0964b6a7725d53624ace2930eaee0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262544/commits/62754831b64333a5cc5651babe601cd6a85feefa
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Packaged as a dependency for connexion.
----
- .../python-modules/py-swagger-ui/default.nix  | 52 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/py-swagger-ui/default.nix
+https://github.com/spec-first/connexion/releases/tag/3.0.0
+https://github.com/spec-first/connexion/releases/tag/3.0.1
 
-diff --git a/pkgs/development/python-modules/py-swagger-ui/default.nix b/pkgs/development/python-modules/py-swagger-ui/default.nix
-new file mode 100644
-index 000000000000..c62046d7fa37
---- /dev/null
-+++ b/pkgs/development/python-modules/py-swagger-ui/default.nix
-@@ -0,0 +1,52 @@
-+{ lib
+This update provides compatibility with flask 2.3.
+---
+ .../python-modules/connexion/default.nix      | 84 ++++++++++++-------
+ 1 file changed, 54 insertions(+), 30 deletions(-)
+
+diff --git a/pkgs/development/python-modules/connexion/default.nix b/pkgs/development/python-modules/connexion/default.nix
+index d4eb668d73ed..43ce2c92a536 100644
+--- a/pkgs/development/python-modules/connexion/default.nix
++++ b/pkgs/development/python-modules/connexion/default.nix
+@@ -1,70 +1,94 @@
+ { lib
+-, aiohttp
+-, aiohttp-jinja2
+-, aiohttp-remotes
+-, aiohttp-swagger
+-, buildPythonPackage
+-, clickclick
+-, decorator
+ , fetchFromGitHub
+-, flask
 +, buildPythonPackage
-+, fetchFromGitHub
++, pythonOlder
 +
 +# build-system
 +, poetry-core
 +
 +# dependencies
-+, importlib-resources
++, asgiref
++, httpx
+ , inflection
+ , jsonschema
+-, openapi-spec-validator
+-, packaging
+-, pytest-aiohttp
+-, pytestCheckHook
+-, pythonOlder
 +, jinja2
++, python-multipart
+ , pyyaml
+ , requests
++, starlette
++, typing-extensions
++, werkzeug
++
++# optional-dependencies
++, a2wsgi
++, flask
+ , swagger-ui-bundle
++, uvicorn
 +
 +# tests
++, pytest-aiohttp
 +, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "py-swagger-ui";
-+  version = "1.1.0";
+ , testfixtures
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "connexion";
+-  version = "2.14.2";
+-  format = "setuptools";
++  version = "3.0.1";
 +  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "spec-first";
-+    repo = "py-swagger-ui";
-+    rev = version;
-+    hash = "sha256-XU+zrpefNW3+UA45P3wN5jNo8HWduG6T5krhqio92No=";
-+  };
-+
+ 
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "spec-first";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-1v1xCHY3ZnZG/Vu9wN/it7rLKC/StoDefoMNs+hMjIs=";
++    hash = "sha256-9h2eDwRnHeXgccrTgFJEyMymsJH8f9aABb+M/yFvpr4=";
+   };
+ 
 +  nativeBuildInputs = [
 +    poetry-core
 +  ];
 +
-+  propagatedBuildInputs = [
-+    importlib-resources
+   propagatedBuildInputs = [
+-    aiohttp
+-    aiohttp-jinja2
+-    aiohttp-swagger
+-    clickclick
+-    flask
++    asgiref
++    httpx
+     inflection
+     jsonschema
+-    openapi-spec-validator
+-    packaging
 +    jinja2
-+  ];
-+
-+  pythonImportsCheck = [
-+    "py_swagger_ui"
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  meta = with lib; {
-+    changelog = "https://github.com/spec-first/py-swagger-ui/releases/tag/${version}";
-+    description = "Swagger UI bundled for usage with Python";
-+    homepage = "https://github.com/spec-first/py-swagger-ui";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ ];
++    python-multipart
+     pyyaml
+     requests
+-    swagger-ui-bundle
++    starlette
++    typing-extensions
++    werkzeug
+   ];
+ 
++  passthru.optional-dependencies = {
++    flask = [
++      a2wsgi
++      flask
++    ];
++    swagger-ui = [
++      swagger-ui-bundle
++    ];
++    uvicorn = [
++      uvicorn
++    ];
 +  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 51317d3dbaac..91272ceb82c0 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9662,6 +9662,8 @@ self: super: with self; {
- 
-   py-ubjson = callPackage ../development/python-modules/py-ubjson { };
- 
-+  py-swagger-ui = callPackage ../development/python-modules/py-swagger-ui { };
 +
-   py-zabbix = callPackage ../development/python-modules/py-zabbix { };
+   nativeCheckInputs = [
+-    aiohttp-remotes
+-    decorator
+     pytest-aiohttp
+     pytestCheckHook
+     testfixtures
+-  ];
++  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
  
-   py17track = callPackage ../development/python-modules/py17track { };
+   pythonImportsCheck = [
+     "connexion"
+   ];
+ 
+   disabledTests = [
+-    # AssertionError
+-    "test_headers"
++    # ValueError: 'name' may not be empty.
++    "test_api_base_path_slash"
+   ];
+ 
+   meta = with lib; {

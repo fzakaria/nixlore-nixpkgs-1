@@ -1,42 +1,32 @@
-From: "lorenz" <lorenz@users.noreply.github.com>
+From: "Lorenz Brun" <lorenz@brun.one>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gns3-gui: fix running on Wayland
-Date: Sat, 21 Oct 2023 02:38:34 +0000
-Message-ID: <262437@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gns3-gui: fix running on Wayland
+Date: Sat, 21 Oct 2023 02:38:35 +0000
+Message-ID: <262437.patch.b2192f0e719c@nixpkgs.nixlore.dev>
+In-Reply-To: <262437@nixpkgs.nixlore.dev>
+References: <262437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262437/commits/b2192f0e719c1d2e0a10288490bbd3c2070f847b
 X-GitHub-Login: lorenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-When running GNS3 on Wayland it currently crashes on startup as it's missing the Wayland backend. Adding that fixes it.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+When running GNS3 on Wayland it currently crashes on startup as it's
+missing the Wayland backend.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262437
-base-commit: 0686263a235a394f96980d83e43d5ef371e83cf7
+ pkgs/applications/networking/gns3/gui.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/networking/gns3/gui.nix b/pkgs/applications/networking/gns3/gui.nix
+index a9537d993171..20d913ce26fe 100644
+--- a/pkgs/applications/networking/gns3/gui.nix
++++ b/pkgs/applications/networking/gns3/gui.nix
+@@ -33,6 +33,7 @@ python3.pkgs.buildPythonApplication rec {
+     setuptools
+     sip_4 (pyqt5.override { withWebSockets = true; })
+     truststore
++    qt5.qtwayland
+   ] ++ lib.optionals (pythonOlder "3.9") [
+     importlib-resources
+   ];

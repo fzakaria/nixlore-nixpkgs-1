@@ -1,15 +1,22 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "realeinherjar" <realeinherjar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] erofs-utils.meta.homepage: init
-Date: Sat, 21 Oct 2023 15:08:33 +0000
-Message-ID: <262543.merged.1697900913@nixpkgs.nixlore.dev>
-In-Reply-To: <262543@nixpkgs.nixlore.dev>
-References: <262543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yazi: 0.1.4 -> 0.1.5
+Date: Sat, 21 Oct 2023 15:09:11 +0000
+Message-ID: <262500.rc1367744821@nixpkgs.nixlore.dev>
+In-Reply-To: <262500.rc1367741913@nixpkgs.nixlore.dev>
+References: <262500@nixpkgs.nixlore.dev> <262500.rc1367741913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262543
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262500#discussion_r1367744821
+X-GitHub-Login: realeinherjar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 82255eab05db2414aa2f627089c3fdbc4d2fa9a3.
+> diff --git a/pkgs/applications/file-managers/yazi/default.nix b/pkgs/applications/file-managers/yazi/default.nix
+> @@ -60,6 +61,10 @@ rustPlatform.buildRustPackage rec {
+>      ''
+>        wrapProgram $out/bin/yazi \
+>           --prefix PATH : "${makeBinPath runtimePaths}"
+> +      installShellCompletion --cmd ${pname} \
+
+If we add this contribution, we need to change also https://github.com/XYenon/nur-packages/commit/2c201c14ded01af4f7325d5cdaf14b7ffe9f232d @XYenon.

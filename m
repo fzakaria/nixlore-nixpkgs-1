@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] apacheHttpd: 2.4.57 -> 2.4.58
-Date: Sat, 21 Oct 2023 01:32:59 +0000
-Message-ID: <262385.merged.1697851979@nixpkgs.nixlore.dev>
-In-Reply-To: <262385@nixpkgs.nixlore.dev>
-References: <262385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enable cardboard as a window-manager
+Date: Sat, 21 Oct 2023 01:33:17 +0000
+Message-ID: <262421.c1773589877@nixpkgs.nixlore.dev>
+In-Reply-To: <262421@nixpkgs.nixlore.dev>
+References: <262421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262385
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262421#issuecomment-1773589877
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 5550a85a087c04ddcace7f892b0bdc9d8bb080c8.
+Try this, then:
+
+https://github.com/NixOS/nixpkgs/pull/262428

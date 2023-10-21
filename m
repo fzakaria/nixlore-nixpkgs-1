@@ -1,71 +1,42 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lomiri.libusermetrics: Fetch submitted changes from upstream
-Date: Sat, 21 Oct 2023 22:28:45 +0000
-Message-ID: <262622.patch.70ac85e5ae06@nixpkgs.nixlore.dev>
-In-Reply-To: <262622@nixpkgs.nixlore.dev>
-References: <262622@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] firefox: start killing all the per-extension options
+Date: Sat, 21 Oct 2023 22:32:31 +0000
+Message-ID: <262623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262622/commits/70ac85e5ae06546cf063bc84931b715d02f165ec
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262623
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/libusermetrics/default.nix    | 28 +++++++++++++------
- 1 file changed, 19 insertions(+), 9 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/desktops/lomiri/development/libusermetrics/default.nix b/pkgs/desktops/lomiri/development/libusermetrics/default.nix
-index 992d50f1aca7..65b7923a81cb 100644
---- a/pkgs/desktops/lomiri/development/libusermetrics/default.nix
-+++ b/pkgs/desktops/lomiri/development/libusermetrics/default.nix
-@@ -1,6 +1,7 @@
- { stdenv
- , lib
- , fetchFromGitLab
-+, fetchpatch
- , gitUpdater
- , testers
- , cmake
-@@ -39,22 +40,31 @@ stdenv.mkDerivation (finalAttrs: {
-     "doc"
-   ];
- 
--  postPatch = ''
--    substituteInPlace data/CMakeLists.txt \
--      --replace '/etc' "$out/etc"
-+  patches = [
-+    # Only require libqtdbustest when building tests
-+    # Remove when version > 1.3.1
-+    (fetchpatch {
-+      name = "0001-libusermetrics-Only-require-libqtdbustest-when-building-tests.patch";
-+      url = "https://gitlab.com/ubports/development/core/libusermetrics/-/commit/45931f2bac3de24857a296edd6530c2f3c0adeac.patch";
-+      hash = "sha256-dRsN7nEq3P9gc6TzmPEkugZ2ZgKdXb6a2hE5QUiCWZI=";
-+    })
-+
-+    # Use GNUInstallDirs variables for more install destinations
-+    # Remove when version > 1.3.1
-+    (fetchpatch {
-+      name = "0002-libusermetrics-Use-GNUInstallDirs-variables-for-more-install-destinations.patch";
-+      url = "https://gitlab.com/ubports/development/core/libusermetrics/-/commit/d44bc8d715fcf9bccbe92cae1b54f32220623b88.patch";
-+      hash = "sha256-PiJBbRbv/yEUlPhL9mBlu+qvSNjlVPXPqpn18I+Suuc=";
-+    })
-+  ];
- 
-+  postPatch = ''
-     # Tries to query QMake for QT_INSTALL_QML variable, would return broken paths into /build/qtbase-<commit> even if qmake was available
-     substituteInPlace src/modules/UserMetrics/CMakeLists.txt \
-       --replace "\''${QT_IMPORTS_DIR}/UserMetrics" '${placeholder "out"}/${qtbase.qtQmlPrefix}/UserMetrics'
- 
--    substituteInPlace src/libusermetricsinput/CMakeLists.txt \
--      --replace 'RUNTIME DESTINATION bin' 'RUNTIME DESTINATION ''${CMAKE_INSTALL_BINDIR}'
--
-     substituteInPlace doc/CMakeLists.txt \
-       --replace "\''${CMAKE_INSTALL_DATAROOTDIR}/doc/libusermetrics-doc" "\''${CMAKE_INSTALL_DOCDIR}"
--  '' + lib.optionalString (!finalAttrs.finalPackage.doCheck) ''
--    # Only needed by tests
--    sed -i -e '/QTDBUSTEST/d' CMakeLists.txt
-   '';
- 
-   strictDeps = true;
+Deprecate all (incomplete, partially overlapping) extension-specific options in the wrapper and the module, to hopefully kill them off in 24.05.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262623
+base-commit: 8b712819c44aee714ca262faa946d6a7e03b4adb

@@ -1,42 +1,59 @@
-From: "muscaln" <muscaln@users.noreply.github.com>
+From: =?utf-8?q?Mustafa_=C3=87al=C4=B1=C5=9Fkan?= <muscaln@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qdl: 2021-05-06 > 2023-04-11
-Date: Sat, 21 Oct 2023 04:33:27 +0000
-Message-ID: <262457@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qdl: format
+Date: Sat, 21 Oct 2023 04:33:28 +0000
+Message-ID: <262457.patch.c8e434857fab@nixpkgs.nixlore.dev>
+In-Reply-To: <262457@nixpkgs.nixlore.dev>
+References: <262457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262457/commits/c8e434857fab62303f396fb3b16b60a4b6a9c5e9
 X-GitHub-Login: muscaln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Bumped version
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262457
-base-commit: 2585eeed478d5e3fe9b872c763a49f123d28a147
+ pkgs/tools/misc/qdl/default.nix | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/tools/misc/qdl/default.nix b/pkgs/tools/misc/qdl/default.nix
+index e00b4f352e8f..0bd110b9335f 100644
+--- a/pkgs/tools/misc/qdl/default.nix
++++ b/pkgs/tools/misc/qdl/default.nix
+@@ -1,13 +1,18 @@
+-{ lib, stdenv, fetchFromGitHub, libxml2, systemd }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, libxml2
++, systemd
++}:
+ 
+ stdenv.mkDerivation {
+   pname   = "qdl";
+   version = "unstable-2021-05-06";
+ 
+   src = fetchFromGitHub {
+-    owner  = "andersson";
+-    repo   = "qdl";
+-    rev    = "2021b303a81ca1bcf21b7f1f23674b5c8747646f";
++    owner = "andersson";
++    repo = "qdl";
++    rev = "2021b303a81ca1bcf21b7f1f23674b5c8747646f";
+     sha256 = "0akrdca4jjdkfdya36vy1y5vzimrc4pp5jm24rmlw8hbqxvj72ri";
+   };
+ 
+@@ -20,10 +25,10 @@ stdenv.mkDerivation {
+   '';
+ 
+   meta = with lib; {
+-    homepage    = "https://github.com/andersson/qdl";
++    homepage = "https://github.com/andersson/qdl";
+     description = "Tool for flashing images to Qualcomm devices";
+-    license     = licenses.bsd3;
++    license = licenses.bsd3;
+     maintainers = with maintainers; [ muscaln ];
+-    platforms   = platforms.linux;
++    platforms = platforms.linux;
+   };
+ }

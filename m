@@ -1,30 +1,23 @@
-From: "Hubble the Wolverine" <hubblethewolverine@gmail.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: add email to hubble
-Date: Sat, 21 Oct 2023 02:10:59 +0000
-Message-ID: <262434.patch.fc91b8aa1c70@nixpkgs.nixlore.dev>
-In-Reply-To: <262434@nixpkgs.nixlore.dev>
-References: <262434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] build-support/php: make validation check a non blocking process
+Date: Sat, 21 Oct 2023 02:15:45 +0000
+Message-ID: <262388.rc1367602947@nixpkgs.nixlore.dev>
+In-Reply-To: <262388.patch.46a7c4cade9d@nixpkgs.nixlore.dev>
+References: <262388@nixpkgs.nixlore.dev> <262388.patch.46a7c4cade9d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262434/commits/fc91b8aa1c702b35067c3975ebf2da13fa381d8b
-X-GitHub-Login: the-furry-hubofeverything
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262388#discussion_r1367602947
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/build-support/php/hooks/composer-repository-hook.sh b/pkgs/build-support/php/hooks/composer-repository-hook.sh
+> @@ -65,7 +65,16 @@ composerRepositoryBuildHook() {
+>  composerRepositoryCheckHook() {
+>      echo "Executing composerRepositoryCheckHook"
+>  
+> -    composer validate --no-ansi --no-interaction
+> +    if ! composer validate --strict --no-ansi --no-interaction --quiet; then
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 5406d49cd69d..1523eddf83a9 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7219,6 +7219,7 @@
-   };
-   hubble = {
-     name = "Hubble the Wolverine";
-+    email = "hubblethewolverine@gmail.com";
-     matrix = "@hubofeverything:bark.lgbt";
-     github = "the-furry-hubofeverything";
-     githubId = 53921912;
+Are you _sure_ that on mismatch it will not silently update the composer.lock and download a random/latest version of the dependencies?

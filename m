@@ -1,43 +1,53 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "Otavio Salvador" <otavio@ossystems.com.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] oelint-adv: 3.25.0 -> 3.26.1, python3Packages.oelint-parser: 2.11.3 -> 2.11.4
-Date: Sat, 21 Oct 2023 12:30:51 +0000
-Message-ID: <262531@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.oelint-parser: 2.11.3 -> 2.11.4
+Date: Sat, 21 Oct 2023 12:30:52 +0000
+Message-ID: <262531.patch.1da22e766de2@nixpkgs.nixlore.dev>
+In-Reply-To: <262531@nixpkgs.nixlore.dev>
+References: <262531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262531/commits/1da22e766de2c3f727f3eac767ab8283ba2d0369
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
- - oelint-adv: 3.25.0 -> 3.26.1
- - python3Packages.oelint-parser: 2.11.3 -> 2.11.4
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262531
-base-commit: d48d2962320c5fd90e444a70b3119d6237fd3f25
+ .../development/python-modules/oelint-parser/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/oelint-parser/default.nix b/pkgs/development/python-modules/oelint-parser/default.nix
+index fddfd74834e9..64abf9f96f10 100644
+--- a/pkgs/development/python-modules/oelint-parser/default.nix
++++ b/pkgs/development/python-modules/oelint-parser/default.nix
+@@ -3,22 +3,27 @@
+ , fetchPypi
+ , buildPythonPackage
+ , regex
++, pip
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "oelint-parser";
+-  version = "2.11.3";
++  version = "2.11.4";
+   format = "setuptools";
+ 
+   src = fetchPypi {
+     inherit version;
+     pname = "oelint_parser";
+-    hash = "sha256-iR/MDHt3SEG29hSLqA36EXe8EBRZVntt+u6bwoujy0s=";
++    hash = "sha256-r8qpD7UDh8ZfsdwVuv0ipihPEX3263t929mMYf143iA=";
+   };
+ 
++  buildInputs = [ pip ];
+   propagatedBuildInputs = [ regex ];
+   pythonImportsCheck = [ "oelint_parser" ];
+ 
++  # Fail to run inside the code the build.
++  doCheck = false;
++
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = with lib; {

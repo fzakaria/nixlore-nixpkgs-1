@@ -1,67 +1,42 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/hardware: use mkEnableOption
-Date: Sat, 21 Oct 2023 15:33:19 +0000
-Message-ID: <262565.patch.5a137cf6070a@nixpkgs.nixlore.dev>
-In-Reply-To: <262565@nixpkgs.nixlore.dev>
-References: <262565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iosevka: 27.2.1 -> 27.3.0
+Date: Sat, 21 Oct 2023 15:39:14 +0000
+Message-ID: <262566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262565/commits/5a137cf6070a132be840562b68cdda8734ad2841
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262566
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also made the default of hardware.wirelessRegulatoryDatabase part of the option
-declaration, not the implementation.
----
- nixos/modules/hardware/all-firmware.nix | 24 +++++-------------------
- 1 file changed, 5 insertions(+), 19 deletions(-)
+## Description of changes
 
-diff --git a/nixos/modules/hardware/all-firmware.nix b/nixos/modules/hardware/all-firmware.nix
-index 08141bb0e87b..6f58e848b38a 100644
---- a/nixos/modules/hardware/all-firmware.nix
-+++ b/nixos/modules/hardware/all-firmware.nix
-@@ -18,29 +18,16 @@ in {
- 
-   options = {
- 
--    hardware.enableAllFirmware = mkOption {
--      default = false;
--      type = types.bool;
--      description = lib.mdDoc ''
--        Turn on this option if you want to enable all the firmware.
--      '';
--    };
-+    hardware.enableAllFirmware = mkEnableOption "all firmware regardless of license";
- 
--    hardware.enableRedistributableFirmware = mkOption {
-+    hardware.enableRedistributableFirmware = mkEnableOption "firmware with a license allowing redistribution" // {
-       default = config.hardware.enableAllFirmware;
-       defaultText = lib.literalExpression "config.hardware.enableAllFirmware";
--      type = types.bool;
--      description = lib.mdDoc ''
--        Turn on this option if you want to enable all the firmware with a license allowing redistribution.
--      '';
-     };
- 
--    hardware.wirelessRegulatoryDatabase = mkOption {
--      default = false;
--      type = types.bool;
--      description = lib.mdDoc ''
--        Load the wireless regulatory database at boot.
--      '';
-+    hardware.wirelessRegulatoryDatabase = mkEnableOption "loading the wireless regulatory database at boot" // {
-+      default = cfg.enableRedistributableFirmware || cfg.enableAllFirmware;
-+      defaultText = literalMD "Enabled if proprietary firmware is allowed via {option}`enableRedistributableFirmware` or {option}`enableAllFirmware`.";
-     };
- 
-   };
-@@ -65,7 +52,6 @@ in {
-         ++ optionals (versionOlder config.boot.kernelPackages.kernel.version "4.13") [
-         rtl8723bs-firmware
-       ];
--      hardware.wirelessRegulatoryDatabase = true;
-     })
-     (mkIf cfg.enableAllFirmware {
-       assertions = [{
+Diff: https://github.com/be5invis/iosevka/compare/v27.2.1...v27.3.0
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262566
+base-commit: c74acf03fcb085562030a786e9a929c85334e9bd

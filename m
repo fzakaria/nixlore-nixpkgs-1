@@ -1,44 +1,64 @@
-From: "realeinherjar" <realeinherjar@users.noreply.github.com>
+From: "Einherjar" <realeinherjar@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] yazi: 0.1.4 -> 0.1.5
-Date: Sat, 21 Oct 2023 09:26:05 +0000
-Message-ID: <262500@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] yazi: 0.1.4 -> 0.1.5
+Date: Sat, 21 Oct 2023 09:26:06 +0000
+Message-ID: <262500.patch.f580dbec5993@nixpkgs.nixlore.dev>
+In-Reply-To: <262500@nixpkgs.nixlore.dev>
+References: <262500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262500/commits/f580dbec599389f31125b173830a318f67a8f2d6
 X-GitHub-Login: realeinherjar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/sxyazi/yazi/releases/tag/v0.1.5
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Cc @XYenon (thanks for the work maintaining :))
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262500
-base-commit: cd6dcea8068eb6fb656df676fc7577b9b07ec8d3
+ pkgs/applications/file-managers/yazi/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/file-managers/yazi/default.nix b/pkgs/applications/file-managers/yazi/default.nix
+index 7757a1322b15..cf004a413221 100644
+--- a/pkgs/applications/file-managers/yazi/default.nix
++++ b/pkgs/applications/file-managers/yazi/default.nix
+@@ -3,6 +3,7 @@
+ , lib
+ 
+ , makeWrapper
++, installShellFiles
+ , stdenv
+ , Foundation
+ 
+@@ -30,18 +31,18 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "yazi";
+-  version = "0.1.4";
++  version = "0.1.5";
+ 
+   src = fetchFromGitHub {
+     owner = "sxyazi";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-ARpludMVQlZtCRAfW0cNYVmT3m9t9lunMIW24peYX6Y=";
++    hash = "sha256-FhKrq4N32uJRHGc0qRl+CIVNRW597jACcTFEgj8hiSE=";
+   };
+ 
+-  cargoHash = "sha256-dhdk5aGKv6tY8x7MmA0hWcmJBiXOXC92DlQTd/1AKtQ=";
++  cargoHash = "sha256-YUymZhDp1Pjm+W6m8Vmh2AgMCdaNt6TQQpiJwSg/gPw=";
+ 
+-  nativeBuildInputs = [ makeWrapper ];
++  nativeBuildInputs = [ makeWrapper installShellFiles ];
+   buildInputs = lib.optionals stdenv.isDarwin [ Foundation ];
+ 
+   postInstall = with lib;
+@@ -60,6 +61,10 @@ rustPlatform.buildRustPackage rec {
+     ''
+       wrapProgram $out/bin/yazi \
+          --prefix PATH : "${makeBinPath runtimePaths}"
++      installShellCompletion --cmd ${pname} \
++        --bash ./config/completions/yazi.bash \
++        --fish ./config/completions/yazi.fish \
++        --zsh  ./config/completions/_yazi
+     '';
+ 
+   passthru.updateScript = nix-update-script { };

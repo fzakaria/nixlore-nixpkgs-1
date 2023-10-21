@@ -1,59 +1,44 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.pvo: update disabled
-Date: Sat, 21 Oct 2023 08:30:26 +0000
-Message-ID: <262479.patch.6e80d81f28d6@nixpkgs.nixlore.dev>
-In-Reply-To: <262479@nixpkgs.nixlore.dev>
-References: <262479@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.aioairzone: 0.6.8 -> 0.6.9
+Date: Sat, 21 Oct 2023 08:30:35 +0000
+Message-ID: <262480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262479/commits/6e80d81f28d66e40ff0ad33d5f4b1e256bde0380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262480
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pvo/default.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+Diff: https://github.com/Noltari/aioairzone/compare/refs/tags/0.6.8...0.6.9
 
-diff --git a/pkgs/development/python-modules/pvo/default.nix b/pkgs/development/python-modules/pvo/default.nix
-index d479a7b07091..6963d3700013 100644
---- a/pkgs/development/python-modules/pvo/default.nix
-+++ b/pkgs/development/python-modules/pvo/default.nix
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   version = "2.0.0";
-   format = "pyproject";
- 
--  disabled = pythonOlder "3.10";
-+  disabled = pythonOlder "3.11";
- 
-   src = fetchFromGitHub {
-     owner = "frenck";
-@@ -25,6 +25,13 @@ buildPythonPackage rec {
-     hash = "sha256-SvsrvGwIAlj/8hdk90+rxigVrx6n3YInvF/4eux2H04=";
-   };
- 
-+  postPatch = ''
-+    # Upstream doesn't set a version for the pyproject.toml
-+    substituteInPlace pyproject.toml \
-+      --replace "0.0.0" "${version}" \
-+      --replace "--cov" ""
-+  '';
-+
-   nativeBuildInputs = [
-     poetry-core
-   ];
-@@ -41,13 +48,6 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  postPatch = ''
--    # Upstream doesn't set a version for the pyproject.toml
--    substituteInPlace pyproject.toml \
--      --replace "0.0.0" "${version}" \
--      --replace "--cov" ""
--  '';
--
-   pythonImportsCheck = [
-     "pvo"
-   ];
+Changelog: https://github.com/Noltari/aioairzone/releases/tag/0.6.9
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262480
+base-commit: d8e7df7bc0e1c33526ab7b296db4e1cb418b4737

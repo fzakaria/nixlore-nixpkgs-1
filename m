@@ -1,41 +1,45 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "Yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] electron: updates
-Date: Sat, 21 Oct 2023 14:51:50 +0000
-Message-ID: <262557@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] electron_25: 25.9.1 -> 25.9.3
+Date: Sat, 21 Oct 2023 14:51:51 +0000
+Message-ID: <262557.patch.24f4ec55141e@nixpkgs.nixlore.dev>
+In-Reply-To: <262557@nixpkgs.nixlore.dev>
+References: <262557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262557/commits/24f4ec55141e67d71b864df300b96101355f93f0
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://github.com/electron/electron/releases/
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/electron/electron/releases/tag/v25.9.3
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262557
-base-commit: d36ef80a8f97344f1f1d581e55b3d1ba720c9a59
+ pkgs/development/tools/electron/info.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
+index a3b470f78d7b..4feeeba81319 100644
+--- a/pkgs/development/tools/electron/info.json
++++ b/pkgs/development/tools/electron/info.json
+@@ -2631,10 +2631,10 @@
+         "deps": {
+             "src/electron": {
+                 "fetcher": "fetchFromGitHub",
+-                "hash": "sha256-Yo/ZvOLOPIktV5gzZK80LKVZb3xMXrzGkdQw9u4djoI=",
++                "hash": "sha256-j+j4tVxQaGG4PKzPfPN1V1pdkKd/GFz+g+bW28H30cw=",
+                 "owner": "electron",
+                 "repo": "electron",
+-                "rev": "v25.9.1"
++                "rev": "v25.9.3"
+             },
+             "src": {
+                 "fetcher": "fetchFromGitiles",
+@@ -3429,7 +3429,7 @@
+                 "rev": "78d3966b3c331292ea29ec38661b25df0a245948"
+             }
+         },
+-        "version": "25.9.1",
++        "version": "25.9.3",
+         "modules": "116",
+         "chrome": "114.0.5735.289",
+         "node": "18.15.0",

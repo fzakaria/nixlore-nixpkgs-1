@@ -1,42 +1,36 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] utm: 4.4.3 -> 4.4.4
-Date: Sat, 21 Oct 2023 21:04:11 +0000
-Message-ID: <262612@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] utm: 4.4.3 -> 4.4.4
+Date: Sat, 21 Oct 2023 21:04:12 +0000
+Message-ID: <262612.patch.ca1f8c6b785e@nixpkgs.nixlore.dev>
+In-Reply-To: <262612@nixpkgs.nixlore.dev>
+References: <262612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262612/commits/ca1f8c6b785e1899e5954e2683aa3ea8d3a0e736
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/utmapp/UTM/releases/tag/v4.4.4
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262612
-base-commit: 4ffd1139d07b541cf1d6dfdc3a32a32ac543e441
+ pkgs/os-specific/darwin/utm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/darwin/utm/default.nix b/pkgs/os-specific/darwin/utm/default.nix
+index 7ab35aee0b43..f7055d378cbb 100644
+--- a/pkgs/os-specific/darwin/utm/default.nix
++++ b/pkgs/os-specific/darwin/utm/default.nix
+@@ -7,11 +7,11 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "utm";
+-  version = "4.4.3";
++  version = "4.4.4";
+ 
+   src = fetchurl {
+     url = "https://github.com/utmapp/UTM/releases/download/v${version}/UTM.dmg";
+-    hash = "sha256-U1HB8uP8OzHX8LzBE8u7YSDI4vlY9vlMRE+JI+x9rvk=";
++    hash = "sha256-SyrqkNWRUKQS3D17XYsC/dcCKlPLGNNsG5obEiHE1Lk=";
+   };
+ 
+   nativeBuildInputs = [ undmg makeWrapper ];

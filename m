@@ -1,37 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.sabctools: 7.1.2 -> 8.0.0
-Date: Sat, 21 Oct 2023 11:02:36 +0000
-Message-ID: <262513.patch.2ebfc1a59a0c@nixpkgs.nixlore.dev>
-In-Reply-To: <262513@nixpkgs.nixlore.dev>
-References: <262513@nixpkgs.nixlore.dev>
+Subject: Package request: zunit
+Date: Sat, 21 Oct 2023 11:03:49 +0000
+Message-ID: <262514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262513/commits/2ebfc1a59a0caf63cc6e7a857d48d39972c1ee9c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262514
+X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sabctools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/development/python-modules/sabctools/default.nix b/pkgs/development/python-modules/sabctools/default.nix
-index d20ea7318620..406d46590a7e 100644
---- a/pkgs/development/python-modules/sabctools/default.nix
-+++ b/pkgs/development/python-modules/sabctools/default.nix
-@@ -6,12 +6,12 @@
- }:
- buildPythonPackage rec {
-   pname = "sabctools";
--  version = "7.1.2"; # needs to match version sabnzbd expects, e.g. https://github.com/sabnzbd/sabnzbd/blob/4.0.x/requirements.txt#L3
-+  version = "8.0.0"; # needs to match version sabnzbd expects, e.g. https://github.com/sabnzbd/sabnzbd/blob/4.0.x/requirements.txt#L3
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-wDgFXuxclmqMlRXyr9qpruJJcOXfOiOWTZXX53uYEB8=";
-+    hash = "sha256-hrRpEVhmnm4ABSqN/F3MllCgoJCg1PdM+oVrQR+uZbk=";
-   };
- 
-   pythonImportsCheck = ["sabctools"];
+A powerful testing framework for ZSH projects
+
+**Metadata**
+
+* homepage URL: https://github.com/zunit-zsh/zunit
+* source URL: https://github.com/zunit-zsh/zunit
+* license: mit
+* platforms: unix, linux, darwin, ...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/262514

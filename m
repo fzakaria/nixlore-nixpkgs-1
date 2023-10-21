@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: remove hack for old kernels
-Date: Sat, 21 Oct 2023 19:13:50 +0000
-Message-ID: <262499.merged.1697915630@nixpkgs.nixlore.dev>
-In-Reply-To: <262499@nixpkgs.nixlore.dev>
-References: <262499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] konbucase: init at 4.1.1
+Date: Sat, 21 Oct 2023 19:16:03 +0000
+Message-ID: <262315.c1773898687@nixpkgs.nixlore.dev>
+In-Reply-To: <262315@nixpkgs.nixlore.dev>
+References: <262315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262499
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262315#issuecomment-1773898687
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 96fe81f17ce8db2ca53533fb0a79374790552e71.
+> The checks of Darwin are stuck too long time.
+
+They always are. Nothing to worry about

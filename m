@@ -1,17 +1,29 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "the-furry-hubofeverything" <the-furry-hubofeverything@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openxr-loader: 1.0.30 -> 1.0.31
-Date: Sat, 21 Oct 2023 03:54:15 +0000
-Message-ID: <262285.r1691146285@nixpkgs.nixlore.dev>
-In-Reply-To: <262285@nixpkgs.nixlore.dev>
-References: <262285@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_netbird/netbird-ui_0.23.8_=E2=86=92_0.24.0?=
+Date: Sat, 21 Oct 2023 03:54:16 +0000
+Message-ID: <262451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262285#pullrequestreview-1691146285
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262451
+X-GitHub-Login: the-furry-hubofeverything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+- Package name: netbird
+- Latest released version: 0.24.0
 
-Reviewed-by: Ralith <Ralith@users.noreply.github.com>
+- Current version on the unstable channel: 0.23.8
+- Current version on the stable/release channel: 0.23.8
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@misuzu
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/262451

@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] home-assistant: 2023.10.3 -> 2023.10.4
-Date: Sat, 21 Oct 2023 16:41:01 +0000
-Message-ID: <262534.merged.1697906461@nixpkgs.nixlore.dev>
-In-Reply-To: <262534@nixpkgs.nixlore.dev>
-References: <262534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.trezor: 0.13.7 -> 0.13.8
+Date: Sat, 21 Oct 2023 16:42:40 +0000
+Message-ID: <262535.merged.1697906560@nixpkgs.nixlore.dev>
+In-Reply-To: <262535@nixpkgs.nixlore.dev>
+References: <262535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262534
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262535
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4eac9d50badc806c0a9f4e1a8ba1e4538dbef90b.
+Merged into master as 39dee48a5c56aaf3b11c6a050d3347555960e1c1.

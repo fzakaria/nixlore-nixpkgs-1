@@ -1,15 +1,17 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dasel: 2.3.6 -> 2.4.1
-Date: Sat, 21 Oct 2023 12:32:13 +0000
-Message-ID: <261967.merged.1697891533@nixpkgs.nixlore.dev>
-In-Reply-To: <261967@nixpkgs.nixlore.dev>
-References: <261967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moonlight-qt: 4.3.1 -> 5.0.0
+Date: Sat, 21 Oct 2023 13:28:06 +0000
+Message-ID: <262012.c1773791573@nixpkgs.nixlore.dev>
+In-Reply-To: <262012@nixpkgs.nixlore.dev>
+References: <262012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261967
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262012#issuecomment-1773791573
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26b3794e2db13802a09b4779e1f91d8dade51aee.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2790

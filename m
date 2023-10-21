@@ -1,17 +1,30 @@
-From: "titanous" <titanous@users.noreply.github.com>
+From: "tmplt" <tmplt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] temporal: 1.22.0 -> 1.22.1
-Date: Sat, 21 Oct 2023 18:27:09 +0000
-Message-ID: <262562.r1691317007@nixpkgs.nixlore.dev>
-In-Reply-To: <262562@nixpkgs.nixlore.dev>
-References: <262562@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_mujoco_2.3.7_=E2=86=92_3.0.0?=
+Date: Sat, 21 Oct 2023 18:27:59 +0000
+Message-ID: <262593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262562#pullrequestreview-1691317007
-X-GitHub-Login: titanous
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262593
+X-GitHub-Login: tmplt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+- Package name: mujoco
+- Latest released version: 3.0.0
 
-Reviewed-by: titanous <titanous@users.noreply.github.com>
+- Current version on the unstable channel: 2.3.7
+- Current version on the stable/release channel: 2.3.7
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@samuela
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/262593

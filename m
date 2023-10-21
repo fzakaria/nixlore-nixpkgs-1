@@ -1,44 +1,51 @@
-From: "Ivan Jager" <aij+git@mrph.org>
+From: "aij" <aij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/firefox: Fix package references
-Date: Sat, 21 Oct 2023 21:49:32 +0000
-Message-ID: <262617.patch.57436cf549be@nixpkgs.nixlore.dev>
-In-Reply-To: <262617@nixpkgs.nixlore.dev>
-References: <262617@nixpkgs.nixlore.dev>
+Subject: Re: Firefox browserpass broken in unstable
+Date: Sat, 21 Oct 2023 21:49:56 +0000
+Message-ID: <262600.c1773930464@nixpkgs.nixlore.dev>
+In-Reply-To: <262600@nixpkgs.nixlore.dev>
+References: <262600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262617/commits/57436cf549be6214e90ff99245e4f75b0469de02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262600#issuecomment-1773930464
 X-GitHub-Login: aij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/262017 removed `with pkgs;` so setting
-`programs.firefox.enable = true` resulted in evaluation errors like
-`error: undefined variable 'ff2mpv'`
+Trying again with the latest nixos-unstable-small (`44881e03af1c730cbb1d72a4d41274a2c957813a`) which includes that change, I get
 
-This still doesn't fix https://github.com/NixOS/nixpkgs/issues/262600
----
- nixos/modules/programs/firefox.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+```
+error:
+       … while calling the 'head' builtin
 
-diff --git a/nixos/modules/programs/firefox.nix b/nixos/modules/programs/firefox.nix
-index 99236f01c537..813e0e0105f6 100644
---- a/nixos/modules/programs/firefox.nix
-+++ b/nixos/modules/programs/firefox.nix
-@@ -224,11 +224,11 @@ in
-         extraPrefs = cfg.autoConfig;
-         extraNativeMessagingHosts =
-           old.extraNativeMessagingHosts or []
--          ++ optional nmh.ff2mpv ff2mpv
--          ++ optional nmh.euwebid web-eid-app
--          ++ optional nmh.gsconnect gnomeExtensions.gsconnect
--          ++ optional nmh.jabref jabref
--          ++ optional nmh.passff passff-host;
-+          ++ optional nmh.ff2mpv pkgs.ff2mpv
-+          ++ optional nmh.euwebid pkgs.web-eid-app
-+          ++ optional nmh.gsconnect pkgs.gnomeExtensions.gsconnect
-+          ++ optional nmh.jabref pkgs.jabref
-+          ++ optional nmh.passff pkgs.passff-host;
-         cfg = let
-           # copy-pasted from the wrapper; TODO: figure out fix
-           applicationName = cfg.package.binaryName or (lib.getName cfg.package);
+         at /home/ivan/nixops/aij/unstable/lib/attrsets.nix:850:11:
+
+          849|         || pred here (elemAt values 1) (head values) then
+          850|           head values
+             |           ^
+          851|         else
+
+       … while evaluating the attribute 'value'
+
+         at /home/ivan/nixops/aij/unstable/lib/modules.nix:807:9:
+
+          806|     in warnDeprecation opt //
+          807|       { value = builtins.addErrorContext "while evaluating the option `${showOption loc}':" value;
+             |         ^
+          808|         inherit (res.defsFinal') highestPrio;
+
+       (stack trace truncated; use '--show-trace' to show the full trace)
+
+       error: undefined variable 'ff2mpv'
+
+       at /home/ivan/nixops/aij/unstable/nixos/modules/programs/firefox.nix:227:34:
+
+          226|           old.extraNativeMessagingHosts or []
+          227|           ++ optional nmh.ff2mpv ff2mpv
+             |                                  ^
+          228|           ++ optional nmh.euwebid web-eid-app
+```
+
+I fixed that with https://github.com/NixOS/nixpkgs/pull/262617
+
+But I still get the same error from the browserpass extension unless I set `nixpkgs.config.firefox.enableBrowserpass = true` too.

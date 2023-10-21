@@ -1,25 +1,23 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] topgrade: 12.0.2 -> 13.0.0
-Date: Sat, 21 Oct 2023 00:49:05 +0000
-Message-ID: <262419.r1691032522@nixpkgs.nixlore.dev>
-In-Reply-To: <262419@nixpkgs.nixlore.dev>
-References: <262419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] rt: 5.0.3 -> 5.0.5
+Date: Sat, 21 Oct 2023 00:50:23 +0000
+Message-ID: <262283.rc1367577434@nixpkgs.nixlore.dev>
+In-Reply-To: <262283.rc1367139027@nixpkgs.nixlore.dev>
+References: <262283@nixpkgs.nixlore.dev> <262283.rc1367139027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262419#pullrequestreview-1691032522
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262283#discussion_r1367577434
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -9222,7 +9222,7 @@ with self; {
+>      propagatedBuildInputs = [ ModulePluggable Moo TypeTiny namespaceautoclean ];
+>      meta = {
+>        description = "Watch for changes to files, cross-platform style";
+> -      license = with lib.licenses; [artistic2 ];
+> +      license = with lib.licenses; [ artistic2 ];
 
-Built and tested binary, seems to work fine!
-
-Result of `nixpkgs-review pr 262419` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- topgrade
-
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+Nah, didn't notice the commit :)

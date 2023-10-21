@@ -1,60 +1,191 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] `qemu-utils`: reduce build closure size
-Date: Sat, 21 Oct 2023 17:03:38 +0000
-Message-ID: <262579@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qemu-utils: Rework as an emulatorless qemu build
+Date: Sat, 21 Oct 2023 17:03:39 +0000
+Message-ID: <262579.patch.0dd2112aa6fa@nixpkgs.nixlore.dev>
+In-Reply-To: <262579@nixpkgs.nixlore.dev>
+References: <262579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262579/commits/0dd2112aa6faad8c5fec6c6d7dce767d5aa7a4fe
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Benefits
 
-Like #251046, but an extra step smaller by omitting many build dependencies from the `qemu` input.
+  - Reduce the derivation closure.
+      - This reduces rebuilds and makes derivations that use
+        qemu-utils less susceptible to build errors.
+  - Includes extra qemu tools that weren't included before.
+  - Removes fragile binary copying (old qemu-utils impl).
+      - Can't forget to copy somethat that a binary needs.
+      - Less custom packaging is better.
 
-- qemu-utils: Rename parameter to qemu
+Cost
 
-  Allows overriding without prior knowledge of which qemu package attribute name is the default.
+  - Adds an 80 second build, but the time is offset by rebuilding
+    its dependents less.
 
-- qemu-utils: Use smaller qemu_test as input
-
-  1823 -> 990 derivations in the build closure.
-
-  This saves rebuilds and makes qemu-utils less susceptible to build errors.
-
-  qemu_test and qemu_utils both need network- and disk-related functionality, so they should be a good match.
-
-**Alternative I rejected**
-
-I have considered an alternate solution to my problem. The NixOS test framework would tell `make-disk-image.nix` to use its `virtualisation.qemu`, so that `qemu-utils` isn't needed at all, but this would cause images to be rebuilt when switching to the interactive driver, which uses a fancier `qemu` with graphical dependencies, etc. I consider this to be too magical and a place for heisenbugs to hide. [Code](https://github.com/NixOS/nixpkgs/compare/master...hercules-ci:nixpkgs:nixos-test-disk-image-reuse-qemu) for posterity.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-  - Tested with `nixosTests.gitlab` after setting `virtualisation.writableStore = true;` so that `qemu-utils` is used.
-  - `nix-store -qR $(nix-instantiate -A nixosTests.gitlab) | grep gtk` (`gtk-doc` is expected; `gtk+` would not be)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+  - The output of qemu-utils goes from ~7 MB to ~40 MB, but it
+    provides more functionality.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262579
-base-commit: 71ef7ea8fe2aff7c21cf2e7ec7283a4276a2f366
+ .../virtualization/qemu/default.nix           | 54 +++++++++++--------
+ .../virtualization/qemu/utils.nix             | 24 ---------
+ pkgs/top-level/all-packages.nix               |  4 +-
+ 3 files changed, 35 insertions(+), 47 deletions(-)
+ delete mode 100644 pkgs/applications/virtualization/qemu/utils.nix
+
+diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+index 58221279e336..3c6b9fdc7c83 100644
+--- a/pkgs/applications/virtualization/qemu/default.nix
++++ b/pkgs/applications/virtualization/qemu/default.nix
+@@ -4,38 +4,41 @@
+ , makeWrapper, removeReferencesTo
+ , attr, libcap, libcap_ng, socat, libslirp
+ , CoreServices, Cocoa, Hypervisor, rez, setfile, vmnet
+-, guestAgentSupport ? with stdenv.hostPlatform; isLinux || isNetBSD || isOpenBSD || isSunOS || isWindows
+-, numaSupport ? stdenv.isLinux && !stdenv.isAarch32, numactl
+-, seccompSupport ? stdenv.isLinux, libseccomp
+-, alsaSupport ? lib.hasSuffix "linux" stdenv.hostPlatform.system && !nixosTestRunner
+-, pulseSupport ? !stdenv.isDarwin && !nixosTestRunner, libpulseaudio
+-, pipewireSupport ? !stdenv.isDarwin && !nixosTestRunner, pipewire
+-, sdlSupport ? !stdenv.isDarwin && !nixosTestRunner, SDL2, SDL2_image
+-, jackSupport ? !stdenv.isDarwin && !nixosTestRunner, libjack2
+-, gtkSupport ? !stdenv.isDarwin && !xenSupport && !nixosTestRunner, gtk3, gettext, vte, wrapGAppsHook
+-, vncSupport ? !nixosTestRunner, libjpeg, libpng
+-, smartcardSupport ? !nixosTestRunner, libcacard
+-, spiceSupport ? true && !nixosTestRunner, spice, spice-protocol
+-, ncursesSupport ? !nixosTestRunner, ncurses
++, guestAgentSupport ? (with stdenv.hostPlatform; isLinux || isNetBSD || isOpenBSD || isSunOS || isWindows) && !toolsOnly
++, numaSupport ? stdenv.isLinux && !stdenv.isAarch32 && !toolsOnly, numactl
++, seccompSupport ? stdenv.isLinux && !toolsOnly, libseccomp
++, alsaSupport ? lib.hasSuffix "linux" stdenv.hostPlatform.system && !nixosTestRunner && !toolsOnly
++, pulseSupport ? !stdenv.isDarwin && !nixosTestRunner && !toolsOnly, libpulseaudio
++, pipewireSupport ? !stdenv.isDarwin && !nixosTestRunner && !toolsOnly, pipewire
++, sdlSupport ? !stdenv.isDarwin && !nixosTestRunner && !toolsOnly, SDL2, SDL2_image
++, jackSupport ? !stdenv.isDarwin && !nixosTestRunner && !toolsOnly, libjack2
++, gtkSupport ? !stdenv.isDarwin && !xenSupport && !nixosTestRunner && !toolsOnly, gtk3, gettext, vte, wrapGAppsHook
++, vncSupport ? !nixosTestRunner && !toolsOnly, libjpeg, libpng
++, smartcardSupport ? !nixosTestRunner && !toolsOnly, libcacard
++, spiceSupport ? true && !nixosTestRunner && !toolsOnly, spice, spice-protocol
++, ncursesSupport ? !nixosTestRunner && !toolsOnly, ncurses
+ , usbredirSupport ? spiceSupport, usbredir
+ , xenSupport ? false, xen
+ , cephSupport ? false, ceph
+ , glusterfsSupport ? false, glusterfs, libuuid
+ , openGLSupport ? sdlSupport, mesa, libepoxy, libdrm
+ , virglSupport ? openGLSupport, virglrenderer
+-, libiscsiSupport ? true, libiscsi
++, libiscsiSupport ? !toolsOnly, libiscsi
+ , smbdSupport ? false, samba
+-, tpmSupport ? true
++, tpmSupport ? !toolsOnly
+ , uringSupport ? stdenv.isLinux, liburing
+ , canokeySupport ? false, canokey-qemu
+-, capstoneSupport ? true, capstone
++, capstoneSupport ? !toolsOnly, capstone
+ , enableDocs ? true
+ , hostCpuOnly ? false
+-, hostCpuTargets ? (if hostCpuOnly
++, hostCpuTargets ? (if toolsOnly
++                    then [ ]
++                    else if hostCpuOnly
+                     then (lib.optional stdenv.isx86_64 "i386-softmmu"
+                           ++ ["${stdenv.hostPlatform.qemuArch}-softmmu"])
+                     else null)
+ , nixosTestRunner ? false
++, toolsOnly ? false
+ , gitUpdater
+ }:
+ 
+@@ -47,7 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "qemu"
+     + lib.optionalString xenSupport "-xen"
+     + lib.optionalString hostCpuOnly "-host-cpu-only"
+-    + lib.optionalString nixosTestRunner "-for-vm-tests";
++    + lib.optionalString nixosTestRunner "-for-vm-tests"
++    + lib.optionalString toolsOnly "-utils";
+   version = "8.1.2";
+ 
+   src = fetchurl {
+@@ -239,13 +243,13 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   # Add a ‘qemu-kvm’ wrapper for compatibility/convenience.
+-  postInstall = ''
++  postInstall = lib.optionalString (!toolsOnly) ''
+     ln -s $out/bin/qemu-system-${stdenv.hostPlatform.qemuArch} $out/bin/qemu-kvm
+   '';
+ 
+   passthru = {
+     qemu-system-i386 = "bin/qemu-system-i386";
+-    tests = {
++    tests = lib.optionalAttrs (!toolsOnly) {
+       qemu-tests = finalAttrs.finalPackage.overrideAttrs (_: { doCheck = true; });
+     };
+     updateScript = gitUpdater {
+@@ -261,10 +265,16 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = with lib; {
+     homepage = "http://www.qemu.org/";
+-    description = "A generic and open source machine emulator and virtualizer";
++    description =
++      if toolsOnly
++      then "Support tools for qemu, a machine emulator and virtualizer"
++      else "A generic and open source machine emulator and virtualizer";
+     license = licenses.gpl2Plus;
+-    mainProgram = "qemu-kvm";
+     maintainers = with maintainers; [ eelco qyliss ];
+     platforms = platforms.unix;
++  }
++  # toolsOnly: Does not have qemu-kvm and there's no main support tool
++  // lib.optionalAttrs (!toolsOnly) {
++    mainProgram = "qemu-kvm";
+   };
+ })
+diff --git a/pkgs/applications/virtualization/qemu/utils.nix b/pkgs/applications/virtualization/qemu/utils.nix
+deleted file mode 100644
+index c284934b3f1d..000000000000
+--- a/pkgs/applications/virtualization/qemu/utils.nix
++++ /dev/null
+@@ -1,24 +0,0 @@
+-{ stdenv, installShellFiles, qemu_kvm, removeReferencesTo }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "qemu-utils";
+-  inherit (qemu_kvm) version;
+-
+-  nativeBuildInputs = [ installShellFiles ];
+-  buildInputs = [ qemu_kvm ];
+-  disallowedRequisites = [ qemu_kvm ];
+-  unpackPhase = "true";
+-
+-  installPhase = ''
+-    mkdir -p "$out/bin"
+-    cp "${qemu_kvm}/bin/qemu-img" "$out/bin/qemu-img"
+-    cp "${qemu_kvm}/bin/qemu-io"  "$out/bin/qemu-io"
+-    cp "${qemu_kvm}/bin/qemu-nbd" "$out/bin/qemu-nbd"
+-    ${removeReferencesTo}/bin/remove-references-to -t ${qemu_kvm} $out/bin/*
+-
+-    installManPage ${qemu_kvm}/share/man/man1/qemu-img.1.gz
+-    installManPage ${qemu_kvm}/share/man/man8/qemu-nbd.8.gz
+-  '';
+-
+-  inherit (qemu_kvm) meta;
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 235d9fe41ed6..b7dce584a3ea 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34933,7 +34933,9 @@ with pkgs;
+     inherit (darwin) sigtool;
+   };
+ 
+-  qemu-utils = callPackage ../applications/virtualization/qemu/utils.nix { };
++  qemu-utils = qemu.override {
++    toolsOnly = true;
++  };
+ 
+   canokey-qemu = callPackage ../applications/virtualization/qemu/canokey-qemu.nix { };
+ 

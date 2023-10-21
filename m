@@ -1,17 +1,17 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: debugpy halts any build at the check phase
-Date: Sat, 21 Oct 2023 07:35:31 +0000
-Message-ID: <262000.c1773706646@nixpkgs.nixlore.dev>
-In-Reply-To: <262000@nixpkgs.nixlore.dev>
-References: <262000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] requestly: 1.5.6 -> 1.5.12
+Date: Sat, 21 Oct 2023 07:39:28 +0000
+Message-ID: <261893.r1691209501@nixpkgs.nixlore.dev>
+In-Reply-To: <261893@nixpkgs.nixlore.dev>
+References: <261893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262000#issuecomment-1773706646
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261893#pullrequestreview-1691209501
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yup, I reproduced it again just now; attaching a screenshot as well.
+Approved.
 
-![image](https://github.com/NixOS/nixpkgs/assets/43472218/569a6a0d-9745-4141-9d5e-dd74def04953)
+Reviewed-by: dit7ya <dit7ya@users.noreply.github.com>

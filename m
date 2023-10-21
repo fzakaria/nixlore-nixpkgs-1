@@ -1,40 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.bimmer-connected: 0.14.1 -> 0.14.2
-Date: Sat, 21 Oct 2023 09:45:29 +0000
-Message-ID: <262503.patch.e58455e33156@nixpkgs.nixlore.dev>
-In-Reply-To: <262503@nixpkgs.nixlore.dev>
-References: <262503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Patch flutter 3.13.4
+Date: Sat, 21 Oct 2023 09:50:12 +0000
+Message-ID: <262188.rc1367698859@nixpkgs.nixlore.dev>
+In-Reply-To: <262188.rc1366963834@nixpkgs.nixlore.dev>
+References: <262188@nixpkgs.nixlore.dev> <262188.rc1366963834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262503/commits/e58455e331562da5c3359af22efd217ac6b03591
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262188#discussion_r1367698859
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bimmer-connected/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/flutter/flutter.nix b/pkgs/development/compilers/flutter/flutter.nix
+> @@ -83,6 +83,11 @@ let
+>          cp -r . $out
+>          ln -sf ${dart} $out/bin/cache/dart-sdk
+>  
+> +        # Dart VSCode plugin specifically look for the following file in: 
+> +        # ${dart}/bin/snapshots/analysis_server.dart.snapshot
+> +        # https://github.com/Dart-Code/Dart-Code/blob/9d852c8a6a2ac1aa99c7b5e8e9b60840329e4f3c/src/extension/sdk/utils.ts#L507
+> +        ln -sf $out/bin/cache/dart-sdk/bin/snapshots $out/bin/snapshots
 
-diff --git a/pkgs/development/python-modules/bimmer-connected/default.nix b/pkgs/development/python-modules/bimmer-connected/default.nix
-index 40f7ad7cf8ab..470eaf376a77 100644
---- a/pkgs/development/python-modules/bimmer-connected/default.nix
-+++ b/pkgs/development/python-modules/bimmer-connected/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "bimmer-connected";
--  version = "0.14.1";
-+  version = "0.14.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "bimmerconnected";
-     repo = "bimmer_connected";
-     rev = "refs/tags/${version}";
--    hash = "sha256-Fo30qDBqVxVuD/Ow0jsvN20Hx7Zhvie47CE+1ys1ewU=";
-+    hash = "sha256-69H0hB+yVmyzJ5A2Cb7ZcaaoRzMt618U+TUHYQ03/cY=";
-   };
- 
-   nativeBuildInputs = [
+To my understanding, this is indeed an upstream bug. I don't think we should be fixing it here.

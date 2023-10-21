@@ -1,15 +1,19 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "danth" <danth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] GnomeExtensions: Update to v45 + NixOS tests
-Date: Sat, 21 Oct 2023 07:25:01 +0000
-Message-ID: <261831.merged.1697873101@nixpkgs.nixlore.dev>
-In-Reply-To: <261831@nixpkgs.nixlore.dev>
-References: <261831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/firefox: preserve old wrapper args when overriding
+Date: Sat, 21 Oct 2023 07:28:20 +0000
+Message-ID: <262017.r1691208245@nixpkgs.nixlore.dev>
+In-Reply-To: <262017@nixpkgs.nixlore.dev>
+References: <262017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261831
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262017#pullrequestreview-1691208245
+X-GitHub-Login: danth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into gnome as .
+Approved.
+
+Looks good to me.
+
+Reviewed-by: danth <danth@users.noreply.github.com>

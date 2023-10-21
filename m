@@ -1,70 +1,42 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mate.libmateweather: 1.26.1 -> 1.26.2
-Date: Sat, 21 Oct 2023 09:09:25 +0000
-Message-ID: <262496.patch.ea9cf692154f@nixpkgs.nixlore.dev>
-In-Reply-To: <262496@nixpkgs.nixlore.dev>
-References: <262496@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/release.nix: remove unused withs
+Date: Sat, 21 Oct 2023 09:12:18 +0000
+Message-ID: <262497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262496/commits/ea9cf692154fcc1ecd596d77cc1e8275326cfdbd
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262497
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mate-desktop/libmateweather/compare/v1.26.1...v1.26.2
+## Description of changes
 
-While at it:
+This was originally part of #258564, but I dropped it from there when I changed approach.  It still has merit on its own.
 
-- Add glib-networking for `Failed to get IWIN forecast data:
-  6 TLS/SSL support not available; install glib-networking`
-- Add glib and gtk3 to propagatedBuildInputs since they are
-  required by mateweather.pc
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/desktops/mate/libmateweather/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/desktops/mate/libmateweather/default.nix b/pkgs/desktops/mate/libmateweather/default.nix
-index 5ae845b104f4..b65a91e00442 100644
---- a/pkgs/desktops/mate/libmateweather/default.nix
-+++ b/pkgs/desktops/mate/libmateweather/default.nix
-@@ -4,6 +4,7 @@
- , pkg-config
- , gettext
- , glib
-+, glib-networking
- , libxml2
- , gtk3
- , libsoup
-@@ -13,11 +14,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libmateweather";
--  version = "1.26.1";
-+  version = "1.26.2";
- 
-   src = fetchurl {
-     url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "wgCZD0uOnU0OLG99MaWHY3TD0qNsa4y1kEQAQ6hg7zo=";
-+    sha256 = "ylCoFYZlXPU6j5Z2a5zpCk0H7Q/hYr1eFdra3QBgx/Y=";
-   };
- 
-   strictDeps = true;
-@@ -30,11 +31,16 @@ stdenv.mkDerivation rec {
-   ];
- 
-   buildInputs = [
--    gtk3
-     libsoup
-     tzdata
-   ];
- 
-+  propagatedBuildInputs = [
-+    glib
-+    glib-networking # for obtaining IWIN forecast data
-+    gtk3
-+  ];
-+
-   configureFlags = [
-     "--with-zoneinfo-dir=${tzdata}/share/zoneinfo"
-     "--enable-locations-compression"
+GitHub: https://github.com/NixOS/nixpkgs/pull/262497
+base-commit: 186cd782312f0ecfe3588b59abc138c9b3d78e3f

@@ -1,37 +1,27 @@
-From: "kilianar" <mail@kilianar.de>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calibre: 6.28.1 -> 6.29.0
-Date: Sat, 21 Oct 2023 06:45:19 +0000
-Message-ID: <262471.patch.c61adde9f995@nixpkgs.nixlore.dev>
-In-Reply-To: <262471@nixpkgs.nixlore.dev>
-References: <262471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trust-dns: rebrand as hickory-dns
+Date: Sat, 21 Oct 2023 06:49:44 +0000
+Message-ID: <262268.rc1367678875@nixpkgs.nixlore.dev>
+In-Reply-To: <262268.patch.30e7ecd8d921@nixpkgs.nixlore.dev>
+References: <262268@nixpkgs.nixlore.dev> <262268.patch.30e7ecd8d921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262471/commits/c61adde9f995d4da2db401149df0f67d98c903e4
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262268#discussion_r1367678875
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/kovidgoyal/calibre/releases/tag/v6.29.0
----
- pkgs/applications/misc/calibre/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/hickory-dns.nix b/nixos/modules/services/networking/hickory-dns.nix
+> @@ -126,23 +135,23 @@ in
+> [...]
+>        serviceConfig = {
+>          ExecStart =
+>          let
+>            flags =  (lib.optional cfg.debug "--debug") ++ (lib.optional cfg.quiet "--quiet");
+>            flagsStr = builtins.concatStringsSep " " flags;
+>          in ''
+> -          ${cfg.package}/bin/trust-dns --config ${configFile} ${flagsStr}
+> +          ${cfg.package}/bin/hickory-dns --config ${configFile} ${flagsStr}
 
-diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
-index 0c71b642fa2c..7bc7b4dc5cc5 100644
---- a/pkgs/applications/misc/calibre/default.nix
-+++ b/pkgs/applications/misc/calibre/default.nix
-@@ -32,11 +32,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "calibre";
--  version = "6.28.1";
-+  version = "6.29.0";
- 
-   src = fetchurl {
-     url = "https://download.calibre-ebook.com/${finalAttrs.version}/calibre-${finalAttrs.version}.tar.xz";
--    hash = "sha256-ZoJN8weAXUQkxalRtVtEaychc30+l2kfzG9Tm5jZh9g=";
-+    hash = "sha256-w9mvMKm76w5sDfW0OYxhZuhIOYKdUH3tpiGlpKNC2kM=";
-   };
- 
-   patches = [
+without bumping the package version, this change doesn't work. 0.23.0 still ships only `bin/trust-dns` and not `bin/hickory-dns`. and 0.24.0 ships `bin/hickory-dns` only, without `bin/trust-dns`. so unless we want to introduce and leverage `meta.mainProgram`, there has to be a patch which simultaneously upgrades 0.23.0 -> 0.24.0 and changes the name here.

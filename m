@@ -1,42 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eks-node-viewer: 0.4.3 -> 0.5.0
-Date: Sat, 21 Oct 2023 12:12:28 +0000
-Message-ID: <262527.patch.9684dfef6d11@nixpkgs.nixlore.dev>
-In-Reply-To: <262527@nixpkgs.nixlore.dev>
-References: <262527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging-next] Revert "python3Packages.pyrate-limiter: 2.10.0 -> 3.1.0"
+Date: Sat, 21 Oct 2023 12:12:29 +0000
+Message-ID: <262519.c1773771946@nixpkgs.nixlore.dev>
+In-Reply-To: <262519@nixpkgs.nixlore.dev>
+References: <262519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262527/commits/9684dfef6d116be2a8e7bd2f6fd2ac95fea17d05
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262519#issuecomment-1773771946
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/eks-node-viewer/default.nix          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 262519` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/cluster/eks-node-viewer/default.nix b/pkgs/applications/networking/cluster/eks-node-viewer/default.nix
-index b4f9ce722e79..80538f0f111c 100644
---- a/pkgs/applications/networking/cluster/eks-node-viewer/default.nix
-+++ b/pkgs/applications/networking/cluster/eks-node-viewer/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "eks-node-viewer";
--  version = "0.4.3";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "awslabs";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-570wOLUtKKzDDLLDrAOPAnAUpZeAqrwKsQWoHCBjKKk=";
-+    sha256 = "sha256-kfX9BzARDWUOBIu67j60K38uwkRELxd/gXtEHOHAXS8=";
-   };
- 
--  vendorHash = "sha256-kRRUaA/psQDmcM1ZhzdZE3eyw8DWZpesJVA2zVfORGk=";
-+  vendorHash = "sha256-7axI7R8cTntc1IcOwVPmPj8MHeIvhbnkYKQdqu5fZOU=";
- 
-   ldflags = [
-     "-s"
+  16 packages built:
+
+- lutris
+- lutris-free
+- lutris-unwrapped
+- lutris-unwrapped.dist
+- python310Packages.moddb
+- python310Packages.moddb.dist
+- python310Packages.pyrate-limiter
+- python310Packages.pyrate-limiter.dist
+- python310Packages.requests-ratelimiter
+- python310Packages.requests-ratelimiter.dist
+- python311Packages.moddb
+- python311Packages.moddb.dist
+- python311Packages.pyrate-limiter
+- python311Packages.pyrate-limiter.dist
+- python311Packages.requests-ratelimiter
+- python311Packages.requests-ratelimiter.dist

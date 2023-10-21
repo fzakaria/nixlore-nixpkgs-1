@@ -1,51 +1,43 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "coreyoconnor" <coreyoconnor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Revert "guile_3_0: fix build with clang 16 on x86_64-darwin"
-Date: Sat, 21 Oct 2023 16:07:09 +0000
-Message-ID: <262567.patch.4b0d1daf5197@nixpkgs.nixlore.dev>
-In-Reply-To: <262567@nixpkgs.nixlore.dev>
-References: <262567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Resolve #253928: add gst_all-1 to gnome-control-center for playbin
+Date: Sat, 21 Oct 2023 16:11:32 +0000
+Message-ID: <262568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262567/commits/4b0d1daf5197d217b2d01ba795b69b1de387811a
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262568
+X-GitHub-Login: coreyoconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit f8382587d9ac3857864204be8a3737e90f6f325b.
----
- pkgs/development/interpreters/guile/3.0.nix | 7 +++----
- pkgs/top-level/all-packages.nix             | 2 +-
- 2 files changed, 4 insertions(+), 5 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/interpreters/guile/3.0.nix b/pkgs/development/interpreters/guile/3.0.nix
-index 818377912808..7b45ba50dedf 100644
---- a/pkgs/development/interpreters/guile/3.0.nix
-+++ b/pkgs/development/interpreters/guile/3.0.nix
-@@ -36,10 +36,9 @@ builder rec {
-   outputs = [ "out" "dev" "info" ];
-   setOutputFlags = false; # $dev gets into the library otherwise
- 
--  depsBuildBuild = if stdenv.buildPlatform.isDarwin
--    then [ buildPackages.darwin.apple_sdk_11_0.stdenv.cc ]
--    else [ buildPackages.stdenv.cc ]
--  ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform)
-+  depsBuildBuild = [
-+    buildPackages.stdenv.cc
-+  ] ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform)
-     pkgsBuildBuild.guile_3_0;
-   nativeBuildInputs = [
-     makeWrapper
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 61eb4ee529e6..668539c62d14 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18205,7 +18205,7 @@ with pkgs;
- 
-   guile_2_2 = callPackage ../development/interpreters/guile/2.2.nix { };
- 
--  guile_3_0 = darwin.apple_sdk_11_0.callPackage ../development/interpreters/guile/3.0.nix { };
-+  guile_3_0 = callPackage ../development/interpreters/guile/3.0.nix { };
- 
-   guile = guile_3_0;
- 
+* Adds gst_all-1 base and good to gnome-control-center so the `playbin` gstreamer component is available to load
+* See #253928
+
+## Things done
+
+- Built on platform(s)
+  - [X ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262568
+base-commit: 70ccb0dec2983e576833de94fe35081dd5d60b5b

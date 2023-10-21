@@ -1,15 +1,18 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.nginx-sandbox: remove broken test and move the sandboxing test to the openresty test
-Date: Sat, 21 Oct 2023 16:27:56 +0000
-Message-ID: <262254.c1773847724@nixpkgs.nixlore.dev>
-In-Reply-To: <262254@nixpkgs.nixlore.dev>
-References: <262254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nwjs: 0.54.1 -> 0.82.0
+Date: Sat, 21 Oct 2023 16:32:53 +0000
+Message-ID: <262424.c1773849481@nixpkgs.nixlore.dev>
+In-Reply-To: <262424@nixpkgs.nixlore.dev>
+References: <262424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262254#issuecomment-1773847724
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262424#issuecomment-1773849481
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I'd appreciate if the test gets moved to openresty stuff.
+Result of nixpkgs review:
+
+10 packages built:
+betaflight-configurator emuflight-configurator gridtracker inav-configurator nwjs nwjs-sdk onlykey pinegrow pinegrow6 popcorntime

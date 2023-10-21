@@ -1,23 +1,15 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dave 0.5.0 and mark as unmaintained
-Date: Sat, 21 Oct 2023 20:46:49 +0000
-Message-ID: <262563.rc1367795883@nixpkgs.nixlore.dev>
-In-Reply-To: <262563.rc1367751006@nixpkgs.nixlore.dev>
-References: <262563@nixpkgs.nixlore.dev> <262563.rc1367751006@nixpkgs.nixlore.dev>
+Subject: Re: Firefox browserpass broken in unstable
+Date: Sat, 21 Oct 2023 20:48:52 +0000
+Message-ID: <262600.c1773918059@nixpkgs.nixlore.dev>
+In-Reply-To: <262600@nixpkgs.nixlore.dev>
+References: <262600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262563#discussion_r1367795883
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262600#issuecomment-1773918059
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -4996,7 +4996,7 @@ with pkgs;
->  
->    datovka = libsForQt5.callPackage ../applications/networking/datovka { };
->  
-> -  dave = callPackage ../servers/http/dave { };
-> +  dave = lib.warn "dave is unmaintained and wil be removed in a future release" (callPackage ../servers/http/dave { });
-
-🤦
+Can you try with https://github.com/NixOS/nixpkgs/pull/262017 applied?

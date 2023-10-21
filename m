@@ -1,15 +1,25 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: fix heading levels of Meson hook documentation
-Date: Sat, 21 Oct 2023 15:26:27 +0000
-Message-ID: <262489.merged.1697901987@nixpkgs.nixlore.dev>
-In-Reply-To: <262489@nixpkgs.nixlore.dev>
-References: <262489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drawio: unbreak on darwin
+Date: Sat, 21 Oct 2023 15:28:03 +0000
+Message-ID: <262081.rc1367747178@nixpkgs.nixlore.dev>
+In-Reply-To: <262081.rc1367531498@nixpkgs.nixlore.dev>
+References: <262081@nixpkgs.nixlore.dev> <262081.rc1367531498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262081#discussion_r1367747178
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 31ebe7b4598145f4009873be59d88d4fcbe952a1.
+> diff --git a/pkgs/applications/graphics/drawio/default.nix b/pkgs/applications/graphics/drawio/default.nix
+> @@ -65,6 +71,11 @@ stdenv.mkDerivation rec {
+>    installPhase = ''
+>      runHook preInstall
+>  
+> +  '' + lib.optionalString stdenv.isDarwin ''
+> +    mkdir -p $out/{Applications,bin}
+> +    mv dist/mac*/draw.io.app $out/Applications
+> +    makeWrapper $out/Applications/draw.io.app/Contents/MacOS/draw.io $out/bin/drawio
+
+Wow, that's horrible.  It could maybe use a comment.

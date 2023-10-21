@@ -1,105 +1,41 @@
-From: "Kira Bruneau" <kira.bruneau@pm.me>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacsPackages.lsp-bridge: 20230607.135 -> 20231021.309
-Date: Sat, 21 Oct 2023 04:51:30 +0000
-Message-ID: <262458.patch.a9f0e3a465b8@nixpkgs.nixlore.dev>
-In-Reply-To: <262458@nixpkgs.nixlore.dev>
-References: <262458@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python310Packages.python-myq: rename from pymyq
+Date: Sat, 21 Oct 2023 04:59:07 +0000
+Message-ID: <262459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262458/commits/a9f0e3a465b8d2e6b88da15a1ba78dc1478376de
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262459
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../manual-packages/lsp-bridge/default.nix    | 10 ++++-----
- .../lsp-bridge/hardcode-dependencies.patch    | 22 ++++++++++++-------
- 2 files changed, 19 insertions(+), 13 deletions(-)
+## Description of changes
+fixes https://github.com/NixOS/nixpkgs/issues/260118
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
-index ae7eb76ee719..2ddd3e0bda3f 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
-@@ -5,7 +5,6 @@
- , substituteAll
- , acm
- , markdown-mode
--, posframe
- , git
- , go
- , gopls
-@@ -17,23 +16,25 @@
- }:
- 
- let
--  rev = "6f93deb32ebb3799dfedd896a17a0428a9b461bb";
-+  rev = "0b30d95c6de95b150d93ecee325b95e04ff09e46";
-   python = python3.withPackages (ps: with ps; [
-     epc
-     orjson
-+    paramiko
-+    rapidfuzz
-     sexpdata
-     six
-   ]);
- in
- melpaBuild {
-   pname = "lsp-bridge";
--  version = "20230607.135"; # 1:35 UTC
-+  version = "20231021.309"; # 3:09 UTC
- 
-   src = fetchFromGitHub {
-     owner = "manateelazycat";
-     repo = "lsp-bridge";
-     inherit rev;
--    hash = "sha256-4AKKsU+yuLA9qv6mhYPpjBJ8wrbGPMuzN98JXcVPAHg=";
-+    hash = "sha256-hR7bZh0ElJ8F9ToJ4dkazF19T8PE01MTcxKrjeaEp4o=";
-   };
- 
-   commit = rev;
-@@ -50,7 +51,6 @@ melpaBuild {
-   packageRequires = [
-     acm
-     markdown-mode
--    posframe
-   ];
- 
-   checkInputs = [
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/hardcode-dependencies.patch b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/hardcode-dependencies.patch
-index 765a6c717770..2fa57207ec38 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/hardcode-dependencies.patch
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/hardcode-dependencies.patch
-@@ -1,18 +1,24 @@
- diff --git a/lsp-bridge.el b/lsp-bridge.el
--index 3a7ff0b..ea5e496 100644
-+index 278c27e..f0c67c2 100644
- --- a/lsp-bridge.el
- +++ b/lsp-bridge.el
--@@ -326,13 +326,7 @@ Setting this to nil or 0 will turn off the indicator."
-+@@ -340,19 +340,7 @@ Setting this to nil or 0 will turn off the indicator."
-    "Name of LSP-Bridge buffer."
-    :type 'string)
-  
- -(defcustom lsp-bridge-python-command (cond ((memq system-type '(cygwin windows-nt ms-dos))
---                                            (if (executable-find "pypy3.exe")
---                                                "pypy3.exe"
---                                              "python3.exe"))
---                                           (t (if (executable-find "pypy3")
---                                                  "pypy3"
---                                                "python3")))
-+-                                            (cond ((executable-find "pypy3.exe")
-+-                                                   "pypy3.exe")
-+-                                                  ((executable-find "python3.exe")
-+-                                                   "python3.exe")
-+-                                                  ((executable-find "python.exe")
-+-                                                   "python.exe")))
-+-                                           (t (cond ((executable-find "pypy3")
-+-                                                     "pypy3")
-+-                                                    ((executable-find "python3")
-+-                                                     "python3")
-+-                                                    ((executable-find "python")
-+-                                                     "python"))))
- +(defcustom lsp-bridge-python-command "@python@"
-    "The Python interpreter used to run lsp_bridge.py."
-    :type 'string)
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262459
+base-commit: fba68a9b964e961307237d7da745121f9bc00fa8

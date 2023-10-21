@@ -1,66 +1,54 @@
 From: "Marc Jakobi" <marc.jakobi@tiko.energy>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] luaPackages.ferris.nvim: init at 2.0.0
-Date: Sat, 21 Oct 2023 12:36:04 +0000
-Message-ID: <262532.patch.9b6a9a3ea7ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vimPlugins.ferris-nvim: init at 2023-10-21
+Date: Sat, 21 Oct 2023 12:36:05 +0000
+Message-ID: <262532.patch.cf965856d403@nixpkgs.nixlore.dev>
 In-Reply-To: <262532@nixpkgs.nixlore.dev>
 References: <262532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262532/commits/9b6a9a3ea7ba5d44256c3dc43f4bb23d7747f527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262532/commits/cf965856d4035050ae81b6c1b1d720eb245bc2d3
 X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/scripts/luarocks-packages.csv     |  1 +
- .../lua-modules/generated-packages.nix        | 24 +++++++++++++++++++
- 2 files changed, 25 insertions(+)
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
 
-diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
-index 5897948a9f83..f03ef4fa09c9 100644
---- a/maintainers/scripts/luarocks-packages.csv
-+++ b/maintainers/scripts/luarocks-packages.csv
-@@ -16,6 +16,7 @@ cyrussasl,https://github.com/JorjBauer/lua-cyrussasl.git,,,,,
- digestif,https://github.com/astoff/digestif.git,,,0.2-1,5.3,
- dkjson,,,,,,
- fennel,,,,,,misterio77
-+ferris.nvim,,,,,,mrcjkb
- fifo,,,,,,
- fluent,,,,,,alerque
- gitsigns.nvim,https://github.com/lewis6991/gitsigns.nvim.git,,,,5.1,
-diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index 636c411acca4..f344bd948515 100644
---- a/pkgs/development/lua-modules/generated-packages.nix
-+++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -478,6 +478,30 @@ buildLuarocksPackage {
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index ecd22ae6102b..a38f9c137edc 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -3333,6 +3333,18 @@ final: prev:
+     meta.homepage = "https://github.com/wincent/ferret/";
    };
- }) {};
  
-+ferris-nvim = callPackage({ fetchzip, buildLuarocksPackage, lua, luaOlder }:
-+buildLuarocksPackage {
-+  pname = "ferris.nvim";
-+  version = "2.0.0-1";
-+  knownRockspec = (fetchurl {
-+    url    = "mirror://luarocks/ferris.nvim-2.0.0-1.rockspec";
-+    sha256 = "00d3x2hbs8625ky50r2w08c6idcx3bkrk0rks5qd8yh7v61nj53h";
-+  }).outPath;
-+  src = fetchzip {
-+    url    = "https://github.com/mrcjkb/ferris.nvim/archive/2.0.0.zip";
-+    sha256 = "1fb18k0ylb06h4ifs9k6lfc42y74xpavzwkqy55lfdkmlbc7jmhy";
++  ferris-nvim = buildNeovimPlugin {
++    pname = "ferris.nvim";
++    version = "2023-11-21";
++    src = fetchFromGitHub {
++      owner = "mrcjkb";
++      repo = "ferris.nvim";
++      rev = "54943eaeb0d4534988d2378936052655c988c3c2";
++      sha256 = "o4yY4IHYBCnanfy7dx/wGdiPFMLMKZsYrG2SqlPRvdI=";
++    };
++    meta.homepage = "https://github.com/mrcjkb/ferris.nvim/";
 +  };
 +
-+  disabled = (luaOlder "5.1");
-+  propagatedBuildInputs = [ lua ];
-+
-+  meta = {
-+    homepage = "https://github.com/mrcjkb/ferris.nvim";
-+    description = "Supercharge your Rust experience in Neovim! A heavily modified fork of rust-tools.nvim";
-+    maintainers = with lib.maintainers; [ mrcjkb ];
-+    license.fullName = "GPL-2.0";
-+  };
-+}) {};
-+
- fifo = callPackage({ fetchzip, lua, buildLuarocksPackage }:
- buildLuarocksPackage {
-   pname = "fifo";
+   fidget-nvim = buildVimPlugin {
+     pname = "fidget.nvim";
+     version = "2023-06-10";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index ab353da48e24..828465764408 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -277,6 +277,7 @@ https://github.com/freddiehaddad/feline.nvim/,,
+ https://github.com/bakpakin/fennel.vim/,,
+ https://github.com/lambdalisue/fern.vim/,,
+ https://github.com/wincent/ferret/,,
++https://github.com/mrcjkb/ferris.nvim/,HEAD,
+ https://github.com/j-hui/fidget.nvim/,legacy,
+ https://github.com/bogado/file-line/,,
+ https://github.com/glacambre/firenvim/,HEAD,

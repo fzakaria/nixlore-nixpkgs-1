@@ -1,15 +1,17 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] signal-desktop: 6.32.0 -> 6.34.1, signal-desktop-beta: 6.33.0-beta.1 -> 6.35.0-beta.2
-Date: Sat, 21 Oct 2023 12:26:38 +0000
-Message-ID: <262528.merged.1697891198@nixpkgs.nixlore.dev>
-In-Reply-To: <262528@nixpkgs.nixlore.dev>
-References: <262528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_zen: 6.5.7-zen2 -> 6.5.8-zen1 ; linuxKernel.kernels.linux_lqx: 6.5.7-lqx1 -> 6.5.8-lqx1
+Date: Sat, 21 Oct 2023 12:26:45 +0000
+Message-ID: <262163.r1691249466@nixpkgs.nixlore.dev>
+In-Reply-To: <262163@nixpkgs.nixlore.dev>
+References: <262163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262528
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262163#pullrequestreview-1691249466
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 8643a0aff085eb3fbb27cb30c0e1af9585168fcb.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

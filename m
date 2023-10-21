@@ -1,23 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drawio: unbreak on darwin
-Date: Sat, 21 Oct 2023 23:37:06 +0000
-Message-ID: <262081.rc1367811695@nixpkgs.nixlore.dev>
-In-Reply-To: <262081.rc1367747223@nixpkgs.nixlore.dev>
-References: <262081@nixpkgs.nixlore.dev> <262081.rc1367747223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] darwin.CoreSymbolication: refactor, unstable-2018-04-08 -> unstable-2018-06-17
+Date: Sat, 21 Oct 2023 23:44:54 +0000
+Message-ID: <262363.rc1367812293@nixpkgs.nixlore.dev>
+In-Reply-To: <262363.rc1367810593@nixpkgs.nixlore.dev>
+References: <262363@nixpkgs.nixlore.dev> <262363.rc1367810593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262081#discussion_r1367811695
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262363#discussion_r1367812293
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/drawio/default.nix b/pkgs/applications/graphics/drawio/default.nix
-> @@ -29,13 +28,14 @@ stdenv.mkDerivation rec {
->      hash = "sha256-d8AquOKdrPQHBhRG9o1GB18LpwlwQK6ZaM1gLAcjilM=";
->    };
+> diff --git a/pkgs/os-specific/darwin/CoreSymbolication/default.nix b/pkgs/os-specific/darwin/CoreSymbolication/default.nix
+> @@ -1,19 +1,23 @@
+> [...]
+> +  version = "unstable-2018-06-17";
 >  
-> -  nativeBuildInputs = [
-> +  nativeBuildInputs = lib.optionals (!stdenv.isDarwin) [
+>    src = fetchFromGitHub {
+> -    repo = name;
+> +    repo = "CoreSymbolication";
+>      owner = "matthewbauer";
+>      rev = "671fcb66c82eac1827f3f53dc4cc4e9b1b94da0a";
+>      sha256 = "0qpw46gwgjxiwqqjxksb8yghp2q8dwad6hzaf4zl82xpvk9n5ahj";
 
-Done. There will then be rebuilds on Linux.
+I've split this up into two commits

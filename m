@@ -1,26 +1,35 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: synthetic buildPlatform
-Date: Sun, 22 Oct 2023 11:15:58 +0000
-Message-ID: <262721@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild with --target-host hangs in github action environment
+Date: Sun, 22 Oct 2023 11:17:52 +0000
+Message-ID: <262686.c1774066146@nixpkgs.nixlore.dev>
+In-Reply-To: <262686@nixpkgs.nixlore.dev>
+References: <262686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262721
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262686#issuecomment-1774066146
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this totally crazy?
+This works fine to me:
 
-1. Pick some invalid [ELF `EI_OSABI` value](https://en.wikipedia.org/wiki/ELF_file_format#File_header) and proclaim it to belong to nixpkgs.
-2. Have the pkgsBuildBuild `ld-wrapper` write that bogus `EI_OSABI` into all binaries it emits.
-3. Use `binfmt_misc` to allow executing these invalidly-marked ELF objects *and (until the `preCheckPhase`) **only** these objects* from within the sandbox.  Technically you'd want something like `binfmt_misc` but done in userspace, not requiring kernel modules.  I think it's doable by monkeying with the linker.
+```
+$ systemd-run -E PATH --user --same-dir --wait --collect --tty nix run nixpkgs#nixos-rebuild -- --flake .#zachune-nixos --target-host root@zachune-nixos-uk switch                                                                                                                      12:12:37
+Running as unit: run-u875.service
+Press ^] three times within 1s to disconnect TTY.
+building the system configuration...
+copying 0 paths...
+updating GRUB 2 menu...
+activating the configuration...
+showing changes compared to /run/current-system...
+setting up /etc...
+reloading user units for root...
+setting up tmpfiles
+Finished with result: success
+Main processes terminated with: code=exited/status=0
+Service runtime: 7.118s
+CPU time consumed: 360ms
+```
 
-This prevents you from executing hostPlatform binaries on the buildPlatform, even when build==host. It eliminates the epidemic of "works on native builds, breaks on cross-compiles".
-
-Is this totally crazy?
-
-Otherwise we're going to keep playing whack-a-mole because 95% of nixpkgs developers don't test on cross, and Hydra and OfBorg have almost no coverage for cross.  So we end up using humans as CI, which is not sustainable.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/262721
+@duament Can you pass the `--wait --collect --tty` flags and post the output of the TTY to check the logs? Because without `-E PATH` it doesn't work for me because my configuration is Flake based and it compains the lack of `git`.

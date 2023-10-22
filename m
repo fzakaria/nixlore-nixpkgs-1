@@ -1,12 +1,12 @@
 From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/systemd-tmpfiles: add settings option
-Date: Sun, 22 Oct 2023 13:16:44 +0000
-Message-ID: <262731.rc1367904572@nixpkgs.nixlore.dev>
+Date: Sun, 22 Oct 2023 13:20:46 +0000
+Message-ID: <262731.rc1367905322@nixpkgs.nixlore.dev>
 In-Reply-To: <262731.rc1367895332@nixpkgs.nixlore.dev>
 References: <262731@nixpkgs.nixlore.dev> <262731.rc1367895332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262731#discussion_r1367904572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262731#discussion_r1367905322
 X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        ) (attrNames cfg.settings)}
 > +      '')
 
-I can try to rework it to that. basically I just copied the code from above and extended it a bit until it worked.
+hmm, it seems writeTextDir creates only a single file. so we would have a derivation for each "namespace"/file. That doesn't seem like a lot of overhead but could be slower if we have a lot of namespaces

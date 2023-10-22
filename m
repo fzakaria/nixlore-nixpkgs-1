@@ -1,45 +1,52 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] todoman: apply upstream patch
-Date: Sun, 22 Oct 2023 15:20:55 +0000
-Message-ID: <262760@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] todoman: apply upstream patch
+Date: Sun, 22 Oct 2023 15:20:56 +0000
+Message-ID: <262760.patch.af7889b4d935@nixpkgs.nixlore.dev>
+In-Reply-To: <262760@nixpkgs.nixlore.dev>
+References: <262760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262760/commits/af7889b4d93590259ff264b9e631793877bcb668
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-## Description of changes
 
 `urwid` had some breaking changes and this
 disables one test in todoman to make it work
 with `urwid` again.
 
 See https://github.com/pimutils/todoman/issues/537
-## Things done
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262760
-base-commit: 0353ba0ac83585ac79429e7bcd4d17ea0b974b70
+ pkgs/applications/office/todoman/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/applications/office/todoman/default.nix b/pkgs/applications/office/todoman/default.nix
+index 813c29e1ef50..56c2219af67d 100644
+--- a/pkgs/applications/office/todoman/default.nix
++++ b/pkgs/applications/office/todoman/default.nix
+@@ -5,6 +5,7 @@
+ , installShellFiles
+ , jq
+ , python3
++, fetchpatch
+ }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+@@ -19,6 +20,14 @@ python3.pkgs.buildPythonApplication rec {
+     hash = "sha256-dxyI9ypZZBouTUF72wzvi7j+CeoQ9JNSiXrVeV7ForY=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "disable-broken-urwid-test.patch";
++      url = "https://github.com/pimutils/todoman/commit/7ff0d2e2e69e24df5d66fecc58f8cd0b4e5ced6d.patch";
++      hash = "sha256-MMNnnIthNqobexd8GaA6lYxzv5gr1l0e9YK+Ygeje2w=";
++    })
++  ];
++
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+ 
+   nativeBuildInputs = [

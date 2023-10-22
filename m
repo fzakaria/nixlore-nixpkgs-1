@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxManualConfig: always depend on ubootTools
-Date: Sun, 22 Oct 2023 07:57:38 +0000
-Message-ID: <262677.merged.1697961458@nixpkgs.nixlore.dev>
-In-Reply-To: <262677@nixpkgs.nixlore.dev>
-References: <262677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.datasette: fix build
+Date: Sun, 22 Oct 2023 07:59:01 +0000
+Message-ID: <262572.r1691388938@nixpkgs.nixlore.dev>
+In-Reply-To: <262572@nixpkgs.nixlore.dev>
+References: <262572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262677
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262572#pullrequestreview-1691388938
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 3039676d8a35ca49b3c05ff7ac7bfe5bac869641.
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

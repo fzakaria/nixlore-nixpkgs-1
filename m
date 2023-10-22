@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [23.05] mate.libmateweather: 1.26.1 -> 1.26.2
-Date: Sun, 22 Oct 2023 12:36:20 +0000
-Message-ID: <262735.c1774083321@nixpkgs.nixlore.dev>
-In-Reply-To: <262735@nixpkgs.nixlore.dev>
-References: <262735@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild with --target-host hangs in github action environment
+Date: Sun, 22 Oct 2023 12:37:26 +0000
+Message-ID: <262686.c1774083528@nixpkgs.nixlore.dev>
+In-Reply-To: <262686@nixpkgs.nixlore.dev>
+References: <262686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262735#issuecomment-1774083321
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262686#issuecomment-1774083528
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test mate
+I will test `--pipe` and add it to #262724 if it works.

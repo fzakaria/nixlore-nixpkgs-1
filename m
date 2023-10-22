@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tbls: minor fixes
-Date: Sun, 22 Oct 2023 16:01:10 +0000
-Message-ID: <261124.c1774131029@nixpkgs.nixlore.dev>
-In-Reply-To: <261124@nixpkgs.nixlore.dev>
-References: <261124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/iptsd: init
+Date: Sun, 22 Oct 2023 16:48:38 +0000
+Message-ID: <261135.merged.1697993318@nixpkgs.nixlore.dev>
+In-Reply-To: <261135@nixpkgs.nixlore.dev>
+References: <261135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261124#issuecomment-1774131029
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261135
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2794
+Merged into master as 80f59b1626a419bdd265f0a9dbbd4c04180b23a4.

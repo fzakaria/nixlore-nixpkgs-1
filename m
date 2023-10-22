@@ -1,31 +1,40 @@
-From: "megheaiulian" <megheaiulian@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: esphome: bwrap: Can't read /proc/sys/kernel/overflowuid: No such file or directory
-Date: Sun, 22 Oct 2023 05:52:13 +0000
-Message-ID: <262674@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] expand-response-params: explain what a "response file" is
+Date: Sun, 22 Oct 2023 05:56:30 +0000
+Message-ID: <262675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262674
-X-GitHub-Login: megheaiulian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262675
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When trying to build something with esphome:
-bwrap: Can't read /proc/sys/kernel/overflowuid: No such file or directory
+## Description of changes
 
-### Steps To Reproduce
-Enabled esphome.
-Try to build something.
+## Things done
 
-### Expected behavior
-That it doesn't fail.
-
-### Screenshots
-![image](https://github.com/NixOS/nixpkgs/assets/1788114/afe2872c-d907-473b-9589-8f5b962af368)
-
-### Additional context
- `ProcSubset`  in serviceConfig should  be set  to  the default value "all" instead of  "pid".
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/262674
+GitHub: https://github.com/NixOS/nixpkgs/pull/262675
+base-commit: 6b4e45787b7362fd20f1049e4a0ea42508a05715

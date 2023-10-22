@@ -1,34 +1,43 @@
-From: "Imran Hossain" <hi@imranh.org>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zotero: mark as insecure (CVE-2023-5217)
-Date: Sun, 22 Oct 2023 21:41:13 +0000
-Message-ID: <262808.patch.9438baa49d52@nixpkgs.nixlore.dev>
-In-Reply-To: <262808@nixpkgs.nixlore.dev>
-References: <262808@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] usrsctp: fix build with clang 15+
+Date: Sun, 22 Oct 2023 21:49:52 +0000
+Message-ID: <262809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262808/commits/9438baa49d527dd7f748e90bdfea576cd1daa0db
-X-GitHub-Login: i077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262809
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Zotero 6 is based on Firefox 60 and has not patched this vulnerability.
-The next version is based on Firefox 102 (ESR) and has patched this, but
-is is still in beta.
+## Description of changes
 
-See also NixOS/nixpkgs#258048.
+* Add missing function prototypes; and
+* Remove set but unused variables.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/office/zotero/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/applications/office/zotero/default.nix b/pkgs/applications/office/zotero/default.nix
-index 9be6994d6a0d..506b934d77c9 100644
---- a/pkgs/applications/office/zotero/default.nix
-+++ b/pkgs/applications/office/zotero/default.nix
-@@ -153,5 +153,6 @@ stdenv.mkDerivation rec {
-     license = licenses.agpl3Only;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ i077 ];
-+    knownVulnerabilities = [ "CVE-2023-5217" ];
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/262809
+base-commit: 25920d8de2f828907aa4059e9330a1edfecceeb8

@@ -1,15 +1,17 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uwimap: fix build with clang 16
-Date: Sun, 22 Oct 2023 12:44:53 +0000
-Message-ID: <261764.merged.1697978693@nixpkgs.nixlore.dev>
-In-Reply-To: <261764@nixpkgs.nixlore.dev>
-References: <261764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushell: 0.85.0 -> 0.86.0
+Date: Sun, 22 Oct 2023 13:45:20 +0000
+Message-ID: <261685.c1774099950@nixpkgs.nixlore.dev>
+In-Reply-To: <261685@nixpkgs.nixlore.dev>
+References: <261685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261764
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261685#issuecomment-1774099950
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b3869f538913f087c78726a29a32284c83e574e.
+> it would be amazing to update the plugins as well. If you are short on time, feel free to state it, and I will be happy to merge this and take care of the rest. Thank you for this PR!
+
+Ohh sorry, yes I am short on time, feel free to do so :heart:

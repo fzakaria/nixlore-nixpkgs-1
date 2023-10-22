@@ -1,42 +1,61 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.chacha20poly1305-reuseable: 0.4.2 -> 0.10.2
-Date: Sun, 22 Oct 2023 23:56:45 +0000
-Message-ID: <262835@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.chacha20poly1305-reuseable: 0.4.2 -> 0.10.2
+Date: Sun, 22 Oct 2023 23:56:46 +0000
+Message-ID: <262835.patch.3282bddba586@nixpkgs.nixlore.dev>
+In-Reply-To: <262835@nixpkgs.nixlore.dev>
+References: <262835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262835/commits/3282bddba586908294f4f2a15e79708f3ea1e07f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/bdraco/chacha20poly1305-reuseable/blob/v0.10.2/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262835
-base-commit: 0504bc63e41f89d69fb5ff8e9812e8731a869106
+ .../chacha20poly1305-reuseable/default.nix             | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/chacha20poly1305-reuseable/default.nix b/pkgs/development/python-modules/chacha20poly1305-reuseable/default.nix
+index 8b5ff73d1faa..5237fe31f370 100644
+--- a/pkgs/development/python-modules/chacha20poly1305-reuseable/default.nix
++++ b/pkgs/development/python-modules/chacha20poly1305-reuseable/default.nix
+@@ -4,7 +4,7 @@
+ , pythonOlder
+ 
+ # build-system
+-, cython
++, cython_3
+ , poetry-core
+ , setuptools
+ 
+@@ -17,12 +17,12 @@
+ 
+ let
+   pname = "chacha20poly1305-reuseable";
+-  version = "0.4.2";
++  version = "0.10.2";
+ in
+ 
+ buildPythonPackage {
+   inherit pname version;
+-  format = "pyproject";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+@@ -30,11 +30,11 @@ buildPythonPackage {
+     owner = "bdraco";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-RBXEumw5A/XzB/LazUcvq8JM/Ahvcy9lCTYKpGcY7go=";
++    hash = "sha256-jLaYdVNgjpy/fjjt9om72jirgMaM61T/OZu/iHZ/W4k=";
+   };
+ 
+   nativeBuildInputs = [
+-    cython
++    cython_3
+     poetry-core
+     setuptools
+   ];

@@ -1,27 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "duament" <duament@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-tmpfiles: add settings option
-Date: Sun, 22 Oct 2023 12:19:56 +0000
-Message-ID: <262731.rc1367895572@nixpkgs.nixlore.dev>
-In-Reply-To: <262731.patch.cae154a67eb8@nixpkgs.nixlore.dev>
-References: <262731@nixpkgs.nixlore.dev> <262731.patch.cae154a67eb8@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild with --target-host hangs in github action environment
+Date: Sun, 22 Oct 2023 12:21:06 +0000
+Message-ID: <262686.c1774079864@nixpkgs.nixlore.dev>
+In-Reply-To: <262686@nixpkgs.nixlore.dev>
+References: <262686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262731#discussion_r1367895572
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262686#issuecomment-1774079864
+X-GitHub-Login: duament
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd/tmpfiles.nix b/nixos/modules/system/boot/systemd/tmpfiles.nix
-> @@ -20,6 +20,59 @@ in
->        '';
->      };
->  
-> +    systemd.tmpfiles.settings = mkOption {
-> +      description = ''
+![20231022_20h18m40s_grim](https://github.com/NixOS/nixpkgs/assets/30264485/c7cde134-a2fb-4d99-af8a-81adeeb2007a)
 
-`description` values should follow proper sentence structure and grammar
-
-additionally... if we're going to the effort of making a really nice wrapper like this (❤️ @Lassulus) we should really make a good description that explains why NixOS has a special relationship with `tmpfiles` - our love of declarative approach over `bash` scripts - and specifically emphasize that `tmpfiles` is a misleading name
-
-i mention this because the name really throws off new people! outside of NixOS this feature of `systemd` is not as popular and well known so we should really clarify the situation... then people can say "that nixos distro has really good docs!" 😄
+It seams `systemd-run --pty` will hang if no tty is available. Not sure if it's a feature or bug.

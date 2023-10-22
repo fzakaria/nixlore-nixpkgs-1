@@ -1,44 +1,221 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Move xorg packages to own files
-Date: Sun, 22 Oct 2023 04:56:20 +0000
-Message-ID: <262669@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] commit convert-tarballs.sh
+Date: Sun, 22 Oct 2023 04:56:21 +0000
+Message-ID: <262669.patch.55ebcfae5886@nixpkgs.nixlore.dev>
+In-Reply-To: <262669@nixpkgs.nixlore.dev>
+References: <262669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262669/commits/55ebcfae58860c4b14c8eb640343deecb7eff572
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/NixOS/nixpkgs/issues/207978
-
-The script is just for the initial transformation
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262669
-base-commit: b6dfb5223ddfc1ad11867a1788f183fd7a279d26
+ convert-tarballs.sh | 196 ++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 196 insertions(+)
+ create mode 100755 convert-tarballs.sh
+
+diff --git a/convert-tarballs.sh b/convert-tarballs.sh
+new file mode 100755
+index 000000000000..9cbedea7566c
+--- /dev/null
++++ b/convert-tarballs.sh
+@@ -0,0 +1,196 @@
++#!/usr/bin/env bash
++
++versionSrcFile="./new-tarballs.nix"
++rm $versionSrcFile
++urls="$(cat ./pkgs/servers/x11/xorg/tarballs.list)"
++
++echo '{ fetchurl, fetchFromGitLab }:' > $versionSrcFile
++echo '{' >> $versionSrcFile
++
++for url in $urls; do
++    #echo $url
++    if [[ $url =~ gitlab ]]; then
++        echo "$url" >> $versionSrcFile
++
++        if [[ $url =~ xf86-video-ati ]]; then
++                cat >> $versionSrcFile << EOF
++  xf86-video-ati = {
++    pname = "xf86-video-ati";
++    version = "$version";
++    src = fetchFromGitLab {
++      domain = "gitlab.freedesktop.org";
++      group = "xorg";
++      owner = "driver";
++      repo = "xf86-video-ati";
++      rev = "5eba006e4129e8015b822f9e1d2f1e613e252cda";
++      hash = "sha256-dlJi2YUK/9qrkwfAy4Uds4Z4a82v6xP2RlCOsEHnidg=";
++    };
++  };
++EOF
++        elif [[ $url =~ xf86-video-nouveau ]]; then
++                cat >> $versionSrcFile << EOF
++  xf86-video-nouveau = {
++    pname = "xf86-video-nouveau";
++    version = "$version";
++    src = fetchFromGitLab {
++      domain = "gitlab.freedesktop.org";
++      group = "xorg";
++      owner = "driver";
++      repo = "xf86-video-nouveau";
++      rev = "3ee7cbca8f9144a3bb5be7f71ce70558f548d268";
++      hash = "sha256-WmGjI/svtTngdPQgqSfxeR3Xpe02o3uB2Y9k19wqJBE=";
++    };
++  };
++EOF
++        fi
++        continue
++    fi
++
++    if true; then
++    #if [[ $url =~ lib ]]; then
++        bname="$(basename -s ".tgz" "$(basename -s ".tar.gz" "$(basename -s ".tar.bz2" "$(basename -s ".tar.xz" "$url")")")")"
++        bnameWithoutVersion=$(rev <<< "$bname" | cut -d"-" -f2- | rev)
++        filename="$bnameWithoutVersion-$bname"
++        group="$(basename "$(dirname "$url")")"
++        newname="$bnameWithoutVersion"
++        tagname="$bname"
++        owner="xorg"
++        version=$(rev <<< "$bname" | cut -d"-" -f1 | rev)
++
++        if [[ $bnameWithoutVersion == "x11perf" ]]; then
++            group="test"
++        fi
++
++
++        if [[ $url =~ /font/ ]]; then
++            # the repos don't have font- prefixes
++            newname="${bnameWithoutVersion#font-}"
++        fi
++
++        if [[ $bname =~ xbitmaps|xcursor-themes ]]; then
++            newname="${bnameWithoutVersion#x}"
++            # cursor-themes -> cursors
++            newname="${newname/%-themes/s}"
++        fi
++
++        if [[ $bname =~ xtrans ]]; then
++            newname="libxtrans"
++        fi
++
++        if [[ $bnameWithoutVersion == "xcb-proto" ]]; then
++            newname="xcbproto"
++        fi
++
++        if [[ $bnameWithoutVersion == "util-macros" ]]; then
++            newname="macros"
++        fi
++
++        if [[ $bname =~ vboxvideo ]]; then
++            newname="xf86-video-vbox"
++            filename="xf86-video-vbox-xf86-video-vboxvideo-${version}"
++        fi
++
++        if [[ $bnameWithoutVersion == "xorg-server" ]]; then
++            newname="xserver"
++            group=""
++            filename="$newname-$bname"
++        fi
++
++        if [[ $bnameWithoutVersion == "xkeyboard-config" ]]; then
++            owner="xkeyboard-config"
++            group=""
++        fi
++
++        if [[ $bnameWithoutVersion == "xf86-video-intel" ]]; then
++            tagname="$version"
++        fi
++
++        if [[ $bnameWithoutVersion =~ "xcb-util-" ]]; then
++            newname="${bnameWithoutVersion/#xcb-util/libxcb}"
++            filename="$newname-$bname"
++        fi
++
++        if [[ $bnameWithoutVersion == "xcb-util" ]]; then
++            newname="libxcb-util"
++            filename="$newname-$bname"
++        fi
++
++        if [[ $bnameWithoutVersion == "xcb-util-renderutil" ]]; then
++            newname="libxcb-render-util"
++            filename="$newname-$bname"
++        fi
++
++        if [[ $bnameWithoutVersion == "xcb-util" ]]; then
++            newname="libxcb-util"
++            filename="$newname-$bname"
++        fi
++
++        if [[ $bnameWithoutVersion == "xorg-cf-files" ]]; then
++            newname="cf"
++        fi
++
++        if [[ $bnameWithoutVersion == "libpthread-stubs" ]]; then
++            newname="pthread-stubs"
++            #filename="$newname-$bname"
++            # we're still at 0.4
++            # https://gitlab.freedesktop.org/xorg/lib/pthread-stubs/-/archive/0.4/pthread-stubs-0.4.tar.bz2
++            # vs 0.5 url
++            # https://gitlab.freedesktop.org/xorg/lib/pthread-stubs/-/archive/libpthread-stubs-0.5/pthread-stubs-libpthread-stubs-0.5.tar.bz2
++            # so remove the below if updated
++            #filename="$newname-$version"
++            #tagname="$version"
++        fi
++
++        if [[ $group == "xcb" ]]; then
++            group="lib"
++        fi
++
++        groupforurl="${group:+/$group}"
++        giturl="https://gitlab.freedesktop.org/$owner$groupforurl/$newname"
++
++        echo $giturl
++
++        echo -n "$bname: "
++        # GIT_ASKPASS is so git does not prompt for user and pass when the repo doesn't exist
++        if lsremote="$(GIT_ASKPASS="echo" git ls-remote "${giturl}.git" 2>/dev/null)"; then
++            echo -n "found "
++            newurl="${giturl}/-/archive/$tagname/$filename.tar.bz2"
++            echo "$newurl"
++
++            if wget="$(wget --no-clobber --quiet "$newurl")"; then
++                hash=$(nix-prefetch-url "https://gitlab.freedesktop.org/api/v4/projects/${owner}%2F${group}%2F${newname}/repository/archive.tar.gz?sha=refs%2Ftags%2F${bname}" --name source --unpack --type sha256 | xargs nix hash to-sri --type sha256)
++                cat >> $versionSrcFile << EOF
++  $bnameWithoutVersion = {
++    pname = "$bnameWithoutVersion";
++    version = "$version";
++    src = fetchFromGitLab {
++      domain = "gitlab.freedesktop.org";
++      group = "$owner";
++      owner = "$group";
++      repo = "$newname";
++      rev = "refs/tags/$bname";
++      hash = "$hash";
++    };
++  };
++EOF
++            else
++                echo "gitlab source for $bname found but the new url was wrong"
++                echo "@PLACEHOLDER WRONG URL $bname@" >> $versionSrcFile
++            fi
++        else
++            echo "not found"
++                hash=$(nix-prefetch-url "$url" --name source --unpack --type sha256 | xargs nix hash to-sri --type sha256)
++                cat >> $versionSrcFile << EOF
++  $bnameWithoutVersion = {
++    pname = "$bnameWithoutVersion";
++    version = "$version";
++    src = fetchurl {
++      url = "$url";
++      hash = "$hash";
++    };
++  };
++EOF
++        fi
++    fi
++done
++echo '}' >> $versionSrcFile

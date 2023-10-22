@@ -1,42 +1,65 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.napari-npe2: build with hatchling
-Date: Sun, 22 Oct 2023 21:54:05 +0000
-Message-ID: <262811@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.napari-npe2: build with hatchling
+Date: Sun, 22 Oct 2023 21:54:06 +0000
+Message-ID: <262811.patch.52f0141dfb1e@nixpkgs.nixlore.dev>
+In-Reply-To: <262811@nixpkgs.nixlore.dev>
+References: <262811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262811/commits/52f0141dfb1ece0c9012d6682e7575b98c9a01b6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Unfortunately can't be built against python311, because it depends on pyside2, which is not yet enabled on python311.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262811
-base-commit: 16e3288b56b36a16a7915d2341b42c905c32cbc9
+ .../python-modules/napari-npe2/default.nix         | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/napari-npe2/default.nix b/pkgs/development/python-modules/napari-npe2/default.nix
+index 61cf2978a8e5..53fffeaadcba 100644
+--- a/pkgs/development/python-modules/napari-npe2/default.nix
++++ b/pkgs/development/python-modules/napari-npe2/default.nix
+@@ -3,23 +3,22 @@
+ , build
+ , buildPythonPackage
+ , fetchFromGitHub
++, hatchling
++, hatch-vcs
+ , magicgui
+ , napari # reverse dependency, for tests
+-, psygnal
+ , pydantic
+ , pythonOlder
+ , pytomlpp
+ , pyyaml
+ , rich
+-, setuptools-scm
+ , typer
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "napari-npe2";
+   version = "0.7.2";
+-
+-  format = "pyproject";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+ 
+@@ -30,12 +29,11 @@ buildPythonPackage rec {
+     hash = "sha256-PjoLocNTkcAnBNRbPi+MZqZtQ2bjWPIUVz0+k8nIn2A=";
+   };
+ 
+-  SETUPTOOLS_SCM_PRETEND_VERSION = version;
++  env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
+ 
+   nativeBuildInputs = [
+-    # npe2 *can* build without it,
+-    # but then setuptools refuses to acknowledge it when building napari
+-    setuptools-scm
++    hatchling
++    hatch-vcs
+   ];
+ 
+   propagatedBuildInputs = [

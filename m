@@ -1,40 +1,39 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pantheon.switchboard-plug-network: 2.4.4 -> unstable-2023-09-05
-Date: Sun, 22 Oct 2023 06:57:56 +0000
-Message-ID: <262683@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pantheon.switchboard-plug-network: 2.4.4 -> unstable-2023-09-05
+Date: Sun, 22 Oct 2023 06:57:57 +0000
+Message-ID: <262683.patch.ec012e3bbe7f@nixpkgs.nixlore.dev>
+In-Reply-To: <262683@nixpkgs.nixlore.dev>
+References: <262683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262683/commits/ec012e3bbe7ff7326623a86235eb060a3a6d405e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would fail to build, as networkmanager got upgraded inside #257792
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262683
-base-commit: a89fc94a74a2d986c682b7cf40d82ca14ce9b35a
+ .../pantheon/apps/switchboard-plugs/network/default.nix     | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/network/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/network/default.nix
+index 74f5592e8ee6..9024b823542b 100644
+--- a/pkgs/desktops/pantheon/apps/switchboard-plugs/network/default.nix
++++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/network/default.nix
+@@ -18,13 +18,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "switchboard-plug-network";
+-  version = "2.4.4";
++  version = "unstable-2023-09-05"; # 2.4.4 does not support networkmanager 1.44
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = pname;
+-    rev = version;
+-    sha256 = "sha256-g62+DF84eEI+TvUr1OkeqLnCLz/b7e+xwuTNZS0WJQA=";
++    rev = "3b69132788ff8734a481d498b49207e05a4f7d70";
++    hash = "sha256-XWiihU/FK6oeWQWRYsc/IxqafuvwA89ZE3o/WzaxudE=";
+   };
+ 
+   patches = [

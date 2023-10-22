@@ -1,27 +1,22 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "yanganto" <yanganto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taschenrechner: init at 1.3.0
-Date: Sun, 22 Oct 2023 11:14:50 +0000
-Message-ID: <262603.rc1367885715@nixpkgs.nixlore.dev>
-In-Reply-To: <262603.rc1367879893@nixpkgs.nixlore.dev>
-References: <262603@nixpkgs.nixlore.dev> <262603.rc1367879893@nixpkgs.nixlore.dev>
+Subject: Re: Czkawka missing .desktop file for GUI
+Date: Sun, 22 Oct 2023 11:15:04 +0000
+Message-ID: <262665.c1774065505@nixpkgs.nixlore.dev>
+In-Reply-To: <262665@nixpkgs.nixlore.dev>
+References: <262665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262603#discussion_r1367885715
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262665#issuecomment-1774065505
+X-GitHub-Login: yanganto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/taschenrechner/package.nix b/pkgs/by-name/ta/taschenrechner/package.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  };
-> +
-> +  cargoHash = "sha256-SFgStvpcqEwus1JBs5ZyMHO1UD0oWV7mvS6o4v5gIFc=";
-> +
-> +  meta = with lib; {
-> +    description = "A cli-calculator written in Rust";
-> +    homepage = "https://gitlab.fem-net.de/mabl/taschenrechner";
-> +    license = licenses.gpl3;
+Hi @KodyVB 
 
-Fixed
+Thanks for reporting this.
+
+I am using `leftwm`, which is not a full desktop, so I am not really using `.desktop` files in my environment.  Could you help to check this on your machine with the following command?  
+`nix-shell -p nixpkgs-review --run "nixpkgs-review pr 262720"`
+
+If everything looks good, I will change the PR to ready for review.

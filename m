@@ -1,15 +1,23 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hardware: use mkEnableOption
-Date: Sun, 22 Oct 2023 17:18:24 +0000
-Message-ID: <262565.c1774149734@nixpkgs.nixlore.dev>
-In-Reply-To: <262565@nixpkgs.nixlore.dev>
-References: <262565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs-review: 2.10.2 -> 2.10.3
+Date: Sun, 22 Oct 2023 17:20:11 +0000
+Message-ID: <262748.c1774150092@nixpkgs.nixlore.dev>
+In-Reply-To: <262748@nixpkgs.nixlore.dev>
+References: <262748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262565#issuecomment-1774149734
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262748#issuecomment-1774150092
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also don't particularly like mkEnableOption, and because of that I actually made a local branch this week that introduce `mkBoolOption <default_value> <free_form_description>`. But I'm not sure it's worth it?
+Lemme just nixpkgs-review nixpkgs-review
+Result of `nixpkgs-review pr 262748` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- nix-update
+- nix-update.dist
+- nixpkgs-review
+- nixpkgs-review.dist

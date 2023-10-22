@@ -1,40 +1,29 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: feishin
-Date: Sun, 22 Oct 2023 13:11:13 +0000
-Message-ID: <262739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-tmpfiles: add settings option
+Date: Sun, 22 Oct 2023 13:11:41 +0000
+Message-ID: <262731.rc1367903776@nixpkgs.nixlore.dev>
+In-Reply-To: <262731.rc1367895915@nixpkgs.nixlore.dev>
+References: <262731@nixpkgs.nixlore.dev> <262731.rc1367895915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262739
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262731#discussion_r1367903776
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-feishin fails to build as it depends on `electron_24`, which is now EOL
+> diff --git a/nixos/modules/system/boot/systemd/tmpfiles.nix b/nixos/modules/system/boot/systemd/tmpfiles.nix
+> @@ -100,6 +153,18 @@ in
+> [...]
+> +      (pkgs.runCommand "systemd-extra-tmpfiles" {} ''
+> +        mkdir -p $out/lib/tmpfiles.d
+> +        cd $out/lib/tmpfiles.d
+> +
+> +        ${concatMapStrings (namespace:
+> +          concatMapStrings (path:
+> +            concatMapStrings (entry: ''
+> +              echo "${entry.type} ${path} ${entry.mode} ${entry.user} ${entry.group} ${entry.age} ${entry.argument}" >> nixos-${namespace}.conf
 
-### Steps To Reproduce
+yeah single quotes work for the path and presumably other simple values like user and group
 
-Steps to reproduce the behavior:
-1. build feishin
-
-### Notify maintainers
-
-@onny 
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.5.7, NixOS, 23.05 (Stoat), 23.05.20231015.0e1cff5`
- - multi-user?: `yes`
- - sandbox: `relaxed`
- - version: `nix-env (Nix) 2.17.0`
- - channels(root): `"nixos"`
- - channels(lunik1): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/262739
+we'll have to do some research on the final argument as it is more complicated.... you can push entire file contents into that argument 😱

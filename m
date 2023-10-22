@@ -1,44 +1,86 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Pgadmin4: fix build. Also fix flask-security-too
-Date: Sun, 22 Oct 2023 09:37:43 +0000
-Message-ID: <262702@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.flask-security-too: fix build
+Date: Sun, 22 Oct 2023 09:37:44 +0000
+Message-ID: <262702.patch.741025d9b11c@nixpkgs.nixlore.dev>
+In-Reply-To: <262702@nixpkgs.nixlore.dev>
+References: <262702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262702/commits/741025d9b11c7c5fabb05d8a03a9be43f204cf31
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-In the recent major Flask update `flask-security-too` has been updated. Unfortunately it doesn't build as is and needs fixing (including the removal of `flask-mongoengine`).
-
-Also, `pgadmin4` doesn't build, since it isn't yet compatible with the newer Flask ecosystem. This PR includes the `flask-security-too` and `pgadmin4` fixes (It doesn't make sense for two separate PRs because `pgadmin4` relies on `flask-security-too`).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262702
-base-commit: 40f88f6e7f17b2eba989b78b4a346b5cba40c37c
+ .../python-modules/flask-security-too/default.nix   | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/flask-security-too/default.nix b/pkgs/development/python-modules/flask-security-too/default.nix
+index 529a1a63913a..0eae72147262 100644
+--- a/pkgs/development/python-modules/flask-security-too/default.nix
++++ b/pkgs/development/python-modules/flask-security-too/default.nix
+@@ -21,6 +21,7 @@
+ # extras: mfa
+ , cryptography
+ , phonenumbers
++, webauthn
+ 
+ # propagates
+ , blinker
+@@ -31,10 +32,10 @@
+ , flask-wtf
+ , itsdangerous
+ , passlib
++, importlib-resources
+ 
+ # tests
+ , argon2-cffi
+-, flask-mongoengine
+ , mongoengine
+ , mongomock
+ , peewee
+@@ -47,7 +48,7 @@
+ buildPythonPackage rec {
+   pname = "flask-security-too";
+   version = "5.3.0";
+-  format = "setuptools";
++  format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+ 
+@@ -71,6 +72,7 @@ buildPythonPackage rec {
+     flask-wtf
+     itsdangerous
+     passlib
++    importlib-resources
+   ];
+ 
+   passthru.optional-dependencies = {
+@@ -92,12 +94,12 @@ buildPythonPackage rec {
+     mfa = [
+       cryptography
+       phonenumbers
++      webauthn
+     ];
+   };
+ 
+   nativeCheckInputs = [
+     argon2-cffi
+-    flask-mongoengine
+     mongoengine
+     mongomock
+     peewee
+@@ -112,6 +114,11 @@ buildPythonPackage rec {
+   ++ passthru.optional-dependencies.mfa;
+ 
+ 
++  disabledTests = [
++    # needs /etc/resolv.conf
++    "test_login_email_whatever"
++  ];
++
+   pythonImportsCheck = [
+     "flask_security"
+   ];

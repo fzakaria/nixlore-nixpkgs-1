@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] homeassistant-satellite: init at 2.3.0
-Date: Sun, 22 Oct 2023 14:53:04 +0000
-Message-ID: <261931.merged.1697986384@nixpkgs.nixlore.dev>
-In-Reply-To: <261931@nixpkgs.nixlore.dev>
-References: <261931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vesktop: vendor esbuild
+Date: Sun, 22 Oct 2023 16:45:28 +0000
+Message-ID: <261568.c1774141021@nixpkgs.nixlore.dev>
+In-Reply-To: <261568@nixpkgs.nixlore.dev>
+References: <261568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261931
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261568#issuecomment-1774141021
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 410ccec99c39e131c0f0263f3ef4aceb2f2dbab8.
+i think in this case following the lockfile would be better just for simplicity sake and it would also be easier for us to expand platform support in the future (with stuff like darwin for example)

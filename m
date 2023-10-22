@@ -1,15 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_paho-mqtt-c:_1.3.12_=E2=86=92_1.3.13?=
-Date: Sun, 22 Oct 2023 18:17:18 +0000
-Message-ID: <262055.merged.1697998638@nixpkgs.nixlore.dev>
-In-Reply-To: <262055@nixpkgs.nixlore.dev>
-References: <262055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-hack: 0.6.8 -> 0.6.11
+Date: Sun, 22 Oct 2023 18:23:14 +0000
+Message-ID: <261838.c1774163927@nixpkgs.nixlore.dev>
+In-Reply-To: <261838@nixpkgs.nixlore.dev>
+References: <261838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262055
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261838#issuecomment-1774163927
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as deb0e56ac42890cfc975f9ed33e3535037a80369.
+Result of `nixpkgs-review pr 261838` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- cargo-hack

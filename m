@@ -1,44 +1,85 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "pennae" <github@quasiparticle.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/mosquitto: remove the bind_interface test
-Date: Sun, 22 Oct 2023 17:17:25 +0000
-Message-ID: <262776@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/mosquitto: remove the bind_interface test
+Date: Sun, 22 Oct 2023 17:17:26 +0000
+Message-ID: <262776.patch.33ba318db61a@nixpkgs.nixlore.dev>
+In-Reply-To: <262776@nixpkgs.nixlore.dev>
+References: <262776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262776/commits/33ba318db61ace54adb5691d98368339f3f25e25
 X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+bind_interface is the mosquitto way of trying to bind to all addresses
+on an interface, but it is unreliable (trying to bind to link-local v6
+addresses *sometimes* but not always) and just prone to failure in
+general for reasons we have yet to discover.
 
-bind_interface is the mosquitto way of trying to bind to all addresses on an interface, but it is unreliable (trying to bind to link-local v6 addresses *sometimes* but not always) and just prone to failure in general for reasons we have yet to discover.
-
-since this kind of automatic behavior isn't particularly necessary in a declarative system we may as well skip it.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+since this kind of automatic behavior isn't particularly necessary in a
+declarative system we may as well skip it.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262776
-base-commit: 2fe81aa7e6eec199120edf822ee563498b2e9f2b
+ nixos/tests/mosquitto.nix | 28 ----------------------------
+ 1 file changed, 28 deletions(-)
+
+diff --git a/nixos/tests/mosquitto.nix b/nixos/tests/mosquitto.nix
+index 8eca4f259225..c0980b23e78f 100644
+--- a/nixos/tests/mosquitto.nix
++++ b/nixos/tests/mosquitto.nix
+@@ -4,7 +4,6 @@ let
+   port = 1888;
+   tlsPort = 1889;
+   anonPort = 1890;
+-  bindTestPort = 18910;
+   password = "VERY_secret";
+   hashedPassword = "$7$101$/WJc4Mp+I+uYE9sR$o7z9rD1EYXHPwEP5GqQj6A7k4W1yVbePlb8TqNcuOLV9WNCiDgwHOB0JHC1WCtdkssqTBduBNUnUGd6kmZvDSw==";
+   topic = "test/foo";
+@@ -127,10 +126,6 @@ in {
+               };
+             };
+           }
+-          {
+-            settings.bind_interface = "eth0";
+-            port = bindTestPort;
+-          }
+         ];
+       };
+     };
+@@ -140,8 +135,6 @@ in {
+   };
+ 
+   testScript = ''
+-    import json
+-
+     def mosquitto_cmd(binary, user, topic, port):
+         return (
+             "mosquitto_{} "
+@@ -174,27 +167,6 @@ in {
+     start_all()
+     server.wait_for_unit("mosquitto.service")
+ 
+-    with subtest("bind_interface"):
+-        addrs = dict()
+-        for iface in json.loads(server.succeed("ip -json address show")):
+-            for addr in iface['addr_info']:
+-                # don't want to deal with multihoming here
+-                assert addr['local'] not in addrs
+-                addrs[addr['local']] = (iface['ifname'], addr['family'])
+-
+-        # mosquitto grabs *one* random address per type for bind_interface
+-        (has4, has6) = (False, False)
+-        for line in server.succeed("ss -HlptnO sport = ${toString bindTestPort}").splitlines():
+-            items = line.split()
+-            if "mosquitto" not in items[5]: continue
+-            listener = items[3].rsplit(':', maxsplit=1)[0].strip('[]')
+-            assert listener in addrs
+-            assert addrs[listener][0] == "eth0"
+-            has4 |= addrs[listener][1] == 'inet'
+-            has6 |= addrs[listener][1] == 'inet6'
+-        assert has4
+-        assert has6
+-
+     with subtest("check passwords"):
+         client1.succeed(publish("-m test", "password_store"))
+         client1.succeed(publish("-m test", "password_file"))

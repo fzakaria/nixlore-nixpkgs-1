@@ -1,27 +1,528 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-tmpfiles: add settings option
-Date: Sun, 22 Oct 2023 13:08:11 +0000
-Message-ID: <262731.rc1367903120@nixpkgs.nixlore.dev>
-In-Reply-To: <262731.rc1367896222@nixpkgs.nixlore.dev>
-References: <262731@nixpkgs.nixlore.dev> <262731.rc1367896222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.jupyter-server: 2.7.3 -> 2.10.1
+Date: Sun, 22 Oct 2023 13:08:16 +0000
+Message-ID: <262699.c1774091418@nixpkgs.nixlore.dev>
+In-Reply-To: <262699@nixpkgs.nixlore.dev>
+References: <262699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262731#discussion_r1367903120
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262699#issuecomment-1774091418
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd/tmpfiles.nix b/nixos/modules/system/boot/systemd/tmpfiles.nix
-> @@ -20,6 +20,59 @@ in
-> [...]
-> +          "/var/lib/my-service/statefolder".d = {
-> +            mode = "0755";
-> +            user = "root";
-> +            group = "root";
-> +          };
-> +        };
-> +      };
-> +      type = types.attrsOf (types.attrsOf (types.attrsOf (types.submodule ({ config, ... }: {
+Result of `nixpkgs-review pr 262699` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@Lassulus I don't think we really need to concern ourselves with such an assertion. Trying to replicate systemd validation logic in nixpkgs is a nightmare; as evidenced by the *massive* gobs of code we have for such purposes with networkd (which frequently ends up out of date and rejecting valid configs). If we want to validate this at all, we should do it in a derivation that uses the `tmpfiles` tool itself to validate *all* the files we put in `/etc/tmpfiles.d`
+  4 packages marked as broken and skipped:
+
+- python310Packages.jupyter-contrib-nbextensions
+- python310Packages.jupyter-contrib-nbextensions.dist
+- python311Packages.jupyter-contrib-nbextensions
+- python311Packages.jupyter-contrib-nbextensions.dist
+
+  33 packages failed to build:
+
+- python310Packages.bqplot
+- python310Packages.bqplot.dist
+- python310Packages.bqscales
+- python310Packages.bqscales.dist
+- python310Packages.experiment-utilities
+- python310Packages.experiment-utilities.dist
+- python310Packages.jupyterlab-git
+- python310Packages.jupyterlab-git.dist
+- python310Packages.layoutparser
+- python310Packages.layoutparser.dist
+- python310Packages.pdfplumber
+- python310Packages.pdfplumber.dist
+- python310Packages.qgrid
+- python310Packages.qgrid.dist
+- python310Packages.vector
+- python310Packages.vector.dist
+- python311Packages.bqplot
+- python311Packages.bqplot.dist
+- python311Packages.bqscales
+- python311Packages.bqscales.dist
+- python311Packages.experiment-utilities
+- python311Packages.experiment-utilities.dist
+- python311Packages.jupyterlab-git
+- python311Packages.jupyterlab-git.dist
+- python311Packages.layoutparser
+- python311Packages.layoutparser.dist
+- python311Packages.pdfplumber
+- python311Packages.pdfplumber.dist
+- python311Packages.qgrid
+- python311Packages.qgrid.dist
+- python311Packages.vector
+- python311Packages.vector.dist
+- wolfram-notebook
+
+  204 packages built:
+
+- cantor
+- ihaskell
+- jupyter
+- jupyter-all
+- jupyter-all.dist
+- jupyter.dist
+- labplot
+- manim
+- manim.dist
+- nbqa
+- nbqa.dist
+- python310Packages.ansible-kernel
+- python310Packages.ansible-kernel.dist
+- python310Packages.arviz
+- python310Packages.arviz.dist
+- python310Packages.augmax
+- python310Packages.augmax.dist
+- python310Packages.bambi
+- python310Packages.bambi.dist
+- python310Packages.batchspawner
+- python310Packages.batchspawner.dist
+- python310Packages.dockerspawner
+- python310Packages.dockerspawner.dist
+- python310Packages.einops
+- python310Packages.einops.dist
+- python310Packages.encodec
+- python310Packages.encodec.dist
+- python310Packages.ipytablewidgets
+- python310Packages.ipytablewidgets.dist
+- python310Packages.jupyter
+- python310Packages.jupyter-collaboration
+- python310Packages.jupyter-collaboration.dist
+- python310Packages.jupyter-contrib-core
+- python310Packages.jupyter-contrib-core.dist
+- python310Packages.jupyter-lsp
+- python310Packages.jupyter-lsp.dist
+- python310Packages.jupyter-nbextensions-configurator
+- python310Packages.jupyter-nbextensions-configurator.dist
+- python310Packages.jupyter-server
+- python310Packages.jupyter-server-fileid
+- python310Packages.jupyter-server-fileid.dist
+- python310Packages.jupyter-server-mathjax
+- python310Packages.jupyter-server-mathjax.dist
+- python310Packages.jupyter-server.dist
+- python310Packages.jupyter.dist
+- python310Packages.jupyterhub
+- python310Packages.jupyterhub-ldapauthenticator
+- python310Packages.jupyterhub-ldapauthenticator.dist
+- python310Packages.jupyterhub-systemdspawner
+- python310Packages.jupyterhub-systemdspawner.dist
+- python310Packages.jupyterhub-tmpauthenticator
+- python310Packages.jupyterhub-tmpauthenticator.dist
+- python310Packages.jupyterhub.dist
+- python310Packages.jupyterlab
+- python310Packages.jupyterlab-lsp
+- python310Packages.jupyterlab-lsp.dist
+- python310Packages.jupyterlab.dist
+- python310Packages.jupyterlab_launcher
+- python310Packages.jupyterlab_launcher.dist
+- python310Packages.jupyterlab_server
+- python310Packages.jupyterlab_server.dist
+- python310Packages.jupytext
+- python310Packages.jupytext.dist
+- python310Packages.k-diffusion
+- python310Packages.k-diffusion.dist
+- python310Packages.mkdocs-jupyter
+- python310Packages.mkdocs-jupyter.dist
+- python310Packages.nbclassic
+- python310Packages.nbclassic.dist
+- python310Packages.nbdev
+- python310Packages.nbdev.dist
+- python310Packages.nbdime
+- python310Packages.nbdime.dist
+- python310Packages.nikola
+- python310Packages.nikola.dist
+- python310Packages.nix-kernel
+- python310Packages.nix-kernel.dist
+- python310Packages.notebook
+- python310Packages.notebook-shim
+- python310Packages.notebook-shim.dist
+- python310Packages.notebook.dist
+- python310Packages.notedown
+- python310Packages.notedown.dist
+- python310Packages.oauthenticator
+- python310Packages.oauthenticator.dist
+- python310Packages.phik
+- python310Packages.phik.dist
+- python310Packages.pydeck
+- python310Packages.pydeck.dist
+- python310Packages.pymc
+- python310Packages.pymc.dist
+- python310Packages.pymoo
+- python310Packages.pymoo.dist
+- python310Packages.rotary-embedding-torch
+- python310Packages.rotary-embedding-torch.dist
+- python310Packages.streamlit
+- python310Packages.streamlit.dist
+- python310Packages.tsfresh
+- python310Packages.tsfresh.dist
+- python310Packages.vega
+- python310Packages.vega.dist
+- python310Packages.xarray-einstats
+- python310Packages.xarray-einstats.dist
+- python311Packages.ansible-kernel
+- python311Packages.ansible-kernel.dist
+- python311Packages.arviz
+- python311Packages.arviz.dist
+- python311Packages.augmax
+- python311Packages.augmax.dist
+- python311Packages.bambi
+- python311Packages.bambi.dist
+- python311Packages.batchspawner
+- python311Packages.batchspawner.dist
+- python311Packages.dockerspawner
+- python311Packages.dockerspawner.dist
+- python311Packages.einops
+- python311Packages.einops.dist
+- python311Packages.encodec
+- python311Packages.encodec.dist
+- python311Packages.ipytablewidgets
+- python311Packages.ipytablewidgets.dist
+- python311Packages.jupyter
+- python311Packages.jupyter-collaboration
+- python311Packages.jupyter-collaboration.dist
+- python311Packages.jupyter-contrib-core
+- python311Packages.jupyter-contrib-core.dist
+- python311Packages.jupyter-lsp
+- python311Packages.jupyter-lsp.dist
+- python311Packages.jupyter-nbextensions-configurator
+- python311Packages.jupyter-nbextensions-configurator.dist
+- python311Packages.jupyter-server
+- python311Packages.jupyter-server-fileid
+- python311Packages.jupyter-server-fileid.dist
+- python311Packages.jupyter-server-mathjax
+- python311Packages.jupyter-server-mathjax.dist
+- python311Packages.jupyter-server.dist
+- python311Packages.jupyter.dist
+- python311Packages.jupyterhub
+- python311Packages.jupyterhub-ldapauthenticator
+- python311Packages.jupyterhub-ldapauthenticator.dist
+- python311Packages.jupyterhub-systemdspawner
+- python311Packages.jupyterhub-systemdspawner.dist
+- python311Packages.jupyterhub-tmpauthenticator
+- python311Packages.jupyterhub-tmpauthenticator.dist
+- python311Packages.jupyterhub.dist
+- python311Packages.jupyterlab
+- python311Packages.jupyterlab-lsp
+- python311Packages.jupyterlab-lsp.dist
+- python311Packages.jupyterlab.dist
+- python311Packages.jupyterlab_launcher
+- python311Packages.jupyterlab_launcher.dist
+- python311Packages.jupyterlab_server
+- python311Packages.jupyterlab_server.dist
+- python311Packages.jupytext
+- python311Packages.jupytext.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.mkdocs-jupyter
+- python311Packages.mkdocs-jupyter.dist
+- python311Packages.nbclassic
+- python311Packages.nbclassic.dist
+- python311Packages.nbdev
+- python311Packages.nbdev.dist
+- python311Packages.nbdime
+- python311Packages.nbdime.dist
+- python311Packages.nikola
+- python311Packages.nikola.dist
+- python311Packages.nix-kernel
+- python311Packages.nix-kernel.dist
+- python311Packages.notebook
+- python311Packages.notebook-shim
+- python311Packages.notebook-shim.dist
+- python311Packages.notebook.dist
+- python311Packages.notedown
+- python311Packages.notedown.dist
+- python311Packages.oauthenticator
+- python311Packages.oauthenticator.dist
+- python311Packages.phik
+- python311Packages.phik.dist
+- python311Packages.pydeck
+- python311Packages.pydeck.dist
+- python311Packages.pymc
+- python311Packages.pymc.dist
+- python311Packages.pymoo
+- python311Packages.pymoo.dist
+- python311Packages.rotary-embedding-torch
+- python311Packages.rotary-embedding-torch.dist
+- streamlit (python311Packages.streamlit)
+- streamlit.dist (python311Packages.streamlit.dist)
+- python311Packages.tsfresh
+- python311Packages.tsfresh.dist
+- python311Packages.vega
+- python311Packages.vega.dist
+- python311Packages.xarray-einstats
+- python311Packages.xarray-einstats.dist
+- quarto
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+- sage
+- sageWithDoc
+- tts
+- tts.dist
+
+--------
+
+Result of `nixpkgs-review pr 262699` at c2bc2096 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  16 packages marked as broken and skipped:
+
+- python310Packages.batchspawner
+- python310Packages.dockerspawner
+- python310Packages.jupyter-contrib-nbextensions
+- python310Packages.jupyterhub
+- python310Packages.jupyterhub-ldapauthenticator
+- python310Packages.jupyterhub-systemdspawner
+- python310Packages.jupyterhub-tmpauthenticator
+- python310Packages.oauthenticator
+- python311Packages.batchspawner
+- python311Packages.dockerspawner
+- python311Packages.jupyter-contrib-nbextensions
+- python311Packages.jupyterhub
+- python311Packages.jupyterhub-ldapauthenticator
+- python311Packages.jupyterhub-systemdspawner
+- python311Packages.jupyterhub-tmpauthenticator
+- python311Packages.oauthenticator
+
+  67 packages failed to build:
+
+- ihaskell
+- jupyter <https://gist.github.com/natsukium/96690bb3804843c5badfda8aa4273407>
+- jupyter-all <https://gist.github.com/natsukium/420afef48ed653a59bbd38cd11913149>
+- nbqa
+- python310Packages.ansible-kernel
+- python310Packages.bqplot
+- python310Packages.bqscales <https://gist.github.com/natsukium/8e2b98f3de1c2ea91102b0225ff37ae5>
+- python310Packages.einops
+- python310Packages.experiment-utilities
+- python310Packages.ipytablewidgets <https://gist.github.com/natsukium/2eaa6ace43f6c5d924e7835ee2f5ad2f>
+- python310Packages.jupyter
+- python310Packages.jupyter-collaboration <https://gist.github.com/natsukium/4432a86a27566d1d6fadcdf9ffdcc79e>
+- python310Packages.jupyter-contrib-core
+- python310Packages.jupyter-nbextensions-configurator
+- python310Packages.jupyterlab-git
+- python310Packages.jupytext
+- python310Packages.k-diffusion
+- python310Packages.layoutparser
+- python310Packages.mkdocs-jupyter
+- python310Packages.nbdev
+- python310Packages.nbdime
+- python310Packages.nikola
+- python310Packages.nix-kernel
+- python310Packages.notebook <https://gist.github.com/natsukium/7a39458b51d0d5c0b63e2728c7557fd3>
+- python310Packages.notedown
+- python310Packages.pdfplumber
+- python310Packages.phik
+- python310Packages.pydeck
+- python310Packages.pymoo
+- python310Packages.qgrid
+- python310Packages.rotary-embedding-torch
+- python310Packages.streamlit
+- python310Packages.tsfresh
+- python310Packages.vega
+- python310Packages.xarray-einstats
+- python311Packages.ansible-kernel
+- python311Packages.bqplot
+- python311Packages.bqscales <https://gist.github.com/natsukium/2ce4870dc66223ce59aafde3f09abf63>
+- python311Packages.einops
+- python311Packages.experiment-utilities
+- python311Packages.ipytablewidgets <https://gist.github.com/natsukium/bcb4cb9a6092a359c143f327922122a1>
+- python311Packages.jupyter
+- python311Packages.jupyter-collaboration <https://gist.github.com/natsukium/eec898330c59b8164d283a2469946c2a>
+- python311Packages.jupyter-contrib-core
+- python311Packages.jupyter-nbextensions-configurator
+- python311Packages.jupyterlab-git
+- python311Packages.jupytext
+- python311Packages.k-diffusion
+- python311Packages.layoutparser
+- python311Packages.mkdocs-jupyter
+- python311Packages.nbdev
+- python311Packages.nbdime
+- python311Packages.nikola
+- python311Packages.nix-kernel
+- python311Packages.notebook <https://gist.github.com/natsukium/41aabf3eb2bcaf785c56a012831c985f>
+- python311Packages.notedown
+- python311Packages.pdfplumber
+- python311Packages.phik
+- python311Packages.pydeck
+- python311Packages.pymoo
+- python311Packages.qgrid
+- python311Packages.rotary-embedding-torch
+- streamlit (python311Packages.streamlit)
+- python311Packages.tsfresh
+- python311Packages.vega
+- python311Packages.xarray-einstats
+- quarto
+
+  18 packages built successfully:
+
+- python310Packages.jupyter-lsp
+- python310Packages.jupyter-server
+- python310Packages.jupyter-server-fileid
+- python310Packages.jupyter-server-mathjax
+- python310Packages.jupyterlab
+- python310Packages.jupyterlab-lsp
+- python310Packages.jupyterlab-server
+- python310Packages.nbclassic
+- python310Packages.notebook-shim
+- python311Packages.jupyter-lsp
+- python311Packages.jupyter-server
+- python311Packages.jupyter-server-fileid
+- python311Packages.jupyter-server-mathjax
+- python311Packages.jupyterlab
+- python311Packages.jupyterlab-lsp
+- python311Packages.jupyterlab-server
+- python311Packages.nbclassic
+- python311Packages.notebook-shim
+
+--------
+
+Result of `nixpkgs-review pr 262699` at c2bc2096 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages marked as broken and skipped:
+
+- python310Packages.elegy
+- python310Packages.jupyter-contrib-nbextensions
+- python310Packages.treex
+- python311Packages.elegy
+- python311Packages.jupyter-contrib-nbextensions
+- python311Packages.treex
+
+  107 packages failed to build:
+
+- cantor
+- ihaskell
+- jupyter <https://gist.github.com/natsukium/9b9f706734d4d2e541d2fb2b7a7c1b71>
+- jupyter-all <https://gist.github.com/natsukium/ec9328be48687b8a07f51a39e868b56d>
+- labplot
+- nbqa
+- python310Packages.ansible-kernel
+- python310Packages.arviz
+- python310Packages.augmax
+- python310Packages.bambi
+- python310Packages.batchspawner
+- python310Packages.bqplot
+- python310Packages.bqscales <https://gist.github.com/natsukium/1510db2e5b81cd2c3079aad5ab99bcd1>
+- python310Packages.dalle-mini
+- python310Packages.dockerspawner
+- python310Packages.einops
+- python310Packages.encodec
+- python310Packages.experiment-utilities
+- python310Packages.flax
+- python310Packages.ipytablewidgets <https://gist.github.com/natsukium/48caab636dba400ab5c9bd66b3722e89>
+- python310Packages.jupyter
+- python310Packages.jupyter-collaboration <https://gist.github.com/natsukium/8298b44eb4e8213a28ff8bacc5304a4a>
+- python310Packages.jupyter-contrib-core
+- python310Packages.jupyter-nbextensions-configurator
+- python310Packages.jupyterhub
+- python310Packages.jupyterhub-ldapauthenticator
+- python310Packages.jupyterhub-systemdspawner
+- python310Packages.jupyterhub-tmpauthenticator
+- python310Packages.jupyterlab-git
+- python310Packages.jupytext
+- python310Packages.k-diffusion
+- python310Packages.mkdocs-jupyter
+- python310Packages.nbdev
+- python310Packages.nbdime
+- python310Packages.nikola
+- python310Packages.nix-kernel
+- python310Packages.notebook <https://gist.github.com/natsukium/8705cbc9efad605ae21dc10e098cf971>
+- python310Packages.notedown
+- python310Packages.oauthenticator
+- python310Packages.openllm
+- python310Packages.phik
+- python310Packages.pydeck
+- python310Packages.pymc
+- python310Packages.pymoo
+- python310Packages.qgrid
+- python310Packages.rotary-embedding-torch
+- python310Packages.streamlit
+- python310Packages.tsfresh
+- python310Packages.vector
+- python310Packages.vega
+- python310Packages.vqgan-jax
+- python310Packages.xarray-einstats
+- python311Packages.ansible-kernel
+- python311Packages.arviz
+- python311Packages.augmax
+- python311Packages.bambi
+- python311Packages.batchspawner
+- python311Packages.bqplot
+- python311Packages.bqscales <https://gist.github.com/natsukium/8bb885115e78e4dceeb44f80589fc3fe>
+- python311Packages.dalle-mini
+- python311Packages.dockerspawner
+- python311Packages.einops
+- python311Packages.encodec
+- python311Packages.experiment-utilities
+- python311Packages.flax
+- python311Packages.ipytablewidgets <https://gist.github.com/natsukium/3346836a36e9b923ecdf732dbc0e0121>
+- python311Packages.jupyter
+- python311Packages.jupyter-collaboration <https://gist.github.com/natsukium/fa9bed305e57a074941c978cd4ed4606>
+- python311Packages.jupyter-contrib-core
+- python311Packages.jupyter-nbextensions-configurator
+- python311Packages.jupyterhub
+- python311Packages.jupyterhub-ldapauthenticator
+- python311Packages.jupyterhub-systemdspawner
+- python311Packages.jupyterhub-tmpauthenticator
+- python311Packages.jupyterlab-git
+- python311Packages.jupytext
+- python311Packages.k-diffusion
+- python311Packages.mkdocs-jupyter
+- python311Packages.nbdev
+- python311Packages.nbdime
+- python311Packages.nikola
+- python311Packages.nix-kernel
+- python311Packages.notebook <https://gist.github.com/natsukium/2c88404db47338fa1087ea4045f5d911>
+- python311Packages.notedown
+- python311Packages.oauthenticator
+- python311Packages.openllm
+- python311Packages.phik
+- python311Packages.pydeck
+- python311Packages.pymc
+- python311Packages.pymoo
+- python311Packages.qgrid
+- python311Packages.rotary-embedding-torch
+- streamlit (python311Packages.streamlit)
+- python311Packages.tsfresh
+- python311Packages.vector
+- python311Packages.vega
+- python311Packages.vqgan-jax
+- python311Packages.xarray-einstats
+- quarto
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+- sage
+- sageWithDoc
+- tts
+- wolfram-notebook
+
+  23 packages built successfully:
+
+- manim
+- python310Packages.jupyter-lsp
+- python310Packages.jupyter-server
+- python310Packages.jupyter-server-fileid
+- python310Packages.jupyter-server-mathjax
+- python310Packages.jupyterlab
+- python310Packages.jupyterlab-lsp
+- python310Packages.jupyterlab-server
+- python310Packages.layoutparser
+- python310Packages.nbclassic
+- python310Packages.notebook-shim
+- python310Packages.pdfplumber
+- python311Packages.jupyter-lsp
+- python311Packages.jupyter-server
+- python311Packages.jupyter-server-fileid
+- python311Packages.jupyter-server-mathjax
+- python311Packages.jupyterlab
+- python311Packages.jupyterlab-lsp
+- python311Packages.jupyterlab-server
+- python311Packages.layoutparser
+- python311Packages.nbclassic
+- python311Packages.notebook-shim
+- python311Packages.pdfplumber

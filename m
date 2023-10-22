@@ -1,41 +1,48 @@
-From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
+From: "Dee Anzorge" <d.anzorge@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] duperemove: set version string
-Date: Sun, 22 Oct 2023 16:09:27 +0000
-Message-ID: <262771@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] duperemove: set version string
+Date: Sun, 22 Oct 2023 16:09:28 +0000
+Message-ID: <262771.patch.d437fcbefdaf@nixpkgs.nixlore.dev>
+In-Reply-To: <262771@nixpkgs.nixlore.dev>
+References: <262771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262771/commits/d437fcbefdafc12f213f61dbbb20d898360fe525
 X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This makes `duperemove --version` work. 
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262771
-base-commit: a6207181cf6300566bc15f38cf8e4d4c7ce6bc90
+ pkgs/tools/filesystems/duperemove/default.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/duperemove/default.nix b/pkgs/tools/filesystems/duperemove/default.nix
+index e44e961e3aeb..f32d026ac1cf 100644
+--- a/pkgs/tools/filesystems/duperemove/default.nix
++++ b/pkgs/tools/filesystems/duperemove/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, fetchFromGitHub, libgcrypt
+ , pkg-config, glib, linuxHeaders ? stdenv.cc.libc.linuxHeaders, sqlite
+-, util-linux }:
++, util-linux, testers, duperemove }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "duperemove";
+@@ -21,7 +21,16 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ libgcrypt glib linuxHeaders sqlite ];
+ 
+-  makeFlags = [ "PREFIX=${placeholder "out"}" ];
++  makeFlags = [
++    "PREFIX=${placeholder "out"}"
++    "VERSION=v${version}"
++  ];
++
++  passthru.tests.version = testers.testVersion {
++    package = duperemove;
++    command = "duperemove --version";
++    version = "v${version}";
++  };
+ 
+   meta = with lib; {
+     description = "A simple tool for finding duplicated extents and submitting them for deduplication";

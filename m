@@ -1,39 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uxn: unstable-2023-09-06 -> unstable-2023-09-29
-Date: Sun, 22 Oct 2023 00:22:22 +0000
-Message-ID: <262644.patch.9488f1eb40a7@nixpkgs.nixlore.dev>
-In-Reply-To: <262644@nixpkgs.nixlore.dev>
-References: <262644@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/75] haskellPackages: update stackage and hackage
+Date: Sun, 22 Oct 2023 00:33:01 +0000
+Message-ID: <262645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262644/commits/9488f1eb40a71f4285abd3dc3c0f396ed74dcb89
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262645
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ux/uxn/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### This Merge
 
-diff --git a/pkgs/by-name/ux/uxn/package.nix b/pkgs/by-name/ux/uxn/package.nix
-index f858733d12b9..a0c13b8ebb36 100644
---- a/pkgs/by-name/ux/uxn/package.nix
-+++ b/pkgs/by-name/ux/uxn/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "uxn";
--  version = "unstable-2023-09-06";
-+  version = "unstable-2023-09-29";
- 
-   src = fetchFromSourcehut {
-     owner = "~rabbits";
-     repo = "uxn";
--    rev = "d7f96acb93742744fec32ba667a4b4438dcf90cf";
--    hash = "sha256-kaYT61qDSPtpNd0M3IHxR8EzhnsB5uNH075+Xag1Vv8=";
-+    rev = "c71842aa8472f26c0ea7fbf92624659313c038ba";
-+    hash = "sha256-Lo1AkK81Hv8A0jBfpR4lxlBJcWkh9LttURiXVoibKSs=";
-   };
- 
-   outputs = [ "out" "projects" ];
+This PR is the regular merge of the `haskell-updates` branch into `master`.
+
+This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
+
+We roughly aim to merge these `haskell-updates` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/H6migHmKX7xHoTFa) for who is currently in charge of this branch.
+
+### haskellPackages Workflow Summary
+
+Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
+
+The short version is this:
+* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
+* The community fixes builds of Haskell packages on that branch.
+* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
+* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
+* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
+
+More information about Haskell packages in nixpkgs can be found [in the nixpkgs manual](https://nixos.org/manual/nixpkgs/unstable/#haskell).
+
+---
+
+This is the follow-up to #259060. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262645
+base-commit: 2251d8ffde6ad42897b7c97c51e117a2c6ec7f23

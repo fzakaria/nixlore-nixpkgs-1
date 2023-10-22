@@ -1,36 +1,42 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] expand-response-params: explain what a "response file" is
-Date: Sun, 22 Oct 2023 05:56:31 +0000
-Message-ID: <262675.patch.bd8d94aa6909@nixpkgs.nixlore.dev>
-In-Reply-To: <262675@nixpkgs.nixlore.dev>
-References: <262675@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tradingview: fix directory structure (and desktop icon)
+Date: Sun, 22 Oct 2023 06:08:58 +0000
+Message-ID: <262676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262675/commits/bd8d94aa6909f7b5933ddea25c6a8e82f08f5832
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262676
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Adam Joseph <adam@westernsemico.com>
----
- pkgs/build-support/expand-response-params/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/build-support/expand-response-params/default.nix b/pkgs/build-support/expand-response-params/default.nix
-index 9371b7702362..7ce15e98c8d9 100644
---- a/pkgs/build-support/expand-response-params/default.nix
-+++ b/pkgs/build-support/expand-response-params/default.nix
-@@ -1,5 +1,12 @@
- { stdenv }:
- 
-+# A "response file" is a sequence of arguments that is passed via a
-+# file, rather than via argv[].
-+
-+# For more information see:
-+# https://gcc.gnu.org/wiki/Response_Files
-+# https://www.intel.com/content/www/us/en/docs/dpcpp-cpp-compiler/developer-guide-reference/2023-0/use-response-files.html
-+
- stdenv.mkDerivation {
-   name = "expand-response-params";
-   src = ./expand-response-params.c;
+This was one of my first attempts at a Nix derivation, and I screwed up the directory structure. I also didn't install the icon to the correct directory, so updates can screw up the desktop icon. I've fixed this by installing to `$out/share/tradingview` instead of the root `$out` directory, and installing the icon to `$out/share/icons`. Thank you!
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262676
+base-commit: dc5819eb1460c1df49fa19e744d8c5d54c4ac841

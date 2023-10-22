@@ -1,46 +1,33 @@
-From: "eliandoran" <eliandoran@users.noreply.github.com>
+From: "Elian Doran" <contact@eliandoran.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.svelte.svelte-vscode: 107.4.3 -> 107.12.0
-Date: Sun, 22 Oct 2023 12:16:43 +0000
-Message-ID: <262734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.svelte.svelte-vscode: 107.4.3 -> 107.12.0
+Date: Sun, 22 Oct 2023 12:16:44 +0000
+Message-ID: <262734.patch.be4027e726fc@nixpkgs.nixlore.dev>
+In-Reply-To: <262734@nixpkgs.nixlore.dev>
+References: <262734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262734/commits/be4027e726fc9a64f69d7eea15272c411dbebc98
 X-GitHub-Login: eliandoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The old version (107.4.3) from May 9th would not work properly with a new Svelte project, failing with:
-```
-Cannot find module '/home/elian/Projects/toolkit/node_modules/svelte/compiler'
-```
-Updating the extension to 107.12.0 (from 2 weeks ago) seems to do the trick.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262734
-base-commit: a662970807f39915ced83824d5b40b3cb3a2ec8f
+ pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index fb6e709bba20..68df3a0627b1 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -3298,8 +3298,8 @@ let
+         mktplcRef = {
+           name = "svelte-vscode";
+           publisher = "svelte";
+-          version = "107.4.3";
+-          sha256 = "sha256-z1foIJXVKmJ0G4FfO9xsjiQgmq/ZtoB3b6Ch8Nyj1zY=";
++          version = "107.12.0";
++          sha256 = "036ri011fd0cf91iwv59j57m05mxliy27ms4di2y9jlk7jzmr4s2";
+         };
+         meta = {
+           changelog = "https://github.com/sveltejs/language-tools/releases";

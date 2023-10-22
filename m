@@ -1,41 +1,31 @@
-From: "Antonio Yang" <yanganto@gmail.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] czkawka: add .desktop, icons and metainfo
-Date: Sun, 22 Oct 2023 11:10:55 +0000
-Message-ID: <262720.patch.3635b263cae6@nixpkgs.nixlore.dev>
-In-Reply-To: <262720@nixpkgs.nixlore.dev>
-References: <262720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnu-config: 2023-07-31 -> 2023-09-19
+Date: Sun, 22 Oct 2023 11:11:34 +0000
+Message-ID: <262682.rc1367885303@nixpkgs.nixlore.dev>
+In-Reply-To: <262682.patch.afb8595e105f@nixpkgs.nixlore.dev>
+References: <262682@nixpkgs.nixlore.dev> <262682.patch.afb8595e105f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262720/commits/3635b263cae64a9f917518828254ebd9a38e66fc
-X-GitHub-Login: yanganto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262682#discussion_r1367885303
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/czkawka/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+> diff --git a/pkgs/development/libraries/gnu-config/default.nix b/pkgs/development/libraries/gnu-config/default.nix
+> @@ -6,22 +6,22 @@
+> [...]
+>      url = "https://git.savannah.gnu.org/cgit/config.git/plain/config.sub?id=${rev}";
+> -    sha256 = "0148p54gw10p6sk2rn3gi9vvqm89rk8kcvl9335ckayhanx31381";
+> +    hash = "sha256-Rlxf5nx9NrcugIgScWRF1NONS5RzTKjTaoY50SMjh4s=";
+>    };
+>  in stdenv.mkDerivation {
+>    pname = "gnu-config";
+> -  version = "2023-07-31";
+> +  version = "2023-09-14";
 
-diff --git a/pkgs/tools/misc/czkawka/default.nix b/pkgs/tools/misc/czkawka/default.nix
-index 3379c0fbe012..14908c0a402e 100644
---- a/pkgs/tools/misc/czkawka/default.nix
-+++ b/pkgs/tools/misc/czkawka/default.nix
-@@ -65,6 +65,18 @@ rustPlatform.buildRustPackage rec {
-     command = "czkawka_cli --version";
-   };
- 
-+  postInstall = ''
-+    # Install Icons
-+    install -Dm444 -t $out/share/icons/hicolor/scalable/apps data/icons/com.github.qarmin.czkawka.svg
-+    install -Dm444 -t $out/share/icons/hicolor/scalable/apps data/icons/com.github.qarmin.czkawka-symbolic.svg
-+
-+    # Install MetaInfo
-+    install -Dm444 -t $out/share/metainfo data/com.github.qarmin.czkawka.metainfo.xml
-+
-+    # Install Desktop Entry
-+    install -Dm444 -t $out/share/applications data/com.github.qarmin.czkawka.desktop
-+  '';
-+
-   meta = with lib; {
-     changelog = "https://github.com/qarmin/czkawka/raw/${version}/Changelog.md";
-     description = "A simple, fast and easy to use app to remove unnecessary files from your computer";
+version number should be 2023-09-19 https://git.savannah.gnu.org/cgit/config.git/commit/?id=28ea239c53a2d5d8800c472bc2452eaa16e37af2
+
+```suggestion
+  version = "2023-09-19";
+```

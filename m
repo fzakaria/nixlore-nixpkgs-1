@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.05] mediawiki: 1.39.4 -> 1.39.5
-Date: Sun, 22 Oct 2023 12:04:02 +0000
-Message-ID: <262708.merged.1697976242@nixpkgs.nixlore.dev>
-In-Reply-To: <262708@nixpkgs.nixlore.dev>
-References: <262708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnu-config: 2023-07-31 -> 2023-09-19
+Date: Sun, 22 Oct 2023 12:05:46 +0000
+Message-ID: <262682.r1691422541@nixpkgs.nixlore.dev>
+In-Reply-To: <262682@nixpkgs.nixlore.dev>
+References: <262682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262708
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262682#pullrequestreview-1691422541
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 1a3578e70101d3052780483da98a9aa69d9162a8.
+Approved.
+
+Reviewed-by: emilytrau <emilytrau@users.noreply.github.com>

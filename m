@@ -1,42 +1,118 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/acme: add s3Bucket option
-Date: Sun, 22 Oct 2023 21:12:02 +0000
-Message-ID: <262806@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/acme: add s3Bucket option
+Date: Sun, 22 Oct 2023 21:12:03 +0000
+Message-ID: <262806.patch.c917559885f9@nixpkgs.nixlore.dev>
+In-Reply-To: <262806@nixpkgs.nixlore.dev>
+References: <262806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262806/commits/c917559885f911c556d31af9601e84e110570d15
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Use case: serving on an anycasted IP, with the well-known/acme-challenge being backed by an S3 bucket.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262806
-base-commit: 586212ee7774416c35e2f6fa37c81f72caacc467
+ nixos/modules/security/acme/default.nix | 57 ++++++++++++-------------
+ 1 file changed, 27 insertions(+), 30 deletions(-)
+
+diff --git a/nixos/modules/security/acme/default.nix b/nixos/modules/security/acme/default.nix
+index f8e17bc71ee1..186e6bb24de9 100644
+--- a/nixos/modules/security/acme/default.nix
++++ b/nixos/modules/security/acme/default.nix
+@@ -184,6 +184,7 @@ let
+   certToConfig = cert: data: let
+     acmeServer = data.server;
+     useDns = data.dnsProvider != null;
++    useDnsOrS3 = useDns || data.s3Bucket != null;
+     destPath = "/var/lib/acme/${cert}";
+     selfsignedDeps = optionals (cfg.preliminarySelfsigned) [ "acme-selfsigned-${cert}.service" ];
+ 
+@@ -219,7 +220,8 @@ let
+       [ "--dns" data.dnsProvider ]
+       ++ optionals (!data.dnsPropagationCheck) [ "--dns.disable-cp" ]
+       ++ optionals (data.dnsResolver != null) [ "--dns.resolvers" data.dnsResolver ]
+-    ) else if data.listenHTTP != null then [ "--http" "--http.port" data.listenHTTP ]
++    ) else if data.s3Bucket != null then [ "--http" "--http.s3-bucket" data.s3Bucket ]
++    else if data.listenHTTP != null then [ "--http" "--http.port" data.listenHTTP ]
+     else [ "--http" "--http.webroot" data.webroot ];
+ 
+     commonOpts = [
+@@ -362,13 +364,12 @@ let
+           "/var/lib/acme/.lego/${cert}/${certDir}:/tmp/certificates"
+         ];
+ 
+-        # Only try loading the environmentFile if the dns challenge is enabled
+-        EnvironmentFile = mkIf useDns data.environmentFile;
++        EnvironmentFile = mkIf useDnsOrS3 data.environmentFile;
+ 
+-        Environment = mkIf useDns
++        Environment = mkIf useDnsOrS3
+           (mapAttrsToList (k: v: ''"${k}=%d/${k}"'') data.credentialFiles);
+ 
+-        LoadCredential = mkIf useDns
++        LoadCredential = mkIf useDnsOrS3
+           (mapAttrsToList (k: v: "${k}:${v}") data.credentialFiles);
+ 
+         # Run as root (Prefixed with +)
+@@ -755,6 +756,15 @@ let
+         '';
+       };
+ 
++      s3Bucket = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        example = "acme";
++        description = lib.mdDoc ''
++          S3 bucket name to use for HTTP-01 based challenges. Challenges will be written to the S3 bucket.
++        '';
++      };
++
+       inheritDefaults = mkOption {
+         default = true;
+         example = true;
+@@ -929,32 +939,19 @@ in {
+           '';
+         }
+         {
+-          assertion = data.dnsProvider == null || data.webroot == null;
+-          message = ''
+-            Options `security.acme.certs.${cert}.dnsProvider` and
+-            `security.acme.certs.${cert}.webroot` are mutually exclusive.
+-          '';
+-        }
+-        {
+-          assertion = data.webroot == null || data.listenHTTP == null;
+-          message = ''
+-            Options `security.acme.certs.${cert}.webroot` and
+-            `security.acme.certs.${cert}.listenHTTP` are mutually exclusive.
+-          '';
+-        }
+-        {
+-          assertion = data.listenHTTP == null || data.dnsProvider == null;
+-          message = ''
+-            Options `security.acme.certs.${cert}.listenHTTP` and
+-            `security.acme.certs.${cert}.dnsProvider` are mutually exclusive.
+-          '';
+-        }
+-        {
+-          assertion = data.dnsProvider != null || data.webroot != null || data.listenHTTP != null;
++          assertion = lib.length (lib.filter (x: x != null) [
++            data.dnsProvider
++            data.webroot
++            data.listenHTTP
++            data.s3Bucket
++          ]) != 1;
+           message = ''
+-            One of `security.acme.certs.${cert}.dnsProvider`,
+-            `security.acme.certs.${cert}.webroot`, or
+-            `security.acme.certs.${cert}.listenHTTP` must be provided.
++            Exactly one of the options
++            `security.acme.certs.${cert}.dnsProvider`,
++            `security.acme.certs.${cert}.webroot`,
++            `security.acme.certs.${cert}.listenHTTP` and
++            `security.acme.certs.${cert}.s3Bucket`
++            is required.
+           '';
+         }
+         {

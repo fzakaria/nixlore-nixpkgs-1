@@ -1,17 +1,15 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esphome: remove ProcSubset from serviceConfig
-Date: Sun, 22 Oct 2023 22:44:17 +0000
-Message-ID: <262678.r1691502378@nixpkgs.nixlore.dev>
-In-Reply-To: <262678@nixpkgs.nixlore.dev>
-References: <262678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.torchmetrics: 1.1.2 -> 1.2.0
+Date: Sun, 22 Oct 2023 22:45:22 +0000
+Message-ID: <262759.c1774220035@nixpkgs.nixlore.dev>
+In-Reply-To: <262759@nixpkgs.nixlore.dev>
+References: <262759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262678#pullrequestreview-1691502378
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262759#issuecomment-1774220035
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: oddlama <oddlama@users.noreply.github.com>
+@ofborg build python311Packages.torchmetrics python311Packages.torchmetrics.passthru.tests

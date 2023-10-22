@@ -1,32 +1,28 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hardware: use mkEnableOption
-Date: Sun, 22 Oct 2023 19:56:06 +0000
-Message-ID: <262565.c1774184498@nixpkgs.nixlore.dev>
-In-Reply-To: <262565@nixpkgs.nixlore.dev>
-References: <262565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.hsa-amd-aqlprofile-bin: 5.7.0 -> 5.7.1
+Date: Sun, 22 Oct 2023 19:56:15 +0000
+Message-ID: <262750.rc1367961259@nixpkgs.nixlore.dev>
+In-Reply-To: <262750.patch.a593ca397301@nixpkgs.nixlore.dev>
+References: <262750@nixpkgs.nixlore.dev> <262750.patch.a593ca397301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262565#issuecomment-1774184498
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262750#discussion_r1367961259
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Atemu
+> diff --git a/pkgs/development/rocm-modules/5/hsa-amd-aqlprofile-bin/default.nix b/pkgs/development/rocm-modules/5/hsa-amd-aqlprofile-bin/default.nix
+> @@ -1,23 +1,19 @@
+> [...]
+>  let
+> -  prefix = "hsa-amd-aqlprofile";
+> -  version = "5.7.0";
+> -  major = lib.versions.major version;
+> -  minor = lib.versions.minor version;
+> -  patch = lib.versions.patch version;
+> -  magic = lib.strings.concatStrings (lib.strings.intersperse "0" (lib.versions.splitVersion version));
+> +  updateScript = callPackage ./update.nix { };
 
-> `mkEnableOption "foo" // { description = "whatever"; }`
-
-That pattern won't find typos, unlike `mkOption`.
-I'm sure this particular PR is fine, and maybe it's not a big deal, but things like that can waste a lot of time when people don't see why their code has no effect.
-
-@bjornfor 
-
-`mkBoolOption` doesn't convey that it's disabled by default.
-Perhaps we could make `mkEnableOption { foo = bar; }` translate to `mkOption ({ type = bool; default = false; } // { foo = bar; }`?
-
-```nix
-mkEnableOption {
-  description = "Enable the combobulation service. See the [setup guide](https://example.com/combobulation-service/setup).";
-  # default, defaultText, etc, as needed, and as accepted by mkOption
-}
+```suggestion
 ```

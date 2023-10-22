@@ -1,52 +1,42 @@
-From: "hrsto" <hrsto@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fetchzip and fetchurl hash differs for the same file
-Date: Sun, 22 Oct 2023 18:35:44 +0000
-Message-ID: <262786@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] home-assistant: 2023.10.4 -> 2023.10.5
+Date: Sun, 22 Oct 2023 18:38:25 +0000
+Message-ID: <262787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262786
-X-GitHub-Login: hrsto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262787
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Downloading a file with fetchurl works and hash is as expected. Downloading the same file with fetchzip will error out due to different hash.
+https://github.com/home-assistant/core/releases/tag/2023.10.5
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Fetch URL for apache kafka: https://downloads.apache.org/kafka/3.6.0/kafka_2.13-3.6.0.tgz
-2. Its sha512 hash: https://downloads.apache.org/kafka/3.6.0/kafka_2.13-3.6.0.tgz.sha512
-3. Download it via fetchurl - works OK
-4. Download it via fetchzip - will show different hash
+## Description of changes
 
-### Expected behavior
-fetchzip uses fetchurl to first download the file and then extract its contents, it's expected to work the same for the same file.
+## Things done
 
-### Screenshots
-
-fetchurl:
-![image](https://github.com/NixOS/nixpkgs/assets/28543548/37ffa573-ff83-48c9-b491-10439e47a908)
-
-Result of build with fetchurl:
-![image](https://github.com/NixOS/nixpkgs/assets/28543548/2c416eb1-48aa-4399-9876-f799546ae125)
-
-fetchzip:
-![image](https://github.com/NixOS/nixpkgs/assets/28543548/d854808f-8038-45d4-b8b6-281bf42b70c3)
-
-Result of build with fetchzip:
-![image](https://github.com/NixOS/nixpkgs/assets/28543548/7605bcff-5052-4005-8754-45d09d8866fb)
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.58, NixOS, 23.05 (Stoat), 23.05.4420.679cadfdfed2`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.6`
- - channels(root): `"nixos-23.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/262786
+GitHub: https://github.com/NixOS/nixpkgs/pull/262787
+base-commit: a61c6b478d80952fad5be7fc499f0b9b681c9b58

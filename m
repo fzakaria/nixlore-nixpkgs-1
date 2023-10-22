@@ -1,44 +1,105 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.jupyterlab-git: 0.42.0 -> 0.50.0rc0
-Date: Sun, 22 Oct 2023 13:26:54 +0000
-Message-ID: <262742@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.jupyterlab-git: 0.42.0 -> 0.50.0rc0
+Date: Sun, 22 Oct 2023 13:26:55 +0000
+Message-ID: <262742.patch.8dcd50a29df5@nixpkgs.nixlore.dev>
+In-Reply-To: <262742@nixpkgs.nixlore.dev>
+References: <262742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262742/commits/8dcd50a29df57f960bd0a8e02bfd00c3712e1a0a
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Diff: https://github.com/jupyterlab/jupyterlab-git/compare/v0.42.0...v0.50.0rc0
 
 Changelog: https://github.com/jupyterlab/jupyterlab-git/blob/v0.50.0rc0/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262742
-base-commit: 791b44926beed326b0592d30e43dfaf886f6975e
+ .../python-modules/jupyterlab-git/default.nix | 28 +++++++++++++------
+ 1 file changed, 20 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/jupyterlab-git/default.nix b/pkgs/development/python-modules/jupyterlab-git/default.nix
+index 7c0522c75401..fc534f9e67f6 100644
+--- a/pkgs/development/python-modules/jupyterlab-git/default.nix
++++ b/pkgs/development/python-modules/jupyterlab-git/default.nix
+@@ -1,34 +1,41 @@
+ { lib
+-, stdenv
+ , buildPythonPackage
+ , fetchPypi
+ , git
+ , jupyter-server
+-, jupyter-packaging
++, hatch-jupyter-builder
++, hatch-nodejs-version
++, hatchling
+ , jupyterlab
+ , nbdime
+ , nbformat
+ , pexpect
+ , pytest-asyncio
++, pytest-jupyter
+ , pytest-tornasync
+ , pytestCheckHook
+ , pythonOlder
++, traitlets
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "jupyterlab-git";
+-  version = "0.42.0";
++  version = "0.50.0rc0";
++  pyproject = true;
+ 
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     pname = "jupyterlab_git";
+     inherit version;
+-    hash = "sha256-GFnox6KnwKWFqsUWY0QYzMShXlH9KFSY3rRJA4RAiCk=";
++    hash = "sha256-euo8j7jt6oUJfZMF3VnbuM4uhibv+eijiXPO4UwZCiU=";
+   };
+ 
+   nativeBuildInputs = [
+-    jupyter-packaging
++    hatch-jupyter-builder
++    hatch-nodejs-version
++    hatchling
++    jupyterlab
+   ];
+ 
+   propagatedBuildInputs = [
+@@ -37,17 +44,20 @@ buildPythonPackage rec {
+     git
+     nbformat
+     pexpect
++    traitlets
+   ];
+ 
+   nativeCheckInputs = [
+     jupyterlab
+     pytest-asyncio
++    pytest-jupyter
+     pytest-tornasync
+     pytestCheckHook
+   ];
+ 
+-  # All Tests on darwin fail or are skipped due to sandbox
+-  doCheck = !stdenv.isDarwin;
++  preCheck = ''
++    export HOME=$TMPDIR
++  '';
+ 
+   disabledTestPaths = [
+     "jupyterlab_git/tests/test_handlers.py"
+@@ -67,6 +77,8 @@ buildPythonPackage rec {
+     "jupyterlab_git"
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   meta = with lib; {
+     description = "Jupyter lab extension for version control with Git";
+     homepage = "https://github.com/jupyterlab/jupyterlab-git";

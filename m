@@ -1,19 +1,20 @@
-From: "duament" <duament@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild with --target-host hangs in github action environment
-Date: Sun, 22 Oct 2023 11:41:41 +0000
-Message-ID: <262686.c1774070999@nixpkgs.nixlore.dev>
-In-Reply-To: <262686@nixpkgs.nixlore.dev>
-References: <262686@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] buildFHSEnv: disable security features by default
+Date: Sun, 22 Oct 2023 11:42:03 +0000
+Message-ID: <262726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262686#issuecomment-1774070999
-X-GitHub-Login: duament
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262726
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This may be related to #83392, that @Ma27 commented on the original PR but I couldn't find a way to reproduce.
-> 
-> I imagine this problem may only happen when systemd itself is updated. Could you confirm that this issue happens in every update or just big ones @duament ?
+Bot-based backport to `release-23.05`, triggered by a label in #253982.
 
-I believe it's not related to a systemd update since I can reproduce it by running the same command again without an actual system upgrade.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262726
+base-commit: 011e5b265fa6887da06a210f827081231a6ca907

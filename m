@@ -1,174 +1,166 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "M-Gregoire" <gregoire@martinache.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] kodi.packages: various fixups
-Date: Sun, 22 Oct 2023 09:14:33 +0000
-Message-ID: <262693.patch.7bd6808f9a68@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] feat: Some more fixups
+Date: Sun, 22 Oct 2023 09:14:34 +0000
+Message-ID: <262693.patch.7dead6ee7e44@nixpkgs.nixlore.dev>
 In-Reply-To: <262693@nixpkgs.nixlore.dev>
 References: <262693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262693/commits/7bd6808f9a6831eadb90abfd3bd68c5999c930b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262693/commits/7dead6ee7e44771ffc5cf55c1ed8ddd27e432d78
 X-GitHub-Login: M-Gregoire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../video/kodi/addons/backports-zoneinfo/default.nix      | 4 ++++
- .../video/kodi/addons/catchuptvandmore/default.nix        | 8 ++++++--
- pkgs/applications/video/kodi/addons/codequick/default.nix | 4 ++++
- pkgs/applications/video/kodi/addons/htmlement/default.nix | 6 +++++-
- pkgs/applications/video/kodi/addons/pyqrcode/default.nix  | 4 ++++
- pkgs/applications/video/kodi/addons/pytz/default.nix      | 4 ++++
- pkgs/applications/video/kodi/addons/tzdata/default.nix    | 4 ++++
- pkgs/applications/video/kodi/addons/tzlocal/default.nix   | 4 ++++
- .../applications/video/kodi/addons/youtube-dl/default.nix | 4 ++++
- 9 files changed, 39 insertions(+), 3 deletions(-)
+ .../kodi/addons/catchuptvandmore/default.nix    |  7 +++----
+ .../video/kodi/addons/codequick/default.nix     |  6 ++----
+ .../kodi/addons/inputstreamhelper/default.nix   | 14 ++++++++------
+ .../video/kodi/addons/kodi-six/default.nix      | 10 +++++-----
+ .../video/kodi/addons/pytz/default.nix          | 17 +++++++----------
+ 5 files changed, 25 insertions(+), 29 deletions(-)
 
-diff --git a/pkgs/applications/video/kodi/addons/backports-zoneinfo/default.nix b/pkgs/applications/video/kodi/addons/backports-zoneinfo/default.nix
-index b0d5febae792..ae257dbb8869 100644
---- a/pkgs/applications/video/kodi/addons/backports-zoneinfo/default.nix
-+++ b/pkgs/applications/video/kodi/addons/backports-zoneinfo/default.nix
-@@ -13,6 +13,10 @@ buildKodiAddon rec {
- 
-   propagatedBuildInputs = [ tzdata ];
- 
-+  passthru = {
-+    pythonPath = "lib";
-+  };
-+
-   meta = with lib; {
-     homepage = "https://pypi.org/project/backports.zoneinfo/";
-     description =
 diff --git a/pkgs/applications/video/kodi/addons/catchuptvandmore/default.nix b/pkgs/applications/video/kodi/addons/catchuptvandmore/default.nix
-index 5708f1b488a3..79a19d7c4366 100644
+index 79a19d7c4366..a29a3649b2dc 100644
 --- a/pkgs/applications/video/kodi/addons/catchuptvandmore/default.nix
 +++ b/pkgs/applications/video/kodi/addons/catchuptvandmore/default.nix
-@@ -10,8 +10,8 @@ buildKodiAddon rec {
-   src = fetchFromGitHub {
-     owner = "Catch-up-TV-and-More";
-     repo = "plugin.video.catchuptvandmore";
--    rev = "9ffa2aa80a9d4f8cbfd3b37ee6bf287487a9d280";
--    hash = "sha256-ayQaV1m0AllGpZjAD1NyttbrLdiZlwi1HWXhMpKcNug=";
-+    rev = "b8fd0772e5197be8803b983b5de559a1ddd7da1d";
-+    hash = "sha256-lsEv7h2Xo1ML85RBGRczagkHhYEy/5hQTmOMq+sPDg0=";
-   };
+@@ -1,6 +1,6 @@
+ { lib, buildKodiAddon, fetchFromGitHub, addonUpdateScript, requests
+ , inputstreamhelper, kodi-six, six, youtube-dl, codequick, pytz, pyqrcode
+-, tzlocal, future, catchuptvandmore-images }:
++, tzlocal, future, catchuptvandmore-images, inputstream-adaptive }:
  
-   propagatedBuildInputs = [
-@@ -28,6 +28,10 @@ buildKodiAddon rec {
+ buildKodiAddon rec {
+   pname = "catchuptvandmore";
+@@ -19,6 +19,7 @@ buildKodiAddon rec {
+     pytz
+     requests
+     inputstreamhelper
++    inputstream-adaptive
+     kodi-six
+     six
+     youtube-dl
+@@ -28,9 +29,7 @@ buildKodiAddon rec {
      catchuptvandmore-images
    ];
  
-+  passthru = {
-+    pythonPath = "resources/lib";
-+  };
-+
+-  passthru = {
+-    pythonPath = "resources/lib";
+-  };
++  passthru = { pythonPath = "resources/lib"; };
+ 
    meta = with lib; {
      homepage =
-       "https://github.com/Catch-up-TV-and-More/plugin.video.catchuptvandmore";
 diff --git a/pkgs/applications/video/kodi/addons/codequick/default.nix b/pkgs/applications/video/kodi/addons/codequick/default.nix
-index 9f755216c8c8..b7fb43a6f5da 100644
+index b7fb43a6f5da..3c3c77cdc078 100644
 --- a/pkgs/applications/video/kodi/addons/codequick/default.nix
 +++ b/pkgs/applications/video/kodi/addons/codequick/default.nix
-@@ -15,6 +15,10 @@ buildKodiAddon rec {
+@@ -13,11 +13,9 @@ buildKodiAddon rec {
+     hash = "sha256-Rr9VYWrwn1RrCcQ0UdgOnQOoIrdB52JJ0pR4VI7dSAg=";
+   };
  
-   propagatedBuildInputs = [ youtube-dl requests ];
+-  propagatedBuildInputs = [ youtube-dl requests ];
++  propagatedBuildInputs = [ youtube-dl requests htmlement ];
  
-+  passthru = {
-+    pythonPath = "lib";
-+  };
-+
+-  passthru = {
+-    pythonPath = "lib";
+-  };
++  passthru = { pythonPath = "lib"; };
+ 
    meta = with lib; {
      homepage = "https://github.com/willforde/script.module.codequick/";
-     description = "Kodi addon framework";
-diff --git a/pkgs/applications/video/kodi/addons/htmlement/default.nix b/pkgs/applications/video/kodi/addons/htmlement/default.nix
-index c169c0f24f03..a528a402b17e 100644
---- a/pkgs/applications/video/kodi/addons/htmlement/default.nix
-+++ b/pkgs/applications/video/kodi/addons/htmlement/default.nix
-@@ -8,7 +8,11 @@ buildKodiAddon rec {
+diff --git a/pkgs/applications/video/kodi/addons/inputstreamhelper/default.nix b/pkgs/applications/video/kodi/addons/inputstreamhelper/default.nix
+index ceafe3b9c5ff..12724110732b 100644
+--- a/pkgs/applications/video/kodi/addons/inputstreamhelper/default.nix
++++ b/pkgs/applications/video/kodi/addons/inputstreamhelper/default.nix
+@@ -5,20 +5,22 @@ buildKodiAddon rec {
+   version = "0.6.1+matrix.1";
+ 
    src = fetchzip {
-     url =
-       "https://mirrors.kodi.tv/addons/nexus/${namespace}/${namespace}-${version}.zip";
--    sha256 = "sha256-CCCPAEB39dWpNsgoBqCKpLLXmqBI/v0wnnbCTRhYGzE=";
-+    sha256 = "sha256-As9DsZBHepM4+HkMuEI+aTg6LVsAyKp2H2diQuRv/48=";
-+  };
-+
-+  passthru = {
-+    pythonPath = "lib";
+-    url = "https://mirrors.kodi.tv/addons/nexus/${namespace}/${namespace}-${version}.zip";
++    url =
++      "https://mirrors.kodi.tv/addons/matrix/${namespace}/${namespace}-${version}.zip";
+     sha256 = "sha256-v5fRikswmP+KVbxYibD0NbCK8leUnFbya5EtF1FmS0I=";
+   };
+ 
+   passthru = {
+     pythonPath = "lib";
+-    updateScript = addonUpdateScript {
+-      attrPath = "kodi.packages.inputstreamhelper";
+-    };
++    updateScript =
++      addonUpdateScript { attrPath = "kodi.packages.inputstreamhelper"; };
    };
  
    meta = with lib; {
-diff --git a/pkgs/applications/video/kodi/addons/pyqrcode/default.nix b/pkgs/applications/video/kodi/addons/pyqrcode/default.nix
-index eb352a9469a1..2069ae7fd634 100644
---- a/pkgs/applications/video/kodi/addons/pyqrcode/default.nix
-+++ b/pkgs/applications/video/kodi/addons/pyqrcode/default.nix
-@@ -11,6 +11,10 @@ buildKodiAddon rec {
-     sha256 = "sha256-amqEdEu3gXlshWBzCXBE7myjaVB9fLBwA91YHadoIFg=";
+-    homepage = "https://github.com/emilsvennesson/script.module.inputstreamhelper";
+-    description = "A simple Kodi module that makes life easier for add-on developers relying on InputStream based add-ons and DRM playback";
++    homepage =
++      "https://github.com/emilsvennesson/script.module.inputstreamhelper";
++    description =
++      "A simple Kodi module that makes life easier for add-on developers relying on InputStream based add-ons and DRM playback";
+     license = licenses.mit;
+     maintainers = teams.kodi.members;
+   };
+diff --git a/pkgs/applications/video/kodi/addons/kodi-six/default.nix b/pkgs/applications/video/kodi/addons/kodi-six/default.nix
+index 638b7c3b500b..cd57e93a3674 100644
+--- a/pkgs/applications/video/kodi/addons/kodi-six/default.nix
++++ b/pkgs/applications/video/kodi/addons/kodi-six/default.nix
+@@ -6,20 +6,20 @@ buildKodiAddon rec {
+   version = "0.1.3.1";
+ 
+   src = fetchzip {
+-    url = "https://mirrors.kodi.tv/addons/nexus/${namespace}/${namespace}-${version}.zip";
++    url =
++      "https://mirrors.kodi.tv/addons/matrix/${namespace}/${namespace}-${version}.zip";
+     sha256 = "sha256-nWz5CPoE0uVsZvWjI4q6y4ZKUnraTjTXLSJ1mK4YopI=";
    };
  
-+  passthru = {
-+    pythonPath = "lib";
-+  };
-+
+   passthru = {
+     pythonPath = "libs";
+-    updateScript = addonUpdateScript {
+-      attrPath = "kodi.packages.kodi-six";
+-    };
++    updateScript = addonUpdateScript { attrPath = "kodi.packages.kodi-six"; };
+   };
+ 
    meta = with lib; {
-     homepage = "https://pypi.org/project/PyQRCode/";
-     description = "Python 3 module to generate QR Codes";
+     homepage = "https://github.com/romanvm/kodi.six";
+-    description = "Wrappers around Kodi Python API for seamless Python 2/3 compatibility";
++    description =
++      "Wrappers around Kodi Python API for seamless Python 2/3 compatibility";
+     license = licenses.gpl3Only;
+     maintainers = teams.kodi.members;
+   };
 diff --git a/pkgs/applications/video/kodi/addons/pytz/default.nix b/pkgs/applications/video/kodi/addons/pytz/default.nix
-index 25266f938e0b..2fe76d064320 100644
+index 2fe76d064320..483b05eb9f3a 100644
 --- a/pkgs/applications/video/kodi/addons/pytz/default.nix
 +++ b/pkgs/applications/video/kodi/addons/pytz/default.nix
-@@ -12,6 +12,10 @@ buildKodiAddon rec {
-     hash = "sha256-NEMlBgeX2ignIGo21BzkN8QYdyYzUUwY3Tko9fY8xow=";
+@@ -1,20 +1,17 @@
+-{ lib, buildKodiAddon, fetchFromGitHub, addonUpdateScript }:
++{ lib, buildKodiAddon, fetchzip, addonUpdateScript }:
+ 
+ buildKodiAddon rec {
+   pname = "pytz";
+   namespace = "script.module.pytz";
+-  version = "v2014.2";
++  version = "2023.3.0+matrix.1";
+ 
+-  src = fetchFromGitHub {
+-    owner = "powlo";
+-    repo = "script.module.pytz";
+-    rev = "0057604553d205b0cb586f646f92673efce7e7b7";
+-    hash = "sha256-NEMlBgeX2ignIGo21BzkN8QYdyYzUUwY3Tko9fY8xow=";
++  src = fetchzip {
++    url =
++      "https://mirrors.kodi.tv/addons/matrix/${namespace}/${namespace}-${version}.zip";
++    sha256 = "sha256-GNUdxFetiuYUOvzOXS8oQwxIyUF7Y2q8lV/UftqVvQs=";
    };
  
-+  passthru = {
-+    pythonPath = "lib";
-+  };
-+
+-  passthru = {
+-    pythonPath = "lib";
+-  };
++  passthru = { pythonPath = "lib"; };
+ 
    meta = with lib; {
      homepage = "https://github.com/powlo/script.module.pytz";
-     description = "XBMC script wrapper around pytz";
-diff --git a/pkgs/applications/video/kodi/addons/tzdata/default.nix b/pkgs/applications/video/kodi/addons/tzdata/default.nix
-index 1fd7b7d72a49..5bec787b610f 100644
---- a/pkgs/applications/video/kodi/addons/tzdata/default.nix
-+++ b/pkgs/applications/video/kodi/addons/tzdata/default.nix
-@@ -11,6 +11,10 @@ buildKodiAddon rec {
-     sha256 = "sha256-GnoFw7l8l/mYqvPO5TJSPy6TyTicGT36wFr54v8oAmY=";
-   };
- 
-+  passthru = {
-+    pythonPath = "lib";
-+  };
-+
-   meta = with lib; {
-     homepage = "https://pypi.org/project/tzdata/";
-     description = "Python package wrapping the IANA time zone database";
-diff --git a/pkgs/applications/video/kodi/addons/tzlocal/default.nix b/pkgs/applications/video/kodi/addons/tzlocal/default.nix
-index 85460569bb3f..d07ab9168adb 100644
---- a/pkgs/applications/video/kodi/addons/tzlocal/default.nix
-+++ b/pkgs/applications/video/kodi/addons/tzlocal/default.nix
-@@ -14,6 +14,10 @@ buildKodiAddon rec {
- 
-   propagatedBuildInputs = [ tzdata backports-zoneinfo ];
- 
-+  passthru = {
-+    pythonPath = "lib";
-+  };
-+
-   meta = with lib; {
-     homepage = "https://github.com/regebro/tzlocal";
-     description =
-diff --git a/pkgs/applications/video/kodi/addons/youtube-dl/default.nix b/pkgs/applications/video/kodi/addons/youtube-dl/default.nix
-index 24b9537fee6e..e543da2f05ab 100644
---- a/pkgs/applications/video/kodi/addons/youtube-dl/default.nix
-+++ b/pkgs/applications/video/kodi/addons/youtube-dl/default.nix
-@@ -14,6 +14,10 @@ buildKodiAddon rec {
- 
-   propagatedBuildInputs = [ signals kodi-six ];
- 
-+  passthru = {
-+    pythonPath = "lib";
-+  };
-+
-   meta = with lib; {
-     homepage =
-       "https://github.com/Catch-up-TV-and-More/script.module.youtube.dl";

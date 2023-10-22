@@ -1,20 +1,27 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haproxy: 2.9.2 -> 2.9.3; Enable QUIC support
-Date: Sun, 22 Oct 2023 17:59:22 +0000
-Message-ID: <262401.c1774158574@nixpkgs.nixlore.dev>
-In-Reply-To: <262401@nixpkgs.nixlore.dev>
-References: <262401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nwjs: 0.54.1 -> 0.82.0
+Date: Sun, 22 Oct 2023 18:01:50 +0000
+Message-ID: <262424.rc1367946354@nixpkgs.nixlore.dev>
+In-Reply-To: <262424.rc1367942091@nixpkgs.nixlore.dev>
+References: <262424@nixpkgs.nixlore.dev> <262424.rc1367942091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262401#issuecomment-1774158574
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262424#discussion_r1367946354
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @SuperSandro2000, thank you kindly for reviewing.
+> diff --git a/pkgs/development/tools/nwjs/default.nix b/pkgs/development/tools/nwjs/default.nix
+> @@ -1,97 +1,133 @@
+> [...]
+> +      runHook postInstall
+> +    '';
+> 
+>    meta = with lib; {
+>      description = "An app runtime based on Chromium and node.js";
+>      homepage = "https://nwjs.io/";
+> -    platforms = ["i686-linux" "x86_64-linux"];
+> +    platforms = [ "i686-linux" "x86_64-linux" ];
 
-The wolfssl changes are from #262594, I just needed to base the HAProxy changes on top - but I implemented your feedback (or tried, at least).
-
-As for the `sslPkgs` stuff, I am not sure how to do it better as I'd need to detect if it's OpenSSL, OpenSSL with QuicTLS-compatible API (QuicTLS, BoringSSL, LibreSSL) or WolfSSL.
-Do you have a suggestion?
+Makes sense 😊

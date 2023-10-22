@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windmill: 1.184.0 -> 1.188.1
-Date: Sun, 22 Oct 2023 17:08:47 +0000
-Message-ID: <262541.merged.1697994527@nixpkgs.nixlore.dev>
-In-Reply-To: <262541@nixpkgs.nixlore.dev>
-References: <262541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] rt: 5.0.3 -> 5.0.5
+Date: Sun, 22 Oct 2023 17:16:56 +0000
+Message-ID: <262283.c1774149413@nixpkgs.nixlore.dev>
+In-Reply-To: <262283@nixpkgs.nixlore.dev>
+References: <262283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262541
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262283#issuecomment-1774149413
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2fe81aa7e6eec199120edf822ee563498b2e9f2b.
+Assume the security issues are CVE-2023-41259 & CVE-2023-41260?
+
+This package is missing a _lot_ of `meta` information too.

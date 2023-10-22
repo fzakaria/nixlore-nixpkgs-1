@@ -1,59 +1,79 @@
 From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nushellPlugins: update to nushell 0.86.0
-Date: Sun, 22 Oct 2023 17:41:43 +0000
-Message-ID: <262779.patch.caac4e2dae56@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nushellPlugins.net: init at unstable-2023-09-27
+Date: Sun, 22 Oct 2023 17:41:44 +0000
+Message-ID: <262779.patch.83dae87a7cc8@nixpkgs.nixlore.dev>
 In-Reply-To: <262779@nixpkgs.nixlore.dev>
 References: <262779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262779/commits/caac4e2dae56afcc61ed91e4881f1deda56b741f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262779/commits/83dae87a7cc8b93f1cf9519cdf199a584222bacb
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/shells/nushell/plugins/formats.nix | 2 +-
- pkgs/shells/nushell/plugins/gstat.nix   | 2 +-
- pkgs/shells/nushell/plugins/query.nix   | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/shells/nushell/plugins/default.nix |  1 +
+ pkgs/shells/nushell/plugins/net.nix     | 43 +++++++++++++++++++++++++
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/shells/nushell/plugins/net.nix
 
-diff --git a/pkgs/shells/nushell/plugins/formats.nix b/pkgs/shells/nushell/plugins/formats.nix
-index 5f75951b8c95..0603ba9bfb6b 100644
---- a/pkgs/shells/nushell/plugins/formats.nix
-+++ b/pkgs/shells/nushell/plugins/formats.nix
-@@ -11,7 +11,7 @@
- rustPlatform.buildRustPackage rec {
-   pname = "nushell_plugin_formats";
-   inherit (nushell) version src;
--  cargoHash = "sha256-WS8VRpJnn/VWS7GUkGowFf51ifUx0SbEZzcoTfx2dp0=";
-+  cargoHash = "sha256-Nuo+i1j2l5p3p1hFWipSk0EqZiR+9ZsQyTl3YmyBk+0=";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = lib.optionals stdenv.isDarwin [ IOKit Foundation ];
-diff --git a/pkgs/shells/nushell/plugins/gstat.nix b/pkgs/shells/nushell/plugins/gstat.nix
-index bf788098a5eb..e35a7c483d86 100644
---- a/pkgs/shells/nushell/plugins/gstat.nix
-+++ b/pkgs/shells/nushell/plugins/gstat.nix
-@@ -11,7 +11,7 @@
- rustPlatform.buildRustPackage rec {
-   pname = "nushell_plugin_gstat";
-   inherit (nushell) version src;
--  cargoHash = "sha256-6luY3SIRRd9vaY9KIJcj8Q974FW0LtAvRjVpdpzkdLo=";
-+  cargoHash = "sha256-GIIY4wK85igsfkwEiQ2+jJQTv5qekqx4y+OG0yt8TgE=";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ Security ];
-diff --git a/pkgs/shells/nushell/plugins/query.nix b/pkgs/shells/nushell/plugins/query.nix
-index 25097a5d6297..b34d0b17df13 100644
---- a/pkgs/shells/nushell/plugins/query.nix
-+++ b/pkgs/shells/nushell/plugins/query.nix
-@@ -10,7 +10,7 @@
- rustPlatform.buildRustPackage {
-   pname = "nushell_plugin_query";
-   inherit (nushell) version src;
--  cargoHash = "sha256-xyty3GfI+zNkuHs7LYHBctqXUHZ4/MNNcnnfYvI18do=";
-+  cargoHash = "sha256-l32TKBM01JAiUqhkxPsg76dodirZ/NuGn6/KKgHKS8I=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ IOKit CoreFoundation ];
-   cargoBuildFlags = [ "--package nu_plugin_query" ];
+diff --git a/pkgs/shells/nushell/plugins/default.nix b/pkgs/shells/nushell/plugins/default.nix
+index dfe2a4062c89..bb3f631cf225 100644
+--- a/pkgs/shells/nushell/plugins/default.nix
++++ b/pkgs/shells/nushell/plugins/default.nix
+@@ -5,4 +5,5 @@ lib.makeScope newScope (self: with self; {
+   formats = callPackage ./formats.nix { inherit IOKit Foundation; };
+   query = callPackage ./query.nix { inherit IOKit CoreFoundation; };
+   regex = callPackage ./regex.nix { };
++  net = callPackage ./net.nix { inherit IOKit CoreFoundation; };
+ })
+diff --git a/pkgs/shells/nushell/plugins/net.nix b/pkgs/shells/nushell/plugins/net.nix
+new file mode 100644
+index 000000000000..940b2d0aff02
+--- /dev/null
++++ b/pkgs/shells/nushell/plugins/net.nix
+@@ -0,0 +1,43 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, stdenv
++, IOKit
++, CoreFoundation
++, nix-update-script
++}:
++
++rustPlatform.buildRustPackage {
++  pname = "nu-plugin-net";
++  version = "unstable-2023-09-27";
++
++  src = fetchFromGitHub {
++    owner = "fennewald";
++    repo = "nu_plugin_net";
++    rev = "1761ed3d7f68925f1234316bd62c91d1d9d7cb4d";
++    hash = "sha256-ZEktfN/zg/VIiBGq/o0T05tLViML2TzfuLw0qliPQg8=";
++  };
++
++  cargoHash = "sha256-bRw9V75VnOL1n2jPs6QI/A3pik00pGiA9ZzQk1F1JRI=";
++
++  nativeBuildInputs = [
++    rustPlatform.bindgenHook
++  ];
++
++  buildInputs = lib.optionals stdenv.isDarwin [
++    CoreFoundation
++    IOKit
++  ];
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = with lib; {
++    description = "A nushell plugin to list system network interfaces";
++    homepage = "https://github.com/fennewald/nu_plugin_net";
++    license = licenses.mit;
++    maintainers = with maintainers; [ happysalada ];
++    mainProgram = "nu-plugin-net";
++  };
++}

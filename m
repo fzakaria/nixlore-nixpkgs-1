@@ -1,27 +1,27 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/incus: init module and tests
-Date: Sun, 22 Oct 2023 20:43:13 +0000
-Message-ID: <262347.rc1367966868@nixpkgs.nixlore.dev>
-In-Reply-To: <262347.patch.f12af77bd8af@nixpkgs.nixlore.dev>
-References: <262347@nixpkgs.nixlore.dev> <262347.patch.f12af77bd8af@nixpkgs.nixlore.dev>
+Date: Sun, 22 Oct 2023 20:45:01 +0000
+Message-ID: <262347.rc1367967028@nixpkgs.nixlore.dev>
+In-Reply-To: <262347.patch.3132ba6cdaf6@nixpkgs.nixlore.dev>
+References: <262347@nixpkgs.nixlore.dev> <262347.patch.3132ba6cdaf6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262347#discussion_r1367966868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262347#discussion_r1367967028
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/incus/container.nix b/nixos/tests/incus/container.nix
-> @@ -0,0 +1,113 @@
+> diff --git a/nixos/modules/virtualisation/incus.nix b/nixos/modules/virtualisation/incus.nix
+> @@ -0,0 +1,233 @@
 > [...]
+> +          If incusd does not reply within the configured time, incus.service will be
+> +          considered failed and systemd will attempt to restart it.
+> +        '';
+> +      };
+> +    };
+> +  };
 > +
-> +        assert (
-> +            "2"
-> +            == machine.succeed("incus exec container grep -- -c ^processor /proc/cpuinfo").strip()
-> +        )
-> +
-> +        ## ------------- ##
-> +        ## limits.memory ##
+> +  ###### implementation
 
-These headers seem to indicate that these assertions should be organized into different logical sections. Maybe putting them into each their own subtest would be a better way of doing this?
+This comment doesn't really add anything. I've seen them in a bunch of modules, but I believe they are a relic of the past.

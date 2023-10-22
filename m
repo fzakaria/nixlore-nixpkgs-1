@@ -1,17 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Release notes generator
-Date: Sun, 22 Oct 2023 03:33:21 +0000
-Message-ID: <262296.c1773983436@nixpkgs.nixlore.dev>
-In-Reply-To: <262296@nixpkgs.nixlore.dev>
-References: <262296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh: 2.36.0 -> 2.37.0
+Date: Sun, 22 Oct 2023 03:44:17 +0000
+Message-ID: <262447.c1773984760@nixpkgs.nixlore.dev>
+In-Reply-To: <262447@nixpkgs.nixlore.dev>
+References: <262447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262296#issuecomment-1773983436
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262447#issuecomment-1773984760
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [...] but __we__ strongly disagree with the method
-
-Just for clarity's sake, which group are you referring to here? The NixOS documentation team?
+~~Going to do it this way if you just didn't want the attribute to specifically call out the version for some reason? I saw some other derivations that pass the different buildGo121Module requirement this way.~~

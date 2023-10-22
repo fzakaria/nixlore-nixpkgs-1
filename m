@@ -1,41 +1,35 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luau: 0.598 -> 0.600
-Date: Sun, 22 Oct 2023 15:06:37 +0000
-Message-ID: <262757.patch.b0365a28f95c@nixpkgs.nixlore.dev>
-In-Reply-To: <262757@nixpkgs.nixlore.dev>
-References: <262757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodi.packages.sendtokodi: init at 0.9.557
+Date: Sun, 22 Oct 2023 15:06:58 +0000
+Message-ID: <262704.rc1367921469@nixpkgs.nixlore.dev>
+In-Reply-To: <262704.patch.479480b3a0a0@nixpkgs.nixlore.dev>
+References: <262704@nixpkgs.nixlore.dev> <262704.patch.479480b3a0a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262757/commits/b0365a28f95c27237d812ec268a7628e67c875a1
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262704#discussion_r1367921469
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Roblox/luau/compare/0.598...0.600
+> diff --git a/pkgs/applications/video/kodi/addons/sendtokodi/default.nix b/pkgs/applications/video/kodi/addons/sendtokodi/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    owner = "firsttris";
+> +    repo = "plugin.video.sendtokodi";
+> +    rev = "v${version}";
+> +    hash = "sha256-Ga+9Q7x8+sEmQmteHbSyCahZ/T/l28BAEM84w7bf7z8=";
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    inputstreamhelper
 
-Changelog: https://github.com/Roblox/luau/releases/tag/0.600
----
- pkgs/development/interpreters/luau/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```suggestion
+    inputstreamhelper
+    yt-dlp
+    youtube-dl
+```
 
-diff --git a/pkgs/development/interpreters/luau/default.nix b/pkgs/development/interpreters/luau/default.nix
-index 93aece038980..16a5f4a855b2 100644
---- a/pkgs/development/interpreters/luau/default.nix
-+++ b/pkgs/development/interpreters/luau/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "luau";
--  version = "0.598";
-+  version = "0.600";
- 
-   src = fetchFromGitHub {
-     owner = "Roblox";
-     repo = "luau";
-     rev = version;
--    hash = "sha256-B3ggPrhvq1kYmclmuomi6PhXIwN8GKBzbKRLIjH0pac=";
-+    hash = "sha256-fu4ALQ6mpxSQAWdz6zzcHRC4Z5ykVB0G7e2QzpHt8K8=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+And patch away the lib prefix here: https://github.com/firsttris/plugin.video.sendtokodi/blob/master/service.py#L242-L246
+
+That should possibly allow us to purge them from the lib directory.

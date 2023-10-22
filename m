@@ -1,27 +1,40 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-tmpfiles: add settings option
-Date: Sun, 22 Oct 2023 21:30:52 +0000
-Message-ID: <262731.rc1367972583@nixpkgs.nixlore.dev>
-In-Reply-To: <262731.rc1367894061@nixpkgs.nixlore.dev>
-References: <262731@nixpkgs.nixlore.dev> <262731.rc1367894061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asm-lsp: init at v0.4.2
+Date: Sun, 22 Oct 2023 21:32:07 +0000
+Message-ID: <262602.rc1367972724@nixpkgs.nixlore.dev>
+In-Reply-To: <262602.rc1367971459@nixpkgs.nixlore.dev>
+References: <262602@nixpkgs.nixlore.dev> <262602.rc1367971459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262731#discussion_r1367972583
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262602#discussion_r1367972724
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd/tmpfiles.nix b/nixos/modules/system/boot/systemd/tmpfiles.nix
-> @@ -100,6 +155,18 @@ in
+> diff --git a/pkgs/by-name/as/asm-lsp/package.nix b/pkgs/by-name/as/asm-lsp/package.nix
+> @@ -0,0 +1,44 @@
 > [...]
-> +      (pkgs.runCommand "systemd-extra-tmpfiles" {} ''
-> +        mkdir -p $out/lib/tmpfiles.d
-> +        cd $out/lib/tmpfiles.d
+> +  };
 > +
-> +        ${concatMapStrings (namespace:
-> +          concatMapStrings (path:
-> +            concatMapStrings (entry: ''
-> +              echo "${entry.type} ${path} ${entry.mode} ${entry.user} ${entry.group} ${entry.age} ${entry.argument}" >> nixos-${namespace}.conf
+> +  nativeBuildInputs = [
+> +    pkg-config
+> +  ];
+> +
+> +  buildInputs =
+> +    [
 
-We should honestly leave this to the user, so `"${namespace}.conf"`. The the user can decide for themselves whether they need priority over other settings or not. This is also in line with what we do with many other systemd tools in Nixpkgs.
+by "up a line do you mean something like this
+
+```nix
+ nativeBuildInputs = [
+    pkg-config
+  ];
+  buildInputs =
+    [
+      openssl
+    ]
+    ++ lib.optionals stdenv.isDarwin [
+      darwin.apple_sdk.frameworks.Security
+    ];
+```

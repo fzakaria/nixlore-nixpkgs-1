@@ -1,44 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cinny-desktop: 2.2.6 -> 3.0.0
-Date: Sun, 22 Oct 2023 14:44:09 +0000
-Message-ID: <262755.patch.0852b76df1fb@nixpkgs.nixlore.dev>
-In-Reply-To: <262755@nixpkgs.nixlore.dev>
-References: <262755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pandas: 2.1.0 -> 2.1.1
+Date: Sun, 22 Oct 2023 14:45:02 +0000
+Message-ID: <262752.c1774113850@nixpkgs.nixlore.dev>
+In-Reply-To: <262752@nixpkgs.nixlore.dev>
+References: <262752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262755/commits/0852b76df1fbaa457cdefffc2fa9a1fde0ab148a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262752#issuecomment-1774113850
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/cinny-desktop/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Hmmm this seems to target a huge number of rebuilds... Should I target `staging` instead ?
 
-diff --git a/pkgs/applications/networking/instant-messengers/cinny-desktop/default.nix b/pkgs/applications/networking/instant-messengers/cinny-desktop/default.nix
-index 2dbe74d3b34e..053a32764800 100644
---- a/pkgs/applications/networking/instant-messengers/cinny-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/cinny-desktop/default.nix
-@@ -15,18 +15,18 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cinny-desktop";
--  version = "2.2.6";
-+  version = "3.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "cinnyapp";
-     repo = "cinny-desktop";
-     rev = "v${version}";
--    hash = "sha256-RW6LeItIAHJk1e7qMa1MLIGb3jHvJ/KM8E9l1qR48w8=";
-+    hash = "sha256-lG1EPBPO0Fr/1sXQ2RD7dXZnuOmntLeMJNENTnSCt5E=";
-   };
- 
-   sourceRoot = "${src.name}/src-tauri";
- 
--  cargoHash = "sha256-Iab/icQ9hFVh/o6egZVPa2zeKgO5WxzkluhRckcayvw=";
-+  cargoHash = "sha256-27/JeQ1CeLRsN0Qct+/LcenSMaYgsD+JjRAFutz5IZw=";
- 
-   postPatch = ''
-     substituteInPlace tauri.conf.json \
+I triggered this update because it fixes at least one python package which depends on it (`dask`).

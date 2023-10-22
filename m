@@ -1,16 +1,15 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vencord: 1.5.7 -> 1.5.8
-Date: Sun, 22 Oct 2023 14:58:08 +0000
-Message-ID: <262689.c1774116769@nixpkgs.nixlore.dev>
-In-Reply-To: <262689@nixpkgs.nixlore.dev>
-References: <262689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodi.packages.sendtokodi: init at 0.9.557
+Date: Sun, 22 Oct 2023 14:58:58 +0000
+Message-ID: <262704.c1774116924@nixpkgs.nixlore.dev>
+In-Reply-To: <262704@nixpkgs.nixlore.dev>
+References: <262704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262689#issuecomment-1774116769
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262704#issuecomment-1774116924
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-why don't we add an update script that gets triggered periodically if this keeps going to be as often as it is?
-might save some time
+regarding upstream vendoring dependencies: ping @mweinelt (from security team) for authoritative decision please, just let us know what you want us to do... or if you don't care 🤷‍♂️

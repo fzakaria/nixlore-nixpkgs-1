@@ -1,13 +1,13 @@
-From: "danth" <danth@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] firefox: start killing all the per-extension options
-Date: Sun, 22 Oct 2023 17:52:49 +0000
-Message-ID: <262623.rc1367945088@nixpkgs.nixlore.dev>
-In-Reply-To: <262623.patch.60421a1622ac@nixpkgs.nixlore.dev>
-References: <262623@nixpkgs.nixlore.dev> <262623.patch.60421a1622ac@nixpkgs.nixlore.dev>
+Date: Sun, 22 Oct 2023 17:53:35 +0000
+Message-ID: <262623.rc1367945216@nixpkgs.nixlore.dev>
+In-Reply-To: <262623.rc1367945088@nixpkgs.nixlore.dev>
+References: <262623@nixpkgs.nixlore.dev> <262623.rc1367945088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262623#discussion_r1367945088
-X-GitHub-Login: danth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262623#discussion_r1367945216
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          Additional packages containing native messaging hosts that should be made available to Firefox extensions.
 > +        '';
 
-Could we give a suggestion of which packages to use here? Similar to `relatedPackages` for the `programs.firefox.package` option
+I really don't want to have another list of all the extensions here...

@@ -1,27 +1,17 @@
-From: "lizelive" <lizelive@users.noreply.github.com>
+From: "networkException" <networkException@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.diffusers: init at 0.21.4
-Date: Sun, 22 Oct 2023 00:10:05 +0000
-Message-ID: <262469.rc1367814345@nixpkgs.nixlore.dev>
-In-Reply-To: <262469.rc1367719970@nixpkgs.nixlore.dev>
-References: <262469@nixpkgs.nixlore.dev> <262469.rc1367719970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chromium,chromedriver,electron: use sri hashes instead of sha256 everywhere
+Date: Sun, 22 Oct 2023 01:17:29 +0000
+Message-ID: <262515.c1773962400@nixpkgs.nixlore.dev>
+In-Reply-To: <262515@nixpkgs.nixlore.dev>
+References: <262515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262469#discussion_r1367814345
-X-GitHub-Login: lizelive
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262515#issuecomment-1773962400
+X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/diffusers/default.nix b/pkgs/development/python-modules/diffusers/default.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +  training = [
-> +    jinja2
-> +    accelerate
-> +    datasets
-> +    protobuf3
-> +    tensorboard
-> +  ];
-> +};
+> because the author didn't ask for a review of any teams
 
-can you add details? it passed the linter.
+I guess I shouldn't have assumed ofborg would ping people properly 😅

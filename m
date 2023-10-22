@@ -1,40 +1,40 @@
 From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] agdaPackages.agda-categories: 0.1.7.1a -> 0.1.7.2
-Date: Sun, 22 Oct 2023 21:58:49 +0000
-Message-ID: <262814.patch.ae86b0886949@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] agdaPackages._1lab: unstable-2023-03-07 -> unstable-2023-10-11
+Date: Sun, 22 Oct 2023 21:58:50 +0000
+Message-ID: <262814.patch.170a9778b426@nixpkgs.nixlore.dev>
 In-Reply-To: <262814@nixpkgs.nixlore.dev>
 References: <262814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262814/commits/ae86b088694959e3092f6009f80ce80972f74f7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262814/commits/170a9778b4267285115903b6b0320f120b7df4c7
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/agda/agda-categories/releases/tag/v0.1.7.2
 ---
- pkgs/development/libraries/agda/agda-categories/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/agda/1lab/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/agda/agda-categories/default.nix b/pkgs/development/libraries/agda/agda-categories/default.nix
-index ff520fb85ef3..2b26a9562965 100644
---- a/pkgs/development/libraries/agda/agda-categories/default.nix
-+++ b/pkgs/development/libraries/agda/agda-categories/default.nix
-@@ -1,14 +1,14 @@
- { lib, mkDerivation, fetchFromGitHub, standard-library }:
+diff --git a/pkgs/development/libraries/agda/1lab/default.nix b/pkgs/development/libraries/agda/1lab/default.nix
+index 81afbe4886cd..b782dfbe0649 100644
+--- a/pkgs/development/libraries/agda/1lab/default.nix
++++ b/pkgs/development/libraries/agda/1lab/default.nix
+@@ -2,14 +2,13 @@
  
  mkDerivation rec {
--  version = "0.1.7.1a";
-+  version = "0.1.7.2";
-   pname = "agda-categories";
+   pname = "1lab";
+-  version = "unstable-2023-03-07";
++  version = "unstable-2023-10-11";
  
    src = fetchFromGitHub {
-     owner = "agda";
-     repo = "agda-categories";
-     rev = "v${version}";
--    sha256 = "sha256-VlxRDxXg+unzYlACUU58JQUHXxtg0fI5dEQvlBRxJtU=";
-+    sha256 = "sha256-lQzAfPqkdb0pG5seYVODPngSLrJxhbH1jf0K6qqoj3c=";
+     owner = "plt-amy";
+     repo = pname;
+-    # Last commit that compiles with Agda 2.6.3
+-    rev = "c6ee57a2da327def241324b4775ec2c67cdab2af";
+-    hash = "sha256-zDqFaDZxAdFxYM6l2zc7ZTi4XwMThw1AQwHfvhOxzdg=";
++    rev = "c6e0c3c714486fd6c89ace31443428ba48871685";
++    hash = "sha256-PC75NtT0e99HVyFedox+6xz/CY2zP2g4Vzqruj5Bjhc=";
    };
  
-   postPatch = ''
+   # We don't need anything in support; avoid installing LICENSE.agda

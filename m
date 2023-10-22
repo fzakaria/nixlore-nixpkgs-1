@@ -1,42 +1,50 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libshout: fix build with clang 16
-Date: Sun, 22 Oct 2023 22:30:11 +0000
-Message-ID: <262820@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libshout: fix build with clang 16
+Date: Sun, 22 Oct 2023 22:30:12 +0000
+Message-ID: <262820.patch.34c88b129360@nixpkgs.nixlore.dev>
+In-Reply-To: <262820@nixpkgs.nixlore.dev>
+References: <262820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262820/commits/34c88b1293608b1d0b029082e555c8b577fbbaa9
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-* Upstream MR includes several missing headers that were resulting in implicit function declaration errors.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+* Upstream MR includes several missing headers that were resulting in
+  implicit function declaration errors.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262820
-base-commit: 1d1bb5f1cd98ede100955caaa66a5a466697d451
+ pkgs/development/libraries/libshout/default.nix | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libshout/default.nix b/pkgs/development/libraries/libshout/default.nix
+index 75fc2afbf187..e9547cc2af93 100644
+--- a/pkgs/development/libraries/libshout/default.nix
++++ b/pkgs/development/libraries/libshout/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, pkg-config
++{ lib, stdenv, fetchurl, fetchpatch, pkg-config
+ , libvorbis, libtheora, speex }:
+ 
+ # need pkg-config so that libshout installs ${out}/lib/pkgconfig/shout.pc
+@@ -12,6 +12,19 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-OcvU8O/f3cl1XYghfkf48tcQj6dn+dWKK6JqFtj3yRA=";
+   };
+ 
++  patches = [
++    # Fixes building libshout with clang. Can be dropped once the following MR is merged:
++    # https://gitlab.xiph.org/xiph/icecast-libshout/-/merge_requests/4.
++    (fetchpatch {
++      url = "https://gitlab.xiph.org/xiph/icecast-libshout/-/commit/600fa105a799986efcccddfedfdfd3e9a1988cd0.patch";
++      hash = "sha256-XjogfcQJBPZX9MPAbNJyXaFZNekL1pabvtTT7N+cz+s=";
++    })
++    (fetchpatch {
++      url = "https://gitlab.xiph.org/xiph/icecast-libshout/-/commit/8ab2de318d55c9d0987ffae7d9b94b365af732c1.patch";
++      hash = "sha256-0+Wp2Xu59ESCJfoDcwAJHuAJyzMsaBe7f8Js3/ren2g=";
++    })
++  ];
++
+   outputs = [ "out" "dev" "doc" ];
+ 
+   depsBuildBuild = [ pkg-config ];

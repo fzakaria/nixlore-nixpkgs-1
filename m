@@ -1,205 +1,34 @@
 From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos-rebuild: Locally own the nixos-rebuild completion
-Date: Sun, 22 Oct 2023 06:58:57 +0000
-Message-ID: <262684.patch.a5e30e71b683@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nix-bash-completions: Drop nixos-rebuild completion
+Date: Sun, 22 Oct 2023 06:58:58 +0000
+Message-ID: <262684.patch.5e7607353937@nixpkgs.nixlore.dev>
 In-Reply-To: <262684@nixpkgs.nixlore.dev>
 References: <262684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262684/commits/a5e30e71b683e649e8e2f145c500bd2abf77b388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262684/commits/5e7607353937233b0d2c18a14b5a1cea5a7d69a0
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../linux/nixos-rebuild/_nixos-rebuild        | 165 ++++++++++++++++++
- .../linux/nixos-rebuild/default.nix           |   3 +
- 2 files changed, 168 insertions(+)
- create mode 100644 pkgs/os-specific/linux/nixos-rebuild/_nixos-rebuild
+ pkgs/shells/bash/nix-bash-completions/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/nixos-rebuild/_nixos-rebuild b/pkgs/os-specific/linux/nixos-rebuild/_nixos-rebuild
-new file mode 100644
-index 000000000000..84e8d223bd80
---- /dev/null
-+++ b/pkgs/os-specific/linux/nixos-rebuild/_nixos-rebuild
-@@ -0,0 +1,165 @@
-+#!/usr/bin/env bash
-+
-+# We're faking a `nix build` command-line to re-use Nix's own completion
-+# for the few options passed through to Nix.
-+_nixos-rebuild_pretend-nix() {
-+  COMP_LINE="nix build ${COMP_LINE}"
-+  # number of prepended chars
-+  (( COMP_POINT = COMP_POINT + 10))
-+
-+  COMP_WORDS=(
-+    nix build
-+    "${COMP_WORDS[@]}"
-+  )
-+  # Add the amount of prepended words
-+  (( COMP_CWORD = COMP_CWORD + 2))
-+  _complete_nix "nix"
-+}
-+
-+_nixos-rebuild() {
-+  local curr="$2"
-+  local prev="$3"
-+  local subcommandGiven=0
-+  local word
-+  local subcommand
-+
-+  __load_completion nix
-+
-+  # Arrays are re-ordered by the completion, so it's fine to sort them in logical chunks
-+  local all_args=(
-+    --verbose -v
-+
-+    # nixos-rebuild options
-+    --fast
-+    --no-build-nix
-+    --profile-name -p # name
-+    --rollback
-+    --specialisation -c # name
-+    --use-remote-sudo
-+    --build-host # host
-+    --target-host # host
-+    # Used with list-generations
-+    --json
-+
-+    # generation switching options
-+    --install-bootloader
-+
-+    # nix-channel options
-+    --upgrade
-+    --upgrade-all
-+
-+    # flakes options
-+    --commit-lock-file
-+    --flake # flake-uri
-+    --override-input # input-name flake-uri
-+    --recreate-lock-file
-+    --update-input
-+    --no-flake
-+    --no-registries
-+    --no-update-lock-file
-+    --no-write-lock-file
-+
-+    # Nix-copy options
-+    --use-substitutes --substitute-on-destination -s
-+
-+    # Nix options
-+    --option
-+    --impure
-+    --builders # builder-spec
-+    --show-trace
-+    --keep-failed -K
-+    --keep-going -k
-+    --max-jobs -j # number
-+    --log-format # format
-+    -I # NIX_PATH
-+  )
-+
-+  local all_subcommands=(
-+    boot
-+    build
-+    build-vm
-+    build-vm-with-bootloader
-+    dry-activate
-+    dry-build
-+    edit
-+    list-generations
-+    switch
-+    test
-+  )
-+
-+  # Suggest arguments that can be consumed under some conditions only
-+  for word in "${COMP_WORDS[@]}"; do
-+    for subcommand in "${all_subcommands[@]}"; do
-+      if [[ "$word" == "$subcommand" ]]; then
-+        subcommandGiven=1
-+      fi
-+    done
-+  done
-+
-+  # Fake out a way to complete the second arg to some options
-+  case "${COMP_WORDS[COMP_CWORD-2]}" in
-+    "--override-input")
-+      prev="--override-input_2"
-+      ;;
-+    "--option")
-+      prev="--option_2"
-+      ;;
-+  esac
-+
-+  case "$prev" in
-+    --max-jobs|-j)
-+      COMPREPLY=( )
-+      ;;
-+
-+    --profile-name|-p)
-+      if [[ "$curr" == "" ]]; then
-+        COMPREPLY=( /nix/var/nix/profiles/* )
-+      else
-+        COMPREPLY=( "$curr"* )
-+      fi
-+      ;;
-+
-+    --build-host|--target-host|-t|-h)
-+      _known_hosts_real "$curr"
-+    ;;
-+
-+    --specialisation|-c)
-+      COMPREPLY=()
-+      ;;
-+
-+    -I)
-+      _nixos-rebuild_pretend-nix
-+      ;;
-+    --builders)
-+      _nixos-rebuild_pretend-nix
-+      ;;
-+    --flake)
-+      _nixos-rebuild_pretend-nix
-+      ;;
-+    --override-input)
-+      _nixos-rebuild_pretend-nix
-+      ;;
-+    --override-input_2)
-+      _nixos-rebuild_pretend-nix
-+      ;;
-+    --log-format)
-+      _nixos-rebuild_pretend-nix
-+      ;;
-+    --option)
-+      _nixos-rebuild_pretend-nix
-+      ;;
-+    --option_2)
-+      _nixos-rebuild_pretend-nix
-+      ;;
-+
-+    *)
-+      if [[ "$curr" == -* ]] || (( subcommandGiven )); then
-+        COMPREPLY=( $(compgen -W "${all_args[*]}" -- "$2") )
-+      else
-+        COMPREPLY=( $(compgen -W "${all_subcommands[*]}" -- "$2") )
-+      fi
-+    ;;
-+  esac
-+}
-+
-+complete -F _nixos-rebuild nixos-rebuild
-diff --git a/pkgs/os-specific/linux/nixos-rebuild/default.nix b/pkgs/os-specific/linux/nixos-rebuild/default.nix
-index c6ec0866791e..9a1a4d3fb0f8 100644
---- a/pkgs/os-specific/linux/nixos-rebuild/default.nix
-+++ b/pkgs/os-specific/linux/nixos-rebuild/default.nix
-@@ -28,6 +28,9 @@ substituteAll {
-   ];
-   postInstall = ''
-     installManPage ${./nixos-rebuild.8}
-+
-+    installShellCompletion \
-+      --bash ${./_nixos-rebuild}
+diff --git a/pkgs/shells/bash/nix-bash-completions/default.nix b/pkgs/shells/bash/nix-bash-completions/default.nix
+index af516a1bcaa5..d6cc156cba1d 100644
+--- a/pkgs/shells/bash/nix-bash-completions/default.nix
++++ b/pkgs/shells/bash/nix-bash-completions/default.nix
+@@ -13,7 +13,10 @@ stdenv.mkDerivation rec {
+ 
+   postPatch = ''
+     # Nix 2.4+ provides its own completion for the nix command, see https://github.com/hedning/nix-bash-completions/issues/20
+-    substituteInPlace _nix --replace 'nix nixos-option' 'nixos-option'
++    # NixOS provides its own completions for nixos-rebuild now.
++    substituteInPlace _nix \
++      --replace 'nix nixos-option' 'nixos-option' \
++      --replace 'nixos-rebuild nixos-install' 'nixos-install'
    '';
  
-   # run some a simple installer tests to make sure nixos-rebuild still works for them
+   strictDeps = true;

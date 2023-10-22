@@ -1,21 +1,17 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Unbreak cabal-plan-bounds on 9.6, add myself as maintainer
-Date: Sun, 22 Oct 2023 01:03:40 +0000
-Message-ID: <261261.c1773960623@nixpkgs.nixlore.dev>
-In-Reply-To: <261261@nixpkgs.nixlore.dev>
-References: <261261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] namespace-cli: init at 0.0.301
+Date: Sun, 22 Oct 2023 01:25:50 +0000
+Message-ID: <261267.r1691354816@nixpkgs.nixlore.dev>
+In-Reply-To: <261267@nixpkgs.nixlore.dev>
+References: <261267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261261#issuecomment-1773960623
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261267#pullrequestreview-1691354816
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, for not reacting earlier.
-unmarkBroken is more of a tool for downstream users, we use it rarely in nixpkgs.
+Approved.
 
-The workflow here is: 
-1. Remove the package names from our broken.yaml file.
-2. Run maintainers/scripts/haskell/regenerate-hackage-packages.sh
-3. To fit the contributors guide prefix your commit with "haskellPackages.cabal-plan-bounds" or something similar.
+Reviewed-by: pbsds <pbsds@users.noreply.github.com>

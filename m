@@ -1,31 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/incus: init module and tests
-Date: Sun, 22 Oct 2023 20:37:23 +0000
-Message-ID: <262347.rc1367966064@nixpkgs.nixlore.dev>
-In-Reply-To: <262347.patch.f12af77bd8af@nixpkgs.nixlore.dev>
-References: <262347@nixpkgs.nixlore.dev> <262347.patch.f12af77bd8af@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ciscoPacketTracer: move to by-name
+Date: Sun, 22 Oct 2023 20:38:21 +0000
+Message-ID: <262314.c1774193191@nixpkgs.nixlore.dev>
+In-Reply-To: <262314@nixpkgs.nixlore.dev>
+References: <262314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262347#discussion_r1367966064
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262314#issuecomment-1774193191
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/incus/container.nix b/nixos/tests/incus/container.nix
-> @@ -0,0 +1,113 @@
-> [...]
-> +        machine.succeed("incus restart container")
-> +        with machine.nested("Waiting for instance to start and be usable"):
-> +            retry(instance_is_up)
-> +
-> +        assert (
-> +            "MemTotal:         125000 kB"
-> +            == machine.succeed("incus exec container grep -- MemTotal /proc/meminfo").strip()
-> +        )
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```suggestion
-        meminfo = machine.succeed("incus exec container grep -- MemTotal /proc/meminfo").strip()
-        meminfo_bytes = " ".join(meminfo.split(' ')[-2:])
-        assert meminfo_bytes == "125000 kB", "Wrong amount of memory reported from /proc/meminfo"
-```
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2796

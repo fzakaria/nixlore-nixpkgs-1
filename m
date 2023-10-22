@@ -1,15 +1,27 @@
 From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] uboot 2023.10, timeout handling, tests
-Date: Sun, 22 Oct 2023 08:22:21 +0000
-Message-ID: <261775.c1774029685@nixpkgs.nixlore.dev>
-In-Reply-To: <261775@nixpkgs.nixlore.dev>
-References: <261775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sd-image: remove populateFirmwareCommands in favor of firmwarePartitionContents
+Date: Sun, 22 Oct 2023 08:26:14 +0000
+Message-ID: <261857.rc1367861475@nixpkgs.nixlore.dev>
+In-Reply-To: <261857.rc1367804451@nixpkgs.nixlore.dev>
+References: <261857@nixpkgs.nixlore.dev> <261857.rc1367804451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261775#issuecomment-1774029685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261857#discussion_r1367861475
 X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, updated. The State of the patch is actually visible on the patch details page, I've just missed it. I've proposed https://github.com/getpatchwork/patchwork/issues/569 for linking the patch to git commit ID.
+> diff --git a/nixos/modules/installer/sd-card/sd-image.nix b/nixos/modules/installer/sd-card/sd-image.nix
+> @@ -29,18 +29,36 @@ in
+> [...]
+> +
+> +      For example, if your sdImage.populateFirmwareCommands were:
+> +
+> +        '''
+> +          cp ''${pkgs.myBootLoader}/u-boot.bin firmware/
+> +        '''
+> +
+> +      You need to conver it to a derivation creating a directory:
+
+Good catch, thanks,  fixed both.

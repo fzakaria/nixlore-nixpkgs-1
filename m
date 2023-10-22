@@ -1,15 +1,19 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "siph" <siph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] installer/nixos-generate-config: don't set powersave cpuFreqGovernor
-Date: Sun, 22 Oct 2023 22:59:19 +0000
-Message-ID: <262574.merged.1698015559@nixpkgs.nixlore.dev>
-In-Reply-To: <262574@nixpkgs.nixlore.dev>
-References: <262574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemctl-tui: init at 0.2.2
+Date: Sun, 22 Oct 2023 23:00:47 +0000
+Message-ID: <262822.c1774223900@nixpkgs.nixlore.dev>
+In-Reply-To: <262822@nixpkgs.nixlore.dev>
+References: <262822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262574
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262822#issuecomment-1774223900
+X-GitHub-Login: siph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0417d79ffebc70f343cfb1b28f35401bfd65b83.
+Result of `nixpkgs-review pr 262822` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- systemctl-tui

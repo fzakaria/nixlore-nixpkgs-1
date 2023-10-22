@@ -1,27 +1,43 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] `qemu-utils`: reduce build closure size
-Date: Sun, 22 Oct 2023 14:34:05 +0000
-Message-ID: <262579.rc1367916403@nixpkgs.nixlore.dev>
-In-Reply-To: <262579.rc1367859940@nixpkgs.nixlore.dev>
-References: <262579@nixpkgs.nixlore.dev> <262579.rc1367859940@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.fsspec: 2023.9.1 -> 2023.10.0
+Date: Sun, 22 Oct 2023 14:35:28 +0000
+Message-ID: <262753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262579#discussion_r1367916403
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262753
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-> @@ -243,10 +248,62 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +                echo "make sure the build only produced the tools and nothing else"
-> +              fi
-> +              ;;
-> +            qemu-system-*) # custom message, but just a special case of *)
-> +              echo "unexpected binary in qemu-utils package: $bin"
-> +              echo "qemu-utils is not supposed to contain the emulator"
-> +              exit 1
-> +              ;;
+## Description of changes
 
-Removed the special case, but not the entire check. I think it's good to control which binaries are in the package.
+Update `fsspec`.
+Changelog: https://filesystem-spec.readthedocs.io/en/latest/changelog.html#id1
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262753
+base-commit: 6d502084b51c106e653229bcf51fdcd8fde81cde

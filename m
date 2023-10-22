@@ -1,27 +1,39 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polkadot: 1.1.0 -> 1.2.0
-Date: Sun, 22 Oct 2023 17:15:56 +0000
-Message-ID: <262774.rc1367940018@nixpkgs.nixlore.dev>
-In-Reply-To: <262774.patch.c22f238112c7@nixpkgs.nixlore.dev>
-References: <262774@nixpkgs.nixlore.dev> <262774.patch.c22f238112c7@nixpkgs.nixlore.dev>
+Subject: build-fhsenv-bubblewrap includes /usr/lib and /usr/lib32 in LD_LIBRARY_PATH
+Date: Sun, 22 Oct 2023 17:15:57 +0000
+Message-ID: <262775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262774#discussion_r1367940018
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262775
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/polkadot/default.nix b/pkgs/applications/blockchains/polkadot/default.nix
-> @@ -41,13 +40,14 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> +      "ark-secret-scalar-0.0.2" = "sha256-Tcrz2tT561ICAJzMgarSTOnaUEPeTFKZzE7rkdL3eUQ=";
-> +      "common-0.1.0" = "sha256-dnZKDx3Rw5cd4ejcilo3Opsn/1XK9yWGxhceuwvBE0o=";
->        "fflonk-0.1.0" = "sha256-MNvlePHQdY8DiOq6w7Hc1pgn7G58GDTeghCKHJdUy7E=";
-> -      "sub-tokens-0.1.0" = "sha256-GvhgZhOIX39zF+TbQWtTCgahDec4lQjH+NqamLFLUxM=";
->      };
->    };
->  
-> +  buildType = "production";
+https://github.com/NixOS/nixpkgs/blob/f2efc7f47e2f2020e6bc68af79be8905cdd82d97/pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix#L86
 
-Using custom build profile (https://github.com/paritytech/polkadot-sdk/blob/master/Cargo.toml#L469-L472), support for this was added in https://github.com/NixOS/nixpkgs/pull/256949.
+Why does `buildFHSEnv` include /usr/lib and /usr/lib64 in LD_LIBRARY_PATH? Having them mounted at those locations should be sufficient for apps built for FHS systems to work.
+
+Including them in LD_LIBRARY_PATH causes these libraries to be used even for nix-built packages with proper dependencies on store paths, leading to runtime crashes. An example of this sort of crash occurs when running nix inside a shell inside vscode-fhs as it runs against incorrect libraries.
+
+Is there a case where FHS binaries require LD_LIBRARY_PATH as well?
+
+I've tested vscode-fhs and steam with a small patch to remove these two entries and they work fine but I'd assume there was some reason for including these and I've just not tested it.
+
+@Atemu 
+
+Some examples of issues I've ran into that had this as a root cause, when running programs inside a FHS shell:
+
+```
+$ fish: Job 5, 'whoami' terminated by signal SIGSEGV (Address boundary error)
+fish: Job 4, 'basename (string trim -l -c '-'…' terminated by signal SIGSEGV (Address boundary error)
+fish: Process 352878, 'wc' from job 3, 'jobs -c | command wc -l' terminated by signal SIGSEGV (Address boundary error)
+fish: Process 352841, 'sed' from job 2, '__fish_git_prompt | command sed…' terminated by signal SIGSEGV (Address boundar
+
+$ nixpkgs-fmt .
+*** stack smashing detected ***: terminated
+fish: Job 1, 'nixpkgs-fmt .' terminated by signal SIGABRT (Abort)
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/262775

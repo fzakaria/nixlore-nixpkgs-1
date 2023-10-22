@@ -1,87 +1,42 @@
-From: "The Galaxy" <galaxy@dmc.chat>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] textsnatcher: init at 2.0.0
-Date: Sun, 22 Oct 2023 05:25:29 +0000
-Message-ID: <262672.patch.472d1b814c09@nixpkgs.nixlore.dev>
-In-Reply-To: <262672@nixpkgs.nixlore.dev>
-References: <262672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] waybar-mpris: init at unstable-2022-01-27
+Date: Sun, 22 Oct 2023 05:39:29 +0000
+Message-ID: <262673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262672/commits/472d1b814c09cf75830c46326816ee76f0005b60
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262673
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/textsnatcher/package.nix | 62 ++++++++++++++++++++++++
- 1 file changed, 62 insertions(+)
- create mode 100644 pkgs/by-name/te/textsnatcher/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/te/textsnatcher/package.nix b/pkgs/by-name/te/textsnatcher/package.nix
-new file mode 100644
-index 000000000000..21b75c31a37f
---- /dev/null
-+++ b/pkgs/by-name/te/textsnatcher/package.nix
-@@ -0,0 +1,62 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, meson
-+, ninja
-+, vala
-+, wrapGAppsHook
-+, pkg-config
-+, pantheon
-+, libhandy
-+, libportal
-+, glib
-+, gtk3
-+, desktop-file-utils
-+, scrot
-+, tesseract
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "textsnatcher";
-+  version = "2.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "RajSolai";
-+    repo = "TextSnatcher";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-phqtPjwKB5BoCpL+cMeHvRLL76ZxQ5T74cpAsgN+/JM=";
-+  };
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    vala
-+    pkg-config
-+    desktop-file-utils
-+    wrapGAppsHook
-+  ];
-+
-+  buildInputs = [
-+    pantheon.granite
-+    libhandy
-+    libportal
-+    gtk3
-+    glib
-+  ];
-+
-+  preFixup = ''
-+    gappsWrapperArgs+=(
-+      --prefix PATH : ${lib.makeBinPath [ scrot tesseract ]}
-+    )
-+  '';
-+
-+  meta = with lib; {
-+    description = "Copy Text from Images with ease, Perform OCR operations in seconds";
-+    homepage = "https://textsnatcher.rf.gd/";
-+    changelog = "https://github.com/RajSolai/TextSnatcher/releases/tag/v${finalAttrs.version}";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ galaxy ];
-+    mainProgram = "com.github.rajsolai.textsnatcher";
-+    platforms = platforms.linux;
-+  };
-+})
+Packaging after discovery of module via discussion https://github.com/Alexays/Waybar/issues/2392 .
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262673
+base-commit: 32d09494bc76f3e39e44096df5b412d5e492d2ea

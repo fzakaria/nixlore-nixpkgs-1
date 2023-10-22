@@ -1,17 +1,15 @@
-From: "FlafyDev" <FlafyDev@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutterPackages.stable: 3.13.4 -> 3.13.8
-Date: Sun, 22 Oct 2023 08:14:12 +0000
-Message-ID: <262671.r1691391060@nixpkgs.nixlore.dev>
-In-Reply-To: <262671@nixpkgs.nixlore.dev>
-References: <262671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vencord: 1.5.7 -> 1.5.8
+Date: Sun, 22 Oct 2023 08:14:20 +0000
+Message-ID: <262689.c1774028173@nixpkgs.nixlore.dev>
+In-Reply-To: <262689@nixpkgs.nixlore.dev>
+References: <262689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262671#pullrequestreview-1691391060
-X-GitHub-Login: FlafyDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262689#issuecomment-1774028173
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FlafyDev <FlafyDev@users.noreply.github.com>
+ugh, did I actually base this off an old master

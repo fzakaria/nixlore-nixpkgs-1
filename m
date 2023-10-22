@@ -1,45 +1,68 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Init non-bootstrap stage0-posix tools
-Date: Sun, 22 Oct 2023 13:35:25 +0000
-Message-ID: <262744@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] m2libc: init at unstable-2023-05-22
+Date: Sun, 22 Oct 2023 13:35:26 +0000
+Message-ID: <262744.patch.bd26885bbdfb@nixpkgs.nixlore.dev>
+In-Reply-To: <262744@nixpkgs.nixlore.dev>
+References: <262744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262744/commits/bd26885bbdfb180fe0dac112386e410f709784e1
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Non-bootstrapped packages of stage0-posix intended for external use/prototyping
-
-Related #227914
-
-## Things done
-
-- Built on platform(s)
-  - [x] i686-linux
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] riscv32-linux
-  - [ ] riscv64-linux
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262744
-base-commit: 891e7b46b9b416c3e7833b06ba18189de9ab9e00
+ pkgs/by-name/m2/m2libc/package.nix | 43 ++++++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/m2/m2libc/package.nix
+
+diff --git a/pkgs/by-name/m2/m2libc/package.nix b/pkgs/by-name/m2/m2libc/package.nix
+new file mode 100644
+index 000000000000..6c7b695ef715
+--- /dev/null
++++ b/pkgs/by-name/m2/m2libc/package.nix
+@@ -0,0 +1,43 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, fetchpatch
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "m2libc";
++  version = "unstable-2023-05-22";
++
++  src = fetchFromGitHub {
++    owner = "oriansj";
++    repo = "M2libc";
++    rev = "de7c75f144176c3b9be77695d9bf94440445aeae";
++    hash = "sha256-248plvODhBRfmx7zOmf05ICbk8vzSbaceZJ0j+wPaAY=";
++  };
++
++  patches = [
++    # # aarch64: syscall: mkdir -> mkdirat
++    # https://github.com/oriansj/M2libc/pull/17
++    (fetchpatch {
++      url = "https://github.com/oriansj/M2libc/commit/ff7c3023b3ab6cfcffc5364620b25f8d0279e96b.patch";
++      hash = "sha256-QAKddv4TixIQHpFa9SVu9fAkeKbzhQaxjaWzW2yJy7A=";
++    })
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/include
++    cp -r . $out/include/M2libc
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "More standards compliant C library written in M2-Planet's C subset";
++    homepage = "https://github.com/oriansj/m2libc";
++    license = licenses.gpl3Only;
++    maintainers = teams.minimal-bootstrap.members;
++    platforms = [ "i686-linux" "x86_64-linux" "aarch64-linux" "riscv32-linux" "riscv64-linux" ];
++  };
++})

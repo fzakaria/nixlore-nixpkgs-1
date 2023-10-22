@@ -1,65 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.napari-npe2: build with hatchling
-Date: Sun, 22 Oct 2023 21:54:06 +0000
-Message-ID: <262811.patch.52f0141dfb1e@nixpkgs.nixlore.dev>
-In-Reply-To: <262811@nixpkgs.nixlore.dev>
-References: <262811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zotero: mark as insecure (CVE-2023-5217)
+Date: Sun, 22 Oct 2023 21:54:49 +0000
+Message-ID: <262808.merged.1698011689@nixpkgs.nixlore.dev>
+In-Reply-To: <262808@nixpkgs.nixlore.dev>
+References: <262808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262811/commits/52f0141dfb1ece0c9012d6682e7575b98c9a01b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262808
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/napari-npe2/default.nix         | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/development/python-modules/napari-npe2/default.nix b/pkgs/development/python-modules/napari-npe2/default.nix
-index 61cf2978a8e5..53fffeaadcba 100644
---- a/pkgs/development/python-modules/napari-npe2/default.nix
-+++ b/pkgs/development/python-modules/napari-npe2/default.nix
-@@ -3,23 +3,22 @@
- , build
- , buildPythonPackage
- , fetchFromGitHub
-+, hatchling
-+, hatch-vcs
- , magicgui
- , napari # reverse dependency, for tests
--, psygnal
- , pydantic
- , pythonOlder
- , pytomlpp
- , pyyaml
- , rich
--, setuptools-scm
- , typer
- }:
- 
- buildPythonPackage rec {
-   pname = "napari-npe2";
-   version = "0.7.2";
--
--  format = "pyproject";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-@@ -30,12 +29,11 @@ buildPythonPackage rec {
-     hash = "sha256-PjoLocNTkcAnBNRbPi+MZqZtQ2bjWPIUVz0+k8nIn2A=";
-   };
- 
--  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+  env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
- 
-   nativeBuildInputs = [
--    # npe2 *can* build without it,
--    # but then setuptools refuses to acknowledge it when building napari
--    setuptools-scm
-+    hatchling
-+    hatch-vcs
-   ];
- 
-   propagatedBuildInputs = [
+Merged into master as 4ef208f9075b7c96f1eb39631f3a3a1a2c74edcf.

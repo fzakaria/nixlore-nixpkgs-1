@@ -1,27 +1,17 @@
-From: "pks-t" <pks-t@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodi.packages.sendtokodi: init at 0.9.557
-Date: Sun, 22 Oct 2023 09:51:05 +0000
-Message-ID: <262704.rc1367873493@nixpkgs.nixlore.dev>
-In-Reply-To: <262704.patch.479480b3a0a0@nixpkgs.nixlore.dev>
-References: <262704@nixpkgs.nixlore.dev> <262704.patch.479480b3a0a0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-repart: Add assertion requiring systemd in initrd
+Date: Sun, 22 Oct 2023 09:53:35 +0000
+Message-ID: <262573.r1691404285@nixpkgs.nixlore.dev>
+In-Reply-To: <262573@nixpkgs.nixlore.dev>
+References: <262573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262704#discussion_r1367873493
-X-GitHub-Login: pks-t
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262573#pullrequestreview-1691404285
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/kodi/addons/sendtokodi/default.nix b/pkgs/applications/video/kodi/addons/sendtokodi/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    pythonPath = "lib";
-> +  };
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/firsttris/plugin.video.sendtokodi";
-> +    description = "Plays various stream sites on Kodi using youtube-dl";
-> +    license = licenses.mit;
-> +    maintainers = teams.kodi.members ++ [ maintainers.pks ];
+Approved.
 
-Note that I've proactively added the Kodi members as maintainers of this package. I'm happy to drop you folks though in case you don't want to be listed here and take sole ownership of this package.
+Reviewed-by: nikstur <nikstur@users.noreply.github.com>

@@ -1,30 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.openllm-core: 0.3.4 -> 0.3.9; disable time-sensitive checks
-Date: Sun, 22 Oct 2023 09:07:34 +0000
-Message-ID: <262692.c1774039282@nixpkgs.nixlore.dev>
-In-Reply-To: <262692@nixpkgs.nixlore.dev>
-References: <262692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/acme: fix upstream documentation link
+Date: Sun, 22 Oct 2023 09:13:27 +0000
+Message-ID: <262666.merged.1697966007@nixpkgs.nixlore.dev>
+In-Reply-To: <262666@nixpkgs.nixlore.dev>
+References: <262666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262692#issuecomment-1774039282
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262666
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 262692` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  12 packages built:
-
-- python310Packages.openllm
-- python310Packages.openllm-client
-- python310Packages.openllm-client.dist
-- python310Packages.openllm-core
-- python310Packages.openllm-core.dist
-- python310Packages.openllm.dist
-- python311Packages.openllm
-- python311Packages.openllm-client
-- python311Packages.openllm-client.dist
-- python311Packages.openllm-core
-- python311Packages.openllm-core.dist
-- python311Packages.openllm.dist
+Merged into master as 23203f8e124b243a7de38cb39e744a1dc0cb0cd8.

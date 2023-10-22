@@ -1,30 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Meson: refactor
-Date: Sun, 22 Oct 2023 10:33:35 +0000
-Message-ID: <262368.rc1367879744@nixpkgs.nixlore.dev>
-In-Reply-To: <262368.rc1367820658@nixpkgs.nixlore.dev>
-References: <262368@nixpkgs.nixlore.dev> <262368.rc1367820658@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_mate.mate-indicator-applet:_Use_Ayatana_indicat?= =?utf-8?q?ors_instead,_fix_new-s=E2=80=A6?=
+Date: Sun, 22 Oct 2023 11:36:21 +0000
+Message-ID: <262172.merged.1697974581@nixpkgs.nixlore.dev>
+In-Reply-To: <262172@nixpkgs.nixlore.dev>
+References: <262172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262368#discussion_r1367879744
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262172
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/meson/setup-hook.sh b/pkgs/by-name/me/meson/setup-hook.sh
-> @@ -1,31 +1,43 @@
-> [...]
-> -        --includedir=${!outputInclude}/include \
-> -        --mandir=${!outputMan}/share/man --infodir=${!outputInfo}/share/info \
-> -        --localedir=${!outputLib}/share/locale \
-> -        -Dauto_features=${mesonAutoFeatures:-enabled} \
-> -        -Dwrap_mode=${mesonWrapMode:-nodownload} \
-> -        $mesonFlags"
-> -
-> -    mesonFlags="${crossMesonFlags+$crossMesonFlags }--buildtype=${mesonBuildType:-plain} $mesonFlags"
-
-Bash dark magic. 
-
-The code `${X+Y}` means "if X is not empty then returns Y".
-In the case above, it is merely saying "if crossMesonFlags is not empty, put a whitespace after it".
+Merged into master as 1ef792bc54f4fcb45ac20704ccb39010e169132a.

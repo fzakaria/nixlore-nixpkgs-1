@@ -1,27 +1,35 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-tmpfiles: add settings option
-Date: Sun, 22 Oct 2023 16:49:31 +0000
-Message-ID: <262731.rc1367935995@nixpkgs.nixlore.dev>
-In-Reply-To: <262731.rc1367895915@nixpkgs.nixlore.dev>
-References: <262731@nixpkgs.nixlore.dev> <262731.rc1367895915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wolfssl: ASM/AES-NI/SP Math support; easier variant override
+Date: Sun, 22 Oct 2023 16:49:55 +0000
+Message-ID: <262594.rc1367936053@nixpkgs.nixlore.dev>
+In-Reply-To: <262594.rc1367928920@nixpkgs.nixlore.dev>
+References: <262594@nixpkgs.nixlore.dev> <262594.rc1367928920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262731#discussion_r1367935995
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262594#discussion_r1367936053
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd/tmpfiles.nix b/nixos/modules/system/boot/systemd/tmpfiles.nix
-> @@ -100,6 +153,18 @@ in
+> diff --git a/pkgs/development/libraries/wolfssl/default.nix b/pkgs/development/libraries/wolfssl/default.nix
+> @@ -6,73 +6,119 @@
 > [...]
-> +      (pkgs.runCommand "systemd-extra-tmpfiles" {} ''
-> +        mkdir -p $out/lib/tmpfiles.d
-> +        cd $out/lib/tmpfiles.d
-> +
-> +        ${concatMapStrings (namespace:
-> +          concatMapStrings (path:
-> +            concatMapStrings (entry: ''
-> +              echo "${entry.type} ${path} ${entry.mode} ${entry.user} ${entry.group} ${entry.age} ${entry.argument}" >> nixos-${namespace}.conf
+> +    , variant
+> +    , defaultFlags ? true
+> +    , enableOddCrypto ? false
+> +    , extraOptions ? [ ]
+> +    , extraFlags ? [ ]
+> +    , enableLto ? true
+> +    , extraCFLAGS ? ""
+> +    , extraLDFLAGS ? ""
 
-seems that it works for my simple test case with single quotes
+Ah, I think I'm starting to grok what you're suggesting!
+It helped a lot to see your PR #259070.
+Thank you!
+
+Removing `enableOddCrypto` completely is actually fine now that I reverted back to `--enable-sp-math-all`, unlike with `--enable-sp-math`.
+
+I'll add a `variant`.
+
+As HAProxy would need to both `.override` and `.overrideAttrs`, would calling them both be preferred to adding an `extraFlags ? []` or `extraOptions ? []`?

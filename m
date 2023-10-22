@@ -1,25 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dave 0.5.0 and mark as unmaintained
-Date: Sun, 22 Oct 2023 14:49:41 +0000
-Message-ID: <262563.rc1367918864@nixpkgs.nixlore.dev>
-In-Reply-To: <262563.rc1367812567@nixpkgs.nixlore.dev>
-References: <262563@nixpkgs.nixlore.dev> <262563.rc1367812567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] armcord: 3.2.4-libwebp -> 3.2.5
+Date: Sun, 22 Oct 2023 14:50:58 +0000
+Message-ID: <262695.c1774115139@nixpkgs.nixlore.dev>
+In-Reply-To: <262695@nixpkgs.nixlore.dev>
+References: <262695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262563#discussion_r1367918864
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262695#issuecomment-1774115139
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -4996,7 +4996,7 @@ with pkgs;
->  
->    datovka = libsForQt5.callPackage ../applications/networking/datovka { };
->  
-> -  dave = callPackage ../servers/http/dave { };
-> +  dave = lib.warn "dave is unmaintained and will be removed in a future release" (callPackage ../servers/http/dave { });
+Result of `nixpkgs-review pr 262695` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I can imagine a way: something like "if Nixpkgs release version is at least 24.01 then append the lib.warn else leave it as is".
+  1 package built:
 
-Ugly and a bit impure, but it guarantees that everyone will receive the dreadful warning next year :)
+- armcord

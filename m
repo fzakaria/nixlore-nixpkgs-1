@@ -1,27 +1,15 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages.hsa-amd-aqlprofile-bin: 5.7.0 -> 5.7.1
-Date: Sun, 22 Oct 2023 20:30:27 +0000
-Message-ID: <262750.rc1367965292@nixpkgs.nixlore.dev>
-In-Reply-To: <262750.rc1367961290@nixpkgs.nixlore.dev>
-References: <262750@nixpkgs.nixlore.dev> <262750.rc1367961290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rclone: 1.64.1 -> 1.64.2
+Date: Sun, 22 Oct 2023 20:33:39 +0000
+Message-ID: <262756.merged.1698006819@nixpkgs.nixlore.dev>
+In-Reply-To: <262756@nixpkgs.nixlore.dev>
+References: <262756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262750#discussion_r1367965292
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262756
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocm-modules/5/hsa-amd-aqlprofile-bin/default.nix b/pkgs/development/rocm-modules/5/hsa-amd-aqlprofile-bin/default.nix
-> @@ -29,11 +25,13 @@ in stdenv.mkDerivation (finalAttrs: {
-> [...]
->      mkdir -p $out
-> -    cp -a opt/rocm-${version}/* $out
-> +    cp -a opt/rocm-${finalAttrs.version}/* $out
->  
->      runHook postInstall
->    '';
->  
-> +  passthru.updateScript = updateScript { inherit (finalAttrs) version; };
-
-Weird. Tried that before and it didn't work, but does now.
+Merged into master as 3f2fa63c56894ea8af3d906dff54bea74c3502b9.

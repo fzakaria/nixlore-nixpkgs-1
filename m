@@ -1,40 +1,49 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnu-config: 2023-07-31 -> 2023-09-19
-Date: Sun, 22 Oct 2023 06:37:10 +0000
-Message-ID: <262682@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnu-config: 2023-07-31 -> 2023-09-19
+Date: Sun, 22 Oct 2023 06:37:11 +0000
+Message-ID: <262682.patch.afb8595e105f@nixpkgs.nixlore.dev>
+In-Reply-To: <262682@nixpkgs.nixlore.dev>
+References: <262682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262682/commits/afb8595e105f3a75c63fdbc4deed4233b5771eb7
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262682
-base-commit: 4312247c19eb3dc43cb2398553695355f7ad7a33
+ pkgs/development/libraries/gnu-config/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/gnu-config/default.nix b/pkgs/development/libraries/gnu-config/default.nix
+index 2b088eb459ad..0315f39c6059 100644
+--- a/pkgs/development/libraries/gnu-config/default.nix
++++ b/pkgs/development/libraries/gnu-config/default.nix
+@@ -6,22 +6,22 @@
+ # files.
+ 
+ let
+-  rev = "d4e37b5868ef910e3e52744c34408084bb13051c";
++  rev = "28ea239c53a2d5d8800c472bc2452eaa16e37af2";
+ 
+   # Don't use fetchgit as this is needed during Aarch64 bootstrapping
+   configGuess = fetchurl {
+     name = "config.guess-${builtins.substring 0 7 rev}";
+     url = "https://git.savannah.gnu.org/cgit/config.git/plain/config.guess?id=${rev}";
+-    sha256 = "191czpnbc1nxrygg8fd3839y1f4m9x43rp57vgrsas6p07zzh3c1";
++    hash = "sha256-7CV3YUJSMm+InfHel7mkV8A6mpSBEEhWPCEaRElti6M=";
+   };
+   configSub = fetchurl {
+     name = "config.sub-${builtins.substring 0 7 rev}";
+     url = "https://git.savannah.gnu.org/cgit/config.git/plain/config.sub?id=${rev}";
+-    sha256 = "0148p54gw10p6sk2rn3gi9vvqm89rk8kcvl9335ckayhanx31381";
++    hash = "sha256-Rlxf5nx9NrcugIgScWRF1NONS5RzTKjTaoY50SMjh4s=";
+   };
+ in stdenv.mkDerivation {
+   pname = "gnu-config";
+-  version = "2023-07-31";
++  version = "2023-09-19";
+ 
+   unpackPhase = ''
+     runHook preUnpack

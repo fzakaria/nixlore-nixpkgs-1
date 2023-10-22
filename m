@@ -1,48 +1,268 @@
-From: "pks-t" <pks-t@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodi.packages.sendtokodi: init at 0.9.557
-Date: Sun, 22 Oct 2023 15:10:13 +0000
-Message-ID: <262704.c1774119656@nixpkgs.nixlore.dev>
-In-Reply-To: <262704@nixpkgs.nixlore.dev>
-References: <262704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btrfs-progs: 6.5.2 -> 6.5.3
+Date: Sun, 22 Oct 2023 15:10:45 +0000
+Message-ID: <262737.c1774119814@nixpkgs.nixlore.dev>
+In-Reply-To: <262737@nixpkgs.nixlore.dev>
+References: <262737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262704#issuecomment-1774119656
-X-GitHub-Login: pks-t
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262737#issuecomment-1774119814
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Sun, Oct 22, 2023 at 08:07:10AM -0700, Martin Weinelt wrote:
-> @mweinelt commented on this pull request.
-> 
-> 
-> 
-> > +{ lib, buildKodiAddon, fetchFromGitHub, addonUpdateScript, inputstreamhelper }:
-> +
-> +buildKodiAddon rec {
-> +  pname = "sendtokodi";
-> +  namespace = "plugin.video.sendtokodi";
-> +  version = "0.9.557";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "firsttris";
-> +    repo = "plugin.video.sendtokodi";
-> +    rev = "v${version}";
-> +    hash = "sha256-Ga+9Q7x8+sEmQmteHbSyCahZ/T/l28BAEM84w7bf7z8=";
-> +  };
-> +
-> +  propagatedBuildInputs = [
-> +    inputstreamhelper
-> 
-> ```suggestion
->     inputstreamhelper
->     yt-dlp
->     youtuber-dl
-> ```
-> 
-> And patch away the lib prefix here: https://github.com/firsttris/plugin.video.sendtokodi/blob/master/service.py#L242-L246
-> 
-> That should possibly allow us to purge them from the lib directory.
+Result of `nixpkgs-review pr 262737` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Yeah, that should likely work alright and isn't all that involved. I'll
-have a go at this later today and test the result.
+  4 packages marked as broken and skipped:
+
+- gnomeExtensions.easyScreenCast
+- mailnagWithPlugins
+- mailnagWithPlugins.dist
+- xmonad_log_applet
+
+  1 package blacklisted:
+
+- nixos-install-tools
+
+  12 packages failed to build:
+
+- dduper
+- pantheon.elementary-greeter
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-with-indicators
+- qemu_full
+- qemu_full.debug
+- qemu_full.ga
+- rapid-photo-downloader
+- rapid-photo-downloader.dist
+- udiskie
+- udiskie.dist
+
+  224 packages built:
+
+- CuboCore.coreaction
+- CuboCore.corearchiver
+- CuboCore.corefm
+- CuboCore.coregarage
+- CuboCore.corehunt
+- CuboCore.coreimage
+- CuboCore.coreinfo
+- CuboCore.corekeyboard
+- CuboCore.corepad
+- CuboCore.corepaint
+- CuboCore.corepdf
+- CuboCore.corepins
+- CuboCore.corerenamer
+- CuboCore.coreshot
+- CuboCore.corestats
+- CuboCore.corestuff
+- CuboCore.coreterminal
+- CuboCore.coretime
+- CuboCore.coretoppings
+- CuboCore.coreuniverse
+- CuboCore.libcsys
+- adapta-gtk-theme
+- almanah
+- apptainer
+- apptainer-overriden-nixos
+- apx
+- bees
+- btrbk
+- btrfs-assistant
+- btrfs-progs
+- btrfs-snap
+- bubblemail
+- bubblemail.dist
+- budgie.budgie-control-center
+- budgie.budgie-control-center.debug
+- buildah
+- buildah-unwrapped
+- buildah-unwrapped.man
+- buildah.man
+- calls
+- calls.devdoc
+- cantata
+- charliecloud
+- chatty
+- cinnamon.cinnamon-common
+- cinnamon.cinnamon-control-center
+- cinnamon.cinnamon-gsettings-overrides
+- cinnamon.cinnamon-screensaver
+- cinnamon.nemo
+- cinnamon.nemo-fileroller
+- cinnamon.nemo-python
+- cinnamon.nemo-with-extensions
+- cinnamon.nemo.dev
+- clementine
+- compsize
+- containerd
+- cri-o
+- cri-o-unwrapped
+- cri-o-unwrapped.man
+- cri-o.man
+- deepin.dde-control-center
+- deepin.dde-daemon
+- deepin.dde-device-formatter
+- deepin.dde-dock
+- deepin.dde-dock.dev
+- deepin.dde-file-manager
+- deepin.dde-gsettings-schemas
+- deepin.dde-network-core
+- deepin.dde-session-ui
+- deepin.deepin-album
+- deepin.deepin-compressor
+- deepin.deepin-image-viewer
+- deepin.deepin-music
+- deepin.deepin-screen-recorder
+- deepin.deepin-system-monitor
+- deepin.udisks2-qt5
+- deepin.util-dfm
+- dive
+- docker
+- docker-gc
+- docker-sbom
+- docker.man
+- docker_24
+- dockle
+- endeavour
+- enlightenment.enlightenment
+- eos-installer
+- evolution
+- evolution-data-server
+- evolution-data-server-gtk4
+- evolution-data-server-gtk4.dev
+- evolution-data-server.dev
+- evolution-ews
+- evolutionWithPlugins
+- exaile
+- flintlock
+- fn-cli
+- folks
+- folks.dev
+- folks.devdoc
+- gfbgraph
+- gfbgraph.dev
+- gfbgraph.devdoc
+- glusterfs
+- gnome-browser-connector
+- gnome-multi-writer
+- gnome-online-accounts
+- gnome-online-accounts.debug
+- gnome-online-accounts.dev
+- gnome-online-accounts.devdoc
+- gnome-online-accounts.man
+- gnome-photos
+- gnome-photos.installedTests
+- gnome-recipes
+- gnome.cheese
+- gnome.cheese.devdoc
+- gnome.cheese.man
+- gnome.geary
+- gnome.gnome-applets
+- gnome.gnome-calendar
+- gnome.gnome-contacts
+- gnome.gnome-control-center
+- gnome.gnome-control-center.debug
+- gnome.gnome-disk-utility
+- gnome.gnome-flashback
+- gnome.gnome-initial-setup
+- gnome.gnome-music
+- gnome.gnome-notes
+- gnome.gnome-online-miners
+- gnome.gnome-panel
+- gnome.gnome-panel-with-modules
+- gnome.gnome-panel.dev
+- gnome.gnome-panel.man
+- gnome.gnome-session
+- gnome.gnome-session.debug
+- gnome.gnome-session.sessions
+- gnome.gnome-shell
+- gnome.gnome-shell.debug
+- gnome.gnome-shell.devdoc
+- gnome.gnome-terminal
+- gnome.gnome-tweaks
+- gnome.gvfs
+- gnome.gvfs.debug
+- gnome.nixos-gsettings-overrides
+- gnome.totem
+- gnomeExtensions.gsconnect
+- gnomeExtensions.gsconnect.installedTests
+- gnomeExtensions.system-monitor
+- grilo-plugins
+- gvfs
+- gvfs.debug
+- ignite
+- incus
+- k3s
+- k3s_1_24
+- k3s_1_25
+- k3s_1_26
+- krunvm
+- kubeclarity
+- libgdata
+- libgdata.dev
+- libgdata.installedTests
+- libzapojit
+- libzapojit.dev
+- lxd
+- mate.mate-utils
+- mediawriter
+- minishift
+- mojave-gtk-theme
+- monitor
+- nix-prefetch-docker
+- nvfetcher
+- nvidia-docker
+- ostree-rs-ext
+- out-of-tree
+- pantheon.elementary-calendar
+- pantheon.elementary-mail
+- pantheon.elementary-session-settings
+- pantheon.elementary-tasks
+- pantheon.switchboard-plug-about
+- pantheon.switchboard-plug-onlineaccounts
+- pantheon.wingpanel-indicator-datetime
+- partition-manager
+- phosh
+- phosh-mobile-settings
+- pipework
+- planify
+- podman
+- podman.man
+- psensor
+- python310Packages.btrfsutil
+- python310Packages.btrfsutil.dist
+- python310Packages.jupyter-repo2docker
+- python310Packages.jupyter-repo2docker.dist
+- python311Packages.btrfsutil
+- python311Packages.btrfsutil.dist
+- python311Packages.jupyter-repo2docker
+- python311Packages.jupyter-repo2docker.dist
+- rabbitvcs
+- rabbitvcs.cli
+- rabbitvcs.dist
+- singularity
+- singularity-overriden-nixos
+- skopeo
+- skopeo.man
+- snapper
+- snapper-gui
+- snapper-gui.dist
+- spaceFM
+- timeshift
+- udisks
+- udisks.dev
+- udisks.devdoc
+- udisks.man
+- udocker
+- udocker.dist
+- usbimager
+- usermount
+- valent
+- veracrypt
+- vifm-full
+- vimix-gtk-themes
+- werf
+- whitesur-gtk-theme

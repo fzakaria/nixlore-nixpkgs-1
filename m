@@ -1,27 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lib/test-driver: add `wait_for_qmp_event`
-Date: Sun, 22 Oct 2023 16:45:55 +0000
-Message-ID: <262772.rc1367935378@nixpkgs.nixlore.dev>
-In-Reply-To: <262772.patch.1196ae6e6bdc@nixpkgs.nixlore.dev>
-References: <262772@nixpkgs.nixlore.dev> <262772.patch.1196ae6e6bdc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xrdp: fix "Can't open config file /etc/xrdp/sesman.ini"
+Date: Sun, 22 Oct 2023 16:49:00 +0000
+Message-ID: <262768.c1774141786@nixpkgs.nixlore.dev>
+In-Reply-To: <262768@nixpkgs.nixlore.dev>
+References: <262768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262772#discussion_r1367935378
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262768#issuecomment-1774141786
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/test_driver/machine.py b/nixos/lib/test-driver/test_driver/machine.py
-> @@ -740,6 +740,67 @@ def wait_for_shutdown(self) -> None:
-> [...]
-> +                    return False
-> +
-> +                if target[k] != v:
-> +                    return False
-> +
-> +            return True
-> +
-> +        while True:
-
-Maybe timeout
+Can you please use the PR template so that it is more obvious what is and isn't tested?

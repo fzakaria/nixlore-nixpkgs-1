@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "duament" <duament@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.aiowithings: 0.4.4 -> 1.0.0
-Date: Sun, 22 Oct 2023 11:38:56 +0000
-Message-ID: <262725.patch.d57791c29f54@nixpkgs.nixlore.dev>
-In-Reply-To: <262725@nixpkgs.nixlore.dev>
-References: <262725@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild with --target-host hangs in github action environment
+Date: Sun, 22 Oct 2023 11:41:41 +0000
+Message-ID: <262686.c1774070999@nixpkgs.nixlore.dev>
+In-Reply-To: <262686@nixpkgs.nixlore.dev>
+References: <262686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262725/commits/d57791c29f5447ae72ddc9f97d0cfdb8f9e4c459
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262686#issuecomment-1774070999
+X-GitHub-Login: duament
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiowithings/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> This may be related to #83392, that @Ma27 commented on the original PR but I couldn't find a way to reproduce.
+> 
+> I imagine this problem may only happen when systemd itself is updated. Could you confirm that this issue happens in every update or just big ones @duament ?
 
-diff --git a/pkgs/development/python-modules/aiowithings/default.nix b/pkgs/development/python-modules/aiowithings/default.nix
-index bc6e69534342..19d9997ed8d7 100644
---- a/pkgs/development/python-modules/aiowithings/default.nix
-+++ b/pkgs/development/python-modules/aiowithings/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiowithings";
--  version = "0.4.4";
-+  version = "1.0.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "joostlek";
-     repo = "python-withings";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-YmTYwj3Udo1Pev25LLvY7757BR0h44aefqIe8b8FlTc=";
-+    hash = "sha256-3necwO/EpjWD1fAItqsZJKgv0CIBklxcM1jNRPxhSVY=";
-   };
- 
-   postPatch = ''
+I believe it's not related to a systemd update since I can reproduce it by running the same command again without an actual system upgrade.

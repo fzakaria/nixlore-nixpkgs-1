@@ -1,22 +1,15 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] todoman: apply upstream patch
-Date: Sun, 22 Oct 2023 16:53:02 +0000
-Message-ID: <262760.c1774142695@nixpkgs.nixlore.dev>
-In-Reply-To: <262760@nixpkgs.nixlore.dev>
-References: <262760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.openllm-core: 0.3.4 -> 0.3.9; disable time-sensitive checks
+Date: Sun, 22 Oct 2023 16:58:51 +0000
+Message-ID: <262692.merged.1697993931@nixpkgs.nixlore.dev>
+In-Reply-To: <262692@nixpkgs.nixlore.dev>
+References: <262692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262760#issuecomment-1774142695
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262692
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-
-Result of `nixpkgs-review pr 262760` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-2 packages built:
-
-- todoman
-- todoman.dist
+Merged into master as 437e11619ff4ebcd31599188c7b25288d3431773.

@@ -1,25 +1,21 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: systemctl-tui (rust)
-Date: Sun, 22 Oct 2023 15:36:37 +0000
-Message-ID: <262762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lomiri.deviceinfo: 0.2.0 -> 0.2.1
+Date: Sun, 22 Oct 2023 15:38:55 +0000
+Message-ID: <262619.c1774126195@nixpkgs.nixlore.dev>
+In-Reply-To: <262619@nixpkgs.nixlore.dev>
+References: <262619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262762
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262619#issuecomment-1774126195
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 262619` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-"A fast, simple TUI for interacting with systemd services and their logs"
+  3 packages built:
 
-**Metadata**
-
-* homepage URL: https://crates.io/crates/systemctl-tui
-* source URL: https://github.com/rgwood/systemctl-tui
-* license: mit
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/262762
+- lomiri.deviceinfo
+- lomiri.deviceinfo.bin
+- lomiri.deviceinfo.dev

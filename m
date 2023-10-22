@@ -1,90 +1,55 @@
-From: "Elliot" <hack00mind@gmail.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] v2raya: 2.0.5 -> 2.2.4
-Date: Sun, 22 Oct 2023 00:39:48 +0000
-Message-ID: <262647.patch.dfcfab99863c@nixpkgs.nixlore.dev>
-In-Reply-To: <262647@nixpkgs.nixlore.dev>
-References: <262647@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Documentation for the builders (renamed: build helpers)
+Date: Sun, 22 Oct 2023 00:41:34 +0000
+Message-ID: <262648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262647/commits/dfcfab99863cfe3b64c24248b48e0237dfc47c29
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262648
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/v2rayA/v2rayA/compare/v2.0.5...v2.2.4
+## Description of changes
 
-This fixes startup issue with go 1.21, see upstream issue 1017.
+In Nixpkgs, we have several functions that helps defining a derivation. Such function is currently called "builders", and are document in the [Builders](https://nixos.org/manual/nixpkgs/unstable/#part-builders) part in the Nixpkgs manual.
 
-Co-authored-by: Bobby Rong <rjl931189261@126.com>
+This PR aims to
+
+1. Define and introduce the builders in the Nixpkgs manual.
+2. Properly document the function-based attribute recursion (`finalAttrs: { }`) to distinguish it from the recursive attribute (`rec { }`).
+3. ~~Document the new approach to define a builder that supports function-based attribute recursion and add such support to existing builder implementations through `lib.extendMkDerivation` and `lib.extendMkDerivationModified` introduced in #234651.~~ (Split out of this PR)
+3. Discuss if we wouldike to rename the term "builder" to something else. (Previous discussion: https://github.com/NixOS/nixpkgs/pull/234651#discussion_r1210849842) (candidate: build helper)
+
+This PR also
+* Moves Nixpkgs manual section `darwin.linux-builder` from chapter Special build helper to chapter Packages, and emphasize that it is about *remote builder* bootstrap instead of build helpers.
+* Moves `doc/build-helpers/packages/` -> `doc/packages/` to make it parallel to `doc/hooks/` and prepare for future migration. (The Packages chapter is mostly not about build helpers.)
+
+Closes #235858
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/networking/v2raya/default.nix  | 13 ++++++++-----
- pkgs/tools/networking/v2raya/package.json |  3 +++
- 2 files changed, 11 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/tools/networking/v2raya/default.nix b/pkgs/tools/networking/v2raya/default.nix
-index a2d539326e3c..c861fd68c8bd 100644
---- a/pkgs/tools/networking/v2raya/default.nix
-+++ b/pkgs/tools/networking/v2raya/default.nix
-@@ -11,13 +11,13 @@
- }:
- let
-   pname = "v2raya";
--  version = "2.0.5";
-+  version = "2.2.4";
- 
-   src = fetchFromGitHub {
-     owner = "v2rayA";
-     repo = "v2rayA";
-     rev = "v${version}";
--    hash = "sha256-oMH4FutgI5mLz2sxDdPFUyDd80xT32r51HEQYhhnvcU=";
-+    hash = "sha256-X2fCp9uVdt7fIW1C/tdRK1Tmr8mq6VBk6UBnt99E+1c=";
-     postFetch = "sed -i -e 's/npmmirror/yarnpkg/g' $out/gui/yarn.lock";
-   };
-   guiSrc = "${src}/gui";
-@@ -30,17 +30,20 @@ let
- 
-     offlineCache = fetchYarnDeps {
-       yarnLock = "${guiSrc}/yarn.lock";
--      sha256 = "sha256-hVtETKhG9kX/4a4uO/aQ9sN2eTF6aAYaKDSHJIa0eWQ=";
-+      sha256 = "sha256-pB0B5Iy6dLfU5CL2E9OBQGJKLJqYQRwPxx9aaCDg1Qk=";
-     };
- 
-     buildPhase = ''
--      export NODE_OPTIONS=--openssl-legacy-provider
-+      runHook preBuild
-       OUTPUT_DIR=$out yarn --offline build
-+      runHook postBuild
-     '';
- 
-     configurePhase = ''
-+      runHook preConfigure
-       cp -r $node_modules node_modules
-       chmod +w node_modules
-+      runHook postConfigure
-     '';
- 
-     distPhase = "true";
-@@ -59,7 +62,7 @@ buildGoModule {
-   inherit pname version;
- 
-   src = "${src}/service";
--  vendorHash = "sha256-nI+nqftJybAGcHCTMVjYPuLHxqE/kyjUzkspnkzUi+g=";
-+  vendorHash = "sha256-lK6oTI9o8oLXPPMFO/Q97tIsdRd9smUk1v7GwwCFitg=";
- 
-   ldflags = [
-     "-s"
-diff --git a/pkgs/tools/networking/v2raya/package.json b/pkgs/tools/networking/v2raya/package.json
-index 55c1c4705660..3886aaa1616c 100644
---- a/pkgs/tools/networking/v2raya/package.json
-+++ b/pkgs/tools/networking/v2raya/package.json
-@@ -8,6 +8,9 @@
-     "build": "vue-cli-service build",
-     "lint": "vue-cli-service lint"
-   },
-+  "resolutions": {
-+    "@achrinza/node-ipc": "^10.1.9"
-+  },
-   "dependencies": {
-     "@mdi/font": "^5.8.55",
-     "@nuintun/qrcode": "^3.3.0",
+GitHub: https://github.com/NixOS/nixpkgs/pull/262648
+base-commit: 2962158b12ccfaec9fc37562f66a1c7f95e1c82e

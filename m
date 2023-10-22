@@ -1,60 +1,42 @@
-From: "Azat Bahawi" <azat@bahawi.net>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gzdoom: fix desktop item
-Date: Sun, 22 Oct 2023 15:48:34 +0000
-Message-ID: <262766.patch.5cee55a7fe16@nixpkgs.nixlore.dev>
-In-Reply-To: <262766@nixpkgs.nixlore.dev>
-References: <262766@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iproute2: stateless configuration
+Date: Sun, 22 Oct 2023 15:50:15 +0000
+Message-ID: <262767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262766/commits/5cee55a7fe1674ac45d9306721d8f802fdb174f5
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262767
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/doom-ports/gzdoom/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/games/doom-ports/gzdoom/default.nix b/pkgs/games/doom-ports/gzdoom/default.nix
-index 4d737c649334..b8d273c54357 100644
---- a/pkgs/games/doom-ports/gzdoom/default.nix
-+++ b/pkgs/games/doom-ports/gzdoom/default.nix
-@@ -10,6 +10,7 @@
- , fluidsynth
- , game-music-emu
- , gtk3
-+, imagemagick
- , libGL
- , libjpeg
- , libsndfile
-@@ -41,6 +42,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [
-     cmake
-     copyDesktopItems
-+    imagemagick
-     makeWrapper
-     ninja
-     pkg-config
-@@ -81,6 +83,8 @@ stdenv.mkDerivation rec {
-       name = "gzdoom";
-       exec = "gzdoom";
-       desktopName = "GZDoom";
-+      comment = meta.description;
-+      icon = "gzdoom";
-       categories = [ "Game" ];
-     })
-   ];
-@@ -88,6 +92,12 @@ stdenv.mkDerivation rec {
-   postInstall = ''
-     mv $out/bin/gzdoom $out/share/games/doom/gzdoom
-     makeWrapper $out/share/games/doom/gzdoom $out/bin/gzdoom
-+
-+    for size in 16 24 32 48 64 128; do
-+      mkdir -p $out/share/icons/hicolor/"$size"x"$size"/apps
-+      convert -background none -resize "$size"x"$size" $src/src/win32/icon1.ico -flatten \
-+        $out/share/icons/hicolor/"$size"x"$size"/apps/gzdoom.png
-+    done;
-   '';
- 
-   meta = with lib; {
+Fixes https://github.com/NixOS/nixpkgs/issues/263445
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262767
+base-commit: c8c3423a38e672dd2fd63e9ccfb372639a63ca27

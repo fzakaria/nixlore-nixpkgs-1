@@ -1,31 +1,35 @@
 From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/18] tacacsplus: sha256 -> hash
-Date: Sun, 22 Oct 2023 19:53:01 +0000
-Message-ID: <262801.patch.99b226d36f08@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/18] blflash: sha256 -> hash
+Date: Sun, 22 Oct 2023 19:53:02 +0000
+Message-ID: <262801.patch.08ecf88194b5@nixpkgs.nixlore.dev>
 In-Reply-To: <262801@nixpkgs.nixlore.dev>
 References: <262801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262801/commits/99b226d36f08959683c4b0103fded4a7393f3cb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262801/commits/08ecf88194b5f3ac2a91c06b625a36d30b61ece7
 X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/tacacsplus/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/misc/blflash/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/tacacsplus/default.nix b/pkgs/servers/tacacsplus/default.nix
-index 9acba4631025..7761695042f4 100644
---- a/pkgs/servers/tacacsplus/default.nix
-+++ b/pkgs/servers/tacacsplus/default.nix
-@@ -6,7 +6,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "ftp://ftp.shrubbery.net/pub/tac_plus/tacacs-F${version}.tar.gz";
--    sha256 = "17i18z3s58c8yy8jxp01q3hzz5nirs4cjxms18zzkli6ip4jszql";
-+    hash = "sha256-FH8tyY0m0vk/Crp2yYjO0Zb/4cAB3C6R94ihosdHIZ4=";
+diff --git a/pkgs/tools/misc/blflash/default.nix b/pkgs/tools/misc/blflash/default.nix
+index 8cb5d6fcba11..db243a185f97 100644
+--- a/pkgs/tools/misc/blflash/default.nix
++++ b/pkgs/tools/misc/blflash/default.nix
+@@ -8,10 +8,10 @@ rustPlatform.buildRustPackage rec {
+     owner = "spacemeowx2";
+     repo = "blflash";
+     rev = "v${version}";
+-    sha256 = "sha256-lv5bUbq5AnZVeR8V0A4pamY9ZIQAhLmvZEr+CRMPcj0=";
++    hash = "sha256-lv5bUbq5AnZVeR8V0A4pamY9ZIQAhLmvZEr+CRMPcj0=";
    };
  
-   nativeBuildInputs = [ flex bison ];
+-  cargoSha256 = "sha256-NRBW2rGrtEmmxONTpCM1D+o5HtnLjp175Sq9+aCp7ZE=";
++  cargoHash = "sha256-NRBW2rGrtEmmxONTpCM1D+o5HtnLjp175Sq9+aCp7ZE=";
+ 
+   meta = with lib; {
+     description = "An bl602 serial flasher written in Rust";

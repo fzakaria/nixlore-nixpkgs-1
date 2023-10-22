@@ -1,44 +1,39 @@
-From: "siph" <siph@users.noreply.github.com>
+From: "siph" <dawkins.chris.dev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nu_scripts: unstable-2023-10-07 -> unstable-2023-10-19
-Date: Sun, 22 Oct 2023 00:52:36 +0000
-Message-ID: <262649@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nu_scripts: unstable-2023-10-07 -> unstable-2023-10-19
+Date: Sun, 22 Oct 2023 00:52:37 +0000
+Message-ID: <262649.patch.4a73af648282@nixpkgs.nixlore.dev>
+In-Reply-To: <262649@nixpkgs.nixlore.dev>
+References: <262649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262649/commits/4a73af6482825f423d477d8286d1f23d00c33995
 X-GitHub-Login: siph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-For compatibility with the latest Nushell release.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-@CardboardTurkey
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262649
-base-commit: 8dfad603247387df1df4826b8bea58efc5d012d8
+ pkgs/shells/nushell/nu_scripts/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/shells/nushell/nu_scripts/default.nix b/pkgs/shells/nushell/nu_scripts/default.nix
+index 8643faccd8ff..5aa0adae6ebb 100644
+--- a/pkgs/shells/nushell/nu_scripts/default.nix
++++ b/pkgs/shells/nushell/nu_scripts/default.nix
+@@ -6,13 +6,13 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "nu_scripts";
+-  version = "unstable-2023-10-07";
++  version = "unstable-2023-10-19";
+ 
+   src = fetchFromGitHub {
+     owner = "nushell";
+     repo = pname;
+-    rev = "85da8c2fb5967a7f575d8f63ebeb8d49d36fc139";
+-    hash = "sha256-tT/BTnIXEgcMoyfujzWMFlOM7EclWT9LL/dt5jj7Y2M=";
++    rev = "7b2856ddff8afac538d826df4abc08325c4be39d";
++    hash = "sha256-9OFKtaADDV5I5Yu0sCfQABAmf8yqwX2QwDhPPkh5BEo=";
+   };
+ 
+   installPhase = ''

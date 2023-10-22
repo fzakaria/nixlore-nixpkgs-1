@@ -1,23 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-tmpfiles: add settings option
-Date: Sun, 22 Oct 2023 22:38:39 +0000
-Message-ID: <262731.rc1367980941@nixpkgs.nixlore.dev>
-In-Reply-To: <262731.rc1367895572@nixpkgs.nixlore.dev>
-References: <262731@nixpkgs.nixlore.dev> <262731.rc1367895572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doggo: 0.5.5 -> 0.5.7 and migrate to by-name
+Date: Sun, 22 Oct 2023 22:41:01 +0000
+Message-ID: <262761.merged.1698014461@nixpkgs.nixlore.dev>
+In-Reply-To: <262761@nixpkgs.nixlore.dev>
+References: <262761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262731#discussion_r1367980941
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262761
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd/tmpfiles.nix b/nixos/modules/system/boot/systemd/tmpfiles.nix
-> @@ -20,6 +20,59 @@ in
->        '';
->      };
->  
-> +    systemd.tmpfiles.settings = mkOption {
-> +      description = ''
-
-Just extended it (with @lassulus permission)!
+Merged into master as 3e88ccf0036828b4b371f3e2c9690705b6868d91.

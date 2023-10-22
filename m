@@ -1,17 +1,21 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spell-checking does not work
-Date: Sun, 22 Oct 2023 18:43:21 +0000
-Message-ID: <262764.c1774168620@nixpkgs.nixlore.dev>
-In-Reply-To: <262764@nixpkgs.nixlore.dev>
-References: <262764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/forgejo: work around permissions error on `postgresql_15`
+Date: Sun, 22 Oct 2023 18:44:18 +0000
+Message-ID: <262741.r1691476057@nixpkgs.nixlore.dev>
+In-Reply-To: <262741@nixpkgs.nixlore.dev>
+References: <262741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262764#issuecomment-1774168620
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262741#pullrequestreview-1691476057
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Doesn't just affect LO, spell checking doesn't really work on gnome-text-editor either.
+Approved.
 
-I can't seem to replicate this. `gnome-text-editor` works fine for me (on nixos stable and unstable, and also nixpkgs unstable). Can you provide a screenshot of spell checking failing on gnome-text-editor (with the appropriate file type showing)?
+We're defaulting to a new major version of postgres, so close before release? That's an interesting maintenance choice ...
+
+Thanks for catching this right away!
+
+Reviewed-by: bendlas <bendlas@users.noreply.github.com>

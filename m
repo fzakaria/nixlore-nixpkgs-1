@@ -1,15 +1,15 @@
-From: "fabianhauser" <fabianhauser@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkd: add netdev bridge config section
-Date: Sun, 22 Oct 2023 18:02:17 +0000
-Message-ID: <261726.c1774159217@nixpkgs.nixlore.dev>
-In-Reply-To: <261726@nixpkgs.nixlore.dev>
-References: <261726@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_paho-mqtt-c:_1.3.12_=E2=86=92_1.3.13?=
+Date: Sun, 22 Oct 2023 18:17:18 +0000
+Message-ID: <262055.merged.1697998638@nixpkgs.nixlore.dev>
+In-Reply-To: <262055@nixpkgs.nixlore.dev>
+References: <262055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261726#issuecomment-1774159217
-X-GitHub-Login: fabianhauser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262055
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I meant to link [systemd-networkd-dhcpserver.nix](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/systemd-networkd-dhcpserver.nix#L33) which creates a bridge :slightly_smiling_face:
+Merged into master as deb0e56ac42890cfc975f9ed33e3535037a80369.

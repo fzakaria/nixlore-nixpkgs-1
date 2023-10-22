@@ -1,42 +1,46 @@
-From: "Konstantin Alekseev" <mail@kalekseev.com>
+From: "eliandoran" <eliandoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.jedi-language-server: 0.41.0 -> 0.41.2-dev
-Date: Sun, 22 Oct 2023 12:14:47 +0000
-Message-ID: <262733.patch.074f0637a882@nixpkgs.nixlore.dev>
-In-Reply-To: <262733@nixpkgs.nixlore.dev>
-References: <262733@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.svelte.svelte-vscode: 107.4.3 -> 107.12.0
+Date: Sun, 22 Oct 2023 12:16:43 +0000
+Message-ID: <262734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262733/commits/074f0637a882d08cf96949fb7b67c72d7ad4311c
-X-GitHub-Login: kalekseev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262734
+X-GitHub-Login: eliandoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/jedi-language-server/default.nix         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/jedi-language-server/default.nix b/pkgs/development/python-modules/jedi-language-server/default.nix
-index 10969de0673e..fca4a554d328 100644
---- a/pkgs/development/python-modules/jedi-language-server/default.nix
-+++ b/pkgs/development/python-modules/jedi-language-server/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "jedi-language-server";
--  version = "0.41.0";
-+  version = "0.41.1-unstable-2023-10-04";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -24,8 +24,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "pappasam";
-     repo = pname;
--    rev = "refs/tags/v${version}";
--    hash = "sha256-1ujEhoxWcCM1g640aLE60YGiNQLB+G7t7oLVZXW8AMM=";
-+    rev = "c4c470cff67e54593a626b22d1b6b05e56fde3a3";
-+    hash = "sha256-qFBni97B/GkabbznnZtWTG4dCHFkOx5UQjuevxq+Uvo=";
-   };
- 
-   pythonRelaxDeps = [
+The old version (107.4.3) from May 9th would not work properly with a new Svelte project, failing with:
+```
+Cannot find module '/home/elian/Projects/toolkit/node_modules/svelte/compiler'
+```
+Updating the extension to 107.12.0 (from 2 weeks ago) seems to do the trick.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262734
+base-commit: a662970807f39915ced83824d5b40b3cb3a2ec8f

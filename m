@@ -1,27 +1,27 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages.rocprofiler: fix rocprof and rocprofv2
-Date: Sun, 22 Oct 2023 19:59:27 +0000
-Message-ID: <262798.rc1367961619@nixpkgs.nixlore.dev>
-In-Reply-To: <262798.rc1367961180@nixpkgs.nixlore.dev>
-References: <262798@nixpkgs.nixlore.dev> <262798.rc1367961180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vesktop: 0.3.3 -> 0.4.1
+Date: Sun, 22 Oct 2023 20:00:00 +0000
+Message-ID: <262652.rc1367961683@nixpkgs.nixlore.dev>
+In-Reply-To: <262652.rc1367878188@nixpkgs.nixlore.dev>
+References: <262652@nixpkgs.nixlore.dev> <262652.rc1367878188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262798#discussion_r1367961619
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262652#discussion_r1367961683
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocm-modules/5/rocprofiler/default.nix b/pkgs/development/rocm-modules/5/rocprofiler/default.nix
-> @@ -79,16 +93,31 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/by-name/ve/vesktop/package.nix b/pkgs/by-name/ve/vesktop/package.nix
+> @@ -92,7 +94,12 @@ stdenv.mkDerivation rec {
 > [...]
-> +      --replace "\$ROCM_DIR/lib/rocprofiler" "\$ROCPROFILER_DIR/lib/rocprofiler" \
-> +      --replace "\$ROCM_DIR/libexec/rocprofiler" "\$ROCPROFILER_DIR/libexec/rocprofiler"
-> +
-> +    substituteInPlace tests-v2/featuretests/profiler/CMakeLists.txt \
-> +      --replace "--build-id=sha1" "--build-id=sha1 --rocm-path=${clr} --rocm-device-lib-path=${rocm-device-libs}/amdgcn/bitcode"
-> +
-> +    substituteInPlace test/CMakeLists.txt \
-> +      --replace "\''${ROCM_ROOT_DIR}/amdgcn/bitcode" "${rocm-device-libs}/amdgcn/bitcode"
+>      let
+> -      libPath = lib.makeLibraryPath [ pipewire ];
+> +      # this is mainly required for venmic
+> +      libPath = lib.makeLibraryPath [
+> +        libpulseaudio
+> +        pipewire
+> +        gcc13Stdenv.cc.cc.lib
+> +      ];
 
-I'm hesitant to use a patch for the shell scripts.
+i think a future pr would be a good idea. i'll change the platforms and broken status for this pr until we can get everything resolved

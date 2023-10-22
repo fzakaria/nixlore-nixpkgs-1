@@ -1,15 +1,21 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.05] samba: 4.17.10 -> 4.17.12
-Date: Sun, 22 Oct 2023 00:35:46 +0000
-Message-ID: <261242.c1773956556@nixpkgs.nixlore.dev>
-In-Reply-To: <261242@nixpkgs.nixlore.dev>
-References: <261242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Unbreak cabal-plan-bounds on 9.6, add myself as maintainer
+Date: Sun, 22 Oct 2023 01:03:40 +0000
+Message-ID: <261261.c1773960623@nixpkgs.nixlore.dev>
+In-Reply-To: <261261@nixpkgs.nixlore.dev>
+References: <261261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261242#issuecomment-1773956556
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261261#issuecomment-1773960623
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review` reveals no new failures, macos 10.15 & nixos x86_64
+Sorry, for not reacting earlier.
+unmarkBroken is more of a tool for downstream users, we use it rarely in nixpkgs.
+
+The workflow here is: 
+1. Remove the package names from our broken.yaml file.
+2. Run maintainers/scripts/haskell/regenerate-hackage-packages.sh
+3. To fit the contributors guide prefix your commit with "haskellPackages.cabal-plan-bounds" or something similar.

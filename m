@@ -1,46 +1,107 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "Ryan Hendrickson" <ryan.hendrickson@alum.mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maptool: fix JS (extract application JARs from package)
-Date: Sun, 22 Oct 2023 00:58:59 +0000
-Message-ID: <262650@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maptool: extract application JARs from package
+Date: Sun, 22 Oct 2023 00:59:00 +0000
+Message-ID: <262650.patch.d768bf69a1ee@nixpkgs.nixlore.dev>
+In-Reply-To: <262650@nixpkgs.nixlore.dev>
+References: <262650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262650/commits/d768bf69a1ee47c8483273b9373763f88d434eb3
 X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Extract application JARs from package instead of using the uber-JAR release.
+... instead of using the uber-JAR release.
 
-Packing the JARs together causes the JavaScript macro functionality not to work, as the scripting interface uses a ServiceLoader to find language providers via text file resources that share a common name. With one file per JAR, this works great. When multiple files with the same name are in one uber-JAR, all but one of them are shadowed, and the JavaScript language provider was getting lost.
-
-## Description of changes
-
-Resolves #246830.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Packing the JARs together causes the JavaScript macro functionality not
+to work, as the scripting interface uses a ServiceLoader to find
+language providers via text file resources that share a common name.
+With one file per JAR, this works great. When multiple files with the
+same name are in one uber-JAR, all but one of them are shadowed, and
+the JavaScript language provider was getting lost.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262650
-base-commit: 4f36fbeb7cfe125375e34944318316338d81b180
+ pkgs/games/maptool/default.nix | 36 +++++++++++++++++++---------------
+ 1 file changed, 20 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/games/maptool/default.nix b/pkgs/games/maptool/default.nix
+index eed8bac656be..d5fcbc47529b 100644
+--- a/pkgs/games/maptool/default.nix
++++ b/pkgs/games/maptool/default.nix
+@@ -13,15 +13,10 @@
+ let
+   pname = "maptool";
+   version = "1.13.2";
+-  repoBase = "https://github.com/RPTools/${pname}";
++  repoBase = "https://github.com/RPTools/maptool";
+   src = fetchurl {
+-    url = "${repoBase}/releases/download/${version}/MapTool-${version}.jar";
+-    hash = "sha256-14ULI1OAk0V4DqiL5IF7DK6pw0NRfmU+omrFP72PblA=";
+-  };
+-
+-  icon = fetchurl {
+-    url = "https://raw.githubusercontent.com/RPTools/${pname}/${version}/package/linux/MapTool.png";
+-    hash = "sha256-xkVYjMprTanHu8r4b9PHORI8E1aJp+9KDSP5mqCE8ew=";
++    url = "${repoBase}/releases/download/${version}/maptool-${version}-x86_64.pkg.tar.zst";
++    hash = "sha256-Ntmro+t4qpP5BXW20t97ki0wt2NKaK5yQarsxDEKbb0=";
+   };
+ 
+   meta = with lib; {
+@@ -33,17 +28,20 @@ let
+     ];
+     license = licenses.agpl3;
+     maintainers = with maintainers; [ rhendric ];
++    platforms = [ "x86_64-linux" ];
+   };
+ 
+   javafxModules = [ "base" "controls" "media" "swing" "web" "fxml" "graphics" ];
+ 
++  appClasspath = "share/${pname}";
++
+   classpath =
+     lib.concatMap (mod: [
+       "${openjfx}/modules_src/javafx.${mod}/module-info.java"
+       "${openjfx}/modules/javafx.${mod}"
+       "${openjfx}/modules_libs/javafx.${mod}"
+     ]) javafxModules ++
+-    [ src ];
++    [ "$out/${appClasspath}/*" ];
+ 
+   jvmArgs = [
+     "-cp" (lib.concatStringsSep ":" classpath)
+@@ -76,6 +74,7 @@ stdenvNoCC.mkDerivation {
+   inherit pname version src meta;
+ 
+   dontUnpack = true;
++  dontConfigure = true;
+   dontBuild = true;
+   dontWrapGApps = true;
+ 
+@@ -99,15 +98,20 @@ stdenvNoCC.mkDerivation {
+   installPhase = ''
+     runHook preInstall
+ 
+-    mkdir -p $out/bin
+-    makeWrapper ${jre}/bin/java $out/bin/${binName} \
+-      "''${gappsWrapperArgs[@]}" \
+-      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ ffmpeg ]} \
+-      --add-flags '${lib.concatStringsSep " " jvmArgs} net.rptools.maptool.client.LaunchInstructions'
++    dest=$out/${appClasspath}
++    install -dm755 "$dest"
++    bsdtar -xf "$src" -C "$dest" --strip-components 4 opt/maptool/lib/app/{'*.jar',readme}
+ 
+     dest=$out/share/icons/hicolor/256x256/apps
+-    mkdir -p "$dest"
+-    ln -s ${icon} "$dest/${rdnsName}.png"
++    install -dm755 "$dest"
++    bsdtar -xOf "$src" opt/maptool/lib/MapTool.png > "$dest"/${rdnsName}.png
++
++    dest=$out/bin
++    install -dm755 "$dest"
++    makeWrapper ${jre}/bin/java "$dest"/${binName} \
++      "''${gappsWrapperArgs[@]}" \
++      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ ffmpeg ]} \
++      --add-flags "${lib.concatStringsSep " " jvmArgs} net.rptools.maptool.client.LaunchInstructions"
+ 
+     runHook postInstall
+   '';

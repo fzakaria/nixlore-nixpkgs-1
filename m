@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-mit: 5.12.162 -> 5.12.163
-Date: Sun, 22 Oct 2023 00:12:40 +0000
-Message-ID: <262643@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-mit: 5.12.162 -> 5.12.163
+Date: Sun, 22 Oct 2023 00:12:41 +0000
+Message-ID: <262643.patch.680dbd84aa84@nixpkgs.nixlore.dev>
+In-Reply-To: <262643@nixpkgs.nixlore.dev>
+References: <262643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262643/commits/680dbd84aa84ab78d49fe32d7e73b7ccf1469079
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,32 +15,33 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/PurpleBooth/git-mit/compare/v5.12.162...v5.12.163
 
 Changelog: https://github.com/PurpleBooth/git-mit/releases/tag/v5.12.163
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262643
-base-commit: 9aa726b4481455bc8508e2721b0ee183e1ff7e47
+ pkgs/applications/version-management/git-mit/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-mit/default.nix b/pkgs/applications/version-management/git-mit/default.nix
+index f53f021a80c0..bc51f3175e0c 100644
+--- a/pkgs/applications/version-management/git-mit/default.nix
++++ b/pkgs/applications/version-management/git-mit/default.nix
+@@ -10,7 +10,7 @@
+ }:
+ 
+ let
+-  version = "5.12.162";
++  version = "5.12.163";
+ in
+ rustPlatform.buildRustPackage {
+   pname = "git-mit";
+@@ -20,10 +20,10 @@ rustPlatform.buildRustPackage {
+     owner = "PurpleBooth";
+     repo = "git-mit";
+     rev = "v${version}";
+-    hash = "sha256-qwnzq1CKo7kJXITpPjKAhk1dbGSj6TXat7ioP7o3ifg=";
++    hash = "sha256-Vntwh3YVi6W5eoO0lgMkwMu6EhNhtZDSrkoIze8gBDs=";
+   };
+ 
+-  cargoHash = "sha256-AGE+zA5DHabqgzCC/T1DDG9bGPciSdl1euZbbCeKPzQ=";
++  cargoHash = "sha256-l+fABvV3nBTUqd6oA6/b7mHIi9LObrsL7beEEveKxgU=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 

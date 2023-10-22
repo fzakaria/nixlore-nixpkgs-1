@@ -1,25 +1,27 @@
-From: "pdg137" <pdg137@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Draft: discourse 3.1.0 backport to nixos-23.05
-Date: Sun, 22 Oct 2023 16:18:23 +0000
-Message-ID: <262450.c1774134914@nixpkgs.nixlore.dev>
-In-Reply-To: <262450@nixpkgs.nixlore.dev>
-References: <262450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haproxy: 2.9.2 -> 2.9.3; Enable QUIC support
+Date: Sun, 22 Oct 2023 16:38:19 +0000
+Message-ID: <262401.rc1367934259@nixpkgs.nixlore.dev>
+In-Reply-To: <262401.r1691460942@nixpkgs.nixlore.dev>
+References: <262401@nixpkgs.nixlore.dev> <262401.r1691460942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262450#issuecomment-1774134914
-X-GitHub-Login: pdg137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262401#discussion_r1367934259
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @TheNeikos, I applied those commits and I think that gets me further.
+> diff --git a/pkgs/development/libraries/wolfssl/default.nix b/pkgs/development/libraries/wolfssl/default.nix
+> @@ -6,73 +6,102 @@
+> [...]
+> -    patchShebangs ./scripts
+> -    # ocsp tests require network access
+> -    sed -i -e '/ocsp\.test/d' -e '/ocsp-stapling\.test/d' scripts/include.am
+> -    # ensure test detects musl-based systems too
+> -    substituteInPlace scripts/ocsp-stapling2.test \
+> -      --replace '"linux-gnu"' '"linux-"'
+> -  '';
+> +  buildWolfSSL =
 
-However now the tests freeze on the "building discourse-assets-3.1.0" step like this:
-```
-$ nix build -v -f. nixosTests.discourse
-...
-building '/nix/store/yny7adpfvnhv9j5a5f7cfap7qasvx6g0-discourse-assets-3.1.0.drv'...
-[1/252/277 built, 260 copied (960.5/961.9 MiB), 259.5 MiB DL] building discourse-assets-3.1.0 (buildPhase):     from /nix/store/x2v29wk5sdpsrn0vcna09rq30v0kijsz-ruby3.2.2-sass-embedded-1.64.1/lib/ruby/gems/3.2.0/gems/sass-embedded-1.64.1/lib/sass/embedded/dispatcher.rb:18:in `block in initialize'
-```
-
-Is this another obvious problem, or is there a way to get more debugging output from these commands?
+Why do we need this helper? We only have one version and people can use overrideAttrs.

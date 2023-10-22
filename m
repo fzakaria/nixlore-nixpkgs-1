@@ -1,30 +1,28 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: add some missing `runHook`s in `pkgs/tools`
-Date: Sun, 22 Oct 2023 22:52:53 +0000
-Message-ID: <262416.c1774222194@nixpkgs.nixlore.dev>
-In-Reply-To: <262416@nixpkgs.nixlore.dev>
-References: <262416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Meson: refactor
+Date: Sun, 22 Oct 2023 23:34:15 +0000
+Message-ID: <262368.rc1367990859@nixpkgs.nixlore.dev>
+In-Reply-To: <262368.rc1367820933@nixpkgs.nixlore.dev>
+References: <262368@nixpkgs.nixlore.dev> <262368.rc1367820933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262416#issuecomment-1774222194
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262368#discussion_r1367990859
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please target staging, also splitting this into multiple commits makes it easier to revert on a granular level. Something i cooked up, untested:
->
-> ```shell
-> nix-env -f "." -I nixpkgs="." -qa --meta --json --show-trace --arg config "import ./pkgs/top-level/packages-config.nix" >packages.json
-> 
-> jq <packages.json 'to_entries[] | select(.value.meta.position) | "\(.key):\(.value.meta.position)"' | 
-> while IFS=: read attrpath fname line col; do 
->     git diff "$fname" &>/dev/null || continue
->     git add "${fname}"
->     git commit -m "${attrpath}: did a thing"
-> done
-> ```
-It shouldn't be split, just make a new commit fixing the issue if there's one.
-Simple treewides are one commit.
+> diff --git a/pkgs/by-name/me/meson/setup-hook.sh b/pkgs/by-name/me/meson/setup-hook.sh
+> @@ -52,16 +64,18 @@ mesonCheckPhase() {
+>  mesonInstallPhase() {
+>      runHook preInstall
+>  
+> -    # shellcheck disable=SC2086
+> -    local flagsArray=($mesonInstallFlags "${mesonInstallFlagsArray[@]}")
+> +    local flagsArray=()
+> +
+> +    flagsArray+=($mesonInstallFlags "${mesonInstallFlagsArray[@]}")
 
-Splitting would add 632 sameish commits doing a small edit which isn't nice.
+Future-proof.
+
+The `$meson...` vars should be added last, and when in the future they change it can be done easier.

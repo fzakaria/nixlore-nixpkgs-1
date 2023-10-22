@@ -1,144 +1,44 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] argyllcms: 3.0.0 -> 3.0.2
-Date: Sun, 22 Oct 2023 08:58:32 +0000
-Message-ID: <262691.c1774037177@nixpkgs.nixlore.dev>
-In-Reply-To: <262691@nixpkgs.nixlore.dev>
-References: <262691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python311Packages.openllm-core: 0.3.4 -> 0.3.9; disable time-sensitive checks
+Date: Sun, 22 Oct 2023 09:00:22 +0000
+Message-ID: <262692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262691#issuecomment-1774037177
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262692
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 262691` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  1 package marked as broken and skipped:
+Diff: https://github.com/bentoml/OpenLLM/compare/refs/tags/v0.3.4...v0.3.9
 
-- gnomeExtensions.easyScreenCast
+Changelog: https://github.com/bentoml/OpenLLM/blob/refs/tags/v0.3.9/CHANGELOG.md
 
-  6 packages failed to build:
+## Things done
 
-- displaycal
-- displaycal.dist
-- pantheon.elementary-greeter
-- pantheon.switchboard-with-plugs
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-with-indicators
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  113 packages built:
-
-- adapta-gtk-theme
-- argyllcms
-- budgie.budgie-control-center
-- budgie.budgie-control-center.debug
-- budgie.budgie-desktop
-- budgie.budgie-desktop-with-plugins
-- budgie.budgie-gsettings-overrides
-- budgie.magpie
-- budgie.magpie.debug
-- budgie.magpie.dev
-- budgie.magpie.devdoc
-- budgiePlugins.budgie-analogue-clock-applet
-- budgiePlugins.budgie-user-indicator-redux
-- cinnamon.cinnamon-common
-- cinnamon.cinnamon-control-center
-- cinnamon.cinnamon-gsettings-overrides
-- cinnamon.cinnamon-screensaver
-- cinnamon.cinnamon-session
-- cinnamon.cinnamon-settings-daemon
-- cinnamon.cinnamon-settings-daemon.dev
-- colord
-- colord-gtk
-- colord-gtk.dev
-- colord-gtk.devdoc
-- colord-gtk4
-- colord-gtk4.dev
-- colord-gtk4.devdoc
-- colord.dev
-- colord.devdoc
-- colord.installedTests
-- colord.man
-- darktable
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- eolie
-- fwupd
-- fwupd.debug
-- fwupd.dev
-- fwupd.devdoc
-- fwupd.installedTests
-- fwupd.lib
-- fwupd.man
-- gnome-browser-connector
-- gnome-firmware
-- gnome.gnome-color-manager
-- gnome.gnome-control-center
-- gnome.gnome-control-center.debug
-- gnome.gnome-disk-utility
-- gnome.gnome-session
-- gnome.gnome-session.debug
-- gnome.gnome-session.sessions
-- gnome.gnome-settings-daemon
-- gnome.gnome-settings-daemon43
-- gnome.gnome-shell
-- gnome.gnome-shell.debug
-- gnome.gnome-shell.devdoc
-- gnome.gnome-software
-- gnome.gnome-terminal
-- gnome.gnome-tweaks
-- gnome.gpaste
-- gnome.mutter
-- gnome.mutter.debug
-- gnome.mutter.dev
-- gnome.mutter.devdoc
-- gnome.mutter.man
-- gnome.mutter43
-- gnome.mutter43.debug
-- gnome.mutter43.dev
-- gnome.mutter43.devdoc
-- gnome.mutter43.man
-- gnome.nixos-gsettings-overrides
-- gnome.simple-scan
-- gnomeExtensions.gsconnect
-- gnomeExtensions.gsconnect.installedTests
-- gnomeExtensions.system-monitor
-- libsForQt5.discover
-- libsForQt5.kinfocenter
-- mojave-gtk-theme
-- monitor
-- pantheon.elementary-gsettings-schemas
-- pantheon.elementary-onboarding
-- pantheon.elementary-session-settings
-- pantheon.elementary-settings-daemon
-- pantheon.gala
-- pantheon.switchboard-plug-a11y
-- pantheon.switchboard-plug-about
-- pantheon.switchboard-plug-bluetooth
-- pantheon.switchboard-plug-keyboard
-- pantheon.switchboard-plug-mouse-touchpad
-- pantheon.switchboard-plug-pantheon-shell
-- pantheon.switchboard-plug-power
-- pantheon.switchboard-plug-security-privacy
-- pantheon.wingpanel
-- pantheon.wingpanel-indicator-a11y
-- pantheon.wingpanel-indicator-bluetooth
-- pantheon.wingpanel-indicator-datetime
-- pantheon.wingpanel-indicator-keyboard
-- pantheon.wingpanel-indicator-network
-- pantheon.wingpanel-indicator-nightlight
-- pantheon.wingpanel-indicator-notifications
-- pantheon.wingpanel-indicator-power
-- pantheon.wingpanel-indicator-session
-- pantheon.wingpanel-indicator-sound
-- phoc
-- phosh
-- phosh-mobile-settings
-- photoprism
-- vimix-gtk-themes
-- whitesur-gtk-theme
-- wingpanel-indicator-ayatana
-- xdg-desktop-portal-gtk
-- xiccd
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262692
+base-commit: 13fde335cb6ec72cd8c6bd50a7eef3cf8fb1aa8a

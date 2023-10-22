@@ -1,61 +1,48 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rocprofv2: aqlprofile API table load failed
-Date: Sun, 22 Oct 2023 09:24:25 +0000
-Message-ID: <262615.c1774043231@nixpkgs.nixlore.dev>
-In-Reply-To: <262615@nixpkgs.nixlore.dev>
-References: <262615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dssp: 4.4.3 -> 4.4.4.1; libcifpp: 5.2.1 -> 5.2.2
+Date: Sun, 22 Oct 2023 09:26:40 +0000
+Message-ID: <262697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262615#issuecomment-1774043231
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262697
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Right. Could you tell me your test environment and the source of the hip executable (or just some stub) so I can replicate this? I've never actually used rocprofiler.
+## Description of changes
 
-You can try this, it just prints 10 numbers, it can be compiled with hipcc without any flag. I am using a radeon rx6600m(gfx1032).
-```cuda
-#include <hip/amd_detail/amd_hip_runtime.h>
-#include <stdio.h>
+- dssp
+Diff: https://github.com/PDB-REDO/dssp/compare/refs/tags/v4.4.3...v4.4.4.1
+Changelog: https://github.com/PDB-REDO/libcifpp/releases/tag/refs/tags/v4.4.4.1
 
-__global__ void gene(int *array) {
-  int tid = hipBlockDim_x * hipBlockIdx_x + hipThreadIdx_x;
-  array[tid] = tid;
-}
+- libcifpp
+Diff: https://github.com/PDB-REDO/libcifpp/compare/refs/tags/v5.2.1...v5.2.2
+Changelog: https://github.com/PDB-REDO/libcifpp/releases/tag/refs/tags/v5.2.2
 
-int main() {
-  int device;
-  hipDeviceProp_t prop;
-  hipGetDevice(&device);
-  hipGetDeviceProperties(&prop, device);
-  printf("DEVICE: %s\n", prop.name);
-  int thread_per_block = prop.maxThreadsPerBlock;
-  printf("Max thread per block: %d\n", thread_per_block);
+## Things done
 
-  int n_elem = 10;
-  int *d_array, *h_array;
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  int array_size = n_elem * sizeof(int);
-
-  hipMalloc(&d_array, array_size);
-
-  int numblocks = (n_elem + thread_per_block - 1) / thread_per_block;
-
-  gene<<<numblocks, thread_per_block>>>(d_array);
-
-  hipDeviceSynchronize();
-  hipHostMalloc(&h_array, array_size);
-  hipMemcpy(h_array, d_array, array_size, hipMemcpyDeviceToHost);
-  hipDeviceSynchronize();
-
-  for (int i = 0; i < n_elem; i++) {
-    printf("%d\n", h_array[i]);
-  }
-
-  hipFree(d_array);
-  hipFree(h_array);
-
-  return 0;
-}
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262697
+base-commit: ece040c37c945618364ad2f7a7e7e5321cfb3e84

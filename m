@@ -1,45 +1,84 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.pandas: 2.1.0 -> 2.1.1
-Date: Sun, 22 Oct 2023 14:31:55 +0000
-Message-ID: <262752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.pandas: 2.1.0 -> 2.1.1
+Date: Sun, 22 Oct 2023 14:31:56 +0000
+Message-ID: <262752.patch.eb481f65bab7@nixpkgs.nixlore.dev>
+In-Reply-To: <262752@nixpkgs.nixlore.dev>
+References: <262752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262752/commits/eb481f65bab79968ab771752fab6d4054d06656e
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update `pandas`.
 Changelog: https://github.com/pandas-dev/pandas/releases/tag/v2.1.1
-
-cc @7c6f434c @FRidh @knedlsepp
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262752
-base-commit: 3ee292871073182a168a3b30a3948337ea7040ee
+ .../python-modules/pandas/default.nix         | 10 ++++----
+ .../python-modules/pandas/installer-fix.patch | 25 -------------------
+ 2 files changed, 5 insertions(+), 30 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pandas/default.nix b/pkgs/development/python-modules/pandas/default.nix
+index 147366a2c514..9f03ebd5feaf 100644
+--- a/pkgs/development/python-modules/pandas/default.nix
++++ b/pkgs/development/python-modules/pandas/default.nix
+@@ -65,16 +65,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "pandas";
+-  version = "2.1.0";
+-  format = "pyproject";
++  version = "2.1.1";
++  pyproject = true;
+ 
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.9";
+ 
+   src = fetchFromGitHub {
+     owner = "pandas-dev";
+     repo = "pandas";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-QwMW/qc1n51DaVhUnIaG0bdOvDitvvPh6ftoDawiYlc=";
++    hash = "sha256-6SgW4BtO7EFnS8P8LL4AGk5EdPwOQ0+is0wXgqsm9w0=";
+   };
+ 
+   patches = [
+@@ -85,7 +85,7 @@ buildPythonPackage rec {
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+       --replace "meson-python==0.13.1" "meson-python>=0.13.1" \
+-      --replace "meson==1.0.1" "meson>=1.0.1"
++      --replace "meson==1.2.1" "meson>=1.2.1"
+   '';
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/development/python-modules/pandas/installer-fix.patch b/pkgs/development/python-modules/pandas/installer-fix.patch
+index b1659c9dbb3d..e69de29bb2d1 100644
+--- a/pkgs/development/python-modules/pandas/installer-fix.patch
++++ b/pkgs/development/python-modules/pandas/installer-fix.patch
+@@ -1,25 +0,0 @@
+-diff --git a/pandas/_libs/meson.build b/pandas/_libs/meson.build
+-index f302c649bc..ddce9ea2d6 100644
+---- a/pandas/_libs/meson.build
+-+++ b/pandas/_libs/meson.build
+-@@ -113,8 +113,4 @@ foreach ext_name, ext_dict : libs_sources
+-     )
+- endforeach
+- 
+--py.install_sources('__init__.py',
+--                    pure: false,
+--                    subdir: 'pandas/_libs')
+--
+- subdir('window')
+-diff --git a/pandas/_libs/tslibs/meson.build b/pandas/_libs/tslibs/meson.build
+-index 14d2eef46d..a862345c3a 100644
+---- a/pandas/_libs/tslibs/meson.build
+-+++ b/pandas/_libs/tslibs/meson.build
+-@@ -30,7 +30,3 @@ foreach ext_name, ext_dict : tslibs_sources
+-         install: true
+-     )
+- endforeach
+--
+--py.install_sources('__init__.py',
+--                    pure: false,
+--                    subdir: 'pandas/_libs/tslibs')

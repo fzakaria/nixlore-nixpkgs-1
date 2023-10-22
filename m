@@ -1,17 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pandas: 2.1.0 -> 2.1.1
-Date: Sun, 22 Oct 2023 14:45:02 +0000
-Message-ID: <262752.c1774113850@nixpkgs.nixlore.dev>
-In-Reply-To: <262752@nixpkgs.nixlore.dev>
-References: <262752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.qgrid: disable failing test
+Date: Sun, 22 Oct 2023 14:47:27 +0000
+Message-ID: <262754.c1774114340@nixpkgs.nixlore.dev>
+In-Reply-To: <262754@nixpkgs.nixlore.dev>
+References: <262754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262752#issuecomment-1774113850
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262754#issuecomment-1774114340
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmmm this seems to target a huge number of rebuilds... Should I target `staging` instead ?
+Result of `nixpkgs-review pr 262754` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I triggered this update because it fixes at least one python package which depends on it (`dask`).
+  8 packages built:
+
+- python310Packages.experiment-utilities
+- python310Packages.experiment-utilities.dist
+- python310Packages.qgrid
+- python310Packages.qgrid.dist
+- python311Packages.experiment-utilities
+- python311Packages.experiment-utilities.dist
+- python311Packages.qgrid
+- python311Packages.qgrid.dist

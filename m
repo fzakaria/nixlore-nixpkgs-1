@@ -1,27 +1,31 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sd-image: remove populateFirmwareCommands in favor of firmwarePartitionContents
-Date: Sun, 22 Oct 2023 08:26:14 +0000
-Message-ID: <261857.rc1367861475@nixpkgs.nixlore.dev>
-In-Reply-To: <261857.rc1367804451@nixpkgs.nixlore.dev>
-References: <261857@nixpkgs.nixlore.dev> <261857.rc1367804451@nixpkgs.nixlore.dev>
+Subject: Re: fish error when ``programs.fish.vendor.config.enable = true``
+Date: Sun, 22 Oct 2023 09:05:14 +0000
+Message-ID: <261777.c1774038633@nixpkgs.nixlore.dev>
+In-Reply-To: <261777@nixpkgs.nixlore.dev>
+References: <261777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261857#discussion_r1367861475
-X-GitHub-Login: sorki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261777#issuecomment-1774038633
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/sd-card/sd-image.nix b/nixos/modules/installer/sd-card/sd-image.nix
-> @@ -29,18 +29,36 @@ in
-> [...]
-> +
-> +      For example, if your sdImage.populateFirmwareCommands were:
-> +
-> +        '''
-> +          cp ''${pkgs.myBootLoader}/u-boot.bin firmware/
-> +        '''
-> +
-> +      You need to conver it to a derivation creating a directory:
+Using `nixpkgs-unstable` (which has landed the PR), the issue has been fixed specifically for fzf, but not for tide.
+While the custom prompt is working, there's the error:
+```
+fish: Unknown command: _tide_item_virtual_env
+/run/current-system/sw/share/fish/vendor_functions.d/_tide_1_line_prompt.fish (line 11): 
+        _tide_item_$item
+        ^~~~~~~~~~~~~~~^
+in function '_tide_1_line_prompt'
+in command substitution
+fish: Unknown command: _tide_item_chruby
+/run/current-system/sw/share/fish/vendor_functions.d/_tide_1_line_prompt.fish (line 11): 
+        _tide_item_$item
+        ^~~~~~~~~~~~~~~^
+in function '_tide_1_line_prompt'
+```
 
-Good catch, thanks,  fixed both.
+EDIT: Fixed by deleting `~/.config/fish/fish_variables`.

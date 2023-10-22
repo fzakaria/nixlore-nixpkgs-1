@@ -1,31 +1,27 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnu-config: 2023-07-31 -> 2023-09-19
-Date: Sun, 22 Oct 2023 11:11:34 +0000
-Message-ID: <262682.rc1367885303@nixpkgs.nixlore.dev>
-In-Reply-To: <262682.patch.afb8595e105f@nixpkgs.nixlore.dev>
-References: <262682@nixpkgs.nixlore.dev> <262682.patch.afb8595e105f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taschenrechner: init at 1.3.0
+Date: Sun, 22 Oct 2023 11:14:50 +0000
+Message-ID: <262603.rc1367885715@nixpkgs.nixlore.dev>
+In-Reply-To: <262603.rc1367879893@nixpkgs.nixlore.dev>
+References: <262603@nixpkgs.nixlore.dev> <262603.rc1367879893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262682#discussion_r1367885303
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262603#discussion_r1367885715
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gnu-config/default.nix b/pkgs/development/libraries/gnu-config/default.nix
-> @@ -6,22 +6,22 @@
+> diff --git a/pkgs/by-name/ta/taschenrechner/package.nix b/pkgs/by-name/ta/taschenrechner/package.nix
+> @@ -0,0 +1,27 @@
 > [...]
->      url = "https://git.savannah.gnu.org/cgit/config.git/plain/config.sub?id=${rev}";
-> -    sha256 = "0148p54gw10p6sk2rn3gi9vvqm89rk8kcvl9335ckayhanx31381";
-> +    hash = "sha256-Rlxf5nx9NrcugIgScWRF1NONS5RzTKjTaoY50SMjh4s=";
->    };
->  in stdenv.mkDerivation {
->    pname = "gnu-config";
-> -  version = "2023-07-31";
-> +  version = "2023-09-14";
+> +  };
+> +
+> +  cargoHash = "sha256-SFgStvpcqEwus1JBs5ZyMHO1UD0oWV7mvS6o4v5gIFc=";
+> +
+> +  meta = with lib; {
+> +    description = "A cli-calculator written in Rust";
+> +    homepage = "https://gitlab.fem-net.de/mabl/taschenrechner";
+> +    license = licenses.gpl3;
 
-version number should be 2023-09-19 https://git.savannah.gnu.org/cgit/config.git/commit/?id=28ea239c53a2d5d8800c472bc2452eaa16e37af2
-
-```suggestion
-  version = "2023-09-19";
-```
+Fixed

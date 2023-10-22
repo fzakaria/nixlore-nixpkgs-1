@@ -1,10 +1,12 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.bentoml: 1.1.6 -> 1.1.7
-Date: Sun, 22 Oct 2023 07:51:12 +0000
-Message-ID: <262687@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.bentoml: 1.1.6 -> 1.1.7
+Date: Sun, 22 Oct 2023 07:51:13 +0000
+Message-ID: <262687.patch.4c64c1accc74@nixpkgs.nixlore.dev>
+In-Reply-To: <262687@nixpkgs.nixlore.dev>
+References: <262687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262687/commits/4c64c1accc7482418dee5ff675b2a1bc0810c991
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,32 +15,53 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/bentoml/BentoML/compare/refs/tags/v1.1.6...v1.1.7
 
 Changelog: https://github.com/bentoml/BentoML/releases/tag/v1.1.7
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262687
-base-commit: 9cbf28e806f152d3d03ab592af030ad72aa45bd8
+ pkgs/development/python-modules/bentoml/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/bentoml/default.nix b/pkgs/development/python-modules/bentoml/default.nix
+index d6827f5b50ba..a5bf6608fe06 100644
+--- a/pkgs/development/python-modules/bentoml/default.nix
++++ b/pkgs/development/python-modules/bentoml/default.nix
+@@ -12,6 +12,7 @@
+ , cloudpickle
+ , deepmerge
+ , fs
++, httpx
+ , inflection
+ , jinja2
+ , numpy
+@@ -68,7 +69,7 @@
+ }:
+ 
+ let
+-  version = "1.1.6";
++  version = "1.1.7";
+   aws = [ fs-s3fs ];
+   grpc = [
+     grpcio
+@@ -104,9 +105,15 @@ buildPythonPackage {
+     owner = "bentoml";
+     repo = "BentoML";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-SDahF4oAewWzCofErgYJDId/TBv74gLCxYT/jKEAgpU=";
++    hash = "sha256-xuUfdVa0d4TzJqPBNJvUikIPsjSgn+VdhdZidHMnAxA=";
+   };
+ 
++  # https://github.com/bentoml/BentoML/pull/4227 should fix this test
++  postPatch = ''
++    substituteInPlace tests/unit/_internal/utils/test_analytics.py \
++      --replace "requests" "httpx"
++  '';
++
+   pythonRelaxDeps = [
+     "opentelemetry-semantic-conventions"
+   ];
+@@ -126,6 +133,7 @@ buildPythonPackage {
+     cloudpickle
+     deepmerge
+     fs
++    httpx
+     inflection
+     jinja2
+     numpy

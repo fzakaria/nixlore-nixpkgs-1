@@ -1,85 +1,40 @@
-From: "eliandoran" <eliandoran@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: keepassxc on Darwin (`error: use of undeclared identifier 'NSAppearanceNameDarkAqua'`)
-Date: Sun, 22 Oct 2023 19:26:53 +0000
-Message-ID: <262795@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nginx: document implicit default port 80
+Date: Sun, 22 Oct 2023 19:32:58 +0000
+Message-ID: <262796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262795
-X-GitHub-Login: eliandoran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262796
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. build `keepassxc` on macOS Intel (tested on 14.1 Sonoma).
+## Things done
 
-### Build log
-```
-/tmp/nix-build-keepassxc-2.7.6.drv-0/source/src/gui/osutils/macutils/AppKitImpl.mm:84:24: error: property 'effectiveAppearance' not found on object of type '__kindof NSApplication *'
-                [NSApp.effectiveAppearance performAsCurrentDrawingAppearance:emitBlock];
-                       ^
-/tmp/nix-build-keepassxc-2.7.6.drv-0/source/src/gui/osutils/macutils/AppKitImpl.mm:142:19: error: property 'effectiveAppearance' not found on object of type '__kindof NSApplication *'
-    return [NSApp.effectiveAppearance.name isEqualToString:NSAppearanceNameDarkAqua];
-                  ^
-/tmp/nix-build-keepassxc-2.7.6.drv-0/source/src/gui/osutils/macutils/AppKitImpl.mm:142:60: error: use of undeclared identifier 'NSAppearanceNameDarkAqua'; did you mean 'NSAppearanceNameAqua'?
-    return [NSApp.effectiveAppearance.name isEqualToString:NSAppearanceNameDarkAqua];
-                                                           ^~~~~~~~~~~~~~~~~~~~~~~~
-                                                           NSAppearanceNameAqua
-/nix/store/1qa2w27s4a47dwgfgvrym2cnaz6xbidq-apple-framework-AppKit/Library/Frameworks/AppKit.framework/Headers/NSAppearance.h:59:32: note: 'NSAppearanceNameAqua' declared here
-APPKIT_EXTERN NSString * const NSAppearanceNameAqua NS_AVAILABLE_MAC(10_9);
-                               ^
-3 errors generated.
-make[2]: *** [src/CMakeFiles/keepassx_core.dir/build.make:2596: src/CMakeFiles/keepassx_core.dir/gui/osutils/macutils/AppKitImpl.mm.o] Error 1
-make[2]: *** Waiting for unfinished jobs....
-make[1]: *** [CMakeFiles/Makefile2:630: src/CMakeFiles/keepassx_core.dir/all] Error 2
-make: *** [Makefile:166: all] Error 2
-error: builder for '/nix/store/yl0lb85dx52zqfi20c6q6q12snyl48fk-keepassxc-2.7.6.drv' failed with exit code 2;
-       last 10 log lines:
-       >                                                            ^~~~~~~~~~~~~~~~~~~~~~~~
-       >                                                            NSAppearanceNameAqua
-       > /nix/store/1qa2w27s4a47dwgfgvrym2cnaz6xbidq-apple-framework-AppKit/Library/Frameworks/AppKit.framework/Headers/NSAppearance.h:59:32: note: 'NSAppearanceNameAqua' declared here
-       > APPKIT_EXTERN NSString * const NSAppearanceNameAqua NS_AVAILABLE_MAC(10_9);
-       >                                ^
-       > 3 errors generated.
-       > make[2]: *** [src/CMakeFiles/keepassx_core.dir/build.make:2596: src/CMakeFiles/keepassx_core.dir/gui/osutils/macutils/AppKitImpl.mm.o] Error 1
-       > make[2]: *** Waiting for unfinished jobs....
-       > make[1]: *** [CMakeFiles/Makefile2:630: src/CMakeFiles/keepassx_core.dir/all] Error 2
-       > make: *** [Makefile:166: all] Error 2
-```
-### Additional context
-
-There seems to be some kind of incompatibility with `AppKit`.
-
-Reverting the update from 2.7.5 to 2.7.6 (392263f17cb85af969a1da8dd79d98ac60a0406c) does not solve the issue, the same error appears.
-
-According to https://developer.apple.com/documentation/appkit/nsappearancenamedarkaqua?language=objc, this option should be available since macOS 10.14.
-
-`keepassxc` is already running on SDK 11:
-```nix
-  keepassxc = libsForQt5.callPackage ../applications/misc/keepassxc {
-    inherit (darwin.apple_sdk_11_0.frameworks) LocalAuthentication;
-    stdenv = if stdenv.isDarwin then darwin.apple_sdk_11_0.stdenv else stdenv;
-  };
-```
-### Notify maintainers
-
-@jonafato @rapenne-s @BlankParticle
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
- - system: `"x86_64-darwin"`
- - host os: `Darwin 23.1.0, macOS 10.16`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.13.5`
- - channels(elian): `"darwin"`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/262795
+GitHub: https://github.com/NixOS/nixpkgs/pull/262796
+base-commit: 448f34e91373947e4a3d86f1828853af485056ee

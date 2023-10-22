@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.anytree: 2.9.0 -> 2.11.0
-Date: Sun, 22 Oct 2023 12:09:01 +0000
-Message-ID: <262732.patch.b693b451e2c0@nixpkgs.nixlore.dev>
-In-Reply-To: <262732@nixpkgs.nixlore.dev>
-References: <262732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-tmpfiles: add settings option
+Date: Sun, 22 Oct 2023 12:09:45 +0000
+Message-ID: <262731.rc1367894061@nixpkgs.nixlore.dev>
+In-Reply-To: <262731.patch.cae154a67eb8@nixpkgs.nixlore.dev>
+References: <262731@nixpkgs.nixlore.dev> <262731.patch.cae154a67eb8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262732/commits/b693b451e2c03d665d8bd0f8b1a37bc59c286fd2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262731#discussion_r1367894061
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/anytree/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/system/boot/systemd/tmpfiles.nix b/nixos/modules/system/boot/systemd/tmpfiles.nix
+> @@ -100,6 +155,18 @@ in
+> [...]
+> +      (pkgs.runCommand "systemd-extra-tmpfiles" {} ''
+> +        mkdir -p $out/lib/tmpfiles.d
+> +        cd $out/lib/tmpfiles.d
+> +
+> +        ${concatMapStrings (namespace:
+> +          concatMapStrings (path:
+> +            concatMapStrings (entry: ''
+> +              echo "${entry.type} ${path} ${entry.mode} ${entry.user} ${entry.group} ${entry.age} ${entry.argument}" >> nixos-${namespace}.conf
 
-diff --git a/pkgs/development/python-modules/anytree/default.nix b/pkgs/development/python-modules/anytree/default.nix
-index a83d8748d477..108d365a4a7c 100644
---- a/pkgs/development/python-modules/anytree/default.nix
-+++ b/pkgs/development/python-modules/anytree/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "anytree";
--  version = "2.9.0";
-+  version = "2.11.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "c0fec0de";
-     repo = "anytree";
-     rev = "refs/tags/${version}";
--    hash = "sha256-e7mmOOvrZuMCcyUg74YLLXGzkb5nCtuYmhNzAbY65gg=";
-+    hash = "sha256-DY68fULTO6vJzQWeUQJCrz9R0nRJL11cTS+eEfQ1WaU=";
-   };
- 
-   patches = lib.optionals withGraphviz [
+This should probably be `10-nixos-${namespace}.conf` to make sure it runs first?
+
+or `99` for last. we need to make some decision here.

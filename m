@@ -1,60 +1,47 @@
-From: "kvtb" <76634406+kvtb@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xrdp: fix "Can't open config file /etc/xrdp/sesman.ini"
-Date: Sun, 22 Oct 2023 15:52:27 +0000
-Message-ID: <262768.patch.97914e6a0b6b@nixpkgs.nixlore.dev>
-In-Reply-To: <262768@nixpkgs.nixlore.dev>
-References: <262768@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [23.05] redis: 7.0.13 -> 7.0.14
+Date: Sun, 22 Oct 2023 15:53:33 +0000
+Message-ID: <262769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262768/commits/97914e6a0b6be152550e49e927d676651b59a2b2
-X-GitHub-Login: vobloeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262769
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"/etc/xrdp/sesman.ini" was hardcoded in xrdp-charsrv
----
- .../remote/xrdp/dynamic_config.patch          | 33 +++++++++++++++++++
- 1 file changed, 33 insertions(+)
+Changelog: https://github.com/redis/redis/raw/7.0.14/00-RELEASENOTES
 
-diff --git a/pkgs/applications/networking/remote/xrdp/dynamic_config.patch b/pkgs/applications/networking/remote/xrdp/dynamic_config.patch
-index 5c97beeb6701..131756fb5d8e 100644
---- a/pkgs/applications/networking/remote/xrdp/dynamic_config.patch
-+++ b/pkgs/applications/networking/remote/xrdp/dynamic_config.patch
-@@ -374,3 +374,36 @@ index e67d9477..8bc718a0 100644
-                      s_push_layer(s, iso_hdr, 4);
-                      out_uint16_le(s, 103);
-                      out_uint32_le(s, 16); /* key up */
-+diff --git a/sesman/chansrv/chansrv.c b/sesman/chansrv/chansrv.c
-+index ef3960ed..86a8b6da 100644
-+--- a/sesman/chansrv/chansrv.c
-++++ b/sesman/chansrv/chansrv.c
-+@@ -1703,10 +1703,12 @@ main(int argc, char **argv)
-+         return 1;
-+     }
-+
-+-    /*
-+-     * The user is unable at present to override the sysadmin-provided
-+-     * sesman.ini location */
-+-    config_path = XRDP_CFG_PATH "/sesman.ini";
-++    if (argc < 2) {
-++        g_writeln("usage: %s sesman.ini", argv[0]);
-++        return 1;
-++    }
-++    config_path = argv[1];
-++
-+     if ((g_cfg = config_read(0, config_path)) == NULL)
-+     {
-+         main_cleanup();
-+diff --git a/sesman/session.c b/sesman/session.c
-+index d352f5e8..3dbcc47c 100644
-+--- a/sesman/session.c
-++++ b/sesman/session.c
-+@@ -410,6 +410,7 @@ session_start_chansrv(char *username, int display)
-+                    XRDP_SBIN_PATH);
-+
-+         list_add_item(chansrv_params, (intptr_t) g_strdup(exe_path));
-++        list_add_item(chansrv_params, (intptr_t) g_strdup(g_cfg->sesman_ini));
-+         list_add_item(chansrv_params, 0); /* mandatory */
-+
-+         env_set_user(username, 0, display,
+## Description of changes
+
+Security fixes
+- (CVE-2023-45145) The wrong order of listen(2) and chmod(2) calls creates a
+   race condition that can be used by another process to bypass desired Unix
+   socket permissions on startup.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262769
+base-commit: da2d6ec9fddb14399f22abafeeded92335d65621

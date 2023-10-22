@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages.hsa-amd-aqlprofile-bin: 5.7.0 -> 5.7.1
-Date: Sun, 22 Oct 2023 19:56:36 +0000
-Message-ID: <262750.rc1367961290@nixpkgs.nixlore.dev>
-In-Reply-To: <262750.patch.a593ca397301@nixpkgs.nixlore.dev>
-References: <262750@nixpkgs.nixlore.dev> <262750.patch.a593ca397301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.rocprofiler: fix rocprof and rocprofv2
+Date: Sun, 22 Oct 2023 19:57:09 +0000
+Message-ID: <262798.rc1367961360@nixpkgs.nixlore.dev>
+In-Reply-To: <262798.rc1367961136@nixpkgs.nixlore.dev>
+References: <262798@nixpkgs.nixlore.dev> <262798.rc1367961136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262750#discussion_r1367961290
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262798#discussion_r1367961360
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocm-modules/5/hsa-amd-aqlprofile-bin/default.nix b/pkgs/development/rocm-modules/5/hsa-amd-aqlprofile-bin/default.nix
-> @@ -29,11 +25,13 @@ in stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/development/rocm-modules/5/rocprofiler/default.nix b/pkgs/development/rocm-modules/5/rocprofiler/default.nix
+> @@ -79,16 +93,31 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
->      mkdir -p $out
-> -    cp -a opt/rocm-${version}/* $out
-> +    cp -a opt/rocm-${finalAttrs.version}/* $out
->  
->      runHook postInstall
 >    '';
 >  
-> +  passthru.updateScript = updateScript { inherit (finalAttrs) version; };
+> -  postBuild = ''
+> -    # HSACO aren't being built for some reason
+> -    substituteInPlace test/cmake_install.cmake \
+> -      --replace "file(INSTALL DESTINATION \"\''${CMAKE_INSTALL_PREFIX}/share/rocprofiler/tests-v1\" TYPE FILE FILES \"" "message(\""
+> +  postInstall = ''
+> +    # ???
 
-```suggestion
-  passthru.updateScript = (callPackage ./update.nix { }) { inherit (finalAttrs) version; };
-```
+Confusion, on why the two libraries below didn't already have the executable bit.

@@ -1,95 +1,44 @@
 From: "hacker1024" <hacker1024@users.sourceforge.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/34] flutter: Move artifact override logic to fetch-artifacts.nix
-Date: Sun, 22 Oct 2023 18:48:59 +0000
-Message-ID: <262789.patch.456779edc2c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/34] flutter: Remove existing .git directories
+Date: Sun, 22 Oct 2023 18:49:00 +0000
+Message-ID: <262789.patch.27f61f5e1b69@nixpkgs.nixlore.dev>
 In-Reply-To: <262789@nixpkgs.nixlore.dev>
 References: <262789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262789/commits/456779edc2c55bb0cdd4220d1850b4a7e1ff161a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262789/commits/27f61f5e1b695a9accb71886f380513e1b0e4ef3
 X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/flutter/artifacts/fetch-artifacts.nix |  9 ++++++++-
- .../flutter/artifacts/prepare-artifacts.nix         | 13 +++++++++----
- pkgs/development/compilers/flutter/wrapper.nix      | 13 ++-----------
- 3 files changed, 19 insertions(+), 16 deletions(-)
+ pkgs/development/compilers/flutter/flutter.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/compilers/flutter/artifacts/fetch-artifacts.nix b/pkgs/development/compilers/flutter/artifacts/fetch-artifacts.nix
-index 96e70acf29bc..a0b7415b05ee 100644
---- a/pkgs/development/compilers/flutter/artifacts/fetch-artifacts.nix
-+++ b/pkgs/development/compilers/flutter/artifacts/fetch-artifacts.nix
-@@ -22,7 +22,14 @@ let
- in
- runCommand "flutter-artifacts-${platform}"
- {
--  nativeBuildInputs = [ flutter unzip ];
-+  nativeBuildInputs = [
-+    (flutter.override {
-+      # Use a version of Flutter with just enough capabilities to download
-+      # artifacts.
-+      supportedTargetPlatforms = [ ];
-+    })
-+    unzip
-+  ];
+diff --git a/pkgs/development/compilers/flutter/flutter.nix b/pkgs/development/compilers/flutter/flutter.nix
+index befff3516b89..45e50e50d821 100644
+--- a/pkgs/development/compilers/flutter/flutter.nix
++++ b/pkgs/development/compilers/flutter/flutter.nix
+@@ -47,14 +47,13 @@ let
+         # The flutter_tools package tries to run many Git commands. In most
+         # cases, unexpected output is handled gracefully, but commands are never
+         # expected to fail completely. A blank repository needs to be created.
+-        if [ ! -d .git ]; then
+-          git init -b nixpkgs
+-          GIT_AUTHOR_NAME=Nixpkgs GIT_COMMITTER_NAME=Nixpkgs \
+-          GIT_AUTHOR_EMAIL= GIT_COMMITTER_EMAIL= \
+-          GIT_AUTHOR_DATE='1/1/1970 00:00:00 +0000' GIT_COMMITTER_DATE='1/1/1970 00:00:00 +0000' \
+-            git commit --allow-empty -m "Initial commit"
+-          (. '${../../../build-support/fetchgit/deterministic-git}'; make_deterministic_repo .)
+-        fi
++        rm -rf .git # Remove any existing Git directory
++        git init -b nixpkgs
++        GIT_AUTHOR_NAME=Nixpkgs GIT_COMMITTER_NAME=Nixpkgs \
++        GIT_AUTHOR_EMAIL= GIT_COMMITTER_EMAIL= \
++        GIT_AUTHOR_DATE='1/1/1970 00:00:00 +0000' GIT_COMMITTER_DATE='1/1/1970 00:00:00 +0000' \
++          git commit --allow-empty -m "Initial commit"
++        (. '${../../../build-support/fetchgit/deterministic-git}'; make_deterministic_repo .)
  
-   NIX_FLUTTER_TOOLS_VM_OPTIONS = "--root-certs-file=${cacert}/etc/ssl/certs/ca-bundle.crt";
+         mkdir -p bin/cache
  
-diff --git a/pkgs/development/compilers/flutter/artifacts/prepare-artifacts.nix b/pkgs/development/compilers/flutter/artifacts/prepare-artifacts.nix
-index e248869fdfb2..9714d25c6f9b 100644
---- a/pkgs/development/compilers/flutter/artifacts/prepare-artifacts.nix
-+++ b/pkgs/development/compilers/flutter/artifacts/prepare-artifacts.nix
-@@ -1,10 +1,11 @@
--{ stdenv
--, lib
-+{ lib
-+, stdenv
-+, callPackage
- , autoPatchelfHook
- , src
- }:
- 
--stdenv.mkDerivation {
-+(stdenv.mkDerivation {
-   inherit (src) name;
-   inherit src;
- 
-@@ -18,4 +19,8 @@ stdenv.mkDerivation {
- 
-     runHook postInstall
-   '';
--}
-+}).overrideAttrs (
-+  if builtins.pathExists ./overrides/${src.platform}.nix
-+  then callPackage ./overrides/${src.platform}.nix { }
-+  else ({ ... }: { })
-+)
-diff --git a/pkgs/development/compilers/flutter/wrapper.nix b/pkgs/development/compilers/flutter/wrapper.nix
-index 0dff9c0738fc..c35448d5bac3 100644
---- a/pkgs/development/compilers/flutter/wrapper.nix
-+++ b/pkgs/development/compilers/flutter/wrapper.nix
-@@ -50,19 +50,10 @@ let
-     (callPackage ./artifacts/prepare-artifacts.nix {
-       src = callPackage ./artifacts/fetch-artifacts.nix {
-         inherit platform;
--        # Use a version of Flutter with just enough capabilities to download
--        # artifacts.
--        flutter = callPackage ./wrapper.nix {
--          inherit flutter;
--          supportedTargetPlatforms = [ ];
--        };
-+        flutter = callPackage ./wrapper.nix { inherit flutter; };
-         hash = artifactHashes.${platform}.${stdenv.hostPlatform.system} or "";
-       };
--    }).overrideAttrs (
--      if builtins.pathExists ./artifacts/overrides/${platform}.nix
--      then callPackage ./artifacts/overrides/${platform}.nix { }
--      else ({ ... }: { })
--    ));
-+    }));
- 
-   cacheDir = symlinkJoin rec {
-     name = "flutter-cache-dir";

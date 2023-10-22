@@ -1,43 +1,44 @@
 From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] mescc-tools: init at 1.5.1
-Date: Sun, 22 Oct 2023 13:35:27 +0000
-Message-ID: <262744.patch.f1a2feaa969f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] mescc-tools-extra: init at 1.3.0
+Date: Sun, 22 Oct 2023 13:35:28 +0000
+Message-ID: <262744.patch.dfa6dfc5fbfa@nixpkgs.nixlore.dev>
 In-Reply-To: <262744@nixpkgs.nixlore.dev>
 References: <262744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262744/commits/f1a2feaa969f830ebfaf66ec598451aff6ad1bd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262744/commits/dfa6dfc5fbfa912e427905a0936aff3336dd9061
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/me/mescc-tools/package.nix | 39 +++++++++++++++++++++++++
- 1 file changed, 39 insertions(+)
- create mode 100644 pkgs/by-name/me/mescc-tools/package.nix
+ pkgs/by-name/me/mescc-tools-extra/package.nix | 40 +++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/me/mescc-tools-extra/package.nix
 
-diff --git a/pkgs/by-name/me/mescc-tools/package.nix b/pkgs/by-name/me/mescc-tools/package.nix
+diff --git a/pkgs/by-name/me/mescc-tools-extra/package.nix b/pkgs/by-name/me/mescc-tools-extra/package.nix
 new file mode 100644
-index 000000000000..635e375aa80b
+index 000000000000..892c185060e1
 --- /dev/null
-+++ b/pkgs/by-name/me/mescc-tools/package.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/by-name/me/mescc-tools-extra/package.nix
+@@ -0,0 +1,40 @@
 +{ lib
 +, stdenv
-+, fetchFromSavannah
++, fetchFromGitHub
 +, m2libc
-+, which
++, perl
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "mescc-tools";
-+  version = "1.5.1";
++  pname = "mescc-tools-extra";
++  version = "1.3.0";
 +
-+  src = fetchFromSavannah {
-+    repo = "mescc-tools";
++  src = fetchFromGitHub {
++    owner = "oriansj";
++    repo = "mescc-tools-extra";
 +    rev = "Release_${finalAttrs.version}";
-+    hash = "sha256-jFDrmzsjKEQKOKlsch1ceWtzUhoJAJVyHjXGVhjE9/U=";
++    hash = "sha256-LS9Eq1z+OsDF7Jq0TfF4u8jEJ5bjcLZNfKtnpIbtG20=";
 +  };
 +
 +  # Don't use vendored M2libc
@@ -50,13 +51,13 @@ index 000000000000..635e375aa80b
 +
 +  doCheck = true;
 +  checkTarget = "test";
-+  nativeCheckInputs = [ which ];
++  nativeCheckInputs = [ perl ];
 +
 +  installFlags = [ "PREFIX=$(out)" ];
 +
 +  meta = with lib; {
 +    description = "Collection of tools written for use in bootstrapping";
-+    homepage = "https://savannah.nongnu.org/projects/mescc-tools";
++    homepage = "https://github.com/oriansj/mescc-tools-extra";
 +    license = licenses.gpl3Only;
 +    maintainers = teams.minimal-bootstrap.members;
 +    inherit (m2libc.meta) platforms;

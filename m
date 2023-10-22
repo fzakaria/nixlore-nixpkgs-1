@@ -1,40 +1,42 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trafficserver: 9.2.2 -> 9.2.3
-Date: Sun, 22 Oct 2023 11:00:13 +0000
-Message-ID: <262718.patch.a37eccb3fe66@nixpkgs.nixlore.dev>
-In-Reply-To: <262718@nixpkgs.nixlore.dev>
-References: <262718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pdf2xml: drop
+Date: Sun, 22 Oct 2023 11:03:38 +0000
+Message-ID: <262719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262718/commits/a37eccb3fe66988aaaf4937ee82f49044733a2ea
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262719
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2023-39456, CVE-2023-41752 and CVE-2023-44487.
+It is unmaintained since 2018.
 
-Changelog:
-https://raw.githubusercontent.com/apache/trafficserver/9.2.x/CHANGELOG-9.2.3
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/servers/http/trafficserver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/http/trafficserver/default.nix b/pkgs/servers/http/trafficserver/default.nix
-index fc80a0988f16..a49acfe9fce8 100644
---- a/pkgs/servers/http/trafficserver/default.nix
-+++ b/pkgs/servers/http/trafficserver/default.nix
-@@ -49,11 +49,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "trafficserver";
--  version = "9.2.2";
-+  version = "9.2.3";
- 
-   src = fetchzip {
-     url = "mirror://apache/trafficserver/trafficserver-${version}.tar.bz2";
--    hash = "sha256-7iKUlbv9yfqO9Gt/BJcuCuDtWemn/+KDg6izT/BNDxw=";
-+    hash = "sha256-WqRqf10QKYepCoaNzG26O2jv54Do3qFawDupSkrAPKk=";
-   };
- 
-   # NOTE: The upstream README indicates that flex is needed for some features,
+GitHub: https://github.com/NixOS/nixpkgs/pull/262719
+base-commit: 0353ba0ac83585ac79429e7bcd4d17ea0b974b70

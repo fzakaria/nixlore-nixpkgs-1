@@ -1,19 +1,29 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nordic: unstable-2023-05-12 -> unstable-2023-10-17
-Date: Sun, 22 Oct 2023 23:44:45 +0000
-Message-ID: <262552.c1774234082@nixpkgs.nixlore.dev>
-In-Reply-To: <262552@nixpkgs.nixlore.dev>
-References: <262552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc/stdenv: rewrite manual build procedure to be closer to an auto-build
+Date: Sun, 22 Oct 2023 23:50:55 +0000
+Message-ID: <262137.rc1367993515@nixpkgs.nixlore.dev>
+In-Reply-To: <262137.patch.8f9e7321f312@nixpkgs.nixlore.dev>
+References: <262137@nixpkgs.nixlore.dev> <262137.patch.8f9e7321f312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262552#issuecomment-1774234082
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262137#discussion_r1367993515
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 262552` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+> @@ -101,25 +101,62 @@ genericBuild
+> [...]
+> +Then, run more phases up until the failure is reached.
+> +For example, if the failure is in the build phase, the following phases would be required:
+> +
+> +```bash
+> +phases="${preConfigurePhases[*]:-} configurePhase ${preBuildPhases[*]:-} buildPhase" genericBuild
+> +```
+> +
+> +Rerun a single phase as many times as necessary to examine the failure like so:
 
-  1 package built:
-
-- nordic
+```suggestion
+Re-run a single phase as many times as necessary to examine the failure like so:
+```

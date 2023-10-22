@@ -1,15 +1,17 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] todoman: apply upstream patch
-Date: Sun, 22 Oct 2023 16:00:26 +0000
-Message-ID: <262760.c1774130841@nixpkgs.nixlore.dev>
-In-Reply-To: <262760@nixpkgs.nixlore.dev>
-References: <262760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gzdoom: fix desktop item
+Date: Sun, 22 Oct 2023 16:01:12 +0000
+Message-ID: <262766.c1774131036@nixpkgs.nixlore.dev>
+In-Reply-To: <262766@nixpkgs.nixlore.dev>
+References: <262766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262760#issuecomment-1774130841
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262766#issuecomment-1774131036
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why did you choose to fetch the upstream patch instead of disabling the test via nix? Adding `"test_ctrl_c_clears"` to `disabledTests` would have basically the same outcome, wouldn't it? That seems like a easier option.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2794

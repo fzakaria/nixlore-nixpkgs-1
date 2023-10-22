@@ -1,44 +1,78 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] vesktop: 0.3.3 -> 0.4.1
-Date: Sun, 22 Oct 2023 01:08:56 +0000
-Message-ID: <262652@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] vesktop: 0.3.3 -> 0.4.1
+Date: Sun, 22 Oct 2023 01:08:57 +0000
+Message-ID: <262652.patch.9d65f633bfa2@nixpkgs.nixlore.dev>
+In-Reply-To: <262652@nixpkgs.nixlore.dev>
+References: <262652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262652/commits/9d65f633bfa2c8d3091a805079a1d4044fdbc9ab
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/Vencord/Vesktop/compare/v0.3.3...v0.4.1
-
-~~this was built against `nixos-unstable` to avoid building electron locally; there aren't any major changes in master as far as i can tell, so this should be fine~~ this has been built against master now :)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Diff: https://github.com/Vencord/Vesktop/compare/v0.3.3...v0.4.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262652
-base-commit: fce7a4cccacd628ab9963bdfca40eb78addbaa53
+ pkgs/by-name/ve/vesktop/package.nix | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ve/vesktop/package.nix b/pkgs/by-name/ve/vesktop/package.nix
+index d25167ebe308..55bd1c18fdc6 100644
+--- a/pkgs/by-name/ve/vesktop/package.nix
++++ b/pkgs/by-name/ve/vesktop/package.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , stdenvNoCC
++, gcc13Stdenv
+ , fetchFromGitHub
+ , substituteAll
+ , makeWrapper
+@@ -9,6 +10,7 @@
+ , vencord
+ , electron
+ , pipewire
++, libpulseaudio
+ , libicns
+ , jq
+ , moreutils
+@@ -16,13 +18,13 @@
+ }:
+ stdenv.mkDerivation rec {
+   pname = "vesktop";
+-  version = "0.3.3";
++  version = "0.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Vencord";
+     repo = "Vesktop";
+     rev = "v${version}";
+-    sha256 = "sha256-Njs3tACxUyRolYUtS/q2lITIQnUBFXVXWZEfQ66HpPM=";
++    sha256 = "sha256-jSGad3qMhAdiGdwomQO6BIyHIbKrGLRGniGrJN97gN8=";
+   };
+ 
+   pnpm-deps = stdenvNoCC.mkDerivation {
+@@ -51,7 +53,7 @@ stdenv.mkDerivation rec {
+ 
+     dontFixup = true;
+     outputHashMode = "recursive";
+-    outputHash = "sha256-vInaSLGahRUgvwAeUcI+oV84L+tgNRCmfFpE0aUD4X4=";
++    outputHash = "sha256-lTeL+8QujWzx4ys2T+G55NUP51c8i5lB1vAkUtzkJlA=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -92,7 +94,12 @@ stdenv.mkDerivation rec {
+   # yes, upstream really packages it as "vesktop" but uses "vencorddesktop" file names
+   installPhase =
+     let
+-      libPath = lib.makeLibraryPath [ pipewire ];
++      # this is mainly required for venmic
++      libPath = lib.makeLibraryPath [
++        libpulseaudio
++        pipewire
++        gcc13Stdenv.cc.cc.lib
++      ];
+     in
+     ''
+       runHook preInstall

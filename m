@@ -1,28 +1,35 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgadmin4: 7.7 -> 7.8
-Date: Sun, 22 Oct 2023 11:52:51 +0000
-Message-ID: <262707.c1774073267@nixpkgs.nixlore.dev>
-In-Reply-To: <262707@nixpkgs.nixlore.dev>
-References: <262707@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] naylib: init at 4.6.2
+Date: Sun, 22 Oct 2023 11:56:22 +0000
+Message-ID: <262728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262707#issuecomment-1774073267
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262728
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+## Description of changes
 
-Result of `nixpkgs-review pr 262707` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Naylib is a Raylib wrapper for nim
+https://github.com/planetis-m/naylib
 
-8 packages built:
+## Things done
 
-- pgadmin4
-- pgadmin4-desktopmode
-- pgadmin4-desktopmode.dist
-- pgadmin4.dist
-- python310Packages.flask-security-too
-- python310Packages.flask-security-too.dist
-- python311Packages.flask-security-too
-- python311Packages.flask-security-too.dist
+- Added the naylib package to nixpkgs
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+
+- [x] Tested, as applicable:
+  - Texted by running https://github.com/planetis-m/raylib-examples
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262728
+base-commit: 03ed4abc345e78320d74da3208ba38f6f5243edb

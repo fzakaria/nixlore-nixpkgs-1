@@ -1,12 +1,12 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/incus: init module and tests
-Date: Sun, 22 Oct 2023 20:29:53 +0000
-Message-ID: <262347.rc1367965241@nixpkgs.nixlore.dev>
+Date: Sun, 22 Oct 2023 20:36:27 +0000
+Message-ID: <262347.rc1367965957@nixpkgs.nixlore.dev>
 In-Reply-To: <262347.patch.f12af77bd8af@nixpkgs.nixlore.dev>
 References: <262347@nixpkgs.nixlore.dev> <262347.patch.f12af77bd8af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262347#discussion_r1367965241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262347#discussion_r1367965957
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,11 +20,14 @@ Content-Transfer-Encoding: 8bit
 > +            retry(instance_is_up)
 > +
 > +        assert (
-> +            "2"
-> +            == machine.succeed("incus exec container grep -- -c ^processor /proc/cpuinfo").strip()
+> +            "MemTotal:          62500 kB"
+> +            == machine.succeed("incus exec container grep -- MemTotal /proc/meminfo").strip()
 > +        )
 
+Let's add a bit more fault tolerance, and not test the indentation
+
 ```suggestion
-        cpuinfo = machine.succeed("incus exec container grep -- -c ^processor /proc/cpuinfo").strip()
-        assert cpuinfo == "2", "Wrong number of CPUs reported from /proc/cpuinfo"
+        meminfo = machine.succeed("incus exec container grep -- MemTotal /proc/meminfo").strip()
+        meminfo_bytes = " ".join(meminfo.split(' ')[-2:])
+        assert meminfo_bytes == "62500 kB", "Wrong amount of memory reported from /proc/meminfo"
 ```

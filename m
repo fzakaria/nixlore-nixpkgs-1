@@ -1,27 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] `qemu-utils`: reduce build closure size
-Date: Sun, 22 Oct 2023 14:33:21 +0000
-Message-ID: <262579.rc1367916294@nixpkgs.nixlore.dev>
-In-Reply-To: <262579.rc1367859681@nixpkgs.nixlore.dev>
-References: <262579@nixpkgs.nixlore.dev> <262579.rc1367859681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnuastro: 0.20 -> 0.21
+Date: Sun, 22 Oct 2023 14:34:01 +0000
+Message-ID: <262696.c1774111324@nixpkgs.nixlore.dev>
+In-Reply-To: <262696@nixpkgs.nixlore.dev>
+References: <262696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262579#discussion_r1367916294
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262696#issuecomment-1774111324
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-> @@ -243,10 +248,62 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +            qemu-io) ;;
-> +            qemu-nbd) ;;
-> +            qemu-pr-helper) ;;
-> +            qemu-storage-daemon) ;;
-> +            qemu-kvm)
-> +              if test -L $bin && ! test -e $bin; then
-> +                echo "removing broken $bin symlink"
-> +                echo "upstream build system should not write it, but it does, and it's not a big deal"
+Result of `nixpkgs-review pr 262696` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Done.
+  1 package built:
+
+- gnuastro

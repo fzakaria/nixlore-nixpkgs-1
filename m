@@ -1,21 +1,50 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild with --target-host hangs in github action environment
-Date: Sun, 22 Oct 2023 12:43:12 +0000
-Message-ID: <262686.c1774084970@nixpkgs.nixlore.dev>
-In-Reply-To: <262686@nixpkgs.nixlore.dev>
-References: <262686@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jetty: 12.0.1 -> 12.0.2
+Date: Sun, 22 Oct 2023 12:48:25 +0000
+Message-ID: <262736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262686#issuecomment-1774084970
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262736
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ![20231022_20h18m40s_grim](https://github.com/NixOS/nixpkgs/assets/30264485/c7cde134-a2fb-4d99-af8a-81adeeb2007a)
-> 
-> It seams `systemd-run --pty` will hang if no tty is available. Not sure if it's a feature or bug.
+## Description of changes
 
-BTW, from the `systemd-run` manual it seems that this is a feature. `--pty` will connect to the terminal it is invoked on, and there is no fallback unless `--pipe` is passed.
+Fixes CVE-2023-44487.
 
-So adding both flags seems correct in this case.
+https://github.com/jetty/jetty.project/releases/tag/jetty-12.0.2
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`) (platuml-server appears to start correctly)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- jetty
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262736
+base-commit: 4b3869f538913f087c78726a29a32284c83e574e

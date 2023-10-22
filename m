@@ -1,44 +1,51 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minizip: apply patch for CVE-2023-45853
-Date: Sun, 22 Oct 2023 11:18:08 +0000
-Message-ID: <262722.patch.282d9cd27848@nixpkgs.nixlore.dev>
-In-Reply-To: <262722@nixpkgs.nixlore.dev>
-References: <262722@nixpkgs.nixlore.dev>
+Subject: Build failure: v2ray-geoip
+Date: Sun, 22 Oct 2023 11:19:12 +0000
+Message-ID: <262723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262722/commits/282d9cd278480206964640c73cab2621e77300d7
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262723
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream PR: https://github.com/madler/zlib/pull/843
----
- pkgs/development/libraries/minizip/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/development/libraries/minizip/default.nix b/pkgs/development/libraries/minizip/default.nix
-index 5619fe7039e6..74493a06b526 100644
---- a/pkgs/development/libraries/minizip/default.nix
-+++ b/pkgs/development/libraries/minizip/default.nix
-@@ -1,9 +1,19 @@
--{ lib, stdenv, zlib, autoreconfHook }:
-+{ lib, stdenv, zlib, autoreconfHook, fetchpatch }:
- 
- stdenv.mkDerivation {
-   pname = "minizip";
-   inherit (zlib) src version;
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2023-45853.patch";
-+      url = "https://github.com/madler/zlib/commit/73331a6a0481067628f065ffe87bb1d8f787d10c.patch";
-+      hash = "sha256-yayfe1g9HsvgMN28WF/MYkH7dGMX4PsK53FcnfL3InM=";
-+    })
-+  ];
-+
-+  patchFlags = [ "-p3" ];
-+
-   nativeBuildInputs = [ autoreconfHook ];
-   buildInputs = [ zlib ];
- 
+Steps to reproduce the behavior:
+1. On da443e5366f1ccf5dd940f3d145a4b7835091a20, build *v2ray-geoip*
+
+Probably we can pin to buildGo120Module?
+
+### Build log
+
+```
+this derivation will be built:
+  /nix/store/9j0xf506iw1pv5fil4lah2rxp65dlbpz-v2ray-geoip-2023-10.drv
+building '/nix/store/9j0xf506iw1pv5fil4lah2rxp65dlbpz-v2ray-geoip-2023-10.drv'...
+unpacking sources
+unpacking source archive /nix/store/6hflxbzxyydiqzn290bxl1vzb06cjsph-source
+source root is source
+patching sources
+updateAutotoolsGnuConfigScriptsPhase
+configuring
+no configure script, doing nothing
+building
+panic: qtls.ClientSessionState doesn't match
+
+goroutine 1 [running]:
+github.com/quic-go/qtls-go1-20.init.0()
+        github.com/quic-go/qtls-go1-20@v0.1.1/unsafe.go:14 +0x2d8
+error: builder for '/nix/store/9j0xf506iw1pv5fil4lah2rxp65dlbpz-v2ray-geoip-2023-10.drv' failed with exit code 2;
+```
+
+### Notify maintainers
+
+@NickCao
+
+### Metadata
+
+https://github.com/NixOS/nixpkgs/commit/da443e5366f1ccf5dd940f3d145a4b7835091a20
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/262723

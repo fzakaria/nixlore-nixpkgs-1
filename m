@@ -1,43 +1,73 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.kivy: fix build on Darwin
-Date: Sun, 22 Oct 2023 22:16:11 +0000
-Message-ID: <262816@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.kivy: fix build on Darwin
+Date: Sun, 22 Oct 2023 22:16:12 +0000
+Message-ID: <262816.patch.d466a3471d21@nixpkgs.nixlore.dev>
+In-Reply-To: <262816@nixpkgs.nixlore.dev>
+References: <262816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262816/commits/d466a3471d2157d2006c9e11a6782054aba257a4
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 * Add the Accelerate framework as a `buildInput`; and
 * Fix incompatible function pointer conversion errors with clang 16.
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Weijia Wang <9713184+wegank@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262816
-base-commit: b6dfb5223ddfc1ad11867a1788f183fd7a279d26
+ pkgs/development/python-modules/kivy/default.nix | 12 +++++++++++-
+ pkgs/top-level/python-packages.nix               |  2 +-
+ 2 files changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/kivy/default.nix b/pkgs/development/python-modules/kivy/default.nix
+index d3276c622b86..dd04b97010dd 100644
+--- a/pkgs/development/python-modules/kivy/default.nix
++++ b/pkgs/development/python-modules/kivy/default.nix
+@@ -3,7 +3,7 @@
+ , pkg-config, cython, docutils
+ , kivy-garden
+ , mesa, mtdev, SDL2, SDL2_image, SDL2_ttf, SDL2_mixer
+-, ApplicationServices, AVFoundation, libcxx
++, Accelerate, ApplicationServices, AVFoundation, libcxx
+ , withGstreamer ? true
+ , gst_all_1
+ , pillow, requests, pygments
+@@ -20,6 +20,15 @@ buildPythonPackage rec {
+     hash = "sha256-k9LIiLtlHY6H1xfVylI/Xbm7R6pCpC5UHe8GWnCwEGA=";
+   };
+ 
++  patches = [
++    # Fixes incompatible function pointer conversion errors with clang 16.
++    # https://github.com/kivy/kivy/pull/8415
++    (fetchpatch {
++      url = "https://github.com/kivy/kivy/commit/a0ec8ff79fcbc1b82391132a89c8fc21ef1c5c55.patch";
++      hash = "sha256-2Kpkx75uWPiEiEqkOxBKl3HENKUGVHbQV4haeI5Gl3A=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     pkg-config
+     cython
+@@ -35,6 +44,7 @@ buildPythonPackage rec {
+     mesa
+     mtdev
+   ] ++ lib.optionals stdenv.isDarwin [
++    Accelerate
+     ApplicationServices
+     AVFoundation
+     libcxx
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 800ee49e8b00..dbd9fa2139c6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5910,7 +5910,7 @@ self: super: with self; {
+ 
+   kivy = callPackage ../development/python-modules/kivy {
+     inherit (pkgs) mesa;
+-    inherit (pkgs.darwin.apple_sdk.frameworks) ApplicationServices AVFoundation;
++    inherit (pkgs.darwin.apple_sdk.frameworks) Accelerate ApplicationServices AVFoundation;
+   };
+ 
+   kivy-garden = callPackage ../development/python-modules/kivy-garden { };

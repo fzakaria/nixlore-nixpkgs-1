@@ -1,48 +1,52 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dssp: 4.4.3 -> 4.4.4.1; libcifpp: 5.2.1 -> 5.2.2
-Date: Sun, 22 Oct 2023 09:26:40 +0000
-Message-ID: <262697@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libcifpp: 5.2.1 -> 5.2.2
+Date: Sun, 22 Oct 2023 09:26:41 +0000
+Message-ID: <262697.patch.f80a8354fd55@nixpkgs.nixlore.dev>
+In-Reply-To: <262697@nixpkgs.nixlore.dev>
+References: <262697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262697/commits/f80a8354fd5506e16af059d46ca9a9944b789cce
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- dssp
-Diff: https://github.com/PDB-REDO/dssp/compare/refs/tags/v4.4.3...v4.4.4.1
-Changelog: https://github.com/PDB-REDO/libcifpp/releases/tag/refs/tags/v4.4.4.1
-
-- libcifpp
 Diff: https://github.com/PDB-REDO/libcifpp/compare/refs/tags/v5.2.1...v5.2.2
+
 Changelog: https://github.com/PDB-REDO/libcifpp/releases/tag/refs/tags/v5.2.2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262697
-base-commit: ece040c37c945618364ad2f7a7e7e5321cfb3e84
+ pkgs/development/libraries/libcifpp/default.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/libraries/libcifpp/default.nix b/pkgs/development/libraries/libcifpp/default.nix
+index e45cbcecf275..33f174dfc719 100644
+--- a/pkgs/development/libraries/libcifpp/default.nix
++++ b/pkgs/development/libraries/libcifpp/default.nix
+@@ -10,24 +10,15 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libcifpp";
+-  version = "5.2.1";
++  version = "5.2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "PDB-REDO";
+     repo = "libcifpp";
+     rev = "refs/tags/v${finalAttrs.version}";
+-    hash = "sha256-9je4oj5XvclknD14Nh0LnBONHMeO40nY0+mZ9ACQYmY=";
++    hash = "sha256-+OVfMXkBALT8v/30JU8v2gTsw12FM5n1I2COV/b5vGY=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      # https://github.com/PDB-REDO/libcifpp/issues/51
+-      name = "fix-build-on-darwin.patch";
+-      url = "https://github.com/PDB-REDO/libcifpp/commit/641f06a7e7c0dc54af242b373820f2398f59e7ac.patch";
+-      hash = "sha256-eWNfp9nA/+2J6xjZR6Tj+5OM3L5MxdfRi0nBzyaqvS0=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+   ];

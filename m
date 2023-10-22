@@ -1,17 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] expand-response-params: explain what a "response file" is
-Date: Sun, 22 Oct 2023 07:43:27 +0000
-Message-ID: <262675.r1691386945@nixpkgs.nixlore.dev>
-In-Reply-To: <262675@nixpkgs.nixlore.dev>
-References: <262675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnu-config: 2023-07-31 -> 2023-09-19
+Date: Sun, 22 Oct 2023 07:48:45 +0000
+Message-ID: <262682.r1691387621@nixpkgs.nixlore.dev>
+In-Reply-To: <262682@nixpkgs.nixlore.dev>
+References: <262682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262675#pullrequestreview-1691386945
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262682#pullrequestreview-1691387621
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>

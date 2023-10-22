@@ -1,42 +1,163 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "DavHau" <hsngrmpf+github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/systemd-tmpfiles: add settings option
-Date: Sun, 22 Oct 2023 12:07:56 +0000
-Message-ID: <262731@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd-tmpfiles: add settings option
+Date: Sun, 22 Oct 2023 12:07:57 +0000
+Message-ID: <262731.patch.cae154a67eb8@nixpkgs.nixlore.dev>
+In-Reply-To: <262731@nixpkgs.nixlore.dev>
+References: <262731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262731/commits/cae154a67eb8e0605464896ea53c87d5634020f1
 X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add a more declarative option to create tmpfiles so people can read/write those without having the manual open all the time. Suggestions how to make it even cooler are welcome.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262731
-base-commit: db4b707870b3b01d03ce75f2fb7e3226c9d3804a
+ .../modules/system/boot/systemd/tmpfiles.nix  | 104 +++++++++++++++++-
+ nixos/tests/misc.nix                          |   4 +
+ 2 files changed, 107 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/system/boot/systemd/tmpfiles.nix b/nixos/modules/system/boot/systemd/tmpfiles.nix
+index 32b9b275d358..183e2033ecb0 100644
+--- a/nixos/modules/system/boot/systemd/tmpfiles.nix
++++ b/nixos/modules/system/boot/systemd/tmpfiles.nix
+@@ -20,6 +20,102 @@ in
+       '';
+     };
+ 
++    systemd.tmpfiles.settings = mkOption {
++      description = lib.mdDoc ''
++        Declare systemd-tmpfiles rules to create, delete, and clean up volatile
++        and temporary files and directories.
++
++        Even though the service is called `*tmp*files` you can also create
++        persistent files.
++      '';
++      example = {
++        "10-mypackage" = {
++          "/var/lib/my-service/statefolder".d = {
++            mode = "0755";
++            user = "root";
++            group = "root";
++          };
++        };
++      };
++      default = {};
++      type = types.attrsOf (types.attrsOf (types.attrsOf (types.submodule ({ name, config, ... }: {
++        options.type = mkOption {
++          type = types.str;
++          default = name;
++          example = "d";
++          description = lib.mdDoc ''
++            The type of operation to perform on the file.
++
++            The type consists of a single letter and optionally one or more
++            modifier characters.
++
++            Please see the upstream documentation for the available types and
++            more details:
++            <https://www.freedesktop.org/software/systemd/man/tmpfiles.d>
++          '';
++        };
++        options.mode = mkOption {
++          type = types.str;
++          default = "-";
++          example = "0755";
++          description = lib.mdDoc ''
++            The file access mode to use when creating this file or directory.
++          '';
++        };
++        options.user = mkOption {
++          type = types.str;
++          default = "-";
++          example = "root";
++          description = lib.mdDoc ''
++            The user of the file.
++
++            This may either be a numeric ID or a user/group name.
++
++            If omitted or when set to `"-"`, the user and group of the user who
++            invokes systemd-tmpfiles is used.
++          '';
++        };
++        options.group = mkOption {
++          type = types.str;
++          default = "-";
++          example = "root";
++          description = lib.mdDoc ''
++            The group of the file.
++
++            This may either be a numeric ID or a user/group name.
++
++            If omitted or when set to `"-"`, the user and group of the user who
++            invokes systemd-tmpfiles is used.
++          '';
++        };
++        options.age = mkOption {
++          type = types.str;
++          default = "-";
++          example = "10d";
++          description = lib.mdDoc ''
++            Delete a file when it reaches a certain age.
++
++            If a file or directory is older than the current time minus the age
++            field, it is deleted.
++
++            If set to `"-"` no automatic clean-up is done.
++          '';
++        };
++        options.argument = mkOption {
++          type = types.str;
++          default = "";
++          example = "";
++          description = lib.mdDoc ''
++            An argument whose meaning depends on the type of operation.
++
++            Please see the upstream documentation for the meaning of this
++            parameter in different situations:
++            <https://www.freedesktop.org/software/systemd/man/tmpfiles.d>
++          '';
++        };
++      }))));
++    };
++
+     systemd.tmpfiles.packages = mkOption {
+       type = types.listOf types.package;
+       default = [];
+@@ -100,7 +196,13 @@ in
+           ${concatStringsSep "\n" cfg.rules}
+         '';
+       })
+-    ];
++    ] ++ (mapAttrsToList (name: paths:
++      pkgs.writeTextDir "lib/tmpfiles.d/${name}.conf" (concatStrings (mapAttrsToList (path: types:
++        concatStrings (mapAttrsToList (_type: entry: ''
++          '${entry.type}' '${path}' '${entry.mode}' '${entry.user}' '${entry.group}' '${entry.age}' ${entry.argument}
++        '') types)
++      ) paths ))
++    ) cfg.settings);
+ 
+     systemd.tmpfiles.rules = [
+       "d  /nix/var                           0755 root root - -"
+diff --git a/nixos/tests/misc.nix b/nixos/tests/misc.nix
+index 442b45948c60..e7842debba7a 100644
+--- a/nixos/tests/misc.nix
++++ b/nixos/tests/misc.nix
+@@ -13,6 +13,7 @@ in {
+       environment.variables.EDITOR = lib.mkOverride 0 "emacs";
+       documentation.nixos.enable = lib.mkOverride 0 true;
+       systemd.tmpfiles.rules = [ "d /tmp 1777 root root 10d" ];
++      systemd.tmpfiles.settings."10-test"."/tmp/somefile".d = {};
+       virtualisation.fileSystems = { "/tmp2" =
+         { fsType = "tmpfs";
+           options = [ "mode=1777" "noauto" ];
+@@ -117,6 +118,9 @@ in {
+           )
+           machine.fail("[ -e /tmp/foo ]")
+ 
++      with subtest("whether systemd-tmpfiles settings works"):
++          machine.succeed("[ -e /tmp/somefile ]")
++
+       with subtest("whether automounting works"):
+           machine.fail("grep '/tmp2 tmpfs' /proc/mounts")
+           machine.succeed("touch /tmp2/x")

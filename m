@@ -1,17 +1,25 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "spacefault" <spacefault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos-rebuild: fix --install-bootloader flag with systemd-run
-Date: Sun, 22 Oct 2023 20:20:34 +0000
-Message-ID: <262724.c1774189637@nixpkgs.nixlore.dev>
-In-Reply-To: <262724@nixpkgs.nixlore.dev>
-References: <262724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] twitch-cli: 1.1.20 -> 1.1.21
+Date: Sun, 22 Oct 2023 20:22:52 +0000
+Message-ID: <262569.r1691486507@nixpkgs.nixlore.dev>
+In-Reply-To: <262569@nixpkgs.nixlore.dev>
+References: <262569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262724#issuecomment-1774189637
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262569#pullrequestreview-1691486507
+X-GitHub-Login: spacefault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There should definitely be a nixos test to test this regression and we should add it to the `tested` job to catch such regressions in the future
+Approved.
 
-I added it. Not sure if I did everything correctly with the `tested` job, can you double check?
+Result of `nixpkgs-review pr 262569` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- twitch-cli
+
+Everything works, it's now ready for merging
+
+Reviewed-by: spacefault <spacefault@users.noreply.github.com>

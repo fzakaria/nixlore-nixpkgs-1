@@ -1,31 +1,19 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] v2ray-geoip.generator: pin to buildGo120Module
-Date: Sun, 22 Oct 2023 13:39:29 +0000
-Message-ID: <262745.patch.9e23098421d3@nixpkgs.nixlore.dev>
-In-Reply-To: <262745@nixpkgs.nixlore.dev>
-References: <262745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xh: 0.19.1 -> 0.19.3
+Date: Sun, 22 Oct 2023 13:39:34 +0000
+Message-ID: <262636.c1774098653@nixpkgs.nixlore.dev>
+In-Reply-To: <262636@nixpkgs.nixlore.dev>
+References: <262636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262745/commits/9e23098421d38552c356fb1af2fce8d8e0ec6877
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262636#issuecomment-1774098653
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/misc/v2ray-geoip/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 262636` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/data/misc/v2ray-geoip/default.nix b/pkgs/data/misc/v2ray-geoip/default.nix
-index 77694ab2f83a..fb9064a437d1 100644
---- a/pkgs/data/misc/v2ray-geoip/default.nix
-+++ b/pkgs/data/misc/v2ray-geoip/default.nix
-@@ -8,7 +8,7 @@
- }:
- 
- let
--  generator = pkgsBuildBuild.buildGoModule {
-+  generator = pkgsBuildBuild.buildGo120Module {
-     pname = "v2ray-geoip";
-     version = "unstable-2023-10-11";
- 
+  1 package built:
+
+- xh

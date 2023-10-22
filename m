@@ -1,15 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vencord: 1.5.7 -> 1.5.8
-Date: Sun, 22 Oct 2023 15:54:55 +0000
-Message-ID: <262689.c1774129543@nixpkgs.nixlore.dev>
-In-Reply-To: <262689@nixpkgs.nixlore.dev>
-References: <262689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-containers: allow customizing `--link-journal` option for `systemd-nspawn`
+Date: Sun, 22 Oct 2023 15:55:05 +0000
+Message-ID: <262765.c1774129575@nixpkgs.nixlore.dev>
+In-Reply-To: <262765@nixpkgs.nixlore.dev>
+References: <262765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262689#issuecomment-1774129543
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262765#issuecomment-1774129575
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I actually chose to add it to this PR. I thought it might take me longer to implement.
+**Note**: I only had time to test backwards compat now by running existing tests. Perhaps we might want to cover this feature with NixOS tests, too.

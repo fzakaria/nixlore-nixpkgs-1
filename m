@@ -1,44 +1,69 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "Vika" <vika@fireburn.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos-containers: allow customizing `--link-journal` option for `systemd-nspawn`
-Date: Sun, 22 Oct 2023 15:48:13 +0000
-Message-ID: <262765@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos-containers: allow customizing `--link-journal` option
+Date: Sun, 22 Oct 2023 15:48:14 +0000
+Message-ID: <262765.patch.0dc8e8ed8332@nixpkgs.nixlore.dev>
+In-Reply-To: <262765@nixpkgs.nixlore.dev>
+References: <262765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262765/commits/0dc8e8ed83323e7b415bbe37025741947f16e84a
 X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+`systemd-nspawn`'s `--link-journal` option allows storing journal on
+the host or on the guest. Previously it was hardcoded to store the
+container journal on the guest and symlink it to the host's
+`/var/log`. However, for ephemeral containers it becomes impossible to
+read the logs, and for systems using some sort of impersistence
+mechanism it is impossible to store logs without persisting them using
+`bindMounts`, which is essentially what `--link-journal={try-,}host`
+does.
 
-`systemd-nspawn`'s `--link-journal` option allows storing journal on the host or on the guest. Previously it was hardcoded to store the container journal on the guest and symlink it to the host's `/var/log`. However, for ephemeral containers it becomes impossible to read the logs, and for systems using some sort of impersistence mechanism it is impossible to store logs without persisting them using `bindMounts`, which is essentially what `--link-journal={try-,}host` does.
-
-Allowing to customize this option brings the ability to persist logs to ephemeral containers.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Allowing to customize this option brings the ability to persist logs
+for ephemeral containers.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262765
-base-commit: 187c660416b90709025402ef924d334dab140471
+ nixos/modules/virtualisation/nixos-containers.nix | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
+index aa85665af695..d8525eca67d9 100644
+--- a/nixos/modules/virtualisation/nixos-containers.nix
++++ b/nixos/modules/virtualisation/nixos-containers.nix
+@@ -160,7 +160,9 @@ let
+         --bind-ro=/nix/var/nix/daemon-socket \
+         --bind="/nix/var/nix/profiles/per-container/$INSTANCE:/nix/var/nix/profiles" \
+         --bind="/nix/var/nix/gcroots/per-container/$INSTANCE:/nix/var/nix/gcroots" \
+-        ${optionalString (!cfg.ephemeral) "--link-journal=try-guest"} \
++        ${optionalString (!(cfg.ephemeral && (elem cfg.linkJournal ["try-guest" "guest"])))
++          "--link-journal=${cfg.linkJournal}"
++        } \
+         --setenv PRIVATE_NETWORK="$PRIVATE_NETWORK" \
+         --setenv HOST_BRIDGE="$HOST_BRIDGE" \
+         --setenv HOST_ADDRESS="$HOST_ADDRESS" \
+@@ -438,6 +440,7 @@ let
+       extraVeths = {};
+       additionalCapabilities = [];
+       ephemeral = false;
++      linkJournal = "try-guest";
+       timeoutStartSec = "1min";
+       allowedDevices = [];
+       hostAddress = null;
+@@ -589,6 +592,16 @@ in
+               '';
+             };
+ 
++            linkJournal = mkOption {
++              type = types.enum ["no" "auto" "guest" "host" "try-guest" "try-host"];
++              default = "try-guest";
++              description = lib.mdDoc ''
++                Whether (and how) to link the container's journal with the host.
++
++                See {manpage}`systemd-nspawn(1)` man page for details.
++              '';
++            };
++
+             enableTun = mkOption {
+               type = types.bool;
+               default = false;

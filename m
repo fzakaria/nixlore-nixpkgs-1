@@ -1,81 +1,105 @@
 From: "maralorn" <mail@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/75] haskellPackages.Cabal-syntax: Update overrides
-Date: Sun, 22 Oct 2023 00:33:07 +0000
-Message-ID: <262645.patch.b779210e3a07@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/75] haskellPackages: Eval fixes
+Date: Sun, 22 Oct 2023 00:33:08 +0000
+Message-ID: <262645.patch.a1e8ef46c6e9@nixpkgs.nixlore.dev>
 In-Reply-To: <262645@nixpkgs.nixlore.dev>
 References: <262645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262645/commits/b779210e3a07b5edaf0f8bc46f86477ea1c91da0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262645/commits/a1e8ef46c6e9657f48fbe5f0e0f738fb28fae65a
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-common.nix           | 10 +++++-----
- .../haskell-modules/configuration-ghc-9.4.x.nix        |  2 +-
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ .../haskell-modules/configuration-common.nix  | 31 ++++++++-----------
+ .../configuration-ghc-9.6.x.nix               |  2 +-
+ 2 files changed, 14 insertions(+), 19 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 61c2e51b7939..c2f5629198e9 100644
+index c2f5629198e9..164a19ef623d 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -21,7 +21,7 @@ with haskellLib;
- self: super: {
-   # Make sure that Cabal 3.10.* can be built as-is
-   Cabal_3_10_1_0 = doDistribute (super.Cabal_3_10_1_0.override ({
--    Cabal-syntax = self.Cabal-syntax_3_10_1_0;
-+    Cabal-syntax = self.Cabal-syntax_3_10_2_0;
-   } // lib.optionalAttrs (lib.versionOlder self.ghc.version "9.2.5") {
-     # Use process core package when possible
-     process = self.process_1_6_18_0;
-@@ -40,7 +40,7 @@ self: super: {
-           resolv = cself.resolv_0_1_2_0;
-         } // lib.optionalAttrs (lib.versionOlder self.ghc.version "9.6") {
-           Cabal = cself.Cabal_3_10_1_0;
--          Cabal-syntax = cself.Cabal-syntax_3_10_1_0;
-+          Cabal-syntax = cself.Cabal-syntax_3_10_2_0;
-         } // lib.optionalAttrs (lib.versionOlder self.ghc.version "9.4") {
-           # We need at least directory >= 1.3.7.0. Using the latest version
-           # 1.3.8.* is not an option since it causes very annoying dependencies
-@@ -1393,7 +1393,7 @@ self: super: {
-   # 2022-08-31: Jailbreak is done to allow aeson 2.0.*:
-   # https://github.com/haskell-CI/haskell-ci/commit/6ad0d5d701cbe101013335d597acaf5feadd3ab9#r82681900
-   cabal-install-parsers = doJailbreak (dontCheck (super.cabal-install-parsers.override {
--    Cabal-syntax = self.Cabal-syntax_3_10_1_0;
-+    Cabal-syntax = self.Cabal-syntax_3_10_2_0;
-   }));
+@@ -57,15 +57,15 @@ self: super: {
+           # not solvable short of recompiling GHC. Instead of adding
+           # allowInconsistentDependencies for all reverse dependencies of hspec-core,
+           # just upgrade to an hspec version without the offending dependency.
+-          hspec-core = cself.hspec-core_2_11_5;
+-          hspec-discover = cself.hspec-discover_2_11_5;
+-          hspec = cself.hspec_2_11_5;
++          hspec-core = cself.hspec-core_2_11_6;
++          hspec-discover = cself.hspec-discover_2_11_6;
++          hspec = cself.hspec_2_11_6;
  
-   # Test suite requires database
-@@ -2123,7 +2123,7 @@ self: super: {
-   # 2023-04-09: haskell-ci needs Cabal-syntax 3.10
-   # 2023-07-03: allow lattices-2.2, waiting on https://github.com/haskell-CI/haskell-ci/pull/664
-   haskell-ci = doJailbreak (super.haskell-ci.overrideScope (self: super: {
--    Cabal-syntax = self.Cabal-syntax_3_10_1_0;
-+    Cabal-syntax = self.Cabal-syntax_3_10_2_0;
-   }));
+           # hspec-discover and hspec-core depend on hspec-meta for testing which
+           # we need to avoid since it depends on ghc as well. Since hspec*_2_11*
+           # are overridden to take the versioned attributes as inputs, we need
+           # to make sure to override the versioned attribute with this fix.
+-          hspec-discover_2_11_5 = dontCheck csuper.hspec-discover_2_11_5;
++          hspec-discover_2_11_6 = dontCheck csuper.hspec-discover_2_11_6;
  
-   large-hashable = lib.pipe (super.large-hashable.override {
-@@ -2370,7 +2370,7 @@ self: super: {
+           # Prevent dependency on doctest which causes an inconsistent dependency
+           # due to depending on ghc which depends on directory etc.
+@@ -194,11 +194,6 @@ self: super: {
+     })
+   ] super.aeson);
  
-   cabal-fmt = doJailbreak (super.cabal-fmt.override {
-     # Needs newer Cabal-syntax version.
--    Cabal-syntax = self.Cabal-syntax_3_10_1_0;
-+    Cabal-syntax = self.Cabal-syntax_3_10_2_0;
+-  # aeson 2.2.0.0 requires th-abstraction >= 0.5 & < 0.6
+-  aeson_2_2_0_0 = super.aeson_2_2_0_0.overrideScope (hfinal: hprev: {
+-    th-abstraction = hfinal.th-abstraction_0_5_0_0;
+-  });
+-
+   # 2023-06-28: Test error: https://hydra.nixos.org/build/225565149
+   orbits = dontCheck super.orbits;
+ 
+@@ -208,7 +203,7 @@ self: super: {
+ 
+   # 2023-08-09: Jailbreak because of vector < 0.13
+   monad-bayes = doJailbreak (super.monad-bayes.override {
+-    hspec = self.hspec_2_11_5;
++    hspec = self.hspec_2_11_6;
    });
  
-   # 2023-07-18: https://github.com/srid/ema/issues/156
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-index 691f82c09616..58d9b274774d 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-@@ -117,7 +117,7 @@ in {
-         hls_overlay = lself: lsuper: {
-           ghc-lib-parser = lself.ghc-lib-parser_9_6_2_20230523;
-           ghc-lib-parser-ex = doDistribute lself.ghc-lib-parser-ex_9_6_0_2;
--          Cabal-syntax = lself.Cabal-syntax_3_10_1_0;
-+          Cabal-syntax = lself.Cabal-syntax_3_10_2_0;
-         };
-       in
-       lib.mapAttrs (_: pkg: doDistribute (pkg.overrideScope hls_overlay)) {
+   # Disable tests failing on odd floating point numbers generated by QuickCheck 2.14.3
+@@ -1679,19 +1674,19 @@ self: super: {
+   servant-openapi3 = dontCheck super.servant-openapi3;
+ 
+   # Give latest hspec correct dependency versions without overrideScope
+-  hspec_2_11_5 = doDistribute (super.hspec_2_11_5.override {
+-    hspec-discover = self.hspec-discover_2_11_5;
+-    hspec-core = self.hspec-core_2_11_5;
++  hspec_2_11_6 = doDistribute (super.hspec_2_11_6.override {
++    hspec-discover = self.hspec-discover_2_11_6;
++    hspec-core = self.hspec-core_2_11_6;
+   });
+-  hspec-meta_2_11_5 = doDistribute (super.hspec-meta_2_11_5.override {
++  hspec-meta_2_11_6 = doDistribute (super.hspec-meta_2_11_6.override {
+     hspec-expectations = self.hspec-expectations_0_8_4;
+   });
+-  hspec-discover_2_11_5 = doDistribute (super.hspec-discover_2_11_5.override {
+-    hspec-meta = self.hspec-meta_2_11_5;
++  hspec-discover_2_11_6 = doDistribute (super.hspec-discover_2_11_6.override {
++    hspec-meta = self.hspec-meta_2_11_6;
+   });
+-  # Need to disable tests to prevent an infinite recursion if hspec-core_2_11_5
++  # Need to disable tests to prevent an infinite recursion if hspec-core_2_11_6
+   # is overlayed to hspec-core.
+-  hspec-core_2_11_5 = doDistribute (dontCheck (super.hspec-core_2_11_5.override {
++  hspec-core_2_11_6 = doDistribute (dontCheck (super.hspec-core_2_11_6.override {
+     hspec-expectations = self.hspec-expectations_0_8_4;
+   }));
+ 
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
+index f6ba21f37574..3557f38989d2 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
+@@ -72,7 +72,7 @@ self: super: {
+   th-desugar = doDistribute self.th-desugar_1_15;
+   semigroupoids = doDistribute self.semigroupoids_6_0_0_1;
+   bifunctors = doDistribute self.bifunctors_5_6_1;
+-  base-compat = doDistribute self.base-compat_0_13_0;
++  base-compat = doDistribute self.base-compat_0_13_1;
+   base-compat-batteries = doDistribute self.base-compat-batteries_0_13_0;
+   fgl = doDistribute self.fgl_5_8_1_1;
+ 

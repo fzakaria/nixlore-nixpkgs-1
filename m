@@ -1,25 +1,32 @@
-From: "spacefault" <spacefault@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lxterminal: 0.3.2 -> 0.4.0
-Date: Sun, 22 Oct 2023 20:06:51 +0000
-Message-ID: <262392.r1691485062@nixpkgs.nixlore.dev>
-In-Reply-To: <262392@nixpkgs.nixlore.dev>
-References: <262392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/incus: init module and tests
+Date: Sun, 22 Oct 2023 20:17:39 +0000
+Message-ID: <262347.rc1367963833@nixpkgs.nixlore.dev>
+In-Reply-To: <262347.patch.3132ba6cdaf6@nixpkgs.nixlore.dev>
+References: <262347@nixpkgs.nixlore.dev> <262347.patch.3132ba6cdaf6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262392#pullrequestreview-1691485062
-X-GitHub-Login: spacefault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262347#discussion_r1367963833
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/virtualisation/incus.nix b/nixos/modules/virtualisation/incus.nix
+> @@ -0,0 +1,233 @@
+> [...]
+> +      wantedBy = [ "multi-user.target" ];
+> +      requires = [ "incus.service" ];
+> +      after = [ "incus.service" ];
+> +
+> +      script = ''
+> +        ${pkgs.coreutils}/bin/cat ${
+> +          preseedFormat.generate "incus-preseed.yaml" cfg.preseed
+> +        } | ${cfg.package}/bin/incus admin init --preseed
 
-Result of `nixpkgs-review pr 262392` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- lxterminal
-
-Everything seems functional, this should be good for approval.
-
-Reviewed-by: spacefault <spacefault@users.noreply.github.com>
+I believe the cat to stdin is unnecessary, this should do the trick.
+```suggestion
+        ${cfg.package}/bin/incus admin init --preseed <${
+          preseedFormat.generate "incus-preseed.yaml" cfg.preseed
+        }
+```

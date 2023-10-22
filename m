@@ -1,44 +1,44 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos-rebuild: fix --install-bootloader flag with systemd-run
-Date: Sun, 22 Oct 2023 11:21:56 +0000
-Message-ID: <262724@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos-rebuild: fix --install-bootloader flag with systemd-run
+Date: Sun, 22 Oct 2023 11:21:57 +0000
+Message-ID: <262724.patch.b269e6853e23@nixpkgs.nixlore.dev>
+In-Reply-To: <262724@nixpkgs.nixlore.dev>
+References: <262724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262724/commits/b269e6853e233f5bd2365930860bfa53188cfebb
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-With https://github.com/NixOS/nixpkgs/pull/258571 `nixos-rebuild --install-bootloader` flag is broken because we don't preserve the `NIXOS_INSTALL_BOOTLOADER` flag.
-
-This PR fixes this issue.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262724
-base-commit: 6c5458cf32ba8aff7db0fc15379ba375f944067b
+ pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+index 68e00690652e..9e75db6d27b5 100755
+--- a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
++++ b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+@@ -659,6 +659,7 @@ if [[ "$action" = switch || "$action" = boot || "$action" = test || "$action" =
+     cmd=(
+         "systemd-run"
+         "-E" "LOCALE_ARCHIVE" # Will be set to new value early in switch-to-configuration script, but interpreter starts out with old value
++        "-E" "NIXOS_INSTALL_BOOTLOADER"
+         "--collect"
+         "--no-ask-password"
+         "--pty"
+@@ -679,7 +680,12 @@ if [[ "$action" = switch || "$action" = boot || "$action" = test || "$action" =
+         cmd=()
+     elif ! targetHostCmd "${cmd[@]}" true &>/dev/null; then
+         logVerbose "Skipping systemd-run to switch configuration since it is not working in target host."
+-        cmd=("env" "-i" "LOCALE_ARCHIVE=$LOCALE_ARCHIVE")
++        cmd=(
++            "env"
++            "-i"
++            "LOCALE_ARCHIVE=$LOCALE_ARCHIVE"
++            "NIXOS_INSTALL_BOOTLOADER=$NIXOS_INSTALL_BOOTLOADER"
++        )
+     else
+         logVerbose "Using systemd-run to switch configuration."
+     fi

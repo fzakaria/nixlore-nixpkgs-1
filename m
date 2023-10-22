@@ -1,31 +1,38 @@
 From: "hacker1024" <hacker1024@users.sourceforge.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/34] flutter: Pass pubGetScript through to buildDartApplication
-Date: Sun, 22 Oct 2023 18:48:49 +0000
-Message-ID: <262789.patch.98e4fb2d0719@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/34] fetchDartDeps: Use given setup and Pub get script in dependency list derivation
+Date: Sun, 22 Oct 2023 18:48:50 +0000
+Message-ID: <262789.patch.d331e2d68c13@nixpkgs.nixlore.dev>
 In-Reply-To: <262789@nixpkgs.nixlore.dev>
 References: <262789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262789/commits/98e4fb2d0719f21413ae8f3e71814ec543bdd892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262789/commits/d331e2d68c1353cdaab0a4671691eb23a68d5530
 X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/flutter/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/build-support/dart/fetch-dart-deps/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/flutter/default.nix b/pkgs/build-support/flutter/default.nix
-index 3e136211655b..bcee31506df1 100644
---- a/pkgs/build-support/flutter/default.nix
-+++ b/pkgs/build-support/flutter/default.nix
-@@ -48,6 +48,8 @@
-     flutter config --enable-linux-desktop >/dev/null
-   '';
+diff --git a/pkgs/build-support/dart/fetch-dart-deps/default.nix b/pkgs/build-support/dart/fetch-dart-deps/default.nix
+index 51052cae18f4..27b5e1f1b20d 100644
+--- a/pkgs/build-support/dart/fetch-dart-deps/default.nix
++++ b/pkgs/build-support/dart/fetch-dart-deps/default.nix
+@@ -160,7 +160,14 @@ let
  
-+  inherit pubGetScript;
+     configurePhase = ''
+       runHook preConfigure
+-      doPubGet dart pub get --offline
 +
-   nativeBuildInputs = (args.nativeBuildInputs or [ ]) ++ [ wrapGAppsHook ];
-   buildInputs = (args.buildInputs or [ ]) ++ [ glib ];
++      ${sdkSetupScript}
++
++      _pub_get() {
++        ${pubGetScript} --offline
++      }
++      doPubGet _pub_get
++
+       runHook postConfigure
+     '';
  

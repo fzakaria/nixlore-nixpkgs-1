@@ -1,43 +1,58 @@
-From: =?utf-8?q?Christina_S=C3=B8rensen?= <christina@cafkafk.com>
+From: "KodyVB" <KodyVB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] uiua: 0.0.21 -> 0.0.22
-Date: Sun, 22 Oct 2023 03:05:18 +0000
-Message-ID: <262664.patch.1530a12dce08@nixpkgs.nixlore.dev>
-In-Reply-To: <262664@nixpkgs.nixlore.dev>
-References: <262664@nixpkgs.nixlore.dev>
+Subject: Czkawka missing .desktop file for GUI
+Date: Sun, 22 Oct 2023 03:30:08 +0000
+Message-ID: <262665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262664/commits/1530a12dce08aab6125121d7b0ed4fc955609db9
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262665
+X-GitHub-Login: KodyVB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Christina Sørensen <christina@cafkafk.com>
----
- pkgs/by-name/ui/uiua/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+When Czkawka is installed via home-manager, no .desktop files are made for the GUI part of the application, meaning you have to run `czkawka_gui` from the terminal to run the application.
 
-diff --git a/pkgs/by-name/ui/uiua/package.nix b/pkgs/by-name/ui/uiua/package.nix
-index 1960eddddc4f..bc04a2fc8fea 100644
---- a/pkgs/by-name/ui/uiua/package.nix
-+++ b/pkgs/by-name/ui/uiua/package.nix
-@@ -14,16 +14,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "uiua";
--  version = "0.0.21";
-+  version = "0.0.22";
- 
-   src = fetchFromGitHub {
-     owner = "uiua-lang";
-     repo = "uiua";
-     rev = "refs/tags/${version}";
--    hash = "sha256-USf1yZ0Gr9uhMgi3r9wR7EXU3ZrIKDJ/XXq75zypRMg=";
-+    hash = "sha256-x1xZH+AVJqnvwxgBgcVB5LvDb54C+HnPBCTIqZ8Dv7E=";
-   };
- 
--  cargoHash = "sha256-UIY9QzkBhb96VvkIcvToolWdgrgSIVikKZPFZ28Azho=";
-+  cargoHash = "sha256-gY+KeE2ATsCydpxcRoLtRDeyEvOGv7+I0SskLq8b9rw=";
- 
-   nativeBuildInputs = lib.optionals stdenv.isDarwin [
-     rustPlatform.bindgenHook
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install Czkawka, i.e.
+```nix
+home.packages = [
+  pkgs.czkawka
+]
+```
+2. Search for a .desktop file for Czkawka, `sudo find / -name "*.desktop" | grep "czk"`
+
+### Expected behavior
+A desktop file should be there so you can open the Czkawka GUI from things like an application launcher.
+
+### Additional context
+Along with this request, I'm providing three files from the czkawka-git package I got from the AUR in the hopes that it might help:
+1. The .desktop file they provided, with .txt appended to the filetype to share on Github
+2. The 128x128 png icon they provided, renamed with 128x128 appended to the name
+3. The 64x64 png icon they provided, renamed with 64x64 appended to the name
+
+I'm not sure if these would get used in nixpkgs, but figured it wouldn't hurt to provide them.
+
+### Notify maintainers
+
+@yanganto @0x4A6F
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.57, NixOS, 23.05 (Stoat), 23.05.4335.898cb2064b6e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.5`
+ - channels(kody): `"home-manager-23.05.tar.gz"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+[com.github.qarmin.czkawka.desktop.txt](https://github.com/NixOS/nixpkgs/files/13062298/com.github.qarmin.czkawka.desktop.txt)
+![com github qarmin czkawka128x128](https://github.com/NixOS/nixpkgs/assets/43708421/13f12d1d-f790-4f30-af91-7caee8d3f1fc)
+![com github qarmin czkawka64x64](https://github.com/NixOS/nixpkgs/assets/43708421/a8be7c89-7430-47e3-9091-7c6528041a67)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/262665

@@ -1,44 +1,39 @@
 From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] agdaPackages.*: support literate Typst files
-Date: Sun, 22 Oct 2023 21:58:47 +0000
-Message-ID: <262814.patch.6c2b227d34a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] agdaPackages.standard-library: 1.7.2 -> 1.7.3
+Date: Sun, 22 Oct 2023 21:58:48 +0000
+Message-ID: <262814.patch.e8bf86a523b9@nixpkgs.nixlore.dev>
 In-Reply-To: <262814@nixpkgs.nixlore.dev>
 References: <262814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262814/commits/6c2b227d34a6d926d8519b9f56565e2f27622956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262814/commits/e8bf86a523b9f656345f4fb882d39365782a9f43
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/agda/agda-stdlib/releases/tag/v1.7.3
 ---
- pkgs/build-support/agda/default.nix | 1 +
- pkgs/build-support/agda/lib.nix     | 2 +-
- 2 files changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/agda/standard-library/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/agda/default.nix b/pkgs/build-support/agda/default.nix
-index 63adf2a27651..893383a759ae 100644
---- a/pkgs/build-support/agda/default.nix
-+++ b/pkgs/build-support/agda/default.nix
-@@ -47,6 +47,7 @@ let
-     "lagda.org"
-     "lagda.rst"
-     "lagda.tex"
-+    "lagda.typ"
-   ];
+diff --git a/pkgs/development/libraries/agda/standard-library/default.nix b/pkgs/development/libraries/agda/standard-library/default.nix
+index 76f69f54d719..10fd1034ebe2 100644
+--- a/pkgs/development/libraries/agda/standard-library/default.nix
++++ b/pkgs/development/libraries/agda/standard-library/default.nix
+@@ -2,13 +2,13 @@
  
-   defaults =
-diff --git a/pkgs/build-support/agda/lib.nix b/pkgs/build-support/agda/lib.nix
-index 80a0974192bb..e6e391b2cedd 100644
---- a/pkgs/build-support/agda/lib.nix
-+++ b/pkgs/build-support/agda/lib.nix
-@@ -6,7 +6,7 @@
-   * interfaceFile "Everything.agda" == "Everything.agdai"
-   * interfaceFile "src/Everything.lagda.tex" == "src/Everything.agdai"
-   */
--  interfaceFile = agdaFile: lib.head (builtins.match ''(.*\.)l?agda(\.(md|org|rst|tex))?'' agdaFile) + "agdai";
-+  interfaceFile = agdaFile: lib.head (builtins.match ''(.*\.)l?agda(\.(md|org|rst|tex|typ))?'' agdaFile) + "agdai";
+ mkDerivation rec {
+   pname = "standard-library";
+-  version = "1.7.2";
++  version = "1.7.3";
  
-   /* Takes an arbitrary derivation and says whether it is an agda library package
-   *  that is not marked as broken.
+   src = fetchFromGitHub {
+     repo = "agda-stdlib";
+     owner = "agda";
+     rev = "v${version}";
+-    hash = "sha256-vvbyfC5+Yyx18IDikSbAAcTHHtU6krlz45Fd2YlwsBg=";
++    hash = "sha256-vtL6VPvTXhl/mepulUm8SYyTjnGsqno4RHDmTIy22Xg=";
+   };
+ 
+   nativeBuildInputs = [ (ghcWithPackages (self : [ self.filemanip ])) ];

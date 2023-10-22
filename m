@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bitwarden: outdated electron/package
-Date: Sun, 22 Oct 2023 16:04:46 +0000
-Message-ID: <262730.closed.1697990686@nixpkgs.nixlore.dev>
-In-Reply-To: <262730@nixpkgs.nixlore.dev>
-References: <262730@nixpkgs.nixlore.dev>
+Subject: Re: Spell-checking does not work
+Date: Sun, 22 Oct 2023 16:07:59 +0000
+Message-ID: <262764.c1774132663@nixpkgs.nixlore.dev>
+In-Reply-To: <262764@nixpkgs.nixlore.dev>
+References: <262764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262730
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262764#issuecomment-1774132663
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+You might want to mention `Libre Office` in the Issue title.

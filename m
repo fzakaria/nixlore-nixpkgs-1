@@ -1,32 +1,41 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wolfssl: ASM/AES-NI/SP Math support; easier variant override
-Date: Sun, 22 Oct 2023 16:08:14 +0000
-Message-ID: <262594.rc1367930206@nixpkgs.nixlore.dev>
-In-Reply-To: <262594.rc1367928920@nixpkgs.nixlore.dev>
-References: <262594@nixpkgs.nixlore.dev> <262594.rc1367928920@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] duperemove: set version string
+Date: Sun, 22 Oct 2023 16:09:27 +0000
+Message-ID: <262771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262594#discussion_r1367930206
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262771
+X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/wolfssl/default.nix b/pkgs/development/libraries/wolfssl/default.nix
-> @@ -6,73 +6,119 @@
-> [...]
-> +    , variant
-> +    , defaultFlags ? true
-> +    , enableOddCrypto ? false
-> +    , extraOptions ? [ ]
-> +    , extraFlags ? [ ]
-> +    , enableLto ? true
-> +    , extraCFLAGS ? ""
-> +    , extraLDFLAGS ? ""
+## Description of changes
 
-Sorry, I don't mean to ignore your feedback or waste your time.
+This makes `duperemove --version` work. 
 
-Do you want me to remove just the extra* flags or the entire helper?
+## Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I do want the helper, as the 
-`--enable-all` build will not work for my intended consumer (HAProxy), so I'd need to either duplicate all the other flags or filter out the `--enable-all` flag and add `--enable-haproxy`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262771
+base-commit: a6207181cf6300566bc15f38cf8e4d4c7ce6bc90

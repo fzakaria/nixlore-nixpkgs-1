@@ -1,25 +1,59 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taschenrechner: init at 1.3.0
-Date: Sun, 22 Oct 2023 11:48:43 +0000
-Message-ID: <262603.r1691420059@nixpkgs.nixlore.dev>
-In-Reply-To: <262603@nixpkgs.nixlore.dev>
-References: <262603@nixpkgs.nixlore.dev>
+Subject: SFML segfaults
+Date: Sun, 22 Oct 2023 11:51:29 +0000
+Message-ID: <262727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262603#pullrequestreview-1691420059
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262727
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Describe the bug
 
-Result of `nixpkgs-review pr 262603` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I am running Arch Linux, with KDE Plasma 5.27.8 & Xorg 21.1.8.
+Nix 2.18.1, on channel nixos-23.05. (Though the issue persists on any version of nixpkgs, as far as I am aware).
 
-  1 package built:
+When I try to run any application that uses SFML, it segfaults. (Including the ones I build myself)
 
-- taschenrechner
+### Steps To Reproduce
+Take, for example, extremetuxracer.
 
-Runs fine, LGTM.
+```console
+$ nix-shell -p extremetuxracer
 
-Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
+[nix-shell:~]$ etr
+Segmentation fault (core dumped)
+
+[nix-shell:~]$ echo $?
+139
+
+[nix-shell:~]$ which etr
+/nix/store/ihn08cikk8zg9rfpxkcxfz13y60iw0df-extremetuxracer-0.8.2/bin/etr
+```
+
+### Additional context
+
+Maybe it's an upstream SFML bug, but when I use SFML from Arch repos, things work just fine.
+So not sure who to blame: nix, xorg, sfml, arch, or KDE.
+
+### Notify maintainers
+
+@astsmtl
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.5.8-arch1-1, Arch Linux, noversion, rolling`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/home/sandarukasa/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/262727

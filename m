@@ -1,15 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "vgskye" <vgskye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Hardened kernel updates for 2023-10-22
-Date: Sun, 22 Oct 2023 23:44:10 +0000
-Message-ID: <262830.c1774233937@nixpkgs.nixlore.dev>
-In-Reply-To: <262830@nixpkgs.nixlore.dev>
-References: <262830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vesktop: 0.3.3 -> 0.4.1
+Date: Sun, 22 Oct 2023 23:46:15 +0000
+Message-ID: <262652.r1691516983@nixpkgs.nixlore.dev>
+In-Reply-To: <262652@nixpkgs.nixlore.dev>
+References: <262652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262830#issuecomment-1774233937
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262652#pullrequestreview-1691516983
+X-GitHub-Login: vgskye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently building 6.5.8-hardened1
+Approved.
+
+Reviewed-by: vgskye <vgskye@users.noreply.github.com>

@@ -1,46 +1,40 @@
-From: "Dennis Gosnell" <cdep.illabout@gmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 75/75] taskell: mark broken
-Date: Sun, 22 Oct 2023 00:34:16 +0000
-Message-ID: <262645.patch.1713e1d02380@nixpkgs.nixlore.dev>
-In-Reply-To: <262645@nixpkgs.nixlore.dev>
-References: <262645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] guile-*, scheme-bytestructures: set strictDeps
+Date: Sun, 22 Oct 2023 00:38:59 +0000
+Message-ID: <262646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262645/commits/1713e1d02380738cd3d0548634b1cabcb234b4af
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262646
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-taskell depends on an old version of brick that no longer compiles
----
- .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 +
- pkgs/development/haskell-modules/hackage-packages.nix           | 2 ++
- 2 files changed, 3 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 2088641aa531..5723167b408d 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -5380,6 +5380,7 @@ broken-packages:
-   - tamarin-prover-utils # failure in job https://hydra.nixos.org/build/233235417 at 2023-09-02
-   - Tape # failure in job https://hydra.nixos.org/build/233191662 at 2023-09-02
-   - tapioca # failure in job https://hydra.nixos.org/build/233207781 at 2023-09-02
-+  - taskell # depends on old version of brick
-   - TaskMonad # failure in job https://hydra.nixos.org/build/233219257 at 2023-09-02
-   - tasty-autocollect # failure in job https://hydra.nixos.org/build/233256957 at 2023-09-02
-   - tasty-auto # failure in job https://hydra.nixos.org/build/233220008 at 2023-09-02
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index e873267d9ed5..005dfd53a42e 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -292974,7 +292974,9 @@ self: {
-        testToolDepends = [ tasty-discover ];
-        description = "A command-line kanban board/task manager";
-        license = lib.licenses.bsd3;
-+       hydraPlatforms = lib.platforms.none;
-        mainProgram = "taskell";
-+       broken = true;
-      }) {};
- 
-   "taskpool" = callPackage
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262646
+base-commit: 9e1ae78a702a764d6815dac293f460f14720d140

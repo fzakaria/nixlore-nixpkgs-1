@@ -1,90 +1,40 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtk2: fix build with clang 16
-Date: Sun, 22 Oct 2023 23:08:26 +0000
-Message-ID: <262825.patch.ca9b6ed32d93@nixpkgs.nixlore.dev>
-In-Reply-To: <262825@nixpkgs.nixlore.dev>
-References: <262825@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Elisp
+Date: Sun, 22 Oct 2023 23:08:27 +0000
+Message-ID: <262826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262825/commits/ca9b6ed32d93edece15db525f006941096e6e50b
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262826
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Resolve incompatible function pointer conversion error; and
-* Fix signature of `create_menu` in `tests/testmenubars.c`.
----
- pkgs/development/libraries/gtk/2.x.nix        |  2 +
- .../libraries/gtk/patches/2.0-clang.patch     | 49 +++++++++++++++++++
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/libraries/gtk/patches/2.0-clang.patch
+## Description of changes
 
-diff --git a/pkgs/development/libraries/gtk/2.x.nix b/pkgs/development/libraries/gtk/2.x.nix
-index 539cfc37051b..b2afb21b6214 100644
---- a/pkgs/development/libraries/gtk/2.x.nix
-+++ b/pkgs/development/libraries/gtk/2.x.nix
-@@ -66,6 +66,8 @@ stdenv.mkDerivation (finalAttrs: {
-   ] ++ lib.optionals stdenv.isDarwin [
-     ./patches/2.0-gnome_bugzilla_557780_306776_freeciv_darwin.patch
-     ./patches/2.0-darwin-x11.patch
-+    # Fixes an incompatible function pointer conversion and implicit int errors with clang 16.
-+    ./patches/2.0-clang.patch
-   ];
- 
-   propagatedBuildInputs = [
-diff --git a/pkgs/development/libraries/gtk/patches/2.0-clang.patch b/pkgs/development/libraries/gtk/patches/2.0-clang.patch
-new file mode 100644
-index 000000000000..1e2e73b9833d
---- /dev/null
-+++ b/pkgs/development/libraries/gtk/patches/2.0-clang.patch
-@@ -0,0 +1,49 @@
-+diff --git a/gtk/gtkscale.c b/gtk/gtkscale.c
-+index 4317523fb8..3c09cd3ae8 100644
-+--- a/gtk/gtkscale.c
-++++ b/gtk/gtkscale.c
-+@@ -1471,7 +1471,7 @@ gtk_scale_add_mark (GtkScale        *scale,
-+   mark->position = position;
-+  
-+   priv->marks = g_slist_insert_sorted_with_data (priv->marks, mark,
-+-                                                 (GCompareFunc) compare_marks,
-++                                                 (GCompareDataFunc) compare_marks,
-+                                                  GINT_TO_POINTER (
-+                                                    gtk_range_get_inverted (GTK_RANGE (scale)) 
-+                                                    ));
-+diff --git a/tests/testmenubars.c b/tests/testmenubars.c
-+index 416a939861..c65e82be26 100644
-+--- a/tests/testmenubars.c
-++++ b/tests/testmenubars.c
-+@@ -21,7 +21,7 @@
-+ #include <gtk/gtk.h>
-+ 
-+ static GtkWidget *
-+-create_menu (depth)
-++create_menu (int depth, gboolean _unused)
-+ {
-+     GtkWidget *menu;
-+     GtkWidget *menuitem;
-+@@ -35,19 +35,19 @@ create_menu (depth)
-+     gtk_menu_shell_append (GTK_MENU_SHELL (menu), menuitem);
-+     gtk_widget_show (menuitem);
-+     gtk_menu_item_set_submenu (GTK_MENU_ITEM (menuitem),
-+-			       create_menu (depth - 1));
-++			       create_menu (depth - 1, _unused));
-+ 
-+     menuitem = gtk_menu_item_new_with_mnemonic ("Two");
-+     gtk_menu_shell_append (GTK_MENU_SHELL (menu), menuitem);
-+     gtk_widget_show (menuitem);
-+     gtk_menu_item_set_submenu (GTK_MENU_ITEM (menuitem),
-+-			       create_menu (depth - 1));
-++			       create_menu (depth - 1, _unused));
-+ 
-+     menuitem = gtk_menu_item_new_with_mnemonic ("Three");
-+     gtk_menu_shell_append (GTK_MENU_SHELL (menu), menuitem);
-+     gtk_widget_show (menuitem);
-+     gtk_menu_item_set_submenu (GTK_MENU_ITEM (menuitem),
-+-			       create_menu (depth - 1));
-++			       create_menu (depth - 1, _unused));
-+ 
-+     return menu;
-+ }
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262826
+base-commit: c56ec205cc91d5bd2ca6f14dfc013feb9a405c45

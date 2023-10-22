@@ -1,58 +1,40 @@
-From: "stephen-huan" <stephen-huan@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mullvad-daemon doesn't pick up resolvconf
-Date: Sun, 22 Oct 2023 06:34:31 +0000
-Message-ID: <262681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnu-config: 2023-07-31 -> 2023-09-19
+Date: Sun, 22 Oct 2023 06:37:10 +0000
+Message-ID: <262682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262681
-X-GitHub-Login: stephen-huan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262682
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-I'm using resolvconf with mullvad. By default, mullvad ignores the resolvconf configuration, replacing `/etc/resolv.conf` by itself and putting the old contents in `/etc/resolv.conf.mullvadbackup`. `journalctl -u mullvad-daemon.service` shows
-```
-[talpid_core::dns][INFO] Setting DNS servers to 10.64.0.1
-[talpid_core::dns::imp::static_resolv_conf][DEBUG] No DNS state backup to restore
-[talpid_core::dns::imp][DEBUG] Managing DNS via /etc/resolv.conf
-```
-However, directly running `sudo mullvad-daemon --disable-log-to-file -v` correctly uses resolvconf.
-```
-[talpid_core::dns][INFO] Setting DNS servers to 10.64.0.1
-[talpid_core::dns::imp][DEBUG] Managing DNS via resolvconf
-```
-This is because [mullvad checks the path for resolvconf](https://github.com/mullvad/mullvadvpn-app/blob/03feae48cd2832cf8460a76ccb5aa868fc52435c/talpid-core/src/dns/linux/resolvconf.rs#L44) when deciding which dns management strategy to use. If it can't be found, it uses [static_resolv_conf.rs](https://github.com/mullvad/mullvadvpn-app/blob/main/talpid-core/src/dns/linux/static_resolv_conf.rs) instead, which directly deletes/creates/restores `/etc/resolv.conf`.
+## Things done
 
-This can be fixed by adding `config.networking.resolvconf.package` to the daemon's path in the unit file.
-```nix
-systemd.services.mullvad-daemon.path = [
-  config.networking.resolvconf.package
-];
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. enable mullvad with `services.unbound.enable = true`
-2. enable resolvconf with `networking.resolvconf.enable = true`
-3. monitor the contents of `/etc/resolv.conf`
-
-### Expected behavior
-mullvad-daemon should use resolvconf if it's enabled.
-
-### Notify maintainers
-
-@patricksjackson (@arcuru ?) @ymarkus
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.56, NixOS, 23.11 (Tapir), 23.11.20231009.f99e5f0`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.0`
- - nixpkgs: `/nix/store/0axp4y6hffffs95l5865szvpcmq9g08p-source`
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/262681
+GitHub: https://github.com/NixOS/nixpkgs/pull/262682
+base-commit: 4312247c19eb3dc43cb2398553695355f7ad7a33

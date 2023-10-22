@@ -1,40 +1,50 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] systemd-stage-1: Improve udhcpc assertion
-Date: Sun, 22 Oct 2023 13:14:55 +0000
-Message-ID: <262740@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systemd-stage-1: Improve udhcpc assertion
+Date: Sun, 22 Oct 2023 13:14:56 +0000
+Message-ID: <262740.patch.1a6c2e483747@nixpkgs.nixlore.dev>
+In-Reply-To: <262740@nixpkgs.nixlore.dev>
+References: <262740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262740/commits/1a6c2e483747809f0fdb647c50bdae700021ac89
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262740
-base-commit: 4b3869f538913f087c78726a29a32284c83e574e
+ nixos/modules/system/boot/initrd-network.nix | 2 +-
+ nixos/modules/system/boot/networkd.nix       | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/system/boot/initrd-network.nix b/nixos/modules/system/boot/initrd-network.nix
+index 1d95742face3..5bf38b6fa200 100644
+--- a/nixos/modules/system/boot/initrd-network.nix
++++ b/nixos/modules/system/boot/initrd-network.nix
+@@ -80,7 +80,7 @@ in
+     };
+ 
+     boot.initrd.network.udhcpc.enable = mkOption {
+-      default = config.networking.useDHCP;
++      default = config.networking.useDHCP && !config.boot.initrd.systemd.enable;
+       defaultText = "networking.useDHCP";
+       type = types.bool;
+       description = lib.mdDoc ''
+diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+index cbb521f0b037..4be040927540 100644
+--- a/nixos/modules/system/boot/networkd.nix
++++ b/nixos/modules/system/boot/networkd.nix
+@@ -2985,10 +2985,10 @@ in
+     stage2Config
+     (mkIf config.boot.initrd.systemd.enable {
+       assertions = [{
+-        assertion = config.boot.initrd.network.udhcpc.extraArgs == [];
++        assertion = !config.boot.initrd.network.udhcpc.enable && config.boot.initrd.network.udhcpc.extraArgs == [];
+         message = ''
+-          boot.initrd.network.udhcpc.extraArgs is not supported when
+-          boot.initrd.systemd.enable is enabled
++          systemd stage 1 networking does not support 'boot.initrd.network.udhcpc'. Configure
++          DHCP with 'networking.*' options or with 'boot.initrd.systemd.network' options.
+         '';
+       }];
+ 

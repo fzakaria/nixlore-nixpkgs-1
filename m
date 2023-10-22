@@ -1,41 +1,44 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] v2ray-geoip.generator: unstable-2023-03-27 -> unstable-2023-10-11
-Date: Sun, 22 Oct 2023 13:39:27 +0000
-Message-ID: <262745@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] v2ray-geoip.generator: unstable-2023-03-27 -> unstable-2023-10-11
+Date: Sun, 22 Oct 2023 13:39:28 +0000
+Message-ID: <262745.patch.0383e928a1a4@nixpkgs.nixlore.dev>
+In-Reply-To: <262745@nixpkgs.nixlore.dev>
+References: <262745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262745/commits/0383e928a1a4b447344db289f3a38f81ec362c2c
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fixes https://github.com/NixOS/nixpkgs/issues/262723
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Diff: https://github.com/v2fly/geoip/compare/9321a7f5e301a957228eba44845144b4555b6658...3182dda7b38c900f28505b91a44b09ec486e6f36
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262745
-base-commit: f1c65c44144a65c7ddd67b076c207ae7f98ce02a
+ pkgs/data/misc/v2ray-geoip/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/data/misc/v2ray-geoip/default.nix b/pkgs/data/misc/v2ray-geoip/default.nix
+index 5dbaa6c9c93b..77694ab2f83a 100644
+--- a/pkgs/data/misc/v2ray-geoip/default.nix
++++ b/pkgs/data/misc/v2ray-geoip/default.nix
+@@ -10,16 +10,16 @@
+ let
+   generator = pkgsBuildBuild.buildGoModule {
+     pname = "v2ray-geoip";
+-    version = "unstable-2023-03-27";
++    version = "unstable-2023-10-11";
+ 
+     src = fetchFromGitHub {
+       owner = "v2fly";
+       repo = "geoip";
+-      rev = "9321a7f5e301a957228eba44845144b4555b6658";
+-      hash = "sha256-S30XEgzA9Vrq7I7REfO/WN/PKpcjcI7KZnrL4uw/Chs=";
++      rev = "3182dda7b38c900f28505b91a44b09ec486e6f36";
++      hash = "sha256-KSRgof78jScwnUeMtryj34J0mBsM/x9hFE4H9WtZUuM=";
+     };
+ 
+-    vendorHash = "sha256-bAXeA1pDIUuEvzTLydUIX6S6fm6j7CUQmBG+7xvxUcc=";
++    vendorHash = "sha256-rlRazevKnWy/Ig143s8TZgV3JlQMlHID9rnncLYhQDc=";
+ 
+     meta = with lib; {
+       description = "GeoIP for V2Ray";

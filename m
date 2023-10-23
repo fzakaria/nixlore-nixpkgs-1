@@ -1,20 +1,41 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Forgejo: Can't use SECRET_URIs
-Date: Mon, 23 Oct 2023 11:52:15 +0000
-Message-ID: <262802.c1775025245@nixpkgs.nixlore.dev>
-In-Reply-To: <262802@nixpkgs.nixlore.dev>
-References: <262802@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chatgpt-shell-cli: init at unstable-2023-05-16
+Date: Mon, 23 Oct 2023 12:03:33 +0000
+Message-ID: <262916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262802#issuecomment-1775025245
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262916
+X-GitHub-Login: jfvillablanca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, good point about being able to use the `*_URI` variants of secret options, after https://github.com/go-gitea/gitea/issues/25034
+## Description of changes
+Resolves https://github.com/NixOS/nixpkgs/issues/243368
 
-As you already noted,this may be at odds with the "write to app.ini" behavior, that gitea displays. About that:
-- we may actually want to look at accomodating that behavior, instead of trying to avoid: https://github.com/go-gitea/gitea/issues/25377#issuecomment-1609757289
-  But would be good to get confirmation from upstream first.
-- that behavior may still cause secret leakage, even if using file based secrets: https://github.com/go-gitea/gitea/issues/19856#issuecomment-1595701236
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262916
+base-commit: 4549509555e834dc567ba15d4fcd49efa8b14b6e

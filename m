@@ -1,19 +1,23 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-tmpfiles: add settings option
-Date: Mon, 23 Oct 2023 16:27:46 +0000
-Message-ID: <262731.c1775569511@nixpkgs.nixlore.dev>
-In-Reply-To: <262731@nixpkgs.nixlore.dev>
-References: <262731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.adguardhome: 0.6.1 -> 0.6.2
+Date: Mon, 23 Oct 2023 16:29:38 +0000
+Message-ID: <262930.c1775572776@nixpkgs.nixlore.dev>
+In-Reply-To: <262930@nixpkgs.nixlore.dev>
+References: <262930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262731#issuecomment-1775569511
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262930#issuecomment-1775572776
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's just confusing that tmpfiles.rules doesn't work like this?
+Result of `nixpkgs-review pr 262930` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I agree that it's confusing that the "old" tmpfiles did not work like that. This was actually one of the reasons to prompt me to push for this design (where you have control over the filenames) to make it more compatible with the other systemd abstractions we provide.
+  5 packages built:
 
-To give some additional context: @DavHau , @Lassulus and me worked on this in person and discussed and iterated on the API.
+- home-assistant-component-tests.adguard
+- python310Packages.adguardhome
+- python310Packages.adguardhome.dist
+- python311Packages.adguardhome
+- python311Packages.adguardhome.dist

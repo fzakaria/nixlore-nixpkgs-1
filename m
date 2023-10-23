@@ -1,43 +1,63 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] minimal-bootstrap.bash{,_2_05}: Normalize the NIX_BUILD_CORES variable
-Date: Mon, 23 Oct 2023 01:10:09 +0000
-Message-ID: <262847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] minimal-bootstrap.bash{,_2_05}: Normalize the NIX_BUILD_CORES variable
+Date: Mon, 23 Oct 2023 01:10:10 +0000
+Message-ID: <262847.patch.14f2ba715dc9@nixpkgs.nixlore.dev>
+In-Reply-To: <262847@nixpkgs.nixlore.dev>
+References: <262847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262847/commits/14f2ba715dc95b85716dabbf192327d7a031522f
 X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes #262717
-Related #227914
-
-## Things done
-
-- Built on platform(s)
-  - [x] i686-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262847
-base-commit: 0f9bb8236ab7b6357c1381439cbdaa5224c2710a
+ pkgs/os-specific/linux/minimal-bootstrap/bash/2.nix   | 11 +++++++++++
+ .../linux/minimal-bootstrap/bash/default.nix          | 11 +++++++++++
+ 2 files changed, 22 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/bash/2.nix b/pkgs/os-specific/linux/minimal-bootstrap/bash/2.nix
+index 41e3547a7861..5eea877803a5 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/bash/2.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/bash/2.nix
+@@ -84,6 +84,17 @@ kaem.runCommand "${pname}-${version}" {
+         "-e"
+         (builtins.toFile "bash-builder.sh" ''
+           export CONFIG_SHELL=$SHELL
++
++          # Normalize the NIX_BUILD_CORES variable. The value might be 0, which
++          # means that we're supposed to try and auto-detect the number of
++          # available CPU cores at run-time. We don't have nproc to detect the
++          # number of available CPU cores so default to 1 if not set.
++          NIX_BUILD_CORES="''${NIX_BUILD_CORES:-1}"
++          if [ $NIX_BUILD_CORES -le 0 ]; then
++            NIX_BUILD_CORES=1
++          fi
++          export NIX_BUILD_CORES
++
+           bash -eux $buildCommandPath
+         '')
+       ];
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/bash/default.nix b/pkgs/os-specific/linux/minimal-bootstrap/bash/default.nix
+index 35c4da7acf93..86fa3a58687b 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/bash/default.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/bash/default.nix
+@@ -54,6 +54,17 @@ bootBash.runCommand "${pname}-${version}" {
+         "-e"
+         (builtins.toFile "bash-builder.sh" ''
+           export CONFIG_SHELL=$SHELL
++
++          # Normalize the NIX_BUILD_CORES variable. The value might be 0, which
++          # means that we're supposed to try and auto-detect the number of
++          # available CPU cores at run-time.
++          NIX_BUILD_CORES="''${NIX_BUILD_CORES:-1}"
++          if ((NIX_BUILD_CORES <= 0)); then
++            guess=$(nproc 2>/dev/null || true)
++            ((NIX_BUILD_CORES = guess <= 0 ? 1 : guess))
++          fi
++          export NIX_BUILD_CORES
++
+           bash -eux $buildCommandPath
+         '')
+       ];

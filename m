@@ -1,39 +1,56 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.publicsuffixlist: 0.10.0.20231020 -> 0.10.0.20231022
-Date: Mon, 23 Oct 2023 12:34:54 +0000
-Message-ID: <262924.patch.6ae8e33459cc@nixpkgs.nixlore.dev>
-In-Reply-To: <262924@nixpkgs.nixlore.dev>
-References: <262924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.fiona: 1.9.4.post1 -> 1.9.5
+Date: Mon, 23 Oct 2023 12:35:27 +0000
+Message-ID: <262886.c1775096974@nixpkgs.nixlore.dev>
+In-Reply-To: <262886@nixpkgs.nixlore.dev>
+References: <262886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262924/commits/6ae8e33459cc9b720d68cbe472fd2c200215fb01
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262886#issuecomment-1775096974
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/publicsuffixlist/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 262886` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/publicsuffixlist/default.nix b/pkgs/development/python-modules/publicsuffixlist/default.nix
-index 1b0745990ec5..1aadffd70324 100644
---- a/pkgs/development/python-modules/publicsuffixlist/default.nix
-+++ b/pkgs/development/python-modules/publicsuffixlist/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "publicsuffixlist";
--  version = "0.10.0.20231020";
-+  version = "0.10.0.20231022";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-5Woh5xWIVvVvgmp4xtpU51rXSCZDH0ljPpLpkvFmO+8=";
-+    hash = "sha256-sXmntukr4m876x4Hu45tHlT01rI28l7YT59u2TW8TV4=";
-   };
- 
-   passthru.optional-dependencies = {
+  4 packages marked as broken and skipped:
+
+- python310Packages.bsuite
+- python310Packages.bsuite.dist
+- python311Packages.bsuite
+- python311Packages.bsuite.dist
+
+  24 packages failed to build:
+
+- python310Packages.fiona
+- python310Packages.fiona.dist
+- python310Packages.folium
+- python310Packages.folium.dist
+- python310Packages.geopandas
+- python310Packages.geopandas.dist
+- python310Packages.osmnx
+- python310Packages.osmnx.dist
+- python310Packages.plotnine
+- python310Packages.plotnine.dist
+- python310Packages.wktutils
+- python310Packages.wktutils.dist
+- python311Packages.fiona
+- python311Packages.fiona.dist
+- python311Packages.folium
+- python311Packages.folium.dist
+- python311Packages.geopandas
+- python311Packages.geopandas.dist
+- python311Packages.osmnx
+- python311Packages.osmnx.dist
+- python311Packages.plotnine
+- python311Packages.plotnine.dist
+- python311Packages.wktutils
+- python311Packages.wktutils.dist
+
+  4 packages built:
+
+- python310Packages.scikit-misc
+- python310Packages.scikit-misc.dist
+- python311Packages.scikit-misc
+- python311Packages.scikit-misc.dist

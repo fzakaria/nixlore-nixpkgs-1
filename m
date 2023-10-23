@@ -1,47 +1,50 @@
-From: "noisersup" <patryk@kwiatek.xyz>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/15] ferretdb: 1.11.0 -> 1.12.1
-Date: Mon, 23 Oct 2023 01:22:31 +0000
-Message-ID: <262848.patch.a5a68ca31991@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/15] geda: drop xorn
+Date: Mon, 23 Oct 2023 01:22:32 +0000
+Message-ID: <262848.patch.773a8314ef05@nixpkgs.nixlore.dev>
 In-Reply-To: <262848@nixpkgs.nixlore.dev>
 References: <262848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262848/commits/a5a68ca31991c45a023a2beb12ca551c78172c8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262848/commits/773a8314ef05364d856e46299722a9d849aacf8b
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/nosql/ferretdb/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../science/electronics/geda/default.nix             | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/nosql/ferretdb/default.nix b/pkgs/servers/nosql/ferretdb/default.nix
-index 0fba93fb5b56..3efe8f06bfe0 100644
---- a/pkgs/servers/nosql/ferretdb/default.nix
-+++ b/pkgs/servers/nosql/ferretdb/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/applications/science/electronics/geda/default.nix b/pkgs/applications/science/electronics/geda/default.nix
+index 775bae981339..160928633a3c 100644
+--- a/pkgs/applications/science/electronics/geda/default.nix
++++ b/pkgs/applications/science/electronics/geda/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, groff, pkg-config, python2, guile, gtk2, flex, gawk, perl }:
++{ lib, stdenv, fetchurl, fetchpatch, autoreconfHook, groff, pkg-config, guile, gtk2, flex, gawk, perl }:
  
- buildGo121Module rec {
-   pname = "ferretdb";
--  version = "1.11.0";
-+  version = "1.12.1";
- 
-   src = fetchFromGitHub {
-     owner = "FerretDB";
-     repo = "FerretDB";
-     rev = "v${version}";
--    hash = "sha256-jasAfbE3CRlBJeyMnqKJBbmA+W/QnytGIUdyXR55EaU=";
-+    hash = "sha256-3fLTiI13Mm+G6EEEOzCuJ9KVebCq5O54hyH6JiCRRL8=";
+ stdenv.mkDerivation rec {
+   pname = "geda";
+@@ -9,12 +9,20 @@ stdenv.mkDerivation rec {
+     hash = "sha256-6GKrJBUoU4+jvuJzkmH1aAERArYMXjmi8DWGY8BCyKQ=";
    };
  
-   postPatch = ''
-@@ -19,7 +19,7 @@ buildGo121Module rec {
-     echo nixpkgs     > build/version/package.txt
-   '';
++  patches = [
++    (fetchpatch {
++      name = "geda-1.10.2-drop-xorn.patch";
++      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/sci-electronics/geda/files/geda-1.10.2-drop-xorn.patch?id=5589cc7bc6c4f18f75c40725a550b8d76e7f5ca1";
++      hash = "sha256-jPQaHjEDwCEfZqDGku+xyIMl5WlWlVcpPv1W6Xf8Grs=";
++    })
++  ];
++
+   configureFlags = [
+     "--disable-update-xdg-database"
+     "--without-libfam"
+   ];
  
--  vendorHash = "sha256-5TjKGGEX66qNr2/25zRd7UESi03g7FI1AfEsW2mBcDE=";
-+  vendorHash = "sha256-l45KFDpqprBWnsVRhOJkCWolZapArRvjUb52R5hc5zs=";
+-  nativeBuildInputs = [ groff pkg-config python2 ];
++  nativeBuildInputs = [ autoreconfHook groff pkg-config ];
+   buildInputs = [ guile gtk2 flex gawk perl ];
  
-   CGO_ENABLED = 0;
- 
+   meta = with lib; {

@@ -1,29 +1,26 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: synthetic buildPlatform
-Date: Mon, 23 Oct 2023 20:38:48 +0000
-Message-ID: <262721.c1775983060@nixpkgs.nixlore.dev>
-In-Reply-To: <262721@nixpkgs.nixlore.dev>
-References: <262721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: use `--pipe` instead of `--pty`
+Date: Mon, 23 Oct 2023 20:38:54 +0000
+Message-ID: <262985.c1775983191@nixpkgs.nixlore.dev>
+In-Reply-To: <262985@nixpkgs.nixlore.dev>
+References: <262985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262721#issuecomment-1775983060
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262985#issuecomment-1775983191
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> A radical departure would be to have derivations that only mount _immediate_ children in the sandbox.
+> `--scope`
 
-This is way cool.  Yes, the hygiene issue bothers me too.
+> If a command is run as transient scope unit, it will be executed
+> by systemd-run itself as parent process and will thus inherit the
+> execution environment of the caller.
 
-> But if we had our own interpreter, and hooked it up with Nix daemon, it could be a special trusted component which alone is allowed to traverse dependencies to resolve all the `DT_NEEDED`.
+This is a big change. It seems to revert the environment cleaning behavior that was introduced in the original PR.
+It's a smaller change compared to before, but is that what we want? Maybe add `env -i` into the `systemd-run` invocation as well?
 
-However keep in mind that whatever interpreter hack we use, it needs to be implemented and maintained (by us) for every libc that we support as a buildPlatform.  So e.g. glibc, musl, darwin, and probably others.
+> systemd-run itself as the parent process
 
-Allowing only an otherwise-invalid `EI_OSABI` is definitely a one-liner (`if (ES_OSABI==NIXPKGS_VOODOO) return true; else return false;`).  Do you think there is a similarly simple and maintainable way to implement this "alone is allowed to traverse dependencies to resolve all the `DT_NEEDED`."
-
-> The biggest problem with this is loading shared objects.
-
-Aren't setup hooks an even bigger problem?
-
-I'd love to get rid of setup hooks though.
+Sounds risky. Might this defeat the original purpose of isolating the activation from the caller's lifetime?

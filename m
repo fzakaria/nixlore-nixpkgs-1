@@ -1,19 +1,15 @@
 From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] kemai: wayland support, set mainProgram, update
-Date: Mon, 23 Oct 2023 22:28:37 +0000
-Message-ID: <261258.c1776122085@nixpkgs.nixlore.dev>
+Date: Mon, 23 Oct 2023 22:34:12 +0000
+Message-ID: <261258.r1693618044@nixpkgs.nixlore.dev>
 In-Reply-To: <261258@nixpkgs.nixlore.dev>
 References: <261258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261258#issuecomment-1776122085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261258#pullrequestreview-1693618044
 X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 261258` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- kemai
+Changes look good, the program seems to work fine but there is no desktopItem which you should add so menus and application starters like rofi, fuzzel, etc,, pick up that kemai is a desktop program

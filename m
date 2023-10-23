@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pandas: 2.1.0 -> 2.1.1
-Date: Mon, 23 Oct 2023 10:15:31 +0000
-Message-ID: <262752.c1774867614@nixpkgs.nixlore.dev>
-In-Reply-To: <262752@nixpkgs.nixlore.dev>
-References: <262752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/34] flutter: Construct SDK from Git repository + `flutter precache`
+Date: Mon, 23 Oct 2023 10:16:54 +0000
+Message-ID: <262789.rc1368439783@nixpkgs.nixlore.dev>
+In-Reply-To: <262789.rc1367968444@nixpkgs.nixlore.dev>
+References: <262789@nixpkgs.nixlore.dev> <262789.rc1367968444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262752#issuecomment-1774867614
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262789#discussion_r1368439783
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow up in #262896
+> diff --git a/pkgs/development/compilers/flutter/flutter.nix b/pkgs/development/compilers/flutter/flutter.nix
+> @@ -34,55 +44,41 @@ let
+> [...]
+> -          mv .pub-cache "$PUB_CACHE"
+> -        else
+> -          echo 'ERROR: Failed to locate the Dart package cache required to build the Flutter tool.'
+> -          exit 1
+> +        # The flutter_tools package tries to run many Git commands. In most
+> +        # cases, unexpected output is handled gracefully, but commands are never
+> +        # expected to fail completely. A blank repository needs to be created.
+> +        if [ ! -d .git ]; then
+
+It can happen if one uses a local checkout of the Flutter as the source without filtering the .git directory.

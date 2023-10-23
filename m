@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.kivy: fix build on Darwin
-Date: Mon, 23 Oct 2023 15:53:20 +0000
-Message-ID: <262816.merged.1698076400@nixpkgs.nixlore.dev>
-In-Reply-To: <262816@nixpkgs.nixlore.dev>
-References: <262816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/release-combined: drop ZFS+i686 from blockers
+Date: Mon, 23 Oct 2023 15:53:55 +0000
+Message-ID: <262951.c1775509624@nixpkgs.nixlore.dev>
+In-Reply-To: <262951@nixpkgs.nixlore.dev>
+References: <262951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262816
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262951#issuecomment-1775509624
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eae5987358bbf5b10e0a122991ff4339becbe33f.
+If you want to keep some x86_64 version in channel blockers, it needs to be fixed first.  This one fails now (`nixosTests.zfs.installer`, on all platforms, as I wrote).

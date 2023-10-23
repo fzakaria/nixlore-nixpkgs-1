@@ -1,17 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "numkem" <numkem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-ssm-agent: rename from ssm-agent
-Date: Mon, 23 Oct 2023 11:31:23 +0000
-Message-ID: <261722.r1692306910@nixpkgs.nixlore.dev>
-In-Reply-To: <261722@nixpkgs.nixlore.dev>
-References: <261722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ugrep: 4.3.0 -> 4.3.1
+Date: Mon, 23 Oct 2023 12:54:44 +0000
+Message-ID: <261890.r1692466338@nixpkgs.nixlore.dev>
+In-Reply-To: <261890@nixpkgs.nixlore.dev>
+References: <261890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261722#pullrequestreview-1692306910
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261890#pullrequestreview-1692466338
+X-GitHub-Login: numkem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: marsam <marsam@users.noreply.github.com>
+Reviewed-by: numkem <numkem@users.noreply.github.com>

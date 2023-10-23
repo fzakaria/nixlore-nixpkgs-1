@@ -1,15 +1,22 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "siph" <siph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tests/installer: add bpool for grub files in zfsroot test
-Date: Mon, 23 Oct 2023 18:09:45 +0000
-Message-ID: <262982.c1775746132@nixpkgs.nixlore.dev>
-In-Reply-To: <262982@nixpkgs.nixlore.dev>
-References: <262982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemctl-tui: init at 0.2.2
+Date: Mon, 23 Oct 2023 18:15:29 +0000
+Message-ID: <262822.rc1369079355@nixpkgs.nixlore.dev>
+In-Reply-To: <262822.rc1368075216@nixpkgs.nixlore.dev>
+References: <262822@nixpkgs.nixlore.dev> <262822.rc1368075216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262982#issuecomment-1775746132
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262822#discussion_r1369079355
+X-GitHub-Login: siph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could just use `boot.zfs.forceImportAll = true;`, but realistically it'd be better to put a `machine.succeed("zpool export -a")` in the `Shutdown system after installation` section of the installer test script after `umount -R /mnt`. Probably means adding a `postInstallCommands` argument or something to that function?
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -13671,6 +13671,8 @@ with pkgs;
+>  
+>    systembus-notify = callPackage ../applications/misc/systembus-notify { };
+>  
+> +  systemctl-tui = callPackage ../applications/misc/systemctl-tui { };
+
+Cool! I didn't know about this new structure.

@@ -1,23 +1,24 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-sso-cli: 1.14.0 -> 1.14.2
-Date: Mon, 23 Oct 2023 17:28:03 +0000
-Message-ID: <261946.r1693113842@nixpkgs.nixlore.dev>
-In-Reply-To: <261946@nixpkgs.nixlore.dev>
-References: <261946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium{Beta,Dev},google-chrome-{beta,dev}: drop
+Date: Mon, 23 Oct 2023 20:44:53 +0000
+Message-ID: <261870.c1775991337@nixpkgs.nixlore.dev>
+In-Reply-To: <261870@nixpkgs.nixlore.dev>
+References: <261870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261946#pullrequestreview-1693113842
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261870#issuecomment-1775991337
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@Nanotwerp^
+Chrome and Chromium are very different in nixpkgs.
+Chrome is essentially a wrapper around the official binary release from Google, while Chromium is built from source, leveraging a fairly complex built-process.
 
-These changes look go to me, based on the upstream.
+I am not quite sure if you are asking how to override the version from within nixpkgs, e.g. for a PR, or as a consumer/user of nixpkgs.
+And, e.g. if what you are trying to accomplish is using an older or newer version than in nixpkgs.
 
-go 1.21: https://github.com/synfinatic/aws-sso-cli/pull/593
-TestAWSConsoleURL: https://github.com/synfinatic/aws-sso-cli/pull/635
-TestAWSFederatedUrl: https://github.com/synfinatic/aws-sso-cli/pull/635
+Either way, I would suggest that you create a new issue instead, so we don't end up creating a huge thread here, related to, but not quite the topic of this PR.
 
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Thank you very much :)

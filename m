@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-tmpfiles: add settings option
-Date: Mon, 23 Oct 2023 18:23:55 +0000
-Message-ID: <262731.c1775769009@nixpkgs.nixlore.dev>
-In-Reply-To: <262731@nixpkgs.nixlore.dev>
-References: <262731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.stem: enable on Python 3.11
+Date: Mon, 23 Oct 2023 18:24:20 +0000
+Message-ID: <262813.merged.1698085460@nixpkgs.nixlore.dev>
+In-Reply-To: <262813@nixpkgs.nixlore.dev>
+References: <262813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262731#issuecomment-1775769009
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262813
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-another upside of the current implementation is the easier tracking why a rule exists. with .rules every declaration ended up in one big file. now it's easier to match the generated files to the module which actually generates them?
+Merged into master as af80c5fc85db4190678ea7c650fd1363f7312e0b.

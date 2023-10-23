@@ -1,59 +1,56 @@
-From: "misuzu" <bakalolka@gmail.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/installer: add bpool for grub files in zfsroot test
-Date: Mon, 23 Oct 2023 17:10:32 +0000
-Message-ID: <262982.patch.7a9adbf55205@nixpkgs.nixlore.dev>
-In-Reply-To: <262982@nixpkgs.nixlore.dev>
-References: <262982@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] Doc: Migrate doc comments
+Date: Mon, 23 Oct 2023 17:10:51 +0000
+Message-ID: <262983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262982/commits/7a9adbf552058dd576167707bfe8b2e27f166afd
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262983
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/installer.nix | 20 ++++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+Not ready to be merged yet.
 
-diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
-index b0e705851039..9ff1d8f5d039 100644
---- a/nixos/tests/installer.nix
-+++ b/nixos/tests/installer.nix
-@@ -686,20 +686,32 @@ in {
-     createPartitions = ''
-       machine.succeed(
-           "flock /dev/vda parted --script /dev/vda -- mklabel msdos"
--          + " mkpart primary linux-swap 1M 1024M"
--          + " mkpart primary 1024M -1s",
-+          + " mkpart primary 1M 100MB"  # bpool
-+          + " mkpart primary linux-swap 100M 1024M"
-+          + " mkpart primary 1024M -1s", # rpool
-           "udevadm settle",
--          "mkswap /dev/vda1 -L swap",
-+          "mkswap /dev/vda2 -L swap",
-           "swapon -L swap",
--          "zpool create rpool /dev/vda2",
-+          "zpool create rpool /dev/vda3",
-           "zfs create -o mountpoint=legacy rpool/root",
-           "mount -t zfs rpool/root /mnt",
-           "zfs create -o mountpoint=legacy rpool/root/usr",
-           "mkdir /mnt/usr",
-           "mount -t zfs rpool/root/usr /mnt/usr",
-+          "zpool create -o compatibility=grub2 bpool /dev/vda1",
-+          "zfs create -o mountpoint=legacy bpool/boot",
-+          "mkdir /mnt/boot",
-+          "mount -t zfs bpool/boot /mnt/boot",
-           "udevadm settle",
-       )
-     '';
-+
-+    # umount & export bpool before shutdown
-+    # this is a fix for "cannot import 'bpool': pool was previously in use from another system."
-+    postInstallCommands = ''
-+      machine.succeed("umount /mnt/boot")
-+      machine.succeed("zpool export bpool")
-+    '';
-   };
- 
-   # Create two physical LVM partitions combined into one volume group
+## Description of changes
+
+Reformat doc-comments according to [RFC145](https://github.com/NixOS/rfcs/pull/145).
+
+- Every doc-comment starts with `/**` and ends with the regular `*/`
+- *nixdoc* format is automatically detected and migrated into valid markdown.
+- Content and comment itself is re-indented to be a multiple of `2` (No hitting whitespace anymore yay!)
+
+Some handwork is still needed.
+
+This is done via automatic codemod [repo](https://github.com/hsjobeki/nix-doc-comments/tree/main/codemod)
+
+demo of the rendered comments: https://hsjobeki.github.io/nix-doc-comments/
+
+- Every doc-comment is one markdown document.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262983
+base-commit: 924c682627d1b9779bf9f1455e732c6eac3d3b29

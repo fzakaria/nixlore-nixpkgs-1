@@ -1,17 +1,17 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] flutter: Construct SDK from Git repository + `flutter precache`
-Date: Mon, 23 Oct 2023 03:35:37 +0000
-Message-ID: <262789.c1774378800@nixpkgs.nixlore.dev>
-In-Reply-To: <262789@nixpkgs.nixlore.dev>
-References: <262789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mystmd: init at 1.1.22
+Date: Mon, 23 Oct 2023 03:43:42 +0000
+Message-ID: <262829.r1691664502@nixpkgs.nixlore.dev>
+In-Reply-To: <262829@nixpkgs.nixlore.dev>
+References: <262829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262789#issuecomment-1774378800
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262829#pullrequestreview-1691664502
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> can the flutter build code be patched to get the version from an environment variable given at build time?
+Approved.
 
-I looked into this, but the Flutter version code is actually quite complicated and involves large classes with numerous fields. A patch would be quite intrusive, and doesn't seem worth maintaining. I'm happy to be proven wrong, though.
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

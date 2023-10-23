@@ -1,23 +1,39 @@
-From: "aij" <aij@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox: start killing all the per-extension options
-Date: Mon, 23 Oct 2023 02:01:14 +0000
-Message-ID: <262623.r1691593892@nixpkgs.nixlore.dev>
-In-Reply-To: <262623@nixpkgs.nixlore.dev>
-References: <262623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] treewide: housekeeping of packages maintained by lucasew
+Date: Mon, 23 Oct 2023 02:03:01 +0000
+Message-ID: <262852.c1774317363@nixpkgs.nixlore.dev>
+In-Reply-To: <262852@nixpkgs.nixlore.dev>
+References: <262852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262623#pullrequestreview-1691593892
-X-GitHub-Login: aij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262852#issuecomment-1774317363
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 262852` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I tested again with 60421a1622ac05433afcf0179ff46f937e10096c and now browserpass does work without needing to set  the old `nixpkgs.config.firefox.enableBrowserpass` option any more. Thanks!
+  16 packages failed to build:
 
-I see you updated the test to use `programs.firefox.enable` too now. :+1: 
+- python310Packages.orange-canvas-core
+- python310Packages.orange-canvas-core.dist
+- python310Packages.orange-widget-base
+- python310Packages.orange-widget-base.dist
+- python310Packages.orange3
+- python310Packages.orange3.dist
+- python310Packages.qasync
+- python310Packages.qasync.dist
+- python311Packages.orange-canvas-core
+- python311Packages.orange-canvas-core.dist
+- python311Packages.orange-widget-base
+- python311Packages.orange-widget-base.dist
+- python311Packages.orange3
+- python311Packages.orange3.dist
+- python311Packages.qasync
+- python311Packages.qasync.dist
 
-Do we need to update release notes to let people know they may need to switch to `programs.firefox.enable` instead of installing the `firefox` package?
+  2 packages built:
 
-Reviewed-by: aij <aij@users.noreply.github.com>
+- bruno
+- cockpit

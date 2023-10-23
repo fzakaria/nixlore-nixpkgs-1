@@ -1,40 +1,68 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresqlPackages.hypopg: init at 1.4.0
-Date: Mon, 23 Oct 2023 20:22:15 +0000
-Message-ID: <263018@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresqlPackages.hypopg: init at 1.4.0
+Date: Mon, 23 Oct 2023 20:22:16 +0000
+Message-ID: <263018.patch.6901ab53f53e@nixpkgs.nixlore.dev>
+In-Reply-To: <263018@nixpkgs.nixlore.dev>
+References: <263018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263018/commits/6901ab53f53ed9994476b45dbf6935000060cea5
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263018
-base-commit: 9dc9be256dd723f2c63a0fecfd4f20e8a13acad6
+ pkgs/servers/sql/postgresql/ext/hypopg.nix | 29 ++++++++++++++++++++++
+ pkgs/servers/sql/postgresql/packages.nix   |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/servers/sql/postgresql/ext/hypopg.nix
+
+diff --git a/pkgs/servers/sql/postgresql/ext/hypopg.nix b/pkgs/servers/sql/postgresql/ext/hypopg.nix
+new file mode 100644
+index 000000000000..62f2e9263e76
+--- /dev/null
++++ b/pkgs/servers/sql/postgresql/ext/hypopg.nix
+@@ -0,0 +1,29 @@
++{ lib, stdenv, fetchFromGitHub, postgresql }:
++
++stdenv.mkDerivation rec {
++  pname = "hypopg";
++  version = "1.4.0";
++
++  src = fetchFromGitHub {
++    owner = "HypoPG";
++    repo = "hypopg";
++    rev = version;
++    hash = "sha256-YzQnkQi9BlDryUySnWHWeTanhgfVUXjHjOqj+nQucCY=";
++  };
++
++  buildInputs = [ postgresql ];
++
++  installPhase = ''
++    install -D -t $out/lib *${postgresql.dlSuffix}
++    install -D -t $out/share/postgresql/extension *.control
++    install -D -t $out/share/postgresql/extension *.sql
++  '';
++
++  meta = with lib; {
++    description = "Hypothetical Indexes for PostgreSQL";
++    homepage = "https://hypopg.readthedocs.io";
++    license = licenses.postgresql;
++    platforms = postgresql.meta.platforms;
++    maintainers = with maintainers; [ bbigras ];
++  };
++}
+diff --git a/pkgs/servers/sql/postgresql/packages.nix b/pkgs/servers/sql/postgresql/packages.nix
+index 64254e826154..39197ff3ed4e 100644
+--- a/pkgs/servers/sql/postgresql/packages.nix
++++ b/pkgs/servers/sql/postgresql/packages.nix
+@@ -4,6 +4,8 @@ self: super: {
+ 
+     apache_datasketches = super.callPackage ./ext/apache_datasketches.nix { };
+ 
++    hypopg = super.callPackage ./ext/hypopg.nix { };
++
+     jsonb_deep_sum = super.callPackage ./ext/jsonb_deep_sum.nix { };
+ 
+     periods = super.callPackage ./ext/periods.nix { };

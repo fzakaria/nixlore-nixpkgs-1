@@ -1,42 +1,62 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "Marc Jakobi" <marc.jakobi@tiko.energy>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tuxedo-rs: 0.2.2 -> 0.2.3
-Date: Mon, 23 Oct 2023 16:52:28 +0000
-Message-ID: <262979@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tuxedo-rs: 0.2.2 -> 0.2.3
+Date: Mon, 23 Oct 2023 16:52:29 +0000
+Message-ID: <262979.patch.46e09be13b34@nixpkgs.nixlore.dev>
+In-Reply-To: <262979@nixpkgs.nixlore.dev>
+References: <262979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262979/commits/46e09be13b3461c36dbde155fcb6d35302856bd9
 X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- tuxedo-rs doesn't have a changelog yet, but here is the change: https://github.com/AaronErhardt/tuxedo-rs/pull/28. It fixes keyboard backlight issues on wake from suspend.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262979
-base-commit: a2f9450f851c5aa49db37c275e04a2a1696dfbdb
+ pkgs/os-specific/linux/tailor-gui/default.nix | 2 +-
+ pkgs/os-specific/linux/tuxedo-rs/default.nix  | 8 ++++----
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/tailor-gui/default.nix b/pkgs/os-specific/linux/tailor-gui/default.nix
+index 86964ab4d36a..ecbec75fd82d 100644
+--- a/pkgs/os-specific/linux/tailor-gui/default.nix
++++ b/pkgs/os-specific/linux/tailor-gui/default.nix
+@@ -26,7 +26,7 @@ stdenv.mkDerivation {
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src sourceRoot;
+     name = "${pname}-${version}";
+-    hash = "sha256-DUaSLv1V6skWXQ7aqD62uspq+I9KiWmjlwwxykVve5A=";
++    hash = "sha256-mt4YQ0iB/Mlnm+o9sGgYVEdbxjF7qArxA5FIK4MAZ8M=";
+   };
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/os-specific/linux/tuxedo-rs/default.nix b/pkgs/os-specific/linux/tuxedo-rs/default.nix
+index c9fb057da68b..04c1518aab83 100644
+--- a/pkgs/os-specific/linux/tuxedo-rs/default.nix
++++ b/pkgs/os-specific/linux/tuxedo-rs/default.nix
+@@ -9,21 +9,21 @@ let
+   src = fetchFromGitHub {
+     owner = "AaronErhardt";
+     repo = "tuxedo-rs";
+-    rev = "a77a9f6c64e6dd1ede3511934392cbc16271ef6b";
+-    hash = "sha256-bk17vI1gLHayvCWfmZdCMqgmbJFOTDaaCaHcj9cLpMY=";
++    rev = "74b863e6dcb1ec2e6c8fb02c16bb6f23b59e67f6";
++    hash = "sha256-Yujki2vGzaT8Ze5Usk8FPg8bn86MvyyPTiWuWwEw7Xs=";
+   };
+ 
+ in
+ rustPlatform.buildRustPackage {
+   pname = "tuxedo-rs";
+-  version = "0.2.2";
++  version = "0.2.3";
+ 
+   inherit src;
+ 
+   # Some of the tests are impure and rely on files in /etc/tailord
+   doCheck = false;
+ 
+-  cargoHash = "sha256-vuXqab9W8NSD5U9dk15xM4fM/vd/fGgGdsvReMncWHg=";
++  cargoHash = "sha256-uYt442u/BIzw/lBu18LrsJf5D46oUOFzBJ5pUjCpK6w=";
+ 
+   postInstall = ''
+     install -Dm444 tailord/com.tux.Tailor.conf -t $out/share/dbus-1/system.d

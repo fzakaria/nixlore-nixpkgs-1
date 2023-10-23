@@ -1,21 +1,22 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxd-unwrapped: 5.18 -> 5.19
-Date: Mon, 23 Oct 2023 13:24:51 +0000
-Message-ID: <262751.r1692544670@nixpkgs.nixlore.dev>
-In-Reply-To: <262751@nixpkgs.nixlore.dev>
-References: <262751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aioapns: 3.0 -> 3.1
+Date: Mon, 23 Oct 2023 13:29:54 +0000
+Message-ID: <262932.c1775200127@nixpkgs.nixlore.dev>
+In-Reply-To: <262932@nixpkgs.nixlore.dev>
+References: <262932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262751#pullrequestreview-1692544670
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262932#issuecomment-1775200127
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 262932` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Builds on x86 and aarch64.
+  4 packages built:
 
-Note that I will not be upgrading past 5.18 as I plan to migrate to Incus shortly, so I won't be running these releases any longer.
-
-Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>
+- python310Packages.aioapns
+- python310Packages.aioapns.dist
+- python311Packages.aioapns
+- python311Packages.aioapns.dist

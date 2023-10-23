@@ -1,42 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] webanalyze: 0.3.8 -> 0.3.9
-Date: Mon, 23 Oct 2023 17:01:19 +0000
-Message-ID: <262981.patch.09231d6bdaa3@nixpkgs.nixlore.dev>
-In-Reply-To: <262981@nixpkgs.nixlore.dev>
-References: <262981@nixpkgs.nixlore.dev>
+Subject: Re: synthetic buildPlatform
+Date: Mon, 23 Oct 2023 17:01:22 +0000
+Message-ID: <262721.c1775629326@nixpkgs.nixlore.dev>
+In-Reply-To: <262721@nixpkgs.nixlore.dev>
+References: <262721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262981/commits/09231d6bdaa3ebf8adf4fbfb977bd9e016dd9dbd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262721#issuecomment-1775629326
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/webanalyze/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@amjoseph-nixpkgs I've thought about something similar for this reason, which is that binding mounting the closure of all references of inputs in the derivation sandbox is:
 
-diff --git a/pkgs/tools/security/webanalyze/default.nix b/pkgs/tools/security/webanalyze/default.nix
-index cfce48228b57..3b49b496f62e 100644
---- a/pkgs/tools/security/webanalyze/default.nix
-+++ b/pkgs/tools/security/webanalyze/default.nix
-@@ -5,16 +5,16 @@
+ 1. **Slow**: It is a lot of bind-mounts, and there are few obviously good ways to cache the "transitive closure and mount everything" operation.
+ 2. **Unhygenic**: it allows one dependency to access the deps of another dependency in ways that the builder didn't explicitly authorize.
  
- buildGoModule rec {
-   pname = "webanalyze";
--  version = "0.3.8";
-+  version = "0.3.9";
- 
-   src = fetchFromGitHub {
-     owner = "rverton";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-1z4hi9a/OzBXIMBk1f0JpPMV/kRgBnTQAEygIZqV+1w=";
-+    hash = "sha256-uDf0p4zw23+AVftMmrKfno+FbMZfGC1B5zvutj8qnPg=";
-   };
- 
--  vendorHash = "sha256-kXtWYGsZUUhBNvkTOah3Z+ta118k6PXfpBx6MLr/pq0=";
-+  vendorHash = "sha256-XPOsC+HoLytgv1fhAaO5HYSvuOP6OhjLyOYTfiD64QI=";
- 
-   meta = with lib; {
-     description = "Tool to uncover technologies used on websites";
+A radical departure would be to have derivations that only mount *immediate* children in the sandbox.
+
+The biggest problem with this is loading shared objects. But if we had our own interpreter, and hooked it up with Nix daemon, it could be a special trusted component which alone is allowed to traverse dependencies to resolve all the `DT_NEEDED`.

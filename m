@@ -1,27 +1,23 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] certspotter: init at 0.17.0; nixos/certspotter: init
-Date: Mon, 23 Oct 2023 17:21:38 +0000
-Message-ID: <262915.rc1369012770@nixpkgs.nixlore.dev>
-In-Reply-To: <262915.patch.f4aeeb9e81cc@nixpkgs.nixlore.dev>
-References: <262915@nixpkgs.nixlore.dev> <262915.patch.f4aeeb9e81cc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: use `--pipe` instead of `--pty`
+Date: Mon, 23 Oct 2023 17:22:37 +0000
+Message-ID: <262985.rc1369013825@nixpkgs.nixlore.dev>
+In-Reply-To: <262985.rc1369008570@nixpkgs.nixlore.dev>
+References: <262985@nixpkgs.nixlore.dev> <262985.rc1369008570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262915#discussion_r1369012770
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262985#discussion_r1369013825
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/certspotter.nix b/nixos/modules/services/monitoring/certspotter.nix
-> @@ -0,0 +1,126 @@
-> [...]
-> +, lib
-> +, pkgs
-> +, ... }:
-> +
-> +let
-> +  cfg = config.services.certspotter;
-> +
-> +  configDir = pkgs.linkFarm "certspotter-config"
+> diff --git a/nixos/tests/nixos-rebuild-install-bootloader.nix b/nixos/tests/nixos-rebuild-install-bootloader.nix
+> @@ -60,7 +60,7 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+>        # Need to run `nixos-rebuild` twice because the first run will install
+>        # GRUB anyway
+>        with subtest("Switch system again and install bootloader"):
+> -          result = machine.succeed("nixos-rebuild switch --install-bootloader")
+> +          result = machine.succeed("nixos-rebuild switch --install-bootloader 2>&1")
 
-Are there any other config files that certspotter supports? Should we expose the ability to add additional config files?
+A breaking fix? `stdout` isn't for messages - that's be quite non-standard.

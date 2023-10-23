@@ -1,27 +1,35 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pmix_5: init at 5.0.1, {ucx,ucc,openmpi}: add rocm support
-Date: Mon, 23 Oct 2023 15:59:15 +0000
-Message-ID: <261315.rc1368914888@nixpkgs.nixlore.dev>
-In-Reply-To: <261315.rc1360882219@nixpkgs.nixlore.dev>
-References: <261315@nixpkgs.nixlore.dev> <261315.rc1360882219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-sam-cli: from 1.90 -> 1.98 | for bugfix related to sam init
+Date: Mon, 23 Oct 2023 16:38:58 +0000
+Message-ID: <261301.rc1368963702@nixpkgs.nixlore.dev>
+In-Reply-To: <261301.patch.ee8a7accf156@nixpkgs.nixlore.dev>
+References: <261301@nixpkgs.nixlore.dev> <261301.patch.ee8a7accf156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261315#discussion_r1368914888
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261301#discussion_r1368963702
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openmpi/default.nix b/pkgs/development/libraries/openmpi/default.nix
-> @@ -64,12 +76,20 @@ in stdenv.mkDerivation rec {
-> [...]
-> +    ++ lib.optionals cudaSupport [
-> +      "--with-cuda=${cudatoolkit_joined}"
-> +      "--enable-dlopen"
-> +    ] ++ lib.optionals rocmSupport [
-> +      "--with-rocm=${rocm}"
-> +    ] ++ lib.optionals (cudaSupport || rocmSupport) [
-> +      "--with-ucx=${lib.getDev ucx}" "--with-ucx-libdir=${ucx}/lib"
-> +      "--with-ucc=${lib.getDev ucc}" "--with-ucc-libdir=${ucc}/lib"
+> diff --git a/pkgs/development/tools/aws-sam-cli/default.nix b/pkgs/development/tools/aws-sam-cli/default.nix
+> @@ -26,6 +43,7 @@ python3.pkgs.buildPythonApplication rec {
+>      pyopenssl
+>      pyyaml
+>      rich
+> +    click
+>      ruamel-yaml
+>      serverlessrepo
 
-This is new, but this is weirdly needed all of a sudden.
+Hello!
+Thanks for your help on this aws-sam-cli upgrade :)
+
+You also need to add the boto3-stubs dependencies:
+* https://github.com/NixOS/nixpkgs/pull/249774#issuecomment-1717958552
+* https://github.com/NixOS/nixpkgs/pull/258679
+
+Otherwise, aws-sam-cli will fail when you launch lambda invocations "locally" with `sam local invoke`.
+
+I've updated my PR with these new boto3-stubs dependencies, with v1.99.0 update, and also enabled the aws-sam-cli unit tests to ensure everything is working as expected: https://github.com/NixOS/nixpkgs/pull/249774
+
+What do you think?

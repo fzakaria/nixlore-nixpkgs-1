@@ -1,12 +1,12 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] net-news-wire: init at 6.1.4
-Date: Mon, 23 Oct 2023 23:52:37 +0000
-Message-ID: <262904.rc1369405118@nixpkgs.nixlore.dev>
+Date: Mon, 23 Oct 2023 23:55:27 +0000
+Message-ID: <262904.rc1369406460@nixpkgs.nixlore.dev>
 In-Reply-To: <262904.r1693723418@nixpkgs.nixlore.dev>
 References: <262904@nixpkgs.nixlore.dev> <262904.r1693723418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262904#discussion_r1369405118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262904#discussion_r1369406460
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,10 @@ Content-Transfer-Encoding: 8bit
 > +{ lib, stdenv, fetchzip }:
 > +
 > +stdenv.mkDerivation rec {
+> +  pname = "NetNewsWire";
 
-Let's use `stdenvNoCC` since it doesn't seem to be building anything.
-
-The formatting change is optional, but it helps reviewers read diffs in the future.
+Have a look at https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-naming
 
 ```suggestion
-{
-  lib
-, stdenvNoCC
-, fetchzip
-}:
-
-stdenvNoCC.mkDerivation rec {
+  pname = "net-news-wire";
 ```

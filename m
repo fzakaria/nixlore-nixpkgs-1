@@ -1,15 +1,19 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechat: 4.0.5 -> 4.1.0
-Date: Mon, 23 Oct 2023 22:02:00 +0000
-Message-ID: <261174.c1776091337@nixpkgs.nixlore.dev>
-In-Reply-To: <261174@nixpkgs.nixlore.dev>
-References: <261174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kemai: wayland support, set mainProgram, update
+Date: Mon, 23 Oct 2023 22:28:37 +0000
+Message-ID: <261258.c1776122085@nixpkgs.nixlore.dev>
+In-Reply-To: <261258@nixpkgs.nixlore.dev>
+References: <261258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261174#issuecomment-1776091337
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261258#issuecomment-1776122085
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, that seems to work.
+Result of `nixpkgs-review pr 261258` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- kemai

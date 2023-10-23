@@ -1,31 +1,39 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wolfssl: ASM/AES-NI/SP Math support; easier variant override
-Date: Mon, 23 Oct 2023 21:17:31 +0000
-Message-ID: <262594.rc1369274505@nixpkgs.nixlore.dev>
-In-Reply-To: <262594.rc1369267868@nixpkgs.nixlore.dev>
-References: <262594@nixpkgs.nixlore.dev> <262594.rc1369267868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] batman-adv: 2023.1 -> 2023.2
+Date: Mon, 23 Oct 2023 21:18:19 +0000
+Message-ID: <262984.c1776037139@nixpkgs.nixlore.dev>
+In-Reply-To: <262984@nixpkgs.nixlore.dev>
+References: <262984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262594#discussion_r1369274505
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262984#issuecomment-1776037139
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/wolfssl/default.nix b/pkgs/development/libraries/wolfssl/default.nix
-> @@ -5,37 +5,63 @@
-> [...]
-> +  pname = "wolfssl-${variant}";
->    version = "5.6.3";
->  
->    src = fetchFromGitHub {
->      owner = "wolfSSL";
->      repo = "wolfssl";
-> -    rev = "refs/tags/v${version}-stable";
-> +    rev = "refs/tags/v5.6.3-stable";
+Result of `nixpkgs-review pr 262984` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Ahh, goofy mistake - Sandro mentioned that taking the finalAttrs.version  was silly - my understanding is that changing it would change the ref, causing the hash to mismatch.
+  21 packages built:
 
-I, in my infinite wisdom, just embedded the version.
-
-But I can just make the thing rec as well and use version like before if you prefer.
+- alfred
+- batctl
+- linuxKernel.packages.linux_4_19.batman_adv
+- linuxPackages_4_19_hardened.batman_adv (linuxKernel.packages.linux_4_19_hardened.batman_adv)
+- linuxKernel.packages.linux_5_10.batman_adv
+- linuxPackages_5_10_hardened.batman_adv (linuxKernel.packages.linux_5_10_hardened.batman_adv)
+- linuxKernel.packages.linux_5_15.batman_adv
+- linuxPackages_5_15_hardened.batman_adv (linuxKernel.packages.linux_5_15_hardened.batman_adv)
+- linuxKernel.packages.linux_5_4.batman_adv
+- linuxPackages_5_4_hardened.batman_adv (linuxKernel.packages.linux_5_4_hardened.batman_adv)
+- linuxPackages.batman_adv (linuxKernel.packages.linux_6_1.batman_adv)
+- linuxPackages_hardened.batman_adv (linuxPackages_6_1_hardened.batman_adv)
+- linuxPackages_latest.batman_adv (linuxKernel.packages.linux_6_5.batman_adv)
+- linuxPackages_6_5_hardened.batman_adv (linuxKernel.packages.linux_6_5_hardened.batman_adv)
+- linuxPackages_latest-libre.batman_adv (linuxKernel.packages.linux_latest_libre.batman_adv)
+- linuxPackages-libre.batman_adv (linuxKernel.packages.linux_libre.batman_adv)
+- linuxPackages_lqx.batman_adv (linuxKernel.packages.linux_lqx.batman_adv)
+- linuxPackages_testing_bcachefs.batman_adv (linuxKernel.packages.linux_testing_bcachefs.batman_adv)
+- linuxPackages_xanmod.batman_adv (linuxKernel.packages.linux_xanmod.batman_adv)
+- linuxPackages_xanmod_latest.batman_adv (linuxKernel.packages.linux_xanmod_latest.batman_adv ,linuxPackages_xanmod_stable.batman_adv)
+- linuxPackages_zen.batman_adv (linuxKernel.packages.linux_zen.batman_adv)

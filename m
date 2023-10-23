@@ -1,36 +1,42 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/release-combined: drop ZFS+i686 from blockers
-Date: Mon, 23 Oct 2023 14:45:32 +0000
-Message-ID: <262951.patch.7aec39cc1f89@nixpkgs.nixlore.dev>
-In-Reply-To: <262951@nixpkgs.nixlore.dev>
-References: <262951@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] systemd: add withLogTrace option
+Date: Mon, 23 Oct 2023 14:47:07 +0000
+Message-ID: <262952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262951/commits/7aec39cc1f89bb10ff865a50790e40a263be7569
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262952
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current state is certainly very wrong - testing ZFS only on i686.
-I suspect it was a typo (?) in commit 2de3caf01109891.
+## Description of changes
 
-The current practical problem is that the test fails,
-though in a part that looks cross-platform (which adds confusion):
-https://hydra.nixos.org/build/239290208#tabs-buildsteps
+This option is very useful for debugging systemd
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/release-combined.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
-index 9fceafdd271d..cb7bbcb63f80 100644
---- a/nixos/release-combined.nix
-+++ b/nixos/release-combined.nix
-@@ -165,7 +165,6 @@ in rec {
-         (onFullSupported "nixos.tests.switchTest")
-         (onFullSupported "nixos.tests.udisks2")
-         (onFullSupported "nixos.tests.xfce")
--        (onSystems ["i686-linux"] "nixos.tests.zfs.installer")
-         (onFullSupported "nixpkgs.emacs")
-         (onFullSupported "nixpkgs.jdk")
-         ["nixpkgs.tarball"]
+GitHub: https://github.com/NixOS/nixpkgs/pull/262952
+base-commit: 58c53b1a5461a61d0f7ed95713bb729075c71238

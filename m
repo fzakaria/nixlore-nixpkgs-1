@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wdt: unstable-2022-12-19 -> unstable-2023-07-11
-Date: Mon, 23 Oct 2023 16:25:10 +0000
-Message-ID: <262970.patch.966f527ffa97@nixpkgs.nixlore.dev>
-In-Reply-To: <262970@nixpkgs.nixlore.dev>
-References: <262970@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311packages.jedi-language-server: 0.41.0 -> 0.41.1
+Date: Mon, 23 Oct 2023 16:25:45 +0000
+Message-ID: <262971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262970/commits/966f527ffa97b2c437c6c7d2f9d830410e4ea66e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262971
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/sync/wdt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
+Changelog: https://github.com/pappasam/jedi-language-server/releases/tag/v0.41.1
 
-diff --git a/pkgs/applications/networking/sync/wdt/default.nix b/pkgs/applications/networking/sync/wdt/default.nix
-index 6c6dddee1735..7424a3da049a 100644
---- a/pkgs/applications/networking/sync/wdt/default.nix
-+++ b/pkgs/applications/networking/sync/wdt/default.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation {
-   pname = "wdt";
--  version = "unstable-2022-12-19";
-+  version = "unstable-2023-07-11";
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "wdt";
--    rev = "6a122f24deb4f2ff6c6f97b6a803301a7f7b666c";
--    sha256 = "sha256-fH4Inqy7DfMJbW1FYWanScLATu8cZA1n+Vas8ee3xwA=";
-+    rev = "3b52ef573129fb799319630bd438717761111f57";
-+    sha256 = "sha256-TwHWeTVzUo42t1erD7lMT4vdXiV3/9Hy1sPnrvJpQE8=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+This PR bumps the version of the `jedi-language-server` python package to `0.41.1` and allows it to be built again.
+
+There used to be a dependency on `pydantic` v2, which is not yet packaged, but that dependency was removed in this version.
+
+I added `cattrs` as a dependency, as the package also specifies it in its dependency list.
+Though it is already propagated from another dependency. Should I keep it or remove it?
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262971
+base-commit: 8970fe57a70128bb5447967a69213f6415ea3cb5

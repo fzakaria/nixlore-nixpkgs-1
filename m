@@ -1,44 +1,35 @@
-From: "Linbreux" <Linbreux@users.noreply.github.com>
+From: "Linbreux" <29354411+Linbreux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cyclonedds-cxx: init at v0.10.4
-Date: Mon, 23 Oct 2023 22:00:51 +0000
-Message-ID: <263036@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add linbreux
+Date: Mon, 23 Oct 2023 22:00:52 +0000
+Message-ID: <263036.patch.f2568e413271@nixpkgs.nixlore.dev>
+In-Reply-To: <263036@nixpkgs.nixlore.dev>
+References: <263036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263036/commits/f2568e4132717e62861ad421c9745a6b61ae210d
 X-GitHub-Login: Linbreux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-C++ bindings for cyclonedds
-
-## Description of changes
-
-Add new package `cyclonedds-cxx`, c++ bindings for cyclone.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263036
-base-commit: 28874370ae4496495dbfad3c7aa45bdd5503579e
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 83b0477c8a7c..7da24b927d30 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10117,6 +10117,12 @@
+     githubId = 36448130;
+     name = "Michael Brantley";
+   };
++  linbreux = {
++    email = "linbreux@gmail.com";
++    github = "linbreux";
++    githubId = 29354411;
++    name = "linbreux";
++  };
+   linc01n = {
+     email = "git@lincoln.hk";
+     github = "linc01n";

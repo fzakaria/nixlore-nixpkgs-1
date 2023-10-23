@@ -1,41 +1,37 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/15] luau: 0.598 -> 0.600
-Date: Mon, 23 Oct 2023 01:22:34 +0000
-Message-ID: <262848.patch.b0365a28f95c@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/15] exiftool: 12.65 -> 12.68
+Date: Mon, 23 Oct 2023 01:22:35 +0000
+Message-ID: <262848.patch.e3318309ab10@nixpkgs.nixlore.dev>
 In-Reply-To: <262848@nixpkgs.nixlore.dev>
 References: <262848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262848/commits/b0365a28f95c27237d812ec268a7628e67c875a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262848/commits/e3318309ab100cc5b33e9266b7163550a833527d
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Roblox/luau/compare/0.598...0.600
-
-Changelog: https://github.com/Roblox/luau/releases/tag/0.600
+https://github.com/exiftool/exiftool/compare/12.65...12.68
 ---
- pkgs/development/interpreters/luau/default.nix | 4 ++--
+ pkgs/top-level/perl-packages.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/luau/default.nix b/pkgs/development/interpreters/luau/default.nix
-index 93aece038980..16a5f4a855b2 100644
---- a/pkgs/development/interpreters/luau/default.nix
-+++ b/pkgs/development/interpreters/luau/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 8a0127d8afb2..174094de7003 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -12788,11 +12788,11 @@ with self; {
  
- stdenv.mkDerivation rec {
-   pname = "luau";
--  version = "0.598";
-+  version = "0.600";
+   ImageExifTool = buildPerlPackage rec {
+     pname = "Image-ExifTool";
+-    version = "12.65";
++    version = "12.68";
  
-   src = fetchFromGitHub {
-     owner = "Roblox";
-     repo = "luau";
-     rev = version;
--    hash = "sha256-B3ggPrhvq1kYmclmuomi6PhXIwN8GKBzbKRLIjH0pac=";
-+    hash = "sha256-fu4ALQ6mpxSQAWdz6zzcHRC4Z5ykVB0G7e2QzpHt8K8=";
-   };
+     src = fetchurl {
+       url = "https://exiftool.org/Image-ExifTool-${version}.tar.gz";
+-      hash = "sha256-YWynZES+4/MkYueeN8Y3IC7vKGb0wkANUfIKgScDJDI=";
++      hash = "sha256-+GM3WffmDSvDCtGcSCCw6/pqfQic9Di3Umg/i22AOYc=";
+     };
  
-   nativeBuildInputs = [ cmake ];
+     nativeBuildInputs = lib.optional stdenv.isDarwin shortenPerlShebang;

@@ -1,60 +1,21 @@
-From: "Sergey Volkov" <taranarmo@gmail.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] muse: 4.1.0 -> 4.2.1
-Date: Mon, 23 Oct 2023 16:09:26 +0000
-Message-ID: <262969.patch.8505127bf04d@nixpkgs.nixlore.dev>
-In-Reply-To: <262969@nixpkgs.nixlore.dev>
-References: <262969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-tmpfiles: add settings option
+Date: Mon, 23 Oct 2023 16:17:48 +0000
+Message-ID: <262731.c1775552841@nixpkgs.nixlore.dev>
+In-Reply-To: <262731@nixpkgs.nixlore.dev>
+References: <262731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262969/commits/8505127bf04d8d9a92264af0858a37828ad0d23d
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262731#issuecomment-1775552841
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/muse-sequencer/muse/releases/tag/4.2.1
-add cmake-extra-modules as input
----
- pkgs/applications/audio/muse/default.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+> I am probably easily convinced that my opinion is wrong. It's just confusing that `tmpfiles.rules` doesn't work like this ?
 
-diff --git a/pkgs/applications/audio/muse/default.nix b/pkgs/applications/audio/muse/default.nix
-index fb80c10f046f..642d1057b483 100644
---- a/pkgs/applications/audio/muse/default.nix
-+++ b/pkgs/applications/audio/muse/default.nix
-@@ -2,6 +2,7 @@
- , stdenv
- , fetchFromGitHub
- , cmake
-+, extra-cmake-modules
- , pkg-config
- , qttools
- , wrapQtAppsHook
-@@ -27,18 +28,24 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "muse-sequencer";
--  version = "4.1.0";
-+  version = "4.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "muse-sequencer";
-     repo = "muse";
-     rev = finalAttrs.version;
--    hash = "sha256-JPvoximDL4oKO8reXW7alMegwUyUTSAcdq3ueXeUMMY=";
-+    hash = "sha256-LxibuqopMHuKEfTWXSEXc1g3wTm2F3NQRiV71FHvaY0=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/src";
- 
--  nativeBuildInputs = [ cmake pkg-config qttools wrapQtAppsHook ];
-+  nativeBuildInputs = [
-+    cmake
-+    extra-cmake-modules
-+    pkg-config
-+    qttools
-+    wrapQtAppsHook
-+  ];
- 
-   buildInputs = [
-     alsa-lib
+that is sorta where i was at :man_shrugging:
+
+> Perhaps we can discuss this a bit further?
+
+if i'm not the only person who felt this way then i would like that...

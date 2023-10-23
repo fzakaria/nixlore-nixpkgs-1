@@ -1,32 +1,15 @@
-From: "Tom Tarpey" <tom.tarpey@lambdaschool.com>
+From: "decagondev" <decagondev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] Update default.nix
-Date: Mon, 23 Oct 2023 13:10:25 +0000
-Message-ID: <262935.patch.cf737aeca041@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] Merge branch 'NixOS:master' into master
+Date: Mon, 23 Oct 2023 13:10:26 +0000
+Message-ID: <262935.patch.aabbe2299372@nixpkgs.nixlore.dev>
 In-Reply-To: <262935@nixpkgs.nixlore.dev>
 References: <262935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262935/commits/cf737aeca041ffb34529d66a1a574b18e5be60b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262935/commits/aabbe22993726f2efde4941892a4d460178100da
 X-GitHub-Login: decagondev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-removed www subdomain as it is broken
----
- pkgs/tools/networking/logmein-hamachi/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/networking/logmein-hamachi/default.nix b/pkgs/tools/networking/logmein-hamachi/default.nix
-index 30a400df0a1a..aef393c91937 100644
---- a/pkgs/tools/networking/logmein-hamachi/default.nix
-+++ b/pkgs/tools/networking/logmein-hamachi/default.nix
-@@ -17,7 +17,7 @@ in stdenv.mkDerivation rec {
-   version = "2.1.0.203";
- 
-   src = fetchurl {
--    url = "https://www.vpn.net/installers/${pname}-${version}-${arch}.tgz";
-+    url = "https://vpn.net/installers/${pname}-${version}-${arch}.tgz";
-     inherit sha256;
-   };
- 
+[nixlore: commit aabbe22993726f2efde4941892a4d460178100da is a merge and has no patch of its own.]

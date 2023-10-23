@@ -1,15 +1,19 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] flutter: Construct SDK from Git repository + `flutter precache`
-Date: Mon, 23 Oct 2023 12:09:31 +0000
-Message-ID: <262789.c1775052053@nixpkgs.nixlore.dev>
-In-Reply-To: <262789@nixpkgs.nixlore.dev>
-References: <262789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/test-driver: provide a global timeout
+Date: Mon, 23 Oct 2023 12:10:17 +0000
+Message-ID: <262839.r1692372883@nixpkgs.nixlore.dev>
+In-Reply-To: <262839@nixpkgs.nixlore.dev>
+References: <262839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262789#issuecomment-1775052053
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262839#pullrequestreview-1692372883
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have implemented the proposed idea to remove `FLUTTER_CACHE_DIR`.
+Approved.
+
+I love it! :heart:
+
+Reviewed-by: blitz <blitz@users.noreply.github.com>

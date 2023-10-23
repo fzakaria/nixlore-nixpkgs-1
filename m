@@ -1,20 +1,27 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] flutter: Construct SDK from Git repository + `flutter precache`
-Date: Mon, 23 Oct 2023 11:38:52 +0000
-Message-ID: <262789.rc1368525838@nixpkgs.nixlore.dev>
-In-Reply-To: <262789.rc1368427841@nixpkgs.nixlore.dev>
-References: <262789@nixpkgs.nixlore.dev> <262789.rc1368427841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos-rebuild: fix --install-bootloader flag with systemd-run
+Date: Mon, 23 Oct 2023 11:40:09 +0000
+Message-ID: <262724.rc1368527149@nixpkgs.nixlore.dev>
+In-Reply-To: <262724.rc1368466140@nixpkgs.nixlore.dev>
+References: <262724@nixpkgs.nixlore.dev> <262724.rc1368466140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262789#discussion_r1368525838
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262724#discussion_r1368527149
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/flutter/wrapper.nix b/pkgs/development/compilers/flutter/wrapper.nix
-> @@ -120,15 +79,15 @@ let
->    # We do not patch it since the script doesn't require engine artifacts(which are the only thing not added by the unwrapped derivation), so it shouldn't fail, and patching it will just be harder to maintain.
->    immutableFlutter = writeShellScript "flutter_immutable" ''
+> diff --git a/nixos/tests/nixos-rebuild-install-bootloader.nix b/nixos/tests/nixos-rebuild-install-bootloader.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +        hashed-mirrors = null;
+> +        connect-timeout = 1;
+> +      };
+> +
+> +      system.includeBuildDependencies = true;
+> +
+> +      system.extraDependencies = [
+> +        # Not part of the initial build apparently?
 
-I'm not sure. It may have something to do with `wrapGAppsHook`.
+I added the `virtualisation.useBootLoader = true`.

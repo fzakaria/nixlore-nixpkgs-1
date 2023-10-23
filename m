@@ -1,23 +1,25 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild: use `--pipe` instead of `--pty`
-Date: Mon, 23 Oct 2023 17:17:24 +0000
-Message-ID: <262985.rc1369008570@nixpkgs.nixlore.dev>
-In-Reply-To: <262985.patch.85c576d9f22a@nixpkgs.nixlore.dev>
-References: <262985@nixpkgs.nixlore.dev> <262985.patch.85c576d9f22a@nixpkgs.nixlore.dev>
+Subject: Re: Forgejo: Can't use SECRET_URIs
+Date: Mon, 23 Oct 2023 17:17:31 +0000
+Message-ID: <262802.c1775656424@nixpkgs.nixlore.dev>
+In-Reply-To: <262802@nixpkgs.nixlore.dev>
+References: <262802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262985#discussion_r1369008570
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262802#issuecomment-1775656424
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/nixos-rebuild-install-bootloader.nix b/nixos/tests/nixos-rebuild-install-bootloader.nix
-> @@ -60,7 +60,7 @@ import ./make-test-python.nix ({ pkgs, ... }: {
->        # Need to run `nixos-rebuild` twice because the first run will install
->        # GRUB anyway
->        with subtest("Switch system again and install bootloader"):
-> -          result = machine.succeed("nixos-rebuild switch --install-bootloader")
-> +          result = machine.succeed("nixos-rebuild switch --install-bootloader 2>&1")
+> This seems to be a problem, since the Nix store will never be writeable, right?
 
-Not sure if the `switch-to-configuration` messages going to the stderr instead of stdout count as a breaking change.
+It won't be, and cases like this are the exact reason for that. Better to break than to get back into the quagmire.
+
+Last time this broke, we made it so that the app.ini is generated with everything, so that gitea wouldn't try to add to it. This worked, but is brittle. Again, if that quote is true and we should be expecting forgejo to write to app.ini, then it would be better to find a solution, where e.g. `ExecStartPre` copies over a pristine version before each run.
+
+Keep in mind though, that all of these issues were about gitea, where forgejo is its own product, that will likely become more independent in the future.
+
+So what I would do is to hop over on https://matrix.to/#/#forgejo:matrix.org and see what the forgejo community has to say on that issue.
+
+But unless this turns out to be a priority (which I wouldn't expect, TBH), it's probably best IMO to do the stateful thing, for now. Thoughts @emilylange?

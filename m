@@ -1,15 +1,15 @@
-From: "name-snrl" <name-snrl@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/geoclue2: disable autostart service
-Date: Mon, 23 Oct 2023 10:30:25 +0000
-Message-ID: <262625.c1774898406@nixpkgs.nixlore.dev>
-In-Reply-To: <262625@nixpkgs.nixlore.dev>
-References: <262625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk2: fix build with clang 16
+Date: Mon, 23 Oct 2023 10:35:10 +0000
+Message-ID: <262825.merged.1698057310@nixpkgs.nixlore.dev>
+In-Reply-To: <262825@nixpkgs.nixlore.dev>
+References: <262825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262625#issuecomment-1774898406
-X-GitHub-Login: name-snrl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262825
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @lovesegfault @pennae
+Merged into master as 418666f574acb9dac787c213f6b73da3a3a2e087.

@@ -1,12 +1,12 @@
 From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] python3Packages.orange-canvas-core: 0.1.32 -> 0.1.33
-Date: Mon, 23 Oct 2023 01:55:05 +0000
-Message-ID: <262852.patch.53ff668819eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] orange3: fix build
+Date: Mon, 23 Oct 2023 01:55:06 +0000
+Message-ID: <262852.patch.03eb6b98803d@nixpkgs.nixlore.dev>
 In-Reply-To: <262852@nixpkgs.nixlore.dev>
 References: <262852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262852/commits/53ff668819eb39bb2a247856be74a26906d53581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262852/commits/03eb6b98803daa6365184c30fedb7d6334f2dff8
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,24 +14,18 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
- .../development/python-modules/orange-canvas-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/orange3/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/orange-canvas-core/default.nix b/pkgs/development/python-modules/orange-canvas-core/default.nix
-index 9c5381171e2f..814c90a698dc 100644
---- a/pkgs/development/python-modules/orange-canvas-core/default.nix
-+++ b/pkgs/development/python-modules/orange-canvas-core/default.nix
-@@ -18,11 +18,11 @@
+diff --git a/pkgs/development/python-modules/orange3/default.nix b/pkgs/development/python-modules/orange3/default.nix
+index da14f118c04d..c8939f01e939 100644
+--- a/pkgs/development/python-modules/orange3/default.nix
++++ b/pkgs/development/python-modules/orange3/default.nix
+@@ -45,7 +45,6 @@ let
+   self = buildPythonPackage rec {
+     pname = "orange3";
+     version = "3.36.1";
+-    format = "pyproject";
  
- buildPythonPackage rec {
-   pname = "orange-canvas-core";
--  version = "0.1.32";
-+  version = "0.1.33";
+     disabled = pythonOlder "3.7";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-UE5LHsG7BrJqC0rNRtUUqmXSPsYRVqodiU5DsB/6ECo=";
-+    hash = "sha256-w3krij7+CtJl1XoJz3RRAAp2aKqMCQg/PBh5erf/Phs=";
-   };
- 
-   propagatedBuildInputs = [

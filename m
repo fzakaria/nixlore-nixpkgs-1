@@ -1,30 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "stfnx" <stfnx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] certspotter: init at 0.17.0; nixos/certspotter: init
-Date: Mon, 23 Oct 2023 17:23:29 +0000
-Message-ID: <262915.rc1369014672@nixpkgs.nixlore.dev>
-In-Reply-To: <262915.patch.d2518a1bb8af@nixpkgs.nixlore.dev>
-References: <262915@nixpkgs.nixlore.dev> <262915.patch.d2518a1bb8af@nixpkgs.nixlore.dev>
+Subject: Re: Forgejo: Can't use SECRET_URIs
+Date: Mon, 23 Oct 2023 17:23:44 +0000
+Message-ID: <262802.c1775666724@nixpkgs.nixlore.dev>
+In-Reply-To: <262802@nixpkgs.nixlore.dev>
+References: <262802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262915#discussion_r1369014672
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262802#issuecomment-1775666724
+X-GitHub-Login: stfnx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ce/certspotter/package.nix b/pkgs/by-name/ce/certspotter/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +    rev = "v${version}";
-> +    hash = "sha256-0+7GWxbV4j2vVdmool8J9hqRqUi8O/yKedCyynWJDkE=";
-> +  };
-> +
-> +  vendorHash = "sha256-haYmWc2FWZNFwMhmSy3DAtj9oW5G82dX0fxpGqI8Hbw=";
-> +
-> +  patches = [
-> +    (fetchpatch {
+> it's probably best IMO to do the stateful thing, for now.
 
-```suggestion
-    # tracking: https://github.com/SSLMate/certspotter/pull/80
-    (fetchpatch {
-```
+You mean using the automatically generated secrets instead of providing my own?

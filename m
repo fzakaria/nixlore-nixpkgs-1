@@ -1,45 +1,42 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/lib/test-driver: add driver-timeout as a passthru test
-Date: Mon, 23 Oct 2023 00:11:44 +0000
-Message-ID: <262839.patch.05dd78cf4b22@nixpkgs.nixlore.dev>
-In-Reply-To: <262839@nixpkgs.nixlore.dev>
-References: <262839@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] liblogging: add withSystemd option
+Date: Mon, 23 Oct 2023 00:13:49 +0000
+Message-ID: <262840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262839/commits/05dd78cf4b22b4c15d2ddcf5958c8e508616b86e
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262840
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From now on, we will aim to ensure that the test driver
-gets tested by OfBorg using all our available tests.
+## Description of changes
 
-This commit adds the driver timeout test to the driver.
+This allows to build liblogging on platforms where systemd does not compile.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/lib/test-driver/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/nixos/lib/test-driver/default.nix b/nixos/lib/test-driver/default.nix
-index 6e01e00b4355..09d80deb8546 100644
---- a/nixos/lib/test-driver/default.nix
-+++ b/nixos/lib/test-driver/default.nix
-@@ -11,6 +11,7 @@
- , tesseract4
- , vde2
- , extraPythonPackages ? (_ : [])
-+, nixosTests
- }:
- 
- python3Packages.buildPythonApplication {
-@@ -31,6 +32,10 @@ python3Packages.buildPythonApplication {
-     ++ (lib.optionals enableOCR [ imagemagick_light tesseract4 ])
-     ++ extraPythonPackages python3Packages;
- 
-+  passthru.tests = {
-+    inherit (nixosTests.nixos-test-driver) driver-timeout;
-+  };
-+
-   doCheck = true;
-   nativeCheckInputs = with python3Packages; [ mypy ruff black ];
-   checkPhase = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/262840
+base-commit: 3bc49cbf845ab64d8153cb84c654592dffad8a6a

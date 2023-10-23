@@ -1,39 +1,29 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.fakeredis: 2.19.0 -> 2.20.0
-Date: Mon, 23 Oct 2023 18:26:33 +0000
-Message-ID: <262946.c1775773108@nixpkgs.nixlore.dev>
-In-Reply-To: <262946@nixpkgs.nixlore.dev>
-References: <262946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.google-cloud-translate: 3.12.0 -> 3.12.1
+Date: Mon, 23 Oct 2023 18:26:38 +0000
+Message-ID: <262947.c1775773253@nixpkgs.nixlore.dev>
+In-Reply-To: <262947@nixpkgs.nixlore.dev>
+References: <262947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262946#issuecomment-1775773108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262947#issuecomment-1775773253
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 262946` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 262947` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages failed to build:
+  4 packages failed to build:
 
-- baserow
-- baserow.dist
+- python310Packages.wagtail-localize
+- python310Packages.wagtail-localize.dist
+- python311Packages.wagtail-localize
+- python311Packages.wagtail-localize.dist
 
-  16 packages built:
+  4 packages built:
 
-- python310Packages.celery-redbeat
-- python310Packages.celery-redbeat.dist
-- python310Packages.fakeredis
-- python310Packages.fakeredis.dist
-- python310Packages.fastapi-mail
-- python310Packages.fastapi-mail.dist
-- python310Packages.optuna
-- python310Packages.optuna.dist
-- python311Packages.celery-redbeat
-- python311Packages.celery-redbeat.dist
-- python311Packages.fakeredis
-- python311Packages.fakeredis.dist
-- python311Packages.fastapi-mail
-- python311Packages.fastapi-mail.dist
-- python311Packages.optuna
-- python311Packages.optuna.dist
+- python310Packages.google-cloud-translate
+- python310Packages.google-cloud-translate.dist
+- python311Packages.google-cloud-translate
+- python311Packages.google-cloud-translate.dist

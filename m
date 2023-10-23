@@ -1,32 +1,41 @@
-From: "figsoda" <figsoda@pm.me>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vimPlugins.vim-clap: fix build on darwin
-Date: Mon, 23 Oct 2023 05:27:33 +0000
-Message-ID: <262859.patch.17d5421f0470@nixpkgs.nixlore.dev>
-In-Reply-To: <262859@nixpkgs.nixlore.dev>
-References: <262859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kylin-virtual-keyboard: init at 2.0.4.0
+Date: Mon, 23 Oct 2023 05:30:55 +0000
+Message-ID: <262860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262859/commits/17d5421f04702ac2d96d03f8fa7cb759d2b4d53d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262860
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/vim-clap/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+## Description of changes
+Virtual keyboard based on fcitx5 InputMethod Framework
 
-diff --git a/pkgs/applications/editors/vim/plugins/vim-clap/default.nix b/pkgs/applications/editors/vim/plugins/vim-clap/default.nix
-index b0fb3217aa13..e5ff07f4d8d4 100644
---- a/pkgs/applications/editors/vim/plugins/vim-clap/default.nix
-+++ b/pkgs/applications/editors/vim/plugins/vim-clap/default.nix
-@@ -47,8 +47,7 @@ let
-       libgit2
-       zlib
-     ] ++ lib.optionals stdenv.isDarwin [
--      darwin.apple_sdk.frameworks.CoreFoundation
--      darwin.apple_sdk.frameworks.Security
-+      darwin.apple_sdk.frameworks.CoreServices
-     ];
-   };
- in
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262860
+base-commit: 597baf8b7e2d35bc69a6bcc982b18169d0c57327

@@ -1,17 +1,17 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tests/installer: add bpool for grub files in zfsroot test
-Date: Mon, 23 Oct 2023 18:27:57 +0000
-Message-ID: <262982.c1775775205@nixpkgs.nixlore.dev>
-In-Reply-To: <262982@nixpkgs.nixlore.dev>
-References: <262982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audiobookshelf: 2.4.3 -> 2.4.4
+Date: Mon, 23 Oct 2023 18:30:03 +0000
+Message-ID: <262989.r1693237559@nixpkgs.nixlore.dev>
+In-Reply-To: <262989@nixpkgs.nixlore.dev>
+References: <262989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262982#issuecomment-1775775205
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262989#pullrequestreview-1693237559
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> postInstallCommands
+Approved.
 
-I've added postInstallCommands to makeInstallerTest
+Reviewed-by: jvanbruegge <jvanbruegge@users.noreply.github.com>

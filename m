@@ -1,25 +1,47 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages.invidious: unstable-2022-11-28 -> 0.2.6
-Date: Mon, 23 Oct 2023 22:43:58 +0000
-Message-ID: <262561.rc1369334202@nixpkgs.nixlore.dev>
-In-Reply-To: <262561.patch.05ae3057a6e6@nixpkgs.nixlore.dev>
-References: <262561@nixpkgs.nixlore.dev> <262561.patch.05ae3057a6e6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: create dummy crtstuff on S390 as well
+Date: Mon, 23 Oct 2023 22:48:01 +0000
+Message-ID: <262885.rc1369340961@nixpkgs.nixlore.dev>
+In-Reply-To: <262885.patch.9582d0ad5733@nixpkgs.nixlore.dev>
+References: <262885@nixpkgs.nixlore.dev> <262885.patch.9582d0ad5733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262561#discussion_r1369334202
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262885#discussion_r1369340961
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/kodi/addons/invidious/default.nix b/pkgs/applications/video/kodi/addons/invidious/default.nix
-> @@ -21,12 +18,16 @@ buildKodiAddon rec {
->      inputstreamhelper
->    ];
->  
-> +  prePatch = ''
-> +    substituteInPlace Makefile --replace 'zip -r' '${zip}/bin/zip -r'
+> diff --git a/pkgs/development/compilers/gcc/common/libgcc-buildstuff.nix b/pkgs/development/compilers/gcc/common/libgcc-buildstuff.nix
+> @@ -42,11 +42,14 @@ in
+> [...]
+>    # https://www.openwall.com/lists/musl/2022/11/09/3
+>    #
+> -  + lib.optionalString stdenv.targetPlatform.isLoongArch64 ''
+> ++ lib.optionalString stdenv.targetPlatform.isLoongArch64 ''
+>    touch libgcc/config/loongarch/crt{i,n}.S
+>  ''
+> ++ lib.optionalString stdenv.targetPlatform.isS390 ''
+> +  touch libgcc/config/s390/crt{i,n}.S
 
-i looked at the Makefile and it takes source to create a zip file... but we don't use the zip file
+```suggestion
++ lib.optionalString (stdenv.targetPlatform.isLoongArch64 || stdenv.targetPlatform.isS390) ''
+  touch libgcc/config/${stdenv.targetPlatform.parsed.cpu.family}/crt{i,n}.S
+''
+```
 
-i don't think we need the Makefile in this case, do we?
+for these 3 systems the  `parsed.cpu.family` is the same as the name in `config/`
+```
+nix-repl> :p pkgsCross.loongarch64-linux.stdenv.targetPlatform.parsed.cpu.family
+"loongarch"
+
+nix-repl> :p pkgsCross.s390.stdenv.targetPlatform.parsed.cpu.family
+"s390"
+
+nix-repl> :p pkgsCross.s390x.stdenv.targetPlatform.parsed.cpu.family
+"s390"
+```
+for riscv it's the same too
+but not for aarch64-multiplatform
+
+so it can only be relied on in some cases so we could use it here but with a comment that it's not always correct

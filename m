@@ -1,174 +1,42 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vimPlugins.conform-nvim: init at 2023-10-22
-Date: Mon, 23 Oct 2023 14:23:31 +0000
-Message-ID: <262943.c1775320520@nixpkgs.nixlore.dev>
-In-Reply-To: <262943@nixpkgs.nixlore.dev>
-References: <262943@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xfce.xfce4-notifyd: 0.9.2 -> 0.9.3
+Date: Mon, 23 Oct 2023 14:29:17 +0000
+Message-ID: <262945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262943#issuecomment-1775320520
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262945
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 262943` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+https://gitlab.xfce.org/apps/xfce4-notifyd/-/compare/xfce4-notifyd-0.9.2...xfce4-notifyd-0.9.3
 
-  156 packages built:
+## Description of changes
 
-- vimPlugins.ChatGPT-nvim
-- vimPlugins.LazyVim
-- vimPlugins.QFEnter
-- vimPlugins.SchemaStore-nvim
-- vimPlugins.aerial-nvim
-- vimPlugins.alpha-nvim
-- vimPlugins.asyncomplete-vim
-- vimPlugins.barbecue-nvim
-- vimPlugins.cmp-clippy
-- vimPlugins.cmp-copilot
-- vimPlugins.cmp-dap
-- vimPlugins.cmp-dictionary
-- vimPlugins.cmp-digraphs
-- vimPlugins.cmp-fish
-- vimPlugins.cmp-fuzzy-buffer
-- vimPlugins.cmp-fuzzy-path
-- vimPlugins.cmp-git
-- vimPlugins.cmp-greek
-- vimPlugins.cmp-look
-- vimPlugins.cmp-neosnippet
-- vimPlugins.cmp-npm
-- vimPlugins.cmp-nvim-lsp-signature-help
-- vimPlugins.cmp-nvim-tags
-- vimPlugins.cmp-pandoc-nvim
-- vimPlugins.cmp-rg
-- vimPlugins.cmp-snippy
-- vimPlugins.cmp-tmux
-- vimPlugins.cmp-vim-lsp
-- vimPlugins.cmp-vimwiki-tags
-- vimPlugins.cmp-zsh
-- vimPlugins.codeium-vim
-- vimPlugins.command-t
-- vimPlugins.completion-treesitter
-- vimPlugins.conform-nvim
-- vimPlugins.copilot-vim
-- vimPlugins.crates-nvim
-- vimPlugins.dashboard-nvim
-- vimPlugins.denops-vim
-- vimPlugins.dropbar-nvim
-- vimPlugins.efmls-configs-nvim
-- vimPlugins.elixir-tools-nvim
-- vimPlugins.ferris-nvim
-- vimPlugins.flit-nvim
-- vimPlugins.fuzzy-nvim
-- vimPlugins.fzf-lua
-- vimPlugins.git-blame-nvim
-- vimPlugins.gitsigns-nvim
-- vimPlugins.go-nvim
-- vimPlugins.hardtime-nvim
-- vimPlugins.haskell-tools-nvim
-- vimPlugins.hotpot-nvim
-- vimPlugins.image-nvim
-- vimPlugins.indent-blankline-nvim
-- vimPlugins.lazy-lsp-nvim
-- vimPlugins.lazy-nvim
-- vimPlugins.lean-nvim
-- vimPlugins.leap-ast-nvim
-- vimPlugins.leap-nvim
-- vimPlugins.legendary-nvim
-- vimPlugins.lf-vim
-- vimPlugins.lsp-zero-nvim
-- vimPlugins.lspsaga-nvim
-- vimPlugins.lualine-nvim
-- vimPlugins.luasnip
-- vimPlugins.markid
-- vimPlugins.mason-lspconfig-nvim
-- vimPlugins.material-nvim
-- vimPlugins.mini-nvim
-- vimPlugins.mkdnflow-nvim
-- vimPlugins.modicator-nvim
-- vimPlugins.monokai-pro-nvim
-- vimPlugins.multicursors-nvim
-- vimPlugins.ncm2-ultisnips
-- vimPlugins.neo-tree-nvim
-- vimPlugins.neoconf-nvim
-- vimPlugins.neodev-nvim
-- vimPlugins.neogit
-- vimPlugins.neorg
-- vimPlugins.neotest
-- vimPlugins.neotest-haskell
-- vimPlugins.nerdcommenter
-- vimPlugins.nerdtree
-- vimPlugins.noice-nvim
-- vimPlugins.none-ls-nvim
-- vimPlugins.nvchad
-- vimPlugins.nvchad-ui
-- vimPlugins.nvim-FeMaco-lua
-- vimPlugins.nvim-autopairs
-- vimPlugins.nvim-cmp
-- vimPlugins.nvim-cokeline
-- vimPlugins.nvim-dap
-- vimPlugins.nvim-dap-python
-- vimPlugins.nvim-lint
-- vimPlugins.nvim-lspconfig
-- vimPlugins.nvim-metals
-- vimPlugins.nvim-navbuddy
-- vimPlugins.nvim-navic
-- vimPlugins.nvim-snippy
-- vimPlugins.nvim-surround
-- vimPlugins.nvim-tree-lua
-- vimPlugins.nvim-treesitter
-- vimPlugins.nvim-treesitter-context
-- vimPlugins.nvim-treesitter-parsers.dart
-- vimPlugins.nvim-treesitter-parsers.gn
-- vimPlugins.nvim-treesitter-parsers.haskell
-- vimPlugins.nvim-treesitter-parsers.leo
-- vimPlugins.nvim-treesitter-parsers.liquidsoap
-- vimPlugins.nvim-treesitter-parsers.objdump
-- vimPlugins.nvim-treesitter-parsers.perl
-- vimPlugins.nvim-treesitter-parsers.php
-- vimPlugins.nvim-treesitter-parsers.pod
-- vimPlugins.nvim-treesitter-parsers.sql
-- vimPlugins.nvim-treesitter-parsers.wing
-- vimPlugins.nvim-treesitter-textobjects
-- vimPlugins.nvim-ufo
-- vimPlugins.nvim-web-devicons
-- vimPlugins.octo-nvim
-- vimPlugins.oil-nvim
-- vimPlugins.onedark-nvim
-- vimPlugins.onedarkpro-nvim
-- vimPlugins.onenord-nvim
-- vimPlugins.orgmode
-- vimPlugins.otter-nvim
-- vimPlugins.overseer-nvim
-- vimPlugins.playground
-- vimPlugins.quarto-nvim
-- vimPlugins.rainbow-delimiters-nvim
-- vimPlugins.refactoring-nvim
-- vimPlugins.rest-nvim
-- vimPlugins.sg-nvim
-- vimPlugins.smart-splits-nvim
-- vimPlugins.ssr
-- vimPlugins.telescope-cheat-nvim
-- vimPlugins.telescope-frecency-nvim
-- vimPlugins.telescope-fzf-native-nvim
-- vimPlugins.telescope-fzf-writer-nvim
-- vimPlugins.telescope-fzy-native-nvim
-- vimPlugins.telescope-media-files-nvim
-- vimPlugins.telescope-nvim
-- vimPlugins.telescope-symbols-nvim
-- vimPlugins.telescope-undo-nvim
-- vimPlugins.telescope-z-nvim
-- vimPlugins.telescope-zoxide
-- vimPlugins.tokyonight-nvim
-- vimPlugins.trouble-nvim
-- vimPlugins.typescript-tools-nvim
-- vimPlugins.typst-vim
-- vimPlugins.ultisnips
-- vimPlugins.undotree
-- vimPlugins.vim-astro
-- vimPlugins.vim-just
-- vimPlugins.vim-pluto
-- vimPlugins.vimtex
-- vimPlugins.which-key-nvim
-- vimPlugins.zen-mode-nvim
-- vimPlugins.zoxide-vim
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262945
+base-commit: 58c53b1a5461a61d0f7ed95713bb729075c71238

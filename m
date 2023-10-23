@@ -1,36 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pdfplumber: disable tests with addtional requirements
-Date: Mon, 23 Oct 2023 14:38:06 +0000
-Message-ID: <262948.patch.2c5dec5d0a0c@nixpkgs.nixlore.dev>
-In-Reply-To: <262948@nixpkgs.nixlore.dev>
-References: <262948@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.google-cloud-speech: 2.21.0 -> 2.21.1
+Date: Mon, 23 Oct 2023 14:39:28 +0000
+Message-ID: <262949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262948/commits/2c5dec5d0a0cebf5ae2f7bc698dee03c6d194e42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262949
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pdfplumber/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Changelog: https://github.com/googleapis/python-speech/blob/v2.21.1/CHANGELOG.md
 
-diff --git a/pkgs/development/python-modules/pdfplumber/default.nix b/pkgs/development/python-modules/pdfplumber/default.nix
-index 37809324e275..0408b74ead49 100644
---- a/pkgs/development/python-modules/pdfplumber/default.nix
-+++ b/pkgs/development/python-modules/pdfplumber/default.nix
-@@ -62,6 +62,13 @@ buildPythonPackage rec {
-     "test__repr_png_"
-   ];
- 
-+  disabledTestPaths = [
-+    # Tests requires pypdfium2
-+    "tests/test_display.py"
-+    # Tests require Ghostscript
-+    "tests/test_repair.py"
-+  ];
-+
-   meta = with lib; {
-     description = "Plumb a PDF for detailed information about each char, rectangle, line, et cetera — and easily extract text and tables";
-     homepage = "https://github.com/jsvine/pdfplumber";
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262949
+base-commit: 58c53b1a5461a61d0f7ed95713bb729075c71238

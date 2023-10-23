@@ -1,35 +1,42 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tests.cross.sanity: restrict pkgsMusl.pkgsCross.gnu64.hello to x86_64-linux
-Date: Mon, 23 Oct 2023 08:09:05 +0000
-Message-ID: <262876.patch.ec15933f4ccc@nixpkgs.nixlore.dev>
-In-Reply-To: <262876@nixpkgs.nixlore.dev>
-References: <262876@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sozu: 0.15.6 -> 0.15.7
+Date: Mon, 23 Oct 2023 08:11:05 +0000
+Message-ID: <262877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262876/commits/ec15933f4ccc18be7ab7d5c2e6b99b49b556a3da
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262877
+X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/test/cross/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/test/cross/default.nix b/pkgs/test/cross/default.nix
-index faace8fe91d0..cf33882cf2ed 100644
---- a/pkgs/test/cross/default.nix
-+++ b/pkgs/test/cross/default.nix
-@@ -145,8 +145,10 @@ let
-     pkgs.pkgsCross.mips64el-linux-gnuabin32.stdenv
-     pkgs.pkgsCross.mingwW64.stdenv
- 
--    # musl-to-glibc cross on the same architecture tends to turn up
--    # lots of interesting corner cases
-+  ] ++ lib.optionals (with pkgs.stdenv.buildPlatform; isx86_64 && isLinux) [
-+    # Musl-to-glibc cross on the same architecture tends to turn up
-+    # lots of interesting corner cases.  Only expected to work for
-+    # x86_64-linux buildPlatform.
-     pkgs.pkgsMusl.pkgsCross.gnu64.hello
-   ];
- 
+This PR updates sozu to its latest release: https://github.com/sozu-proxy/sozu/releases/tag/0.15.7
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262877
+base-commit: 1994a8651b0ecca5ac2dd0c8340e2b43c8aea551

@@ -1,21 +1,25 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] certspotter: init at 0.17.0; nixos/certspotter: init
-Date: Mon, 23 Oct 2023 17:47:11 +0000
-Message-ID: <262915.r1693048237@nixpkgs.nixlore.dev>
-In-Reply-To: <262915@nixpkgs.nixlore.dev>
-References: <262915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: use `--pipe` instead of `--pty`
+Date: Mon, 23 Oct 2023 17:49:59 +0000
+Message-ID: <262985.rc1369046901@nixpkgs.nixlore.dev>
+In-Reply-To: <262985.rc1369008570@nixpkgs.nixlore.dev>
+References: <262985@nixpkgs.nixlore.dev> <262985.rc1369008570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262915#pullrequestreview-1693048237
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262985#discussion_r1369046901
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/tests/nixos-rebuild-install-bootloader.nix b/nixos/tests/nixos-rebuild-install-bootloader.nix
+> @@ -60,7 +60,7 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+>        # Need to run `nixos-rebuild` twice because the first run will install
+>        # GRUB anyway
+>        with subtest("Switch system again and install bootloader"):
+> -          result = machine.succeed("nixos-rebuild switch --install-bootloader")
+> +          result = machine.succeed("nixos-rebuild switch --install-bootloader 2>&1")
 
-> I already did it though?
+Actually, I am looking at the `install-grub.pl` code and it seems to send those messages to stderr anyway.
 
-Right, my bad.
-
-Do you think a nixos test would make sense?
+Not sure why it was working before and now it isn't (the asserts were not working after the `--pipe --scope` change, but redirecting them from stderr to stdout make them work again).

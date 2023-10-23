@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.py-partiql-parser: 0.3.8 -> 0.4.0; python311Packages.moto: 4.2.2 -> 4.2.6; python311Packages.python-jose: refactor, expose extras
-Date: Mon, 23 Oct 2023 22:08:37 +0000
-Message-ID: <262785.merged.1698098917@nixpkgs.nixlore.dev>
-In-Reply-To: <262785@nixpkgs.nixlore.dev>
-References: <262785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.hsa-amd-aqlprofile-bin: 5.7.0 -> 5.7.1
+Date: Mon, 23 Oct 2023 22:09:04 +0000
+Message-ID: <262750.r1693593545@nixpkgs.nixlore.dev>
+In-Reply-To: <262750@nixpkgs.nixlore.dev>
+References: <262750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262785
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262750#pullrequestreview-1693593545
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 986588b41c96bc89a67bb3d1d8cee24ba8c0f49d.
+Approved.
+
+Reviewed-by: pbsds <pbsds@users.noreply.github.com>

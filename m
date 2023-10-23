@@ -1,23 +1,21 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: makeRustPlatform prevents cargo*Hook from being spliced
-Date: Mon, 23 Oct 2023 20:25:52 +0000
-Message-ID: <263019@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_google-fonts:_unstable-2022-11-14_=E2=86=92_uns?= =?utf-8?q?table-2023-10-20?=
+Date: Mon, 23 Oct 2023 20:27:25 +0000
+Message-ID: <263009.c1775967308@nixpkgs.nixlore.dev>
+In-Reply-To: <263009@nixpkgs.nixlore.dev>
+References: <263009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263019
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263009#issuecomment-1775967308
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-splice.nix walks the packageset attribute tree, but it can't see through invocations of `makeRustPlatform` (unless they get `inherit`ed into the top-level packageset).
+Result of `nixpkgs-review pr 263009` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-To see that this is true, move `cargoSetupHook` from `nativeBuildInputs` to `buildInputs` in `build-rust-package/default.nix` and run `nix-diff` on something like `pkgsMusl.fd`.  You'll see that the derivation moves from `buildInputs` to `nativeBuildInputs`, but the script is exactly the same, in spite of the fact that `cargoSetupHook` writes `stdenv.{build,host,target}Platform` into its output!
+  3 packages built:
 
-The fact that our rust hooks are unspliced has a few consequences which we will simply need to keep in mind until this gets fixed (likely by eliminating `rustPlatform`):
-
-1. Unlike all other hooks, the hooks in `rust/hooks/default.nix` are NOT phase-shifted back one phase.  So the changes in https://github.com/NixOS/nixpkgs/pull/260068 are correct, but as soon as we fix the unspliced hooks, we must undo those changes.
-2. A lot of `rust.lib.envVars` appears unnecessary, because of the lack of splicing.  e.g. https://github.com/NixOS/nixpkgs/pull/260167
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/263019
+- google-fonts
+- google-fonts.adobeBlank
+- ricty

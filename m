@@ -1,35 +1,56 @@
 From: "Linbreux" <29354411+Linbreux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add linbreux
-Date: Mon, 23 Oct 2023 22:00:52 +0000
-Message-ID: <263036.patch.f2568e413271@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cyclonedds-cxx: init at v0.10.4
+Date: Mon, 23 Oct 2023 22:00:53 +0000
+Message-ID: <263036.patch.edbe783b175b@nixpkgs.nixlore.dev>
 In-Reply-To: <263036@nixpkgs.nixlore.dev>
 References: <263036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263036/commits/f2568e4132717e62861ad421c9745a6b61ae210d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263036/commits/edbe783b175bdeb7b0fdec56bae4925fe2d9fa66
 X-GitHub-Login: Linbreux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/cy/cyclonedds-cxx/package.nix | 31 ++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+ create mode 100644 pkgs/by-name/cy/cyclonedds-cxx/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 83b0477c8a7c..7da24b927d30 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -10117,6 +10117,12 @@
-     githubId = 36448130;
-     name = "Michael Brantley";
-   };
-+  linbreux = {
-+    email = "linbreux@gmail.com";
-+    github = "linbreux";
-+    githubId = 29354411;
-+    name = "linbreux";
+diff --git a/pkgs/by-name/cy/cyclonedds-cxx/package.nix b/pkgs/by-name/cy/cyclonedds-cxx/package.nix
+new file mode 100644
+index 000000000000..d2f6b14848ce
+--- /dev/null
++++ b/pkgs/by-name/cy/cyclonedds-cxx/package.nix
+@@ -0,0 +1,31 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, cyclonedds
++}:
++
++stdenv.mkDerivation rec {
++  pname = "cyclonedds-cxx";
++  version = "0.10.4";
++
++  outputs = ["out" "dev"];
++
++  src = fetchFromGitHub {
++    owner = "eclipse-cyclonedds";
++    repo = "cyclonedds-cxx";
++    rev = version;
++    hash = "sha256-/Bb4lhDeJFCZpsf+EfKSJpX5Xv5mFms5miw36be1goQ=";
 +  };
-   linc01n = {
-     email = "git@lincoln.hk";
-     github = "linc01n";
++
++  nativeBuildInputs = [ cmake ];
++
++  buildInputs = [ cyclonedds ];
++
++  meta = with lib; {
++      description = "C++ binding for Eclipse Cyclone DDS";
++      homepage = "https://cyclonedds.io/";
++      license = with licenses; [ epl20 asl20 ];
++      maintainers = with maintainers; [ linbreux ];
++    };
++}

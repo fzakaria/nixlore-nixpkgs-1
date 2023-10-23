@@ -1,15 +1,39 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mystmd: init at 1.1.22
-Date: Mon, 23 Oct 2023 02:56:49 +0000
-Message-ID: <262829.r1691641415@nixpkgs.nixlore.dev>
-In-Reply-To: <262829@nixpkgs.nixlore.dev>
-References: <262829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] treewide: housekeeping of packages maintained by lucasew
+Date: Mon, 23 Oct 2023 02:57:32 +0000
+Message-ID: <262852.c1774355403@nixpkgs.nixlore.dev>
+In-Reply-To: <262852@nixpkgs.nixlore.dev>
+References: <262852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262829#pullrequestreview-1691641415
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262852#issuecomment-1774355403
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 262852` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages failed to build:
+
+- python310Packages.orange3
+- python310Packages.orange3.dist
+- python311Packages.orange3
+- python311Packages.orange3.dist
+
+  14 packages built:
+
+- bruno
+- cockpit
+- python310Packages.orange-canvas-core
+- python310Packages.orange-canvas-core.dist
+- python310Packages.orange-widget-base
+- python310Packages.orange-widget-base.dist
+- python310Packages.qasync
+- python310Packages.qasync.dist
+- python311Packages.orange-canvas-core
+- python311Packages.orange-canvas-core.dist
+- python311Packages.orange-widget-base
+- python311Packages.orange-widget-base.dist
+- python311Packages.qasync
+- python311Packages.qasync.dist

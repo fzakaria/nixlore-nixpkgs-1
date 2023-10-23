@@ -1,59 +1,37 @@
-From: "IncredibleLaser" <IncredibleLaser@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: kwin: syslog flooding with "Dropping a screencast frame because the compositor is slow"
-Date: Mon, 23 Oct 2023 16:44:50 +0000
-Message-ID: <262976@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/tests/installer: switch ZFS root test to UEFI Boot
+Date: Mon, 23 Oct 2023 16:47:54 +0000
+Message-ID: <262977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262976
-X-GitHub-Login: IncredibleLaser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262977
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When running kwin under wayland with screensharing, the syslog gets spammed with the message "kwin_screencast: Dropping a screencast frame because the compositor is slow". See https://bugs.kde.org/show_bug.cgi?id=467574; upstream bug says 20 to 30 times a second, I' ve had certain seconds where the same entry is repeated about 2000 times (see attached [log extract](https://github.com/NixOS/nixpkgs/files/13073426/screencast.log)). 
+## Description of changes
 
-This from my point of view is both a nuisance and a security issue because it just drowns your log in bogus messages under the right or wrong circumstances and also blows up the log, which can lead to too early rotation and vacuuming.
+Legacy BIOS is increasingly rare thankfully, we switch to UEFI Boot as our baseline.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Start Plasma (Wayland) from your login screen.
-2. Share a window, e.g. using OBS or a video call solution, or whatever, it can happen in more situations though less spammy.
-3. syslog gets spammed
+## Things done
 
-### Expected behavior
-Syslog should not get spammed with the messages
-
-### Mitigation
-A patch exists at https://github.com/FireBurn/PortageStuff/blob/53f540ce02d32c1e8e9f13f23e0fcd3b9205e96b/patches/kde-plasma/kwin/spam.patch that completely disables the log entry for this particular issue as a workaround until the bug is properly fixed upstream. If you have enabled plasma via `services.xserver.desktopManager.plasma5.enable`, add the following to your overlays (adjust for patch location, maybe even via prev.fetchPatch):
-
-    libsForQt5 = prev.libsForQt5.overrideScope' (lfqt5final: lfqt5prev: {
-      plasma5 = lfqt5prev.plasma5.overrideScope' (p5final: p5prev: {
-        kwin = p5prev.kwin.overrideAttrs (old: {
-          patches = (old.patches or []) ++ [
-            ./patches/spam.patch
-          ];
-        });
-      });
-    });
-
-
-### Notify maintainers
-@ttuegel @nyanloutre 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-laser@powerbox ~> nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.58, NixOS, 23.11 (Tapir), 23.11.20231019.7c9cc5a`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.1`
- - channels(root): `"nixos, nur"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/262976
+GitHub: https://github.com/NixOS/nixpkgs/pull/262977
+base-commit: a2f9450f851c5aa49db37c275e04a2a1696dfbdb

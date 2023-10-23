@@ -1,42 +1,55 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcc: create dummy crtstuff on S390 as well
-Date: Mon, 23 Oct 2023 08:49:32 +0000
-Message-ID: <262885@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcc: create dummy crtstuff on S390 as well
+Date: Mon, 23 Oct 2023 08:49:33 +0000
+Message-ID: <262885.patch.9582d0ad5733@nixpkgs.nixlore.dev>
+In-Reply-To: <262885@nixpkgs.nixlore.dev>
+References: <262885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262885/commits/9582d0ad57333f6efd700656cedc5dd33dcb000a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+This commit replicates the fix in
+https://github.com/NixOS/nixpkgs/pull/258032 for S390 as well.
 
-This commit replicates the fix in https://github.com/NixOS/nixpkgs/pull/258032 for S390 as well.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Artturi <Artturin@artturin.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262885
-base-commit: 8fa4bf50c1695b18e9f02a0030e00a5d58f3ef6c
+ .../development/compilers/gcc/common/libgcc-buildstuff.nix | 7 ++++---
+ pkgs/test/cross/default.nix                                | 1 +
+ 2 files changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/gcc/common/libgcc-buildstuff.nix b/pkgs/development/compilers/gcc/common/libgcc-buildstuff.nix
+index fc88e61c6560..239d60268007 100644
+--- a/pkgs/development/compilers/gcc/common/libgcc-buildstuff.nix
++++ b/pkgs/development/compilers/gcc/common/libgcc-buildstuff.nix
+@@ -42,11 +42,12 @@ in
+   #
+   # No rule to make target '../../../gcc-xx.x.x/libgcc/config/loongarch/crti.S', needed by 'crti.o'.  Stop.
+   #
+-  # For LoongArch64, a hacky workaround is to simply touch them,
++  # For LoongArch64 and S390, a hacky workaround is to simply touch them,
+   # as the platform forces .init_array support.
+   #
+   # https://www.openwall.com/lists/musl/2022/11/09/3
+   #
+-  + lib.optionalString stdenv.targetPlatform.isLoongArch64 ''
+-  touch libgcc/config/loongarch/crt{i,n}.S
++  # 'parsed.cpu.family' won't be correct for every platform.
+++ lib.optionalString (stdenv.targetPlatform.isLoongArch64 || stdenv.targetPlatform.isS390) ''
++  touch libgcc/config/${stdenv.targetPlatform.parsed.cpu.family}/crt{i,n}.S
+ ''
+diff --git a/pkgs/test/cross/default.nix b/pkgs/test/cross/default.nix
+index ff83aedca123..8daa03c56222 100644
+--- a/pkgs/test/cross/default.nix
++++ b/pkgs/test/cross/default.nix
+@@ -141,6 +141,7 @@ let
+     pkgs.pkgsCross.m68k.stdenv
+     pkgs.pkgsCross.aarch64-multiplatform.pkgsBuildTarget.gcc
+     pkgs.pkgsCross.powernv.pkgsBuildTarget.gcc
++    pkgs.pkgsCross.s390.stdenv
+     pkgs.pkgsCross.mips64el-linux-gnuabi64.stdenv
+     pkgs.pkgsCross.mips64el-linux-gnuabin32.stdenv
+     pkgs.pkgsCross.mingwW64.stdenv

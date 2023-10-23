@@ -1,16 +1,27 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usrsctp: fix build with clang 15+
-Date: Mon, 23 Oct 2023 07:22:01 +0000
-Message-ID: <262809.c1774576741@nixpkgs.nixlore.dev>
-In-Reply-To: <262809@nixpkgs.nixlore.dev>
-References: <262809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wolfssl: ASM/AES-NI/SP Math support; easier variant override
+Date: Mon, 23 Oct 2023 07:23:10 +0000
+Message-ID: <262594.rc1368225941@nixpkgs.nixlore.dev>
+In-Reply-To: <262594.rc1367977730@nixpkgs.nixlore.dev>
+References: <262594@nixpkgs.nixlore.dev> <262594.rc1367977730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262809#issuecomment-1774576741
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262594#discussion_r1368225941
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think it's a good idea to update this library to some [random commit](https://dont-ship.it/). Maybe there's a way to fix this clang16 issue while still using a tagged release.
-Also this change should go to the staging
+> diff --git a/pkgs/development/libraries/wolfssl/default.nix b/pkgs/development/libraries/wolfssl/default.nix
+> @@ -5,37 +5,55 @@
+> [...]
+>    version = "5.6.3";
+>  
+>    src = fetchFromGitHub {
+>      owner = "wolfSSL";
+>      repo = "wolfssl";
+> -    rev = "refs/tags/v${version}-stable";
+> +    rev = "refs/tags/v${finalAttrs.version}-stable";
+>      hash = "sha256-UN4zs+Rxh/bsLD1BQA+f1YN/UOJ6OB2HduhoetEp10Y=";
+
+Not sure what FOD is, but overriding the version would require a changed hash, so that makes no sense, yeah.

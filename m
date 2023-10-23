@@ -1,50 +1,68 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-rebuild: use `--pipe` instead of `--pty`
-Date: Mon, 23 Oct 2023 17:15:18 +0000
-Message-ID: <262985@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-rebuild: use `--pipe` instead of `--pty`
+Date: Mon, 23 Oct 2023 17:15:19 +0000
+Message-ID: <262985.patch.85c576d9f22a@nixpkgs.nixlore.dev>
+In-Reply-To: <262985@nixpkgs.nixlore.dev>
+References: <262985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262985/commits/85c576d9f22a92f01ad4848286d4a308ff0cbd34
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Accordingly to `systemd-run` manpage, `--pty` is to be used by running
+programs that expect interactive user input/output usage. This is not
+the case of `switch-to-configuration` script.
 
-Accordingly to `systemd-run` manpage, `--pty` is to be used by running programs that expect interactive user input/output usage. This is not the case of `switch-to-configuration` script.
+One issue of using `--pty` is that it will fail in case the user is not
+running the command inside a terminal, see issue #262686.
 
-One issue of using `--pty` is that it will fail in case the user is not running the command inside a terminal, see issue #262686.
+This commit changes `system-run` call to use `--pipe` flag instead.
+`--pipe` will inherit the standard input/output/error from `systemd-run`
+itself, instead of terminal like `--pty`. This should fix the issue of
+running `nixos-rebuild switch` in non-terminal use cases.
 
-This commit changes `system-run` call to use `--pipe` flag instead. `--pipe` will inherit the standard input/output/error from `systemd-run` itself, instead of terminal like `--pty`. This should fix the issue of running `nixos-rebuild switch` in non-terminal use cases.
-
-We also add `--scope` flag (and remove `--service-type` since it would be ignored), that will create a scoped service that will be inherited by `systemd-run` itself instead of service manager.
+We also add `--scope` flag (and remove `--service-type` since it would
+be ignored), that will create a scoped service that will be inherited by
+`systemd-run` itself instead of service manager.
 
 Fix #262686.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262985
-base-commit: 4bbcae56626ea3daee8ce75ea008380f038a6290
+ nixos/tests/nixos-rebuild-install-bootloader.nix      | 4 ++--
+ pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/tests/nixos-rebuild-install-bootloader.nix b/nixos/tests/nixos-rebuild-install-bootloader.nix
+index 3ade90ea24a7..3561897b691d 100644
+--- a/nixos/tests/nixos-rebuild-install-bootloader.nix
++++ b/nixos/tests/nixos-rebuild-install-bootloader.nix
+@@ -60,8 +60,8 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+       # Need to run `nixos-rebuild` twice because the first run will install
+       # GRUB anyway
+       with subtest("Switch system again and install bootloader"):
+-          result = machine.succeed("nixos-rebuild switch --install-bootloader")
+-          # install-grub2.pl messages
++          result = machine.succeed("nixos-rebuild switch --install-bootloader 2>&1")
++          # install-grub.pl messages
+           assert "updating GRUB 2 menu..." in result
+           assert "installing the GRUB 2 boot loader on /dev/vda..." in result
+           # GRUB message
+diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+index 9e75db6d27b5..4616a861b576 100755
+--- a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
++++ b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+@@ -662,10 +662,10 @@ if [[ "$action" = switch || "$action" = boot || "$action" = test || "$action" =
+         "-E" "NIXOS_INSTALL_BOOTLOADER"
+         "--collect"
+         "--no-ask-password"
+-        "--pty"
++        "--pipe"
+         "--quiet"
+         "--same-dir"
+-        "--service-type=exec"
++        "--scope"
+         "--unit=nixos-rebuild-switch-to-configuration"
+         "--wait"
+     )

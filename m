@@ -1,27 +1,46 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: synthetic buildPlatform
-Date: Mon, 23 Oct 2023 01:53:42 +0000
-Message-ID: <262721.c1774310997@nixpkgs.nixlore.dev>
-In-Reply-To: <262721@nixpkgs.nixlore.dev>
-References: <262721@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] treewide: housekeeping of packages maintained by lucasew
+Date: Mon, 23 Oct 2023 01:54:56 +0000
+Message-ID: <262852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262721#issuecomment-1774310997
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262852
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Treewide: script adds strictDeps=false to every file that doesn't have it.
+## Description of changes
 
-The easiest way to do that should be using the [tree-sitter](https://docs.rs/tree-sitter/latest/tree_sitter/) bindings in rust with [tree-sitter-edit](https://docs.rs/tree-sitter-edit/latest/tree_sitter_edit) (or in typescript if preferred)
+- Moved the relevant `packages to pkgs/by-name`
+- Updated all the packages using `maintainers/update.nix`
+- Simplified update logic for cockpit
+- Fixed tests of cockpit because it wasn't finding the selenium driver IDK why, worked before
+- Replaces https://github.com/NixOS/nixpkgs/pull/262453
 
-There are not many uses of `tree_sitter_edit` sadly https://github.com/search?q=tree_sitter_edit+NOT+is%3Afork+lang%3Arust&type=code
+## Things done
 
-Luckily there are more uses of [tree_sitter::InputEdit](https://docs.rs/tree-sitter/latest/tree_sitter/struct.InputEdit.html#) which should be the hard part
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-I've done some tree-sitter stuff in [nixpkgs-lint](https://github.com/nix-community/nixpkgs-lint), so some bits(`find_nix_files`) could be copied from it, but I haven't touched ts editing.
-
-> The migration causes massive merge conflicts anyways, which is the main argument against a treewide script that inserts strictDeps=false into every derivation.
-
-If it's scripted then it doesn't really matter much which point a treewide is done.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262852
+base-commit: 49daabdb77fa83527d7fb1a6f32b2dbb09cc35fb

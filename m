@@ -1,13 +1,13 @@
-From: "mschuwalow" <mschuwalow@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linux-builder: support `x86_64-linux` on `aarch64`
-Date: Mon, 23 Oct 2023 10:32:10 +0000
-Message-ID: <262021.rc1368459831@nixpkgs.nixlore.dev>
-In-Reply-To: <262021.patch.ab1f45f3d3b1@nixpkgs.nixlore.dev>
-References: <262021@nixpkgs.nixlore.dev> <262021.patch.ab1f45f3d3b1@nixpkgs.nixlore.dev>
+Date: Mon, 23 Oct 2023 10:36:09 +0000
+Message-ID: <262021.rc1368463706@nixpkgs.nixlore.dev>
+In-Reply-To: <262021.rc1368459831@nixpkgs.nixlore.dev>
+References: <262021@nixpkgs.nixlore.dev> <262021.rc1368459831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262021#discussion_r1368459831
-X-GitHub-Login: mschuwalow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262021#discussion_r1368463706
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,7 +18,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >            virtualisation.host = { inherit pkgs; };
 
-can you also port this change from the other pr?
-```suggestion
-          virtualisation.host.pkgs = lib.mkOverride 900 pkgs;
-```
+What's the reason for this change? If someone really wants to override it, I think `lib.mkForce` still works

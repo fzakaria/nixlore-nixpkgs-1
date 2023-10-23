@@ -1,18 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.fiona: 1.9.4.post1 -> 1.9.5
-Date: Mon, 23 Oct 2023 12:28:00 +0000
-Message-ID: <262886.c1775082663@nixpkgs.nixlore.dev>
-In-Reply-To: <262886@nixpkgs.nixlore.dev>
-References: <262886@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_muse_4.1.0_=E2=86=92_4.2.1?=
+Date: Mon, 23 Oct 2023 12:28:49 +0000
+Message-ID: <262922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262886#issuecomment-1775082663
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262922
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Result of `nixpkgs-review pr 262886` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- Package name: muse
+- Latest released version: 4.2.1
+- Current version on the unstable channel: 4.1.0
+- Current version on the stable/release channel: 3.1.1
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-`plotnine` is also broken on `master` (hence unrelated).
-`bsuite` depends on `plotnine` and is thus also broken.
+**Notify maintainers**
+
+@orivej
+
+https://github.com/muse-sequencer/muse/wiki/News
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/262922

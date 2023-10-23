@@ -1,43 +1,51 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] whistle: init at 2.9.58
-Date: Mon, 23 Oct 2023 01:59:42 +0000
-Message-ID: <262853@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] whistle: init at 2.9.58
+Date: Mon, 23 Oct 2023 01:59:43 +0000
+Message-ID: <262853.patch.ba13d73b9740@nixpkgs.nixlore.dev>
+In-Reply-To: <262853@nixpkgs.nixlore.dev>
+References: <262853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262853/commits/ba13d73b97408bc8954ef715a426e16933715b86
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Add https://github.com/avwo/whistle
-
-Fixes https://github.com/NixOS/nixpkgs/issues/260630
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262853
-base-commit: be5c30bf2c89ccfd6e2d8ebba54c25d7c0c80764
+ pkgs/by-name/wh/whistle/package.nix | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+ create mode 100644 pkgs/by-name/wh/whistle/package.nix
+
+diff --git a/pkgs/by-name/wh/whistle/package.nix b/pkgs/by-name/wh/whistle/package.nix
+new file mode 100644
+index 000000000000..0e097ed347d3
+--- /dev/null
++++ b/pkgs/by-name/wh/whistle/package.nix
+@@ -0,0 +1,26 @@
++{ lib, buildNpmPackage, fetchFromGitHub }:
++
++buildNpmPackage rec {
++  pname = "whistle";
++  version = "2.9.58";
++
++  src = fetchFromGitHub {
++    owner = "avwo";
++    repo = "whistle";
++    rev = "v${version}";
++    hash = "sha256-/dt4xwUZrvymCpc3xRyWM2Wsh7zk7ndepgOWJwJ2Das=";
++  };
++
++  npmDepsHash = "sha256-9GBhC2PQyaqi64ncIuMZSf9CLB8l+cywT7QTzW9WiTs=";
++
++  dontNpmBuild = true;
++
++  meta = with lib; {
++    description = "HTTP, HTTP2, HTTPS, Websocket debugging proxy";
++    homepage = "https://github.com/avwo/whistle";
++    changelog = "https://github.com/avwo/whistle/blob/${src.rev}/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = [ maintainers.marsam ];
++    mainProgram = "whistle";
++  };
++}

@@ -1,12 +1,12 @@
 From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] python3Packages.orange3: 3.36.0 -> 3.36.1
-Date: Mon, 23 Oct 2023 01:55:04 +0000
-Message-ID: <262852.patch.c3359081f8ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] python3Packages.orange-canvas-core: 0.1.32 -> 0.1.33
+Date: Mon, 23 Oct 2023 01:55:05 +0000
+Message-ID: <262852.patch.53ff668819eb@nixpkgs.nixlore.dev>
 In-Reply-To: <262852@nixpkgs.nixlore.dev>
 References: <262852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262852/commits/c3359081f8ac61bfa78cc6e69227bb66429f824b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262852/commits/53ff668819eb39bb2a247856be74a26906d53581
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,28 +14,24 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
- pkgs/development/python-modules/orange3/default.nix | 4 ++--
+ .../development/python-modules/orange-canvas-core/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/orange3/default.nix b/pkgs/development/python-modules/orange3/default.nix
-index fa1204ffa733..da14f118c04d 100644
---- a/pkgs/development/python-modules/orange3/default.nix
-+++ b/pkgs/development/python-modules/orange3/default.nix
-@@ -44,7 +44,7 @@
- let
-   self = buildPythonPackage rec {
-     pname = "orange3";
--    version = "3.36.0";
-+    version = "3.36.1";
-     format = "pyproject";
+diff --git a/pkgs/development/python-modules/orange-canvas-core/default.nix b/pkgs/development/python-modules/orange-canvas-core/default.nix
+index 9c5381171e2f..814c90a698dc 100644
+--- a/pkgs/development/python-modules/orange-canvas-core/default.nix
++++ b/pkgs/development/python-modules/orange-canvas-core/default.nix
+@@ -18,11 +18,11 @@
  
-     disabled = pythonOlder "3.7";
-@@ -53,7 +53,7 @@ let
-       owner = "biolab";
-       repo = "orange3";
-       rev = "refs/tags/${version}";
--      hash = "sha256-0HIhBdufc46cTOSXa0koelTfZd5sY7QantmwGWggoCU=";
-+      hash = "sha256-O5ZN5O1vMkqiv83Q5UoaDefGnqVnDLPmYLLG20cdajk=";
-     };
+ buildPythonPackage rec {
+   pname = "orange-canvas-core";
+-  version = "0.1.32";
++  version = "0.1.33";
  
-     postPatch = ''
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-UE5LHsG7BrJqC0rNRtUUqmXSPsYRVqodiU5DsB/6ECo=";
++    hash = "sha256-w3krij7+CtJl1XoJz3RRAAp2aKqMCQg/PBh5erf/Phs=";
+   };
+ 
+   propagatedBuildInputs = [

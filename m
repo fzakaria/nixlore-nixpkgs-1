@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "andreyadrian" <andreyadrian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lxterminal: 0.3.2 -> 0.4.0
-Date: Mon, 23 Oct 2023 16:19:29 +0000
-Message-ID: <262392.c1775555664@nixpkgs.nixlore.dev>
-In-Reply-To: <262392@nixpkgs.nixlore.dev>
-References: <262392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nvidia: partially revert #181674
+Date: Mon, 23 Oct 2023 16:45:48 +0000
+Message-ID: <262135.c1775600746@nixpkgs.nixlore.dev>
+In-Reply-To: <262135@nixpkgs.nixlore.dev>
+References: <262135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262392#issuecomment-1775555664
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262135#issuecomment-1775600746
+X-GitHub-Login: andreyadrian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The nixos terminal emulator test also builds
+> > @nrdxp Do you see any reason if this would break your original PR?
+> 
+> Not that I see, I'll rebase my system with this patch and see how it goes soonish.
+
+Did it work fine?

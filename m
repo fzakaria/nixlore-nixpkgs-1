@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] extremetuxracer: set meta.mainProgram
-Date: Mon, 23 Oct 2023 16:08:17 +0000
-Message-ID: <262914.merged.1698077297@nixpkgs.nixlore.dev>
-In-Reply-To: <262914@nixpkgs.nixlore.dev>
-References: <262914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luaPackages/vimPlugins: ferris.nvim -> rustaceanvim
+Date: Mon, 23 Oct 2023 16:08:41 +0000
+Message-ID: <262800.c1775536632@nixpkgs.nixlore.dev>
+In-Reply-To: <262800@nixpkgs.nixlore.dev>
+References: <262800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262914
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262800#issuecomment-1775536632
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8970fe57a70128bb5447967a69213f6415ea3cb5.
+Let's hope you dont change your mind because no one can pronounce "rusticeaNVim" xD

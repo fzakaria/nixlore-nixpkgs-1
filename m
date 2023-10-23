@@ -1,12 +1,12 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] certspotter: init at 0.17.0; nixos/certspotter: init
-Date: Mon, 23 Oct 2023 16:52:49 +0000
-Message-ID: <262915.rc1368980265@nixpkgs.nixlore.dev>
+Date: Mon, 23 Oct 2023 16:53:18 +0000
+Message-ID: <262915.rc1368981213@nixpkgs.nixlore.dev>
 In-Reply-To: <262915.patch.f4aeeb9e81cc@nixpkgs.nixlore.dev>
 References: <262915@nixpkgs.nixlore.dev> <262915.patch.f4aeeb9e81cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262915#discussion_r1368980265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262915#discussion_r1368981213
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/monitoring/certspotter.nix b/nixos/modules/services/monitoring/certspotter.nix
 > @@ -0,0 +1,126 @@
 > [...]
-> +
-> +let
-> +  cfg = config.services.certspotter;
-> +
 > +  configDir = pkgs.linkFarm "certspotter-config"
 > +    (lib.toList {
 > +      name = "watchlist";
 > +      path = pkgs.writeText "cerspotter-watchlist" (builtins.concatStringsSep "\n" cfg.watchlist);
+> +    }
+> +    ++ lib.optional (cfg.emailRecipients != [ ]) {
+> +      name = "email_recipients";
+> +      path = pkgs.writeText "cerspotter-email_recipients" (builtins.concatStringsSep "\n" cfg.emailRecipients);
 
 ```suggestion
-      path = pkgs.writeText "certspotter-watchlist" (builtins.concatStringsSep "\n" cfg.watchlist);
+      path = pkgs.writeText "certspotter-email_recipients" (builtins.concatStringsSep "\n" cfg.emailRecipients);
 ```

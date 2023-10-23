@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wxsqlite3: 4.9.4 -> 4.9.6
-Date: Mon, 23 Oct 2023 22:02:19 +0000
-Message-ID: <263038.patch.5e1dad5e6c56@nixpkgs.nixlore.dev>
-In-Reply-To: <263038@nixpkgs.nixlore.dev>
-References: <263038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] packages-config: don't export minimal-bootstrap packages
+Date: Mon, 23 Oct 2023 22:04:55 +0000
+Message-ID: <262901.merged.1698098695@nixpkgs.nixlore.dev>
+In-Reply-To: <262901@nixpkgs.nixlore.dev>
+References: <262901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263038/commits/5e1dad5e6c56ebb5be1b2a920aaf1eb2c51138f8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262901
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/wxsqlite3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/wxsqlite3/default.nix b/pkgs/development/libraries/wxsqlite3/default.nix
-index 5dc9829b1a3a..f058ac7ed0e3 100644
---- a/pkgs/development/libraries/wxsqlite3/default.nix
-+++ b/pkgs/development/libraries/wxsqlite3/default.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wxsqlite3";
--  version = "4.9.4";
-+  version = "4.9.6";
- 
-   src = fetchFromGitHub {
-     owner = "utelle";
-     repo = "wxsqlite3";
-     rev = "v${version}";
--    hash = "sha256-aM79DI/Kj1QEIJ1HMttlfqK/WZER9RJhQbrnbPto57U=";
-+    hash = "sha256-ah9EFj15cP9soVJATVJk4XGYItxcrt4HB6ZTfpsVhS8=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook ];
+Merged into master as 6f5d72df0bda3f32863778dbae3f9c126b896d5a.

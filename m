@@ -1,15 +1,17 @@
-From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: pinyin-completion
-Date: Mon, 23 Oct 2023 03:25:47 +0000
-Message-ID: <262218.c1774372469@nixpkgs.nixlore.dev>
-In-Reply-To: <262218@nixpkgs.nixlore.dev>
-References: <262218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] bazel_6: 6.3.2 -> 6.4.0
+Date: Mon, 23 Oct 2023 03:30:39 +0000
+Message-ID: <262238.r1691658322@nixpkgs.nixlore.dev>
+In-Reply-To: <262238@nixpkgs.nixlore.dev>
+References: <262238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262218#issuecomment-1774372469
-X-GitHub-Login: Freed-Wu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262238#pullrequestreview-1691658322
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@petronny
+Approved.
+
+Reviewed-by: uri-canva <uri-canva@users.noreply.github.com>

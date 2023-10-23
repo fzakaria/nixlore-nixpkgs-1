@@ -1,43 +1,70 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.fiona: 1.9.4.post1 -> 1.9.5
-Date: Mon, 23 Oct 2023 08:53:30 +0000
-Message-ID: <262886@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.fiona: 1.9.4.post1 -> 1.9.5
+Date: Mon, 23 Oct 2023 08:53:31 +0000
+Message-ID: <262886.patch.faad9ec1de89@nixpkgs.nixlore.dev>
+In-Reply-To: <262886@nixpkgs.nixlore.dev>
+References: <262886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262886/commits/faad9ec1de89afebf18eed6db29f87137a19309f
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update and fix `fiona`.
 Changelog: https://github.com/Toblerity/Fiona/releases/tag/1.9.5
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262886
-base-commit: e46b352ac48b7c890c7b6effbc0719e18964696e
+ .../python-modules/fiona/default.nix          | 21 +++++++------------
+ 1 file changed, 7 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/python-modules/fiona/default.nix b/pkgs/development/python-modules/fiona/default.nix
+index 1fe53065d9ee..8513c723bf00 100644
+--- a/pkgs/development/python-modules/fiona/default.nix
++++ b/pkgs/development/python-modules/fiona/default.nix
+@@ -2,8 +2,9 @@
+ , buildPythonPackage
+ , pythonOlder
+ , fetchFromGitHub
+-, cython
++, cython_3
+ , gdal
++, oldest-supported-numpy
+ , setuptools
+ , wheel
+ , attrs
+@@ -20,8 +21,8 @@
+ 
+ buildPythonPackage rec {
+   pname = "fiona";
+-  version = "1.9.4.post1";
+-  format = "pyproject";
++  version = "1.9.5";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+@@ -29,21 +30,13 @@ buildPythonPackage rec {
+     owner = "Toblerity";
+     repo = "Fiona";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-CeGdWAmWteVtL0BoBQ1sB/+1AWkmxogtK99bL5Fpdbw=";
++    hash = "sha256-fq/BuyzuK4iOxdpE4h+KRH0CxOEk/wdmbb9KgCfJ1cw=";
+   };
+ 
+-  postPatch = ''
+-    # Remove after https://github.com/Toblerity/Fiona/pull/1225 is released
+-    sed -i '/"oldest-supported-numpy"/d' pyproject.toml
+-
+-    # Remove after https://github.com/Toblerity/Fiona/pull/1281 is released,
+-    # after which cython also needs to be updated to cython_3
+-    sed -i 's/Cython~=/Cython>=/' pyproject.toml
+-  '';
+-
+   nativeBuildInputs = [
+-    cython
++    cython_3
+     gdal # for gdal-config
++    oldest-supported-numpy
+     setuptools
+     wheel
+   ];

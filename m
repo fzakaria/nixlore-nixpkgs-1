@@ -1,15 +1,17 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "msfjarvis" <msfjarvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usrsctp: fix build with clang 15+
-Date: Mon, 23 Oct 2023 20:23:01 +0000
-Message-ID: <262809.c1775961218@nixpkgs.nixlore.dev>
-In-Reply-To: <262809@nixpkgs.nixlore.dev>
-References: <262809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fclones: 0.32.2 -> 0.33.1
+Date: Mon, 23 Oct 2023 20:25:44 +0000
+Message-ID: <262993.r1693465496@nixpkgs.nixlore.dev>
+In-Reply-To: <262993@nixpkgs.nixlore.dev>
+References: <262993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262809#issuecomment-1775961218
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262993#pullrequestreview-1693465496
+X-GitHub-Login: msfjarvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated the PR with a patch to remove the unused variables and add the missing prototypes. I initially tried applying the commits from upstream FreeBSD that did this, but they didn’t apply cleanly, so I made the changes manually to create the included patch. I also retargeted to staging.
+Approved.
+
+Reviewed-by: msfjarvis <msfjarvis@users.noreply.github.com>

@@ -1,21 +1,29 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_google-fonts:_unstable-2022-11-14_=E2=86=92_uns?= =?utf-8?q?table-2023-10-20?=
-Date: Mon, 23 Oct 2023 20:27:25 +0000
-Message-ID: <263009.c1775967308@nixpkgs.nixlore.dev>
-In-Reply-To: <263009@nixpkgs.nixlore.dev>
-References: <263009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: use `--pipe` instead of `--pty`
+Date: Mon, 23 Oct 2023 20:28:03 +0000
+Message-ID: <262985.rc1369231897@nixpkgs.nixlore.dev>
+In-Reply-To: <262985.rc1369008570@nixpkgs.nixlore.dev>
+References: <262985@nixpkgs.nixlore.dev> <262985.rc1369008570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263009#issuecomment-1775967308
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262985#discussion_r1369231897
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 263009` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/tests/nixos-rebuild-install-bootloader.nix b/nixos/tests/nixos-rebuild-install-bootloader.nix
+> @@ -60,7 +60,7 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+>        # Need to run `nixos-rebuild` twice because the first run will install
+>        # GRUB anyway
+>        with subtest("Switch system again and install bootloader"):
+> -          result = machine.succeed("nixos-rebuild switch --install-bootloader")
+> +          result = machine.succeed("nixos-rebuild switch --install-bootloader 2>&1")
 
-  3 packages built:
+> why it was working before
 
-- google-fonts
-- google-fonts.adobeBlank
-- ricty
+A pty is a single file descriptor iirc, so the information of which std stream was used was lost, with systemd-run deciding to send it to `stdout` apparently?
+
+This make `--pipe` seem like a _fix_ more than anything.
+
+Slightly unfortunate that we don't have a pty anymore, because we do have one in the Nix sandbox for instance (but with stdin from `/dev/null`). Not a big deal; it least it will consistently not have one from now on.

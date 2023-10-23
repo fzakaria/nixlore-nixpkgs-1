@@ -1,15 +1,15 @@
-From: "iliayar" <iliayar@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pyprland: init at 1.4.1
-Date: Mon, 23 Oct 2023 22:17:27 +0000
-Message-ID: <263010.c1776109205@nixpkgs.nixlore.dev>
-In-Reply-To: <263010@nixpkgs.nixlore.dev>
-References: <263010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evcxr: 0.15.1 -> 0.16.0
+Date: Mon, 23 Oct 2023 22:18:46 +0000
+Message-ID: <262890.merged.1698099526@nixpkgs.nixlore.dev>
+In-Reply-To: <262890@nixpkgs.nixlore.dev>
+References: <262890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263010#issuecomment-1776109205
-X-GitHub-Login: iliayar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262890
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, messed up a bit) now should be good
+Merged into master as d3104ecca894ec939fbc558e80002a21494c5b79.

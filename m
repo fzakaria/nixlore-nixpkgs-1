@@ -1,47 +1,45 @@
-From: "figsoda" <figsoda@pm.me>
+From: "taranarmo" <taranarmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-mit: 5.12.163 -> 5.12.164
-Date: Mon, 23 Oct 2023 16:08:59 +0000
-Message-ID: <262968.patch.e4c8b2da5cdb@nixpkgs.nixlore.dev>
-In-Reply-To: <262968@nixpkgs.nixlore.dev>
-References: <262968@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] muse: 4.1.0 -> 4.2.1
+Date: Mon, 23 Oct 2023 16:09:24 +0000
+Message-ID: <262969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262968/commits/e4c8b2da5cdb0a13b5a2f51182b8e6e0f96a43d8
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262969
+X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/PurpleBooth/git-mit/compare/v5.12.163...v5.12.164
+## Description of changes
 
-Changelog: https://github.com/PurpleBooth/git-mit/releases/tag/v5.12.164
+Requested in #262922
+https://github.com/muse-sequencer/muse/releases/tag/4.2.1
+add cmake-extra-modules as build input
+cc @orivej 
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/version-management/git-mit/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/version-management/git-mit/default.nix b/pkgs/applications/version-management/git-mit/default.nix
-index bc51f3175e0c..1da2437822df 100644
---- a/pkgs/applications/version-management/git-mit/default.nix
-+++ b/pkgs/applications/version-management/git-mit/default.nix
-@@ -10,7 +10,7 @@
- }:
- 
- let
--  version = "5.12.163";
-+  version = "5.12.164";
- in
- rustPlatform.buildRustPackage {
-   pname = "git-mit";
-@@ -20,10 +20,10 @@ rustPlatform.buildRustPackage {
-     owner = "PurpleBooth";
-     repo = "git-mit";
-     rev = "v${version}";
--    hash = "sha256-Vntwh3YVi6W5eoO0lgMkwMu6EhNhtZDSrkoIze8gBDs=";
-+    hash = "sha256-egK/C4pSNOS1vvn+HkgWVyNbQONiBYA5AZWP4/CT9Q0=";
-   };
- 
--  cargoHash = "sha256-l+fABvV3nBTUqd6oA6/b7mHIi9LObrsL7beEEveKxgU=";
-+  cargoHash = "sha256-NyRvYkvswfwCHnvLw21EhnY6pkCIBMImZPRtNYnT5c4=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/262969
+base-commit: 8970fe57a70128bb5447967a69213f6415ea3cb5

@@ -1,44 +1,56 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "Victor Engmark" <victor@engmark.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tandoor-recipes: Simplify test setup
-Date: Mon, 23 Oct 2023 06:34:36 +0000
-Message-ID: <262864@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tandoor-recipes: Simplify test setup
+Date: Mon, 23 Oct 2023 06:34:37 +0000
+Message-ID: <262864.patch.401a9ef5b58d@nixpkgs.nixlore.dev>
+In-Reply-To: <262864@nixpkgs.nixlore.dev>
+References: <262864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262864/commits/401a9ef5b58d50f17708213e9b7e22ee55e55c42
 X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The original test succeeds with this much simpler setup code. So either the original test wasn't testing the extra setup, or the extra setup was unnecessary.
-
-@ofborg test tandoor-recipes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262864
-base-commit: cc8894bd6b1058bc56c70101296117023868f0d2
+ nixos/tests/tandoor-recipes.nix | 25 -------------------------
+ 1 file changed, 25 deletions(-)
+
+diff --git a/nixos/tests/tandoor-recipes.nix b/nixos/tests/tandoor-recipes.nix
+index 54456238fe63..f3369da99a05 100644
+--- a/nixos/tests/tandoor-recipes.nix
++++ b/nixos/tests/tandoor-recipes.nix
+@@ -3,33 +3,8 @@ import ./make-test-python.nix ({ lib, ... }: {
+   meta.maintainers = with lib.maintainers; [ ambroisie ];
+ 
+   nodes.machine = { pkgs, ... }: {
+-    # Setup using Postgres
+     services.tandoor-recipes = {
+       enable = true;
+-
+-      extraConfig = {
+-        DB_ENGINE = "django.db.backends.postgresql";
+-        POSTGRES_HOST = "/run/postgresql";
+-        POSTGRES_USER = "tandoor_recipes";
+-        POSTGRES_DB = "tandoor_recipes";
+-      };
+-    };
+-
+-    services.postgresql = {
+-      enable = true;
+-      ensureDatabases = [ "tandoor_recipes" ];
+-      ensureUsers = [
+-        {
+-          name = "tandoor_recipes";
+-          ensurePermissions."DATABASE tandoor_recipes" = "ALL PRIVILEGES";
+-        }
+-      ];
+-    };
+-
+-    systemd.services = {
+-      tandoor-recipes = {
+-        after = [ "postgresql.service" ];
+-      };
+     };
+   };
+ 

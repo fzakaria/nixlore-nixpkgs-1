@@ -1,17 +1,27 @@
-From: "KodyVB" <KodyVB@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Czkawka missing .desktop file for GUI
-Date: Mon, 23 Oct 2023 02:54:57 +0000
-Message-ID: <262665.c1774353920@nixpkgs.nixlore.dev>
-In-Reply-To: <262665@nixpkgs.nixlore.dev>
-References: <262665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mystmd: init at 1.1.22
+Date: Mon, 23 Oct 2023 02:56:43 +0000
+Message-ID: <262829.rc1368077463@nixpkgs.nixlore.dev>
+In-Reply-To: <262829.patch.9d57e6fceee4@nixpkgs.nixlore.dev>
+References: <262829@nixpkgs.nixlore.dev> <262829.patch.9d57e6fceee4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262665#issuecomment-1774353920
-X-GitHub-Login: KodyVB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262829#discussion_r1368077463
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried cloning without the `--depth=1` and ran the previous command and also `nix-shell -p nixpkgs-review` followed by `nixpkgs-review pr 262720` and then I tried it with `nixpkgs-review pr -p czkawka 262720`
+> diff --git a/pkgs/by-name/my/mystmd/package.nix b/pkgs/by-name/my/mystmd/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    hash = "sha256-jx/UCC/Cl5kqAbMzeikTmrx9xWS02OCp3rn0pvtIAPY=";
+> +  };
+> +
+> +  npmDepsHash = "sha256-1qQ19iB7N+KvO1uUdEMU1iN91FMQs4wzfTCdv6wfn30=";
+> +
+> +  dontNpmInstall = true;
+> +
+> +  installPhase = ''
 
-The first two times, I ran out of RAM and my laptop's screen froze while the fans were going full speed, and I had to hard-reboot my computer. The third time, I cut the test short as soon as I hit 7.4/7.7 GB of RAM filled.
+runHooks

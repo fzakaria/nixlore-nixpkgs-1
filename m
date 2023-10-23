@@ -1,31 +1,27 @@
-From: "lucasew" <lucas59356@gmail.com>
+From: "aij" <aij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] orange3: fix build
-Date: Mon, 23 Oct 2023 01:55:06 +0000
-Message-ID: <262852.patch.03eb6b98803d@nixpkgs.nixlore.dev>
-In-Reply-To: <262852@nixpkgs.nixlore.dev>
-References: <262852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox: start killing all the per-extension options
+Date: Mon, 23 Oct 2023 01:56:53 +0000
+Message-ID: <262623.rc1368047166@nixpkgs.nixlore.dev>
+In-Reply-To: <262623.rc1367807506@nixpkgs.nixlore.dev>
+References: <262623@nixpkgs.nixlore.dev> <262623.rc1367807506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262852/commits/03eb6b98803daa6365184c30fedb7d6334f2dff8
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262623#discussion_r1368047166
+X-GitHub-Login: aij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: lucasew <lucas59356@gmail.com>
----
- pkgs/development/python-modules/orange3/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/nixos/modules/programs/firefox.nix b/nixos/modules/programs/firefox.nix
+> @@ -204,46 +246,35 @@ in
+> [...]
+> -      gsconnect = "GSConnect support";
+> -      jabref = "JabRef support";
+> -      passff = "PassFF support";
+> -      tridactyl = "Tridactyl support";
+> -      ugetIntegrator = "Uget Integrator support";
+> -    };
+> +    nativeMessagingHosts = ({
+> +      packages = mkOption {
 
-diff --git a/pkgs/development/python-modules/orange3/default.nix b/pkgs/development/python-modules/orange3/default.nix
-index da14f118c04d..c8939f01e939 100644
---- a/pkgs/development/python-modules/orange3/default.nix
-+++ b/pkgs/development/python-modules/orange3/default.nix
-@@ -45,7 +45,6 @@ let
-   self = buildPythonPackage rec {
-     pname = "orange3";
-     version = "3.36.1";
--    format = "pyproject";
- 
-     disabled = pythonOlder "3.7";
- 
+How could we convert it to a list without a hard break? Are you thinking the future list version would have a different name?

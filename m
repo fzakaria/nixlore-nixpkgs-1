@@ -1,27 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Hardened kernel updates for 2023-10-22
-Date: Mon, 23 Oct 2023 00:58:20 +0000
-Message-ID: <262830.rc1368027715@nixpkgs.nixlore.dev>
-In-Reply-To: <262830.patch.6f82462f39a6@nixpkgs.nixlore.dev>
-References: <262830@nixpkgs.nixlore.dev> <262830.patch.6f82462f39a6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crystal: fix build with newer versions of clang
+Date: Mon, 23 Oct 2023 01:00:49 +0000
+Message-ID: <262659.c1774266547@nixpkgs.nixlore.dev>
+In-Reply-To: <262659@nixpkgs.nixlore.dev>
+References: <262659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262830#discussion_r1368027715
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262659#issuecomment-1774266547
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-> @@ -59,6 +59,16 @@
-> [...]
-> +            "extra": "-hardened1",
-> +            "name": "linux-hardened-6.4.16-hardened1.patch",
-> +            "sha256": "10lydnnhhq9ynng1gfaqh1mncsb0dmr27zzcbygs1xigy2bl70n9",
-> +            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.4.16-hardened1/linux-hardened-6.4.16-hardened1.patch"
-> +        },
-> +        "sha256": "0zgj1z97jyx7wf12zrnlcp0mj4cl43ais9qsy6dh1jwylf2fq9ln",
-> +        "version": "6.4.16"
-> +    },
+> Are you able to test if there is any issues as a consequence of the llvm build on nixos too?
 
-Need to drop this commit
+It shouldn’t affect standard Linux. I reworked the patch to check for clang and libc++, so it should work with `pkgsLLVM`, but cpio failed to build when I tried it (with LLVM 16).

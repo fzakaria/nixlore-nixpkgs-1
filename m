@@ -1,15 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_typstfmt_0.2.5_=E2=86=92_0.2.6?=
-Date: Mon, 23 Oct 2023 12:41:32 +0000
-Message-ID: <262897.closed.1698064892@nixpkgs.nixlore.dev>
-In-Reply-To: <262897@nixpkgs.nixlore.dev>
-References: <262897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbt: 1.9.6 -> 1.9.7
+Date: Mon, 23 Oct 2023 12:42:14 +0000
+Message-ID: <262900.r1692433055@nixpkgs.nixlore.dev>
+In-Reply-To: <262900@nixpkgs.nixlore.dev>
+References: <262900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262897
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262900#pullrequestreview-1692433055
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

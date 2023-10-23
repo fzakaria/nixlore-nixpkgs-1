@@ -1,35 +1,67 @@
 From: "jakuzure" <shin@posteo.jp>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add jakuzure
-Date: Mon, 23 Oct 2023 10:45:56 +0000
-Message-ID: <262904.patch.358f872017fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] net-news-wire: init at 6.1.4
+Date: Mon, 23 Oct 2023 10:45:57 +0000
+Message-ID: <262904.patch.4815708fe5dd@nixpkgs.nixlore.dev>
 In-Reply-To: <262904@nixpkgs.nixlore.dev>
 References: <262904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262904/commits/358f872017fe7adc587ba93e54b6798e831ef7e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262904/commits/4815708fe5dddb267eea5aff70d4f8a0a4b3da46
 X-GitHub-Login: jakuzure
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ne/net-news-wire/package.nix | 42 +++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/ne/net-news-wire/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index de345f0e8bf2..dc810f9a689c 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7866,6 +7866,12 @@
-     githubId = 2212681;
-     name = "Jakub Grzgorz Sokołowski";
-   };
-+  jakuzure = {
-+    email = "shin@posteo.jp";
-+    github = "jakuzure";
-+    githubId = 11823547;
-+    name = "jakuzure";
+diff --git a/pkgs/by-name/ne/net-news-wire/package.nix b/pkgs/by-name/ne/net-news-wire/package.nix
+new file mode 100644
+index 000000000000..95873d5da0c6
+--- /dev/null
++++ b/pkgs/by-name/ne/net-news-wire/package.nix
+@@ -0,0 +1,42 @@
++{ lib
++, stdenvNoCC
++, fetchurl
++, unzip
++}:
++
++stdenvNoCC.mkDerivation rec {
++  pname = "net-news-wire";
++  version = "6.1.4";
++
++  src = fetchurl {
++    url = "https://github.com/Ranchero-Software/NetNewsWire/releases/download/mac-${version}/NetNewsWire${version}.zip";
++    hash = "sha256-dNdbniXGre8G2/Ac0GB3GHJ2k1dEiHmAlTX3dJOEC7s=";
 +  };
-   jali-clarke = {
-     email = "jinnah.ali-clarke@outlook.com";
-     name = "Jinnah Ali-Clarke";
++
++  sourceRoot = ".";
++
++  nativeBuildInputs = [
++    unzip
++  ];
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/Applications
++    cp -R NetNewsWire.app $out/Applications/
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "RSS reader for macOS and iOS";
++    longDescription = ''
++      It's like podcasts — but for reading.
++      NetNewsWire shows you articles from your favorite blogs and news sites and keeps track of what you've read.
++    '';
++    homepage = "https://github.com/Ranchero-Software/NetNewsWire";
++    changelog =
++      "https://github.com/Ranchero-Software/NetNewsWire/releases/tag/mac-${version}";
++    license = licenses.mit;
++    platforms = platforms.darwin;
++    maintainers = with maintainers; [ jakuzure ];
++  };
++}

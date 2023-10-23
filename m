@@ -1,39 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] treewide: housekeeping of packages maintained by lucasew
-Date: Mon, 23 Oct 2023 02:57:32 +0000
-Message-ID: <262852.c1774355403@nixpkgs.nixlore.dev>
-In-Reply-To: <262852@nixpkgs.nixlore.dev>
-References: <262852@nixpkgs.nixlore.dev>
+Subject: Re: Spell-checking does not work
+Date: Mon, 23 Oct 2023 02:57:49 +0000
+Message-ID: <262764.c1774355598@nixpkgs.nixlore.dev>
+In-Reply-To: <262764@nixpkgs.nixlore.dev>
+References: <262764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262852#issuecomment-1774355403
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262764#issuecomment-1774355598
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 262852` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages failed to build:
-
-- python310Packages.orange3
-- python310Packages.orange3.dist
-- python311Packages.orange3
-- python311Packages.orange3.dist
-
-  14 packages built:
-
-- bruno
-- cockpit
-- python310Packages.orange-canvas-core
-- python310Packages.orange-canvas-core.dist
-- python310Packages.orange-widget-base
-- python310Packages.orange-widget-base.dist
-- python310Packages.qasync
-- python310Packages.qasync.dist
-- python311Packages.orange-canvas-core
-- python311Packages.orange-canvas-core.dist
-- python311Packages.orange-widget-base
-- python311Packages.orange-widget-base.dist
-- python311Packages.qasync
-- python311Packages.qasync.dist
+Well well well, I am stupid. I got it to work, after reading github issues, and such, I discovered that adding the dictionary packages (aka hunspellDicts.en_US and aspell.en) to the packages list (in my case, home.packages) is enough to have them installed and working with whatever programs use them. Wow.

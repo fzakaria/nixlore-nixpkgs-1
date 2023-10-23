@@ -1,20 +1,26 @@
-From: "FlafyDev" <FlafyDev@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] flutter: Construct SDK from Git repository + `flutter precache`
-Date: Mon, 23 Oct 2023 11:03:40 +0000
-Message-ID: <262789.rc1368490996@nixpkgs.nixlore.dev>
-In-Reply-To: <262789.rc1368427841@nixpkgs.nixlore.dev>
-References: <262789@nixpkgs.nixlore.dev> <262789.rc1368427841@nixpkgs.nixlore.dev>
+Subject: Re: fetchzip and fetchurl hash differs for the same file
+Date: Mon, 23 Oct 2023 11:08:30 +0000
+Message-ID: <262786.c1774956981@nixpkgs.nixlore.dev>
+In-Reply-To: <262786@nixpkgs.nixlore.dev>
+References: <262786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262789#discussion_r1368490996
-X-GitHub-Login: FlafyDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262786#issuecomment-1774956981
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/flutter/wrapper.nix b/pkgs/development/compilers/flutter/wrapper.nix
-> @@ -120,15 +79,15 @@ let
->    # We do not patch it since the script doesn't require engine artifacts(which are the only thing not added by the unwrapped derivation), so it shouldn't fail, and patching it will just be harder to maintain.
->    immutableFlutter = writeShellScript "flutter_immutable" ''
+Comment in the file where `fetchzip` is defined:
 
-Oh I didn't know that. Also, where in the code do we specify to use the C implementation? is it by default now?
+```
+# This function downloads and unpacks an archive file, such as a zip
+# or tar file. This is primarily useful for dynamically generated
+# archives, such as GitHub's /archive URLs, where the unpacked content
+# of the zip file doesn't change, but the zip file itself may
+# (e.g. due to minor changes in the compression algorithm, or changes
+# in timestamps).
+```
+
+So, the difference appears to be intentional, as `fetchurl` hashes the zip file, whereas `fetchzip` hashes the contents after unpacking.

@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tailspin: 1.5.1 -> 1.6.0
-Date: Mon, 23 Oct 2023 01:50:30 +0000
-Message-ID: <262851.patch.a75d051be21c@nixpkgs.nixlore.dev>
-In-Reply-To: <262851@nixpkgs.nixlore.dev>
-References: <262851@nixpkgs.nixlore.dev>
+Subject: Re: synthetic buildPlatform
+Date: Mon, 23 Oct 2023 01:53:42 +0000
+Message-ID: <262721.c1774310997@nixpkgs.nixlore.dev>
+In-Reply-To: <262721@nixpkgs.nixlore.dev>
+References: <262721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262851/commits/a75d051be21c4af996978040e695d8cf038efc94
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262721#issuecomment-1774310997
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/tailspin/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Treewide: script adds strictDeps=false to every file that doesn't have it.
 
-diff --git a/pkgs/tools/misc/tailspin/default.nix b/pkgs/tools/misc/tailspin/default.nix
-index 06678de83589..de8cb9574e2e 100644
---- a/pkgs/tools/misc/tailspin/default.nix
-+++ b/pkgs/tools/misc/tailspin/default.nix
-@@ -5,16 +5,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "tailspin";
--  version = "1.5.1";
-+  version = "1.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "bensadeh";
-     repo = "tailspin";
-     rev = "refs/tags/${version}";
--    hash = "sha256-Uqo47g0AXyRNFb1RmVVJzdFI2g1Oakx85Sg+zIN5B2A=";
-+    hash = "sha256-yzG8wFTd4DYnmd+fbBdjZ0fr1iEoL4ZqXr59kX/a0Gs=";
-   };
- 
--  cargoHash = "sha256-0ROLrdS3oBZuh+nXW9mTS2Jn/D+iLAUaYqhKvmKAPTo=";
-+  cargoHash = "sha256-v6aOPfQyxqaoxKvT7ak91GvL68h88WfNjlnyU1vH/kY=";
- 
-   meta = with lib; {
-     description = "A log file highlighter";
+The easiest way to do that should be using the [tree-sitter](https://docs.rs/tree-sitter/latest/tree_sitter/) bindings in rust with [tree-sitter-edit](https://docs.rs/tree-sitter-edit/latest/tree_sitter_edit) (or in typescript if preferred)
+
+There are not many uses of `tree_sitter_edit` sadly https://github.com/search?q=tree_sitter_edit+NOT+is%3Afork+lang%3Arust&type=code
+
+Luckily there are more uses of [tree_sitter::InputEdit](https://docs.rs/tree-sitter/latest/tree_sitter/struct.InputEdit.html#) which should be the hard part
+
+I've done some tree-sitter stuff in [nixpkgs-lint](https://github.com/nix-community/nixpkgs-lint), so some bits(`find_nix_files`) could be copied from it, but I haven't touched ts editing.
+
+> The migration causes massive merge conflicts anyways, which is the main argument against a treewide script that inserts strictDeps=false into every derivation.
+
+If it's scripted then it doesn't really matter much which point a treewide is done.

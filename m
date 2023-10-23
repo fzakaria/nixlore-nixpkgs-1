@@ -1,46 +1,37 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] which: set meta.mainProgram and other cleanup
-Date: Mon, 23 Oct 2023 01:35:33 +0000
-Message-ID: <262849@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] which: fix meta
+Date: Mon, 23 Oct 2023 01:35:34 +0000
+Message-ID: <262849.patch.c7b7b36af0d7@nixpkgs.nixlore.dev>
+In-Reply-To: <262849@nixpkgs.nixlore.dev>
+References: <262849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262849/commits/c7b7b36af0d73e8865a38da484de3d585f6b317f
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-* fix `meta`
-  * set `meta.mainProgram`
-  * fix license identifier
-  * correct order of attributes
-* use SRI hash in fetcher
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262849
-base-commit: df9eab6771e440f209b80495b4d5083c068fc64a
+ pkgs/tools/system/which/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/system/which/default.nix b/pkgs/tools/system/which/default.nix
+index 82316541f4c7..3767c68b79e8 100644
+--- a/pkgs/tools/system/which/default.nix
++++ b/pkgs/tools/system/which/default.nix
+@@ -19,10 +19,11 @@ stdenv.mkDerivation rec {
+     lib.optional stdenv.hostPlatform.is32bit "-D_FILE_OFFSET_BITS=64"
+   );
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://www.gnu.org/software/which/";
+     description = "Shows the full path of (shell) commands";
+-    platforms = platforms.all;
+-    license = licenses.gpl3;
++    license = lib.licenses.gpl3Plus;
++    mainProgram = "which";
++    platforms = lib.platforms.all;
+   };
+ }

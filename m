@@ -1,20 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages.rocprofiler: fix rocprof and rocprofv2
-Date: Mon, 23 Oct 2023 20:39:40 +0000
-Message-ID: <262798.c1775984285@nixpkgs.nixlore.dev>
-In-Reply-To: <262798@nixpkgs.nixlore.dev>
-References: <262798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pyprland: init at 1.4.1
+Date: Mon, 23 Oct 2023 20:40:21 +0000
+Message-ID: <263010.r1693481862@nixpkgs.nixlore.dev>
+In-Reply-To: <263010@nixpkgs.nixlore.dev>
+References: <263010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262798#issuecomment-1775984285
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263010#pullrequestreview-1693481862
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-these seem to be marked executable:
+Changes requested.
 
-```
-results/rocmPackages.rocprofiler/libexec/rocprofiler/counters/basic_counters.xml
-results/rocmPackages.rocprofiler/libexec/rocprofiler/counters/derived_counters.xml
-```
+Thanks for the contribution! Couple notes, and also please make the adding-to-maintainers-list a separate commit (that comes first). Message should be `maintainers: add iliayar`.

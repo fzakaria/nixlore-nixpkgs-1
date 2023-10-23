@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fwam" <fwam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitwarden: 2023.9.0 -> 2023.9.3
-Date: Mon, 23 Oct 2023 05:46:03 +0000
-Message-ID: <262797.merged.1698039963@nixpkgs.nixlore.dev>
-In-Reply-To: <262797@nixpkgs.nixlore.dev>
-References: <262797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vencord: 1.5.7 -> 1.5.8
+Date: Mon, 23 Oct 2023 05:51:28 +0000
+Message-ID: <262689.c1774479687@nixpkgs.nixlore.dev>
+In-Reply-To: <262689@nixpkgs.nixlore.dev>
+References: <262689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262797
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262689#issuecomment-1774479687
+X-GitHub-Login: fwam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 597baf8b7e2d35bc69a6bcc982b18169d0c57327.
+breaks reproducibility imo.
+
+sure, it is the pain in the ass, but at least makes it reproducible.

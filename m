@@ -1,45 +1,30 @@
-From: "figsoda" <figsoda@pm.me>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xh: 0.19.3 -> 0.19.4
-Date: Mon, 23 Oct 2023 17:44:38 +0000
-Message-ID: <262992.patch.a0d3542fe8fb@nixpkgs.nixlore.dev>
-In-Reply-To: <262992@nixpkgs.nixlore.dev>
-References: <262992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] certspotter: init at 0.17.0; nixos/certspotter: init
+Date: Mon, 23 Oct 2023 17:45:34 +0000
+Message-ID: <262915.rc1369042384@nixpkgs.nixlore.dev>
+In-Reply-To: <262915.patch.f4aeeb9e81cc@nixpkgs.nixlore.dev>
+References: <262915@nixpkgs.nixlore.dev> <262915.patch.f4aeeb9e81cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262992/commits/a0d3542fe8fb7b2558df84f4cc1f84e60ec3230c
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262915#discussion_r1369042384
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ducaale/xh/compare/v0.19.3...v0.19.4
+> diff --git a/nixos/modules/services/monitoring/certspotter.nix b/nixos/modules/services/monitoring/certspotter.nix
+> @@ -0,0 +1,126 @@
+> [...]
+> +          You must configure the sendmail setuid wrapper (services.mail.sendmailSetuidWrapper)
+> +          or services.certspotter.sendmailPath
+> +        '';
+> +      }
+> +    ];
+> +
+> +    services.certspotter.sendmailPath = lib.mkMerge [
+> +      (lib.mkIf (config.services.mail.sendmailSetuidWrapper != null) (lib.mkOptionDefault "/run/wrappers/bin/sendmail"))
 
-Changelog: https://github.com/ducaale/xh/blob/v0.19.4/CHANGELOG.md
----
- pkgs/tools/networking/xh/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/networking/xh/default.nix b/pkgs/tools/networking/xh/default.nix
-index 52c22e6326cb..9d87db3408ef 100644
---- a/pkgs/tools/networking/xh/default.nix
-+++ b/pkgs/tools/networking/xh/default.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "xh";
--  version = "0.19.3";
-+  version = "0.19.4";
- 
-   src = fetchFromGitHub {
-     owner = "ducaale";
-     repo = "xh";
-     rev = "v${version}";
--    sha256 = "sha256-O/tHBaopFzAVcWdwiMddemxwuYhYVaShXkP9Mwdqs/w=";
-+    sha256 = "sha256-L+qHcC5SQPHiflTc4vYmVyME1KyfG9wug3fO7ib7Ffk=";
-   };
- 
--  cargoSha256 = "sha256-8sss2UG1EVbzCDwCREQx2mb9V0eJjeKhcUUqfN+Aepk=";
-+  cargoSha256 = "sha256-W6fqZJcyKm5+4DFm+lFxIACw3nvQ6TK3sZJdIrkxjjw=";
- 
-   buildFeatures = lib.optional withNativeTls "native-tls";
- 
+```suggestion
+      (lib.mkIf (config.services.mail.sendmailSetuidWrapper != null) (lib.mkOptionDefault "${config.security.wrapperDir}/${config.services.mail.sendmailSetuidWrapper.program}"))
+```
+and maybe made shorter with some aliases. Based on [this](https://github.com/NixOS/nixpkgs/blob/4bbcae56626ea3daee8ce75ea008380f038a6290/nixos/modules/services/networking/hylafax/options.nix#L84-L87)

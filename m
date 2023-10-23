@@ -1,15 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nordic: unstable-2023-05-12 -> unstable-2023-10-17
-Date: Mon, 23 Oct 2023 14:47:45 +0000
-Message-ID: <262552.merged.1698072465@nixpkgs.nixlore.dev>
-In-Reply-To: <262552@nixpkgs.nixlore.dev>
-References: <262552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] akkoma: fix built-in captcha
+Date: Mon, 23 Oct 2023 15:04:11 +0000
+Message-ID: <262291.c1775412034@nixpkgs.nixlore.dev>
+In-Reply-To: <262291@nixpkgs.nixlore.dev>
+References: <262291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262552
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262291#issuecomment-1775412034
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 405427ea908cfe34b46d3c4ba7bbf2dd30192b74.
+Result of `nixpkgs-review pr 262291` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- akkoma

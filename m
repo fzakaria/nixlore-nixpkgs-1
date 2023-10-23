@@ -1,17 +1,21 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wget2: 2.0.1 -> 2.1.0
-Date: Mon, 23 Oct 2023 23:20:36 +0000
-Message-ID: <262995.r1693672388@nixpkgs.nixlore.dev>
-In-Reply-To: <262995@nixpkgs.nixlore.dev>
-References: <262995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pyprland: init at 1.4.1
+Date: Mon, 23 Oct 2023 23:23:04 +0000
+Message-ID: <263010.rc1369368548@nixpkgs.nixlore.dev>
+In-Reply-To: <263010.patch.6530f35f4e74@nixpkgs.nixlore.dev>
+References: <263010@nixpkgs.nixlore.dev> <263010.patch.6530f35f4e74@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262995#pullrequestreview-1693672388
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263010#discussion_r1369368548
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/py/pyprland/package.nix b/pkgs/by-name/py/pyprland/package.nix
+> @@ -0,0 +1,24 @@
+> +{ lib, fetchFromGitHub, python311 }:
 
-Reviewed-by: MikaelFangel <MikaelFangel@users.noreply.github.com>
+```suggestion
+{ lib, fetchFromGitHub, python3Packages }:
+```

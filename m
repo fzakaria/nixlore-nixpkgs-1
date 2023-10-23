@@ -1,19 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quake3-wrapper: Fix paths
-Date: Mon, 23 Oct 2023 15:01:44 +0000
-Message-ID: <262939.c1775406773@nixpkgs.nixlore.dev>
-In-Reply-To: <262939@nixpkgs.nixlore.dev>
-References: <262939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coqPackages.extructures: 0.3.1 -> 0.4.0
+Date: Mon, 23 Oct 2023 15:04:51 +0000
+Message-ID: <262791.rc1368834046@nixpkgs.nixlore.dev>
+In-Reply-To: <262791.rc1368245569@nixpkgs.nixlore.dev>
+References: <262791@nixpkgs.nixlore.dev> <262791.rc1368245569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262939#issuecomment-1775406773
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262791#discussion_r1368834046
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, `NIXPKGS_ALLOW_UNFREE=1 nix build -f. quake3demo` used to build and now it does not anymore.
+> diff --git a/pkgs/development/coq-modules/extructures/default.nix b/pkgs/development/coq-modules/extructures/default.nix
+> @@ -9,13 +9,15 @@
+> [...]
+>      { cases = [(range "8.11" "8.18") (isGe "1.12.0") ]; out = "0.3.1"; }
+>      { cases = [(range "8.11" "8.14") (isLe "1.12.0") ]; out = "0.3.0"; }
+>      { cases = [(range "8.10" "8.12") (isLe "1.12.0") ]; out = "0.2.2"; }
+>    ] null;
+>  
+>    releaseRev = v: "v${v}";
+>  
+> +  release."0.4.0".sha256 = "sha256:1jbvawwmmczf9algdq81iqnrlmwwl8cxhwyrsi1kq3fmpvanx2f1";
 
-`git bisect` says it was broken by commit dbcc734bbd3bd1ef1f3cee11aa72452d498db745 `ioquake3: cleanup`. That was https://github.com/NixOS/nixpkgs/pull/250100
-
-/cc @drupol
+This is not a matter of format: the value is different.

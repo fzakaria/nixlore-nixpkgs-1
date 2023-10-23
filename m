@@ -1,27 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: synthetic buildPlatform
-Date: Mon, 23 Oct 2023 01:35:43 +0000
-Message-ID: <262721.c1774298728@nixpkgs.nixlore.dev>
-In-Reply-To: <262721@nixpkgs.nixlore.dev>
-References: <262721@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "nixos/systemd-boot: Avoid remote mypy executions"
+Date: Mon, 23 Oct 2023 01:38:30 +0000
+Message-ID: <262850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262721#issuecomment-1774298728
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262850
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Revised version of now-hidden previous comment.
+Reverts NixOS/nixpkgs#261640
 
-> It was too much work and is even more work now 😓
+Fixes https://hydra.nixos.org/build/239231445
 
-How about requiring an explicit `strictDeps` as part of the migration to `by-name`?
-
-The migration causes massive merge conflicts anyways, which is the main argument against a treewide script that inserts `strictDeps=false` into every derivation.
-
-> Not to mention all the out-of-tree mkDerivation calls
-
-We could use `lib.warn` for a release cycle to alert those users.
-
-I still think synthetic buildPlatform is the long-term fix, getting `strictDeps` on by default is a good first step towards that.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262850
+base-commit: 0b2036cad0c49e9aeb0c9b9feac9f734016460d3

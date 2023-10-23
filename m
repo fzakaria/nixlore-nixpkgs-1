@@ -1,24 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos-rebuild: fix --install-bootloader flag with systemd-run
-Date: Mon, 23 Oct 2023 21:32:27 +0000
-Message-ID: <262724.rc1369287705@nixpkgs.nixlore.dev>
-In-Reply-To: <262724.patch.65cb8b4e01c4@nixpkgs.nixlore.dev>
-References: <262724@nixpkgs.nixlore.dev> <262724.patch.65cb8b4e01c4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab-runner: 16.4.0 -> 16.5.0
+Date: Mon, 23 Oct 2023 21:33:01 +0000
+Message-ID: <262805.merged.1698096781@nixpkgs.nixlore.dev>
+In-Reply-To: <262805@nixpkgs.nixlore.dev>
+References: <262805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262724#discussion_r1369287705
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262805
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-> @@ -569,7 +569,8 @@ in {
->    nix-serve-ssh = handleTest ./nix-serve-ssh.nix {};
->    nixops = handleTest ./nixops/default.nix {};
->    nixos-generate-config = handleTest ./nixos-generate-config.nix {};
-> -  nixos-rebuild-specialisations = handleTest ./nixos-rebuild-specialisations.nix {};
-> +  nixos-rebuild-install-bootloader = handleTestOn ["x86_64-linux"] ./nixos-rebuild-install-bootloader.nix {};
-> +  nixos-rebuild-specialisations = handleTest ["x86_64-linux"] ./nixos-rebuild-specialisations.nix {};
-
-This should have been `handleTestOn`.
+Merged into master as 70e0079901d939ffe683b1296a598c29753fc08a.

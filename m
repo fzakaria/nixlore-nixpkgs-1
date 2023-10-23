@@ -1,56 +1,40 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] cyme: add darwin support
-Date: Mon, 23 Oct 2023 20:20:54 +0000
-Message-ID: <263017.patch.a3ba0010c0b2@nixpkgs.nixlore.dev>
-In-Reply-To: <263017@nixpkgs.nixlore.dev>
-References: <263017@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postgresqlPackages.hypopg: init at 1.4.0
+Date: Mon, 23 Oct 2023 20:22:15 +0000
+Message-ID: <263018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263017/commits/a3ba0010c0b244da076ec2c119987ea1e2835140
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263018
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cy/cyme/package.nix | 20 ++++++++++++++++++--
- 1 file changed, 18 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/cy/cyme/package.nix b/pkgs/by-name/cy/cyme/package.nix
-index bf2eabff76f3..3e32c22d2e41 100644
---- a/pkgs/by-name/cy/cyme/package.nix
-+++ b/pkgs/by-name/cy/cyme/package.nix
-@@ -3,6 +3,8 @@
- , fetchFromGitHub
- , rustPlatform
- , pkg-config
-+, stdenv
-+, darwin
- , libusb1
- , udev
- , nix-update-script
-@@ -21,8 +23,22 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoHash = "sha256-hSd53K50Y4K/fYGfsT2fHUaipVSpeYN6/EOFlv4ocuE=";
- 
--  nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ libusb1 udev ];
-+  nativeBuildInputs = [
-+    pkg-config
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    darwin.DarwinTools
-+  ];
-+
-+  buildInputs = [
-+    libusb1
-+  ] ++ lib.optionals stdenv.isLinux [
-+    udev
-+  ];
-+
-+  checkFlags = lib.optionals stdenv.isDarwin [
-+    # system_profiler is not available in the sandbox
-+    "--skip=test_run"
-+  ];
- 
-   passthru.updateScript = nix-update-script { };
- 
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/263018
+base-commit: 9dc9be256dd723f2c63a0fecfd4f20e8a13acad6

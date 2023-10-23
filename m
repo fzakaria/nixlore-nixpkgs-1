@@ -1,23 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechat: 4.0.5 -> 4.1.0
-Date: Mon, 23 Oct 2023 15:00:19 +0000
-Message-ID: <261174.c1775403589@nixpkgs.nixlore.dev>
-In-Reply-To: <261174@nixpkgs.nixlore.dev>
-References: <261174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cmake: 3.26.4 -> 3.27.7
+Date: Mon, 23 Oct 2023 15:12:01 +0000
+Message-ID: <261427.c1775428314@nixpkgs.nixlore.dev>
+In-Reply-To: <261427@nixpkgs.nixlore.dev>
+References: <261427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261174#issuecomment-1775403589
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261427#issuecomment-1775428314
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/7359dcf561157ea3dc8dd0eac465c2ec7ef7172c/pkgs/development/libraries/gettext/gettext-setup-hook.sh#L11-L17
-
-Something like this should do the trick.
-
-```nix
-  postPatch = ''
-    sed -i '45i set(CMAKE_REQUIRED_FLAGS "-lintl")' cmake/FindGettext.cmake
-  '';
-```
+@ofborg build rapidjson mmdoc

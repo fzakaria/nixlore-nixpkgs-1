@@ -1,48 +1,59 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib/systems/parse.nix: add removeAbiSuffix, use it
-Date: Mon, 23 Oct 2023 00:06:13 +0000
-Message-ID: <262838@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib/systems/parse.nix: add, use removeAbiSuffix
+Date: Mon, 23 Oct 2023 00:06:14 +0000
+Message-ID: <262838.patch.20b62456f0c8@nixpkgs.nixlore.dev>
+In-Reply-To: <262838@nixpkgs.nixlore.dev>
+References: <262838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262838/commits/20b62456f0c85b206e59db5f16a7cd0016fa8262
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-`gnu-config` ignores the portion of a triple matching the regex `e?abi.*$`
-
-In other words, `i386-linuxabichickenlips` is a valid triple.
+gnu-config will ignore the portion of a triple matching the regex
+`e?abi.*$` when determining the validity of a triple.  In other
+words, `i386-linuxabichickenlips` is a valid triple.
 
 This commit updates our parsing routines to match gnu-config.
 
-I was recently surprised to discover that it is in fact possible to shoehorn ABI flavors into nix doubles in a way which preserves their property of being a (non-canonical) subset of the valid gnu-config triples.  This commit is required in order to exploit that discovery to add automatic detection of ILP32 platforms (64-bit void*, 32-bit int, like the Apple Watch and MIPS n32) to Nix.
-
+I was recently surprised to discover that it is in fact possible to
+shoehorn ABI flavors into nix doubles in a way which preserves their
+property of being a (non-canonical) subset of the valid gnu-config
+triples.  This commit is required in order to exploit that discovery
+to add automatic detection of ILP32 platforms (64-bit void*, 32-bit
+int, like the Apple Watch and MIPS n32) to Nix.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262838
-base-commit: c09b858ab932e029ec4e6078649d855f6244e736
+ lib/systems/parse.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
+index 34bfd94b3ce5..b69ad669e187 100644
+--- a/lib/systems/parse.nix
++++ b/lib/systems/parse.nix
+@@ -29,6 +29,15 @@ let
+       assert type.check value;
+       setType type.name ({ inherit name; } // value));
+ 
++  # gnu-config will ignore the portion of a triple matching the
++  # regex `e?abi.*$` when determining the validity of a triple.  In
++  # other words, `i386-linuxabichickenlips` is a valid triple.
++  removeAbiSuffix = x:
++    let match = builtins.match "(.*)e?abi.*" x;
++    in if match==null
++       then x
++       else lib.elemAt match 0;
++
+ in
+ 
+ rec {
+@@ -466,7 +475,7 @@ rec {
+         else                     vendors.unknown;
+       kernel = if hasPrefix "darwin" args.kernel      then getKernel "darwin"
+                else if hasPrefix "netbsd" args.kernel then getKernel "netbsd"
+-               else                                   getKernel args.kernel;
++               else                                   getKernel (removeAbiSuffix args.kernel);
+       abi =
+         /**/ if args ? abi       then getAbi args.abi
+         else if isLinux parsed || isWindows parsed then

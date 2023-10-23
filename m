@@ -1,17 +1,15 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ugs: 2.0.20 -> 2.0.21
-Date: Mon, 23 Oct 2023 11:43:26 +0000
-Message-ID: <262589.r1692329633@nixpkgs.nixlore.dev>
-In-Reply-To: <262589@nixpkgs.nixlore.dev>
-References: <262589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos-rebuild: fix --install-bootloader flag with systemd-run
+Date: Mon, 23 Oct 2023 11:44:58 +0000
+Message-ID: <262724.c1775014360@nixpkgs.nixlore.dev>
+In-Reply-To: <262724@nixpkgs.nixlore.dev>
+References: <262724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262589#pullrequestreview-1692329633
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262724#issuecomment-1775014360
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: MatthewCroughan <MatthewCroughan@users.noreply.github.com>
+@ofborg test nixos-rebuild-install-bootloader

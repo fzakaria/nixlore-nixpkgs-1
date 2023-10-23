@@ -1,22 +1,29 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: synthetic buildPlatform
-Date: Mon, 23 Oct 2023 17:01:22 +0000
-Message-ID: <262721.c1775629326@nixpkgs.nixlore.dev>
-In-Reply-To: <262721@nixpkgs.nixlore.dev>
-References: <262721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] certspotter: init at 0.17.0; nixos/certspotter: init
+Date: Mon, 23 Oct 2023 17:03:37 +0000
+Message-ID: <262915.rc1368993306@nixpkgs.nixlore.dev>
+In-Reply-To: <262915.patch.f4aeeb9e81cc@nixpkgs.nixlore.dev>
+References: <262915@nixpkgs.nixlore.dev> <262915.patch.f4aeeb9e81cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262721#issuecomment-1775629326
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262915#discussion_r1368993306
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@amjoseph-nixpkgs I've thought about something similar for this reason, which is that binding mounting the closure of all references of inputs in the derivation sandbox is:
+> diff --git a/nixos/modules/services/monitoring/certspotter.nix b/nixos/modules/services/monitoring/certspotter.nix
+> @@ -0,0 +1,126 @@
+> [...]
+> +  options.services.certspotter = {
+> +    enable = lib.mkEnableOption "Cert Spotter, a Certificate Transparency log monitor";
+> +
+> +    sendmailPath = lib.mkOption {
+> +      type = lib.types.path;
+> +      description = ''
+> +        Path to the `sendmail` binary. By default, the local sendmail wrapper is used
+> +        (see `config.services.mail.sendmailSetuidWrapper`).
 
- 1. **Slow**: It is a lot of bind-mounts, and there are few obviously good ways to cache the "transitive closure and mount everything" operation.
- 2. **Unhygenic**: it allows one dependency to access the deps of another dependency in ways that the builder didn't explicitly authorize.
- 
-A radical departure would be to have derivations that only mount *immediate* children in the sandbox.
-
-The biggest problem with this is loading shared objects. But if we had our own interpreter, and hooked it up with Nix daemon, it could be a special trusted component which alone is allowed to traverse dependencies to resolve all the `DT_NEEDED`.
+```suggestion
+        (see {option}`services.mail.sendmailSetuidWrapper`).
+```

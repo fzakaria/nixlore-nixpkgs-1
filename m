@@ -1,20 +1,19 @@
-From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] text-engine: fix build with clang 16
-Date: Mon, 23 Oct 2023 06:42:31 +0000
-Message-ID: <262810.c1774528410@nixpkgs.nixlore.dev>
-In-Reply-To: <262810@nixpkgs.nixlore.dev>
-References: <262810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hardware: use mkEnableOption
+Date: Mon, 23 Oct 2023 06:43:56 +0000
+Message-ID: <262565.c1774530080@nixpkgs.nixlore.dev>
+In-Reply-To: <262565@nixpkgs.nixlore.dev>
+References: <262565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262810#issuecomment-1774528410
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262565#issuecomment-1774530080
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 262810` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> mkEnableOption { what = "the combobulation service"; description = "See <link>"; }
 
-  2 packages built:
+I like that.
 
-- gnome-extension-manager
-- text-engine
+I think we should continue this discussion in https://github.com/NixOS/nixpkgs/issues/9306.

@@ -1,34 +1,46 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: synthetic buildPlatform
-Date: Mon, 23 Oct 2023 01:28:19 +0000
-Message-ID: <262721.c1774285129@nixpkgs.nixlore.dev>
-In-Reply-To: <262721@nixpkgs.nixlore.dev>
-References: <262721@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] which: set meta.mainProgram and other cleanup
+Date: Mon, 23 Oct 2023 01:35:33 +0000
+Message-ID: <262849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262721#issuecomment-1774285129
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262849
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It was too much work and is even more work now 😓
+## Description of changes
 
-> Not to mention all the out-of-tree mkDerivation calls
+* fix `meta`
+  * set `meta.mainProgram`
+  * fix license identifier
+  * correct order of attributes
+* use SRI hash in fetcher
 
-Well okay then; instead:
+## Things done
 
-1. Treewide: script adds `strictDeps=false` to every file that doesn't have it.
-2. `mkDerivation` is changed to `lib.warn` if `strictDeps` attribute is missing, alerting people that in the next release it will default to `true`.
-   - This prevents people from adding code to nixpkgs which implicitly relies on `strictDeps=false`, since our CI blocks
-   - Out-of-tree users will be notified of the impending change.
-3. Wait one release cycle
-4. Change the default from `false` to `true`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-plus of course your suggestion to
-
-> The current default could be added explicitly to mkShell `strictDeps = if config.strictDepsByDefault then true else stdenv.hostPlatform != stdenv.buildPlatform`
-
-Can you see any severe problem with this plan?  If not, I'm motivated to work on it.
-
-I still think synthetic buildPlatform is the long-term fix, getting `strictDeps` on by default is a good first step towards that.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262849
+base-commit: df9eab6771e440f209b80495b4d5083c068fc64a

@@ -1,47 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: create dummy crtstuff on S390 as well
-Date: Mon, 23 Oct 2023 22:48:01 +0000
-Message-ID: <262885.rc1369340961@nixpkgs.nixlore.dev>
-In-Reply-To: <262885.patch.9582d0ad5733@nixpkgs.nixlore.dev>
-References: <262885@nixpkgs.nixlore.dev> <262885.patch.9582d0ad5733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodiPackages.invidious: unstable-2022-11-28 -> 0.2.6
+Date: Mon, 23 Oct 2023 22:50:53 +0000
+Message-ID: <262561.r1693627037@nixpkgs.nixlore.dev>
+In-Reply-To: <262561@nixpkgs.nixlore.dev>
+References: <262561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262885#discussion_r1369340961
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262561#pullrequestreview-1693627037
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/common/libgcc-buildstuff.nix b/pkgs/development/compilers/gcc/common/libgcc-buildstuff.nix
-> @@ -42,11 +42,14 @@ in
-> [...]
->    # https://www.openwall.com/lists/musl/2022/11/09/3
->    #
-> -  + lib.optionalString stdenv.targetPlatform.isLoongArch64 ''
-> ++ lib.optionalString stdenv.targetPlatform.isLoongArch64 ''
->    touch libgcc/config/loongarch/crt{i,n}.S
->  ''
-> ++ lib.optionalString stdenv.targetPlatform.isS390 ''
-> +  touch libgcc/config/s390/crt{i,n}.S
+> which is also listed on kodi.tv
 
-```suggestion
-+ lib.optionalString (stdenv.targetPlatform.isLoongArch64 || stdenv.targetPlatform.isS390) ''
-  touch libgcc/config/${stdenv.targetPlatform.parsed.cpu.family}/crt{i,n}.S
-''
-```
+I'm that case we should just use `fetchzip` like we do [here](https://github.com/NixOS/nixpkgs/blob/5550a85a087c04ddcace7f892b0bdc9d8bb080c8/pkgs/applications/video/kodi/addons/arrow/default.nix#L7), shouldn't we?
 
-for these 3 systems the  `parsed.cpu.family` is the same as the name in `config/`
-```
-nix-repl> :p pkgsCross.loongarch64-linux.stdenv.targetPlatform.parsed.cpu.family
-"loongarch"
-
-nix-repl> :p pkgsCross.s390.stdenv.targetPlatform.parsed.cpu.family
-"s390"
-
-nix-repl> :p pkgsCross.s390x.stdenv.targetPlatform.parsed.cpu.family
-"s390"
-```
-for riscv it's the same too
-but not for aarch64-multiplatform
-
-so it can only be relied on in some cases so we could use it here but with a comment that it's not always correct
+then we stay with the version the `kodi` promotes/provides

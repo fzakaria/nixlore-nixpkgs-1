@@ -1,15 +1,15 @@
-From: "benwis" <benwis@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunarvim: init at 1.3.0
-Date: Mon, 23 Oct 2023 06:04:40 +0000
-Message-ID: <261103.c1774490734@nixpkgs.nixlore.dev>
-In-Reply-To: <261103@nixpkgs.nixlore.dev>
-References: <261103@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.carton:_0.6.0_=E2=86=92_0.7.0?=
+Date: Mon, 23 Oct 2023 07:43:40 +0000
+Message-ID: <261327.merged.1698047020@nixpkgs.nixlore.dev>
+In-Reply-To: <261327@nixpkgs.nixlore.dev>
+References: <261327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261103#issuecomment-1774490734
-X-GitHub-Login: benwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261327
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ProminentRetail Does it really need cargo to build? I ask because I'm managing rust/cargo separately with rust-overlay
+Merged into master as 1994a8651b0ecca5ac2dd0c8340e2b43c8aea551.

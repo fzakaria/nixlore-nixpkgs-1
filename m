@@ -1,44 +1,35 @@
-From: "jakuzure" <jakuzure@users.noreply.github.com>
+From: "jakuzure" <shin@posteo.jp>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] net-news-wire: init at 6.1.4
-Date: Mon, 23 Oct 2023 10:45:55 +0000
-Message-ID: <262904@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add jakuzure
+Date: Mon, 23 Oct 2023 10:45:56 +0000
+Message-ID: <262904.patch.358f872017fe@nixpkgs.nixlore.dev>
+In-Reply-To: <262904@nixpkgs.nixlore.dev>
+References: <262904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262904/commits/358f872017fe7adc587ba93e54b6798e831ef7e9
 X-GitHub-Login: jakuzure
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- NetNewsWire: init at 6.1.4
-https://github.com/Ranchero-Software/NetNewsWire/tree/main
-- add jakuzure to maintainers
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262904
-base-commit: 97da6c943d33a75d06d9e7f1e5f922bc44e667ab
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index de345f0e8bf2..dc810f9a689c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7866,6 +7866,12 @@
+     githubId = 2212681;
+     name = "Jakub Grzgorz Sokołowski";
+   };
++  jakuzure = {
++    email = "shin@posteo.jp";
++    github = "jakuzure";
++    githubId = 11823547;
++    name = "jakuzure";
++  };
+   jali-clarke = {
+     email = "jinnah.ali-clarke@outlook.com";
+     name = "Jinnah Ali-Clarke";

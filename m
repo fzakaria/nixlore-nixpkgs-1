@@ -1,40 +1,35 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodejs: default to nodejs_20
-Date: Mon, 23 Oct 2023 00:04:21 +0000
-Message-ID: <262837@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodejs: default to nodejs_20
+Date: Mon, 23 Oct 2023 00:04:22 +0000
+Message-ID: <262837.patch.a7e32d022c63@nixpkgs.nixlore.dev>
+In-Reply-To: <262837@nixpkgs.nixlore.dev>
+References: <262837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262837/commits/a7e32d022c6395cd88ce620bae47a7191dc0a018
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262837
-base-commit: 96c0d0e833a630348e8c7d6c9e149579a3962d73
+ pkgs/top-level/all-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f4176c9d68d7..d99a4e616af7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10289,9 +10289,9 @@ with pkgs;
+ 
+   nodenv = callPackage ../development/tools/nodenv { };
+ 
+-  nodejs = hiPrio nodejs_18;
+-  nodejs-slim = nodejs-slim_18;
+-  corepack = hiPrio corepack_18;
++  nodejs = hiPrio nodejs_20;
++  nodejs-slim = nodejs-slim_20;
++  corepack = hiPrio corepack_20;
+ 
+   nodejs_14 = callPackage ../development/web/nodejs/v14.nix { openssl = openssl_1_1; };
+   nodejs-slim_14 = callPackage ../development/web/nodejs/v14.nix {

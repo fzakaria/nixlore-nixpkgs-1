@@ -1,27 +1,49 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/test-driver: provide a global timeout
-Date: Mon, 23 Oct 2023 09:12:30 +0000
-Message-ID: <262839.c1774757875@nixpkgs.nixlore.dev>
-In-Reply-To: <262839@nixpkgs.nixlore.dev>
-References: <262839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.fiona: 1.9.4.post1 -> 1.9.5
+Date: Mon, 23 Oct 2023 09:18:33 +0000
+Message-ID: <262886.c1774768508@nixpkgs.nixlore.dev>
+In-Reply-To: <262886@nixpkgs.nixlore.dev>
+References: <262886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262839#issuecomment-1774757875
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262886#issuecomment-1774768508
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> General timeouts are useful and generally an improvement for CI throughput.
-> 
-> I have two thoughts about this change:
-> 
-> For how many people is a test without a timeout useful at all? In interactive mode (which could run for days for playing with), the timer is not started, which makes sense.
-> As much as i like "maybe" values, we could get rid of this  complexity by simply always having a timeout. And people who want no timeout can still simulate it by setting it to a week or so (and interactive users don't need to touch it at all).
+Result of `nixpkgs-review pr 262886` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Sounds reasonable!
+  8 packages failed to build:
 
-> 
-> The default value of 24 hours is already very relaxed. What is our knowledge about the longest legitimately running test? It might make sense to already use this CI-throughput-improving functionality by setting a useful halfway strict global timeout (as it still can be set to longer times for tests which really need it).
+- python310Packages.bsuite
+- python310Packages.bsuite.dist
+- python310Packages.plotnine
+- python310Packages.plotnine.dist
+- python311Packages.bsuite
+- python311Packages.bsuite.dist
+- python311Packages.plotnine
+- python311Packages.plotnine.dist
 
-Discussed it on infra and 1 hour seems better.
+  20 packages built:
+
+- python310Packages.fiona
+- python310Packages.fiona.dist
+- python310Packages.folium
+- python310Packages.folium.dist
+- python310Packages.geopandas
+- python310Packages.geopandas.dist
+- python310Packages.osmnx
+- python310Packages.osmnx.dist
+- python310Packages.wktutils
+- python310Packages.wktutils.dist
+- python311Packages.fiona
+- python311Packages.fiona.dist
+- python311Packages.folium
+- python311Packages.folium.dist
+- python311Packages.geopandas
+- python311Packages.geopandas.dist
+- python311Packages.osmnx
+- python311Packages.osmnx.dist
+- python311Packages.wktutils
+- python311Packages.wktutils.dist

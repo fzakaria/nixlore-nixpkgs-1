@@ -1,47 +1,40 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liblogging: add withSystemd option
-Date: Mon, 23 Oct 2023 00:13:50 +0000
-Message-ID: <262840.patch.3343d78b870a@nixpkgs.nixlore.dev>
-In-Reply-To: <262840@nixpkgs.nixlore.dev>
-References: <262840@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zulu: default to zulu21
+Date: Mon, 23 Oct 2023 00:13:59 +0000
+Message-ID: <262841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262840/commits/3343d78b870a569b766ff1238d35c96a1aed84f0
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262841
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows to build liblogging on platforms where systemd does not
-compile.
----
- pkgs/development/libraries/liblogging/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/liblogging/default.nix b/pkgs/development/libraries/liblogging/default.nix
-index df27688e1052..2623e65f68b0 100644
---- a/pkgs/development/libraries/liblogging/default.nix
-+++ b/pkgs/development/libraries/liblogging/default.nix
-@@ -1,5 +1,6 @@
- { lib, stdenv, fetchurl, pkg-config
--, systemd ? null
-+, withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd
-+, systemd
- }:
- 
- stdenv.mkDerivation rec {
-@@ -12,12 +13,12 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ systemd ];
-+  buildInputs = lib.optionals withSystemd [ systemd ];
- 
-   configureFlags = [
-     "--enable-rfc3195"
-     "--enable-stdlog"
--    (if systemd != null then "--enable-journal" else "--disable-journal")
-+    (if withSystemd then "--enable-journal" else "--disable-journal")
-     "--enable-man-pages"
-   ];
- 
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/262841
+base-commit: 32d09494bc76f3e39e44096df5b412d5e492d2ea

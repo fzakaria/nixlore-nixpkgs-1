@@ -1,42 +1,39 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spandsp: fix function argument name (typo)
-Date: Mon, 23 Oct 2023 00:16:13 +0000
-Message-ID: <262842@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spandsp: fix function argument name
+Date: Mon, 23 Oct 2023 00:16:14 +0000
+Message-ID: <262842.patch.2f9e737960b2@nixpkgs.nixlore.dev>
+In-Reply-To: <262842@nixpkgs.nixlore.dev>
+References: <262842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262842/commits/2f9e737960b2f4d73a7799854b6d388f30bb8e1e
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The function here is being passed to `overrideAttrs`, not `mkDerivation`, so it should be named `previousAttrs`, not `finalAttrs`.  This was my mistake.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The function here is being passed to `overrideAttrs`, not
+`mkDerivation`, so it should be named `previousAttrs`, not
+`finalAttrs`.  This was my mistake.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262842
-base-commit: 32d09494bc76f3e39e44096df5b412d5e492d2ea
+ pkgs/development/libraries/spandsp/3.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/spandsp/3.nix b/pkgs/development/libraries/spandsp/3.nix
+index 24cfc3fc83b6..9e916273809f 100644
+--- a/pkgs/development/libraries/spandsp/3.nix
++++ b/pkgs/development/libraries/spandsp/3.nix
+@@ -9,11 +9,11 @@
+ , callPackage
+ }:
+ 
+-(callPackage ./common.nix {}).overrideAttrs(finalAttrs: {
++(callPackage ./common.nix {}).overrideAttrs(previousAttrs: {
+   version = "3.0.0";
+   src = fetchFromGitHub {
+     owner = "freeswitch";
+-    repo = finalAttrs.pname;
++    repo = previousAttrs.pname;
+     rev = "6ec23e5a7e411a22d59e5678d12c4d2942c4a4b6"; # upstream does not seem to believe in tags
+     sha256 = "03w0s99y3zibi5fnvn8lk92dggfgrr0mz5255745jfbz28b2d5y7";
+   };

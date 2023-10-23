@@ -1,17 +1,19 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] gitlab: 16.4.1 -> 16.5.1
-Date: Mon, 23 Oct 2023 14:18:38 +0000
-Message-ID: <262923.r1692698178@nixpkgs.nixlore.dev>
-In-Reply-To: <262923@nixpkgs.nixlore.dev>
-References: <262923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] treewide: housekeeping of packages maintained by lucasew
+Date: Mon, 23 Oct 2023 14:19:34 +0000
+Message-ID: <262852.r1692700282@nixpkgs.nixlore.dev>
+In-Reply-To: <262852@nixpkgs.nixlore.dev>
+References: <262852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262923#pullrequestreview-1692698178
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262852#pullrequestreview-1692700282
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: xanderio <xanderio@users.noreply.github.com>
+I did not run the new test, but I also didn't see any code prone to breakages here.
+
+Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>

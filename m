@@ -1,17 +1,17 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: add withLogTrace option
-Date: Mon, 23 Oct 2023 17:50:01 +0000
-Message-ID: <262952.c1775713416@nixpkgs.nixlore.dev>
-In-Reply-To: <262952@nixpkgs.nixlore.dev>
-References: <262952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Move xorg packages to own files
+Date: Mon, 23 Oct 2023 17:50:54 +0000
+Message-ID: <262669.rc1369047730@nixpkgs.nixlore.dev>
+In-Reply-To: <262669.rc1368190375@nixpkgs.nixlore.dev>
+References: <262669@nixpkgs.nixlore.dev> <262669.rc1368190375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262952#issuecomment-1775713416
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262669#discussion_r1369047730
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you explain what this does? The description in systemd's `meson_options.txt` isn't very helpful:
+> diff --git a/pkgs/servers/x11/xorg/call-xorg.nix b/pkgs/servers/x11/xorg/call-xorg.nix
 
-> enable low level debug logging
+Ah, the script is just initial transformation, so neither of these generation scripts (old and this one) would be used in future.

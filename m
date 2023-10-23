@@ -1,17 +1,23 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild with --target-host hangs in github action environment
-Date: Mon, 23 Oct 2023 17:16:24 +0000
-Message-ID: <262686.c1775654507@nixpkgs.nixlore.dev>
-In-Reply-To: <262686@nixpkgs.nixlore.dev>
-References: <262686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: use `--pipe` instead of `--pty`
+Date: Mon, 23 Oct 2023 17:17:24 +0000
+Message-ID: <262985.rc1369008570@nixpkgs.nixlore.dev>
+In-Reply-To: <262985.patch.85c576d9f22a@nixpkgs.nixlore.dev>
+References: <262985@nixpkgs.nixlore.dev> <262985.patch.85c576d9f22a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262686#issuecomment-1775654507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262985#discussion_r1369008570
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> BTW, I think we can substitute `--pty` with `--pipe`, because `switch-to-configuration` is not an interactive process anyway. I tried this and it works in my configuration, however still gets the same error during the tests.
+> diff --git a/nixos/tests/nixos-rebuild-install-bootloader.nix b/nixos/tests/nixos-rebuild-install-bootloader.nix
+> @@ -60,7 +60,7 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+>        # Need to run `nixos-rebuild` twice because the first run will install
+>        # GRUB anyway
+>        with subtest("Switch system again and install bootloader"):
+> -          result = machine.succeed("nixos-rebuild switch --install-bootloader")
+> +          result = machine.succeed("nixos-rebuild switch --install-bootloader 2>&1")
 
-I think I found a way to fix the issue, opened a PR: https://github.com/NixOS/nixpkgs/pull/262985
+Not sure if the `switch-to-configuration` messages going to the stderr instead of stdout count as a breaking change.

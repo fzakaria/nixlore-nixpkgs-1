@@ -1,47 +1,79 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.catppuccin: fix build and refactor
-Date: Mon, 23 Oct 2023 15:55:14 +0000
-Message-ID: <262967@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311packages.catppuccin: fix build and refactor
+Date: Mon, 23 Oct 2023 15:55:15 +0000
+Message-ID: <262967.patch.9203226a1245@nixpkgs.nixlore.dev>
+In-Reply-To: <262967@nixpkgs.nixlore.dev>
+References: <262967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262967/commits/9203226a124557da5ed54cdedd050ecd5ae1c243
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR fixes the build failure introduced after a mass update (https://github.com/NixOS/nixpkgs/pull/251878)
-I noticed this issue after not being able to build `catppuccin-gtk`
-
-I also went ahead and refactored the package to not use `fetchPypi`, as there were some issues with the optional dependencies being required in the downloaded wheel.
-
-I also added myself as a maintainer, if that's not a problem.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262967
-base-commit: eae5987358bbf5b10e0a122991ff4339becbe33f
+ .../python-modules/catppuccin/default.nix     | 38 ++++++++++++++-----
+ 1 file changed, 29 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/catppuccin/default.nix b/pkgs/development/python-modules/catppuccin/default.nix
+index c938b389c28a..3c86e97f49f9 100644
+--- a/pkgs/development/python-modules/catppuccin/default.nix
++++ b/pkgs/development/python-modules/catppuccin/default.nix
+@@ -1,27 +1,47 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
+-, python
++, fetchFromGitHub
++, poetry-core
++, poetry-dynamic-versioning
+ , pygments
++, rich
++, pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "catppuccin";
+   version = "1.3.2";
++  pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-iRQF9U6QvbyOSdp0OALc/Efl4IL1w17WGOZRbhzlqGA=";
++  src = fetchFromGitHub {
++    owner = "catppuccin";
++    repo = "python";
++    rev = "v${version}";
++    hash = "sha256-spPZdQ+x3isyeBXZ/J2QE6zNhyHRfyRQGiHreuXzzik=";
+   };
+ 
+-  propagatedBuildInputs = [ pygments ];
++  nativeBuildInputs = [
++    poetry-core
++    poetry-dynamic-versioning
++  ];
++
++  passthru.optional-dependencies = {
++    pygments = [ pygments ];
++    rich = [ rich ];
++  };
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  disabledTestPaths = [
++    "tests/test_flavour.py" # would download a json to check correctness of flavours
++  ];
+ 
+   pythonImportsCheck = [ "catppuccin" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Soothing pastel theme for Python";
+     homepage = "https://github.com/catppuccin/python";
+-    maintainers = with maintainers; [ fufexan ];
+-    license = licenses.mit;
++    maintainers = with lib.maintainers; [ fufexan tomasajt ];
++    license = lib.licenses.mit;
+   };
+ }

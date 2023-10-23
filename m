@@ -1,76 +1,23 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.jedi: 0.19.0 -> 0.19.1
-Date: Mon, 23 Oct 2023 11:13:19 +0000
-Message-ID: <262910.patch.29009b9dffa2@nixpkgs.nixlore.dev>
-In-Reply-To: <262910@nixpkgs.nixlore.dev>
-References: <262910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-tmpfiles: add settings option
+Date: Mon, 23 Oct 2023 11:13:45 +0000
+Message-ID: <262731.c1774964939@nixpkgs.nixlore.dev>
+In-Reply-To: <262731@nixpkgs.nixlore.dev>
+References: <262731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262910/commits/29009b9dffa26fc0add86e537f734c275ffba30b
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262731#issuecomment-1774964939
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/davidhalter/jedi/blob/v0.19.1/CHANGELOG.rst#0191-2023-10-02
+> if you read the systemd manpages (which you have to if you want to use tmpfiles) this API should make a lot of sense.
 
-Drops django from test inputs, since it causes an infinite recursion.
----
- .../python-modules/jedi/default.nix           | 25 +++++++++++++------
- 1 file changed, 18 insertions(+), 7 deletions(-)
+it was explicitly stated that the entire purpose of this PR was to spare people having to read the manpage
 
-diff --git a/pkgs/development/python-modules/jedi/default.nix b/pkgs/development/python-modules/jedi/default.nix
-index 5f802767c83a..eb90d3c907ed 100644
---- a/pkgs/development/python-modules/jedi/default.nix
-+++ b/pkgs/development/python-modules/jedi/default.nix
-@@ -3,16 +3,22 @@
- , buildPythonPackage
- , pythonOlder
- , fetchFromGitHub
-+
-+# build-system
-+, setuptools
-+
-+# dependencies
-+, parso
-+
-+# tests
- , attrs
--, django_3
- , pytestCheckHook
--, parso
- }:
- 
- buildPythonPackage rec {
-   pname = "jedi";
--  version = "0.19.0";
--  format = "setuptools";
-+  version = "0.19.1";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.6";
- 
-@@ -20,15 +26,20 @@ buildPythonPackage rec {
-     owner = "davidhalter";
-     repo = "jedi";
-     rev = "v${version}";
--    hash = "sha256-Hw0+KQkB9ICWbBJDQQmHyKngzJlJ8e3wlpe4aSrlkvo=";
-+    hash = "sha256-MD7lIKwAwULZp7yLE6jiao2PU6h6RIl0SQ/6b4Lq+9I=";
-     fetchSubmodules = true;
-   };
- 
--  propagatedBuildInputs = [ parso ];
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-+  propagatedBuildInputs = [
-+    parso
-+  ];
- 
-   nativeCheckInputs = [
-     attrs
--    django_3
-     pytestCheckHook
-   ];
- 
+this PR is meant to be an abstraction where the other systemd pieces you mention are not
+
+I'm not saying we shouldn't do we're you're saying... but i am saying your reasoning mentioned here isn't flowing smoothly with me
+
+🤔

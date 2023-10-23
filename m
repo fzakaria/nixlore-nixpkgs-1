@@ -1,30 +1,23 @@
-From: "truh" <truh@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plantuml-server service failing to start
+Subject: makeRustPlatform prevents cargo*Hook from being spliced
 Date: Mon, 23 Oct 2023 20:25:52 +0000
-Message-ID: <262893.c1775965163@nixpkgs.nixlore.dev>
-In-Reply-To: <262893@nixpkgs.nixlore.dev>
-References: <262893@nixpkgs.nixlore.dev>
+Message-ID: <263019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262893#issuecomment-1775965163
-X-GitHub-Login: truh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263019
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've asked the developers for input. If anyone here has ideas how to make this work or whether we should downgrade to Jetty 11, I'm happy for inputs.
+splice.nix walks the packageset attribute tree, but it can't see through invocations of `makeRustPlatform` (unless they get `inherit`ed into the top-level packageset).
 
-I was able to reproduce the problem with these commands:
+To see that this is true, move `cargoSetupHook` from `nativeBuildInputs` to `buildInputs` in `build-rust-package/default.nix` and run `nix-diff` on something like `pkgsMusl.fd`.  You'll see that the derivation moves from `buildInputs` to `nativeBuildInputs`, but the script is exactly the same, in spite of the fact that `cargoSetupHook` writes `stdenv.{build,host,target}Platform` into its output!
 
-```
-nix build github:NixOS/nixpkgs/nixos-unstable#jdk -o jdk
-nix build github:NixOS/nixpkgs/nixos-unstable#jetty -o jetty
-nix build github:NixOS/nixpkgs/nixos-unstable#plantuml-server -o plantuml-server
-jdk/bin/java -jar jetty/start.jar --module=deploy,http,jsp jetty.home=$PWD/jetty jetty.base=$PWD/plantuml-server
-```
+The fact that our rust hooks are unspliced has a few consequences which we will simply need to keep in mind until this gets fixed (likely by eliminating `rustPlatform`):
 
-Using Jetty 11 from NixOS 23.05 it works as expect (web app can be accessed on localhost:8080/plantuml)
+1. Unlike all other hooks, the hooks in `rust/hooks/default.nix` are NOT phase-shifted back one phase.  So the changes in https://github.com/NixOS/nixpkgs/pull/260068 are correct, but as soon as we fix the unspliced hooks, we must undo those changes.
+2. A lot of `rust.lib.envVars` appears unnecessary, because of the lack of splicing.  e.g. https://github.com/NixOS/nixpkgs/pull/260167
 
-```
-nix build github:NixOS/nixpkgs/nixos-23.05#jetty -o jetty
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/263019

@@ -1,45 +1,35 @@
-From: "figsoda" <figsoda@pm.me>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fclones: 0.32.2 -> 0.33.1
-Date: Mon, 23 Oct 2023 17:56:34 +0000
-Message-ID: <262993.patch.ff6aa76a84c0@nixpkgs.nixlore.dev>
-In-Reply-To: <262993@nixpkgs.nixlore.dev>
-References: <262993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/installer: add bpool for grub files in zfsroot test
+Date: Mon, 23 Oct 2023 17:58:05 +0000
+Message-ID: <262982.c1775726536@nixpkgs.nixlore.dev>
+In-Reply-To: <262982@nixpkgs.nixlore.dev>
+References: <262982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262993/commits/ff6aa76a84c0437e59034d58598209af3edf1c59
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262982#issuecomment-1775726536
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pkolaczk/fclones/compare/v0.32.2...v0.33.1
+> or otherwise do the bpool style steup in our installer test
 
-Changelog: https://github.com/pkolaczk/fclones/releases/tag/v0.33.1
----
- pkgs/tools/misc/fclones/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I think this is the best option. Updated the pr accordingly
 
-diff --git a/pkgs/tools/misc/fclones/default.nix b/pkgs/tools/misc/fclones/default.nix
-index bb7dc0a8f288..563b35d665b5 100644
---- a/pkgs/tools/misc/fclones/default.nix
-+++ b/pkgs/tools/misc/fclones/default.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "fclones";
--  version = "0.32.2";
-+  version = "0.33.1";
- 
-   src = fetchFromGitHub {
-     owner = "pkolaczk";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-LDbunewSGqIxuy9Z87Aij85xovERuj4W2Jbf2lv2KVM=";
-+    hash = "sha256-MnsA7zZ3T0L80dgCUj4F/F9IKTzADs65esM1DdgQeSU=";
-   };
- 
--  cargoHash = "sha256-uKpQ7K8e9bq/7yQdCPlfQnjvOlTRnEUcW9HWE2Vy/lY=";
-+  cargoHash = "sha256-xBoTzDeMmkSExOjD588l1vy73lbkzb60V4Fd4zhrU8c=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     darwin.apple_sdk_11_0.frameworks.AppKit
+EDIT: didn't actually work:
+
+```
+boot-after-install # [    7.622216] zfs-import-bpool-start[865]: importing ZFS pool "bpool"...
+boot-after-install # [    7.623547] zfs-import-bpool-start[913]: cannot import 'bpool': pool was previously in use from another system.
+boot-after-install # [    7.627490] zfs-import-bpool-start[913]: Last accessed by machine (hostid=8425e349) at Mon Oct 23 17:57:47 2023
+boot-after-install # [    7.629955] zfs-import-bpool-start[913]: The pool can be imported, use 'zpool import -f' to import the pool.
+boot-after-install # [    8.853775] I/O error, dev fd0, sector 0 op 0x0:(READ) flags 0x0 phys_seg 1 prio class 2
+boot-after-install # [    8.855289] floppy: error 10 while reading block 0
+boot-after-install # [    8.961528] zfs-import-bpool-start[984]: cannot import 'bpool': pool was previously in use from another system.
+boot-after-install # [    8.963984] zfs-import-bpool-start[984]: Last accessed by machine (hostid=8425e349) at Mon Oct 23 17:57:47 2023
+boot-after-install # [    8.967561] zfs-import-bpool-start[984]: The pool can be imported, use 'zpool import -f' to import the pool.
+boot-after-install # [   10.174777] I/O error, dev fd0, sector 0 op 0x0:(READ) flags 0x0 phys_seg 1 prio class 2
+boot-after-install # [   10.176120] floppy: error 10 while reading block 0
+```
+
+Not sure if it possible to easily fix this

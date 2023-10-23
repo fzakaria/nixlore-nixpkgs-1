@@ -1,25 +1,29 @@
-From: "FlafyDev" <FlafyDev@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] flutter: Construct SDK from Git repository + `flutter precache`
-Date: Mon, 23 Oct 2023 10:06:19 +0000
-Message-ID: <262789.rc1368427841@nixpkgs.nixlore.dev>
-In-Reply-To: <262789.patch.d8b20d93adc5@nixpkgs.nixlore.dev>
-References: <262789@nixpkgs.nixlore.dev> <262789.patch.d8b20d93adc5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/test-driver: provide a global timeout
+Date: Mon, 23 Oct 2023 10:07:48 +0000
+Message-ID: <262839.rc1368429904@nixpkgs.nixlore.dev>
+In-Reply-To: <262839.patch.d4d7550108e4@nixpkgs.nixlore.dev>
+References: <262839@nixpkgs.nixlore.dev> <262839.patch.d4d7550108e4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262789#discussion_r1368427841
-X-GitHub-Login: FlafyDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262839#discussion_r1368429904
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/flutter/wrapper.nix b/pkgs/development/compilers/flutter/wrapper.nix
-> @@ -120,15 +79,15 @@ let
->    # We do not patch it since the script doesn't require engine artifacts(which are the only thing not added by the unwrapped derivation), so it shouldn't fail, and patching it will just be harder to maintain.
->    immutableFlutter = writeShellScript "flutter_immutable" ''
+> diff --git a/nixos/lib/testing/driver.nix b/nixos/lib/testing/driver.nix
+> @@ -123,6 +124,18 @@ in
+> [...]
+>      };
+>  
+> +    globalTimeout = mkOption {
+> +      description = mdDoc ''
+> +        A global timeout for the complete test, expressed in seconds.
+> +        Beyond that timeout, every resource will be killed and released and the test will fail.
+> +
+> +        By default, we use a 24 hours timeout.
 
-if we are already refactoring this much, let's drop this `writeShellScript` and move the 2 environment variables it sets to the makeWrapper below.
+24 sounds very long. What about 6 hours? Do we have any tests that run longer? If they do it's probably better if they manually override the timeout anyway.
 
-```
-        --set-default PUB_CACHE "\$HOME/.pub-cache" \
-        --set-default FLUTTER_CACHE_DIR "${cacheDir}" \
-```
+Edit: See also @tfc comment. I agree with it. The stricter the better.

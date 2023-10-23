@@ -1,37 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.validobj: 1.0 -> 1.1
-Date: Mon, 23 Oct 2023 09:44:31 +0000
-Message-ID: <262894.patch.5bc9a5944ef8@nixpkgs.nixlore.dev>
-In-Reply-To: <262894@nixpkgs.nixlore.dev>
-References: <262894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] which: set meta.mainProgram and other cleanup
+Date: Mon, 23 Oct 2023 09:44:39 +0000
+Message-ID: <262849.r1692126626@nixpkgs.nixlore.dev>
+In-Reply-To: <262849@nixpkgs.nixlore.dev>
+References: <262849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262894/commits/5bc9a5944ef8fac0fd49dbcc9c3a9e95f42e9453
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262849#pullrequestreview-1692126626
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/validobj/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/validobj/default.nix b/pkgs/development/python-modules/validobj/default.nix
-index 6e96ff579da2..73eaf56f9e9d 100644
---- a/pkgs/development/python-modules/validobj/default.nix
-+++ b/pkgs/development/python-modules/validobj/default.nix
-@@ -8,12 +8,12 @@
- 
- buildPythonPackage rec {
-   pname = "validobj";
--  version = "1.0";
-+  version = "1.1";
-   format = "pyproject";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-j1WbPVqYbxoshcvRvc/w0T+YknoSABZ9CrzXzCDSErA=";
-+    sha256 = "sha256-CISX8pycEOYUBolyMoJqaKdE0u/8tf7mvbHYm9m148I=";
-   };
- 
-   nativeBuildInputs = [ flit ];
+LGTM!
+
+Reviewed-by: antonmosich <antonmosich@users.noreply.github.com>

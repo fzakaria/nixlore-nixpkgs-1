@@ -1,45 +1,42 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustic-rs: 0.5.4 -> 0.6.0
-Date: Mon, 23 Oct 2023 15:21:56 +0000
-Message-ID: <262961@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustic-rs: 0.5.4 -> 0.6.0 https://github.com/rustic-rs/rustic/releases/tag/v0.6.0
+Date: Mon, 23 Oct 2023 15:21:57 +0000
+Message-ID: <262961.patch.30a1244ec1c2@nixpkgs.nixlore.dev>
+In-Reply-To: <262961@nixpkgs.nixlore.dev>
+References: <262961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262961/commits/30a1244ec1c2d4e00b7d901a1c3838e1c134471a
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/rustic-rs/rustic/releases/tag/v0.6.0
-
-## Description of changes
-
-update that includes a big refactoring.
-I've been meaning to make a module for this for some time. This seems like a good occasion to try it.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/262961
-base-commit: 973cca0ffbc0ed280e0d4f2dd6596f7ee0c6c37c
+ pkgs/tools/backup/rustic-rs/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/backup/rustic-rs/default.nix b/pkgs/tools/backup/rustic-rs/default.nix
+index 27b7c3541933..f70608aacd55 100644
+--- a/pkgs/tools/backup/rustic-rs/default.nix
++++ b/pkgs/tools/backup/rustic-rs/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "rustic-rs";
+-  version = "0.5.4";
++  version = "0.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "rustic-rs";
+     repo = "rustic";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-LAOU2cnKb+TEWNiXJkpgqNxuU16g/Kc3swGIUc8t9x0=";
++    hash = "sha256-0LShGClMy9IIcrQlzwG9EGd0R64sPxdDklIK+K4Xqpw=";
+   };
+ 
+-  cargoHash = "sha256-OTIdl2x5m90rEwNBu3LL3rFQ0FVS3GDYU7gf8P7CTaQ=";
++  cargoHash = "sha256-LCvDUjVCX0iMR7hi5t6FtRxQoXWFRJYZuAzsv1taukY=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 

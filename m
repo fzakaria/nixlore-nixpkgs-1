@@ -1,40 +1,37 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] avidemux: mark as broken
-Date: Tue, 24 Oct 2023 16:01:22 +0000
-Message-ID: <263171@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] avidemux: mark as broken
+Date: Tue, 24 Oct 2023 16:01:23 +0000
+Message-ID: <263171.patch.d32ccddafde4@nixpkgs.nixlore.dev>
+In-Reply-To: <263171@nixpkgs.nixlore.dev>
+References: <263171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263171/commits/d32ccddafde4b949cc8f05b6f4044758ca9e215f
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/NixOS/nixpkgs/issues/239424
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263171
-base-commit: 3fbda645142b95871707ce40ffe5962e081922c7
+ pkgs/applications/video/avidemux/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/applications/video/avidemux/default.nix b/pkgs/applications/video/avidemux/default.nix
+index ea7ba432a4a4..856bc95a477d 100644
+--- a/pkgs/applications/video/avidemux/default.nix
++++ b/pkgs/applications/video/avidemux/default.nix
+@@ -93,5 +93,13 @@ stdenv.mkDerivation rec {
+     # "CPU not supported" errors on AArch64
+     platforms = [ "i686-linux" "x86_64-linux" ];
+     license = licenses.gpl2;
++    # Downstream we experience:
++    #
++    # https://github.com/NixOS/nixpkgs/issues/239424
++    #
++    # Upstream doesn't have a contact page / Bug tracker, so it's not easy to
++    # notify them about it. Using firejail might help, as some commented
++    # downstream.
++    broken = true;
+   };
+ }

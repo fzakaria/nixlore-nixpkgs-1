@@ -1,27 +1,33 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] `nixpkgs-check-by-name`: Intermediate error representation refactor
-Date: Tue, 24 Oct 2023 18:08:24 +0000
-Message-ID: <261939.rc1370622984@nixpkgs.nixlore.dev>
-In-Reply-To: <261939.rc1369923839@nixpkgs.nixlore.dev>
-References: <261939@nixpkgs.nixlore.dev> <261939.rc1369923839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] NixOS Integration Tests on macOS: Remove some obstacles (ulimit, requiredSystemFeatures)
+Date: Tue, 24 Oct 2023 18:30:31 +0000
+Message-ID: <261694.rc1370658740@nixpkgs.nixlore.dev>
+In-Reply-To: <261694.rc1365438510@nixpkgs.nixlore.dev>
+References: <261694@nixpkgs.nixlore.dev> <261694.rc1365438510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261939#discussion_r1370622984
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261694#discussion_r1370658740
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/test/nixpkgs-check-by-name/src/references.rs b/pkgs/test/nixpkgs-check-by-name/src/references.rs
-> @@ -1,17 +1,17 @@
-> [...]
-> 
->  /// Small helper so we don't need to pass in the same arguments to all functions
-> -struct PackageContext<'a, W: io::Write> {
-> -    error_writer: &'a mut ErrorWriter<W>,
-> +struct PackageContext<'a> {
->      /// The package directory relative to Nixpkgs, such as `pkgs/by-name/fo/foo`
->      relative_package_dir: &'a PathBuf,
->      /// The absolute package directory
+> diff --git a/nixos/lib/testing/run.nix b/nixos/lib/testing/run.nix
+> @@ -33,7 +33,8 @@ in
+>        derivation = hostPkgs.stdenv.mkDerivation {
+>          name = "vm-test-run-${config.name}";
+>  
+> -        requiredSystemFeatures = [ "kvm" "nixos-test" ];
+> +        requiredSystemFeatures = [ "nixos-test" ]
+> +          ++ lib.optionals hostPkgs.stdenv.hostPlatform.isLinux [ "kvm" ];
 
-Good point! I now removed this struct entirely, it wasn't necessary anymore anyways, but this is good to remember for the future.
+> time until that change is normally available on macos machines
+
+It should be in the upcoming stable release, so I'd rather get it right from the start.
+
+If someone doesn't want to update for some reason, they can add the system feature manually.
+
+```suggestion
+          ++ lib.optionals hostPkgs.stdenv.hostPlatform.isLinux [ "kvm" ]
+          ++ lib.optionals hostPkgs.stdenv.hostPlatform.isDarwin [ "apple-virt" ];
+```

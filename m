@@ -1,40 +1,32 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/release-combined: re-add ZFS to release-combined
-Date: Tue, 24 Oct 2023 15:01:05 +0000
-Message-ID: <263159@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/release-combined: re-add ZFS to release-combined
+Date: Tue, 24 Oct 2023 15:01:06 +0000
+Message-ID: <263159.patch.43487a4f8083@nixpkgs.nixlore.dev>
+In-Reply-To: <263159@nixpkgs.nixlore.dev>
+References: <263159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263159/commits/43487a4f8083cfc711fa08696ac9bd6a61baa524
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since #262982, ZFS tests works again. Also, this time we'll use the correct systems.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Since #262982, ZFS tests works again. Also, this time we'll use the
+correct systems.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263159
-base-commit: e4c369b443a4ca17aebf0ca2406974650ccb9eba
+ nixos/release-combined.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
+index 149a924de4d0..9b4b92be6f3a 100644
+--- a/nixos/release-combined.nix
++++ b/nixos/release-combined.nix
+@@ -97,6 +97,7 @@ in rec {
+         (onSystems ["x86_64-linux"] "nixos.tests.installer.simpleUefiSystemdBoot")
+         (onSystems ["x86_64-linux"] "nixos.tests.installer.simple")
+         (onSystems ["x86_64-linux"] "nixos.tests.installer.swraid")
++        (onSystems ["x86_64-linux"] "nixos.tests.installer.zfsroot")
+         (onSystems ["x86_64-linux"] "nixos.tests.nixos-rebuild-specialisations")
+         (onFullSupported "nixos.tests.ipv6")
+         (onFullSupported "nixos.tests.keymap.azerty")

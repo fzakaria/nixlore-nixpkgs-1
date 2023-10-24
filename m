@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maptool: fix JS (extract application JARs from package)
-Date: Tue, 24 Oct 2023 00:13:22 +0000
-Message-ID: <262650.c1776252980@nixpkgs.nixlore.dev>
-In-Reply-To: <262650@nixpkgs.nixlore.dev>
-References: <262650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gammastep/redshift: fix systemd unit dir; set meta.mainProgram
+Date: Tue, 24 Oct 2023 00:13:32 +0000
+Message-ID: <262862.c1776253104@nixpkgs.nixlore.dev>
+In-Reply-To: <262862@nixpkgs.nixlore.dev>
+References: <262862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262650#issuecomment-1776252980
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262862#issuecomment-1776253104
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2803
+Maybe you could split up the last commit? Adding a maintainer seems like a different task than the commit title would suggest.

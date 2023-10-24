@@ -1,41 +1,40 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] tracker-miners: 3.5.2 -> 3.5.3
-Date: Tue, 24 Oct 2023 14:56:12 +0000
-Message-ID: <263156.patch.45866b6523aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] snipe-it: 6.2.1 -> 6.2.2
+Date: Tue, 24 Oct 2023 14:56:13 +0000
+Message-ID: <263156.patch.c060778d7120@nixpkgs.nixlore.dev>
 In-Reply-To: <263156@nixpkgs.nixlore.dev>
 References: <263156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263156/commits/45866b6523aaec1f3a4fac1fe883abaf2fdd6846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263156/commits/c060778d71208a7e44c89b837b178198dc33fea9
 X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/tracker-miners/-/blob/3.5.3/NEWS?ref_type=tags
-
-Related to CVE-2023-43641, see https://github.blog/2023-10-09-coordinated-disclosure-1-click-rce-on-gnome-cve-2023-43641/
-
-(cherry picked from commit a4de796d1dffc24a9ca18c7f7358c19fdf8d1726)
+https://github.com/snipe/snipe-it/releases/tag/v6.2.2
+(cherry picked from commit 4bf1ec4409cf36d4a44c24302f2dff95205cbc69)
 ---
- pkgs/development/libraries/tracker-miners/default.nix | 4 ++--
+ pkgs/servers/web-apps/snipe-it/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/tracker-miners/default.nix b/pkgs/development/libraries/tracker-miners/default.nix
-index dc849677a584..f6c49b9cfb69 100644
---- a/pkgs/development/libraries/tracker-miners/default.nix
-+++ b/pkgs/development/libraries/tracker-miners/default.nix
-@@ -47,11 +47,11 @@
+diff --git a/pkgs/servers/web-apps/snipe-it/default.nix b/pkgs/servers/web-apps/snipe-it/default.nix
+index f8b41acabd03..3e76267662b8 100644
+--- a/pkgs/servers/web-apps/snipe-it/default.nix
++++ b/pkgs/servers/web-apps/snipe-it/default.nix
+@@ -34,13 +34,13 @@ let
  
- stdenv.mkDerivation rec {
-   pname = "tracker-miners";
--  version = "3.5.2";
-+  version = "3.5.3";
+ in package.override rec {
+   pname = "snipe-it";
+-  version = "6.2.1";
++  version = "6.2.2";
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "QPuR+svZRo4m6+zHEdg2Mc2K6TkcYV1o27A8vKsbbGk=";
-+    hash = "sha256-drjVB3EOiX6FPsN/Ju906XqVU3CLYLjEE0lF+bgWU8s=";
+   src = fetchFromGitHub {
+     owner = "snipe";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0kx5j9a2fbj9zy0i9r01z3lsbqlf488kn5b42fjs47nfzk1yznvx";
++    sha256 = "11i9ijkl7am5k48y7r5k6nki2827cd7mw3dr1xj8dvb8diwaskqi";
    };
  
-   patches = [
+   passthru.tests = nixosTests.snipe-it;

@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devbox: 0.6.0 -> 0.7.0
-Date: Tue, 24 Oct 2023 20:17:06 +0000
-Message-ID: <261762.c1777970852@nixpkgs.nixlore.dev>
-In-Reply-To: <261762@nixpkgs.nixlore.dev>
-References: <261762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-boot: Avoid remote mypy executions
+Date: Tue, 24 Oct 2023 21:42:16 +0000
+Message-ID: <261640.c1778088172@nixpkgs.nixlore.dev>
+In-Reply-To: <261640@nixpkgs.nixlore.dev>
+References: <261640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261762#issuecomment-1777970852
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261640#issuecomment-1778088172
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Have a look at the function's docs or source
+```
+   It is the same as adding the special fields
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2808
+   `preferLocalBuild = true;`
+   `allowSubstitutes = false;`
+
+   to a derivation’s attributes.
+```

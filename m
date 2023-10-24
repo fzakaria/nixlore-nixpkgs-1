@@ -1,37 +1,35 @@
 From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/22] nixos/ups: replace activationScript via tmpfiles
-Date: Tue, 24 Oct 2023 18:19:51 +0000
-Message-ID: <263203.patch.1b2b1364dee8@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/22] nixos/mattermost: replace activationScript via tmpfiles
+Date: Tue, 24 Oct 2023 18:19:52 +0000
+Message-ID: <263203.patch.168b967b3224@nixpkgs.nixlore.dev>
 In-Reply-To: <263203@nixpkgs.nixlore.dev>
 References: <263203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263203/commits/1b2b1364dee8beed7168ecae05362a33df13a8fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263203/commits/168b967b3224727f8789c1b9709f7c6821f26566
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/monitoring/ups.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ nixos/modules/services/web-apps/mattermost.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/monitoring/ups.nix b/nixos/modules/services/monitoring/ups.nix
-index bb11b6a1c1d0..efef2d777acd 100644
---- a/nixos/modules/services/monitoring/ups.nix
-+++ b/nixos/modules/services/monitoring/ups.nix
-@@ -239,11 +239,9 @@ in
+diff --git a/nixos/modules/services/web-apps/mattermost.nix b/nixos/modules/services/web-apps/mattermost.nix
+index 66e5f1695a15..24f3b3331845 100644
+--- a/nixos/modules/services/web-apps/mattermost.nix
++++ b/nixos/modules/services/web-apps/mattermost.nix
+@@ -287,9 +287,9 @@ in
  
-     power.ups.schedulerRules = mkDefault "${pkgs.nut}/etc/upssched.conf.sample";
- 
--    system.activationScripts.upsSetup = stringAfter [ "users" "groups" ]
--      ''
--        # Used to store pid files of drivers.
--        mkdir -p /var/state/ups
+       # The systemd service will fail to execute the preStart hook
+       # if the WorkingDirectory does not exist
+-      system.activationScripts.mattermost = ''
+-        mkdir -p "${cfg.statePath}"
 -      '';
-+    systemd.tmpfiles.rules = [
-+      "d /var/state/ups -"
-+    ];
++      systemd.tmpfiles.rules = [
++        ''d "${cfg.statePath}" -''
++      ];
  
- 
- /*
+       systemd.services.mattermost = {
+         description = "Mattermost chat service";

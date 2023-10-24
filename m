@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yazi: 0.1.4 -> 0.1.5
-Date: Tue, 24 Oct 2023 19:26:52 +0000
-Message-ID: <262500.c1777889505@nixpkgs.nixlore.dev>
-In-Reply-To: <262500@nixpkgs.nixlore.dev>
-References: <262500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird: 0.23.8 -> 0.24.0
+Date: Tue, 24 Oct 2023 19:57:25 +0000
+Message-ID: <262550.merged.1698177445@nixpkgs.nixlore.dev>
+In-Reply-To: <262550@nixpkgs.nixlore.dev>
+References: <262550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262500#issuecomment-1777889505
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262550
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-one great way to avoid the wait is to checkout the nixos-unstable branch and cherry-pick whatever PR you are interested . Then you `nixos-rebuild -f ~/nixpkgs`
+Merged into master as 10cf70c64403fac0abfb6d232942c4791d4732a2.

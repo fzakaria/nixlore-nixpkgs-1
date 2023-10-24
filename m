@@ -1,22 +1,16 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] frogmouth: update from xdg to xdg-base-dirs
-Date: Tue, 24 Oct 2023 23:51:45 +0000
-Message-ID: <263241.rc1370953642@nixpkgs.nixlore.dev>
-In-Reply-To: <263241.rc1370943482@nixpkgs.nixlore.dev>
-References: <263241@nixpkgs.nixlore.dev> <263241.rc1370943482@nixpkgs.nixlore.dev>
+Subject: Create `systemd.user.packages` option
+Date: Tue, 24 Oct 2023 23:55:23 +0000
+Message-ID: <263248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263241#discussion_r1370953642
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263248
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/frogmouth/default.nix b/pkgs/tools/text/frogmouth/default.nix
-> @@ -15,6 +15,8 @@ python3.pkgs.buildPythonApplication rec {
->      hash = "sha256-TMCeIwMEoNDQV9iue4XrdYQMmwofXDvdMMLTZKILQ9Q=";
->    };
->  
-> +  patches = [ ./use-xdg-base-dirs.patch ];
+`systemd.packages` allows one to use upstream-provided unit files for systemd-wide systemd units. `systemd.user.packages` would be the analogous thing for user-specific systemd units, but it doesn't yet exist.
 
-I've pushed a new commit that just uses `sed` on the relevant files.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/263248

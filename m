@@ -1,15 +1,187 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snapper: remove runtime references to build packages
-Date: Tue, 24 Oct 2023 19:05:38 +0000
-Message-ID: <263187.merged.1698174338@nixpkgs.nixlore.dev>
-In-Reply-To: <263187@nixpkgs.nixlore.dev>
-References: <263187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-fhsenv-bubblewrap: remove /usr/lib and /usr/lib32 from LD_LIBRARY_PATH
+Date: Tue, 24 Oct 2023 19:07:11 +0000
+Message-ID: <263201.c1777859454@nixpkgs.nixlore.dev>
+In-Reply-To: <263201@nixpkgs.nixlore.dev>
+References: <263201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263187
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263201#issuecomment-1777859454
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 603d903c9f6aa6b6ebd9d4f9ef41b3ada52e3be6.
+Result of `nixpkgs-review pr 263201` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package blacklisted:
+
+- appimage-run-tests
+
+  5 packages failed to build:
+
+- ciscoPacketTracer7
+- flexoptix-app
+- houdini
+- pureref
+- radicle-upstream
+
+  157 packages built:
+
+- Sylk
+- altair
+- android-studio
+- androidStudioPackages.beta
+- androidStudioPackages.canary
+- androidStudioPackages.dev
+- anki-bin
+- anytype
+- appimage-run
+- arduino
+- arduino-ci
+- arduino-cli
+- arduino-core
+- beekeeper-studio
+- beeper
+- betterdiscord-installer
+- beyond-identity
+- bitscope.chart
+- bitscope.console
+- bitscope.display
+- bitscope.dso
+- bitscope.logic
+- bitscope.meter
+- bitscope.proto
+- bitscope.server
+- bloomrpc
+- bootstrap-studio
+- bottles
+- burpsuite
+- buttercup-desktop
+- caprine-bin
+- chrysalis
+- cider
+- cockroachdb-bin
+- codux
+- conda
+- cozy-drive
+- crypto-org-wallet
+- davinci-resolve
+- devdocs-desktop
+- dropbox
+- dropbox-cli
+- dropbox-cli.nautilusExtension
+- electron-mail
+- electronplayer
+- esphome
+- esphome.dist
+- expressvpn
+- fahclient
+- firefly-desktop
+- fluent-reader
+- framesh
+- fspy
+- game-rs
+- hamsket
+- hifile
+- hover
+- immersed-vr
+- insync
+- irccloud
+- jbrowse
+- jetbrains-toolbox
+- joplin-desktop
+- keet
+- kingstvis
+- kodiPackages.steam-launcher
+- lbry
+- ldtk
+- ledger-live-desktop
+- left4gore-bin
+- lens
+- lightworks
+- localsend
+- losslesscut-bin
+- lunar-client
+- lunatask
+- lutris
+- lutris-free
+- marktext
+- mate.caja-dropbox
+- mathpix-snipping-tool
+- mendeley
+- minigalaxy
+- minigalaxy.dist
+- mobilecoin-wallet
+- mockoon
+- molotov
+- motrix
+- museeks
+- mycrypto
+- neo4j-desktop
+- nextflow
+- notable
+- notesnook
+- notion-app-enhanced
+- nuclear
+- onlyoffice-bin_7_4
+- openlens
+- osu-lazer-bin
+- p3x-onenote
+- pdfstudio2021
+- pdfstudio2022
+- pdfstudio2023
+- pdfstudioviewer
+- platformio
+- playonlinux
+- plex
+- plexamp
+- polypane
+- protontricks
+- protontricks.dist
+- protonup-qt
+- quartus-prime-lite
+- rambox
+- raven-reader
+- remnote
+- requestly
+- saleae-logic-2
+- session-desktop
+- shticker-book-unwritten
+- sidequest
+- simplex-chat-desktop
+- sonixd
+- space-station-14-launcher
+- sparrow
+- ssb-patchwork
+- station
+- steam
+- steam-rom-manager
+- steam-run
+- steam-small
+- steam-tui
+- steamPackages.steam-fhsenv-without-steam
+- steamPackages.steamcmd
+- teensyduino
+- timeular
+- trezor-suite
+- tusk
+- typora
+- uhk-agent
+- uhk-udev-rules
+- unityhub
+- unvanquished
+- upscayl
+- via
+- vial
+- vmware-workstation
+- vscode-fhs
+- vscodium-fhs
+- wootility
+- xivlauncher
+- xlights
+- ytmdesktop
+- zecwallet-lite
+- zettlr
+- zettlr-beta
+- zulip

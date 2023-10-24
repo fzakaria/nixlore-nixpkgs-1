@@ -1,43 +1,79 @@
-From: "lromor" <lromor@users.noreply.github.com>
+From: "Leonardo Romor" <leonardo.romor@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libdicom: init at 1.0.5
-Date: Tue, 24 Oct 2023 19:49:12 +0000
-Message-ID: <263214@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libdicom: init at 1.0.5
+Date: Tue, 24 Oct 2023 19:49:13 +0000
+Message-ID: <263214.patch.dd3f20b67e29@nixpkgs.nixlore.dev>
+In-Reply-To: <263214@nixpkgs.nixlore.dev>
+References: <263214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263214/commits/dd3f20b67e298243edf558e43e1640c11efebc65
 X-GitHub-Login: lromor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Added latest version of a C library to decode DICOM files.
-https://github.com/ImagingDataCommons/libdicom
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263214
-base-commit: 249198f27e1c958cfdcb1bea5529a86320ba7dbb
+ .../libraries/libdicom/default.nix            | 40 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/libraries/libdicom/default.nix
+
+diff --git a/pkgs/development/libraries/libdicom/default.nix b/pkgs/development/libraries/libdicom/default.nix
+new file mode 100644
+index 000000000000..cb4d68121ef5
+--- /dev/null
++++ b/pkgs/development/libraries/libdicom/default.nix
+@@ -0,0 +1,40 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, uthash
++, meson
++, ninja
++, pkg-config
++, check
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "libdicom";
++  version = "1.0.5";
++
++  src = fetchFromGitHub {
++    owner = "ImagingDataCommons";
++    repo = "libdicom";
++    rev = "v${finalAttrs.version}";
++    sha256 = "sha256-9n0Gp9+fmTM/shgWC8zpwt1pic9BrvDubOt7f+ZDMeE=";
++  };
++
++  buildInputs = [ uthash ];
++
++  nativeBuildInputs = [ meson ninja pkg-config ]
++    ++ lib.optionals (finalAttrs.finalPackage.doCheck) [ check ];
++
++  mesonBuildType = "release";
++
++  mesonFlags = lib.optionals (!finalAttrs.finalPackage.doCheck) [ "-Dtests=false" ];
++
++  doCheck = true;
++
++  meta = with lib; {
++    description = "C library for reading DICOM files";
++    homepage = "https://github.com/ImagingDataCommons/libdicom";
++    license = licenses.mit;
++    maintainers = with maintainers; [ lromor ];
++    platforms = platforms.unix;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b8ab214cc2cc..8a89a8208b7b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22668,6 +22668,8 @@ with pkgs;
+ 
+   libdex = callPackage ../development/libraries/libdex { };
+ 
++  libdicom = callPackage ../development/libraries/libdicom { };
++
+   libdigidocpp = callPackage ../development/libraries/libdigidocpp { };
+ 
+   libdiscid = callPackage ../development/libraries/libdiscid { };

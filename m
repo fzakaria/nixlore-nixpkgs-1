@@ -1,15 +1,27 @@
-From: "CobaltCause" <CobaltCause@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/garage: set `StateDirectory` if used at all
-Date: Tue, 24 Oct 2023 22:12:03 +0000
-Message-ID: <263234.c1778125664@nixpkgs.nixlore.dev>
-In-Reply-To: <263234@nixpkgs.nixlore.dev>
-References: <263234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] Replace simple activationScripts
+Date: Tue, 24 Oct 2023 22:14:18 +0000
+Message-ID: <263203.rc1370870007@nixpkgs.nixlore.dev>
+In-Reply-To: <263203.rc1370859468@nixpkgs.nixlore.dev>
+References: <263203@nixpkgs.nixlore.dev> <263203.rc1370859468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263234#issuecomment-1778125664
-X-GitHub-Login: CobaltCause
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263203#discussion_r1370870007
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, I wonder if we should also make the NixOS module add `{meta,}data_dir` to `ReadWritePaths` if they don't point to `/var/lib/garage`...
+> diff --git a/nixos/modules/services/web-servers/stargazer.nix b/nixos/modules/services/web-servers/stargazer.nix
+> @@ -204,11 +204,9 @@ in
+> [...]
+>      # Create default cert store
+> -    system.activationScripts.makeStargazerCertDir =
+> -      lib.optionalAttrs (cfg.store == /var/lib/gemini/certs) ''
+> -        mkdir -p /var/lib/gemini/certs
+> -        chown -R ${cfg.user}:${cfg.group} /var/lib/gemini/certs
+> -      '';
+> +    systemd.tmpfiles.rules = [
+> +      ''d /var/lib/gemini/certs - "${cfg.user}" "${cfg.group}" -''
+
+Could add a `Z` line to recursively change the mode and ownership.

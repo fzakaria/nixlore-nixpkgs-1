@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kanashimia" <kanashimia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pytest-flask: 1.2.0 -> 1.3.0
-Date: Tue, 24 Oct 2023 20:26:58 +0000
-Message-ID: <263226.patch.6c46c770dea1@nixpkgs.nixlore.dev>
-In-Reply-To: <263226@nixpkgs.nixlore.dev>
-References: <263226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nixos/sway: add enableRealtime option"
+Date: Tue, 24 Oct 2023 20:29:54 +0000
+Message-ID: <263206.c1777987908@nixpkgs.nixlore.dev>
+In-Reply-To: <263206@nixpkgs.nixlore.dev>
+References: <263206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263226/commits/6c46c770dea1fe5f845a41061cc8a293439621a3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263206#issuecomment-1777987908
+X-GitHub-Login: kanashimia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytest-flask/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> For a counter point, this is recommended by upstream
 
-diff --git a/pkgs/development/python-modules/pytest-flask/default.nix b/pkgs/development/python-modules/pytest-flask/default.nix
-index f972070f53f2..428e0c5c3e01 100644
---- a/pkgs/development/python-modules/pytest-flask/default.nix
-+++ b/pkgs/development/python-modules/pytest-flask/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "pytest-flask";
--  version = "1.2.0";
-+  version = "1.3.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Rv3mUvd3d78C3JEgWuxM4gzfKsu71mqRirkfXBRpPT0=";
-+    hash = "sha256-WL4cl7Ibo8TUfgp2ketBAHdIUGw2v1EAT3jfEGkfqV4=";
-   };
- 
-   nativeBuildInputs = [
+Actually is it? Where? 
+
+> We should keep the option and improve later instead of removing it.
+
+We could just introduce it again if we actually figure how to "improve" it.
+I'm not against having something like this in the future.
+
+> Maybe just reimplement this option using PAM limits and keep disabled by default since I think people should at least understand the implications of raising the PAM limit level before applying.
+
+Simply raising login limits for all users through the option also sounds questionable, looking at the only another module that sets limits for a group, [seems to be jack](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/audio/jack.nix), requiring a custom group doesn't look that good too.
+Plus need to figure out how would this be overridden by users.
+
+Well, let's wait for more opinions.

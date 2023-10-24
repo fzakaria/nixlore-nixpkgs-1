@@ -1,17 +1,18 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "kanashimia" <kanashimia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zitadel-tools: 0.4.0 -> 0.4.1, and tab-completions
-Date: Tue, 24 Oct 2023 19:27:31 +0000
-Message-ID: <263089.r1695727405@nixpkgs.nixlore.dev>
-In-Reply-To: <263089@nixpkgs.nixlore.dev>
-References: <263089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nixos/sway: add enableRealtime option"
+Date: Tue, 24 Oct 2023 19:29:44 +0000
+Message-ID: <263206.c1777894022@nixpkgs.nixlore.dev>
+In-Reply-To: <263206@nixpkgs.nixlore.dev>
+References: <263206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263089#pullrequestreview-1695727405
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263206#issuecomment-1777894022
+X-GitHub-Login: kanashimia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I see no point in keeping the option at all if it just randomly breaks some apps, better remove it so it doesn't end up in stable nixos some time later.
+It seems more reasonable just to suggest setting pam limits in the wiki or something.
 
-Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
+People are free to read this option again later if they actually make it work, although in my opinion benefit is questionable.

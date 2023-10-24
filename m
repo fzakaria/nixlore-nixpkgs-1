@@ -1,44 +1,32 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "Alexander Sieg" <alex@xanderio.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netbox: fix psycopg dependency
-Date: Tue, 24 Oct 2023 15:42:26 +0000
-Message-ID: <263168@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netbox: fix psycopg dependency
+Date: Tue, 24 Oct 2023 15:42:27 +0000
+Message-ID: <263168.patch.e293b32aac8b@nixpkgs.nixlore.dev>
+In-Reply-To: <263168@nixpkgs.nixlore.dev>
+References: <263168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263168/commits/e293b32aac8b94a23425ba89f473657b1a5bad33
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 netbox requires psycopg version 3, this version is packaged as psycopg.
-
-nixos tests are currently failing do to https://github.com/NixOS/nixpkgs/pull/254268#issuecomment-1742073204. I've locally modified the tests to use postgresql 14 which result in them passing. Should I include this change in this PR?
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263168
-base-commit: d0d6219c4299b505ee0b66bf68400c56edad8449
+ pkgs/servers/web-apps/netbox/generic.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/web-apps/netbox/generic.nix b/pkgs/servers/web-apps/netbox/generic.nix
+index afd02d798535..a3016d28e8a6 100644
+--- a/pkgs/servers/web-apps/netbox/generic.nix
++++ b/pkgs/servers/web-apps/netbox/generic.nix
+@@ -57,7 +57,7 @@
+         markdown-include
+         netaddr
+         pillow
+-        psycopg2
++        psycopg
+         pyyaml
+         sentry-sdk
+         social-auth-core

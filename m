@@ -1,324 +1,210 @@
 From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/19] openai-triton-llvm: init at 14.0.6-f28c006a5895
-Date: Tue, 24 Oct 2023 01:41:50 +0000
-Message-ID: <263048.patch.b5dce72180fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/19] rapidjson-unstable: rewrite and fix tests
+Date: Tue, 24 Oct 2023 01:41:51 +0000
+Message-ID: <263048.patch.b280deae9b19@nixpkgs.nixlore.dev>
 In-Reply-To: <263048@nixpkgs.nixlore.dev>
 References: <263048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263048/commits/b5dce72180fe507a3050e6e759b3e8bbdd74c81c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263048/commits/b280deae9b19a14e404d2d69cd9b373f870a76ec
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Moved from python3Packages.openai-triton due to rebuilds per python version
+Some valgrind tests do not pass, see https://github.com/Tencent/rapidjson/issues/2214
 ---
- .../by-name/op/openai-triton-llvm/package.nix | 125 ++++++++++++++++++
- .../python-modules/openai-triton/default.nix  |   3 +-
- .../python-modules/openai-triton/llvm.nix     | 125 ------------------
- pkgs/top-level/python-packages.nix            |   1 +
- 4 files changed, 127 insertions(+), 127 deletions(-)
- create mode 100644 pkgs/by-name/op/openai-triton-llvm/package.nix
- delete mode 100644 pkgs/development/python-modules/openai-triton/llvm.nix
+ .../0000-unstable-use-nixpkgs-gtest.patch     | 35 ++++++++++
+ ...-unstable-valgrind-suppress-failures.patch | 36 ++++++++++
+ .../libraries/rapidjson/unstable.nix          | 66 ++++++++++++++-----
+ 3 files changed, 120 insertions(+), 17 deletions(-)
+ create mode 100644 pkgs/development/libraries/rapidjson/0000-unstable-use-nixpkgs-gtest.patch
+ create mode 100644 pkgs/development/libraries/rapidjson/0001-unstable-valgrind-suppress-failures.patch
 
-diff --git a/pkgs/by-name/op/openai-triton-llvm/package.nix b/pkgs/by-name/op/openai-triton-llvm/package.nix
+diff --git a/pkgs/development/libraries/rapidjson/0000-unstable-use-nixpkgs-gtest.patch b/pkgs/development/libraries/rapidjson/0000-unstable-use-nixpkgs-gtest.patch
 new file mode 100644
-index 000000000000..2fb56d0a6352
+index 000000000000..df334cc91264
 --- /dev/null
-+++ b/pkgs/by-name/op/openai-triton-llvm/package.nix
-@@ -0,0 +1,125 @@
-+{ config
-+, lib
-+, stdenv
-+, fetchFromGitHub
-+, pkg-config
-+, cmake
-+, ninja
-+, git
++++ b/pkgs/development/libraries/rapidjson/0000-unstable-use-nixpkgs-gtest.patch
+@@ -0,0 +1,35 @@
++diff --git a/test/CMakeLists.txt b/test/CMakeLists.txt
++index 11c1b04c..762eaa75 100644
++--- a/test/CMakeLists.txt
+++++ b/test/CMakeLists.txt
++@@ -1,20 +1,14 @@
++-find_package(GTestSrc)
+++enable_testing()
++ 
++-IF(GTESTSRC_FOUND)
++-    enable_testing()
+++if (WIN32 AND (NOT CYGWIN) AND (NOT MINGW))
+++    set(gtest_disable_pthreads ON)
+++    set(gtest_force_shared_crt ON)
+++endif()
++ 
++-    if (WIN32 AND (NOT CYGWIN) AND (NOT MINGW))
++-        set(gtest_disable_pthreads ON)
++-        set(gtest_force_shared_crt ON)
++-    endif()
+++include_directories(SYSTEM ${GTEST_INCLUDE_DIR})
++ 
++-    add_subdirectory(${GTEST_SOURCE_DIR} ${CMAKE_BINARY_DIR}/googletest)
++-    include_directories(SYSTEM ${GTEST_INCLUDE_DIR})
+++set(TEST_LIBRARIES gtest gtest_main)
++ 
++-    set(TEST_LIBRARIES gtest gtest_main)
++-
++-    add_custom_target(tests ALL)
++-    add_subdirectory(perftest)
++-    add_subdirectory(unittest)
++-
++-ENDIF(GTESTSRC_FOUND)
+++add_custom_target(tests ALL)
+++add_subdirectory(perftest)
+++add_subdirectory(unittest)
+diff --git a/pkgs/development/libraries/rapidjson/0001-unstable-valgrind-suppress-failures.patch b/pkgs/development/libraries/rapidjson/0001-unstable-valgrind-suppress-failures.patch
+new file mode 100644
+index 000000000000..dd06ba6a6971
+--- /dev/null
++++ b/pkgs/development/libraries/rapidjson/0001-unstable-valgrind-suppress-failures.patch
+@@ -0,0 +1,36 @@
++diff --git a/test/valgrind.supp b/test/valgrind.supp
++index c9d3d226..63af7bf9 100644
++--- a/test/valgrind.supp
+++++ b/test/valgrind.supp
++@@ -24,3 +24,31 @@
++    fun:*Uri*Parse_UTF16_Std*
++ }
++ 
+++{
+++   Suppress memcpy_chk valgrind report 5
+++   Memcheck:Overlap
+++   fun:__memcpy_chk
+++   fun:*dtoa_normal*
+++}
+++
+++{
+++   Suppress memcpy_chk valgrind report 6
+++   Memcheck:Overlap
+++   fun:__memcpy_chk
+++   fun:*dtoa_maxDecimalPlaces*
+++}
+++
+++{
+++   Suppress memcpy_chk valgrind report 7
+++   Memcheck:Overlap
+++   fun:__memcpy_chk
+++   ...
+++   fun:*Reader*ParseDoubleHandler*
+++}
+++
+++{
+++   Suppress memcpy_chk valgrind report 8
+++   Memcheck:Overlap
+++   fun:__memcpy_chk
+++   fun:*Reader*ParseNumber_NormalPrecisionError*
+++}
+diff --git a/pkgs/development/libraries/rapidjson/unstable.nix b/pkgs/development/libraries/rapidjson/unstable.nix
+index 069f1a48e0ea..0f4c3d40403e 100644
+--- a/pkgs/development/libraries/rapidjson/unstable.nix
++++ b/pkgs/development/libraries/rapidjson/unstable.nix
+@@ -1,17 +1,30 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, fetchpatch
+-, pkg-config
+ , cmake
 +, doxygen
-+, sphinx
-+, libxml2
-+, libxcrypt
-+, libedit
-+, libffi
-+, mpfr
-+, zlib
-+, ncurses
-+, python3Packages
++, graphviz
+ , gtest
+ , valgrind
++# One of "11" or "17"; default in source is CXX 11
++, cxxStandard ? "11"
 +, buildDocs ? true
-+, buildMan ? true
-+, buildTests ? true
-+}:
-+
++, buildTests ? !stdenv.hostPlatform.isStatic && !stdenv.isDarwin
++, buildExamples ? true
+ }:
+ 
+-stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "openai-triton-llvm";
-+  version = "14.0.6-f28c006a5895";
-+
+   pname = "rapidjson";
+   version = "unstable-2023-09-28";
+ 
 +  outputs = [
 +    "out"
 +  ] ++ lib.optionals buildDocs [
 +    "doc"
-+  ] ++ lib.optionals buildMan [
-+    "man"
++  ] ++ lib.optionals buildExamples [
++    "example"
 +  ];
 +
-+  # See https://github.com/openai/triton/blob/main/python/setup.py and https://github.com/ptillet/triton-llvm-releases/releases
-+  src = fetchFromGitHub {
-+    owner = "llvm";
-+    repo = "llvm-project";
-+    rev = "f28c006a5895fc0e329fe15fead81e37457cb1d1";
-+    hash = "sha256-vffu4HilvYwtzwgq+NlS26m65DGbp6OSSne2aje1yJE=";
-+  };
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    cmake
-+    ninja
-+    git
-+    python3Packages.python
-+  ] ++ lib.optionals (buildDocs || buildMan) [
-+    doxygen
-+    sphinx
-+    python3Packages.recommonmark
-+  ];
-+
-+  buildInputs = [
-+    libxml2
-+    libxcrypt
-+    libedit
-+    libffi
-+    mpfr
-+  ];
-+
-+  propagatedBuildInputs = [
-+    zlib
-+    ncurses
-+  ];
-+
-+  sourceRoot = "${finalAttrs.src.name}/llvm";
-+
-+  cmakeFlags = [
-+    "-DLLVM_TARGETS_TO_BUILD=${
-+      let
-+        # Targets can be found in
-+        # https://github.com/llvm/llvm-project/tree/f28c006a5895fc0e329fe15fead81e37457cb1d1/clang/lib/Basic/Targets
-+        # NOTE: Unsure of how "host" would function, especially given that we might be cross-compiling.
-+        llvmTargets = [ "AMDGPU" "NVPTX" ]
-+        ++ lib.optionals stdenv.isAarch64 [ "AArch64" ]
-+        ++ lib.optionals stdenv.isx86_64 [ "X86" ];
-+      in
-+      lib.concatStringsSep ";" llvmTargets
-+    }"
-+    "-DLLVM_ENABLE_PROJECTS=llvm;mlir"
-+    "-DLLVM_INSTALL_UTILS=ON"
-+  ] ++ lib.optionals (buildDocs || buildMan) [
-+    "-DLLVM_INCLUDE_DOCS=ON"
-+    "-DMLIR_INCLUDE_DOCS=ON"
-+    "-DLLVM_BUILD_DOCS=ON"
-+    # "-DLLVM_ENABLE_DOXYGEN=ON" Way too slow, only uses one core
-+    "-DLLVM_ENABLE_SPHINX=ON"
-+    "-DSPHINX_OUTPUT_HTML=ON"
-+    "-DSPHINX_OUTPUT_MAN=ON"
-+    "-DSPHINX_WARNINGS_AS_ERRORS=OFF"
-+  ] ++ lib.optionals buildTests [
-+    "-DLLVM_INCLUDE_TESTS=ON"
-+    "-DMLIR_INCLUDE_TESTS=ON"
-+    "-DLLVM_BUILD_TESTS=ON"
-+  ];
-+
-+  postPatch = ''
-+    # `CMake Error: cannot write to file "/build/source/llvm/build/lib/cmake/mlir/MLIRTargets.cmake": Permission denied`
-+    chmod +w -R ../mlir
-+
-+    # FileSystem permissions tests fail with various special bits
-+    rm test/tools/llvm-objcopy/ELF/mirror-permissions-unix.test
-+    rm unittests/Support/Path.cpp
-+
-+    substituteInPlace unittests/Support/CMakeLists.txt \
-+      --replace "Path.cpp" ""
-+  '';
-+
-+  doCheck = buildTests;
-+  requiredSystemFeatures = [ "big-parallel" ];
-+
-+  meta = with lib; {
-+    description = "Collection of modular and reusable compiler and toolchain technologies";
-+    homepage = "https://github.com/llvm/llvm-project";
-+    license = with licenses; [ ncsa ];
-+    maintainers = with maintainers; [ SomeoneSerge Madouura ];
-+    platforms = platforms.linux;
-+    # Consider the derivation broken if we're not building for CUDA or ROCm, or if we're building for aarch64
-+    # and ROCm is enabled. See https://github.com/RadeonOpenCompute/ROCm/issues/1831#issuecomment-1278205344.
-+    broken = stdenv.isAarch64 && !config.cudaSupport;
-+  };
-+})
-diff --git a/pkgs/development/python-modules/openai-triton/default.nix b/pkgs/development/python-modules/openai-triton/default.nix
-index 89545f032657..e1ac9cb4cef6 100644
---- a/pkgs/development/python-modules/openai-triton/default.nix
-+++ b/pkgs/development/python-modules/openai-triton/default.nix
-@@ -1,5 +1,4 @@
- { lib
--, callPackage
- , config
- , buildPythonPackage
- , fetchFromGitHub
-@@ -15,6 +14,7 @@
- , ncurses
- , libxml2
- , lit
-+, llvm
- , filelock
- , torchWithRocm
- , python
-@@ -35,7 +35,6 @@ let
-   # be executed on the GPU.
-   # Cf. https://nixos.org/manual/nixpkgs/unstable/#sec-cross-infra
-   ptxas = "${pkgsTargetTarget.cudaPackages.cuda_nvcc}/bin/ptxas"; # Make sure cudaPackages is the right version each update (See python/setup.py)
--  llvm = callPackage ./llvm.nix { }; # Use a custom llvm, see llvm.nix for details
- in
- buildPythonPackage rec {
-   pname = "triton";
-diff --git a/pkgs/development/python-modules/openai-triton/llvm.nix b/pkgs/development/python-modules/openai-triton/llvm.nix
-deleted file mode 100644
-index 70ea69a9b15f..000000000000
---- a/pkgs/development/python-modules/openai-triton/llvm.nix
-+++ /dev/null
-@@ -1,125 +0,0 @@
--{ config
--, lib
--, stdenv
--, fetchFromGitHub
--, pkg-config
--, cmake
--, ninja
--, git
--, doxygen
--, sphinx
--, libxml2
--, libxcrypt
--, libedit
--, libffi
--, mpfr
--, zlib
--, ncurses
--, python3Packages
--, buildDocs ? true
--, buildMan ? true
--, buildTests ? true
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "triton-llvm";
--  version = "14.0.6-f28c006a5895";
--
--  outputs = [
--    "out"
--  ] ++ lib.optionals buildDocs [
--    "doc"
--  ] ++ lib.optionals buildMan [
--    "man"
--  ];
--
--  # See https://github.com/openai/triton/blob/main/python/setup.py and https://github.com/ptillet/triton-llvm-releases/releases
--  src = fetchFromGitHub {
--    owner = "llvm";
--    repo = "llvm-project";
--    rev = "f28c006a5895fc0e329fe15fead81e37457cb1d1";
--    hash = "sha256-vffu4HilvYwtzwgq+NlS26m65DGbp6OSSne2aje1yJE=";
--  };
--
--  nativeBuildInputs = [
--    pkg-config
--    cmake
--    ninja
--    git
--    python3Packages.python
--  ] ++ lib.optionals (buildDocs || buildMan) [
--    doxygen
--    sphinx
--    python3Packages.recommonmark
--  ];
--
--  buildInputs = [
--    libxml2
--    libxcrypt
--    libedit
--    libffi
--    mpfr
--  ];
--
--  propagatedBuildInputs = [
--    zlib
--    ncurses
--  ];
--
--  sourceRoot = "${finalAttrs.src.name}/llvm";
--
--  cmakeFlags = [
--    "-DLLVM_TARGETS_TO_BUILD=${
--      let
--        # Targets can be found in
--        # https://github.com/llvm/llvm-project/tree/f28c006a5895fc0e329fe15fead81e37457cb1d1/clang/lib/Basic/Targets
--        # NOTE: Unsure of how "host" would function, especially given that we might be cross-compiling.
--        llvmTargets = [ "AMDGPU" "NVPTX" ]
--        ++ lib.optionals stdenv.isAarch64 [ "AArch64" ]
--        ++ lib.optionals stdenv.isx86_64 [ "X86" ];
--      in
--      lib.concatStringsSep ";" llvmTargets
--    }"
--    "-DLLVM_ENABLE_PROJECTS=llvm;mlir"
--    "-DLLVM_INSTALL_UTILS=ON"
--  ] ++ lib.optionals (buildDocs || buildMan) [
--    "-DLLVM_INCLUDE_DOCS=ON"
--    "-DMLIR_INCLUDE_DOCS=ON"
--    "-DLLVM_BUILD_DOCS=ON"
--    # "-DLLVM_ENABLE_DOXYGEN=ON" Way too slow, only uses one core
--    "-DLLVM_ENABLE_SPHINX=ON"
--    "-DSPHINX_OUTPUT_HTML=ON"
--    "-DSPHINX_OUTPUT_MAN=ON"
--    "-DSPHINX_WARNINGS_AS_ERRORS=OFF"
--  ] ++ lib.optionals buildTests [
--    "-DLLVM_INCLUDE_TESTS=ON"
--    "-DMLIR_INCLUDE_TESTS=ON"
--    "-DLLVM_BUILD_TESTS=ON"
--  ];
--
--  postPatch = ''
--    # `CMake Error: cannot write to file "/build/source/llvm/build/lib/cmake/mlir/MLIRTargets.cmake": Permission denied`
--    chmod +w -R ../mlir
--
--    # FileSystem permissions tests fail with various special bits
--    rm test/tools/llvm-objcopy/ELF/mirror-permissions-unix.test
--    rm unittests/Support/Path.cpp
--
--    substituteInPlace unittests/Support/CMakeLists.txt \
--      --replace "Path.cpp" ""
--  '';
--
--  doCheck = buildTests;
--  requiredSystemFeatures = [ "big-parallel" ];
--
--  meta = with lib; {
--    description = "Collection of modular and reusable compiler and toolchain technologies";
--    homepage = "https://github.com/llvm/llvm-project";
--    license = with licenses; [ ncsa ];
--    maintainers = with maintainers; [ SomeoneSerge Madouura ];
--    platforms = platforms.linux;
--    # Consider the derivation broken if we're not building for CUDA or ROCm, or if we're building for aarch64
--    # and ROCm is enabled. See https://github.com/RadeonOpenCompute/ROCm/issues/1831#issuecomment-1278205344.
--    broken = stdenv.isAarch64 && !config.cudaSupport;
--  };
--})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 31e66b5fa91b..9d4be43e17d7 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8430,6 +8430,7 @@ self: super: with self; {
-   open-meteo = callPackage ../development/python-modules/open-meteo { };
- 
-   openai-triton = callPackage ../development/python-modules/openai-triton {
-+    llvm = pkgs.openai-triton-llvm;
-     cudaPackages = pkgs.cudaPackages_12_0;
+   src = fetchFromGitHub {
+     owner = "Tencent";
+     repo = "rapidjson";
+@@ -19,26 +32,44 @@ stdenv.mkDerivation rec {
+     hash = "sha256-rl7iy14jn1K2I5U2DrcZnoTQVEGEDKlxmdaOCF/3hfY=";
    };
  
++  patches = lib.optionals buildTests [
++    ./0000-unstable-use-nixpkgs-gtest.patch
++    # https://github.com/Tencent/rapidjson/issues/2214
++    ./0001-unstable-valgrind-suppress-failures.patch
++  ];
++
+   nativeBuildInputs = [
+-    pkg-config
+     cmake
++  ] ++ lib.optionals buildDocs [
++    doxygen
++    graphviz
+   ];
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "do-not-include-gtest-src-dir.patch";
+-      url = "https://git.alpinelinux.org/aports/plain/community/rapidjson/do-not-include-gtest-src-dir.patch?id=9e5eefc7a5fcf5938a8dc8a3be8c75e9e6809909";
+-      hash = "sha256-BjSZEwfCXA/9V+kxQ/2JPWbc26jQn35CfN8+8NW24s4=";
+-    })
++  cmakeFlags = [
++    (lib.cmakeBool "RAPIDJSON_BUILD_DOC" buildDocs)
++    (lib.cmakeBool "RAPIDJSON_BUILD_TESTS" buildTests)
++    (lib.cmakeBool "RAPIDJSON_BUILD_EXAMPLES" buildExamples)
++    (lib.cmakeBool "RAPIDJSON_BUILD_CXX11" (cxxStandard == "11"))
++    (lib.cmakeBool "RAPIDJSON_BUILD_CXX17" (cxxStandard == "17"))
++  ] ++ lib.optionals buildTests [
++    (lib.cmakeFeature "GTEST_INCLUDE_DIR" "${lib.getDev gtest}")
++  ];
++
++  doCheck = buildTests;
++
++  nativeCheckInputs = [
++    gtest
++    valgrind
+   ];
+ 
+-  # for tests, adding gtest to checkInputs does not work
+-  # https://github.com/NixOS/nixpkgs/pull/212200
+-  buildInputs = [ gtest ];
+-  cmakeFlags = [ "-DGTEST_SOURCE_DIR=${gtest.dev}/include" ];
++  postInstall = lib.optionalString buildExamples ''
++    mkdir -p $example/bin
+ 
+-  nativeCheckInputs = [ valgrind ];
+-  doCheck = !stdenv.hostPlatform.isStatic && !stdenv.isDarwin;
++    find bin -type f -executable \
++      -not -name "perftest" \
++      -not -name "unittest" \
++      -exec cp -a {} $example/bin \;
++  '';
+ 
+   meta = with lib; {
+     description = "Fast JSON parser/generator for C++ with both SAX/DOM style API";
+@@ -46,5 +77,6 @@ stdenv.mkDerivation rec {
+     license = licenses.mit;
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ Madouura ];
++    broken = (cxxStandard != "11" && cxxStandard != "17");
+   };
+-}
++})

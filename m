@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] github-runner: 2.310.2 -> 2.311.0
-Date: Tue, 24 Oct 2023 12:04:03 +0000
-Message-ID: <263101.c1777075520@nixpkgs.nixlore.dev>
-In-Reply-To: <263101@nixpkgs.nixlore.dev>
-References: <263101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gau: 2.1.2 -> 2.2.0
+Date: Tue, 24 Oct 2023 12:05:09 +0000
+Message-ID: <263112.merged.1698149109@nixpkgs.nixlore.dev>
+In-Reply-To: <263112@nixpkgs.nixlore.dev>
+References: <263112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263101#issuecomment-1777075520
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263112
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this release reverts the default `node` version back to `16` - this doesn't impact us, right?
+Merged into master as 3dbf13eb43bae19d2e5aa080cba228f2060e15c4.

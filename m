@@ -1,53 +1,30 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] isl: fix splicing failure
-Date: Tue, 24 Oct 2023 07:06:11 +0000
-Message-ID: <263082.patch.a42fd7a41edb@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] rustc-wasm32: give it a custom pname for stdenv list-of-shame
+Date: Tue, 24 Oct 2023 07:06:12 +0000
+Message-ID: <263082.patch.1b1cd5d735d2@nixpkgs.nixlore.dev>
 In-Reply-To: <263082@nixpkgs.nixlore.dev>
 References: <263082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263082/commits/a42fd7a41edbb017e831628f7565d8ea11766de7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263082/commits/1b1cd5d735d28e2b0d82bbbe8a032492e5fb6b15
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/gcc/all.nix | 3 ++-
- pkgs/top-level/all-packages.nix        | 2 +-
- 2 files changed, 3 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/compilers/gcc/all.nix b/pkgs/development/compilers/gcc/all.nix
-index 70b4b75369a7..618e2a6f24a9 100644
---- a/pkgs/development/compilers/gcc/all.nix
-+++ b/pkgs/development/compilers/gcc/all.nix
-@@ -11,6 +11,7 @@
- , cloog_0_18_0, cloog
- , lowPrio
- , wrapCC
-+, __splicedPackages
- }@args:
- 
- let
-@@ -27,7 +28,7 @@ let
-         libcCross = if stdenv.targetPlatform != stdenv.buildPlatform then args.libcCross else null;
-         threadsCross = if stdenv.targetPlatform != stdenv.buildPlatform then threadsCrossFor majorMinorVersion else { };
-         isl = if       stdenv.isDarwin then null
--              else if    atLeast "9"   then isl_0_20
-+              else if    atLeast "9"   then __splicedPackages.isl_0_20
-               else if    atLeast "7"   then isl_0_17
-               else if    atLeast "6"   then (if stdenv.targetPlatform.isRedox then isl_0_17 else isl_0_14)
-               else if    atLeast "4.9" then isl_0_11
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c69024a7fec3..81c639c0613d 100644
+index 81c639c0613d..dfe24a7ab9b6 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15965,7 +15965,7 @@ with pkgs;
-         reproducibleBuild = true;
-         profiledCompiler = false;
+@@ -16967,6 +16967,7 @@ with pkgs;
+       };
+     };
+   }).overrideAttrs (old: {
++    pname = "rustc-wasm32";
+     configureFlags = old.configureFlags ++ ["--set=build.docs=false"];
+   });
  
--        isl = if !stdenv.isDarwin then isl_0_20 else null;
-+        isl = if !stdenv.isDarwin then __splicedPackages.isl_0_20 else null;
- 
-         withoutTargetLibc = true;
-         langCC = false;

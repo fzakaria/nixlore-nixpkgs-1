@@ -1,25 +1,15 @@
-From: "spacefault" <spacefault@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: 6.2.3105.54 -> 6.2.3105.58
-Date: Tue, 24 Oct 2023 05:20:41 +0000
-Message-ID: <262867.r1694049573@nixpkgs.nixlore.dev>
-In-Reply-To: <262867@nixpkgs.nixlore.dev>
-References: <262867@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: `gcc` fails to compile on linux when nixpkgs is configured to cross-compile back to the same system and `libcCross` does not contain `passthru.libgcc`
+Date: Tue, 24 Oct 2023 05:29:52 +0000
+Message-ID: <263040.c1776560972@nixpkgs.nixlore.dev>
+In-Reply-To: <263040@nixpkgs.nixlore.dev>
+References: <263040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262867#pullrequestreview-1694049573
-X-GitHub-Login: spacefault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263040#issuecomment-1776560972
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 262867` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- vivaldi
-
-Package build was successful and everything works, should be okay to merge now.
-
-Reviewed-by: spacefault <spacefault@users.noreply.github.com>
+(I'm afraid I won't have capacity to work on this issue.)

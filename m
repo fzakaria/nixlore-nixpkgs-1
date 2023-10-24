@@ -1,27 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wolfssl: ASM/AES-NI/SP Math support; easier variant override
-Date: Tue, 24 Oct 2023 20:30:41 +0000
-Message-ID: <262594.rc1370778941@nixpkgs.nixlore.dev>
-In-Reply-To: <262594.rc1369267868@nixpkgs.nixlore.dev>
-References: <262594@nixpkgs.nixlore.dev> <262594.rc1369267868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] electron_{22,24}-bin: Mark EOL
+Date: Tue, 24 Oct 2023 20:41:10 +0000
+Message-ID: <262556.c1778003721@nixpkgs.nixlore.dev>
+In-Reply-To: <262556@nixpkgs.nixlore.dev>
+References: <262556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262594#discussion_r1370778941
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262556#issuecomment-1778003721
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/wolfssl/default.nix b/pkgs/development/libraries/wolfssl/default.nix
-> @@ -5,37 +5,63 @@
-> [...]
-> +  pname = "wolfssl-${variant}";
->    version = "5.6.3";
->  
->    src = fetchFromGitHub {
->      owner = "wolfSSL";
->      repo = "wolfssl";
-> -    rev = "refs/tags/v${version}-stable";
-> +    rev = "refs/tags/v5.6.3-stable";
-
-Either frankly.
+🤔 Why was this backported to 23.05? Packages like Bitwarden no longer build and the only option is to update it which I'm not sure is the right answer.

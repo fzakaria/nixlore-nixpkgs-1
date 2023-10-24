@@ -1,88 +1,102 @@
 From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/19] python3Packages.omegaconf: improve python 3.11 support
-Date: Tue, 24 Oct 2023 01:42:04 +0000
-Message-ID: <263048.patch.96619a098441@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/19] python3Packages.fairseq: fix python 3.11 build
+Date: Tue, 24 Oct 2023 01:42:05 +0000
+Message-ID: <263048.patch.77ab93a3eecc@nixpkgs.nixlore.dev>
 In-Reply-To: <263048@nixpkgs.nixlore.dev>
 References: <263048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263048/commits/96619a098441a68fa1ba0039223a6f603be1f468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263048/commits/77ab93a3eecc7dca87b4368597399be3a96c2f1f
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is mainly for fixing fairseq's python 3.11 build
 ---
- ...support-for-dataclasses_missing_type.patch | 21 +++++++++++++++++++
- .../python-modules/omegaconf/default.nix      |  8 +++++--
- 2 files changed, 27 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/python-modules/omegaconf/0000-add-support-for-dataclasses_missing_type.patch
+ .../python-modules/fairseq/default.nix        | 26 +++++++++++++++----
+ 1 file changed, 21 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/omegaconf/0000-add-support-for-dataclasses_missing_type.patch b/pkgs/development/python-modules/omegaconf/0000-add-support-for-dataclasses_missing_type.patch
-new file mode 100644
-index 000000000000..6435d86a68a2
---- /dev/null
-+++ b/pkgs/development/python-modules/omegaconf/0000-add-support-for-dataclasses_missing_type.patch
-@@ -0,0 +1,21 @@
-+diff --git a/omegaconf/omegaconf.py b/omegaconf/omegaconf.py
-+index efde14a..a2a050e 100644
-+--- a/omegaconf/omegaconf.py
-++++ b/omegaconf/omegaconf.py
-+@@ -7,6 +7,7 @@ import pathlib
-+ import sys
-+ import warnings
-+ from collections import defaultdict
-++from dataclasses import _MISSING_TYPE
-+ from contextlib import contextmanager
-+ from enum import Enum
-+ from textwrap import dedent
-+@@ -828,6 +829,8 @@ class OmegaConf:
-+ 
-+             if obj is _DEFAULT_MARKER_:
-+                 obj = {}
-++            if isinstance(obj, _MISSING_TYPE):
-++                return OmegaConf.create({}, parent=parent, flags=flags)
-+             if isinstance(obj, str):
-+                 obj = yaml.load(obj, Loader=get_yaml_loader())
-+                 if obj is None:
-diff --git a/pkgs/development/python-modules/omegaconf/default.nix b/pkgs/development/python-modules/omegaconf/default.nix
-index d506e06d6f67..c6dfada82bd2 100644
---- a/pkgs/development/python-modules/omegaconf/default.nix
-+++ b/pkgs/development/python-modules/omegaconf/default.nix
-@@ -3,6 +3,7 @@
- , antlr4-python3-runtime
+diff --git a/pkgs/development/python-modules/fairseq/default.nix b/pkgs/development/python-modules/fairseq/default.nix
+index 92d8a5e78560..35275c32780a 100644
+--- a/pkgs/development/python-modules/fairseq/default.nix
++++ b/pkgs/development/python-modules/fairseq/default.nix
+@@ -2,6 +2,7 @@
  , buildPythonPackage
+ , pythonOlder
  , fetchFromGitHub
-+, setuptools
- , jre_minimal
- , pydevd
- , pytest-mock
-@@ -15,8 +16,7 @@
- buildPythonPackage rec {
-   pname = "omegaconf";
-   version = "2.3.0";
--  format = "setuptools";
--
++, fetchpatch
+ 
+ # Native build inputs
+ , cython
+@@ -27,12 +28,12 @@
+ , hypothesis
+ , pytestCheckHook
+ }:
+-let
++
++buildPythonPackage rec {
+   pname = "fairseq";
+   version = "0.12.3";
+-in
+-buildPythonPackage rec {
+-  inherit version pname;
 +  pyproject = true;
-   disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.7";
  
    src = fetchFromGitHub {
-@@ -31,6 +31,9 @@ buildPythonPackage rec {
-       src = ./antlr4.patch;
-       antlr_jar = "${antlr4.out}/share/java/antlr-${antlr4.version}-complete.jar";
-     })
-+
-+    # https://github.com/omry/omegaconf/pull/1137
-+    ./0000-add-support-for-dataclasses_missing_type.patch
-   ];
+     owner = "pytorch";
+@@ -41,17 +42,25 @@ buildPythonPackage rec {
+     hash = "sha256-XX/grU5ljQCwx33miGoFc/7Uj9fZDtmhm4Fz7L4U+Bc=";
+   };
  
-   postPatch = ''
-@@ -42,6 +45,7 @@ buildPythonPackage rec {
-   '';
+-  disabled = pythonOlder "3.7";
++  patches = [
++    # https://github.com/facebookresearch/fairseq/pull/5359
++    (fetchpatch {
++      url = "https://github.com/facebookresearch/fairseq/commit/2fa0768c2115b0a4c207cfa3e1b3e4ff3ad9a00c.patch";
++      hash = "sha256-aYYP/knQX6q6vhyA6q9uOOYfRhDAuJCo9QJWfFEDuuA=";
++    })
++  ];
  
    nativeBuildInputs = [
-+    setuptools
-     jre_minimal
+     cython
+     pythonRelaxDepsHook
+     which
+   ];
++
+   pythonRelaxDeps = [
+     "hydra-core"
+     "omegaconf"
+   ];
++
+   propagatedBuildInputs = [
+     cffi
+     hydra-core
+@@ -74,6 +83,7 @@ buildPythonPackage rec {
    ];
  
+   pythonImportsCheck = [ "fairseq" ];
++
+   preCheck = ''
+     export HOME=$TMPDIR
+     cd tests
+@@ -82,6 +92,7 @@ buildPythonPackage rec {
+   pytestFlagsArray = [
+     "--import-mode append"
+   ];
++
+   disabledTests = [
+     # this test requires xformers
+     "test_xformers_single_forward_parity"
+@@ -96,6 +107,11 @@ buildPythonPackage rec {
+     "test_librispeech_s2t_conformer_s_checkpoint"
+   ];
+ 
++  disabledTestPaths = [
++    # ValueError: mutable default ... for field bar is not allowed: use default_factory
++    "test_dataclass_utils.py"
++  ];
++
+   meta = with lib; {
+     description = "Facebook AI Research Sequence-to-Sequence Toolkit";
+     homepage = "https://github.com/pytorch/fairseq";

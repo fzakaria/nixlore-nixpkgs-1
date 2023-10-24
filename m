@@ -1,42 +1,60 @@
-From: "athas" <athas@users.noreply.github.com>
+From: "Troels Henriksen" <athas@sigkill.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] futhark: mark not broken, add athas as maintainer
-Date: Tue, 24 Oct 2023 21:42:04 +0000
-Message-ID: <263232@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] futhark: mark not broken, add athas as maintainer
+Date: Tue, 24 Oct 2023 21:42:05 +0000
+Message-ID: <263232.patch.4b653bdacf5d@nixpkgs.nixlore.dev>
+In-Reply-To: <263232@nixpkgs.nixlore.dev>
+References: <263232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263232/commits/4b653bdacf5db1ec183969921f685abc00e2d46e
 X-GitHub-Login: athas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Mark the Futhark package as not broken, and add myself as maintainer.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263232
-base-commit: d26f0fc45d395b7c87e6f59f6da8e6253254b122
+ .../haskell-modules/configuration-hackage2nix/broken.yaml      | 1 -
+ .../haskell-modules/configuration-hackage2nix/main.yaml        | 2 ++
+ pkgs/development/haskell-modules/hackage-packages.nix          | 3 +--
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 206f39758090..c496c3d688da 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -1733,7 +1733,6 @@ broken-packages:
+   - fused-effects-resumable # failure in job https://hydra.nixos.org/build/233242479 at 2023-09-02
+   - fused-effects-th # failure in job https://hydra.nixos.org/build/233192186 at 2023-09-02
+   - fusion # failure in job https://hydra.nixos.org/build/233204359 at 2023-09-02
+-  - futhark # failure in job https://hydra.nixos.org/build/236673091 at 2023-10-04
+   - futhask # failure in job https://hydra.nixos.org/build/233229281 at 2023-09-02
+   - futun # failure in job https://hydra.nixos.org/build/233245115 at 2023-09-02
+   - future # failure in job https://hydra.nixos.org/build/233224844 at 2023-09-02
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index 786a31311813..f430633c7657 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -156,6 +156,8 @@ package-maintainers:
+     - hnix-store-remote
+   arturcygan:
+     - hevm
++  athas:
++    - futhark
+   berberman:
+     - nvfetcher
+     - arch-web
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 71c8123953f8..d3fcbeb6b38c 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -112295,9 +112295,8 @@ self: {
+        ];
+        description = "An optimising compiler for a functional, array-oriented language";
+        license = lib.licenses.isc;
+-       hydraPlatforms = lib.platforms.none;
+        mainProgram = "futhark";
+-       broken = true;
++       maintainers = [ lib.maintainers.athas ];
+      }) {};
+ 
+   "futhark-data" = callPackage

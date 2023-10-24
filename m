@@ -1,15 +1,24 @@
-From: "gmemstr" <gmemstr@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] restic: 0.16.0 -> 0.16.1
-Date: Tue, 24 Oct 2023 21:46:05 +0000
-Message-ID: <263223.c1778092928@nixpkgs.nixlore.dev>
-In-Reply-To: <263223@nixpkgs.nixlore.dev>
-References: <263223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] Replace simple activationScripts
+Date: Tue, 24 Oct 2023 21:48:44 +0000
+Message-ID: <263203.rc1370851602@nixpkgs.nixlore.dev>
+In-Reply-To: <263203@nixpkgs.nixlore.dev>
+References: <263203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263223#issuecomment-1778092928
-X-GitHub-Login: gmemstr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263203#discussion_r1370851602
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-d'oh, darn < 1.0 software :p
+> diff --git a/nixos/modules/system/boot/modprobe.nix b/nixos/modules/system/boot/modprobe.nix
+> @@ -58,14 +58,9 @@ with lib;
+>  
+>      environment.systemPackages = [ pkgs.kmod ];
+>  
+> -    system.activationScripts.modprobe = stringAfter ["specialfs"]
+> -      ''
+> -        # Allow the kernel to find our wrapped modprobe (which searches
+
+The comment is probably worth keeping around.

@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.sshfs: 2023.7.0 -> 2023.10.0
-Date: Tue, 24 Oct 2023 20:52:26 +0000
-Message-ID: <263229.patch.092ee73cd1b8@nixpkgs.nixlore.dev>
-In-Reply-To: <263229@nixpkgs.nixlore.dev>
-References: <263229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] livebook: add systemd user service and test
+Date: Tue, 24 Oct 2023 20:53:46 +0000
+Message-ID: <263188.rc1370799087@nixpkgs.nixlore.dev>
+In-Reply-To: <263188.rc1370757267@nixpkgs.nixlore.dev>
+References: <263188@nixpkgs.nixlore.dev> <263188.rc1370757267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263229/commits/092ee73cd1b8eb84eb5b0625990c9bdc317aff3d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263188#discussion_r1370799087
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sshfs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/development/livebook.nix b/nixos/modules/services/development/livebook.nix
+> @@ -0,0 +1,101 @@
+> [...]
+> +      type = types.bool;
+> +      default = false;
+> +      description = lib.mdDoc ''
+> +        Whether to install a user service for Livebook.  Unless
+> +        `enableUserService` is also set, users will have to manually activate
+> +        the service with `systemctl --user enable livebook`.
+> +      '';
+> +    };
 
-diff --git a/pkgs/development/python-modules/sshfs/default.nix b/pkgs/development/python-modules/sshfs/default.nix
-index f1b47d75b8c5..17378c8611a0 100644
---- a/pkgs/development/python-modules/sshfs/default.nix
-+++ b/pkgs/development/python-modules/sshfs/default.nix
-@@ -14,13 +14,13 @@
- 
- buildPythonPackage rec {
-   pname = "sshfs";
--  version = "2023.7.0";
-+  version = "2023.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "fsspec";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-XKBpB3ackquVKsdF8b/45Kaz5Y2ussOl0o0HkD+k9tM=";
-+    hash = "sha256-6MueDHR+jZFDZg4zufEVhBtSwcgDd7KnW9gJp2hDu0A=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+Right! And the thing both of these services have in common is the fact that they are user services. I guess this makes sense only for user services?
+
+On a multi user system, it might be bad to force the service onto every single person by default. But at the same time, I think there are so few multiuser nixos systems that are going to enable this particular service, that it's not be worth worrying about.
+
+If anyone comments on this saying otherwise, I'll be happy to think it over :)

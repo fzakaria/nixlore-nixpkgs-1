@@ -1,121 +1,122 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] python311Packages.cloudpathlib: init at 0.16.0
-Date: Tue, 24 Oct 2023 19:24:34 +0000
-Message-ID: <263210.patch.d4e8ce40f0c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] python311Packages.weasel: init at 0.3.3
+Date: Tue, 24 Oct 2023 19:24:35 +0000
+Message-ID: <263210.patch.2e54e0c0caae@nixpkgs.nixlore.dev>
 In-Reply-To: <263210@nixpkgs.nixlore.dev>
 References: <263210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263210/commits/d4e8ce40f0c04b43d76475c7d7206716c5eeb8ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263210/commits/2e54e0c0caae93cd550bc1714fde7351c7db06c9
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cloudpathlib/default.nix   | 82 +++++++++++++++++++
+ .../python-modules/weasel/default.nix         | 83 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 84 insertions(+)
- create mode 100644 pkgs/development/python-modules/cloudpathlib/default.nix
+ 2 files changed, 85 insertions(+)
+ create mode 100644 pkgs/development/python-modules/weasel/default.nix
 
-diff --git a/pkgs/development/python-modules/cloudpathlib/default.nix b/pkgs/development/python-modules/cloudpathlib/default.nix
+diff --git a/pkgs/development/python-modules/weasel/default.nix b/pkgs/development/python-modules/weasel/default.nix
 new file mode 100644
-index 000000000000..ae22d4bcafbf
+index 000000000000..6b1ffcb31f52
 --- /dev/null
-+++ b/pkgs/development/python-modules/cloudpathlib/default.nix
-@@ -0,0 +1,82 @@
++++ b/pkgs/development/python-modules/weasel/default.nix
+@@ -0,0 +1,83 @@
 +{ lib
 +, buildPythonPackage
 +, pythonOlder
 +, fetchFromGitHub
-+, flit-core
-+, importlib-metadata
-+, typing-extensions
++, setuptools
++, wheel
++, black
 +, cloudpathlib
-+, azure-storage-blob
-+, google-cloud-storage
-+, boto3
-+, psutil
++, confection
++, isort
++, mypy
++, packaging
++, pre-commit
 +, pydantic
++, pytest
++, requests
++, ruff
++, smart-open
++, srsly
++, typer
++, types-requests
++, types-setuptools
++, wasabi
 +, pytestCheckHook
-+, pytest-cases
-+, pytest-cov
-+, pytest-xdist
-+, python-dotenv
-+, shortuuid
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "cloudpathlib";
-+  version = "0.16.0";
++  pname = "weasel";
++  version = "0.3.3";
 +  pyproject = true;
 +
-+  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.6";
 +
 +  src = fetchFromGitHub {
-+    owner = "drivendataorg";
-+    repo = "cloudpathlib";
-+    rev = "v${version}";
-+    hash = "sha256-d4CbzPy3H5HQ4YmSRCRMEYaTpwB7F0Bznd26aKWiHTA=";
++    owner = "explosion";
++    repo = "weasel";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-I8Omrez1wfAbCmr9hivqKN2fNgnFQRGm8OP7lb7YClk=";
 +  };
 +
 +  nativeBuildInputs = [
-+    flit-core
++    setuptools
++    wheel
 +  ];
 +
 +  propagatedBuildInputs = [
-+    importlib-metadata
-+    typing-extensions
++    black
++    cloudpathlib
++    confection
++    isort
++    mypy
++    packaging
++    pre-commit
++    pydantic
++    pytest
++    requests
++    ruff
++    smart-open
++    srsly
++    typer
++    types-requests
++    types-setuptools
++    wasabi
 +  ];
 +
-+  passthru.optional-dependencies = {
-+    all = [
-+      cloudpathlib
-+    ];
-+    azure = [
-+      azure-storage-blob
-+    ];
-+    gs = [
-+      google-cloud-storage
-+    ];
-+    s3 = [
-+      boto3
-+    ];
-+  };
-+
-+  pythonImportsCheck = [ "cloudpathlib" ];
++  pythonImportsCheck = [ "weasel" ];
 +
 +  nativeCheckInputs = [
-+    azure-storage-blob
-+    boto3
-+    google-cloud-storage
-+    psutil
-+    pydantic
 +    pytestCheckHook
-+    pytest-cases
-+    pytest-cov
-+    pytest-xdist
-+    python-dotenv
-+    shortuuid
++  ];
++
++  disabledTests = [
++    # This test requires internet access
++    "test_project_assets"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Python pathlib-style classes for cloud storage services such as Amazon S3, Azure Blob Storage, and Google Cloud Storage";
-+    homepage = "https://github.com/drivendataorg/cloudpathlib";
++    description = "Weasel: A small and easy workflow system";
++    homepage = "https://github.com/explosion/weasel/";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ GaetanLepage ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 60dd73c24a54..2426d45c1884 100644
+index 2426d45c1884..c1fcc0bdba25 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2126,6 +2126,8 @@ self: super: with self; {
+@@ -15492,6 +15492,8 @@ self: super: with self; {
  
-   cloudflare = callPackage ../development/python-modules/cloudflare { };
+   wcwidth = callPackage ../development/python-modules/wcwidth { };
  
-+  cloudpathlib = callPackage ../development/python-modules/cloudpathlib { };
++  weasel = callPackage ../development/python-modules/weasel { };
 +
-   cloudpickle = callPackage ../development/python-modules/cloudpickle { };
+   weasyprint = callPackage ../development/python-modules/weasyprint { };
  
-   cloudscraper = callPackage ../development/python-modules/cloudscraper { };
+   weaviate-client = callPackage ../development/python-modules/weaviate-client { };

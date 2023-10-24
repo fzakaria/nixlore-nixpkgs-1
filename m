@@ -1,81 +1,39 @@
-From: "K900" <me@0upti.me>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] poetry: remove unnecessary overrides, backport upstream patch for build 1.0 compatibility
-Date: Tue, 24 Oct 2023 13:17:36 +0000
-Message-ID: <263139.patch.ed11e1b4c472@nixpkgs.nixlore.dev>
-In-Reply-To: <263139@nixpkgs.nixlore.dev>
-References: <263139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gsound: enable introspection/vala when cross compiled
+Date: Tue, 24 Oct 2023 13:18:21 +0000
+Message-ID: <263107.c1777189290@nixpkgs.nixlore.dev>
+In-Reply-To: <263107@nixpkgs.nixlore.dev>
+References: <263107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263139/commits/ed11e1b4c472c13a5aa661e6208c244b5dd042ac
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263107#issuecomment-1777189290
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../package-management/poetry/default.nix     | 21 +------------------
- .../package-management/poetry/unwrapped.nix   | 10 +++++++++
- 2 files changed, 11 insertions(+), 20 deletions(-)
+Build failures from my side look unrelated (nixos-icons fails to build here):
 
-diff --git a/pkgs/tools/package-management/poetry/default.nix b/pkgs/tools/package-management/poetry/default.nix
-index 4d4a98491cb9..35ca917056cd 100644
---- a/pkgs/tools/package-management/poetry/default.nix
-+++ b/pkgs/tools/package-management/poetry/default.nix
-@@ -1,28 +1,9 @@
--{ lib
--, python3
--, fetchFromGitHub
--, fetchPypi
--}:
-+{ python3 }:
- 
- let
-   python = python3.override {
-     packageOverrides = self: super: {
-       poetry = self.callPackage ./unwrapped.nix { };
--
--      # version overrides required by poetry and its plugins
--      deepdiff = super.deepdiff.overridePythonAttrs (old: rec {
--        doCheck = false;
--      });
--      poetry-core = super.poetry-core.overridePythonAttrs (old: rec {
--        version = "1.7.0";
--        src = fetchFromGitHub {
--          owner = "python-poetry";
--          repo = "poetry-core";
--          rev = version;
--          hash = "sha256-OfY2zc+5CgOrgbiPVnvMdT4h1S7Aek8S7iThl6azmsk=";
--        };
--        patches = [ ];
--      });
-     } // (plugins self);
-   };
- 
-diff --git a/pkgs/tools/package-management/poetry/unwrapped.nix b/pkgs/tools/package-management/poetry/unwrapped.nix
-index dd1305501916..751db3ceec99 100644
---- a/pkgs/tools/package-management/poetry/unwrapped.nix
-+++ b/pkgs/tools/package-management/poetry/unwrapped.nix
-@@ -3,6 +3,7 @@
- , buildPythonPackage
- , pythonOlder
- , fetchFromGitHub
-+, fetchpatch
- , installShellFiles
- , pythonRelaxDepsHook
- , build
-@@ -53,6 +54,15 @@ buildPythonPackage rec {
-     hash = "sha256-/OvYT4Vix1t5Yx/Tx0z3E9L9qJ4OdI4maQqUVl8H524=";
-   };
- 
-+  patches = [
-+    # Backport patch to fix pypa/build 1.0 incompatibility
-+    # FIXME: remove in next release
-+    (fetchpatch {
-+      url = "https://github.com/python-poetry/poetry/commit/a16863d1a448ff91a7cc4e48042d3a8669b78b34.patch";
-+      hash = "sha256-dWa5W1jFS7h5cTgoFy89o1Rbtmyddvme4sus+lld058=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     installShellFiles
-     pythonRelaxDepsHook
+```
+https://cache.nixos.org/fh54a9mjy598cagglf7rzkiqkj1mkyf0.narinfo
+https://cache.nixos.org/nar/0m6fnpxlkcg0y09qa0fxs9kavfakfl19rnhx1ls7v0zsj3vqdlzq.nar.xz
+https://cache.nixos.org/43nglpyy7ippgm99x44wcnw6bzash57f.narinfo
+https://nix-community.cachix.org/43nglpyy7ippgm99x44wcnw6bzash57f.narinfo
+https://tum-dse.cachix.org/43nglpyy7ippgm99x44wcnw6bzash57f.narinfo
+unpacking sources
+unpacking source archive /nix/store/fh54a9mjy598cagglf7rzkiqkj1mkyf0-source
+source root is source
+patching sources
+updateAutotoolsGnuConfigScriptsPhase
+configuring
+no configure script, doing nothing
+building
+build flags: SHELL=/nix/store/lf0wpjrj8yx4gsmw2s3xfl58ixmqk8qa-bash-5.2-p15/bin/bash DESTDIR=/nix/store/43nglpyy7ippgm99x44wcnw6bzash57f-nixos-icons-2021-02-24 prefix=
+make -C icons
+make[1]: Entering directory '/build/source/icons'
+convert -background none -resize 16x16 ../logo/nix-snowflake.svg 16x16/apps/nix-snowflake.png
+convert: time limit exceeded `../logo/nix-snowflake.svg' @ fatal/cache.c/GetImagePixelCache/1707.
+make[1]: *** [Makefile:22: 16x16/apps/nix-snowflake.png] Error 1
+make[1]: Leaving directory '/build/source/icons'
+make: *** [Makefile:14: icons] Error 2
+```

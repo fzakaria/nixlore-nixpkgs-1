@@ -1,29 +1,45 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.ghc: 9.4.6 -> 9.4.7 (backport) [23.05]
-Date: Tue, 24 Oct 2023 02:28:18 +0000
-Message-ID: <263050.rc1369477781@nixpkgs.nixlore.dev>
-In-Reply-To: <263050.patch.63c25dd26685@nixpkgs.nixlore.dev>
-References: <263050@nixpkgs.nixlore.dev> <263050.patch.63c25dd26685@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trust-dns: 0.23.0 -> 0.24.0
+Date: Tue, 24 Oct 2023 02:32:57 +0000
+Message-ID: <263054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263050#discussion_r1369477781
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263054
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-> @@ -375,7 +377,31 @@ in {
-> [...]
-> +      # https://github.com/xattr/xattr/issues/44 and
-> +      # https://github.com/xattr/xattr/issues/55 are solved.
-> +      inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
-> +      # Support range >= 10 && < 14
-> +      buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_12;
-> +      llvmPackages = pkgs.llvmPackages_12;
-> +    };
-> +    ghc94 = ghc947;
+upstream is in the process of renaming to `hickory-dns`. a consequence of this is that the main binary has been renamed from `trust-dns` to `hickory-dns`. see: <https://bluejekyll.github.io/blog/posts/announcing-hickory-dns/>
 
-We generally don't change the default GHC version when backporting versions of GHC to the stable branches, since it has the possibility of breaking Haskell packages that are currently working.
+broader nixpkgs work for the rename (i.e. renaming the service and publishing release notes) is implemented in [this](https://github.com/NixOS/nixpkgs/pull/262268) outstanding PR.
 
-We also have no automated way to easily detect breakages on the stable branches.
+changelog: <https://github.com/bluejekyll/trust-dns/releases/tag/v0.24.0>
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+  - i'm using this patch in production.
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/263054
+base-commit: ad38853459b9e62bffe9af2f326dc5a2933a1666

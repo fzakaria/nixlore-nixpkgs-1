@@ -1,38 +1,46 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_libbap:_2020-11-25_=E2=86=92_2022-07-13?=
-Date: Tue, 24 Oct 2023 19:37:48 +0000
-Message-ID: <263212@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_libbap:_2020-11-25_=E2=86=92_2022-07-13?=
+Date: Tue, 24 Oct 2023 19:37:49 +0000
+Message-ID: <263212.patch.af6873dfa196@nixpkgs.nixlore.dev>
+In-Reply-To: <263212@nixpkgs.nixlore.dev>
+References: <263212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263212/commits/af6873dfa1966185b16e42071c8b75adfddf60cc
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263212
-base-commit: 603d903c9f6aa6b6ebd9d4f9ef41b3ada52e3be6
+ pkgs/development/libraries/libbap/default.nix | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/libraries/libbap/default.nix b/pkgs/development/libraries/libbap/default.nix
+index 0b378c583ad1..ebbf02603cbb 100644
+--- a/pkgs/development/libraries/libbap/default.nix
++++ b/pkgs/development/libraries/libbap/default.nix
+@@ -3,20 +3,15 @@
+ 
+ stdenv.mkDerivation {
+   pname = "libbap";
+-  version = "master-2020-11-25";
++  version = "master-2022-07-13";
+ 
+   src = fetchFromGitHub {
+     owner = "BinaryAnalysisPlatform";
+     repo = "bap-bindings";
+-    rev = "3193cb31e1b1f2455406ea0c819dad9dfa2ba10d";
+-    sha256 = "0m4spva3z6fgbwlg4zq53l5p227dic893q2qq65pvzxyf7k7nmil";
++    rev = "4d324dd794f8e022e8eddecbb2ae2e7b28173947";
++    hash = "sha256-la47HR+i99ueDEWR91YIXGdKflpE1E0qmmJjeowmGSI=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace Makefile.in \
+-      --replace "-linkpkg" "-thread -linkpkg"
+-  '';
+-
+   nativeBuildInputs = [ autoreconfHook which ocaml findlib ];
+   buildInputs = [ bap ctypes ];
+ 

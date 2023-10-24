@@ -1,31 +1,55 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/15] fixup! vulkan-headers: 1.3.261 -> 1.3.268
-Date: Tue, 24 Oct 2023 15:47:55 +0000
-Message-ID: <263169.patch.e6bdaba6dd71@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/15] vulkan-loader: 1.3.261 -> 1.3.268
+Date: Tue, 24 Oct 2023 15:47:56 +0000
+Message-ID: <263169.patch.d11356ac5d7a@nixpkgs.nixlore.dev>
 In-Reply-To: <263169@nixpkgs.nixlore.dev>
 References: <263169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263169/commits/e6bdaba6dd710cf062f6c44010a285783896f603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263169/commits/d11356ac5d7acef6c293a9a15c4122ea64c8fb95
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/vulkan-headers/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/vulkan-loader/default.nix        | 6 +++---
+ .../development/libraries/vulkan-loader/fix-pkgconfig.patch | 4 ++--
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/vulkan-headers/default.nix b/pkgs/development/libraries/vulkan-headers/default.nix
-index dd7d5a8bb513..f6c9dcb953e3 100644
---- a/pkgs/development/libraries/vulkan-headers/default.nix
-+++ b/pkgs/development/libraries/vulkan-headers/default.nix
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/vulkan-loader/default.nix b/pkgs/development/libraries/vulkan-loader/default.nix
+index 6e994eaa78c6..163cea7565c0 100644
+--- a/pkgs/development/libraries/vulkan-loader/default.nix
++++ b/pkgs/development/libraries/vulkan-loader/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "vulkan-loader";
+-  version = "1.3.261";
++  version = "1.3.268.0";
+ 
+   src = fetchFromGitHub {
      owner = "KhronosGroup";
-     repo = "Vulkan-Headers";
-     rev = "vulkan-sdk-${version}";
--    hash = "sha256-eGsGHbJstRe60Wu/DPYsk3FP7sjJf9HIeKXrL7nbZs0=";
-+    hash = "sha256-CDjWTXXnUgj9QaLDNuSVy+wf8If5LehwOZ0t0Fuh2Ro=";
+     repo = "Vulkan-Loader";
+-    rev = "v${version}";
+-    hash = "sha256-5QCVHfvjE98EnL2Dr7g9fdrJAg+np1Q6hgqcuZCWReQ=";
++    rev = "vulkan-sdk-${version}";
++    hash = "sha256-TDn8eVz1fhGfvUiGcxqOk2BN9tuIF5+ssIXtOo3weS0=";
    };
  
-   passthru.updateScript = ./update.sh;
+   patches = [ ./fix-pkgconfig.patch ];
+diff --git a/pkgs/development/libraries/vulkan-loader/fix-pkgconfig.patch b/pkgs/development/libraries/vulkan-loader/fix-pkgconfig.patch
+index 42295a67d466..b9c5e8ad4536 100644
+--- a/pkgs/development/libraries/vulkan-loader/fix-pkgconfig.patch
++++ b/pkgs/development/libraries/vulkan-loader/fix-pkgconfig.patch
+@@ -5,8 +5,8 @@ index 153815577..584b15273 100644
+ @@ -1,7 +1,5 @@
+ -prefix=@CMAKE_INSTALL_PREFIX@
+ -exec_prefix=${prefix}
+--libdir=${exec_prefix}/@CMAKE_INSTALL_REL_LIBDIR_PC@
+--includedir=${prefix}/@CMAKE_INSTALL_REL_INCLUDEDIR_PC@
++-libdir=${exec_prefix}/@CMAKE_INSTALL_LIBDIR_PC@
++-includedir=${prefix}/@CMAKE_INSTALL_INCLUDEDIR_PC@
+ +libdir=@CMAKE_INSTALL_LIBDIR@
+ +includedir=@CMAKE_INSTALL_INCLUDEDIR@
+ 

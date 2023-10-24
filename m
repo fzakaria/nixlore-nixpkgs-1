@@ -1,27 +1,47 @@
-From: "gaykitty" <gaykitty@users.noreply.github.com>
+From: "MathiasSven" <MathiasSven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] Replace simple activationScripts
-Date: Tue, 24 Oct 2023 23:09:47 +0000
-Message-ID: <263203.rc1370915943@nixpkgs.nixlore.dev>
-In-Reply-To: <263203.rc1370859468@nixpkgs.nixlore.dev>
-References: <263203@nixpkgs.nixlore.dev> <263203.rc1370859468@nixpkgs.nixlore.dev>
+Subject: Armagetronad Segmentation fault
+Date: Tue, 24 Oct 2023 23:11:31 +0000
+Message-ID: <263244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263203#discussion_r1370915943
-X-GitHub-Login: gaykitty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263244
+X-GitHub-Login: MathiasSven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/stargazer.nix b/nixos/modules/services/web-servers/stargazer.nix
-> @@ -204,11 +204,9 @@ in
-> [...]
->      # Create default cert store
-> -    system.activationScripts.makeStargazerCertDir =
-> -      lib.optionalAttrs (cfg.store == /var/lib/gemini/certs) ''
-> -        mkdir -p /var/lib/gemini/certs
-> -        chown -R ${cfg.user}:${cfg.group} /var/lib/gemini/certs
-> -      '';
-> +    systemd.tmpfiles.rules = [
-> +      ''d /var/lib/gemini/certs - "${cfg.user}" "${cfg.group}" -''
+### Describe the bug
+Armagetronad no longer runs, I don't remember the last time the game was properly working, but maybe one of its depedencies changed in `nixpkgs` resulting in this. Interestingly, the game still works if you use `valgrind` as in `valgrind armagetronad` in a shell `nix-shell -p valgrind`.
 
-Sounds good! Then this all seems a okay to me.
+Doing `appimage-run ~/Downloads/ArmagetronAdvanced-0.2.9.1.1.AppImage` also works as exptected.
+
+Is this reproducible?
+```bash
+~ ❯ armagetronad
+Internal Error: Internal error in void tMemManager::Remove(memblock*) in tools/tMemManager.cpp:824 :
+        Element is not in this heap!
+Please send a Bug report!
+Segmentation fault (core dumped)
+```
+Note: In most cases, I only get `Segmentation fault (core dumped)` printed to the console
+
+### Notify maintainers
+
+@numinit 
+
+### Metadata
+
+```console
+~ ❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.5.7, NixOS, 23.11 (Tapir), 23.11.20231019.7c9cc5a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.1`
+ - channels(root): `"nixos"`
+ - channels(mathiassven): `"home-manager"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/263244

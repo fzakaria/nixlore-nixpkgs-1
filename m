@@ -1,42 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pmdarima: 2.0.3 -> 2.0.4
-Date: Tue, 24 Oct 2023 15:29:32 +0000
-Message-ID: <263165.patch.0fe33fbc6562@nixpkgs.nixlore.dev>
-In-Reply-To: <263165@nixpkgs.nixlore.dev>
-References: <263165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/release-combined: re-add ZFS to release-combined
+Date: Tue, 24 Oct 2023 15:29:45 +0000
+Message-ID: <263159.rc1370412635@nixpkgs.nixlore.dev>
+In-Reply-To: <263159.patch.43487a4f8083@nixpkgs.nixlore.dev>
+References: <263159@nixpkgs.nixlore.dev> <263159.patch.43487a4f8083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263165/commits/0fe33fbc65626b3781ca2d5d170236076fc3939a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263159#discussion_r1370412635
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pmdarima/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
+> @@ -97,6 +97,7 @@ in rec {
+>          (onSystems ["x86_64-linux"] "nixos.tests.installer.simpleUefiSystemdBoot")
+>          (onSystems ["x86_64-linux"] "nixos.tests.installer.simple")
+>          (onSystems ["x86_64-linux"] "nixos.tests.installer.swraid")
+> +        (onSystems ["x86_64-linux"] "nixos.tests.installer.zfsroot")
 
-diff --git a/pkgs/development/python-modules/pmdarima/default.nix b/pkgs/development/python-modules/pmdarima/default.nix
-index 428511bdca3a..f1d152decc1f 100644
---- a/pkgs/development/python-modules/pmdarima/default.nix
-+++ b/pkgs/development/python-modules/pmdarima/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "pmdarima";
--  version = "2.0.3";
-+  version = "2.0.4";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -24,8 +24,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "alkaline-ml";
-     repo = "pmdarima";
--    rev = "v${version}";
--    hash = "sha256-uX4iZZ2deYqVWnqVZT6J0Djf2pXo7ug4MsOsPkKjvSU=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-LHwPgQRB/vP3hBM8nqafoCrN3ZSRIMWLzqTqDOETOEc=";
-   };
- 
-   nativeBuildInputs = [ cython ];
+why only x86? we should aim to make this work on all of our fully supported systems, e.g. aarch64-linux too IMHO.

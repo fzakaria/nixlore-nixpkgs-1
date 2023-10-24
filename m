@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: `gcc` fails to compile on linux when nixpkgs is configured to cross-compile back to the same system and `libcCross` does not contain `passthru.libgcc`
-Date: Tue, 24 Oct 2023 05:29:52 +0000
-Message-ID: <263040.c1776560972@nixpkgs.nixlore.dev>
-In-Reply-To: <263040@nixpkgs.nixlore.dev>
-References: <263040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logmein-hamachi: fix wrong base address
+Date: Tue, 24 Oct 2023 05:40:34 +0000
+Message-ID: <262973.merged.1698126034@nixpkgs.nixlore.dev>
+In-Reply-To: <262973@nixpkgs.nixlore.dev>
+References: <262973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263040#issuecomment-1776560972
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262973
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(I'm afraid I won't have capacity to work on this issue.)
+Merged into master as a76d914fe778ed748d04f1225a7cf31b3fc80bae.

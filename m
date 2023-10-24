@@ -1,38 +1,76 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] freshrss: 1.21.0 -> 1.22.1
-Date: Tue, 24 Oct 2023 16:02:37 +0000
-Message-ID: <263173.patch.67b0da8f517c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/freshrss: migrate to DATA_PATH
+Date: Tue, 24 Oct 2023 16:02:38 +0000
+Message-ID: <263173.patch.29d41b7fd2cc@nixpkgs.nixlore.dev>
 In-Reply-To: <263173@nixpkgs.nixlore.dev>
 References: <263173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263173/commits/67b0da8f517c8b5acf47ad23eeaab9c8b346d797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263173/commits/29d41b7fd2ccc09a103e401ab00699eb0cdbbd23
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/web-apps/freshrss/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/web-apps/freshrss.nix | 6 +++---
+ pkgs/servers/web-apps/freshrss/default.nix   | 8 --------
+ 2 files changed, 3 insertions(+), 11 deletions(-)
 
+diff --git a/nixos/modules/services/web-apps/freshrss.nix b/nixos/modules/services/web-apps/freshrss.nix
+index ffc05d0e41f8..8b4ea2aa53c9 100644
+--- a/nixos/modules/services/web-apps/freshrss.nix
++++ b/nixos/modules/services/web-apps/freshrss.nix
+@@ -220,7 +220,7 @@ in
+             "catch_workers_output" = true;
+           };
+           phpEnv = {
+-            FRESHRSS_DATA_PATH = "${cfg.dataDir}";
++            DATA_PATH = "${cfg.dataDir}";
+           };
+         };
+       };
+@@ -267,7 +267,7 @@ in
+             WorkingDirectory = cfg.package;
+           };
+           environment = {
+-            FRESHRSS_DATA_PATH = cfg.dataDir;
++            DATA_PATH = cfg.dataDir;
+           };
+ 
+           script =
+@@ -302,7 +302,7 @@ in
+         wantedBy = [ "multi-user.target" ];
+         startAt = "*:0/5";
+         environment = {
+-          FRESHRSS_DATA_PATH = cfg.dataDir;
++          DATA_PATH = cfg.dataDir;
+         };
+         serviceConfig = defaultServiceConfig //{
+           ExecStart = "${cfg.package}/app/actualize_script.php";
 diff --git a/pkgs/servers/web-apps/freshrss/default.nix b/pkgs/servers/web-apps/freshrss/default.nix
-index 2aa727ca2d14..59eb56bcb830 100644
+index 59eb56bcb830..8a8502ad823b 100644
 --- a/pkgs/servers/web-apps/freshrss/default.nix
 +++ b/pkgs/servers/web-apps/freshrss/default.nix
-@@ -8,13 +8,13 @@
+@@ -26,12 +26,6 @@ stdenvNoCC.mkDerivation rec {
+   # There's nothing to build.
+   dontBuild = true;
  
- stdenvNoCC.mkDerivation rec {
-   pname = "FreshRSS";
--  version = "1.21.0";
-+  version = "1.22.1";
+-  # the data folder is no in this package and thereby declared by an env-var
+-  overrideConfig = pkgs.writeText "constants.local.php" ''
+-    <?php
+-      define('DATA_PATH', getenv('FRESHRSS_DATA_PATH'));
+-  '';
+-
+   postPatch = ''
+     patchShebangs cli/*.php app/actualize_script.php
+   '';
+@@ -39,8 +33,6 @@ stdenvNoCC.mkDerivation rec {
+   installPhase = ''
+     mkdir -p $out
+     cp -vr * $out/
+-
+-    cp $overrideConfig $out/constants.local.php
+   '';
  
-   src = fetchFromGitHub {
-     owner = "FreshRSS";
-     repo = "FreshRSS";
-     rev = version;
--    hash = "sha256-0+fMZ5ps0CkBbS+fcxlYrrkQi28tmrKTyl3kPuofqyI=";
-+    hash = "sha256-e4+ZkhncgDIWE5NH2eYun2FeWxz1suM//6T6P3V4nQU=";
-   };
- 
-   passthru.tests = {
+   meta = with lib; {

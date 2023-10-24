@@ -1,41 +1,33 @@
-From: "Leona Maroni" <lm@flyingcircus.io>
+From: "Tobias Stenzel" <ts@flyingcircus.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] maintainers/teams: add flyingcircus
-Date: Tue, 24 Oct 2023 14:56:03 +0000
-Message-ID: <263156.patch.a7e0b90535db@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] maintainers/teams: flyingcircus ctheune -> theuni
+Date: Tue, 24 Oct 2023 14:56:04 +0000
+Message-ID: <263156.patch.041b1c9ba785@nixpkgs.nixlore.dev>
 In-Reply-To: <263156@nixpkgs.nixlore.dev>
 References: <263156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263156/commits/a7e0b90535dbe55c5f32cf4fe5a18e6899509a44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263156/commits/041b1c9ba785d1324027060b6f6088b2a130a430
 X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a79571beca0ba89f184262947fc18e5121f56739)
+Fixes a mistake in the original commit a7e0b90535dbe55c5f32cf4fe5a18e6899509a44.
+`ctheune` is actually `theuni` in the maintainers list.
 ---
- maintainers/team-list.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ maintainers/team-list.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index f6bc11915e20..308da03cd9e1 100644
+index 308da03cd9e1..b2ab74d468fa 100644
 --- a/maintainers/team-list.nix
 +++ b/maintainers/team-list.nix
-@@ -272,6 +272,17 @@ with lib.maintainers; {
-     enableFeatureFreezePing = true;
-   };
- 
-+  flyingcircus = {
-+    # Verify additions by approval of an already existing member of the team.
-+    members = [
-+      ctheune
-+      dpausp
-+      leona
-+    ];
-+    scope = "Team for Flying Circus employees who collectively maintain packages.";
-+    shortName = "Flying Circus employees";
-+  };
-+
-   freedesktop = {
-     members = [ ];
-     scope = "Maintain Freedesktop.org packages for graphical desktop.";
+@@ -275,7 +275,7 @@ with lib.maintainers; {
+   flyingcircus = {
+     # Verify additions by approval of an already existing member of the team.
+     members = [
+-      ctheune
++      theuni
+       dpausp
+       leona
+     ];

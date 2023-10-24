@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Schweber" <Schweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poetry: remove unnecessary overrides, backport upstream patch for build 1.0 compatibility
-Date: Tue, 24 Oct 2023 18:02:23 +0000
-Message-ID: <263139.c1777753365@nixpkgs.nixlore.dev>
-In-Reply-To: <263139@nixpkgs.nixlore.dev>
-References: <263139@nixpkgs.nixlore.dev>
+Subject: Re: oculante: GLib-GIO-ERROR **: 18:06:07.730: No GSettings schemas are installed on the system
+Date: Tue, 24 Oct 2023 18:05:12 +0000
+Message-ID: <263176.c1777757523@nixpkgs.nixlore.dev>
+In-Reply-To: <263176@nixpkgs.nixlore.dev>
+References: <263176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263139#issuecomment-1777753365
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263176#issuecomment-1777757523
+X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would have to be a separate PR now. Maybe we should just wait for the next release and do it then?
+I don't know what settings are relevant as an answer to your question. I'm using gtk programs etc. without issues and wanted to convey that i don't have KDE or Gnome desktop installed so there might be something missing that is already installed by default on many systems.
+
+I've set
+```
+  programs.hyprland.enable = true;

@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.google-cloud-trace: 1.11.2 -> 1.11.3
-Date: Tue, 24 Oct 2023 01:58:26 +0000
-Message-ID: <262950.merged.1698112706@nixpkgs.nixlore.dev>
-In-Reply-To: <262950@nixpkgs.nixlore.dev>
-References: <262950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aioapns: 3.0 -> 3.1
+Date: Tue, 24 Oct 2023 01:59:49 +0000
+Message-ID: <262932.r1693807069@nixpkgs.nixlore.dev>
+In-Reply-To: <262932@nixpkgs.nixlore.dev>
+References: <262932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262932#pullrequestreview-1693807069
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f1cf318ced505e7fb21ed17f8a2ad78f4291620.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

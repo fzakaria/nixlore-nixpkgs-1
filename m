@@ -1,38 +1,54 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] guile-avahi: fix cross
-Date: Tue, 24 Oct 2023 09:59:24 +0000
-Message-ID: <263102.patch.fe69b53fa795@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] guile-gnutls: fix cross
+Date: Tue, 24 Oct 2023 09:59:25 +0000
+Message-ID: <263102.patch.4d2590533ed4@nixpkgs.nixlore.dev>
 In-Reply-To: <263102@nixpkgs.nixlore.dev>
 References: <263102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263102/commits/fe69b53fa7957406c373cd88750b5eec7a6389a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263102/commits/4d2590533ed4cd748c904545422a7b00850fd62c
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gu/guile-avahi/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../development/guile-modules/guile-gnutls/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gu/guile-avahi/package.nix b/pkgs/by-name/gu/guile-avahi/package.nix
-index 3ad6ff9dd2c3..c75d4ee0f079 100644
---- a/pkgs/by-name/gu/guile-avahi/package.nix
-+++ b/pkgs/by-name/gu/guile-avahi/package.nix
-@@ -3,6 +3,7 @@
- , fetchgit
- , avahi
- , gmp
+diff --git a/pkgs/development/guile-modules/guile-gnutls/default.nix b/pkgs/development/guile-modules/guile-gnutls/default.nix
+index ae666077bf8f..952d2558d050 100644
+--- a/pkgs/development/guile-modules/guile-gnutls/default.nix
++++ b/pkgs/development/guile-modules/guile-gnutls/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchurl
 +, buildPackages
- , autoreconfHook
- , pkg-config
- , texinfo
-@@ -20,6 +21,7 @@ stdenv.mkDerivation rec {
-   };
+ , gnutls
+ , guile
+ , libtool
+@@ -19,16 +20,21 @@ stdenv.mkDerivation rec {
  
    strictDeps = true;
-+  depsBuildBuild = [ buildPackages.stdenv.cc ];
-   nativeBuildInputs = [ autoreconfHook guile pkg-config texinfo ];
-   buildInputs = [ guile ];
-   propagatedBuildInputs = [ avahi gmp ];
+ 
++  depsBuildBuild = [
++    buildPackages.stdenv.cc
++  ];
++
+   nativeBuildInputs = [
++    gnutls
+     guile
++    libtool
++    texinfo
+     pkg-config
+   ];
+ 
+   buildInputs = [
+     gnutls
+     guile
+-    libtool
+-    texinfo
+   ];
+ 
+   configureFlags = [

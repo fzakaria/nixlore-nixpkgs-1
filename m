@@ -1,40 +1,98 @@
-From: "dmytrokyrychuk" <dmytrokyrychuk@users.noreply.github.com>
+From: "Dmytro Kyrychuk" <dmytro@kyrych.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fishnet: 2.5.1 -> 2.7.1
-Date: Tue, 24 Oct 2023 23:39:36 +0000
-Message-ID: <263247@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fishnet: 2.5.1 -> 2.7.1
+Date: Tue, 24 Oct 2023 23:39:37 +0000
+Message-ID: <263247.patch.30a04f134941@nixpkgs.nixlore.dev>
+In-Reply-To: <263247@nixpkgs.nixlore.dev>
+References: <263247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263247/commits/30a04f134941de8af07757bd94f856cc288c653b
 X-GitHub-Login: dmytrokyrychuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263247
-base-commit: 16920f9fe9bfe247a38c3f3c781683324c122e48
+ pkgs/servers/fishnet/Cargo.lock.patch | 13 -------------
+ pkgs/servers/fishnet/default.nix      | 25 ++++++++++++-------------
+ 2 files changed, 12 insertions(+), 26 deletions(-)
+ delete mode 100644 pkgs/servers/fishnet/Cargo.lock.patch
+
+diff --git a/pkgs/servers/fishnet/Cargo.lock.patch b/pkgs/servers/fishnet/Cargo.lock.patch
+deleted file mode 100644
+index 7929eeee088e..000000000000
+--- a/pkgs/servers/fishnet/Cargo.lock.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/Cargo.lock b/Cargo.lock
+-index 963e40e..fb76d78 100644
+---- a/Cargo.lock
+-+++ b/Cargo.lock
+-@@ -230,7 +230,7 @@ dependencies = [
+-
+- [[package]]
+- name = "fishnet"
+--version = "2.5.1-dev"
+-+version = "2.5.1"
+- dependencies = [
+-  "arrayvec",
+-  "atty",
+\ No newline at end of file
+diff --git a/pkgs/servers/fishnet/default.nix b/pkgs/servers/fishnet/default.nix
+index 10695e54781f..6a808080517b 100644
+--- a/pkgs/servers/fishnet/default.nix
++++ b/pkgs/servers/fishnet/default.nix
+@@ -6,21 +6,21 @@
+ }:
+ 
+ let
+-  nnueFile = "nn-13406b1dcbe0.nnue";
++  nnueFile = "nn-5af11540bbfe.nnue";
+   nnue = fetchurl {
+     url = "https://tests.stockfishchess.org/api/nn/${nnueFile}";
+-    sha256 = "sha256-E0BrHcvgo238XgfaUdjbOLekXX2kMHjsJadiTCuDI28=";
++    hash = "sha256-WvEVQLv+/LVOOMXdAAyrS0ad+nWZodVb5dJyLCCokps=";
+   };
+ in
+ rustPlatform.buildRustPackage rec {
+   pname = "fishnet";
+-  version = "2.5.1";
++  version = "2.7.1";
+ 
+   src = fetchFromGitHub {
+-    owner = "niklasf";
++    owner = "lichess-org";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-nVRG60sSpTqfqhCclvWoeyHR0+oO1Jn1PgftigDGq5c=";
++    hash = "sha256-q73oGQYSWx1aFy9IvbGpecOoc0wLEY2IzJH9GufnvCs=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -29,19 +29,18 @@ rustPlatform.buildRustPackage rec {
+     cp -v '${nnue}' 'Fairy-Stockfish/src/${nnueFile}'
+   '';
+ 
+-  cargoSha256 = "sha256-BJK7M/pjHRj74xoeciavhkK2YRpeogkELIuXetX73so=";
++  # Copying again bacause the file is deleted during build.
++  postBuild = ''
++    cp -v '${nnue}' 'Stockfish/src/${nnueFile}'
++  '';
+ 
+-  # TODO: Cargo.lock is out of date, so fix it. Likely not necessary anymore in
+-  # the next update.
+-  cargoPatches = [
+-    ./Cargo.lock.patch
+-  ];
++  cargoHash = "sha256-NO3u2ZXSiDQnZ/FFZLOtTnQoGMyN9pSI4sqGIXtjEcI=";
+ 
+   meta = with lib; {
+     description = "Distributed Stockfish analysis for lichess.org";
+-    homepage = "https://github.com/niklasf/fishnet";
++    homepage = "https://github.com/lichess-org/fishnet";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ tu-maurice ];
+-    platforms = [ "x86_64-linux" ];
++    platforms = [ "aarch64-linux" "x86_64-linux" ];
+   };
+ }

@@ -1,80 +1,96 @@
 From: "Henry Hiles" <henry@henryhiles.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.mpris-server: init at 0.4.2
-Date: Tue, 24 Oct 2023 22:57:51 +0000
-Message-ID: <263242.patch.d9b8f117c6be@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] monophony: init at 2.3.1
+Date: Tue, 24 Oct 2023 22:57:52 +0000
+Message-ID: <263242.patch.14ff056b465b@nixpkgs.nixlore.dev>
 In-Reply-To: <263242@nixpkgs.nixlore.dev>
 References: <263242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263242/commits/d9b8f117c6be4d6f660f5ba6b690845f2e74af8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263242/commits/14ff056b465b4591bd636d940cbca521acd710b3
 X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mpris-server/default.nix   | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/mpris-server/default.nix
+ pkgs/by-name/mo/monophony/package.nix | 71 +++++++++++++++++++++++++++
+ 1 file changed, 71 insertions(+)
+ create mode 100644 pkgs/by-name/mo/monophony/package.nix
 
-diff --git a/pkgs/development/python-modules/mpris-server/default.nix b/pkgs/development/python-modules/mpris-server/default.nix
+diff --git a/pkgs/by-name/mo/monophony/package.nix b/pkgs/by-name/mo/monophony/package.nix
 new file mode 100644
-index 000000000000..783fc6aab959
+index 000000000000..eecbbca3b3f2
 --- /dev/null
-+++ b/pkgs/development/python-modules/mpris-server/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/by-name/mo/monophony/package.nix
+@@ -0,0 +1,71 @@
 +{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, emoji
-+, pydbus
-+, pygobject3
-+, unidecode
-+, setuptools
++, fetchFromGitLab
++, python3Packages
++, wrapGAppsHook4
++, gst_all_1
++, gobject-introspection
++, yt-dlp
++, libadwaita
++, libsoup_3
++, glib-networking
 +}:
-+buildPythonPackage rec {
-+  pname = "mpris-server";
-+  version = "0.4.2";
-+  pyproject = true;
++python3Packages.buildPythonApplication rec {
++  pname = "monophony";
++  version = "2.3.1";
++  format = "other";
 +
-+  src = fetchPypi {
-+    pname = "mpris_server";
-+    inherit version;
-+    hash = "sha256-p3nM80fOMtRmeKvOXuX40Fu9xH8gPgYyneXbUS678fE=";
++  sourceRoot = "source/source";
++  src = fetchFromGitLab {
++    owner = "zehkira";
++    repo = "monophony";
++    rev = "v${version}";
++    hash = "sha256-dpRTHsujaIwzgr+qY5LC9xtXz40g3akdpEiHuxiilZM=";
 +  };
 +
-+  nativeBuildInputs = [ setuptools ];
-+
-+  propagatedBuildInputs = [
-+    emoji
-+    pydbus
++  pythonPath = with python3Packages; [
++    mpris-server
 +    pygobject3
-+    unidecode
++    ytmusicapi
 +  ];
 +
-+  pythonImportsCheck = [ "mpris_server" ];
++  nativeBuildInputs = [
++    python3Packages.nuitka
++    gobject-introspection
++    wrapGAppsHook4
++  ];
 +
-+  # upstream has no tests
-+  doCheck = false;
++  buildInputs =
++    [
++      libadwaita
++      # needed for gstreamer https
++      libsoup_3
++      glib-networking
++    ]
++    ++ (with gst_all_1; [
++      gst-plugins-base
++      gst-plugins-good
++      gstreamer
++    ]);
++
++  installFlags = [ "prefix=$(out)" ];
++
++  preFixup = ''
++    buildPythonPath "$pythonPath"
++    gappsWrapperArgs+=(
++      --prefix PYTHONPATH : "$program_PYTHONPATH"
++      --prefix PATH : "${lib.makeBinPath [yt-dlp]}"
++      # needed for gstreamer https
++      --prefix LD_LIBRARY_PATH : "${libsoup_3.out}/lib"
++    )
++  '';
 +
 +  meta = with lib; {
-+    description = "Publish a MediaPlayer2 MPRIS device to D-Bus";
-+    homepage = "https://pypi.org/project/mpris-server/";
-+    license = licenses.agpl3Only;
++    homepage = "https://gitlab.com/zehkira/monophony";
++    description = "Linux app for streaming music from YouTube";
++    longDescription = "Monophony is a free and open source Linux app for streaming music from YouTube. It has no ads and does not require an account.";
++    license = licenses.agpl3Plus;
++    mainProgram = "monophony";
++    platforms = platforms.linux;
 +    maintainers = with maintainers; [ quadradical ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0020c04143aa..d43be84ba34e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7039,6 +7039,8 @@ self: super: with self; {
- 
-   mpmath = callPackage ../development/python-modules/mpmath { };
- 
-+  mpris-server = callPackage ../development/python-modules/mpris-server { };
-+
-   mpv = callPackage ../development/python-modules/mpv {
-     inherit (pkgs) mpv;
-   };

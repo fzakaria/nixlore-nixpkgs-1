@@ -1,25 +1,28 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polkadot: 1.1.0 -> 1.2.0
-Date: Tue, 24 Oct 2023 08:12:43 +0000
-Message-ID: <262774.rc1369780110@nixpkgs.nixlore.dev>
-In-Reply-To: <262774.rc1367939893@nixpkgs.nixlore.dev>
-References: <262774@nixpkgs.nixlore.dev> <262774.rc1367939893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunshine: 0.20.0 -> 0.21.0
+Date: Tue, 24 Oct 2023 08:14:03 +0000
+Message-ID: <262591.rc1369781840@nixpkgs.nixlore.dev>
+In-Reply-To: <262591.patch.df1b52eda2f6@nixpkgs.nixlore.dev>
+References: <262591@nixpkgs.nixlore.dev> <262591.patch.df1b52eda2f6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262774#discussion_r1369780110
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262591#discussion_r1369781840
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/polkadot/default.nix b/pkgs/applications/blockchains/polkadot/default.nix
-> @@ -61,9 +61,7 @@ rustPlatform.buildRustPackage rec {
->      rustc-wasm32.llvmPackages.lld
->    ];
->  
-> -  buildInputs = [
-> -    rust-jemalloc-sys-unprefixed
+> diff --git a/pkgs/servers/sunshine/default.nix b/pkgs/servers/sunshine/default.nix
+> @@ -109,13 +102,25 @@ stdenv.mkDerivation rec {
+> [...]
+> +    libxkbcommon
+> +    libepoxy
+>      libva
+>      libvdpau
+>      numactl
+>      mesa
+>      amf-headers
+> +    intel-media-sdk
 
-OK, and should there be some mention of why it uses the `-unprefixed` version? Or not necessary?
-
-I can't tell from [the README](https://github.com/tikv/jemallocator/blob/417d62bc976aec34ec729bd391cb66f837bd0eb8/jemalloc-sys/README.md?plain=1#L72) if prefixing is enabled by default, but it doesn't seem to be explicitly enabled in the polkadot crate.
+```suggestion
+```

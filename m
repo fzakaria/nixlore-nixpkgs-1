@@ -1,12 +1,12 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] nixos/bitcraze: init, cfclient: init at 2023.6
-Date: Tue, 24 Oct 2023 13:41:45 +0000
-Message-ID: <263132.rc1370175285@nixpkgs.nixlore.dev>
+Date: Tue, 24 Oct 2023 13:42:41 +0000
+Message-ID: <263132.rc1370176760@nixpkgs.nixlore.dev>
 In-Reply-To: <263132.patch.81f38bc2c3c8@nixpkgs.nixlore.dev>
 References: <263132@nixpkgs.nixlore.dev> <263132.patch.81f38bc2c3c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263132#discussion_r1370175285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263132#discussion_r1370176760
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,12 @@ Content-Transfer-Encoding: 8bit
 > +in
 > +{
 
-This module feels a bit small. That isn't a problem in and of itself, but is there nothing else useful it could or should do? Like, would it make sense to add `cfclient` to `environment.packages` on `enable` for example?
+nit: what's up with the formatting here?
+
+```suggestion
+{ config, lib, pkgs, ... }:
+let
+  cfg = config.hardware.bitcraze;
+in
+{
+```

@@ -1,19 +1,30 @@
-From: "lromor" <lromor@users.noreply.github.com>
+From: "LamprosPitsillos" <LamprosPitsillos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdicom: init at 1.0.5
-Date: Tue, 24 Oct 2023 20:00:50 +0000
-Message-ID: <263214.c1777947099@nixpkgs.nixlore.dev>
-In-Reply-To: <263214@nixpkgs.nixlore.dev>
-References: <263214@nixpkgs.nixlore.dev>
+Subject: Calibre crashes xdg-wayland-hyprland-portal
+Date: Tue, 24 Oct 2023 20:03:24 +0000
+Message-ID: <263220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263214#issuecomment-1777947099
-X-GitHub-Login: lromor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263220
+X-GitHub-Login: LamprosPitsillos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 263214` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
+`Calibre` version in unstable crashes `xdg-wayland-portal-hyprland` in unstable.
 
-  1 package built:
+https://github.com/hyprwm/xdg-desktop-portal-hyprland/issues/121#issuecomment-1776214291
 
-- libdicom
+```
+❯ nix-info -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.58, NixOS, 23.11 (Tapir), 23.11.20231019.7c9cc5a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.1`
+ - channels(root): `"nixos-23.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/263220

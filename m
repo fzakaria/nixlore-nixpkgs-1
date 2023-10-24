@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/openssh: use dashes for hostnames
-Date: Tue, 24 Oct 2023 14:20:58 +0000
-Message-ID: <263131.c1777322134@nixpkgs.nixlore.dev>
-In-Reply-To: <263131@nixpkgs.nixlore.dev>
-References: <263131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.cffi: 1.15.1 -> 1.16.0
+Date: Tue, 24 Oct 2023 14:23:25 +0000
+Message-ID: <263113.merged.1698157405@nixpkgs.nixlore.dev>
+In-Reply-To: <263113@nixpkgs.nixlore.dev>
+References: <263113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263131#issuecomment-1777322134
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263113
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test openssh
+Merged into staging as 9dab6af9665fd8fdee8b1a840cb81cc4f8117bae.

@@ -1,32 +1,20 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elpa: disable tests, when bulding with CUDA
-Date: Tue, 24 Oct 2023 16:05:48 +0000
-Message-ID: <263174.patch.3f31d4b11be5@nixpkgs.nixlore.dev>
-In-Reply-To: <263174@nixpkgs.nixlore.dev>
-References: <263174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btcpayserver: 1.11.6 -> 1.11.7
+Date: Tue, 24 Oct 2023 16:08:59 +0000
+Message-ID: <263148.r1695330223@nixpkgs.nixlore.dev>
+In-Reply-To: <263148@nixpkgs.nixlore.dev>
+References: <263148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263174/commits/3f31d4b11be5975b303d66a3d75605793901fb8e
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263148#pullrequestreview-1695330223
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CUDA tests will not run in the sandbox or in absence of a GPU
----
- pkgs/development/libraries/elpa/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/elpa/default.nix b/pkgs/development/libraries/elpa/default.nix
-index 810e04d3a377..0967ba113f8d 100644
---- a/pkgs/development/libraries/elpa/default.nix
-+++ b/pkgs/development/libraries/elpa/default.nix
-@@ -78,7 +78,7 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  doCheck = true;
-+  doCheck = !enableCuda;
- 
-   nativeCheckInputs = [ mpiCheckPhaseHook openssh ];
-   preCheck = ''
+- [x] `refetch=1 pkgs/applications/blockchains/btcpayserver/update.sh` produces the same content as this PR.
+- [x] Pkgs `btcpayserver`, `btcpayserver-altcoins` build on `x86_64-linux`
+
+Reviewed-by: erikarvstedt <erikarvstedt@users.noreply.github.com>

@@ -1,26 +1,151 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] make-derivation.nix: lib.warn if drv.__spliced missing
-Date: Tue, 24 Oct 2023 07:06:05 +0000
-Message-ID: <263082@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] targetPackages_bintools: give it a top-level entry
+Date: Tue, 24 Oct 2023 07:06:06 +0000
+Message-ID: <263082.patch.596a57d585ce@nixpkgs.nixlore.dev>
+In-Reply-To: <263082@nixpkgs.nixlore.dev>
+References: <263082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263082/commits/596a57d585cedfe6656b5f409bac04cdb0ad9cbd
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should wait until after 23.11, but I'd like to try to merge it fairly promptly thereafter.
+In order to avoid setting off the unspliced-dependency check, we
+need to make sure that the targetPackages.stdenv.cc.bintools used by
+gcc gets spliced.  In order for it to be spliced, it needs a
+top-level entry in all-packages.nix.  Therefore, this commit adds one.
 
-Right now when an unspliced package appears as a dependency, we just silently do the wrong thing, cross our fingers, and hope for the best.  This is the reason why troubleshooting cross compilation is such a headache.
-
-This PR adds a `lib.warn` for this situation *when cross compiling*.  So we still do the wrong thing, but at least we tell the user that something is probably wrong.  The warning will also cause CI to fail.  I fixed about a dozen of these failures.  The `list-of-shame` provides an escape hatch for urgent situations.
-
-The `list-of-shame` currently has (about) two dozen of these splicing failures; these are ignored in order to get CI to pass.  The idea is to get a check like this in place **to prevent even more of these bugs from occurring** while we work to eliminate the ones that are already there.  Since `lib.warn` causes CI failures this will prevent people from introducing any more of these bugs (or else force them to add their stinky deeds to the list of shame).
-
-- [x] CI passes
-- [x] No mass rebuild (14 packages rebuilt, due to fixing splice failures)
-
+This also causes us to stop abusing targetPackages to access the
+linker, which is a good thing.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263082
-base-commit: b40035f472667e9e56805338f2577db2e1f5ca9e
+ .../compilers/gcc/common/configure-flags.nix          |  6 +++---
+ .../development/compilers/gcc/common/dependencies.nix |  6 +++---
+ pkgs/development/compilers/gcc/default.nix            |  5 +++--
+ pkgs/top-level/all-packages.nix                       | 11 +++++++++--
+ 4 files changed, 18 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/compilers/gcc/common/configure-flags.nix b/pkgs/development/compilers/gcc/common/configure-flags.nix
+index cbe38f1127f3..a066b9eeeb0b 100644
+--- a/pkgs/development/compilers/gcc/common/configure-flags.nix
++++ b/pkgs/development/compilers/gcc/common/configure-flags.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv
+-, targetPackages
++, targetPackages_bintools
+ 
+ , withoutTargetLibc, libcCross
+ , threadsCross
+@@ -56,8 +56,8 @@ let
+   crossConfigureFlags =
+     # Ensure that -print-prog-name is able to find the correct programs.
+     [
+-      "--with-as=${if targetPackages.stdenv.cc.bintools.isLLVM then binutils else targetPackages.stdenv.cc.bintools}/bin/${targetPlatform.config}-as"
+-      "--with-ld=${targetPackages.stdenv.cc.bintools}/bin/${targetPlatform.config}-ld"
++      "--with-as=${if targetPackages_bintools.isLLVM then binutils else targetPackages_bintools}/bin/${targetPlatform.config}-as"
++      "--with-ld=${targetPackages_bintools}/bin/${targetPlatform.config}-ld"
+     ]
+     ++ (if withoutTargetLibc then [
+       "--disable-libssp"
+diff --git a/pkgs/development/compilers/gcc/common/dependencies.nix b/pkgs/development/compilers/gcc/common/dependencies.nix
+index a38cdcb9e20f..99a50305fe4a 100644
+--- a/pkgs/development/compilers/gcc/common/dependencies.nix
++++ b/pkgs/development/compilers/gcc/common/dependencies.nix
+@@ -2,7 +2,6 @@
+ , stdenv
+ , version
+ , buildPackages
+-, targetPackages
+ , texinfo
+ , which
+ , gettext
+@@ -12,6 +11,7 @@
+ , gmp
+ , mpfr
+ , libmpc
++, targetPackages_bintools
+ , libucontext ? null
+ , libxcrypt ? null
+ , cloog ? null
+@@ -62,7 +62,7 @@ in
+   depsBuildTarget =
+     (
+       if hostPlatform == buildPlatform then [
+-        targetPackages.stdenv.cc.bintools # newly-built gcc will be used
++        targetPackages_bintools # newly-built gcc will be used
+       ] else assert targetPlatform == hostPlatform; [
+         # build != host == target
+         stdenv.cc
+@@ -77,7 +77,7 @@ in
+   ]
+   ++ optionals (lib.versionAtLeast version "10") [ libxcrypt ]
+   ++ [
+-    targetPackages.stdenv.cc.bintools # For linking code at run-time
++    targetPackages_bintools # For linking code at run-time
+   ]
+   ++ optionals (lib.versionOlder version "5" && cloog != null) [ cloog ]
+   ++ optionals (isl != null) [ isl ]
+diff --git a/pkgs/development/compilers/gcc/default.nix b/pkgs/development/compilers/gcc/default.nix
+index 01f172513080..a6c8a5fec5ef 100644
+--- a/pkgs/development/compilers/gcc/default.nix
++++ b/pkgs/development/compilers/gcc/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, targetPackages, fetchurl, fetchpatch, noSysDirs
++{ lib, stdenv, fetchurl, fetchpatch, noSysDirs
+ , langC ? true, langCC ? true, langFortran ? false
+ , langAda ? false
+ , langObjC ? stdenv.targetPlatform.isDarwin
+@@ -14,6 +14,7 @@
+ , texinfo ? null
+ , perl ? null # optional, for texi2pod (then pod2man)
+ , gmp, mpfr, libmpc, gettext, which, patchelf, binutils
++, targetPackages_bintools
+ , isl ? null # optional, for the Graphite optimization framework.
+ , zlib ? null
+ , libucontext ? null
+@@ -173,7 +174,7 @@ let inherit version;
+         reproducibleBuild
+         staticCompiler
+         stdenv
+-        targetPackages
++        targetPackages_bintools
+         texinfo
+         threadsCross
+         which
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3712806cf012..c69024a7fec3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15948,6 +15948,10 @@ with pkgs;
+     then overrideCC stdenv buildPackages.llvmPackages.clangNoLibc
+     else gccCrossLibcStdenv;
+ 
++  # This needs to have a top-level entry here in all-packages.nix in
++  # order to be spliced.
++  targetPackages_bintools = targetPackages.stdenv.cc.bintools;
++
+   # The GCC used to build libc for the target platform. Normal gccs will be
+   # built with, and use, that cross-compiled libc.
+   gccWithoutTargetLibc = assert stdenv.targetPlatform != stdenv.hostPlatform; let
+@@ -15966,7 +15970,7 @@ with pkgs;
+         withoutTargetLibc = true;
+         langCC = false;
+         libcCross = libcCross1;
+-        targetPackages.stdenv.cc.bintools = binutilsNoLibc;
++        targetPackages_bintools = __splicedPackages.binutilsNoLibc;
+         enableShared =
+           stdenv.targetPlatform.hasSharedLibraries
+ 
+@@ -18630,7 +18634,10 @@ with pkgs;
+       enableGold = false;
+     };
+   });
+-  binutilsNoLibc = wrapBintoolsWith {
++  binutilsNoLibc =
++    # this `if..then null else` is an ugly hack to prevent infinite recursion
++    if stdenv.hostPlatform == stdenv.targetPlatform then null else
++    wrapBintoolsWith {
+     bintools = binutils-unwrapped;
+     libc = preLibcCrossHeaders;
+   };

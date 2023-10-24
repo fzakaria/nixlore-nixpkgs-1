@@ -1,42 +1,19 @@
-From: "Arseniy Zorin" <a.zorin@cs.money>
+From: "Trundle" <Trundle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glab: 1.33.0 -> 1.34.0
-Date: Tue, 24 Oct 2023 15:28:13 +0000
-Message-ID: <263164.patch.721ba0839b44@nixpkgs.nixlore.dev>
-In-Reply-To: <263164@nixpkgs.nixlore.dev>
-References: <263164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi: 3.72.2 -> 3.89.0
+Date: Tue, 24 Oct 2023 15:29:03 +0000
+Message-ID: <263085.r1695169453@nixpkgs.nixlore.dev>
+In-Reply-To: <263085@nixpkgs.nixlore.dev>
+References: <263085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263164/commits/721ba0839b4418d36e805693316bf15a9921d633
-X-GitHub-Login: wrbbz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263085#pullrequestreview-1695169453
+X-GitHub-Login: Trundle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/glab/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Thank you for doing this! It's been on my list for a while, but I haven't had the time to look into the test failures, so this is much appreciated.
 
-diff --git a/pkgs/applications/version-management/glab/default.nix b/pkgs/applications/version-management/glab/default.nix
-index 833bd1523d1d..723f4c59e3fc 100644
---- a/pkgs/applications/version-management/glab/default.nix
-+++ b/pkgs/applications/version-management/glab/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "glab";
--  version = "1.33.0";
-+  version = "1.34.0";
- 
-   src = fetchFromGitLab {
-     owner = "gitlab-org";
-     repo = "cli";
-     rev = "v${version}";
--    hash = "sha256-sBovwqL+3UmOdGf5pnAVzAiAbu69PJi7YhfcJqdejTY=";
-+    hash = "sha256-YMiT1eJyBwKKFxonQCAu7st+JoU/YLpxKCcMfs/sZ1U=";
-   };
- 
--  vendorHash = "sha256-HiU6Kx/du8QLNKUDsSMm349msxSxyNRppxadtIpglBg=";
-+  vendorHash = "sha256-o/B5enbrmv/+zJYBQkxbdUaiieaFyOJDc8Fm6tV//uM=";
- 
-   ldflags = [
-     "-s"
+Python stacks are broken with the changes, but it can be easily fixed.
+
+Pulumi also emits a bit of warnings now with how our `pulumi.withPackages` works (`warning: using pulumi-resource-random from $PATH`), but from a quick glance, there doesn't seem much we can do about it (except patching it away, which doesn't sound like the smartest thing to do).

@@ -1,15 +1,15 @@
-From: "whentze" <whentze@users.noreply.github.com>
+From: "maddiemort" <maddiemort@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] `nixpkgs-check-by-name`: Intermediate error representation refactor
-Date: Tue, 24 Oct 2023 10:22:28 +0000
-Message-ID: <261939.r1694423566@nixpkgs.nixlore.dev>
-In-Reply-To: <261939@nixpkgs.nixlore.dev>
-References: <261939@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: `iosevka` (with custom build plan)
+Date: Tue, 24 Oct 2023 10:34:20 +0000
+Message-ID: <261820.c1776949748@nixpkgs.nixlore.dev>
+In-Reply-To: <261820@nixpkgs.nixlore.dev>
+References: <261820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261939#pullrequestreview-1694423566
-X-GitHub-Login: whentze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261820#issuecomment-1776949748
+X-GitHub-Login: maddiemort
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM overall, but I left some comments.
+Yes, that patch works for me! Thank you so much.

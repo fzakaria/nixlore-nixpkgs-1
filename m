@@ -1,38 +1,37 @@
 From: "Vincent Haupert" <vincent@yaxi.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] github-runner: 2.310.2 -> 2.311.0
-Date: Tue, 24 Oct 2023 09:50:59 +0000
-Message-ID: <263101.patch.05bd5e12bd62@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] github-runner: align internal Node version with `nodeRuntimes`
+Date: Tue, 24 Oct 2023 09:51:00 +0000
+Message-ID: <263101.patch.2b44899a3419@nixpkgs.nixlore.dev>
 In-Reply-To: <263101@nixpkgs.nixlore.dev>
 References: <263101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263101/commits/05bd5e12bd62067c3f63aa4209f7ad9fc8f4254f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263101/commits/2b44899a341999ebdb09481b295455e0d4771b43
 X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/continuous-integration/github-runner/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../continuous-integration/github-runner/default.nix      | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/development/tools/continuous-integration/github-runner/default.nix b/pkgs/development/tools/continuous-integration/github-runner/default.nix
-index 528b93798401..9fe3160917cf 100644
+index 9fe3160917cf..57a78dbb3101 100644
 --- a/pkgs/development/tools/continuous-integration/github-runner/default.nix
 +++ b/pkgs/development/tools/continuous-integration/github-runner/default.nix
-@@ -24,13 +24,13 @@ assert builtins.all (x: builtins.elem x [ "node16" "node20" ]) nodeRuntimes;
+@@ -81,6 +81,14 @@ buildDotnetModule rec {
+       url = "https://github.com/actions/runner/commit/5ff0ce1.patch";
+       hash = "sha256-2Vg3cKZK3cE/OcPDZkdN2Ro2WgvduYTTwvNGxwCfXas=";
+     })
++  ] ++ lib.optionals (nodeRuntimes == [ "node20" ]) [
++    # If the package is built without Node 16, make Node 20 the default internal version
++    # https://github.com/actions/runner/pull/2844
++    (fetchpatch {
++      name = "internal-node-20.patch";
++      url = "https://github.com/actions/runner/commit/acdc6ed.patch";
++      hash = "sha256-3/6yhhJPr9OMWBFc5/NU/DRtn76aTYvjsjQo2u9ZqnU=";
++    })
+   ];
  
- buildDotnetModule rec {
-   pname = "github-runner";
--  version = "2.310.2";
-+  version = "2.311.0";
- 
-   src = fetchFromGitHub {
-     owner = "actions";
-     repo = "runner";
-     rev = "v${version}";
--    hash = "sha256-cOHA4VjccIJmCgCxRrBFzBFnh4SGQ3LpcTvtGuogHQU=";
-+    hash = "sha256-71SwPuX1XZygT/TdAHECudxFxsQuXrl/tcAYVAxfxfI=";
-     leaveDotGit = true;
-     postFetch = ''
-       git -C $out rev-parse --short HEAD > $out/.git-revision
+   postPatch = ''

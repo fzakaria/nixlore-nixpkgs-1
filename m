@@ -1,149 +1,46 @@
-From: "techknowlogick" <techknowlogick@gitea.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] linode-cli: 5.26.1 -> 5.45.0
-Date: Tue, 24 Oct 2023 05:26:25 +0000
-Message-ID: <263074.patch.d200fd643067@nixpkgs.nixlore.dev>
-In-Reply-To: <263074@nixpkgs.nixlore.dev>
-References: <263074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers/create-amis.sh: add new AWS regions
+Date: Tue, 24 Oct 2023 05:26:51 +0000
+Message-ID: <263075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263074/commits/d200fd643067f2e890323aba477834774d2e12e8
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263075
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../virtualization/linode-cli/default.nix     | 25 +++++++++++++------
- .../linode-cli/remove-update-check.patch      | 24 ++++++++++--------
- .../tools/virtualization/linode-cli/update.sh |  6 ++---
- 3 files changed, 33 insertions(+), 22 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/virtualization/linode-cli/default.nix b/pkgs/tools/virtualization/linode-cli/default.nix
-index 99ba8d6a6141..a4f54ec86177 100644
---- a/pkgs/tools/virtualization/linode-cli/default.nix
-+++ b/pkgs/tools/virtualization/linode-cli/default.nix
-@@ -8,29 +8,33 @@
- , requests
- , setuptools
- , terminaltables
-+, rich
-+, openapi3
-+, packaging
- }:
- 
- let
--  sha256 = "0r5by5d6wr5zbsaj211s99qg28nr7wm8iri6jxnksx5b375dah6g";
-+  hash = "sha256-J0L+FTVzYuAqTDOwpoH12lQr03UNo5dsQpd/iUKR40Q=";
-   # specVersion taken from: https://www.linode.com/docs/api/openapi.yaml at `info.version`.
--  specVersion = "4.140.0";
--  specSha256 = "0ay54m4aa8bmmpjc7s66rfzqzk4w25h48b9a665y29g67ybb432g";
-+  specVersion = "4.166.0";
-+  specHash = "sha256-rUwKQt3y/ALZUoW3eJiiIDJYLQpUHO7Abm0h09ra02g=";
-   spec = fetchurl {
-     url = "https://raw.githubusercontent.com/linode/linode-api-docs/v${specVersion}/openapi.yaml";
--    sha256 = specSha256;
-+    hash = specHash;
-   };
- 
- in
- 
- buildPythonApplication rec {
-   pname = "linode-cli";
--  version = "5.26.1";
-+  version = "5.45.0";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "linode";
-     repo = pname;
--    rev = version;
--    inherit sha256;
-+    rev = "v${version}";
-+    inherit hash;
-   };
- 
-   patches = [
-@@ -40,7 +44,7 @@ buildPythonApplication rec {
-   # remove need for git history
-   prePatch = ''
-     substituteInPlace setup.py \
--      --replace "version=get_version()," "version='${version}',"
-+      --replace "version = get_version()" "version='${version}',"
-   '';
- 
-   propagatedBuildInputs = [
-@@ -49,11 +53,15 @@ buildPythonApplication rec {
-     requests
-     setuptools
-     terminaltables
-+    rich
-+    openapi3
-+    packaging
-   ];
- 
-   postConfigure = ''
-     python3 -m linodecli bake ${spec} --skip-config
-     cp data-3 linodecli/
-+    echo "${version}" > baked_version
-   '';
- 
-   doInstallCheck = true;
-@@ -69,6 +77,7 @@ buildPythonApplication rec {
-   passthru.updateScript = ./update.sh;
- 
-   meta = with lib; {
-+    mainProgram = "linode-cli";
-     description = "The Linode Command Line Interface";
-     homepage = "https://github.com/linode/linode-cli";
-     license = licenses.bsd3;
-diff --git a/pkgs/tools/virtualization/linode-cli/remove-update-check.patch b/pkgs/tools/virtualization/linode-cli/remove-update-check.patch
-index 316d2855b1f4..f26b30edf72d 100644
---- a/pkgs/tools/virtualization/linode-cli/remove-update-check.patch
-+++ b/pkgs/tools/virtualization/linode-cli/remove-update-check.patch
-@@ -1,11 +1,13 @@
----- a/linodecli/cli.py
--+++ b/linodecli/cli.py
--@@ -555,7 +555,7 @@
--         if self.debug_request:
--             self.print_response_debug_info(result)
-- 
---        if not self.suppress_warnings:
--+        if False:
--             # check the major/minor version API reported against what we were built
--             # with to see if an upgrade should be available
--             api_version_higher = False
-+diff --git a/linodecli/api_request.py b/linodecli/api_request.py
-+index 4273aa6..3ada5c2 100644
-+--- a/linodecli/api_request.py
-++++ b/linodecli/api_request.py
-+@@ -305,7 +305,7 @@ def _attempt_warn_old_version(ctx, result):
-+                 file=sys.stderr,
-+             )
-+
-+-    if api_version_higher:
-++    if False:
-+         # check to see if there is, in fact, a version to upgrade to.  If not, don't
-+         # suggest an upgrade (since there's no package anyway)
-+         new_version_exists = False
-\ No newline at end of file
-diff --git a/pkgs/tools/virtualization/linode-cli/update.sh b/pkgs/tools/virtualization/linode-cli/update.sh
-index f232dd1e03b0..8bd0bfe8602e 100755
---- a/pkgs/tools/virtualization/linode-cli/update.sh
-+++ b/pkgs/tools/virtualization/linode-cli/update.sh
-@@ -18,13 +18,13 @@ VERSION=$(curl -s ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} \
-     | grep -v -e rc -e list \
-     | cut -d '"' -f4 | sort -rV | head -n 1)
- 
--SHA256=$(nix-prefetch-url --quiet --unpack https://github.com/linode/linode-cli/archive/refs/tags/${VERSION}.tar.gz)
-+SHA256=$(nix-prefetch-url --quiet --unpack https://github.com/linode/linode-cli/archive/refs/tags/v${VERSION}.tar.gz)
- 
- setKV () {
-     sed -i "s|$1 = \".*\"|$1 = \"${2:-}\"|" ./default.nix
- }
- 
- setKV specVersion ${SPEC_VERSION}
--setKV specSha256 ${SPEC_SHA256}
-+setKV specHash ${SPEC_SHA256}
- setKV version ${VERSION}
--setKV sha256 ${SHA256}
-+setKV hash ${SHA256}
+Hello. I think it might be a good idea to update the list of AWS regions available for the NixOS AMI with the upcoming 23.11 release. What do you think?
+
+If it's okay, I think the regions need to be enabled through the NixOS AWS account first, and looks like this part is not automated through Terraform. I don't know who have the rights on the NixOS AWS account to do that.
+
+Also see last update PR: https://github.com/NixOS/nixpkgs/pull/172855
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/263075
+base-commit: cd4a5d9505d9da2f3ceb00fbd3996d578f87ce32

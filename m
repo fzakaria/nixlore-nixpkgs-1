@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.google-cloud-vision: 3.4.4 -> 3.4.5
-Date: Tue, 24 Oct 2023 13:35:47 +0000
-Message-ID: <262948.merged.1698154547@nixpkgs.nixlore.dev>
-In-Reply-To: <262948@nixpkgs.nixlore.dev>
-References: <262948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gvm-tools: 23.9.0 -> 23.10.0
+Date: Tue, 24 Oct 2023 13:36:50 +0000
+Message-ID: <262918.r1694876028@nixpkgs.nixlore.dev>
+In-Reply-To: <262918@nixpkgs.nixlore.dev>
+References: <262918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262918#pullrequestreview-1694876028
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a7ecdfd93bdc769d4016ccf03893e99a32266197.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

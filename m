@@ -1,42 +1,81 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] poetry: remove unnecessary overrides, backport upstream patch for build 1.0 compatibility
-Date: Tue, 24 Oct 2023 13:17:35 +0000
-Message-ID: <263139@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] poetry: remove unnecessary overrides, backport upstream patch for build 1.0 compatibility
+Date: Tue, 24 Oct 2023 13:17:36 +0000
+Message-ID: <263139.patch.ed11e1b4c472@nixpkgs.nixlore.dev>
+In-Reply-To: <263139@nixpkgs.nixlore.dev>
+References: <263139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263139/commits/ed11e1b4c472c13a5aa661e6208c244b5dd042ac
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-`poetry install` fails to actually install anything without this patch on master. While we're at it, remove the overrides that are no longer necessary.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263139
-base-commit: 0a1eec7713a8df26efc2efc8cf5420f45bb44a32
+ .../package-management/poetry/default.nix     | 21 +------------------
+ .../package-management/poetry/unwrapped.nix   | 10 +++++++++
+ 2 files changed, 11 insertions(+), 20 deletions(-)
+
+diff --git a/pkgs/tools/package-management/poetry/default.nix b/pkgs/tools/package-management/poetry/default.nix
+index 4d4a98491cb9..35ca917056cd 100644
+--- a/pkgs/tools/package-management/poetry/default.nix
++++ b/pkgs/tools/package-management/poetry/default.nix
+@@ -1,28 +1,9 @@
+-{ lib
+-, python3
+-, fetchFromGitHub
+-, fetchPypi
+-}:
++{ python3 }:
+ 
+ let
+   python = python3.override {
+     packageOverrides = self: super: {
+       poetry = self.callPackage ./unwrapped.nix { };
+-
+-      # version overrides required by poetry and its plugins
+-      deepdiff = super.deepdiff.overridePythonAttrs (old: rec {
+-        doCheck = false;
+-      });
+-      poetry-core = super.poetry-core.overridePythonAttrs (old: rec {
+-        version = "1.7.0";
+-        src = fetchFromGitHub {
+-          owner = "python-poetry";
+-          repo = "poetry-core";
+-          rev = version;
+-          hash = "sha256-OfY2zc+5CgOrgbiPVnvMdT4h1S7Aek8S7iThl6azmsk=";
+-        };
+-        patches = [ ];
+-      });
+     } // (plugins self);
+   };
+ 
+diff --git a/pkgs/tools/package-management/poetry/unwrapped.nix b/pkgs/tools/package-management/poetry/unwrapped.nix
+index dd1305501916..751db3ceec99 100644
+--- a/pkgs/tools/package-management/poetry/unwrapped.nix
++++ b/pkgs/tools/package-management/poetry/unwrapped.nix
+@@ -3,6 +3,7 @@
+ , buildPythonPackage
+ , pythonOlder
+ , fetchFromGitHub
++, fetchpatch
+ , installShellFiles
+ , pythonRelaxDepsHook
+ , build
+@@ -53,6 +54,15 @@ buildPythonPackage rec {
+     hash = "sha256-/OvYT4Vix1t5Yx/Tx0z3E9L9qJ4OdI4maQqUVl8H524=";
+   };
+ 
++  patches = [
++    # Backport patch to fix pypa/build 1.0 incompatibility
++    # FIXME: remove in next release
++    (fetchpatch {
++      url = "https://github.com/python-poetry/poetry/commit/a16863d1a448ff91a7cc4e48042d3a8669b78b34.patch";
++      hash = "sha256-dWa5W1jFS7h5cTgoFy89o1Rbtmyddvme4sus+lld058=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     installShellFiles
+     pythonRelaxDepsHook

@@ -1,58 +1,30 @@
-From: "Ilya V. Schurov" <ilya@schurov.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fixing EditorConfig error
-Date: Tue, 24 Oct 2023 13:28:26 +0000
-Message-ID: <263140.patch.fb1ed1bcb3bc@nixpkgs.nixlore.dev>
-In-Reply-To: <263140@nixpkgs.nixlore.dev>
-References: <263140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/bitcraze: init, cfclient: init at 2023.6
+Date: Tue, 24 Oct 2023 13:29:03 +0000
+Message-ID: <263132.rc1370157580@nixpkgs.nixlore.dev>
+In-Reply-To: <263132.patch.36d891887787@nixpkgs.nixlore.dev>
+References: <263132@nixpkgs.nixlore.dev> <263132.patch.36d891887787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263140/commits/fb1ed1bcb3bce4266322a891d4cae7b132bc5597
-X-GitHub-Login: ischurov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263132#discussion_r1370157580
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/combinadics/default.nix    | 30 +++++++++----------
- 1 file changed, 15 insertions(+), 15 deletions(-)
+> diff --git a/pkgs/development/python-modules/cfclient/default.nix b/pkgs/development/python-modules/cfclient/default.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/bitcraze/crazyflie-clients-python";
+> +    description = "Host applications and library for Crazyflie written in Python";
+> +    license = licenses.gpl2;
+> +    platforms = platforms.linux;
+> +    maintainers = with maintainers; [ vbruegge stargate01 ];
 
-diff --git a/pkgs/development/python-modules/combinadics/default.nix b/pkgs/development/python-modules/combinadics/default.nix
-index 3603f932bd4d..d43ba1f5f962 100644
---- a/pkgs/development/python-modules/combinadics/default.nix
-+++ b/pkgs/development/python-modules/combinadics/default.nix
-@@ -1,20 +1,20 @@
- {lib
--, buildPythonPackage
--, fetchPypi
-+  , buildPythonPackage
-+  , fetchPypi
- }:
- 
- buildPythonPackage rec {
--	pname = "combinadics";
--	version = "0.0.3";
--	src = fetchPypi {
--		inherit pname version;
--		sha256 = "sha256-CFbtDgcbrFKEYknegVRSUZbc+jS0OCGN53ZYBAUAFD4=";
--	};
--	doCheck = false;
--	meta = with lib; {
--	    homepage = "https://github.com/neoglez/combinadics";
--	    description = "Combinatorial system of degree k ranking and unranking";
--	    license = licenses.mit;
--	    maintainers = with maintainers; [ ];
--	};
-+  pname = "combinadics";
-+  version = "0.0.3";
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-CFbtDgcbrFKEYknegVRSUZbc+jS0OCGN53ZYBAUAFD4=";
-+  };
-+  doCheck = false;
-+  meta = with lib; {
-+    homepage = "https://github.com/neoglez/combinadics";
-+    description = "Combinatorial system of degree k ranking and unranking";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ ];
-+  };
- }
+```suggestion
+    maintainers = with maintainers; [ vbruegge stargate01 ];
+    mainProgram = "cfclient";
+```

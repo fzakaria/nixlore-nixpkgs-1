@@ -1,42 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grafana: 10.1.5 -> 10.2.0
-Date: Tue, 24 Oct 2023 16:47:33 +0000
-Message-ID: <263185@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grafana: 10.1.5 -> 10.2.0
+Date: Tue, 24 Oct 2023 16:47:34 +0000
+Message-ID: <263185.patch.68f42d70de2b@nixpkgs.nixlore.dev>
+In-Reply-To: <263185@nixpkgs.nixlore.dev>
+References: <263185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263185/commits/68f42d70de2b2d6a96ec65c3c22eaad1c5765179
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
 ChangeLog: https://github.com/grafana/grafana/releases/tag/v10.2.0
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263185
-base-commit: f85a3c6af20f02135814867870deb419329e8297
+ pkgs/servers/monitoring/grafana/default.nix |   8 ++++----
+ store.png                                   | Bin 0 -> 5423569 bytes
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+ create mode 100644 store.png
+
+[nixlore: this patch is 6872347 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
+diff --git a/store.png b/store.png
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/68f42d70de2b2d6a96ec65c3c22eaad1c5765179.patch

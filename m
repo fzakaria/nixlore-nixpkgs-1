@@ -1,24 +1,19 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] krita: 5.1.5 -> 5.2.0
-Date: Tue, 24 Oct 2023 11:52:08 +0000
-Message-ID: <261138.rc1370040336@nixpkgs.nixlore.dev>
-In-Reply-To: <261138.rc1363814074@nixpkgs.nixlore.dev>
-References: <261138@nixpkgs.nixlore.dev> <261138.rc1363814074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunarvim: init at 1.3.0
+Date: Tue, 24 Oct 2023 13:57:52 +0000
+Message-ID: <261103.c1777267203@nixpkgs.nixlore.dev>
+In-Reply-To: <261103@nixpkgs.nixlore.dev>
+References: <261103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261138#discussion_r1370040336
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261103#issuecomment-1777267203
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/fftw/default.nix b/pkgs/development/libraries/fftw/default.nix
-> @@ -25,6 +25,10 @@ stdenv.mkDerivation (finalAttrs: {
->      sha256 = "sha256-VskyVJhSzdz6/as4ILAgDHdCZ1vpIXnlnmIVs0DiZGc=";
->    };
->  
-> +  patches = [
-> +    ./remove_missing_FFTW3LibraryDepends.patch
+> @ProminentRetail Does it really need cargo to build? I ask because I'm managing rust/cargo separately with rust-overlay
 
-I a modified form of the patch upstream: https://github.com/FFTW/fftw3/pull/338
-You can use `fetchpatch` to get it from there.
+Lvim downloads and builds some of its tools at runtime. Some of these are rust. So not all the language integration will work without cargo.
+
+That being said, I suspect removing cargo from this package (or removing it from a nixos config with .override) would cause no issues if systemPackages contains cargo.

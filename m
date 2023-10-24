@@ -1,42 +1,101 @@
-From: "ivvil" <ivvil@users.noreply.github.com>
+From: =?utf-8?q?Iv=C3=A1n_Villagrasa_P=C3=A9rez?= <56278092+ivvil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Add support for linux-wallpaperengine
-Date: Tue, 24 Oct 2023 20:07:01 +0000
-Message-ID: <263221@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Add support for linux-wallpaperengine
+Date: Tue, 24 Oct 2023 20:07:02 +0000
+Message-ID: <263221.patch.0d3350b48ed9@nixpkgs.nixlore.dev>
+In-Reply-To: <263221@nixpkgs.nixlore.dev>
+References: <263221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263221/commits/0d3350b48ed9520ee64ebfab73ee52735b3ae544
 X-GitHub-Login: ivvil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR adds 1 package: `linux-wallpaperengine`
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263221
-base-commit: f06b975898c1e423bd082f477738381af4a3a449
+ .../linux-wallpaperengine/default.nix         | 62 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 +-
+ 2 files changed, 65 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/applications/graphics/linux-wallpaperengine/default.nix
+
+diff --git a/pkgs/applications/graphics/linux-wallpaperengine/default.nix b/pkgs/applications/graphics/linux-wallpaperengine/default.nix
+new file mode 100644
+index 000000000000..06ab546404dd
+--- /dev/null
++++ b/pkgs/applications/graphics/linux-wallpaperengine/default.nix
+@@ -0,0 +1,62 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, freeimage
++, libXrandr
++, libXi
++, libXinerama
++, libXcursor
++, libGL
++, glew
++, freeglut
++, lz4
++, ffmpeg
++, libXxf86vm
++, glm
++, glfw
++, mpv
++, libpulseaudio
++, zlib
++, SDL2
++}:
++
++stdenv.mkDerivation rec {
++  pname = "linux-wallpaperengine";
++  version = "unstable-2023-09-23";
++  
++  src = fetchFromGitHub {
++    owner = "Almamu";
++    repo = "linux-wallpaperengine";
++    rev = "21c38d9fd1d3d89376c870cec5c5e5dc7086bc3c";
++    hash = "sha256-bZlMHlNKSydh9eGm5cFSEtv/RV9sA5ABs99uurblBZY=";
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  buildInputs = [
++    libXrandr
++    freeimage
++    libXi
++    libGL
++    glew
++    freeglut
++    libXinerama
++    libXcursor
++    lz4
++    ffmpeg
++    libXxf86vm
++    glm
++    glfw
++    mpv
++    libpulseaudio
++    zlib
++    SDL2
++  ];
++
++  meta = {
++    description = "Wallpaper Engine backgrounds for Linux!";
++    license = "lib.licenses.gpl3Only";
++    platforms = lib.platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1063f9dc59b4..57e37d652e91 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -42091,5 +42091,7 @@ with pkgs;
+     buildGoModule = buildGo119Module; # build fails with 1.20
+   };
+ 
+-  code-maat = callPackage ../development/tools/code-maat {};
++  code-maat = callPackage ../development/tools/code-maat { };
++
++  linux-wallpaperengine = callPackage ../applications/graphics/linux-wallpaperengine {};
+ }

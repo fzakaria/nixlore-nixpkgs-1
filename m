@@ -1,27 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coqPackages.extructures: 0.3.1 -> 0.4.0
-Date: Tue, 24 Oct 2023 14:23:03 +0000
-Message-ID: <262791.rc1370275750@nixpkgs.nixlore.dev>
-In-Reply-To: <262791.rc1368245569@nixpkgs.nixlore.dev>
-References: <262791@nixpkgs.nixlore.dev> <262791.rc1368245569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Hardened kernel updates for 2023-10-22
+Date: Tue, 24 Oct 2023 15:09:25 +0000
+Message-ID: <262830.merged.1698160165@nixpkgs.nixlore.dev>
+In-Reply-To: <262830@nixpkgs.nixlore.dev>
+References: <262830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262791#discussion_r1370275750
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262830
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/coq-modules/extructures/default.nix b/pkgs/development/coq-modules/extructures/default.nix
-> @@ -9,13 +9,15 @@
-> [...]
->      { cases = [(range "8.11" "8.18") (isGe "1.12.0") ]; out = "0.3.1"; }
->      { cases = [(range "8.11" "8.14") (isLe "1.12.0") ]; out = "0.3.0"; }
->      { cases = [(range "8.10" "8.12") (isLe "1.12.0") ]; out = "0.2.2"; }
->    ] null;
->  
->    releaseRev = v: "v${v}";
->  
-> +  release."0.4.0".sha256 = "sha256:1jbvawwmmczf9algdq81iqnrlmwwl8cxhwyrsi1kq3fmpvanx2f1";
-
-You need to give the `--unpack` argument to `nix-prefetch-url` to be consistent with what `mkCoqDerivation` does.
+Merged into master as a175340898a8a886581065e6bfdeae82e5aa3ba7.

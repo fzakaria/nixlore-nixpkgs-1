@@ -1,34 +1,50 @@
-From: "Isa" <hi@f2k1.de>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] nextcloud27: 27.1.1 -> 27.1.2
-Date: Tue, 24 Oct 2023 14:55:56 +0000
-Message-ID: <263156.patch.0f6c192663e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] nixos/nextcloud: fix ocm-provider for nc 27.1.2
+Date: Tue, 24 Oct 2023 14:55:57 +0000
+Message-ID: <263156.patch.9e429612a71e@nixpkgs.nixlore.dev>
 In-Reply-To: <263156@nixpkgs.nixlore.dev>
 References: <263156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263156/commits/0f6c192663e4cf8ff1b7cebca6ba40fc4f9e1496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263156/commits/9e429612a71e8f6ff104595453479c0135f0bc2d
 X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0ad1a333f5d5d6d16ad0963a4422f7d3e0fa2092)
+This is not a directory anymore, but a dynamic HTTP route.
 ---
- pkgs/servers/nextcloud/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/web-apps/nextcloud.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index ec45f7565667..33668b4ad937 100644
---- a/pkgs/servers/nextcloud/default.nix
-+++ b/pkgs/servers/nextcloud/default.nix
-@@ -72,8 +72,8 @@ in {
-   };
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index 703117b372b0..2e4973bb5afa 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -60,6 +60,8 @@ let
+   mysqlLocal = cfg.database.createLocally && cfg.config.dbtype == "mysql";
+   pgsqlLocal = cfg.database.createLocally && cfg.config.dbtype == "pgsql";
  
-   nextcloud27 = generic {
--    version = "27.1.1";
--    hash = "sha256-OpFQBWaHRnVnb6O1v64lh6g5zeQd+sUxgEOxYsExH6s=";
-+    version = "27.1.2";
-+    hash = "sha256-B0KyR6ruC3BE2wBi8KkUqnczjHp9j+faCRcUfXZolyE=";
-     packages = nextcloud27Packages;
-   };
++  # https://github.com/nextcloud/documentation/pull/11179
++  ocmProviderIsNotAStaticDirAnymore = versionAtLeast cfg.package.version "27.1.2";
+ in {
  
+   imports = [
+@@ -1141,7 +1143,7 @@ in {
+           "~ ^/(?:\\.(?!well-known)|autotest|occ|issue|indie|db_|console)".extraConfig = ''
+             return 404;
+           '';
+-          "~ ^\\/(?:index|remote|public|cron|core\\/ajax\\/update|status|ocs\\/v[12]|updater\\/.+|oc[ms]-provider\\/.+|.+\\/richdocumentscode\\/proxy)\\.php(?:$|\\/)" = {
++          "~ ^\\/(?:index|remote|public|cron|core\\/ajax\\/update|status|ocs\\/v[12]|updater\\/.+|oc[${optionalString (!ocmProviderIsNotAStaticDirAnymore) "m"}s]-provider\\/.+|.+\\/richdocumentscode\\/proxy)\\.php(?:$|\\/)" = {
+             priority = 500;
+             extraConfig = ''
+               include ${config.services.nginx.package}/conf/fastcgi.conf;
+@@ -1164,7 +1166,7 @@ in {
+             expires 6M;
+             access_log off;
+           '';
+-          "~ ^\\/(?:updater|ocs-provider|ocm-provider)(?:$|\\/)".extraConfig = ''
++          "~ ^\\/(?:updater|ocs-provider${optionalString (!ocmProviderIsNotAStaticDirAnymore) "|ocm-provider"})(?:$|\\/)".extraConfig = ''
+             try_files $uri/ =404;
+             index index.php;
+           '';

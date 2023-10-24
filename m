@@ -1,27 +1,17 @@
-From: "chayleaf" <chayleaf@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] certspotter: init at 0.17.0; nixos/certspotter: init
-Date: Tue, 24 Oct 2023 19:05:07 +0000
-Message-ID: <262915.rc1370697350@nixpkgs.nixlore.dev>
-In-Reply-To: <262915.rc1369097279@nixpkgs.nixlore.dev>
-References: <262915@nixpkgs.nixlore.dev> <262915.rc1369097279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] net-news-wire: init at 6.1.4
+Date: Tue, 24 Oct 2023 19:05:21 +0000
+Message-ID: <262904.r1695693107@nixpkgs.nixlore.dev>
+In-Reply-To: <262904@nixpkgs.nixlore.dev>
+References: <262904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262915#discussion_r1370697350
-X-GitHub-Login: chayleaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262904#pullrequestreview-1695693107
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/certspotter.nix b/nixos/modules/services/monitoring/certspotter.nix
-> @@ -0,0 +1,126 @@
-> [...]
-> +    ];
-> +
-> +    services.certspotter.sendmailPath = lib.mkMerge [
-> +      (lib.mkIf (config.services.mail.sendmailSetuidWrapper != null) (lib.mkOptionDefault "/run/wrappers/bin/sendmail"))
-> +      (lib.mkIf (config.services.mail.sendmailSetuidWrapper == null) (lib.mkOptionDefault "/run/current-system/sw/bin/false"))
-> +    ];
-> +
-> +    users.users.certspotter = {
+Approved.
 
-it's already created with `createHome`, is there a benefit to using `StateDirectory`?
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

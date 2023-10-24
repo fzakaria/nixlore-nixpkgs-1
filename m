@@ -1,44 +1,37 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@gitea.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hcloud: 1.37.0 -> 1.38.3
-Date: Tue, 24 Oct 2023 06:36:10 +0000
-Message-ID: <263079@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] hcloud: add techknowlogick to maintainers
+Date: Tue, 24 Oct 2023 06:36:11 +0000
+Message-ID: <263079.patch.7558508c8f33@nixpkgs.nixlore.dev>
+In-Reply-To: <263079@nixpkgs.nixlore.dev>
+References: <263079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263079/commits/7558508c8f330d337bb7b1d74f87069eb7be7d12
 X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Diff: https://github.com/hetznercloud/cli/compare/refs/tags/v1.37.0...v1.38.3
-
-Changelog: https://github.com/hetznercloud/cli/releases/tag/v1.38.3
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263079
-base-commit: d5a1b992780f1b8031e2a1b16464249b84ada2a0
+ pkgs/development/tools/hcloud/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/hcloud/default.nix b/pkgs/development/tools/hcloud/default.nix
+index 39fc54b6ac40..f1b4d09a8791 100644
+--- a/pkgs/development/tools/hcloud/default.nix
++++ b/pkgs/development/tools/hcloud/default.nix
+@@ -32,11 +32,11 @@ buildGoModule rec {
+     done
+   '';
+ 
+-  meta = {
++  meta = with lib; {
+     changelog = "https://github.com/hetznercloud/cli/releases/tag/v${version}";
+     description = "A command-line interface for Hetzner Cloud, a provider for cloud virtual private servers";
+     homepage = "https://github.com/hetznercloud/cli";
+-    license = lib.licenses.mit;
+-    maintainers = [ lib.maintainers.zauberpony ];
++    license = licenses.mit;
++    maintainers = with maintainers; [ zauberpony techknowlogick ];
+   };
+ }

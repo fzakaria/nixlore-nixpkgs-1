@@ -1,15 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.94.0 -> 1.95.0
-Date: Tue, 24 Oct 2023 22:58:02 +0000
-Message-ID: <263180.merged.1698188282@nixpkgs.nixlore.dev>
-In-Reply-To: <263180@nixpkgs.nixlore.dev>
-References: <263180@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] matrix-synapse: 1.94.0 -> 1.95.0
+Date: Tue, 24 Oct 2023 22:58:41 +0000
+Message-ID: <263243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263180
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263243
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7615d5a6ad7bb2b6570a5c77709c8583a01c17df.
+Bot-based backport to `release-23.05`, triggered by a label in #263180.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/263243
+base-commit: 98e7aaa5cfad782b8effe134bff3717280ec41ca

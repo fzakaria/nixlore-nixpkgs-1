@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipx: 1.2.0 -> 1.2.1
-Date: Tue, 24 Oct 2023 02:03:57 +0000
-Message-ID: <262936.merged.1698113037@nixpkgs.nixlore.dev>
-In-Reply-To: <262936@nixpkgs.nixlore.dev>
-References: <262936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whisper-ctranslate2: 0.3.1 -> 0.3.2
+Date: Tue, 24 Oct 2023 02:05:25 +0000
+Message-ID: <262999.r1693812804@nixpkgs.nixlore.dev>
+In-Reply-To: <262999@nixpkgs.nixlore.dev>
+References: <262999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262999#pullrequestreview-1693812804
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3970b18f83ac11bd3eacef42ec8fcacd0ad6c277.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

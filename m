@@ -1,42 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gau: 2.1.2 -> 2.2.0
-Date: Tue, 24 Oct 2023 10:50:59 +0000
-Message-ID: <263112.patch.eabddba4bede@nixpkgs.nixlore.dev>
-In-Reply-To: <263112@nixpkgs.nixlore.dev>
-References: <263112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.cffi: 1.15.1 -> 1.16.0
+Date: Tue, 24 Oct 2023 11:02:59 +0000
+Message-ID: <263113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263112/commits/eabddba4bede762c8ff01bfac6a5f3114c7f7c84
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263113
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/gau/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/python-cffi/cffi/releases/tag/v1.16.0
 
-diff --git a/pkgs/tools/security/gau/default.nix b/pkgs/tools/security/gau/default.nix
-index 41c858ba9797..1a67b89855f9 100644
---- a/pkgs/tools/security/gau/default.nix
-+++ b/pkgs/tools/security/gau/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "gau";
--  version = "2.1.2";
-+  version = "2.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "lc";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-z8JmMMob12wRTdpFoVbRHTDwet9AMXet49lHEDVVAnw=";
-+    sha256 = "sha256-09Mf6KmTO3gper7txhvPZ/lb/cFOTDWicpu7+JrNrbo=";
-   };
- 
--  vendorHash = "sha256-HQATUCzYvhhlqe4HhNu9H4CqmY2IGLNJ9ydt3/igSmQ=";
-+  vendorHash = "sha256-nhsGhuX5AJMHg+zQUt1G1TwVgMCxnuJ2T3uBrx7bJNs=";
- 
-   meta = with lib; {
-     description = "Tool to fetch known URLs";
+Unblocks cffi on Python 3.12. Migrates maintainership to the Python Team.
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux (3.10, 3.11, 3.12)
+  - [x] aarch64-linux (3.10, 3.11, 3.12)
+  - [x] x86_64-darwin (3.11)
+  - [x] aarch64-darwin (3.11)
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/263113
+base-commit: 93ed1b44f022e586a9a0bbcd32468d62ad8412d2

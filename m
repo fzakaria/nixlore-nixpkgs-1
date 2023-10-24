@@ -1,32 +1,36 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] nixos/bitcraze: init, cfclient: init at 2023.6
-Date: Tue, 24 Oct 2023 13:19:52 +0000
-Message-ID: <263132.rc1370144454@nixpkgs.nixlore.dev>
-In-Reply-To: <263132.patch.a80fd73f3be9@nixpkgs.nixlore.dev>
-References: <263132@nixpkgs.nixlore.dev> <263132.patch.a80fd73f3be9@nixpkgs.nixlore.dev>
+Date: Tue, 24 Oct 2023 13:23:40 +0000
+Message-ID: <263132.rc1370149641@nixpkgs.nixlore.dev>
+In-Reply-To: <263132.patch.81f38bc2c3c8@nixpkgs.nixlore.dev>
+References: <263132@nixpkgs.nixlore.dev> <263132.patch.81f38bc2c3c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263132#discussion_r1370144454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263132#discussion_r1370149641
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/libusb-package/default.nix b/pkgs/development/python-modules/libusb-package/default.nix
-> @@ -0,0 +1,74 @@
+> diff --git a/nixos/modules/hardware/bitcraze.nix b/nixos/modules/hardware/bitcraze.nix
+> @@ -0,0 +1,23 @@
 > [...]
-> +  ];
-> +
-> +  # Symlink the system libusb instead of building it
-> +  postInstall = ''
-> +    pushd "$out/${python.sitePackages}/libusb_package"
-> +    rm -f libusb-1.0.so
-> +    ln -s ${libusb1}/lib/libusb-1.0.so libusb-1.0.so
-> +    popd
+> +    enable = lib.mkOption {
+> +      type = lib.types.bool;
+> +      default = false;
+> +      description = lib.mdDoc ''
+> +        Enables Bitcraze Crazyflie udev rules and ensures 'plugdev' group exists.
+> +        This is a prerequisite to using Bitcraze Crazyflie devices without being root, since Bitcraze Crazyflie USB descriptors will be owned by plugdev through udev.
+> +      '';
+> +    };
 
-The `pushd` and `popd` seems a little unnecessary when you could just work with the path directly
+`mkEnableOption` prepends the content with "Whether to enable", which is why the first sentence might look a bit weird.
 
- ```suggestion
-    rm -f "$out/${python.sitePackages}/libusb_package/libusb-1.0.so"
-    ln -s "${libusb1}/lib/libusb-1.0.so" "$out/${python.sitePackages}/libusb_package/libusb-1.0.so"
+```suggestion
+    enable = lib.mkEnableOption (lib.mdDoc ''
+      Bitcraze Crazyflie udev rules and ensure 'plugdev' group exists.
+      
+      This is a prerequisite to using Bitcraze Crazyflie devices without being root, since Bitcraze Crazyflie USB descriptors will be owned by plugdev through udev.
+    '');
+
 ```

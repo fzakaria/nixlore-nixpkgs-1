@@ -1,19 +1,31 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "Wael Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "[Backport release-23.05] electron_{22,24}-bin: Mark EOL"
-Date: Tue, 24 Oct 2023 21:00:38 +0000
-Message-ID: <263231@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "[Backport release-23.05] electron_{22,24}-bin: Mark EOL"
+Date: Tue, 24 Oct 2023 21:00:39 +0000
+Message-ID: <263231.patch.6437284fe7cf@nixpkgs.nixlore.dev>
+In-Reply-To: <263231@nixpkgs.nixlore.dev>
+References: <263231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263231/commits/6437284fe7cf91e5c4c235b63d3e0ad52e454141
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverts NixOS/nixpkgs#262556
-
-I don't see the value in marking Electron < 25 as EOL when release-23.05 is going to be EOL in less than two months anyways. With #262556 merged packages that are still using an older Electron are now broken and require work to make them build again. I attempted to blindly cherry-pick all the changes to Bitwarden on the master branch to the release-23.05 branch and the build failed leading me to believe that this was just not worth it as it requires extra work for little gain.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263231
-base-commit: 04f431fe64a5ba8ff129cbbbfec489cfe903982c
+ pkgs/development/tools/electron/binary/generic.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/electron/binary/generic.nix b/pkgs/development/tools/electron/binary/generic.nix
+index 4889a5b4ab61..34b7f239ecfe 100644
+--- a/pkgs/development/tools/electron/binary/generic.nix
++++ b/pkgs/development/tools/electron/binary/generic.nix
+@@ -32,7 +32,7 @@ let
+       ++ optionals (versionAtLeast version "11.0.0") [ "aarch64-darwin" ]
+       ++ optionals (versionOlder version "19.0.0") [ "i686-linux" ];
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    knownVulnerabilities = optional (versionOlder version "25.0.0") "Electron version ${version} is EOL";
++    knownVulnerabilities = optional (versionOlder version "22.0.0" || versions.major version == "23") "Electron version ${version} is EOL";
+   };
+ 
+   fetcher = vers: tag: hash: fetchurl {

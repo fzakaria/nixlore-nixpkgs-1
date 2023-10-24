@@ -1,30 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos/bitcraze: init, cfclient: init at 2023.6
-Date: Tue, 24 Oct 2023 13:29:03 +0000
-Message-ID: <263132.rc1370157580@nixpkgs.nixlore.dev>
-In-Reply-To: <263132.patch.36d891887787@nixpkgs.nixlore.dev>
-References: <263132@nixpkgs.nixlore.dev> <263132.patch.36d891887787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gsound: enable introspection/vala when cross compiled
+Date: Tue, 24 Oct 2023 13:34:25 +0000
+Message-ID: <263107.c1777217108@nixpkgs.nixlore.dev>
+In-Reply-To: <263107@nixpkgs.nixlore.dev>
+References: <263107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263132#discussion_r1370157580
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263107#issuecomment-1777217108
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cfclient/default.nix b/pkgs/development/python-modules/cfclient/default.nix
-> @@ -0,0 +1,83 @@
-> [...]
-> +  doCheck = false;
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/bitcraze/crazyflie-clients-python";
-> +    description = "Host applications and library for Crazyflie written in Python";
-> +    license = licenses.gpl2;
-> +    platforms = platforms.linux;
-> +    maintainers = with maintainers; [ vbruegge stargate01 ];
-
-```suggestion
-    maintainers = with maintainers; [ vbruegge stargate01 ];
-    mainProgram = "cfclient";
-```
+~~many of those i recognize as things which have never cross compiled for me: `gnome.gnome-shell`, `phosh` and `phosh-mobile-settings`, at least. i may as well kick off an overnight job to see if any of those failures build on master though.~~ oh, that list is ordinary packages, not `pkgsCross`

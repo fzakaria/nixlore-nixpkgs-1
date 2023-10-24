@@ -1,27 +1,25 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] Make openai-triton/pytorch free again (and various fixes)
-Date: Tue, 24 Oct 2023 23:21:36 +0000
-Message-ID: <263048.rc1370925556@nixpkgs.nixlore.dev>
-In-Reply-To: <263048.patch.6d7ae4f4269b@nixpkgs.nixlore.dev>
-References: <263048@nixpkgs.nixlore.dev> <263048.patch.6d7ae4f4269b@nixpkgs.nixlore.dev>
+Date: Tue, 24 Oct 2023 23:23:00 +0000
+Message-ID: <263048.rc1370930367@nixpkgs.nixlore.dev>
+In-Reply-To: <263048.patch.956abdcaeefa@nixpkgs.nixlore.dev>
+References: <263048@nixpkgs.nixlore.dev> <263048.patch.956abdcaeefa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263048#discussion_r1370925556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263048#discussion_r1370930367
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
-> @@ -344,17 +344,15 @@ in buildPythonPackage rec {
-> [...]
->      # the following are required for tensorboard support
->      pillow six future tensorboard protobuf
-> +
-> +    # ROCm build and `torch.compile` requires openai-triton
-> +    openai-triton
-> +
-> +    # torch/csrc requires `pybind11` at runtime
-> +    pybind11
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -13986,6 +13999,10 @@ self: super: with self; {
+>        if pkgs.config.cudaSupport
+>        then pkgs.magma-cuda-static
+>        else pkgs.magma;
+> +    openai-triton =
+> +      if pkgs.config.cudaSupport
+> +      then self.openai-triton-cuda
+> +      else self.openai-triton;
 
-To put it another way, is it ever required when using the python modules in `torch.*`? If it's really only required for the c++ stuff, maybe we should put this into `nix-support/propagated-build-inputs` in a separate output. That said, I think at the moment our `torch` isn't very smart about what to put in which output (the c++ dependencies leak into python environments, and python dependencies leak into the c++ dev environments)
+Isn't this a no-op? If the global `config.cudaSupport` is true, then `openai-triton` should equal `openai-triton-cuda`?

@@ -1,47 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] youki: 0.1.0 -> 0.3.0
-Date: Tue, 24 Oct 2023 05:23:19 +0000
-Message-ID: <263073.patch.54dbf6b4a0ed@nixpkgs.nixlore.dev>
-In-Reply-To: <263073@nixpkgs.nixlore.dev>
-References: <263073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] linode-cli: 5.26.1 -> 5.45.0
+Date: Tue, 24 Oct 2023 05:26:22 +0000
+Message-ID: <263074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263073/commits/54dbf6b4a0ed02b381c72ac0eca54cfdb1faf029
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263074
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/youki/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/virtualization/youki/default.nix b/pkgs/applications/virtualization/youki/default.nix
-index 808f91351506..a179b4568a7f 100644
---- a/pkgs/applications/virtualization/youki/default.nix
-+++ b/pkgs/applications/virtualization/youki/default.nix
-@@ -10,13 +10,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "youki";
--  version = "0.1.0";
-+  version = "0.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-Nz3paJiR5Jtv8gLBq6mBUyLDfIFJCpnc/RMsDLT09Vg=";
-+    sha256 = "sha256-XoHGRCGLEG/a6gb+3ejYoeOuIml64U/p6CcxsFLoTWY=";
-   };
- 
-   nativeBuildInputs = [ pkg-config installShellFiles ];
-@@ -33,7 +33,7 @@ rustPlatform.buildRustPackage rec {
-   cargoBuildFlags = [ "-p" "youki" ];
-   cargoTestFlags = [ "-p" "youki" ];
- 
--  cargoHash = "sha256-luzKyN09lauflAict9zqVdGPbDLFAfe5P8121a5YBsA=";
-+  cargoHash = "sha256-L5IhOPo8BDQAvaSs3IJzJHN0TbgmUcEyv60IDLN4kn0=";
- 
-   meta = with lib; {
-     description = "A container runtime written in Rust";
+https://github.com/linode/linode-cli/compare/5.26.1...v5.45.0
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/263074
+base-commit: 1e4052437ab2c8e1297bfb663860201a39b5c2f0

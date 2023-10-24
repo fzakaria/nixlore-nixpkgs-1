@@ -1,32 +1,26 @@
-From: "Will Fancher" <elvishjerricco@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/release-combined: re-add ZFS to release-combined
-Date: Tue, 24 Oct 2023 15:01:06 +0000
-Message-ID: <263159.patch.43487a4f8083@nixpkgs.nixlore.dev>
-In-Reply-To: <263159@nixpkgs.nixlore.dev>
-References: <263159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.dask-awkward: 2023.10.0 -> 2023.10.1
+Date: Tue, 24 Oct 2023 15:04:15 +0000
+Message-ID: <263151.c1777435077@nixpkgs.nixlore.dev>
+In-Reply-To: <263151@nixpkgs.nixlore.dev>
+References: <263151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263159/commits/43487a4f8083cfc711fa08696ac9bd6a61baa524
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263151#issuecomment-1777435077
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since #262982, ZFS tests works again. Also, this time we'll use the
-correct systems.
----
- nixos/release-combined.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 263151` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
-index 149a924de4d0..9b4b92be6f3a 100644
---- a/nixos/release-combined.nix
-+++ b/nixos/release-combined.nix
-@@ -97,6 +97,7 @@ in rec {
-         (onSystems ["x86_64-linux"] "nixos.tests.installer.simpleUefiSystemdBoot")
-         (onSystems ["x86_64-linux"] "nixos.tests.installer.simple")
-         (onSystems ["x86_64-linux"] "nixos.tests.installer.swraid")
-+        (onSystems ["x86_64-linux"] "nixos.tests.installer.zfsroot")
-         (onSystems ["x86_64-linux"] "nixos.tests.nixos-rebuild-specialisations")
-         (onFullSupported "nixos.tests.ipv6")
-         (onFullSupported "nixos.tests.keymap.azerty")
+  8 packages built:
+
+- python310Packages.coffea
+- python310Packages.coffea.dist
+- python310Packages.dask-awkward
+- python310Packages.dask-awkward.dist
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python311Packages.dask-awkward
+- python311Packages.dask-awkward.dist

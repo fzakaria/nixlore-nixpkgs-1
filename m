@@ -1,27 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Documentation for the builders (renamed: build helpers)
-Date: Tue, 24 Oct 2023 17:45:38 +0000
-Message-ID: <262648.rc1370597502@nixpkgs.nixlore.dev>
-In-Reply-To: <262648.rc1368098933@nixpkgs.nixlore.dev>
-References: <262648@nixpkgs.nixlore.dev> <262648.rc1368098933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] diesel-cli-ext: fix package name
+Date: Tue, 24 Oct 2023 17:50:47 +0000
+Message-ID: <263007.merged.1698169847@nixpkgs.nixlore.dev>
+In-Reply-To: <263007@nixpkgs.nixlore.dev>
+References: <263007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262648#discussion_r1370597502
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263007
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/builders/builders.chapter.md b/doc/builders/builders.chapter.md
-> @@ -0,0 +1,56 @@
-> [...]
-> +
-> +[`stdenv.mkDerivation`](#part-stdenv) is the most widely used builder, and serves as a basis for many other builders.
-> +In addition, it offers various options to customize parts of the builds.
-> +
-> +There is no uniform interface for builders.
-> +[](#chap-trivial-builders) and [fetchers](#chap-pkgs-fetchers) have various input types for convenience, but [language- or framework-specific builders](#chap-language-support) tend to follow the style of `stdenv.mkDerivation`, which accepts an attribute set or a fixed-point function taking an attribute set.
-> +
-> +## Function-based attribute recursion support in builders {#sec-build-helpers-finalattrs}
-
-"Fixed-point arguments" sounds great.
+Merged into master as 335d1b25a13d58b65903ba99a8a9c92e12f448d6.

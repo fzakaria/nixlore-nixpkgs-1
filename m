@@ -1,27 +1,17 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] monophony: init at 2.3.0
-Date: Tue, 24 Oct 2023 23:29:43 +0000
-Message-ID: <263242.rc1370938418@nixpkgs.nixlore.dev>
-In-Reply-To: <263242.rc1370933519@nixpkgs.nixlore.dev>
-References: <263242@nixpkgs.nixlore.dev> <263242.rc1370933519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/garage: set `StateDirectory` if used at all
+Date: Tue, 24 Oct 2023 23:32:31 +0000
+Message-ID: <263234.r1696092208@nixpkgs.nixlore.dev>
+In-Reply-To: <263234@nixpkgs.nixlore.dev>
+References: <263234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263242#discussion_r1370938418
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263234#pullrequestreview-1696092208
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/monophony/default.nix b/pkgs/applications/audio/monophony/default.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +  '';
-> +
-> +  meta = with lib; {
-> +    homepage = "https://gitlab.com/zehkira/monophony";
-> +    description = "Monophony is a free and open source Linux app for streaming music from YouTube. It has no ads and does not require an account.";
-> +    license = licenses.agpl3Plus;
-> +    platforms = platforms.linux;
-> +    maintainers = with maintainers; [ quadradical robert-manchester ];
+Changes requested.
 
-Okay, thanks!
+since this is the nixos module, pr title / commit message should be `nixos/garage: ...`

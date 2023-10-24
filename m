@@ -1,29 +1,19 @@
-From: "robryk" <robryk@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] certspotter: init at 0.17.0; nixos/certspotter: init
-Date: Tue, 24 Oct 2023 20:58:06 +0000
-Message-ID: <262915.rc1370803621@nixpkgs.nixlore.dev>
-In-Reply-To: <262915.rc1369097279@nixpkgs.nixlore.dev>
-References: <262915@nixpkgs.nixlore.dev> <262915.rc1369097279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: add withLogTrace option
+Date: Tue, 24 Oct 2023 21:14:51 +0000
+Message-ID: <262952.c1778050730@nixpkgs.nixlore.dev>
+In-Reply-To: <262952@nixpkgs.nixlore.dev>
+References: <262952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262915#discussion_r1370803621
-X-GitHub-Login: robryk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262952#issuecomment-1778050730
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/certspotter.nix b/nixos/modules/services/monitoring/certspotter.nix
-> @@ -0,0 +1,126 @@
-> [...]
-> +    ];
-> +
-> +    services.certspotter.sendmailPath = lib.mkMerge [
-> +      (lib.mkIf (config.services.mail.sendmailSetuidWrapper != null) (lib.mkOptionDefault "/run/wrappers/bin/sendmail"))
-> +      (lib.mkIf (config.services.mail.sendmailSetuidWrapper == null) (lib.mkOptionDefault "/run/current-system/sw/bin/false"))
-> +    ];
-> +
-> +    users.users.certspotter = {
+> Can you explain what this does? The description in systemd's `meson_options.txt` isn't very helpful:
+> 
+> > enable low level debug logging
 
-One of uniformity: it makes it easier to keep track of where state is stored for all the units one has.
-
-It also handles changes in configuration somewhat better: TTBOMK `createHome` will create it only if the user doesn't exist and will do nothing otherwise. If e.g. someone changes their configuration to run this unit with a different group, the directory will not be chgrped. `StateDirectory` OTOH will.
+Yes, basically `systemd` runs with a high debug level in the console. Useful to debug situations where the `systemd` messages are unclear, it helped me debug credentials problems.

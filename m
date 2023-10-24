@@ -1,28 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] NixOS Integration Tests on macOS: Remove some obstacles (ulimit, requiredSystemFeatures)
-Date: Tue, 24 Oct 2023 18:37:37 +0000
-Message-ID: <261694.rc1370666096@nixpkgs.nixlore.dev>
-In-Reply-To: <261694.rc1365453573@nixpkgs.nixlore.dev>
-References: <261694@nixpkgs.nixlore.dev> <261694.rc1365453573@nixpkgs.nixlore.dev>
+Subject: Re: fish error when ``programs.fish.vendor.config.enable = true``
+Date: Tue, 24 Oct 2023 18:44:15 +0000
+Message-ID: <261777.c1777823173@nixpkgs.nixlore.dev>
+In-Reply-To: <261777@nixpkgs.nixlore.dev>
+References: <261777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261694#discussion_r1370666096
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261777#issuecomment-1777823173
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/testing/macos-host.nix b/nixos/lib/testing/macos-host.nix
-> @@ -0,0 +1,17 @@
-> +{ config, lib, hostPkgs, ... }:
-> +
-> +{
-> +  config = lib.mkIf hostPkgs.stdenv.hostPlatform.isDarwin {
-> +    defaults = {
-> +      virtualisation.host.pkgs = hostPkgs;
+> Didn't work either 😅 
 
-I think this could be set in this module, here
-
-https://github.com/NixOS/nixpkgs/blob/589c74ae5db720612899c5b6f6e8dcdc1b97a8fc/nixos/lib/testing/nodes.nix#L29
-
-I can't think of a situation where `host.pkgs` and `hostPkgs` should not have the same value.
+Hmm, it should, we can discuss in the support channel on matrix or such if you want, that's probably better than here

@@ -1,26 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.google-cloud-vision: 3.4.4 -> 3.4.5
-Date: Tue, 24 Oct 2023 06:45:24 +0000
-Message-ID: <262948.c1776621454@nixpkgs.nixlore.dev>
-In-Reply-To: <262948@nixpkgs.nixlore.dev>
-References: <262948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] buildFHSEnv: disable security features by default
+Date: Tue, 24 Oct 2023 06:46:31 +0000
+Message-ID: <262726.c1776622519@nixpkgs.nixlore.dev>
+In-Reply-To: <262726@nixpkgs.nixlore.dev>
+References: <262726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262948#issuecomment-1776621454
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262726#issuecomment-1776622519
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 262948` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Why would people rely on the security features added in NixOS 23.05? They weren't advertized in the release notes. 
 
-  8 packages built:
+It's pretty weak, but essentially: this affects someone that have looked at the source, decided to use `buildFHSEnv` to (somewhat) isolate an untrusted application, but without explicitely enabling (unshareIPC, unsharePID, etc.).
 
-- python310Packages.layoutparser
-- python310Packages.layoutparser.dist
-- python310Packages.pdfplumber
-- python310Packages.pdfplumber.dist
-- python311Packages.layoutparser
-- python311Packages.layoutparser.dist
-- python311Packages.pdfplumber
-- python311Packages.pdfplumber.dist
+> The release notes made it sound like the transition was backward compatible, and that users should report bugs if that wasn't true. And there were bugs, and this PR makes up for that broken promise (AFAICS).
+
+I'm not opposed, I just think this is coming a bit late, but it should be fine.

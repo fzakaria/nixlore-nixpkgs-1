@@ -1,45 +1,79 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trust-dns: 0.23.0 -> 0.24.0
-Date: Tue, 24 Oct 2023 02:32:57 +0000
-Message-ID: <263054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trust-dns: 0.23.0 -> 0.24.0
+Date: Tue, 24 Oct 2023 02:32:58 +0000
+Message-ID: <263054.patch.83bf3ed892ca@nixpkgs.nixlore.dev>
+In-Reply-To: <263054@nixpkgs.nixlore.dev>
+References: <263054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263054/commits/83bf3ed892ca3d97cacd5bf41b67a185622ad971
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-upstream is in the process of renaming to `hickory-dns`. a consequence of this is that the main binary has been renamed from `trust-dns` to `hickory-dns`. see: <https://bluejekyll.github.io/blog/posts/announcing-hickory-dns/>
-
-broader nixpkgs work for the rename (i.e. renaming the service and publishing release notes) is implemented in [this](https://github.com/NixOS/nixpkgs/pull/262268) outstanding PR.
-
-changelog: <https://github.com/bluejekyll/trust-dns/releases/tag/v0.24.0>
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-  - i'm using this patch in production.
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+upstream is in the process of renaming to `hickory-dns`.
+a consequence of this is that the main binary has been renamed from
+`trust-dns` to `hickory-dns` and the repository has been moved (though
+for the time being the old repo is still usable on account that it
+redirects to the new one).
+see: <https://bluejekyll.github.io/blog/posts/announcing-hickory-dns/>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263054
-base-commit: ad38853459b9e62bffe9af2f326dc5a2933a1666
+ nixos/modules/services/networking/trust-dns.nix |  4 ++--
+ pkgs/servers/dns/trust-dns/default.nix          | 11 ++++++-----
+ 2 files changed, 8 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/modules/services/networking/trust-dns.nix b/nixos/modules/services/networking/trust-dns.nix
+index 4196d124a2ab..758e33f16d38 100644
+--- a/nixos/modules/services/networking/trust-dns.nix
++++ b/nixos/modules/services/networking/trust-dns.nix
+@@ -54,7 +54,7 @@ in
+         defaultText = "pkgs.trust-dns";
+         description = mdDoc ''
+           Trust-dns package to use.
+-          Only `bin/trust-dns` need be provided: the other trust-dns utilities (client and resolver) are not needed.
++          The package must provide `meta.mainProgram` which names the server binary; any other utilities (client, resolver) are not needed.
+         '';
+       };
+       quiet = mkOption {
+@@ -135,7 +135,7 @@ in
+           flags =  (lib.optional cfg.debug "--debug") ++ (lib.optional cfg.quiet "--quiet");
+           flagsStr = builtins.concatStringsSep " " flags;
+         in ''
+-          ${cfg.package}/bin/trust-dns --config ${configFile} ${flagsStr}
++          ${cfg.package}/bin/${cfg.package.meta.mainProgram} --config ${configFile} ${flagsStr}
+         '';
+         Type = "simple";
+         Restart = "on-failure";
+diff --git a/pkgs/servers/dns/trust-dns/default.nix b/pkgs/servers/dns/trust-dns/default.nix
+index 88280cf51877..03814c365d7e 100644
+--- a/pkgs/servers/dns/trust-dns/default.nix
++++ b/pkgs/servers/dns/trust-dns/default.nix
+@@ -7,15 +7,15 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "trust-dns";
+-  version = "0.23.0";
++  version = "0.24.0";
+ 
+   src = fetchFromGitHub {
+-    owner = "bluejekyll";
+-    repo = "trust-dns";
++    owner = "hickory-dns";
++    repo = "hickory-dns";
+     rev = "v${version}";
+-    sha256 = "sha256-CfFEhZEk1Z7VG0n8EvyQwHvZIOEES5GKpm5tMeqhRVY=";
++    hash = "sha256-w87WpuFKSOdObNiqET/pp2sJql1q0+xyns8+nMPj0xE=";
+   };
+-  cargoHash = "sha256-jmow/jtdbuKFovXWA5xbgM67iJmkwP35hiOivIJ5JdM=";
++  cargoHash = "sha256-sLhhwSsyzdxq7V9rpD42cu76T1mt4uCOx2NAmIf5sF8=";
+ 
+   buildInputs = [ openssl ];
+   nativeBuildInputs = [ pkg-config ];
+@@ -29,5 +29,6 @@ rustPlatform.buildRustPackage rec {
+     maintainers = with maintainers; [ colinsane ];
+     platforms = platforms.linux;
+     license = with licenses; [ asl20 mit ];
++    mainProgram = "hickory-dns";
+   };
+ }

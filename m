@@ -1,27 +1,17 @@
-From: "chayleaf" <chayleaf@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] certspotter: init at 0.17.0; nixos/certspotter: init
-Date: Tue, 24 Oct 2023 08:23:52 +0000
-Message-ID: <262915.rc1369793536@nixpkgs.nixlore.dev>
-In-Reply-To: <262915.rc1369181980@nixpkgs.nixlore.dev>
-References: <262915@nixpkgs.nixlore.dev> <262915.rc1369181980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simpleBuildTool: 1.9.6 -> 1.9.7
+Date: Tue, 24 Oct 2023 08:34:47 +0000
+Message-ID: <262940.c1776764917@nixpkgs.nixlore.dev>
+In-Reply-To: <262940@nixpkgs.nixlore.dev>
+References: <262940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262915#discussion_r1369793536
-X-GitHub-Login: chayleaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262940#issuecomment-1776764917
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/certspotter.nix b/nixos/modules/services/monitoring/certspotter.nix
-> @@ -0,0 +1,126 @@
-> [...]
-> +        Group = "certspotter";
-> +        WorkingDirectory = "/var/lib/certspotter";
-> +        ExecStart = "${pkgs.certspotter}/bin/certspotter -sendmail ${cfg.sendmailPath} ${lib.escapeShellArgs cfg.extraFlags}";
-> +      };
-> +    };
-> +  };
-> +
-> +  meta.maintainers = with lib.maintainers; [ chayleaf ];
+> Any reason this dupes #262900?
 
-done
+Known issue with the GitHub release fetcher; https://github.com/ryantm/nixpkgs-update-github-releases/pull/1 should fix it, if anyone is curious.

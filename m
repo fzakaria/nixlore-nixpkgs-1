@@ -1,15 +1,21 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "SimonBrandner" <SimonBrandner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fish error when ``programs.fish.vendor.config.enable = true``
-Date: Tue, 24 Oct 2023 15:51:59 +0000
-Message-ID: <261777.c1777531617@nixpkgs.nixlore.dev>
-In-Reply-To: <261777@nixpkgs.nixlore.dev>
-References: <261777@nixpkgs.nixlore.dev>
+Subject: Re: Rambox is crashing on start
+Date: Tue, 24 Oct 2023 15:59:01 +0000
+Message-ID: <261988.c1777546731@nixpkgs.nixlore.dev>
+In-Reply-To: <261988@nixpkgs.nixlore.dev>
+References: <261988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261777#issuecomment-1777531617
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261988#issuecomment-1777546731
+X-GitHub-Login: SimonBrandner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you, @R-VdP! Have to play with that more, the config caused some errors for me...
+> Ah, I just found a workaround. I added this line to the `wrapType2` call:
+> 
+> ```
+> extraPkgs = pkgs: with pkgs; [ procps ];
+> ```
+
+@jceb, sorry I am not sure if I 100% follow what you did? Where did you add this? Could you elaborate, please?

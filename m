@@ -1,15 +1,15 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] Merge pull request #260320 from mweinelt/clamav-1.0.3
-Date: Tue, 24 Oct 2023 14:56:36 +0000
-Message-ID: <263156.patch.c6623c9b8c19@nixpkgs.nixlore.dev>
-In-Reply-To: <263156@nixpkgs.nixlore.dev>
-References: <263156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: consolidate info on manual linux kernel configs
+Date: Tue, 24 Oct 2023 14:56:37 +0000
+Message-ID: <263056.c1777412928@nixpkgs.nixlore.dev>
+In-Reply-To: <263056@nixpkgs.nixlore.dev>
+References: <263056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263156/commits/c6623c9b8c19caf86c88efae4b654651577bf706
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263056#issuecomment-1777412928
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c6623c9b8c19caf86c88efae4b654651577bf706 is a merge and has no patch of its own.]
+Partly mentioned [here](https://github.com/ncfavier/nixpkgs/blob/master/nixos/doc/manual/configuration/linux-kernel.chapter.md#building-a-custom-kernel-sec-linux-config-customizing), near the end of that chapter. Possibly cross linking  between the article could be a good idea, so that it's easier to find, but on my opinion the explaination (which is also not super clear covered in the other part of the doc) fits more on how to configure, than how the builder should be documented.

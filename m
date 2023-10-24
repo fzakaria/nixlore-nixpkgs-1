@@ -1,55 +1,41 @@
 From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/19] python3Packages.mayavi: disable for python 3.11
-Date: Tue, 24 Oct 2023 01:41:59 +0000
-Message-ID: <263048.patch.956abdcaeefa@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/19] python3Packages.torch: propagate pybind11
+Date: Tue, 24 Oct 2023 01:42:00 +0000
+Message-ID: <263048.patch.6d7ae4f4269b@nixpkgs.nixlore.dev>
 In-Reply-To: <263048@nixpkgs.nixlore.dev>
 References: <263048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263048/commits/956abdcaeefa5e8f8306004ec8f3c8b347f9b622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263048/commits/6d7ae4f4269bac3032a14da3cc9a2fec17e29143
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mayavi/default.nix | 4 ++--
- pkgs/top-level/python-packages.nix                 | 3 +--
- 2 files changed, 3 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/torch/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/mayavi/default.nix b/pkgs/development/python-modules/mayavi/default.nix
-index bdc0a74007d8..dc786ac6d7d6 100644
---- a/pkgs/development/python-modules/mayavi/default.nix
-+++ b/pkgs/development/python-modules/mayavi/default.nix
-@@ -9,6 +9,7 @@
- , pygments
- , pyqt5
- , pythonOlder
-+, pythonAtLeast
- , traitsui
- , vtk
- , wrapQtAppsHook
-@@ -18,8 +19,7 @@ buildPythonPackage rec {
-   pname = "mayavi";
-   version = "4.8.1";
-   format = "setuptools";
--
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.8" || pythonAtLeast "3.11";
+diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
+index b9284b14eb9e..a1b9c82dba57 100644
+--- a/pkgs/development/python-modules/torch/default.nix
++++ b/pkgs/development/python-modules/torch/default.nix
+@@ -291,7 +291,7 @@ in buildPythonPackage rec {
+   ])
+   ++ lib.optionals rocmSupport [ rocmtoolkit_joined ];
  
-   src = fetchPypi {
-     inherit pname version;
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9d4be43e17d7..d2cb83041a59 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6662,8 +6662,7 @@ self: super: with self; {
-   maya = callPackage ../development/python-modules/maya { };
+-  buildInputs = [ blas blas.provider pybind11 ]
++  buildInputs = [ blas blas.provider ]
+     ++ lib.optionals stdenv.isLinux [ linuxHeaders_5_19 ] # TMP: avoid "flexible array member" errors for now
+     ++ lib.optionals cudaSupport (with cudaPackages; [
+       cuda_cccl.dev # <thrust/*>
+@@ -345,6 +345,9 @@ in buildPythonPackage rec {
  
-   mayavi = pkgs.libsForQt5.callPackage ../development/python-modules/mayavi {
--    inherit buildPythonPackage pythonOlder;
--    inherit (self) pyface pygments numpy packaging vtk traitsui envisage apptools pyqt5;
-+    inherit (self) buildPythonPackage pythonOlder pythonAtLeast pyface pygments numpy packaging vtk traitsui envisage apptools pyqt5;
-   };
- 
-   mbddns = callPackage ../development/python-modules/mbddns { };
+     # ROCm build and `torch.compile` requires openai-triton
+     openai-triton
++
++    # torch/csrc requires `pybind11` at runtime
++    pybind11
+   ]
+   ++ lib.optionals MPISupport [ mpi ]
+   ++ lib.optionals rocmSupport [ rocmtoolkit_joined ];

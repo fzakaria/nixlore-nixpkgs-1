@@ -1,17 +1,15 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/hostapd: remove managementFrameProtection in favour of clearer default
-Date: Tue, 24 Oct 2023 13:53:07 +0000
-Message-ID: <263138.r1694926643@nixpkgs.nixlore.dev>
-In-Reply-To: <263138@nixpkgs.nixlore.dev>
-References: <263138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixops_unstable: Update maintainers
+Date: Tue, 24 Oct 2023 13:53:22 +0000
+Message-ID: <263129.merged.1698155602@nixpkgs.nixlore.dev>
+In-Reply-To: <263129@nixpkgs.nixlore.dev>
+References: <263129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263138#pullrequestreview-1694926643
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263129
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I agree that this is probably a good change, I can't see any downsides doing it that way right now. Although this should definitely get a `mkRemovedOptionModule` to not break existing configs.
+Merged into master as db784b3ccabbd6b44531af5a22ac41226aff7f3f.

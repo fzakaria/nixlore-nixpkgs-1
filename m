@@ -1,54 +1,30 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] guile-gnutls: fix cross
-Date: Tue, 24 Oct 2023 09:59:25 +0000
-Message-ID: <263102.patch.4d2590533ed4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] guile-disarchive: fix cross
+Date: Tue, 24 Oct 2023 09:59:26 +0000
+Message-ID: <263102.patch.bd3f63ae1102@nixpkgs.nixlore.dev>
 In-Reply-To: <263102@nixpkgs.nixlore.dev>
 References: <263102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263102/commits/4d2590533ed4cd748c904545422a7b00850fd62c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263102/commits/bd3f63ae1102b004bd2ec278e951324c10786891
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/guile-modules/guile-gnutls/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/by-name/gu/guile-disarchive/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/guile-modules/guile-gnutls/default.nix b/pkgs/development/guile-modules/guile-gnutls/default.nix
-index ae666077bf8f..952d2558d050 100644
---- a/pkgs/development/guile-modules/guile-gnutls/default.nix
-+++ b/pkgs/development/guile-modules/guile-gnutls/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchurl
-+, buildPackages
- , gnutls
- , guile
- , libtool
-@@ -19,16 +20,21 @@ stdenv.mkDerivation rec {
- 
-   strictDeps = true;
- 
-+  depsBuildBuild = [
-+    buildPackages.stdenv.cc
-+  ];
-+
+diff --git a/pkgs/by-name/gu/guile-disarchive/package.nix b/pkgs/by-name/gu/guile-disarchive/package.nix
+index a81157db614e..f01047db34c5 100644
+--- a/pkgs/by-name/gu/guile-disarchive/package.nix
++++ b/pkgs/by-name/gu/guile-disarchive/package.nix
+@@ -24,6 +24,7 @@ stdenv.mkDerivation rec {
    nativeBuildInputs = [
-+    gnutls
+     autoreconfHook
      guile
-+    libtool
-+    texinfo
++    guile-lzma
      pkg-config
    ];
  
-   buildInputs = [
-     gnutls
-     guile
--    libtool
--    texinfo
-   ];
- 
-   configureFlags = [

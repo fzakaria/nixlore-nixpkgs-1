@@ -1,20 +1,52 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: grub: grub-locales are not versioned upstream
-Date: Tue, 24 Oct 2023 09:20:28 +0000
-Message-ID: <263095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Clean up data writers
+Date: Tue, 24 Oct 2023 09:20:55 +0000
+Message-ID: <263096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263095
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263096
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The grub build uses [linguas.sh](https://git.savannah.gnu.org/cgit/grub.git/tree/linguas.sh) to fetch the latest translation files from https://translationproject.org/domain/grub.html .
+## Description of changes
 
-In the Nix package, this result is stored in a fixed-output derivation, even though the online content may change (https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/misc/grub/default.nix#L56-L71). As noted there, this means as long as the content is cached in Hydra most users won't notice a problem, but rebuilding is no longer possible.
+These functions appear to have been added by mistake.
 
-/cc @samueldr
+This change is the bare minimum to reduce maintenance.
+
+Whether to further deprecate or document the aliases is still to be decided.
+
+See https://github.com/NixOS/nixpkgs/pull/244835#pullrequestreview-1679294477 and subsequent comments.
+
+- Remove duplicate implementations
+- Deprecate `makeDataWriter`; not used in Nixpkgs and neither specific enough nor general enough
+- Improve test, assuming we keep the aliases.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/263095
+GitHub: https://github.com/NixOS/nixpkgs/pull/263096
+base-commit: 8efd5d1e283604f75a808a20e6cde0ef313d07d4

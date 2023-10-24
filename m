@@ -1,17 +1,20 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "iliayar" <iliayar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] net-news-wire: init at 6.1.4
-Date: Tue, 24 Oct 2023 15:20:26 +0000
-Message-ID: <262904.r1695202154@nixpkgs.nixlore.dev>
-In-Reply-To: <262904@nixpkgs.nixlore.dev>
-References: <262904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pyprland: init at 1.4.1
+Date: Tue, 24 Oct 2023 15:55:45 +0000
+Message-ID: <263010.c1777540426@nixpkgs.nixlore.dev>
+In-Reply-To: <263010@nixpkgs.nixlore.dev>
+References: <263010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262904#pullrequestreview-1695202154
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263010#issuecomment-1777540426
+X-GitHub-Login: iliayar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 263010` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+  2 packages built:
+
+- pyprland
+- pyprland.dist

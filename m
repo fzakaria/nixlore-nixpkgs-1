@@ -1,42 +1,53 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] Vulkan 1.3.268
-Date: Tue, 24 Oct 2023 15:47:51 +0000
-Message-ID: <263169@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/15] vulkan: fix update-script for new tag format
+Date: Tue, 24 Oct 2023 15:47:52 +0000
+Message-ID: <263169.patch.5a2142085777@nixpkgs.nixlore.dev>
+In-Reply-To: <263169@nixpkgs.nixlore.dev>
+References: <263169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263169/commits/5a21420857779b4b4e95af43cd344c11d2825d8c
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Bumps everything to latest SDK. `vulkan-tools` currently broken on Darwin.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263169
-base-commit: b0678c6c6d0cdd33e3922e56115a610f49914590
+ pkgs/development/libraries/vulkan-headers/update.sh | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/libraries/vulkan-headers/update.sh b/pkgs/development/libraries/vulkan-headers/update.sh
+index 7f6292ed23b7..da4e42ded84a 100755
+--- a/pkgs/development/libraries/vulkan-headers/update.sh
++++ b/pkgs/development/libraries/vulkan-headers/update.sh
+@@ -3,7 +3,7 @@
+ 
+ set -euf -o pipefail
+ 
+-V_PACKAGES=(
++SDK_PACKAGES=(
+     "vulkan-headers"
+     "vulkan-loader"
+     "vulkan-validation-layers"
+@@ -11,9 +11,6 @@ V_PACKAGES=(
+     "vulkan-tools-lunarg"
+     "vulkan-extension-layer"
+     "vulkan-utility-libraries"
+-)
+-
+-SDK_PACKAGES=(
+     "spirv-headers"
+     "spirv-cross"
+     "spirv-tools"
+@@ -21,10 +18,6 @@ SDK_PACKAGES=(
+ 
+ nix-update glslang --version-regex '(\d+\.\d+\.\d+)' --commit
+ 
+-for P in "${V_PACKAGES[@]}"; do
+-    nix-update "$P" --version-regex "(?:v)(.*)" --commit
+-done
+-
+ for P in "${SDK_PACKAGES[@]}"; do
+-    nix-update "$P" --version-regex "(?:sdk-)(.*)" --commit
++    nix-update "$P" --version-regex "(?:vulkan-sdk-)(.*)" --commit
+ done

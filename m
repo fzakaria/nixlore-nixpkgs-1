@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esphome: 2023.10.1 -> 2023.10.2
-Date: Tue, 24 Oct 2023 10:10:34 +0000
-Message-ID: <263027.closed.1698142234@nixpkgs.nixlore.dev>
-In-Reply-To: <263027@nixpkgs.nixlore.dev>
-References: <263027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos-rebuild: fix --install-bootloader flag with systemd-run
+Date: Tue, 24 Oct 2023 10:27:40 +0000
+Message-ID: <262724.c1776940609@nixpkgs.nixlore.dev>
+In-Reply-To: <262724@nixpkgs.nixlore.dev>
+References: <262724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263027
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262724#issuecomment-1776940609
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Most tests don't use a boot loader but boot into the kernel directly. I think it would have to enable [virtualisation.useBootLoader](https://search.nixos.org/options?channel=unstable&show=virtualisation.useBootLoader&from=0&size=50&sort=relevance&type=packages&query=usebootloader). To get a `nixos-disk-image`.

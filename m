@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whitesur-gtk-theme: 2023-06-30 -> 2023-10-13
-Date: Tue, 24 Oct 2023 13:10:34 +0000
-Message-ID: <263000.merged.1698153034@nixpkgs.nixlore.dev>
-In-Reply-To: <263000@nixpkgs.nixlore.dev>
-References: <263000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torchmetrics: 1.1.2 -> 1.2.0
+Date: Tue, 24 Oct 2023 13:12:00 +0000
+Message-ID: <263043.c1777178957@nixpkgs.nixlore.dev>
+In-Reply-To: <263043@nixpkgs.nixlore.dev>
+References: <263043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263000
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263043#issuecomment-1777178957
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a1eec7713a8df26efc2efc8cf5420f45bb44a32.
+Closing in favor of https://github.com/NixOS/nixpkgs/pull/262759

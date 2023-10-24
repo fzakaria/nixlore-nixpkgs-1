@@ -1,27 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gvfs: support cross compilation
-Date: Tue, 24 Oct 2023 21:30:46 +0000
-Message-ID: <263175.rc1370837979@nixpkgs.nixlore.dev>
-In-Reply-To: <263175.patch.909df81605bf@nixpkgs.nixlore.dev>
-References: <263175@nixpkgs.nixlore.dev> <263175.patch.909df81605bf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] Replace simple activationScripts
+Date: Tue, 24 Oct 2023 21:31:31 +0000
+Message-ID: <263203.rc1370838873@nixpkgs.nixlore.dev>
+In-Reply-To: <263203.rc1370760579@nixpkgs.nixlore.dev>
+References: <263203@nixpkgs.nixlore.dev> <263203.rc1370760579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263175#discussion_r1370837979
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263203#discussion_r1370838873
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gvfs/default.nix b/pkgs/development/libraries/gvfs/default.nix
-> @@ -52,21 +52,16 @@ stdenv.mkDerivation rec {
+> diff --git a/nixos/modules/config/shells-environment.nix b/nixos/modules/config/shells-environment.nix
+> @@ -210,14 +210,10 @@ in
 > [...]
->      chmod +x meson_post_install.py
->      patchShebangs meson_post_install.py
->      patchShebangs test test-driver
-> +
-> +    # Hardcode the ssh path again, but in a way which works for cross compilation.
-> +    # https://gitlab.gnome.org/GNOME/gvfs/-/issues/465
-> +    substituteInPlace daemon/meson.build \
-> +      --replace '-DSSH_PROGRAM="ssh"' '-DSSH_PROGRAM="${lib.getBin openssh}/bin/ssh"'
+> -        # (notably the system() function) won't work.
+> -        mkdir -m 0755 -p /bin
+> -        ln -sfn "${cfg.binsh}" /bin/.sh.tmp
+> -        mv /bin/.sh.tmp /bin/sh # atomically replace /bin/sh
+> -      '';
+> +    systemd.tmpfiles.rules = [
+> +      "d /bin 0755 -"
+> +      "L+ /bin/sh - - - - ${cfg.binsh}"
 
-What about the `SFTP backend` part of the patch this replaces? Doesn't that need to be handled anymore?
+I honestly don't know when this is needed. I ran a bunch of tests and they all seemed to be fine. tmpfiles runs before sysinit.target and this is really the earliest we can order anything other than already running it in the initrd.

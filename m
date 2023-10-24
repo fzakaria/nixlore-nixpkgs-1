@@ -1,20 +1,27 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] Make openai-triton/pytorch free again (and various fixes)
-Date: Tue, 24 Oct 2023 14:16:35 +0000
-Message-ID: <263048.c1777313053@nixpkgs.nixlore.dev>
-In-Reply-To: <263048@nixpkgs.nixlore.dev>
-References: <263048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coqPackages.extructures: 0.3.1 -> 0.4.0
+Date: Tue, 24 Oct 2023 14:23:03 +0000
+Message-ID: <262791.rc1370275750@nixpkgs.nixlore.dev>
+In-Reply-To: <262791.rc1368245569@nixpkgs.nixlore.dev>
+References: <262791@nixpkgs.nixlore.dev> <262791.rc1368245569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263048#issuecomment-1777313053
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262791#discussion_r1370275750
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Need to change torch to propagate ``pybind11``.
-```console
-/nix/store/iyqd8a1w2cg54xpafi8cygjavlgrnip3-python3.11-torch-2.0.1/lib/python3.11/site-packages/torch/include/torch/csrc/Exceptions.h:14:10: fatal error: pybind11/pybind11.h: No such file or directory
-       >    14 | #include <pybind11/pybind11.h>
-```
-As well as other minor fixes to packages that depend on torch/triton.
+> diff --git a/pkgs/development/coq-modules/extructures/default.nix b/pkgs/development/coq-modules/extructures/default.nix
+> @@ -9,13 +9,15 @@
+> [...]
+>      { cases = [(range "8.11" "8.18") (isGe "1.12.0") ]; out = "0.3.1"; }
+>      { cases = [(range "8.11" "8.14") (isLe "1.12.0") ]; out = "0.3.0"; }
+>      { cases = [(range "8.10" "8.12") (isLe "1.12.0") ]; out = "0.2.2"; }
+>    ] null;
+>  
+>    releaseRev = v: "v${v}";
+>  
+> +  release."0.4.0".sha256 = "sha256:1jbvawwmmczf9algdq81iqnrlmwwl8cxhwyrsi1kq3fmpvanx2f1";
+
+You need to give the `--unpack` argument to `nix-prefetch-url` to be consistent with what `mkCoqDerivation` does.

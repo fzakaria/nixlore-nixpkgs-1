@@ -1,15 +1,19 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "forgetful-functor" <forgetful-functor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "imagemagick: 7.1.1-19 -> 7.1.1-20"
-Date: Tue, 24 Oct 2023 17:16:03 +0000
-Message-ID: <263183.merged.1698167763@nixpkgs.nixlore.dev>
-In-Reply-To: <263183@nixpkgs.nixlore.dev>
-References: <263183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bloop: 1.5.8 -> 1.5.11
+Date: Tue, 24 Oct 2023 17:16:14 +0000
+Message-ID: <263178.c1777680481@nixpkgs.nixlore.dev>
+In-Reply-To: <263178@nixpkgs.nixlore.dev>
+References: <263178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263183
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263178#issuecomment-1777680481
+X-GitHub-Login: forgetful-functor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90eb857e20c16b78136ce2e3fb13002eca1c1506.
+Result of `nixpkgs-review pr 263178` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- bloop

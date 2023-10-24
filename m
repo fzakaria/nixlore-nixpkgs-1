@@ -1,80 +1,90 @@
-From: "Julian Stecklina" <js@alien8.de>
+From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/22] nixos/timesyncd: replace activationScript via ExecPreStart
-Date: Tue, 24 Oct 2023 18:19:46 +0000
-Message-ID: <263203.patch.3c1c4b65e9ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/22] nixos/activation: replace var activationScript via tmpfiles
+Date: Tue, 24 Oct 2023 18:19:47 +0000
+Message-ID: <263203.patch.59e37267556e@nixpkgs.nixlore.dev>
 In-Reply-To: <263203@nixpkgs.nixlore.dev>
 References: <263203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263203/commits/3c1c4b65e9eaf68e49113cba5dfe6750596fc86f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263203/commits/59e37267556eb917146ca3110ab7c96905b9ffbd
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/system/boot/timesyncd.nix | 45 ++++++++++++-------------
- 1 file changed, 22 insertions(+), 23 deletions(-)
+ .../system/activation/activation-script.nix   | 21 +++++--------------
+ nixos/tests/activation/var.nix                | 18 ++++++++++++++++
+ nixos/tests/all-tests.nix                     |  1 +
+ 3 files changed, 24 insertions(+), 16 deletions(-)
+ create mode 100644 nixos/tests/activation/var.nix
 
-diff --git a/nixos/modules/system/boot/timesyncd.nix b/nixos/modules/system/boot/timesyncd.nix
-index a6604802c38c..7487cf97fe53 100644
---- a/nixos/modules/system/boot/timesyncd.nix
-+++ b/nixos/modules/system/boot/timesyncd.nix
-@@ -46,6 +46,28 @@ with lib;
-       wantedBy = [ "sysinit.target" ];
-       aliases = [ "dbus-org.freedesktop.timesync1.service" ];
-       restartTriggers = [ config.environment.etc."systemd/timesyncd.conf".source ];
-+
-+      preStart = (
-+        # Ensure that we have some stored time to prevent
-+        # systemd-timesyncd to resort back to the fallback time.  If
-+        # the file doesn't exist we assume that our current system
-+        # clock is good enough to provide an initial value.
-+        ''
-+          if ! [ -f /var/lib/systemd/timesync/clock ]; then
-+            test -d /var/lib/systemd/timesync || mkdir -p /var/lib/systemd/timesync
-+            touch /var/lib/systemd/timesync/clock
-+          fi
-+        '' +
-+        # workaround an issue of systemd-timesyncd not starting due to upstream systemd reverting their dynamic users changes
-+        #  - https://github.com/NixOS/nixpkgs/pull/61321#issuecomment-492423742
-+        #  - https://github.com/systemd/systemd/issues/12131
-+        (lib.optionalString (versionOlder config.system.stateVersion "19.09") ''
-+          if [ -L /var/lib/systemd/timesync ]; then
-+            rm /var/lib/systemd/timesync
-+            mv /var/lib/private/systemd/timesync /var/lib/systemd/timesync
-+          fi
-+        '')
-+      );
-     };
+diff --git a/nixos/modules/system/activation/activation-script.nix b/nixos/modules/system/activation/activation-script.nix
+index c8407dd6779a..c62e3933405d 100644
+--- a/nixos/modules/system/activation/activation-script.nix
++++ b/nixos/modules/system/activation/activation-script.nix
+@@ -233,23 +233,12 @@ in
+   config = {
  
-     environment.etc."systemd/timesyncd.conf".text = ''
-@@ -59,28 +81,5 @@ with lib;
-       group = "systemd-timesync";
-     };
-     users.groups.systemd-timesync.gid = config.ids.gids.systemd-timesync;
--
--    system.activationScripts.systemd-timesyncd-migration =
--      # workaround an issue of systemd-timesyncd not starting due to upstream systemd reverting their dynamic users changes
--      #  - https://github.com/NixOS/nixpkgs/pull/61321#issuecomment-492423742
--      #  - https://github.com/systemd/systemd/issues/12131
--      mkIf (versionOlder config.system.stateVersion "19.09") ''
--        if [ -L /var/lib/systemd/timesync ]; then
--          rm /var/lib/systemd/timesync
--          mv /var/lib/private/systemd/timesync /var/lib/systemd/timesync
--        fi
--      '';
--    system.activationScripts.systemd-timesyncd-init-clock =
--      # Ensure that we have some stored time to prevent systemd-timesyncd to
--      # resort back to the fallback time.
--      # If the file doesn't exist we assume that our current system clock is
--      # good enough to provide an initial value.
+     system.activationScripts.stdio = ""; # obsolete
++    system.activationScripts.var = ""; # obsolete
+ 
+-    system.activationScripts.var =
 -      ''
--      if ! [ -f /var/lib/systemd/timesync/clock ]; then
--        test -d /var/lib/systemd/timesync || mkdir -p /var/lib/systemd/timesync
--        touch /var/lib/systemd/timesync/clock
--      fi
--      '';
-   };
+-        # Various log/runtime directories.
 -
- }
+-        mkdir -p /var/tmp
+-        chmod 1777 /var/tmp
+-
+-        # Empty, immutable home directory of many system accounts.
+-        mkdir -p /var/empty
+-        # Make sure it's really empty
+-        ${pkgs.e2fsprogs}/bin/chattr -f -i /var/empty || true
+-        find /var/empty -mindepth 1 -delete
+-        chmod 0555 /var/empty
+-        chown root:root /var/empty
+-        ${pkgs.e2fsprogs}/bin/chattr -f +i /var/empty || true
+-      '';
++    systemd.tmpfiles.rules = [
++      "D /var/empty 0555 root root -"
++      "h /var/empty - - - - +i"
++    ];
+ 
+     system.activationScripts.usrbinenv = if config.environment.usrbinenv != null
+       then ''
+diff --git a/nixos/tests/activation/var.nix b/nixos/tests/activation/var.nix
+new file mode 100644
+index 000000000000..1a546a7671c5
+--- /dev/null
++++ b/nixos/tests/activation/var.nix
+@@ -0,0 +1,18 @@
++{ lib, ... }:
++
++{
++
++  name = "activation-var";
++
++  meta.maintainers = with lib.maintainers; [ nikstur ];
++
++  nodes.machine = { };
++
++  testScript = ''
++    assert machine.succeed("stat -c '%a' /var/tmp") == "1777\n"
++    assert machine.succeed("stat -c '%a' /var/empty") == "555\n"
++    assert machine.succeed("stat -c '%U' /var/empty") == "root\n"
++    assert machine.succeed("stat -c '%G' /var/empty") == "root\n"
++    assert "i" in machine.succeed("lsattr -d /var/empty")
++  '';
++}
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 22371c9fec37..c92acdebcc85 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -264,6 +264,7 @@ in {
+   esphome = handleTest ./esphome.nix {};
+   etc = pkgs.callPackage ../modules/system/etc/test.nix { inherit evalMinimalConfig; };
+   activation = pkgs.callPackage ../modules/system/activation/test.nix { };
++  activation-var = runTest ./activation/var.nix;
+   etcd = handleTestOn ["x86_64-linux"] ./etcd.nix {};
+   etcd-cluster = handleTestOn ["x86_64-linux"] ./etcd-cluster.nix {};
+   etebase-server = handleTest ./etebase-server.nix {};

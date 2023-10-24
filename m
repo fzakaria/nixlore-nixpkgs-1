@@ -1,27 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] livebook: add systemd user service and test
-Date: Tue, 24 Oct 2023 20:20:28 +0000
-Message-ID: <263188.rc1370769705@nixpkgs.nixlore.dev>
-In-Reply-To: <263188.rc1370762903@nixpkgs.nixlore.dev>
-References: <263188@nixpkgs.nixlore.dev> <263188.rc1370762903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] Vulkan 1.3.268
+Date: Tue, 24 Oct 2023 20:23:22 +0000
+Message-ID: <263169.r1695817128@nixpkgs.nixlore.dev>
+In-Reply-To: <263169@nixpkgs.nixlore.dev>
+References: <263169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263188#discussion_r1370769705
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263169#pullrequestreview-1695817128
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/development/livebook.nix b/nixos/modules/services/development/livebook.nix
-> @@ -0,0 +1,101 @@
-> [...]
-> +            "--port ${toString cfg.port}"} \
-> +          ${optionalString (cfg.cookie != null)
-> +            "--cookie ${cfg.cookie}"} \
-> +          ${optionalString (cfg.address != null)
-> +            "--ip ${cfg.address}"} \
-> +        '';
-> +      };
-> +      path = [ pkgs.bash ];
+Approved.
 
-Just saw your comment in the PR title. I'd love to know what's going on here. If anyone knows, please leave a comment!
+Reviewed-by: Ralith <Ralith@users.noreply.github.com>

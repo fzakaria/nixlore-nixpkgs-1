@@ -1,24 +1,27 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.fiona: 1.9.4.post1 -> 1.9.5
-Date: Tue, 24 Oct 2023 18:33:01 +0000
-Message-ID: <262886.c1777806243@nixpkgs.nixlore.dev>
-In-Reply-To: <262886@nixpkgs.nixlore.dev>
-References: <262886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wolfssl: ASM/AES-NI/SP Math support; easier variant override
+Date: Tue, 24 Oct 2023 19:04:40 +0000
+Message-ID: <262594.rc1370696939@nixpkgs.nixlore.dev>
+In-Reply-To: <262594.rc1369267868@nixpkgs.nixlore.dev>
+References: <262594@nixpkgs.nixlore.dev> <262594.rc1369267868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262886#issuecomment-1777806243
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262594#discussion_r1370696939
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am not sure to get what you mean.
+> diff --git a/pkgs/development/libraries/wolfssl/default.nix b/pkgs/development/libraries/wolfssl/default.nix
+> @@ -5,37 +5,63 @@
+> [...]
+> +  pname = "wolfssl-${variant}";
+>    version = "5.6.3";
+>  
+>    src = fetchFromGitHub {
+>      owner = "wolfSSL";
+>      repo = "wolfssl";
+> -    rev = "refs/tags/v${version}-stable";
+> +    rev = "refs/tags/v5.6.3-stable";
 
-I am very sorry for confusion. I see, there is no change of source in Fiona. It is good as it is.
-
-But for scikit-misc, there is a change of source from Pypi to GH and I currently see following commit message:
-```
-python311Packages.scikit-misc: fix build
-Changelog: https://github.com/Toblerity/Fiona/releases/tag/1.9.5
-```
-I suggest to replace `fix build` text with `change package source from Pypi to GitHub` and remove next line `Changelog: ...`.
+I'd just leave it as you found it - there's no perfect way to deal with this situation.

@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pipenv-poetry-migrate: 0.5.0 -> 0.5.1
-Date: Tue, 24 Oct 2023 17:35:28 +0000
-Message-ID: <263143.merged.1698168928@nixpkgs.nixlore.dev>
-In-Reply-To: <263143@nixpkgs.nixlore.dev>
-References: <263143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agkozak-zsh-prompt: 3.11.1 -> 3.11.2
+Date: Tue, 24 Oct 2023 17:36:08 +0000
+Message-ID: <263155.merged.1698168968@nixpkgs.nixlore.dev>
+In-Reply-To: <263155@nixpkgs.nixlore.dev>
+References: <263155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263155
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56519173199635ba2549728c0359a70d226ba189.
+Merged into master as 35f5d37acebdaf4e5da1320c9e0853e813bf7c75.

@@ -1,41 +1,31 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/15] vulkan-headers: 1.3.261 -> 1.3.268
-Date: Tue, 24 Oct 2023 15:47:54 +0000
-Message-ID: <263169.patch.60abcd956a95@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/15] fixup! vulkan-headers: 1.3.261 -> 1.3.268
+Date: Tue, 24 Oct 2023 15:47:55 +0000
+Message-ID: <263169.patch.e6bdaba6dd71@nixpkgs.nixlore.dev>
 In-Reply-To: <263169@nixpkgs.nixlore.dev>
 References: <263169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263169/commits/60abcd956a95efcfb5a5771f1fea108a43f36823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263169/commits/e6bdaba6dd710cf062f6c44010a285783896f603
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/vulkan-headers/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/vulkan-headers/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/vulkan-headers/default.nix b/pkgs/development/libraries/vulkan-headers/default.nix
-index 48e036ad030d..dd7d5a8bb513 100644
+index dd7d5a8bb513..f6c9dcb953e3 100644
 --- a/pkgs/development/libraries/vulkan-headers/default.nix
 +++ b/pkgs/development/libraries/vulkan-headers/default.nix
-@@ -1,15 +1,15 @@
- { lib, stdenv, fetchFromGitHub, cmake }:
- stdenv.mkDerivation rec {
-   pname = "vulkan-headers";
--  version = "1.3.261";
-+  version = "1.3.268.0";
- 
-   nativeBuildInputs = [ cmake ];
- 
-   src = fetchFromGitHub {
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
      owner = "KhronosGroup";
      repo = "Vulkan-Headers";
--    rev = "v${version}";
--    hash = "sha256-zKHew7SGUq1C3XGp/HrCle6KyqB4cziPcTYVqAr814s=";
-+    rev = "vulkan-sdk-${version}";
-+    hash = "sha256-eGsGHbJstRe60Wu/DPYsk3FP7sjJf9HIeKXrL7nbZs0=";
+     rev = "vulkan-sdk-${version}";
+-    hash = "sha256-eGsGHbJstRe60Wu/DPYsk3FP7sjJf9HIeKXrL7nbZs0=";
++    hash = "sha256-CDjWTXXnUgj9QaLDNuSVy+wf8If5LehwOZ0t0Fuh2Ro=";
    };
  
    passthru.updateScript = ./update.sh;

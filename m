@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gammastep/redshift: fix systemd unit dir; set meta.mainProgram
-Date: Tue, 24 Oct 2023 00:13:32 +0000
-Message-ID: <262862.c1776253104@nixpkgs.nixlore.dev>
-In-Reply-To: <262862@nixpkgs.nixlore.dev>
-References: <262862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ideviceinstaller: fix build
+Date: Tue, 24 Oct 2023 00:30:29 +0000
+Message-ID: <262621.merged.1698107429@nixpkgs.nixlore.dev>
+In-Reply-To: <262621@nixpkgs.nixlore.dev>
+References: <262621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262862#issuecomment-1776253104
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262621
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe you could split up the last commit? Adding a maintainer seems like a different task than the commit title would suggest.
+Merged into master as 32e8db24d518be70297ee06d3acd4d2d825f06df.

@@ -1,47 +1,40 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gcr_4: remove build gnupg from runtime closure
-Date: Tue, 24 Oct 2023 14:59:08 +0000
-Message-ID: <263158.patch.d63b5dc5f998@nixpkgs.nixlore.dev>
-In-Reply-To: <263158@nixpkgs.nixlore.dev>
-References: <263158@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/release-combined: re-add ZFS to release-combined
+Date: Tue, 24 Oct 2023 15:01:05 +0000
+Message-ID: <263159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263158/commits/d63b5dc5f998b64bd2dbfaff0aeadcd6401157bb
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263159
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gcr/4.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Since #262982, ZFS tests works again. Also, this time we'll use the correct systems.
 
-diff --git a/pkgs/development/libraries/gcr/4.nix b/pkgs/development/libraries/gcr/4.nix
-index 650d87958c5e..6098ebdd4ea5 100644
---- a/pkgs/development/libraries/gcr/4.nix
-+++ b/pkgs/development/libraries/gcr/4.nix
-@@ -35,6 +35,8 @@ stdenv.mkDerivation rec {
-     sha256 = "nOqtKShLqRm5IW4oiMGOxnJAwsk7OkhWvFSIu8Hzo4M=";
-   };
- 
-+  strictDeps = true;
-+
-   nativeBuildInputs = [
-     pkg-config
-     meson
-@@ -49,7 +51,6 @@ stdenv.mkDerivation rec {
-   ];
- 
-   buildInputs = [
--    gnupg
-     libgcrypt
-     libtasn1
-     pango
-@@ -72,6 +73,7 @@ stdenv.mkDerivation rec {
-     # We are still using ssh-agent from gnome-keyring.
-     # https://github.com/NixOS/nixpkgs/issues/140824
-     "-Dssh_agent=false"
-+    "-Dgpg_path=${lib.getBin gnupg}/bin/gpg"
-   ];
- 
-   doCheck = false; # fails 21 out of 603 tests, needs dbus daemon
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/263159
+base-commit: e4c369b443a4ca17aebf0ca2406974650ccb9eba

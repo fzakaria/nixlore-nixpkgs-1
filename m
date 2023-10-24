@@ -1,27 +1,31 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pam_mktemp: init at 1.1.1
-Date: Tue, 24 Oct 2023 21:24:43 +0000
-Message-ID: <263047.rc1370830509@nixpkgs.nixlore.dev>
-In-Reply-To: <263047.patch.8e2ba7deb01d@nixpkgs.nixlore.dev>
-References: <263047@nixpkgs.nixlore.dev> <263047.patch.8e2ba7deb01d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Documentation for the builders (renamed: build helpers)
+Date: Tue, 24 Oct 2023 21:26:04 +0000
+Message-ID: <262648.rc1370832357@nixpkgs.nixlore.dev>
+In-Reply-To: <262648.rc1368098933@nixpkgs.nixlore.dev>
+References: <262648@nixpkgs.nixlore.dev> <262648.rc1368098933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263047#discussion_r1370830509
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262648#discussion_r1370832357
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/pam_mktemp/default.nix b/pkgs/os-specific/linux/pam_mktemp/default.nix
-> @@ -0,0 +1,47 @@
+> diff --git a/doc/builders/builders.chapter.md b/doc/builders/builders.chapter.md
+> @@ -0,0 +1,56 @@
 > [...]
-> +      url = "https://git.altlinux.org/gears/p/pam_mktemp.git?p=pam_mktemp.git;a=commitdiff_plain;h=bb2cee0c695d22310e5364c30d74bccb0dbf3205";
-> +      hash = "sha256-TouysUVlNnl+m7lJ2VKPxUTYD2om1Jh5FEJ6NHMAI4U=";
-> +    })
-> +  ];
 > +
-> +  patchFlags = "-p2";
+> +[`stdenv.mkDerivation`](#part-stdenv) is the most widely used builder, and serves as a basis for many other builders.
+> +In addition, it offers various options to customize parts of the builds.
 > +
-> +  configurePhase = "";
+> +There is no uniform interface for builders.
+> +[](#chap-trivial-builders) and [fetchers](#chap-pkgs-fetchers) have various input types for convenience, but [language- or framework-specific builders](#chap-language-support) tend to follow the style of `stdenv.mkDerivation`, which accepts an attribute set or a fixed-point function taking an attribute set.
+> +
+> +## Function-based attribute recursion support in builders {#sec-build-helpers-finalattrs}
 
-Please use `dontConfigure = true` if you need to disable the configure phase.
+```suggestion
+## Fixed-point arguments to build helpers {#sec-build-helpers-finalattrs}
+```
+
+it is then.

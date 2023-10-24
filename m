@@ -1,27 +1,38 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Documentation for the builders (renamed: build helpers)
-Date: Mon, 23 Oct 2023 23:59:20 +0000
-Message-ID: <262648.rc1369408407@nixpkgs.nixlore.dev>
-In-Reply-To: <262648.rc1368098933@nixpkgs.nixlore.dev>
-References: <262648@nixpkgs.nixlore.dev> <262648.rc1368098933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] net-news-wire: init at 6.1.4
+Date: Tue, 24 Oct 2023 00:01:11 +0000
+Message-ID: <262904.rc1369409279@nixpkgs.nixlore.dev>
+In-Reply-To: <262904.r1693723418@nixpkgs.nixlore.dev>
+References: <262904@nixpkgs.nixlore.dev> <262904.r1693723418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262648#discussion_r1369408407
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262904#discussion_r1369409279
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/builders/builders.chapter.md b/doc/builders/builders.chapter.md
-> @@ -0,0 +1,56 @@
+> diff --git a/pkgs/applications/networking/feedreaders/NetNewsWire/default.nix b/pkgs/applications/networking/feedreaders/NetNewsWire/default.nix
+> @@ -0,0 +1,31 @@
 > [...]
+> +      "https://github.com/Ranchero-Software/${pname}/releases/download/mac-${version}/${pname}${version}.zip";
+> +    hash = "sha256-9RuvMklwFBi7KbR0P2HU1Mpe5t78W7CwtoxAkU5E2og=";
+> +  };
 > +
-> +[`stdenv.mkDerivation`](#part-stdenv) is the most widely used builder, and serves as a basis for many other builders.
-> +In addition, it offers various options to customize parts of the builds.
-> +
-> +There is no uniform interface for builders.
-> +[](#chap-trivial-builders) and [fetchers](#chap-pkgs-fetchers) have various input types for convenience, but [language- or framework-specific builders](#chap-language-support) tend to follow the style of `stdenv.mkDerivation`, which accepts an attribute set or a fixed-point function taking an attribute set.
-> +
-> +## Function-based attribute recursion support in builders {#sec-build-helpers-finalattrs}
+> +  installPhase = ''
+> +    mkdir -p $out/Applications
+> +    cp -R NetNewsWire.app $out/Applications/
+> +  '';
 
-No real opinion here, either seems fine. I'd avoid "parameters" though
+[Remember the hooks (see checklist)](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#new-packages)
+
+```suggestion
+  installPhase = ''
+    runHook preInstall
+    
+    mkdir -p $out/Applications
+    cp -R NetNewsWire.app $out/Applications/
+    
+    runHook postInstall
+  '';
+```

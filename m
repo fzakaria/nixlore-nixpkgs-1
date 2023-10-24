@@ -1,89 +1,79 @@
-From: "Tobias Stenzel" <ts@flyingcircus.io>
+From: "skykanin" <3789764+skykanin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] percona-xtrabackup_8_0: 8.0.29-22 -> 8.0.34-29
-Date: Tue, 24 Oct 2023 14:56:05 +0000
-Message-ID: <263156.patch.2d610c7e0e08@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] ani-cli: 4.3 -> 4.6
+Date: Tue, 24 Oct 2023 14:56:06 +0000
+Message-ID: <263156.patch.dc57527f9e00@nixpkgs.nixlore.dev>
 In-Reply-To: <263156@nixpkgs.nixlore.dev>
 References: <263156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263156/commits/2d610c7e0e08b14b18fdb6565c25255aaf685f85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263156/commits/dc57527f9e00157586ffd230887551d4e204cfdf
 X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.percona.com/percona-xtrabackup/8.0/release-notes/8.0/8.0.34-29.0.html
-(cherry picked from commit 4f267a0b776931134e131c8b65c35c95e3b30483)
+(cherry picked from commit 05ff3adc4e933e7baf714caa00ae04dfda68b8bd)
 ---
- pkgs/tools/backup/percona-xtrabackup/8_0.nix     |  4 ++--
- pkgs/tools/backup/percona-xtrabackup/generic.nix | 10 +++++-----
- pkgs/top-level/all-packages.nix                  |  1 -
- 3 files changed, 7 insertions(+), 8 deletions(-)
+ pkgs/applications/video/ani-cli/default.nix | 28 +++++++++++++++++----
+ 1 file changed, 23 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/backup/percona-xtrabackup/8_0.nix b/pkgs/tools/backup/percona-xtrabackup/8_0.nix
-index d5e1389d618e..5bdfd864daca 100644
---- a/pkgs/tools/backup/percona-xtrabackup/8_0.nix
-+++ b/pkgs/tools/backup/percona-xtrabackup/8_0.nix
-@@ -1,8 +1,8 @@
- { callPackage, ... } @ args:
- 
- callPackage ./generic.nix (args // {
--  version = "8.0.29-22";
--  sha256 = "sha256-dGpfU+IesAyr2s1AEjfYggOEkMGQ9JdEesu5PtJHNXA=";
-+  version = "8.0.34-29";
-+  hash = "sha256-dO5ciIIAnKj2t+fYhrtnY7MvBThoA+SymBzN8H07giM=";
- 
-   # includes https://github.com/Percona-Lab/libkmip.git
-   fetchSubmodules = true;
-diff --git a/pkgs/tools/backup/percona-xtrabackup/generic.nix b/pkgs/tools/backup/percona-xtrabackup/generic.nix
-index 3bcf09ca43f9..112a3f556204 100644
---- a/pkgs/tools/backup/percona-xtrabackup/generic.nix
-+++ b/pkgs/tools/backup/percona-xtrabackup/generic.nix
-@@ -1,8 +1,8 @@
- { lib, stdenv, fetchFromGitHub, bison, boost, cmake, makeWrapper, pkg-config
- , curl, cyrus_sasl, libaio, libedit, libev, libevent, libgcrypt, libgpg-error, lz4
--, ncurses, numactl, openssl, protobuf, valgrind, xxd, zlib
-+, ncurses, numactl, openssl, procps, protobuf, valgrind, xxd, zlib
- , perlPackages
--, version, sha256, fetchSubmodules ? false, extraPatches ? [], extraPostInstall ? "", ...
-+, version, hash, fetchSubmodules ? false, extraPatches ? [], extraPostInstall ? "", ...
+diff --git a/pkgs/applications/video/ani-cli/default.nix b/pkgs/applications/video/ani-cli/default.nix
+index 5ae2b2288433..21c04812f9f3 100644
+--- a/pkgs/applications/video/ani-cli/default.nix
++++ b/pkgs/applications/video/ani-cli/default.nix
+@@ -4,24 +4,42 @@
+ , lib
+ , gnugrep
+ , gnused
+-, wget
++, curl
++, catt
++, syncplay
++, ffmpeg
+ , fzf
+-, mpv
+ , aria2
++, withMpv ? true, mpv
++, withVlc ? false, vlc
++, withIina ? false, iina
++, chromecastSupport ? false
++, syncSupport ? false
  }:
  
- stdenv.mkDerivation rec {
-@@ -13,14 +13,14 @@ stdenv.mkDerivation rec {
-     owner = "percona";
-     repo = "percona-xtrabackup";
-     rev = "${pname}-${version}";
--    inherit sha256 fetchSubmodules;
-+    inherit hash fetchSubmodules;
++assert withMpv || withVlc || withIina;
++
+ stdenvNoCC.mkDerivation rec {
+   pname = "ani-cli";
+-  version = "4.3";
++  version = "4.6";
+ 
+   src = fetchFromGitHub {
+     owner = "pystardust";
+     repo = "ani-cli";
+     rev = "v${version}";
+-    hash = "sha256-Wo3ydCylrqfmB4EgYsmc7BfXLPD1BxdDFGY4KeUfGfE=";
++    hash = "sha256-ahyCD4QsYyb3xtNK03HITeF0+hJFIHZ+PAjisuS/Kdo=";
    };
  
-   nativeBuildInputs = [ bison boost cmake makeWrapper pkg-config ];
+   nativeBuildInputs = [ makeWrapper ];
++  runtimeDependencies =
++    let player = []
++        ++ lib.optional withMpv mpv
++        ++ lib.optional withVlc vlc
++        ++ lib.optional withIina iina;
++    in [ gnugrep gnused curl fzf ffmpeg aria2 ]
++      ++ player
++      ++ lib.optional chromecastSupport catt
++      ++ lib.optional syncSupport syncplay;
  
-   buildInputs = [
-     (curl.override { inherit openssl; }) cyrus_sasl libaio libedit libevent libev libgcrypt libgpg-error lz4
--    ncurses numactl openssl protobuf valgrind xxd zlib
-+    ncurses numactl openssl procps protobuf valgrind xxd zlib
-   ] ++ (with perlPackages; [ perl DBI DBDmysql ]);
+   installPhase = ''
+     runHook preInstall
+@@ -29,7 +47,7 @@ stdenvNoCC.mkDerivation rec {
+     install -Dm755 ani-cli $out/bin/ani-cli
  
-   patches = extraPatches;
-@@ -52,6 +52,6 @@ stdenv.mkDerivation rec {
-     homepage = "http://www.percona.com/software/percona-xtrabackup";
-     license = licenses.lgpl2;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ izorkin ];
-+    maintainers = teams.flyingcircus.members ++ [ maintainers.izorkin ];
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 11ac31cc4850..c93bde2685df 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11121,7 +11121,6 @@ with pkgs;
-   percona-xtrabackup = percona-xtrabackup_8_0;
-   percona-xtrabackup_8_0 = callPackage ../tools/backup/percona-xtrabackup/8_0.nix {
-     boost = boost177;
--    openssl = openssl_1_1;
-   };
+     wrapProgram $out/bin/ani-cli \
+-      --prefix PATH : ${lib.makeBinPath [ gnugrep gnused wget fzf mpv aria2 ]}
++      --prefix PATH : ${lib.makeBinPath runtimeDependencies}
  
-   pick = callPackage ../tools/misc/pick { };
+     runHook postInstall
+   '';

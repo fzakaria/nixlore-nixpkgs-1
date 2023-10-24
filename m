@@ -1,23 +1,15 @@
-From: "siph" <siph@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] diesel-cli-ext: fix package name
-Date: Tue, 24 Oct 2023 02:00:02 +0000
-Message-ID: <263007.rc1369463228@nixpkgs.nixlore.dev>
-In-Reply-To: <263007.rc1369454376@nixpkgs.nixlore.dev>
-References: <263007@nixpkgs.nixlore.dev> <263007.rc1369454376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aioapns: 3.0 -> 3.1
+Date: Tue, 24 Oct 2023 02:00:11 +0000
+Message-ID: <262932.merged.1698112811@nixpkgs.nixlore.dev>
+In-Reply-To: <262932@nixpkgs.nixlore.dev>
+References: <262932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263007#discussion_r1369463228
-X-GitHub-Login: siph
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262932
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/di/diesel-cli-ext/package.nix b/pkgs/by-name/di/diesel-cli-ext/package.nix
-> @@ -4,7 +4,8 @@
->  }:
->  
->  rustPlatform.buildRustPackage rec {
-> -  pname = "diesel-cli-ext";
-> +  name = "diesel-cli-ext";
-
-Thanks!
+Merged into master as 1b7890ce6941edcba222af849c60c843589e2b7f.

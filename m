@@ -1,29 +1,26 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cyme: init at 1.5.0
-Date: Tue, 24 Oct 2023 06:43:24 +0000
-Message-ID: <263017.rc1369690370@nixpkgs.nixlore.dev>
-In-Reply-To: <263017.rc1369499711@nixpkgs.nixlore.dev>
-References: <263017@nixpkgs.nixlore.dev> <263017.rc1369499711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.google-cloud-vision: 3.4.4 -> 3.4.5
+Date: Tue, 24 Oct 2023 06:45:24 +0000
+Message-ID: <262948.c1776621454@nixpkgs.nixlore.dev>
+In-Reply-To: <262948@nixpkgs.nixlore.dev>
+References: <262948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263017#discussion_r1369690370
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262948#issuecomment-1776621454
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cy/cyme/package.nix b/pkgs/by-name/cy/cyme/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/tuna-f1sh/cyme";
-> +    description = "A modern cross-platform lsusb";
-> +    license = licenses.gpl3Only;
-> +    maintainers = with maintainers; [ h7x4 ];
-> +    platforms = platforms.unix;
+Result of `nixpkgs-review pr 262948` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The default seems to include stuff like `wasm32-wasi` though, which doesn't really make sense for this application.
+  8 packages built:
 
-https://github.com/NixOS/nixpkgs/blob/a9c0720daf7f166918002e6b2fcc272615c95ae0/pkgs/build-support/rust/build-rust-package/default.nix#L153-L168
+- python310Packages.layoutparser
+- python310Packages.layoutparser.dist
+- python310Packages.pdfplumber
+- python310Packages.pdfplumber.dist
+- python311Packages.layoutparser
+- python311Packages.layoutparser.dist
+- python311Packages.pdfplumber
+- python311Packages.pdfplumber.dist

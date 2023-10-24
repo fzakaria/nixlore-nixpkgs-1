@@ -1,30 +1,16 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: create dummy crtstuff on S390 as well
-Date: Tue, 24 Oct 2023 07:42:32 +0000
-Message-ID: <262885.rc1369745775@nixpkgs.nixlore.dev>
-In-Reply-To: <262885.patch.9582d0ad5733@nixpkgs.nixlore.dev>
-References: <262885@nixpkgs.nixlore.dev> <262885.patch.9582d0ad5733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickhouse: 23.3.13.6 -> 23.8.4.69
+Date: Tue, 24 Oct 2023 07:49:14 +0000
+Message-ID: <263026.c1776696980@nixpkgs.nixlore.dev>
+In-Reply-To: <263026@nixpkgs.nixlore.dev>
+References: <263026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262885#discussion_r1369745775
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263026#issuecomment-1776696980
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/common/libgcc-buildstuff.nix b/pkgs/development/compilers/gcc/common/libgcc-buildstuff.nix
-> @@ -42,11 +42,11 @@ in
-> [...]
->    # as the platform forces .init_array support.
->    #
->    # https://www.openwall.com/lists/musl/2022/11/09/3
->    #
-> -  + lib.optionalString stdenv.targetPlatform.isLoongArch64 ''
-> -  touch libgcc/config/loongarch/crt{i,n}.S
-> ++ lib.optionalString (stdenv.targetPlatform.isLoongArch64 || stdenv.targetPlatform.isS390) ''
-> +  touch libgcc/config/${stdenv.targetPlatform.parsed.cpu.family}/crt{i,n}.S
-
-```suggestion
-  # parsed.cpu.family won't be correct for all platforms.
-  touch libgcc/config/${stdenv.targetPlatform.parsed.cpu.family}/crt{i,n}.S
-```
+This looks ready, ofborg is passing.
+Where you lookong for something else to take this out of draft ?

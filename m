@@ -1,31 +1,33 @@
-From: "OTABI Tomoya" <tomoya.otabi@gmail.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.nunavut: update disabled python version
-Date: Tue, 24 Oct 2023 13:35:39 +0000
-Message-ID: <263142.patch.5866b3f8bf4f@nixpkgs.nixlore.dev>
-In-Reply-To: <263142@nixpkgs.nixlore.dev>
-References: <263142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/bitcraze: init, cfclient: init at 2023.6
+Date: Tue, 24 Oct 2023 13:36:36 +0000
+Message-ID: <263132.rc1370168048@nixpkgs.nixlore.dev>
+In-Reply-To: <263132.patch.81f38bc2c3c8@nixpkgs.nixlore.dev>
+References: <263132@nixpkgs.nixlore.dev> <263132.patch.81f38bc2c3c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263142/commits/5866b3f8bf4f5060089acaa954c5ad3977051ae7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263132#discussion_r1370168048
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nunavut/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/modules/hardware/bitcraze.nix b/nixos/modules/hardware/bitcraze.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +      '';
+> +    };
+> +  };
+> +
+> +  config = lib.mkIf cfg.enable {
+> +    services.udev.packages = [ pkgs.bitcraze-udev-rules ];
+> +    users.groups.plugdev = { };
+> +  };
 
-diff --git a/pkgs/development/python-modules/nunavut/default.nix b/pkgs/development/python-modules/nunavut/default.nix
-index 1277f522f3b9..e6e6f42aaafa 100644
---- a/pkgs/development/python-modules/nunavut/default.nix
-+++ b/pkgs/development/python-modules/nunavut/default.nix
-@@ -12,7 +12,7 @@
-   version = "2.3.0";
-   format = "setuptools";
- 
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
+Consider adding yourself as maintainer of the module as well. That way, you'll be (or at least should be) pinged on changes.
+
+```suggestion
+  };
+  
+  meta.maintainers = [ vbruegge ];
+```

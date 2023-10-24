@@ -1,99 +1,41 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: nixos
-Date: Tue, 24 Oct 2023 14:57:44 +0000
-Message-ID: <263157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gcr: remove build gnupg from runtime closure
+Date: Tue, 24 Oct 2023 14:59:06 +0000
+Message-ID: <263158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263157
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263158
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+closure before: 505171392.
+closure after: 395959744.
 
-Steps to reproduce the behavior:
-1. build master
+## Things done
 
-### Build log
-
-if i had referenced the package `noto-fonts-emoji` myself:
-
-```
-sudo nixos-rebuild switch --flake .#$USER-hammer
-warning: Git tree '/etc/nixos' is dirty
-building the system configuration...
-warning: Git tree '/etc/nixos' is dirty
-trace: warning: rustPlatform.rust.cargo is deprecated. Use cargo instead.
-trace: warning: rustPlatform.rust.rustc is deprecated. Use rustc instead.
-error: builder for '/nix/store/a0jjpmyflz0pkghkbd9g5wkcwp1jxvz2-nixos-icons-2021-02-24.drv' failed with exit code 2;
-       last 10 log lines:
-       > no configure script, doing nothing
-       > building
-       > build flags: SHELL=/nix/store/lf0wpjrj8yx4gsmw2s3xfl58ixmqk8qa-bash-5.2-p15/bin/bash DESTDIR=/nix/store/43nglpyy7ippgm99x44wcnw6bzash57f-nixos-icons-2021-02-24 prefix=
-       > make -C icons
-       > make[1]: Entering directory '/build/source/icons'
-       > convert -background none -resize 16x16 ../logo/nix-snowflake.svg 16x16/apps/nix-snowflake.png
-       > convert: time limit exceeded `../logo/nix-snowflake.svg' @ fatal/cache.c/GetImagePixelCache/1707.
-       > make[1]: *** [Makefile:22: 16x16/apps/nix-snowflake.png] Error 1
-       > make[1]: Leaving directory '/build/source/icons'
-       > make: *** [Makefile:14: icons] Error 2
-       For full logs, run 'nix log /nix/store/a0jjpmyflz0pkghkbd9g5wkcwp1jxvz2-nixos-icons-2021-02-24.drv'.
-error: 1 dependencies of derivation '/nix/store/xf3f5jaw4g6k15yhp8wchbdyx7zv1grq-system-path.drv' failed to build
-error (ignored): error: cannot unlink '/tmp/nix-build-noto-fonts-emoji-2.038.drv-1/source/png/32': Directory not empty
-error: 1 dependencies of derivation '/nix/store/hdq2b69isxaih4wsknj01cfhqpk3g7vy-nixos-system-nixos-23.11.20231024.27e1b8e.drv' failed to build
-```
-
-otherwise:
-```
-warning: Git tree '/etc/nixos' is dirty
-building the system configuration...
-warning: Git tree '/etc/nixos' is dirty
-trace: warning: rustPlatform.rust.cargo is deprecated. Use cargo instead.
-trace: warning: rustPlatform.rust.rustc is deprecated. Use rustc instead.
-error: builder for '/nix/store/a0jjpmyflz0pkghkbd9g5wkcwp1jxvz2-nixos-icons-2021-02-24.drv' failed with exit code 2;
-       last 10 log lines:
-       > no configure script, doing nothing
-       > building
-       > build flags: SHELL=/nix/store/lf0wpjrj8yx4gsmw2s3xfl58ixmqk8qa-bash-5.2-p15/bin/bash DESTDIR=/nix/store/43nglpyy7ippgm99x44wcnw6bzash57f-nixos-icons-2021-02-24 prefix=
-       > make -C icons
-       > make[1]: Entering directory '/build/source/icons'
-       > convert -background none -resize 16x16 ../logo/nix-snowflake.svg 16x16/apps/nix-snowflake.png
-       > convert: time limit exceeded `../logo/nix-snowflake.svg' @ fatal/cache.c/GetImagePixelCache/1707.
-       > make[1]: *** [Makefile:22: 16x16/apps/nix-snowflake.png] Error 1
-       > make[1]: Leaving directory '/build/source/icons'
-       > make: *** [Makefile:14: icons] Error 2
-       For full logs, run 'nix log /nix/store/a0jjpmyflz0pkghkbd9g5wkcwp1jxvz2-nixos-icons-2021-02-24.drv'.
-error: 1 dependencies of derivation '/nix/store/xf3f5jaw4g6k15yhp8wchbdyx7zv1grq-system-path.drv' failed to build
-error (ignored): error: cannot unlink '/tmp/nix-build-noto-fonts-emoji-2.038.drv-2/source/png/32': Directory not empty
-error: 1 dependencies of derivation '/nix/store/zi6hr7xmzvgqa0ccwnbljw52ar44dhx9-nixos-system-nixos-23.11.20231024.27e1b8e.drv' failed to build
-
-```
-
-### Additional context
-
-as i found a few commits referencing nixos (like the error) 7 hours ago, i then tried the commit before those, `a9c0720daf7f166918002e6b2fcc272615c95ae0`, which did work.
-i haven't performed an actual `git bisect`.
-
-### Notify maintainers
-
-@vcunat (as per my suspicion)
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.59, NixOS, 23.11 (Tapir), 23.11.20231024.a9c0720`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.1`
- - channels(kiara): `"home-manager"`
- - channels(root): `"home-manager, nixos-23.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/263157
+GitHub: https://github.com/NixOS/nixpkgs/pull/263158
+base-commit: e4c369b443a4ca17aebf0ca2406974650ccb9eba

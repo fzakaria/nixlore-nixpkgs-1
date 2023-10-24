@@ -1,79 +1,66 @@
-From: "Leonardo Romor" <leonardo.romor@gmail.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libdicom: init at 1.0.5
-Date: Tue, 24 Oct 2023 19:49:13 +0000
-Message-ID: <263214.patch.dd3f20b67e29@nixpkgs.nixlore.dev>
-In-Reply-To: <263214@nixpkgs.nixlore.dev>
-References: <263214@nixpkgs.nixlore.dev>
+Subject: Kernel panic when boot.initrd.compressorArgs = [ "-9" ]; for "lz4" compressor
+Date: Tue, 24 Oct 2023 19:49:27 +0000
+Message-ID: <263215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263214/commits/dd3f20b67e298243edf558e43e1640c11efebc65
-X-GitHub-Login: lromor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263215
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/libdicom/default.nix            | 40 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/libraries/libdicom/default.nix
+### Describe the bug
+When setting `boot.initrd.compressorArgs = [ "-9" ];` and running `nixos-rebuild ...`, the next boot kernel panics with "invalid magic at start of compressed". This only happens when setting a compressorArgs, removing/commenting the line, and rebuilding boots fine.
 
-diff --git a/pkgs/development/libraries/libdicom/default.nix b/pkgs/development/libraries/libdicom/default.nix
-new file mode 100644
-index 000000000000..cb4d68121ef5
---- /dev/null
-+++ b/pkgs/development/libraries/libdicom/default.nix
-@@ -0,0 +1,40 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, uthash
-+, meson
-+, ninja
-+, pkg-config
-+, check
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "libdicom";
-+  version = "1.0.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "ImagingDataCommons";
-+    repo = "libdicom";
-+    rev = "v${finalAttrs.version}";
-+    sha256 = "sha256-9n0Gp9+fmTM/shgWC8zpwt1pic9BrvDubOt7f+ZDMeE=";
-+  };
-+
-+  buildInputs = [ uthash ];
-+
-+  nativeBuildInputs = [ meson ninja pkg-config ]
-+    ++ lib.optionals (finalAttrs.finalPackage.doCheck) [ check ];
-+
-+  mesonBuildType = "release";
-+
-+  mesonFlags = lib.optionals (!finalAttrs.finalPackage.doCheck) [ "-Dtests=false" ];
-+
-+  doCheck = true;
-+
-+  meta = with lib; {
-+    description = "C library for reading DICOM files";
-+    homepage = "https://github.com/ImagingDataCommons/libdicom";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ lromor ];
-+    platforms = platforms.unix;
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b8ab214cc2cc..8a89a8208b7b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22668,6 +22668,8 @@ with pkgs;
- 
-   libdex = callPackage ../development/libraries/libdex { };
- 
-+  libdicom = callPackage ../development/libraries/libdicom { };
-+
-   libdigidocpp = callPackage ../development/libraries/libdigidocpp { };
- 
-   libdiscid = callPackage ../development/libraries/libdiscid { };
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Add following to `configuration.nix`:
+```nix
+boot.initrd.compressor = "lz4";
+boot.initrd.compressorArgs = [ "-9" ];
+```
+2. Run `nixos-rebuild switch`
+3. Reboot system -> kernel panic
+
+### Expected behavior
+Expected kernel to decompress image and run fine.
+
+### Screenshots
+```
+[    0.323514] Initramfs unpacking failed: invalid magic at start of compressed
+archive
+[    0.336174] Kernel panic - not syncing: VFS: Unable to mount root fs on unknown-block(0,0)
+[    0.336188] CPU: 3 PID: 1 Comm: swapper/0 Not tainted 6.1.58 #1-NixOS
+[    0.336199] Hardware name: Dell Inc. Inspiron 14 5410 2-in-1/0TPG56, BIOS 2.21.0 08/11/2023
+[    0.336209] Call Trace:
+[    0.336216]  <TASK>
+[    0.336223]  dump_stack_lvl+0x44/0x5c
+[    0.336233]  panic+0x118/0x2de
+[    0.336243]  mount_block_root+0x1d3/0x1e6
+[    0.336253]  prepare_namespace+0x136/0x165
+[    0.336261]  kernel_init_freeable+0x21d/0x228
+[    0.336269]  ? rest_init+0xd0/0xd0
+[    0.336277]  kernel_init+0x16/0x130
+[    0.336284]  ret_from_fork+0x1f/0x30
+[    0.336294]  </TASK>
+[    0.336304] Kernel Offset: 0x30a00000 from 0xffffffff81000000 (relocation range: 0xffffffff80000000-0xffffffffbfffffff)
+[    0.336318] ---[end Kernel panic - not syncing: VFS: Unable to mount root fs on unknown-block(0,0) ]---
+```
+### Notify maintainers
+@Artturin
+
+### Metadata
+Obviously can't run from a kernel-panicked system, so here's metadata from the previous working generation (only difference is commenting out compressorArgs)
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.58, NixOS, 23.11 (Tapir), 23.11pre537656.7c9cc5a6e5d3`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/263215

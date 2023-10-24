@@ -1,31 +1,27 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] livebook: add systemd user service and test
-Date: Tue, 24 Oct 2023 20:16:51 +0000
-Message-ID: <263188.rc1370766336@nixpkgs.nixlore.dev>
-In-Reply-To: <263188.patch.f1ec9a31bbb1@nixpkgs.nixlore.dev>
-References: <263188@nixpkgs.nixlore.dev> <263188.patch.f1ec9a31bbb1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] Replace simple activationScripts
+Date: Tue, 24 Oct 2023 20:18:36 +0000
+Message-ID: <263203.rc1370767934@nixpkgs.nixlore.dev>
+In-Reply-To: <263203@nixpkgs.nixlore.dev>
+References: <263203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263188#discussion_r1370766336
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263203#discussion_r1370767934
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/livebook-service.nix b/nixos/tests/livebook-service.nix
-> @@ -0,0 +1,37 @@
+> diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
+> @@ -418,18 +418,9 @@ in
 > [...]
-> +  name = "livebook-service";
-> +
-> +  nodes = {
-> +    machine = { config, pkgs, ... }: {
-> +      users.users.alice = {
-> +        isNormalUser = true;
-> +        uid = 1000;
-> +      };
+> -
+> -        # Allow the kernel to find our firmware.
+> -        if [ -e /sys/module/firmware_class/parameters/path ]; then
+> -          echo -n "${config.hardware.firmware}/lib/firmware" > /sys/module/firmware_class/parameters/path
+> -        fi
+> -      '';
+> +    systemd.tmpfiles.rules = [
+> +      "w /sys/module/firmware_class/parameters/path - - - - '${config.hardware.firmware}/lib/firmware'"
 
-There is this neat file that you can import to make the alice user.
-
-```suggestion
-      imports = [ ./common/user-account.nix ];
-```
+`systemd-tmpfiles-setup.service` is probably far too late during boot for this. Plenty of devices are found and used arbitrarily early, and they could very well need firmware.

@@ -1,27 +1,23 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sunshine: 0.20.0 -> 0.21.0
-Date: Tue, 24 Oct 2023 10:37:51 +0000
-Message-ID: <262591.rc1369955791@nixpkgs.nixlore.dev>
-In-Reply-To: <262591.rc1369782198@nixpkgs.nixlore.dev>
-References: <262591@nixpkgs.nixlore.dev> <262591.rc1369782198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polkadot: 1.1.0 -> 1.2.0
+Date: Tue, 24 Oct 2023 11:03:12 +0000
+Message-ID: <262774.rc1369983740@nixpkgs.nixlore.dev>
+In-Reply-To: <262774.rc1367939893@nixpkgs.nixlore.dev>
+References: <262774@nixpkgs.nixlore.dev> <262774.rc1367939893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262591#discussion_r1369955791
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262774#discussion_r1369983740
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sunshine/default.nix b/pkgs/servers/sunshine/default.nix
-> @@ -109,13 +102,25 @@ stdenv.mkDerivation rec {
-> [...]
->      amf-headers
-> +    intel-media-sdk
->      svt-av1
->      libappindicator
-> +    libnotify
->    ] ++ lib.optionals cudaSupport [
->      cudaPackages.cudatoolkit
+> diff --git a/pkgs/applications/blockchains/polkadot/default.nix b/pkgs/applications/blockchains/polkadot/default.nix
+> @@ -61,9 +61,7 @@ rustPlatform.buildRustPackage rec {
+>      rustc-wasm32.llvmPackages.lld
 >    ];
+>  
+> -  buildInputs = [
+> -    rust-jemalloc-sys-unprefixed
 
-Good catch -- I just figured upstream didn't care about aarch64 anymore 🙃
+This wasn't explicitly enabled in polkadot but was indirectly enabled by a dependency on the rocksdb crate (the way cargo works it unifies all features for the same dependency). I made a PR to polkadot to explicitly enable this and make it more obvious (https://github.com/paritytech/polkadot-sdk/pull/2002).

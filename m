@@ -1,209 +1,70 @@
 From: "hacker1024" <hacker1024@users.sourceforge.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/32] pub2nix.readPubspecLock: Include entire source in package derivations
-Date: Wed, 25 Oct 2023 13:49:26 +0000
-Message-ID: <263345.patch.34ce9c64c9c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/32] dart: Update documentation for pub2nix
+Date: Wed, 25 Oct 2023 13:49:27 +0000
+Message-ID: <263345.patch.7c7cb9508540@nixpkgs.nixlore.dev>
 In-Reply-To: <263345@nixpkgs.nixlore.dev>
 References: <263345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263345/commits/34ce9c64c9c123afb16def28966858fe41b955c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263345/commits/7c7cb9508540480f2bfb2f72406f45d7d737077a
 X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows references to paths above the package being built, e.g.  https://github.com/ExpidusOS/libtokyo/blob/bc5d988f32b67a9f91ff34248f69c45cfb4efcca/packages/libtokyo_flutter/pubspec.yaml#L42
 ---
- .../instant-messengers/fluffychat/default.nix |  2 +-
- .../dart/pub2nix/package-config.nix           | 67 +++++++++++--------
- .../dart/pub2nix/pubspec-lock.nix             | 37 ++++------
- pkgs/build-support/flutter/default.nix        |  2 +-
- .../desktops/expidus/file-manager/default.nix |  4 +-
- 5 files changed, 56 insertions(+), 56 deletions(-)
+ doc/languages-frameworks/dart.section.md | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/fluffychat/default.nix b/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
-index ef4c22bf905a..557691e86042 100644
---- a/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
-@@ -28,7 +28,7 @@ flutter.buildFlutterApplication rec {
+diff --git a/doc/languages-frameworks/dart.section.md b/doc/languages-frameworks/dart.section.md
+index 9da43714a164..520178de26ec 100644
+--- a/doc/languages-frameworks/dart.section.md
++++ b/doc/languages-frameworks/dart.section.md
+@@ -4,13 +4,14 @@
  
-   gitHashes = {
-     keyboard_shortcuts = "sha256-U74kRujftHPvpMOIqVT0Ph+wi1ocnxNxIFA1krft4Os=";
--    wakelock_windows = "sha256-/zq8HFnYpBG61R1OTJ80WAaPjZqmHs+8Ww4Gv4rLXAM=";
-+    wakelock_windows = "sha256-Dfwe3dSScD/6kvkP67notcbb+EgTQ3kEYcH7wpra2dI=";
+ The function `buildDartApplication` builds Dart applications managed with pub.
+ 
+-It fetches its Dart dependencies automatically through `fetchDartDeps`, and (through a series of hooks) builds and installs the executables specified in the pubspec file. The hooks can be used in other derivations, if needed. The phases can also be overridden to do something different from installing binaries.
++It fetches its Dart dependencies automatically through `pub2nix`, and (through a series of hooks) builds and installs the executables specified in the pubspec file. The hooks can be used in other derivations, if needed. The phases can also be overridden to do something different from installing binaries.
+ 
+ If you are packaging a Flutter desktop application, use [`buildFlutterApplication`](#ssec-dart-flutter) instead.
+ 
+-`vendorHash`: is the hash of the output of the dependency fetcher derivation. To obtain it, set it to `lib.fakeHash` (or omit it) and run the build ([more details here](#sec-source-hashes)).
++`pubspecLock` is the parsed pubspec.lock file. pub2nix uses this to download required packages.
++This can be converted to JSON from YAML with something like `yq . pubspec.lock`, and then read by Nix.
+ 
+-If the upstream source is missing a `pubspec.lock` file, you'll have to vendor one and specify it using `pubspecLockFile`. If it is needed, one will be generated for you and printed when attempting to build the derivation.
++If the package has Git package dependencies, the hashes must be provided in the `gitHashes` set. If a hash is missing, an error message prompting you to add it will be shown.
+ 
+ The `depsListFile` must always be provided when packaging in Nixpkgs. It will be generated and printed if the derivation is attempted to be built without one. Alternatively, `autoDepsList` may be set to `true` only when outside of Nixpkgs, as it relies on import-from-derivation.
+ 
+@@ -19,7 +20,7 @@ The `dart` commands run can be overridden through `pubGetScript` and `dartCompil
+ Dart supports multiple [outputs types](https://dart.dev/tools/dart-compile#types-of-output), you can choose between them using `dartOutputType` (defaults to `exe`). If you want to override the binaries path or the source path they come from, you can use `dartEntryPoints`. Outputs that require a runtime will automatically be wrapped with the relevant runtime (`dartaotruntime` for `aot-snapshot`, `dart run` for `jit-snapshot` and `kernel`, `node` for `js`), this can be overridden through `dartRuntimeCommand`.
+ 
+ ```nix
+-{ buildDartApplication, fetchFromGitHub }:
++{ lib, buildDartApplication, fetchFromGitHub }:
+ 
+ buildDartApplication rec {
+   pname = "dart-sass";
+@@ -32,9 +33,8 @@ buildDartApplication rec {
+     hash = "sha256-U6enz8yJcc4Wf8m54eYIAnVg/jsGi247Wy8lp1r1wg4=";
    };
  
-   desktopItem = makeDesktopItem {
-diff --git a/pkgs/build-support/dart/pub2nix/package-config.nix b/pkgs/build-support/dart/pub2nix/package-config.nix
-index 29c6bac6b2cd..309e51ec84a1 100644
---- a/pkgs/build-support/dart/pub2nix/package-config.nix
-+++ b/pkgs/build-support/dart/pub2nix/package-config.nix
-@@ -14,7 +14,10 @@
- }:
- 
- let
--  packages = lib.getAttrs dependencies dependencySources;
-+  packages = lib.genAttrs dependencies (dependency: rec {
-+    src = dependencySources.${dependency};
-+    inherit (src) packageRoot;
-+  });
- in
- (runCommand "${lib.optionalString (pname != null) "${pname}-"}package-config.json" {
-   inherit packages;
-@@ -23,35 +26,43 @@ in
- 
-   __structuredAttrs = true;
- }) ''
--  declare -A packages
--  while IFS='=' read -r name path; do
--    packages["$name"]="$path"
--  done < <(jq -r '.packages | to_entries | map("\(.key)=\(.value)") | .[]' "$NIX_ATTRS_JSON_FILE")
-+  declare -A packageSources
-+  declare -A packageRoots
-+  while IFS=',' read -r name src packageRoot; do
-+    packageSources["$name"]="$src"
-+    packageRoots["$name"]="$packageRoot"
-+  done < <(jq -r '.packages | to_entries | map("\(.key),\(.value.src),\(.value.packageRoot)") | .[]' "$NIX_ATTRS_JSON_FILE")
- 
--  jq > "$out" --slurp '{
-+  for package in "''${!packageSources[@]}"; do
-+    if [ ! -e "''${packageSources["$package"]}/''${packageRoots["$package"]}/pubspec.yaml" ]; then
-+      echo >&2 "The package sources for $package are missing. Is the following path inside the source derivation?"
-+      echo >&2 "Source path: ''${packageSources["$package"]}/''${packageRoots["$package"]}/pubspec.yaml"
-+      exit 1
-+    fi
-+
-+    languageConstraint="$(yq -r .environment.sdk "''${packageSources["$package"]}/''${packageRoots["$package"]}/pubspec.yaml")"
-+    if [[ "$languageConstraint" =~ ^[[:space:]]*(\^|>=|>|)[[:space:]]*([[:digit:]]+\.[[:digit:]]+)\.[[:digit:]]+.*$ ]]; then
-+      languageVersionJson="\"''${BASH_REMATCH[2]}\""
-+    elif [ "$languageConstraint" = 'any' ]; then
-+      languageVersionJson='null'
-+    else
-+      # https://github.com/dart-lang/pub/blob/68dc2f547d0a264955c1fa551fa0a0e158046494/lib/src/language_version.dart#L106C35-L106C35
-+      languageVersionJson='"2.7"'
-+    fi
-+
-+    jq --null-input \
-+      --arg name "$package" \
-+      --arg path "''${packageSources["$package"]}/''${packageRoots["$package"]}" \
-+      --argjson languageVersion "$languageVersionJson" \
-+      '{
-+        name: $name,
-+        rootUri: "file://\($path)",
-+        packageUri: "lib/",
-+        languageVersion: $languageVersion,
-+      }'
-+  done | jq > "$out" --slurp '{
-     configVersion: 2,
-     generator: "nixpkgs",
-     packages: .,
--  }' <(for package in "''${!packages[@]}"; do
--      languageConstraint="$(yq -r .environment.sdk "''${packages["$package"]}/pubspec.yaml")"
--      if [[ "$languageConstraint" =~ ^[[:space:]]*(\^|>=|>|)[[:space:]]*([[:digit:]]+\.[[:digit:]]+)\.[[:digit:]]+.*$ ]]; then
--        languageVersionJson="\"''${BASH_REMATCH[2]}\""
--      elif [ "$languageConstraint" = 'any' ]; then
--        languageVersionJson='null'
--      else
--        # https://github.com/dart-lang/pub/blob/68dc2f547d0a264955c1fa551fa0a0e158046494/lib/src/language_version.dart#L106C35-L106C35
--        languageVersionJson='"2.7"'
--      fi
--
--      jq --null-input \
--        --arg name "$package" \
--        --arg path "''${packages["$package"]}" \
--        --argjson languageVersion "$languageVersionJson" \
--        '{
--          name: $name,
--          rootUri: "file://\($path)",
--          packageUri: "lib/",
--          languageVersion: $languageVersion,
--        }'
--    done)
-+  }'
- ''
-diff --git a/pkgs/build-support/dart/pub2nix/pubspec-lock.nix b/pkgs/build-support/dart/pub2nix/pubspec-lock.nix
-index 07ca54461f5b..78d35fd27134 100644
---- a/pkgs/build-support/dart/pub2nix/pubspec-lock.nix
-+++ b/pkgs/build-support/dart/pub2nix/pubspec-lock.nix
-@@ -47,40 +47,29 @@ let
-         sha256 = details.description.sha256;
-       };
-     in
--    runCommand "pub-${name}-${details.version}"
--      { } ''
-+    runCommand "pub-${name}-${details.version}" { passthru.packageRoot = "."; } ''
-       mkdir -p "$out"
-       tar xf '${archive}' -C "$out"
-     '';
- 
--  mkGitDependencySource = name: details: fetchgit {
-+  mkGitDependencySource = name: details: (fetchgit {
-     name = "pub-${name}-${details.version}";
-     url = details.description.url;
-     rev = details.description.resolved-ref;
--    postFetch = ''
--      if [ "$(realpath "$out/${details.description.path}")" != "$(realpath "$out")" ]; then
--        (shopt -s dotglob; mv "$out"/* .)
--        rmdir "$out"
--        mv '${details.description.path}' "$out"
--      fi
--    '';
-     hash = gitHashes.${name} or (throw "A Git hash is required for ${name}! Set to an empty string to obtain it.");
--  };
-+  }).overrideAttrs ({ passthru ? { }, ... }: {
-+    passthru = passthru // {
-+      packageRoot = details.description.path;
-+    };
-+  });
- 
-   mkPathDependencySource = name: details:
--    if builtins.isPath src
--    then
--    # When src is a path, avoid copying it to the store entirely, and allow
--    # non-relative paths.
--      (builtins.path {
--        name = "pub-${name}-${details.version}";
--        path = if details.description.relative then src + "/${packageRoot}" + "/${details.description.path}" else details.description.path;
--      })
--    else
--      assert lib.assertMsg details.description.relative "Only relative paths are supported!";
--      runCommand "pub-${name}-${details.version}" { } ''
--        cp -r '${src}/${packageRoot}/${details.description.path}' "$out"
--      '';
-+    assert lib.assertMsg details.description.relative "Only relative paths are supported - ${name} has an absolue path!";
-+    (if lib.isDerivation src then src else (runCommand "pub-${name}-${details.version}" { } ''cp -r '${src}' "$out"'')).overrideAttrs ({ passthru ? { }, ... }: {
-+      passthru = passthru // {
-+        packageRoot = "${packageRoot}/${details.description.path}";
-+      };
-+    });
- 
-   mkSdkDependencySource = name: details:
-     (sdkSourceBuilders.${details.description} or (throw "No SDK source builder has been given for ${details.description}!")) name;
-diff --git a/pkgs/build-support/flutter/default.nix b/pkgs/build-support/flutter/default.nix
-index dcf14438cb64..924491b65c77 100644
---- a/pkgs/build-support/flutter/default.nix
-+++ b/pkgs/build-support/flutter/default.nix
-@@ -53,7 +53,7 @@
- 
-   sdkSourceBuilders = {
-     # https://github.com/dart-lang/pub/blob/68dc2f547d0a264955c1fa551fa0a0e158046494/lib/src/sdk/flutter.dart#L81
--    "flutter" = name: runCommand "flutter-sdk-${name}" { } ''
-+    "flutter" = name: runCommand "flutter-sdk-${name}" { passthru.packageRoot = "."; } ''
-       for path in '${flutter}/packages/${name}' '${flutter}/bin/cache/pkg/${name}'; do
-         if [ -d "$path" ]; then
-           ln -s "$path" "$out"
-diff --git a/pkgs/desktops/expidus/file-manager/default.nix b/pkgs/desktops/expidus/file-manager/default.nix
-index 8c71d66656b8..9e795acb7458 100644
---- a/pkgs/desktops/expidus/file-manager/default.nix
-+++ b/pkgs/desktops/expidus/file-manager/default.nix
-@@ -18,8 +18,8 @@ flutter.buildFlutterApplication rec {
+-  pubspecLockFile = ./pubspec.lock;
++  pubspecLock = lib.importJSON ./pubspec.lock.json;
    depsListFile = ./deps.json;
+-  vendorHash = "sha256-Atm7zfnDambN/BmmUf4BG0yUz/y6xWzf0reDw3Ad41s=";
+ }
+ ```
  
-   gitHashes = {
--    libtokyo = "sha256-NC0EvLCLl0uMoLDlzoPwbJ0V3otkPWPFU1mgUBkOfsI=";
--    libtokyo_flutter = "sha256-ltpDYcKQx5ZKup4zJSrrYClgHxtMPkUNBszLsmgAI3g=";
-+    libtokyo = "sha256-T0+vyfSfijLv7MvM+zt3bkVpb3aVrlDnse2xyNMp9GU=";
-+    libtokyo_flutter = "sha256-T0+vyfSfijLv7MvM+zt3bkVpb3aVrlDnse2xyNMp9GU=";
+@@ -59,8 +59,7 @@ flutter.buildFlutterApplication {
+     fetchSubmodules = true;
    };
  
-   postInstall = ''
+-  pubspecLockFile = ./pubspec.lock;
++  pubspecLock = lib.importJSON ./pubspec.lock.json;
+   depsListFile = ./deps.json;
+-  vendorHash = "sha256-cdMO+tr6kYiN5xKXa+uTMAcFf2C75F3wVPrn21G4QPQ=";
+ }
+ ```

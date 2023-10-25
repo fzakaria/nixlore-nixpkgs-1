@@ -1,15 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] talosctl: 1.5.3 -> 1.5.4
-Date: Wed, 25 Oct 2023 14:48:15 +0000
-Message-ID: <262192.merged.1698245295@nixpkgs.nixlore.dev>
-In-Reply-To: <262192@nixpkgs.nixlore.dev>
-References: <262192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/incus: init module and tests
+Date: Wed, 25 Oct 2023 15:07:57 +0000
+Message-ID: <262347.rc1371929435@nixpkgs.nixlore.dev>
+In-Reply-To: <262347.rc1367967517@nixpkgs.nixlore.dev>
+References: <262347@nixpkgs.nixlore.dev> <262347.rc1367967517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262192
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262347#discussion_r1371929435
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 586212ee7774416c35e2f6fa37c81f72caacc467.
+> diff --git a/nixos/tests/incus/container.nix b/nixos/tests/incus/container.nix
+> @@ -0,0 +1,113 @@
+> [...]
+> +            retry(instance_is_up)
+> +
+> +        assert (
+> +            "MemTotal:         125000 kB"
+> +            == machine.succeed("incus exec container grep -- MemTotal /proc/meminfo").strip()
+> +        )
+> +
+> +        machine.succeed("incus delete -f container")
+
+I didn't. There's no need to create a whole separate container for these resource checks.

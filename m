@@ -1,15 +1,17 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kernel panic when boot.initrd.compressorArgs = [ "-9" ]; for "lz4" compressor
-Date: Wed, 25 Oct 2023 15:40:52 +0000
-Message-ID: <263215.c1779560595@nixpkgs.nixlore.dev>
-In-Reply-To: <263215@nixpkgs.nixlore.dev>
-References: <263215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] _0xproto: init at 1.300
+Date: Wed, 25 Oct 2023 15:44:08 +0000
+Message-ID: <263351.c1779566395@nixpkgs.nixlore.dev>
+In-Reply-To: <263351@nixpkgs.nixlore.dev>
+References: <263351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263215#issuecomment-1779560595
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263351#issuecomment-1779566395
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you need `boot.initrd.compressorArgs = [ "-l" "-9" ];`
+Nice!
+
+Just a question about the package naming, it's named "0xproto" right? Did you follow in the other footsteps of another package or followed some documentation when choosing to name the directory and commit "ohxproto"?

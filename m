@@ -1,42 +1,47 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: =?utf-8?q?=D0=A1=D1=83=D1=85=D0=B0=D1=80=D0=B8=D0=BA?= <65870+suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glamoroustoolkit: add wrapGAppsHook
-Date: Wed, 25 Oct 2023 16:32:37 +0000
-Message-ID: <263374@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glamoroustoolkit: add wrapGAppsHook
+Date: Wed, 25 Oct 2023 16:32:38 +0000
+Message-ID: <263374.patch.5721bfc5091d@nixpkgs.nixlore.dev>
+In-Reply-To: <263374@nixpkgs.nixlore.dev>
+References: <263374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263374/commits/5721bfc5091d64c94a6ae3f4b54d4bfb399b53d3
 X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/NixOS/nixpkgs/issues/263339
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263374
-base-commit: de492533e4200b1146171c019495da64f1830a73
+ pkgs/development/tools/glamoroustoolkit/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/glamoroustoolkit/default.nix b/pkgs/development/tools/glamoroustoolkit/default.nix
+index 74659dcf50a7..591e0a28a696 100644
+--- a/pkgs/development/tools/glamoroustoolkit/default.nix
++++ b/pkgs/development/tools/glamoroustoolkit/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchzip
++, wrapGAppsHook
+ , cairo
+ , dbus
+ , fontconfig
+@@ -16,7 +17,6 @@
+ , libglvnd
+ , libuuid
+ , libxcb
+-, makeWrapper
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -29,6 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-v63sV0HNHSU9H5rhtJcwZCuIXEGe1+BDyxV0/EqBk2E=";
+   };
+ 
++  nativeBuildInputs = [ wrapGAppsHook ];
++
+   sourceRoot = ".";
+ 
+   dontConfigure = true;

@@ -1,27 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ruff: 0.0.292 -> 0.1.3
-Date: Wed, 25 Oct 2023 13:45:32 +0000
-Message-ID: <263283.rc1371792621@nixpkgs.nixlore.dev>
-In-Reply-To: <263283.patch.b2c66190bc8d@nixpkgs.nixlore.dev>
-References: <263283@nixpkgs.nixlore.dev> <263283.patch.b2c66190bc8d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.azdavis.millet: 0.12.5 -> 0.13.5
+Date: Wed, 25 Oct 2023 13:45:50 +0000
+Message-ID: <263191.r1697398160@nixpkgs.nixlore.dev>
+In-Reply-To: <263191@nixpkgs.nixlore.dev>
+References: <263191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263283#discussion_r1371792621
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263191#pullrequestreview-1697398160
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ruff/default.nix b/pkgs/development/tools/ruff/default.nix
-> @@ -11,21 +11,17 @@
-> [...]
-> -    hash = "sha256-4D7p5ZMdyemDBaWcCO62bhuPPcIypegqP0YZeX+GJRQ=";
-> +    repo = "ruff";
-> +    rev = "refs/tags/v${version}";
-> +    hash = "sha256-hmjsr7Z5k0tX1e6IBYWufnQ4l7qebyqkRTuULmoHqvM=";
->    };
->  
->    cargoLock = {
->      lockFile = ./Cargo.lock;
+Approved.
 
-Can we use `cargoHash`?
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

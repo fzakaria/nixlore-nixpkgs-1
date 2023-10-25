@@ -1,29 +1,46 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] monophony: init at 2.3.0
-Date: Wed, 25 Oct 2023 21:36:15 +0000
-Message-ID: <263242.rc1372350334@nixpkgs.nixlore.dev>
-In-Reply-To: <263242.rc1372337040@nixpkgs.nixlore.dev>
-References: <263242@nixpkgs.nixlore.dev> <263242.rc1372337040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] benchexec: init at 3.21
+Date: Wed, 25 Oct 2023 21:36:49 +0000
+Message-ID: <263375.rc1372350753@nixpkgs.nixlore.dev>
+In-Reply-To: <263375.rc1372195028@nixpkgs.nixlore.dev>
+References: <263375@nixpkgs.nixlore.dev> <263375.rc1372195028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263242#discussion_r1372350334
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263375#discussion_r1372350753
+X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mpris_server/default.nix b/pkgs/development/python-modules/mpris_server/default.nix
-> @@ -0,0 +1,39 @@
+> diff --git a/nixos/modules/programs/benchexec.nix b/nixos/modules/programs/benchexec.nix
+> @@ -0,0 +1,59 @@
 > [...]
-> +    hash = "sha256-p3nM80fOMtRmeKvOXuX40Fu9xH8gPgYyneXbUS678fE=";
-> +  };
-> +
-> +  nativeBuildInputs = [ setuptools ];
-> +
-> +  propagatedBuildInputs = [
-> +    emoji
-> +    pydbus
+> +      # See <https://github.com/sosy-lab/benchexec/blob/3.18/doc/INSTALL.md#setting-up-cgroups>.
+> +      services = builtins.listToAttrs
+> +        (user: {
+> +          name = "user@${builtins.toString config.users.users.${user}.uid}";
+> +          value.serviceConfig.Delegate = "yes";
+> +        })
+> +        cfg.users;
+> +    };
 
-> Hmm. What should i do then? Hardcode python 310?
+I thought about this for a bit, and learned about
 
-somehow prevent a python > 3.10. not sure what the options are other than hardcoding but there is probably some way to specify an upper bound -- just not sure what it is, so hardcoding seems fine. i'll grep around a little.
+ - https://github.com/NixOS/nixpkgs/issues/135557
+ - https://github.com/NixOS/nixpkgs/pull/186314
+
+I believe a better solution would be a drop-in override:
+
+```nix
+services = builtins.listToAttrs
+  (user: {
+    name = "user@${builtins.toString config.users.users.${user}.uid}";
+    value = {
+      serviceConfig.Delegate = "yes";
+      overrideStrategy = "asDropin";
+    };
+  })
+  cfg.users;
+```
+
+I'll make the change now. Happy to have your thoughts again. Thanks!

@@ -1,30 +1,32 @@
-From: "lassulus" <git@lassul.us>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers/team-list: add lassulus to jitsi team
-Date: Wed, 25 Oct 2023 19:31:12 +0000
-Message-ID: <263405.patch.5b339a163752@nixpkgs.nixlore.dev>
-In-Reply-To: <263405@nixpkgs.nixlore.dev>
-References: <263405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdicom: init at 1.0.5
+Date: Wed, 25 Oct 2023 19:31:18 +0000
+Message-ID: <263214.rc1372239523@nixpkgs.nixlore.dev>
+In-Reply-To: <263214.patch.dd3f20b67e29@nixpkgs.nixlore.dev>
+References: <263214@nixpkgs.nixlore.dev> <263214.patch.dd3f20b67e29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263405/commits/5b339a163752679d033b2aa000baf800338d5c93
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263214#discussion_r1372239523
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/team-list.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/development/libraries/libdicom/default.nix b/pkgs/development/libraries/libdicom/default.nix
+> @@ -0,0 +1,27 @@
+> +{ lib, stdenv, fetchFromGitHub, uthash, meson, ninja, cmake, check, pkg-config }:
 
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index f8dbd637d77f..1caf2232e2bc 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -430,6 +430,7 @@ with lib.maintainers; {
-     members = [
-       cleeyv
-       ryantm
-+      lassulus
-     ];
-     scope = "Maintain Jitsi.";
-     shortName = "Jitsi";
+This is completely optional, but it often makes it a bit easier for reviewers to read the diffs if these arguments are laid out with newlines
+
+```suggestion
+{ lib
+, stdenv
+, fetchFromGitHub
+, uthash
+, meson
+, ninja
+, cmake
+, check
+, pkg-config
+}:
+```

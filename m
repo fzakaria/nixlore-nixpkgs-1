@@ -1,17 +1,22 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub2: update translations
-Date: Wed, 25 Oct 2023 10:29:56 +0000
-Message-ID: <263314.c1778969229@nixpkgs.nixlore.dev>
-In-Reply-To: <263314@nixpkgs.nixlore.dev>
-References: <263314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] treewide: drop poetry2nix
+Date: Wed, 25 Oct 2023 10:30:54 +0000
+Message-ID: <263308.rc1371516739@nixpkgs.nixlore.dev>
+In-Reply-To: <263308.rc1371473990@nixpkgs.nixlore.dev>
+References: <263308@nixpkgs.nixlore.dev> <263308.rc1371473990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263314#issuecomment-1778969229
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263308#discussion_r1371516739
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Diff LGTM, seems to build, but ugh.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -597,6 +597,7 @@ mapAliases ({
+>    nix_2_4 = nixVersions.nix_2_4;
+>    nix_2_5 = nixVersions.nix_2_5;
+>    nix_2_6 = nixVersions.nix_2_6;
+> +  nixops = nixops_unstable;
 
-Yeah, I've emailed the Translation Project coordinator to see if they'd be interested in unlocking a nicer solution here
+Still, let's have at least an error here. People should be made aware that they're using the stable attribute and should switch to the unstable one

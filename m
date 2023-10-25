@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "scalavision" <scalavision@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "stack smashing detected" since recent 23.05 upstream change when entering nix-shell with buildFHSUserEnv
-Date: Wed, 25 Oct 2023 13:16:29 +0000
-Message-ID: <262080.c1779254922@nixpkgs.nixlore.dev>
-In-Reply-To: <262080@nixpkgs.nixlore.dev>
-References: <262080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deeptools: 3.5.1 -> 3.5.4
+Date: Wed, 25 Oct 2023 13:27:47 +0000
+Message-ID: <262311.c1779277388@nixpkgs.nixlore.dev>
+In-Reply-To: <262311@nixpkgs.nixlore.dev>
+References: <262311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262080#issuecomment-1779254922
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262311#issuecomment-1779277388
+X-GitHub-Login: scalavision
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, missed that, thanks. Yeah, I suspect the latter too.
+I think this should be safe to merge now. I have tested a few binaries locally and they work.

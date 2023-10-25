@@ -1,17 +1,17 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vesktop: 0.3.3 -> 0.4.1
-Date: Wed, 25 Oct 2023 01:33:59 +0000
-Message-ID: <262652.r1696163403@nixpkgs.nixlore.dev>
-In-Reply-To: <262652@nixpkgs.nixlore.dev>
-References: <262652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunshine: 0.20.0 -> 0.21.0
+Date: Wed, 25 Oct 2023 01:39:54 +0000
+Message-ID: <262591.r1696167223@nixpkgs.nixlore.dev>
+In-Reply-To: <262591@nixpkgs.nixlore.dev>
+References: <262591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262652#pullrequestreview-1696163403
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262591#pullrequestreview-1696167223
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: pyrox0 <pyrox0@users.noreply.github.com>
+Reviewed-by: azuwis <azuwis@users.noreply.github.com>

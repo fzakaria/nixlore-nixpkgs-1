@@ -1,15 +1,26 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dotnet-sdk_6: 6.0.414 -> 6.0.416, dotnet-sdk: 7.0.401 -> 7.0.403, dotnet-sdk_8: 8.0.100-rc.1.23455.8 -> 8.0.100-rc.2.23502.2
-Date: Wed, 25 Oct 2023 17:56:05 +0000
-Message-ID: <261689.c1779778723@nixpkgs.nixlore.dev>
-In-Reply-To: <261689@nixpkgs.nixlore.dev>
-References: <261689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-boot: Avoid remote mypy executions
+Date: Wed, 25 Oct 2023 18:16:08 +0000
+Message-ID: <261640.c1779809281@nixpkgs.nixlore.dev>
+In-Reply-To: <261640@nixpkgs.nixlore.dev>
+References: <261640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261689#issuecomment-1779778723
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261640#issuecomment-1779809281
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumping since versions for 6.0 and 7.0 with security fixes were released
+> Have a look at the function's docs or source
+> 
+> ```
+>    It is the same as adding the special fields
+> 
+>    `preferLocalBuild = true;`
+>    `allowSubstitutes = false;`
+> 
+>    to a derivation’s attributes.
+> ```
+
+Thanks!  I misrecalled and thought it only sets `preferLocalBuild`, but this does explain things  :sweat_smile:

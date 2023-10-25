@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clusterctl: 1.5.2 -> 1.5.3
-Date: Wed, 25 Oct 2023 13:07:23 +0000
-Message-ID: <263336.patch.a14a1d21748e@nixpkgs.nixlore.dev>
-In-Reply-To: <263336@nixpkgs.nixlore.dev>
-References: <263336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qbittorrent: 4.5.5 -> 4.6.0 + other changes
+Date: Wed, 25 Oct 2023 13:08:11 +0000
+Message-ID: <263111.rc1371735219@nixpkgs.nixlore.dev>
+In-Reply-To: <263111.rc1371704491@nixpkgs.nixlore.dev>
+References: <263111@nixpkgs.nixlore.dev> <263111.rc1371704491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263336/commits/a14a1d21748e6ef0b9b6e918a3ae593c3cec7e48
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263111#discussion_r1371735219
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/clusterctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -34881,7 +34881,13 @@ with pkgs;
+>  
+>    pyrosimple = callPackage ../applications/networking/p2p/pyrosimple { };
+>  
+> -  qbittorrent = libsForQt5.callPackage ../applications/networking/p2p/qbittorrent { };
+> +  qbittorrent = qbittorrent-qt5;
 
-diff --git a/pkgs/applications/networking/cluster/clusterctl/default.nix b/pkgs/applications/networking/cluster/clusterctl/default.nix
-index af27ec6c9302..30710a814652 100644
---- a/pkgs/applications/networking/cluster/clusterctl/default.nix
-+++ b/pkgs/applications/networking/cluster/clusterctl/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "clusterctl";
--  version = "1.5.2";
-+  version = "1.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "kubernetes-sigs";
-     repo = "cluster-api";
-     rev = "v${version}";
--    hash = "sha256-mbsmsNwUDjBqEbPuYFWHZPBfqDa92PnpiuD10mLhiEQ=";
-+    hash = "sha256-yACUJY//y1nqu0PfmCuREC8k/koJEB6yPV5IXLnweB0=";
-   };
- 
--  vendorHash = "sha256-FUimSBMZI4BDtNKnlzmxe2HiL7MGIUh7SFC2dwWYT3I=";
-+  vendorHash = "sha256-wOf9OWbqjxYJio57lMBdp77RG5hhRrVU75iJiI8g0EM=";
- 
-   subPackages = [ "cmd/clusterctl" ];
- 
+> The flag for the Qt6 variant is [off by default](https://github.com/qbittorrent/qBittorrent/blob/release-4.6.0/CMakeLists.txt#L28) for this version. Also, see the theming issues mentioned above.
+> 
+> That said, I believe the authors already removed the support for Qt5 on `master` ([the flag is gone](https://github.com/qbittorrent/qBittorrent/blob/35e4b35d125983051a25173d595119d99b7bda3a/CMakeLists.txt)).
+
+Yes, but every version that they officially ships uses qt6 by default, ubuntu, arch and fedora use qt6 by default as well. I don't think that we should diverge from upstream intentionally, if someone has a setup that doesn't support theming qbittorrent he can just use the qt5 version. With kde for example dark themes work just fine.

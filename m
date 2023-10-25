@@ -1,31 +1,27 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/virtualisation/nixos-containers: add systemCallFilter option, remove null checks
-Date: Wed, 25 Oct 2023 18:48:52 +0000
-Message-ID: <263222.rc1372186640@nixpkgs.nixlore.dev>
-In-Reply-To: <263222.patch.d864ebe8b0de@nixpkgs.nixlore.dev>
-References: <263222@nixpkgs.nixlore.dev> <263222.patch.d864ebe8b0de@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] Replace simple activationScripts
+Date: Wed, 25 Oct 2023 18:50:44 +0000
+Message-ID: <263203.rc1372189175@nixpkgs.nixlore.dev>
+In-Reply-To: <263203.rc1370767934@nixpkgs.nixlore.dev>
+References: <263203@nixpkgs.nixlore.dev> <263203.rc1370767934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263222#discussion_r1372186640
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263203#discussion_r1372189175
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
-> @@ -545,6 +549,16 @@ in
+> diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
+> @@ -418,18 +418,9 @@ in
 > [...]
->              };
->  
-> +            systemCallFilter = mkOption {
-> +              type = types.listOf types.str;
-> +              default = [];
-> +              example = [ "add_key" "keyctl" "bpf" ];
-> +              description = lib.mdDoc ''
-> +                Set the system call filter for the container.  See the
+> -
+> -        # Allow the kernel to find our firmware.
+> -        if [ -e /sys/module/firmware_class/parameters/path ]; then
+> -          echo -n "${config.hardware.firmware}/lib/firmware" > /sys/module/firmware_class/parameters/path
+> -        fi
+> -      '';
+> +    systemd.tmpfiles.rules = [
+> +      "w /sys/module/firmware_class/parameters/path - - - - '${config.hardware.firmware}/lib/firmware'"
 
-nit:
-
-```suggestion
-                Set the system call filter for the container. See the
-```
+@lheckemann I was under the impression that the kernel itself would use the contents of `/proc/sys/kernel/modprobe` to load modules when devices requiring them are found. Is that false? Because that would mean that both this and the `systemd-modules-load.preStart` have to happen before stage 2 starts. I could be totally wrong though; maybe it's *only* userspace that causes modules to be loaded?

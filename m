@@ -1,17 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wineWow64Packages.unstable: 8.17 -> 8.20
-Date: Wed, 25 Oct 2023 18:13:43 +0000
-Message-ID: <263016.c1779804858@nixpkgs.nixlore.dev>
-In-Reply-To: <263016@nixpkgs.nixlore.dev>
-References: <263016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trafficserver: 9.2.2 -> 9.2.3
+Date: Wed, 25 Oct 2023 18:24:21 +0000
+Message-ID: <262718.merged.1698258261@nixpkgs.nixlore.dev>
+In-Reply-To: <262718@nixpkgs.nixlore.dev>
+References: <262718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263016#issuecomment-1779804858
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262718
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ah right wow64, should we mark it broken to avoid being startled by ofBorg?
-
-Let’s do that for now. I plan to fix it, but I have some other stuff I need to do first.
+Merged into master as 28a94c48edbaa4e2a27af4ba34aef40950ba482a.

@@ -1,45 +1,29 @@
-From: "Industrial" <Industrial@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Gitkraken doesn't put bin in path
-Date: Wed, 25 Oct 2023 19:19:56 +0000
-Message-ID: <263403@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_openasar:_unstable-2023-07-07_=E2=86=92_unstabl?= =?utf-8?q?e-2023-10-24?=
+Date: Wed, 25 Oct 2023 19:23:32 +0000
+Message-ID: <263400.r1698099969@nixpkgs.nixlore.dev>
+In-Reply-To: <263400@nixpkgs.nixlore.dev>
+References: <263400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263403
-X-GitHub-Login: Industrial
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263400#pullrequestreview-1698099969
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-`gitkraken` should be in the path.
+Approved.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `NIXPKGS_ALLOW_UNFREE=1 nix-build '<nixpkgs>'  -A gitkraken`.
-2. `cd result`.
-3. `ls bin`.
-4. `which gitkraken`.
-5. Gitkraken is not found on `$PATH`.
+![image](https://github.com/NixOS/nixpkgs/assets/1368952/ef2d73a1-1317-47af-8c80-3bc06d54b28f)
 
-### Expected behavior
-`gitkraken. is found on `$PATH`.
-
-### Notify maintainers
-@xNWDD @evanjs @arkivm
-
-### Metadata
-```console
-this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
-  /nix/store/l20acklwzc2ppm9qpx7p5xldqwv98a19-nix-info
-copying path '/nix/store/l20acklwzc2ppm9qpx7p5xldqwv98a19-nix-info' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.58, NixOS, 23.11 (Tapir), 23.11.20231019.7c9cc5a`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.1`
- - channels(root): `"home-manager, nixos-22.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+╰─λ ./result/bin/discord
+[Nix] Disabling updates already done
+[OpenAsar > Init] OpenAsar unstable-2023-10-24
 ```
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/263403
+LGTM, tested over current `nixpkgs-unstable`.
+
+**EDIT**: Welcome to Nixpkgs
+
+Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>

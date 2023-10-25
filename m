@@ -1,28 +1,17 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "parlough" <parlough@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] Replace simple activationScripts
-Date: Wed, 25 Oct 2023 20:18:56 +0000
-Message-ID: <263203.rc1372282324@nixpkgs.nixlore.dev>
-In-Reply-To: <263203.rc1370767934@nixpkgs.nixlore.dev>
-References: <263203@nixpkgs.nixlore.dev> <263203.rc1370767934@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dart: update homepage link
+Date: Wed, 25 Oct 2023 20:19:06 +0000
+Message-ID: <263428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263203#discussion_r1372282324
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263428
+X-GitHub-Login: parlough
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
-> @@ -418,18 +418,9 @@ in
-> [...]
-> -
-> -        # Allow the kernel to find our firmware.
-> -        if [ -e /sys/module/firmware_class/parameters/path ]; then
-> -          echo -n "${config.hardware.firmware}/lib/firmware" > /sys/module/firmware_class/parameters/path
-> -        fi
-> -      '';
-> +    systemd.tmpfiles.rules = [
-> +      "w /sys/module/firmware_class/parameters/path - - - - '${config.hardware.firmware}/lib/firmware'"
+Dart for the past few years has used https://dart.dev rather than https://dartlang.org.
 
-So should we order it before `local-fs-pre.target`?
-Again I'm very happy to run these as early as you want me  to. I don't have super strong feelings but I need the information when exactly to run them.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/263428
+base-commit: 75a52265bda7fd25e06e3a67dee3f0354e73243c

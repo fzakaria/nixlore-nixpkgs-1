@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pineapple-pictures: 0.7.2 -> 0.7.3
-Date: Wed, 25 Oct 2023 19:05:32 +0000
-Message-ID: <263398.patch.68fdc029f5c4@nixpkgs.nixlore.dev>
-In-Reply-To: <263398@nixpkgs.nixlore.dev>
-References: <263398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] benchexec: init at 3.21
+Date: Wed, 25 Oct 2023 19:06:30 +0000
+Message-ID: <263375.rc1372208864@nixpkgs.nixlore.dev>
+In-Reply-To: <263375.patch.3b2c8bc52e12@nixpkgs.nixlore.dev>
+References: <263375@nixpkgs.nixlore.dev> <263375.patch.3b2c8bc52e12@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263398/commits/68fdc029f5c480e1e4f5736c1631c01ff1fa1b49
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263375#discussion_r1372208864
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/pineapple-pictures/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/pq/pqos-wrapper/package.nix b/pkgs/by-name/pq/pqos-wrapper/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    group = "sosy-lab";
+> +    owner = "software";
+> +    repo = pname;
+> +    rev = "ce816497a07dcb4b931652b98359e4601a292b15";
+> +    hash = "sha256-SaYr6lVucpJjVtGgxRbDGYbOoBwdfEDVKtvD+M1L0o4=";
+> +  };
+> +
+> +  makeWrapperArgs = [ "--prefix LD_LIBRARY_PATH : ${lib.getLib intel-cmt-cat}/lib" ];
 
-diff --git a/pkgs/applications/graphics/pineapple-pictures/default.nix b/pkgs/applications/graphics/pineapple-pictures/default.nix
-index 8d376730a90b..cb7e1310a066 100644
---- a/pkgs/applications/graphics/pineapple-pictures/default.nix
-+++ b/pkgs/applications/graphics/pineapple-pictures/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pineapple-pictures";
--  version = "0.7.2";
-+  version = "0.7.3";
- 
-   src = fetchFromGitHub {
-     owner = "BLumia";
-     repo = "pineapple-pictures";
-     rev = finalAttrs.version;
--    hash = "sha256-dD0pHqw1Gxp+yxzYdm2ZgxiHKyuJKBGYpjv99B1Da1g=";
-+    hash = "sha256-UZVpyrUFf/uJNs2GHLYXpb81e7yzC8EFuoD+0Bzj6xQ=";
-   };
- 
-   nativeBuildInputs = [
+Maybe this would be better?
+
+```suggestion
+  makeWrapperArgs = [ "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ intel-cmt-cat ]}" ];
+```

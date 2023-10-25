@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] budgiePlugins.budgie-media-player-applet: init at 1.0.0-unstable-2023-12-31
-Date: Wed, 25 Oct 2023 16:06:10 +0000
-Message-ID: <261152.c1779606937@nixpkgs.nixlore.dev>
-In-Reply-To: <261152@nixpkgs.nixlore.dev>
-References: <261152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] figma-linux: mark vulnerable to CVE-2023-5217
+Date: Wed, 25 Oct 2023 18:25:43 +0000
+Message-ID: <261404.r1698005133@nixpkgs.nixlore.dev>
+In-Reply-To: <261404@nixpkgs.nixlore.dev>
+References: <261404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261152#issuecomment-1779606937
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261404#pullrequestreview-1698005133
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah the change should probably be applied to libpeas2 too (which is being packaged in https://github.com/NixOS/nixpkgs/pull/247766), still haven't got around to try the branch yet :upside_down_face:
+Approved.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

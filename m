@@ -1,25 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] make-derivation.nix: lib.warn if drv.__spliced missing
-Date: Wed, 25 Oct 2023 05:31:03 +0000
-Message-ID: <263082.rc1371173603@nixpkgs.nixlore.dev>
-In-Reply-To: <263082.rc1371172602@nixpkgs.nixlore.dev>
-References: <263082@nixpkgs.nixlore.dev> <263082.rc1371172602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "[Backport release-23.05] electron_{22,24}-bin: Mark EOL"
+Date: Wed, 25 Oct 2023 05:32:42 +0000
+Message-ID: <263231.c1778543770@nixpkgs.nixlore.dev>
+In-Reply-To: <263231@nixpkgs.nixlore.dev>
+References: <263231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263082#discussion_r1371173603
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263231#issuecomment-1778543770
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -9510,7 +9510,7 @@ with pkgs;
->  
->    ised = callPackage ../tools/misc/ised { };
->  
-> -  isl = isl_0_20;
-> +  isl = __splicedPackages.isl_0_20;
+> I don't see the value in marking Electron < 25 as EOL when this branch is going to be EOL in less than two months anyway post releasing 23.11.
 
-You're right; it's only the other `isl` that needs it.
+~No. It~ *(EDIT: Electron itself, regardless of NixOS versions)* is EOL, which is why the PR has been merged.
 
-I'll push a commit to drop this as soon as ofborg finishes the current eval, ~which I think might actually succeed!  Don't want to interrupt it just yet.~ it's very close.  Missed one shameful pname.
+https://github.com/NixOS/nixpkgs/assets/9713184/400ec392-fa14-47f1-947c-9ac550a95cb4

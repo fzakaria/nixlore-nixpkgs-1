@@ -1,17 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.ghc: 9.4.6 -> 9.4.7 (backport) [23.05]
-Date: Wed, 25 Oct 2023 11:19:44 +0000
-Message-ID: <263050.c1779045894@nixpkgs.nixlore.dev>
-In-Reply-To: <263050@nixpkgs.nixlore.dev>
-References: <263050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Agda 2.6.4 updates
+Date: Wed, 25 Oct 2023 11:51:06 +0000
+Message-ID: <262814.c1779095859@nixpkgs.nixlore.dev>
+In-Reply-To: <262814@nixpkgs.nixlore.dev>
+References: <262814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263050#issuecomment-1779045894
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262814#issuecomment-1779095859
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, eval passes, and it builds on linux.
-
-LGTM, thanks for this backport!
+Thanks a lot! It would be great if we could have some grace period to give the packages some time to update, open upstream issues and ping maintainers. I find that marking libraries as broken should only be the last measure, when we are certain that we cannot expect timely upstream fixes.

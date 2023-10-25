@@ -1,15 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "stack smashing detected" since recent 23.05 upstream change when entering nix-shell with buildFHSUserEnv
-Date: Wed, 25 Oct 2023 07:55:23 +0000
-Message-ID: <262080.c1778714132@nixpkgs.nixlore.dev>
-In-Reply-To: <262080@nixpkgs.nixlore.dev>
-References: <262080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresqlPackages.tsja: init at 0.5.0
+Date: Wed, 25 Oct 2023 08:48:04 +0000
+Message-ID: <262224.rc1371386359@nixpkgs.nixlore.dev>
+In-Reply-To: <262224.rc1370941185@nixpkgs.nixlore.dev>
+References: <262224@nixpkgs.nixlore.dev> <262224.rc1370941185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262080#issuecomment-1778714132
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262224#discussion_r1371386359
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could someone do a first-parent bisect to figure out what triggered this?
+> diff --git a/pkgs/servers/sql/postgresql/ext/tsja.nix b/pkgs/servers/sql/postgresql/ext/tsja.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  '';
+> +
+> +  buildInputs = [ mecab postgresql ];
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/lib $out/share/postgresql/extension
+> +    mv libtsja.so $out/lib
+> +    mv dbinit_libtsja.txt $out/share/postgresql/extension/libtsja_dbinit.sql
+
+that's not what I'm seeing? I see plenty of simple `cp *.sql $out/share/postgresql/extension`

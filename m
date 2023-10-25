@@ -1,15 +1,29 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mathcomp: 2.0.0 -> 2.1.0
-Date: Wed, 25 Oct 2023 15:45:56 +0000
-Message-ID: <263296.merged.1698248756@nixpkgs.nixlore.dev>
-In-Reply-To: <263296@nixpkgs.nixlore.dev>
-References: <263296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.sqlite-migrate: init at version 0.1a2
+Date: Wed, 25 Oct 2023 15:49:05 +0000
+Message-ID: <263355.rc1371986467@nixpkgs.nixlore.dev>
+In-Reply-To: <263355.patch.b19edaec41ea@nixpkgs.nixlore.dev>
+References: <263355@nixpkgs.nixlore.dev> <263355.patch.b19edaec41ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263296
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263355#discussion_r1371986467
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0c78361164a6601c8c0ce0b8560891f42c053f0.
+> diff --git a/pkgs/development/python-modules/sqlite-migrate/default.nix b/pkgs/development/python-modules/sqlite-migrate/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  version = "0.1a2";
+> +  format = "pyproject";
+> +
+> +  disabled = pythonOlder "3.8";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "sha256-wztAqe3TW0SQ4JX1XPWeA4KNJci5c3fNih97cmlPwRE=";
+
+```suggestion
+    hash = "sha256-wztAqe3TW0SQ4JX1XPWeA4KNJci5c3fNih97cmlPwRE=";
+```

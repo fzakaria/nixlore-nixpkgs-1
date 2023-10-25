@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.vra7: 3.0.9 -> 3.0.10
-Date: Wed, 25 Oct 2023 06:56:11 +0000
-Message-ID: <262395.merged.1698216971@nixpkgs.nixlore.dev>
-In-Reply-To: <262395@nixpkgs.nixlore.dev>
-References: <262395@nixpkgs.nixlore.dev>
+Subject: Re: "stack smashing detected" since recent 23.05 upstream change when entering nix-shell with buildFHSUserEnv
+Date: Wed, 25 Oct 2023 07:55:23 +0000
+Message-ID: <262080.c1778714132@nixpkgs.nixlore.dev>
+In-Reply-To: <262080@nixpkgs.nixlore.dev>
+References: <262080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262395
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262080#issuecomment-1778714132
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4894a71c3d02dc08bb504b4aee4786c3a4f67cb7.
+Could someone do a first-parent bisect to figure out what triggered this?

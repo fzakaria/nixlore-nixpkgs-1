@@ -1,33 +1,31 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] monophony: init at 2.3.0
-Date: Wed, 25 Oct 2023 03:27:47 +0000
-Message-ID: <263242.rc1371093947@nixpkgs.nixlore.dev>
-In-Reply-To: <263242.patch.14ff056b465b@nixpkgs.nixlore.dev>
-References: <263242@nixpkgs.nixlore.dev> <263242.patch.14ff056b465b@nixpkgs.nixlore.dev>
+Date: Wed, 25 Oct 2023 03:30:02 +0000
+Message-ID: <263242.rc1371095494@nixpkgs.nixlore.dev>
+In-Reply-To: <263242.patch.d9b8f117c6be@nixpkgs.nixlore.dev>
+References: <263242@nixpkgs.nixlore.dev> <263242.patch.d9b8f117c6be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263242#discussion_r1371093947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263242#discussion_r1371095494
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/monophony/package.nix b/pkgs/by-name/mo/monophony/package.nix
-> @@ -0,0 +1,77 @@
+> diff --git a/pkgs/development/python-modules/mpris-server/default.nix b/pkgs/development/python-modules/mpris-server/default.nix
+> @@ -0,0 +1,39 @@
 > [...]
-> +    python3Packages.nuitka
-> +  ];
-> +
-> +  buildInputs =
-> +    [
-> +      libadwaita
-> +      libsoup_3
-> +      glib-networking
+> +, pydbus
+> +, pygobject3
+> +, unidecode
+> +, setuptools
+> +,
+> +}:
+> +buildPythonPackage rec {
+> +  pname = "mpris-server";
 
 ```suggestion
-      # needed for gstreamer https
-      libsoup_3
-      glib-networking
+  pname = "mpris_server";
 ```
 
-indicate that these are needed for https to work as removing them will not cause the build to break and is non-obvious why they are needed.
+naming the package the same name as the python module will make searching and including it easier for future users.

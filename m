@@ -1,19 +1,15 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] bazel_6: 6.3.2 -> 6.4.0
-Date: Wed, 25 Oct 2023 06:39:50 +0000
-Message-ID: <262238.c1778610117@nixpkgs.nixlore.dev>
-In-Reply-To: <262238@nixpkgs.nixlore.dev>
-References: <262238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.alicloud: 1.211.0 -> 1.211.1
+Date: Wed, 25 Oct 2023 06:48:59 +0000
+Message-ID: <262206.merged.1698216539@nixpkgs.nixlore.dev>
+In-Reply-To: <262206@nixpkgs.nixlore.dev>
+References: <262206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262238#issuecomment-1778610117
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262206
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have updated the fetchAttrs hashes for linux amd64. I have modified hashes for other systems to fake hashes in order to let ofborg build them for me.
-
-Unfortunately, all ofborg builds are failing, but I cannot really see why.
-
-Could somebody provide hashes for envoy and jaxlib for linux aarch64 please?
+Merged into master as abe6da6e93ea0a1c3ef42b4e4aac670a4b17c8bd.

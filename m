@@ -1,19 +1,15 @@
-From: "EdSwordsmith" <EdSwordsmith@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] _0xproto: init at 1.300
-Date: Wed, 25 Oct 2023 15:54:11 +0000
-Message-ID: <263351.c1779585297@nixpkgs.nixlore.dev>
-In-Reply-To: <263351@nixpkgs.nixlore.dev>
-References: <263351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "[Backport release-23.05] electron_{22,24}-bin: Mark EOL"
+Date: Wed, 25 Oct 2023 15:55:33 +0000
+Message-ID: <263231.c1779587716@nixpkgs.nixlore.dev>
+In-Reply-To: <263231@nixpkgs.nixlore.dev>
+References: <263231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263351#issuecomment-1779585297
-X-GitHub-Login: EdSwordsmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263231#issuecomment-1779587716
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Nice!
-> 
-> Just a question about the package naming, it's named "0xproto" right? Did you follow in the other footsteps of another package or followed some documentation when choosing to name the directory and commit "ohxproto"?
-
-I looked at other packages that had numbers in their name to see how they did it. Can't remember the one I found, but 0 was spelled as "zero", I thought about spelling it as "oh" since it can also be used to say "zero".
+Theoretically what I see a "clean" option is to defer this until an actual security issue is known and hope it won't happen (before 23.05 EOL).  But will "we" even know when it happens?

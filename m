@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] Make openai-triton/pytorch free again (and various fixes)
-Date: Wed, 25 Oct 2023 22:41:33 +0000
-Message-ID: <263048.rc1372391995@nixpkgs.nixlore.dev>
-In-Reply-To: <263048.patch.b5dce72180fe@nixpkgs.nixlore.dev>
-References: <263048@nixpkgs.nixlore.dev> <263048.patch.b5dce72180fe@nixpkgs.nixlore.dev>
+Date: Wed, 25 Oct 2023 22:45:17 +0000
+Message-ID: <263048.rc1372394031@nixpkgs.nixlore.dev>
+In-Reply-To: <263048.rc1372391995@nixpkgs.nixlore.dev>
+References: <263048@nixpkgs.nixlore.dev> <263048.rc1372391995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263048#discussion_r1372391995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263048#discussion_r1372394031
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      ptxas_version = "0afa0fd697019085a7525fcab2503fcf";
 > +    })
 
-Could we please try the [try-except](https://github.com/openai/triton/compare/main...SomeoneSerge:openai-triton:feat/cuda-optional#diff-ffa9512af1b322c34a998219b5601a203c6a301217ddf04e0adb6f791f72cf74R177-R182) thingy linked before and get rid of the hash?
+EDIT: actually, in the triton version used in this PR you maybe don't even have to patch that bit, because they already [`catch Exception`](https://github.com/openai/triton/blob/bd5c2117f62c73a9e922d5e93353a39ab3ac269b/python/triton/runtime/jit.py#L93-L98)?

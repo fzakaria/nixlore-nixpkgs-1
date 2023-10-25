@@ -1,27 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] treewide: drop poetry2nix
-Date: Wed, 25 Oct 2023 13:39:58 +0000
-Message-ID: <263308.rc1371781815@nixpkgs.nixlore.dev>
-In-Reply-To: <263308.patch.3f2deb9e98a7@nixpkgs.nixlore.dev>
-References: <263308@nixpkgs.nixlore.dev> <263308.patch.3f2deb9e98a7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-statsd-exporter: 0.24.0 -> 0.25.0
+Date: Wed, 25 Oct 2023 13:40:05 +0000
+Message-ID: <263216.r1697381199@nixpkgs.nixlore.dev>
+In-Reply-To: <263216@nixpkgs.nixlore.dev>
+References: <263216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263308#discussion_r1371781815
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263216#pullrequestreview-1697381199
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/nixops/plugins/nixops-libvirtd.nix b/pkgs/applications/networking/cluster/nixops/plugins/nixops-libvirtd.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  ];
-> +
-> +  pythonImportsCheck = [ "nixops_virtd" ];
-> +
-> +  meta = with lib; {
-> +    description = "NixOps libvirtd backend plugin [maintainer=@AmineChikhaoui";
-> +    homepage = "https://github.com/nix-community/nixops-libvirtd";
-> +    license = licenses.lgpl3;
+Approved.
 
-Which one exactly?
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

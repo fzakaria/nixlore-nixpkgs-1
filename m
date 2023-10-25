@@ -1,50 +1,86 @@
-From: "dpc" <dpc@users.noreply.github.com>
+From: "Josh Kitman" <josh.kitman@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] electrs-esplora: init at adedee15f1fe460398a7045b292604df2161adc0
-Date: Wed, 25 Oct 2023 20:06:56 +0000
-Message-ID: <263424@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] electrs-esplora: init at adedee15f1fe460398a7045b292604df2161adc0
+Date: Wed, 25 Oct 2023 20:06:57 +0000
+Message-ID: <263424.patch.d14ca016ac6c@nixpkgs.nixlore.dev>
+In-Reply-To: <263424@nixpkgs.nixlore.dev>
+References: <263424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263424/commits/d14ca016ac6cf5e4fa4f1cea83b560a1f46812ce
 X-GitHub-Login: dpc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[Esplora's electrs](https://github.com/Blockstream/electrs) is a fork of `electrs` (a Bitcoin indexer implementing Electrum protocol), improving the performance for heavy duty use over the original `electrs` (at the cost of heavy storage requirements).
-
-It's used as a backend of https://blockstream.info and a popular element of integration/e2e testing in Bitcoin community.
-
-Unfortunately they don't really make public releases. The project is very stable, and implements a well osified API.
-
-[I have made an issue informing the developers](https://github.com/Blockstream/esplora/issues/468) that would be great if they could make a proper release, but I don't want to be blocked on it.
-
-I have took a liberty of renaming the liberty so it is different from the original project it forked from.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263424
-base-commit: 4846c1afdfdb5f4b72ba8b220b0fe18f407b89a3
+ .../blockchains/electrs-esplora/default.nix   | 45 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 ++
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/applications/blockchains/electrs-esplora/default.nix
+
+diff --git a/pkgs/applications/blockchains/electrs-esplora/default.nix b/pkgs/applications/blockchains/electrs-esplora/default.nix
+new file mode 100644
+index 000000000000..21c8e9de0391
+--- /dev/null
++++ b/pkgs/applications/blockchains/electrs-esplora/default.nix
+@@ -0,0 +1,45 @@
++{ lib
++, stdenv
++, rustPlatform
++, fetchFromGitHub
++, rocksdb_6_23
++, Security
++}:
++let
++  rocksdb = rocksdb_6_23;
++in
++rustPlatform.buildRustPackage {
++  pname = "electrs-esplora";
++  # last tagged versoin is far behind master
++  version = "20230218";
++
++  src = fetchFromGitHub {
++    owner = "Blockstream";
++    repo = "electrs";
++    rev = "adedee15f1fe460398a7045b292604df2161adc0";
++    hash = "sha256-KnN5C7wFtDF10yxf+1dqIMUb8Q+UuCz4CMQrUFAChuA=";
++  };
++
++  cargoHash = "sha256-tM5IFiIYX2SlAp6Q5uccVjW6TgOf5MfoFrLXz3GlZ90=";
++
++  # needed for librocksdb-sys
++  nativeBuildInputs = [ rustPlatform.bindgenHook ];
++
++  # link rocksdb dynamically
++  ROCKSDB_INCLUDE_DIR = "${rocksdb}/include";
++  ROCKSDB_LIB_DIR = "${rocksdb}/lib";
++
++  buildInputs = lib.optionals stdenv.isDarwin [ Security ];
++
++  # rename to avoid a name conflict with other electrs package
++  postInstall = ''
++    mv $out/bin/electrs $out/bin/electrs-esplora
++  '';
++
++  meta = with lib; {
++    description = "Blockstream's re-implementation of Electrum Server for Esplora";
++    homepage = "https://github.com/Blockstream/electrs";
++    license = licenses.mit;
++    maintainers = with maintainers; [ dpc ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a42b5dc813b7..6d82de6a2812 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -37088,6 +37088,10 @@ with pkgs;
+ 
+   erigon = callPackage ../applications/blockchains/erigon { };
+ 
++  electrs-esplora = callPackage ../applications/blockchains/electrs-esplora {
++    inherit (darwin.apple_sdk.frameworks) Security;
++  };
++
+   exodus = callPackage ../applications/blockchains/exodus { };
+ 
+   faraday = callPackage ../applications/blockchains/faraday { };

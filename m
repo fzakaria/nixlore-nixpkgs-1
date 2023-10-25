@@ -1,47 +1,28 @@
-From: "rewine" <luhongxu@deepin.org>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gpuvis: 20211204 -> 0.1
-Date: Wed, 25 Oct 2023 11:52:50 +0000
-Message-ID: <263327.patch.327f772eef3d@nixpkgs.nixlore.dev>
-In-Reply-To: <263327@nixpkgs.nixlore.dev>
-References: <263327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fcitx5-nord: init at unstable-2021-07-27, fcitx5-material-color: init at 0.2.1
+Date: Wed, 25 Oct 2023 11:55:06 +0000
+Message-ID: <263319.rc1371614119@nixpkgs.nixlore.dev>
+In-Reply-To: <263319.patch.8a9d735e425f@nixpkgs.nixlore.dev>
+References: <263319@nixpkgs.nixlore.dev> <263319.patch.8a9d735e425f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263327/commits/327f772eef3d7ae031fe4d17d9006420b2d38e8f
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263319#discussion_r1371614119
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/gpuvis/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/fc/fcitx5-material-color/package.nix b/pkgs/by-name/fc/fcitx5-material-color/package.nix
+> @@ -0,0 +1,35 @@
+> +{ stdenvNoCC
+> +, fetchFromGitHub
+> +, lib
+> +}:
+> +
+> +stdenvNoCC.mkDerivation rec {
 
-diff --git a/pkgs/development/tools/misc/gpuvis/default.nix b/pkgs/development/tools/misc/gpuvis/default.nix
-index 83c04495f8cc..d4476a963525 100644
---- a/pkgs/development/tools/misc/gpuvis/default.nix
-+++ b/pkgs/development/tools/misc/gpuvis/default.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gpuvis";
--  version = "20211204";
-+  version = "0.1";
- 
-   src = fetchFromGitHub {
-     owner = "mikesart";
-     repo = pname;
--    rev = "7f47419470687c7ecbdf086b81f5bafdb05d1bef";
--    sha256 = "sha256-29Bv+y0zWzn7QtpsjRV6hr19bCeyVJusPcYiAIEIluk=";
-+    rev = "v${version}";
-+    hash = "sha256-a9eAYDsiwyzZc4FAPo0wANysisIT4qCHLh2PrYswJtw=";
-   };
- 
-   # patch dlopen path for gtk3
-@@ -36,6 +36,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/mikesart/gpuvis";
-     license = licenses.mit;
-     maintainers = with maintainers; [ emantor ];
--    platforms = with platforms; linux;
-+    platforms = platforms.linux;
-   };
- }
+Here is a little suggestion, to use `finalAttrs` pattern instead.
+
++ [Historical Discussion](https://discourse.nixos.org/t/avoid-rec-expresions-in-nixpkgs/8293)
++ [Documentation](https://nixos.org/manual/nixpkgs/unstable/#mkderivation-recursive-attributes)
++ [Implementation Example](https://github.com/NixOS/nixpkgs/compare/17f96f7b978e61576cfe16136eb418f74fab9952..9e6ea843e473d34d4f379b8b0d8ef0425a06defe)

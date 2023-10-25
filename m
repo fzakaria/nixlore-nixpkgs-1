@@ -1,25 +1,15 @@
-From: "Wlnfr" <Wlnfr@users.noreply.github.com>
+From: "Arjun31415" <Arjun31415@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: NBTExplorer
-Date: Wed, 25 Oct 2023 12:47:58 +0000
-Message-ID: <263334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 6.34.1-> 6.36.0
+Date: Wed, 25 Oct 2023 12:49:16 +0000
+Message-ID: <263333.c1779204250@nixpkgs.nixlore.dev>
+In-Reply-To: <263333@nixpkgs.nixlore.dev>
+References: <263333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263334
-X-GitHub-Login: Wlnfr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263333#issuecomment-1779204250
+X-GitHub-Login: Arjun31415
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-NBT editor for all common sources of NBT data. Mainly intented for editing Minecraft game data.
-
-**Metadata**
-
-* homepage URL: https://github.com/jaquadro/NBTExplorer
-* source URL: https://github.com/jaquadro/NBTExplorer
-* license: MIT
-* platforms: linux, windows. mac
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/263334
+On a slightly unrelated note. Signal desktop does not use wayland for me even though  the `NIXOS_OZONE_WL`  is set. It might be because of `--ozone-platform-hint=auto`.  Can adding `--enable-features=UseOzonePlatform --ozone-platform=wayland` be a viable solution ?

@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "poelzi" <poelzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] octodns: init at 1.4.0
-Date: Wed, 25 Oct 2023 12:10:08 +0000
-Message-ID: <261266.c1779131456@nixpkgs.nixlore.dev>
-In-Reply-To: <261266@nixpkgs.nixlore.dev>
-References: <261266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kemai: wayland support, set mainProgram, update
+Date: Wed, 25 Oct 2023 13:36:29 +0000
+Message-ID: <261258.r1697372813@nixpkgs.nixlore.dev>
+In-Reply-To: <261258@nixpkgs.nixlore.dev>
+References: <261258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261266#issuecomment-1779131456
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261258#pullrequestreview-1697372813
+X-GitHub-Login: poelzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2812
+LGTM.
+I made an upstream PR for including a .desktop file and fixing the license file
+
+Reviewed-by: poelzi <poelzi@users.noreply.github.com>

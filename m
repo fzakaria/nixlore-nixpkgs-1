@@ -1,27 +1,29 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] Replace simple activationScripts
-Date: Wed, 25 Oct 2023 20:00:56 +0000
-Message-ID: <263203.rc1372266357@nixpkgs.nixlore.dev>
-In-Reply-To: <263203.rc1370760579@nixpkgs.nixlore.dev>
-References: <263203@nixpkgs.nixlore.dev> <263203.rc1370760579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] benchexec: init at 3.21
+Date: Wed, 25 Oct 2023 20:02:10 +0000
+Message-ID: <263375.rc1372267515@nixpkgs.nixlore.dev>
+In-Reply-To: <263375.rc1372195028@nixpkgs.nixlore.dev>
+References: <263375@nixpkgs.nixlore.dev> <263375.rc1372195028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263203#discussion_r1372266357
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263375#discussion_r1372267515
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/shells-environment.nix b/nixos/modules/config/shells-environment.nix
-> @@ -210,14 +210,10 @@ in
+> diff --git a/nixos/modules/programs/benchexec.nix b/nixos/modules/programs/benchexec.nix
+> @@ -0,0 +1,59 @@
 > [...]
-> -        # (notably the system() function) won't work.
-> -        mkdir -m 0755 -p /bin
-> -        ln -sfn "${cfg.binsh}" /bin/.sh.tmp
-> -        mv /bin/.sh.tmp /bin/sh # atomically replace /bin/sh
-> -      '';
-> +    systemd.tmpfiles.rules = [
-> +      "d /bin 0755 -"
-> +      "L+ /bin/sh - - - - ${cfg.binsh}"
+> +      # See <https://github.com/sosy-lab/benchexec/blob/3.18/doc/INSTALL.md#setting-up-cgroups>.
+> +      services = builtins.listToAttrs
+> +        (user: {
+> +          name = "user@${builtins.toString config.users.users.${user}.uid}";
+> +          value.serviceConfig.Delegate = "yes";
+> +        })
+> +        cfg.users;
+> +    };
 
-Of course NixOS has never respected FHS, but there's a reason that an exception was made for `/bin/sh` and `/usr/bin/env`, and I think breaking that would be a bridge too far
+No, more like the `user@.service` (which should not be modifiable by the user, because it exists in `/etc/systemd` or the nix store or something), will have a `PreExec` that will check which user runs the program. If the user does not exist in the correct group, or for any other reasons don't have correct permissions to run the service, `PreExec` should shut down or intentionally crash such that `Exec` never gets run.
+
+I haven't ever done such a thing before though, and there are some overriding features in systemd which might make that idea worthless (if the user could just remove the `PreExec`). I have no clue whether it's even something worth looking into.

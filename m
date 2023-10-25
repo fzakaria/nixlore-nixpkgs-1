@@ -1,65 +1,88 @@
 From: "Lorenz Leutgeb" <lorenz@leutgeb.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] nixos/pqos-wrapper: init
-Date: Wed, 25 Oct 2023 16:46:31 +0000
-Message-ID: <263375.patch.1dd4d2283e09@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] benchexec: init at 3.21
+Date: Wed, 25 Oct 2023 16:46:32 +0000
+Message-ID: <263375.patch.0e2c44748606@nixpkgs.nixlore.dev>
 In-Reply-To: <263375@nixpkgs.nixlore.dev>
 References: <263375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263375/commits/1dd4d2283e09c6c1ce5d3b3dee732c86d03deb7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263375/commits/0e2c4474860668675751fd879d7757a7d13d8b36
 X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: h7x4 <h7x4@nani.wtf>
 ---
- nixos/modules/module-list.nix           |  1 +
- nixos/modules/programs/pqos-wrapper.nix | 27 +++++++++++++++++++++++++
- 2 files changed, 28 insertions(+)
- create mode 100644 nixos/modules/programs/pqos-wrapper.nix
+ pkgs/by-name/be/benchexec/package.nix | 62 +++++++++++++++++++++++++++
+ 1 file changed, 62 insertions(+)
+ create mode 100644 pkgs/by-name/be/benchexec/package.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 63dd79969983..df46702f3390 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -251,6 +251,7 @@
-   ./programs/pantheon-tweaks.nix
-   ./programs/partition-manager.nix
-   ./programs/plotinus.nix
-+  ./programs/pqos-wrapper.nix
-   ./programs/projecteur.nix
-   ./programs/proxychains.nix
-   ./programs/qdmr.nix
-diff --git a/nixos/modules/programs/pqos-wrapper.nix b/nixos/modules/programs/pqos-wrapper.nix
+diff --git a/pkgs/by-name/be/benchexec/package.nix b/pkgs/by-name/be/benchexec/package.nix
 new file mode 100644
-index 000000000000..82023e67a2ae
+index 000000000000..abc04b97cb8d
 --- /dev/null
-+++ b/nixos/modules/programs/pqos-wrapper.nix
-@@ -0,0 +1,27 @@
-+{ config
-+, lib
-+, pkgs
-+, ...
++++ b/pkgs/by-name/be/benchexec/package.nix
+@@ -0,0 +1,62 @@
++{ lib
++, fetchFromGitHub
++, python3
++, libseccomp
++, nixosTests
++, testers
++, benchexec
 +}:
-+let
-+  cfg = config.programs.pqos-wrapper;
-+in
-+{
-+  options.programs.pqos-wrapper = {
-+    enable = lib.mkEnableOption "PQoS Wrapper for BenchExec";
-+    package = lib.mkPackageOption pkgs "pqos-wrapper" { };
++python3.pkgs.buildPythonApplication rec {
++  pname = "benchexec";
++  version = "3.21";
++
++  src = fetchFromGitHub {
++    owner = "sosy-lab";
++    repo = "benchexec";
++    rev = version;
++    hash = "sha256-bE3brmmLHZQakDKvd47I1hm9Dcsu6DrSeJyjWWtEZWI=";
 +  };
 +
-+  config = lib.mkIf cfg.enable {
-+    hardware.cpu.x86.msr.enable = true;
++  pyproject = true;
 +
-+    security.wrappers.${cfg.package.meta.mainProgram} = {
-+      owner = "nobody";
-+      group = config.hardware.cpu.x86.msr.group;
-+      source = lib.getExe cfg.package;
-+      capabilities = "cap_sys_rawio=eip";
++  nativeBuildInputs = with python3.pkgs; [ setuptools ];
++
++  # NOTE: CPU Energy Meter is not added,
++  # because BenchExec should call the wrapper configured
++  # via `security.wrappers.cpu-energy-meter`
++  # in `programs.cpu-energy-meter`, which will have the required
++  # capabilities to access MSR.
++  # If we add `cpu-energy-meter` here, BenchExec will instead call an executable
++  # without `CAP_SYS_RAWIO` and fail.
++  propagatedBuildInputs = with python3.pkgs; [
++    coloredlogs
++    lxml
++    pystemd
++    pyyaml
++  ];
++
++  makeWrapperArgs = [ "--set-default LIBSECCOMP ${lib.getLib libseccomp}/lib/libseccomp.so" ];
++
++  passthru.tests =
++    let
++      testVersion = result: testers.testVersion {
++        command = "${result} --version";
++        package = benchexec;
++      };
++    in
++    {
++      nixos = nixosTests.benchexec;
++      benchexec-version = testVersion "benchexec";
++      runexec-version = testVersion "runexec";
++      table-generator-version = testVersion "table-generator";
++      containerexec-version = testVersion "containerexec";
 +    };
-+  };
 +
-+  meta.maintainers = with lib.maintainers; [ lorenzleutgeb ];
++  meta = with lib; {
++    description = "A Framework for Reliable Benchmarking and Resource Measurement.";
++    homepage = "https://github.com/sosy-lab/benchexec";
++    maintainers = with maintainers; [ lorenzleutgeb ];
++    license = licenses.asl20;
++    mainProgram = "benchexec";
++  };
 +}

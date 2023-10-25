@@ -1,45 +1,30 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] squawk: 0.24.0 -> 0.24.1
-Date: Wed, 25 Oct 2023 23:31:01 +0000
-Message-ID: <263466.patch.ff9563d72c53@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] squawk: add marsam to maintainers
+Date: Wed, 25 Oct 2023 23:31:02 +0000
+Message-ID: <263466.patch.bc6915e0f9af@nixpkgs.nixlore.dev>
 In-Reply-To: <263466@nixpkgs.nixlore.dev>
 References: <263466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263466/commits/ff9563d72c53110c54bc795130c4d306babab5d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263466/commits/bc6915e0f9af8221c18c6bd86cadd41f4f2a203c
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/sbdchd/squawk/compare/v0.24.0...v0.24.1
-
-Changelog: https://github.com/sbdchd/squawk/blob/v0.24.1/CHANGELOG.md
 ---
- pkgs/development/tools/squawk/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/squawk/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/tools/squawk/default.nix b/pkgs/development/tools/squawk/default.nix
-index 15072d956884..59ffe9a6dbb0 100644
+index 59ffe9a6dbb0..8e7dc13393f0 100644
 --- a/pkgs/development/tools/squawk/default.nix
 +++ b/pkgs/development/tools/squawk/default.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "squawk";
--  version = "0.24.0";
-+  version = "0.24.1";
- 
-   src = fetchFromGitHub {
-     owner = "sbdchd";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-eic5j/mD4PBCMcATTSTJSKazZFJOxQuW7NyiYPjKCcM=";
-+    hash = "sha256-XQU/1uAas1bT7FSgBzJSPRe4ET9ysjpFGhV+qi23AAY=";
+@@ -44,6 +44,6 @@ rustPlatform.buildRustPackage rec {
+     homepage = "https://squawkhq.com/";
+     changelog = "https://github.com/sbdchd/squawk/blob/v${version}/CHANGELOG.md";
+     license = licenses.gpl3Only;
+-    maintainers = with lib.maintainers; [ andrewsmith ];
++    maintainers = with lib.maintainers; [ andrewsmith marsam ];
    };
- 
--  cargoHash = "sha256-kzb00W9IlshhiV+vUIOlO6BnprHr2XPf8P207WYFP5I=";
-+  cargoHash = "sha256-Qg2VcsAqXpYamO35t/lvlXUPTdjAqZ4z3Nm0hYdhjEM=";
- 
-   nativeBuildInputs = [
-     pkg-config
+ }

@@ -1,15 +1,22 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qbittorrent: 4.5.5 -> 4.6.0 + other changes
-Date: Wed, 25 Oct 2023 10:23:48 +0000
-Message-ID: <263111.c1778959372@nixpkgs.nixlore.dev>
-In-Reply-To: <263111@nixpkgs.nixlore.dev>
-References: <263111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] treewide: drop poetry2nix
+Date: Wed, 25 Oct 2023 10:25:52 +0000
+Message-ID: <263308.rc1371510727@nixpkgs.nixlore.dev>
+In-Reply-To: <263308.rc1371473990@nixpkgs.nixlore.dev>
+References: <263308@nixpkgs.nixlore.dev> <263308.rc1371473990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263111#issuecomment-1778959372
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263308#discussion_r1371510727
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue is with KDE users as the current qt5 based Plasma doesn't have any Qt6 themes. There really is no way around that until Plasma 6 lands. The nicer way to do this is to build both qt5 and qt6 versions of this and have the end-user choose. This is what we do for a number of other applications that support both 5 and 6.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -597,6 +597,7 @@ mapAliases ({
+>    nix_2_4 = nixVersions.nix_2_4;
+>    nix_2_5 = nixVersions.nix_2_5;
+>    nix_2_6 = nixVersions.nix_2_6;
+> +  nixops = nixops_unstable;
+
+I would hope not, given 2.7 was EOL in _2020_.

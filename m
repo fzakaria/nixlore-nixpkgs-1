@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.hypopg: init at 1.4.0
-Date: Wed, 25 Oct 2023 06:00:55 +0000
-Message-ID: <263018.c1778568420@nixpkgs.nixlore.dev>
-In-Reply-To: <263018@nixpkgs.nixlore.dev>
-References: <263018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wineWow64Packages.unstable: 8.17 -> 8.20
+Date: Wed, 25 Oct 2023 06:05:33 +0000
+Message-ID: <263016.c1778573432@nixpkgs.nixlore.dev>
+In-Reply-To: <263016@nixpkgs.nixlore.dev>
+References: <263016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263018#issuecomment-1778568420
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263016#issuecomment-1778573432
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2809
+Hmm Darwin patches need updating?…

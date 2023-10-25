@@ -1,24 +1,22 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] commitizen: 3.10.0 -> 3.12.0
-Date: Wed, 25 Oct 2023 07:56:30 +0000
-Message-ID: <263275.r1696618442@nixpkgs.nixlore.dev>
-In-Reply-To: <263275@nixpkgs.nixlore.dev>
-References: <263275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/release-combined: re-add ZFS to release-combined
+Date: Wed, 25 Oct 2023 07:56:44 +0000
+Message-ID: <263159.rc1371313155@nixpkgs.nixlore.dev>
+In-Reply-To: <263159.rc1370412635@nixpkgs.nixlore.dev>
+References: <263159@nixpkgs.nixlore.dev> <263159.rc1370412635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263275#pullrequestreview-1696618442
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263159#discussion_r1371313155
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
+> @@ -97,6 +97,7 @@ in rec {
+>          (onSystems ["x86_64-linux"] "nixos.tests.installer.simpleUefiSystemdBoot")
+>          (onSystems ["x86_64-linux"] "nixos.tests.installer.simple")
+>          (onSystems ["x86_64-linux"] "nixos.tests.installer.swraid")
+> +        (onSystems ["x86_64-linux"] "nixos.tests.installer.zfsroot")
 
-Result of `nixpkgs-review pr 263275` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-2 packages built:
-
-- commitizen
-- commitizen.dist
-
-Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
+We should reflect the BIOS-only reality inside of the zfsroot test.

@@ -1,22 +1,18 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] monophony: init at 2.3.0
-Date: Wed, 25 Oct 2023 00:02:39 +0000
-Message-ID: <263242.rc1370958467@nixpkgs.nixlore.dev>
-In-Reply-To: <263242.rc1370934663@nixpkgs.nixlore.dev>
-References: <263242@nixpkgs.nixlore.dev> <263242.rc1370934663@nixpkgs.nixlore.dev>
+Subject: NixOS: Split `nix.enable` enable daemon vs enable settings
+Date: Wed, 25 Oct 2023 00:03:08 +0000
+Message-ID: <263250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263242#discussion_r1370958467
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263250
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1082,6 +1082,8 @@ with pkgs;
->  
->    mongosh = callPackage ../development/tools/mongosh { };
->  
-> +  monophony = callPackage ../applications/audio/monophony { };
+I would like for NixOS to manage my `/etc/nix/nix.conf` file without also enabling the Nix daemon. I guess this is a little weird, but it should be possible, right?
 
-Would i create a new folder called mo in by-name? and copy my monophony folder into there?
+Thanks to @roberth's work, there are now separate modules for these two tasks; they just share the `nix.enable` option.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/263250

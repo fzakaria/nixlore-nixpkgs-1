@@ -1,47 +1,39 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv: enable multithreading for `xz` decompression
-Date: Wed, 25 Oct 2023 22:01:12 +0000
-Message-ID: <263446@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: enable multithreading for `xz` decompression
+Date: Wed, 25 Oct 2023 22:01:13 +0000
+Message-ID: <263446.patch.80627bfe8ff3@nixpkgs.nixlore.dev>
+In-Reply-To: <263446@nixpkgs.nixlore.dev>
+References: <263446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263446/commits/80627bfe8ff3a42161597bea24a257e78ff94b94
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 (only if the implementation supports it)
 
-This speeds up the decompression of huge tar.xz tarballs (e.g. chromium) on high core count systems.
-
-Related to chromium:
-- #255463
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux (`tests.stdenv` and `chromium.browser.src`)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This speeds up the decompression of huge tar.xz tarballs (e.g. chromium)
+on high core count systems.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263446
-base-commit: f190372f1f9c6e714769d621a682d7c150f08a81
+ pkgs/stdenv/generic/setup.sh | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index ad9857fc9d61..4a8e434745c1 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -1057,7 +1057,11 @@ _defaultUnpack() {
+         case "$fn" in
+             *.tar.xz | *.tar.lzma | *.txz)
+                 # Don't rely on tar knowing about .xz.
+-                xz -d < "$fn" | tar xf - --warning=no-timestamp
++                # Additionally, we have multiple different xz binaries with different feature sets in different
++                # stages. The XZ_OPT env var is only used by the full "XZ utils" implementation, which supports
++                # the --threads (-T) flag. This allows us to enable multithreaded decompression exclusively on
++                # that implementation, without the use of complex bash conditionals and checks.
++                XZ_OPT="--threads=$NIX_BUILD_CORES" xz -d < "$fn" | tar xf - --warning=no-timestamp
+                 ;;
+             *.tar | *.tar.* | *.tgz | *.tbz2 | *.tbz)
+                 # GNU tar can automatically select the decompression method

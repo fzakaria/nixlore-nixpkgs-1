@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] argyllcms: 3.0.0 -> 3.0.2
-Date: Wed, 25 Oct 2023 22:19:56 +0000
-Message-ID: <262691.r1698334905@nixpkgs.nixlore.dev>
-In-Reply-To: <262691@nixpkgs.nixlore.dev>
-References: <262691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-tmpfiles: add settings option
+Date: Wed, 25 Oct 2023 22:20:05 +0000
+Message-ID: <262731.c1780136110@nixpkgs.nixlore.dev>
+In-Reply-To: <262731@nixpkgs.nixlore.dev>
+References: <262731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262691#pullrequestreview-1698334905
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262731#issuecomment-1780136110
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+@aanderse you still have a negative review which is more or less blocking the merge

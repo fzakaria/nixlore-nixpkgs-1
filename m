@@ -1,15 +1,19 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "qjoly" <qjoly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluetuith: 0.1.7 -> 0.1.8
-Date: Wed, 25 Oct 2023 13:18:04 +0000
-Message-ID: <263322.merged.1698239884@nixpkgs.nixlore.dev>
-In-Reply-To: <263322@nixpkgs.nixlore.dev>
-References: <263322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arkade: 0.10.10 -> 0.10.13
+Date: Wed, 25 Oct 2023 13:18:24 +0000
+Message-ID: <263251.r1697328916@nixpkgs.nixlore.dev>
+In-Reply-To: <263251@nixpkgs.nixlore.dev>
+References: <263251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263322
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263251#pullrequestreview-1697328916
+X-GitHub-Login: qjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba93ab9ea8833ca0169853589e78a175a155c52f.
+Approved.
+
+LGTM
+
+Reviewed-by: qjoly <qjoly@users.noreply.github.com>

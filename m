@@ -1,23 +1,27 @@
-From: "kalekseev" <kalekseev@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.pygls: 1.0.2 -> 1.1.1
-Date: Wed, 25 Oct 2023 06:14:17 +0000
-Message-ID: <262733.rc1371206859@nixpkgs.nixlore.dev>
-In-Reply-To: <262733.patch.074f0637a882@nixpkgs.nixlore.dev>
-References: <262733@nixpkgs.nixlore.dev> <262733.patch.074f0637a882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whistle: init at 2.9.58
+Date: Wed, 25 Oct 2023 06:21:36 +0000
+Message-ID: <262853.rc1371212566@nixpkgs.nixlore.dev>
+In-Reply-To: <262853.patch.ba13d73b9740@nixpkgs.nixlore.dev>
+References: <262853@nixpkgs.nixlore.dev> <262853.patch.ba13d73b9740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262733#discussion_r1371206859
-X-GitHub-Login: kalekseev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262853#discussion_r1371212566
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jedi-language-server/default.nix b/pkgs/development/python-modules/jedi-language-server/default.nix
-> @@ -16,16 +16,16 @@
->  
->  buildPythonPackage rec {
->    pname = "jedi-language-server";
-> -  version = "0.41.0";
-> +  version = "0.41.2-dev";
+> diff --git a/pkgs/by-name/wh/whistle/package.nix b/pkgs/by-name/wh/whistle/package.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +buildNpmPackage rec {
+> +  pname = "whistle";
+> +  version = "2.9.58";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "avwo";
+> +    repo = "whistle";
+> +    rev = "7dd832d925422ae30efe3d26e78eb8dc73a34a7b"; # release not tagged
 
-can we use unreleased version?
+There is a `v2.9.58` tag: https://github.com/avwo/whistle/tree/v2.9.58 ?

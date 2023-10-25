@@ -1,17 +1,17 @@
-From: "Strum355" <Strum355@users.noreply.github.com>
+From: "dmytrokyrychuk" <dmytrokyrychuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fishPlugins.bobthefish: unstable-2022-08-02 -> unstable-2023-06-16
-Date: Wed, 25 Oct 2023 20:28:12 +0000
-Message-ID: <263354.rc1372291311@nixpkgs.nixlore.dev>
-In-Reply-To: <263354.rc1372030339@nixpkgs.nixlore.dev>
-References: <263354@nixpkgs.nixlore.dev> <263354.rc1372030339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishnet: 2.5.1 -> 2.7.1
+Date: Wed, 25 Oct 2023 20:28:17 +0000
+Message-ID: <263247.c1780004893@nixpkgs.nixlore.dev>
+In-Reply-To: <263247@nixpkgs.nixlore.dev>
+References: <263247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263354#discussion_r1372291311
-X-GitHub-Login: Strum355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263247#issuecomment-1780004893
+X-GitHub-Login: dmytrokyrychuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/fish/plugins/bobthefish.nix b/pkgs/shells/fish/plugins/bobthefish.nix
+I added a line to copy the nnue file again after the build so that the checks that happen next don't fail.
 
-Completely forgot that, my bad :facepalm:
+@tu-maurice can you please review this?

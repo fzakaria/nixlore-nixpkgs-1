@@ -1,29 +1,19 @@
-From: "arachnist" <arachnist@users.noreply.github.com>
+From: "duament" <duament@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/klipper: allow overriding firmware package
-Date: Wed, 25 Oct 2023 16:36:24 +0000
-Message-ID: <263365.rc1372043642@nixpkgs.nixlore.dev>
-In-Reply-To: <263365.rc1372031036@nixpkgs.nixlore.dev>
-References: <263365@nixpkgs.nixlore.dev> <263365.rc1372031036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: use --pipe instead of --pty in systemd-run
+Date: Wed, 25 Oct 2023 16:40:12 +0000
+Message-ID: <263360.c1779662539@nixpkgs.nixlore.dev>
+In-Reply-To: <263360@nixpkgs.nixlore.dev>
+References: <263360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263365#discussion_r1372043642
-X-GitHub-Login: arachnist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263360#issuecomment-1779662539
+X-GitHub-Login: duament
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/klipper.nix b/nixos/modules/services/misc/klipper.nix
-> @@ -125,6 +125,12 @@ in
-> [...]
->                  description = lib.mdDoc "Path to firmware config which is generated using `klipper-genconf`";
->                };
-> +              package = mkOption {
-> +                type = types.package;
-> +                default = pkgs.klipper-firmware;
-> +                defaultText = lib.literalExpression "pkgs.klipper-firmware";
-> +                description = lib.mdDoc "Firmware package to build for this printer.";
-> +              };
+> The main issue that I see is that this is essentially an issue with `--pipe`, and will probably affect any test that uses `nixos-rebuild`.
 
-Is there a reason to remove descriptions?
-
-Also, if going this route, why `mkPackageOptionMD` (which is just an alias for `mkPackageOption`), and not `mkPackageOption` directly?
+I think we have 2 ways to fix this:
+1. Find the root cause that changes tty settings and fix it
+2. Add the `stty -echo` command in the `nixos-rebuild` script or the test driver

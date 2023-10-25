@@ -1,32 +1,44 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openssl_3: 3.0.11 -> 3.0.12; openssl_3_1: 3.1.3 -> 3.1.4
-Date: Wed, 25 Oct 2023 08:48:16 +0000
-Message-ID: <263150.c1778801785@nixpkgs.nixlore.dev>
-In-Reply-To: <263150@nixpkgs.nixlore.dev>
-References: <263150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dnscontrol: 4.4.1 -> 4.6.0
+Date: Wed, 25 Oct 2023 08:49:41 +0000
+Message-ID: <263303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263150#issuecomment-1778801785
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263303
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to build on x86_64-darwin.
+Diff: https://github.com/StackExchange/dnscontrol/compare/v4.4.1...v4.6.0
 
-Any specific dependencies I should test? This run should've already tested important ones like cURL for the Darwin stdenv.
+Changelog: https://github.com/StackExchange/dnscontrol/releases/tag/v4.6.0
 
-Result of `nixpkgs-review pr 263150` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  10 packages built:
+## Things done
 
-- openssl_3
-- openssl_3.bin (openssl_3.bin.bin ,openssl_3.bin.dev ,openssl_3.bin.doc ,openssl_3.bin.man)
-- openssl_3.dev (openssl_3.dev.bin ,openssl_3.dev.dev ,openssl_3.dev.doc ,openssl_3.dev.man)
-- openssl_3.doc (openssl_3.doc.bin ,openssl_3.doc.dev ,openssl_3.doc.doc ,openssl_3.doc.man)
-- openssl_3.man (openssl_3.man.bin ,openssl_3.man.dev ,openssl_3.man.doc ,openssl_3.man.man)
-- openssl_3_1
-- openssl_3_1.bin (openssl_3_1.bin.bin ,openssl_3_1.bin.dev ,openssl_3_1.bin.doc ,openssl_3_1.bin.man)
-- openssl_3_1.dev (openssl_3_1.dev.bin ,openssl_3_1.dev.dev ,openssl_3_1.dev.doc ,openssl_3_1.dev.man)
-- openssl_3_1.doc (openssl_3_1.doc.bin ,openssl_3_1.doc.dev ,openssl_3_1.doc.doc ,openssl_3_1.doc.man)
-- openssl_3_1.man (openssl_3_1.man.bin ,openssl_3_1.man.dev ,openssl_3_1.man.doc ,openssl_3_1.man.man)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/263303
+base-commit: 425cac96bf81ac536b844a57b669c9d8c0adbb55

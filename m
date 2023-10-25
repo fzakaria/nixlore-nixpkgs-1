@@ -1,19 +1,19 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "lromor" <lromor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qbittorrent: 4.5.5 -> 4.6.0 + other changes
-Date: Wed, 25 Oct 2023 20:04:21 +0000
-Message-ID: <263111.r1698162638@nixpkgs.nixlore.dev>
-In-Reply-To: <263111@nixpkgs.nixlore.dev>
-References: <263111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdicom: init at 1.0.5
+Date: Wed, 25 Oct 2023 20:05:53 +0000
+Message-ID: <263214.rc1372270882@nixpkgs.nixlore.dev>
+In-Reply-To: <263214.rc1372239523@nixpkgs.nixlore.dev>
+References: <263214@nixpkgs.nixlore.dev> <263214.rc1372239523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263111#pullrequestreview-1698162638
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263214#discussion_r1372270882
+X-GitHub-Login: lromor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/libdicom/default.nix b/pkgs/development/libraries/libdicom/default.nix
+> @@ -0,0 +1,27 @@
+> +{ lib, stdenv, fetchFromGitHub, uthash, meson, ninja, cmake, check, pkg-config }:
 
-Tested and working as expected
-
-Reviewed-by: Tungsten842 <Tungsten842@users.noreply.github.com>
+Thanks!

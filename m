@@ -1,17 +1,21 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gvfs: support cross compilation
-Date: Wed, 25 Oct 2023 09:29:18 +0000
-Message-ID: <263175.r1696817584@nixpkgs.nixlore.dev>
-In-Reply-To: <263175@nixpkgs.nixlore.dev>
-References: <263175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] Replace simple activationScripts
+Date: Wed, 25 Oct 2023 09:29:44 +0000
+Message-ID: <263203.c1778871638@nixpkgs.nixlore.dev>
+In-Reply-To: <263203@nixpkgs.nixlore.dev>
+References: <263203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263175#pullrequestreview-1696817584
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263203#issuecomment-1778871638
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I've only reviewed the shell script parts of this PR.
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+I will not change the shell scripts themselves. I just move them into a systemd service or preStart.
+
+Improving the shell scripts is out of scope.
+
+Edit: Thank you for leaving these improvements here. I hope someone else can pick them up in a separate PR!

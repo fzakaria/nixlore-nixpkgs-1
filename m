@@ -1,19 +1,15 @@
-From: "jtrees" <jtrees@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helix: 23.05 -> 23.10
-Date: Wed, 25 Oct 2023 22:04:23 +0000
-Message-ID: <263391.c1780120621@nixpkgs.nixlore.dev>
-In-Reply-To: <263391@nixpkgs.nixlore.dev>
-References: <263391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] steamguard-cli: by-name + shell completions, 0.12.2 -> 0.12.3
+Date: Wed, 25 Oct 2023 22:04:29 +0000
+Message-ID: <263170.merged.1698271469@nixpkgs.nixlore.dev>
+In-Reply-To: <263170@nixpkgs.nixlore.dev>
+References: <263170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263391#issuecomment-1780120621
-X-GitHub-Login: jtrees
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263170
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 263391` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- helix
+Merged into master as 4879cb39898878d7ea29f98b74eaa89746e4a9c8.

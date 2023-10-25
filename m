@@ -1,18 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOS: Split `nix.enable` enable daemon vs enable settings
-Date: Wed, 25 Oct 2023 00:03:08 +0000
-Message-ID: <263250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] monophony: init at 2.3.0
+Date: Wed, 25 Oct 2023 00:03:35 +0000
+Message-ID: <263242.c1778253194@nixpkgs.nixlore.dev>
+In-Reply-To: <263242@nixpkgs.nixlore.dev>
+References: <263242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263250
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263242#issuecomment-1778253194
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like for NixOS to manage my `/etc/nix/nix.conf` file without also enabling the Nix daemon. I guess this is a little weird, but it should be possible, right?
-
-Thanks to @roberth's work, there are now separate modules for these two tasks; they just share the `nix.enable` option.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/263250
+I fixed some of these issues (namely longDescription and mainProgram)

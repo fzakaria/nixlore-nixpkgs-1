@@ -1,22 +1,17 @@
-From: "chayleaf" <chayleaf@users.noreply.github.com>
+From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] treewide: drop poetry2nix
-Date: Wed, 25 Oct 2023 11:57:51 +0000
-Message-ID: <263308.rc1371619436@nixpkgs.nixlore.dev>
-In-Reply-To: <263308.patch.637718ac2a81@nixpkgs.nixlore.dev>
-References: <263308@nixpkgs.nixlore.dev> <263308.patch.637718ac2a81@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] owntracks-recorder: 0.9.3 -> 0.9.5
+Date: Wed, 25 Oct 2023 12:07:02 +0000
+Message-ID: <263208.r1697134917@nixpkgs.nixlore.dev>
+In-Reply-To: <263208@nixpkgs.nixlore.dev>
+References: <263208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263308#discussion_r1371619436
-X-GitHub-Login: chayleaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263208#pullrequestreview-1697134917
+X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/digitalocean/default.nix b/pkgs/development/python-modules/digitalocean/default.nix
-> @@ -40,6 +40,8 @@ buildPythonPackage rec {
->      cd digitalocean
->    '';
->  
-> +  disabledTests = ["TestFirewall"];
+Approved.
 
-maybe add a comment why the test is disabled?
+Reviewed-by: gaelreyrol <gaelreyrol@users.noreply.github.com>

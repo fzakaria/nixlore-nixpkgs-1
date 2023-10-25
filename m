@@ -1,59 +1,43 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sov: fix cross compilation
-Date: Wed, 25 Oct 2023 23:29:37 +0000
-Message-ID: <263465.patch.b8f93f048d43@nixpkgs.nixlore.dev>
-In-Reply-To: <263465@nixpkgs.nixlore.dev>
-References: <263465@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] squawk: 0.24.0 -> 0.24.1
+Date: Wed, 25 Oct 2023 23:31:00 +0000
+Message-ID: <263466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263465/commits/b8f93f048d43c98b0648d327009080e3ca0938d9
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263466
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/wayland/sov/default.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+Diff: https://github.com/sbdchd/squawk/compare/v0.24.0...v0.24.1
 
-diff --git a/pkgs/tools/wayland/sov/default.nix b/pkgs/tools/wayland/sov/default.nix
-index 31451d82d4b5..c8ddc6524f28 100644
---- a/pkgs/tools/wayland/sov/default.nix
-+++ b/pkgs/tools/wayland/sov/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, fetchpatch2
- , meson
- , ninja
- , pkg-config
-@@ -23,13 +24,28 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-1L5D0pzcXbkz3VS7VB6ID8BJEbGeNxjo3xCr71CGcIo=";
-   };
- 
-+  patches = [
-+    # mark wayland-scanner as build-time dependency
-+    # https://github.com/milgra/sov/pull/45
-+    (fetchpatch2 {
-+      url = "https://github.com/milgra/sov/commit/8677dcfc47e440157388a8f15bdda9419d84db04.patch";
-+      hash = "sha256-P1k1zosHcVO7hyhD1JWbj07h7pQ7ybgDHfoufBinEys=";
-+    })
-+  ];
-+
-   strictDeps = true;
-+
-+  depsBuildBuild = [
-+    pkg-config
-+  ];
-+
-   nativeBuildInputs = [
-     meson
-     ninja
-     pkg-config
-     wayland-scanner
-   ];
-+
-   buildInputs = [
-     freetype
-     libglvnd
+Changelog: https://github.com/sbdchd/squawk/blob/v0.24.1/CHANGELOG.md
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/263466
+base-commit: c8c3423a38e672dd2fd63e9ccfb372639a63ca27

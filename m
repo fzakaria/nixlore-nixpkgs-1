@@ -1,27 +1,22 @@
 From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] monophony: init at 2.3.0
-Date: Wed, 25 Oct 2023 00:06:09 +0000
-Message-ID: <263242.rc1370960026@nixpkgs.nixlore.dev>
-In-Reply-To: <263242.rc1370937093@nixpkgs.nixlore.dev>
-References: <263242@nixpkgs.nixlore.dev> <263242.rc1370937093@nixpkgs.nixlore.dev>
+Date: Wed, 25 Oct 2023 00:07:00 +0000
+Message-ID: <263242.rc1370960349@nixpkgs.nixlore.dev>
+In-Reply-To: <263242.rc1370934663@nixpkgs.nixlore.dev>
+References: <263242@nixpkgs.nixlore.dev> <263242.rc1370934663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263242#discussion_r1370960026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263242#discussion_r1370960349
 X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/monophony/default.nix b/pkgs/applications/audio/monophony/default.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +    	  --prefix LD_LIBRARY_PATH : "${libsoup_3.out}/lib"
-> +    	  --prefix PATH : "${lib.makeBinPath [yt-dlp]}"
-> +        )
-> +  '';
-> +
-> +  meta = with lib; {
-> +    homepage = "https://gitlab.com/zehkira/monophony";
-> +    description = "Monophony is a free and open source Linux app for streaming music from YouTube. It has no ads and does not require an account.";
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1082,6 +1082,8 @@ with pkgs;
+>  
+>    mongosh = callPackage ../development/tools/mongosh { };
+>  
+> +  monophony = callPackage ../applications/audio/monophony { };
 
-Should be fixed.
+Thanks.

@@ -1,38 +1,67 @@
 From: =?utf-8?q?=E5=8C=97=E9=9B=81_Cryolitia?= <Cryolitia@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add Cryolitia
-Date: Wed, 25 Oct 2023 11:13:57 +0000
-Message-ID: <263319.patch.622b059af98b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] fcitx5-material-color: init at 0.2.1
+Date: Wed, 25 Oct 2023 11:13:58 +0000
+Message-ID: <263319.patch.8a9d735e425f@nixpkgs.nixlore.dev>
 In-Reply-To: <263319@nixpkgs.nixlore.dev>
 References: <263319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263319/commits/622b059af98bd4e0701131da054eafeffa9c7dae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263319/commits/8a9d735e425f53a019315eb3685fd0e3acaf876b
 X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: h7x4 <h7x4@nani.wtf>
 ---
- maintainers/maintainer-list.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ .../fc/fcitx5-material-color/package.nix      | 41 +++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/fc/fcitx5-material-color/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 83b0477c8a7c..5f7e9ba0e1af 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3674,6 +3674,15 @@
-       fingerprint = "2017 E152 BB81 5C16 955C  E612 45BC C1E2 709B 1788";
-     }];
-   };
-+  Cryolitia = {
-+    name = "Beiyan Cryolitia";
-+    email = "Cryolitia@gmail.com";
-+    github = "Cryolitia";
-+    githubId = 23723294;
-+    keys = [{
-+      fingerprint = "1C3C 6547 538D 7152 310C 0EEA 84DD 0C01 30A5 4DF7";
-+    }];
+diff --git a/pkgs/by-name/fc/fcitx5-material-color/package.nix b/pkgs/by-name/fc/fcitx5-material-color/package.nix
+new file mode 100644
+index 000000000000..0385c33e7045
+--- /dev/null
++++ b/pkgs/by-name/fc/fcitx5-material-color/package.nix
+@@ -0,0 +1,41 @@
++{ stdenvNoCC
++, fetchFromGitHub
++, lib
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "fcitx5-material-color";
++  version = "0.2.1";
++
++  src = fetchFromGitHub {
++    owner = "hosxy";
++    repo = "Fcitx5-Material-Color";
++    rev = finalAttrs.version;
++    hash = "sha256-i9JHIJ+cHLTBZUNzj9Ujl3LIdkCllTWpO1Ta4OT1LTc=";
 +  };
-   cryptix = {
-     email = "cryptix@riseup.net";
-     github = "cryptix";
++
++  installPhase = ''
++    runHook preInstall
++
++    # https://gitlab.archlinux.org/archlinux/packaging/packages/fcitx5-material-color/-/blob/main/PKGBUILD?ref_type=heads#L16
++    install -Dm644 arrow.png radio.png -t $out/share/${finalAttrs.pname}/
++    for _variant in black blue brown deepPurple indigo orange pink red sakuraPink teal; do
++      _variant_name=Material-Color-$_variant
++      install -dm755 $_variant_name $out/share/fcitx5/themes/$_variant_name
++      ln -sv ../../../$pname/arrow.png $out/share/fcitx5/themes/$_variant_name/
++      ln -sv ../../../$pname/radio.png $out/share/fcitx5/themes/$_variant_name/
++      install -Dm644 theme-$_variant.conf $out/share/fcitx5/themes/$_variant_name/theme.conf
++      sed -i "s/^Name=.*/Name=$_variant_name/" $out/share/fcitx5/themes/$_variant_name/theme.conf
++    done
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Fcitx5 themes based on Material color";
++    homepage = "https://github.com/hosxy/Fcitx5-Material-Color";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ Cryolitia h7x4 ];
++    platforms = platforms.all;
++  };
++})

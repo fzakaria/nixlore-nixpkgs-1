@@ -1,17 +1,27 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_openasar:_unstable-2023-07-07_=E2=86=92_unstabl?= =?utf-8?q?e-2023-10-24?=
-Date: Wed, 25 Oct 2023 20:00:21 +0000
-Message-ID: <263400.r1698156768@nixpkgs.nixlore.dev>
-In-Reply-To: <263400@nixpkgs.nixlore.dev>
-References: <263400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] Replace simple activationScripts
+Date: Wed, 25 Oct 2023 20:00:56 +0000
+Message-ID: <263203.rc1372266357@nixpkgs.nixlore.dev>
+In-Reply-To: <263203.rc1370760579@nixpkgs.nixlore.dev>
+References: <263203@nixpkgs.nixlore.dev> <263203.rc1370760579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263400#pullrequestreview-1698156768
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263203#discussion_r1372266357
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/config/shells-environment.nix b/nixos/modules/config/shells-environment.nix
+> @@ -210,14 +210,10 @@ in
+> [...]
+> -        # (notably the system() function) won't work.
+> -        mkdir -m 0755 -p /bin
+> -        ln -sfn "${cfg.binsh}" /bin/.sh.tmp
+> -        mv /bin/.sh.tmp /bin/sh # atomically replace /bin/sh
+> -      '';
+> +    systemd.tmpfiles.rules = [
+> +      "d /bin 0755 -"
+> +      "L+ /bin/sh - - - - ${cfg.binsh}"
 
-Reviewed-by: otavio <otavio@users.noreply.github.com>
+Of course NixOS has never respected FHS, but there's a reason that an exception was made for `/bin/sh` and `/usr/bin/env`, and I think breaking that would be a bridge too far

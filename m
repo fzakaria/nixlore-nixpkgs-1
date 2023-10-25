@@ -1,59 +1,29 @@
-From: =?utf-8?q?=E5=8C=97=E9=9B=81_Cryolitia?= <Cryolitia@gmail.com>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] fcitx5-nord: init at unstable-2021-07-27
-Date: Wed, 25 Oct 2023 11:13:59 +0000
-Message-ID: <263319.patch.29e19d0aba1f@nixpkgs.nixlore.dev>
-In-Reply-To: <263319@nixpkgs.nixlore.dev>
-References: <263319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fcitx5-nord: init at unstable-2021-07-27, fcitx5-material-color: init at 0.2.1
+Date: Wed, 25 Oct 2023 11:18:06 +0000
+Message-ID: <263319.rc1371567508@nixpkgs.nixlore.dev>
+In-Reply-To: <263319.patch.8a9d735e425f@nixpkgs.nixlore.dev>
+References: <263319@nixpkgs.nixlore.dev> <263319.patch.8a9d735e425f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263319/commits/29e19d0aba1fd580d5e7569a5391c6566c6a283b
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263319#discussion_r1371567508
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: h7x4 <h7x4@nani.wtf>
----
- pkgs/by-name/fc/fcitx5-nord/package.nix | 33 +++++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
- create mode 100644 pkgs/by-name/fc/fcitx5-nord/package.nix
+> diff --git a/pkgs/by-name/fc/fcitx5-material-color/package.nix b/pkgs/by-name/fc/fcitx5-material-color/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "一款使用Material Design 配色的 fcitx5 皮肤，喜欢的话给个 star 吧 ヾ(≧へ≦)〃 😉";
+> +    homepage = "https://github.com/hosxy/Fcitx5-Material-Color";
+> +    license = licenses.apsl20;
+> +    maintainers = with maintainers; [ Cryolitia ];
+> +  };
+> +}
 
-diff --git a/pkgs/by-name/fc/fcitx5-nord/package.nix b/pkgs/by-name/fc/fcitx5-nord/package.nix
-new file mode 100644
-index 000000000000..6ab7fc15f0a2
---- /dev/null
-+++ b/pkgs/by-name/fc/fcitx5-nord/package.nix
-@@ -0,0 +1,33 @@
-+{ stdenvNoCC
-+, fetchFromGitHub
-+, lib
-+}:
-+
-+stdenvNoCC.mkDerivation {
-+  pname = "fcitx5-nord";
-+  version = "unstable-2021-07-27";
-+
-+  src = fetchFromGitHub {
-+    owner = "tonyfettes";
-+    repo = "fcitx5-nord";
-+    rev = "bdaa8fb723b8d0b22f237c9a60195c5f9c9d74d1";
-+    hash = "sha256-qVo/0ivZ5gfUP17G29CAW0MrRFUO0KN1ADl1I/rvchE=";
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -pv $out/share/fcitx5/themes/
-+    cp -rv Nord* $out/share/fcitx5/themes/
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Fcitx5 theme based on Nord color";
-+    homepage = "https://github.com/tonyfettes/fcitx5-nord";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ Cryolitia ];
-+    platforms = platforms.all;
-+  };
-+}
+Here should end with a new line, see <https://gist.github.com/OleksiyRudenko/d51388345ea55767b7672307fe35adf3>
+
+If you're using vscode could setup follow <https://stackoverflow.com/questions/44704968/visual-studio-code-insert-newline-at-the-end-of-files>

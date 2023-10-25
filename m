@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Kernel updates for 2023-10-25
-Date: Wed, 25 Oct 2023 11:03:51 +0000
-Message-ID: <263317.c1779020469@nixpkgs.nixlore.dev>
-In-Reply-To: <263317@nixpkgs.nixlore.dev>
-References: <263317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] celeste: 0.7.0 -> 0.8.0
+Date: Wed, 25 Oct 2023 11:06:22 +0000
+Message-ID: <263177.c1779024266@nixpkgs.nixlore.dev>
+In-Reply-To: <263177@nixpkgs.nixlore.dev>
+References: <263177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263317#issuecomment-1779020469
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263177#issuecomment-1779024266
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixosTests.latestKernel.login` works.
+Result of `nixpkgs-review pr 263177` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- celeste

@@ -1,26 +1,49 @@
-From: "eyduh" <eyduh@users.noreply.github.com>
+From: "arachnist" <arachnist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: proxmox-backup-server
-Date: Wed, 25 Oct 2023 16:26:05 +0000
-Message-ID: <263369@nixpkgs.nixlore.dev>
+Subject: Build failure: klipper-firmware
+Date: Wed, 25 Oct 2023 16:26:18 +0000
+Message-ID: <263370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263369
-X-GitHub-Login: eyduh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263370
+X-GitHub-Login: arachnist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+### Steps To Reproduce
 
-Backup server made by proxmox. Allows [proxmox backup clients](https://github.com/NixOS/nixpkgs/blob/nixos-23.05/pkgs/applications/backup/proxmox-backup-client/default.nix#L88) to send their backups either encrypted over untrusted networks or unencrypted over trusted networks. Since the client is already in the nixpkgs store and built from the same git it would be nice if the server also is available.
+Steps to reproduce the behavior:
+1. `klipper-firmware` builds targeting `lpc176x` boards/`lpc1769` mcu (possibly other arm MCUs) fails with `gcc-arm-embedded-12` (which is the default now).
+### Build log
 
-**Metadata**
+[log](https://gist.github.com/arachnist/b9f4f569db9b0d75147370b5bf433a50)
 
-* homepage URL: https://pbs.proxmox.com
-* source URL: https://git.proxmox.com/?p=proxmox-backup.git
-* source URL: https://github.com/proxmox/proxmox-backup
-* license: ?
-* platforms: linux
+### Additional context
+
+Building with gcc 11, eg. as below, works.
+
+```console
+$ nix-shell -p '(klipper-firmware.override { firmwareConfig = ./. + "/klipper-smoothie.cfg"; gcc-arm-embedded = gcc-arm-embedded-11; })'
+```
+
+### Notify maintainers
+
+@vtuan10
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-linux"`
+ - host os: `Linux 6.5.7, NixOS, 23.11 (Tapir), 23.11.20231019.7c9cc5a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"agenix, nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/263369
+GitHub: https://github.com/NixOS/nixpkgs/issues/263370

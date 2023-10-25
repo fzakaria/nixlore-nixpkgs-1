@@ -1,190 +1,91 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/goss: init
-Date: Wed, 25 Oct 2023 12:56:23 +0000
-Message-ID: <263335.patch.3a2d3bc3d82b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixosTests.goss: init
+Date: Wed, 25 Oct 2023 12:56:24 +0000
+Message-ID: <263335.patch.1efdbc2febf3@nixpkgs.nixlore.dev>
 In-Reply-To: <263335@nixpkgs.nixlore.dev>
 References: <263335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263335/commits/3a2d3bc3d82bc389ed8d5ce9dba87c9c60dce280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263335/commits/1efdbc2febf3b3f48b62de495632211d59993cec
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../manual/release-notes/rl-2311.section.md   |  2 +
- nixos/modules/module-list.nix                 |  1 +
- nixos/modules/services/monitoring/goss.md     | 44 ++++++++++
- nixos/modules/services/monitoring/goss.nix    | 86 +++++++++++++++++++
- 4 files changed, 133 insertions(+)
- create mode 100644 nixos/modules/services/monitoring/goss.md
- create mode 100644 nixos/modules/services/monitoring/goss.nix
+ nixos/tests/all-tests.nix |  1 +
+ nixos/tests/goss.nix      | 53 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 54 insertions(+)
+ create mode 100644 nixos/tests/goss.nix
 
-diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-index 822ba67a40df..4aac742160b6 100644
---- a/nixos/doc/manual/release-notes/rl-2311.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2311.section.md
-@@ -86,6 +86,8 @@
- 
- - [pgBouncer](https://www.pgbouncer.org), a PostgreSQL connection pooler. Available as [services.pgbouncer](#opt-services.pgbouncer.enable).
- 
-+- [Goss](https://goss.rocks/), a YAML based serverspec alternative tool for validating a server's configuration. Available as [services.goss](#opt-services.goss.enable).
-+
- - [trust-dns](https://trust-dns.org/), a Rust based DNS server built to be safe and secure from the ground up. Available as [services.trust-dns](#opt-services.trust-dns.enable).
- 
- - [osquery](https://www.osquery.io/), a SQL powered operating system instrumentation, monitoring, and analytics.
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 4d8fa8159a89..95b1dce70f94 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -773,6 +773,7 @@
-   ./services/monitoring/datadog-agent.nix
-   ./services/monitoring/do-agent.nix
-   ./services/monitoring/fusion-inventory.nix
-+  ./services/monitoring/goss.nix
-   ./services/monitoring/grafana-agent.nix
-   ./services/monitoring/grafana-image-renderer.nix
-   ./services/monitoring/grafana-reporter.nix
-diff --git a/nixos/modules/services/monitoring/goss.md b/nixos/modules/services/monitoring/goss.md
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 2bff8d6cfba6..35c83e3d55ef 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -328,6 +328,7 @@ in {
+   gollum = handleTest ./gollum.nix {};
+   gonic = handleTest ./gonic.nix {};
+   google-oslogin = handleTest ./google-oslogin {};
++  goss = handleTest ./goss.nix {};
+   gotify-server = handleTest ./gotify-server.nix {};
+   gotosocial = runTest ./web-apps/gotosocial.nix;
+   grafana = handleTest ./grafana {};
+diff --git a/nixos/tests/goss.nix b/nixos/tests/goss.nix
 new file mode 100644
-index 000000000000..1e636aa3bdf3
+index 000000000000..6b772d19215e
 --- /dev/null
-+++ b/nixos/modules/services/monitoring/goss.md
-@@ -0,0 +1,44 @@
-+# Goss {#module-services-goss}
++++ b/nixos/tests/goss.nix
+@@ -0,0 +1,53 @@
++import ./make-test-python.nix ({ pkgs, lib, ... }: {
++  name = "goss";
++  meta.maintainers = [ lib.maintainers.anthonyroussel ];
 +
-+[goss](https://goss.rocks/) is a YAML based serverspec alternative tool
-+for validating a server's configuration.
++  nodes.machine = {
++    environment.systemPackages = [ pkgs.jq ];
 +
-+## Basic Usage {#module-services-goss-basic-usage}
-+
-+A minimal configuration looks like this:
-+
-+```
-+{
-+  services.goss = {
-+    enable = true;
-+
-+    environment = {
-+      GOSS_FMT = "json";
-+      GOSS_LOGLEVEL = "TRACE";
-+    };
-+
-+    settings = {
-+      addr."tcp://localhost:8080" = {
-+        reachable = true;
-+        local-address = "127.0.0.1";
-+      };
-+      command."check-goss-version" = {
-+        exec = "${lib.getExe pkgs.goss} --version";
-+        exit-status = 0;
-+      };
-+      dns.localhost.resolvable = true;
-+      file."/nix" = {
-+        filetype = "directory";
-+        exists = true;
-+      };
-+      group.root.exists = true;
-+      kernel-param."kernel.ostype".value = "Linux";
-+      service.goss = {
-+        enabled = true;
-+        running = true;
-+      };
-+      user.root.exists = true;
-+    };
-+  };
-+}
-+```
-diff --git a/nixos/modules/services/monitoring/goss.nix b/nixos/modules/services/monitoring/goss.nix
-new file mode 100644
-index 000000000000..64a8dad0703e
---- /dev/null
-+++ b/nixos/modules/services/monitoring/goss.nix
-@@ -0,0 +1,86 @@
-+{ config, lib, pkgs, ... }:
-+
-+let
-+  cfg = config.services.goss;
-+
-+  settingsFormat = pkgs.formats.yaml { };
-+  configFile = settingsFormat.generate "goss.yaml" cfg.settings;
-+
-+in {
-+  meta = {
-+    doc = ./goss.md;
-+    maintainers = [ lib.maintainers.anthonyroussel ];
-+  };
-+
-+  options = {
 +    services.goss = {
-+      enable = lib.mkEnableOption (lib.mdDoc "Goss daemon");
-+
-+      package = lib.mkPackageOptionMD pkgs "goss" { };
-+
-+      environment = lib.mkOption {
-+        type = lib.types.attrsOf lib.types.str;
-+        default = { };
-+        example = {
-+          GOSS_FMT = "json";
-+          GOSS_LOGLEVEL = "FATAL";
-+          GOSS_LISTEN = ":8080";
-+        };
-+        description = lib.mdDoc ''
-+          Environment variables to set for the goss service.
-+
-+          See <https://github.com/goss-org/goss/blob/master/docs/manual.md>
-+        '';
-+      };
-+
-+      settings = lib.mkOption {
-+        type = lib.types.submodule { freeformType = settingsFormat.type; };
-+        default = { };
-+        example = {
-+          addr."tcp://localhost:8080" = {
-+            reachable = true;
-+            local-address = "127.0.0.1";
-+          };
-+          service.goss = {
-+            enabled = true;
-+            running = true;
-+          };
-+        };
-+        description = lib.mdDoc ''
-+          The global options in `config` file in yaml format.
-+
-+          Refer to <https://github.com/goss-org/goss/blob/master/docs/goss-json-schema.yaml> for schema.
-+        '';
-+      };
-+    };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    environment.systemPackages = [ cfg.package ];
-+
-+    systemd.services.goss = {
-+      description = "Goss - Quick and Easy server validation";
-+      unitConfig.Documentation = "https://github.com/goss-org/goss/blob/master/docs/manual.md";
-+
-+      after = [ "network-online.target" ];
-+      wantedBy = [ "multi-user.target" ];
-+      wants = [ "network-online.target" ];
++      enable = true;
 +
 +      environment = {
-+        GOSS_FILE = configFile;
-+      } // cfg.environment;
++        GOSS_FMT = "json";
++      };
 +
-+      reloadTriggers = [ configFile ];
-+
-+      serviceConfig = {
-+        DynamicUser = true;
-+        ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
-+        ExecStart = "${cfg.package}/bin/goss serve";
-+        Group = "goss";
-+        Restart = "on-failure";
-+        RestartSec = 5;
-+        User = "goss";
++      settings = {
++        addr."tcp://localhost:8080" = {
++          reachable = true;
++          local-address = "127.0.0.1";
++        };
++        command."check-goss-version" = {
++          exec = "${lib.getExe pkgs.goss} --version";
++          exit-status = 0;
++        };
++        dns.localhost.resolvable = true;
++        file."/nix" = {
++          filetype = "directory";
++          exists = true;
++        };
++        group.root.exists = true;
++        kernel-param."kernel.ostype".value = "Linux";
++        service.goss = {
++          enabled = true;
++          running = true;
++        };
++        user.root.exists = true;
 +      };
 +    };
 +  };
-+}
++
++  testScript = ''
++    import json
++
++    machine.wait_for_unit("goss.service")
++    machine.wait_for_open_port(8080)
++
++    with subtest("returns health status"):
++      result = json.loads(machine.succeed("curl -sS http://localhost:8080/healthz"))
++
++      assert len(result["results"]) == 10, f".results should be an array of 10 items, was {result['results']!r}"
++      assert result["summary"]["failed-count"] == 0, f".summary.failed-count should be zero, was {result['summary']['failed-count']}"
++      assert result["summary"]["test-count"] == 10, f".summary.test-count should be 10, was {result['summary']['test-count']}"
++    '';
++})

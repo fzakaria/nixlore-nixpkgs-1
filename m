@@ -1,42 +1,43 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_libvarlink:_fix_cross_compilation_by_using_the_corr?= =?utf-8?q?ect_python3_for_va=E2=80=A6?=
-Date: Wed, 25 Oct 2023 23:16:41 +0000
-Message-ID: <263463@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libvarlink: fix cross compilation by using the correct python3 for varlink-wrapper.py
+Date: Wed, 25 Oct 2023 23:16:42 +0000
+Message-ID: <263463.patch.75368305af5c@nixpkgs.nixlore.dev>
+In-Reply-To: <263463@nixpkgs.nixlore.dev>
+References: <263463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263463/commits/75368305af5c40ff0d75148fa12fc7cf50d241c4
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…rlink-wrapper.py
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263463
-base-commit: c8c3423a38e672dd2fd63e9ccfb372639a63ca27
+ pkgs/development/libraries/libvarlink/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/libvarlink/default.nix b/pkgs/development/libraries/libvarlink/default.nix
+index 9e4b96a9d798..941ee900edb2 100644
+--- a/pkgs/development/libraries/libvarlink/default.nix
++++ b/pkgs/development/libraries/libvarlink/default.nix
+@@ -19,18 +19,15 @@ stdenv.mkDerivation (finalAttrs: {
+     sha256 = "sha256-oUy9HhybNMjRBWoqqal1Mw8cC5RddgN4izxAl0cgnKE=";
+   };
+ 
+-  nativeBuildInputs = [ meson ninja ];
++  nativeBuildInputs = [ meson ninja python3 ];
+ 
+   postPatch = ''
+-    substituteInPlace varlink-wrapper.py \
+-      --replace "/usr/bin/env python3" "${python3}/bin/python3"
+-
+     # test-object: ../lib/test-object.c:129: main: Assertion `setlocale(LC_NUMERIC, "de_DE.UTF-8") != 0' failed.
+     # PR that added it https://github.com/varlink/libvarlink/pull/27
+     substituteInPlace lib/test-object.c \
+       --replace 'assert(setlocale(LC_NUMERIC, "de_DE.UTF-8") != 0);' ""
+ 
+-    patchShebangs lib/test-symbols.sh
++    patchShebangs lib/test-symbols.sh varlink-wrapper.py
+   '';
+ 
+   doCheck = true;

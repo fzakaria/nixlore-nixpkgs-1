@@ -1,54 +1,65 @@
 From: "Lorenz Leutgeb" <lorenz@leutgeb.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] pqos-wrapper: init at unstable-2022-01-31
-Date: Wed, 25 Oct 2023 16:46:30 +0000
-Message-ID: <263375.patch.3b2c8bc52e12@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] nixos/pqos-wrapper: init
+Date: Wed, 25 Oct 2023 16:46:31 +0000
+Message-ID: <263375.patch.1dd4d2283e09@nixpkgs.nixlore.dev>
 In-Reply-To: <263375@nixpkgs.nixlore.dev>
 References: <263375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263375/commits/3b2c8bc52e12ee600c3bd0330049ad3809878e6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263375/commits/1dd4d2283e09c6c1ce5d3b3dee732c86d03deb7e
 X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: h7x4 <h7x4@nani.wtf>
 ---
- pkgs/by-name/pq/pqos-wrapper/package.nix | 28 ++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
- create mode 100644 pkgs/by-name/pq/pqos-wrapper/package.nix
+ nixos/modules/module-list.nix           |  1 +
+ nixos/modules/programs/pqos-wrapper.nix | 27 +++++++++++++++++++++++++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 nixos/modules/programs/pqos-wrapper.nix
 
-diff --git a/pkgs/by-name/pq/pqos-wrapper/package.nix b/pkgs/by-name/pq/pqos-wrapper/package.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 63dd79969983..df46702f3390 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -251,6 +251,7 @@
+   ./programs/pantheon-tweaks.nix
+   ./programs/partition-manager.nix
+   ./programs/plotinus.nix
++  ./programs/pqos-wrapper.nix
+   ./programs/projecteur.nix
+   ./programs/proxychains.nix
+   ./programs/qdmr.nix
+diff --git a/nixos/modules/programs/pqos-wrapper.nix b/nixos/modules/programs/pqos-wrapper.nix
 new file mode 100644
-index 000000000000..d0235fedc3a7
+index 000000000000..82023e67a2ae
 --- /dev/null
-+++ b/pkgs/by-name/pq/pqos-wrapper/package.nix
-@@ -0,0 +1,28 @@
-+{ lib
-+, intel-cmt-cat
-+, fetchFromGitLab
-+, python3
++++ b/nixos/modules/programs/pqos-wrapper.nix
+@@ -0,0 +1,27 @@
++{ config
++, lib
++, pkgs
++, ...
 +}:
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "pqos-wrapper";
-+  version = "unstable-2022-01-31";
-+
-+  src = fetchFromGitLab {
-+    group = "sosy-lab";
-+    owner = "software";
-+    repo = pname;
-+    rev = "ce816497a07dcb4b931652b98359e4601a292b15";
-+    hash = "sha256-SaYr6lVucpJjVtGgxRbDGYbOoBwdfEDVKtvD+M1L0o4=";
++let
++  cfg = config.programs.pqos-wrapper;
++in
++{
++  options.programs.pqos-wrapper = {
++    enable = lib.mkEnableOption "PQoS Wrapper for BenchExec";
++    package = lib.mkPackageOption pkgs "pqos-wrapper" { };
 +  };
 +
-+  makeWrapperArgs = [ "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ intel-cmt-cat ]}" ];
++  config = lib.mkIf cfg.enable {
++    hardware.cpu.x86.msr.enable = true;
 +
-+  meta = with lib; {
-+    description = "Wrapper for Intel PQoS for the purpose of using it in BenchExec";
-+    homepage = "https://gitlab.com/sosy-lab/software/pqos-wrapper";
-+    maintainers = with maintainers; [ lorenzleutgeb ];
-+    license = licenses.asl20;
-+    platforms = [ "x86_64-linux" ];
-+    mainProgram = "pqos_wrapper";
++    security.wrappers.${cfg.package.meta.mainProgram} = {
++      owner = "nobody";
++      group = config.hardware.cpu.x86.msr.group;
++      source = lib.getExe cfg.package;
++      capabilities = "cap_sys_rawio=eip";
++    };
 +  };
++
++  meta.maintainers = with lib.maintainers; [ lorenzleutgeb ];
 +}

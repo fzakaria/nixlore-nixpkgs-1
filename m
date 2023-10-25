@@ -1,45 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coreth: 0.12.5 -> 0.12.6
-Date: Wed, 25 Oct 2023 05:51:02 +0000
-Message-ID: <263280.patch.0a431bfe3b3c@nixpkgs.nixlore.dev>
-In-Reply-To: <263280@nixpkgs.nixlore.dev>
-References: <263280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clisp: doCheck = true
+Date: Wed, 25 Oct 2023 05:57:19 +0000
+Message-ID: <263068.merged.1698213439@nixpkgs.nixlore.dev>
+In-Reply-To: <263068@nixpkgs.nixlore.dev>
+References: <263068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263280/commits/0a431bfe3b3ce2e1d5ce68ce981ea3f03463b863
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263068
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/coreth/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/coreth/default.nix b/pkgs/applications/networking/coreth/default.nix
-index 681be48cb9bb..92319f173493 100644
---- a/pkgs/applications/networking/coreth/default.nix
-+++ b/pkgs/applications/networking/coreth/default.nix
-@@ -6,19 +6,19 @@
- 
- buildGoModule rec {
-   pname = "coreth";
--  version = "0.12.5";
-+  version = "0.12.6";
- 
-   src = fetchFromGitHub {
-     owner = "ava-labs";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-jHJubqNmU0OkKmWNCkucmv+IM19x3nfyDkfBpRihh7Y=";
-+    hash = "sha256-AmlDOtV6uQtrscvIgK5kz6PldA7a1XrVuwO4DCFZeno=";
-   };
- 
-   # go mod vendor has a bug, see: golang/go#57529
-   proxyVendor = true;
- 
--  vendorHash = "sha256-GKAGBEHP09NJ/GLq349K9VwFGt8rCvoHu8BB8TzN4CU=";
-+  vendorHash = "sha256-v1DoRZuv6k6UIgPirXMbvunttn1aBLbTc+GdtdKquDk=";
- 
-   ldflags = [
-     "-s"
+Merged into master as cb5678d28d65c762d61863fbc6257371f12df826.

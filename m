@@ -1,40 +1,23 @@
-From: "Arjun31415" <arjunp0710@gmail.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop: 6.34.1 -> 6.36.0 signal-desktop-beta: 6.35.0-beta.2 -> 6.36.0-beta.2
-Date: Wed, 25 Oct 2023 12:45:13 +0000
-Message-ID: <263333.patch.98557fc621e7@nixpkgs.nixlore.dev>
-In-Reply-To: <263333@nixpkgs.nixlore.dev>
-References: <263333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qbittorrent: 4.5.5 -> 4.6.0 + other changes
+Date: Wed, 25 Oct 2023 12:45:24 +0000
+Message-ID: <263111.rc1371704491@nixpkgs.nixlore.dev>
+In-Reply-To: <263111.patch.42132a930e30@nixpkgs.nixlore.dev>
+References: <263111@nixpkgs.nixlore.dev> <263111.patch.42132a930e30@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263333/commits/98557fc621e785d54602a0af1c15397706eb79f5
-X-GitHub-Login: Arjun31415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263111#discussion_r1371704491
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/signalapp/Signal-Desktop/releases/tag/v6.36.0
----
- .../instant-messengers/signal-desktop/default.nix         | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -34881,7 +34881,13 @@ with pkgs;
+>  
+>    pyrosimple = callPackage ../applications/networking/p2p/pyrosimple { };
+>  
+> -  qbittorrent = libsForQt5.callPackage ../applications/networking/p2p/qbittorrent { };
+> +  qbittorrent = qbittorrent-qt5;
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index d6118db16f3c..d0c3a2145aac 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -1,12 +1,12 @@
- { callPackage }: builtins.mapAttrs (pname: attrs: callPackage ./generic.nix (attrs // { inherit pname; })) {
-   signal-desktop = {
-     dir = "Signal";
--    version = "6.34.1";
--    hash = "sha256-1kffRXPQmtxIsLZVOgPXDnxUmY59q+1umy25cditRhw=";
-+    version = "6.36.0";
-+    hash = "sha256-zoeRBBu+eYWibpCUiyDOcDVKFQSRI+l1dZgUlESdUsk=";
-   };
-   signal-desktop-beta = {
-     dir = "Signal Beta";
--    version = "6.35.0-beta.2";
--    hash = "sha256-TgzqKGt3ojkjq+mIu0EtqXfnnZ/xulWjiuS5/0dlwIM=";
-+    version = "6.36.0-beta.2";
-+    hash = "sha256-LOfKdyXosU0bJB35+TSszfHROPhLvMtngzy4zFeVVmI=";
-   };
- }
+The default version on their [website](https://www.qbittorrent.org/download) uses qt6 by default for every operating system. We should use qt6 by default as well.

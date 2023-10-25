@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "[Backport release-23.05] electron_{22,24}-bin: Mark EOL"
-Date: Wed, 25 Oct 2023 15:55:33 +0000
-Message-ID: <263231.c1779587716@nixpkgs.nixlore.dev>
-In-Reply-To: <263231@nixpkgs.nixlore.dev>
-References: <263231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishPlugins.bobthefish: unstable-2022-08-02 -> unstable-2023-06-16
+Date: Wed, 25 Oct 2023 15:56:30 +0000
+Message-ID: <263354.r1697738644@nixpkgs.nixlore.dev>
+In-Reply-To: <263354@nixpkgs.nixlore.dev>
+References: <263354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263231#issuecomment-1779587716
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263354#pullrequestreview-1697738644
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Theoretically what I see a "clean" option is to defer this until an actual security issue is known and hope it won't happen (before 23.05 EOL).  But will "we" even know when it happens?
+Approved.
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

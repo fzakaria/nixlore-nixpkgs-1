@@ -1,16 +1,15 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fish error when ``programs.fish.vendor.config.enable = true``
-Date: Wed, 25 Oct 2023 04:52:48 +0000
-Message-ID: <261777.c1778510781@nixpkgs.nixlore.dev>
-In-Reply-To: <261777@nixpkgs.nixlore.dev>
-References: <261777@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_coqPackages.math-classes:_8.17.0_=E2=86=92_8.18?= =?utf-8?q?.0;_corn:_8.16.0_=E2=86=92_8.18.0?=
+Date: Wed, 25 Oct 2023 05:56:54 +0000
+Message-ID: <261771.merged.1698213414@nixpkgs.nixlore.dev>
+In-Reply-To: <261771@nixpkgs.nixlore.dev>
+References: <261771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261777#issuecomment-1778510781
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261771
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@goofansu, yes, I do use home-manager. 😁  Thank you, that worked!
-@R-VdP, sorry for messing up the GitHub issue. 😅
+Merged into master as b845260c907c6290d11454599045b56b32f863ad.

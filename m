@@ -1,72 +1,52 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: samba with pkgs.sambaFull
-Date: Wed, 25 Oct 2023 23:10:58 +0000
-Message-ID: <263461@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Rebuildable system & appliance
+Date: Wed, 25 Oct 2023 23:14:58 +0000
+Message-ID: <263462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263461
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263462
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
+Add `system.rebuildable` flag
 
-- enable samba with configuration option  `services.samba.package = pkgs.sambaFull;`
+This flag allows the user to optionally exclude
+switch-to-confguration.pl from toplevel.
 
-- run `nixos-rebuild switch`
+This is interesting for appliance images where you don't want to re-build
+the system. This flag is called `rebuildable` because the standard
+interface to do this is `nixos-rebuild` which will not work anymore with
+this change.
 
-### Build log
-```
-error: builder for '/nix/store/87n50bz3hzyhkgn4qkfm5nn6jdlv3h1z-python3.10-flask-sqlalchemy-3.1.1.drv' failed with exit code 1;
-       last 10 log lines:
-       >   File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
-       >   File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
-       >   File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
-       >   File "<frozen importlib._bootstrap_external>", line 883, in exec_module
-       >   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-       >   File "/nix/store/45kqk9na9lqb7bf8dighylafbx724zwi-python3.10-flask-sqlalchemy-3.1.1/lib/python3.10/site-packages/flask_sqlalchemy/__init__.py", line 5, in <module>
-       >     from .extension import SQLAlchemy
-       >   File "/nix/store/45kqk9na9lqb7bf8dighylafbx724zwi-python3.10-flask-sqlalchemy-3.1.1/lib/python3.10/site-packages/flask_sqlalchemy/extension.py", line 40, in <module>
-       >     t.Type[sa_orm.DeclarativeBase],
-       > AttributeError: module 'sqlalchemy.orm' has no attribute 'DeclarativeBase'. Did you mean: 'declarative_base'?
-       For full logs, run 'nix log /nix/store/87n50bz3hzyhkgn4qkfm5nn6jdlv3h1z-python3.10-flask-sqlalchemy-3.1.1.drv'.
-error: 1 dependencies of derivation '/nix/store/0jsm7x6m4ny8i3h8pg8h0zsf3cdxr72l-python3.10-factory-boy-3.3.0.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/a62a0lcd34lnicn651kjrmrpiqfca83r-python3.10-pytest-randomly-3.13.0.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/ldiwm8d0jl22cjh45fszsh68s16ridc5-python3.10-httplib2-0.21.0.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/v5w7j1jq2n3g300wlnciidiy2ypahncj-python3.10-oauth2client-4.1.3.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/wpkagz3jp9avmwa7nfwlpdvhpxmc5jdg-python3.10-google-auth-2.21.0.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/9qkdp10i79xwlna3c728008vh49m1zhx-python3-3.10.13-env.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/3mimc8673720pz8cp2xvkc9vcz76nvd4-ceph-18.2.0.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/qaspqpvr9r23fy1i5bc4jfcp96pxabqh-samba-4.19.1.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/cjzkbxnzdms5frd8slwwmz31caymwcf5-man-paths.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/wp4h3jpdm3n42q5ngddlnl1jz4hga6pq-samba-4.19.1_fish-completions.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/ylibh561ri5291r26fq1myncgfvccqpx-system-path.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/nngk1drzmr0d4kfkrzzv19zlxvps5ykn-unit-samba-nmbd.service.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/7ywpvi9rkk7jcaz9nmn883k3bgwzn18a-unit-samba-smbd.service.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/2czkvhd63022bss58c12acf9r034dy7b-unit-samba-winbindd.service.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/gchz1wh1lr8msbn6xv24rg1k0vp6ybm7-nixos-system-tyan-23.11.20231024.8efd5d1.drv' failed to build
-```
-### Additional context
+When https://github.com/NixOS/nixpkgs/pull/263295 lands, `environment.defaultPackages = mkDefault [ ];` can be removed from the minimal profile.
 
-nixpkgs rev `8efd5d1e283604f75a808a20e6cde0ef313d07d4`
+## Things done
 
-### Notify maintainers
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-❯ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.5.8, NixOS, 23.11 (Tapir), 23.11.20231024.8efd5d1`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.1`
- - nixpkgs: `/nix/store/z1nvpjx9vd4151vx2krxzmx2p1a36pf9-source`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/263461
+GitHub: https://github.com/NixOS/nixpkgs/pull/263462
+base-commit: 4faf707af01513f09e5312b204107d8197ec8750

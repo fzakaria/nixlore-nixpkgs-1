@@ -1,23 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.pygls: 1.0.2 -> 1.1.1
-Date: Wed, 25 Oct 2023 06:39:58 +0000
-Message-ID: <262733.rc1371227847@nixpkgs.nixlore.dev>
-In-Reply-To: <262733.rc1371206859@nixpkgs.nixlore.dev>
-References: <262733@nixpkgs.nixlore.dev> <262733.rc1371206859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] certspotter: init at 0.17.0; nixos/certspotter: init
+Date: Wed, 25 Oct 2023 07:57:17 +0000
+Message-ID: <262915.rc1371314157@nixpkgs.nixlore.dev>
+In-Reply-To: <262915.rc1370954755@nixpkgs.nixlore.dev>
+References: <262915@nixpkgs.nixlore.dev> <262915.rc1370954755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262733#discussion_r1371227847
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262915#discussion_r1371314157
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jedi-language-server/default.nix b/pkgs/development/python-modules/jedi-language-server/default.nix
-> @@ -16,16 +16,16 @@
->  
->  buildPythonPackage rec {
->    pname = "jedi-language-server";
-> -  version = "0.41.0";
-> +  version = "0.41.2-dev";
+> diff --git a/nixos/modules/services/monitoring/certspotter.nix b/nixos/modules/services/monitoring/certspotter.nix
+> @@ -0,0 +1,149 @@
+> [...]
+> +          if [[ ! -d logs ]]; then
+> +            # Don't download certificates issued before the first launch
+> +            exec ${cfg.package}/bin/certspotter -start_at_end ${lib.escapeShellArgs cfg.extraFlags}
+> +          fi
+> +        ''}
+> +        exec ${cfg.package}/bin/certspotter ${lib.escapeShellArgs cfg.extraFlags}
+> +      '';
+> +      serviceConfig = {
 
-Mark this as `0.41.x-unstable-xxxx-xx-xx`.
+agreed, I don't want to break any hooks

@@ -1,27 +1,20 @@
-From: "ardishko" <ardishko@users.noreply.github.com>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: vesktop
-Date: Wed, 25 Oct 2023 14:27:34 +0000
-Message-ID: <263352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fcitx5-nord: init at unstable-2021-07-27, fcitx5-material-color: init at 0.2.1
+Date: Wed, 25 Oct 2023 14:28:22 +0000
+Message-ID: <263319.c1779408932@nixpkgs.nixlore.dev>
+In-Reply-To: <263319@nixpkgs.nixlore.dev>
+References: <263319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263352
-X-GitHub-Login: ardishko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263319#issuecomment-1779408932
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 263319` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-From the homepage:
+  2 packages built:
 
-"Vesktop gives you the performance of web Discord and the comfort of Discord Desktop"
-
-**Metadata**
-
- homepage URL: https://github.com/Vencord/Vesktop
- source URL: https://github.com/Vencord/Vesktop
- license: gpl3.0
- platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/263352
+- fcitx5-material-color
+- fcitx5-nord

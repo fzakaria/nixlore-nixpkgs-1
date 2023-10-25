@@ -1,15 +1,29 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] [Backport release-23.05] Kernel updates for 2023-10-25
-Date: Wed, 25 Oct 2023 11:41:03 +0000
-Message-ID: <263325.merged.1698234063@nixpkgs.nixlore.dev>
-In-Reply-To: <263325@nixpkgs.nixlore.dev>
-References: <263325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fcitx5-nord: init at unstable-2021-07-27, fcitx5-material-color: init at 0.2.1
+Date: Wed, 25 Oct 2023 11:44:32 +0000
+Message-ID: <263319.rc1371600109@nixpkgs.nixlore.dev>
+In-Reply-To: <263319.patch.29e19d0aba1f@nixpkgs.nixlore.dev>
+References: <263319@nixpkgs.nixlore.dev> <263319.patch.29e19d0aba1f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263325
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263319#discussion_r1371600109
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 5c48f6a81880078ae7f8006b577c22c19b0f6028.
+> diff --git a/pkgs/by-name/fc/fcitx5-nord/package.nix b/pkgs/by-name/fc/fcitx5-nord/package.nix
+> @@ -0,0 +1,28 @@
+> +{ stdenvNoCC
+> +, fetchFromGitHub
+> +, lib
+> +}:
+> +
+> +stdenvNoCC.mkDerivation rec {
+> +  pname = "fcitx5-nord";
+> +  version = "unstable-20210727";
+
+`version` here should be `unstable-2021-07-27`
+
+<https://nixos.org/manual/nixpkgs/stable/#sec-package-naming>
+_If a package is not a release but a commit from a repository, then the version attribute must be the date of that (fetched) commit. The date must be in "unstable-YYYY-MM-DD" format._

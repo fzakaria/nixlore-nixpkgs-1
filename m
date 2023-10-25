@@ -1,66 +1,65 @@
 From: "Lorenz Leutgeb" <lorenz@leutgeb.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] cpu-energy-meter: init at 1.2
-Date: Wed, 25 Oct 2023 16:46:28 +0000
-Message-ID: <263375.patch.628f13c025eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] nixos/cpu-energy-meter: init
+Date: Wed, 25 Oct 2023 16:46:29 +0000
+Message-ID: <263375.patch.c250e8ee9496@nixpkgs.nixlore.dev>
 In-Reply-To: <263375@nixpkgs.nixlore.dev>
 References: <263375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263375/commits/628f13c025eb8340e19ef9d915e09bc62cde97e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263375/commits/c250e8ee9496d8577dd36204b2d997792e8fb216
 X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: h7x4 <h7x4@nani.wtf>
 ---
- pkgs/by-name/cp/cpu-energy-meter/package.nix | 40 ++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/cp/cpu-energy-meter/package.nix
+ nixos/modules/module-list.nix               |  1 +
+ nixos/modules/programs/cpu-energy-meter.nix | 27 +++++++++++++++++++++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 nixos/modules/programs/cpu-energy-meter.nix
 
-diff --git a/pkgs/by-name/cp/cpu-energy-meter/package.nix b/pkgs/by-name/cp/cpu-energy-meter/package.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 76ccf5a34109..63dd79969983 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -167,6 +167,7 @@
+   ./programs/chromium.nix
+   ./programs/clash-verge.nix
+   ./programs/cnping.nix
++  ./programs/cpu-energy-meter.nix
+   ./programs/command-not-found/command-not-found.nix
+   ./programs/coolercontrol.nix
+   ./programs/criu.nix
+diff --git a/nixos/modules/programs/cpu-energy-meter.nix b/nixos/modules/programs/cpu-energy-meter.nix
 new file mode 100644
-index 000000000000..6d31da594645
+index 000000000000..653ec067492d
 --- /dev/null
-+++ b/pkgs/by-name/cp/cpu-energy-meter/package.nix
-@@ -0,0 +1,40 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, libcap
-+}:
-+stdenv.mkDerivation rec {
-+  pname = "cpu-energy-meter";
-+  version = "1.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "sosy-lab";
-+    repo = "cpu-energy-meter";
-+    rev = version;
-+    hash = "sha256-QW65Z8mRYLHcyLeOtNAHjwPNWAUP214wqIYclK+whFw=";
++++ b/nixos/modules/programs/cpu-energy-meter.nix
+@@ -0,0 +1,27 @@
++{ config
++, lib
++, pkgs
++, ...
++}: {
++  options.programs.cpu-energy-meter = {
++    enable = lib.mkEnableOption "CPU Energy Meter";
++    package = lib.mkPackageOption pkgs "cpu-energy-meter" { };
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace Makefile \
-+      --replace "DESTDIR :=" "DESTDIR := $out" \
-+      --replace "PREFIX := /usr/local" "PREFIX :="
-+  '';
++  config =
++    let
++      cfg = config.programs.cpu-energy-meter;
++    in
++    lib.mkIf cfg.enable {
++      hardware.cpu.x86.msr.enable = true;
 +
-+  buildInputs = [ libcap ];
++      security.wrappers.${cfg.package.meta.mainProgram} = {
++        owner = "nobody";
++        group = config.hardware.cpu.x86.msr.group;
++        source = lib.getExe cfg.package;
++        capabilities = "cap_sys_rawio=ep";
++      };
++    };
 +
-+  env.NIX_CFLAGS_COMPILE = "-fcommon";
-+
-+  postInstall = ''
-+    install -Dm444 -t $out/etc/udev/rules.d $src/debian/additional_files/59-msr.rules
-+  '';
-+
-+  meta = with lib; {
-+    description = "A tool for measuring energy consumption of Intel CPUs";
-+    homepage = "https://github.com/sosy-lab/cpu-energy-meter";
-+    changelog = "https://github.com/sosy-lab/cpu-energy-meter/blob/main/CHANGELOG.md";
-+    maintainers = with maintainers; [ lorenzleutgeb ];
-+    license = licenses.bsd3;
-+    platforms = [ "x86_64-linux" ];
-+    mainProgram = "cpu-energy-meter";
-+  };
++  meta.maintainers = with lib.maintainers; [ lorenzleutgeb ];
 +}

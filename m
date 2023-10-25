@@ -1,26 +1,19 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "qjoly" <qjoly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] monophony: init at 2.3.0
-Date: Wed, 25 Oct 2023 14:13:58 +0000
-Message-ID: <263242.rc1371846411@nixpkgs.nixlore.dev>
-In-Reply-To: <263242.rc1371090341@nixpkgs.nixlore.dev>
-References: <263242@nixpkgs.nixlore.dev> <263242.rc1371090341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clusterctl: 1.5.2 -> 1.5.3
+Date: Wed, 25 Oct 2023 14:14:35 +0000
+Message-ID: <263336.r1697490901@nixpkgs.nixlore.dev>
+In-Reply-To: <263336@nixpkgs.nixlore.dev>
+References: <263336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263242#discussion_r1371846411
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263336#pullrequestreview-1697490901
+X-GitHub-Login: qjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/monophony/package.nix b/pkgs/by-name/mo/monophony/package.nix
-> @@ -0,0 +1,77 @@
-> +{ lib
-> +, fetchFromGitLab
-> +, python3Packages
-> +, wrapGAppsHook4
-> +, gst_all_1
-> +, gobject-introspection
-> +, gtk4
-> +, yt-dlp
+Approved.
 
-Okay
+Diff LGTM
+
+Reviewed-by: qjoly <qjoly@users.noreply.github.com>

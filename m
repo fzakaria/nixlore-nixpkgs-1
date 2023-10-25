@@ -1,52 +1,41 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "jakimfett" <jakimfett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] helix: 23.05 -> 23.10
-Date: Wed, 25 Oct 2023 18:09:50 +0000
-Message-ID: <263391.patch.a80b2643842f@nixpkgs.nixlore.dev>
-In-Reply-To: <263391@nixpkgs.nixlore.dev>
-References: <263391@nixpkgs.nixlore.dev>
+Subject: Re: Jami (QT): GLib-GIO-ERROR - No GSettings schemas
+Date: Wed, 25 Oct 2023 18:11:12 +0000
+Message-ID: <263383.c1779801370@nixpkgs.nixlore.dev>
+In-Reply-To: <263383@nixpkgs.nixlore.dev>
+References: <263383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263391/commits/a80b2643842fde2405a45847f12651d314c1b90b
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263383#issuecomment-1779801370
+X-GitHub-Login: jakimfett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Release: https://github.com/helix-editor/helix/releases/tag/23.10
-- Changes: https://github.com/helix-editor/helix/compare/23.05...23.10
----
- pkgs/applications/editors/helix/default.nix | 13 +++----------
- 1 file changed, 3 insertions(+), 10 deletions(-)
+Same error on KDE Plasma:
+```
+Using Qt runtime version: 6.5.2
+"notify server name: Plasma, vendor: KDE, version: 5.27.7, spec: 1.2"
+"Using locale: en_US"
+No accounts to migrate
+Screen saver dbus interface:  "org.freedesktop.ScreenSaver"
+Can't update current account info data for ""
+Main window loaded using OpenGLRhi
+qt.dbus.integration: QDBusConnection: name 'cx.ring.Ring' had owner '' but we thought it was ':1.74'
+NetworkManager client initialized, version:   , daemon running: no , networking enabled: no
+no primary network connection detected, check network settings
 
-diff --git a/pkgs/applications/editors/helix/default.nix b/pkgs/applications/editors/helix/default.nix
-index b75a6b11f9e9..7d3b964fb15c 100644
---- a/pkgs/applications/editors/helix/default.nix
-+++ b/pkgs/applications/editors/helix/default.nix
-@@ -2,24 +2,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "helix";
--  version = "23.05";
-+  version = "23.10";
- 
-   # This release tarball includes source code for the tree-sitter grammars,
-   # which is not ordinarily part of the repository.
-   src = fetchzip {
-     url = "https://github.com/helix-editor/helix/releases/download/${version}/helix-${version}-source.tar.xz";
--    hash = "sha256-3ZEToXwW569P7IFLqz6Un8rClnWrW5RiYKmRVFt7My8=";
-+    hash = "sha256-PH4n+zm5ShwOrzzQm0Sn8b8JzAW/CF8UzzKZYE3e2WA=";
-     stripRoot = false;
-   };
- 
--  cargoHash = "sha256-/LCtfyDAA2JuioBD/CDMv6OOxM0B9A3PpuVP/YY5oF0=";
--
--  patches = [
--    (fetchpatch {
--      url = "https://patch-diff.githubusercontent.com/raw/helix-editor/helix/pull/7227.patch";
--      hash = "sha256-dObMKHNJfc5TODUjZ28TVxuTen02rl8HzcXpFWnhB1k=";
--    })
--  ];
-+  cargoHash = "sha256-B8RO6BADDbPchowSfNVgviGvVgH23iF42DdhEBKBQzs=";
- 
-   nativeBuildInputs = [ git installShellFiles makeWrapper ];
- 
+(jami:15941): GLib-GIO-ERROR **: 11:05:54.329: No GSettings schemas are installed on the system
+Trace/breakpoint trap (core dumped)
+```
+
+```console
+[jakimfett@obsidian:~/hub/dev/mintotp]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.59, NixOS, 23.05 (Stoat), 23.05.4448.5550a85a087c`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.6`
+ - channels(root): `"nixos-23.05.4448.5550a85a087c"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```

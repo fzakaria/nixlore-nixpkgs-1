@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-flamegraph: 0.6.3 -> 0.6.4
-Date: Wed, 25 Oct 2023 03:12:02 +0000
-Message-ID: <263268.patch.801259a81c09@nixpkgs.nixlore.dev>
-In-Reply-To: <263268@nixpkgs.nixlore.dev>
-References: <263268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] monophony: init at 2.3.0
+Date: Wed, 25 Oct 2023 03:20:49 +0000
+Message-ID: <263242.rc1371090341@nixpkgs.nixlore.dev>
+In-Reply-To: <263242.patch.14ff056b465b@nixpkgs.nixlore.dev>
+References: <263242@nixpkgs.nixlore.dev> <263242.patch.14ff056b465b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263268/commits/801259a81c0940a52300395f1e081399e9bc8ba5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263242#discussion_r1371090341
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-flamegraph/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/mo/monophony/package.nix b/pkgs/by-name/mo/monophony/package.nix
+> @@ -0,0 +1,77 @@
+> +{ lib
+> +, fetchFromGitLab
+> +, python3Packages
+> +, wrapGAppsHook4
+> +, gst_all_1
+> +, gobject-introspection
+> +, gtk4
+> +, yt-dlp
 
-diff --git a/pkgs/development/tools/rust/cargo-flamegraph/default.nix b/pkgs/development/tools/rust/cargo-flamegraph/default.nix
-index f2890b0cd63e..73eac19e5622 100644
---- a/pkgs/development/tools/rust/cargo-flamegraph/default.nix
-+++ b/pkgs/development/tools/rust/cargo-flamegraph/default.nix
-@@ -4,16 +4,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-flamegraph";
--  version = "0.6.3";
-+  version = "0.6.4";
- 
-   src = fetchFromGitHub {
-     owner = "flamegraph-rs";
-     repo = "flamegraph";
-     rev = "v${version}";
--    sha256 = "sha256-npPE9dB7yxIfCxq3NGgI1J6OkDI7qfsusY/dD9w3bp4=";
-+    sha256 = "sha256-yeNA6HkhWEUqarBDRbyD3RBIlBZZVrbAMng7d5beBB4=";
-   };
- 
--  cargoSha256 = "sha256-m92PT89uTuJWlGAAL/wopHYv7vXaRd3woEW70S7kVUI=";
-+  cargoSha256 = "sha256-IHOVaRfjopaSRY8HF8ATdNNLfhTVrIKvYsAuocqRdWI=";
- 
-   nativeBuildInputs = lib.optionals stdenv.isLinux [ makeWrapper ];
-   buildInputs = lib.optionals stdenv.isDarwin [
+```suggestion
+```
+using `buildPythonPath` as suggested below removes this requirement.

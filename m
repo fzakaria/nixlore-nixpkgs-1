@@ -1,42 +1,33 @@
-From: "Eisfunke" <Eisfunke@users.noreply.github.com>
+From: "Nicolas Lenz" <nicolas@eisfunke.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.bierner.emojisense: 0.9.1 -> 0.10.0
-Date: Wed, 25 Oct 2023 23:56:10 +0000
-Message-ID: <263473@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.bierner.emojisense: 0.9.1 -> 0.10.0
+Date: Wed, 25 Oct 2023 23:56:11 +0000
+Message-ID: <263473.patch.4f3a1da0bb16@nixpkgs.nixlore.dev>
+In-Reply-To: <263473@nixpkgs.nixlore.dev>
+References: <263473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263473/commits/4f3a1da0bb16af9fa78da2ba40363871e248015d
 X-GitHub-Login: Eisfunke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Changelog can be found here: https://marketplace.visualstudio.com/items/bierner.emojisense/changelog
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] ~~Tested basic functionality of all binary files (usually in `./result/bin/`)~~
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263473
-base-commit: 58eaf015de0598b9c0d847832fb8db026b648984
+ pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index f162864e9135..bad5a453a555 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -532,8 +532,8 @@ let
+         mktplcRef = {
+           name = "emojisense";
+           publisher = "bierner";
+-          version = "0.9.1";
+-          sha256 = "sha256-bfhImi2qMHWkgKqkoStS0NtbXTfj6GpcLkI0PSMjuvg=";
++          version = "0.10.0";
++          sha256 = "sha256-PD8edYuJu6QHPYIM08kV85LuKh0H0/MIgFmMxSJFK5M=";
+         };
+         meta = {
+           license = lib.licenses.mit;

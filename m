@@ -1,44 +1,96 @@
-From: "flandweber" <flandweber@users.noreply.github.com>
+From: "BootRhetoric" <110117466+BootRhetoric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nextcloudPackages: added e2e app
-Date: Wed, 25 Oct 2023 12:41:56 +0000
-Message-ID: <263332@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nextcloudPackages: add end_to_end_encryption
+Date: Wed, 25 Oct 2023 12:41:57 +0000
+Message-ID: <263332.patch.0ba8e5551674@nixpkgs.nixlore.dev>
+In-Reply-To: <263332@nixpkgs.nixlore.dev>
+References: <263332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263332/commits/0ba8e555167449b333858b456f9b123f45c7314b
 X-GitHub-Login: flandweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-added e2e nextcloud app
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-ping @Ma27 as maintainer
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263332
-base-commit: ea3690c3d6d24aa7751b64dffdc420945d4a39af
+ pkgs/servers/nextcloud/packages/26.json             | 10 ++++++++++
+ pkgs/servers/nextcloud/packages/27.json             | 10 ++++++++++
+ pkgs/servers/nextcloud/packages/28.json             | 10 ++++++++++
+ pkgs/servers/nextcloud/packages/nextcloud-apps.json |  1 +
+ 4 files changed, 31 insertions(+)
+
+diff --git a/pkgs/servers/nextcloud/packages/26.json b/pkgs/servers/nextcloud/packages/26.json
+index c6078b06e1d3..909dab51633d 100644
+--- a/pkgs/servers/nextcloud/packages/26.json
++++ b/pkgs/servers/nextcloud/packages/26.json
+@@ -59,6 +59,16 @@
+       "agpl"
+     ]
+   },
++  "end_to_end_encryption": {
++    "sha256": "19vp0ggllplm84hwaqwn95122hsgfglmlk2lbwlgsjv8d36fv1wr",
++    "url": "https://github.com/nextcloud-releases/end_to_end_encryption/releases/download/v1.12.5/end_to_end_encryption-v1.12.5.tar.gz",
++    "version": "1.12.5",
++    "description": "Provides the necessary endpoint to enable end-to-end encryption.\n\n**Notice:** E2EE is currently not compatible to be used together with server-side encryption",
++    "homepage": "https://github.com/nextcloud/end_to_end_encryption",
++    "licenses": [
++      "agpl"
++    ]
++  },
+   "files_markdown": {
+     "sha256": "0p97ha6x3czzbflavmjn4jmz3z706h5f84spg4j7dwq3nc9bqrf7",
+     "url": "https://github.com/icewind1991/files_markdown/releases/download/v2.4.1/files_markdown-v2.4.1.tar.gz",
+diff --git a/pkgs/servers/nextcloud/packages/27.json b/pkgs/servers/nextcloud/packages/27.json
+index 5c676d6e69dd..7a99dae52c6d 100644
+--- a/pkgs/servers/nextcloud/packages/27.json
++++ b/pkgs/servers/nextcloud/packages/27.json
+@@ -59,6 +59,16 @@
+       "agpl"
+     ]
+   },
++  "end_to_end_encryption": {
++    "sha256": "1ha77k2mzr1q63fs1h8ff7vxkhry6vfj2ci1va7m8dkjn7s9pk5c",
++    "url": "https://github.com/nextcloud-releases/end_to_end_encryption/releases/download/v1.13.1/end_to_end_encryption-v1.13.1.tar.gz",
++    "version": "1.13.1",
++    "description": "Provides the necessary endpoint to enable end-to-end encryption.\n\n**Notice:** E2EE is currently not compatible to be used together with server-side encryption",
++    "homepage": "https://github.com/nextcloud/end_to_end_encryption",
++    "licenses": [
++      "agpl"
++    ]
++  },
+   "files_markdown": {
+     "sha256": "0p97ha6x3czzbflavmjn4jmz3z706h5f84spg4j7dwq3nc9bqrf7",
+     "url": "https://github.com/icewind1991/files_markdown/releases/download/v2.4.1/files_markdown-v2.4.1.tar.gz",
+diff --git a/pkgs/servers/nextcloud/packages/28.json b/pkgs/servers/nextcloud/packages/28.json
+index 00d0e7d7b4e9..b9eb36ecb335 100644
+--- a/pkgs/servers/nextcloud/packages/28.json
++++ b/pkgs/servers/nextcloud/packages/28.json
+@@ -59,6 +59,16 @@
+       "agpl"
+     ]
+   },
++  "end_to_end_encryption": {
++    "sha256": "1ih44vrgm3fsm4xk3sz9b5rxf54dva01cfy18gw4lpgn60c63isq",
++    "url": "https://github.com/nextcloud-releases/end_to_end_encryption/releases/download/v1.14.1/end_to_end_encryption-v1.14.1.tar.gz",
++    "version": "1.14.1",
++    "description": "Provides the necessary endpoint to enable end-to-end encryption.\n\n**Notice:** E2EE is currently not compatible to be used together with server-side encryption",
++    "homepage": "https://github.com/nextcloud/end_to_end_encryption",
++    "licenses": [
++      "agpl"
++    ]
++  },
+   "forms": {
+     "sha256": "1ffga26v01d14rh4mjwyjqp7slh7h7d07vs3yldb8csi826ynji4",
+     "url": "https://github.com/nextcloud-releases/forms/releases/download/v4.0.0/forms-v4.0.0.tar.gz",
+diff --git a/pkgs/servers/nextcloud/packages/nextcloud-apps.json b/pkgs/servers/nextcloud/packages/nextcloud-apps.json
+index 5c9cdc854707..0ebbde66203d 100644
+--- a/pkgs/servers/nextcloud/packages/nextcloud-apps.json
++++ b/pkgs/servers/nextcloud/packages/nextcloud-apps.json
+@@ -5,6 +5,7 @@
+ , "cookbook": "agpl3Plus"
+ , "cospend": "agpl3Plus"
+ , "deck": "agpl3Plus"
++, "end_to_end_encryption": "agpl3Plus"
+ , "files_texteditor": "agpl3Plus"
+ , "files_markdown": "agpl3Plus"
+ , "forms": "agpl3Plus"

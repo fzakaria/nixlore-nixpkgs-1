@@ -1,15 +1,19 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Agda 2.6.4 updates
-Date: Wed, 25 Oct 2023 12:19:38 +0000
-Message-ID: <262814.c1779149802@nixpkgs.nixlore.dev>
-In-Reply-To: <262814@nixpkgs.nixlore.dev>
-References: <262814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/installer: switch ZFS root test to UEFI Boot
+Date: Wed, 25 Oct 2023 12:25:28 +0000
+Message-ID: <262977.r1697198382@nixpkgs.nixlore.dev>
+In-Reply-To: <262977@nixpkgs.nixlore.dev>
+References: <262977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262814#issuecomment-1779149802
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262977#pullrequestreview-1697198382
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build agda.passthru.tests.allPackages
+Approved.
+
+There's a merge conflict that needs to be resolved, but other than that LGTM :+1:
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>

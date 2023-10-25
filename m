@@ -1,15 +1,16 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-static-sites-client: 1.0.024611 -> 1.0.024741
-Date: Wed, 25 Oct 2023 13:32:43 +0000
-Message-ID: <263258.merged.1698240763@nixpkgs.nixlore.dev>
-In-Reply-To: <263258@nixpkgs.nixlore.dev>
-References: <263258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotools: use go 1.21 for build
+Date: Wed, 25 Oct 2023 13:32:55 +0000
+Message-ID: <263318.c1779287572@nixpkgs.nixlore.dev>
+In-Reply-To: <263318@nixpkgs.nixlore.dev>
+References: <263318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263258
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263318#issuecomment-1779287572
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a5683270856fb19684c46e6624a5593b7f87f05.
+I think it builds with go 1.21 by default
+https://github.com/NixOS/nixpkgs/blob/2603aa9c565719784b8d637e47a08dd1b942ed58/pkgs/top-level/all-packages.nix#L25882-L25883

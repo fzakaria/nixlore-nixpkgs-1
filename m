@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pandas: 2.1.0 -> 2.1.1
-Date: Wed, 25 Oct 2023 17:13:10 +0000
-Message-ID: <262896.merged.1698253990@nixpkgs.nixlore.dev>
-In-Reply-To: <262896@nixpkgs.nixlore.dev>
-References: <262896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wineWow64Packages.unstable: 8.17 -> 8.20
+Date: Wed, 25 Oct 2023 18:13:43 +0000
+Message-ID: <263016.c1779804858@nixpkgs.nixlore.dev>
+In-Reply-To: <263016@nixpkgs.nixlore.dev>
+References: <263016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262896
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263016#issuecomment-1779804858
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 27a7ad1a71bcbb5426a977eb47163fa4fe6ce0db.
+> Ah right wow64, should we mark it broken to avoid being startled by ofBorg?
+
+Let’s do that for now. I plan to fix it, but I have some other stuff I need to do first.

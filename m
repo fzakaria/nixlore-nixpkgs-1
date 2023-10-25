@@ -1,44 +1,47 @@
-From: "m-bdf" <m-bdf@users.noreply.github.com>
+From: =?utf-8?q?Ma=C3=ABlys_Bras_de_fer?= <mae.bdf@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sonic-pi: add jack-example-tools dependency
-Date: Wed, 25 Oct 2023 22:56:59 +0000
-Message-ID: <263458@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sonic-pi: add jack-example-tools dependency
+Date: Wed, 25 Oct 2023 22:57:00 +0000
+Message-ID: <263458.patch.59dcae4a7ea9@nixpkgs.nixlore.dev>
+In-Reply-To: <263458@nixpkgs.nixlore.dev>
+References: <263458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263458/commits/59dcae4a7ea97e23d8aa5f288a39d0f230ea285f
 X-GitHub-Login: m-bdf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add `jack-example-tools` as a dependency so that the server can find the `jack_wait` command.
-
-Follows discussion at https://github.com/sonic-pi-net/sonic-pi/pull/2829#issuecomment-1779909775 with @lilyinstarlight.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263458
-base-commit: c8c3423a38e672dd2fd63e9ccfb372639a63ca27
+ pkgs/applications/audio/sonic-pi/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/sonic-pi/default.nix b/pkgs/applications/audio/sonic-pi/default.nix
+index df05a7cdec60..74e488e436df 100644
+--- a/pkgs/applications/audio/sonic-pi/default.nix
++++ b/pkgs/applications/audio/sonic-pi/default.nix
+@@ -25,6 +25,7 @@
+ , boost
+ , aubio
+ , jack2
++, jack-example-tools
+ , supercollider-with-sc3-plugins
+ , parallel
+ 
+@@ -187,14 +188,14 @@ stdenv.mkDerivation rec {
+   preFixup = ''
+     # Wrap Qt GUI (distributed binary)
+     wrapQtApp $out/bin/sonic-pi \
+-      --prefix PATH : ${lib.makeBinPath [ ruby supercollider-with-sc3-plugins jack2 ]}
++      --prefix PATH : ${lib.makeBinPath [ ruby supercollider-with-sc3-plugins jack2 jack-example-tools ]}
+ 
+     # If ImGui was built
+     if [ -e $out/app/build/gui/imgui/sonic-pi-imgui ]; then
+       # Wrap ImGui into bin
+       makeWrapper $out/app/build/gui/imgui/sonic-pi-imgui $out/bin/sonic-pi-imgui \
+         --inherit-argv0 \
+-        --prefix PATH : ${lib.makeBinPath [ ruby supercollider-with-sc3-plugins jack2 ]}
++        --prefix PATH : ${lib.makeBinPath [ ruby supercollider-with-sc3-plugins jack2 jack-example-tools ]}
+     fi
+ 
+     # Remove runtime Erlang references

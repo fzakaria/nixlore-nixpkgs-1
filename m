@@ -1,49 +1,57 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] top-level/splice.nix: add NIXPKGS_ALWAYS_SPLICE debugging aid
-Date: Wed, 25 Oct 2023 05:40:22 +0000
-Message-ID: <263277.patch.185153fbb695@nixpkgs.nixlore.dev>
-In-Reply-To: <263277@nixpkgs.nixlore.dev>
-References: <263277@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] stdenv: inline and remove actuallySplice (no effect on eval)
+Date: Wed, 25 Oct 2023 05:43:12 +0000
+Message-ID: <263278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263277/commits/185153fbb695b60f95972f2823d6c17d28f74fee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263278
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/splice.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/top-level/splice.nix b/pkgs/top-level/splice.nix
-index 9ac0fe2200f9..6780600c10b4 100644
---- a/pkgs/top-level/splice.nix
-+++ b/pkgs/top-level/splice.nix
-@@ -14,6 +14,15 @@
- # For performance reasons, rather than uniformally splice in all cases, we only
- # do so when `pkgs` and `buildPackages` are distinct. The `actuallySplice`
- # parameter there the boolean value of that equality check.
-+
-+let
-+  # This is for debugging only.  It significantly degrades
-+  # performance.  In theory it is impure, but in practice it should
-+  # not affect the result of eval unless you're going out of your
-+  # way to detect that it has been set (i.e. myDrv?__spliced).
-+  NIXPKGS_ALWAYS_SPLICE = builtins.getEnv("NIXPKGS_ALWAYS_SPLICE") != "";
-+in
-+
- lib: pkgs: actuallySplice:
- 
- let
-@@ -102,7 +111,9 @@ let
-     , pkgsHostTarget
-     , pkgsTargetTarget
-     } @ args:
--    if actuallySplice then spliceReal args else pkgsHostTarget;
-+    if !NIXPKGS_ALWAYS_SPLICE && actuallySplice
-+    then pkgsHostTarget
-+    else spliceReal args;
- 
-   splicedPackages = splicePackages
-     {
+Split out from
+
+- https://github.com/NixOS/nixpkgs/pull/263082
+
+Includes
+
+- https://github.com/NixOS/nixpkgs/pull/251299
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+This commit inlines the `actuallySplice` variable, which is simply
+`stdenv.buildPlatform!=stdenv.targetPlatform`.
+
+Since it isn't anything mysterious, the code becomes much easier to
+understand when written that way.
+
+This commit also restructures `stdenvBootstappingAndPlatforms`, but
+in a way that makes absolutely no change to its behavior.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/263278
+base-commit: 53aa767c849b159cdb8c59dce4a5a44f167fc31b

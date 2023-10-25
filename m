@@ -1,17 +1,23 @@
-From: "EdSwordsmith" <EdSwordsmith@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] _0xproto: init at 1.300
-Date: Wed, 25 Oct 2023 16:21:08 +0000
-Message-ID: <263351.c1779632215@nixpkgs.nixlore.dev>
-In-Reply-To: <263351@nixpkgs.nixlore.dev>
-References: <263351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishPlugins.bobthefish: unstable-2022-08-02 -> unstable-2023-06-16
+Date: Wed, 25 Oct 2023 16:24:40 +0000
+Message-ID: <263354.rc1372030339@nixpkgs.nixlore.dev>
+In-Reply-To: <263354.patch.33d6002c507c@nixpkgs.nixlore.dev>
+References: <263354@nixpkgs.nixlore.dev> <263354.patch.33d6002c507c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263351#issuecomment-1779632215
-X-GitHub-Login: EdSwordsmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263354#discussion_r1372030339
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Neat, but the commit title is missing an `_`. The directory should probably be renamed to `0xproto` as well. It would be nice if you could change the PR title for archival purposes. Other than that, the implementation seems ok and I think this PR is good to go!
+> diff --git a/pkgs/shells/fish/plugins/bobthefish.nix b/pkgs/shells/fish/plugins/bobthefish.nix
 
-Thanks, just changed the PR title.
+Could you format the commit message according to the contribution guidelines?
+
+like this:
+
+```
+fishPlugins.bobthefish: unstable-2022-08-02 -> unstable-2023-06-16
+```

@@ -1,42 +1,52 @@
 From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] helix: 23.05 -> 23.10
-Date: Wed, 25 Oct 2023 18:09:49 +0000
-Message-ID: <263391@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] helix: 23.05 -> 23.10
+Date: Wed, 25 Oct 2023 18:09:50 +0000
+Message-ID: <263391.patch.a80b2643842f@nixpkgs.nixlore.dev>
+In-Reply-To: <263391@nixpkgs.nixlore.dev>
+References: <263391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263391/commits/a80b2643842fde2405a45847f12651d314c1b90b
 X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Upgrade to [23.10](https://github.com/helix-editor/helix/releases/tag/23.10) including these [changes](https://github.com/helix-editor/helix/compare/23.05...23.10).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- Release: https://github.com/helix-editor/helix/releases/tag/23.10
+- Changes: https://github.com/helix-editor/helix/compare/23.05...23.10
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263391
-base-commit: 75a52265bda7fd25e06e3a67dee3f0354e73243c
+ pkgs/applications/editors/helix/default.nix | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/editors/helix/default.nix b/pkgs/applications/editors/helix/default.nix
+index b75a6b11f9e9..7d3b964fb15c 100644
+--- a/pkgs/applications/editors/helix/default.nix
++++ b/pkgs/applications/editors/helix/default.nix
+@@ -2,24 +2,17 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "helix";
+-  version = "23.05";
++  version = "23.10";
+ 
+   # This release tarball includes source code for the tree-sitter grammars,
+   # which is not ordinarily part of the repository.
+   src = fetchzip {
+     url = "https://github.com/helix-editor/helix/releases/download/${version}/helix-${version}-source.tar.xz";
+-    hash = "sha256-3ZEToXwW569P7IFLqz6Un8rClnWrW5RiYKmRVFt7My8=";
++    hash = "sha256-PH4n+zm5ShwOrzzQm0Sn8b8JzAW/CF8UzzKZYE3e2WA=";
+     stripRoot = false;
+   };
+ 
+-  cargoHash = "sha256-/LCtfyDAA2JuioBD/CDMv6OOxM0B9A3PpuVP/YY5oF0=";
+-
+-  patches = [
+-    (fetchpatch {
+-      url = "https://patch-diff.githubusercontent.com/raw/helix-editor/helix/pull/7227.patch";
+-      hash = "sha256-dObMKHNJfc5TODUjZ28TVxuTen02rl8HzcXpFWnhB1k=";
+-    })
+-  ];
++  cargoHash = "sha256-B8RO6BADDbPchowSfNVgviGvVgH23iF42DdhEBKBQzs=";
+ 
+   nativeBuildInputs = [ git installShellFiles makeWrapper ];
+ 

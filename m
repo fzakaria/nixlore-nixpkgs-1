@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: arm64 prl-tools not compiling on kernel v6.5.x
-Date: Wed, 25 Oct 2023 10:12:50 +0000
-Message-ID: <263311.c1778941678@nixpkgs.nixlore.dev>
-In-Reply-To: <263311@nixpkgs.nixlore.dev>
-References: <263311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elpa: disable tests, when bulding with CUDA
+Date: Wed, 25 Oct 2023 10:13:47 +0000
+Message-ID: <263174.merged.1698228827@nixpkgs.nixlore.dev>
+In-Reply-To: <263174@nixpkgs.nixlore.dev>
+References: <263174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263311#issuecomment-1778941678
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263174
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've already opened #263051 for that.
+Merged into master as fbdaf18107681735d12b47510572be28fbdde052.

@@ -1,29 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/incus: init module and tests
-Date: Wed, 25 Oct 2023 18:22:36 +0000
-Message-ID: <262347.rc1372154210@nixpkgs.nixlore.dev>
-In-Reply-To: <262347.rc1367967517@nixpkgs.nixlore.dev>
-References: <262347@nixpkgs.nixlore.dev> <262347.rc1367967517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.sqlalchemy: 2.0.21 -> 2.0.22
+Date: Wed, 25 Oct 2023 18:23:19 +0000
+Message-ID: <262551.c1779820054@nixpkgs.nixlore.dev>
+In-Reply-To: <262551@nixpkgs.nixlore.dev>
+References: <262551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262347#discussion_r1372154210
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262551#issuecomment-1779820054
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/incus/container.nix b/nixos/tests/incus/container.nix
-> @@ -0,0 +1,113 @@
-> [...]
-> +            retry(instance_is_up)
-> +
-> +        assert (
-> +            "MemTotal:         125000 kB"
-> +            == machine.succeed("incus exec container grep -- MemTotal /proc/meminfo").strip()
-> +        )
-> +
-> +        machine.succeed("incus delete -f container")
+Wondering how quick we can expect the sqlalchemy-utils maintainers to react.
 
-Right, it wouldn’t necessarily require using multiple separate containers. Sorry for conflating the two.
-
-Do you think the test as written is ok with my latest changes?
+Feel free to revert.

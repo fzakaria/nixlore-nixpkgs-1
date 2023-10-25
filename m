@@ -1,46 +1,71 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] uiua: 0.0.22 -> 0.0.23
-Date: Wed, 25 Oct 2023 22:06:20 +0000
-Message-ID: <263447@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] uiua: 0.0.22 -> 0.0.23
+Date: Wed, 25 Oct 2023 22:06:21 +0000
+Message-ID: <263447.patch.3904aea328dc@nixpkgs.nixlore.dev>
+In-Reply-To: <263447@nixpkgs.nixlore.dev>
+References: <263447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263447/commits/3904aea328dc1a81abc43717ee1f0ab30bad71e6
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR updates the `uiua` version to 0.0.23
-
-Also, there was an update to the vscode extension to go with it (the version numbering is different)
-
-I also did some formatting and added `meta.changelog`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263447
-base-commit: 4879cb39898878d7ea29f98b74eaa89746e4a9c8
+ pkgs/by-name/ui/uiua/package.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/ui/uiua/package.nix b/pkgs/by-name/ui/uiua/package.nix
+index bc04a2fc8fea..9ddfd1d8cf13 100644
+--- a/pkgs/by-name/ui/uiua/package.nix
++++ b/pkgs/by-name/ui/uiua/package.nix
+@@ -14,16 +14,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "uiua";
+-  version = "0.0.22";
++  version = "0.0.23";
+ 
+   src = fetchFromGitHub {
+     owner = "uiua-lang";
+     repo = "uiua";
+-    rev = "refs/tags/${version}";
+-    hash = "sha256-x1xZH+AVJqnvwxgBgcVB5LvDb54C+HnPBCTIqZ8Dv7E=";
++    rev = version;
++    hash = "sha256-+Q/dn0pGZ3R+UlAt9stQZU1n+WITujJzTxY5dpXc+Bc=";
+   };
+ 
+-  cargoHash = "sha256-gY+KeE2ATsCydpxcRoLtRDeyEvOGv7+I0SskLq8b9rw=";
++  cargoHash = "sha256-R4jQ9Or9vh3dtqJH7nPvYM4o1h277sFUf+nC1VQl1Uk=";
+ 
+   nativeBuildInputs = lib.optionals stdenv.isDarwin [
+     rustPlatform.bindgenHook
+@@ -41,13 +41,14 @@ rustPlatform.buildRustPackage rec {
+ 
+   buildFeatures = lib.optional audioSupport "audio";
+ 
+-  passthru.tests.run = runCommand "uiua-test-run" {nativeBuildInputs = [uiua];} ''
++  passthru.tests.run = runCommand "uiua-test-run" { nativeBuildInputs = [ uiua ]; } ''
+     uiua init;
+     diff -U3 --color=auto <(uiua run main.ua) <(echo '"Hello, World!"')
+     touch $out;
+   '';
+ 
+-  meta = with lib; {
++  meta = {
++    changelog = "https://github.com/uiua-lang/uiua/releases/tag/${src.rev}";
+     description = "A stack-oriented array programming language with a focus on simplicity, beauty, and tacit code";
+     longDescription = ''
+       Uiua combines the stack-oriented and array-oriented paradigms in a single
+@@ -55,8 +56,8 @@ rustPlatform.buildRustPackage rec {
+       high information density and little syntactic noise.
+     '';
+     homepage = "https://www.uiua.org/";
+-    license = licenses.mit;
++    license = lib.licenses.mit;
+     mainProgram = "uiua";
+-    maintainers = with maintainers; [ cafkafk tomasajt ];
++    maintainers = with lib.maintainers; [ cafkafk tomasajt ];
+   };
+ }

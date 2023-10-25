@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] Make openai-triton/pytorch free again (and various fixes)
-Date: Wed, 25 Oct 2023 22:45:17 +0000
-Message-ID: <263048.rc1372394031@nixpkgs.nixlore.dev>
+Date: Wed, 25 Oct 2023 22:51:46 +0000
+Message-ID: <263048.rc1372397440@nixpkgs.nixlore.dev>
 In-Reply-To: <263048.rc1372391995@nixpkgs.nixlore.dev>
 References: <263048@nixpkgs.nixlore.dev> <263048.rc1372391995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263048#discussion_r1372394031
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263048#discussion_r1372397440
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      ptxas_version = "0afa0fd697019085a7525fcab2503fcf";
 > +    })
 
-EDIT: actually, in the triton version used in this PR you maybe don't even have to patch that bit, because they already [`catch Exception`](https://github.com/openai/triton/blob/bd5c2117f62c73a9e922d5e93353a39ab3ac269b/python/triton/runtime/jit.py#L93-L98)?
+Yes, that's why I just kept the current patch. (and avoided a mass rebuild)

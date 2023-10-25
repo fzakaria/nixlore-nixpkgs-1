@@ -1,32 +1,64 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] nixos/sudo-rs: Clarify `security.sudo-rs.enable`'s description
-Date: Wed, 25 Oct 2023 23:55:13 +0000
-Message-ID: <263471.patch.f5d059b1f5f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] nixos/sudo-rs: Move support for `pam_ssh_agent_auth(8)` to PAM's NixOS module
+Date: Wed, 25 Oct 2023 23:55:14 +0000
+Message-ID: <263471.patch.bcc2d1238a1c@nixpkgs.nixlore.dev>
 In-Reply-To: <263471@nixpkgs.nixlore.dev>
 References: <263471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263471/commits/f5d059b1f5f7aae83a3dfc292367961152cce6c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263471/commits/bcc2d1238a1c97347518812f224921d29aa3b3f8
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Similar to delroth's suggestion in #262790.
 ---
- nixos/modules/security/sudo-rs.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ nixos/modules/security/pam.nix     | 13 ++++++++-----
+ nixos/modules/security/sudo-rs.nix |  4 ----
+ 2 files changed, 8 insertions(+), 9 deletions(-)
 
-diff --git a/nixos/modules/security/sudo-rs.nix b/nixos/modules/security/sudo-rs.nix
-index 48fb56a046af..0c97b9e1d79a 100644
---- a/nixos/modules/security/sudo-rs.nix
-+++ b/nixos/modules/security/sudo-rs.nix
-@@ -42,7 +42,8 @@ in
+diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+index b7e1ea526535..c99615d5a636 100644
+--- a/nixos/modules/security/pam.nix
++++ b/nixos/modules/security/pam.nix
+@@ -943,6 +943,11 @@ let
+       value.source = pkgs.writeText "${name}.pam" service.text;
      };
  
-     enable = mkEnableOption (mdDoc ''
--      the {command}`sudo` command, which allows non-root users to execute commands as root.
-+      a memory-safe implementation of the {command}`sudo` command,
-+      which allows non-root users to execute commands as root.
-     '');
++  optionalSudoConfigForSSHAgentAuth = optionalString config.security.pam.enableSSHAgentAuth ''
++    # Keep SSH_AUTH_SOCK so that pam_ssh_agent_auth.so can do its magic.
++    Defaults env_keep+=SSH_AUTH_SOCK
++  '';
++
+ in
  
-     package = mkPackageOption pkgs "sudo-rs" { };
+ {
+@@ -1532,9 +1537,7 @@ in
+         concatLines
+       ]);
+ 
+-    security.sudo.extraConfig = optionalString config.security.pam.enableSSHAgentAuth ''
+-      # Keep SSH_AUTH_SOCK so that pam_ssh_agent_auth.so can do its magic.
+-      Defaults env_keep+=SSH_AUTH_SOCK
+-    '';
+-    };
++    security.sudo.extraConfig = optionalSudoConfigForSSHAgentAuth;
++    security.sudo-rs.extraConfig = optionalSudoConfigForSSHAgentAuth;
++  };
+ }
+diff --git a/nixos/modules/security/sudo-rs.nix b/nixos/modules/security/sudo-rs.nix
+index 0c97b9e1d79a..f991675827ef 100644
+--- a/nixos/modules/security/sudo-rs.nix
++++ b/nixos/modules/security/sudo-rs.nix
+@@ -220,10 +220,6 @@ in
+         # Don't edit this file. Set the NixOS options ‘security.sudo-rs.configFile’
+         # or ‘security.sudo-rs.extraRules’ instead.
+       ''
+-      (optionalString enableSSHAgentAuth ''
+-        # Keep SSH_AUTH_SOCK so that pam_ssh_agent_auth.so can do its magic.
+-        Defaults env_keep+=SSH_AUTH_SOCK
+-      '')
+       (pipe cfg.extraRules [
+         (filter (rule: length rule.commands != 0))
+         (map (rule: [

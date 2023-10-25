@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/munin: fix two issues with extraAutoPlugins
-Date: Wed, 25 Oct 2023 07:00:51 +0000
-Message-ID: <261544.c1778636704@nixpkgs.nixlore.dev>
-In-Reply-To: <261544@nixpkgs.nixlore.dev>
-References: <261544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] octodns: init at 1.4.0
+Date: Wed, 25 Oct 2023 12:10:08 +0000
+Message-ID: <261266.c1779131456@nixpkgs.nixlore.dev>
+In-Reply-To: <261266@nixpkgs.nixlore.dev>
+References: <261266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261544#issuecomment-1778636704
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261266#issuecomment-1779131456
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2812

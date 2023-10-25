@@ -1,22 +1,28 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] treewide: drop poetry2nix
-Date: Wed, 25 Oct 2023 12:10:10 +0000
-Message-ID: <263308.rc1371643754@nixpkgs.nixlore.dev>
-In-Reply-To: <263308.rc1371619436@nixpkgs.nixlore.dev>
-References: <263308@nixpkgs.nixlore.dev> <263308.rc1371619436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qbittorrent: 4.5.5 -> 4.6.0 + other changes
+Date: Wed, 25 Oct 2023 12:29:33 +0000
+Message-ID: <263111.rc1371677122@nixpkgs.nixlore.dev>
+In-Reply-To: <263111.patch.42132a930e30@nixpkgs.nixlore.dev>
+References: <263111@nixpkgs.nixlore.dev> <263111.patch.42132a930e30@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263308#discussion_r1371643754
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263111#discussion_r1371677122
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/digitalocean/default.nix b/pkgs/development/python-modules/digitalocean/default.nix
-> @@ -40,6 +40,8 @@ buildPythonPackage rec {
->      cd digitalocean
->    '';
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -34881,7 +34881,13 @@ with pkgs;
 >  
-> +  disabledTests = ["TestFirewall"];
+>    pyrosimple = callPackage ../applications/networking/p2p/pyrosimple { };
+>  
+> -  qbittorrent = libsForQt5.callPackage ../applications/networking/p2p/qbittorrent { };
+> +  qbittorrent = qbittorrent-qt5;
+> +  qbittorrent-qt5 = libsForQt5.callPackage ../applications/networking/p2p/qbittorrent {
 
-Done.
+```suggestion
+  qbittorrent = libsForQt5.callPackage ../applications/networking/p2p/qbittorrent {
+```
+
+Add remove `qbittorrent = qbittorrent-qt5;`, do not add unnecessary aliases

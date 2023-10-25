@@ -1,31 +1,17 @@
-From: "mjm" <mjm@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qbittorrent: 4.5.5 -> 4.6.0 + other changes
-Date: Wed, 25 Oct 2023 20:32:00 +0000
-Message-ID: <263111.c1780010123@nixpkgs.nixlore.dev>
-In-Reply-To: <263111@nixpkgs.nixlore.dev>
-References: <263111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kea: use separate runtime directories for each service
+Date: Wed, 25 Oct 2023 20:32:09 +0000
+Message-ID: <263315.c1780010311@nixpkgs.nixlore.dev>
+In-Reply-To: <263315@nixpkgs.nixlore.dev>
+References: <263315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263111#issuecomment-1780010123
-X-GitHub-Login: mjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263315#issuecomment-1780010311
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```diff
-diff --git a/pkgs/applications/networking/p2p/qbittorrent/default.nix b/pkgs/applications/networking/p2p/qbittorrent/default.nix
-index 27330a97c1...8842ba0aed 100644
---- a/pkgs/applications/networking/p2p/qbittorrent/default.nix
-+++ b/pkgs/applications/networking/p2p/qbittorrent/default.nix
-@@ -75,7 +75,7 @@
- 
-   postInstall = lib.optionalString stdenv.isDarwin ''
-     mkdir -p $out/{Applications,bin}
--    cp -R src/${pname}.app $out/Applications
-+    cp -R ${pname}.app $out/Applications
-     makeWrapper $out/{Applications/${pname}.app/Contents/MacOS,bin}/${pname}
-   '';
- 
-```
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-This change makes it work for me on aarch64-darwin.
+https://discourse.nixos.org/t/breaking-changes-announcement-for-unstable/17574/38

@@ -1,27 +1,28 @@
-From: "chayleaf" <chayleaf@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] certspotter: init at 0.17.0; nixos/certspotter: init
-Date: Wed, 25 Oct 2023 07:57:17 +0000
-Message-ID: <262915.rc1371314157@nixpkgs.nixlore.dev>
-In-Reply-To: <262915.rc1370954755@nixpkgs.nixlore.dev>
-References: <262915@nixpkgs.nixlore.dev> <262915.rc1370954755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wolfssl: ASM/AES-NI/SP Math support; easier variant override
+Date: Wed, 25 Oct 2023 08:15:10 +0000
+Message-ID: <262594.c1778746517@nixpkgs.nixlore.dev>
+In-Reply-To: <262594@nixpkgs.nixlore.dev>
+References: <262594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262915#discussion_r1371314157
-X-GitHub-Login: chayleaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262594#issuecomment-1778746517
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/certspotter.nix b/nixos/modules/services/monitoring/certspotter.nix
-> @@ -0,0 +1,149 @@
-> [...]
-> +          if [[ ! -d logs ]]; then
-> +            # Don't download certificates issued before the first launch
-> +            exec ${cfg.package}/bin/certspotter -start_at_end ${lib.escapeShellArgs cfg.extraFlags}
-> +          fi
-> +        ''}
-> +        exec ${cfg.package}/bin/certspotter ${lib.escapeShellArgs cfg.extraFlags}
-> +      '';
-> +      serviceConfig = {
+> @ofborg build pkgsi686Linux.wolfssl
+> 
+> Also looks like the "x86" asm can only be enabled for x86_64
 
-agreed, I don't want to break any hooks
+Ughh. Looking in the source tree also shows that they don't have an assembly implementation for x86, only x86_64. Good catch.
+
+
+> @ofborg build pkgsStatic.wolfssl
+> 
+> Looks like you'll also have to disable it for static builds. I don't know if it's just musl-based builds in general because I don't have the build capacity to build `pkgsMusl.wolfssl` right now.
+
+I do not understand why this, it should work just fine. Alpine manages to build with LTO, why not NixOS? :/
+
+Both are addressed now, thank you once again for your in-depth review and guidance!

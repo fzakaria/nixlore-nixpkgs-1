@@ -1,15 +1,16 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gifski: 1.12.2 -> 1.13.0
-Date: Wed, 25 Oct 2023 10:08:50 +0000
-Message-ID: <263066.merged.1698228530@nixpkgs.nixlore.dev>
-In-Reply-To: <263066@nixpkgs.nixlore.dev>
-References: <263066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] supersonic: 0.5.2 -> 0.6.0
+Date: Wed, 25 Oct 2023 10:09:00 +0000
+Message-ID: <263090.c1778935543@nixpkgs.nixlore.dev>
+In-Reply-To: <263090@nixpkgs.nixlore.dev>
+References: <263090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263066
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263090#issuecomment-1778935543
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a053b86ece3b95091036fc018a44378f35028970.
+Works:
+https://github.com/NixOS/nixpkgs/assets/4423262/a75b57b0-bcf4-45a6-86aa-8744157418c6

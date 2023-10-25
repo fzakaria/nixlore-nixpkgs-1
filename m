@@ -1,32 +1,19 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Tomahna" <Tomahna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nginxMainline: 1.25.2 -> 1.25.3
-Date: Wed, 25 Oct 2023 08:59:19 +0000
-Message-ID: <263304.patch.4ca546d75e6e@nixpkgs.nixlore.dev>
-In-Reply-To: <263304@nixpkgs.nixlore.dev>
-References: <263304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metals: 1.0.1 -> 1.1.0
+Date: Wed, 25 Oct 2023 09:01:00 +0000
+Message-ID: <263133.r1696760351@nixpkgs.nixlore.dev>
+In-Reply-To: <263133@nixpkgs.nixlore.dev>
+References: <263133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263304/commits/4ca546d75e6e433e88e9dd42b78a4619d209783f
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263133#pullrequestreview-1696760351
+X-GitHub-Login: Tomahna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://nginx.org/en/CHANGES
----
- pkgs/servers/http/nginx/mainline.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/http/nginx/mainline.nix b/pkgs/servers/http/nginx/mainline.nix
-index 4fc050396ff4..39877f115d8c 100644
---- a/pkgs/servers/http/nginx/mainline.nix
-+++ b/pkgs/servers/http/nginx/mainline.nix
-@@ -1,6 +1,6 @@
- { callPackage, ... }@args:
- 
- callPackage ./generic.nix args {
--  version = "1.25.2";
--  hash = "sha256-Bd1tk1bWanTmEDXypCFi+MdUyXzxumTnqAG6FY1sBxE=";
-+  version = "1.25.3";
-+  hash = "sha256-ZMW5dcooeTnoKDA/qFfSLxQrJR8XgI3+QXM1EtnN7YY=";
- }
+Tested on macos
+
+Reviewed-by: Tomahna <Tomahna@users.noreply.github.com>

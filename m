@@ -1,15 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kemai: wayland support, set mainProgram, update
-Date: Wed, 25 Oct 2023 13:38:17 +0000
-Message-ID: <261258.c1779298170@nixpkgs.nixlore.dev>
-In-Reply-To: <261258@nixpkgs.nixlore.dev>
-References: <261258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snipe-it: convert to buildComposerProject
+Date: Wed, 25 Oct 2023 13:39:06 +0000
+Message-ID: <261432.c1779299872@nixpkgs.nixlore.dev>
+In-Reply-To: <261432@nixpkgs.nixlore.dev>
+References: <261432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261258#issuecomment-1779298170
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261432#issuecomment-1779299872
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-do we know why the aarch64-darwin build fails?
+aaaaa I got distracted. Anyway, I have implemented your `postInstall` suggestion and updated the module accrodingly.

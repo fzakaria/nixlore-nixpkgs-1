@@ -1,27 +1,27 @@
-From: "Samuel-Martineau" <Samuel-Martineau@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/virtualisation/nixos-containers: add systemCallFilter option, remove null checks
-Date: Wed, 25 Oct 2023 18:54:37 +0000
-Message-ID: <263222.rc1372194149@nixpkgs.nixlore.dev>
-In-Reply-To: <263222.rc1372186640@nixpkgs.nixlore.dev>
-References: <263222@nixpkgs.nixlore.dev> <263222.rc1372186640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] benchexec: init at 3.21
+Date: Wed, 25 Oct 2023 18:55:17 +0000
+Message-ID: <263375.rc1372195028@nixpkgs.nixlore.dev>
+In-Reply-To: <263375.patch.88d736df69da@nixpkgs.nixlore.dev>
+References: <263375@nixpkgs.nixlore.dev> <263375.patch.88d736df69da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263222#discussion_r1372194149
-X-GitHub-Login: Samuel-Martineau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263375#discussion_r1372195028
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
-> @@ -545,6 +549,16 @@ in
+> diff --git a/nixos/modules/programs/benchexec.nix b/nixos/modules/programs/benchexec.nix
+> @@ -0,0 +1,59 @@
 > [...]
->              };
->  
-> +            systemCallFilter = mkOption {
-> +              type = types.listOf types.str;
-> +              default = [];
-> +              example = [ "add_key" "keyctl" "bpf" ];
-> +              description = lib.mdDoc ''
-> +                Set the system call filter for the container.  See the
+> +      # See <https://github.com/sosy-lab/benchexec/blob/3.18/doc/INSTALL.md#setting-up-cgroups>.
+> +      services = builtins.listToAttrs
+> +        (user: {
+> +          name = "user@${builtins.toString config.users.users.${user}.uid}";
+> +          value.serviceConfig.Delegate = "yes";
+> +        })
+> +        cfg.users;
+> +    };
 
-Let me fix it for both
+This seems like it's just replacing some of the functionality of `systemd.user.services`. Is there a good reason to do it like this?

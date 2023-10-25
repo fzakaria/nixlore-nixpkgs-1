@@ -1,27 +1,40 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "Samuel-Martineau" <Samuel-Martineau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] benchexec: init at 3.21
-Date: Wed, 25 Oct 2023 18:54:24 +0000
-Message-ID: <263375.rc1372193922@nixpkgs.nixlore.dev>
-In-Reply-To: <263375.patch.88d736df69da@nixpkgs.nixlore.dev>
-References: <263375@nixpkgs.nixlore.dev> <263375.patch.88d736df69da@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/virtualisation/nixos-containers: add systemCallFilter option, remove null checks
+Date: Wed, 25 Oct 2023 18:54:26 +0000
+Message-ID: <263222.rc1372193944@nixpkgs.nixlore.dev>
+In-Reply-To: <263222.rc1372186640@nixpkgs.nixlore.dev>
+References: <263222@nixpkgs.nixlore.dev> <263222.rc1372186640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263375#discussion_r1372193922
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263222#discussion_r1372193944
+X-GitHub-Login: Samuel-Martineau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/benchexec.nix b/nixos/modules/programs/benchexec.nix
-> @@ -0,0 +1,59 @@
+> diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
+> @@ -545,6 +549,16 @@ in
 > [...]
-> +    assertions = map
-> +      (user: {
-> +        assertion = config.users.users ? ${user};
-> +        message = ''
-> +          The user '${user}' intends to use BenchExec (via `${opt.users}`), but is not configured via `${options.users.users}`.
-> +        '';
-> +      })
-> +      cfg.users;
+>              };
+>  
+> +            systemCallFilter = mkOption {
+> +              type = types.listOf types.str;
+> +              default = [];
+> +              example = [ "add_key" "keyctl" "bpf" ];
+> +              description = lib.mdDoc ''
+> +                Set the system call filter for the container.  See the
 
-What about mutable users?
+I just copied the double space from the above:
+```nix
+additionalCapabilities = mkOption {
+  type = types.listOf types.str;
+  default = [];
+  example = [ "CAP_NET_ADMIN" "CAP_MKNOD" ];
+  description = lib.mdDoc ''
+    Grant additional capabilities to the container.  See the
+    capabilities(7) and systemd-nspawn(1) man pages for more
+    information.
+  '';
+};
+```
+I hence just assumed Nix manual pages followed [classic English spacing](https://en.wikipedia.org/wiki/History_of_sentence_spacing).

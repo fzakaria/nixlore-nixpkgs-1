@@ -1,46 +1,32 @@
-From: "Joshua Trees" <me@jtrees.io>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elixir-ls: 0.17.2 -> 0.17.3
-Date: Wed, 25 Oct 2023 08:39:27 +0000
-Message-ID: <263302.patch.9bf80dab1fe0@nixpkgs.nixlore.dev>
-In-Reply-To: <263302@nixpkgs.nixlore.dev>
-References: <263302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openssl_3: 3.0.11 -> 3.0.12; openssl_3_1: 3.1.3 -> 3.1.4
+Date: Wed, 25 Oct 2023 08:48:16 +0000
+Message-ID: <263150.c1778801785@nixpkgs.nixlore.dev>
+In-Reply-To: <263150@nixpkgs.nixlore.dev>
+References: <263150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263302/commits/9bf80dab1fe0ff4b797ea546733dc9e1bf1c5c62
-X-GitHub-Login: jtrees
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263150#issuecomment-1778801785
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/beam-modules/elixir-ls/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Seems to build on x86_64-darwin.
 
-diff --git a/pkgs/development/beam-modules/elixir-ls/default.nix b/pkgs/development/beam-modules/elixir-ls/default.nix
-index e11672ce472e..9475ed35f889 100644
---- a/pkgs/development/beam-modules/elixir-ls/default.nix
-+++ b/pkgs/development/beam-modules/elixir-ls/default.nix
-@@ -4,12 +4,12 @@
- 
- let
-   pname = "elixir-ls";
--  version = "0.17.2";
-+  version = "0.17.3";
-   src = fetchFromGitHub {
-     owner = "elixir-lsp";
-     repo = "elixir-ls";
-     rev = "v${version}";
--    hash = "sha256-uWNBUHdXahOrwCA+lnq6s5rj9wjcNV+AXSk319SuVQs=";
-+    hash = "sha256-E+tlnkwJiyG8x29um/G7OqIDCJ/laDMTm3z7VvdWy6s=";
-     fetchSubmodules = true;
-   };
- in
-@@ -21,7 +21,7 @@ mixRelease {
-   mixFodDeps = fetchMixDeps {
-     pname = "mix-deps-${pname}";
-     inherit src version elixir;
--    hash = "sha256-3CHvQHqUJPI2PZQ1QIajqnWs0WM4ObizqzutAYHFiF8=";
-+    hash = "sha256-ltSYZYsXWiq5ASvRmR7ETgK9e8bj4f9bhZAZEIceLkw=";
-   };
- 
-   # elixir-ls is an umbrella app
+Any specific dependencies I should test? This run should've already tested important ones like cURL for the Darwin stdenv.
+
+Result of `nixpkgs-review pr 263150` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  10 packages built:
+
+- openssl_3
+- openssl_3.bin (openssl_3.bin.bin ,openssl_3.bin.dev ,openssl_3.bin.doc ,openssl_3.bin.man)
+- openssl_3.dev (openssl_3.dev.bin ,openssl_3.dev.dev ,openssl_3.dev.doc ,openssl_3.dev.man)
+- openssl_3.doc (openssl_3.doc.bin ,openssl_3.doc.dev ,openssl_3.doc.doc ,openssl_3.doc.man)
+- openssl_3.man (openssl_3.man.bin ,openssl_3.man.dev ,openssl_3.man.doc ,openssl_3.man.man)
+- openssl_3_1
+- openssl_3_1.bin (openssl_3_1.bin.bin ,openssl_3_1.bin.dev ,openssl_3_1.bin.doc ,openssl_3_1.bin.man)
+- openssl_3_1.dev (openssl_3_1.dev.bin ,openssl_3_1.dev.dev ,openssl_3_1.dev.doc ,openssl_3_1.dev.man)
+- openssl_3_1.doc (openssl_3_1.doc.bin ,openssl_3_1.doc.dev ,openssl_3_1.doc.doc ,openssl_3_1.doc.man)
+- openssl_3_1.man (openssl_3_1.man.bin ,openssl_3_1.man.dev ,openssl_3_1.man.doc ,openssl_3_1.man.man)

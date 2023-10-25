@@ -1,12 +1,12 @@
 From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] monophony: init at 2.3.0
-Date: Wed, 25 Oct 2023 14:17:23 +0000
-Message-ID: <263242.rc1371851450@nixpkgs.nixlore.dev>
+Date: Wed, 25 Oct 2023 14:17:45 +0000
+Message-ID: <263242.rc1371851988@nixpkgs.nixlore.dev>
 In-Reply-To: <263242.rc1371090341@nixpkgs.nixlore.dev>
 References: <263242@nixpkgs.nixlore.dev> <263242.rc1371090341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263242#discussion_r1371851450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263242#discussion_r1371851988
 X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +, gtk4
 > +, yt-dlp
 
-Yt-dlp wouldnt be installed at all then
+I don't install yt-dlp as a python package, and neither does the AUR script

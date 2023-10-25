@@ -1,45 +1,27 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/release-combined: re-add ZFS to release-combined
-Date: Wed, 25 Oct 2023 20:22:34 +0000
-Message-ID: <263159.c1779997097@nixpkgs.nixlore.dev>
-In-Reply-To: <263159@nixpkgs.nixlore.dev>
-References: <263159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdicom: init at 1.0.5
+Date: Wed, 25 Oct 2023 20:22:48 +0000
+Message-ID: <263214.rc1372285952@nixpkgs.nixlore.dev>
+In-Reply-To: <263214.patch.dd3f20b67e29@nixpkgs.nixlore.dev>
+References: <263214@nixpkgs.nixlore.dev> <263214.patch.dd3f20b67e29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263159#issuecomment-1779997097
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263214#discussion_r1372285952
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes for sure. Please send it
+> diff --git a/pkgs/development/libraries/libdicom/default.nix b/pkgs/development/libraries/libdicom/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  pname = "libdicom";
+> +  version = "1.0.5";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "ImagingDataCommons";
+> +    repo = "libdicom";
+> +    rev = "v${finalAttrs.version}";
+> +    sha256 = "sha256-9n0Gp9+fmTM/shgWC8zpwt1pic9BrvDubOt7f+ZDMeE=";
 
-Le mer. 25 oct. 2023, 21:44, Will Fancher ***@***.***> a
-écrit :
-
-> ***@***.**** commented on this pull request.
-> ------------------------------
->
-> In nixos/release-combined.nix
-> <https://github.com/NixOS/nixpkgs/pull/263159#discussion_r1372250732>:
->
-> > @@ -97,6 +97,7 @@ in rec {
->          (onSystems ["x86_64-linux"] "nixos.tests.installer.simpleUefiSystemdBoot")
->          (onSystems ["x86_64-linux"] "nixos.tests.installer.simple")
->          (onSystems ["x86_64-linux"] "nixos.tests.installer.swraid")
-> +        (onSystems ["x86_64-linux"] "nixos.tests.installer.zfsroot")
->
-> @RaitoBezarius <https://github.com/RaitoBezarius> Seems odd to single out
-> ZFS. We *always* do the useless no-op thing for non-EFI installer tests.
-> I'd rather not hold up this PR based on development goals that need
-> questions to be answered.
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/263159#discussion_r1372250732>, or
-> unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AACMZRH3O4PSYTHPPDXSL4LYBFTYFAVCNFSM6AAAAAA6N3EIBOVHI2DSMVQWIX3LMV43YUDVNRWFEZLROVSXG5CSMV3GSZLXHMYTMOJYGEZTENJUGQ>
-> .
-> You are receiving this because you were mentioned.Message ID:
-> ***@***.***>
->
+can now be `hash = ` instead of `sha256 =`

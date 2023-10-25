@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/systems/parse.nix: add removeAbiSuffix, use it
-Date: Wed, 25 Oct 2023 20:47:31 +0000
-Message-ID: <262838.merged.1698266851@nixpkgs.nixlore.dev>
-In-Reply-To: <262838@nixpkgs.nixlore.dev>
-References: <262838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/sudo: bring in line with release notes
+Date: Wed, 25 Oct 2023 20:51:45 +0000
+Message-ID: <262790.c1780035737@nixpkgs.nixlore.dev>
+In-Reply-To: <262790@nixpkgs.nixlore.dev>
+References: <262790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262838
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262790#issuecomment-1780035737
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 791c147cc27444b6c98050e4120f0174fdc4498d.
+Given that currently, the state of the sudo module and the release notes conflict, I think it would be a good idea to review & merge this ASAP (esp. given that freeze is on the 30th)

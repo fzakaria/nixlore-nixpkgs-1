@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] argyllcms: 3.0.0 -> 3.0.2
-Date: Wed, 25 Oct 2023 15:23:55 +0000
-Message-ID: <262691.c1779528512@nixpkgs.nixlore.dev>
-In-Reply-To: <262691@nixpkgs.nixlore.dev>
-References: <262691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages_latest.prl-tools: 19.0.0-54570 -> 19.1.0-54729
+Date: Wed, 25 Oct 2023 16:01:19 +0000
+Message-ID: <263051.merged.1698249679@nixpkgs.nixlore.dev>
+In-Reply-To: <263051@nixpkgs.nixlore.dev>
+References: <263051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262691#issuecomment-1779528512
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263051
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reported `displaycal` failure as https://github.com/NixOS/nixpkgs/pull/251878#issuecomment-1779519851
+Merged into master as 3f9b0a534dc85cb69c2b63f9086844380bb69df9.

@@ -1,35 +1,17 @@
-From: "kalekseev" <kalekseev@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.pygls: 1.0.2 -> 1.1.1
-Date: Wed, 25 Oct 2023 06:23:14 +0000
-Message-ID: <262733.c1778591363@nixpkgs.nixlore.dev>
-In-Reply-To: <262733@nixpkgs.nixlore.dev>
-References: <262733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxPlugins.extrakto unstable-2021...->unstable-2023-10-21
+Date: Wed, 25 Oct 2023 06:25:35 +0000
+Message-ID: <262607.c1778593660@nixpkgs.nixlore.dev>
+In-Reply-To: <262607@nixpkgs.nixlore.dev>
+References: <262607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262733#issuecomment-1778591363
-X-GitHub-Login: kalekseev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262607#issuecomment-1778593660
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 262733` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> ⚠️ I don't know how to test these changes. The closest I have gotten is to create the following overlay for my own configuration, which I have confirmed to be working. I will try to learn how to test this further if instructed to do so ⚠️
 
-  17 packages built:
-
-- bitbake-language-server
-- bitbake-language-server.dist
-- cmake-language-server
-- cmake-language-server.dist
-- python310Packages.jedi-language-server
-- python310Packages.jedi-language-server.dist
-- python310Packages.pygls
-- python310Packages.pygls.dist
-- python311Packages.jedi-language-server
-- python311Packages.jedi-language-server.dist
-- python311Packages.pygls
-- python311Packages.pygls.dist
-- ruff-lsp
-- ruff-lsp.dist
-- vimPlugins.YouCompleteMe
-- vscode-extensions.ms-python.python
-- ycmd
+The simplest way to test nixpkgs changes is to use `-I nixpkgs=/.../your-nixpkgs-checkout` on the command line. For example, to rebuild the system using your local nixpkgs: `sudo nixos-rebuild -I nixpkgs=/.../your-nixpkgs-checkout boot`. The same parameters can also be added to e.g. nix-shell.

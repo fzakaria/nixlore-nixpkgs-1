@@ -1,39 +1,21 @@
-From: "K900" <me@0upti.me>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kweathercore: 0.6 -> 0.7
-Date: Wed, 25 Oct 2023 23:32:01 +0000
-Message-ID: <263467.patch.c8deed91c76d@nixpkgs.nixlore.dev>
-In-Reply-To: <263467@nixpkgs.nixlore.dev>
-References: <263467@nixpkgs.nixlore.dev>
+Subject: Re: Kernel panic when boot.initrd.compressorArgs = [ "-9" ]; for "lz4" compressor
+Date: Wed, 25 Oct 2023 23:35:42 +0000
+Message-ID: <263215.c1780198944@nixpkgs.nixlore.dev>
+In-Reply-To: <263215@nixpkgs.nixlore.dev>
+References: <263215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263467/commits/c8deed91c76df63ce16a8cf45558cbd197df65df
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263215#issuecomment-1780198944
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/kweathercore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Adding better compression to the lz4 flags (and possibly to other compressors) would be good
 
-diff --git a/pkgs/development/libraries/kweathercore/default.nix b/pkgs/development/libraries/kweathercore/default.nix
-index e0e804c11018..943dee42c0e9 100644
---- a/pkgs/development/libraries/kweathercore/default.nix
-+++ b/pkgs/development/libraries/kweathercore/default.nix
-@@ -9,14 +9,14 @@
- 
- mkDerivation rec {
-   pname = "kweathercore";
--  version = "0.6";
-+  version = "0.7";
- 
-   src = fetchFromGitLab {
-     domain = "invent.kde.org";
-     owner = "libraries";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-LIgUSXKHcRqcBwGTRxU5Z4eHuWmPLerorlrnI6Cf9k4=";
-+    sha256 = "sha256-CnnoPkgz97SfDG13zfyIWweVnp2oxAChTPKFxJC+L8A=";
-   };
- 
-   buildInputs = [
+> Compression level, with # being any value from 1 to 12. Higher values trade compression speed for 
+> compression ratio. Values above 12 are considered the same as 12. Recommended values are 1 for fast 
+> compression (default), and 9 for high compression. Speed/compression trade-off will vary depending on  > data to compress. Decompression speed remains fast at all settings.
+
+For lz4 the decompression speed remains the same(ish)

@@ -1,44 +1,25 @@
-From: "Trundle" <Trundle@users.noreply.github.com>
+From: "foolnotion" <foolnotion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pulumi: 3.89.0 -> 3.90.1
-Date: Wed, 25 Oct 2023 09:48:05 +0000
-Message-ID: <263310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qbittorrent: 4.5.5 -> 4.6.0 + other changes
+Date: Wed, 25 Oct 2023 09:48:06 +0000
+Message-ID: <263111.c1778901936@nixpkgs.nixlore.dev>
+In-Reply-To: <263111@nixpkgs.nixlore.dev>
+References: <263111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263310
-X-GitHub-Login: Trundle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263111#issuecomment-1778901936
+X-GitHub-Login: foolnotion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+> @foolnotion I'm not aware of possible theming issues on Sway. That said, I've added `qtwayland` as a dependency in the latest force push. I would suggest trying again. Make sure you have the Qt theme set, though. Here's what I use on NixOS:
+> 
+> ```nix
+> qt = {
+>   enable = true;
+>   platformTheme = "gnome";
+>   style = "adwaita";
+> };
+> ```
 
-New upstream releases:
-* [3.90.0](https://github.com/pulumi/pulumi/releases/tag/v3.90.0)
-* [3.90.1](https://github.com/pulumi/pulumi/releases/tag/v3.90.1)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/263310
-base-commit: be5c30bf2c89ccfd6e2d8ebba54c25d7c0c80764
+I have something similar, I'd suggest worry about this after it gets merged. Just be aware a lot of people have issues with theming e.g. https://github.com/NixOS/nixpkgs/issues/260696

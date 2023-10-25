@@ -1,27 +1,19 @@
-From: "lromor" <lromor@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdicom: init at 1.0.5
-Date: Wed, 25 Oct 2023 20:47:01 +0000
-Message-ID: <263214.rc1372308962@nixpkgs.nixlore.dev>
-In-Reply-To: <263214.rc1372285952@nixpkgs.nixlore.dev>
-References: <263214@nixpkgs.nixlore.dev> <263214.rc1372285952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dart: update homepage link
+Date: Wed, 25 Oct 2023 20:47:59 +0000
+Message-ID: <263428.c1780030817@nixpkgs.nixlore.dev>
+In-Reply-To: <263428@nixpkgs.nixlore.dev>
+References: <263428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263214#discussion_r1372308962
-X-GitHub-Login: lromor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263428#issuecomment-1780030817
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libdicom/default.nix b/pkgs/development/libraries/libdicom/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  pname = "libdicom";
-> +  version = "1.0.5";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "ImagingDataCommons";
-> +    repo = "libdicom";
-> +    rev = "v${finalAttrs.version}";
-> +    sha256 = "sha256-9n0Gp9+fmTM/shgWC8zpwt1pic9BrvDubOt7f+ZDMeE=";
+Hello! Welcome to nixpkgs.
 
-sorry, missed that.
+The change looks good! But we have a few commit guidelines which, among other things, details how the commit messages should look like: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions
+
+Would you mind changing the commit message to say `dart: update homepage link` (or another similar description)?

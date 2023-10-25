@@ -1,23 +1,29 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "[Backport release-23.05] electron_{22,24}-bin: Mark EOL"
-Date: Wed, 25 Oct 2023 20:15:04 +0000
-Message-ID: <263231.c1779986690@nixpkgs.nixlore.dev>
-In-Reply-To: <263231@nixpkgs.nixlore.dev>
-References: <263231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] Replace simple activationScripts
+Date: Wed, 25 Oct 2023 20:16:12 +0000
+Message-ID: <263203.rc1372279799@nixpkgs.nixlore.dev>
+In-Reply-To: <263203.rc1370760579@nixpkgs.nixlore.dev>
+References: <263203@nixpkgs.nixlore.dev> <263203.rc1370760579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263231#issuecomment-1779986690
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263203#discussion_r1372279799
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The main difference/purpose between stable NixOS and frozen commit is exactly in security updates.
+> diff --git a/nixos/modules/config/shells-environment.nix b/nixos/modules/config/shells-environment.nix
+> @@ -210,14 +210,10 @@ in
+> [...]
+> -        # (notably the system() function) won't work.
+> -        mkdir -m 0755 -p /bin
+> -        ln -sfn "${cfg.binsh}" /bin/.sh.tmp
+> -        mv /bin/.sh.tmp /bin/sh # atomically replace /bin/sh
+> -      '';
+> +    systemd.tmpfiles.rules = [
+> +      "d /bin 0755 -"
+> +      "L+ /bin/sh - - - - ${cfg.binsh}"
 
-Agree for the most part. But if that "security update" breaks stable software but does not address any actual CVE, I don't think it can be considered a security update. If we were dealing with an actual CVE then I would have spent the time to fix Bitwarden (and other packages if any) instead of opening a revert PR.
+I'm not sure I agree. This has become somewhat mainstream, systemd supports hermetic /usr where everything else is created from the /usr tree and apparently Fedora works well with that. 
 
-
-
-> Theoretically what I see a "clean" option is to defer this until an actual security issue is known and hope it won't happen (before 23.05 EOL). But will "we" even know when it happens?
-
-Don't we have a process to flag CVEs against our packages? 🤔
+However, I'm happy to order it early as you want. Just tell me where to order it.

@@ -1,53 +1,33 @@
 From: "hacker1024" <hacker1024@users.sourceforge.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/32] pub2nix.readPubspecLock: Add package versions to passthru
-Date: Wed, 25 Oct 2023 13:49:40 +0000
-Message-ID: <263345.patch.18d9cd0c5046@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/32] buildDartApplication: Declare dependency sources as build inputs
+Date: Wed, 25 Oct 2023 13:49:41 +0000
+Message-ID: <263345.patch.48bf6da95540@nixpkgs.nixlore.dev>
 In-Reply-To: <263345@nixpkgs.nixlore.dev>
 References: <263345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263345/commits/18d9cd0c50461d03b213c2c97cfac04508f70dd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263345/commits/48bf6da95540a48ad920643d3c4c43045e748a91
 X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../dart/pub2nix/pubspec-lock.nix              | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ pkgs/build-support/dart/build-dart-application/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/build-support/dart/pub2nix/pubspec-lock.nix b/pkgs/build-support/dart/pub2nix/pubspec-lock.nix
-index 0f80fa8f857f..3b9e50400264 100644
---- a/pkgs/build-support/dart/pub2nix/pubspec-lock.nix
-+++ b/pkgs/build-support/dart/pub2nix/pubspec-lock.nix
-@@ -74,19 +74,23 @@ let
-   mkSdkDependencySource = name: details:
-     (sdkSourceBuilders.${details.description} or (throw "No SDK source builder has been given for ${details.description}!")) name;
+diff --git a/pkgs/build-support/dart/build-dart-application/default.nix b/pkgs/build-support/dart/build-dart-application/default.nix
+index 037e6d6ab916..f0f5a1205f70 100644
+--- a/pkgs/build-support/dart/build-dart-application/default.nix
++++ b/pkgs/build-support/dart/build-dart-application/default.nix
+@@ -112,6 +112,10 @@ let
+       darwin.sigtool
+     ];
  
--  addDependencySourceUtils = dependencySource: dependencySource.overrideAttrs ({ passthru, ... }: {
-+  addDependencySourceUtils = dependencySource: details: dependencySource.overrideAttrs ({ passthru, ... }: {
-     passthru = passthru // {
-+      inherit (details) version;
-       packagePath = dependencySource + "/${dependencySource.packageRoot}";
-     };
-   });
- 
-   dependencySources = lib.filterAttrs (name: src: src != null) (builtins.mapAttrs
--    (name: details: addDependencySourceUtils (({
--      "hosted" = mkHostedDependencySource;
--      "git" = mkGitDependencySource;
--      "path" = mkPathDependencySource;
--      "sdk" = mkSdkDependencySource;
--    }.${details.source} name) details))
-+    (name: details:
-+      addDependencySourceUtils
-+        (({
-+          "hosted" = mkHostedDependencySource;
-+          "git" = mkGitDependencySource;
-+          "path" = mkPathDependencySource;
-+          "sdk" = mkSdkDependencySource;
-+        }.${details.source} name) details)
-+        details)
-     pubspecLock.packages);
- in
- {
++    buildInputs =
++      # Ensure that we inherit the propagated build inputs from the dependencies.
++      builtins.attrValues pubspecLockData.dependencySources;
++
+     preConfigure = args.preConfigure or "" + ''
+       ln -sf "$pubspecLockFilePath" pubspec.lock
+     '';

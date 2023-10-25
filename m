@@ -1,94 +1,59 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] stdenv: remove assumption that there are exactly two non-native stages
-Date: Wed, 25 Oct 2023 05:43:15 +0000
-Message-ID: <263278.patch.89b80cb31026@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] stdenv: cross: insert no-op stages
+Date: Wed, 25 Oct 2023 05:43:16 +0000
+Message-ID: <263278.patch.870d96470303@nixpkgs.nixlore.dev>
 In-Reply-To: <263278@nixpkgs.nixlore.dev>
 References: <263278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263278/commits/89b80cb3102611920ad99f0503356b27235a337b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263278/commits/870d964703035d9fe4cdd2490d70650751d4f994
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The native stdenv bootstrap (e.g. `pkgs/stdenv/linux/default.nix`)
-is very elegantly structured as a sequence of arbitrarily-many
-stages.  This makes it easy to refactor and modularize and reuse,
-because if a stage gets too complicated we can just split it up into
-two separate sequential stages.  We can also insert optional stages.
+This commit inserts extra stages into the cross-compilation stdenv
+bootstrap in order to prevent assumptions about the number of stages
+from creeping back in (see previous commit).
 
-Unfortunately we can't do the same thing with cross-compiled
-stdenvs, because `adjacentPackages` includes the hardwired
-assumption that there are exactly two stages after the end of the
-native bootstrap stage sequence:
-
-  - The (build==host)!=target stage
-  - The build!=(host==target) stage
-
-This commit eliminates that assumption.  Instead of resolving things
-like `pkgsBuildHost` to `prevStage`, we instead *search backwards*
-for the most recent stage which creates packages on our
-buildPlatform and for our hostPlatform.
-
-This commit should not affect eval.
-
-Note that `pkgsTargetTarget`, which becomes `targetPackages` still
-has hardwired assumptions.  I think setting `pkgsTargetTarget` to
-`nextStage` is just flat-out wrong for every stage except the "main"
-stage (the `build!=(host==target)` stage), but I fear that there may
-be code that relies on the particular way that it is wrong.  It
-looks like `pkgsTargetTarget` and `targetPackages` exist exclusively
-in order to provide access to the `postStage` hack; I intend to
-submit a separate PR that `throw`s if it is used in any other way,
-to see what breaks.
+If this commit is used without the previous commit, eval will fail
+badly.  The no-op stages added by this commit serve as an example of
+what wasn't possible before the PR which includes them.
 
 Co-authored-by: Robert Hensing <roberth@users.noreply.github.com>
 ---
- pkgs/stdenv/booter.nix | 33 +++++++++++++++++++--------------
- 1 file changed, 19 insertions(+), 14 deletions(-)
+ pkgs/stdenv/cross/default.nix | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-diff --git a/pkgs/stdenv/booter.nix b/pkgs/stdenv/booter.nix
-index 5fa481b01934..d21277c81475 100644
---- a/pkgs/stdenv/booter.nix
-+++ b/pkgs/stdenv/booter.nix
-@@ -99,20 +99,25 @@ stageFuns: let
-       if args.__raw or false
-       then args'
-       else allPackages (args' // {
--        actuallySplice = thisStage.stdenv.buildPlatform != thisStage.stdenv.targetPlatform;
--        adjacentPackages = rec {
--          pkgsBuildBuild = prevStage.buildPackages;
--          pkgsBuildHost = prevStage;
--          pkgsBuildTarget =
--            if args.stdenv.targetPlatform == args.stdenv.hostPlatform
--            then pkgsBuildHost
--            else assert args.stdenv.hostPlatform == args.stdenv.buildPlatform; thisStage;
--          pkgsHostHost =
--            if args.stdenv.hostPlatform == args.stdenv.targetPlatform
--            then thisStage
--            else assert args.stdenv.buildPlatform == args.stdenv.hostPlatform; pkgsBuildHost;
--          pkgsTargetTarget = nextStage;
--        };
-+        # Technically we only need to check `build!=target` since nixpkgs currently doesn't allow
-+        # both `build!=host` and `host!=target` at the same time, but we check both in order to be
-+        # future-proof.
-+        actuallySplice = with thisStage.stdenv; buildPlatform != hostPlatform || hostPlatform  != targetPlatform;
-+        adjacentPackages =
-+          let
-+            # search backwards from `stage` for the most recent stage containing packages which execute on `on` and target `for`
-+            seek = stage: { on, for }@args:
-+              if on  == stage.stdenv.hostPlatform &&
-+                 for == stage.stdenv.targetPlatform
-+              then stage
-+              else seek stage.stdenv.__bootPackages or (throw "nixpkgs internal error: Bootstrapping stage with requested host and target platform not found.") args;
-+            in rec {
-+              pkgsBuildBuild   = seek thisStage { on = thisStage.stdenv.buildPlatform; for = thisStage.stdenv.buildPlatform;  };
-+              pkgsBuildHost    = seek thisStage { on = thisStage.stdenv.buildPlatform; for = thisStage.stdenv.hostPlatform;   };
-+              pkgsBuildTarget  = seek thisStage { on = thisStage.stdenv.buildPlatform; for = thisStage.stdenv.targetPlatform; };
-+              pkgsHostHost     = seek thisStage { on = thisStage.stdenv.hostPlatform;  for = thisStage.stdenv.hostPlatform;   };
-+              pkgsTargetTarget = nextStage;
-+            };
-       });
-   in thisStage;
+diff --git a/pkgs/stdenv/cross/default.nix b/pkgs/stdenv/cross/default.nix
+index dac6d1241b36..9ff2c1b683e0 100644
+--- a/pkgs/stdenv/cross/default.nix
++++ b/pkgs/stdenv/cross/default.nix
+@@ -33,6 +33,27 @@ in lib.init bootStages ++ [
+     allowCustomOverrides = true;
+   })
  
++  # Prevent (some) unwanted assumptions about the number of stages
++  # from creeping in.  Previously, nixpkgs contained code which
++  # assumed that `pkgs.stdenv.__bootPackages == pkgs.stdenv.pkgsBuildHost`.
++  #
++  # We add this no-op stage here, between pkgsBuildHost and
++  # pkgsHostHost, in order to deliberately break any code which
++  # makes that assumption -- such code will likely fail since
++  # `pkgs.stdenv.__bootPackages.hostPlatform !=
++  # pkgs.stdenv.pkgsBuildHost.hostPlatform`, and will end up trying
++  # to run `hostPlatform` binaries during the build.
++  #
++  # We previously had two additional no-op stages: one before
++  # `pkgsBuildHost`, and one after `pkgsHostHost`.  However these
++  # appeared to increase eval-time CPU usage by 1%, which was deemed
++  # undesirable.  See https://github.com/NixOS/nixpkgs/pull/251299
++  #
++  (prevStage: {
++    inherit config overlays;
++    inherit (prevStage) stdenv;
++  })
++
+   # Run Packages
+   (buildPackages: let
+     adaptStdenv =

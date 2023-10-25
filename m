@@ -1,27 +1,19 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "kenranunderscore" <kenranunderscore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] monophony: init at 2.3.0
-Date: Wed, 25 Oct 2023 14:52:04 +0000
-Message-ID: <263242.rc1371904970@nixpkgs.nixlore.dev>
-In-Reply-To: <263242.rc1371091629@nixpkgs.nixlore.dev>
-References: <263242@nixpkgs.nixlore.dev> <263242.rc1371091629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infra-arcana: 22.0.0 -> 22.1.0
+Date: Wed, 25 Oct 2023 14:52:38 +0000
+Message-ID: <263346.r1697589747@nixpkgs.nixlore.dev>
+In-Reply-To: <263346@nixpkgs.nixlore.dev>
+References: <263346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263242#discussion_r1371904970
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263346#pullrequestreview-1697589747
+X-GitHub-Login: kenranunderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/monophony/package.nix b/pkgs/by-name/mo/monophony/package.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +  makeFlags = [ "prefix=$(out)" ];
-> +
-> +  preFixup = ''
-> +     gappsWrapperArgs+=(
-> +    --prefix PYTHONPATH : "$PYTHONPATH"
-> +    --prefix LD_LIBRARY_PATH : "${libsoup_3.out}/lib"
-> +    --prefix PATH : "${lib.makeBinPath [yt-dlp]}"
-> +     )
+Approved.
 
-Should be fixed
+I played a short game; everything still works well.
+
+Reviewed-by: kenranunderscore <kenranunderscore@users.noreply.github.com>

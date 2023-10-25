@@ -1,19 +1,18 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.ghc: 9.4.6 -> 9.4.7 (backport) [23.05]
-Date: Wed, 25 Oct 2023 00:56:27 +0000
-Message-ID: <263050.c1778302460@nixpkgs.nixlore.dev>
-In-Reply-To: <263050@nixpkgs.nixlore.dev>
-References: <263050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] Make openai-triton/pytorch free again (and various fixes)
+Date: Wed, 25 Oct 2023 01:01:00 +0000
+Message-ID: <263048.rc1370983051@nixpkgs.nixlore.dev>
+In-Reply-To: <263048.rc1370919357@nixpkgs.nixlore.dev>
+References: <263048@nixpkgs.nixlore.dev> <263048.rc1370919357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263050#issuecomment-1778302460
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263048#discussion_r1370983051
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thomasjm Okay, looks like at least `conduit` builds with ghc947, which is a good sign.
+> diff --git a/pkgs/development/python-modules/openai-triton/0000-strip-and-replace-ptxas.patch b/pkgs/development/python-modules/openai-triton/0000-strip-and-replace-ptxas.patch
 
-However, it looks like there is an ofborg eval error: https://gist.github.com/GrahamcOfBorg/90e93cab7244d458cd22b68a9bb7507e
-
-Could you take a look at why this is occurring?  We definitely don't want to introduce new eval errors onto a release branch.
+Once someone fixes this upstream, this can be removed.
+I'm not holding my breath.

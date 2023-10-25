@@ -1,12 +1,12 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/tests/installer: switch ZFS root test to UEFI Boot
-Date: Wed, 25 Oct 2023 13:20:02 +0000
-Message-ID: <262977.rc1371752329@nixpkgs.nixlore.dev>
+Date: Wed, 25 Oct 2023 13:20:23 +0000
+Message-ID: <262977.rc1371752833@nixpkgs.nixlore.dev>
 In-Reply-To: <262977.rc1371676400@nixpkgs.nixlore.dev>
 References: <262977@nixpkgs.nixlore.dev> <262977.rc1371676400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262977#discussion_r1371752329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262977#discussion_r1371752833
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          "mkdir -p /mnt/boot",
 > +          "mount LABEL=BOOT /mnt/boot",
 
-I am not sure this is a goal for the project to test ZFS support of GRUB, I want to test UEFI Boot support of GRUB
+Anyone is free to add tests for ZFS support of GRUB, but each time, it will be unmaintained, we will remove it because I am certainly not maintaining this

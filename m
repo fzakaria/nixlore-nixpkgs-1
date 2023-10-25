@@ -1,42 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ToxicFrog" <ToxicFrog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bearer: 1.22.0 -> 1.27.1
-Date: Wed, 25 Oct 2023 01:29:16 +0000
-Message-ID: <263260.patch.233f0cfea8f7@nixpkgs.nixlore.dev>
-In-Reply-To: <263260@nixpkgs.nixlore.dev>
-References: <263260@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Crossfire updates and new packages
+Date: Wed, 25 Oct 2023 01:30:40 +0000
+Message-ID: <263261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263260/commits/233f0cfea8f7ca0a838bc80a7cdbceeabdc171ae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263261
+X-GitHub-Login: ToxicFrog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/bearer/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/tools/bearer/default.nix b/pkgs/development/tools/bearer/default.nix
-index 371d6e675fd9..05b7d61f858e 100644
---- a/pkgs/development/tools/bearer/default.nix
-+++ b/pkgs/development/tools/bearer/default.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "bearer";
--  version = "1.22.0";
-+  version = "1.27.1";
- 
-   src = fetchFromGitHub {
-     owner = "bearer";
-     repo = "bearer";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-nRtbWefRtV9wD4rmnbiZQa0R5JuW8Vs5NRTWBNH4ydc=";
-+    hash = "sha256-3kJPBvw12iyAu9WVIZgyUrsW6XQ0AqpDmDl1E72vyuE=";
-   };
- 
--  vendorHash = "sha256-rvL2/YrwkKHs6fTEg3MG2uRx+ii8Hg8c2wPly9In1E8=";
-+  vendorHash = "sha256-ikrpFnn+CTuhttd3gVyoKU3RIBRR/zL8YjvE0tjIH6I=";
- 
-   subPackages = [
-     "cmd/bearer"
+- GTK2 client updated to latest official release
+- Server, archetypes, and maps updated to HEAD
+- Java client and map/arch editor packaged
+- All upstream URLs switched from SVN to git
+
+I also tweaked the packages to derive `version` from the git commit ID if not explicitly specified, since the GTK client is the only one of these packages that actually uses version numbers anymore.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/263261
+base-commit: 2a073703d83399548b29c7ad708e209fd4ed4f86

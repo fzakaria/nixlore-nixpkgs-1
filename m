@@ -1,32 +1,34 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] benchexec: init at 3.21
-Date: Wed, 25 Oct 2023 19:03:58 +0000
-Message-ID: <263375.rc1372205842@nixpkgs.nixlore.dev>
-In-Reply-To: <263375.patch.1dd4d2283e09@nixpkgs.nixlore.dev>
-References: <263375@nixpkgs.nixlore.dev> <263375.patch.1dd4d2283e09@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/systemd-boot: Avoid remote mypy executions
+Date: Wed, 25 Oct 2023 19:04:29 +0000
+Message-ID: <263397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263375#discussion_r1372205842
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263397
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/pqos-wrapper.nix b/nixos/modules/programs/pqos-wrapper.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +, lib
-> +, pkgs
-> +, ...
-> +}: {
-> +  options.programs.pqos-wrapper = with lib.options; {
-> +    enable = mkEnableOption "pqos-wrapper";
-> +    package = mkPackageOption pkgs "pqos-wrapper" { };
-> +  };
+## Description of changes
 
-```suggestion
-  options.programs.pqos-wrapper = {
-    enable = lib.mkEnableOption "pqos-wrapper";
-    package = lib.mkPackageOption pkgs "pqos-wrapper" { };
-  };
-```
+In the systemd-boot NixOS module, set `preferLocalBuilds` when type-checking `systemd-boot-builder.py`, to avoid the overhead of remote builds.
+
+This is a second go at this, #261640 wrongly used `runCommandLocal` instead, breaking a NixOS test and blocking the nixos-unstable channel.
+
+Many thanks to @vcunat for pointing out `runCommandLocal` also sets `allowSubstitutes = false;`
+
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+- [x] Tested, as applicable:
+  - NixOS test `installer.simpleUefiSystemdBoot`
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/263397
+base-commit: f81fb75083b97cc40c455c4a4d61d3acefdf4882

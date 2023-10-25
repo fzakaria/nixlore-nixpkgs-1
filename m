@@ -1,17 +1,35 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] monophony: init at 2.3.0
-Date: Wed, 25 Oct 2023 03:34:25 +0000
-Message-ID: <263242.r1696286973@nixpkgs.nixlore.dev>
-In-Reply-To: <263242@nixpkgs.nixlore.dev>
-References: <263242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gvfs: support cross compilation
+Date: Wed, 25 Oct 2023 03:37:49 +0000
+Message-ID: <263175.rc1371100471@nixpkgs.nixlore.dev>
+In-Reply-To: <263175.rc1370837979@nixpkgs.nixlore.dev>
+References: <263175@nixpkgs.nixlore.dev> <263175.rc1370837979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263242#pullrequestreview-1696286973
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263175#discussion_r1371100471
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks good. a few comments. i think using `buildPythonPath` is preferred over `$PYTHONPATH` as it doesn't include some unnecessary dependencies. ~~it also builds a PATH that contains `yt-dlp`.~~
+> diff --git a/pkgs/development/libraries/gvfs/default.nix b/pkgs/development/libraries/gvfs/default.nix
+> @@ -52,21 +52,16 @@ stdenv.mkDerivation rec {
+> [...]
+>      chmod +x meson_post_install.py
+>      patchShebangs meson_post_install.py
+>      patchShebangs test test-driver
+> +
+> +    # Hardcode the ssh path again, but in a way which works for cross compilation.
+> +    # https://gitlab.gnome.org/GNOME/gvfs/-/issues/465
+> +    substituteInPlace daemon/meson.build \
+> +      --replace '-DSSH_PROGRAM="ssh"' '-DSSH_PROGRAM="${lib.getBin openssh}/bin/ssh"'
 
-maybe name the mpris-server package mpris_server so it matches the python import?
+shouldn't be necessary:
+```
+if enable_sftp
+  ssh = find_program('ssh', required: false)
+  assert(ssh.found(), 'SFTP backend requested but a ssh client is required')
+endif
+```
+
+this part of the patch was just a safeguard/diagnostic AFAICT. nothing else in any of the build files references that `ssh` variable (nor does any file in the repo reference the bare `"ssh"`, everything does properly go through `SSH_PROGRAM`)

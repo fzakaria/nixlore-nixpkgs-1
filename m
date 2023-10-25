@@ -1,17 +1,23 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins.extrakto unstable-2021...->unstable-2023-10-21
-Date: Wed, 25 Oct 2023 06:28:33 +0000
-Message-ID: <262607.r1696466546@nixpkgs.nixlore.dev>
-In-Reply-To: <262607@nixpkgs.nixlore.dev>
-References: <262607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.pygls: 1.0.2 -> 1.1.1
+Date: Wed, 25 Oct 2023 06:39:58 +0000
+Message-ID: <262733.rc1371227847@nixpkgs.nixlore.dev>
+In-Reply-To: <262733.rc1371206859@nixpkgs.nixlore.dev>
+References: <262733@nixpkgs.nixlore.dev> <262733.rc1371206859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262607#pullrequestreview-1696466546
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262733#discussion_r1371227847
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/jedi-language-server/default.nix b/pkgs/development/python-modules/jedi-language-server/default.nix
+> @@ -16,16 +16,16 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "jedi-language-server";
+> -  version = "0.41.0";
+> +  version = "0.41.2-dev";
 
-Please also change the commit message to include the full versions, and a colon `:` after the package name.
+Mark this as `0.41.x-unstable-xxxx-xx-xx`.

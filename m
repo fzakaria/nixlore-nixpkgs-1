@@ -1,47 +1,31 @@
 From: "FlafyDev" <flafyarazi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/32] buildDartApplication: remove unused pubGetScript and generatePubspecLock
-Date: Wed, 25 Oct 2023 13:49:51 +0000
-Message-ID: <263345.patch.e827619c11b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/32] buildDartApplication: fix note about fixed-output derivation
+Date: Wed, 25 Oct 2023 13:49:52 +0000
+Message-ID: <263345.patch.b0a2d432da49@nixpkgs.nixlore.dev>
 In-Reply-To: <263345@nixpkgs.nixlore.dev>
 References: <263345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263345/commits/e827619c11b393430c388062bcc96c8c6a80bfcc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263345/commits/b0a2d432da49753a6edde30feb597474a9557aef
 X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/dart/build-dart-application/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/build-support/dart/build-dart-application/generators.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/dart/build-dart-application/default.nix b/pkgs/build-support/dart/build-dart-application/default.nix
-index 83af65728cda..0f6a95a66b67 100644
---- a/pkgs/build-support/dart/build-dart-application/default.nix
-+++ b/pkgs/build-support/dart/build-dart-application/default.nix
-@@ -19,7 +19,6 @@
- , customSourceBuilders ? { }
+diff --git a/pkgs/build-support/dart/build-dart-application/generators.nix b/pkgs/build-support/dart/build-dart-application/generators.nix
+index 91b92af9f980..f01a09305dba 100644
+--- a/pkgs/build-support/dart/build-dart-application/generators.nix
++++ b/pkgs/build-support/dart/build-dart-application/generators.nix
+@@ -16,7 +16,7 @@
+ , ...
+ }@args:
  
- , sdkSetupScript ? ""
--, pubGetScript ? "dart pub get"
- , extraPackageConfigSetup ? ""
- 
-   # Output type to produce. Can be any kind supported by dart
-@@ -76,7 +75,7 @@ let
-   inherit (dartHooks.override { inherit dart; }) dartConfigHook dartBuildHook dartInstallHook dartFixupHook;
- 
-   baseDerivation = stdenv.mkDerivation (finalAttrs: (builtins.removeAttrs args [ "gitHashes" "sdkSourceBuilders" "pubspecLock" ]) // {
--    inherit pubspecLockFile packageConfig sdkSetupScript pubGetScript
-+    inherit pubspecLockFile packageConfig sdkSetupScript
-       dartCompileCommand dartOutputType dartRuntimeCommand dartCompileFlags
-       dartJitFlags;
- 
-@@ -115,7 +114,6 @@ let
- 
-     passthru = {
-       pubspecLock = pubspecLockData;
--      generatePubspecLock = generators.generatePubspecLock { inherit pubGetScript; };
-     } // (args.passthru or { });
- 
-     meta = (args.meta or { }) // { platforms = args.meta.platforms or dart.meta.platforms; };
+-# This is a fixed-output derivation and setup hook that can be used to fetch dependencies for Dart projects.
++# This is a derivation and setup hook that can be used to fetch dependencies for Dart projects.
+ # It is designed to be placed in the nativeBuildInputs of a derivation that builds a Dart package.
+ # Providing the buildDrvArgs argument is highly recommended.
+ let

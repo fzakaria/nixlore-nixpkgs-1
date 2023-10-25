@@ -1,19 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/incus: init module and tests
-Date: Wed, 25 Oct 2023 15:34:05 +0000
-Message-ID: <262347.c1779547830@nixpkgs.nixlore.dev>
-In-Reply-To: <262347@nixpkgs.nixlore.dev>
-References: <262347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python-matter-server: include server extra
+Date: Wed, 25 Oct 2023 16:04:22 +0000
+Message-ID: <262521.c1779603718@nixpkgs.nixlore.dev>
+In-Reply-To: <262521@nixpkgs.nixlore.dev>
+References: <262521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262347#issuecomment-1779547830
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262521#issuecomment-1779603718
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review @h7x4, feedback addressed along with:
+The chip packages have broken namespacing, which is the reason nothing works. I've worked around that now, but I'm not sure whether that breaks anything.
 
-- Added a test for socket-activation
-- Cleaned up container test
-- Switched to testing live container resource changes instead of rebooting container
+ They also require write access to `/data`, so using it requires a runtime environment, that provides that, probably through `BindPaths=/var/lib/matter-server:/data`.

@@ -1,17 +1,39 @@
-From: "parlough" <parlough@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dart: update homepage link
-Date: Wed, 25 Oct 2023 21:29:03 +0000
-Message-ID: <263428.c1780082350@nixpkgs.nixlore.dev>
-In-Reply-To: <263428@nixpkgs.nixlore.dev>
-References: <263428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ruff: 0.0.292 -> 0.1.3
+Date: Wed, 25 Oct 2023 21:30:11 +0000
+Message-ID: <263283.c1780083592@nixpkgs.nixlore.dev>
+In-Reply-To: <263283@nixpkgs.nixlore.dev>
+References: <263283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263428#issuecomment-1780082350
-X-GitHub-Login: parlough
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263283#issuecomment-1780083592
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@h7x4 Thanks for pointing me in the right direction. I guess I missed that part of the contribution guide.
+Result of `nixpkgs-review pr 263283` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I've updated both the commit message and PR title to match the guidelines using your suggestion. Thanks!
+  4 packages failed to build:
+
+- python310Packages.pydantic-settings
+- python310Packages.pydantic-settings.dist
+- python311Packages.pydantic-settings
+- python311Packages.pydantic-settings.dist
+
+  14 packages built:
+
+- emacsPackages.lsp-bridge
+- nbqa
+- nbqa.dist
+- python310Packages.pytest-examples
+- python310Packages.pytest-examples.dist
+- python310Packages.python-lsp-ruff
+- python310Packages.python-lsp-ruff.dist
+- python311Packages.pytest-examples
+- python311Packages.pytest-examples.dist
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- ruff
+- ruff-lsp
+- ruff-lsp.dist

@@ -1,47 +1,169 @@
-From: "ToxicFrog" <ToxicFrog@users.noreply.github.com>
+From: "Rebecca Kelly" <bk@ancilla.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Crossfire updates and new packages
-Date: Wed, 25 Oct 2023 01:30:40 +0000
-Message-ID: <263261@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] crossfire-server: r22111 -> git@2025-04-16
+Date: Wed, 25 Oct 2023 01:30:41 +0000
+Message-ID: <263261.patch.b748847ef872@nixpkgs.nixlore.dev>
+In-Reply-To: <263261@nixpkgs.nixlore.dev>
+References: <263261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263261/commits/b748847ef87294561a5c9e065aec9d199cbc4481
 X-GitHub-Login: ToxicFrog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+This updates the server, maps, and archetypes in lockstep, since changes to the
+server means it needs updated data files and changes to the data need the new
+server to load them.
 
-- GTK2 client updated to latest official release
-- Server, archetypes, and maps updated to HEAD
-- Java client and map/arch editor packaged
-- All upstream URLs switched from SVN to git
-
-I also tweaked the packages to derive `version` from the git commit ID if not explicitly specified, since the GTK client is the only one of these packages that actually uses version numbers anymore.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+It also updates the build configuration to use the new git repo, and drops the
+no longer needed cstdint patch.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263261
-base-commit: 2a073703d83399548b29c7ad708e209fd4ed4f86
+ pkgs/games/crossfire/crossfire-arch.nix   | 11 +++++------
+ pkgs/games/crossfire/crossfire-maps.nix   | 11 +++++------
+ pkgs/games/crossfire/crossfire-server.nix | 16 +++++-----------
+ pkgs/games/crossfire/default.nix          | 12 ++++++------
+ 4 files changed, 21 insertions(+), 29 deletions(-)
+
+diff --git a/pkgs/games/crossfire/crossfire-arch.nix b/pkgs/games/crossfire/crossfire-arch.nix
+index 0d3b3c0e6ed2..5b46a61ad61c 100644
+--- a/pkgs/games/crossfire/crossfire-arch.nix
++++ b/pkgs/games/crossfire/crossfire-arch.nix
+@@ -1,20 +1,19 @@
+ {
+   stdenv,
+   lib,
+-  fetchsvn,
++  fetchgit,
+   version,
+   rev,
+-  sha256,
++  hash,
+ }:
+ 
+ stdenv.mkDerivation {
+   pname = "crossfire-arch";
+   version = rev;
+ 
+-  src = fetchsvn {
+-    url = "http://svn.code.sf.net/p/crossfire/code/arch/trunk/";
+-    inherit sha256;
+-    rev = "r${rev}";
++  src = fetchgit {
++    url = "https://git.code.sf.net/p/crossfire/crossfire-arch";
++    inherit hash rev;
+   };
+ 
+   installPhase = ''
+diff --git a/pkgs/games/crossfire/crossfire-maps.nix b/pkgs/games/crossfire/crossfire-maps.nix
+index 32f2330b23b8..3bbdb2945167 100644
+--- a/pkgs/games/crossfire/crossfire-maps.nix
++++ b/pkgs/games/crossfire/crossfire-maps.nix
+@@ -1,20 +1,19 @@
+ {
+   stdenv,
+   lib,
+-  fetchsvn,
++  fetchgit,
+   version,
+   rev,
+-  sha256,
++  hash,
+ }:
+ 
+ stdenv.mkDerivation {
+   pname = "crossfire-maps";
+   version = rev;
+ 
+-  src = fetchsvn {
+-    url = "http://svn.code.sf.net/p/crossfire/code/maps/trunk/";
+-    inherit sha256;
+-    rev = "r${rev}";
++  src = fetchgit {
++    url = "https://git.code.sf.net/p/crossfire/crossfire-maps";
++    inherit hash rev;
+   };
+ 
+   installPhase = ''
+diff --git a/pkgs/games/crossfire/crossfire-server.nix b/pkgs/games/crossfire/crossfire-server.nix
+index 435d87beb547..8e2368d97d77 100644
+--- a/pkgs/games/crossfire/crossfire-server.nix
++++ b/pkgs/games/crossfire/crossfire-server.nix
+@@ -1,7 +1,7 @@
+ {
+   stdenv,
+   lib,
+-  fetchsvn,
++  fetchgit,
+   autoconf,
+   automake,
+   libtool,
+@@ -12,7 +12,7 @@
+   python3,
+   version,
+   rev,
+-  sha256,
++  hash,
+   maps,
+   arch,
+ }:
+@@ -21,16 +21,11 @@ stdenv.mkDerivation {
+   pname = "crossfire-server";
+   version = rev;
+ 
+-  src = fetchsvn {
+-    url = "http://svn.code.sf.net/p/crossfire/code/server/trunk/";
+-    inherit sha256;
+-    rev = "r${rev}";
++  src = fetchgit {
++    url = "https://git.code.sf.net/p/crossfire/crossfire-server";
++    inherit hash rev;
+   };
+ 
+-  patches = [
+-    ./add-cstdint-include-to-crossfire-server.patch
+-  ];
+-
+   nativeBuildInputs = [
+     autoconf
+     automake
+@@ -56,7 +51,6 @@ stdenv.mkDerivation {
+   '';
+ 
+   meta = with lib; {
+-    broken = true; # cfpython.c:63:10: fatal error: node.h: No such file or directory
+     description = "Server for the Crossfire free MMORPG";
+     homepage = "http://crossfire.real-time.com/";
+     license = licenses.gpl2Plus;
+diff --git a/pkgs/games/crossfire/default.nix b/pkgs/games/crossfire/default.nix
+index f494592d6f0a..6ce42386c036 100644
+--- a/pkgs/games/crossfire/default.nix
++++ b/pkgs/games/crossfire/default.nix
+@@ -9,21 +9,21 @@ rec {
+ 
+   crossfire-server = callPackage ./crossfire-server.nix {
+     version = "latest";
+-    rev = "22111";
+-    sha256 = "04fjif6zv642n2zlw27cgzkak2kknwrxqzg42bvzl7q901bsr9l7";
++    rev = "5f742b9f9f785e4a59a3a463bee1f31c9bc67098";
++    hash = "sha256-e7e3xN7B1cv9+WkZGzOJgrFer50Cs0L/2dYB9RmGCiE=";
+     maps = crossfire-maps;
+     arch = crossfire-arch;
+   };
+ 
+   crossfire-arch = callPackage ./crossfire-arch.nix {
+     version = "latest";
+-    rev = "22111";
+-    sha256 = "0l4rp3idvbhknpxxs0w4i4nqfg01wblzm4v4j375xwxxbf00j0ms";
++    rev = "876eb50b9199e9aa06175b7a7d85832662be3f78";
++    hash = "sha256-jDiAKcjWYvjGiD68LuKlZS4sOR9jW3THp99kAEdE+y0=";
+   };
+ 
+   crossfire-maps = callPackage ./crossfire-maps.nix {
+     version = "latest";
+-    rev = "22111";
+-    sha256 = "1dwfc84acjvbjgjakkb8z8pdlksbsn90j0z8z8rq37lqx0kx1sap";
++    rev = "ec57d473064ed1732adb1897415b56f96fbd9382";
++    hash = "sha256-hJOMa8c80T4/NC37NKM270LDHNqWK6NZfKvKnFno9TE=";
+   };
+ }

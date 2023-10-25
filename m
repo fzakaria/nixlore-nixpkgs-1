@@ -1,41 +1,47 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gpuvis: 20211204 -> 0.1
-Date: Wed, 25 Oct 2023 11:52:49 +0000
-Message-ID: <263327@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gpuvis: 20211204 -> 0.1
+Date: Wed, 25 Oct 2023 11:52:50 +0000
+Message-ID: <263327.patch.327f772eef3d@nixpkgs.nixlore.dev>
+In-Reply-To: <263327@nixpkgs.nixlore.dev>
+References: <263327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263327/commits/327f772eef3d7ae031fe4d17d9006420b2d38e8f
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://github.com/mikesart/gpuvis/releases/tag/v0.1
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263327
-base-commit: 545857e74921a41af587931bd80dfed5541c3cbf
+ pkgs/development/tools/misc/gpuvis/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/gpuvis/default.nix b/pkgs/development/tools/misc/gpuvis/default.nix
+index 83c04495f8cc..d4476a963525 100644
+--- a/pkgs/development/tools/misc/gpuvis/default.nix
++++ b/pkgs/development/tools/misc/gpuvis/default.nix
+@@ -12,13 +12,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gpuvis";
+-  version = "20211204";
++  version = "0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "mikesart";
+     repo = pname;
+-    rev = "7f47419470687c7ecbdf086b81f5bafdb05d1bef";
+-    sha256 = "sha256-29Bv+y0zWzn7QtpsjRV6hr19bCeyVJusPcYiAIEIluk=";
++    rev = "v${version}";
++    hash = "sha256-a9eAYDsiwyzZc4FAPo0wANysisIT4qCHLh2PrYswJtw=";
+   };
+ 
+   # patch dlopen path for gtk3
+@@ -36,6 +36,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/mikesart/gpuvis";
+     license = licenses.mit;
+     maintainers = with maintainers; [ emantor ];
+-    platforms = with platforms; linux;
++    platforms = platforms.linux;
+   };
+ }

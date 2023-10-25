@@ -1,12 +1,12 @@
 From: "Alizter" <Alizter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coqPackages.coq-lsp: 0.1.7 -> 0.1.8
-Date: Wed, 25 Oct 2023 21:01:44 +0000
-Message-ID: <263435.rc1372322817@nixpkgs.nixlore.dev>
-In-Reply-To: <263435.patch.01af077865db@nixpkgs.nixlore.dev>
-References: <263435@nixpkgs.nixlore.dev> <263435.patch.01af077865db@nixpkgs.nixlore.dev>
+Date: Wed, 25 Oct 2023 21:02:02 +0000
+Message-ID: <263435.rc1372323097@nixpkgs.nixlore.dev>
+In-Reply-To: <263435.rc1372322817@nixpkgs.nixlore.dev>
+References: <263435@nixpkgs.nixlore.dev> <263435.rc1372322817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263435#discussion_r1372322817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263435#discussion_r1372323097
 X-GitHub-Login: Alizter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  release."0.1.8+8.17".sha256 = "sha256-TmaE+osn/yAPU1Dyni/UTd5w/L2+qyPE3H/g6IWvHLQ=";
 > +  release."0.1.8+8.18".sha256 = "sha256-UYmiDdbax4wxp5dLia/1t1gFyK6UELtJJvDMd5Hd14s=";
 
-What's the point of keeping the older versions around if we don't use them?
+Sorry I should have highlighted the 3 lines above these.

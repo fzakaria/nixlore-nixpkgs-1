@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce.thunar: 4.18.7 -> 4.18.8
-Date: Wed, 25 Oct 2023 13:17:43 +0000
-Message-ID: <263338.c1779257165@nixpkgs.nixlore.dev>
-In-Reply-To: <263338@nixpkgs.nixlore.dev>
-References: <263338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluetuith: 0.1.7 -> 0.1.8
+Date: Wed, 25 Oct 2023 13:18:04 +0000
+Message-ID: <263322.merged.1698239884@nixpkgs.nixlore.dev>
+In-Reply-To: <263322@nixpkgs.nixlore.dev>
+References: <263322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263338#issuecomment-1779257165
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263322
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test xfce
+Merged into master as ba93ab9ea8833ca0169853589e78a175a155c52f.

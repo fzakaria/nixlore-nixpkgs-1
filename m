@@ -1,15 +1,19 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "jtrees" <jtrees@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: enable multithreading for `xz` decompression
-Date: Wed, 25 Oct 2023 22:01:45 +0000
-Message-ID: <263446.c1780117686@nixpkgs.nixlore.dev>
-In-Reply-To: <263446@nixpkgs.nixlore.dev>
-References: <263446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helix: 23.05 -> 23.10
+Date: Wed, 25 Oct 2023 22:04:23 +0000
+Message-ID: <263391.c1780120621@nixpkgs.nixlore.dev>
+In-Reply-To: <263391@nixpkgs.nixlore.dev>
+References: <263391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263446#issuecomment-1780117686
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263391#issuecomment-1780120621
+X-GitHub-Login: jtrees
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build tests.stdenv
+Result of `nixpkgs-review pr 263391` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- helix

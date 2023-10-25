@@ -1,15 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: properly wrap ukify by prefixing instead of overwriting PATH
-Date: Wed, 25 Oct 2023 15:07:29 +0000
-Message-ID: <262598.merged.1698246449@nixpkgs.nixlore.dev>
-In-Reply-To: <262598@nixpkgs.nixlore.dev>
-References: <262598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wineWow64Packages.unstable: 8.17 -> 8.20
+Date: Wed, 25 Oct 2023 15:09:55 +0000
+Message-ID: <263016.c1779500670@nixpkgs.nixlore.dev>
+In-Reply-To: <263016@nixpkgs.nixlore.dev>
+References: <263016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262598
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263016#issuecomment-1779500670
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90727298f23aeb952c322b58225c8e25ca68e145.
+> Hmm Darwin patches need updating?…
+
+wine64 or wineWoW64? The latter is known not to build on Darwin. It’s on my list of things to fix, but it’s been a lower priority compared towards making sure the next staging cycle goes smoothly with the LLVM upgrade.
+
+If it’s due to the SDK-related patches, I can look at updating those or just give up and use the 11.0 SDK.

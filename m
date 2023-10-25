@@ -1,15 +1,27 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] julia: upstream build instructions url fix
-Date: Wed, 25 Oct 2023 14:03:53 +0000
-Message-ID: <263324.c1779355315@nixpkgs.nixlore.dev>
-In-Reply-To: <263324@nixpkgs.nixlore.dev>
-References: <263324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] treewide: drop poetry2nix
+Date: Wed, 25 Oct 2023 14:04:00 +0000
+Message-ID: <263308.rc1371829552@nixpkgs.nixlore.dev>
+In-Reply-To: <263308.rc1371788579@nixpkgs.nixlore.dev>
+References: <263308@nixpkgs.nixlore.dev> <263308.rc1371788579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263324#issuecomment-1779355315
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263308#discussion_r1371829552
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good question. I don't have much experience with Julia (though I like it) and my experience with NixOS a couple of months. Thus I guess I won't  be able to do difficult tasks.
+> diff --git a/pkgs/applications/networking/cluster/nixops/unwrapped.nix b/pkgs/applications/networking/cluster/nixops/unwrapped.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +  '';
+> +
+> +  pythonImportsCheck = [ "nixops" ];
+> +
+> +  passthru.tests.nixops = nixosTests.nixops.unstable;
+> +
+> +  meta = with lib; {
+> +    description = "NixOps is a tool for deploying to NixOS machines in a network or cloud";
+
+Fixed.

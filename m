@@ -1,15 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cardboard updates
-Date: Wed, 25 Oct 2023 16:26:39 +0000
-Message-ID: <262428.merged.1698251199@nixpkgs.nixlore.dev>
-In-Reply-To: <262428@nixpkgs.nixlore.dev>
-References: <262428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/incus: init module and tests
+Date: Wed, 25 Oct 2023 16:34:18 +0000
+Message-ID: <262347.rc1372041462@nixpkgs.nixlore.dev>
+In-Reply-To: <262347.rc1367967517@nixpkgs.nixlore.dev>
+References: <262347@nixpkgs.nixlore.dev> <262347.rc1367967517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262428
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262347#discussion_r1372041462
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b2f0db2566071c4f796fce75b5d03794c27990d.
+> diff --git a/nixos/tests/incus/container.nix b/nixos/tests/incus/container.nix
+> @@ -0,0 +1,113 @@
+> [...]
+> +            retry(instance_is_up)
+> +
+> +        assert (
+> +            "MemTotal:         125000 kB"
+> +            == machine.succeed("incus exec container grep -- MemTotal /proc/meminfo").strip()
+> +        )
+> +
+> +        machine.succeed("incus delete -f container")
+
+@adamcstephens Hope you don't mind me tagging you here, just in case you didn't see the last comment

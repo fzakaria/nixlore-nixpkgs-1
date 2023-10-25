@@ -1,42 +1,38 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/cardboard: use `mkPackageOptionMD`
-Date: Wed, 25 Oct 2023 16:46:39 +0000
-Message-ID: <263376@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/cardboard: use `mkPackageOptionMD`
+Date: Wed, 25 Oct 2023 16:46:40 +0000
+Message-ID: <263376.patch.4aca47a369be@nixpkgs.nixlore.dev>
+In-Reply-To: <263376@nixpkgs.nixlore.dev>
+References: <263376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263376/commits/4aca47a369be85bebeb07bef552b648d9284a75e
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixup for #262428
-
-It didn't make sense to me that `cfg.package` could be `null`, and this is probably a better way to handle this option anyway
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263376
-base-commit: 9854418b24074d14eae6c3fd93ae4ce3e992e0e0
+ nixos/modules/programs/wayland/cardboard.nix | 9 +--------
+ 1 file changed, 1 insertion(+), 8 deletions(-)
+
+diff --git a/nixos/modules/programs/wayland/cardboard.nix b/nixos/modules/programs/wayland/cardboard.nix
+index 420efc69ebea..262c698c74ba 100644
+--- a/nixos/modules/programs/wayland/cardboard.nix
++++ b/nixos/modules/programs/wayland/cardboard.nix
+@@ -9,14 +9,7 @@ in
+   options.programs.cardboard = {
+     enable = lib.mkEnableOption (lib.mdDoc "cardboard");
+ 
+-    package = lib.mkOption {
+-      type = with lib.types; nullOr package;
+-      default = pkgs.cardboard;
+-      defaultText = lib.literalExpression "pkgs.cardboard";
+-      description = lib.mdDoc ''
+-        cardboard package to use.
+-      '';
+-    };
++    package = lib.mkPackageOptionMD pkgs "cardboard" { };
+   };
+ 
+   config = lib.mkIf cfg.enable (lib.mkMerge [

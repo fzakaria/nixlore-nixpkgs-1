@@ -1,38 +1,36 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] nixos/sudo-rs: cleanup
-Date: Wed, 25 Oct 2023 23:55:03 +0000
-Message-ID: <263471@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] nixos/release-notes: Tidy-up location of `sudo-rs` link definition
+Date: Wed, 25 Oct 2023 23:55:04 +0000
+Message-ID: <263471.patch.572413151ae4@nixpkgs.nixlore.dev>
+In-Reply-To: <263471@nixpkgs.nixlore.dev>
+References: <263471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263471/commits/572413151ae4710a9258c18e758fccce2b650cce
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Cleanup following #256491 partially reverting #253876 and creating a distinct `sudo-rs` module :
-- simplify switching to sudo-rs to `security.sudo-rs.enable = true;` ;
-- fixed & updated release notes, warned against caveats introduced by #256491 ;
-- removed checks, configuration etc. not necessary since the split.
-
-Also fix a bug: after the split, the sudo-rs module was setting
-`environment.systemPackages = [ sudo ];`.  (The root cause is a bug in the o.g. sudo module,
-but I'll submit a fix separately)
-
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-- [x] Tested, as applicable:
-  - NixOS test `sudo-rs`
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [x] (Module updates) Added a release notes entry if the change is significant
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Presumably introduced when reverting #253876
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263471
-base-commit: 5304b1a4eaee5234751103751c93d0d8533950b2
+ nixos/doc/manual/release-notes/rl-2311.section.md | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index bfeca488d089..16ac84aee82a 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -28,10 +28,10 @@
+   - `root` and `wheel` are not given the ability to set (or preserve)
+     arbitrary environment variables.
+ 
+-- [glibc](https://www.gnu.org/software/libc/) has been updated from version 2.37 to 2.38, see [the release notes](https://sourceware.org/glibc/wiki/Release/2.38) for what was changed.
+-
+ [`sudo-rs`]: https://github.com/memorysafety/sudo-rs/
+ 
++- [glibc](https://www.gnu.org/software/libc/) has been updated from version 2.37 to 2.38, see [the release notes](https://sourceware.org/glibc/wiki/Release/2.38) for what was changed.
++
+ - `linuxPackages_testing_bcachefs` is now soft-deprecated by `linuxPackages_testing`.
+   - Please consider changing your NixOS configuration's `boot.kernelPackages` to `linuxPackages_testing` until a stable kernel with bcachefs support is released.
+ 

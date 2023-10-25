@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coqPackages.extructures: 0.3.1 -> 0.4.0
-Date: Wed, 25 Oct 2023 16:19:16 +0000
-Message-ID: <262791.merged.1698250756@nixpkgs.nixlore.dev>
-In-Reply-To: <262791@nixpkgs.nixlore.dev>
-References: <262791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wineWow64Packages.unstable: 8.17 -> 8.20
+Date: Wed, 25 Oct 2023 16:25:07 +0000
+Message-ID: <263016.c1779638765@nixpkgs.nixlore.dev>
+In-Reply-To: <263016@nixpkgs.nixlore.dev>
+References: <263016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262791
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263016#issuecomment-1779638765
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0540b299093e9b398b06cfb29b53c67b45fff7a7.
+Ah right wow64, should we mark it broken to avoid being startled by ofBorg?

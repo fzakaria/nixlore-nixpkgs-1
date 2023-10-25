@@ -1,19 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.fsspec: 2023.9.1 -> 2023.10.0
-Date: Wed, 25 Oct 2023 22:28:49 +0000
-Message-ID: <262753.r1698343317@nixpkgs.nixlore.dev>
-In-Reply-To: <262753@nixpkgs.nixlore.dev>
-References: <262753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/sudo: bring in line with release notes
+Date: Wed, 25 Oct 2023 22:31:22 +0000
+Message-ID: <262790.c1780146699@nixpkgs.nixlore.dev>
+In-Reply-To: <262790@nixpkgs.nixlore.dev>
+References: <262790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262753#pullrequestreview-1698343317
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262790#issuecomment-1780146699
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: veprbl <veprbl@users.noreply.github.com>
+Done, thanks for the feedback @h7x4 !

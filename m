@@ -1,46 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Exporting Logseq Graphs for Publications Gives EACCESS Error
-Date: Thu, 26 Oct 2023 00:55:30 +0000
-Message-ID: <263480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] axmldec: init at 1.2.0
+Date: Thu, 26 Oct 2023 00:55:41 +0000
+Message-ID: <263474.rc1372454152@nixpkgs.nixlore.dev>
+In-Reply-To: <263474.patch.e3453eac4aa9@nixpkgs.nixlore.dev>
+References: <263474@nixpkgs.nixlore.dev> <263474.patch.e3453eac4aa9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263480
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263474#discussion_r1372454152
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-"Export graph" -> "Export public pages" gives an EACCESS error. This does not occur on other operating systems, and the same issue occurred when my friend tried on her NixOS PC.
+> diff --git a/pkgs/by-name/ax/axmldec/package.nix b/pkgs/by-name/ax/axmldec/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    description = "Stand-alone binary AndroidManifest.xml decoder";
+> +    longDescription = ''
+> +      This tool accepts either a binary or a text XML file and prints the
+> +      decoded XML to the standard output or a file. It also allows you to
+> +      extract the decoded AndroidManifest.xml directly from an APK file.
+> +    '';
+> +    homepage = "https://github.com/ytsutano/axmldec";
+> +    license = licenses.isc;
 
-### Steps To Reproduce
-1. Click "..." in the top right.
-2. Click "Export graph".
-3. Click "Export public pages".
-4. Export wherever you see fit (I used ~/Downloads).
-
-### Expected behavior
-You will get an EACCESS error.
-
-### Screenshots
-![image](https://github.com/NixOS/nixpkgs/assets/95144826/c230884e-9ad5-4d68-af42-13f3332832fb)
-
-### Additional context
-N/A.
-
-### Notify maintainers
-![image](https://github.com/NixOS/nixpkgs/assets/95144826/5eff81f4-3d3a-4a24-aaf7-7b8355cd9e4a)
-
-### Metadata
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.5.7, NixOS, 23.11 (Tapir), 23.11.20231019.7c9cc5a`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.1`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/263480
+Add a mainProgram entry.

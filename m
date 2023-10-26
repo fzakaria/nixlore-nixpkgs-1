@@ -1,51 +1,49 @@
-From: "K900" <me@0upti.me>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/acme: fix assertion, add actual values to message
-Date: Thu, 26 Oct 2023 09:14:19 +0000
-Message-ID: <263543.patch.76f5f61619b0@nixpkgs.nixlore.dev>
-In-Reply-To: <263543@nixpkgs.nixlore.dev>
-References: <263543@nixpkgs.nixlore.dev>
+Subject: Build failure: python311Packages.pyscf
+Date: Thu, 26 Oct 2023 09:17:30 +0000
+Message-ID: <263544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263543/commits/76f5f61619b03e5ed04cf1e69ef513350cef9244
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263544
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/security/acme/default.nix | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+### Steps To Reproduce
 
-diff --git a/nixos/modules/security/acme/default.nix b/nixos/modules/security/acme/default.nix
-index 186e6bb24de9..932bf3e79115 100644
---- a/nixos/modules/security/acme/default.nix
-+++ b/nixos/modules/security/acme/default.nix
-@@ -938,13 +938,10 @@ in {
-             and remove the wildcard from the path.
-           '';
-         }
--        {
--          assertion = lib.length (lib.filter (x: x != null) [
--            data.dnsProvider
--            data.webroot
--            data.listenHTTP
--            data.s3Bucket
--          ]) != 1;
-+        (let exclusiveAttrs = {
-+          inherit (data) dnsProvider webroot listenHTTP s3Bucket;
-+        }; in {
-+          assertion = lib.length (lib.filter (x: x != null) (builtins.attrValues exclusiveAttrs)) == 1;
-           message = ''
-             Exactly one of the options
-             `security.acme.certs.${cert}.dnsProvider`,
-@@ -952,8 +949,9 @@ in {
-             `security.acme.certs.${cert}.listenHTTP` and
-             `security.acme.certs.${cert}.s3Bucket`
-             is required.
-+            Current values: ${(lib.generators.toPretty {} exclusiveAttrs)}.
-           '';
--        }
-+        })
-         {
-           assertion = all (hasSuffix "_FILE") (attrNames data.credentialFiles);
-           message = ''
+Steps to reproduce the behavior:
+1. build `nix-build -A python311Packages.pyscf`
+
+### Build log
+```
+======================================================================
+ERROR: test suite for <module 'test_molden' from '/build/source/pyscf/tools/test/test_molden.py'>
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/nix/store/ms6bibg17ybs8gd7a9xmdbh38cm130kv-python3.11-nose-1.3.7/lib/python3.11/site-packages/nose/suite.py", line 209, in run
+    self.setUp()
+  File "/nix/store/ms6bibg17ybs8gd7a9xmdbh38cm130kv-python3.11-nose-1.3.7/lib/python3.11/site-packages/nose/suite.py", line 292, in setUp
+    self.setupContext(ancestor)
+  File "/nix/store/ms6bibg17ybs8gd7a9xmdbh38cm130kv-python3.11-nose-1.3.7/lib/python3.11/site-packages/nose/suite.py", line 315, in setupContext
+    try_run(context, names)
+  File "/nix/store/ms6bibg17ybs8gd7a9xmdbh38cm130kv-python3.11-nose-1.3.7/lib/python3.11/site-packages/nose/util.py", line 453, in try_run
+    inspect.getargspec(func)
+    ^^^^^^^^^^^^^^^^^^
+AttributeError: module 'inspect' has no attribute 'getargspec'
+
+----------------------------------------------------------------------
+```
+See https://hydra.nixos.org/build/238978230
+
+### Additional context
+Broke 3 days ago, [Hydra diff](https://hydra.nixos.org/api/scmdiff?rev2=8dfad603247387df1df4826b8bea58efc5d012d8&uri=https%3A%2F%2Fgithub.com%2FNixOS%2Fnixpkgs.git&branch=&type=git&rev1=2caca43de3d3e678a0d2873fa12abdb845eae585)
+
+(also broken for python-3.10 and x86_64-darwin, probably here https://github.com/NixOS/nixpkgs/pull/262332)
+
+### Notify maintainers
+
+@sheepforce
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/263544

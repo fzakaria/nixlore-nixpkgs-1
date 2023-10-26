@@ -1,135 +1,59 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] beets-unstable: unstable-2023-07-05 -> unstable-2023-10-26
-Date: Thu, 26 Oct 2023 21:04:53 +0000
-Message-ID: <263650.patch.1772a2ac206a@nixpkgs.nixlore.dev>
-In-Reply-To: <263650@nixpkgs.nixlore.dev>
-References: <263650@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.sqids: 0.3.0 -> 0.4.0
+Date: Thu, 26 Oct 2023 21:08:16 +0000
+Message-ID: <263651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263650/commits/1772a2ac206a9c4b6f293128fac626895074481f
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263651
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/audio/beets/default.nix            | 22 ++++-----
- ...nstable-bash-completion-always-print.patch | 46 ++++++++++---------
- 2 files changed, 34 insertions(+), 34 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/audio/beets/default.nix b/pkgs/tools/audio/beets/default.nix
-index c6b99978fe38..c78ccced9a80 100644
---- a/pkgs/tools/audio/beets/default.nix
-+++ b/pkgs/tools/audio/beets/default.nix
-@@ -62,29 +62,27 @@ lib.makeExtensible (self: {
- 
-   beets-unstable = callPackage ./common.nix {
-     inherit python3Packages;
--    version = "unstable-2023-07-05";
-+    version = "unstable-2023-10-26";
-     src = fetchFromGitHub {
-       owner = "beetbox";
-       repo = "beets";
--      rev = "9481402b3c20739ca0b879d19adbfca22ccd6a44";
--      hash = "sha256-AKmozMNVchysoQcUWd90Ic6bQBKQgylVn0E3i85dGb8=";
-+      rev = "6655760732100f5387fad2d2890c015ee5039981";
-+      hash = "sha256-Nz9BHtacYpJMLmB3f9WFg6GvMa+BuUhiNbJ9cyannek=";
-     };
-     extraPatches = [
-       # Bash completion fix for Nix
-       ./patches/unstable-bash-completion-always-print.patch
--      # Pillow 10 compatibility fix, see:
--      # https://github.com/beetbox/beets/pull/4868
--      (fetchpatch {
--        url = "https://github.com/beetbox/beets/commit/c2118a8b9cd8c9c91135c6e178830b89b40867be.patch";
--        hash = "sha256-HWf940WrF10Jnu9iyoHovFDcvj9LY8p7zIlJg1TfKxQ=";
--        # Doesn't apply on this file, and it we don't care.
--        excludes = [ "docs/changelog.rst" ];
--      })
-     ];
-     pluginOverrides = {
--      # unstable has a new plugin, so we register it here.
-+      # unstable has new plugins, so we register them here.
-       limit = { builtin = true; };
-+      substitute = { builtin = true; };
-+      advancedrewrite = { builtin = true; };
-+      autobpm = { builtin = true; };
-     };
-+    extraNativeBuildInputs = [
-+      python3Packages.pydata-sphinx-theme
-+    ];
-   };
- 
-   alternatives = callPackage ./plugins/alternatives.nix { beets = self.beets-minimal; };
-diff --git a/pkgs/tools/audio/beets/patches/unstable-bash-completion-always-print.patch b/pkgs/tools/audio/beets/patches/unstable-bash-completion-always-print.patch
-index 395f40f92c98..96b175117572 100644
---- a/pkgs/tools/audio/beets/patches/unstable-bash-completion-always-print.patch
-+++ b/pkgs/tools/audio/beets/patches/unstable-bash-completion-always-print.patch
-@@ -1,34 +1,36 @@
--diff --git a/beets/ui/commands.py b/beets/ui/commands.py
--index 1377ad0c..e178eeae 100755
----- a/beets/ui/commands.py
--+++ b/beets/ui/commands.py
--@@ -1831,20 +1831,6 @@ default_commands.append(config_cmd)
-+diff --git i/beets/ui/commands.py w/beets/ui/commands.py
-+index ad4f7821..5077191d 100755
-+--- i/beets/ui/commands.py
-++++ w/beets/ui/commands.py
-+@@ -2381,22 +2381,6 @@ default_commands.append(config_cmd)
-  def print_completion(*args):
-      for line in completion_script(default_commands + plugins.commands()):
--         print_(line, end='')
-+         print_(line, end="")
- -    if not any(os.path.isfile(syspath(p)) for p in BASH_COMPLETION_PATHS):
---        log.warning('Warning: Unable to find the bash-completion package. '
---                    'Command line completion might not work.')
-+-        log.warning(
-+-            "Warning: Unable to find the bash-completion package. "
-+-            "Command line completion might not work."
-+-        )
- -
- -
- -BASH_COMPLETION_PATHS = [
---    b'/etc/bash_completion',
---    b'/usr/share/bash-completion/bash_completion',
---    b'/usr/local/share/bash-completion/bash_completion',
-+-    b"/etc/bash_completion",
-+-    b"/usr/share/bash-completion/bash_completion",
-+-    b"/usr/local/share/bash-completion/bash_completion",
- -    # SmartOS
---    b'/opt/local/share/bash-completion/bash_completion',
-+-    b"/opt/local/share/bash-completion/bash_completion",
- -    # Homebrew (before bash-completion2)
---    b'/usr/local/etc/bash_completion',
-+-    b"/usr/local/etc/bash_completion",
- -]
-  
-  
-  def completion_script(commands):
--diff --git a/test/test_ui.py b/test/test_ui.py
--index f66917dc..f3d934c6 100644
----- a/test/test_ui.py
--+++ b/test/test_ui.py
--@@ -1310,12 +1310,7 @@ class CompletionTest(_common.TestCase, TestHelper):
--                                   stdout=subprocess.PIPE, env=env)
-+diff --git i/test/test_ui.py w/test/test_ui.py
-+index cae86148..faf266a8 100644
-+--- i/test/test_ui.py
-++++ w/test/test_ui.py
-+@@ -1434,12 +1434,7 @@ class CompletionTest(_common.TestCase, TestHelper):
-+         )
-  
-          # Load bash_completion library.
- -        for path in commands.BASH_COMPLETION_PATHS:
-@@ -36,8 +38,8 @@ index f66917dc..f3d934c6 100644
- -                bash_completion = path
- -                break
- -        else:
---            self.skipTest('bash-completion script not found')
--+        self.skipTest('bash-completion script not found')
-+-            self.skipTest("bash-completion script not found")
-++        self.skipTest("bash-completion script not found")
-          try:
--             with open(util.syspath(bash_completion), 'rb') as f:
-+             with open(util.syspath(bash_completion), "rb") as f:
-                  tester.stdin.writelines(f)
+Also do minor cleanup e.g. "doCheck" is implicitly set by default for Python packages.
+
+https://github.com/sqids/sqids-python/blob/9159badbcb4e9c141fe73a8264d345b6527e0879/CHANGELOG.md#changelog
+
+> * Use double underscore convention to specify private methods
+> * Separate single module into a package for better readability
+> *  Add PEP 561 compatible type hints
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+----
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.sqids
+- python310Packages.sqids.dist
+- python311Packages.sqids
+- python311Packages.sqids.dist
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/263651
+base-commit: dd83f9de26ff7c0326468b659ea4729fa5cf6262

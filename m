@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cairo: fix cross
-Date: Thu, 26 Oct 2023 08:38:54 +0000
-Message-ID: <263423.c1780666557@nixpkgs.nixlore.dev>
-In-Reply-To: <263423@nixpkgs.nixlore.dev>
-References: <263423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add myself as maintainer for packages wrote by orhun
+Date: Thu, 26 Oct 2023 08:39:59 +0000
+Message-ID: <263533.c1780668245@nixpkgs.nixlore.dev>
+In-Reply-To: <263533@nixpkgs.nixlore.dev>
+References: <263533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263423#issuecomment-1780666557
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263533#issuecomment-1780668245
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not a mass rebuild for Hydra, so I suppose we can leave a while for feedback.
+Not going to self-merge as this for at least two days. @figsoda please merge if you approve. PS: @orhun is sitting next to me and watching this :laughing:

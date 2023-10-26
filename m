@@ -1,26 +1,29 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages.invidious: unstable-2022-11-28 -> 0.2.6
-Date: Thu, 26 Oct 2023 22:44:38 +0000
-Message-ID: <262561.r1700745906@nixpkgs.nixlore.dev>
-In-Reply-To: <262561@nixpkgs.nixlore.dev>
-References: <262561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pyprland: init at 1.4.1
+Date: Thu, 26 Oct 2023 22:53:50 +0000
+Message-ID: <263010.rc1373901421@nixpkgs.nixlore.dev>
+In-Reply-To: <263010.patch.6530f35f4e74@nixpkgs.nixlore.dev>
+References: <263010@nixpkgs.nixlore.dev> <263010.patch.6530f35f4e74@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262561#pullrequestreview-1700745906
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263010#discussion_r1373901421
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/py/pyprland/package.nix b/pkgs/by-name/py/pyprland/package.nix
+> @@ -0,0 +1,30 @@
+> +{ lib, fetchFromGitHub, python3Packages }:
+> +
+> +python3Packages.buildPythonApplication rec {
+> +  pname = "pyprland";
+> +  version = "1.4.1";
+> +  format = "pyproject";
+> +
 
-sorry i forgot to mention you should add `updateScript` to `passthru` so this will automatically be updated by our bot, like so:
+```suggestion
+
+  disabled = python3Packages.pythonOlder "3.10";
 
 ```
-passthru = {
-  updateScript = addonUpdateScript {
-    attrPath = "kodi.packages.arrow";
-  };
-};
-```
-aside from that all good to go

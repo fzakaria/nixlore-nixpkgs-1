@@ -1,41 +1,48 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "Timothy DeHerrera" <tim@nrdxp.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ardour: 8.0 -> 8.1
-Date: Thu, 26 Oct 2023 22:40:19 +0000
-Message-ID: <263663@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ardour: 8.0 -> 8.1
+Date: Thu, 26 Oct 2023 22:40:20 +0000
+Message-ID: <263663.patch.5890b707b2df@nixpkgs.nixlore.dev>
+In-Reply-To: <263663@nixpkgs.nixlore.dev>
+References: <263663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263663/commits/5890b707b2df0ebdf6c067f89d809b7f1631da0d
 X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Also allows the package to again be built with local libraries, since the upstream issues blocking that are now resolved.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263663
-base-commit: 891a9ea22ba6261165dfbce1716ceecd965ec914
+ pkgs/applications/audio/ardour/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/audio/ardour/default.nix b/pkgs/applications/audio/ardour/default.nix
+index a0ca97a580ff..51b6b44ebf25 100644
+--- a/pkgs/applications/audio/ardour/default.nix
++++ b/pkgs/applications/audio/ardour/default.nix
+@@ -59,14 +59,14 @@
+ }:
+ stdenv.mkDerivation rec {
+   pname = "ardour";
+-  version = "8.0";
++  version = "8.1";
+ 
+   # We can't use `fetchFromGitea` here, as attempting to fetch release archives from git.ardour.org
+   # result in an empty archive. See https://tracker.ardour.org/view.php?id=7328 for more info.
+   src = fetchgit {
+     url = "git://git.ardour.org/ardour/ardour.git";
+     rev = version;
+-    hash = "sha256-ZL8aTq2OsCWwLUUx5XYbH4eRN+Xz+oMAj9IS07RfTag=";
++    hash = "sha256-T1o1E5+974dNUwEFW/Pw0RzbGifva2FdJPrCusWMk0E=";
+   };
+ 
+   bundledContent = fetchzip {
+@@ -198,7 +198,7 @@ stdenv.mkDerivation rec {
+     '';
+     homepage = "https://ardour.org/";
+     license = licenses.gpl2Plus;
+-    mainProgram = "ardour7";
++    mainProgram = "ardour8";
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ goibhniu magnetophon mitchmindtree ];
+   };

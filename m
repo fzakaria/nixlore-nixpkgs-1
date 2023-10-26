@@ -1,35 +1,51 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warzone2100: fix build against curl-8.4
-Date: Thu, 26 Oct 2023 10:05:12 +0000
-Message-ID: <263450.r1699213252@nixpkgs.nixlore.dev>
-In-Reply-To: <263450@nixpkgs.nixlore.dev>
-References: <263450@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] butler: build with go_1_20
+Date: Thu, 26 Oct 2023 10:09:55 +0000
+Message-ID: <263551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263450#pullrequestreview-1699213252
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263551
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Description of changes
 
-it builds fine but wouldn't start from wayland/sway with nvidia card (for a datapoint) 
-```
-➜ warzone2100 
-warning: queue 0x1a52010 destroyed while proxies still attached:
-  wl_registry@28 still attached
-xkbcommon: ERROR: Couldn't read Compose file /nix/store/b6yspa0filw7fvfabbjfpi2z5k4igv1a-libX11-1.8.7/share/X11/locale/: No such device
-info    |12:04:10: [wzChangeFullscreenDisplayMode:2058] Changing fullscreen mode to [0] 0x0
-info    |12:04:10: [wzChangeFullscreenDisplayMode:2097] Getting desktop display mode
-fatal   |12:04:10: [createGLContext:185] OpenGL initialization did not give double buffering! (0)
-fatal   |12:04:10: [createGLContext:186] Double buffering is required for this game!
-error   |12:04:10: [_initialize:2097] Failed to create OpenGL context
-fatal   |12:04:10: [wzMainScreenSetup:3132] gfx_api::context::get().initialize failed for backend: opengl
-warning: queue 0x1a62d50 destroyed while proxies still attached:
-  zwp_linux_dmabuf_feedback_v1@38 still attached
-  zwp_linux_dmabuf_feedback_v1@31 still attached
-  zwp_linux_dmabuf_v1@32 still attached
-```
+Build failing since https://github.com/NixOS/nixpkgs/pull/254878.
+Reported upstream on https://github.com/itchio/butler/issues/256.
 
-Reviewed-by: teto <teto@users.noreply.github.com>
+Some notes that are out of scope:
+Itch itself has also regressed from the latest staging, and it still doesn't work:
+```
+[2420:1026/115924.099013:FATAL:gpu_data_manager_impl_private.cc(445)] GPU process isn't usable. Goodbye.
+```
+#248321 fixes it, but... it's using a beta.
+(And `--disable-gpu-sandbox` still isn't enough, the application opens, but it's just a black screen)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/263551
+base-commit: d5c551953e54874194a1e9f04bd03a19bf022804

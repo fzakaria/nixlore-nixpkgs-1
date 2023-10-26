@@ -1,42 +1,45 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] make-derivation.nix: lib.warn if drv.__spliced missing
-Date: Thu, 26 Oct 2023 07:04:43 +0000
-Message-ID: <263082.rc1372682347@nixpkgs.nixlore.dev>
-In-Reply-To: <263082.rc1372381784@nixpkgs.nixlore.dev>
-References: <263082@nixpkgs.nixlore.dev> <263082.rc1372381784@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] bind: support service reload and config in /etc
+Date: Thu, 26 Oct 2023 07:10:27 +0000
+Message-ID: <263517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263082#discussion_r1372682347
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263517
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/cracklib/default.nix b/pkgs/development/libraries/cracklib/default.nix
-> @@ -15,7 +16,7 @@ stdenv.mkDerivation rec {
->      hash = "sha256-yosEmjwtOyIloejRXWE3mOvHSOOVA4jtomlN5Qe6YCA=";
->    };
->  
-> -  nativeBuildInputs = lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) buildPackages.cracklib;
-> +  nativeBuildInputs = lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) cracklib;
+## Description of changes
 
-If this is what you mean, then yes, that would be an improvement (let's put it in a separate PR though -- one thing at a time).
+- Bind configuration symlinked from `/nix/store` to `/etc/bind/named.conf` for service unit file
+- Bind daemon handles rebuilds correctly by reloading
+- Added additional test logic for reload case
+- And added myself as a maintainer of the `nixosTests.bind`
 
-```diff
-diff --git a/pkgs/development/libraries/cracklib/default.nix b/pkgs/development/libraries/cracklib/default.nix
-index ba5d96a95182..defdb2965173 100644
---- a/pkgs/development/libraries/cracklib/default.nix
-+++ b/pkgs/development/libraries/cracklib/default.nix
-@@ -15,10 +15,10 @@ stdenv.mkDerivation rec {
-     hash = "sha256-yosEmjwtOyIloejRXWE3mOvHSOOVA4jtomlN5Qe6YCA=";
-   };
+## Things done
 
--  nativeBuildInputs = lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) buildPackages.cracklib;
-+  nativeBuildInputs = lib.optional (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) buildPackages.cracklib;
-   buildInputs = [ zlib gettext ];
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
--  postPatch = lib.optionalString (stdenv.hostPlatform == stdenv.buildPlatform) ''
-+  postPatch = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     chmod +x util/cracklib-format
-     patchShebangs util
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/263517
+base-commit: 396306d5cea9bacfb2b03c7bfce23a8746c6f338

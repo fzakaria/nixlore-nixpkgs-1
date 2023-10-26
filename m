@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: retroarch-with-cores
-Date: Thu, 26 Oct 2023 22:57:15 +0000
-Message-ID: <263507.closed.1698361035@nixpkgs.nixlore.dev>
-In-Reply-To: <263507@nixpkgs.nixlore.dev>
-References: <263507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser: 13.0 -> 13.0.1
+Date: Thu, 26 Oct 2023 23:00:20 +0000
+Message-ID: <263399.merged.1698361220@nixpkgs.nixlore.dev>
+In-Reply-To: <263399@nixpkgs.nixlore.dev>
+References: <263399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263507
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263399
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 32f833debd53e7f4e409561a5eae46eca1ca8775.

@@ -1,34 +1,33 @@
-From: "tu-maurice" <tu-maurice@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opkg: Fix localstatedir and sysconfdir
-Date: Thu, 26 Oct 2023 09:10:05 +0000
-Message-ID: <263542.patch.81d3b089dd5b@nixpkgs.nixlore.dev>
-In-Reply-To: <263542@nixpkgs.nixlore.dev>
-References: <263542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: enable multithreading for `xz` decompression
+Date: Thu, 26 Oct 2023 09:11:05 +0000
+Message-ID: <263446.c1780719001@nixpkgs.nixlore.dev>
+In-Reply-To: <263446@nixpkgs.nixlore.dev>
+References: <263446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263542/commits/81d3b089dd5b80240674724167f7657c451bad71
-X-GitHub-Login: tu-maurice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263446#issuecomment-1780719001
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/opkg/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> I don't think `xz` can automatically use multiple threads for *de*compression. Compression can be multithreaded, but decompression is multithreaded only if the archive was specially prepared for this.
 
-diff --git a/pkgs/tools/package-management/opkg/default.nix b/pkgs/tools/package-management/opkg/default.nix
-index f62e6e246f69..49e044323cc8 100644
---- a/pkgs/tools/package-management/opkg/default.nix
-+++ b/pkgs/tools/package-management/opkg/default.nix
-@@ -38,6 +38,11 @@ stdenv.mkDerivation rec {
-     libxml2
-   ];
- 
-+  configureFlags = [
-+    "--sysconfdir=/etc"
-+    "--localstatedir=/var"
-+  ];
-+
-   meta = with lib; {
-     description = "A lightweight package management system based upon ipkg";
-     homepage = "https://git.yoctoproject.org/cgit/cgit.cgi/opkg/";
+You phrase this like there is some extremely obscure and hidden option needed when compressing needed, that no one uses.
+The chromium tarball certainly is able to decompress multi-threaded, and I would be very much surprised if similarly big tarballs don't do the same.
+Especially considering, that this significantly speeds up compression as well -- because, oh well, multi-threading.
+
+Additionally, there is, from what I can tell, no penalty if you pass a non-multi-threaded tarball to `xz` in multi-threaded mode. Instead of crashing or doing something unwanted, `xz` will simply fall back to the single-threaded mode.
+
+
+> I carry the following patch locally to `chromium` for exactly this reason:
+
+I've been told you don't use `cache.nixos.org`.
+Your patch won't work on `hydra.nixos.org`, due to its current output limit of 3 GB.
+Your approach will shoot over that by more than 10 times.
+
+Furthermore, your patch no longer works, due to recent changes.
+See #261285.
+
+Running `xz` in multi-threaded-mode does however increase memory usage while decompressing, compared to single-threaded-mode.

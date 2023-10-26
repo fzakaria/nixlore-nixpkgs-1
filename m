@@ -1,42 +1,30 @@
-From: "jtbx" <jtbx@users.noreply.github.com>
+From: "Jeremy" <jtbx@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sauerbraten: add meta.homepage
-Date: Thu, 26 Oct 2023 04:13:27 +0000
-Message-ID: <263503@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sauerbraten: add meta.homepage
+Date: Thu, 26 Oct 2023 04:13:28 +0000
+Message-ID: <263503.patch.c3834e7bd6ee@nixpkgs.nixlore.dev>
+In-Reply-To: <263503@nixpkgs.nixlore.dev>
+References: <263503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263503/commits/c3834e7bd6eec156d9920abdb43fae1ab49bb6e4
 X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Added `meta.homepage` attribute. The site does not use https so we have to use http.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263503
-base-commit: 77ed358e3d7945116cd0641d10928b5ee14c4db1
+ pkgs/games/sauerbraten/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/games/sauerbraten/default.nix b/pkgs/games/sauerbraten/default.nix
+index 0e9a782403c6..e2365f9ad2de 100644
+--- a/pkgs/games/sauerbraten/default.nix
++++ b/pkgs/games/sauerbraten/default.nix
+@@ -66,6 +66,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "A free multiplayer & singleplayer first person shooter, the successor of the Cube FPS";
++    homepage = "http://sauerbraten.org";
+     maintainers = with maintainers; [ raskin ajs124 ];
+     mainProgram = "sauerbraten_client";
+     hydraPlatforms =

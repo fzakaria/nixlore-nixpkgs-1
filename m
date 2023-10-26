@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] curl: fix build failures due to needing to propagate frameworks
-Date: Thu, 26 Oct 2023 15:27:17 +0000
-Message-ID: <263598.c1781353526@nixpkgs.nixlore.dev>
-In-Reply-To: <263598@nixpkgs.nixlore.dev>
-References: <263598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eza: 0.15.0 -> 0.15.1
+Date: Thu, 26 Oct 2023 15:31:02 +0000
+Message-ID: <263572.rc1373366231@nixpkgs.nixlore.dev>
+In-Reply-To: <263572.rc1373360419@nixpkgs.nixlore.dev>
+References: <263572@nixpkgs.nixlore.dev> <263572.rc1373360419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263598#issuecomment-1781353526
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263572#discussion_r1373366231
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, I fully trust you on this @reckenrode !
+> diff --git a/pkgs/by-name/ez/eza/package.nix b/pkgs/by-name/ez/eza/package.nix
+> @@ -17,13 +17,13 @@
+> [...]
+>      owner = "eza-community";
+>      repo = "eza";
+>      rev = "v${version}";
+> -    hash = "sha256-52vBN/EdO0R2Lt/Iv33Odl437I8kgUhxXwtUuiaAcAU=";
+> +    hash = "sha256-GovkmMjxHWP9nl0z1LwQrIgT6TkMaYY1wEwAABAYNK0=";
+>    };
+>  
+>    cargoHash = "sha256-j6FsI6FpBXtaNcVDY84UBcqifXuJxBRW5Gdln8pq7Iw=";
+
+Investigating

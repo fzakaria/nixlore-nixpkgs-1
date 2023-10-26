@@ -1,27 +1,27 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] benchexec: init at 3.21
-Date: Thu, 26 Oct 2023 14:44:31 +0000
-Message-ID: <263375.rc1373299006@nixpkgs.nixlore.dev>
-In-Reply-To: <263375.rc1372193922@nixpkgs.nixlore.dev>
-References: <263375@nixpkgs.nixlore.dev> <263375.rc1372193922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mstflint: 4.17 -> 4.26
+Date: Thu, 26 Oct 2023 14:48:25 +0000
+Message-ID: <263149.rc1373304915@nixpkgs.nixlore.dev>
+In-Reply-To: <263149.rc1373236844@nixpkgs.nixlore.dev>
+References: <263149@nixpkgs.nixlore.dev> <263149.rc1373236844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263375#discussion_r1373299006
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263149#discussion_r1373304915
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/benchexec.nix b/nixos/modules/programs/benchexec.nix
-> @@ -0,0 +1,59 @@
+> diff --git a/pkgs/tools/misc/mstflint/default.nix b/pkgs/tools/misc/mstflint/default.nix
+> @@ -4,23 +4,84 @@
 > [...]
-> +    assertions = map
-> +      (user: {
-> +        assertion = config.users.users ? ${user};
-> +        message = ''
-> +          The user '${user}' intends to use BenchExec (via `${opt.users}`), but is not configured via `${options.users.users}`.
-> +        '';
-> +      })
-> +      cfg.users;
+> +      --replace \
+> +      'exec $PYTHON_EXEC $SCRIPT_PATH "$@"' \
+> +      'export PATH=$PATH:${lib.makeBinPath [ (placeholder "out") pciutils busybox]}; exec ${python3}/bin/python3 $SCRIPT_PATH "$@"'
+> +  '';
+> +
+> +  configureFlags = [
+> +    "--enable-xml2"
+> +  ] ++ lib.optional (!minimalBuild) [
 
-Mutable users are now supported by adding their UID (as an integer) to `programs.benchexec.users`.
+Fair point. I'd like to use the minimal version myself downstream, but can also override there.

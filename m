@@ -1,17 +1,23 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ddclient: 3.11.0 -> 3.11.1
-Date: Thu, 26 Oct 2023 20:32:29 +0000
-Message-ID: <263440.r1700598202@nixpkgs.nixlore.dev>
-In-Reply-To: <263440@nixpkgs.nixlore.dev>
-References: <263440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser: 13.0 -> 13.0.1
+Date: Thu, 26 Oct 2023 20:43:33 +0000
+Message-ID: <263399.c1781868577@nixpkgs.nixlore.dev>
+In-Reply-To: <263399@nixpkgs.nixlore.dev>
+References: <263399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263440#pullrequestreview-1700598202
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263399#issuecomment-1781868577
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+LGTM and seems to work fine.
 
-Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
+(For the future, maybe put the URL to the release notes in the commit message. It is nice to reference them in the PR description, but the important information should be IMO in the commit message.)
+
+Result of `nixpkgs-review pr 263399` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- tor-browser

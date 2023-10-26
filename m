@@ -1,41 +1,44 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/wyoming-faster-whisper: update model enum
-Date: Thu, 26 Oct 2023 13:57:01 +0000
-Message-ID: <263596.patch.b501176d83f3@nixpkgs.nixlore.dev>
-In-Reply-To: <263596@nixpkgs.nixlore.dev>
-References: <263596@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.edk2-pytool-library: 0.19.1 -> 0.19.2
+Date: Thu, 26 Oct 2023 14:03:13 +0000
+Message-ID: <263597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263596/commits/b501176d83f30f044aadb562df66487c84d4e8e8
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263597
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The medium model was never provided due to its extensive size.
----
- nixos/modules/services/audio/wyoming/faster-whisper.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Diff: https://github.com/tianocore/edk2-pytool-library/compare/v0.19.1...v0.19.2
 
-diff --git a/nixos/modules/services/audio/wyoming/faster-whisper.nix b/nixos/modules/services/audio/wyoming/faster-whisper.nix
-index 1fb67ecfe506..205e05f2ed17 100644
---- a/nixos/modules/services/audio/wyoming/faster-whisper.nix
-+++ b/nixos/modules/services/audio/wyoming/faster-whisper.nix
-@@ -37,6 +37,9 @@ in
-             enable = mkEnableOption (mdDoc "Wyoming faster-whisper server");
- 
-             model = mkOption {
-+              # Intersection between available and referenced models here:
-+              # https://github.com/rhasspy/models/releases/tag/v1.0
-+              # https://github.com/rhasspy/rhasspy3/blob/wyoming-v1/programs/asr/faster-whisper/server/wyoming_faster_whisper/download.py#L17-L27
-               type = enum [
-                 "tiny"
-                 "tiny-int8"
-@@ -44,7 +47,6 @@ in
-                 "base-int8"
-                 "small"
-                 "small-int8"
--                "medium"
-                 "medium-int8"
-               ];
-               default = "tiny-int8";
+Changelog: https://github.com/tianocore/edk2-pytool-library/releases/tag/v0.19.2
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/263597
+base-commit: b04cb5bbf78a37c9065c286c644caa13821830a1

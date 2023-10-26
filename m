@@ -1,23 +1,17 @@
-From: "kjeremy" <kjeremy@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] make-derivation.nix: lib.warn if drv.__spliced missing
-Date: Thu, 26 Oct 2023 12:29:51 +0000
-Message-ID: <263082.rc1373090984@nixpkgs.nixlore.dev>
-In-Reply-To: <263082.rc1372381784@nixpkgs.nixlore.dev>
-References: <263082@nixpkgs.nixlore.dev> <263082.rc1372381784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtiofsd: enable debug info
+Date: Thu, 26 Oct 2023 12:32:14 +0000
+Message-ID: <263425.r1699512016@nixpkgs.nixlore.dev>
+In-Reply-To: <263425@nixpkgs.nixlore.dev>
+References: <263425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263082#discussion_r1373090984
-X-GitHub-Login: kjeremy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263425#pullrequestreview-1699512016
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/cracklib/default.nix b/pkgs/development/libraries/cracklib/default.nix
-> @@ -15,7 +16,7 @@ stdenv.mkDerivation rec {
->      hash = "sha256-yosEmjwtOyIloejRXWE3mOvHSOOVA4jtomlN5Qe6YCA=";
->    };
->  
-> -  nativeBuildInputs = lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) buildPackages.cracklib;
-> +  nativeBuildInputs = lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) cracklib;
+Approved.
 
-This goes against your comment below about using `buildPackages` in `nativeBuildInputs`.
+Reviewed-by: astro <astro@users.noreply.github.com>

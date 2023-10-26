@@ -1,52 +1,54 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] curl: propagate Darwin frameworks
-Date: Thu, 26 Oct 2023 14:09:23 +0000
-Message-ID: <263598.patch.028534b7d43b@nixpkgs.nixlore.dev>
-In-Reply-To: <263598@nixpkgs.nixlore.dev>
-References: <263598@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix FreeCAD with Python 3.11
+Date: Thu, 26 Oct 2023 14:11:09 +0000
+Message-ID: <263599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263598/commits/028534b7d43b40e6f82e45d0b850164803c10959
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263599
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`libcurl.la` and `curl-config --static-libs` both include the frameworks
-curl needs to link, so propgate them in case dependents don’t include
-those frameworks in their build inputs. This fixes building Nix and
-probably other things (like netcdf).
----
- pkgs/tools/networking/curl/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
-index ad7cac085b4b..48bf59e25266 100644
---- a/pkgs/tools/networking/curl/default.nix
-+++ b/pkgs/tools/networking/curl/default.nix
-@@ -64,11 +64,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   strictDeps = true;
- 
--  buildInputs = lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
--    CoreFoundation
--    CoreServices
--    SystemConfiguration
--  ]);
-   nativeBuildInputs = [ pkg-config perl ];
- 
-   # Zlib and OpenSSL must be propagated because `libcurl.la' contains
-@@ -91,7 +86,12 @@ stdenv.mkDerivation (finalAttrs: {
-     optional wolfsslSupport wolfssl ++
-     optional rustlsSupport rustls-ffi ++
-     optional zlibSupport zlib ++
--    optional zstdSupport zstd;
-+    optional zstdSupport zstd ++
-+    optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
-+      CoreFoundation
-+      CoreServices
-+      SystemConfiguration
-+    ]);
- 
-   # for the second line see https://curl.haxx.se/mail/tracker-2014-03/0087.html
-   preConfigure = ''
+FreeCAD is pedantic about the source of its python packages. It has been unsetting the PYTHONPATH environment variable for some time. With the recent support for Python 3.11 they are initializing the Python environment using an "isolated" configuration. That means our previous
+    approach of removing the `putenv` line from the MainGui doesn't cut it
+    anymore. In this commit I'm replacing the isolated configuration with
+    a regular configuration. This means that FreeCAD will again pickup our
+    PYTHONPATH.
+
+An alternative approach would have been to pass each of our (runtime)
+    python dependencies with the `-P` argument to the FreeCAD binary
+    using (yet another) wrapper.
+
+Perhaps the best approach, one that I might explore, is to figure out
+    where FreeCAD usually expects the python dependencies to be. It might
+    be that we can just symlink them into the package itself. One escape
+    hatch that has been there for a while but hasn't been used (by us at
+    least) is the `VIRTUAL_ENV` environment variable. We could provide an
+    environment to the binary and get away without patching the source
+    code. This requires some (new) machinery to produce virtualenv-alike
+    folders.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/263599
+base-commit: 8a897821fedef13ad8a87b56bd53e634d46b0648

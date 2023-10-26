@@ -1,40 +1,126 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] distribution: init at 3.0.0
-Date: Thu, 26 Oct 2023 08:56:33 +0000
-Message-ID: <263539@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] distribution: init at 3.0.0
+Date: Thu, 26 Oct 2023 08:56:34 +0000
+Message-ID: <263539.patch.0eae72d19df0@nixpkgs.nixlore.dev>
+In-Reply-To: <263539@nixpkgs.nixlore.dev>
+References: <263539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263539/commits/0eae72d19df0f12431c297c61459e03e15524bfb
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263539
-base-commit: 97aff078de4a0d5548abec2c3c482342e04a48fb
+ .../virtualization/docker/distribution.nix    | 23 ----------
+ pkgs/by-name/di/distribution/package.nix      | 43 +++++++++++++++++++
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 -
+ 4 files changed, 44 insertions(+), 25 deletions(-)
+ delete mode 100644 pkgs/applications/virtualization/docker/distribution.nix
+ create mode 100644 pkgs/by-name/di/distribution/package.nix
+
+diff --git a/pkgs/applications/virtualization/docker/distribution.nix b/pkgs/applications/virtualization/docker/distribution.nix
+deleted file mode 100644
+index 8c2fec16186c..000000000000
+--- a/pkgs/applications/virtualization/docker/distribution.nix
++++ /dev/null
+@@ -1,23 +0,0 @@
+-{ lib, buildGoPackage, fetchFromGitHub }:
+-
+-buildGoPackage rec {
+-  pname = "distribution";
+-  version = "2.8.3";
+-  rev = "v${version}";
+-
+-  goPackagePath = "github.com/docker/distribution";
+-
+-  src = fetchFromGitHub {
+-    owner = "docker";
+-    repo = "distribution";
+-    inherit rev;
+-    sha256 = "sha256-6/clOTkI1JnDjb+crcHmjbQlaqffP/sntGqUB2ftajU=";
+-  };
+-
+-  meta = with lib; {
+-    description = "The Docker toolset to pack, ship, store, and deliver content";
+-    license = licenses.asl20;
+-    maintainers = [];
+-    platforms = platforms.unix;
+-  };
+-}
+diff --git a/pkgs/by-name/di/distribution/package.nix b/pkgs/by-name/di/distribution/package.nix
+new file mode 100644
+index 000000000000..a5ef0a9e2812
+--- /dev/null
++++ b/pkgs/by-name/di/distribution/package.nix
+@@ -0,0 +1,43 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, testers
++, distribution
++}:
++
++buildGoModule rec {
++  pname = "distribution";
++  version = "3.0.0-alpha.1";
++
++  src = fetchFromGitHub {
++    owner = "distribution";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-reguAtBkEC9OMUTdCtFY6l0fkk28VoA0IlPcQ0sz84I=";
++  };
++
++  vendorHash = null;
++
++  subPackages = [ "cmd/registry" ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/distribution/distribution/v${lib.versions.major version}/version.Version=${version}"
++  ];
++
++  tags = [ "include_gcs" ];
++
++  passthru.tests.version = testers.testVersion {
++    package = distribution;
++  };
++
++  meta = with lib; {
++    homepage = "https://github.com/distribution/distribution";
++    changelog = "https://github.com/distribution/distribution/releases/tag/v${version}";
++    description = "The toolkit to pack, ship, store, and deliver container content";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ aaronjheng ];
++    mainProgram = "registry";
++  };
++}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 166d00a264dd..c2653f002f73 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -187,6 +187,7 @@ mapAliases ({
+   demjson = with python3Packages; toPythonApplication demjson; # Added 2022-01-18
+   devserver = throw "'devserver' has been removed in favor of 'miniserve' or other alternatives"; # Added 2023-01-13
+   dhcp = throw "dhcp (ISC DHCP) has been removed from nixpkgs, because it reached its end of life"; # Added 2023-04-04
++  docker-distribution = distribution; # Added 2023-10-26
+   dnnl = oneDNN; # Added 2020-04-22
+   dolphin-emu-beta = dolphin-emu; # Added 2023-02-11
+   dolphinEmu = dolphin-emu; # Added 2021-11-10
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f3e63715b7d0..2adf881ebc2b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31190,8 +31190,6 @@ with pkgs;
+     inherit (darwin) cctools;
+   };
+ 
+-  docker-distribution = callPackage ../applications/virtualization/docker/distribution.nix { };
+-
+   dockfmt = callPackage ../development/tools/dockfmt { };
+ 
+   afterburn = callPackage ../tools/admin/afterburn { };

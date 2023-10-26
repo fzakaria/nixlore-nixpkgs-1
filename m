@@ -1,42 +1,100 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libretro.mame2015 & libretro.mame2016: fix build
-Date: Thu, 26 Oct 2023 02:32:34 +0000
-Message-ID: <263497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libretro.mame2015: fix build on Python 3.11+
+Date: Thu, 26 Oct 2023 02:32:35 +0000
+Message-ID: <263497.patch.0b8da5fde3a3@nixpkgs.nixlore.dev>
+In-Reply-To: <263497@nixpkgs.nixlore.dev>
+References: <263497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263497/commits/0b8da5fde3a371f9d34bc27da3def771ef0d5401
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Presumably broken since `python3 = python311`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Since Python 3.11, `open()` etc. no longer accept `U` flag.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263497
-base-commit: 77ed358e3d7945116cd0641d10928b5ee14c4db1
+ .../emulators/retroarch/cores.nix             |  1 +
+ .../patches/mame2015-python311.patch          | 61 +++++++++++++++++++
+ 2 files changed, 62 insertions(+)
+ create mode 100644 pkgs/applications/emulators/retroarch/patches/mame2015-python311.patch
+
+diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
+index d1cbf12b34d0..c18b26b1b247 100644
+--- a/pkgs/applications/emulators/retroarch/cores.nix
++++ b/pkgs/applications/emulators/retroarch/cores.nix
+@@ -568,6 +568,7 @@ in
+ 
+   mame2015 = mkLibretroCore {
+     core = "mame2015";
++    patches = [ ./patches/mame2015-python311.patch ];
+     makeFlags = [ "PYTHON=python3" ];
+     extraNativeBuildInputs = [ python3 ];
+     extraBuildInputs = [ alsa-lib ];
+diff --git a/pkgs/applications/emulators/retroarch/patches/mame2015-python311.patch b/pkgs/applications/emulators/retroarch/patches/mame2015-python311.patch
+new file mode 100644
+index 000000000000..5827ba141506
+--- /dev/null
++++ b/pkgs/applications/emulators/retroarch/patches/mame2015-python311.patch
+@@ -0,0 +1,61 @@
++diff --git a/src/emu/cpu/m6502/m6502make.py b/src/emu/cpu/m6502/m6502make.py
++index da29fc722a..3de641dd69 100755
++--- a/src/emu/cpu/m6502/m6502make.py
+++++ b/src/emu/cpu/m6502/m6502make.py
++@@ -16,7 +16,7 @@ def load_opcodes(fname):
++     opcodes = []
++     logging.info("load_opcodes: %s", fname)
++     try:
++-        f = open(fname, "rU")
+++        f = open(fname, "r")
++     except Exception:
++         err = sys.exc_info()[1]
++         logging.error("cannot read opcodes file %s [%s]", fname, err)
++@@ -39,7 +39,7 @@ def load_disp(fname):
++     logging.info("load_disp: %s", fname)
++     states = []
++     try:
++-        f = open(fname, "rU")
+++        f = open(fname, "r")
++     except Exception:
++         err = sys.exc_info()[1]
++         logging.error("cannot read display file %s [%s]", fname, err)
++diff --git a/src/emu/cpu/m6809/m6809make.py b/src/emu/cpu/m6809/m6809make.py
++index c3d5b0f66e..79f6f90cdd 100644
++--- a/src/emu/cpu/m6809/m6809make.py
+++++ b/src/emu/cpu/m6809/m6809make.py
++@@ -14,7 +14,7 @@ def load_file(fname, lines):
++ 	if path != "":
++ 		path += '/'
++ 	try:
++-		f = open(fname, "rU")
+++		f = open(fname, "r")
++ 	except Exception:
++ 		err = sys.exc_info()[1]
++ 		sys.stderr.write("Cannot read opcodes file %s [%s]\n" % (fname, err))
++diff --git a/src/emu/cpu/mcs96/mcs96make.py b/src/emu/cpu/mcs96/mcs96make.py
++index ec5ec37a78..7ab806a653 100644
++--- a/src/emu/cpu/mcs96/mcs96make.py
+++++ b/src/emu/cpu/mcs96/mcs96make.py
++@@ -71,7 +71,7 @@ def __init__(self, fname, is_196):
++         self.ea = {}
++         self.macros = {}
++         try:
++-            f = open(fname, "rU")
+++            f = open(fname, "r")
++         except Exception:
++             err = sys.exc_info()[1]
++             sys.stderr.write("Cannot read opcodes file %s [%s]\n" % (fname, err))
++diff --git a/src/emu/cpu/tms57002/tmsmake.py b/src/emu/cpu/tms57002/tmsmake.py
++index 62092097d9..78f9fe43cd 100755
++--- a/src/emu/cpu/tms57002/tmsmake.py
+++++ b/src/emu/cpu/tms57002/tmsmake.py
++@@ -326,7 +326,7 @@ def ins_cmp_dasm(a, b):
++ def LoadLst(filename):
++     instructions = []
++     ins = None
++-    for n, line in enumerate(open(filename, "rU")):
+++    for n, line in enumerate(open(filename, "r")):
++         line = line.rstrip()
++         if not line and ins:
++             # new lines separate intructions

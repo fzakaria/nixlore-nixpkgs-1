@@ -1,27 +1,27 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] monophony: init at 2.3.0
-Date: Thu, 26 Oct 2023 02:26:51 +0000
-Message-ID: <263242.rc1372502499@nixpkgs.nixlore.dev>
-In-Reply-To: <263242.rc1372497949@nixpkgs.nixlore.dev>
-References: <263242@nixpkgs.nixlore.dev> <263242.rc1372497949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fcitx5-nord: init at unstable-2021-07-27, fcitx5-material-color: init at 0.2.1
+Date: Thu, 26 Oct 2023 02:28:47 +0000
+Message-ID: <263319.rc1372503566@nixpkgs.nixlore.dev>
+In-Reply-To: <263319.rc1372106425@nixpkgs.nixlore.dev>
+References: <263319@nixpkgs.nixlore.dev> <263319.rc1372106425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263242#discussion_r1372502499
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263319#discussion_r1372503566
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mpris_server/default.nix b/pkgs/development/python-modules/mpris_server/default.nix
-> @@ -0,0 +1,39 @@
+> diff --git a/pkgs/by-name/fc/fcitx5-material-color/package.nix b/pkgs/by-name/fc/fcitx5-material-color/package.nix
+> @@ -0,0 +1,35 @@
 > [...]
-> +  version = "0.4.2";
-> +  format = "pyproject";
-> +
-> +  src = fetchPypi {
-> +    pname = "mpris_server";
-> +    inherit version;
-> +    hash = "sha256-p3nM80fOMtRmeKvOXuX40Fu9xH8gPgYyneXbUS678fE=";
-> +  };
+> +      _variant_name=Material-Color-$_variant
+> +      install -dm755 $_variant_name $out/share/fcitx5/themes/$_variant_name
+> +      ln -sv ../../../$pname/arrow.png $out/share/fcitx5/themes/$_variant_name/
+> +      ln -sv ../../../$pname/radio.png $out/share/fcitx5/themes/$_variant_name/
+> +      install -Dm644 theme-$_variant.conf $out/share/fcitx5/themes/$_variant_name/theme.conf
+> +      sed -i "s/^Name=.*/Name=$_variant_name/" $out/share/fcitx5/themes/$_variant_name/theme.conf
+> +    done
+> +  '';
 
-Oh, odd. If that's right, I'll have it use the github.
+Sure!

@@ -1,79 +1,60 @@
 From: "Daniel Hill" <daniel@gluo.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Add audio-plugins module
-Date: Thu, 26 Oct 2023 11:46:33 +0000
-Message-ID: <263571.patch.b299917da1ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] audio-plugins: Add tests
+Date: Thu, 26 Oct 2023 11:46:34 +0000
+Message-ID: <263571.patch.47cc28755e64@nixpkgs.nixlore.dev>
 In-Reply-To: <263571@nixpkgs.nixlore.dev>
 References: <263571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263571/commits/b299917da1ad75fb415d61d745d03505c94296c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263571/commits/47cc28755e645de6cf3f37b0c425fd06a20cc322
 X-GitHub-Login: YellowOnion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Make it easier to setup audio plugins for DAWs and pipewire.
 ---
- nixos/modules/module-list.nix            |  1 +
- nixos/modules/services/audio/plugins.nix | 40 ++++++++++++++++++++++++
- 2 files changed, 41 insertions(+)
- create mode 100644 nixos/modules/services/audio/plugins.nix
+ nixos/tests/all-tests.nix     |  1 +
+ nixos/tests/audio-plugins.nix | 22 ++++++++++++++++++++++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 nixos/tests/audio-plugins.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index bf24ee7603fd..14a5803ea185 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -341,6 +341,7 @@
-   ./services/audio/mpdscribble.nix
-   ./services/audio/navidrome.nix
-   ./services/audio/networkaudiod.nix
-+  ./services/audio/plugins.nix
-   ./services/audio/roon-bridge.nix
-   ./services/audio/roon-server.nix
-   ./services/audio/slimserver.nix
-diff --git a/nixos/modules/services/audio/plugins.nix b/nixos/modules/services/audio/plugins.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 3531930d863a..fe89ffbad128 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -119,6 +119,7 @@ in {
+   atd = handleTest ./atd.nix {};
+   atop = handleTest ./atop.nix {};
+   atuin = handleTest ./atuin.nix {};
++  audio-plugins = handleTest ./audio-plugins.nix {};
+   audiobookshelf = handleTest ./audiobookshelf.nix {};
+   auth-mysql = handleTest ./auth-mysql.nix {};
+   authelia = handleTest ./authelia.nix {};
+diff --git a/nixos/tests/audio-plugins.nix b/nixos/tests/audio-plugins.nix
 new file mode 100644
-index 000000000000..c3529eb1649c
+index 000000000000..7edb39738c01
 --- /dev/null
-+++ b/nixos/modules/services/audio/plugins.nix
-@@ -0,0 +1,40 @@
-+{ config, lib, ... }:
-+let
-+  inherit (lib) mkIf mkOption mdDoc types;
-+  cfg = config.services.audio-plugins;
-+
-+  env = {
-+    LADSPA_PATH = lib.makeSearchPathOutput "lib" "lib/ladspa" cfg.ladspa-plugins;
-+    LV2_PATH = lib.makeSearchPathOutput "lib" "lib/lv2" cfg.lv2-plugins;
-+  };
-+in
++++ b/nixos/tests/audio-plugins.nix
+@@ -0,0 +1,22 @@
++import ./make-test-python.nix ({ lib, ... }:
 +{
-+  options.services.audio-plugins = {
-+    ladspa-plugins = mkOption {
-+      type = types.listOf types.package;
-+      default = [];
-+      description = mdDoc ''
-+        A list of LADSPA plugins to provide to the environment.
-+      '';
-+    };
-+    lv2-plugins = mkOption {
-+      type = types.listOf types.package;
-+      default = [];
-+      description = mdDoc ''
-+        A list of LV2 plugins to provide to the environment.
-+      '';
-+    };
++  name = "audio-plugins";
++
++  nodes.machine = { config, pkgs, ... }: with pkgs; {
++    environment.systemPackages = [ ladspa-sdk lilv ];
++    services.audio-plugins.ladspa-plugins = [
++      rnnoise-plugin
++      ladspa-sdk
++    ];
++    services.audio-plugins.lv2-plugins = [
++      rnnoise-plugin
++      swh_lv2
++    ];
 +  };
 +
-+  config = mkIf ( [] != cfg.ladspa-plugins ++ cfg.lv2-plugins ) {
-+      environment.variables = env;
-+      systemd.user.services.pipewire.environment =
-+        mkIf (config.services.pipewire.enable && !config.services.pipewire.systemWide) env;
-+      systemd.services.pipewire.environment =
-+        mkIf (config.services.pipewire.enable && config.services.pipewire.systemWide) env;
-+      systemd.user.services.pulseaudio.environment =
-+        mkIf (config.hardware.pulseaudio.enable && !config.hardware.pulseaudio.systemWide) env;
-+      systemd.services.pulseaudio.environment =
-+        mkIf (config.hardware.pulseaudio.enable && config.hardware.pulseaudio.systemWide) env;
-+  };
-+}
++  testScript = ''
++    machine.succeed("listplugins | grep 'Noise Suppressor for Voice (Mono)'")
++    machine.succeed("listplugins | grep 'Simple Delay Line (1043/delay_5s)'")
++    machine.succeed("[ $(lv2ls | wc -l) -ne 0 ]")
++  '';
++})

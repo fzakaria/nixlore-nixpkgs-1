@@ -1,36 +1,41 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] onnxruntime: fix build with clang 16
-Date: Thu, 26 Oct 2023 08:43:02 +0000
-Message-ID: <263535.patch.1acb4aaf7d02@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] python311Packages.piper-phonemize: fix build with clang 16
+Date: Thu, 26 Oct 2023 08:43:03 +0000
+Message-ID: <263535.patch.a749548a8b76@nixpkgs.nixlore.dev>
 In-Reply-To: <263535@nixpkgs.nixlore.dev>
 References: <263535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263535/commits/1acb4aaf7d02798efbd1a4de5f53c4eed6d4ffc4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263535/commits/a749548a8b763ea3a6e1d50b2905b7f541426795
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/onnxruntime/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/libraries/piper-phonemize/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/libraries/onnxruntime/default.nix b/pkgs/development/libraries/onnxruntime/default.nix
-index 5252875b27e9..7a8b8570f62c 100644
---- a/pkgs/development/libraries/onnxruntime/default.nix
-+++ b/pkgs/development/libraries/onnxruntime/default.nix
-@@ -154,6 +154,13 @@ stdenv.mkDerivation rec {
-     "-Donnxruntime_ENABLE_PYTHON=ON"
-   ];
+diff --git a/pkgs/development/libraries/piper-phonemize/default.nix b/pkgs/development/libraries/piper-phonemize/default.nix
+index af05a28b5b1c..52c6ebc325eb 100644
+--- a/pkgs/development/libraries/piper-phonemize/default.nix
++++ b/pkgs/development/libraries/piper-phonemize/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++, fetchpatch
  
-+  env = lib.optionalAttrs stdenv.cc.isClang {
-+    NIX_CFLAGS_COMPILE = toString [
-+      "-Wno-error=deprecated-declarations"
-+      "-Wno-error=unused-but-set-variable"
-+    ];
-+  };
-+
-   doCheck = true;
+ # build
+ , cmake
+@@ -22,6 +23,10 @@ let
+     };
  
-   postPatch = ''
+     patches = [
++      (fetchpatch {
++        url = "https://github.com/espeak-ng/espeak-ng/commit/497c6217d696c1190c3e8b992ff7b9110eb3bedd.patch";
++        hash = "sha256-KfzqnRyQfz6nuMKnsHoUzb9rn9h/Pg54mupW1Cr+Zx0=";
++      })
+       ./espeak-mbrola.patch
+     ];
+   });

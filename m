@@ -1,29 +1,51 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warzone2100: fix build against curl-8.4
-Date: Thu, 26 Oct 2023 05:46:29 +0000
-Message-ID: <263450.rc1372613732@nixpkgs.nixlore.dev>
-In-Reply-To: <263450.rc1372611599@nixpkgs.nixlore.dev>
-References: <263450@nixpkgs.nixlore.dev> <263450.rc1372611599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/32] dart: Use Nix instead of Pub
+Date: Thu, 26 Oct 2023 05:47:30 +0000
+Message-ID: <263345.c1780453902@nixpkgs.nixlore.dev>
+In-Reply-To: <263345@nixpkgs.nixlore.dev>
+References: <263345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263450#discussion_r1372613732
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263345#issuecomment-1780453902
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/warzone2100/default.nix b/pkgs/games/warzone2100/default.nix
-> @@ -53,6 +54,16 @@ stdenv.mkDerivation rec {
-> [...]
->    };
->  
-> +  patches = [
-> +    # Upstream patch for curl-8.4 support,
-> +    # TODO: remove on next release.
-> +    (fetchpatch {
-> +      name = "curl-8.4.patch";
-> +      url = "https://github.com/Warzone2100/warzone2100/commit/df072b0d910ab7ded37b737e8dcc297bfccf6f6b.patch";
+Result of `nixpkgs-review pr 263345` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Found it https://github.com/Warzone2100/warzone2100/commit/db1cf70950d4fa6630f37a7bf85f548b48ed53cd
+  4 packages marked as broken and skipped:
 
-Please update the revision
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+
+  26 packages built:
+
+- dart-sass
+- dart-sass.pubcache
+- discourse
+- discourseAllPlugins
+- domine
+- domine.pubcache
+- expidus.file-manager
+- expidus.file-manager.pubcache
+- firmware-updater
+- firmware-updater.pubcache
+- fluffychat
+- fluffychat.pubcache
+- flutter
+- flutter-unwrapped
+- hover
+- protoc-gen-dart
+- protoc-gen-dart.pubcache
+- python310Packages.nbdev
+- python310Packages.nbdev.dist
+- python311Packages.nbdev
+- python311Packages.nbdev.dist
+- quarto
+- quartoMinimal
+- shopware-cli
+- yubioath-flutter
+- yubioath-flutter.pubcache

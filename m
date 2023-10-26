@@ -1,42 +1,60 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sord: 0.16.14 -> 0.16.16
-Date: Thu, 26 Oct 2023 12:39:02 +0000
-Message-ID: <263585@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sord: 0.16.14 -> 0.16.16
+Date: Thu, 26 Oct 2023 12:39:03 +0000
+Message-ID: <263585.patch.6767e9d5a02f@nixpkgs.nixlore.dev>
+In-Reply-To: <263585@nixpkgs.nixlore.dev>
+References: <263585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263585/commits/6767e9d5a02f7a3d5835cefc8a3900da892b9ccb
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changes: https://gitlab.com/drobilla/sord/-/compare/v0.16.14...v0.16.16?from_project_id=11853362&straight=false
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263585
-base-commit: 9bd06023ba64103b4c9332b75c8d8fa1b8dd3c7d
+ pkgs/development/libraries/sord/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/sord/default.nix b/pkgs/development/libraries/sord/default.nix
+index 54ae9261f810..6ce3ca60c0f5 100644
+--- a/pkgs/development/libraries/sord/default.nix
++++ b/pkgs/development/libraries/sord/default.nix
+@@ -4,21 +4,22 @@
+ , fetchFromGitHub
+ , meson
+ , ninja
+-, pcre
++, pcre2
+ , pkg-config
+ , python3
+ , serd
++, zix
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "sord";
+-  version = "0.16.14";
++  version = "0.16.16";
+ 
+   src = fetchFromGitHub {
+     owner = "drobilla";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-S22Szpg6iXeana5t6EpbOtRstthgrJ4Z2cBrf7a9ZBk=";
++    hash = "sha256-GDs1m8KoEhJDdCf7kacQMZzCNPoZhESJds6KupQvOkU=";
+   };
+ 
+   outputs = [ "out" "dev" "doc" "man" ];
+@@ -30,8 +31,8 @@ stdenv.mkDerivation rec {
+     pkg-config
+     python3
+   ];
+-  buildInputs = [ pcre ];
+-  propagatedBuildInputs = [ serd ];
++  buildInputs = [ pcre2 ];
++  propagatedBuildInputs = [ serd zix ];
+ 
+   doCheck = true;
+ 

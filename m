@@ -1,27 +1,27 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Rebuildable system & appliance
-Date: Thu, 26 Oct 2023 09:20:08 +0000
-Message-ID: <263462.rc1372854674@nixpkgs.nixlore.dev>
-In-Reply-To: <263462.r1699120900@nixpkgs.nixlore.dev>
-References: <263462@nixpkgs.nixlore.dev> <263462.r1699120900@nixpkgs.nixlore.dev>
+Date: Thu, 26 Oct 2023 09:21:03 +0000
+Message-ID: <263462.rc1372855901@nixpkgs.nixlore.dev>
+In-Reply-To: <263462.patch.b3c1d8c9aea8@nixpkgs.nixlore.dev>
+References: <263462@nixpkgs.nixlore.dev> <263462.patch.b3c1d8c9aea8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263462#discussion_r1372854674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263462#discussion_r1372855901
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/profiles/appliance.nix b/nixos/modules/profiles/appliance.nix
-> @@ -0,0 +1,25 @@
+> diff --git a/nixos/modules/system/activation/activatable-system.nix b/nixos/modules/system/activation/activatable-system.nix
+> @@ -22,28 +22,30 @@ let
 > [...]
-> +
-> +  # Appliances are always "minimal".
-> +  imports = [
-> +    "${modulesPath}/profiles/minimal.nix"
-> +  ];
-> +
-> +  # The system cannot be rebuilt.
-> +  nix.enable = false;
+> -      --subst-var-by localeArchive "${config.i18n.glibcLocales}/lib/locale/locale-archive" \
+> -      --subst-var-by perl "${perlWrapped}" \
+> -      --subst-var-by shell "${pkgs.bash}/bin/sh" \
+> -      --subst-var-by su "${pkgs.shadow.su}/bin/su" \
+> -      --subst-var-by systemd "${config.systemd.package}" \
+> -      --subst-var-by utillinux "${pkgs.util-linux}" \
+> -      ;
+> +    ${lib.optionalString config.system.rebuildable ''
 
-In hardware appliances we probably want a stripped down Nix so that it can receive a new system closure.
+Could you move this to a new file, `switchable-system.nix`?

@@ -1,42 +1,43 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] llvmPackages_10.llvm: fix build with clang 16
-Date: Thu, 26 Oct 2023 08:43:25 +0000
-Message-ID: <263535.patch.01d3b7449c6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] cogl: fix build with clang 16
+Date: Thu, 26 Oct 2023 08:43:26 +0000
+Message-ID: <263535.patch.cba493538ec4@nixpkgs.nixlore.dev>
 In-Reply-To: <263535@nixpkgs.nixlore.dev>
 References: <263535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263535/commits/01d3b7449c6c36c28915076c598d3b55832746dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263535/commits/cba493538ec41cd2c7f4234c3efbaafc6da3f63b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add missing isl includes needed to build with Polly support enabled.
 ---
- pkgs/development/compilers/llvm/10/llvm/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/cogl/default.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/10/llvm/default.nix b/pkgs/development/compilers/llvm/10/llvm/default.nix
-index c4e6f2827e82..c09ec676e9ea 100644
---- a/pkgs/development/compilers/llvm/10/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/10/llvm/default.nix
-@@ -133,7 +133,17 @@ in stdenv.mkDerivation (rec {
-       hash = "sha256-CXwYxQezTq5vdmc8Yn88BUAEly6YZ5VEIA6X3y5NNOs=";
-       stripLen = 1;
-     })
--  ] ++ lib.optional enablePolly ./gnu-install-dirs-polly.patch;
-+  ] ++ lib.optionals enablePolly [
-+    ./gnu-install-dirs-polly.patch
-+    # Add missing isl header includess required to build LLVM 10 + Polly with clang 16.
-+    (fetchpatch {
-+      name = "polly-ppcg-isl-headers.patch";
-+      url = "https://repo.or.cz/ppcg.git/patch/098ba285306114dc71497f7b51c357f69c9b4472";
-+      hash = "sha256-c9L30rDROYAMbUSuaK9U/ixyFMlH/Sa1n+VgLODzSCQ=";
-+      extraPrefix = "tools/polly/lib/External/ppcg/";
-+      stripLen = 1;
-+    })
-+  ];
+diff --git a/pkgs/development/libraries/cogl/default.nix b/pkgs/development/libraries/cogl/default.nix
+index c07c8b7c1501..987d90e26995 100644
+--- a/pkgs/development/libraries/cogl/default.nix
++++ b/pkgs/development/libraries/cogl/default.nix
+@@ -85,11 +85,15 @@ stdenv.mkDerivation rec {
+   buildInputs = lib.optionals pangoSupport [ pango cairo harfbuzz ]
+     ++ lib.optionals stdenv.isDarwin [ OpenGL ];
  
-   postPatch = optionalString stdenv.isDarwin ''
-     substituteInPlace cmake/modules/AddLLVM.cmake \
+-  COGL_PANGO_DEP_CFLAGS = toString (lib.optionals (stdenv.isDarwin && pangoSupport) [
+-    "-I${pango.dev}/include/pango-1.0"
+-    "-I${cairo.dev}/include/cairo"
+-    "-I${harfbuzz.dev}/include/harfbuzz"
+-  ]);
++  env = {
++    COGL_PANGO_DEP_CFLAGS = toString (lib.optionals (stdenv.isDarwin && pangoSupport) [
++      "-I${pango.dev}/include/pango-1.0"
++      "-I${cairo.dev}/include/cairo"
++      "-I${harfbuzz.dev}/include/harfbuzz"
++    ]);
++  } // lib.optionalAttrs stdenv.cc.isClang {
++    NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration";
++  };
+ 
+   #doCheck = true; # all tests fail (no idea why)
+ 

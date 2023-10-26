@@ -1,48 +1,21 @@
-From: "Phillip Seeber" <phillip.seeber@uni-jena.de>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tblite: fix toml-f 0.4 compatibility
-Date: Thu, 26 Oct 2023 09:32:13 +0000
-Message-ID: <263546.patch.8173b255dc1b@nixpkgs.nixlore.dev>
-In-Reply-To: <263546@nixpkgs.nixlore.dev>
-References: <263546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Rebuildable system & appliance
+Date: Thu, 26 Oct 2023 09:32:14 +0000
+Message-ID: <263462.r1699120900@nixpkgs.nixlore.dev>
+In-Reply-To: <263462@nixpkgs.nixlore.dev>
+References: <263462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263546/commits/8173b255dc1ba7b24aa6d9fa80d3a2a3f1c1747e
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263462#pullrequestreview-1699120900
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/science/chemistry/tblite/python.nix  | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+Really cool, but I think this needs to distinguish between general appliances and virtual appliances. I'll have some more thoughts regarding the distinction, but first I'll lazily quote Wikipedia [Software appliance](https://en.wikipedia.org/wiki/Software_appliance):
 
-diff --git a/pkgs/development/libraries/science/chemistry/tblite/python.nix b/pkgs/development/libraries/science/chemistry/tblite/python.nix
-index 8bf30f970056..3a72cfaaa6a3 100644
---- a/pkgs/development/libraries/science/chemistry/tblite/python.nix
-+++ b/pkgs/development/libraries/science/chemistry/tblite/python.nix
-@@ -1,4 +1,5 @@
- { buildPythonPackage
-+, fetchpatch
- , meson
- , ninja
- , pkg-config
-@@ -42,8 +43,17 @@ buildPythonPackage {
- 
-   propagatedBuildInputs = [ tblite simple-dftd3 cffi numpy ];
- 
--  # Add multicharge to the meson deps; otherwise we get missing mod_multicharge errors
--  patches = [ ./0001-fix-multicharge-dep-needed-for-static-compilation.patch ];
-+
-+  patches = [
-+    # Add multicharge to the meson deps; otherwise we get missing mod_multicharge errors
-+    ./0001-fix-multicharge-dep-needed-for-static-compilation.patch
-+
-+    # Toml-f 0.4.0 compatibility https://github.com/tblite/tblite/pull/108
-+    (fetchpatch {
-+      url = "https://github.com/tblite/tblite/commit/e4255519b58a5198a5fa8f3073bef1c78a4bbdbe.diff";
-+      hash = "sha256-BMwYsdWfK+vG3BFgzusLYfwo0WXrYSPxJoEJIyOvbPg=";
-+    })
-+  ];
- 
-   format = "other";
-   pythonImportsCheck = [ "tblite" "tblite.interface" ];
+> A software appliance is a [software application](https://en.wikipedia.org/wiki/Application_software) combined with [just enough operating system (JeOS)](https://en.wikipedia.org/wiki/Just_enough_operating_system) to run optimally on industry-standard hardware (typically a [server](https://en.wikipedia.org/wiki/Server_(computing)#Hardware)) or in a [virtual machine](https://en.wikipedia.org/wiki/Virtual_machine).
+
+This PR elaborates what is _just enough_, and it seems to get it right for virtual appliances. However, for a hardware appliance you probably want to have more drivers and some upgrade mechanism.
+
+By default the upgrade mechanism should probably be SSH + Nix _store_. Emphasis on store because it only has to work for `root`, and does not have to come with an interpreter.

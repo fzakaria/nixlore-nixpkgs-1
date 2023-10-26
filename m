@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wabt: 1.0.33 -> 1.0.34
-Date: Thu, 26 Oct 2023 07:37:17 +0000
-Message-ID: <263521.patch.073b8deb7d7f@nixpkgs.nixlore.dev>
-In-Reply-To: <263521@nixpkgs.nixlore.dev>
-References: <263521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] [Backport staging-23.05] minizip: apply patch for CVE-2023-45853
+Date: Thu, 26 Oct 2023 07:42:02 +0000
+Message-ID: <263083.merged.1698306122@nixpkgs.nixlore.dev>
+In-Reply-To: <263083@nixpkgs.nixlore.dev>
+References: <263083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263521/commits/073b8deb7d7fdf5e000da47cff2450853a2a2355
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263083
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/wabt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/wabt/default.nix b/pkgs/development/tools/wabt/default.nix
-index 5c71762bd386..64b8f4dd474c 100644
---- a/pkgs/development/tools/wabt/default.nix
-+++ b/pkgs/development/tools/wabt/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wabt";
--  version = "1.0.33";
-+  version = "1.0.34";
- 
-   src = fetchFromGitHub {
-     owner = "WebAssembly";
-     repo = "wabt";
-     rev = version;
--    sha256 = "sha256-zSgV+lrNpQcR+V6Icyf3cPMeAdRDfsL2EErF8pxev5c=";
-+    sha256 = "sha256-KlaMc3k1y6KviMDrMbKPcJOywJasrPZrnvSos8hgu+8=";
-     fetchSubmodules = true;
-   };
- 
+Merged into release-23.05 as d70a459f01ea3d15b6372a53ce06e7936d882342.

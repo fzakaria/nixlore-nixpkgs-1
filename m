@@ -1,30 +1,30 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] fcitx5-nord: init at unstable-2021-07-27, fcitx5-material-color: init at 0.2.1
-Date: Thu, 26 Oct 2023 02:07:21 +0000
-Message-ID: <263319.rc1372491312@nixpkgs.nixlore.dev>
-In-Reply-To: <263319.patch.29e19d0aba1f@nixpkgs.nixlore.dev>
-References: <263319@nixpkgs.nixlore.dev> <263319.patch.29e19d0aba1f@nixpkgs.nixlore.dev>
+Date: Thu, 26 Oct 2023 02:07:33 +0000
+Message-ID: <263319.rc1372491418@nixpkgs.nixlore.dev>
+In-Reply-To: <263319.patch.8a9d735e425f@nixpkgs.nixlore.dev>
+References: <263319@nixpkgs.nixlore.dev> <263319.patch.8a9d735e425f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263319#discussion_r1372491312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263319#discussion_r1372491418
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fc/fcitx5-nord/package.nix b/pkgs/by-name/fc/fcitx5-nord/package.nix
-> @@ -0,0 +1,28 @@
+> diff --git a/pkgs/by-name/fc/fcitx5-material-color/package.nix b/pkgs/by-name/fc/fcitx5-material-color/package.nix
+> @@ -0,0 +1,40 @@
 > [...]
-> +    cp -rv Nord* $out/share/fcitx5/themes/
+> +    runHook postInstall
 > +  '';
 > +
 > +  meta = with lib; {
-> +    description = "Fcitx5 theme based on Nord color";
-> +    homepage = "https://github.com/tonyfettes/fcitx5-nord";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ Cryolitia ];
+> +    description = "Fcitx5 themes based on Material color";
+> +    homepage = "https://github.com/hosxy/Fcitx5-Material-Color";
+> +    license = licenses.asl20;
+> +    maintainers = with maintainers; [ Cryolitia h7x4 ];
 
 ```suggestion
-    maintainers = with maintainers; [ Cryolitia ];
+    maintainers = with maintainers; [ Cryolitia h7x4 ];
     platforms = platforms.all;
 ```

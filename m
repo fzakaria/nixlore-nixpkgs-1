@@ -1,15 +1,17 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: FreeCAD
-Date: Thu, 26 Oct 2023 08:17:05 +0000
-Message-ID: <263452.c1780632776@nixpkgs.nixlore.dev>
-In-Reply-To: <263452@nixpkgs.nixlore.dev>
-References: <263452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] make-derivation.nix: lib.warn if drv.__spliced missing
+Date: Thu, 26 Oct 2023 08:24:53 +0000
+Message-ID: <263082.c1780644608@nixpkgs.nixlore.dev>
+In-Reply-To: <263082@nixpkgs.nixlore.dev>
+References: <263082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263452#issuecomment-1780632776
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263082#issuecomment-1780644608
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same issue here.
+Woo hoo, CI passed!
+
+Now about those rebuilds...

@@ -1,29 +1,42 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "FrothyMarrow" <FrothyMarrow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fcitx5-nord: init at unstable-2021-07-27, fcitx5-material-color: init at 0.2.1
-Date: Thu, 26 Oct 2023 01:50:02 +0000
-Message-ID: <263319.rc1372482422@nixpkgs.nixlore.dev>
-In-Reply-To: <263319.rc1372106425@nixpkgs.nixlore.dev>
-References: <263319@nixpkgs.nixlore.dev> <263319.rc1372106425@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spicetify-cli: 2.24.2 -> 2.25.0
+Date: Thu, 26 Oct 2023 01:50:07 +0000
+Message-ID: <263490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263319#discussion_r1372482422
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263490
+X-GitHub-Login: FrothyMarrow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fc/fcitx5-material-color/package.nix b/pkgs/by-name/fc/fcitx5-material-color/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +      _variant_name=Material-Color-$_variant
-> +      install -dm755 $_variant_name $out/share/fcitx5/themes/$_variant_name
-> +      ln -sv ../../../$pname/arrow.png $out/share/fcitx5/themes/$_variant_name/
-> +      ln -sv ../../../$pname/radio.png $out/share/fcitx5/themes/$_variant_name/
-> +      install -Dm644 theme-$_variant.conf $out/share/fcitx5/themes/$_variant_name/theme.conf
-> +      sed -i "s/^Name=.*/Name=$_variant_name/" $out/share/fcitx5/themes/$_variant_name/theme.conf
-> +    done
-> +  '';
+## Description of changes
 
-I copied this part from [archlinux cn PKGBUILD](https://gitlab.archlinux.org/archlinux/packaging/packages/fcitx5-material-color/-/blob/main/PKGBUILD?ref_type=heads#L16), and I have tested stuff-in-one-directory but it doesn't work on my computer.
+https://github.com/spicetify/spicetify-cli/releases/tag/v2.25.0
 
-![Screenshot 2023-10-26 09-49-39](https://github.com/NixOS/nixpkgs/assets/23723294/2fc271ca-4c50-480c-a363-93559be7a470)
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/263490
+base-commit: 93021a1029cbcec41f1d1fe07aacc407c0e5705e

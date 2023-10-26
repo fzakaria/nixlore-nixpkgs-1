@@ -1,18 +1,18 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python311Packages.bleak-retry-connector: 3.2.1 -> 3.3.0
-Date: Thu, 26 Oct 2023 15:08:33 +0000
-Message-ID: <263609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.bellows: 0.36.7 -> 0.36.8
+Date: Thu, 26 Oct 2023 15:08:42 +0000
+Message-ID: <263610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263610
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Bluetooth-Devices/bleak-retry-connector/compare/refs/tags/v3.2.1...v3.3.0
+Diff: https://github.com/zigpy/bellows/compare/refs/tags/0.36.7...0.36.8
 
-Changelog: https://github.com/bluetooth-devices/bleak-retry-connector/blob/v3.3.0/CHANGELOG.md
+Changelog: https://github.com/zigpy/bellows/releases/tag/0.36.8
 
 ## Description of changes
 
@@ -40,5 +40,5 @@ Changelog: https://github.com/bluetooth-devices/bleak-retry-connector/blob/v3.3.
 - [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263609
-base-commit: da014191e0beb0d1eb6e61f152269ccf5200b48c
+GitHub: https://github.com/NixOS/nixpkgs/pull/263610
+base-commit: 338a8633bc883122459c3f3daeb0a782d6e3bb56

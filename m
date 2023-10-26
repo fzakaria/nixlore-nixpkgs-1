@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seafile-shared: 9.0.3 -> 9.0.4
-Date: Thu, 26 Oct 2023 10:29:49 +0000
-Message-ID: <262023.merged.1698316189@nixpkgs.nixlore.dev>
-In-Reply-To: <262023@nixpkgs.nixlore.dev>
-References: <262023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-ssm-agent: 3.2.1630.0 -> 3.2.1705.0
+Date: Thu, 26 Oct 2023 10:36:27 +0000
+Message-ID: <261715.merged.1698316587@nixpkgs.nixlore.dev>
+In-Reply-To: <261715@nixpkgs.nixlore.dev>
+References: <261715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261715
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e3862d4b6327e86fb7e4953aa0970a7353a0029.
+Merged into master as cc696ba941c4ea7233490713d2145f813464b92d.

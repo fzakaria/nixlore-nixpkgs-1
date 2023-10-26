@@ -1,15 +1,33 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-zigbuild: 0.17.3 -> 0.17.4
-Date: Thu, 26 Oct 2023 00:01:45 +0000
-Message-ID: <263385.merged.1698278505@nixpkgs.nixlore.dev>
-In-Reply-To: <263385@nixpkgs.nixlore.dev>
-References: <263385@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/sudo: fix `security.sudo.package`
+Date: Thu, 26 Oct 2023 00:05:18 +0000
+Message-ID: <263475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263385
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263475
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73745fdcefcd6be0c93f8b2e79a423be0087fe73.
+## Description of changes
+
+Fix buggy handling of `security.sudo.package`, where the specified package would be used for
+the suid wrappers (`sudo` and `sudoedit`) but not for `systemPackages`, causing pkgs' `sudo`
+to be used instead for many executables (incl. `visudo`), the manpages, etc.
+
+This bug has been present since the introduction of that option in d2dc0ae2033d1655a2011fc932bca5cd9c7bfe5b (Oct 2020)
+
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+- [x] Tested, as applicable:
+  - NixOS test `sudo`
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/263475
+base-commit: f9d4f5f23ce7ccb7ad91d6d2150e367baf7014f6

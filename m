@@ -1,59 +1,52 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] phpExtensions.datadog_trace: switch to overrideSDK
-Date: Thu, 26 Oct 2023 14:09:21 +0000
-Message-ID: <263598.patch.c2e00b14cd8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] cargo-codspeed: switch to overrideSDK
+Date: Thu, 26 Oct 2023 14:09:22 +0000
+Message-ID: <263598.patch.4239c39104b5@nixpkgs.nixlore.dev>
 In-Reply-To: <263598@nixpkgs.nixlore.dev>
 References: <263598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263598/commits/c2e00b14cd8bdd08087925650f0818204cba1973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263598/commits/4239c39104b5df98fe4c5713815298bd4a077f6b
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using overrideSDK allows datadog_trace to use the correct SDK frameworks
+Using overrideSDK allows cargo-codspeed to use the correct SDK frameworks
 even when they are propagated from curl.
 ---
- pkgs/development/php-packages/datadog_trace/default.nix | 5 ++---
- pkgs/top-level/php-packages.nix                         | 4 ++++
- 2 files changed, 6 insertions(+), 3 deletions(-)
+ pkgs/development/tools/rust/cargo-codspeed/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix                        | 7 ++++++-
+ 2 files changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/php-packages/datadog_trace/default.nix b/pkgs/development/php-packages/datadog_trace/default.nix
-index e3761a1abc29..87e3e06b9428 100644
---- a/pkgs/development/php-packages/datadog_trace/default.nix
-+++ b/pkgs/development/php-packages/datadog_trace/default.nix
-@@ -47,9 +47,8 @@ buildPecl rec {
-     curl
-     pcre2
+diff --git a/pkgs/development/tools/rust/cargo-codspeed/default.nix b/pkgs/development/tools/rust/cargo-codspeed/default.nix
+index d27f17bfac2f..b157c49989d7 100644
+--- a/pkgs/development/tools/rust/cargo-codspeed/default.nix
++++ b/pkgs/development/tools/rust/cargo-codspeed/default.nix
+@@ -34,7 +34,7 @@ rustPlatform.buildRustPackage rec {
+     openssl
+     zlib
    ] ++ lib.optionals stdenv.isDarwin [
--    darwin.apple_sdk_11_0.frameworks.CoreFoundation
 -    darwin.apple_sdk_11_0.frameworks.Security
--    darwin.apple_sdk_11_0.Libsystem
-+    darwin.apple_sdk.frameworks.CoreFoundation
 +    darwin.apple_sdk.frameworks.Security
-     libiconv
    ];
  
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index e0ccb6aa9a08..ee3308fb6e75 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -30,6 +30,7 @@
- , openldap
- , openssl_1_1
- , openssl
-+, overrideSDK
- , pam
- , pcre2
- , postgresql
-@@ -239,6 +240,9 @@ lib.makeScope pkgs.newScope (self: with self; {
-     couchbase = callPackage ../development/php-packages/couchbase { };
- 
-     datadog_trace = callPackage ../development/php-packages/datadog_trace {
-+      buildPecl = buildPecl.override {
-+        stdenv = if stdenv.isDarwin then overrideSDK stdenv "11.0" else stdenv;
-+      };
-       inherit (pkgs) darwin;
-     };
- 
+   cargoBuildFlags = [ "-p=cargo-codspeed" ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5559ac4bb7e9..49dedcc97551 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17033,7 +17033,12 @@ with pkgs;
+   cargo-clone = callPackage ../development/tools/rust/cargo-clone {
+     inherit (darwin.apple_sdk.frameworks) Security SystemConfiguration;
+   };
+-  cargo-codspeed = callPackage ../development/tools/rust/cargo-codspeed { };
++  cargo-codspeed = callPackage ../development/tools/rust/cargo-codspeed {
++    rustPlatform = makeRustPlatform {
++      stdenv = if stdenv.isDarwin then overrideSDK stdenv "11.0" else stdenv;
++      inherit rustc cargo;
++    };
++  };
+   cargo-component = callPackage ../development/tools/rust/cargo-component { };
+   cargo-cranky = callPackage ../development/tools/rust/cargo-cranky { };
+   cargo-criterion = callPackage ../development/tools/rust/cargo-criterion { };

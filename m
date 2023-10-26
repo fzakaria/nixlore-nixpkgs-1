@@ -1,15 +1,17 @@
-From: "naturallaw777" <naturallaw777@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS fails to build: iproute2-6.5.0/etc': No such file or directory
-Date: Thu, 26 Oct 2023 05:34:46 +0000
-Message-ID: <263445.c1780444230@nixpkgs.nixlore.dev>
-In-Reply-To: <263445@nixpkgs.nixlore.dev>
-References: <263445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicetify-cli: 2.24.2 -> 2.25.0
+Date: Thu, 26 Oct 2023 05:34:52 +0000
+Message-ID: <263490.r1698751967@nixpkgs.nixlore.dev>
+In-Reply-To: <263490@nixpkgs.nixlore.dev>
+References: <263490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263445#issuecomment-1780444230
-X-GitHub-Login: naturallaw777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263490#pullrequestreview-1698751967
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@spacekitteh how did you fix this?
+Approved.
+
+Reviewed-by: mdarocha <mdarocha@users.noreply.github.com>

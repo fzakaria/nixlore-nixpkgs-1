@@ -1,31 +1,33 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] python3Packages.sphinxHook: fix eval after merge of bc2d5988780f02c26daea44016df56a1dc4fb8e2
-Date: Thu, 26 Oct 2023 08:44:02 +0000
-Message-ID: <263535.patch.2188896a57dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] gengetopt: fix build with clang 16
+Date: Thu, 26 Oct 2023 08:44:03 +0000
+Message-ID: <263535.patch.e5f3d587b92f@nixpkgs.nixlore.dev>
 In-Reply-To: <263535@nixpkgs.nixlore.dev>
 References: <263535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263535/commits/2188896a57dd7b574d10aa0da4b159079e8c74d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263535/commits/e5f3d587b92fc7e5be5a20413ed5b486acfbdf48
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/python/hooks/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/tools/misc/gengetopt/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/interpreters/python/hooks/default.nix b/pkgs/development/interpreters/python/hooks/default.nix
-index ea2511b2881c..42244dabb0d0 100644
---- a/pkgs/development/interpreters/python/hooks/default.nix
-+++ b/pkgs/development/interpreters/python/hooks/default.nix
-@@ -229,7 +229,7 @@ in {
-       name = "python${python.pythonVersion}-sphinx-hook";
-       propagatedBuildInputs = [ pythonOnBuildForHost.pkgs.sphinx installShellFiles ];
-       substitutions = {
--        sphinxBuild = "${pythonForBuild.pkgs.sphinx}/bin/sphinx-build";
-+        sphinxBuild = "${pythonOnBuildForHost.pkgs.sphinx}/bin/sphinx-build";
-       };
-     } ./sphinx-hook.sh) {};
- }
+diff --git a/pkgs/development/tools/misc/gengetopt/default.nix b/pkgs/development/tools/misc/gengetopt/default.nix
+index d24d4b66d66c..6420d56bba2f 100644
+--- a/pkgs/development/tools/misc/gengetopt/default.nix
++++ b/pkgs/development/tools/misc/gengetopt/default.nix
+@@ -27,6 +27,10 @@ stdenv.mkDerivation rec {
+       'set +o posix'
+   '';
+ 
++  env = lib.optionalAttrs stdenv.cc.isClang {
++    CXXFLAGS = "-std=c++14";
++  };
++
+   meta = {
+     description = "Command-line option parser generator";
+ 

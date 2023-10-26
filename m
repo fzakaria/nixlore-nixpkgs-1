@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tblite: fix toml-f 0.4 compatibility
-Date: Thu, 26 Oct 2023 10:38:59 +0000
-Message-ID: <263546.c1780862226@nixpkgs.nixlore.dev>
-In-Reply-To: <263546@nixpkgs.nixlore.dev>
-References: <263546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] syncstorage-rs: 0.14.0 -> 0.14.1
+Date: Thu, 26 Oct 2023 10:39:24 +0000
+Message-ID: <263432.merged.1698316764@nixpkgs.nixlore.dev>
+In-Reply-To: <263432@nixpkgs.nixlore.dev>
+References: <263432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263546#issuecomment-1780862226
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263432
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python3Packages.tblite
+Merged into master as 7b6330252048a455f0f51678d005bf084f1798dc.

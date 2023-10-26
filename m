@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce.thunar: 4.18.7 -> 4.18.8
-Date: Thu, 26 Oct 2023 13:14:19 +0000
-Message-ID: <263338.merged.1698326059@nixpkgs.nixlore.dev>
-In-Reply-To: <263338@nixpkgs.nixlore.dev>
-References: <263338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.bierner.emojisense: 0.9.1 -> 0.10.0
+Date: Thu, 26 Oct 2023 13:15:10 +0000
+Message-ID: <263473.r1699608991@nixpkgs.nixlore.dev>
+In-Reply-To: <263473@nixpkgs.nixlore.dev>
+References: <263473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263338
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263473#pullrequestreview-1699608991
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7355f6735fcbf67c91af6fa7f68a26d3f434b71.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

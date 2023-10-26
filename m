@@ -1,27 +1,36 @@
-From: "franciscod" <franciscod@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] axmldec: init at 1.2.0
-Date: Thu, 26 Oct 2023 02:06:50 +0000
-Message-ID: <263474.rc1372491003@nixpkgs.nixlore.dev>
-In-Reply-To: <263474.rc1372490030@nixpkgs.nixlore.dev>
-References: <263474@nixpkgs.nixlore.dev> <263474.rc1372490030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fcitx5-nord: init at unstable-2021-07-27, fcitx5-material-color: init at 0.2.1
+Date: Thu, 26 Oct 2023 02:07:04 +0000
+Message-ID: <263319.rc1372491161@nixpkgs.nixlore.dev>
+In-Reply-To: <263319.patch.29e19d0aba1f@nixpkgs.nixlore.dev>
+References: <263319@nixpkgs.nixlore.dev> <263319.patch.29e19d0aba1f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263474#discussion_r1372491003
-X-GitHub-Login: franciscod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263319#discussion_r1372491161
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ax/axmldec/package.nix b/pkgs/by-name/ax/axmldec/package.nix
-> @@ -0,0 +1,31 @@
+> diff --git a/pkgs/by-name/fc/fcitx5-nord/package.nix b/pkgs/by-name/fc/fcitx5-nord/package.nix
+> @@ -0,0 +1,28 @@
 > [...]
-> +      This tool accepts either a binary or a text XML file and prints the
-> +      decoded XML to the standard output or a file. It also allows you to
-> +      extract the decoded AndroidManifest.xml directly from an APK file.
-> +    '';
-> +    homepage = "https://github.com/ytsutano/axmldec";
-> +    license = licenses.isc;
-> +    maintainers = with maintainers; [ franciscod ];
-> +    platforms = platforms.unix;
+> +    rev = "bdaa8fb723b8d0b22f237c9a60195c5f9c9d74d1";
+> +    hash = "sha256-qVo/0ivZ5gfUP17G29CAW0MrRFUO0KN1ADl1I/rvchE=";
+> +  };
+> +
+> +  installPhase = ''
+> +    mkdir -pv $out/share/fcitx5/themes/
+> +    cp -rv Nord* $out/share/fcitx5/themes/
+> +  '';
 
-wait what there's nix for windows?
+```suggestion
+  installPhase = ''
+    runHook preInstall
+  
+    mkdir -pv $out/share/fcitx5/themes/
+    cp -rv Nord* $out/share/fcitx5/themes/
+    
+    runHook postInstall
+  '';
+```

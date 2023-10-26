@@ -1,16 +1,17 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] Make openai-triton/pytorch free again (and various fixes)
-Date: Thu, 26 Oct 2023 06:51:48 +0000
-Message-ID: <263048.c1780516243@nixpkgs.nixlore.dev>
-In-Reply-To: <263048@nixpkgs.nixlore.dev>
-References: <263048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vesktop: 0.3.3 -> 0.4.1
+Date: Thu, 26 Oct 2023 06:57:22 +0000
+Message-ID: <262652.r1698850106@nixpkgs.nixlore.dev>
+In-Reply-To: <262652@nixpkgs.nixlore.dev>
+References: <262652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263048#issuecomment-1780516243
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262652#pullrequestreview-1698850106
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GaetanLepage Ah I didn't look.
-Might want to consider putting some parts from this one like the spacy_models additions.
+Approved.
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

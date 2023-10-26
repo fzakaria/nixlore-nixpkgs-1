@@ -1,29 +1,31 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "ejgallego" <ejgallego@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Rebuildable system & appliance
-Date: Thu, 26 Oct 2023 15:08:57 +0000
-Message-ID: <263462.rc1373335175@nixpkgs.nixlore.dev>
-In-Reply-To: <263462.rc1372855901@nixpkgs.nixlore.dev>
-References: <263462@nixpkgs.nixlore.dev> <263462.rc1372855901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.coq-lsp: 0.1.7 -> 0.1.8
+Date: Thu, 26 Oct 2023 15:09:10 +0000
+Message-ID: <263435.c1781320401@nixpkgs.nixlore.dev>
+In-Reply-To: <263435@nixpkgs.nixlore.dev>
+References: <263435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263462#discussion_r1373335175
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263435#issuecomment-1781320401
+X-GitHub-Login: ejgallego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/activation/activatable-system.nix b/nixos/modules/system/activation/activatable-system.nix
-> @@ -22,28 +22,30 @@ let
-> [...]
-> -      --subst-var-by localeArchive "${config.i18n.glibcLocales}/lib/locale/locale-archive" \
-> -      --subst-var-by perl "${perlWrapped}" \
-> -      --subst-var-by shell "${pkgs.bash}/bin/sh" \
-> -      --subst-var-by su "${pkgs.shadow.su}/bin/su" \
-> -      --subst-var-by systemd "${config.systemd.package}" \
-> -      --subst-var-by utillinux "${pkgs.util-linux}" \
-> -      ;
-> +    ${lib.optionalString config.system.rebuildable ''
+> Do these bug fixes correspond to simple patches?
 
-I went with adding a comment to `system.activatableSystemBuilderCommands`. The option should already be internal because I just override the description of `options.system.systemBuilderCommands`. 
+Yes, for 8.17 / 8.18 is a single patch, for 8.16 we need two patches.
 
-A `separateSwitchScript` might be hard to wire up because of the way `types.unspecified` merges definitions. We need to set `system.systemBuilderArgs.toplevelVar = "out";` in switchable-system when `system.activatable = false` for for switch-to-configuration to even *build* correctly. However we can only set this once. If I also set `toplevelVar` in switchable-system we get `toplevelVar = "outout" because it merges the strings. So in effect we can only set toplevelVar once.
+> Because one easy way to do that would be to add them as patches to the Coq derivation directly (if other maintainers, such as @vbgl agrees).
+
+I don't see any downside to that, the patch is pretty straightforward, correcting a few places where exceptions should have not been absorbed. This patch is needed for all interfaces + tactician, without it most interfaces crash the moment to press "Interrupt" while you are using some of the affected tactics. (coq-lsp doesn't crash, but wrongly believes the tactic failed, whereas it was just interrupted)
+
+Happy to go this way, that's the patch https://github.com/coq/coq/pull/17638
+
+Another option is to release 8.17.2 and 8.18.1 .
+
+> Alternatively, if only coq-lsp needs these patches, but coq-lsp built with a patched Coq would still be able to load libraries built with an unpatched Coq, we could specifically override the Coq dependency in the coq-lsp derivation (which means that people using coq-lsp would build / download two versions of Coq instead of just one...).
+
+The patches shouldn't affect that capability to load libraries, but indeed it would be safer to rebuild the libs with the new coq. How does that work tho? In the sense that imagine we have two derivations that take coq as an input, let's say `math-comp` and `coq-lsp`.
+
+It is allowed for the inputs to differ?

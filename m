@@ -1,15 +1,21 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] utf8cpp: 3.2.5 -> 4.0.0
-Date: Thu, 26 Oct 2023 17:42:00 +0000
-Message-ID: <263195.c1781559659@nixpkgs.nixlore.dev>
-In-Reply-To: <263195@nixpkgs.nixlore.dev>
-References: <263195@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3.11-azure-cli
+Date: Thu, 26 Oct 2023 17:42:58 +0000
+Message-ID: <263510.c1781561121@nixpkgs.nixlore.dev>
+In-Reply-To: <263510@nixpkgs.nixlore.dev>
+References: <263510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263195#issuecomment-1781559659
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263510#issuecomment-1781561121
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And on top of it it also slightly moved the headers position: `include/utf8cpp/utf8` -> `include/utf8`. That breaks non-cmake users that hardcoded the path.
+For now, changing python used to `python310` seems to fix the build:
+
+```
+azure-cli = super.azure-cli.override {
+ python3 = super.python310;
+};
+```

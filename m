@@ -1,24 +1,17 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.coq-lsp: 0.1.7 -> 0.1.8
-Date: Thu, 26 Oct 2023 07:31:31 +0000
-Message-ID: <263435.rc1372715398@nixpkgs.nixlore.dev>
-In-Reply-To: <263435.rc1372322817@nixpkgs.nixlore.dev>
-References: <263435@nixpkgs.nixlore.dev> <263435.rc1372322817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uiua: 0.0.22 -> 0.0.23
+Date: Thu, 26 Oct 2023 07:32:56 +0000
+Message-ID: <263447.r1698913116@nixpkgs.nixlore.dev>
+In-Reply-To: <263447@nixpkgs.nixlore.dev>
+References: <263447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263435#discussion_r1372715398
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263447#pullrequestreview-1698913116
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/coq-modules/coq-lsp/default.nix b/pkgs/development/coq-modules/coq-lsp/default.nix
-> @@ -10,12 +10,15 @@ mkCoqDerivation rec {
->    release."0.1.7+8.16".sha256 = "sha256-ZBxwrnnCmT5q4C7ocQ+M+aSJQNnEjeN2HFw4bzPozYs=";
->    release."0.1.7+8.17".sha256 = "sha256-f671wzGQannGjRbmBRHFKXz24BTPX7oVeHUxnv4Vd6Y=";
->    release."0.1.7+8.18".sha256 = "sha256-J+bRIzjdIPRu7DvAGVBKB43O3UJliTo8XQ87OTzsFyc=";
-> +  release."0.1.8+8.16".sha256 = "sha256-dEEAK5IXGjHB8D/fYJRQG/oCotoXJuWLxXB0GQlY2eo=";
-> +  release."0.1.8+8.17".sha256 = "sha256-TmaE+osn/yAPU1Dyni/UTd5w/L2+qyPE3H/g6IWvHLQ=";
-> +  release."0.1.8+8.18".sha256 = "sha256-UYmiDdbax4wxp5dLia/1t1gFyK6UELtJJvDMd5Hd14s=";
+Approved.
 
-It's kind of the habit in the `coqPackages` realm, but I agree that for a tool like this, there is no real point in keeping them.
+Reviewed-by: cafkafk <cafkafk@users.noreply.github.com>

@@ -1,69 +1,51 @@
-From: "Kira Bruneau" <kira.bruneau@pm.me>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] python311Packages.pytest-datadir: 1.4.1 -> 1.5.0
-Date: Thu, 26 Oct 2023 08:43:05 +0000
-Message-ID: <263535.patch.373b8ec642e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] python311Packages.netcdf4: fix build with clang 16
+Date: Thu, 26 Oct 2023 08:43:06 +0000
+Message-ID: <263535.patch.c26d8cceaed5@nixpkgs.nixlore.dev>
 In-Reply-To: <263535@nixpkgs.nixlore.dev>
 References: <263535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263535/commits/373b8ec642e09fe42209a1635e001872b4db6bd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263535/commits/c26d8cceaed532c53e5fd7c8a3a7bda2b0f15192
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/gabrielcnr/pytest-datadir/blob/v1.5.0/CHANGELOG.rst#150-2023-10-02
 ---
- .../python-modules/pytest-datadir/default.nix | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
+ .../python-modules/netcdf4/default.nix          | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-datadir/default.nix b/pkgs/development/python-modules/pytest-datadir/default.nix
-index bca05a0010a5..90b7e6f55e2b 100644
---- a/pkgs/development/python-modules/pytest-datadir/default.nix
-+++ b/pkgs/development/python-modules/pytest-datadir/default.nix
-@@ -1,30 +1,41 @@
+diff --git a/pkgs/development/python-modules/netcdf4/default.nix b/pkgs/development/python-modules/netcdf4/default.nix
+index 9f00a33fdf6b..f181a7d4c4fe 100644
+--- a/pkgs/development/python-modules/netcdf4/default.nix
++++ b/pkgs/development/python-modules/netcdf4/default.nix
+@@ -1,4 +1,5 @@
  { lib
++, stdenv
  , buildPythonPackage
-+, pythonOlder
- , fetchFromGitHub
-+, setuptools
- , setuptools-scm
- , pytestCheckHook
- }:
+ , fetchPypi
+ , isPyPy
+@@ -50,12 +51,16 @@ buildPythonPackage rec {
+     NO_NET=1 NO_CDL=1 ${python.interpreter} run_all.py
+   '';
  
- buildPythonPackage rec {
-   pname = "pytest-datadir";
--  version = "1.4.1";
-+  version = "1.5.0";
-   format = "pyproject";
+-  # Variables used to configure the build process
+-  USE_NCCONFIG = "0";
+-  HDF5_DIR = lib.getDev hdf5;
+-  NETCDF4_DIR = netcdf;
+-  CURL_DIR = curl.dev;
+-  JPEG_DIR = libjpeg.dev;
++  env = {
++    # Variables used to configure the build process
++    USE_NCCONFIG = "0";
++    HDF5_DIR = lib.getDev hdf5;
++    NETCDF4_DIR = netcdf;
++    CURL_DIR = curl.dev;
++    JPEG_DIR = libjpeg.dev;
++  } // lib.optionalAttrs stdenv.cc.isClang {
++    NIX_CFLAGS_COMPILE = "-Wno-error=int-conversion";
++  };
  
-+  disabled = pythonOlder "3.8";
-+
-   src = fetchFromGitHub {
-     owner = "gabrielcnr";
-     repo = "pytest-datadir";
--    rev = "refs/tags/${version}";
--    hash = "sha256-HyJ0rU1nHqRv8SHFS8m3GZ5409+JZIkoDgIVjy4ol54=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-sRLqL+8Jf5Kz+qscuG3hClUuPA+33PQa+ob1ht/7CJE=";
-   };
+   pythonImportsCheck = [ "netCDF4" ];
  
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
--  nativeBuildInputs = [ setuptools-scm ];
-+
-+  nativeBuildInputs = [
-+    setuptools
-+    setuptools-scm
-+  ];
-+
-   nativeCheckInputs = [ pytestCheckHook ];
-+
-   pythonImportsCheck = [ "pytest_datadir" ];
- 
-   meta = with lib; {
-     description = "Pytest plugin for manipulating test data directories and files";
-     homepage = "https://github.com/gabrielcnr/pytest-datadir";
-+    changelog = "https://github.com/gabrielcnr/pytest-datadir/blob/v${version}/CHANGELOG.rst";
-     license = licenses.mit;
-     maintainers = with maintainers; [ kira-bruneau ];
-   };

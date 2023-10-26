@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xwayland: 23.2.1 -> 23.2.2
-Date: Thu, 26 Oct 2023 10:55:46 +0000
-Message-ID: <263305.merged.1698317746@nixpkgs.nixlore.dev>
-In-Reply-To: <263305@nixpkgs.nixlore.dev>
-References: <263305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] Vulkan 1.3.268
+Date: Thu, 26 Oct 2023 10:56:12 +0000
+Message-ID: <263169.c1780886931@nixpkgs.nixlore.dev>
+In-Reply-To: <263169@nixpkgs.nixlore.dev>
+References: <263169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263305
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263169#issuecomment-1780886931
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1c715fab66db29c0ee4786c055eec5697633e73.
+Thanks for the hard work @K900 😊

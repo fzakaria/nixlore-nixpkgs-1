@@ -1,85 +1,39 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] resholve: fix build of oil-pyyajl with clang 16
-Date: Thu, 26 Oct 2023 08:44:21 +0000
-Message-ID: <263535.patch.1cd0d4b62d60@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] haskell-modules/generic-builder.nix: work around libc++abi issue
+Date: Thu, 26 Oct 2023 08:44:22 +0000
+Message-ID: <263535.patch.8164b1909683@nixpkgs.nixlore.dev>
 In-Reply-To: <263535@nixpkgs.nixlore.dev>
 References: <263535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263535/commits/1cd0d4b62d60ef2aa1b7daa583eec275c750acf7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263535/commits/8164b1909683807e43bc4d22ecdb8b396ca5fef9
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes several incompatible function pointer conversion errors by
-updating the function definitions and casts.
----
- ...patible_function_pointer_conversions.patch | 42 +++++++++++++++++++
- pkgs/development/misc/resholve/oildev.nix     |  4 ++
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/misc/resholve/0014-clang_incompatible_function_pointer_conversions.patch
+Work around clang’s not linking libc++abi when invoked as `clang` or
+`cc` even when it’s needed to link a C++ library or C++ code.
 
-diff --git a/pkgs/development/misc/resholve/0014-clang_incompatible_function_pointer_conversions.patch b/pkgs/development/misc/resholve/0014-clang_incompatible_function_pointer_conversions.patch
-new file mode 100644
-index 000000000000..52d5e6adfe74
---- /dev/null
-+++ b/pkgs/development/misc/resholve/0014-clang_incompatible_function_pointer_conversions.patch
-@@ -0,0 +1,42 @@
-+diff -ur a/decoder.c b/decoder.c
-+--- a/decoder.c	1980-01-02 00:00:00.000000000 -0500
-++++ b/decoder.c	2023-11-08 17:42:43.981838074 -0500
-+@@ -94,7 +94,7 @@
-+     return PlaceObject(ctx, PyBool_FromLong((long)(value)));
-+ }
-+ 
-+-static int handle_number(void *ctx, const char *value, unsigned int length)
-++static int handle_number(void *ctx, const char *value, size_t length)
-+ {
-+     //fprintf(stderr, "handle_number: ");
-+     //fwrite(value, length, 1, stderr);
-+@@ -127,7 +127,7 @@
-+     return status;
-+ }
-+ 
-+-static int handle_string(void *ctx, const unsigned char *value, unsigned int length)
-++static int handle_string(void *ctx, const unsigned char *value, size_t length)
-+ {
-+     return PlaceObject(ctx, PyString_FromStringAndSize((char *)value, length));
-+ }
-+@@ -142,7 +142,7 @@
-+     return success;
-+ }
-+ 
-+-static int handle_dict_key(void *ctx, const unsigned char *value, unsigned int length)
-++static int handle_dict_key(void *ctx, const unsigned char *value, size_t length)
-+ {
-+     PyObject *object = PyString_FromStringAndSize((const char *) value, length);
-+ 
-+diff -ur a/yajl.c b/yajl.c
-+--- a/yajl.c	1980-01-02 00:00:00.000000000 -0500
-++++ b/yajl.c	2023-11-08 17:41:18.781350335 -0500
-+@@ -161,7 +161,7 @@
-+ }
-+ 
-+ static struct PyMethodDef yajl_methods[] = {
-+-    {"dumps", (PyCFunctionWithKeywords)(py_dumps), METH_VARARGS | METH_KEYWORDS,
-++    {"dumps", (PyCFunction)(py_dumps), METH_VARARGS | METH_KEYWORDS,
-+ "yajl.dumps(obj [, indent=None])\n\n\
-+ Returns an encoded JSON string of the specified `obj`\n\
-+ \n\
-diff --git a/pkgs/development/misc/resholve/oildev.nix b/pkgs/development/misc/resholve/oildev.nix
-index 3e7dbc8e0108..2459c492ebc0 100644
---- a/pkgs/development/misc/resholve/oildev.nix
-+++ b/pkgs/development/misc/resholve/oildev.nix
-@@ -42,6 +42,10 @@ rec {
-       hash = "sha256-H3GKN0Pq1VFD5+SWxm8CXUVO7zAyj/ngKVmDaG/aRT4=";
-       fetchSubmodules = true;
-     };
-+    patches = [
-+      # Fixes several incompatible function pointer conversions, which are errors in clang 16.
-+      ./0014-clang_incompatible_function_pointer_conversions.patch
-+    ];
-     # just for submodule IIRC
-     nativeBuildInputs = [ git ];
-   };
+See https://github.com/NixOS/nixpkgs/issues/166205.
+---
+ pkgs/development/haskell-modules/generic-builder.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index 7001e4220bae..6cfd92fb4307 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -811,5 +811,12 @@ stdenv.mkDerivation ({
+ // optionalAttrs (args ? dontStrip)              { inherit dontStrip; }
+ // optionalAttrs (postPhases != [])              { inherit postPhases; }
+ // optionalAttrs (stdenv.buildPlatform.libc == "glibc"){ LOCALE_ARCHIVE = "${glibcLocales}/lib/locale/locale-archive"; }
++
++# Ensure libc++abi is linked even when clang is invoked as just `clang` or `cc`.
++# Works around https://github.com/NixOS/nixpkgs/issues/166205.
++# This can be dropped once a fix has been committed to cc-wrapper.
++// lib.optionalAttrs (stdenv.cc.isClang && stdenv.cc.libcxx != null) {
++  env.NIX_LDFLAGS = "-l${stdenv.cc.libcxx.cxxabi.libName}";
++}
+ )
+ )

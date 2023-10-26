@@ -1,50 +1,40 @@
-From: "jakuzure" <jakuzure@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: k3s: service fails to start, wrong go version is probably used for build
-Date: Thu, 26 Oct 2023 12:23:19 +0000
-Message-ID: <263580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netpbm: 11.4.2 -> 11.4.3
+Date: Thu, 26 Oct 2023 12:30:41 +0000
+Message-ID: <263581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263580
-X-GitHub-Login: jakuzure
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263581
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Tried updating to latest nixos-unstable, but k3s service won't start due to bug described here (https://github.com/k3s-io/k3s/issues/8293#issuecomment-1714750513):
-```
-time="2023-09-04T17:58:35Z" level=info msg="Logging containerd to /var/lib/rancher/k3s/agent/containerd/containerd.log"
-panic: flag alsologtostderr set at github.com/k3s-io/k3s/pkg/cli/cmds/log.go:78 before being defined
-```
-According to the issue golang 1.20 should be used for building.
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. update to latest nixos-unstable
-2. have k3s service enabled
-3. service won't start
+## Things done
 
-### Expected behavior
-k3s is starting without errors
-
-### Additional context
-I downgraded to k3s_1_25 for the time being, this version seems unaffected by the bug, 1.26 and 1.27 both seem to not work properly
-
-### Notify maintainers
-
-@euank @mic92 @yajo
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-﻿﻿ - system: `"x86_64-linux"`
- - host os: `Linux 6.1.57, NixOS, 23.11 (Tapir), 23.11.20231024.8efd5d1`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.1`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/263580
+GitHub: https://github.com/NixOS/nixpkgs/pull/263581
+base-commit: 1ce5a446bb17c4d440c1159660eff6cdea7f66a4

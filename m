@@ -1,15 +1,27 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.bambi: 0.12.0 -> 0.13.0
-Date: Thu, 26 Oct 2023 13:24:52 +0000
-Message-ID: <263287.r1699635393@nixpkgs.nixlore.dev>
-In-Reply-To: <263287@nixpkgs.nixlore.dev>
-References: <263287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.compressai: init at 1.2.4
+Date: Thu, 26 Oct 2023 13:27:37 +0000
+Message-ID: <263552.rc1373177839@nixpkgs.nixlore.dev>
+In-Reply-To: <263552.patch.65575bb2c0b5@nixpkgs.nixlore.dev>
+References: <263552@nixpkgs.nixlore.dev> <263552.patch.65575bb2c0b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263287#pullrequestreview-1699635393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263552#discussion_r1373177839
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some of the dependencies should be dropped: [changes](https://github.com/bambinos/bambi/compare/0.12.0...0.13.0#diff-50c86b7ed8ac2cf95bd48334961bf0530cdc77b5a56f852c5c61b89d735fd711R17-R23)
+> diff --git a/pkgs/development/python-modules/compressai/default.nix b/pkgs/development/python-modules/compressai/default.nix
+> @@ -0,0 +1,86 @@
+> [...]
+> +  ];
+> +
+> +  propagatedBuildInputs = [
+> +    matplotlib
+> +    pillow
+> +    pytorch-msssim
+> +    torch
+> +    torchvision
+
+The dependency list still does not look quite right: https://github.com/InterDigitalInc/CompressAI/blob/v1.2.4/setup.py#L133-L138

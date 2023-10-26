@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "ciferkey" <ciferkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-ssm-agent: 3.2.1630.0 -> 3.2.1705.0
-Date: Thu, 26 Oct 2023 10:36:27 +0000
-Message-ID: <261715.merged.1698316587@nixpkgs.nixlore.dev>
-In-Reply-To: <261715@nixpkgs.nixlore.dev>
-References: <261715@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_adw-gtk3_4.9_=E2=86=92_5.1?=
+Date: Thu, 26 Oct 2023 11:56:41 +0000
+Message-ID: <261826.c1780968153@nixpkgs.nixlore.dev>
+In-Reply-To: <261826@nixpkgs.nixlore.dev>
+References: <261826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261715
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261826#issuecomment-1780968153
+X-GitHub-Login: ciferkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc696ba941c4ea7233490713d2145f813464b92d.
+This merged and now [almost](https://nixpk.gs/pr-tracker.html?pr=262288) in unstable.

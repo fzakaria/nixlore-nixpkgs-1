@@ -1,41 +1,39 @@
-From: "magnouvean" <magnouvean@users.noreply.github.com>
+From: "magnouvean" <c6af1d08-d039-472f-b890-6eaf2e96e961@anonaddy.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] g4music: 3.3 -> 3.4-1
-Date: Thu, 26 Oct 2023 08:56:54 +0000
-Message-ID: <263540@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] g4music: 3.3 -> 3.4-1
+Date: Thu, 26 Oct 2023 08:56:55 +0000
+Message-ID: <263540.patch.c172a8d4adde@nixpkgs.nixlore.dev>
+In-Reply-To: <263540@nixpkgs.nixlore.dev>
+References: <263540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263540/commits/c172a8d4adde101cecc078180b20ab86c5bfa52c
 X-GitHub-Login: magnouvean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-SImple somewhat minor update. Builds on my machine and have tested that it plays mp3-s as before so everything should be working I think. See: https://gitlab.gnome.org/neithern/g4music/-/tags/v3.4-1 and https://gitlab.gnome.org/neithern/g4music/-/tags/v3.4 for details on changes.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263540
-base-commit: 95a366309abb3b26a603096cd2ea5b27fb09afd3
+ pkgs/applications/audio/g4music/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/g4music/default.nix b/pkgs/applications/audio/g4music/default.nix
+index 9063a8351a18..a0a9f5f828a5 100644
+--- a/pkgs/applications/audio/g4music/default.nix
++++ b/pkgs/applications/audio/g4music/default.nix
+@@ -15,14 +15,14 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "g4music";
+-  version = "3.3";
++  version = "3.4-1";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "neithern";
+     repo = "g4music";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-sajA8+G1frQA0p+8RK84hvh2P36JaarmSZx/sxMoFqo=";
++    hash = "sha256-uklgxhyrnFQSUcttXvYQtm2BybRkdTK1IfaRpOp0sOE=";
+   };
+ 
+   nativeBuildInputs = [

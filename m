@@ -1,27 +1,19 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.compressai: init at 1.2.4
-Date: Thu, 26 Oct 2023 13:28:12 +0000
-Message-ID: <263552.rc1373178787@nixpkgs.nixlore.dev>
-In-Reply-To: <263552.patch.65575bb2c0b5@nixpkgs.nixlore.dev>
-References: <263552@nixpkgs.nixlore.dev> <263552.patch.65575bb2c0b5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.bambi: 0.12.0 -> 0.13.0
+Date: Thu, 26 Oct 2023 13:29:57 +0000
+Message-ID: <263287.rc1373181650@nixpkgs.nixlore.dev>
+In-Reply-To: <263287.patch.12431c656f5d@nixpkgs.nixlore.dev>
+References: <263287@nixpkgs.nixlore.dev> <263287.patch.12431c656f5d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263552#discussion_r1373178787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263287#discussion_r1373181650
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/compressai/default.nix b/pkgs/development/python-modules/compressai/default.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +  '';
-> +
-> +  nativeCheckInputs = [
-> +    plotly
-> +    pytestCheckHook
-> +  ];
-> +
-> +  disabledTests = [
+> diff --git a/pkgs/development/python-modules/bambi/default.nix b/pkgs/development/python-modules/bambi/default.nix
+> @@ -36,10 +34,8 @@ buildPythonPackage rec {
+>    propagatedBuildInputs = [
 
-Add a comment about why these tests are disabled.
+Missing `graphviz` (which should be moved from `nativeCheckInputs` to here)

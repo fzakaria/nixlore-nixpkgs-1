@@ -1,16 +1,20 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "Jared Baur" <jaredbaur@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kea: allow kea to cross-compile
-Date: Thu, 26 Oct 2023 06:36:28 +0000
-Message-ID: <263516@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kea: allow kea to cross-compile
+Date: Thu, 26 Oct 2023 06:36:29 +0000
+Message-ID: <263516.patch.5628aeb5b08e@nixpkgs.nixlore.dev>
+In-Reply-To: <263516@nixpkgs.nixlore.dev>
+References: <263516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263516/commits/5628aeb5b08e2857df4ceb506b682836a0269d39
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While not a final solution for cross-compiling kea with database backends enabled, this does allow a non-overridden (keeping `withPostgres` & `withMysql` defaults) kea derivation to cross-compile successfully.
+While not a final solution for cross-compiling kea with database
+backends enabled, this does allow a non-overridden kea derivation to
+cross-compile successfully.
 
 Output from `pkgsCross.aarch64-multiplatform.kea`:
 ```console
@@ -23,31 +27,46 @@ OpenSSL 3.0.11 19 Sep 2023
 database:
 Memfile backend 3.0
 ```
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263516
-base-commit: c9e3cc43c7baea00c41a4aa24a5e31a08fbfb894
+ pkgs/tools/networking/kea/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/networking/kea/default.nix b/pkgs/tools/networking/kea/default.nix
+index 7c3cab0fe5a7..2e642b17f87c 100644
+--- a/pkgs/tools/networking/kea/default.nix
++++ b/pkgs/tools/networking/kea/default.nix
+@@ -5,8 +5,11 @@
+ # build time
+ , autoreconfHook
+ , pkg-config
++, python3Packages
+ 
+ # runtime
++, withMysql ? stdenv.buildPlatform.system == stdenv.hostPlatform.system
++, withPostgres ? stdenv.buildPlatform.system == stdenv.hostPlatform.system
+ , boost
+ , libmysqlclient
+ , log4cplus
+@@ -48,9 +51,10 @@ stdenv.mkDerivation rec {
+     "--enable-shell"
+     "--localstatedir=/var"
+     "--with-openssl=${lib.getDev openssl}"
+-    "--with-mysql=${lib.getDev libmysqlclient}/bin/mysql_config"
+-    "--with-pgsql=${postgresql}/bin/pg_config"
+-  ];
++  ]
++  ++ lib.optional withPostgres "--with-pgsql=${postgresql}/bin/pg_config"
++  ++ lib.optional withMysql "--with-mysql=${lib.getDev libmysqlclient}/bin/mysql_config";
++
+   postConfigure = ''
+     # Mangle embedded paths to dev-only inputs.
+     sed -e "s|$NIX_STORE/[a-z0-9]\{32\}-|$NIX_STORE/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-|g" -i config.report
+@@ -59,7 +63,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [
+     autoreconfHook
+     pkg-config
+-  ] ++ (with python3.pkgs; [
++  ] ++ (with python3Packages; [
+     sphinxHook
+     sphinx-rtd-theme
+   ]);

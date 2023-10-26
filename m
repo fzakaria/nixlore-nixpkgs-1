@@ -1,15 +1,15 @@
-From: "ChanceHarrison" <ChanceHarrison@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vesktop white screen
-Date: Thu, 26 Oct 2023 18:57:44 +0000
-Message-ID: <263603.c1781722807@nixpkgs.nixlore.dev>
-In-Reply-To: <263603@nixpkgs.nixlore.dev>
-References: <263603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cue: fix tests
+Date: Thu, 26 Oct 2023 19:10:05 +0000
+Message-ID: <263601.merged.1698347405@nixpkgs.nixlore.dev>
+In-Reply-To: <263601@nixpkgs.nixlore.dev>
+References: <263601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263603#issuecomment-1781722807
-X-GitHub-Login: ChanceHarrison
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263601
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I encountered the same issue, and can confirm it is fixed when the system version of vencord is 1.6.0.
+Merged into master as c679700f2caf7bbdb51a85c0b00e9500eca24492.

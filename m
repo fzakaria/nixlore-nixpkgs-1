@@ -1,33 +1,42 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: enable multithreading for `xz` decompression
-Date: Thu, 26 Oct 2023 09:11:05 +0000
-Message-ID: <263446.c1780719001@nixpkgs.nixlore.dev>
-In-Reply-To: <263446@nixpkgs.nixlore.dev>
-References: <263446@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/acme: fix assertion, add actual values to message
+Date: Thu, 26 Oct 2023 09:14:18 +0000
+Message-ID: <263543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263446#issuecomment-1780719001
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263543
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't think `xz` can automatically use multiple threads for *de*compression. Compression can be multithreaded, but decompression is multithreaded only if the archive was specially prepared for this.
+## Description of changes
 
-You phrase this like there is some extremely obscure and hidden option needed when compressing needed, that no one uses.
-The chromium tarball certainly is able to decompress multi-threaded, and I would be very much surprised if similarly big tarballs don't do the same.
-Especially considering, that this significantly speeds up compression as well -- because, oh well, multi-threading.
+Fixes inverted assertion in #262806, adds the actual values to the error so it's easier to debug later.
 
-Additionally, there is, from what I can tell, no penalty if you pass a non-multi-threaded tarball to `xz` in multi-threaded mode. Instead of crashing or doing something unwanted, `xz` will simply fall back to the single-threaded mode.
+## Things done
 
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-> I carry the following patch locally to `chromium` for exactly this reason:
-
-I've been told you don't use `cache.nixos.org`.
-Your patch won't work on `hydra.nixos.org`, due to its current output limit of 3 GB.
-Your approach will shoot over that by more than 10 times.
-
-Furthermore, your patch no longer works, due to recent changes.
-See #261285.
-
-Running `xz` in multi-threaded-mode does however increase memory usage while decompressing, compared to single-threaded-mode.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/263543
+base-commit: 95a366309abb3b26a603096cd2ea5b27fb09afd3

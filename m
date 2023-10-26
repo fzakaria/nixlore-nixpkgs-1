@@ -1,17 +1,22 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Rebuildable system & appliance
-Date: Thu, 26 Oct 2023 15:11:30 +0000
-Message-ID: <263462.c1781324601@nixpkgs.nixlore.dev>
-In-Reply-To: <263462@nixpkgs.nixlore.dev>
-References: <263462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.keyutils: fix build
+Date: Thu, 26 Oct 2023 15:18:31 +0000
+Message-ID: <263500.rc1373349038@nixpkgs.nixlore.dev>
+In-Reply-To: <263500.patch.03170e3f52ca@nixpkgs.nixlore.dev>
+References: <263500@nixpkgs.nixlore.dev> <263500.patch.03170e3f52ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263462#issuecomment-1781324601
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263500#discussion_r1373349038
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be good to go now.
+> diff --git a/pkgs/development/python-modules/keyutils/default.nix b/pkgs/development/python-modules/keyutils/default.nix
+> @@ -1,4 +1,4 @@
+> -{ lib, buildPythonPackage, fetchFromGitHub, keyutils, pytest-runner, pytest }:
+> +{ lib, buildPythonPackage, cython, fetchFromGitHub, keyutils, pytest-runner, pytest, pythonAtLeast }:
 
-@ofborg test non-switchable-system switchTest
+```suggestion
+{ lib, buildPythonPackage, cython, fetchFromGitHub, keyutils, pytest-runner, pytest }:
+```

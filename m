@@ -1,49 +1,113 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "mlatus" <wqseleven@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] readstat: fix build with clang 16
-Date: Thu, 26 Oct 2023 08:43:28 +0000
-Message-ID: <263535.patch.7cf44d8b0a7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] stdenv: wrap phase running actions of genericBuild
+Date: Thu, 26 Oct 2023 08:43:29 +0000
+Message-ID: <263535.patch.707a5c09db95@nixpkgs.nixlore.dev>
 In-Reply-To: <263535@nixpkgs.nixlore.dev>
 References: <263535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263535/commits/7cf44d8b0a7e6febe6a0cd70b7acfd32065b9aff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263535/commits/707a5c09db955f8435f26377df9a543a660035ed
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Provide a `runPhase` function which wraps the phase running action of
+genericBuild. The new function can be used as an interface by `nix
+develop`, i.e. `nix develop some#flake --build` may just call `runPhase
+build`, which makes its behavior more consistent with `nix build`.
+In preparation of fixing https://github.com/NixOS/nix/issues/6202
 ---
- pkgs/applications/science/math/readstat/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/stdenv/generic/setup.sh | 72 +++++++++++++++++++-----------------
+ 1 file changed, 39 insertions(+), 33 deletions(-)
 
-diff --git a/pkgs/applications/science/math/readstat/default.nix b/pkgs/applications/science/math/readstat/default.nix
-index efbf80ba16ed..08555d12640f 100644
---- a/pkgs/applications/science/math/readstat/default.nix
-+++ b/pkgs/applications/science/math/readstat/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config, libiconv }:
-+{ lib, stdenv, fetchFromGitHub, fetchpatch, autoreconfHook, pkg-config, libiconv }:
- 
- stdenv.mkDerivation rec {
-   pname = "readstat";
-@@ -11,6 +11,13 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-4lRJgZPB2gfaQ9fQKvDDpGhy1eDNT/nT1QmeZlCmCis=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/WizardMac/ReadStat/commit/211c342a1cfe46fb7fb984730dd7a29ff4752f35.patch";
-+      hash = "sha256-nkaEgusylVu7NtzSzBklBuOnqO9qJPovf0qn9tTE6ls=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ pkg-config autoreconfHook ];
- 
-   buildInputs = [ libiconv ];
-@@ -22,5 +29,6 @@ stdenv.mkDerivation rec {
-     description = "Command-line tool (+ C library) for converting SAS, Stata, and SPSS files";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ swflint ];
-+    platforms = lib.platforms.all;
-   };
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index ad9857fc9d61..aa2ff8578f46 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -1539,6 +1539,44 @@ showPhaseFooter() {
  }
+ 
+ 
++runPhase() {
++    local curPhase="$*"
++    if [[ "$curPhase" = unpackPhase && -n "${dontUnpack:-}" ]]; then return; fi
++    if [[ "$curPhase" = patchPhase && -n "${dontPatch:-}" ]]; then return; fi
++    if [[ "$curPhase" = configurePhase && -n "${dontConfigure:-}" ]]; then return; fi
++    if [[ "$curPhase" = buildPhase && -n "${dontBuild:-}" ]]; then return; fi
++    if [[ "$curPhase" = checkPhase && -z "${doCheck:-}" ]]; then return; fi
++    if [[ "$curPhase" = installPhase && -n "${dontInstall:-}" ]]; then return; fi
++    if [[ "$curPhase" = fixupPhase && -n "${dontFixup:-}" ]]; then return; fi
++    if [[ "$curPhase" = installCheckPhase && -z "${doInstallCheck:-}" ]]; then return; fi
++    if [[ "$curPhase" = distPhase && -z "${doDist:-}" ]]; then return; fi
++
++    if [[ -n $NIX_LOG_FD ]]; then
++        echo "@nix { \"action\": \"setPhase\", \"phase\": \"$curPhase\" }" >&"$NIX_LOG_FD"
++    fi
++
++    showPhaseHeader "$curPhase"
++    dumpVars
++
++    local startTime=$(date +"%s")
++
++    # Evaluate the variable named $curPhase if it exists, otherwise the
++    # function named $curPhase.
++    eval "${!curPhase:-$curPhase}"
++
++    local endTime=$(date +"%s")
++
++    showPhaseFooter "$curPhase" "$startTime" "$endTime"
++
++    if [ "$curPhase" = unpackPhase ]; then
++        # make sure we can cd into the directory
++        [ -n "${sourceRoot:-}" ] && chmod +x "${sourceRoot}"
++
++        cd "${sourceRoot:-.}"
++    fi
++}
++
++
+ genericBuild() {
+     # variable used by our gzip wrapper to add -n.
+     # gzip is in common-path.nix and is added to nix-shell but we only want to change its behaviour in nix builds. do not move to a setupHook in gzip.
+@@ -1565,39 +1603,7 @@ genericBuild() {
+     # phase name is space-free, which it must be because it's the name
+     # of either a shell variable or a shell function.
+     for curPhase in ${phases[*]}; do
+-        if [[ "$curPhase" = unpackPhase && -n "${dontUnpack:-}" ]]; then continue; fi
+-        if [[ "$curPhase" = patchPhase && -n "${dontPatch:-}" ]]; then continue; fi
+-        if [[ "$curPhase" = configurePhase && -n "${dontConfigure:-}" ]]; then continue; fi
+-        if [[ "$curPhase" = buildPhase && -n "${dontBuild:-}" ]]; then continue; fi
+-        if [[ "$curPhase" = checkPhase && -z "${doCheck:-}" ]]; then continue; fi
+-        if [[ "$curPhase" = installPhase && -n "${dontInstall:-}" ]]; then continue; fi
+-        if [[ "$curPhase" = fixupPhase && -n "${dontFixup:-}" ]]; then continue; fi
+-        if [[ "$curPhase" = installCheckPhase && -z "${doInstallCheck:-}" ]]; then continue; fi
+-        if [[ "$curPhase" = distPhase && -z "${doDist:-}" ]]; then continue; fi
+-
+-        if [[ -n $NIX_LOG_FD ]]; then
+-            echo "@nix { \"action\": \"setPhase\", \"phase\": \"$curPhase\" }" >&"$NIX_LOG_FD"
+-        fi
+-
+-        showPhaseHeader "$curPhase"
+-        dumpVars
+-
+-        local startTime=$(date +"%s")
+-
+-        # Evaluate the variable named $curPhase if it exists, otherwise the
+-        # function named $curPhase.
+-        eval "${!curPhase:-$curPhase}"
+-
+-        local endTime=$(date +"%s")
+-
+-        showPhaseFooter "$curPhase" "$startTime" "$endTime"
+-
+-        if [ "$curPhase" = unpackPhase ]; then
+-            # make sure we can cd into the directory
+-            [ -n "${sourceRoot:-}" ] && chmod +x "${sourceRoot}"
+-
+-            cd "${sourceRoot:-.}"
+-        fi
++        runPhase "$curPhase"
+     done
+ }
+ 

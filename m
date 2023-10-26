@@ -1,17 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: v2ray-core
-Date: Thu, 26 Oct 2023 23:25:50 +0000
-Message-ID: <263528.c1782063556@nixpkgs.nixlore.dev>
-In-Reply-To: <263528@nixpkgs.nixlore.dev>
-References: <263528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] monophony: init at 2.3.0
+Date: Thu, 26 Oct 2023 23:32:00 +0000
+Message-ID: <263242.rc1373920924@nixpkgs.nixlore.dev>
+In-Reply-To: <263242.rc1372388735@nixpkgs.nixlore.dev>
+References: <263242@nixpkgs.nixlore.dev> <263242.rc1372388735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263528#issuecomment-1782063556
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263242#discussion_r1373920924
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/job/nixpkgs/trunk/v2ray.x86_64-linux
+> diff --git a/pkgs/by-name/mo/monophony/package.nix b/pkgs/by-name/mo/monophony/package.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +    mutagen
+> +    ordered-set
+> +    pycryptodomex
+> +    pygobject3
+> +    requests
+> +    websockets
+> +    ytmusicapi
+> +    mpris_server
 
-Please try updating your nixpkgs checkout to a commit that contains #262647.
+Scrap that, I'll do it tomorrow xD

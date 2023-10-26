@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.bellows: 0.36.7 -> 0.36.8
-Date: Thu, 26 Oct 2023 15:08:42 +0000
-Message-ID: <263610@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.bellows: 0.36.7 -> 0.36.8
+Date: Thu, 26 Oct 2023 15:08:43 +0000
+Message-ID: <263610.patch.1457765fa8dd@nixpkgs.nixlore.dev>
+In-Reply-To: <263610@nixpkgs.nixlore.dev>
+References: <263610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263610/commits/1457765fa8dd29f048ed7be1a25564f1be979be9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,32 +15,29 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/zigpy/bellows/compare/refs/tags/0.36.7...0.36.8
 
 Changelog: https://github.com/zigpy/bellows/releases/tag/0.36.8
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263610
-base-commit: 338a8633bc883122459c3f3daeb0a782d6e3bb56
+ pkgs/development/python-modules/bellows/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/bellows/default.nix b/pkgs/development/python-modules/bellows/default.nix
+index 13cc8d991774..846b58a677b8 100644
+--- a/pkgs/development/python-modules/bellows/default.nix
++++ b/pkgs/development/python-modules/bellows/default.nix
+@@ -15,7 +15,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "bellows";
+-  version = "0.36.7";
++  version = "0.36.8";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.8";
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+     owner = "zigpy";
+     repo = "bellows";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-j7Awqt14/J0BbYcKwIR10UtVeqt9BpQkzT8dqGRVEOU=";
++    hash = "sha256-+p3As+fi6mw9i5q2klFTM9QQ2JoQarwrphc6tB6C94M=";
+   };
+ 
+   propagatedBuildInputs = [

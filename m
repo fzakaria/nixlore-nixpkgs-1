@@ -1,123 +1,35 @@
-From: "Lily Foster" <lily@lily.flowers>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] python3Packages.pymupdf: 1.23.3 -> 1.23.6; use mupdf from nixpkgs
-Date: Thu, 26 Oct 2023 08:44:07 +0000
-Message-ID: <263535.patch.1227757af670@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] guile-reader: fix build with clang 16
+Date: Thu, 26 Oct 2023 08:44:08 +0000
+Message-ID: <263535.patch.07b331e83392@nixpkgs.nixlore.dev>
 In-Reply-To: <263535@nixpkgs.nixlore.dev>
 References: <263535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263535/commits/1227757af6704f34b09ab01f2748f5fca641dada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263535/commits/07b331e8339250bc59916416820dea282f897364
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pymupdf/default.nix        | 62 ++++++++++++++-----
- 1 file changed, 46 insertions(+), 16 deletions(-)
+ pkgs/development/guile-modules/guile-reader/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pymupdf/default.nix b/pkgs/development/python-modules/pymupdf/default.nix
-index d7e69706e51f..4899524dbb82 100644
---- a/pkgs/development/python-modules/pymupdf/default.nix
-+++ b/pkgs/development/python-modules/pymupdf/default.nix
-@@ -2,9 +2,10 @@
- , stdenv
- , buildPythonPackage
- , pythonOlder
--, fetchPypi
-+, fetchFromGitHub
-+, pytestCheckHook
-+, python
- , swig
--, xcbuild
- , mupdf
- , freetype
- , harfbuzz
-@@ -13,33 +14,32 @@
- , libjpeg_turbo
- , gumbo
- , memstreamHook
-+, fonttools
- }:
- 
--buildPythonPackage rec {
-+let
-+  # PyMuPDF needs the C++ bindings generated
-+  mupdf-cxx = mupdf.override { enableOcr = true; enableCxx = true; enablePython = true; };
-+in buildPythonPackage rec {
-   pname = "pymupdf";
--  version = "1.23.3";
-+  version = "1.23.6";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
--  src = fetchPypi {
--    pname = "PyMuPDF";
--    inherit version;
--    hash = "sha256-AhR4rmx26IWSQdu5cGEskIColX2L1pe7oLRTHcHPT4c=";
-+  src = fetchFromGitHub {
-+    owner = "pymupdf";
-+    repo = "PyMuPDF";
-+    rev = version;
-+    hash = "sha256-60KT5+EGP+s7HD4UIeaf9x2QVNU9IUbC5WKEJbrIBCI=";
-   };
- 
--  postPatch = ''
--    substituteInPlace setup.py \
--        --replace '/usr/include/mupdf' ${mupdf.dev}/include/mupdf
--  '';
-   nativeBuildInputs = [
-+    pytestCheckHook
-     swig
--  ] ++ lib.optionals stdenv.isDarwin [
--    xcbuild
+diff --git a/pkgs/development/guile-modules/guile-reader/default.nix b/pkgs/development/guile-modules/guile-reader/default.nix
+index edc6d73fffcc..fcb6e8c7a8a5 100644
+--- a/pkgs/development/guile-modules/guile-reader/default.nix
++++ b/pkgs/development/guile-modules/guile-reader/default.nix
+@@ -27,7 +27,11 @@ stdenv.mkDerivation rec {
+     libffi
    ];
  
-   buildInputs = [
--    mupdf
-     freetype
-     harfbuzz
-     openjpeg
-@@ -50,10 +50,40 @@ buildPythonPackage rec {
-     memstreamHook
-   ];
- 
--  doCheck = false;
-+  propagatedBuildInputs = [
-+    mupdf-cxx
-+  ];
-+
+-  env.GUILE_SITE = "${guile-lib}/${guile.siteDir}";
 +  env = {
-+    # force using system MuPDF (must be defined in environment and empty)
-+    PYMUPDF_SETUP_MUPDF_BUILD = "";
-+    # provide MuPDF paths
-+    PYMUPDF_MUPDF_LIB = "${lib.getLib mupdf-cxx}/lib";
-+    PYMUPDF_MUPDF_INCLUDE = "${lib.getDev mupdf-cxx}/include";
++    GUILE_SITE = "${guile-lib}/${guile.siteDir}";
++  } // lib.optionalAttrs stdenv.cc.isClang {
++    NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration";
 +  };
-+
-+  # TODO: manually add mupdf rpath until upstream fixes it
-+  postInstall = lib.optionalString stdenv.isDarwin ''
-+    for lib in */*.so $out/${python.sitePackages}/*/*.so; do
-+      install_name_tool -add_rpath ${lib.getLib mupdf-cxx}/lib "$lib"
-+    done
-+  '';
-+
-+  checkInputs = [
-+    fonttools
-+  ];
-+
-+  disabledTests = [
-+    # fails for indeterminate reasons
-+    "test_color_count"
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    # darwin does not support OCR right now
-+    "test_tesseract"
-+  ];
  
-   pythonImportsCheck = [
-     "fitz"
-+    "fitz_new"
-   ];
+   configureFlags = [ "--with-guilemoduledir=$(out)/${guile.siteDir}" ];
  
-   meta = with lib; {

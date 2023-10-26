@@ -1,15 +1,15 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Jami (QT): GLib-GIO-ERROR - No GSettings schemas
-Date: Thu, 26 Oct 2023 08:59:57 +0000
-Message-ID: <263383.c1780700733@nixpkgs.nixlore.dev>
-In-Reply-To: <263383@nixpkgs.nixlore.dev>
-References: <263383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trayscale: 0.9.7 -> 0.10.4
+Date: Thu, 26 Oct 2023 09:02:41 +0000
+Message-ID: <263536.c1780705182@nixpkgs.nixlore.dev>
+In-Reply-To: <263536@nixpkgs.nixlore.dev>
+References: <263536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263383#issuecomment-1780700733
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263536#issuecomment-1780705182
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't reproduce the problem on GNOME. Not sure how I can test it.
+@GrahamcOfBorg build trayscale

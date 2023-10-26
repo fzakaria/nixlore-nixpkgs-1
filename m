@@ -1,15 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tblite: fix toml-f 0.4 compatibility
-Date: Thu, 26 Oct 2023 10:42:24 +0000
-Message-ID: <263546.c1780867039@nixpkgs.nixlore.dev>
-In-Reply-To: <263546@nixpkgs.nixlore.dev>
-References: <263546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicetify-cli: 2.24.2 -> 2.25.0
+Date: Thu, 26 Oct 2023 10:42:27 +0000
+Message-ID: <263454.c1780867085@nixpkgs.nixlore.dev>
+In-Reply-To: <263454@nixpkgs.nixlore.dev>
+References: <263454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263546#issuecomment-1780867039
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263454#issuecomment-1780867085
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+> The title is wrong
+
+Muscle memory got to me

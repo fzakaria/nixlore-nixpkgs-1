@@ -1,50 +1,31 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] tomcat{9,10}: add passthru.tests.version
-Date: Thu, 26 Oct 2023 09:59:57 +0000
-Message-ID: <263550.patch.a4f37c8896be@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] axis2: add anthonyroussel to maintainers
+Date: Thu, 26 Oct 2023 09:59:58 +0000
+Message-ID: <263550.patch.9489fc779e2e@nixpkgs.nixlore.dev>
 In-Reply-To: <263550@nixpkgs.nixlore.dev>
 References: <263550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263550/commits/a4f37c8896be3003cd0f0882a46a8ba1fc81c5ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263550/commits/9489fc779e2ed2c6536ead22b0fd8192ad4e80fe
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/http/tomcat/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/servers/http/tomcat/axis2/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/http/tomcat/default.nix b/pkgs/servers/http/tomcat/default.nix
-index 9872cf9e8e0f..af735eebd348 100644
---- a/pkgs/servers/http/tomcat/default.nix
-+++ b/pkgs/servers/http/tomcat/default.nix
-@@ -1,13 +1,13 @@
--{ stdenv, lib, fetchurl, nixosTests }:
-+{ stdenv, lib, fetchurl, nixosTests, testers, jre }:
- 
- let
- 
--  common = { versionMajor, versionMinor, sha256 }: stdenv.mkDerivation (rec {
-+  common = { versionMajor, versionMinor, sha256 }: stdenv.mkDerivation (finalAttrs: {
-     pname = "apache-tomcat";
-     version = "${versionMajor}.${versionMinor}";
- 
-     src = fetchurl {
--      url = "mirror://apache/tomcat/tomcat-${versionMajor}/v${version}/bin/${pname}-${version}.tar.gz";
-+      url = "mirror://apache/tomcat/tomcat-${versionMajor}/v${finalAttrs.version}/bin/${finalAttrs.pname}-${finalAttrs.version}.tar.gz";
-       inherit sha256;
-     };
- 
-@@ -22,6 +22,10 @@ let
- 
-     passthru.tests = {
-       inherit (nixosTests) tomcat;
-+      version = testers.testVersion {
-+        package = finalAttrs.finalPackage;
-+        command = "JAVA_HOME=${jre} ${finalAttrs.finalPackage}/bin/version.sh";
-+      };
-     };
- 
-     meta = with lib; {
+diff --git a/pkgs/servers/http/tomcat/axis2/default.nix b/pkgs/servers/http/tomcat/axis2/default.nix
+index ba35edc9017d..5cee9020b8aa 100644
+--- a/pkgs/servers/http/tomcat/axis2/default.nix
++++ b/pkgs/servers/http/tomcat/axis2/default.nix
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+     description = "Web Services / SOAP / WSDL engine, the successor to the widely used Apache Axis SOAP stack";
+     homepage = "https://axis.apache.org/axis2/java/core/";
+     changelog = "https://axis.apache.org/axis2/java/core/release-notes/${version}.html";
+-    maintainers = [ ];
++    maintainers = [ lib.maintainers.anthonyroussel ];
+     platforms = lib.platforms.unix;
+     sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
+     license = lib.licenses.asl20;

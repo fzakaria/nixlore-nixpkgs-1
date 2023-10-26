@@ -1,32 +1,39 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "irealis" <irealis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] `lib.fileset.toSource`: Improve error for unknown file types
-Date: Thu, 26 Oct 2023 09:48:59 +0000
-Message-ID: <263478.rc1372893690@nixpkgs.nixlore.dev>
-In-Reply-To: <263478.patch.47c81d3286bd@nixpkgs.nixlore.dev>
-References: <263478@nixpkgs.nixlore.dev> <263478.patch.47c81d3286bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] renderdoc: fix build failing due to pyside2 requiring python <3.11
+Date: Thu, 26 Oct 2023 09:51:19 +0000
+Message-ID: <263547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263478#discussion_r1372893690
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263547
+X-GitHub-Login: irealis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/fileset/internal.nix b/lib/fileset/internal.nix
-> @@ -433,25 +433,37 @@ rec {
-> [...]
-> +        )
-> +        # This is a way have an additional check in case the above is true without any significant performance cost
-> +        && (
-> +          # This relies on the fact that Nix only distinguishes path types "directory", "regular", "symlink" and "unknown",
-> +          # so everything except "unknown" is allowed, sounds reasonably to rely on that
-> +          type != "unknown"
-> +          || throw ''
-> +            lib.fileset.toSource: `fileset` contains the file ${path}
+Should fix the renderdoc build failing with `error: pyside2 not supported for interpreter python3.11` by simply setting it to use python310 instead of latest.
 
-```suggestion
-            lib.fileset.toSource: cannot add to the store: ${path}
-```
+## Things done
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- Make it an error message.
-- At least remove the quoting from _fileset_. It is not a relevant identifier.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/263547
+base-commit: 37c290f0203a9eaad110535c923c7e6b4013e801

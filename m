@@ -1,33 +1,40 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/sudo: fix `security.sudo.package`
-Date: Thu, 26 Oct 2023 00:05:18 +0000
-Message-ID: <263475@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/sudo: fix `security.sudo.package`
+Date: Thu, 26 Oct 2023 00:05:19 +0000
+Message-ID: <263475.patch.6e15779fda5c@nixpkgs.nixlore.dev>
+In-Reply-To: <263475@nixpkgs.nixlore.dev>
+References: <263475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263475/commits/6e15779fda5c92bc77425abcf3532a86b5f813b1
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fix buggy handling of `security.sudo.package`, where the specified package would be used for
-the suid wrappers (`sudo` and `sudoedit`) but not for `systemPackages`, causing pkgs' `sudo`
-to be used instead for many executables (incl. `visudo`), the manpages, etc.
-
-This bug has been present since the introduction of that option in d2dc0ae2033d1655a2011fc932bca5cd9c7bfe5b (Oct 2020)
-
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-- [x] Tested, as applicable:
-  - NixOS test `sudo`
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263475
-base-commit: f9d4f5f23ce7ccb7ad91d6d2150e367baf7014f6
+ nixos/modules/security/sudo.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/nixos/modules/security/sudo.nix b/nixos/modules/security/sudo.nix
+index d225442773c6..c665c15242a5 100644
+--- a/nixos/modules/security/sudo.nix
++++ b/nixos/modules/security/sudo.nix
+@@ -6,8 +6,6 @@ let
+ 
+   cfg = config.security.sudo;
+ 
+-  inherit (pkgs) sudo;
+-
+   toUserString = user: if (isInt user) then "#${toString user}" else "${user}";
+   toGroupString = group: if (isInt group) then "%#${toString group}" else "%${group}";
+ 
+@@ -247,7 +245,7 @@ in
+       };
+     };
+ 
+-    environment.systemPackages = [ sudo ];
++    environment.systemPackages = [ cfg.package ];
+ 
+     security.pam.services.sudo = { sshAgentAuth = true; usshAuth = true; };
+ 

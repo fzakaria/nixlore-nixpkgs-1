@@ -1,45 +1,44 @@
-From: "irealis" <irealis@proton.me>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] renderdoc: fix build
-Date: Thu, 26 Oct 2023 09:51:20 +0000
-Message-ID: <263547.patch.35511fefbbe9@nixpkgs.nixlore.dev>
-In-Reply-To: <263547@nixpkgs.nixlore.dev>
-References: <263547@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pywebview: fix failing build
+Date: Thu, 26 Oct 2023 09:52:02 +0000
+Message-ID: <263548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263547/commits/35511fefbbe9aa8dd4fad585995814747069efec
-X-GitHub-Login: irealis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263548
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pyside2 requires python <3.11
----
- pkgs/development/tools/renderdoc/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/tools/renderdoc/default.nix b/pkgs/development/tools/renderdoc/default.nix
-index 8a79722a9894..79a9932c7797 100644
---- a/pkgs/development/tools/renderdoc/default.nix
-+++ b/pkgs/development/tools/renderdoc/default.nix
-@@ -11,8 +11,8 @@
- , vulkan-loader
- , libglvnd
- , xorg
--, python3
--, python3Packages
-+, python310
-+, python310Packages
- , bison
- , pcre
- , automake
-@@ -42,8 +42,8 @@ mkDerivation rec {
-   };
- 
-   buildInputs = [
--    qtbase qtsvg xorg.libpthreadstubs xorg.libXdmcp qtx11extras vulkan-loader python3
--  ] ++ (with python3Packages; [
-+    qtbase qtsvg xorg.libpthreadstubs xorg.libXdmcp qtx11extras vulkan-loader python310
-+  ] ++ (with python310Packages; [
-     pyside2 pyside2-tools shiboken2
-   ])
-   ++ lib.optional waylandSupport wayland;
+See https://hydra.nixos.org/build/238312884/nixlog/2
+
+Introduced by #251878
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/263548
+base-commit: 0643b928c86e6f8e1786ad2ffb666331a42add51

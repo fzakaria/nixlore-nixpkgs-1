@@ -1,12 +1,12 @@
 From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] monophony: init at 2.3.0
-Date: Thu, 26 Oct 2023 23:32:00 +0000
-Message-ID: <263242.rc1373920924@nixpkgs.nixlore.dev>
+Date: Thu, 26 Oct 2023 23:32:07 +0000
+Message-ID: <263242.rc1373921016@nixpkgs.nixlore.dev>
 In-Reply-To: <263242.rc1372388735@nixpkgs.nixlore.dev>
 References: <263242@nixpkgs.nixlore.dev> <263242.rc1372388735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263242#discussion_r1373920924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263242#discussion_r1373921016
 X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ytmusicapi
 > +    mpris_server
 
-Scrap that, I'll do it tomorrow xD
+Had exams today

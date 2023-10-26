@@ -1,33 +1,59 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] llvmPackages_16.compiler-rt: fix FreeBSD build
-Date: Thu, 26 Oct 2023 08:43:43 +0000
-Message-ID: <263535.patch.772a2502f145@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] python311Packages.pytest: 7.4.2 -> 7.4.3
+Date: Thu, 26 Oct 2023 08:43:44 +0000
+Message-ID: <263535.patch.0fa2e59644ba@nixpkgs.nixlore.dev>
 In-Reply-To: <263535@nixpkgs.nixlore.dev>
 References: <263535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263535/commits/772a2502f145f17ee6b08c1d3e28b6e10ea105e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263535/commits/0fa2e59644ba2874e873e6b7bd33a9c5ee0cbf71
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The clang_rt.crt* files are only built on Linux (see the
-COMPILER_RT_HAS_CRT CMake variable).
+https://github.com/pytest-dev/pytest/releases/tag/7.4.3
 ---
- pkgs/development/compilers/llvm/16/compiler-rt/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/pytest/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/16/compiler-rt/default.nix b/pkgs/development/compilers/llvm/16/compiler-rt/default.nix
-index e45d1f8660b1..9b6ab0a77c2a 100644
---- a/pkgs/development/compilers/llvm/16/compiler-rt/default.nix
-+++ b/pkgs/development/compilers/llvm/16/compiler-rt/default.nix
-@@ -121,7 +121,7 @@ stdenv.mkDerivation {
-   # Hack around weird upsream RPATH bug
-   postInstall = lib.optionalString (stdenv.hostPlatform.isDarwin) ''
-     ln -s "$out/lib"/*/* "$out/lib"
--  '' + lib.optionalString (useLLVM && !stdenv.hostPlatform.isWasm) ''
-+  '' + lib.optionalString (useLLVM && stdenv.hostPlatform.isLinux) ''
-     ln -s $out/lib/*/clang_rt.crtbegin-*.o $out/lib/crtbegin.o
-     ln -s $out/lib/*/clang_rt.crtend-*.o $out/lib/crtend.o
-     # Note the history of crt{begin,end}S in previous versions of llvm in nixpkg:
+diff --git a/pkgs/development/python-modules/pytest/default.nix b/pkgs/development/python-modules/pytest/default.nix
+index d557bcf15e93..a00b59c425b7 100644
+--- a/pkgs/development/python-modules/pytest/default.nix
++++ b/pkgs/development/python-modules/pytest/default.nix
+@@ -3,10 +3,10 @@
+ , callPackage
+ , pythonOlder
+ , fetchPypi
+-, isPyPy
+ , writeText
+ 
+ # build
++, setuptools
+ , setuptools-scm
+ 
+ # propagates
+@@ -21,12 +21,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "pytest";
+-  version = "7.4.2";
+-  format = "pyproject";
++  version = "7.4.3";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-p2YlnPq1ZKKtUssarhuIGnXD6340yjd5aXwj7UfEcGk=";
++    hash = "sha256-2YnRNpgt5OOynavMg4rVgcZOjtUsEfvobd69naCBjNU=";
+   };
+ 
+   outputs = [
+@@ -35,6 +35,7 @@ buildPythonPackage rec {
+   ];
+ 
+   nativeBuildInputs = [
++    setuptools
+     setuptools-scm
+   ];
+ 

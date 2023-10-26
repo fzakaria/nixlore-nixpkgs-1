@@ -1,46 +1,34 @@
-From: "franciscod" <franciscod@users.noreply.github.com>
+From: "Francisco Demartino" <git@fd1.com.ar>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] axmldec: init at 1.2.0
-Date: Thu, 26 Oct 2023 00:01:26 +0000
-Message-ID: <263474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add franciscod
+Date: Thu, 26 Oct 2023 00:01:27 +0000
+Message-ID: <263474.patch.47119a634fc3@nixpkgs.nixlore.dev>
+In-Reply-To: <263474@nixpkgs.nixlore.dev>
+References: <263474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263474/commits/47119a634fc31191971e6128f89b519e025d2780
 X-GitHub-Login: franciscod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Hello,
-
-This adds https://github.com/ytsutano/axmldec. It's my first PR here, please let me know of any improvements I can make.
-
-Thanks in advance!
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263474
-base-commit: 0ff30cd3bacc3c54e118cd4539089bb6646b56af
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index bb0f7c67a917..c4b5906c9f19 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5954,6 +5954,11 @@
+     githubId = 119691;
+     name = "Michael Gough";
+   };
++  franciscod = {
++    github = "franciscod";
++    githubId = 726447;
++    name = "Francisco Demartino";
++  };
+   franzmondlichtmann = {
+     name = "Franz Schroepf";
+     email = "franz-schroepf@t-online.de";

@@ -1,21 +1,24 @@
 From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc: consolidate info on manual linux kernel configs
-Date: Thu, 26 Oct 2023 18:54:59 +0000
-Message-ID: <263056.rc1373666908@nixpkgs.nixlore.dev>
-In-Reply-To: <263056.r1700389584@nixpkgs.nixlore.dev>
-References: <263056@nixpkgs.nixlore.dev> <263056.r1700389584@nixpkgs.nixlore.dev>
+Date: Thu, 26 Oct 2023 18:56:07 +0000
+Message-ID: <263056.rc1373669716@nixpkgs.nixlore.dev>
+In-Reply-To: <263056.rc1373654617@nixpkgs.nixlore.dev>
+References: <263056@nixpkgs.nixlore.dev> <263056.rc1373654617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263056#discussion_r1373666908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263056#discussion_r1373669716
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/doc/builders/packages/linux.section.md b/doc/builders/packages/linux.section.md
-> @@ -39,3 +42,33 @@ How to add a new (major) version of the Linux kernel to Nixpkgs:
->  4.  Test building the kernel: `nix-build -A linuxKernel.kernels.kernel_2_6_22`. If it compiles, ship it! For extra credit, try booting NixOS with it.
+> @@ -2,9 +2,12 @@
 >  
->  5.  It may be that the new kernel requires updating the external kernel modules and kernel-dependent packages listed in the `linuxPackagesFor` function in `linux-kernels.nix` (such as the NVIDIA drivers, AUFS, etc.). If the updated packages aren’t backwards compatible with older kernels, you may need to keep the older versions around.
+>  The Nix expressions to build the Linux kernel are in [`pkgs/os-specific/linux/kernel`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/kernel).
+>  
+> -The function that builds the kernel has an argument `kernelPatches` which should be a list of `{name, patch, extraConfig}` attribute sets, where `name` is the name of the patch (which is included in the kernel’s `meta.description` attribute), `patch` is the patch itself (possibly compressed), and `extraConfig` (optional) is a string specifying extra options to be concatenated to the kernel configuration file (`.config`).
+> +[`pkgs/os-specific/linux/kernel/generic.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/kernel/generic.nix) builds a kernel with common config values (defined in [`pkgs/os-specific/linux/kernel/common-config.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/kernel/common-config.nix)), and is exposed in `pkgs.buildLinux`. This is the preferred option unless you have a very specific use case. Most kernels packaged in Nixpkgs are built through it, and it will also generate kernels suitable for NixOS.
+> +[`pkgs/os-specific/linux/kernel/manual-config.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/kernel/manual-config.nix) requires all configs to be passed and is much closer to a minimal build. It is exposed in `pkgs.linuxManualConfig`.
 
-We can move that to the `README.md` in `pkgs/os-specific/linux/kernel/` as that's contributor-facing documentation. @infinisil started that general effort recently.
+In what sense is it closer to a minimal build, and what is even a minimal build here?

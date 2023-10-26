@@ -1,42 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "spacefault" <spacefault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exportarr: 1.5.5 -> 1.6.0
-Date: Thu, 26 Oct 2023 22:47:46 +0000
-Message-ID: <263665.patch.14e6e441ad81@nixpkgs.nixlore.dev>
-In-Reply-To: <263665@nixpkgs.nixlore.dev>
-References: <263665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] osu-lazer-bin: 2023.1008.1 -> 2023.1026.0
+Date: Thu, 26 Oct 2023 22:49:44 +0000
+Message-ID: <263666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263665/commits/14e6e441ad8100993c9b3351c469f06d47e20cfe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263666
+X-GitHub-Login: spacefault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/prometheus/exportarr/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This commit updates the osu-lazer-bin package from 2023.1008.1 to 2023.1026.0. The release notes for this version can be seen here: https://github.com/ppy/osu/releases/tag/2023.1026.0
 
-diff --git a/pkgs/servers/monitoring/prometheus/exportarr/default.nix b/pkgs/servers/monitoring/prometheus/exportarr/default.nix
-index a7649ba17bb8..27e5da34efcf 100644
---- a/pkgs/servers/monitoring/prometheus/exportarr/default.nix
-+++ b/pkgs/servers/monitoring/prometheus/exportarr/default.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "exportarr";
--  version = "1.5.5";
-+  version = "1.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "onedr0p";
-     repo = "exportarr";
-     rev = "v${version}";
--    hash = "sha256-qe3i/sukAkE3DNiSc5BsY9OFWoAVuLsuYStlPfpVZQQ=";
-+    hash = "sha256-jmvVhNaE0cVLHTLH6qKIi4ETr7Q8CTEhXPwzjWyfx5k=";
-   };
- 
--  vendorHash = "sha256-M+XDd2ubF4HLpFNPlhn++YXWwPwL6+5TMU+BDdkP+k0=";
-+  vendorHash = "sha256-AYuyOAU7T9YluX77zPu4o377L4wCQzVUrQunt0UIZlU=";
- 
-   subPackages = [ "cmd/exportarr" ];
- 
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/263666
+base-commit: 891a9ea22ba6261165dfbce1716ceecd965ec914

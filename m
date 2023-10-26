@@ -1,17 +1,15 @@
-From: "ifurther" <ifurther@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyjnius: 1.5.0 -> 1.6.0
-Date: Thu, 26 Oct 2023 12:41:21 +0000
-Message-ID: <261177.r1699530668@nixpkgs.nixlore.dev>
-In-Reply-To: <261177@nixpkgs.nixlore.dev>
-References: <261177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] octodns: init at 1.4.0
+Date: Thu, 26 Oct 2023 18:59:14 +0000
+Message-ID: <261266.c1781726892@nixpkgs.nixlore.dev>
+In-Reply-To: <261266@nixpkgs.nixlore.dev>
+References: <261266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261177#pullrequestreview-1699530668
-X-GitHub-Login: ifurther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261266#issuecomment-1781726892
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ifurther <ifurther@users.noreply.github.com>
+Are these really libraries, that can be consumed by everyone? If not octodns should live outside python-packages and hold these modules in its own package set, that is derived from the original one.

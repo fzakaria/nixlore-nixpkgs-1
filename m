@@ -1,51 +1,15 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "FrothyMarrow" <FrothyMarrow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/32] dart: Use Nix instead of Pub
-Date: Thu, 26 Oct 2023 05:47:30 +0000
-Message-ID: <263345.c1780453902@nixpkgs.nixlore.dev>
-In-Reply-To: <263345@nixpkgs.nixlore.dev>
-References: <263345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicetify-cli: 2.24.2 -> 2.25.0
+Date: Thu, 26 Oct 2023 05:53:05 +0000
+Message-ID: <263490.c1780458229@nixpkgs.nixlore.dev>
+In-Reply-To: <263490@nixpkgs.nixlore.dev>
+References: <263490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263345#issuecomment-1780453902
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263490#issuecomment-1780458229
+X-GitHub-Login: FrothyMarrow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 263345` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages marked as broken and skipped:
-
-- rstudio
-- rstudio-server
-- rstudioServerWrapper
-- rstudioWrapper
-
-  26 packages built:
-
-- dart-sass
-- dart-sass.pubcache
-- discourse
-- discourseAllPlugins
-- domine
-- domine.pubcache
-- expidus.file-manager
-- expidus.file-manager.pubcache
-- firmware-updater
-- firmware-updater.pubcache
-- fluffychat
-- fluffychat.pubcache
-- flutter
-- flutter-unwrapped
-- hover
-- protoc-gen-dart
-- protoc-gen-dart.pubcache
-- python310Packages.nbdev
-- python310Packages.nbdev.dist
-- python311Packages.nbdev
-- python311Packages.nbdev.dist
-- quarto
-- quartoMinimal
-- shopware-cli
-- yubioath-flutter
-- yubioath-flutter.pubcache
+I searched for the package name prior to creating a pull request, coincidentally the other contributor titled it wrong 😑. I will close this one.

@@ -1,30 +1,23 @@
-From: "Jeremy" <jtbx@duck.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sauerbraten: add meta.homepage
-Date: Thu, 26 Oct 2023 04:13:28 +0000
-Message-ID: <263503.patch.c3834e7bd6ee@nixpkgs.nixlore.dev>
-In-Reply-To: <263503@nixpkgs.nixlore.dev>
-References: <263503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.accuweather: 1.0.0 -> 2.0.0
+Date: Thu, 26 Oct 2023 04:16:11 +0000
+Message-ID: <263436.c1780388346@nixpkgs.nixlore.dev>
+In-Reply-To: <263436@nixpkgs.nixlore.dev>
+References: <263436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263503/commits/c3834e7bd6eec156d9920abdb43fae1ab49bb6e4
-X-GitHub-Login: jtbx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263436#issuecomment-1780388346
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/sauerbraten/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 263436` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/games/sauerbraten/default.nix b/pkgs/games/sauerbraten/default.nix
-index 0e9a782403c6..e2365f9ad2de 100644
---- a/pkgs/games/sauerbraten/default.nix
-+++ b/pkgs/games/sauerbraten/default.nix
-@@ -66,6 +66,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "A free multiplayer & singleplayer first person shooter, the successor of the Cube FPS";
-+    homepage = "http://sauerbraten.org";
-     maintainers = with maintainers; [ raskin ajs124 ];
-     mainProgram = "sauerbraten_client";
-     hydraPlatforms =
+  5 packages built:
+
+- home-assistant-component-tests.accuweather
+- python310Packages.accuweather
+- python310Packages.accuweather.dist
+- python311Packages.accuweather
+- python311Packages.accuweather.dist

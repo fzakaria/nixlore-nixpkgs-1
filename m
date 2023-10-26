@@ -1,35 +1,43 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Rebuildable system & appliance
-Date: Thu, 26 Oct 2023 09:25:34 +0000
-Message-ID: <263462.rc1372862062@nixpkgs.nixlore.dev>
-In-Reply-To: <263462.patch.b3c1d8c9aea8@nixpkgs.nixlore.dev>
-References: <263462@nixpkgs.nixlore.dev> <263462.patch.b3c1d8c9aea8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] check-jsonschema: 0.23.3 -> 0.25.0
+Date: Thu, 26 Oct 2023 09:26:01 +0000
+Message-ID: <263545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263462#discussion_r1372862062
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263545
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/activation/activatable-system.nix b/nixos/modules/system/activation/activatable-system.nix
-> @@ -60,6 +62,17 @@ in
-> [...]
->        '';
->      };
-> +    system.rebuildable = lib.mkOption {
-> +      type = lib.types.bool;
-> +      default = true;
-> +      description = lib.mdDoc ''
-> +        Exclude switch-to-confguration.pl from toplevel, rendering the system
-> +        unable to be re-built via `nixos-rebuild.
+## Description of changes
 
-```suggestion
-        Whether to include the capability to switch configurations without reboot.
-        
-        Disabling this makes the system unable to be reconfigured via `nixos-rebuild switch`.
-```
+This makes the package build again in unstable.
+Updating to the latest version 0.27.0 can be done separately as it involves packaging an additional new dependency (regress).
 
-- Describe what it does instead of why you added it
-- I believe it could still be booted into a new configuration as in `nixos-rebuild boot` (e.g. a specialisation or hardware appliance updated with Nix)
-- Missing backtick
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/263545
+base-commit: 56ffb3d80f16383c38bebe067578a1e5b41487c4

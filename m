@@ -1,43 +1,60 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "poscat" <poscat@poscat.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nginxModules.{lua,lua-upstream}: switch to luajit_openresty
-Date: Thu, 26 Oct 2023 02:31:11 +0000
-Message-ID: <263496@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nginxModules.{lua,lua-upstream}: switch to luajit_openresty
+Date: Thu, 26 Oct 2023 02:31:12 +0000
+Message-ID: <263496.patch.0c50d6ec922c@nixpkgs.nixlore.dev>
+In-Reply-To: <263496@nixpkgs.nixlore.dev>
+References: <263496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263496/commits/0c50d6ec922c081dd65067e9af7c71ac5161ecd7
 X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-This PR changes the lua interpreter used by the nginx lua and lua-upstream modules to luajit_openresty. This is desirable because
-1. With the default luajit interpreter, nginx shows an alert `detected a LuaJIT version which is not OpenResty's; many optimizations will be disabled and performance will be compromised`
-2. Some lua packages (such as `lua-resty-session`) depends on the APIs added in luajit_openresty
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263496
-base-commit: 77ed358e3d7945116cd0641d10928b5ee14c4db1
+ pkgs/servers/http/nginx/modules.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
+index c81449aa762e..4627d720cb33 100644
+--- a/pkgs/servers/http/nginx/modules.nix
++++ b/pkgs/servers/http/nginx/modules.nix
+@@ -21,7 +21,7 @@
+ , libuuid
+ , libxml2
+ , lmdb
+-, luajit
++, luajit_openresty
+ , msgpuck
+ , openssl
+ , opentracing-cpp
+@@ -378,7 +378,7 @@ let self = {
+       sha256 = "sha256-TyeTL7/0dI2wS2eACS4sI+9tu7UpDq09aemMaklkUss=";
+     };
+ 
+-    inputs = [ luajit ];
++    inputs = [ luajit_openresty ];
+ 
+     preConfigure = let
+       # fix compilation against nginx 1.23.0
+@@ -387,8 +387,8 @@ let self = {
+         sha256 = "sha256-l7GHFNZXg+RG2SIBjYJO1JHdGUtthWnzLIqEORJUNr4=";
+       };
+     in ''
+-      export LUAJIT_LIB="${luajit}/lib"
+-      export LUAJIT_INC="$(realpath ${luajit}/include/luajit-*)"
++      export LUAJIT_LIB="${luajit_openresty}/lib"
++      export LUAJIT_INC="$(realpath ${luajit_openresty}/include/luajit-*)"
+ 
+       # make source directory writable to allow generating src/ngx_http_lua_autoconf.h
+       lua_src=$TMPDIR/lua-src
+@@ -419,7 +419,7 @@ let self = {
+       sha256 = "1gqccg8airli3i9103zv1zfwbjm27h235qjabfbfqk503rjamkpk";
+     };
+ 
+-    inputs = [ luajit ];
++    inputs = [ luajit_openresty ];
+     allowMemoryWriteExecute = true;
+ 
+     meta = with lib; {

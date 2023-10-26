@@ -1,27 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "velovix" <velovix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildPythonPackage: port catch-conflicts to importlib.metadata
-Date: Thu, 26 Oct 2023 15:27:17 +0000
-Message-ID: <262548.rc1373361208@nixpkgs.nixlore.dev>
-In-Reply-To: <262548.patch.646c23a2f771@nixpkgs.nixlore.dev>
-References: <262548@nixpkgs.nixlore.dev> <262548.patch.646c23a2f771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lxterminal: 0.3.2 -> 0.4.0
+Date: Thu, 26 Oct 2023 16:06:58 +0000
+Message-ID: <262392.r1700025143@nixpkgs.nixlore.dev>
+In-Reply-To: <262392@nixpkgs.nixlore.dev>
+References: <262392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262548#discussion_r1373361208
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262392#pullrequestreview-1700025143
+X-GitHub-Login: velovix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/catch_conflicts/catch_conflicts.py b/pkgs/development/interpreters/python/catch_conflicts/catch_conflicts.py
-> @@ -1,17 +1,24 @@
-> [...]
-> +
-> +for path in sys.path:
-> +    for dist_info in Path(path).glob("*.dist-info"):
-> +        dist = PathDistribution(dist_info)
-> +
-> +        # some exceptions inside buildPythonPackage
-> +        if dist.name in ("setuptools", "pip", "wheel"):
-> +            continue
+Approved.
 
-Not quite sure why we allow these exceptions. Possibly because they were part of the previous bootstrap chain? In that case we could drop that condition entirely.
+I'm sorry to say that I don't use NixOS or lxterminal anymore, but this looks reasonable to me.
+
+Reviewed-by: velovix <velovix@users.noreply.github.com>

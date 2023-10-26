@@ -1,23 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] octodns: init at 1.4.0
-Date: Thu, 26 Oct 2023 19:35:09 +0000
-Message-ID: <261266.c1781782656@nixpkgs.nixlore.dev>
+Date: Thu, 26 Oct 2023 19:49:52 +0000
+Message-ID: <261266.c1781801038@nixpkgs.nixlore.dev>
 In-Reply-To: <261266@nixpkgs.nixlore.dev>
 References: <261266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261266#issuecomment-1781782656
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261266#issuecomment-1781801038
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I know that octodns itself at least can be
+> Does upstream advertise that as a feature?
 
-But does anyone actually do that? Does upstream advertise that as a feature?
+only for using it in providers 
 
-> Would this be a blocker for you or is this just a preference?
+> For me this is a blocker, because I don't want that kind of application breakage within the package set, because it creates unresolvable constraints.
 
-The package set moves fast and breaks things. There is no possibility to override anything when inside the python package set. That's why applications commonly live outside the package set.
+then this should probably be a policy thats written down in nixpkgs, because there is a few applications in the python package set which probably wouldn't need to be. 
 
-For me this is a blocker, because I don't want that kind of application breakage within the package set, because it creates unresolvable constraints.
+Does it have to be it's own package set or is it fine for you if I just throw it into `pkgs/by-name`?
+I'll try to do changes this weekend.

@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "akgrant43" <akgrant43@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "[Backport release-23.05] electron_{22,24}-bin: Mark EOL"
-Date: Thu, 26 Oct 2023 06:21:30 +0000
-Message-ID: <263231.c1780483400@nixpkgs.nixlore.dev>
-In-Reply-To: <263231@nixpkgs.nixlore.dev>
-References: <263231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glamoroustoolkit: add wrapGAppsHook
+Date: Thu, 26 Oct 2023 06:28:02 +0000
+Message-ID: <263374.r1698806387@nixpkgs.nixlore.dev>
+In-Reply-To: <263374@nixpkgs.nixlore.dev>
+References: <263374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263231#issuecomment-1780483400
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263374#pullrequestreview-1698806387
+X-GitHub-Login: akgrant43
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got perhaps too deep into meta-questions.  This will best be considered by people that are actually connected to electron in some way 😄
+Approved.
+
+I haven't seen this issue on any of the systems on which I've run GT, however from what I've read the change makes sense, and it works on my machine.
+
+Reviewed-by: akgrant43 <akgrant43@users.noreply.github.com>

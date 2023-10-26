@@ -1,15 +1,22 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sudo: fix `security.sudo.package`
-Date: Thu, 26 Oct 2023 01:45:18 +0000
-Message-ID: <263475.c1780287000@nixpkgs.nixlore.dev>
-In-Reply-To: <263475@nixpkgs.nixlore.dev>
-References: <263475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] axmldec: init at 1.2.0
+Date: Thu, 26 Oct 2023 01:45:31 +0000
+Message-ID: <263474.rc1372479827@nixpkgs.nixlore.dev>
+In-Reply-To: <263474.patch.47119a634fc3@nixpkgs.nixlore.dev>
+References: <263474@nixpkgs.nixlore.dev> <263474.patch.47119a634fc3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263475#issuecomment-1780287000
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263474#discussion_r1372479827
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This would presumably also need backporting to 23.05
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -5954,6 +5954,11 @@
+>      githubId = 119691;
+>      name = "Michael Gough";
+>    };
+> +  franciscod = {
+
+Put this in a separate commit (no need for a new PR)

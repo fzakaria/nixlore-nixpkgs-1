@@ -1,43 +1,71 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "Charlotte Van Petegem" <charlotte@vanpetegem.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] teams-for-linux: use electron_27
-Date: Thu, 26 Oct 2023 08:28:57 +0000
-Message-ID: <263531@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teams-for-linux: use electron_27
+Date: Thu, 26 Oct 2023 08:28:58 +0000
+Message-ID: <263531.patch.e722a2712581@nixpkgs.nixlore.dev>
+In-Reply-To: <263531@nixpkgs.nixlore.dev>
+References: <263531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263531/commits/e722a2712581ddb1990fae5dd4179d831982739b
 X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
-The [release notes for 1.3.14](https://github.com/IsmaelMartinez/teams-for-linux/releases/tag/v1.3.14) mention that electron was upgraded to 27.0.0, but this was not done here. This fixes that.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The [release notes for
+1.3.14](https://github.com/IsmaelMartinez/teams-for-linux/releases/tag/v1.3.14)
+mention that electron was upgraded to 27.0.0, but this was not done here. This
+fixes that.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263531
-base-commit: 95a366309abb3b26a603096cd2ea5b27fb09afd3
+ .../instant-messengers/teams-for-linux/default.nix        | 8 ++++----
+ pkgs/top-level/all-packages.nix                           | 4 +++-
+ 2 files changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix b/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix
+index 2307c4db01e3..92fc2a96623e 100644
+--- a/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix
++++ b/pkgs/applications/networking/instant-messengers/teams-for-linux/default.nix
+@@ -8,7 +8,7 @@
+ , nodejs
+ , fetchYarnDeps
+ , fixup_yarn_lock
+-, electron_24
++, electron
+ , libpulseaudio
+ , pipewire
+ , alsa-utils
+@@ -52,8 +52,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     yarn --offline electron-builder \
+       --dir ${if stdenv.isDarwin then "--macos" else "--linux"} ${if stdenv.hostPlatform.isAarch64 then "--arm64" else "--x64"} \
+-      -c.electronDist=${electron_24}/libexec/electron \
+-      -c.electronVersion=${electron_24.version}
++      -c.electronDist=${electron}/libexec/electron \
++      -c.electronVersion=${electron.version}
+ 
+     runHook postBuild
+   '';
+@@ -72,7 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
+     popd
+ 
+     # Linux needs 'aplay' for notification sounds, 'libpulse' for meeting sound, and 'libpipewire' for screen sharing
+-    makeWrapper '${electron_24}/bin/electron' "$out/bin/teams-for-linux" \
++    makeWrapper '${electron}/bin/electron' "$out/bin/teams-for-linux" \
+       ${lib.optionalString stdenv.isLinux ''
+         --prefix PATH : ${lib.makeBinPath [ alsa-utils which ]} \
+         --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libpulseaudio pipewire ]} \
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index eacb266e2ff7..c7e0a637f981 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -35682,7 +35682,9 @@ with pkgs;
+ 
+   teams = callPackage ../applications/networking/instant-messengers/teams { };
+ 
+-  teams-for-linux = callPackage ../applications/networking/instant-messengers/teams-for-linux { };
++  teams-for-linux = callPackage ../applications/networking/instant-messengers/teams-for-linux {
++    electron = electron_27;
++  };
+ 
+   teamspeak_client = libsForQt5.callPackage ../applications/networking/instant-messengers/teamspeak/client.nix { };
+   teamspeak5_client = callPackage ../applications/networking/instant-messengers/teamspeak/client5.nix { };

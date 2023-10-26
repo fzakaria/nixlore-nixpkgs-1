@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "iliayar" <iliayar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iproute2: stateless configuration
-Date: Thu, 26 Oct 2023 18:08:12 +0000
-Message-ID: <262767.merged.1698343692@nixpkgs.nixlore.dev>
-In-Reply-To: <262767@nixpkgs.nixlore.dev>
-References: <262767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pyprland: init at 1.4.1
+Date: Thu, 26 Oct 2023 18:15:59 +0000
+Message-ID: <263010.c1781610481@nixpkgs.nixlore.dev>
+In-Reply-To: <263010@nixpkgs.nixlore.dev>
+References: <263010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262767
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263010#issuecomment-1781610481
+X-GitHub-Login: iliayar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33ddec070e5302a2bffe1752db304eb97bca2194.
+I'm not sure where to put it. changing permissions in `postInstall`. The file is not executable now: 
+```shell
+nixpkgs master* λ ls -la result/lib/python3.11/site-packages/pyprland/command.py
+.r--r--r-- 8.1k root  1 Jan  1970 result/lib/python3.11/site-packages/pyprland/command.py
+```

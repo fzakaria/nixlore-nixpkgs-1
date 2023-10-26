@@ -1,46 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] wyoming-faster-whisper: fix model download with python3.11+
-Date: Thu, 26 Oct 2023 13:57:00 +0000
-Message-ID: <263596.patch.363358f66f02@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/wyoming-faster-whisper: update model enum
+Date: Thu, 26 Oct 2023 13:57:01 +0000
+Message-ID: <263596.patch.b501176d83f3@nixpkgs.nixlore.dev>
 In-Reply-To: <263596@nixpkgs.nixlore.dev>
 References: <263596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263596/commits/363358f66f02e26cf37f59cd205f6e8f2f8edf9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263596/commits/b501176d83f30f044aadb562df66487c84d4e8e8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A change in the enum behavior in python3.11 broke the download URL
-pattern interpolation for accessing models.
+The medium model was never provided due to its extensive size.
 ---
- pkgs/tools/audio/wyoming/faster-whisper.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ nixos/modules/services/audio/wyoming/faster-whisper.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/audio/wyoming/faster-whisper.nix b/pkgs/tools/audio/wyoming/faster-whisper.nix
-index 50ec99f6deee..4bc098240622 100644
---- a/pkgs/tools/audio/wyoming/faster-whisper.nix
-+++ b/pkgs/tools/audio/wyoming/faster-whisper.nix
-@@ -1,6 +1,7 @@
- { lib
- , python3
- , fetchPypi
-+, fetchpatch
- }:
+diff --git a/nixos/modules/services/audio/wyoming/faster-whisper.nix b/nixos/modules/services/audio/wyoming/faster-whisper.nix
+index 1fb67ecfe506..205e05f2ed17 100644
+--- a/nixos/modules/services/audio/wyoming/faster-whisper.nix
++++ b/nixos/modules/services/audio/wyoming/faster-whisper.nix
+@@ -37,6 +37,9 @@ in
+             enable = mkEnableOption (mdDoc "Wyoming faster-whisper server");
  
- python3.pkgs.buildPythonApplication rec {
-@@ -16,6 +17,13 @@ python3.pkgs.buildPythonApplication rec {
- 
-   patches = [
-     ./faster-whisper-entrypoint.patch
-+
-+    # fix model retrieval on python3.11+
-+    (fetchpatch {
-+      url = "https://github.com/rhasspy/rhasspy3/commit/ea55a309e55384e6fd8c9f19534622968f8ed95b.patch";
-+      hash = "sha256-V9WXKE3+34KGubBS23vELTHjqU2RCTk3sX8GTjmH+AA=";
-+      stripLen = 4;
-+    })
-   ];
- 
-   propagatedBuildInputs = with python3.pkgs; [
+             model = mkOption {
++              # Intersection between available and referenced models here:
++              # https://github.com/rhasspy/models/releases/tag/v1.0
++              # https://github.com/rhasspy/rhasspy3/blob/wyoming-v1/programs/asr/faster-whisper/server/wyoming_faster_whisper/download.py#L17-L27
+               type = enum [
+                 "tiny"
+                 "tiny-int8"
+@@ -44,7 +47,6 @@ in
+                 "base-int8"
+                 "small"
+                 "small-int8"
+-                "medium"
+                 "medium-int8"
+               ];
+               default = "tiny-int8";

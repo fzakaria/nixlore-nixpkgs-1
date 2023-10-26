@@ -1,15 +1,25 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] curl: fix build failures due to needing to propagate frameworks
-Date: Thu, 26 Oct 2023 17:29:13 +0000
-Message-ID: <263598.c1781543087@nixpkgs.nixlore.dev>
-In-Reply-To: <263598@nixpkgs.nixlore.dev>
-References: <263598@nixpkgs.nixlore.dev>
+Subject: Package request: tree-sitter-languages
+Date: Thu, 26 Oct 2023 17:31:02 +0000
+Message-ID: <263630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263598#issuecomment-1781543087
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263630
+X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I pushed a fix for the typo. I left the lists as they were unless I get feedback requesting otherwise.
+**Project description**
+
+Binary Python wheels for all tree sitter languages.
+
+**Metadata**
+
+* homepage URL: https://github.com/grantjenks/py-tree-sitter-languages
+* source URL: https://github.com/grantjenks/py-tree-sitter-languages
+* license: apache
+* platforms: unix, linux, darwin, ...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/263630

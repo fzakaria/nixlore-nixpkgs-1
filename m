@@ -1,28 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ruff: 0.0.292 -> 0.1.3
-Date: Thu, 26 Oct 2023 06:29:40 +0000
-Message-ID: <263283.rc1372647620@nixpkgs.nixlore.dev>
-In-Reply-To: <263283.rc1372471044@nixpkgs.nixlore.dev>
-References: <263283@nixpkgs.nixlore.dev> <263283.rc1372471044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uiua: 0.0.22 -> 0.0.23
+Date: Thu, 26 Oct 2023 06:30:18 +0000
+Message-ID: <263447.rc1372648159@nixpkgs.nixlore.dev>
+In-Reply-To: <263447.rc1372585695@nixpkgs.nixlore.dev>
+References: <263447@nixpkgs.nixlore.dev> <263447.rc1372585695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263283#discussion_r1372647620
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263447#discussion_r1372648159
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ruff/default.nix b/pkgs/development/tools/ruff/default.nix
-> @@ -11,22 +11,16 @@
-> [...]
->  
->    src = fetchFromGitHub {
->      owner = "astral-sh";
-> -    repo = pname;
-> -    rev = "v${version}";
-> -    hash = "sha256-4D7p5ZMdyemDBaWcCO62bhuPPcIypegqP0YZeX+GJRQ=";
-> +    repo = "ruff";
-> +    rev = "refs/tags/v${version}";
+> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+> @@ -3521,8 +3521,8 @@ let
+>          mktplcRef = {
+>            name = "uiua-vscode";
+>            publisher = "uiua-lang";
+> -          version = "0.0.19";
+> -          sha256 = "sha256-Tww1urq6CfLma254Sn5lwOYwbvxAeDZuBuFBQlzks1c=";
+> +          version = "0.0.21";
+> +          sha256 = "sha256-u57U/MmxvionFZp/tLK/KpddaxA/SUffeggKBSzmsXo=";
 
-This is common practice now. Committers have asked me to do so in the past.
-It is made to prevent confusion between same named but different tags and branches.
+It doesn't work

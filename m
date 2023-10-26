@@ -1,29 +1,44 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warzone2100: fix build against curl-8.4
-Date: Thu, 26 Oct 2023 07:58:43 +0000
-Message-ID: <263450.rc1372747986@nixpkgs.nixlore.dev>
-In-Reply-To: <263450.rc1372611599@nixpkgs.nixlore.dev>
-References: <263450@nixpkgs.nixlore.dev> <263450.rc1372611599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.screenlogicpy: 0.9.3 -> 0.9.4
+Date: Thu, 26 Oct 2023 08:00:14 +0000
+Message-ID: <263526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263450#discussion_r1372747986
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263526
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/warzone2100/default.nix b/pkgs/games/warzone2100/default.nix
-> @@ -53,6 +54,16 @@ stdenv.mkDerivation rec {
-> [...]
->    };
->  
-> +  patches = [
-> +    # Upstream patch for curl-8.4 support,
-> +    # TODO: remove on next release.
-> +    (fetchpatch {
-> +      name = "curl-8.4.patch";
-> +      url = "https://github.com/Warzone2100/warzone2100/commit/df072b0d910ab7ded37b737e8dcc297bfccf6f6b.patch";
+Diff: https://github.com/dieselrabbit/screenlogicpy/compare/refs/tags/v0.9.3...v0.9.4
 
-Updated.
+Changelog: https://github.com/dieselrabbit/screenlogicpy/releases/tag/v0.9.4
 
-I think I navigated to the specific commit via one of the pull requests and then added a `.patch` to it. Probably pull request just expired. I keep being bitten by it when upstream does squash/rebase. My apologies.
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/263526
+base-commit: 0274f5574c20b9d139523e7c7b32a7acfcd8eeaa

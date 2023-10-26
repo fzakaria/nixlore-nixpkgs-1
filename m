@@ -1,17 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "franciscod" <franciscod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Cardboard updates
-Date: Thu, 26 Oct 2023 01:54:14 +0000
-Message-ID: <263481.c1780293783@nixpkgs.nixlore.dev>
-In-Reply-To: <263481@nixpkgs.nixlore.dev>
-References: <263481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] axmldec: init at 1.2.0
+Date: Thu, 26 Oct 2023 01:54:54 +0000
+Message-ID: <263474.c1780294242@nixpkgs.nixlore.dev>
+In-Reply-To: <263474@nixpkgs.nixlore.dev>
+References: <263474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263481#issuecomment-1780293783
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263474#issuecomment-1780294242
+X-GitHub-Login: franciscod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, the upstream project is unmaintained and archived as of 4 months ago, and its developers referred users to [this fork](https://gitlab.com/langlois-jf/cardboard) for a currently-maintained version.
-
-See [their announcement](https://gitlab.com/cardboardwm/cardboard#unmaintained-read-the-explanation-bellow) for more information.
+Thanks again!

@@ -1,36 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thomastjeffery" <thomastjeffery@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elasticmq-server-bin: 1.4.4 -> 1.4.5
-Date: Thu, 26 Oct 2023 19:21:21 +0000
-Message-ID: <263638.patch.1cf612c75e12@nixpkgs.nixlore.dev>
-In-Reply-To: <263638@nixpkgs.nixlore.dev>
-References: <263638@nixpkgs.nixlore.dev>
+Subject: Documentation: how to set permissions for `wluma`
+Date: Thu, 26 Oct 2023 19:43:19 +0000
+Message-ID: <263639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263638/commits/1cf612c75e120237aee828ae4d91a941abed6b83
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263639
+X-GitHub-Login: thomastjeffery
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/elasticmq-server-bin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Problem
 
-diff --git a/pkgs/servers/elasticmq-server-bin/default.nix b/pkgs/servers/elasticmq-server-bin/default.nix
-index bf241ce961ee..7b33435a9dbe 100644
---- a/pkgs/servers/elasticmq-server-bin/default.nix
-+++ b/pkgs/servers/elasticmq-server-bin/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "elasticmq-server";
--  version = "1.4.4";
-+  version = "1.4.5";
- 
-   src = fetchurl {
-     url = "https://s3-eu-west-1.amazonaws.com/softwaremill-public/${finalAttrs.pname}-${finalAttrs.version}.jar";
--    sha256 = "sha256-qqMYmAIi+lWR6LHnwk4u6qqjhNStLRzXG7cWu3XknLM=";
-+    sha256 = "sha256-ep/Je83rUE2mcRqIBbgNH+7uFYf0EoHuRo7JOgT2aIs=";
-   };
- 
-   # don't do anything?
+There is no clear way to give `wluma` necessary permissions.
+
+From the `wluma` documentation:
+
+> In order to access backlight devices, `wluma` must either:
+> - have direct driver access: install the supplied `90-wluma-backlight.rules` udev rule, add your user to the `video` group and reboot (fastest)
+> - run on a system that uses `elogind` or `systemd-logind` (they provide a safe interface for unprivileged users to control device's brightness through `dbus`, no configuration necessary)
+> - run as `root` (not recommended)
+
+## Checklist
+
+- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [x] checked [open documentation issues] for possible duplicates
+- [x] checked [open documentation pull requests] for possible solutions
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/263639

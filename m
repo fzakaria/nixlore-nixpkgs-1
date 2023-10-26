@@ -1,17 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tokyo-night-gtk: unstable-2023-01-17 -> unstable-2023-05-30
-Date: Thu, 26 Oct 2023 01:53:06 +0000
-Message-ID: <262049.c1780293062@nixpkgs.nixlore.dev>
-In-Reply-To: <262049@nixpkgs.nixlore.dev>
-References: <262049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmysofa: 1.3.1 -> 1.3.2
+Date: Thu, 26 Oct 2023 01:59:46 +0000
+Message-ID: <261809.r1698602732@nixpkgs.nixlore.dev>
+In-Reply-To: <261809@nixpkgs.nixlore.dev>
+References: <261809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262049#issuecomment-1780293062
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261809#pullrequestreview-1698602732
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Splicing is not relevant here, the package has no binaries.
+Approved.
 
-I like it how catppucin https://github.com/NixOS/nixpkgs/blob/master/pkgs/data/themes/catppuccin/default.nix does it with everything by default and then users can override it to get certain parts. But you can choose which way you prefer it.
+Reviewed-by: marsam <marsam@users.noreply.github.com>

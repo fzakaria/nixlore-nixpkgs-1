@@ -1,15 +1,15 @@
-From: "ciferkey" <ciferkey@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_adw-gtk3_4.9_=E2=86=92_5.1?=
-Date: Thu, 26 Oct 2023 11:56:41 +0000
-Message-ID: <261826.c1780968153@nixpkgs.nixlore.dev>
-In-Reply-To: <261826@nixpkgs.nixlore.dev>
-References: <261826@nixpkgs.nixlore.dev>
+Subject: Re: Rambox is crashing on start
+Date: Thu, 26 Oct 2023 13:15:42 +0000
+Message-ID: <261988.closed.1698326142@nixpkgs.nixlore.dev>
+In-Reply-To: <261988@nixpkgs.nixlore.dev>
+References: <261988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261826#issuecomment-1780968153
-X-GitHub-Login: ciferkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261988
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This merged and now [almost](https://nixpk.gs/pr-tracker.html?pr=262288) in unstable.
+Closed.

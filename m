@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "sivizius" <sivizius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nsncd: unstable-2022-11-14 -> unstable-2023-10-26
-Date: Thu, 26 Oct 2023 21:42:25 +0000
-Message-ID: <263634.c1781934046@nixpkgs.nixlore.dev>
-In-Reply-To: <263634@nixpkgs.nixlore.dev>
-References: <263634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/luksroot: add fido2luks options
+Date: Thu, 26 Oct 2023 21:44:28 +0000
+Message-ID: <263631.c1781936034@nixpkgs.nixlore.dev>
+In-Reply-To: <263631@nixpkgs.nixlore.dev>
+References: <263631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263634#issuecomment-1781934046
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263631#issuecomment-1781936034
+X-GitHub-Login: sivizius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tested on aarch64-linux too. :+1:
+Related: https://discourse.nixos.org/t/using-fido2-luks-with-yubikey-pin/15484

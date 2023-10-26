@@ -1,26 +1,17 @@
-From: "yuri-potatoq" <yuri-potatoq@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: discord-canary
-Date: Thu, 26 Oct 2023 20:53:30 +0000
-Message-ID: <263647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nginxModules.vod: 1.31 -> 1.32 and patch MAX_CLIPS
+Date: Thu, 26 Oct 2023 20:55:49 +0000
+Message-ID: <263644.r1700630176@nixpkgs.nixlore.dev>
+In-Reply-To: <263644@nixpkgs.nixlore.dev>
+References: <263644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263647
-X-GitHub-Login: yuri-potatoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263644#pullrequestreview-1700630176
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Discord Canary**
+Approved.
 
-I just don't know why we can update the non-linux version of canary but not both.
-There is some compatibility issue?
-ref: https://github.com/NixOS/nixpkgs/commit/315a7b36caa56f11d0428f79ed686c494eb85531
-
-
-**Metadata**
-
-* Existent package: https://github.com/NixOS/nixpkgs/commit/315a7b36caa56f11d0428f79ed686c494eb85531
-* platforms: unix, linux, darwin, ...
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/263647
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>

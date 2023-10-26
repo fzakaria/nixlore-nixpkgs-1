@@ -1,15 +1,15 @@
-From: "supermarin" <supermarin@users.noreply.github.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.keyutils: fix build
-Date: Thu, 26 Oct 2023 20:27:10 +0000
-Message-ID: <263500.c1781849409@nixpkgs.nixlore.dev>
-In-Reply-To: <263500@nixpkgs.nixlore.dev>
-References: <263500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sbcl: bootstrap from CLISP on supported systems
+Date: Thu, 26 Oct 2023 20:30:52 +0000
+Message-ID: <263065.c1781853868@nixpkgs.nixlore.dev>
+In-Reply-To: <263065@nixpkgs.nixlore.dev>
+References: <263065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263500#issuecomment-1781849409
-X-GitHub-Login: supermarin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263065#issuecomment-1781853868
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested locally, works
+Never mind I can't read. x86_64-darwin segfaults here too. I'm trying ECL instead see if that works... otherwise I'll just restore binary bootstrap for x86_64-darwin. It's only a matter of time before that's an obsolete platform, anyway.

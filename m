@@ -1,27 +1,30 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eza: 0.15.0 -> 0.15.1
-Date: Thu, 26 Oct 2023 15:31:02 +0000
-Message-ID: <263572.rc1373366231@nixpkgs.nixlore.dev>
-In-Reply-To: <263572.rc1373360419@nixpkgs.nixlore.dev>
-References: <263572@nixpkgs.nixlore.dev> <263572.rc1373360419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyocd: 0.35.1 -> 0.36.0
+Date: Thu, 26 Oct 2023 15:33:58 +0000
+Message-ID: <263611.c1781365340@nixpkgs.nixlore.dev>
+In-Reply-To: <263611@nixpkgs.nixlore.dev>
+References: <263611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263572#discussion_r1373366231
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263611#issuecomment-1781365340
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ez/eza/package.nix b/pkgs/by-name/ez/eza/package.nix
-> @@ -17,13 +17,13 @@
-> [...]
->      owner = "eza-community";
->      repo = "eza";
->      rev = "v${version}";
-> -    hash = "sha256-52vBN/EdO0R2Lt/Iv33Odl437I8kgUhxXwtUuiaAcAU=";
-> +    hash = "sha256-GovkmMjxHWP9nl0z1LwQrIgT6TkMaYY1wEwAABAYNK0=";
->    };
->  
->    cargoHash = "sha256-j6FsI6FpBXtaNcVDY84UBcqifXuJxBRW5Gdln8pq7Iw=";
+Result of `nixpkgs-review pr 263611` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Investigating
+  12 packages built:
+
+- nitrokey-app2
+- nitrokey-app2.dist
+- pynitrokey
+- pynitrokey.dist
+- pyocd (python311Packages.pyocd)
+- pyocd.dist (python311Packages.pyocd.dist)
+- python310Packages.pyocd
+- python310Packages.pyocd.dist
+- python310Packages.spsdk
+- python310Packages.spsdk.dist
+- python311Packages.spsdk
+- python311Packages.spsdk.dist

@@ -1,38 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] driversi686Linux.amdvlk: 2023.Q3.3 -> 2023.Q4.1
-Date: Thu, 26 Oct 2023 11:07:28 +0000
-Message-ID: <263559.patch.9f6d07d23dbf@nixpkgs.nixlore.dev>
-In-Reply-To: <263559@nixpkgs.nixlore.dev>
-References: <263559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fortune-kind: 0.1.5 -> 0.1.6
+Date: Thu, 26 Oct 2023 11:16:08 +0000
+Message-ID: <263560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263559/commits/9f6d07d23dbf4381f0ddbb42e978e573cdaea150
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263560
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/amdvlk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Signed-off-by: Christina Sørensen <christina@cafkafk.com>
 
-diff --git a/pkgs/development/libraries/amdvlk/default.nix b/pkgs/development/libraries/amdvlk/default.nix
-index eacf704aa688..41466a9d7731 100644
---- a/pkgs/development/libraries/amdvlk/default.nix
-+++ b/pkgs/development/libraries/amdvlk/default.nix
-@@ -25,13 +25,13 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "amdvlk";
--  version = "2023.Q3.3";
-+  version = "2023.Q4.1";
- 
-   src = fetchRepoProject {
-     name = "${pname}-src";
-     manifest = "https://github.com/GPUOpen-Drivers/AMDVLK.git";
-     rev = "refs/tags/v-${version}";
--    sha256 = "HHnMiU6mzhUSicXev53PP8y9ealtDMavJLp2F/JAWhI=";
-+    sha256 = "5fSz8sksH3K9k0nIx9DUmGGUfIo4Fc4NMettaVqRsY8=";
-   };
- 
-   buildInputs = [
+## Description of changes
+Changelog: https://github.com/cafkafk/fortune-kind/releases/tag/v0.1.6
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/263560
+base-commit: 63678e9f3d3afecfeafa0acead6239cdb447574c

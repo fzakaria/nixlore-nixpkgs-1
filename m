@@ -1,42 +1,66 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.azure-mgmt-containerregistry: 10.1.0 -> 10.2.0
-Date: Thu, 26 Oct 2023 12:22:32 +0000
-Message-ID: <263578@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.azure-mgmt-containerregistry: 10.1.0 -> 10.2.0
+Date: Thu, 26 Oct 2023 12:22:33 +0000
+Message-ID: <263578.patch.42782fdf6a9d@nixpkgs.nixlore.dev>
+In-Reply-To: <263578@nixpkgs.nixlore.dev>
+References: <263578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263578/commits/42782fdf6a9dc7e0dd11f9d97deec4a3340034d4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-containerregistry_10.2.0/sdk/containerregistry/azure-mgmt-containerregistry/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263578
-base-commit: f0f5af262cd2d45cc8d5425a5b707bc23eb3f06c
+ .../azure-mgmt-containerregistry/default.nix      | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/azure-mgmt-containerregistry/default.nix b/pkgs/development/python-modules/azure-mgmt-containerregistry/default.nix
+index f75b262df3a0..bc20dcdfb602 100644
+--- a/pkgs/development/python-modules/azure-mgmt-containerregistry/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-containerregistry/default.nix
+@@ -4,29 +4,25 @@
+ , pythonOlder
+ , azure-common
+ , azure-mgmt-core
+-, msrest
+-, typing-extensions
++, isodate
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "azure-mgmt-containerregistry";
+-  version = "10.1.0";
++  version = "10.2.0";
+   format = "setuptools";
+ 
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-VrX9YfYNvlA8+eNqHCp35BAeQZzQKakZs7ZZKwT8oYc=";
+-    extension = "zip";
++    hash = "sha256-i7i/5ofGxiF9/wTAPnUOaZ6FAgK3EaBqoHeSC8HuXCo=";
+   };
+ 
+   propagatedBuildInputs = [
+     azure-common
+     azure-mgmt-core
+-    msrest
+-  ] ++ lib.optionals (pythonOlder "3.8") [
+-    typing-extensions
++    isodate
+   ];
+ 
+   # no tests included
+@@ -40,6 +36,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Microsoft Azure Container Registry Client Library for Python";
+     homepage = "https://github.com/Azure/azure-sdk-for-python";
++    changelog = "https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-containerregistry_${version}/sdk/containerregistry/azure-mgmt-containerregistry/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ jonringer ];
+   };

@@ -1,19 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [staging-next] Updates to perlPackages 2023-10
-Date: Thu, 26 Oct 2023 12:29:40 +0000
-Message-ID: <262304.r1699506931@nixpkgs.nixlore.dev>
-In-Reply-To: <262304@nixpkgs.nixlore.dev>
-References: <262304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildPythonPackage: port catch-conflicts to importlib.metadata
+Date: Thu, 26 Oct 2023 15:06:52 +0000
+Message-ID: <262548.c1781316337@nixpkgs.nixlore.dev>
+In-Reply-To: <262548@nixpkgs.nixlore.dev>
+References: <262548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262304#pullrequestreview-1699506931
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262548#issuecomment-1781316337
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Scrolled through the diff. Looks reasonable. Didn't test anything but the Hydra jobset should have caught everything.
-
-Reviewed-by: dasJ <dasJ@users.noreply.github.com>
+This seems to fix `python311Packages.pyocd`, which was broken in 1453a954d3cff88fa26c5cabb1dc08f68cb9a613. Was one heck of a mass-rebuild though.

@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] upx: 4.1.0 -> 4.2.0
-Date: Thu, 26 Oct 2023 16:50:39 +0000
-Message-ID: <263628.patch.764c1c2a46a7@nixpkgs.nixlore.dev>
-In-Reply-To: <263628@nixpkgs.nixlore.dev>
-References: <263628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add matrix handle to pbsds
+Date: Thu, 26 Oct 2023 16:51:24 +0000
+Message-ID: <263620.r1700103820@nixpkgs.nixlore.dev>
+In-Reply-To: <263620@nixpkgs.nixlore.dev>
+References: <263620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263628/commits/764c1c2a46a7045fce332fb71f4e6a419758d692
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263620#pullrequestreview-1700103820
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/compression/upx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/compression/upx/default.nix b/pkgs/tools/compression/upx/default.nix
-index 4c808acd003e..09aab8258a81 100644
---- a/pkgs/tools/compression/upx/default.nix
-+++ b/pkgs/tools/compression/upx/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "upx";
--  version = "4.1.0";
-+  version = "4.2.0";
-   src = fetchFromGitHub {
-     owner = "upx";
-     repo = pname;
-     rev = "v${version}";
-     fetchSubmodules = true;
--    sha256 = "sha256-pHJypO+sK7+ytM7yJxJpfBJHTYpGc9nr/JiFGd7hlJM=";
-+    sha256 = "sha256-PRfIJSjmeXjbslqWnKrHUPdOJfZU08nr4wXoAnP9qm0=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Reviewed-by: mfrw <mfrw@users.noreply.github.com>

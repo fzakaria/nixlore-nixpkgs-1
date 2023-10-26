@@ -1,42 +1,76 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "mdarocha" <git@mdarocha.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] azure-cli: fix build failure
-Date: Thu, 26 Oct 2023 18:57:21 +0000
-Message-ID: <263637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] azure-cli: fix azure-cli-core build Apply patch to fix tests broken on python311
+Date: Thu, 26 Oct 2023 18:57:22 +0000
+Message-ID: <263637.patch.08a740252dca@nixpkgs.nixlore.dev>
+In-Reply-To: <263637@nixpkgs.nixlore.dev>
+References: <263637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263637/commits/08a740252dca6d69d602ace4946d72e699a959b8
 X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes https://github.com/NixOS/nixpkgs/issues/263510
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263637
-base-commit: f9d4f5f23ce7ccb7ad91d6d2150e367baf7014f6
+ pkgs/tools/admin/azure-cli/default.nix         |  8 ++------
+ pkgs/tools/admin/azure-cli/python-packages.nix | 15 +++++++++++++++
+ 2 files changed, 17 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/admin/azure-cli/default.nix b/pkgs/tools/admin/azure-cli/default.nix
+index 4205071c4a32..87231b2277b5 100644
+--- a/pkgs/tools/admin/azure-cli/default.nix
++++ b/pkgs/tools/admin/azure-cli/default.nix
+@@ -1,7 +1,5 @@
+ { lib
+-, stdenv
+-, python3
+-, fetchPypi
++, callPackage
+ , fetchFromGitHub
+ , installShellFiles
+ }:
+@@ -18,9 +16,7 @@ let
+   };
+ 
+   # put packages that needs to be overridden in the py package scope
+-  py = import ./python-packages.nix {
+-    inherit stdenv src version python3 fetchPypi;
+-  };
++  py = callPackage ./python-packages.nix { inherit src version; };
+ in
+ 
+ py.pkgs.toPythonApplication (py.pkgs.buildAzureCliPackage {
+diff --git a/pkgs/tools/admin/azure-cli/python-packages.nix b/pkgs/tools/admin/azure-cli/python-packages.nix
+index d13dd2823010..fa7d84e51172 100644
+--- a/pkgs/tools/admin/azure-cli/python-packages.nix
++++ b/pkgs/tools/admin/azure-cli/python-packages.nix
+@@ -1,6 +1,7 @@
+ { stdenv
+ , python3
+ , fetchPypi
++, fetchpatch
+ , src
+ , version
+ }:
+@@ -28,6 +29,20 @@ let
+         pname = "azure-cli-core";
+         inherit version src;
+ 
++        patches = [
++          (fetchpatch {
++            name = "fix-python311.patch";
++            url = "https://github.com/Azure/azure-cli/commit/a5198b578b17de934e15b1c92e369e45323e9658.patch";
++            hash = "sha256-qbyKF6Vvtz8QwY78sG7ptTVcbM2IR+phntOKqsrWetE=";
++            stripLen = 2;
++            includes = [
++              "azure/cli/core/tests/test_command_registration.py"
++              "azure/cli/core/tests/test_help.py"
++              "azure/cli/core/tests/test_parser.py"
++            ];
++          })
++        ];
++
+         sourceRoot = "${src.name}/src/azure-cli-core";
+ 
+         propagatedBuildInputs = with self; [

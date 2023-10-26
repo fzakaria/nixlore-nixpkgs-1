@@ -1,39 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python311Packages.pyvex: 9.2.73 -> 9.2.74
-Date: Thu, 26 Oct 2023 11:24:21 +0000
-Message-ID: <263562.patch.8cb7da76d2d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python311Packages.claripy: 9.2.73 -> 9.2.74
+Date: Thu, 26 Oct 2023 11:24:22 +0000
+Message-ID: <263562.patch.d8df7ab397d8@nixpkgs.nixlore.dev>
 In-Reply-To: <263562@nixpkgs.nixlore.dev>
 References: <263562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263562/commits/8cb7da76d2d439dea640f0f66dfa6d9f662f18d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263562/commits/d8df7ab397d8546e95a71e20c2960810e560166c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/angr/claripy/compare/refs/tags/v9.2.73...v9.2.74
 ---
- pkgs/development/python-modules/pyvex/default.nix | 4 ++--
+ pkgs/development/python-modules/claripy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyvex/default.nix b/pkgs/development/python-modules/pyvex/default.nix
-index d238b86ed4ca..db2d65450f8e 100644
---- a/pkgs/development/python-modules/pyvex/default.nix
-+++ b/pkgs/development/python-modules/pyvex/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/development/python-modules/claripy/default.nix b/pkgs/development/python-modules/claripy/default.nix
+index f0b833396838..14e6cbd811fa 100644
+--- a/pkgs/development/python-modules/claripy/default.nix
++++ b/pkgs/development/python-modules/claripy/default.nix
+@@ -13,7 +13,7 @@
  
  buildPythonPackage rec {
-   pname = "pyvex";
+   pname = "claripy";
 -  version = "9.2.73";
 +  version = "9.2.74";
    pyproject = true;
  
    disabled = pythonOlder "3.11";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-44ykNXMwKHfb5ZcYBstFThGR+YkFDbmItkPEyOKKDqc=";
-+    hash = "sha256-49Vcm6JkIpOm+U1Q/BrTi8jiEWZdaNs77TaCMjOLpyw=";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "angr";
+     repo = "claripy";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-6wXhGMpMCh/xKmwQwvzQCgk8IQaZqDrgBh12paagkpE=";
++    hash = "sha256-TNnv2V8QtSA5oiCHVqIuvbgGNTjfIw4WS1K2MxXfJIw=";
    };
  
    nativeBuildInputs = [

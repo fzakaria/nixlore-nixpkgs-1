@@ -1,48 +1,15 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: guitarix
-Date: Thu, 26 Oct 2023 06:04:04 +0000
-Message-ID: <263512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] kweathercore: 0.6 -> 0.7
+Date: Thu, 26 Oct 2023 06:08:00 +0000
+Message-ID: <263511.merged.1698300480@nixpkgs.nixlore.dev>
+In-Reply-To: <263511@nixpkgs.nixlore.dev>
+References: <263511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263512
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263511
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-
-Steps to reproduce the behavior:
-1. build guitarix
-
-### Build log
-
-https://paste.sr.ht/~toastal/d3252fcbcef714d82767059404eb2358fe20251d
-
-### Additional context
-
-
-
-### Notify maintainers
-
-@astsmtl @cillianderoiste 
-
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix shell nixpkgs#nix-info --command nix-info -m 
- - system: `"x86_64-linux"`
- - host os: `Linux 6.5.7, NixOS, 23.11 (Tapir), 23.11.20231019.7c9cc5a`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(toastal): `""`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/263512
+Merged into release-23.05 as dd5e0f5697d1fe7c86de787f457c86b9d2c4b866.

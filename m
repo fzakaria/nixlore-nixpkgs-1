@@ -1,42 +1,17 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: libretro.beetle-snes (aka mednafen-snes)
-Date: Thu, 26 Oct 2023 16:21:53 +0000
-Message-ID: <263622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mathcomp: 2.0.0 -> 2.1.0
+Date: Thu, 26 Oct 2023 16:22:14 +0000
+Message-ID: <263621.c1781445475@nixpkgs.nixlore.dev>
+In-Reply-To: <263621@nixpkgs.nixlore.dev>
+References: <263621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263622
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263621#issuecomment-1781445475
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+@vbgl successfully tested on https://github.com/coq-community/coq-nix-toolbox/pull/176 (for real this time thanks to @Zimmi48 )
 
-Steps to reproduce the behavior:
-1. `nix-build -A libretro.beetle-snes`
-
-### Build log
-
-Most common error is along the lines of
-
-```
-error: 'size_t strlcat(char*, const char*, size_t)' redeclared inline without 'gnu_inline' attribute
-```
-
-- libretro.beetle-snes.aarch64-linux: https://hydra.nixos.org/build/239037065
-- libretro.beetle-snes.x86_64-linux: https://hydra.nixos.org/build/239206305
-
-### Additional context
-
-Possibly related to glibc update? Can reproduce failure on local x86_64-linux.
-
-### Notify maintainers
-
-@aanderse @edwtjo @MP2E @thiagokokada 
-
-### Metadata
-
-Hydra
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/263622
+To sum up, once Analysis/classical and Jasmin/word are ported, we could make MathComp 2 the default but currently keeping 1 as default.

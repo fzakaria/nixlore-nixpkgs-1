@@ -1,60 +1,43 @@
-From: "Daniel Hill" <daniel@gluo.nz>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] audio-plugins: Add tests
-Date: Thu, 26 Oct 2023 11:46:34 +0000
-Message-ID: <263571.patch.47cc28755e64@nixpkgs.nixlore.dev>
-In-Reply-To: <263571@nixpkgs.nixlore.dev>
-References: <263571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eza: 0.15.0 -> 0.15.1
+Date: Thu, 26 Oct 2023 11:49:55 +0000
+Message-ID: <263572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263571/commits/47cc28755e645de6cf3f37b0c425fd06a20cc322
-X-GitHub-Login: YellowOnion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263572
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix     |  1 +
- nixos/tests/audio-plugins.nix | 22 ++++++++++++++++++++++
- 2 files changed, 23 insertions(+)
- create mode 100644 nixos/tests/audio-plugins.nix
+Signed-off-by: Christina Sørensen <christina@cafkafk.com>
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 3531930d863a..fe89ffbad128 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -119,6 +119,7 @@ in {
-   atd = handleTest ./atd.nix {};
-   atop = handleTest ./atop.nix {};
-   atuin = handleTest ./atuin.nix {};
-+  audio-plugins = handleTest ./audio-plugins.nix {};
-   audiobookshelf = handleTest ./audiobookshelf.nix {};
-   auth-mysql = handleTest ./auth-mysql.nix {};
-   authelia = handleTest ./authelia.nix {};
-diff --git a/nixos/tests/audio-plugins.nix b/nixos/tests/audio-plugins.nix
-new file mode 100644
-index 000000000000..7edb39738c01
---- /dev/null
-+++ b/nixos/tests/audio-plugins.nix
-@@ -0,0 +1,22 @@
-+import ./make-test-python.nix ({ lib, ... }:
-+{
-+  name = "audio-plugins";
-+
-+  nodes.machine = { config, pkgs, ... }: with pkgs; {
-+    environment.systemPackages = [ ladspa-sdk lilv ];
-+    services.audio-plugins.ladspa-plugins = [
-+      rnnoise-plugin
-+      ladspa-sdk
-+    ];
-+    services.audio-plugins.lv2-plugins = [
-+      rnnoise-plugin
-+      swh_lv2
-+    ];
-+  };
-+
-+  testScript = ''
-+    machine.succeed("listplugins | grep 'Noise Suppressor for Voice (Mono)'")
-+    machine.succeed("listplugins | grep 'Simple Delay Line (1043/delay_5s)'")
-+    machine.succeed("[ $(lv2ls | wc -l) -ne 0 ]")
-+  '';
-+})
+## Description of changes
+Changelog: https://github.com/eza-community/eza/releases/tag/v0.15.1
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/263572
+base-commit: ed605168c0b9529d6f052e8fb3fef3607db4f879

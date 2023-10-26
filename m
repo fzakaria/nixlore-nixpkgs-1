@@ -1,29 +1,46 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "aschleck" <aschleck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fcitx5-nord: init at unstable-2021-07-27, fcitx5-material-color: init at 0.2.1
-Date: Thu, 26 Oct 2023 01:56:36 +0000
-Message-ID: <263319.rc1372485879@nixpkgs.nixlore.dev>
-In-Reply-To: <263319.rc1372106425@nixpkgs.nixlore.dev>
-References: <263319@nixpkgs.nixlore.dev> <263319.rc1372106425@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/networkd: fix typoed hairpin option name
+Date: Thu, 26 Oct 2023 01:59:46 +0000
+Message-ID: <263492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263319#discussion_r1372485879
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263492
+X-GitHub-Login: aschleck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fc/fcitx5-material-color/package.nix b/pkgs/by-name/fc/fcitx5-material-color/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +      _variant_name=Material-Color-$_variant
-> +      install -dm755 $_variant_name $out/share/fcitx5/themes/$_variant_name
-> +      ln -sv ../../../$pname/arrow.png $out/share/fcitx5/themes/$_variant_name/
-> +      ln -sv ../../../$pname/radio.png $out/share/fcitx5/themes/$_variant_name/
-> +      install -Dm644 theme-$_variant.conf $out/share/fcitx5/themes/$_variant_name/theme.conf
-> +      sed -i "s/^Name=.*/Name=$_variant_name/" $out/share/fcitx5/themes/$_variant_name/theme.conf
-> +    done
-> +  '';
+## Description of changes
 
-I remember fighting with this package on arch linux like 2 years ago or something as well. I never managed to make it work, but I hoped it would be easier with NixOS.
+You can see in https://www.freedesktop.org/software/systemd/man/latest/systemd.network.html that this should be "HairPin" not "Hairpin". Using "Hairpin" results in
+```
+Oct 25 18:55:03 my-host systemd-networkd[843736]: /etc/systemd/network/10-bridge.network:11: Unknown key name 'Hairpin' in section 'Bridge', ignoring.
+```
+## Things done
 
-Could you add a TODO checkbox at the top of the PR, so we remember to at least confirm it works once before merging?
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+I'm going to admit I haven't tested this, but the current one clearly doesn't work and this is obviously a typo.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/263492
+base-commit: 3b759e96f27101c29e83a74812dc137ee13a919e

@@ -1,27 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] axmldec: init at 1.2.0
-Date: Thu, 26 Oct 2023 23:08:26 +0000
-Message-ID: <263474.rc1373909923@nixpkgs.nixlore.dev>
-In-Reply-To: <263474.rc1372489211@nixpkgs.nixlore.dev>
-References: <263474@nixpkgs.nixlore.dev> <263474.rc1372489211@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: v2ray-core
+Date: Thu, 26 Oct 2023 23:25:50 +0000
+Message-ID: <263528.c1782063556@nixpkgs.nixlore.dev>
+In-Reply-To: <263528@nixpkgs.nixlore.dev>
+References: <263528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263474#discussion_r1373909923
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263528#issuecomment-1782063556
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ax/axmldec/package.nix b/pkgs/by-name/ax/axmldec/package.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    mainProgram = "axmldec";
-> +    description = "Stand-alone binary AndroidManifest.xml decoder";
-> +    longDescription = ''
-> +      This tool accepts either a binary or a text XML file and prints the
-> +      decoded XML to the standard output or a file. It also allows you to
-> +      extract the decoded AndroidManifest.xml directly from an APK file.
+https://hydra.nixos.org/job/nixpkgs/trunk/v2ray.x86_64-linux
 
-I see, sorry about that. Thanks!
+Please try updating your nixpkgs checkout to a commit that contains #262647.

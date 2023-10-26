@@ -1,38 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Kaisia-Estrel" <Kaisia-Estrel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libcotp: 2.0.1 -> 2.0.2
-Date: Thu, 26 Oct 2023 13:11:07 +0000
-Message-ID: <263589.patch.5dea64dbde94@nixpkgs.nixlore.dev>
-In-Reply-To: <263589@nixpkgs.nixlore.dev>
-References: <263589@nixpkgs.nixlore.dev>
+Subject: Plasma5 (Wayland) not working when combined with SDDM and ZSH
+Date: Thu, 26 Oct 2023 13:20:22 +0000
+Message-ID: <263590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263589/commits/5dea64dbde9439575c7304ce56224163833c3fc2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263590
+X-GitHub-Login: Kaisia-Estrel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libcotp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This causes `Plasma5 (Wayland)` to suddenly close shortly after opening. 
 
-diff --git a/pkgs/development/libraries/libcotp/default.nix b/pkgs/development/libraries/libcotp/default.nix
-index d7f60b9ad6b1..dae73136c7d5 100644
---- a/pkgs/development/libraries/libcotp/default.nix
-+++ b/pkgs/development/libraries/libcotp/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libcotp";
--  version = "2.0.1";
-+  version = "2.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "paolostivanin";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-w0DxZLEuR9m7udmlBQ7TyCoQvGVmJCffKHsxynQV+oo=";
-+    sha256 = "sha256-QvDYdplPhivG4a2otT4MuSY546a2Dw/amWly5aheabQ=";
-   };
- 
-   postPatch = lib.optionalString stdenv.cc.isClang ''
+This issue doesn't happen when:
+- Using a different display manager
+- opening `Plasma (X11)`
+- Using a non-zsh shell
+
+It also does not persist for other wayland WMs/DEs
+### Steps to Reproduce
+
+Enable the following:
+
+```nix
+services.xserver.enable = true;
+services.xserver.displayManager.sddm.enable = true;
+services.xserver.desktopManager.plasma5.enable = true;
+
+user.users.${user}.shell = pkgs.zsh;
+programs.zsh.enable = true;
+```
+
+`pkgs` defined as the following in `flake.nix`
+```nix
+inputs.nixpkgs.url = "github:nixos/nixpkgs/nixos-23.05";
+
+outputs = {nixpkgs, ...}: 
+  let pkgs = import nixpkgs { system = "x86_64-linux"; };
+  in {...}
+```
+
+### Metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.59, NixOS, 23.05 (Stoat), 23.05.20231022.b3ddf96`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.6`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+ ```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/263590

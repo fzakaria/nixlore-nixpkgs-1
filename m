@@ -1,17 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Rebuildable system & appliance
-Date: Thu, 26 Oct 2023 12:42:40 +0000
-Message-ID: <263462.c1781047482@nixpkgs.nixlore.dev>
-In-Reply-To: <263462@nixpkgs.nixlore.dev>
-References: <263462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warzone2100: fix build against curl-8.4
+Date: Thu, 26 Oct 2023 12:50:28 +0000
+Message-ID: <263450.merged.1698324628@nixpkgs.nixlore.dev>
+In-Reply-To: <263450@nixpkgs.nixlore.dev>
+References: <263450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263462#issuecomment-1781047482
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263450
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I called it `image-based-appliance`
-
-If `systemd-sysupdate` doesn't require overly specific changes to the config, then that sounds great to me, and if that changes, you can always add an extra profile specifically for it.
+Merged into master as 3046935bfea1f2b4b829f38a3b14f30b13b5f9c7.

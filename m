@@ -1,19 +1,17 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-23.05] imagemagick: 7.1.1-19 -> 7.1.1-21
-Date: Thu, 26 Oct 2023 16:32:57 +0000
-Message-ID: <263344.r1700072900@nixpkgs.nixlore.dev>
-In-Reply-To: <263344@nixpkgs.nixlore.dev>
-References: <263344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Rebuildable system & appliance
+Date: Thu, 26 Oct 2023 16:32:58 +0000
+Message-ID: <263462.c1781463036@nixpkgs.nixlore.dev>
+In-Reply-To: <263462@nixpkgs.nixlore.dev>
+References: <263462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263344#pullrequestreview-1700072900
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263462#issuecomment-1781463036
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Added docs and release notes.
 
-LGTM
-
-Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
+@ofborg test non-switchable-system switchTest

@@ -1,27 +1,15 @@
-From: "vancluever" <vancluever@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.keyutils: fix build
-Date: Thu, 26 Oct 2023 20:03:03 +0000
-Message-ID: <263500.rc1373755316@nixpkgs.nixlore.dev>
-In-Reply-To: <263500.rc1373690605@nixpkgs.nixlore.dev>
-References: <263500@nixpkgs.nixlore.dev> <263500.rc1373690605@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python311Packages.jedi-language-server
+Date: Thu, 26 Oct 2023 20:03:12 +0000
+Message-ID: <263493.c1781818743@nixpkgs.nixlore.dev>
+In-Reply-To: <263493@nixpkgs.nixlore.dev>
+References: <263493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263500#discussion_r1373755316
-X-GitHub-Login: vancluever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263493#issuecomment-1781818743
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/keyutils/default.nix b/pkgs/development/python-modules/keyutils/default.nix
-> @@ -16,7 +16,12 @@ buildPythonPackage rec {
-> [...]
->  
-> +  postConfigure = ''
-> +    cython keyutils/_keyutils.pyx
-> +  '';
-> +
->    buildInputs = [ keyutils ];
-> +  nativeBuildInputs = [ cython ];
->    nativeCheckInputs = [ pytest pytest-runner ];
-
-Thanks @mweinelt! That did it. All updated now and re-requesting.
+This was fixed in https://github.com/NixOS/nixpkgs/pull/262733.

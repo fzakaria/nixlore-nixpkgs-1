@@ -1,49 +1,36 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python311Packages.cle: 9.2.73 -> 9.2.74
-Date: Thu, 26 Oct 2023 11:24:24 +0000
-Message-ID: <263562.patch.899c5f8df7c3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.angr: 9.2.73 -> 9.2.74
+Date: Thu, 26 Oct 2023 11:31:52 +0000
+Message-ID: <263562.c1780935533@nixpkgs.nixlore.dev>
 In-Reply-To: <263562@nixpkgs.nixlore.dev>
 References: <263562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263562/commits/899c5f8df7c3e5f1189add5f8d7ba9477df20d2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263562#issuecomment-1780935533
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/angr/cle/compare/refs/tags/v9.2.74...v9.2.74
----
- pkgs/development/python-modules/cle/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 263562` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/cle/default.nix b/pkgs/development/python-modules/cle/default.nix
-index 47d2715290cd..6dbaac73b6bd 100644
---- a/pkgs/development/python-modules/cle/default.nix
-+++ b/pkgs/development/python-modules/cle/default.nix
-@@ -16,14 +16,14 @@
- 
- let
-   # The binaries are following the argr projects release cycle
--  version = "9.2.73";
-+  version = "9.2.74";
- 
-   # Binary files from https://github.com/angr/binaries (only used for testing and only here)
-   binaries = fetchFromGitHub {
-     owner = "angr";
-     repo = "binaries";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-x67mvpRvqJIrYrqdNt8AueHahCOt0AHurzWIkYx1veQ=";
-+    hash = "sha256-KaHAgGPspFGFPNULfXcVwXpl5RdkKHAQV/coJeMSGLQ=";
-   };
- 
- in
-@@ -38,7 +38,7 @@ buildPythonPackage rec {
-     owner = "angr";
-     repo = "cle";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-IBqNr5ILPzsRLSf7tsu/oTXXOnMPon6LrMnUq4i6oDA=";
-+    hash = "sha256-e13tsrLAZu67eyUvBYtfkBASEsxdcVwJmKCHBiU78Dg=";
-   };
- 
-   nativeBuildInputs = [
+  18 packages built:
+
+- python310Packages.archinfo
+- python310Packages.archinfo.dist
+- python311Packages.ailment
+- python311Packages.ailment.dist
+- python311Packages.angr
+- python311Packages.angr.dist
+- python311Packages.angrcli
+- python311Packages.angrcli.dist
+- python311Packages.angrop
+- python311Packages.angrop.dist
+- python311Packages.archinfo
+- python311Packages.archinfo.dist
+- python311Packages.claripy
+- python311Packages.claripy.dist
+- python311Packages.cle
+- python311Packages.cle.dist
+- python311Packages.pyvex
+- python311Packages.pyvex.dist

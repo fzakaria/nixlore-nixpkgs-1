@@ -1,43 +1,35 @@
-From: "liarokapisv" <liarokapisv@users.noreply.github.com>
+From: "Alexandros Liarokapis" <liarokapis.v@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Jlink software tools: init at V7.92k
-Date: Thu, 26 Oct 2023 01:33:32 +0000
-Message-ID: <263487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add liarokapisv
+Date: Thu, 26 Oct 2023 01:33:33 +0000
+Message-ID: <263487.patch.50a3ce0ce912@nixpkgs.nixlore.dev>
+In-Reply-To: <263487@nixpkgs.nixlore.dev>
+References: <263487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263487/commits/50a3ce0ce912e93632434a44a5bbac9ade1af6ec
 X-GitHub-Login: liarokapisv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[SEGGER's J-Links](https://www.segger.com/products/debug-probes/j-link/) are one of the most widely used debug probes available today for embedded usage.
-This PR packages their [Software and Documentation pack ](https://www.segger.com/downloads/jlink/) which provides a large set of utilities for use with their debug probes.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263487
-base-commit: 5438b83028a83e320f5fae9b11a11478b149c391
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index bb0f7c67a917..ff2845cef6f7 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10037,6 +10037,12 @@
+     githubId = 1769386;
+     name = "Liam Diprose";
+   };
++  liarokapisv = {
++    email = "liarokapis.v@gmail.com";
++    github = "liarokapisv";
++    githubId = 19633626;
++    name = "Alexandros Liarokapis";
++  };
+   liberatys = {
+     email = "liberatys@hey.com";
+     name = "Nick Anthony Flueckiger";

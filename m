@@ -1,15 +1,27 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add myself as maintainer for packages wrote by orhun
-Date: Thu, 26 Oct 2023 13:57:59 +0000
-Message-ID: <263533.merged.1698328679@nixpkgs.nixlore.dev>
-In-Reply-To: <263533@nixpkgs.nixlore.dev>
-References: <263533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] monophony: init at 2.3.0
+Date: Thu, 26 Oct 2023 13:58:32 +0000
+Message-ID: <263242.rc1373229725@nixpkgs.nixlore.dev>
+In-Reply-To: <263242.rc1372497949@nixpkgs.nixlore.dev>
+References: <263242@nixpkgs.nixlore.dev> <263242.rc1372497949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263533
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263242#discussion_r1373229725
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b04cb5bbf78a37c9065c286c644caa13821830a1.
+> diff --git a/pkgs/development/python-modules/mpris_server/default.nix b/pkgs/development/python-modules/mpris_server/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  version = "0.4.2";
+> +  format = "pyproject";
+> +
+> +  src = fetchPypi {
+> +    pname = "mpris_server";
+> +    inherit version;
+> +    hash = "sha256-p3nM80fOMtRmeKvOXuX40Fu9xH8gPgYyneXbUS678fE=";
+> +  };
+
+up to you.

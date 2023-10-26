@@ -1,15 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "kjeremy" <kjeremy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_chayang:_fix_typo_pkgsBuildBuild_->_depsBuildBu?= =?utf-8?q?ild,_fix_cross_compila=E2=80=A6?=
-Date: Thu, 26 Oct 2023 12:24:37 +0000
-Message-ID: <263459.closed.1698323077@nixpkgs.nixlore.dev>
-In-Reply-To: <263459@nixpkgs.nixlore.dev>
-References: <263459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] make-derivation.nix: lib.warn if drv.__spliced missing
+Date: Thu, 26 Oct 2023 12:29:51 +0000
+Message-ID: <263082.rc1373090984@nixpkgs.nixlore.dev>
+In-Reply-To: <263082.rc1372381784@nixpkgs.nixlore.dev>
+References: <263082@nixpkgs.nixlore.dev> <263082.rc1372381784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263459
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263082#discussion_r1373090984
+X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/libraries/cracklib/default.nix b/pkgs/development/libraries/cracklib/default.nix
+> @@ -15,7 +16,7 @@ stdenv.mkDerivation rec {
+>      hash = "sha256-yosEmjwtOyIloejRXWE3mOvHSOOVA4jtomlN5Qe6YCA=";
+>    };
+>  
+> -  nativeBuildInputs = lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) buildPackages.cracklib;
+> +  nativeBuildInputs = lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) cracklib;
+
+This goes against your comment below about using `buildPackages` in `nativeBuildInputs`.

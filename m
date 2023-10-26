@@ -1,27 +1,35 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: fix make unit failed when unit too large
-Date: Thu, 26 Oct 2023 19:31:46 +0000
-Message-ID: <263555.rc1373722809@nixpkgs.nixlore.dev>
-In-Reply-To: <263555.rc1373687112@nixpkgs.nixlore.dev>
-References: <263555@nixpkgs.nixlore.dev> <263555.rc1373687112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.keyutils: fix build
+Date: Thu, 26 Oct 2023 19:37:34 +0000
+Message-ID: <263500.rc1373728288@nixpkgs.nixlore.dev>
+In-Reply-To: <263500.rc1373690605@nixpkgs.nixlore.dev>
+References: <263500@nixpkgs.nixlore.dev> <263500.rc1373690605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263555#discussion_r1373722809
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263500#discussion_r1373728288
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/systemd-lib.nix b/nixos/lib/systemd-lib.nix
-> @@ -21,11 +21,12 @@ in rec {
+> diff --git a/pkgs/development/python-modules/keyutils/default.nix b/pkgs/development/python-modules/keyutils/default.nix
+> @@ -16,7 +16,12 @@ buildPythonPackage rec {
 > [...]
->            inherit (unit) text;
-> +          passAsFile = [ "text" ];
->          }
->          ''
->            name=${shellEscape name}
->            mkdir -p "$out/$(dirname -- "$name")"
-> -          echo -n "$text" > "$out/$name"
-> +          mv "$textPath" "$out/$name"
+>  
+> +  postConfigure = ''
+> +    cython keyutils/_keyutils.pyx
+> +  '';
+> +
+>    buildInputs = [ keyutils ];
+> +  nativeBuildInputs = [ cython ];
+>    nativeCheckInputs = [ pytest pytest-runner ];
 
-See my review in https://github.com/NixOS/nixpkgs/pull/263555#discussion_r1373203448 why I suggested `mv` instead (if you haven't already)
+The package has a native module that it tries to import. While running the tests it currently looks at the source package, not the built one.
+
+The solution is to delete the source package before running the tests.
+
+```
+  preCheck = ''
+    rm -rf keyutils
+  '';
+```

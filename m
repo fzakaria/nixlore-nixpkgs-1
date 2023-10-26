@@ -1,30 +1,19 @@
-From: "Martino Fontana" <tinozzo123@gmail.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] butler: build with go_1_20
-Date: Thu, 26 Oct 2023 10:09:56 +0000
-Message-ID: <263551.patch.608bce3f229f@nixpkgs.nixlore.dev>
-In-Reply-To: <263551@nixpkgs.nixlore.dev>
-References: <263551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Rebuildable system & appliance
+Date: Thu, 26 Oct 2023 10:12:34 +0000
+Message-ID: <263462.c1780819197@nixpkgs.nixlore.dev>
+In-Reply-To: <263462@nixpkgs.nixlore.dev>
+References: <263462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263551/commits/608bce3f229fbf3de3044d561c8e92219c41fcbf
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263462#issuecomment-1780819197
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+> via the systemd toolchain
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a42b5dc813b7..26f559880985 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1708,6 +1708,7 @@ with pkgs;
- 
-   butler = callPackage ../games/itch/butler.nix {
-     inherit (darwin.apple_sdk.frameworks) Cocoa;
-+    buildGoModule = buildGo120Module;
-   };
- 
-   carbon-now-cli = callPackage ../tools/typesetting/carbon-now-cli { };
+How about `systemd-sysupdate-appliance.nix` then?
+
+I'd be happy to start with very specific profiles and consider factoring this out into common profiles only when the other use cases have profiles and the commonality is "proven".

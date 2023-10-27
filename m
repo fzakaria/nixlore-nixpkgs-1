@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildPythonPackage: port catch-conflicts to importlib.metadata
-Date: Fri, 27 Oct 2023 10:42:03 +0000
-Message-ID: <262548.rc1374388112@nixpkgs.nixlore.dev>
+Date: Fri, 27 Oct 2023 10:55:30 +0000
+Message-ID: <262548.rc1374403117@nixpkgs.nixlore.dev>
 In-Reply-To: <262548.rc1373361208@nixpkgs.nixlore.dev>
 References: <262548@nixpkgs.nixlore.dev> <262548.rc1373361208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262548#discussion_r1374388112
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262548#discussion_r1374403117
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        if dist.name in ("setuptools", "pip", "wheel"):
 > +            continue
 
-Removed.
+> Not quite sure why we allow these exceptions. Possibly because they were part of the previous bootstrap chain? In that case we could drop that condition entirely.
+
+That's correct.

@@ -1,21 +1,23 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: consolidate info on manual linux kernel configs
-Date: Fri, 27 Oct 2023 13:52:03 +0000
-Message-ID: <263056.rc1374618000@nixpkgs.nixlore.dev>
-In-Reply-To: <263056.rc1373666908@nixpkgs.nixlore.dev>
-References: <263056@nixpkgs.nixlore.dev> <263056.rc1373666908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mytetra: fix build
+Date: Fri, 27 Oct 2023 13:53:58 +0000
+Message-ID: <263371.rc1374620346@nixpkgs.nixlore.dev>
+In-Reply-To: <263371.rc1374605414@nixpkgs.nixlore.dev>
+References: <263371@nixpkgs.nixlore.dev> <263371.rc1374605414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263056#discussion_r1374618000
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263371#discussion_r1374620346
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/builders/packages/linux.section.md b/doc/builders/packages/linux.section.md
-> @@ -39,3 +42,33 @@ How to add a new (major) version of the Linux kernel to Nixpkgs:
->  4.  Test building the kernel: `nix-build -A linuxKernel.kernels.kernel_2_6_22`. If it compiles, ship it! For extra credit, try booting NixOS with it.
+> diff --git a/pkgs/applications/office/mytetra/default.nix b/pkgs/applications/office/mytetra/default.nix
+> @@ -23,6 +23,9 @@ mkDerivation rec {
 >  
->  5.  It may be that the new kernel requires updating the external kernel modules and kernel-dependent packages listed in the `linuxPackagesFor` function in `linux-kernels.nix` (such as the NVIDIA drivers, AUFS, etc.). If the updated packages aren’t backwards compatible with older kernels, you may need to keep the older versions around.
+>      substituteInPlace app/src/views/mainWindow/MainWindow.cpp \
+>        --replace ":/resource/pic/logo.svg" "$out/share/icons/hicolor/48x48/apps/mytetra.png"
+> +
+> +    substituteInPlace thirdParty/mimetex/mimetex.c \
 
-That's enough. A slight issue may be that it won't be linked from anywhere, so one pinned GitHub URL from this section may be worthwhile. Not critical though IMO.
+Ah, good idea.

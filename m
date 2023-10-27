@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upbound: 0.19.1 -> 0.21.0
-Date: Fri, 27 Oct 2023 11:06:48 +0000
-Message-ID: <262620.merged.1698404808@nixpkgs.nixlore.dev>
-In-Reply-To: <262620@nixpkgs.nixlore.dev>
-References: <262620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/test-driver: provide a global timeout
+Date: Fri, 27 Oct 2023 11:34:19 +0000
+Message-ID: <262839.c1782760645@nixpkgs.nixlore.dev>
+In-Reply-To: <262839@nixpkgs.nixlore.dev>
+References: <262839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262620
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262839#issuecomment-1782760645
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 641677a4921a35eff7908d36844632898bdf91c9.
+@roberth Done for everything in this scope. I would suggest to get this first probably. :)

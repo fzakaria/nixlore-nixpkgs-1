@@ -1,39 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] activemq: 5.18.2 -> 5.18.3
-Date: Fri, 27 Oct 2023 15:10:50 +0000
-Message-ID: <263804.patch.5baaad05d71d@nixpkgs.nixlore.dev>
-In-Reply-To: <263804@nixpkgs.nixlore.dev>
-References: <263804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/hooks/meson.section.md: fix syntax to unbreak CI
+Date: Fri, 27 Oct 2023 15:11:25 +0000
+Message-ID: <263680.c1783082000@nixpkgs.nixlore.dev>
+In-Reply-To: <263680@nixpkgs.nixlore.dev>
+References: <263680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263804/commits/5baaad05d71db3710c5d6b9d44119824ca532425
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263680#issuecomment-1783082000
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.openwall.com/lists/oss-security/2023/10/27/5
-https://issues.apache.org/jira/browse/AMQ-9370
-
-Fixes: CVE-2023-46604
----
- pkgs/development/libraries/apache-activemq/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/apache-activemq/default.nix b/pkgs/development/libraries/apache-activemq/default.nix
-index 178b9cf15ec0..609d29ed6909 100644
---- a/pkgs/development/libraries/apache-activemq/default.nix
-+++ b/pkgs/development/libraries/apache-activemq/default.nix
-@@ -2,10 +2,10 @@
- 
- stdenv.mkDerivation rec {
-   pname = "apache-activemq";
--  version = "5.18.2";
-+  version = "5.18.3";
- 
-   src = fetchurl {
--    sha256 = "sha256-zT3z7C95HUf0NRvA5dX5iAwiCkUaMYIO2/g5li7IQwo=";
-+    sha256 = "sha256-lDOBqm00BwfebELq2/e0G3/fk99gQVbZctUMTaeDVE8=";
-     url = "mirror://apache/activemq/${version}/${pname}-${version}-bin.tar.gz";
-   };
- 
+Should be resolved by 0fdb1ee374e9b497cc33fb56b6a46bab51447e34

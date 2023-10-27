@@ -1,49 +1,44 @@
-From: =?utf-8?q?Stanislav_Ochotnick=C3=BD?= <stanislav@ochotnicky.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wakapi: 2.9.1 -> 2.9.2
-Date: Fri, 27 Oct 2023 08:40:50 +0000
-Message-ID: <263738.patch.59ebe39f7bdd@nixpkgs.nixlore.dev>
-In-Reply-To: <263738@nixpkgs.nixlore.dev>
-References: <263738@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plasma-workspace: 5.27.9 -> 5.27.9.1
+Date: Fri, 27 Oct 2023 08:42:38 +0000
+Message-ID: <263739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263738/commits/59ebe39f7bddce448a2cc3e4fdf25038e0e46a03
-X-GitHub-Login: sochotnicky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263739
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also fixes version reported on startup and in web UI
----
- pkgs/tools/misc/wakapi/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/misc/wakapi/default.nix b/pkgs/tools/misc/wakapi/default.nix
-index abc36f63bd0b..66e4ca5125c1 100644
---- a/pkgs/tools/misc/wakapi/default.nix
-+++ b/pkgs/tools/misc/wakapi/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "wakapi";
--  version = "2.9.1";
-+  version = "2.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "muety";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-uTDvipz08hrdFB/gAoxVp4Eesh57HOFUG4AD/5T33H8=";
-+    sha256 = "sha256-BRIcStqRzwoFG9HkWBpfumeCzbrSI0Hg//a0iDQtNw8=";
-   };
- 
-   vendorHash = "sha256-SqkE4vTT+QoLhKrQcGa2L5WmD+fCX7vli4FjgwLnqjg=";
-@@ -16,6 +16,9 @@ buildGoModule rec {
-   # Not a go module required by the project, contains development utilities
-   excludedPackages = [ "scripts" ];
- 
-+  # Fix up reported version
-+  postPatch = ''echo ${version} > version.txt'';
-+
-   ldflags = [
-     "-s"
-     "-w"
+Post-release bugfix.
+
+Cc: @K900
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/263739
+base-commit: 0d4a1a205f095fa091789b04ef06eee9b348ca8b

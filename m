@@ -1,29 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_lib.systems.inspect:_isEfi_=E2=86=92_hasEfi_ren?= =?utf-8?q?ame?=
-Date: Fri, 27 Oct 2023 09:39:42 +0000
-Message-ID: <263711.rc1374325556@nixpkgs.nixlore.dev>
-In-Reply-To: <263711.patch.2f76cfe3ee08@nixpkgs.nixlore.dev>
-References: <263711@nixpkgs.nixlore.dev> <263711.patch.2f76cfe3ee08@nixpkgs.nixlore.dev>
+Subject: Move from zlib/minizip to zlib-ng/minizip-ng?
+Date: Fri, 27 Oct 2023 09:40:06 +0000
+Message-ID: <263750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263711#discussion_r1374325556
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263750
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/platform-notes.chapter.md b/doc/stdenv/platform-notes.chapter.md
-> @@ -1,5 +1,20 @@
-> [...]
-> +
-> +Some common issues when packaging software for UEFI environments:
-> +
-> +- Compilers don't know about UEFI as a proper target, except recently in LLVM (https://reviews.llvm.org/D131594).
-> +
-> +  Most software will offer ways to compile UEFI software as it was compiled for the host system (not the UEFI host system) which will either confuse nixpkgs, you or will be a hack.
-> +
-> +  Examples of such software to learn about how they do it are GNU GRUB (GNU-EFI), systemd-boot (elf2efi) and EDK2 firmware (bespoke build scripts)
+The zlib-ng/minizip-ng libraries optionally have a compatible API and ABI, yet implement a bunch of performance optimizations along with using code sanitizers, fuzzing and code coverage.
+I suggest we should switch to them.
 
-```suggestion
-  Examples of such software are GNU GRUB (GNU-EFI), systemd-boot (elf2efi) and EDK2 firmware (bespoke build scripts)
-```
+Fedora is considering the same and listed the benefits: [ZlibNGTransition](https://fedoraproject.org/wiki/Changes/ZlibNGTransition) and [MinizipNGTransition](https://fedoraproject.org/wiki/Changes/MinizipNGTransition)
+
+## minizip-ng
+That transition is presumably smooth: Less consumers and all of them are not concerned by the extra dependencies as they are likely on the system regardless.
+Probably done quickly.
+
+## zlib-ng
+This one probably requires more effort, as the zlib derivation has a bunch of logic regarding MinGW, Darwin and static/shared libraries.
+With some luck, a bunch of that is unnecessary by using CMake, but I haven't tried it yet.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/263750

@@ -1,29 +1,30 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libretro: remove unnecessary requests from update_cores.py script
-Date: Fri, 27 Oct 2023 09:42:21 +0000
-Message-ID: <263751.patch.0b4a52d97414@nixpkgs.nixlore.dev>
-In-Reply-To: <263751@nixpkgs.nixlore.dev>
-References: <263751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] treewide: rewrite stateVersion docs (again), clean up some stateVersion usages (again)
+Date: Fri, 27 Oct 2023 09:42:23 +0000
+Message-ID: <263744.rc1374328552@nixpkgs.nixlore.dev>
+In-Reply-To: <263744.patch.424b0cefa44c@nixpkgs.nixlore.dev>
+References: <263744@nixpkgs.nixlore.dev> <263744.patch.424b0cefa44c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263751/commits/0b4a52d9741414607353ee436a60a8c0a5d4ea53
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263744#discussion_r1374328552
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/retroarch/update_cores.py | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
+> @@ -121,22 +121,29 @@ in
+> [...]
+> +        Note that this generally only affects applications that can't upgrade their data automatically -
+> +        applications and services supporting automatic migrations will remain on latest versions when
+> +        you upgrade.
+> +
+> +        Most users should **never** change this value after the initial install, for any reason.
+> +
+> +        This value does **not** affect the Nixpkgs version your packages and OS are pulled from,
+> +        so changing it will **not** upgrade your system.
 
-diff --git a/pkgs/applications/emulators/retroarch/update_cores.py b/pkgs/applications/emulators/retroarch/update_cores.py
-index f6826c80ea72..e9536d8318dc 100755
---- a/pkgs/applications/emulators/retroarch/update_cores.py
-+++ b/pkgs/applications/emulators/retroarch/update_cores.py
-@@ -1,5 +1,5 @@
- #!/usr/bin/env nix-shell
--#!nix-shell -I nixpkgs=../../../../ -i python3 -p "python3.withPackages (ps: with ps; [ requests nix-prefetch-github ])" -p "git"
-+#!nix-shell -I nixpkgs=../../../../ -i python3 -p "python3.withPackages (ps: with ps; [ nix-prefetch-github ])" -p "git"
- 
- import json
- import os
+```suggestion
+        so changing it will **not** upgrade your system. Conversely, leaving it unchanged does **not** mean your system is out of date. This value being older than the release of NixOS you are currently using is normal and expected.
+```
+Same reasoning as above.

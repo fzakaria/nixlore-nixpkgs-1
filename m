@@ -1,68 +1,86 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/48] wrapPythonPrograms: fix with __structuredAttrs
-Date: Fri, 27 Oct 2023 11:34:29 +0000
-Message-ID: <263773.patch.e5fe90b61741@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/48] python-dbusmock: fix with __structuredAttrs
+Date: Fri, 27 Oct 2023 11:34:30 +0000
+Message-ID: <263773.patch.e2b5918096a4@nixpkgs.nixlore.dev>
 In-Reply-To: <263773@nixpkgs.nixlore.dev>
 References: <263773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263773/commits/e5fe90b617416994800fce0ae5aee2a71fe8c12a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263773/commits/e2b5918096a4a8625c419ddbc9f079bc222c596a
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/python/wrap.sh | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+ .../python-dbusmock/default.nix               | 50 ++++++++++---------
+ 1 file changed, 26 insertions(+), 24 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/wrap.sh b/pkgs/development/interpreters/python/wrap.sh
-index f10ba003432b..6fde31079195 100644
---- a/pkgs/development/interpreters/python/wrap.sh
-+++ b/pkgs/development/interpreters/python/wrap.sh
-@@ -1,13 +1,18 @@
-+if [ -z "$__structuredAttrs" ]; then
-+    pythonPath=(${pythonPath[*]})
-+fi
+diff --git a/pkgs/development/python-modules/python-dbusmock/default.nix b/pkgs/development/python-modules/python-dbusmock/default.nix
+index acb47fceb8b1..3d14fa97e267 100644
+--- a/pkgs/development/python-modules/python-dbusmock/default.nix
++++ b/pkgs/development/python-modules/python-dbusmock/default.nix
+@@ -29,8 +29,6 @@ in buildPythonPackage rec {
+     hash = "sha256-sfvVLPTSTXjwyB0a2NyDIONv01FXZ40nHZwwo3oqI90=";
+   };
+ 
+-  SETUPTOOLS_SCM_PRETEND_VERSION = version;
+-
+   nativeBuildInputs = [
+     setuptools-scm
+   ];
+@@ -48,28 +46,32 @@ in buildPythonPackage rec {
+     nose
+   ];
+ 
+-  # TODO: Get the rest of these tests running?
+-  NOSE_EXCLUDE = lib.concatStringsSep "," [
+-    "test_bluez4" # NixOS ships BlueZ5
+-    # These appear to fail because they're expecting to run in an Ubuntu chroot?
+-    "test_everything" # BlueZ5 OBEX
+-    "test_polkitd"
+-    "test_consolekit"
+-    "test_api"
+-    "test_logind"
+-    "test_notification_daemon"
+-    "test_ofono"
+-    "test_gnome_screensaver"
+-    "test_cli"
+-    "test_timedated"
+-    "test_upower"
+-    # needs glib
+-    "test_accounts_service"
+-    # needs dbus-daemon active
+-    "test_systemd"
+-    # Very slow, consider disabling?
+-    # "test_networkmanager"
+-  ];
++  env = {
++    # TODO: Get the rest of these tests running?
++    NOSE_EXCLUDE = lib.concatStringsSep "," [
++      "test_bluez4" # NixOS ships BlueZ5
++      # These appear to fail because they're expecting to run in an Ubuntu chroot?
++      "test_everything" # BlueZ5 OBEX
++      "test_polkitd"
++      "test_consolekit"
++      "test_api"
++      "test_logind"
++      "test_notification_daemon"
++      "test_ofono"
++      "test_gnome_screensaver"
++      "test_cli"
++      "test_timedated"
++      "test_upower"
++      # needs glib
++      "test_accounts_service"
++      # needs dbus-daemon active
++      "test_systemd"
++      # Very slow, consider disabling?
++      # "test_networkmanager"
++    ];
 +
- # Wrapper around wrapPythonProgramsIn, below. The $pythonPath
- # variable is passed in from the buildPythonPackage function.
- wrapPythonPrograms() {
--    wrapPythonProgramsIn "$out/bin" "$out $pythonPath"
-+    local pythonPath=("$out" "${pythonPath[@]}")
-+    wrapPythonProgramsIn "$out/bin" "${pythonPath[@]}"
- }
++    SETUPTOOLS_SCM_PRETEND_VERSION = version;
++  };
  
- # Builds environment variables like PYTHONPATH and PATH walking through closure
- # of dependencies.
- buildPythonPath() {
--    local pythonPath="$1"
-+    local pythonPath=("$@")
-     local path
- 
-     # Create an empty table of python paths (see doc on _addToPythonPath
-@@ -18,8 +23,8 @@ buildPythonPath() {
-     program_PATH=
-     pythonPathsSeen["@pythonHost@"]=1
-     addToSearchPath program_PATH @pythonHost@/bin
--    for path in $pythonPath; do
--        _addToPythonPath $path
-+    for path in "${pythonPath[@]}"; do
-+        _addToPythonPath "$path"
-     done
- }
- 
-@@ -41,10 +46,11 @@ patchPythonScript() {
- # suffix).
- wrapPythonProgramsIn() {
-     local dir="$1"
--    local pythonPath="$2"
-+    shift
-+    local pythonPath=("$@")
-     local f
- 
--    buildPythonPath "$pythonPath"
-+    buildPythonPath "${pythonPath[@]}"
- 
-     # Find all regular files in the output directory that are executable.
-     if [ -d "$dir" ]; then
+   checkPhase = ''
+     runHook preCheck

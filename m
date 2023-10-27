@@ -1,17 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] catboost: adding option to build R library
-Date: Fri, 27 Oct 2023 16:08:01 +0000
-Message-ID: <261410.r1702111293@nixpkgs.nixlore.dev>
-In-Reply-To: <261410@nixpkgs.nixlore.dev>
-References: <261410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssh-audit: add test of audited configuration
+Date: Fri, 27 Oct 2023 16:42:55 +0000
+Message-ID: <261356.c1783211344@nixpkgs.nixlore.dev>
+In-Reply-To: <261356@nixpkgs.nixlore.dev>
+References: <261356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261410#pullrequestreview-1702111293
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261356#issuecomment-1783211344
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Please change the commit message to `catboost: adding option to build R library`.
+Sorry, I was keen to merge this, and tried fixing a simple merge conflict in the web UI, but failed at that. I've fixed it up with another commit, but I'd like to squash those. Give me a few minutes to fix up. :)

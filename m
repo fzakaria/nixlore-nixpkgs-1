@@ -1,44 +1,54 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aiger: fix build with clang 16
-Date: Fri, 27 Oct 2023 12:59:33 +0000
-Message-ID: <263782@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aiger: fix build with clang 16
+Date: Fri, 27 Oct 2023 12:59:34 +0000
+Message-ID: <263782.patch.0194cd67af6e@nixpkgs.nixlore.dev>
+In-Reply-To: <263782@nixpkgs.nixlore.dev>
+References: <263782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263782/commits/0194cd67af6e93b382ea4e4742489a2ecb4525e3
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Add missing header to resolve implicit decalaration of `isatty`.
-
-Fixes build failure on staging-next: https://hydra.nixos.org/build/239530124. #263535
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263782
-base-commit: 1d1bb5f1cd98ede100955caaa66a5a466697d451
+ pkgs/applications/science/logic/aiger/default.nix     |  5 +++++
+ .../science/logic/aiger/fix-missing-header.patch      | 11 +++++++++++
+ 2 files changed, 16 insertions(+)
+ create mode 100644 pkgs/applications/science/logic/aiger/fix-missing-header.patch
+
+diff --git a/pkgs/applications/science/logic/aiger/default.nix b/pkgs/applications/science/logic/aiger/default.nix
+index 15c45466b132..972bea3fbc39 100644
+--- a/pkgs/applications/science/logic/aiger/default.nix
++++ b/pkgs/applications/science/logic/aiger/default.nix
+@@ -9,6 +9,11 @@ stdenv.mkDerivation rec {
+     sha256 = "1ish0dw0nf9gyghxsdhpy1jjiy5wp54c993swp85xp7m6vdx6l0y";
+   };
+ 
++  patches = [
++    # Fix implicit declaration of `isatty`, which is an error with newer versions of clang.
++    ./fix-missing-header.patch
++  ];
++
+   enableParallelBuilding = true;
+ 
+   configurePhase = ''
+diff --git a/pkgs/applications/science/logic/aiger/fix-missing-header.patch b/pkgs/applications/science/logic/aiger/fix-missing-header.patch
+new file mode 100644
+index 000000000000..5f0101bd7a03
+--- /dev/null
++++ b/pkgs/applications/science/logic/aiger/fix-missing-header.patch
+@@ -0,0 +1,11 @@
++diff -ur a/aigunconstraint.c b/aigunconstraint.c
++--- a/aigunconstraint.c	2013-10-06 09:08:03.000000000 -0400
+++++ b/aigunconstraint.c	2023-10-27 08:55:01.678566389 -0400
++@@ -26,6 +26,7 @@
++ #include <stdarg.h>
++ #include <stdlib.h>
++ #include <string.h>
+++#include <unistd.h>
++ 
++ static const char * USAGE =
++ "usage: aigunconstraint [-h][-v] [<input> [<output>]]\n"

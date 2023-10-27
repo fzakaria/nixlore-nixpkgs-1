@@ -1,44 +1,47 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aria2: fix build with clang 16
-Date: Fri, 27 Oct 2023 13:07:49 +0000
-Message-ID: <263784@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aria2: fix build with clang 16
+Date: Fri, 27 Oct 2023 13:07:50 +0000
+Message-ID: <263784.patch.09bad324a9dc@nixpkgs.nixlore.dev>
+In-Reply-To: <263784@nixpkgs.nixlore.dev>
+References: <263784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263784/commits/09bad324a9dc233cdb2a3f7a51a9649e5be4eda5
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Cherry-pick a commit from upstream, which removes usage of `std::unary_function` and `std::binary_function`. These were dropped in C++17, which is the default with clang 16.
-
-This fixes the build failure on staging-next: https://hydra.nixos.org/build/239432384. #263535
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Cherry-pick a commit from upstream, which removes usage of
+`std::unary_function` and `std::binary_function`. These were dropped in
+C++17, which is the default with clang 16.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263784
-base-commit: 1d1bb5f1cd98ede100955caaa66a5a466697d451
+ pkgs/tools/networking/aria2/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/networking/aria2/default.nix b/pkgs/tools/networking/aria2/default.nix
+index 6c972bb23971..6e9d7f826170 100644
+--- a/pkgs/tools/networking/aria2/default.nix
++++ b/pkgs/tools/networking/aria2/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, pkg-config, autoreconfHook
++{ lib, stdenv, fetchFromGitHub, fetchpatch, pkg-config, autoreconfHook
+ , gnutls, c-ares, libxml2, sqlite, zlib, libssh2
+ , cppunit, sphinx
+ , Security
+@@ -15,6 +15,15 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-ErjFfSJDIgZq0qy0Zn5uZ9bZS2AtJq4FuBVuUuQgPTI=";
+   };
+ 
++  patches = [
++    # Fixes build errors clang 16 because `std::unary_function` and `std::binary_function`
++    # were removed in C++17, which is the default with clang 16.
++    (fetchpatch {
++      url = "https://github.com/aria2/aria2/commit/8956c58d126a4e57e114f69ba6a5961724b7a817.patch";
++      hash = "sha256-bwcR0YHlkxUdz1AKHq1m2bYI9vDVMv4x3WPsR8QEHtk=";
++    })
++  ];
++
+   strictDeps = true;
+   nativeBuildInputs = [ pkg-config autoreconfHook sphinx ];
+ 

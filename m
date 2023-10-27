@@ -1,15 +1,18 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssh-audit: add test of audited configuration
-Date: Fri, 27 Oct 2023 16:42:55 +0000
-Message-ID: <261356.c1783211344@nixpkgs.nixlore.dev>
-In-Reply-To: <261356@nixpkgs.nixlore.dev>
-References: <261356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] catboost: adding option to build R library
+Date: Fri, 27 Oct 2023 16:44:11 +0000
+Message-ID: <261410.c1783213013@nixpkgs.nixlore.dev>
+In-Reply-To: <261410@nixpkgs.nixlore.dev>
+References: <261410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261356#issuecomment-1783211344
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261410#issuecomment-1783213013
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I was keen to merge this, and tried fixing a simple merge conflict in the web UI, but failed at that. I've fixed it up with another commit, but I'd like to squash those. Give me a few minutes to fix up. :)
+It works fine on my x86_64-linux with/without cuda & aarch64-darwin machines with the following command.
+```
+nix-shell -p 'rWrapper.override { packages = [ (catboost.override { rLibrary = true; }) ]; }'
+```

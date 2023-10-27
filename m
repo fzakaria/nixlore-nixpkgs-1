@@ -1,42 +1,71 @@
-From: "ifiokjr" <ifiokjr@users.noreply.github.com>
+From: "Ifiok Jr." <ifiokotung@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] feat(solana): update to 1.17.3 for installation
-Date: Fri, 27 Oct 2023 11:47:00 +0000
-Message-ID: <263775@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] feat(solana): update version for installation
+Date: Fri, 27 Oct 2023 11:47:01 +0000
+Message-ID: <263775.patch.f4472eac04d4@nixpkgs.nixlore.dev>
+In-Reply-To: <263775@nixpkgs.nixlore.dev>
+References: <263775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263775/commits/f4472eac04d4e5e369560c47fcd85a4e5d099e93
 X-GitHub-Login: ifiokjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update to `1.17.3` for installation.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263775
-base-commit: ae1374a33782a4c0ddce623cbb50384dd29e3b86
+ .../blockchains/solana/default.nix            | 24 +++++++++----------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/solana/default.nix b/pkgs/applications/blockchains/solana/default.nix
+index 0f62b45701d9..403636fa87c2 100644
+--- a/pkgs/applications/blockchains/solana/default.nix
++++ b/pkgs/applications/blockchains/solana/default.nix
+@@ -12,28 +12,28 @@
+ , nix-update-script
+ # Taken from https://github.com/solana-labs/solana/blob/master/scripts/cargo-install-all.sh#L84
+ , solanaPkgs ? [
+-    "solana"
++    "cargo-build-bpf"
++    "cargo-build-sbf"
++    "cargo-test-bpf"
++    "cargo-test-sbf"
++    "rbpf-cli"
+     "solana-bench-tps"
++    "solana-dos"
+     "solana-faucet"
+     "solana-gossip"
++    "solana-install-init"
+     "solana-install"
+     "solana-keygen"
++    "solana-ledger-tool"
+     "solana-log-analyzer"
+     "solana-net-shaper"
+-    "solana-sys-tuner"
+-    "rbpf-cli"
+-    "solana-validator"
+-    "solana-ledger-tool"
+-    "cargo-build-bpf"
+-    "cargo-test-bpf"
+-    "solana-dos"
+-    "solana-install-init"
+     "solana-stake-accounts"
+     "solana-test-validator"
+     "solana-tokens"
++    "solana-validator"
+     "solana-watchtower"
+-    "cargo-test-sbf"
+-    "cargo-build-sbf"
++    "solana"
++
+ ] ++ [
+     # XXX: Ensure `solana-genesis` is built LAST!
+     # See https://github.com/solana-labs/solana/issues/5826
+@@ -41,7 +41,7 @@
+   ]
+ }:
+ let
+-  version = "1.14.23";
++  version = "1.17.3";
+   sha256 = "sha256-NUkkLzLNh8P7PFh/SVtd9JM18w3egDaaK80urGw1SSs=";
+   cargoSha256 = "sha256-7t8Quh6T2MzJWEM5Y50CgCyFfx2ZJRAdCpZyyYvJrt4=";
+ 

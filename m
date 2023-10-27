@@ -1,80 +1,43 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] libnvme: fix musl build
-Date: Fri, 27 Oct 2023 11:13:48 +0000
-Message-ID: <263768.patch.c88f2c31ec87@nixpkgs.nixlore.dev>
-In-Reply-To: <263768@nixpkgs.nixlore.dev>
-References: <263768@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tela-circle-icon-theme: do not get libsForqt5 but breeze-icons
+Date: Fri, 27 Oct 2023 11:16:59 +0000
+Message-ID: <263769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263768/commits/c88f2c31ec87639c986028e287eaa2b8a238a072
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263769
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/libnvme/default.nix | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/os-specific/linux/libnvme/default.nix b/pkgs/os-specific/linux/libnvme/default.nix
-index 9ab3c7275a22..564fa4537c8f 100644
---- a/pkgs/os-specific/linux/libnvme/default.nix
-+++ b/pkgs/os-specific/linux/libnvme/default.nix
-@@ -11,11 +11,12 @@
- , stdenv
- , swig
- , systemd
-+, fetchpatch
- # ImportError: cannot import name 'mlog' from 'mesonbuild'
- , withDocs ? stdenv.hostPlatform.canExecute stdenv.buildPlatform
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "libnvme";
-   version = "1.6";
- 
-@@ -24,10 +25,18 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "linux-nvme";
-     repo = "libnvme";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-7bvjsmt16/6RycSDKIECtJ4ES7NTaspU6IMpUw0sViA=";
-   };
- 
-+  patches = [
-+    # included in next release
-+    (fetchpatch {
-+      url = "https://github.com/linux-nvme/libnvme/commit/ff742e792725c316ba6de0800188bf36751bd1d1.patch";
-+      hash = "sha256-IUjPUBmGQC4oAKFFlBrjonqD2YdyNPC9siK4t/t2slE=";
-+    })
-+  ];
-+
-   postPatch = ''
-     patchShebangs scripts
-   '';
-@@ -51,6 +60,7 @@ stdenv.mkDerivation rec {
- 
-   mesonFlags = [
-     "-Ddocs=man"
-+    (lib.mesonBool "tests" finalAttrs.doCheck)
-     (lib.mesonBool "docs-build" withDocs)
-   ];
- 
-@@ -58,7 +68,8 @@ stdenv.mkDerivation rec {
-     export KBUILD_BUILD_TIMESTAMP="$(date -u -d @$SOURCE_DATE_EPOCH)"
-   '';
- 
--  doCheck = true;
-+  # mocked ioctl conflicts with the musl one: https://github.com/NixOS/nixpkgs/pull/263768#issuecomment-1782877974
-+  doCheck = !stdenv.hostPlatform.isMusl;
- 
-   meta = with lib; {
-     description = "C Library for NVM Express on Linux";
-@@ -67,4 +78,4 @@ stdenv.mkDerivation rec {
-     license = with licenses; [ lgpl21Plus ];
-     platforms = platforms.linux;
-   };
--}
-+})
+- Do not get `libsForqt5` but `breeze-icons`
+- Also use `hash` instead of `sha256`
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/263769
+base-commit: a7ed447c2ef917cf0f3c549aeb4b187d85594e93

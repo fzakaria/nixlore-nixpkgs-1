@@ -1,42 +1,53 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sratom: 0.6.14 -> 0.6.16
-Date: Fri, 27 Oct 2023 22:30:40 +0000
-Message-ID: <263860@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sratom: 0.6.14 -> 0.6.16
+Date: Fri, 27 Oct 2023 22:30:41 +0000
+Message-ID: <263860.patch.619875730985@nixpkgs.nixlore.dev>
+In-Reply-To: <263860@nixpkgs.nixlore.dev>
+References: <263860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263860/commits/619875730985b3e366f1bf88d97fd4205a1a95e3
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changes: https://drobilla.net/2023/10/22/sratom-0-6-16.html
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263860
-base-commit: c76c0e0741535a8f83b70b65528792e643340469
+ pkgs/development/libraries/audio/sratom/default.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/libraries/audio/sratom/default.nix b/pkgs/development/libraries/audio/sratom/default.nix
+index 45dceb393457..26a55efd786a 100644
+--- a/pkgs/development/libraries/audio/sratom/default.nix
++++ b/pkgs/development/libraries/audio/sratom/default.nix
+@@ -12,13 +12,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "sratom";
+-  version = "0.6.14";
++  version = "0.6.16";
+ 
+   outputs = [ "out" "dev" ];
+ 
+   src = fetchurl {
+     url = "https://download.drobilla.net/${pname}-${version}.tar.xz";
+-    hash = "sha256-mYL69A24Ou3Zs4UOSZ/s1oUri0um3t5RQBNlXP+soeY=";
++    hash = "sha256-ccFXmRGD5T0FVTk7tCccdcm19dq3Sl7yLyCLsi3jIsQ=";
+   };
+ 
+   strictDeps = true;
+@@ -43,13 +43,6 @@ stdenv.mkDerivation rec {
+     "-Ddocs=disabled"
+   ];
+ 
+-  postFixup = ''
+-    # remove once updated to 0.6.15 or above
+-    for f in $dev/lib/pkgconfig/*; do
+-      echo "Requires: lv2 >=  1.18.4, serd-0 >=  0.30.10, sord-0 >=  0.16.10" >> "$f"
+-    done
+-  '';
+-
+   passthru = {
+     updateScript = writeScript "update-sratom" ''
+       #!/usr/bin/env nix-shell

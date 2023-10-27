@@ -1,35 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.neo4j: 5.13.0 -> 5.14.0
-Date: Fri, 27 Oct 2023 09:53:06 +0000
-Message-ID: <263746.c1782630281@nixpkgs.nixlore.dev>
-In-Reply-To: <263746@nixpkgs.nixlore.dev>
-References: <263746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] treewide: rewrite stateVersion docs (again), clean up some stateVersion usages (again)
+Date: Fri, 27 Oct 2023 09:54:57 +0000
+Message-ID: <263744.rc1374341964@nixpkgs.nixlore.dev>
+In-Reply-To: <263744.rc1374328552@nixpkgs.nixlore.dev>
+References: <263744@nixpkgs.nixlore.dev> <263744.rc1374328552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263746#issuecomment-1782630281
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263744#discussion_r1374341964
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 263746` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
+> @@ -121,22 +121,29 @@ in
+> [...]
+> +        Note that this generally only affects applications that can't upgrade their data automatically -
+> +        applications and services supporting automatic migrations will remain on latest versions when
+> +        you upgrade.
+> +
+> +        Most users should **never** change this value after the initial install, for any reason.
+> +
+> +        This value does **not** affect the Nixpkgs version your packages and OS are pulled from,
+> +        so changing it will **not** upgrade your system.
 
-  6 packages failed to build:
-
-- pentestgpt
-- pentestgpt.dist
-- python310Packages.langchain
-- python310Packages.langchain.dist
-- python311Packages.langchain
-- python311Packages.langchain.dist
-
-  8 packages built:
-
-- crackmapexec
-- crackmapexec.dist
-- knowsmore
-- knowsmore.dist
-- python310Packages.neo4j
-- python310Packages.neo4j.dist
-- python311Packages.neo4j
-- python311Packages.neo4j.dist
+This feels a bit too long for me. I really tried to keep these lines as short and punchy as possible.

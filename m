@@ -1,15 +1,20 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "cideM" <cideM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: glaxnimate
-Date: Fri, 27 Oct 2023 12:07:04 +0000
-Message-ID: <263731.c1782803954@nixpkgs.nixlore.dev>
-In-Reply-To: <263731@nixpkgs.nixlore.dev>
-References: <263731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-mockery: 2.35.2 -> 2.36.0
+Date: Fri, 27 Oct 2023 12:12:43 +0000
+Message-ID: <263749.c1782811466@nixpkgs.nixlore.dev>
+In-Reply-To: <263749@nixpkgs.nixlore.dev>
+References: <263749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263731#issuecomment-1782803954
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263749#issuecomment-1782811466
+X-GitHub-Login: cideM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So when compiling v0.5.4, the compilation works, but it fails to install the translation files. I’m not sure to see what is wrong, I reported an issue here https://gitlab.com/mattbas/glaxnimate/-/issues/648
+Result of `nixpkgs-review pr 263749` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- git-team
+- go-mockery

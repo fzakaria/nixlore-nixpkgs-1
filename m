@@ -1,23 +1,19 @@
 From: "nek0" <nek0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] krita: 5.1.5 -> 5.2.0
-Date: Fri, 27 Oct 2023 02:36:28 +0000
-Message-ID: <261138.rc1374010679@nixpkgs.nixlore.dev>
-In-Reply-To: <261138.rc1363814074@nixpkgs.nixlore.dev>
-References: <261138@nixpkgs.nixlore.dev> <261138.rc1363814074@nixpkgs.nixlore.dev>
+Date: Fri, 27 Oct 2023 03:14:03 +0000
+Message-ID: <261138.c1782221432@nixpkgs.nixlore.dev>
+In-Reply-To: <261138@nixpkgs.nixlore.dev>
+References: <261138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261138#discussion_r1374010679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261138#issuecomment-1782221432
 X-GitHub-Login: nek0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/fftw/default.nix b/pkgs/development/libraries/fftw/default.nix
-> @@ -25,6 +25,10 @@ stdenv.mkDerivation (finalAttrs: {
->      sha256 = "sha256-VskyVJhSzdz6/as4ILAgDHdCZ1vpIXnlnmIVs0DiZGc=";
->    };
->  
-> +  patches = [
-> +    ./remove_missing_FFTW3LibraryDepends.patch
+> 1. Could you please clean up the branch's commit history? e.g. make sure that the fixup commits are properly folded into the commit that they are fixing.
+> 
+>     2. The amount of rebuilds means this needs to go through staging. Can you re-target this PR? That's probably due to the fftw patch.
 
-thanks!
+I cleaned the commit history as best I could, but I don't know how and where to retarget this PR.

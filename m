@@ -1,39 +1,57 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plasma-workspace: 5.27.9 -> 5.27.9.1
-Date: Fri, 27 Oct 2023 19:49:50 +0000
-Message-ID: <263840.patch.30047ad1ab32@nixpkgs.nixlore.dev>
-In-Reply-To: <263840@nixpkgs.nixlore.dev>
-References: <263840@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cloudflared: use go 1.20, 1.21 is too new
+Date: Fri, 27 Oct 2023 19:56:47 +0000
+Message-ID: <263841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263840/commits/30047ad1ab328decb0ba3b1249777c0ee38a7091
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263841
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a0a37f3bb848ebdf696ffa075a7170e794d1b059)
----
- pkgs/desktops/plasma-5/srcs.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Description of changes
+Fix build failure: https://hydra.nixos.org/build/238910412
+```
+unpacking sources
+unpacking source archive /nix/store/3agjbs5qkgglgd7hf13xk8kkv4d0sx67-source
+source root is source
+patching sources
+updateAutotoolsGnuConfigScriptsPhase
+configuring
+building
+Building subPackage ./carrier
+Building subPackage ./cfapi
+Building subPackage ./cfio
+Building subPackage ./cmd/cloudflared
+# github.com/quic-go/quic-go/internal/qtls
+vendor/github.com/quic-go/quic-go/internal/qtls/go121.go:5:13: cannot use "The version of quic-go you're using can't be built on Go 1.21 yet. For more details, please see https://github.com/quic-go/quic-go/wiki/quic-go-and-Go-versions." (untyped string constant "The version of quic-go you're using can't be built on Go 1.21 yet. F...) as int value in variable declaration
+```
+Upstream issue: https://github.com/cloudflare/cloudflared/issues/1054
 
-diff --git a/pkgs/desktops/plasma-5/srcs.nix b/pkgs/desktops/plasma-5/srcs.nix
-index 2906a5c839f3..c20ded466eec 100644
---- a/pkgs/desktops/plasma-5/srcs.nix
-+++ b/pkgs/desktops/plasma-5/srcs.nix
-@@ -404,11 +404,11 @@
-     };
-   };
-   plasma-workspace = {
--    version = "5.27.9";
-+    version = "5.27.9.1";
-     src = fetchurl {
--      url = "${mirror}/stable/plasma/5.27.9/plasma-workspace-5.27.9.tar.xz";
--      sha256 = "0b2xw5izw5pjlyw2mppmxplibdm4vm2kj18rz1narksg7rwnwfmw";
--      name = "plasma-workspace-5.27.9.tar.xz";
-+      url = "${mirror}/stable/plasma/5.27.9/plasma-workspace-5.27.9.1.tar.xz";
-+      sha256 = "8d00b691cfbb4d7218f97d0c68a677f41cba6eaf18e8fe29976c92d3718201b8";
-+      name = "plasma-workspace-5.27.9.1.tar.xz";
-     };
-   };
-   plasma-workspace-wallpapers = {
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [X] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/263841
+base-commit: afdff2bbc4fbd7d0d36c3d592bd0a613c95d4339

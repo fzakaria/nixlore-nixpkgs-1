@@ -1,15 +1,19 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: libretro.beetle-snes (aka mednafen-snes)
-Date: Thu, 26 Oct 2023 23:58:33 +0000
-Message-ID: <263622.c1782089071@nixpkgs.nixlore.dev>
-In-Reply-To: <263622@nixpkgs.nixlore.dev>
-References: <263622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sqids: 0.3.0 -> 0.4.0
+Date: Fri, 27 Oct 2023 00:00:03 +0000
+Message-ID: <263651.r1700807235@nixpkgs.nixlore.dev>
+In-Reply-To: <263651@nixpkgs.nixlore.dev>
+References: <263651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263622#issuecomment-1782089071
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263651#pullrequestreview-1700807235
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For me just because it’s in retroarchFull.
+Approved.
+
+LGTM
+
+Reviewed-by: nicoonoclaste <nicoonoclaste@users.noreply.github.com>

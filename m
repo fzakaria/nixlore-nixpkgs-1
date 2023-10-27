@@ -1,29 +1,17 @@
-From: "aquifolly" <aquifolly@users.noreply.github.com>
+From: "jakuzure" <jakuzure@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_helix_23.05_=E2=86=92_23.10?=
-Date: Fri, 27 Oct 2023 13:55:17 +0000
-Message-ID: <263791@nixpkgs.nixlore.dev>
+Subject: Re: k3s: service fails to start, wrong go version is probably used for build
+Date: Fri, 27 Oct 2023 13:55:39 +0000
+Message-ID: <263580.c1782962416@nixpkgs.nixlore.dev>
+In-Reply-To: <263580@nixpkgs.nixlore.dev>
+References: <263580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263791
-X-GitHub-Login: aquifolly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263580#issuecomment-1782962416
+X-GitHub-Login: jakuzure
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: helix
-- Latest released version: 23.10
+@euank Thank you for the quick fix, I tried to build your branch on my kind of weak Linux server, but I think it ran out of memory, so I can't test it right now unfortunately.
 
-- Current version on the unstable channel: 23.05
-- Current version on the stable/release channel: 23.05
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-@danth @yusdacra @zowoq
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/263791
+Are there any tests in place for the module that check if it can start correctly? Maybe implementing something like that could save time in the future

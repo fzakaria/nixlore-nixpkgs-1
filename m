@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xwayland: 23.2.1 -> 23.2.2
-Date: Fri, 27 Oct 2023 06:11:10 +0000
-Message-ID: <263305.c1782353272@nixpkgs.nixlore.dev>
-In-Reply-To: <263305@nixpkgs.nixlore.dev>
-References: <263305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avidemux: mark as broken
+Date: Fri, 27 Oct 2023 06:36:29 +0000
+Message-ID: <263171.merged.1698388589@nixpkgs.nixlore.dev>
+In-Reply-To: <263171@nixpkgs.nixlore.dev>
+References: <263171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263305#issuecomment-1782353272
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263171
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For 23.05 it would mean larger bump of 23.1.2 -> 23.2.2.  (I haven't looked at the span of changes, though.)
+Merged into master as 6d4ef8fc2859c4998718b8747ff8eac60c07d6a2.

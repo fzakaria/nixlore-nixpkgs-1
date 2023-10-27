@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.camel-converter: 3.0.3 -> 3.1.0
-Date: Fri, 27 Oct 2023 08:55:14 +0000
-Message-ID: <263743@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.camel-converter: 3.0.3 -> 3.1.0
+Date: Fri, 27 Oct 2023 08:55:15 +0000
+Message-ID: <263743.patch.ec82c6066e83@nixpkgs.nixlore.dev>
+In-Reply-To: <263743@nixpkgs.nixlore.dev>
+References: <263743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263743/commits/ec82c6066e8370e7333e9e8b08d7e260ea2d8391
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,32 +15,38 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/sanders41/camel-converter/compare/refs/tags/v3.0.3...v3.1.0
 
 Changelog: https://github.com/sanders41/camel-converter/releases/tag/v3.1.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263743
-base-commit: 0d4a1a205f095fa091789b04ef06eee9b348ca8b
+ .../python-modules/camel-converter/default.nix         | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/camel-converter/default.nix b/pkgs/development/python-modules/camel-converter/default.nix
+index 176c49819dbf..1a77c2bcb881 100644
+--- a/pkgs/development/python-modules/camel-converter/default.nix
++++ b/pkgs/development/python-modules/camel-converter/default.nix
+@@ -9,21 +9,21 @@
+ 
+ buildPythonPackage rec {
+   pname = "camel-converter";
+-  version = "3.0.3";
+-  format = "pyproject";
++  version = "3.1.0";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "sanders41";
+-    repo = pname;
++    repo = "camel-converter";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-0sNb1zg8cnDjQQnStfe1k8uB1GpmNtd/VwqSqTcLmj0=";
++    hash = "sha256-ASUwSA63iUgeRfYdO6InZ8YzEbifQh1hr3fUbE3FYac=";
+   };
+ 
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace "--cov=camel_converter --cov-report term-missing" ""
++      --replace "--cov=camel_converter --cov-report term-missing --no-cov-on-fail" ""
+   '';
+ 
+   nativeBuildInputs = [

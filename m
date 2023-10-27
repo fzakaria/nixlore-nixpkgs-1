@@ -1,39 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OTABI Tomoya" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] multitail: 7.0.0 -> 7.1.1
-Date: Fri, 27 Oct 2023 22:15:27 +0000
-Message-ID: <263859.patch.c4e8ee187b6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] multitail: update meta
+Date: Fri, 27 Oct 2023 22:15:28 +0000
+Message-ID: <263859.patch.b1f3e2614efc@nixpkgs.nixlore.dev>
 In-Reply-To: <263859@nixpkgs.nixlore.dev>
 References: <263859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263859/commits/c4e8ee187b6c146bc125eb99f73ef604f4e1bb4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263859/commits/b1f3e2614efce6e91d6dcc4d2f33e5568cb98e15
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- use the fork url as the homepage instead of the original one
+- change the license to asl20
 ---
  pkgs/tools/misc/multitail/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/misc/multitail/default.nix b/pkgs/tools/misc/multitail/default.nix
-index 6918e8fe3ecf..af927772c669 100644
+index af927772c669..75e5340c2613 100644
 --- a/pkgs/tools/misc/multitail/default.nix
 +++ b/pkgs/tools/misc/multitail/default.nix
-@@ -1,14 +1,14 @@
- { lib, stdenv, fetchFromGitHub, ncurses, pkg-config, cmake }:
+@@ -23,10 +23,10 @@ stdenv.mkDerivation rec {
+   hardeningDisable = [ "format" ];
  
- stdenv.mkDerivation rec {
--  version = "7.0.0";
-+  version = "7.1.1";
-   pname = "multitail";
- 
-   src = fetchFromGitHub {
-     owner = "folkertvanheusden";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-AMW55Bmwn0BsD36qGXI5WmEfydrMBob8NRY3Tyq92vA=";
-+    sha256 = "sha256-qQc7FqpkAri/RE1hJIC4P6n1Jc6TJwBcR0Dp5n5QDQg=";
+   meta = {
+-    homepage = "https://github.com/halturin/multitail";
++    homepage = "https://github.com/folkertvanheusden/multitail";
+     description = "tail on Steroids";
+     maintainers = with lib.maintainers; [ matthiasbeyer ];
+     platforms = lib.platforms.unix;
+-    license = lib.licenses.gpl2Plus;
++    license = lib.licenses.asl20;
    };
- 
-   nativeBuildInputs = [ pkg-config cmake ];
+ }

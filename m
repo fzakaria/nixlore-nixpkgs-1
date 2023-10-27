@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: arandr broken in nixos-unstable
-Date: Fri, 27 Oct 2023 10:33:36 +0000
-Message-ID: <263761.closed.1698402816@nixpkgs.nixlore.dev>
-In-Reply-To: <263761@nixpkgs.nixlore.dev>
-References: <263761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Remove netali from WDZ maintainer team
+Date: Fri, 27 Oct 2023 10:35:12 +0000
+Message-ID: <263735.r1701478252@nixpkgs.nixlore.dev>
+In-Reply-To: <263735@nixpkgs.nixlore.dev>
+References: <263735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263761
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263735#pullrequestreview-1701478252
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>

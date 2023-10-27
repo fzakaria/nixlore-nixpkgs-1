@@ -1,37 +1,28 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] newt: 0.52.23 -> 0.52.24
-Date: Fri, 27 Oct 2023 21:08:54 +0000
-Message-ID: <263850.patch.247e0e74d33a@nixpkgs.nixlore.dev>
-In-Reply-To: <263850@nixpkgs.nixlore.dev>
-References: <263850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING: Add hotlinks to package and module reviewing guides, minor touchups
+Date: Fri, 27 Oct 2023 21:19:17 +0000
+Message-ID: <263575.rc1375053202@nixpkgs.nixlore.dev>
+In-Reply-To: <263575.patch.8feb68f9653d@nixpkgs.nixlore.dev>
+References: <263575@nixpkgs.nixlore.dev> <263575.patch.8feb68f9653d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263850/commits/247e0e74d33adbff836737b34eede5ecdd044a5b
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263575#discussion_r1375053202
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://pagure.io/newt/c/d9b27ea6572c071348d97b4e09288f10b7cd736f?branch=master
----
- pkgs/development/libraries/newt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -556,6 +556,7 @@ Pull requests should not be squash merged in order to keep complete commit messa
+>  If you removed packages or made some major NixOS changes, write about it in the release notes for the next stable release in [`nixos/doc/manual/release-notes`](./nixos/doc/manual/release-notes).
+>  
+>  ### File naming and organisation
+> +[file-naming-and-organisation]: #file-naming-and-organisation
 
-diff --git a/pkgs/development/libraries/newt/default.nix b/pkgs/development/libraries/newt/default.nix
-index ea3bc808a0bb..6435ce4bd2fc 100644
---- a/pkgs/development/libraries/newt/default.nix
-+++ b/pkgs/development/libraries/newt/default.nix
-@@ -5,11 +5,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "newt";
--  version = "0.52.23";
-+  version = "0.52.24";
- 
-   src = fetchurl {
-     url = "https://releases.pagure.org/${pname}/${pname}-${version}.tar.gz";
--    sha256 = "sha256-yqNykHsU7Oz+KY8NUSpi9B0zspBhAkSliu0Hu8WtoSo=";
-+    hash = "sha256-Xe1+Ih+F9kJSHEmxgmyN4ZhFqjcrr11jClF3S1RPvbs=";
-   };
- 
-   postPatch = ''
+Unfortunately these only work locally in the file, changing the title will still break pages linking to it..
+
+What _should_ work, and I really think we should have that, is custom HTML anchors like
+```markdown
+<a name="location"></a>
+```
+Can you try that and confirm whether it works?

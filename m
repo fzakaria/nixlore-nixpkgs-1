@@ -1,44 +1,31 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/48] python.pkgs.pkgconfig: fix with __structuredAttrs
-Date: Fri, 27 Oct 2023 11:34:26 +0000
-Message-ID: <263773.patch.835db1596918@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/48] python3.pkgs.platformdirs: use env
+Date: Fri, 27 Oct 2023 11:34:27 +0000
+Message-ID: <263773.patch.078fcf36dd64@nixpkgs.nixlore.dev>
 In-Reply-To: <263773@nixpkgs.nixlore.dev>
 References: <263773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263773/commits/835db159691819b3a0b087db30180f83366eea8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263773/commits/078fcf36dd6400dbddde5f090de413c3edccb869
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pkgconfig/default.nix          | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/platformdirs/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pkgconfig/default.nix b/pkgs/development/python-modules/pkgconfig/default.nix
-index b5fc0c4499c9..c3e9c88c4bec 100644
---- a/pkgs/development/python-modules/pkgconfig/default.nix
-+++ b/pkgs/development/python-modules/pkgconfig/default.nix
-@@ -12,12 +12,15 @@ buildPythonPackage rec {
-   format = "pyproject";
+diff --git a/pkgs/development/python-modules/platformdirs/default.nix b/pkgs/development/python-modules/platformdirs/default.nix
+index 777ba72bcc2c..2cb32d9554c9 100644
+--- a/pkgs/development/python-modules/platformdirs/default.nix
++++ b/pkgs/development/python-modules/platformdirs/default.nix
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     hash = "sha256-Ytilbs29oxuwLfoKTXNQxlh8qBF39F2ZRK8imd57A1w=";
+   };
  
-   inherit (pkg-config)
--    setupHooks
--    wrapperName
--    suffixSalt
--    targetPrefix
--    baseBinName
--    ;
-+    setupHooks;
-+
-+  env = {
-+    inherit (pkg-config)
-+      wrapperName
-+      suffixSalt
-+      targetPrefix
-+      baseBinName;
-+  };
+-  SETUPTOOLS_SCM_PRETEND_VERSION = version;
++  env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
  
-   src = fetchFromGitHub {
-     owner = "matze";
+   nativeBuildInputs = [
+     hatchling

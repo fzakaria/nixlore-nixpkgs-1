@@ -1,15 +1,27 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "paveloom" <paveloom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] system-path: Deprecate `environment.defaultPackages` option
-Date: Fri, 27 Oct 2023 11:47:21 +0000
-Message-ID: <263295.c1782777619@nixpkgs.nixlore.dev>
-In-Reply-To: <263295@nixpkgs.nixlore.dev>
-References: <263295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qbittorrent: 4.5.5 -> 4.6.0 + other changes
+Date: Fri, 27 Oct 2023 11:50:59 +0000
+Message-ID: <263111.rc1374460853@nixpkgs.nixlore.dev>
+In-Reply-To: <263111.rc1374281152@nixpkgs.nixlore.dev>
+References: <263111@nixpkgs.nixlore.dev> <263111.rc1374281152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263295#issuecomment-1782777619
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263111#discussion_r1374460853
+X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As I mentioned [here](https://github.com/NixOS/nixpkgs/issues/263289#issuecomment-1779095900), the original idea behind `defaultPackages` was to gradually absorb things from `requiredPackages` one by one (checking that things do not break without them), allowing for them to be disabled by overriding `defaultPackages` and at the same time not breaking peoples setup (because they are still there by default).
+> diff --git a/pkgs/applications/networking/p2p/qbittorrent/default.nix b/pkgs/applications/networking/p2p/qbittorrent/default.nix
+> @@ -1,58 +1,91 @@
+> [...]
+> +, wrapQtAppsHook
+> +
+> +, guiSupport ? true
+> +, dbus ? null
+> +, qtwayland
+> +
+> +, trackerSearch ? true
+> +, python3 ? null
+
+Ah, I see what you mean. All right.

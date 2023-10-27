@@ -1,29 +1,17 @@
-From: "linyinfeng" <linyinfeng@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/iproute2: use rt_tables.d to avoid IFD
-Date: Fri, 27 Oct 2023 11:47:06 +0000
-Message-ID: <263762.c1782777275@nixpkgs.nixlore.dev>
-In-Reply-To: <263762@nixpkgs.nixlore.dev>
-References: <263762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] curl: fix build failures due to needing to propagate frameworks
+Date: Fri, 27 Oct 2023 11:54:28 +0000
+Message-ID: <263598.c1782786698@nixpkgs.nixlore.dev>
+In-Reply-To: <263598@nixpkgs.nixlore.dev>
+References: <263598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263762#issuecomment-1782777275
-X-GitHub-Login: linyinfeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263598#issuecomment-1782786698
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Intuitively I'd say that this breaks old configurations that rely on `environment.etc."iproute2/rt_protos".text = "something"` for appending (as it was pointed out [#242453 (comment)](https://github.com/NixOS/nixpkgs/pull/242453#issuecomment-1774139790), thanks @NickCao) lines?
->
-> These configurations are possibly assuming that this module would take care of having the default table names in there, which would be no longer the case.
+> FYI, the [builds](https://hydra.nixos.org/eval/1801013) happening for several hours on Hydra already use the first version of this PR, but there won't be that much done yet today, so trashing those builds won't be a real issue.
 
-But the merged PR <https://github.com/NixOS/nixpkgs/pull/262767> already breaks all configurations that rely on `environment.etc."iproute2/{bpf_pinning,ematch_map,group,nl_protos,rt_dsfield,rt_protos,rt_realms,rt_scopes}".text`. Now only `rt_tables` still have this kind of compatibility...
-
-Maybe we can add this information to the release notes of `23.11`, as a backward incompatibility?
-
-https://github.com/NixOS/nixpkgs/pull/263762/commits/f2616a93159d1542660e0cdc421c34a94e929acb
-
-- `networking.iproute2.enable` now does not set `environment.etc."iproute2/{CONFIG_FILE_NAME}"`.
-
-  Setting `environment.etc."iproute2/{CONFIG_FILE_NAME}".text` will override the whole configuration file instead of appending it to the upstream configuration file.
-
-  `CONFIG_FILE_NAME` includes `bpf_pinning`, `ematch_map`, `group`, `nl_protos`, `rt_dsfield`, `rt_protos`, `rt_realms`, `rt_scopes`, and `rt_tables`.
+The changes have been in the adapter, which affects three packages. The core change of propagating the build inputs from curl hasn’t changed, so unless something happens to drastically change or drop 028534b7d43b40e6f82e45d0b850164803c10959, there shouldn’t be much in the way of rebuilds once this gets merged.

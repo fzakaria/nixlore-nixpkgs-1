@@ -1,47 +1,30 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aria2: fix build with clang 16
-Date: Fri, 27 Oct 2023 13:07:50 +0000
-Message-ID: <263784.patch.09bad324a9dc@nixpkgs.nixlore.dev>
-In-Reply-To: <263784@nixpkgs.nixlore.dev>
-References: <263784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Remove more asynctest references on Python 3.11
+Date: Fri, 27 Oct 2023 13:07:54 +0000
+Message-ID: <263783.c1782888470@nixpkgs.nixlore.dev>
+In-Reply-To: <263783@nixpkgs.nixlore.dev>
+References: <263783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263784/commits/09bad324a9dc233cdb2a3f7a51a9649e5be4eda5
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263783#issuecomment-1782888470
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cherry-pick a commit from upstream, which removes usage of
-`std::unary_function` and `std::binary_function`. These were dropped in
-C++17, which is the default with clang 16.
----
- pkgs/tools/networking/aria2/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 263783` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/networking/aria2/default.nix b/pkgs/tools/networking/aria2/default.nix
-index 6c972bb23971..6e9d7f826170 100644
---- a/pkgs/tools/networking/aria2/default.nix
-+++ b/pkgs/tools/networking/aria2/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, pkg-config, autoreconfHook
-+{ lib, stdenv, fetchFromGitHub, fetchpatch, pkg-config, autoreconfHook
- , gnutls, c-ares, libxml2, sqlite, zlib, libssh2
- , cppunit, sphinx
- , Security
-@@ -15,6 +15,15 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-ErjFfSJDIgZq0qy0Zn5uZ9bZS2AtJq4FuBVuUuQgPTI=";
-   };
- 
-+  patches = [
-+    # Fixes build errors clang 16 because `std::unary_function` and `std::binary_function`
-+    # were removed in C++17, which is the default with clang 16.
-+    (fetchpatch {
-+      url = "https://github.com/aria2/aria2/commit/8956c58d126a4e57e114f69ba6a5961724b7a817.patch";
-+      hash = "sha256-bwcR0YHlkxUdz1AKHq1m2bYI9vDVMv4x3WPsR8QEHtk=";
-+    })
-+  ];
-+
-   strictDeps = true;
-   nativeBuildInputs = [ pkg-config autoreconfHook sphinx ];
- 
+  12 packages built:
+
+- home-assistant-component-tests.intellifire
+- home-assistant-component-tests.melcloud
+- python310Packages.intellifire4py
+- python310Packages.intellifire4py.dist
+- python311Packages.intellifire4py
+- python311Packages.intellifire4py.dist
+- python311Packages.pymelcloud
+- python311Packages.pymelcloud.dist
+- python311Packages.pyversasense
+- python311Packages.pyversasense.dist
+- python311Packages.zigpy-cc
+- python311Packages.zigpy-cc.dist

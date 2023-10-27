@@ -1,42 +1,69 @@
-From: "elohmeier" <elohmeier@users.noreply.github.com>
+From: "Enno Richter" <enno@nerdworks.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.djangorestframework-stubs: 3.14.2 -> 3.14.4 & fix tests
-Date: Fri, 27 Oct 2023 05:25:13 +0000
-Message-ID: <263704@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.types-markdown: init at 3.5.0.0
+Date: Fri, 27 Oct 2023 05:25:14 +0000
+Message-ID: <263704.patch.6e8093608efe@nixpkgs.nixlore.dev>
+In-Reply-To: <263704@nixpkgs.nixlore.dev>
+References: <263704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263704/commits/6e8093608efefdaba0e410d7bd2a0eb2f1528e90
 X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes the currently failing tests in djangorestframework-stubs.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263704
-base-commit: c585eaf8d88cbcd32935f7865f1e2568f8f5e9ce
+ .../python-modules/types-markdown/default.nix | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/types-markdown/default.nix
+
+diff --git a/pkgs/development/python-modules/types-markdown/default.nix b/pkgs/development/python-modules/types-markdown/default.nix
+new file mode 100644
+index 000000000000..e4e69ba8ad6d
+--- /dev/null
++++ b/pkgs/development/python-modules/types-markdown/default.nix
+@@ -0,0 +1,30 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++}:
++
++buildPythonPackage rec {
++  pname = "types-markdown";
++  version = "3.5.0.0";
++  format = "setuptools";
++
++  src = fetchPypi {
++    pname = "types-Markdown";
++    inherit version;
++    hash = "sha256-jC9VJruin+7iQEDUaUztVU0JrkbR8VI7K3OVWL6rrkI=";
++  };
++
++  # Modules has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "markdown-stubs"
++  ];
++
++  meta = with lib; {
++    description = "Typing stubs for Markdown";
++    homepage = "https://github.com/python/typeshed";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ elohmeier ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ba3285fb0fc1..df349a4fd76a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15008,6 +15008,8 @@ self: super: with self; {
+ 
+   types-ipaddress = callPackage ../development/python-modules/types-ipaddress { };
+ 
++  types-markdown = callPackage ../development/python-modules/types-markdown { };
++
+   types-mock = callPackage ../development/python-modules/types-mock { };
+ 
+   types-pillow = callPackage ../development/python-modules/types-pillow { };

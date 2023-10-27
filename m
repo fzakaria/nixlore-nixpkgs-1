@@ -1,42 +1,94 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bloom: init at 1.0.0
-Date: Fri, 27 Oct 2023 22:14:44 +0000
-Message-ID: <263857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bloom: init at 1.0.0
+Date: Fri, 27 Oct 2023 22:14:45 +0000
+Message-ID: <263857.patch.0ef5d0692071@nixpkgs.nixlore.dev>
+In-Reply-To: <263857@nixpkgs.nixlore.dev>
+References: <263857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263857/commits/0ef5d0692071603f2e9eb41d6e54b9ab6f429875
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds bloom (https://github.com/bloombloombloom/Bloom); fixes #263851.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263857
-base-commit: cdd3d8500df90882d59264ea6288776dc9b441b7
+ pkgs/development/tools/bloom/default.nix | 55 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 +
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/tools/bloom/default.nix
+
+diff --git a/pkgs/development/tools/bloom/default.nix b/pkgs/development/tools/bloom/default.nix
+new file mode 100644
+index 000000000000..dc0a35d06542
+--- /dev/null
++++ b/pkgs/development/tools/bloom/default.nix
+@@ -0,0 +1,55 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, yaml-cpp
++, qtbase
++, qtsvg
++, wrapQtAppsHook
++, qttools
++, libusb1
++, php
++, hidapi
++, procps
++}:
++
++stdenv.mkDerivation rec {
++  pname = "bloom";
++  version = "1.0.0";
++
++  src = fetchFromGitHub {
++    owner = "bloombloombloom";
++    repo = "Bloom";
++    rev = "v${version}";
++    hash = "sha256-ZZfclZwxsCgApUII79bJVyT5V/dF9jm7l8ynRWCh0UU=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    php
++    wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    hidapi
++    libusb1
++    procps
++    qtbase
++    qtsvg
++    qttools
++    yaml-cpp
++  ];
++
++  postPatch = ''
++    sed -i 's|/usr|${placeholder "out"}|' cmake/Installing.cmake
++  '';
++
++  meta = {
++    description = "Debug interface for AVR-based embedded systems development on GNU/Linux";
++    homepage = "https://bloom.oscillate.io/";
++    license = lib.licenses.lgpl3Only;
++    maintainers = with lib.maintainers; [ eclairevoyant ];
++    mainProgram = "bloom";
++    platforms = lib.platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f8f1e0a722c1..9eb1d312ef04 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -364,6 +364,8 @@ with pkgs;
+ 
+   blst = callPackage ../development/libraries/blst { };
+ 
++  bloom = qt6Packages.callPackage ../development/tools/bloom { };
++
+   bloodhound-py = callPackage ../tools/security/bloodhound-py { };
+ 
+   bodyclose = callPackage ../development/tools/bodyclose { };

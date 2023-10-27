@@ -1,19 +1,27 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] Replace simple activationScripts
-Date: Fri, 27 Oct 2023 20:05:59 +0000
-Message-ID: <263203.r1702471183@nixpkgs.nixlore.dev>
-In-Reply-To: <263203@nixpkgs.nixlore.dev>
-References: <263203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] monophony: init at 2.3.0
+Date: Fri, 27 Oct 2023 20:12:12 +0000
+Message-ID: <263242.rc1375005315@nixpkgs.nixlore.dev>
+In-Reply-To: <263242.rc1372388735@nixpkgs.nixlore.dev>
+References: <263242@nixpkgs.nixlore.dev> <263242.rc1372388735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263203#pullrequestreview-1702471183
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263242#discussion_r1375005315
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/mo/monophony/package.nix b/pkgs/by-name/mo/monophony/package.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +    mutagen
+> +    ordered-set
+> +    pycryptodomex
+> +    pygobject3
+> +    requests
+> +    websockets
+> +    ytmusicapi
+> +    mpris_server
 
-I think it looks good yea
-
-Reviewed-by: ElvishJerricco <ElvishJerricco@users.noreply.github.com>
+I think this is done

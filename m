@@ -1,40 +1,49 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <linsui555@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wireproxy: use buildGo120Module
-Date: Fri, 27 Oct 2023 07:36:47 +0000
-Message-ID: <263724@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wireproxy: use buildGo120Module
+Date: Fri, 27 Oct 2023 07:36:48 +0000
+Message-ID: <263724.patch.58262c13489c@nixpkgs.nixlore.dev>
+In-Reply-To: <263724@nixpkgs.nixlore.dev>
+References: <263724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263724/commits/58262c13489cea1a3b6b09dbf0c0e498ce762c15
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263724
-base-commit: dc42e2603bc63e39865fbe91c2566182f5e70513
+ pkgs/tools/networking/wireproxy/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/wireproxy/default.nix b/pkgs/tools/networking/wireproxy/default.nix
+index 2c88f40825d9..7a12e477c050 100644
+--- a/pkgs/tools/networking/wireproxy/default.nix
++++ b/pkgs/tools/networking/wireproxy/default.nix
+@@ -1,9 +1,11 @@
+ { lib
+-, buildGoModule
++, buildGo120Module
+ , fetchFromGitHub
++, testers
++, wireproxy
+ }:
+ 
+-buildGoModule rec {
++buildGo120Module rec {
+   pname = "wireproxy";
+   version = "1.0.6";
+ 
+@@ -22,6 +24,12 @@ buildGoModule rec {
+ 
+   vendorHash = "sha256-LBLEb2oVi5ILNtoOtmJZ7NC7hMvLZcexYAxwmb4iUBo=";
+ 
++  passthru.tests.version = testers.testVersion {
++    package = wireproxy;
++    command = "wireproxy --version";
++    version = src.rev;
++  };
++
+   meta = with lib; {
+     description = "Wireguard client that exposes itself as a socks5 proxy";
+     homepage = "https://github.com/octeep/wireproxy";

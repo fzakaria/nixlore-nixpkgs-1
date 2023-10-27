@@ -1,27 +1,30 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Move from zlib/minizip to zlib-ng/minizip-ng?
-Date: Fri, 27 Oct 2023 09:40:06 +0000
-Message-ID: <263750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] treewide: rewrite stateVersion docs (again), clean up some stateVersion usages (again)
+Date: Fri, 27 Oct 2023 09:40:22 +0000
+Message-ID: <263744.rc1374326313@nixpkgs.nixlore.dev>
+In-Reply-To: <263744.patch.fb1ccc91f74d@nixpkgs.nixlore.dev>
+References: <263744@nixpkgs.nixlore.dev> <263744.patch.fb1ccc91f74d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263750
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263744#discussion_r1374326313
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The zlib-ng/minizip-ng libraries optionally have a compatible API and ABI, yet implement a bunch of performance optimizations along with using code sanitizers, fuzzing and code coverage.
-I suggest we should switch to them.
+> diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
+> @@ -224,12 +224,19 @@ in
+> [...]
+> -        # this value at the release version of the first install of this system.
+> -        # Before changing this value read the documentation for this option
+> -        # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
+> +        # This option defines the first version of NixOS you have installed on this particular machine,
+> +        # and is used to maintain compatibility with data not managed by NixOS configuration (e.g. databases)
+> +        # that was created by applications running on older NixOS versions.
+> +        #
+> +        # Most users should NEVER change this value after the initial install, for any reason.
 
-Fedora is considering the same and listed the benefits: [ZlibNGTransition](https://fedoraproject.org/wiki/Changes/ZlibNGTransition) and [MinizipNGTransition](https://fedoraproject.org/wiki/Changes/MinizipNGTransition)
-
-## minizip-ng
-That transition is presumably smooth: Less consumers and all of them are not concerned by the extra dependencies as they are likely on the system regardless.
-Probably done quickly.
-
-## zlib-ng
-This one probably requires more effort, as the zlib derivation has a bunch of logic regarding MinGW, Darwin and static/shared libraries.
-With some luck, a bunch of that is unnecessary by using CMake, but I haven't tried it yet.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/263750
+```suggestion
+        # Most users should NEVER change this value after the initial install, for any reason. Not even when upgrading to a new NixOS release.
+```
+It's said elsewhere, and should be clear anyway, but people very often assume that a release upgrade is an exception, so I'd like to drive the point home explicitly here.

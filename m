@@ -1,15 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPackages.pvr-iptvsimple: 20.11.0 -> 20.11.1
-Date: Fri, 27 Oct 2023 19:19:42 +0000
-Message-ID: <263128.merged.1698434382@nixpkgs.nixlore.dev>
-In-Reply-To: <263128@nixpkgs.nixlore.dev>
-References: <263128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] monophony: init at 2.3.0
+Date: Fri, 27 Oct 2023 20:05:00 +0000
+Message-ID: <263242.rc1374998443@nixpkgs.nixlore.dev>
+In-Reply-To: <263242.rc1372337040@nixpkgs.nixlore.dev>
+References: <263242@nixpkgs.nixlore.dev> <263242.rc1372337040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263128
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263242#discussion_r1374998443
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bcfbfb2d446a169bf96fa9b61d83920945f129ed.
+> diff --git a/pkgs/development/python-modules/mpris_server/default.nix b/pkgs/development/python-modules/mpris_server/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    hash = "sha256-p3nM80fOMtRmeKvOXuX40Fu9xH8gPgYyneXbUS678fE=";
+> +  };
+> +
+> +  nativeBuildInputs = [ setuptools ];
+> +
+> +  propagatedBuildInputs = [
+> +    emoji
+> +    pydbus
+
+Fixed

@@ -1,15 +1,19 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyscf: migrate tests from nose to pytest
-Date: Fri, 27 Oct 2023 09:14:12 +0000
-Message-ID: <263588.merged.1698398052@nixpkgs.nixlore.dev>
-In-Reply-To: <263588@nixpkgs.nixlore.dev>
-References: <263588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] tor-browser: 13.0 -> 13.0.1
+Date: Fri, 27 Oct 2023 09:14:51 +0000
+Message-ID: <263668.r1701345550@nixpkgs.nixlore.dev>
+In-Reply-To: <263668@nixpkgs.nixlore.dev>
+References: <263668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263588
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263668#pullrequestreview-1701345550
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a452aa285f45b4b037d1fe95fda99993569e5e3.
+Approved.
+
+Works for me.
+
+Reviewed-by: panicgh <panicgh@users.noreply.github.com>

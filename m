@@ -1,56 +1,62 @@
 From: "Adrian Pistol" <vifino@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libnvme: 1.4 -> 1.6
-Date: Fri, 27 Oct 2023 11:13:46 +0000
-Message-ID: <263768.patch.fe444b0d50d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nvme-cli: 2.4 -> 2.6
+Date: Fri, 27 Oct 2023 11:13:47 +0000
+Message-ID: <263768.patch.f84222f97110@nixpkgs.nixlore.dev>
 In-Reply-To: <263768@nixpkgs.nixlore.dev>
 References: <263768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263768/commits/fe444b0d50d041e9ae71b9d099133983e8d0c222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263768/commits/f84222f971109d4c122e3d0a9b9b7308e774aa69
 X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/libnvme/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ pkgs/os-specific/linux/nvme-cli/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/libnvme/default.nix b/pkgs/os-specific/linux/libnvme/default.nix
-index fa7af44298a0..9ab3c7275a22 100644
---- a/pkgs/os-specific/linux/libnvme/default.nix
-+++ b/pkgs/os-specific/linux/libnvme/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/os-specific/linux/nvme-cli/default.nix b/pkgs/os-specific/linux/nvme-cli/default.nix
+index d267a12266bd..425fd1cc61e5 100644
+--- a/pkgs/os-specific/linux/nvme-cli/default.nix
++++ b/pkgs/os-specific/linux/nvme-cli/default.nix
+@@ -4,18 +4,19 @@
+ , libnvme
+ , json_c
+ , zlib
++, libhugetlbfs
+ , python3Packages
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "libnvme";
--  version = "1.4";
-+  version = "1.6";
+   pname = "nvme-cli";
+-  version = "2.4";
++  version = "2.6";
  
-   outputs = [ "out" ] ++ lib.optionals withDocs [ "man" ];
- 
-@@ -25,13 +25,11 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
      owner = "linux-nvme";
-     repo = "libnvme";
+     repo = "nvme-cli";
      rev = "v${version}";
--    sha256 = "sha256-8DlEQ4LH6UhIHr0znJGqkuCosLHqA6hkJjmiCawNE1k=";
-+    hash = "sha256-7bvjsmt16/6RycSDKIECtJ4ES7NTaspU6IMpUw0sViA=";
+-    hash = "sha256-vnhvVVfEDnmEIdIkfTRoiLB7dZ1rJV3U4PmUUoaxTUs=";
++    hash = "sha256-MFyBkwTNOBQdHWj7In1OquRIAsjsd4/DHYfUyFA9YDQ=";
    };
  
-   postPatch = ''
--    patchShebangs meson-vcs-tag.sh
--    chmod +x doc/kernel-doc-check
--    patchShebangs doc/kernel-doc doc/kernel-doc-check doc/list-man-pages.sh
-+    patchShebangs scripts
-   '';
+   mesonFlags = [
+@@ -32,6 +33,8 @@ stdenv.mkDerivation rec {
+     libnvme
+     json_c
+     zlib
++  ] ++ lib.optionals (!(stdenv.hostPlatform.isStatic || stdenv.hostPlatform.isMusl)) [
++    libhugetlbfs
+   ];
  
-   nativeBuildInputs = [
-@@ -65,7 +63,7 @@ stdenv.mkDerivation rec {
    meta = with lib; {
-     description = "C Library for NVM Express on Linux";
-     homepage = "https://github.com/linux-nvme/libnvme";
--    maintainers = [ maintainers.fogti ];
-+    maintainers = with maintainers; [ fogti vifino ];
-     license = with licenses; [ lgpl21Plus ];
+@@ -47,7 +50,7 @@ stdenv.mkDerivation rec {
+     '';
+     license = licenses.gpl2Plus;
      platforms = platforms.linux;
+-    maintainers = with maintainers; [ mic92 ];
++    maintainers = with maintainers; [ mic92 vifino ];
+     mainProgram = "nvme";
    };
+ }

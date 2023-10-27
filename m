@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ddclient: 3.11.0 -> 3.11.1
-Date: Fri, 27 Oct 2023 06:08:46 +0000
-Message-ID: <263440.merged.1698386926@nixpkgs.nixlore.dev>
-In-Reply-To: <263440@nixpkgs.nixlore.dev>
-References: <263440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xwayland: 23.2.1 -> 23.2.2
+Date: Fri, 27 Oct 2023 06:11:10 +0000
+Message-ID: <263305.c1782353272@nixpkgs.nixlore.dev>
+In-Reply-To: <263305@nixpkgs.nixlore.dev>
+References: <263305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263440
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263305#issuecomment-1782353272
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 095c80fbfcfe65f80aca37ebd34854476e4a1008.
+For 23.05 it would mean larger bump of 23.1.2 -> 23.2.2.  (I haven't looked at the span of changes, though.)

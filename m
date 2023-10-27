@@ -1,42 +1,43 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freedv: 1.9.3 -> 1.9.4
-Date: Fri, 27 Oct 2023 17:08:02 +0000
-Message-ID: <263816@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freedv: 1.9.3 -> 1.9.4
+Date: Fri, 27 Oct 2023 17:08:03 +0000
+Message-ID: <263816.patch.f88c5bb0b2a2@nixpkgs.nixlore.dev>
+In-Reply-To: <263816@nixpkgs.nixlore.dev>
+References: <263816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263816/commits/f88c5bb0b2a21c25620c763bd0807ec46ec25cd7
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/drowe67/freedv-gui/releases/tag/v1.9.4
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263816
-base-commit: a0ae210253d6c48279582029a5da11deae0d2940
+ pkgs/applications/radio/freedv/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/radio/freedv/default.nix b/pkgs/applications/radio/freedv/default.nix
+index 1a4f1c5aa2c2..66a932b9c99d 100644
+--- a/pkgs/applications/radio/freedv/default.nix
++++ b/pkgs/applications/radio/freedv/default.nix
+@@ -25,16 +25,18 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "freedv";
+-  version = "1.9.3";
++  version = "1.9.4";
+ 
+   src = fetchFromGitHub {
+     owner = "drowe67";
+     repo = "freedv-gui";
+     rev = "v${version}";
+-    hash = "sha256-tlkD8Kem4HPwrk3E98UKcPoBNoFucqarEBo+oihnQSU=";
++    hash = "sha256-3SQ3a1gg4/cXy8BJXazTgh6nkS/KQpM0fCA6JcbHOPc=";
+   };
+ 
+   postPatch = lib.optionalString stdenv.isDarwin ''
++    substituteInPlace CMakeLists.txt \
++      --replace "-Wl,-ld_classic" ""
+     substituteInPlace src/CMakeLists.txt \
+       --replace "\''${CMAKE_SOURCE_DIR}/macdylibbundler/dylibbundler" "dylibbundler"
+     sed -i "/hdiutil/d" src/CMakeLists.txt

@@ -1,15 +1,26 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-spellcheck: fix build on Darwin
-Date: Fri, 27 Oct 2023 08:20:10 +0000
-Message-ID: <263715.c1782500535@nixpkgs.nixlore.dev>
-In-Reply-To: <263715@nixpkgs.nixlore.dev>
-References: <263715@nixpkgs.nixlore.dev>
+Subject: nixos/manual: lengthScale default value formatting depends on nix version
+Date: Fri, 27 Oct 2023 08:20:31 +0000
+Message-ID: <263730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263715#issuecomment-1782500535
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263730
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had access to a darwin machine at the time, I tested it.  I do not have merge access to `nixpkgs` though.
+Building this package twice does not produce the bit-by-bit identical result each time, making it harder to detect CI breaches. You can read more about this at https://reproducible-builds.org/ .
+
+Fixing bit-by-bit reproducibility also has additional advantages, such as avoiding hard-to-reproduce bugs, making content-addressed storage more effective and reducing rebuilds in such systems.
+
+### Steps To Reproduce
+
+```
+nix-build nixos/release.nix -A manual.x86_64-linux
+```
+
+The documentation in `share/doc/nixos/options.html` will have '1' as default value for `opt-services.wyoming.piper.servers._name_.lengthScale` when building with nix 2.3.7, while it has '1.0' when building with nix 2.17.1.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/263730

@@ -1,32 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.neo4j: 5.13.0 -> 5.14.0
-Date: Fri, 27 Oct 2023 12:54:44 +0000
-Message-ID: <263746.c1782869460@nixpkgs.nixlore.dev>
-In-Reply-To: <263746@nixpkgs.nixlore.dev>
-References: <263746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2023-10-24 -> 2023-10-26
+Date: Fri, 27 Oct 2023 12:58:29 +0000
+Message-ID: <263727.r1701734760@nixpkgs.nixlore.dev>
+In-Reply-To: <263727@nixpkgs.nixlore.dev>
+References: <263727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263746#issuecomment-1782869460
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263727#pullrequestreview-1701734760
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 263746` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  14 packages built:
-
-- crackmapexec
-- crackmapexec.dist
-- knowsmore
-- knowsmore.dist
-- pentestgpt
-- pentestgpt.dist
-- python310Packages.langchain
-- python310Packages.langchain.dist
-- python310Packages.neo4j
-- python310Packages.neo4j.dist
-- python311Packages.langchain
-- python311Packages.langchain.dist
-- python311Packages.neo4j
-- python311Packages.neo4j.dist
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

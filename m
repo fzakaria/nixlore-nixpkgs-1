@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osu-lazer-bin: 2023.1008.1 -> 2023.1026.0
-Date: Fri, 27 Oct 2023 16:52:32 +0000
-Message-ID: <263666.merged.1698425552@nixpkgs.nixlore.dev>
-In-Reply-To: <263666@nixpkgs.nixlore.dev>
-References: <263666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exoscale-cli: 1.74.2 -> 1.74.3
+Date: Fri, 27 Oct 2023 16:53:10 +0000
+Message-ID: <263656.r1702194221@nixpkgs.nixlore.dev>
+In-Reply-To: <263656@nixpkgs.nixlore.dev>
+References: <263656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263656#pullrequestreview-1702194221
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72b05f13f199fed53100acdf41a692a049d214c7.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

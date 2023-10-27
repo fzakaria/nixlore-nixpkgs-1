@@ -1,23 +1,15 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] Make openai-triton/pytorch free again (and various fixes)
-Date: Fri, 27 Oct 2023 17:22:43 +0000
-Message-ID: <263048.rc1374860130@nixpkgs.nixlore.dev>
-In-Reply-To: <263048.rc1372752419@nixpkgs.nixlore.dev>
-References: <263048@nixpkgs.nixlore.dev> <263048.rc1372752419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinny-desktop: 2.2.6 -> 3.0.0
+Date: Fri, 27 Oct 2023 17:42:58 +0000
+Message-ID: <262755.c1783284221@nixpkgs.nixlore.dev>
+In-Reply-To: <262755@nixpkgs.nixlore.dev>
+References: <262755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263048#discussion_r1374860130
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262755#issuecomment-1783284221
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fairseq/default.nix b/pkgs/development/python-modules/fairseq/default.nix
-> @@ -41,7 +42,8 @@ buildPythonPackage rec {
->      hash = "sha256-XX/grU5ljQCwx33miGoFc/7Uj9fZDtmhm4Fz7L4U+Bc=";
->    };
->  
-> -  disabled = pythonOlder "3.7";
-> +  # https://github.com/facebookresearch/fairseq/pull/5062
-
-Looked into it more, maybe I was just tired but I got it working now.
+bump to 3.1.0 in #263790, with `libappindicator` added

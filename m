@@ -1,15 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jaxlib-bin: support Python 3.9-3.12
-Date: Fri, 27 Oct 2023 01:35:42 +0000
-Message-ID: <263416.merged.1698370542@nixpkgs.nixlore.dev>
-In-Reply-To: <263416@nixpkgs.nixlore.dev>
-References: <263416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] github-runner: 2.310.2 -> 2.311.0
+Date: Fri, 27 Oct 2023 02:00:49 +0000
+Message-ID: <263101.r1700887906@nixpkgs.nixlore.dev>
+In-Reply-To: <263101@nixpkgs.nixlore.dev>
+References: <263101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263416
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263101#pullrequestreview-1700887906
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1775e6477c6e342bbbdecf363f9f5821d7fd3e4.
+Approved.
+
+Reviewed-by: newAM <newAM@users.noreply.github.com>

@@ -1,35 +1,33 @@
-From: "Van Tuan Vo" <mail@tuan-vo.de>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] klipper-firmware: use gcc-arm-embedded-11
-Date: Fri, 27 Oct 2023 16:43:52 +0000
-Message-ID: <263813.patch.31158510a0bd@nixpkgs.nixlore.dev>
-In-Reply-To: <263813@nixpkgs.nixlore.dev>
-References: <263813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.bellows: 0.36.7 -> 0.36.8
+Date: Fri, 27 Oct 2023 16:44:03 +0000
+Message-ID: <263610.r1702179344@nixpkgs.nixlore.dev>
+In-Reply-To: <263610@nixpkgs.nixlore.dev>
+References: <263610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263813/commits/31158510a0bd397d45b11e8c4b06629383c5c6b0
-X-GitHub-Login: vtuan10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263610#pullrequestreview-1702179344
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-klipper-firmware currently does not define sections for exception index.
-This causes build errors with `gcc-arm-embedded-12` which is the default
-now. Until https://github.com/Klipper3d/klipper/pull/6331 is added we pin it
-to `gcc-arm-embedded-11`.
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 263610` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8583b8ca62c4..34f71e994672 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5785,7 +5785,7 @@ with pkgs;
- 
-   klipper = callPackage ../servers/klipper { };
- 
--  klipper-firmware = callPackage ../servers/klipper/klipper-firmware.nix { };
-+  klipper-firmware = callPackage ../servers/klipper/klipper-firmware.nix { gcc-arm-embedded = gcc-arm-embedded-11; };
- 
-   klipper-flash = callPackage ../servers/klipper/klipper-flash.nix { };
- 
+  15 packages built:
+
+- home-assistant-component-tests.hassio
+- home-assistant-component-tests.homeassistant_green
+- home-assistant-component-tests.homeassistant_hardware
+- home-assistant-component-tests.homeassistant_sky_connect
+- home-assistant-component-tests.homeassistant_yellow
+- home-assistant-component-tests.otbr
+- home-assistant-component-tests.zha
+- python310Packages.bellows
+- python310Packages.bellows.dist
+- python310Packages.universal-silabs-flasher
+- python310Packages.universal-silabs-flasher.dist
+- python311Packages.bellows
+- python311Packages.bellows.dist
+- python311Packages.universal-silabs-flasher
+- python311Packages.universal-silabs-flasher.dist

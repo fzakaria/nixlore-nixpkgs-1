@@ -1,51 +1,45 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "kampka" <kampka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zfstools: fix missing zpool in PATH
-Date: Fri, 27 Oct 2023 06:50:24 +0000
-Message-ID: <263716.patch.09f7789948ae@nixpkgs.nixlore.dev>
-In-Reply-To: <263716@nixpkgs.nixlore.dev>
-References: <263716@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tailscale: disable log upload by default
+Date: Fri, 27 Oct 2023 06:50:27 +0000
+Message-ID: <263717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263716/commits/09f7789948ae6e73f294870e44b6fe21f42d08b2
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263717
+X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the autosnaphot would fail because the zpool command was not found
----
- pkgs/tools/filesystems/zfstools/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/filesystems/zfstools/default.nix b/pkgs/tools/filesystems/zfstools/default.nix
-index feb5b23df52a..0a4447bacc4f 100644
---- a/pkgs/tools/filesystems/zfstools/default.nix
-+++ b/pkgs/tools/filesystems/zfstools/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, ruby, zfs }:
-+{ lib, stdenv, fetchFromGitHub, ruby, zfs, makeWrapper }:
- 
- stdenv.mkDerivation rec {
-   pname = "zfstools";
-@@ -12,6 +12,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   buildInputs = [ ruby ];
-+  nativeBuildInputs = [ makeWrapper ];
- 
-   installPhase = ''
-     mkdir -p $out/bin
-@@ -20,10 +21,10 @@ stdenv.mkDerivation rec {
-     cp -R lib $out/
- 
-     for f in $out/bin/*; do
--      substituteInPlace $f --replace "/usr/bin/env ruby" "ruby -I$out/lib"
-+      wrapProgram $f \
-+        --set RUBYLIB $out/lib \
-+        --prefix PATH : ${zfs}/bin
-     done
--
--    sed -e 's|cmd.*=.*"zfs |cmd = "${zfs}/sbin/zfs |g' -i $out/lib/zfstools/{dataset,snapshot}.rb
-   '';
- 
-   meta = with lib; {
+Tailscale automatically uploads logs to the central log server at logs.tailscale.io.
+This PR makes this behavior opt-in.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+cc @danderson @martinbaillie @twitchyliquid64 @mfrw
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/263717
+base-commit: 6d4ef8fc2859c4998718b8747ff8eac60c07d6a2

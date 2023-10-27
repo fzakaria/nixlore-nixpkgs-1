@@ -1,15 +1,15 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] peazip: 9.4.0 -> 9.5.0
-Date: Fri, 27 Oct 2023 19:20:40 +0000
-Message-ID: <262788.c1783395890@nixpkgs.nixlore.dev>
-In-Reply-To: <262788@nixpkgs.nixlore.dev>
-References: <262788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/woodpecker-server: change type of environmentFile to list of paths
+Date: Fri, 27 Oct 2023 20:11:38 +0000
+Message-ID: <262781.c1783451200@nixpkgs.nixlore.dev>
+In-Reply-To: <262781@nixpkgs.nixlore.dev>
+References: <262781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262788#issuecomment-1783395890
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262781#issuecomment-1783451200
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some more changes should be done because peazip now supports using the compression programs in PATH.
+I don't have commit bits, I can't push on somebody else's PR.

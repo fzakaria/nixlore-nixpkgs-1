@@ -1,40 +1,40 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/48] buildPythonPackage: fix disabledTestPaths
-Date: Fri, 27 Oct 2023 11:34:23 +0000
-Message-ID: <263773.patch.f958ebd8c230@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/48] pystemmer: move to env
+Date: Fri, 27 Oct 2023 11:34:24 +0000
+Message-ID: <263773.patch.1b8bc5657736@nixpkgs.nixlore.dev>
 In-Reply-To: <263773@nixpkgs.nixlore.dev>
 References: <263773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263773/commits/f958ebd8c230f08c152cdd6ecb7c93645e5f2d50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263773/commits/1b8bc5657736a8d48ab8026538d5aea739eb483d
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/python/mk-python-derivation.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/development/python-modules/pystemmer/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-index 81308900f224..7ff0a6342eb1 100644
---- a/pkgs/development/interpreters/python/mk-python-derivation.nix
-+++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
-@@ -195,7 +195,7 @@ let
-   # Keep extra attributes from `attrs`, e.g., `patchPhase', etc.
-   self = toPythonModule (stdenv.mkDerivation ((builtins.removeAttrs attrs [
-     "disabled" "checkPhase" "checkInputs" "nativeCheckInputs" "doCheck" "doInstallCheck" "dontWrapPythonPrograms" "catchConflicts" "pyproject" "format"
--    "disabledTestPaths" "outputs" "stdenv"
-+    "outputs" "stdenv"
-   ]) // {
+diff --git a/pkgs/development/python-modules/pystemmer/default.nix b/pkgs/development/python-modules/pystemmer/default.nix
+index 0df510e0b55d..68b805f46c84 100644
+--- a/pkgs/development/python-modules/pystemmer/default.nix
++++ b/pkgs/development/python-modules/pystemmer/default.nix
+@@ -39,13 +39,11 @@ buildPythonPackage rec {
+     export PYSTEMMER_SYSTEM_LIBSTEMMER="${lib.getDev libstemmer}/include"
+   '';
  
-     name = namePrefix + name_;
-@@ -293,8 +293,6 @@ let
-     # If given use the specified checkPhase, otherwise use the setup hook.
-     # Longer-term we should get rid of `checkPhase` and use `installCheckPhase`.
-     installCheckPhase = attrs.checkPhase;
--  } //  lib.optionalAttrs (disabledTestPaths != []) {
--      disabledTestPaths = lib.escapeShellArgs disabledTestPaths;
-   }));
+-  env.NIX_CFLAGS_COMPILE = toString [
+-    "-I${lib.getDev libstemmer}/include"
+-  ];
++  env = {
++    NIX_CFLAGS_COMPILE = "-I${lib.getDev libstemmer}/include";
  
-   passthru.updateScript = let
+-  NIX_CFLAGS_LINK = [
+-    "-L${libstemmer}/lib"
+-  ];
++    NIX_CFLAGS_LINK = "-L${libstemmer}/lib";
++  };
+ 
+   pythonImportsCheck = [
+     "Stemmer"

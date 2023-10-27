@@ -1,15 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fish error with ``su -`` but not with ``su``
-Date: Fri, 27 Oct 2023 11:36:49 +0000
-Message-ID: <261236.closed.1698406609@nixpkgs.nixlore.dev>
-In-Reply-To: <261236@nixpkgs.nixlore.dev>
-References: <261236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] catboost: adding option to build R library
+Date: Fri, 27 Oct 2023 14:47:13 +0000
+Message-ID: <261410.c1783044347@nixpkgs.nixlore.dev>
+In-Reply-To: <261410@nixpkgs.nixlore.dev>
+References: <261410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261236
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261410#issuecomment-1783044347
+X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@natsukium - gentle reminder. thanks!

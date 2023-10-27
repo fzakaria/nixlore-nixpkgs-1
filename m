@@ -1,21 +1,17 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elmPackages.elm-graphql: init at 4.3.1
-Date: Fri, 27 Oct 2023 12:25:29 +0000
-Message-ID: <263641.r1701674142@nixpkgs.nixlore.dev>
-In-Reply-To: <263641@nixpkgs.nixlore.dev>
-References: <263641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eigenmath: unstable-2023-08-03 -> unstable-2023-10-26
+Date: Fri, 27 Oct 2023 12:26:02 +0000
+Message-ID: <263696.r1701674998@nixpkgs.nixlore.dev>
+In-Reply-To: <263696@nixpkgs.nixlore.dev>
+References: <263696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263641#pullrequestreview-1701674142
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263696#pullrequestreview-1701674998
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Actually sorry. There is one more thing I just realized.
-
-If I'm not mistaken the first commit on its own wont work because the 2nmd commit of regenerating node2nix files is required.
-
-This means we need to **squash this PR into single commit** to follow the style-guide of nixpkgs.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

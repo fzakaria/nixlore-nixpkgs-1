@@ -1,49 +1,34 @@
-From: "fleaz" <mail@felixbreidenstein.de>
+From: "sdht0" <sdht0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nginxModules: Switch from ffmpeg to ffmpeg-headless
-Date: Fri, 27 Oct 2023 14:06:59 +0000
-Message-ID: <263793.patch.55e29313dcc3@nixpkgs.nixlore.dev>
-In-Reply-To: <263793@nixpkgs.nixlore.dev>
-References: <263793@nixpkgs.nixlore.dev>
+Subject: Re: Obsidian does not work with Electron 25 with `NIXOS_OZONE_WL`
+Date: Fri, 27 Oct 2023 14:07:08 +0000
+Message-ID: <263764.c1782979513@nixpkgs.nixlore.dev>
+In-Reply-To: <263764@nixpkgs.nixlore.dev>
+References: <263764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263793/commits/55e29313dcc3f812a4d5b4652bc0007882dc22b8
-X-GitHub-Login: fleaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263764#issuecomment-1782979513
+X-GitHub-Login: sdht0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/nginx/modules.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Given the security concerns, I suggest leaving the default electron to what upstream uses.
 
-diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
-index 9702ab11e8cc..3f8b700ae2f8 100644
---- a/pkgs/servers/http/nginx/modules.nix
-+++ b/pkgs/servers/http/nginx/modules.nix
-@@ -11,7 +11,7 @@
- , curl
- , expat
- , fdk_aac
--, ffmpeg
-+, ffmpeg-headless
- , geoip
- , libbsd
- , libiconv
-@@ -971,7 +971,7 @@ let self = {
-       hash = "sha256-F2cuzCbJdGYX0Zmz9MSXTB7x8+FBR6pPpXtLlDRCcj8=";
-     };
- 
--    inputs = [ ffmpeg libjpeg ];
-+    inputs = [ ffmpeg-headless libjpeg ];
- 
-     meta = with lib; {
-       description = "Extract thumbs from a video file";
-@@ -991,7 +991,7 @@ let self = {
-       hash = "sha256-ZpeO8QWQ+fGkz08u/zFOq7vj4aHcodzSHNrc1SgGUyc=";
-     };
- 
--    inputs = [ ffmpeg fdk_aac openssl libxml2 libiconv ];
-+    inputs = [ ffmpeg-headless fdk_aac openssl libxml2 libiconv ];
- 
-     meta = with lib; {
-       description = "VOD packager";
+Those on wayland will have to  both override electron and [add it to `permittedInsecurePackages`](https://discourse.nixos.org/t/how-to-permit-insecure-package-as-input-to-another-package/19960). Something like the following snippets works for me:
+
+```nix
+# In overlay
+(final: prev: {
+  obsidian-wayland = prev.obsidian.override {electron = final.electron_24;};
+})
+# In config
+nixpkgs.config = {
+  allowUnfree = true;
+  permittedInsecurePackages = [
+    "electron-24.8.6"
+  ];
+};
+environment.systemPackages = with pkgs; [ obsidian-wayland ];
+```
+
+Hopefully upstream will release a fixed version soon.

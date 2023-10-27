@@ -1,27 +1,28 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "claudiiii" <claudiiii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_lib.systems.inspect:_isEfi_=E2=86=92_hasEfi_ren?= =?utf-8?q?ame?=
-Date: Fri, 27 Oct 2023 11:26:19 +0000
-Message-ID: <263711.rc1374433235@nixpkgs.nixlore.dev>
-In-Reply-To: <263711.rc1374326437@nixpkgs.nixlore.dev>
-References: <263711@nixpkgs.nixlore.dev> <263711.rc1374326437@nixpkgs.nixlore.dev>
+Subject: Re: Obsidian does not work with Electron 25 with `NIXOS_OZONE_WL`
+Date: Fri, 27 Oct 2023 11:26:50 +0000
+Message-ID: <263764.c1782750551@nixpkgs.nixlore.dev>
+In-Reply-To: <263764@nixpkgs.nixlore.dev>
+References: <263764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263711#discussion_r1374433235
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263764#issuecomment-1782750551
+X-GitHub-Login: claudiiii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
-> @@ -202,6 +202,14 @@ stdenv.mkDerivation {
-> [...]
->        done
-> +    ''
-> +    # Copy the lld-* variants if available.
-> +    + lib.optionalString isLLVM ''
-> +
-> +       for variant in $ldPath/${targetPrefix}lld-*; do
-> +        basename=$(basename "$variant")
-> +        wrap $basename ${./ld-wrapper.sh} $variant
+Hi, sorry for breaking Obsidian. Of course, I forgot to test on Wayland 🙃.
 
-Moving it away to a future PR.
+I already found two matching bug reports:
+- https://forum.obsidian.md/t/wayland-appimage-crash/66989
+- https://github.com/flathub/md.obsidian.Obsidian/issues/197
+
+So I think it makes sense to revert to Electron 24.
+The only problem I see is that Electron 24 has no further support and was [marked with known vulnerabilities in this commit last week](https://github.com/NixOS/nixpkgs/commit/359dc17237b1ca225fddb74443e9ccdae1984ef5).
+
+Everyone not on Wayland can override the Electron version locally.
+
+Also pinging the people who tested the pr: @sdht0 @qbit @kashw2
+
+Edit: [This](https://github.com/NixOS/nixpkgs/commit/359dc17237b1ca225fddb74443e9ccdae1984ef5) might be a blocker, since it requires manual intervention to allow running an insecure version of Electron. I'm not sure what the best way forward is ☹️ .

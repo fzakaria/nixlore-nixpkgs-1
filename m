@@ -1,40 +1,31 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/48] pystemmer: move to env
-Date: Fri, 27 Oct 2023 11:34:24 +0000
-Message-ID: <263773.patch.1b8bc5657736@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/48] xorg.*: fix for structuredAttrs
+Date: Fri, 27 Oct 2023 11:34:25 +0000
+Message-ID: <263773.patch.ef9749aa1e00@nixpkgs.nixlore.dev>
 In-Reply-To: <263773@nixpkgs.nixlore.dev>
 References: <263773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263773/commits/1b8bc5657736a8d48ab8026538d5aea739eb483d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263773/commits/ef9749aa1e0024e7250b636ab3daca7a0a0395c7
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pystemmer/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ pkgs/servers/x11/xorg/builder.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pystemmer/default.nix b/pkgs/development/python-modules/pystemmer/default.nix
-index 0df510e0b55d..68b805f46c84 100644
---- a/pkgs/development/python-modules/pystemmer/default.nix
-+++ b/pkgs/development/python-modules/pystemmer/default.nix
-@@ -39,13 +39,11 @@ buildPythonPackage rec {
-     export PYSTEMMER_SYSTEM_LIBSTEMMER="${lib.getDev libstemmer}/include"
-   '';
+diff --git a/pkgs/servers/x11/xorg/builder.sh b/pkgs/servers/x11/xorg/builder.sh
+index 833acf43a5b0..16e34870a3ab 100644
+--- a/pkgs/servers/x11/xorg/builder.sh
++++ b/pkgs/servers/x11/xorg/builder.sh
+@@ -28,7 +28,7 @@ postInstall() {
+ }
  
--  env.NIX_CFLAGS_COMPILE = toString [
--    "-I${lib.getDev libstemmer}/include"
--  ];
-+  env = {
-+    NIX_CFLAGS_COMPILE = "-I${lib.getDev libstemmer}/include";
  
--  NIX_CFLAGS_LINK = [
--    "-L${libstemmer}/lib"
--  ];
-+    NIX_CFLAGS_LINK = "-L${libstemmer}/lib";
-+  };
+-installFlags="appdefaultdir=$out/share/X11/app-defaults $installFlags"
++installFlags=("appdefaultdir=$out/share/X11/app-defaults" "${installFlags[@]}")
  
-   pythonImportsCheck = [
-     "Stemmer"
+ 
+ if test -n "$x11BuildHook"; then

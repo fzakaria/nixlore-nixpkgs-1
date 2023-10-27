@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clap: 1.1.8 -> 1.1.9
-Date: Fri, 27 Oct 2023 12:23:59 +0000
-Message-ID: <263777.patch.233c62662557@nixpkgs.nixlore.dev>
-In-Reply-To: <263777@nixpkgs.nixlore.dev>
-References: <263777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elmPackages.elm-graphql: init at 4.3.1
+Date: Fri, 27 Oct 2023 12:25:29 +0000
+Message-ID: <263641.r1701674142@nixpkgs.nixlore.dev>
+In-Reply-To: <263641@nixpkgs.nixlore.dev>
+References: <263641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263777/commits/233c62662557318de72d578e0fc6180fa6269545
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263641#pullrequestreview-1701674142
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/clap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/development/libraries/clap/default.nix b/pkgs/development/libraries/clap/default.nix
-index 832ca66d6d78..dd4d410bb874 100644
---- a/pkgs/development/libraries/clap/default.nix
-+++ b/pkgs/development/libraries/clap/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "clap";
--  version = "1.1.8";
-+  version = "1.1.9";
- 
-   src = fetchFromGitHub {
-     owner = "free-audio";
-     repo = "clap";
-     rev = version;
--    hash = "sha256-UY6HSth3xuXVfiKolttpYf19rZ2c/X1FXHV7TA/hAiM=";
-+    hash = "sha256-z2P0U2NkDK1/5oDV35jn/pTXCcspuM1y2RgZyYVVO3w=";
-   };
- 
-   postPatch = ''
+Actually sorry. There is one more thing I just realized.
+
+If I'm not mistaken the first commit on its own wont work because the 2nmd commit of regenerating node2nix files is required.
+
+This means we need to **squash this PR into single commit** to follow the style-guide of nixpkgs.

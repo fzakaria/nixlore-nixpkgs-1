@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.fakeredis: 2.19.0 -> 2.20.0
-Date: Fri, 27 Oct 2023 06:27:15 +0000
-Message-ID: <262946.merged.1698388035@nixpkgs.nixlore.dev>
-In-Reply-To: <262946@nixpkgs.nixlore.dev>
-References: <262946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wolfssl: ASM/AES-NI/SP Math support; easier variant override
+Date: Fri, 27 Oct 2023 08:49:20 +0000
+Message-ID: <262594.c1782540527@nixpkgs.nixlore.dev>
+In-Reply-To: <262594@nixpkgs.nixlore.dev>
+References: <262594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262946
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262594#issuecomment-1782540527
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 362e479eb7bcf61b7fd0024987a0d92b8a600992.
+Tests consistently fail for me after this change.

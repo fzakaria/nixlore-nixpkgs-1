@@ -1,42 +1,49 @@
-From: "Mr-Andersen" <Mr-Andersen@users.noreply.github.com>
+From: "Mr-Andersen" <Mr-Andersen+github@cabal.run>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] squirrel-sql: Use jdk17 instead of jre
-Date: Fri, 27 Oct 2023 10:13:32 +0000
-Message-ID: <263758@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] squirrel-sql: Use jdk17 instead of jre
+Date: Fri, 27 Oct 2023 10:13:33 +0000
+Message-ID: <263758.patch.9e483b458b22@nixpkgs.nixlore.dev>
+In-Reply-To: <263758@nixpkgs.nixlore.dev>
+References: <263758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263758/commits/9e483b458b220eb596680d9bcbe875a1df61e0d9
 X-GitHub-Login: Mr-Andersen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Depend on `jdk17` instead of `jre`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263758
-base-commit: 44f7a8c2f2741e8ffa2f3f6ecce73ea6afaaf759
+ pkgs/development/tools/database/squirrel-sql/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/database/squirrel-sql/default.nix b/pkgs/development/tools/database/squirrel-sql/default.nix
+index 0f866d5e5ae7..0f42e26d3eab 100644
+--- a/pkgs/development/tools/database/squirrel-sql/default.nix
++++ b/pkgs/development/tools/database/squirrel-sql/default.nix
+@@ -1,7 +1,7 @@
+ # To enable specific database drivers, override this derivation and pass the
+ # driver packages in the drivers argument (e.g. mysql_jdbc, postgresql_jdbc).
+ { lib, stdenv, fetchurl, makeDesktopItem, makeWrapper, unzip
+-, jre
++, jdk17
+ , drivers ? []
+ }:
+ stdenv.mkDerivation rec {
+@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [ makeWrapper unzip ];
+-  buildInputs = [ jre ];
++  buildInputs = [ jdk17 ];
+ 
+   unpackPhase = ''
+     runHook preUnpack
+@@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
+     done
+     makeWrapper $out/share/squirrel-sql/squirrel-sql.sh $out/bin/squirrel-sql \
+       --set CLASSPATH "$cp" \
+-      --set JAVA_HOME "${jre}"
++      --set JAVA_HOME "${jdk17}"
+     # Make sure above `CLASSPATH` gets picked up
+     substituteInPlace $out/share/squirrel-sql/squirrel-sql.sh --replace "-cp \"\$CP\"" "-cp \"\$CLASSPATH:\$CP\""
+ 

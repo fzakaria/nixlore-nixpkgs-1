@@ -1,43 +1,63 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tela-circle-icon-theme: do not get libsForqt5 but breeze-icons
-Date: Fri, 27 Oct 2023 11:16:59 +0000
-Message-ID: <263769@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tela-circle-icon-theme: do not get libsForqt5 but breeze-icons
+Date: Fri, 27 Oct 2023 11:17:00 +0000
+Message-ID: <263769.patch.3783b54c6b19@nixpkgs.nixlore.dev>
+In-Reply-To: <263769@nixpkgs.nixlore.dev>
+References: <263769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263769/commits/3783b54c6b19571f5c806ebe1ac68148e2b6a097
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Do not get `libsForqt5` but `breeze-icons`
-- Also use `hash` instead of `sha256`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also use hash instead of sha256
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263769
-base-commit: a7ed447c2ef917cf0f3c549aeb4b187d85594e93
+ pkgs/data/icons/tela-circle-icon-theme/default.nix | 6 +++---
+ pkgs/top-level/all-packages.nix                    | 1 +
+ 2 files changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/data/icons/tela-circle-icon-theme/default.nix b/pkgs/data/icons/tela-circle-icon-theme/default.nix
+index 518f0d11efd7..9b1043467f14 100644
+--- a/pkgs/data/icons/tela-circle-icon-theme/default.nix
++++ b/pkgs/data/icons/tela-circle-icon-theme/default.nix
+@@ -2,7 +2,7 @@
+ , stdenvNoCC
+ , fetchFromGitHub
+ , adwaita-icon-theme
+-, libsForQt5
++, breeze-icons
+ , gtk3
+ , hicolor-icon-theme
+ , jdupes
+@@ -25,7 +25,7 @@ stdenvNoCC.mkDerivation rec {
+     owner = "vinceliuice";
+     repo = pname;
+     rev = version;
+-    sha256 = "il+bYIcwm0BQF6U0J6h6rlzHSGSHYN/O8BezehYIpQ4=";
++    hash = "sha256-il+bYIcwm0BQF6U0J6h6rlzHSGSHYN/O8BezehYIpQ4=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -35,7 +35,7 @@ stdenvNoCC.mkDerivation rec {
+ 
+   propagatedBuildInputs = [
+     adwaita-icon-theme
+-    libsForQt5.breeze-icons
++    breeze-icons
+     hicolor-icon-theme
+   ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 26fd35bf312c..1c16e6d800e2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30077,6 +30077,7 @@ with pkgs;
+ 
+   tela-circle-icon-theme = callPackage ../data/icons/tela-circle-icon-theme {
+     inherit (gnome) adwaita-icon-theme;
++    inherit (libsForQt5) breeze-icons;
+   };
+ 
+   tela-icon-theme = callPackage ../data/icons/tela-icon-theme { };

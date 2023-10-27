@@ -1,17 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_lib.systems.inspect:_isEfi_=E2=86=92_hasEfi_ren?= =?utf-8?q?ame?=
-Date: Fri, 27 Oct 2023 08:23:18 +0000
-Message-ID: <263711.r1701252069@nixpkgs.nixlore.dev>
-In-Reply-To: <263711@nixpkgs.nixlore.dev>
-References: <263711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-spellcheck: fix build on Darwin
+Date: Fri, 27 Oct 2023 08:25:07 +0000
+Message-ID: <263715.c1782507176@nixpkgs.nixlore.dev>
+In-Reply-To: <263715@nixpkgs.nixlore.dev>
+References: <263715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263711#pullrequestreview-1701252069
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263715#issuecomment-1782507176
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: flokli <flokli@users.noreply.github.com>
+Good enough for me, I guess. Thanks for your contribution!

@@ -1,37 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] poco: 1.12.4 -> 1.12.5
-Date: Fri, 27 Oct 2023 23:34:04 +0000
-Message-ID: <263864.patch.929c72ad0088@nixpkgs.nixlore.dev>
-In-Reply-To: <263864@nixpkgs.nixlore.dev>
-References: <263864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squirrel-sql: Use jdk17 instead of jre
+Date: Fri, 27 Oct 2023 23:42:51 +0000
+Message-ID: <263758.c1783616379@nixpkgs.nixlore.dev>
+In-Reply-To: <263758@nixpkgs.nixlore.dev>
+References: <263758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263864/commits/929c72ad0088f5e1e5d27aaa611e5c992a1aee1b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263758#issuecomment-1783616379
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/poco/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Please open a new PR targeting the release-23.05 branch.
 
-diff --git a/pkgs/development/libraries/poco/default.nix b/pkgs/development/libraries/poco/default.nix
-index 1459d605acbe..b3037c463e52 100644
---- a/pkgs/development/libraries/poco/default.nix
-+++ b/pkgs/development/libraries/poco/default.nix
-@@ -3,12 +3,12 @@
- stdenv.mkDerivation rec {
-   pname = "poco";
- 
--  version = "1.12.4";
-+  version = "1.12.5";
- 
-   src = fetchFromGitHub {
-     owner = "pocoproject";
-     repo = "poco";
--    sha256 = "sha256-gQ97fkoTGI6yuMPjEsITfapH9FSQieR8rcrPR1nExxc=";
-+    sha256 = "sha256-2macXa2pi5FebSrTIfSQbIiafNCXczNQEP+PFbFxylw=";
-     rev = "poco-${version}-release";
-   };
- 
+On nixos-unstable this problem does not exist, because squirrel-sql 4.6.0 supports up to JDK 20.

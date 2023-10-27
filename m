@@ -1,29 +1,32 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sops: Set `meta.mainProgram`
-Date: Fri, 27 Oct 2023 17:30:04 +0000
-Message-ID: <263822@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sops: set `meta.mainProgram`
+Date: Fri, 27 Oct 2023 17:30:05 +0000
+Message-ID: <263822.patch.7a5484df7c3b@nixpkgs.nixlore.dev>
+In-Reply-To: <263822@nixpkgs.nixlore.dev>
+References: <263822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263822/commits/7a5484df7c3b83c02a4fb98264a0d67b095add24
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Set `sops.meta.mainProgram`, allowing things like using `lib.getExe sops` to gets the path to the `sops` executable.
-
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This allows things like `lib.getExe sops` to get the path of the `sops`
+executable.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263822
-base-commit: b42ca6b9929287a03c0b306ec471d6a74042d635
+ pkgs/tools/security/sops/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/tools/security/sops/default.nix b/pkgs/tools/security/sops/default.nix
+index 6a1dc84fe11f..1c1b05897360 100644
+--- a/pkgs/tools/security/sops/default.nix
++++ b/pkgs/tools/security/sops/default.nix
+@@ -21,6 +21,7 @@ buildGoModule rec {
+     homepage = "https://github.com/getsops/sops";
+     description = "Simple and flexible tool for managing secrets";
+     changelog = "https://github.com/getsops/sops/blob/v${version}/CHANGELOG.rst";
++    mainProgram = "sops";
+     maintainers = [ maintainers.marsam ];
+     license = licenses.mpl20;
+   };

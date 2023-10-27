@@ -1,49 +1,27 @@
-From: "Mr-Andersen" <Mr-Andersen+github@cabal.run>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] squirrel-sql: Use jdk17 instead of jre
-Date: Fri, 27 Oct 2023 10:13:33 +0000
-Message-ID: <263758.patch.9e483b458b22@nixpkgs.nixlore.dev>
-In-Reply-To: <263758@nixpkgs.nixlore.dev>
-References: <263758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] treewide: rewrite stateVersion docs (again), clean up some stateVersion usages (again)
+Date: Fri, 27 Oct 2023 10:16:19 +0000
+Message-ID: <263744.rc1374363604@nixpkgs.nixlore.dev>
+In-Reply-To: <263744.rc1374328552@nixpkgs.nixlore.dev>
+References: <263744@nixpkgs.nixlore.dev> <263744.rc1374328552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263758/commits/9e483b458b220eb596680d9bcbe875a1df61e0d9
-X-GitHub-Login: Mr-Andersen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263744#discussion_r1374363604
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/database/squirrel-sql/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
+> @@ -121,22 +121,29 @@ in
+> [...]
+> +        Note that this generally only affects applications that can't upgrade their data automatically -
+> +        applications and services supporting automatic migrations will remain on latest versions when
+> +        you upgrade.
+> +
+> +        Most users should **never** change this value after the initial install, for any reason.
+> +
+> +        This value does **not** affect the Nixpkgs version your packages and OS are pulled from,
+> +        so changing it will **not** upgrade your system.
 
-diff --git a/pkgs/development/tools/database/squirrel-sql/default.nix b/pkgs/development/tools/database/squirrel-sql/default.nix
-index 0f866d5e5ae7..0f42e26d3eab 100644
---- a/pkgs/development/tools/database/squirrel-sql/default.nix
-+++ b/pkgs/development/tools/database/squirrel-sql/default.nix
-@@ -1,7 +1,7 @@
- # To enable specific database drivers, override this derivation and pass the
- # driver packages in the drivers argument (e.g. mysql_jdbc, postgresql_jdbc).
- { lib, stdenv, fetchurl, makeDesktopItem, makeWrapper, unzip
--, jre
-+, jdk17
- , drivers ? []
- }:
- stdenv.mkDerivation rec {
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ makeWrapper unzip ];
--  buildInputs = [ jre ];
-+  buildInputs = [ jdk17 ];
- 
-   unpackPhase = ''
-     runHook preUnpack
-@@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
-     done
-     makeWrapper $out/share/squirrel-sql/squirrel-sql.sh $out/bin/squirrel-sql \
-       --set CLASSPATH "$cp" \
--      --set JAVA_HOME "${jre}"
-+      --set JAVA_HOME "${jdk17}"
-     # Make sure above `CLASSPATH` gets picked up
-     substituteInPlace $out/share/squirrel-sql/squirrel-sql.sh --replace "-cp \"\$CP\"" "-cp \"\$CLASSPATH:\$CP\""
- 
+Yeah, that covers the fear issue sufficiently, I think.

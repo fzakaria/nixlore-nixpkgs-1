@@ -1,13 +1,13 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "paveloom" <paveloom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] qbittorrent: 4.5.5 -> 4.6.0 + other changes
-Date: Fri, 27 Oct 2023 09:00:16 +0000
-Message-ID: <263111.rc1374281152@nixpkgs.nixlore.dev>
-In-Reply-To: <263111.patch.42132a930e30@nixpkgs.nixlore.dev>
-References: <263111@nixpkgs.nixlore.dev> <263111.patch.42132a930e30@nixpkgs.nixlore.dev>
+Date: Fri, 27 Oct 2023 09:08:50 +0000
+Message-ID: <263111.rc1374291237@nixpkgs.nixlore.dev>
+In-Reply-To: <263111.rc1374281152@nixpkgs.nixlore.dev>
+References: <263111@nixpkgs.nixlore.dev> <263111.rc1374281152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263111#discussion_r1374281152
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263111#discussion_r1374291237
+X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +, trackerSearch ? true
 > +, python3 ? null
 
-surely py3 is available everywhere?
+Your point? This piece of code and an assert below ensure the `python3` input isn't `null` when `trackerSearch` is `true`. If `trackerSearch` is `false`, there is no need for `python3`.

@@ -1,43 +1,176 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/boot/systemd-boot: add UEFI Secure Boot via lanzaboote
-Date: Fri, 27 Oct 2023 06:33:53 +0000
-Message-ID: <263713@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/boot/systemd-boot: add UEFI Secure Boot via lanzaboote
+Date: Fri, 27 Oct 2023 06:33:54 +0000
+Message-ID: <263713.patch.131fdd983eaa@nixpkgs.nixlore.dev>
+In-Reply-To: <263713@nixpkgs.nixlore.dev>
+References: <263713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263713/commits/131fdd983eaad27989e000eb0035ad703d3257b6
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 This introduces a feature preview of UEFI Secure Boot via lanzaboote in nixpkgs.
-Depends on #263712 #231951 #263711.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263713
-base-commit: 6d4ef8fc2859c4998718b8747ff8eac60c07d6a2
+ .../boot/loader/systemd-boot/systemd-boot.nix | 113 +++++++++++++++++-
+ 1 file changed, 111 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
+index 6f0a62d0ea89..f5bcfd3041c5 100644
+--- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
++++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
+@@ -7,6 +7,10 @@ let
+ 
+   efi = config.boot.loader.efi;
+ 
++  fwupdForSecureBoot = config.services.fwupd.enable && cfg.secureBoot.enable;
++
++  lanzaboote-cross-uefi-stub = pkgs.pkgsCross."${config.boot.kernelPackage.stdenv.qemuArch}-uefi".lanzaboote-uefi-stub;
++
+   systemdBootBuilder = pkgs.substituteAll {
+     src = ./systemd-boot-builder.py;
+ 
+@@ -64,6 +68,31 @@ let
+     #!${pkgs.runtimeShell}
+     ${checkedSystemdBootBuilder} "$@"
+     ${cfg.extraInstallCommands}
++    '';
++
++  loaderSettingsFormat = pkgs.formats.keyValue {
++    mkKeyValue = k: v: if v == null then "" else
++    lib.generators.mkKeyValueDefault { } " " k v;
++  };
++
++  loaderConfigFile = loaderSettingsFormat.generate "loader.conf" {
++    timeout = config.boot.loader.timeout;
++    console-mode = cfg.consoleMode;
++    editor = cfg.editor;
++    default = "nixos-*";
++  };
++
++  finalLanzabooteBuilder = pkgs.writeShellScript "install-lanzaboote.sh" ''
++    export LANZABOOTE_STUB="${lanzaboote-cross-uefi-stub}/bin/lanzaboote_stub.efi"
++    ${cfg.secureBoot.package}/bin/lzbt install \
++      --systemd ${config.systemd.package} \
++      --systemd-boot-loader-config ${loaderConfigFile} \
++      --public-key ${cfg.secureBoot.publicKeyFile} \
++      --private-key ${cfg.secureBoot.privateKeyFile} \
++      --configuration-limit ${toString (if cfg.configurationLimit == null then 0 else cfg.configurationLimit)} \
++      ${efi.efiSysMountPoint} \
++      /nix/var/nix/profiles/system-*-link
++    ${cfg.extraInstallCommands}
+   '';
+ in {
+ 
+@@ -234,10 +263,42 @@ in {
+       '';
+     };
+ 
++    secureBoot = mkOption {
++      default = {};
++      type = types.submodule ({ config, ... }: {
++        options = {
++          enable = mkEnableOption "Lanzaboote's SecureBoot implementation";
++
++          pkiBundle = mkOption {
++            type = types.nullOr types.path;
++            description = "PKI bundle containing db, PK and KEK files";
++          };
++
++          publicKeyFile = mkOption {
++            type = types.path;
++            default = "${config.pkiBundle}/keys/db/db.pem";
++            description = "Public key to sign your boot files";
++          };
++
++          privateKeyFile = mkOption {
++            type = types.path;
++            default = "${config.pkiBundle}/keys/db/db.key";
++            description = "Private key to sign your boot files";
++          };
++
++          package = mkPackageOptionMD pkgs "lanzaboote-tool" { };
++        };
++      });
++    };
++
+   };
+ 
+   config = mkIf cfg.enable {
+     assertions = [
++      {
++        assertion = cfg.secureBoot.enable -> config.boot.bootspec.enable;
++        message = "Bootspec needs to be enabled to support SecureBoot";
++      }
+       {
+         assertion = (config.boot.kernelPackages.kernel.features or { efiBootStub = true; }) ? efiBootStub;
+         message = "This kernel does not support the EFI boot stub";
+@@ -267,6 +328,26 @@ in {
+         }
+       ]) (builtins.attrNames cfg.extraFiles);
+ 
++    warnings = lib.optional cfg.secureBoot.enable ''
++      You enabled Lanzaboote's experimental SecureBoot implementation.
++
++      This will not support all systemd-boot options for now, if you depend
++      critically on them, please send a PR or do not enable SecureBoot yet.
++
++      This is a feature preview of an implementation of SecureBoot in nixpkgs,
++      it is still experimental and can brick your machine in some circumstances,
++      e.g. missing Microsoft keys, broken firmware, etc.
++
++      This implementation only supports a private key reachable from a
++      disk path.
++
++      Multiple profiles are unsupported yet.
++
++      If you want to get rid of this warning, use the out of tree version for
++      the time being.
++    '';
++
++
+     boot.loader.grub.enable = mkDefault false;
+ 
+     boot.loader.supportsInitrdSecrets = true;
+@@ -295,9 +376,37 @@ in {
+       })
+     ];
+ 
+-    system = {
+-      build.installBootLoader = finalSystemdBootBuilder;
++    systemd.services.fwupd = lib.mkIf fwupdForSecureBoot {
++      # Tell fwupd to load its efi files from /run
++      environment.FWUPD_EFIAPPDIR = "/run/fwupd-efi";
++    };
+ 
++    systemd.services.fwupd-efi = lib.mkIf fwupdForSecureBoot {
++      description = "Sign fwupd EFI app";
++      # Exist with the lifetime of the fwupd service
++      wantedBy = [ "fwupd.service" ];
++      partOf = [ "fwupd.service" ];
++      before = [ "fwupd.service" ];
++      # Create runtime directory for signed efi app
++      serviceConfig = {
++        Type = "oneshot";
++        RemainAfterExit = true;
++        RuntimeDirectory = "fwupd-efi";
++      };
++      # Place the fwupd efi files in /run and sign them
++      script = ''
++        ln -sf ${config.services.fwupd.package.fwupd-efi}/libexec/fwupd/efi/fwupd*.efi /run/fwupd-efi/
++        ${pkgs.sbsigntool}/bin/sbsign --key '${cfg.privateKeyFile}' --cert '${cfg.publicKeyFile}' /run/fwupd-efi/fwupd*.efi
++      '';
++    };
++
++    services.fwupd.uefiCapsuleSettings = lib.mkIf fwupdForSecureBoot {
++      DisableShimForSecureBoot = true;
++    };
++
++
++    system = {
++      build.installBootLoader = if cfg.secureBoot.enable then finalLanzabooteBuilder else finalSystemdBootBuilder;
+       boot.loader.id = "systemd-boot";
+ 
+       requiredKernelConfig = with config.lib.kernelConfig; [

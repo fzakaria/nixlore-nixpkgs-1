@@ -1,19 +1,19 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] krita: 5.1.5 -> 5.2.0
-Date: Fri, 27 Oct 2023 17:06:32 +0000
-Message-ID: <261138.r1702024077@nixpkgs.nixlore.dev>
-In-Reply-To: <261138@nixpkgs.nixlore.dev>
-References: <261138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssh-audit: add test of audited configuration
+Date: Fri, 27 Oct 2023 17:11:14 +0000
+Message-ID: <261356.c1783246272@nixpkgs.nixlore.dev>
+In-Reply-To: <261356@nixpkgs.nixlore.dev>
+References: <261356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261138#pullrequestreview-1702024077
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261356#issuecomment-1783246272
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+All fixed. To fix it, I:
+* pushed @l0b0's last commit 4604ee59d054d4971db563717ecf85e24b1b4238, essentially undoing my broken work
+* re-did the merge, but correctly this time! :)
 
-Please clean up the argument and input lists as suggested.
-
-The easy way to retarget a PR to staging is to close this one and create a completely new PR.
+In this case I think it'd be inappropriate for _me_ to merge, so I'll leave this as is for now. Sorry for the confusion!

@@ -1,51 +1,41 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "vtuan10" <vtuan10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php.packages.box: 4.3.8 -> 4.5.0
-Date: Fri, 27 Oct 2023 16:41:32 +0000
-Message-ID: <263812.patch.d5ec2940779c@nixpkgs.nixlore.dev>
-In-Reply-To: <263812@nixpkgs.nixlore.dev>
-References: <263812@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] klipper-firmware: use gcc-arm-embedded-11
+Date: Fri, 27 Oct 2023 16:43:51 +0000
+Message-ID: <263813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263812/commits/d5ec2940779c0d9976e4fb245f6130677ef6740c
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263813
+X-GitHub-Login: vtuan10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/box/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## Description of changes
+Workaround for https://github.com/NixOS/nixpkgs/issues/263370
 
-diff --git a/pkgs/development/php-packages/box/default.nix b/pkgs/development/php-packages/box/default.nix
-index b1e447a4a7c7..fec3b438abbe 100644
---- a/pkgs/development/php-packages/box/default.nix
-+++ b/pkgs/development/php-packages/box/default.nix
-@@ -2,23 +2,23 @@
- 
- php.buildComposerProject (finalAttrs: {
-   pname = "box";
--  version = "4.3.8";
-+  version = "4.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "box-project";
-     repo = "box";
-     rev = finalAttrs.version;
--    hash = "sha256-v1J84nqaX36DrLLH5kld+8NIymqtt5/5nJWJNCBVFRE=";
-+    hash = "sha256-6icHXRxqre2RBIRoc3zfQnxGRHh2kIen2oLJ3eQjD/0=";
-   };
- 
--  vendorHash = "sha256-LWggAUBMKljxa7HNdJMqOD/sx3IWCOQSqbYEnGntjN0=";
-+  vendorHash = "sha256-n/F/il1u+3amSVf8fr0scZSkXuwxW43iq5F2XQJ3xfM=";
- 
-   meta = {
-     changelog = "https://github.com/box-project/box/releases/tag/${finalAttrs.version}";
-     description = "An application for building and managing Phars";
--    license = lib.licenses.mit;
-     homepage = "https://github.com/box-project/box";
--    maintainers = lib.teams.php.members;
-+    license = lib.licenses.mit;
-     mainProgram = "box";
-+    maintainers = lib.teams.php.members;
-   };
- })
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/263813
+base-commit: ccd110837b0e48de648d04cf598e38e26b8f7328

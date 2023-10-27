@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wolfssl: ASM/AES-NI/SP Math support; easier variant override
-Date: Fri, 27 Oct 2023 09:03:13 +0000
-Message-ID: <262594.c1782560194@nixpkgs.nixlore.dev>
-In-Reply-To: <262594@nixpkgs.nixlore.dev>
-References: <262594@nixpkgs.nixlore.dev>
+Subject: Re: nixos: GNOME Settings Power Mode doesn't do anything?
+Date: Fri, 27 Oct 2023 09:12:18 +0000
+Message-ID: <263008.c1782573166@nixpkgs.nixlore.dev>
+In-Reply-To: <263008@nixpkgs.nixlore.dev>
+References: <263008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262594#issuecomment-1782560194
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263008#issuecomment-1782573166
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, builds on Zen2 machine, fails on Zen4. I'll just take this upstream I guess.
+If the behavior I described is what happens to you (that is, if everything is working as intended), please close the issue.

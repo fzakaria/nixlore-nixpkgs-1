@@ -1,34 +1,31 @@
-From: "Hubble the Wolverine" <hubblethewolverine@gmail.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.fsspec: fix hash mismatch
-Date: Fri, 27 Oct 2023 09:31:52 +0000
-Message-ID: <263745.patch.0345d9eafb93@nixpkgs.nixlore.dev>
-In-Reply-To: <263745@nixpkgs.nixlore.dev>
-References: <263745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] treewide: rewrite stateVersion docs (again), clean up some stateVersion usages (again)
+Date: Fri, 27 Oct 2023 09:33:33 +0000
+Message-ID: <263744.rc1374319078@nixpkgs.nixlore.dev>
+In-Reply-To: <263744.rc1374305821@nixpkgs.nixlore.dev>
+References: <263744@nixpkgs.nixlore.dev> <263744.rc1374305821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263745/commits/0345d9eafb936fb239e0929a994bf4142b268a78
-X-GitHub-Login: the-furry-hubofeverything
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263744#discussion_r1374319078
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Introduced in #262753
+> diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
+> @@ -121,22 +121,29 @@ in
+> [...]
+> -        by this option.
+> +        This option defines the first version of NixOS you have installed on this particular machine,
+> +        and is used to maintain compatibility with data not managed by NixOS configuration (e.g. databases)
+> +        that was created by applications running on older NixOS versions.
+> +
+> +        For example, if NixOS version XX.YY ships with AwesomeDB version N by default, and is then
+> +        upgraded to version XX.YY+1, which ships AwesomeDB version N+1, the existing databases
+> +        may no longer be compatible, causing applications to fail, or even data loss.
 
-Maybe the package updated in place.
----
- pkgs/development/python-modules/fsspec/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+```suggestion
+        may no longer be compatible, causing applications to fail, or even lead to data loss.
+```
 
-diff --git a/pkgs/development/python-modules/fsspec/default.nix b/pkgs/development/python-modules/fsspec/default.nix
-index bad3f4a4795c..a90fe66a48cc 100644
---- a/pkgs/development/python-modules/fsspec/default.nix
-+++ b/pkgs/development/python-modules/fsspec/default.nix
-@@ -38,7 +38,7 @@ buildPythonPackage rec {
-     owner = "fsspec";
-     repo = "filesystem_spec";
-     rev = "refs/tags/${version}";
--    hash = "sha256-GVBF2ppyIEvC4rR9IF4gwsdc4fJe1xHS1CyJEwFuVGw=";
-+    hash = "sha256-cLkCQQbb/AakDSz1NTrVlHh8LdgoqtjX8OPT+Nb1NA4=";
-   };
- 
-   propagatedBuildInputs = [
+Without an active verb the second part does not mesh with the first.

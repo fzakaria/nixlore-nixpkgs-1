@@ -1,47 +1,44 @@
-From: "noisersup" <patryk@kwiatek.xyz>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ferretdb: 1.12.1 -> 1.13.0
-Date: Fri, 27 Oct 2023 12:44:55 +0000
-Message-ID: <263779.patch.0514b560d396@nixpkgs.nixlore.dev>
-In-Reply-To: <263779@nixpkgs.nixlore.dev>
-References: <263779@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] k3s: build with go_1_20
+Date: Fri, 27 Oct 2023 12:47:44 +0000
+Message-ID: <263780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263779/commits/0514b560d396f1347f4cf67c473e8e2233061320
-X-GitHub-Login: noisersup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263780
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nosql/ferretdb/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/servers/nosql/ferretdb/default.nix b/pkgs/servers/nosql/ferretdb/default.nix
-index 5f102f1c4162..4f683b83a571 100644
---- a/pkgs/servers/nosql/ferretdb/default.nix
-+++ b/pkgs/servers/nosql/ferretdb/default.nix
-@@ -6,13 +6,13 @@
- 
- buildGo121Module rec {
-   pname = "ferretdb";
--  version = "1.12.1";
-+  version = "1.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "FerretDB";
-     repo = "FerretDB";
-     rev = "v${version}";
--    hash = "sha256-3fLTiI13Mm+G6EEEOzCuJ9KVebCq5O54hyH6JiCRRL8=";
-+    hash = "sha256-D1iMYh76a9H38tiZWByuJZrABWfjQFCkyxtbtLM/DMw=";
-   };
- 
-   postPatch = ''
-@@ -20,7 +20,7 @@ buildGo121Module rec {
-     echo nixpkgs     > build/version/package.txt
-   '';
- 
--  vendorHash = "sha256-l45KFDpqprBWnsVRhOJkCWolZapArRvjUb52R5hc5zs=";
-+  vendorHash = "sha256-WrnACseWo+bLn0IJhGY/DFsrMFAyy7J02cjO4FvE2xA=";
- 
-   CGO_ENABLED = 0;
- 
+k3s upstream does not support go 1.21, so we're stuck on 1.20 for now.
+See the linked issue below for more info on that!
+
+Fixes #263580
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+      ```
+    $ nix build '.#k3s.passthru.tests.single-node' 
+    $ nix build '.#k3s_1_26.passthru.tests.single-node' 
+    $ nix build '.#k3s_1_25.passthru.tests.single-node' 
+      ```
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/263780
+base-commit: 7bdbf056239719d6fa5c716e3489f3d012018b63

@@ -1,54 +1,42 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python3Packages/rpi-gpio2: incompatible with gpiod
-Date: Fri, 27 Oct 2023 10:25:05 +0000
-Message-ID: <263759@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lenovo-legion: 0.0.5 -> 0.0.9
+Date: Fri, 27 Oct 2023 10:25:40 +0000
+Message-ID: <263760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263759
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263760
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-The version of rpi-gpio2 on nixos-unstable (as of 8efd5d1e283604f75a808a20e6cde0ef313d07d4) appears to be incompatible with the version of gpiod at the same point
+This update adds a root-less GUI, for more information see this issue: https://github.com/johnfanv2/LenovoLegionLinux/issues/61
 
-### Steps To Reproduce
-```
-$ nix-shell -p "python3.withPackages(p: [ p.rpi-gpio2 ])"
-(...)
-$ python3
-(...)
->>> from RPi import GPIO
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-  File "/nix/store/vdfycwbxj5704a2s6mcfg94f73wpqgjj-python3-3.11.5-env/lib/python3.11/site-packages/RPi/GPIO/__init__.py", line 8, in <module>
-    from RPi.core import\
-  File "/nix/store/vdfycwbxj5704a2s6mcfg94f73wpqgjj-python3-3.11.5-env/lib/python3.11/site-packages/RPi/core.py", line 59, in <module>
-    LOW  = gpiod.Line.ACTIVE_LOW
-           ^^^^^^^^^^
-AttributeError: module 'gpiod' has no attribute 'Line'. Did you mean: 'line'?
->>> 
-```
-### Expected behavior
-Load the module successfully
+## Things done
 
-### Notify maintainers
-
-/cc @onny @lopsided98
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.5.7, NixOS, 23.11 (Tapir), 23.11.19700101.dirty`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.1`
- - channels(root): `"nixos-20.03pre194293.2436c27541b"`
- - nixpkgs: `/home/aengelen/nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/263759
+GitHub: https://github.com/NixOS/nixpkgs/pull/263760
+base-commit: 30ead2cebbdaff32ea1884feb87c0c376b0395cf

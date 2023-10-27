@@ -1,40 +1,95 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] grpc: 1.57.0 -> 1.59.1
-Date: Fri, 27 Oct 2023 04:50:11 +0000
-Message-ID: <263700@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] grpc: 1.57.0 -> 1.59.1
+Date: Fri, 27 Oct 2023 04:50:12 +0000
+Message-ID: <263700.patch.f13d7609cfa0@nixpkgs.nixlore.dev>
+In-Reply-To: <263700@nixpkgs.nixlore.dev>
+References: <263700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263700/commits/f13d7609cfa0b87975cc76c2184cbaa484fe3855
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263700
-base-commit: 6ce6dd2b400dd76d478b12107b1d285a3a3d61c5
+ pkgs/development/libraries/grpc/default.nix | 27 ++++++++-------------
+ pkgs/top-level/all-packages.nix             |  4 +--
+ 2 files changed, 12 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/development/libraries/grpc/default.nix b/pkgs/development/libraries/grpc/default.nix
+index 0532907ac153..5569f99adbe2 100644
+--- a/pkgs/development/libraries/grpc/default.nix
++++ b/pkgs/development/libraries/grpc/default.nix
+@@ -21,7 +21,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "grpc";
+-  version = "1.57.0"; # N.B: if you change this, please update:
++  version = "1.59.1"; # N.B: if you change this, please update:
+     # pythonPackages.grpcio-tools
+     # pythonPackages.grpcio-status
+ 
+@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
+     owner = "grpc";
+     repo = "grpc";
+     rev = "v${version}";
+-    hash = "sha256-ZPhPi4ODAAohCySVKeypaDID4ZUXvnfidOGK5EMXvh4=";
++    hash = "sha256-4bou7oFQOgyxjFqJdmiFT8xEMCsOap9v34W6SPrT4WQ=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -37,14 +37,8 @@ stdenv.mkDerivation rec {
+     (fetchpatch {
+       # armv6l support, https://github.com/grpc/grpc/pull/21341
+       name = "grpc-link-libatomic.patch";
+-      url = "https://github.com/lopsided98/grpc/commit/164f55260262c816e19cd2c41b564486097d62fe.patch";
+-      hash = "sha256-d6kMyjL5ZnEnEz4XZfRgXJBH53gp1r7q1tlwh+HM6+Y=";
+-    })
+-    # Fix generated CMake config file
+-    # FIXME: remove when merged
+-    (fetchpatch {
+-      url = "https://github.com/grpc/grpc/pull/33361/commits/117dc80eb43021dd5619023ef6d02d0d6ec7ae7a.patch";
+-      hash = "sha256-VBk3ZD5h9uOQVN0st+quUQK/wXqvfFNk8G8AN4f2MQo=";
++      url = "https://github.com/lopsided98/grpc/commit/a9b917666234f5665c347123d699055d8c2537b2.patch";
++      hash = "sha256-Lm0GQsz/UjBbXXEE14lT0dcRzVmCKycrlrdBJj+KLu8=";
+     })
+   ];
+ 
+@@ -94,13 +88,12 @@ stdenv.mkDerivation rec {
+     export LD_LIBRARY_PATH=$(pwd)''${LD_LIBRARY_PATH:+:}$LD_LIBRARY_PATH
+   '';
+ 
+-  env.NIX_CFLAGS_COMPILE = lib.concatStringsSep " " (
+-    lib.optionals stdenv.cc.isClang [
+-      "-Wno-error=unknown-warning-option"
+-    ] ++ lib.optionals stdenv.isAarch64 [
+-      "-Wno-error=format-security"
+-    ]
+-  );
++  env.NIX_CFLAGS_COMPILE = toString ([
++    "-Wno-error"
++  ] ++ lib.optionals stdenv.isDarwin [
++    # Workaround for https://github.com/llvm/llvm-project/issues/48757
++    "-Wno-elaborated-enum-base"
++  ]);
+ 
+   enableParallelBuilds = true;
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 23f2e286a72c..ccaa668e9644 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21792,10 +21792,10 @@ with pkgs;
+ 
+   grilo-plugins = callPackage ../development/libraries/grilo-plugins { };
+ 
+-  grpc = callPackage ../development/libraries/grpc {
++  grpc = darwin.apple_sdk_11_0.callPackage ../development/libraries/grpc {
+     stdenv = if (stdenv.isDarwin && stdenv.isx86_64) then
+       # Work around Clang check for 10.13 when using aligned allocations with C++17.
+-      stdenv.override (old: {
++      darwin.apple_sdk_11_0.stdenv.override (old: {
+         hostPlatform = old.hostPlatform // { darwinMinVersion = "10.13"; };
+         buildPlatform = old.buildPlatform // { darwinMinVersion = "10.13"; };
+         targetPlatform = old.targetPlatform // { darwinMinVersion = "10.13"; };

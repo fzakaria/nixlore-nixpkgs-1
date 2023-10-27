@@ -1,56 +1,46 @@
-From: "miallo" <miallo@users.noreply.github.com>
+From: "linyinfeng" <linyinfeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: arandr broken in nixos-unstable
-Date: Fri, 27 Oct 2023 10:28:55 +0000
-Message-ID: <263761@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/iproute2: use rt_tables.d to avoid IFD
+Date: Fri, 27 Oct 2023 10:30:07 +0000
+Message-ID: <263762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263761
-X-GitHub-Login: miallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263762
+X-GitHub-Login: linyinfeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-the shipped version 0.1.10 of arandr is incompatible with Python 3.11. A fix for this is in arandr version 0.1.11
+## Description of changes
 
-This bug report is mainly there, so others looking for this bug will have an easier time finding it. Open MRs fixing it are https://github.com/NixOS/nixpkgs/pull/243463 and https://github.com/NixOS/nixpkgs/pull/263632
+An alternative to #242453 .
 
-### Steps To Reproduce
-```console
-> python3 --version
-Python 3.11.5
-> arandr --version
-Traceback (most recent call last):
-  File "/nix/store/31fva7xfs324zblzgh3sk392m0dhn8ga-arandr-0.1.10/bin/..arandr-wrapped-wrapped", line 42, in <module>
-    from screenlayout.gui import main
-  File "/nix/store/31fva7xfs324zblzgh3sk392m0dhn8ga-arandr-0.1.10/lib/python3.11/site-packages/screenlayout/gui.py", line 76, in <module>
-    class Application:
-  File "/nix/store/31fva7xfs324zblzgh3sk392m0dhn8ga-arandr-0.1.10/lib/python3.11/site-packages/screenlayout/gui.py", line 185, in Application
-    @actioncallback
-     ^^^^^^^^^^^^^^
-  File "/nix/store/31fva7xfs324zblzgh3sk392m0dhn8ga-arandr-0.1.10/lib/python3.11/site-packages/screenlayout/gui.py", line 48, in actioncallback
-    argnames = inspect.getargspec(function)[0]
-               ^^^^^^^^^^^^^^^^^^
-AttributeError: module 'inspect' has no attribute 'getargspec'. Did you mean: 'getargs'?
-```
-### Expected behavior
-arandr should be able to start
+Just put the content of `rttablesExtraConfig` in `/etc/iproute2/rt_tables.d/nixos.conf` to avoid using `fileContents`, which causes import from derivation.
 
-### Notify maintainers
-@domenkozar
+Files in `rt_tables.d` will be loaded after `${pkgs.iproute2}/lib/iproute2/rt_tables` or `/etc/iproute2/rt_tables` (take precedence if exists).
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.5.7, NixOS, 23.11 (Tapir), 23.11.20231027.3065bed`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.1`
- - channels(root): `"nixos-23.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/263761
+GitHub: https://github.com/NixOS/nixpkgs/pull/263762
+base-commit: 7c2ff7ad03cf6d0b7da69eb3c50130c7e50b969c

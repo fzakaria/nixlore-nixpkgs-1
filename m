@@ -1,15 +1,29 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] espup: 0.6.1 -> 0.7.0
-Date: Fri, 27 Oct 2023 09:21:41 +0000
-Message-ID: <263653.merged.1698398501@nixpkgs.nixlore.dev>
-In-Reply-To: <263653@nixpkgs.nixlore.dev>
-References: <263653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] treewide: rewrite stateVersion docs (again), clean up some stateVersion usages (again)
+Date: Fri, 27 Oct 2023 09:21:51 +0000
+Message-ID: <263744.rc1374305821@nixpkgs.nixlore.dev>
+In-Reply-To: <263744.patch.424b0cefa44c@nixpkgs.nixlore.dev>
+References: <263744@nixpkgs.nixlore.dev> <263744.patch.424b0cefa44c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263653
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263744#discussion_r1374305821
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9fb9de9de6865454786b2f129c0e6e0e0168a53c.
+> diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
+> @@ -121,22 +121,29 @@ in
+> [...]
+> -        by this option.
+> +        This option defines the first version of NixOS you have installed on this particular machine,
+> +        and is used to maintain compatibility with data not managed by NixOS configuration (e.g. databases)
+> +        that was created by applications running on older NixOS versions.
+> +
+> +        For example, if NixOS version XX.YY ships with AwesomeDB version N by default, and is then
+> +        upgraded to version XX.YY+1, which ships AwesomeDB version N+1, the existing databases
+> +        may no longer be compatible, causing applications to fail, or even data loss.
+
+```suggestion
+        may no longer be compatible, causing application failure or even data loss.
+```

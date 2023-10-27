@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "vancluever" <vancluever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: udiskie
-Date: Fri, 27 Oct 2023 03:28:08 +0000
-Message-ID: <263506.closed.1698377288@nixpkgs.nixlore.dev>
-In-Reply-To: <263506@nixpkgs.nixlore.dev>
-References: <263506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.keyutils: fix build
+Date: Fri, 27 Oct 2023 04:05:29 +0000
+Message-ID: <263500.c1782256589@nixpkgs.nixlore.dev>
+In-Reply-To: <263500@nixpkgs.nixlore.dev>
+References: <263500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263506
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263500#issuecomment-1782256589
+X-GitHub-Login: vancluever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@dotlambda @mweinelt thanks for the reviews/merge!

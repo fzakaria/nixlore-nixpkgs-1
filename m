@@ -1,15 +1,15 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] bazel_6: 6.3.2 -> 6.4.0
-Date: Fri, 27 Oct 2023 06:30:57 +0000
-Message-ID: <262238.c1782371226@nixpkgs.nixlore.dev>
-In-Reply-To: <262238@nixpkgs.nixlore.dev>
-References: <262238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.pysequoia: 0.1.14 -> 0.1.20
+Date: Fri, 27 Oct 2023 06:44:25 +0000
+Message-ID: <262091.c1782384656@nixpkgs.nixlore.dev>
+In-Reply-To: <262091@nixpkgs.nixlore.dev>
+References: <262091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262238#issuecomment-1782371226
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262091#issuecomment-1782384656
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, that's what I see too. Let me try to resolve this problem in a different way - I'll downgrade go to 1.20 for envoy.
+Couldn't find a way to fix the darwin build, so I marked it as broken on darwin.

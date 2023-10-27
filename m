@@ -1,19 +1,15 @@
-From: "twitchyliquid64" <twitchyliquid64@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: disable log upload by default
-Date: Fri, 27 Oct 2023 07:02:29 +0000
-Message-ID: <263717.r1701113969@nixpkgs.nixlore.dev>
-In-Reply-To: <263717@nixpkgs.nixlore.dev>
-References: <263717@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_lib.systems.inspect:_isEfi_=E2=86=92_hasEfi_ren?= =?utf-8?q?ame?=
+Date: Fri, 27 Oct 2023 07:04:08 +0000
+Message-ID: <263711.r1701116880@nixpkgs.nixlore.dev>
+In-Reply-To: <263711@nixpkgs.nixlore.dev>
+References: <263711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263717#pullrequestreview-1701113969
-X-GitHub-Login: twitchyliquid64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263711#pullrequestreview-1701116880
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Love this option! 
-
-Thoughts on this being default off to mirror the configuration/expectations for other Tailscale packages? I would say people tend to expect support from Tailscale when using Tailscale.
+This might be missing some context. Maybe the EFI topic should also be explained in doc/stdenv/platform-notes.chapter.md (not sure if there's a better place)

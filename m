@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "stack smashing detected" since recent 23.05 upstream change when entering nix-shell with buildFHSUserEnv
-Date: Fri, 27 Oct 2023 08:48:48 +0000
-Message-ID: <262080.c1782539825@nixpkgs.nixlore.dev>
-In-Reply-To: <262080@nixpkgs.nixlore.dev>
-References: <262080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neomutt: 20230517 -> 20231103
+Date: Fri, 27 Oct 2023 08:56:51 +0000
+Message-ID: <262271.c1782551185@nixpkgs.nixlore.dev>
+In-Reply-To: <262271@nixpkgs.nixlore.dev>
+References: <262271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262080#issuecomment-1782539825
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262271#issuecomment-1782551185
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/stack-smashing-detected-packaging-woes/32521/13
+Thanks for testing @RaitoBezarius, much appreciated! Can you link to an issue that was raised here or upstream? Might be helpful to get more context on the regression you are observing with neomutt and large mailboxes.

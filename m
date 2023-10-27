@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wolfssl: ASM/AES-NI/SP Math support; easier variant override
-Date: Fri, 27 Oct 2023 09:41:37 +0000
-Message-ID: <262594.c1782614521@nixpkgs.nixlore.dev>
-In-Reply-To: <262594@nixpkgs.nixlore.dev>
-References: <262594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.anthropic: 0.3.13 -> 0.5.0
+Date: Fri, 27 Oct 2023 10:26:50 +0000
+Message-ID: <262703.merged.1698402410@nixpkgs.nixlore.dev>
+In-Reply-To: <262703@nixpkgs.nixlore.dev>
+References: <262703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262594#issuecomment-1782614521
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262703
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nvm, it's a WSL issue.
+Merged into master as 6023971dc79a5ad4013eb9cfc112a8e1687c82e0.

@@ -1,52 +1,36 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/48] stdenv and base packages: fix with __structuredAttrs enabled
-Date: Fri, 27 Oct 2023 11:33:53 +0000
-Message-ID: <263773@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/48] glibcLocales: move to env
+Date: Fri, 27 Oct 2023 11:33:54 +0000
+Message-ID: <263773.patch.cbbe29dfa124@nixpkgs.nixlore.dev>
+In-Reply-To: <263773@nixpkgs.nixlore.dev>
+References: <263773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263773/commits/cbbe29dfa124bc40b7b6010c70bcaad51eeabd6c
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This fixes stdenv with `__structuredAttrs` enabled.
-
-Test build:
-```
-nix-build -E 'with import ./. { config.structuredAttrsByDefault = true; }; hello'
-```
-* `makeFlags` is a bash array and cannot be appended to as done in glibc's `preConfigure`.
-* env vars may only be strings and have to be in `env` to be exported
-* substituteAll only reads and substitutes exported variables
-
-This is the first part of a number of PRs that intend to make nixpkgs forward-compatible with `__structuredAttrs` enabled globally.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263773
-base-commit: 54ae56720020575886dce1acbbb18e8028bb54f0
+ pkgs/development/libraries/glibc/locales.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/glibc/locales.nix b/pkgs/development/libraries/glibc/locales.nix
+index eddeb5e3ec4b..035750e8168d 100644
+--- a/pkgs/development/libraries/glibc/locales.nix
++++ b/pkgs/development/libraries/glibc/locales.nix
+@@ -19,11 +19,9 @@
+ 
+   outputs = [ "out" ];
+ 
+-  LOCALEDEF_FLAGS = [
+-    (if stdenv.hostPlatform.isLittleEndian
++  env.LOCALEDEF_FLAGS = if stdenv.hostPlatform.isLittleEndian
+     then "--little-endian"
+-    else "--big-endian")
+-  ];
++    else "--big-endian";
+ 
+   preBuild = (previousAttrs.preBuild or "") + ''
+       # Awful hack: `localedef' doesn't allow the path to `locale-archive'

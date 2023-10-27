@@ -1,24 +1,33 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] systemd-stage-1: No longer experimental
-Date: Fri, 27 Oct 2023 20:48:02 +0000
-Message-ID: <263849@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systemd-stage-1: No longer experimental
+Date: Fri, 27 Oct 2023 20:48:03 +0000
+Message-ID: <263849.patch.a9066322451f@nixpkgs.nixlore.dev>
+In-Reply-To: <263849@nixpkgs.nixlore.dev>
+References: <263849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263849/commits/a9066322451ff6ec4cbdc81db6b6cb3b244b604f
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I really want systemd initrd to be unmarked as experimental before 23.11. To do that, these need to be merged:
-
-- https://github.com/NixOS/nixpkgs/pull/262583
-- https://github.com/NixOS/nixpkgs/pull/262854
-- https://github.com/NixOS/nixpkgs/pull/263033
-- https://github.com/NixOS/nixpkgs/pull/227633
-
-The only remaining work after those is figuring out why one test fails in [the iscsi/multipath PR](https://github.com/NixOS/nixpkgs/pull/263417), and implementing `extraFiles` (which as far as I can tell is only used by `system/boot/uvesafb.nix`)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263849
-base-commit: 251b8dce73586014fea77f8e5286c3030702e417
+ nixos/modules/system/boot/systemd/initrd.nix | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
+index 175e757cbbb6..b0df4ce72ec4 100644
+--- a/nixos/modules/system/boot/systemd/initrd.nix
++++ b/nixos/modules/system/boot/systemd/initrd.nix
+@@ -128,10 +128,6 @@ in {
+         stage 2 counterparts such as {option}`systemd.services`,
+         except that `restartTriggers` and `reloadTriggers` are not
+         supported.
+-
+-        Note: This is experimental. Some of the `boot.initrd` options
+-        are not supported when this is enabled, and the options under
+-        `boot.initrd.systemd` are subject to change.
+       '';
+     };
+ 

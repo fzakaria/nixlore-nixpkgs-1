@@ -1,17 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphene: disable broken NEON support on armv7l-linux
-Date: Fri, 27 Oct 2023 23:55:44 +0000
-Message-ID: <263817.r1702649207@nixpkgs.nixlore.dev>
-In-Reply-To: <263817@nixpkgs.nixlore.dev>
-References: <263817@nixpkgs.nixlore.dev>
+Subject: Re: python31xPackages.polars is broken
+Date: Fri, 27 Oct 2023 23:58:29 +0000
+Message-ID: <263799.c1783622476@nixpkgs.nixlore.dev>
+In-Reply-To: <263799@nixpkgs.nixlore.dev>
+References: <263799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263817#pullrequestreview-1702649207
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263799#issuecomment-1783622476
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+NixOS/Linux only, don't use Darwin at all currently.  (Sorry, I meant to post `nix-info` output.)

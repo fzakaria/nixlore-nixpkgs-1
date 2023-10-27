@@ -1,44 +1,58 @@
-From: "charmoniumQ" <charmoniumQ@users.noreply.github.com>
+From: "Samuel Grayson" <sam@samgrayson.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rr: 5.6.0 -> 5.7.0
-Date: Fri, 27 Oct 2023 18:19:16 +0000
-Message-ID: <263829@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rr: 5.6.0 -> 5.7.0
+Date: Fri, 27 Oct 2023 18:19:17 +0000
+Message-ID: <263829.patch.073fd77f8f50@nixpkgs.nixlore.dev>
+In-Reply-To: <263829@nixpkgs.nixlore.dev>
+References: <263829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263829/commits/073fd77f8f500849f67ab19f353d1f9135940145
 X-GitHub-Login: charmoniumQ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- [Changelog](https://github.com/rr-debugger/rr/releases/tag/5.7.0)
-
-Most notable for users, 5.7.0 supports more syscalls than 5.6.0, such as `prctl`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263829
-base-commit: 3e8e17821822ef190d72db3a612ea9be5a441ca9
+ pkgs/development/tools/analysis/rr/default.nix | 14 ++++----------
+ 1 file changed, 4 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/tools/analysis/rr/default.nix b/pkgs/development/tools/analysis/rr/default.nix
+index da180f0d4b7a..152a2d579aa6 100644
+--- a/pkgs/development/tools/analysis/rr/default.nix
++++ b/pkgs/development/tools/analysis/rr/default.nix
+@@ -3,23 +3,17 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "5.6.0";
++  version = "5.7.0";
+   pname = "rr";
+ 
+   src = fetchFromGitHub {
+     owner = "mozilla";
+     repo = "rr";
+     rev = version;
+-    sha256 = "H39HPkAQGubXVQV3jCpH4Pz+7Q9n03PrS70utk7Tt2k=";
++    hash = "sha256-n1Jbhr77bI0AXncY/RquNVSwwnnAXt31RmKtAa1/oHg=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "fix-flexible-array-member.patch";
+-      url = "https://github.com/rr-debugger/rr/commit/2979c60ef8bbf7c940afd90172ddc5d8863f766e.diff";
+-      sha256 = "cmdCJetQr3ELPOyWl37h1fGfG/xvaiJpywxIAnqb5YY=";
+-    })
+-  ];
++  patches = [ ];
+ 
+   postPatch = ''
+     substituteInPlace src/Command.cc --replace '_BSD_SOURCE' '_DEFAULT_SOURCE'
+@@ -53,7 +47,7 @@ stdenv.mkDerivation rec {
+   hardeningDisable = [ "fortify" ];
+ 
+   # FIXME
+-  #doCheck = true;
++  doCheck = false;
+ 
+   preCheck = "export HOME=$TMPDIR";
+ 

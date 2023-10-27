@@ -1,13 +1,13 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cloudflared: use go 1.20, 1.21 is too new
-Date: Fri, 27 Oct 2023 20:02:42 +0000
-Message-ID: <263841.rc1374996861@nixpkgs.nixlore.dev>
-In-Reply-To: <263841@nixpkgs.nixlore.dev>
-References: <263841@nixpkgs.nixlore.dev>
+Date: Fri, 27 Oct 2023 20:08:03 +0000
+Message-ID: <263841.rc1375001413@nixpkgs.nixlore.dev>
+In-Reply-To: <263841.rc1374996861@nixpkgs.nixlore.dev>
+References: <263841@nixpkgs.nixlore.dev> <263841.rc1374996861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263841#discussion_r1374996861
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263841#discussion_r1375001413
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 > -, buildGoModule
 > +, buildGo120Module # https://github.com/cloudflare/cloudflared/issues/1054
 
-I think preferred way, is to override in all-packages.nix
-
-this is also preferred way post migration to by-name package location https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name#changing-implicit-attribute-defaults
+Fixed!

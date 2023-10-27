@@ -1,15 +1,15 @@
 From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] elmPackages.elm-graphql: init at 4.3.1
-Date: Fri, 27 Oct 2023 13:08:26 +0000
-Message-ID: <263641.merged.1698412106@nixpkgs.nixlore.dev>
+Date: Fri, 27 Oct 2023 13:09:20 +0000
+Message-ID: <263641.c1782890496@nixpkgs.nixlore.dev>
 In-Reply-To: <263641@nixpkgs.nixlore.dev>
 References: <263641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263641#issuecomment-1782890496
 X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 904af2d8f7d28c7dbcef161a8d239db9e344e98e.
+Thanks a lot @PedroHLC. Great contribution!

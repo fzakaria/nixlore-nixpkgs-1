@@ -1,17 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ciferkey" <ciferkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] monophony: init at 2.3.0
-Date: Fri, 27 Oct 2023 21:10:05 +0000
-Message-ID: <263242.r1702543444@nixpkgs.nixlore.dev>
-In-Reply-To: <263242@nixpkgs.nixlore.dev>
-References: <263242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocket-casts: 0.6.0 -> 0.7.0
+Date: Fri, 27 Oct 2023 21:14:19 +0000
+Message-ID: <263364.c1783519424@nixpkgs.nixlore.dev>
+In-Reply-To: <263364@nixpkgs.nixlore.dev>
+References: <263364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263242#pullrequestreview-1702543444
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263364#issuecomment-1783519424
+X-GitHub-Login: ciferkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Ah excellent. When I use nixpkgs search it doesn't come up. Good thing it exists though.
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Does it make sense to change this to use `electron_27` or to just keep it with `electron`?

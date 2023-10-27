@@ -1,19 +1,15 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] verible: 0.0.3410 -> 0.0.3428
-Date: Fri, 27 Oct 2023 06:34:27 +0000
-Message-ID: <263707.r1701081832@nixpkgs.nixlore.dev>
-In-Reply-To: <263707@nixpkgs.nixlore.dev>
-References: <263707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg-server: 21.1.8 -> 21.1.9
+Date: Fri, 27 Oct 2023 06:34:32 +0000
+Message-ID: <263689.c1782374503@nixpkgs.nixlore.dev>
+In-Reply-To: <263689@nixpkgs.nixlore.dev>
+References: <263689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263707#pullrequestreview-1701081832
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263689#issuecomment-1782374503
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Builds & runs on x86_64-linux.
-
-Reviewed-by: newAM <newAM@users.noreply.github.com>
+-ati is for hardware that predates -amdgpu, though `modesetting` should cover at least most of that (except maybe very old Rage cards).

@@ -1,42 +1,66 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "Ulrik Strid" <ulrik.strid@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lenovo-legion: 0.0.5 -> 0.0.9
-Date: Fri, 27 Oct 2023 10:25:40 +0000
-Message-ID: <263760@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lenovo-legion: 0.0.5 -> 0.0.9
+Date: Fri, 27 Oct 2023 10:25:41 +0000
+Message-ID: <263760.patch.64b547c87d1f@nixpkgs.nixlore.dev>
+In-Reply-To: <263760@nixpkgs.nixlore.dev>
+References: <263760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263760/commits/64b547c87d1f6accaf7940f939cfd0b40e1758a5
 X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This update adds a root-less GUI, for more information see this issue: https://github.com/johnfanv2/LenovoLegionLinux/issues/61
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263760
-base-commit: 30ead2cebbdaff32ea1884feb87c0c376b0395cf
+ pkgs/os-specific/linux/lenovo-legion/app.nix | 21 +++++++++++++-------
+ 1 file changed, 14 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/lenovo-legion/app.nix b/pkgs/os-specific/linux/lenovo-legion/app.nix
+index fe5535eea8db..a409ad2fbf4d 100644
+--- a/pkgs/os-specific/linux/lenovo-legion/app.nix
++++ b/pkgs/os-specific/linux/lenovo-legion/app.nix
+@@ -2,13 +2,13 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "lenovo-legion-app";
+-  version = "0.0.5";
++  version = "0.0.9";
+ 
+   src = fetchFromGitHub {
+     owner = "johnfanv2";
+     repo = "LenovoLegionLinux";
+-    rev = "v${version}-prerelease";
+-    sha256 = "sha256-s4JFFmawokdC4qoqNvZDhuJSinhQ3YKSIfAYi79VTTA=";
++    rev = "v${version}-prerelese";
++    hash = "sha256-P4vqzNX2nF4LnoQDOV8WEiXAICQCyjj9xPpFNvMu93k=";
+   };
+ 
+   sourceRoot = "${src.name}/python/legion_linux";
+@@ -19,15 +19,22 @@ python3.pkgs.buildPythonApplication rec {
+     pyqt5
+     argcomplete
+     pyyaml
++    darkdetect
+     xorg.libxcb
+     libsForQt5.qtbase
+   ];
+ 
+-  postInstall = ''
+-    cp -r ./{legion.py,legion_cli.py,legion_gui.py} $out/${python3.sitePackages}
+-    cp ./legion_logo.png $out/${python3.sitePackages}/legion_logo.png
++  postPatch = ''
++    substituteInPlace ./setup.cfg \
++      --replace "_VERSION" "${version}"
++    substituteInPlace ../../extra/service/fancurve-set \
++      --replace "FOLDER=/etc/legion_linux/" "FOLDER=$out/share/legion_linux"
++    substituteInPlace ./legion_linux/legion.py \
++      --replace "/etc/legion_linux" "$out/share/legion_linux"
++  '';
+ 
+-    rm -rf $out/data
++  postInstall = ''
++    cp ./legion_linux/legion_logo.png $out/${python3.sitePackages}/legion_logo.png
+   '';
+ 
+   dontWrapQtApps = true;

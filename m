@@ -1,17 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] curl: fix build failures due to needing to propagate frameworks
-Date: Fri, 27 Oct 2023 11:54:28 +0000
-Message-ID: <263598.c1782786698@nixpkgs.nixlore.dev>
-In-Reply-To: <263598@nixpkgs.nixlore.dev>
-References: <263598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weechat: 4.1.0 -> 4.1.1
+Date: Fri, 27 Oct 2023 12:00:15 +0000
+Message-ID: <263742.merged.1698408015@nixpkgs.nixlore.dev>
+In-Reply-To: <263742@nixpkgs.nixlore.dev>
+References: <263742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263598#issuecomment-1782786698
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263742
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> FYI, the [builds](https://hydra.nixos.org/eval/1801013) happening for several hours on Hydra already use the first version of this PR, but there won't be that much done yet today, so trashing those builds won't be a real issue.
-
-The changes have been in the adapter, which affects three packages. The core change of propagating the build inputs from curl hasn’t changed, so unless something happens to drastically change or drop 028534b7d43b40e6f82e45d0b850164803c10959, there shouldn’t be much in the way of rebuilds once this gets merged.
+Merged into master as 2ca7c1c8a6a7d58deadf6f6202fbe6ffb06eb521.

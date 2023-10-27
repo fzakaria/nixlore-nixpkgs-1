@@ -1,27 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qbittorrent: 4.5.5 -> 4.6.0 + other changes
-Date: Fri, 27 Oct 2023 11:34:32 +0000
-Message-ID: <263111.rc1374443289@nixpkgs.nixlore.dev>
-In-Reply-To: <263111.rc1374281152@nixpkgs.nixlore.dev>
-References: <263111@nixpkgs.nixlore.dev> <263111.rc1374281152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] system-path: Deprecate `environment.defaultPackages` option
+Date: Fri, 27 Oct 2023 11:47:21 +0000
+Message-ID: <263295.c1782777619@nixpkgs.nixlore.dev>
+In-Reply-To: <263295@nixpkgs.nixlore.dev>
+References: <263295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263111#discussion_r1374443289
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263295#issuecomment-1782777619
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/p2p/qbittorrent/default.nix b/pkgs/applications/networking/p2p/qbittorrent/default.nix
-> @@ -1,58 +1,91 @@
-> [...]
-> +, wrapQtAppsHook
-> +
-> +, guiSupport ? true
-> +, dbus ? null
-> +, qtwayland
-> +
-> +, trackerSearch ? true
-> +, python3 ? null
-
-the ` ? null` is superfluous since `callPackage` will ensure it's always provided as py3 is available on all systems. You can still call it with `python3 = null;` if you want (I'm not sure why, but that's a different issue).
+As I mentioned [here](https://github.com/NixOS/nixpkgs/issues/263289#issuecomment-1779095900), the original idea behind `defaultPackages` was to gradually absorb things from `requiredPackages` one by one (checking that things do not break without them), allowing for them to be disabled by overriding `defaultPackages` and at the same time not breaking peoples setup (because they are still there by default).

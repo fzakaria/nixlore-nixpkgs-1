@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "matrss" <matrss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fwupd: make auto-refresh run (and work)
-Date: Fri, 27 Oct 2023 19:13:24 +0000
-Message-ID: <261993.c1783388353@nixpkgs.nixlore.dev>
-In-Reply-To: <261993@nixpkgs.nixlore.dev>
-References: <261993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/paperless: set PAPERLESS_SECRET_KEY
+Date: Fri, 27 Oct 2023 19:13:43 +0000
+Message-ID: <261867.c1783388707@nixpkgs.nixlore.dev>
+In-Reply-To: <261867@nixpkgs.nixlore.dev>
+References: <261867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261993#issuecomment-1783388353
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261867#issuecomment-1783388707
+X-GitHub-Login: matrss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cc: @georgewhewell
+No changes in the content, I just squashed the 2 commits together.

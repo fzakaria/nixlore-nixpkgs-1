@@ -1,52 +1,35 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/48] libkrb5: fix shell quoting
-Date: Fri, 27 Oct 2023 11:34:04 +0000
-Message-ID: <263773.patch.44216e87ffbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/48] unbound: fix for structuredAttrs
+Date: Fri, 27 Oct 2023 11:34:05 +0000
+Message-ID: <263773.patch.c2414bba556d@nixpkgs.nixlore.dev>
 In-Reply-To: <263773@nixpkgs.nixlore.dev>
 References: <263773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263773/commits/44216e87ffbe2986d7b48fb3a031c02d12498c3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263773/commits/c2414bba556d0b609319ad1fe7b5dc3dbbeeccd5
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/kerberos/krb5.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/unbound/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/kerberos/krb5.nix b/pkgs/development/libraries/kerberos/krb5.nix
-index 08d0ffae8f9d..7e51355db169 100644
---- a/pkgs/development/libraries/kerberos/krb5.nix
-+++ b/pkgs/development/libraries/kerberos/krb5.nix
-@@ -63,6 +63,10 @@ stdenv.mkDerivation rec {
-   postPatch = ''
-     substituteInPlace config/shlib.conf \
-         --replace "'ld " "'${stdenv.cc.targetPrefix}ld "
-+
-+    if [ -z "$__structuredAttrs" ]; then
-+      libFolders=(''${libFolders[*]})
-+    fi
-   '';
- 
-   libFolders = [ "util" "include" "lib" "build-tools" ];
-@@ -71,7 +75,7 @@ stdenv.mkDerivation rec {
-     runHook preBuild
- 
-     MAKE="make -j $NIX_BUILD_CORES"
--    for folder in $libFolders; do
-+    for folder in "''${libFolders[@]}"; do
-       $MAKE -C $folder
-     done
- 
-@@ -83,7 +87,8 @@ stdenv.mkDerivation rec {
- 
-     mkdir -p "$out"/{bin,sbin,lib/pkgconfig,share/{et,man/man1}} \
-       "$dev"/include/{gssapi,gssrpc,kadm5,krb5}
--    for folder in $libFolders; do
-+
-+    for folder in "''${libFolders[@]}"; do
-       $MAKE -C $folder install
-     done
- 
+diff --git a/pkgs/tools/networking/unbound/default.nix b/pkgs/tools/networking/unbound/default.nix
+index a1a908340003..302f8cca0b33 100644
+--- a/pkgs/tools/networking/unbound/default.nix
++++ b/pkgs/tools/networking/unbound/default.nix
+@@ -145,7 +145,11 @@ stdenv.mkDerivation rec {
+     # Build libunbound again, but only against nettle instead of openssl.
+     # This avoids gnutls.out -> unbound.lib -> lib.getLib openssl.
+     ''
+-      configureFlags="$configureFlags --with-nettle=${nettle.dev} --with-libunbound-only"
++      if [ -n "$__structuredAttrs" ]; then
++        configureFlags=("''${configureFlags[@]}" "--with-nettle=${nettle.dev}" "--with-libunbound-only")
++      else
++        configureFlags="$configureFlags --with-nettle=${nettle.dev} --with-libunbound-only"
++      fi
+       configurePhase
+       buildPhase
+       if [ -n "$doCheck" ]; then

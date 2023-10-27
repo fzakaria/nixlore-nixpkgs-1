@@ -1,47 +1,30 @@
-From: "Leah Amelia Chen" <hi@pluie.me>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vesktop: 0.4.1 -> 0.4.2
-Date: Fri, 27 Oct 2023 09:44:38 +0000
-Message-ID: <263752.patch.b46d9323e61d@nixpkgs.nixlore.dev>
-In-Reply-To: <263752@nixpkgs.nixlore.dev>
-References: <263752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] treewide: rewrite stateVersion docs (again), clean up some stateVersion usages (again)
+Date: Fri, 27 Oct 2023 09:48:26 +0000
+Message-ID: <263744.rc1374335041@nixpkgs.nixlore.dev>
+In-Reply-To: <263744.patch.fb1ccc91f74d@nixpkgs.nixlore.dev>
+References: <263744@nixpkgs.nixlore.dev> <263744.patch.fb1ccc91f74d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263752/commits/b46d9323e61d2ae111f99bbd0f156abad8cc10a5
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263744#discussion_r1374335041
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/vesktop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
+> @@ -224,12 +224,19 @@ in
+> [...]
+> +        # This option defines the first version of NixOS you have installed on this particular machine,
+> +        # and is used to maintain compatibility with data not managed by NixOS configuration (e.g. databases)
+> +        # that was created by applications running on older NixOS versions.
+> +        #
+> +        # Most users should NEVER change this value after the initial install, for any reason.
+> +        #
+> +        # This value does NOT affect the Nixpkgs version your packages and OS are pulled from,
+> +        # so changing it will NOT upgrade your system.
 
-diff --git a/pkgs/by-name/ve/vesktop/package.nix b/pkgs/by-name/ve/vesktop/package.nix
-index d528fec7563a..52c21e75f7b1 100644
---- a/pkgs/by-name/ve/vesktop/package.nix
-+++ b/pkgs/by-name/ve/vesktop/package.nix
-@@ -18,13 +18,13 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "vesktop";
--  version = "0.4.1";
-+  version = "0.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "Vencord";
-     repo = "Vesktop";
-     rev = "v${version}";
--    hash = "sha256-jSGad3qMhAdiGdwomQO6BIyHIbKrGLRGniGrJN97gN8=";
-+    hash = "sha256-elgoX8z8q0+7uUia9gbcCmpDg+qYRWWUxdRuNV53Puw=";
-   };
- 
-   pnpm-deps = stdenvNoCC.mkDerivation {
-@@ -53,7 +53,7 @@ stdenv.mkDerivation rec {
- 
-     dontFixup = true;
-     outputHashMode = "recursive";
--    outputHash = "sha256-lTeL+8QujWzx4ys2T+G55NUP51c8i5lB1vAkUtzkJlA=";
-+    outputHash = "sha256-KDJ8QmpwGb2lOdwWEl5y62pJiqEvpI59StfQZrN1PPE=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+        # so changing it will NOT upgrade your system. Conversely, leaving it unchanged does **not** mean your system is out of date. This value being older than the release of NixOS you are currently using is normal and expected.
+```
+I feel like this more directly addresses what people often worry about when considering this option. And yes it's redundant, but that's probably a good thing.

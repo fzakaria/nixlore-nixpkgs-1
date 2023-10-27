@@ -1,19 +1,15 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] treewide: rewrite stateVersion docs (again), clean up some stateVersion usages (again)
-Date: Fri, 27 Oct 2023 09:25:15 +0000
-Message-ID: <263744.r1701358265@nixpkgs.nixlore.dev>
-In-Reply-To: <263744@nixpkgs.nixlore.dev>
-References: <263744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fend: 1.2.2 -> 1.3.1
+Date: Fri, 27 Oct 2023 09:25:29 +0000
+Message-ID: <263699.merged.1698398729@nixpkgs.nixlore.dev>
+In-Reply-To: <263699@nixpkgs.nixlore.dev>
+References: <263699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263744#pullrequestreview-1701358265
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263699
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Docs LGTM, also replacing the absolute paths with `modulesPath`. Not sure about the other details, so please wait for actual maintainers.
-
-Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>
+Merged into master as 29f758fc90bf8626acd969a9805e7110274fb7d9.

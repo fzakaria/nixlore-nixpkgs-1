@@ -1,62 +1,80 @@
-From: "Adrian Pistol" <vifino@posteo.net>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nvme-cli: 2.4 -> 2.6
-Date: Fri, 27 Oct 2023 11:13:47 +0000
-Message-ID: <263768.patch.f84222f97110@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] libnvme: fix musl build
+Date: Fri, 27 Oct 2023 11:13:48 +0000
+Message-ID: <263768.patch.c88f2c31ec87@nixpkgs.nixlore.dev>
 In-Reply-To: <263768@nixpkgs.nixlore.dev>
 References: <263768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263768/commits/f84222f971109d4c122e3d0a9b9b7308e774aa69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263768/commits/c88f2c31ec87639c986028e287eaa2b8a238a072
 X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/nvme-cli/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/libnvme/default.nix | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/nvme-cli/default.nix b/pkgs/os-specific/linux/nvme-cli/default.nix
-index d267a12266bd..425fd1cc61e5 100644
---- a/pkgs/os-specific/linux/nvme-cli/default.nix
-+++ b/pkgs/os-specific/linux/nvme-cli/default.nix
-@@ -4,18 +4,19 @@
- , libnvme
- , json_c
- , zlib
-+, libhugetlbfs
- , python3Packages
+diff --git a/pkgs/os-specific/linux/libnvme/default.nix b/pkgs/os-specific/linux/libnvme/default.nix
+index 9ab3c7275a22..564fa4537c8f 100644
+--- a/pkgs/os-specific/linux/libnvme/default.nix
++++ b/pkgs/os-specific/linux/libnvme/default.nix
+@@ -11,11 +11,12 @@
+ , stdenv
+ , swig
+ , systemd
++, fetchpatch
+ # ImportError: cannot import name 'mlog' from 'mesonbuild'
+ , withDocs ? stdenv.hostPlatform.canExecute stdenv.buildPlatform
  }:
  
- stdenv.mkDerivation rec {
-   pname = "nvme-cli";
--  version = "2.4";
-+  version = "2.6";
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "libnvme";
+   version = "1.6";
  
+@@ -24,10 +25,18 @@ stdenv.mkDerivation rec {
    src = fetchFromGitHub {
      owner = "linux-nvme";
-     repo = "nvme-cli";
-     rev = "v${version}";
--    hash = "sha256-vnhvVVfEDnmEIdIkfTRoiLB7dZ1rJV3U4PmUUoaxTUs=";
-+    hash = "sha256-MFyBkwTNOBQdHWj7In1OquRIAsjsd4/DHYfUyFA9YDQ=";
+     repo = "libnvme";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-7bvjsmt16/6RycSDKIECtJ4ES7NTaspU6IMpUw0sViA=";
    };
+ 
++  patches = [
++    # included in next release
++    (fetchpatch {
++      url = "https://github.com/linux-nvme/libnvme/commit/ff742e792725c316ba6de0800188bf36751bd1d1.patch";
++      hash = "sha256-IUjPUBmGQC4oAKFFlBrjonqD2YdyNPC9siK4t/t2slE=";
++    })
++  ];
++
+   postPatch = ''
+     patchShebangs scripts
+   '';
+@@ -51,6 +60,7 @@ stdenv.mkDerivation rec {
  
    mesonFlags = [
-@@ -32,6 +33,8 @@ stdenv.mkDerivation rec {
-     libnvme
-     json_c
-     zlib
-+  ] ++ lib.optionals (!(stdenv.hostPlatform.isStatic || stdenv.hostPlatform.isMusl)) [
-+    libhugetlbfs
+     "-Ddocs=man"
++    (lib.mesonBool "tests" finalAttrs.doCheck)
+     (lib.mesonBool "docs-build" withDocs)
    ];
  
+@@ -58,7 +68,8 @@ stdenv.mkDerivation rec {
+     export KBUILD_BUILD_TIMESTAMP="$(date -u -d @$SOURCE_DATE_EPOCH)"
+   '';
+ 
+-  doCheck = true;
++  # mocked ioctl conflicts with the musl one: https://github.com/NixOS/nixpkgs/pull/263768#issuecomment-1782877974
++  doCheck = !stdenv.hostPlatform.isMusl;
+ 
    meta = with lib; {
-@@ -47,7 +50,7 @@ stdenv.mkDerivation rec {
-     '';
-     license = licenses.gpl2Plus;
+     description = "C Library for NVM Express on Linux";
+@@ -67,4 +78,4 @@ stdenv.mkDerivation rec {
+     license = with licenses; [ lgpl21Plus ];
      platforms = platforms.linux;
--    maintainers = with maintainers; [ mic92 ];
-+    maintainers = with maintainers; [ mic92 vifino ];
-     mainProgram = "nvme";
    };
- }
+-}
++})

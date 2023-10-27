@@ -1,42 +1,76 @@
-From: "chivay" <chivay@users.noreply.github.com>
+From: "Hubert Jasudowicz" <hubert.jasudowicz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] honggfuzz: 2.5 -> 2.6
-Date: Fri, 27 Oct 2023 23:53:46 +0000
-Message-ID: <263867@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] honggfuzz: 2.5 -> 2.6
+Date: Fri, 27 Oct 2023 23:53:47 +0000
+Message-ID: <263867.patch.4c8c08b3f56d@nixpkgs.nixlore.dev>
+In-Reply-To: <263867@nixpkgs.nixlore.dev>
+References: <263867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263867/commits/4c8c08b3f56dbcfe62885c7ded527074a1991bed
 X-GitHub-Login: chivay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fix honggfuzz build, and update to release 2.6. Additionally, use latest available LLVM.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263867
-base-commit: b428e0002d0020df87eedd6b9716870630fbba5d
+ pkgs/tools/security/honggfuzz/default.nix | 14 ++++++++------
+ pkgs/top-level/all-packages.nix           |  4 ++--
+ 2 files changed, 10 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/tools/security/honggfuzz/default.nix b/pkgs/tools/security/honggfuzz/default.nix
+index 3885316271b9..7bb89718baca 100644
+--- a/pkgs/tools/security/honggfuzz/default.nix
++++ b/pkgs/tools/security/honggfuzz/default.nix
+@@ -4,21 +4,20 @@
+ , makeWrapper
+ , clang
+ , llvm
+-# TODO: switch to latest versions when 2.6 release is out to include
+-#   https://github.com/google/honggfuzz/commit/90fdf81006614664ef05e5e3c6f94d91610f11b2
+-, libbfd_2_38, libopcodes_2_38
++, libbfd
++, libopcodes
+ , libunwind
+ , libblocksruntime }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "honggfuzz";
+-  version = "2.5";
++  version = "2.6";
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-TkyUKmiiSAfCnfQhSOUxuce6+dRyMmHy7vFK59jPIxM=";
++    sha256 = "sha256-/ra6g0qjjC8Lo8/n2XEbwnZ95yDHcGhYd5+TTvQ6FAc=";
+   };
+ 
+   postPatch = ''
+@@ -30,7 +29,10 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ makeWrapper ];
+   buildInputs = [ llvm ];
+-  propagatedBuildInputs = [ libbfd_2_38 libopcodes_2_38 libunwind libblocksruntime ];
++  propagatedBuildInputs = [ libbfd libopcodes libunwind libblocksruntime ];
++
++  # Fortify causes build failures: 'str*' defined both normally and as 'alias' attribute
++  hardeningDisable = [ "fortify" ];
+ 
+   makeFlags = [ "PREFIX=$(out)" ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7052925659ad..f8ad7116b888 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1588,8 +1588,8 @@ with pkgs;
+   };
+ 
+   honggfuzz = callPackage ../tools/security/honggfuzz {
+-    clang = clang_12;
+-    llvm = llvm_12;
++    clang = clang_16;
++    llvm = llvm_16;
+   };
+ 
+   aflplusplus = callPackage ../tools/security/aflplusplus {

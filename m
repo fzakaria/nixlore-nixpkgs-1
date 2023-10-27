@@ -1,27 +1,19 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] monophony: init at 2.3.0
-Date: Fri, 27 Oct 2023 20:05:00 +0000
-Message-ID: <263242.rc1374998443@nixpkgs.nixlore.dev>
-In-Reply-To: <263242.rc1372337040@nixpkgs.nixlore.dev>
-References: <263242@nixpkgs.nixlore.dev> <263242.rc1372337040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] Replace simple activationScripts
+Date: Fri, 27 Oct 2023 20:05:59 +0000
+Message-ID: <263203.r1702471183@nixpkgs.nixlore.dev>
+In-Reply-To: <263203@nixpkgs.nixlore.dev>
+References: <263203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263242#discussion_r1374998443
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263203#pullrequestreview-1702471183
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mpris_server/default.nix b/pkgs/development/python-modules/mpris_server/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    hash = "sha256-p3nM80fOMtRmeKvOXuX40Fu9xH8gPgYyneXbUS678fE=";
-> +  };
-> +
-> +  nativeBuildInputs = [ setuptools ];
-> +
-> +  propagatedBuildInputs = [
-> +    emoji
-> +    pydbus
+Approved.
 
-Fixed
+I think it looks good yea
+
+Reviewed-by: ElvishJerricco <ElvishJerricco@users.noreply.github.com>

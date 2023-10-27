@@ -1,15 +1,32 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gl3w: unstable-2022-03-24 -> unstable-2023-10-10
-Date: Fri, 27 Oct 2023 12:54:22 +0000
-Message-ID: <263754.merged.1698411262@nixpkgs.nixlore.dev>
-In-Reply-To: <263754@nixpkgs.nixlore.dev>
-References: <263754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.neo4j: 5.13.0 -> 5.14.0
+Date: Fri, 27 Oct 2023 12:54:44 +0000
+Message-ID: <263746.c1782869460@nixpkgs.nixlore.dev>
+In-Reply-To: <263746@nixpkgs.nixlore.dev>
+References: <263746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263754
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263746#issuecomment-1782869460
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24a419b2a01508ef953aec5c4c9c124a44ad4e0a.
+Result of `nixpkgs-review pr 263746` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  14 packages built:
+
+- crackmapexec
+- crackmapexec.dist
+- knowsmore
+- knowsmore.dist
+- pentestgpt
+- pentestgpt.dist
+- python310Packages.langchain
+- python310Packages.langchain.dist
+- python310Packages.neo4j
+- python310Packages.neo4j.dist
+- python311Packages.langchain
+- python311Packages.langchain.dist
+- python311Packages.neo4j
+- python311Packages.neo4j.dist

@@ -1,15 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ruff: 0.0.292 -> 0.1.3
-Date: Fri, 27 Oct 2023 10:01:15 +0000
-Message-ID: <263283.merged.1698400875@nixpkgs.nixlore.dev>
-In-Reply-To: <263283@nixpkgs.nixlore.dev>
-References: <263283@nixpkgs.nixlore.dev>
+Date: Fri, 27 Oct 2023 10:01:57 +0000
+Message-ID: <263283.rc1374349447@nixpkgs.nixlore.dev>
+In-Reply-To: <263283.rc1372471044@nixpkgs.nixlore.dev>
+References: <263283@nixpkgs.nixlore.dev> <263283.rc1372471044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263283#discussion_r1374349447
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44f7a8c2f2741e8ffa2f3f6ecce73ea6afaaf759.
+> diff --git a/pkgs/development/tools/ruff/default.nix b/pkgs/development/tools/ruff/default.nix
+> @@ -11,22 +11,16 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "astral-sh";
+> -    repo = pname;
+> -    rev = "v${version}";
+> -    hash = "sha256-4D7p5ZMdyemDBaWcCO62bhuPPcIypegqP0YZeX+GJRQ=";
+> +    repo = "ruff";
+> +    rev = "refs/tags/v${version}";
+
+I meant this not as a blocker for this PR. But more as a post-cleanup for the other pr.

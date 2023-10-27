@@ -1,28 +1,52 @@
-From: "claudiiii" <claudiiii@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Obsidian does not work with Electron 25 with `NIXOS_OZONE_WL`
-Date: Fri, 27 Oct 2023 11:26:50 +0000
-Message-ID: <263764.c1782750551@nixpkgs.nixlore.dev>
-In-Reply-To: <263764@nixpkgs.nixlore.dev>
-References: <263764@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/48] stdenv and base packages: fix with __structuredAttrs enabled
+Date: Fri, 27 Oct 2023 11:33:53 +0000
+Message-ID: <263773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263764#issuecomment-1782750551
-X-GitHub-Login: claudiiii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263773
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, sorry for breaking Obsidian. Of course, I forgot to test on Wayland 🙃.
+## Description of changes
 
-I already found two matching bug reports:
-- https://forum.obsidian.md/t/wayland-appimage-crash/66989
-- https://github.com/flathub/md.obsidian.Obsidian/issues/197
+This fixes stdenv with `__structuredAttrs` enabled.
 
-So I think it makes sense to revert to Electron 24.
-The only problem I see is that Electron 24 has no further support and was [marked with known vulnerabilities in this commit last week](https://github.com/NixOS/nixpkgs/commit/359dc17237b1ca225fddb74443e9ccdae1984ef5).
+Test build:
+```
+nix-build -E 'with import ./. { config.structuredAttrsByDefault = true; }; hello'
+```
+* `makeFlags` is a bash array and cannot be appended to as done in glibc's `preConfigure`.
+* env vars may only be strings and have to be in `env` to be exported
+* substituteAll only reads and substitutes exported variables
 
-Everyone not on Wayland can override the Electron version locally.
+This is the first part of a number of PRs that intend to make nixpkgs forward-compatible with `__structuredAttrs` enabled globally.
 
-Also pinging the people who tested the pr: @sdht0 @qbit @kashw2
+## Things done
 
-Edit: [This](https://github.com/NixOS/nixpkgs/commit/359dc17237b1ca225fddb74443e9ccdae1984ef5) might be a blocker, since it requires manual intervention to allow running an insecure version of Electron. I'm not sure what the best way forward is ☹️ .
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/263773
+base-commit: 54ae56720020575886dce1acbbb18e8028bb54f0

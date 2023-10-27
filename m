@@ -1,27 +1,15 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "liarokapisv" <liarokapisv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] monophony: init at 2.3.0
-Date: Fri, 27 Oct 2023 20:12:12 +0000
-Message-ID: <263242.rc1375005315@nixpkgs.nixlore.dev>
-In-Reply-To: <263242.rc1372388735@nixpkgs.nixlore.dev>
-References: <263242@nixpkgs.nixlore.dev> <263242.rc1372388735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Jlink software tools: init at V7.92k
+Date: Fri, 27 Oct 2023 20:17:33 +0000
+Message-ID: <263487.c1783457859@nixpkgs.nixlore.dev>
+In-Reply-To: <263487@nixpkgs.nixlore.dev>
+References: <263487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263242#discussion_r1375005315
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263487#issuecomment-1783457859
+X-GitHub-Login: liarokapisv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/monophony/package.nix b/pkgs/by-name/mo/monophony/package.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +    mutagen
-> +    ordered-set
-> +    pycryptodomex
-> +    pygobject3
-> +    requests
-> +    websockets
-> +    ytmusicapi
-> +    mpris_server
-
-I think this is done
+Closing in favor of @StarGate01 's  https://github.com/NixOS/nixpkgs/pull/255185

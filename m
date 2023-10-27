@@ -1,38 +1,29 @@
-From: "Michael Adler" <therisen06@gmail.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-mockery: 2.35.2 -> 2.36.0
-Date: Fri, 27 Oct 2023 09:37:39 +0000
-Message-ID: <263749.patch.c4eeb57e2e57@nixpkgs.nixlore.dev>
-In-Reply-To: <263749@nixpkgs.nixlore.dev>
-References: <263749@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_lib.systems.inspect:_isEfi_=E2=86=92_hasEfi_ren?= =?utf-8?q?ame?=
+Date: Fri, 27 Oct 2023 09:38:19 +0000
+Message-ID: <263711.rc1374324030@nixpkgs.nixlore.dev>
+In-Reply-To: <263711.patch.2f76cfe3ee08@nixpkgs.nixlore.dev>
+References: <263711@nixpkgs.nixlore.dev> <263711.patch.2f76cfe3ee08@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263749/commits/c4eeb57e2e57102e023f721e0db17f5c650ad906
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263711#discussion_r1374324030
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/go-mockery/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/doc/stdenv/platform-notes.chapter.md b/doc/stdenv/platform-notes.chapter.md
+> @@ -1,5 +1,20 @@
+>  # Platform Notes {#chap-platform-notes}
+>  
+> +## UEFI {#sec-uefi}
+> +
+> +Some common issues when packaging software for UEFI environments:
+> +
+> +- Compilers don't know about UEFI as a proper target, except recently in LLVM (https://reviews.llvm.org/D131594).
 
-diff --git a/pkgs/development/tools/go-mockery/default.nix b/pkgs/development/tools/go-mockery/default.nix
-index 36379a520899..552b71cc7067 100644
---- a/pkgs/development/tools/go-mockery/default.nix
-+++ b/pkgs/development/tools/go-mockery/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "go-mockery";
--  version = "2.35.2";
-+  version = "2.36.0";
- 
-   src = fetchFromGitHub {
-     owner = "vektra";
-     repo = "mockery";
-     rev = "v${version}";
--    sha256 = "sha256-MsaAITGFDnAylxMU+PGbSl+H/W/Y7pghBbfQyqp31AM=";
-+    sha256 = "sha256-lJkxN0FtwfuOMCMGEISkZMMKULE5X5kTltIgDm7Ta0Y=";
-   };
- 
-   preCheck = ''
+```suggestion
+- Not all compilers know about UEFI as a proper target.
+```
+
+"Recently" will quickly become outdated.

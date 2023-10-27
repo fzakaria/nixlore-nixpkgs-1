@@ -1,47 +1,52 @@
-From: "whiteley" <whiteley@users.noreply.github.com>
+From: "Matt Whiteley" <mwhiteley@fastly.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wslay: init at 1.1.1
-Date: Fri, 27 Oct 2023 18:27:58 +0000
-Message-ID: <263831@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wslay: init at 1.1.1
+Date: Fri, 27 Oct 2023 18:27:59 +0000
+Message-ID: <263831.patch.2df0ae942dde@nixpkgs.nixlore.dev>
+In-Reply-To: <263831@nixpkgs.nixlore.dev>
+References: <263831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263831/commits/2df0ae942dde43b5d5479357b8af613da754a7b5
 X-GitHub-Login: whiteley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Grabbed from #170919
-
-## Description of changes
-
-Wslay is a WebSocket library written in C.
-https://tatsuhiro-t.github.io/wslay/
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Built internal software with this library successfully
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263831
-base-commit: 6352bbf19e9fe5982115e3df9c20479e92c7db2b
+ pkgs/by-name/ws/wslay/package.nix | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+ create mode 100644 pkgs/by-name/ws/wslay/package.nix
+
+diff --git a/pkgs/by-name/ws/wslay/package.nix b/pkgs/by-name/ws/wslay/package.nix
+new file mode 100644
+index 000000000000..e9111bbb7a3e
+--- /dev/null
++++ b/pkgs/by-name/ws/wslay/package.nix
+@@ -0,0 +1,26 @@
++{ stdenv, lib, fetchFromGitHub, cmake, cunit }:
++
++stdenv.mkDerivation rec {
++  pname = "wslay";
++  version = "1.1.1";
++
++  src = fetchFromGitHub {
++    owner = "tatsuhiro-t";
++    repo = "wslay";
++    rev = "release-${version}";
++    hash = "sha256-xKQGZO5hNzMg+JYKeqOBsu73YO+ucBEOcNhG8iSNYvA=";
++  };
++
++  checkInputs = [ cunit ];
++  doCheck = true;
++
++  nativeBuildInputs = [ cmake ];
++
++  meta = with lib; {
++    homepage = "https://tatsuhiro-t.github.io/wslay/";
++    description = "The WebSocket library in C";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ pingiun ];
++    platforms = platforms.unix;
++  };
++}

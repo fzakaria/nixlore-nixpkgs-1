@@ -1,45 +1,44 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "sochotnicky" <sochotnicky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qovery-cli: 0.73.0 -> 0.74.2
-Date: Fri, 27 Oct 2023 08:40:12 +0000
-Message-ID: <263737.patch.85f31a2966e5@nixpkgs.nixlore.dev>
-In-Reply-To: <263737@nixpkgs.nixlore.dev>
-References: <263737@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wakapi: 2.9.1 -> 2.9.2
+Date: Fri, 27 Oct 2023 08:40:49 +0000
+Message-ID: <263738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263737/commits/85f31a2966e5765ae69a257903e218c94aa7bcb1
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263738
+X-GitHub-Login: sochotnicky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Qovery/qovery-cli/compare/refs/tags/v0.73.0...v0.74.2
+## Description of changes
 
-Changelog: https://github.com/Qovery/qovery-cli/releases/tag/v0.74.2
+Simple version bump + also fixes version reported on startup and in web UI
+
+https://github.com/muety/wakapi/releases/tag/2.9.2
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/admin/qovery-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/admin/qovery-cli/default.nix b/pkgs/tools/admin/qovery-cli/default.nix
-index 3d1fb40f5bcf..441961703f16 100644
---- a/pkgs/tools/admin/qovery-cli/default.nix
-+++ b/pkgs/tools/admin/qovery-cli/default.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "qovery-cli";
--  version = "0.73.0";
-+  version = "0.74.2";
- 
-   src = fetchFromGitHub {
-     owner = "Qovery";
-     repo = "qovery-cli";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Iu1ZgcjNDIYbgQMzt88vOyYKrKujMY196MV6O//Pg6E=";
-+    hash = "sha256-9cC+T9jIRqD/omUUZrrRLu6FIo/oz8wCx9D76G94saE=";
-   };
- 
--  vendorHash = "sha256-QMuaM4u8y90WCbC/V6StPGK9uOm52LVQrLakgm3viP8=";
-+  vendorHash = "sha256-ilEG1relXYEFPR++oq35qcvnIcXkP4HRAjqxYr3U3XM=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+GitHub: https://github.com/NixOS/nixpkgs/pull/263738
+base-commit: 0d4a1a205f095fa091789b04ef06eee9b348ca8b

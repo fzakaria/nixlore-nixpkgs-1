@@ -1,73 +1,126 @@
-From: "Morgan Jones" <me@numin.it>
+From: "Pablo1107" <Pablo1107@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] armagetronad: reproducible build by setting version
-Date: Fri, 27 Oct 2023 00:11:34 +0000
-Message-ID: <263675.patch.6f41e0b9aff3@nixpkgs.nixlore.dev>
-In-Reply-To: <263675@nixpkgs.nixlore.dev>
-References: <263675@nixpkgs.nixlore.dev>
+Subject: vmware-image: ERROR: cptofs failed. diskSize might be too small for closure
+Date: Fri, 27 Oct 2023 00:13:01 +0000
+Message-ID: <263676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263675/commits/6f41e0b9aff319adc25ada9d41a5d8effae5ed79
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263676
+X-GitHub-Login: Pablo1107
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/armagetronad/default.nix | 28 +++++++++++++++++++++++++++-
- 1 file changed, 27 insertions(+), 1 deletion(-)
+### Describe the bug
+Cannot build a NixOS vmware image, it throws the error in the title.
 
-diff --git a/pkgs/games/armagetronad/default.nix b/pkgs/games/armagetronad/default.nix
-index 3b406c6a8b50..275b878d2619 100644
---- a/pkgs/games/armagetronad/default.nix
-+++ b/pkgs/games/armagetronad/default.nix
-@@ -79,6 +79,20 @@ let
-   };
- 
-   mkArmagetron = { version, src, dedicatedServer ? false, extraBuildInputs ? [ ], extraNativeBuildInputs ? [ ] }@params:
-+  let
-+    # Split the version into the major and minor parts
-+    versionParts = lib.splitString "-" version;
-+    splitVersion = lib.splitString "." (builtins.elemAt versionParts 0);
-+    majorVersion = builtins.concatStringsSep "." (lib.lists.take 2 splitVersion);
-+
-+    minorVersionPart =  parts: sep: expectedSize:
-+      if builtins.length parts > expectedSize then
-+        sep + (builtins.concatStringsSep sep (lib.lists.drop expectedSize parts))
-+      else
-+        "";
-+
-+    minorVersion = (minorVersionPart splitVersion "." 2) + (minorVersionPart versionParts "-" 1) + "-nixpkgs";
-+  in
-     stdenv.mkDerivation rec {
-       pname = if dedicatedServer then "armagetronad-dedicated" else "armagetronad";
-       inherit version src;
-@@ -90,6 +104,11 @@ let
-       preConfigure = ''
-         patchShebangs .
- 
-+        # Create the version.
-+        echo "${majorVersion}" > major_version
-+        echo "${minorVersion}" > minor_version
-+
-+        echo "Bootstrapping version: $(<major_version)$(<minor_version)" >&2
-         ./bootstrap.sh
-       '';
- 
-@@ -115,9 +134,16 @@ let
-       installCheckPhase = ''
-         export XDG_RUNTIME_DIR=/tmp
-         bin="$out/bin/${pname}"
-+        version="$("$bin" --version || true)"
-         prefix="$("$bin" --prefix || true)"
-         rubber="$("$bin" --doc | grep -m1 CYCLE_RUBBER)"
--        if [ "$prefix" != "$out" ] || \
-+
-+        echo "Version: $version" >&2
-+        echo "Prefix: $prefix" >&2
-+        echo "Docstring: $rubber" >&2
-+
-+        if [[ "$version" != *"${version}"* ]] || \
-+           [ "$prefix" != "$out" ] || \
-            [[ ! "$rubber" =~ ^CYCLE_RUBBER[[:space:]]+Niceness[[:space:]]factor ]]; then
-           exit 1
-         fi
+### Steps To Reproduce
+1. Write this files:
+
+flake.nix
+```nix
+{
+  inputs = {
+    nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+  };
+
+  outputs = { self, nixpkgs }@inputs:
+    {
+      nixosConfigurations.vm = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        modules = [
+          "${nixpkgs}/nixos/modules/virtualisation/vmware-image.nix"
+          ./hosts/vm/nixos.nix
+          {
+            config = {
+              vmware.baseImageSize = 32 * 1024;
+            };
+          }
+        ];
+      };
+    };
+}
+```
+nixos.nix
+```nix
+{ config, pkgs, lib, ... }:
+
+{
+  networking = {
+    hostName = "vm";
+    wireless = {
+      enable = true;
+      networks."xxxx".psk = "xxxx";
+      interfaces = [ "wlan0" ];
+    };
+  };
+
+  environment.systemPackages = with pkgs; [ firefox ];
+
+  services.xserver = {
+    enable = true;
+    desktopManager = {
+      xterm.enable = false;
+      xfce.enable = true;
+    };
+    displayManager.defaultSession = "xfce";
+  };
+
+  users = {
+    mutableUsers = false;
+    users.xxxx = {
+      isNormalUser = true;
+      extraGroups = [ "wheel" ];
+      hashedPassword = "xxxx";
+    };
+  };
+
+  nix.settings.trusted-users = [ "root" "xxxx" ];
+
+  # hardware.enableRedistributableFirmware = true;
+  system.stateVersion = "23.11";
+}
+```
+2. Run this command
+```bash
+nix build .#nixosConfigurations.vm.config.system.build.vmwareImage
+```
+3. Get this error
+```
+ERROR: cptofs failed. diskSize might be too small for closure.
+error: builder for '/nix/store/a4csb9lalv9ii4yzmzi9ihngngpd6bzj-nixos-vmware-23.11pre-git-x86_64-linux.drv' failed with exit code 1;
+       last 10 log lines:
+       > error processing entry /build/root/nix/store/q7fz2i5z235wjy8ajsf1wh25mmbj5r97-nixos-23.11pre-git/nixos/pkgs/servers, aborting
+       > error processing entry /build/root/nix/store/q7fz2i5z235wjy8ajsf1wh25mmbj5r97-nixos-23.11pre-git/nixos/pkgs, aborting
+       > error processing entry /build/root/nix/store/q7fz2i5z235wjy8ajsf1wh25mmbj5r97-nixos-23.11pre-git/nixos, aborting
+       > error processing entry /build/root/nix/store/q7fz2i5z235wjy8ajsf1wh25mmbj5r97-nixos-23.11pre-git, aborting
+       > error processing entry /build/root/nix/store, aborting
+       > error processing entry /build/root/nix, aborting
+       > [   39.059236] EXT4-fs (vda2): Remounting filesystem read-only
+       > [   39.059279] EXT4-fs (vda2): ext4_writepages: jbd2_start: 9223372036854775807 pages, ino 29336; err -30
+       > [   39.082975] reboot: Restarting system
+       > ERROR: cptofs failed. diskSize might be too small for closure.
+       For full logs, run 'nix-store -l /nix/store/a4csb9lalv9ii4yzmzi9ihngngpd6bzj-nixos-vmware-23.11pre-git-x86_64-linux.drv'.
+       note: build failure may have been caused by lack of free disk space
+```
+### Expected behavior
+This should output a vmware image and not throw an error based on lack of disk space. I have >100GB of free space and even if I increase the `diskSize` it throws anyway. "auto" same result.
+
+### Notify maintainers
+@evanjs
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.5.5-arch1-1, Arch Linux, noversion, rolling`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.0`
+ - channels(pablo): `"home-manager"`
+ - channels(root): `"nixos-20.09, nixpkgs"`
+ - nixpkgs: `/nix/store/zl0r71l8kh94rs8r7894nna53z7wpw24-source`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/263676

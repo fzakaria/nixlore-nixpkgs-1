@@ -1,17 +1,24 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] axmldec: init at 1.2.0
-Date: Fri, 27 Oct 2023 02:04:18 +0000
-Message-ID: <263474.r1700889890@nixpkgs.nixlore.dev>
-In-Reply-To: <263474@nixpkgs.nixlore.dev>
-References: <263474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.keyutils: fix build
+Date: Fri, 27 Oct 2023 03:25:11 +0000
+Message-ID: <263500.c1782229652@nixpkgs.nixlore.dev>
+In-Reply-To: <263500@nixpkgs.nixlore.dev>
+References: <263500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263474#pullrequestreview-1700889890
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263500#issuecomment-1782229652
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 263500` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+  6 packages built:
+
+- python310Packages.keyutils
+- python310Packages.keyutils.dist
+- python311Packages.keyutils
+- python311Packages.keyutils.dist
+- udiskie
+- udiskie.dist

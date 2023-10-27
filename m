@@ -1,40 +1,34 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] dnf5: 5.1.4 -> 5.1.6
-Date: Fri, 27 Oct 2023 14:25:07 +0000
-Message-ID: <263795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] dnf5: add changelog and mainProgram
+Date: Fri, 27 Oct 2023 14:25:08 +0000
+Message-ID: <263795.patch.ac4d3c4f5882@nixpkgs.nixlore.dev>
+In-Reply-To: <263795@nixpkgs.nixlore.dev>
+References: <263795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263795/commits/ac4d3c4f5882ccdaf8132bd51f1c6019fd70714f
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263795
-base-commit: 63b64d7018ed58e338c7d3d63359b75e5376cd2e
+ pkgs/tools/package-management/dnf5/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/tools/package-management/dnf5/default.nix b/pkgs/tools/package-management/dnf5/default.nix
+index 3d6119f51cca..aebe0e6f3869 100644
+--- a/pkgs/tools/package-management/dnf5/default.nix
++++ b/pkgs/tools/package-management/dnf5/default.nix
+@@ -83,8 +83,10 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = with lib; {
+     description = "Next-generation RPM package management system";
+     homepage = "https://github.com/rpm-software-management/dnf5";
++    changelog = "https://github.com/rpm-software-management/dnf5/releases/tag/${version}";
+     license = licenses.gpl2Plus;
+     maintainers = with lib.maintainers; [ malt3 ];
++    mainProgram = "dnf5";
+     platforms = platforms.linux ++ platforms.darwin;
+   };
+ })

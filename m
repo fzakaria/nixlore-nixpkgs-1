@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.pysequoia: 0.1.14 -> 0.1.20
-Date: Fri, 27 Oct 2023 06:44:25 +0000
-Message-ID: <262091.c1782384656@nixpkgs.nixlore.dev>
-In-Reply-To: <262091@nixpkgs.nixlore.dev>
-References: <262091@nixpkgs.nixlore.dev>
+Subject: Re: "stack smashing detected" since recent 23.05 upstream change when entering nix-shell with buildFHSUserEnv
+Date: Fri, 27 Oct 2023 08:48:48 +0000
+Message-ID: <262080.c1782539825@nixpkgs.nixlore.dev>
+In-Reply-To: <262080@nixpkgs.nixlore.dev>
+References: <262080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262091#issuecomment-1782384656
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262080#issuecomment-1782539825
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Couldn't find a way to fix the darwin build, so I marked it as broken on darwin.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/stack-smashing-detected-packaging-woes/32521/13

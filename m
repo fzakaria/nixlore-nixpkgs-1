@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quictls: 3.1.2-quic1 -> 3.1.4-quic1
-Date: Sat, 28 Oct 2023 13:25:00 +0000
-Message-ID: <263888.merged.1698499500@nixpkgs.nixlore.dev>
-In-Reply-To: <263888@nixpkgs.nixlore.dev>
-References: <263888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] grpc: 1.57.0 -> 1.59.1
+Date: Sat, 28 Oct 2023 13:26:06 +0000
+Message-ID: <263700.merged.1698499566@nixpkgs.nixlore.dev>
+In-Reply-To: <263700@nixpkgs.nixlore.dev>
+References: <263700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263888
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263700
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb16c6639c86de8418da3f7b64e494f297585111.
+Merged into staging as f7c3022e1ca44af45139115cc04ec45e2b523fca.

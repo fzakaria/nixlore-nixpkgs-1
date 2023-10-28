@@ -1,51 +1,25 @@
-From: "Julien Malka" <julien@malka.sh>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildbot: fix twisted version requirement & missing pkg_resources
-Date: Sat, 28 Oct 2023 13:10:47 +0000
-Message-ID: <263963.patch.817ede9515c9@nixpkgs.nixlore.dev>
-In-Reply-To: <263963@nixpkgs.nixlore.dev>
-References: <263963@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_lib.systems.inspect:_isEfi_=E2=86=92_hasEfi_ren?= =?utf-8?q?ame?=
+Date: Sat, 28 Oct 2023 13:16:46 +0000
+Message-ID: <263711.rc1375253447@nixpkgs.nixlore.dev>
+In-Reply-To: <263711.rc1374513164@nixpkgs.nixlore.dev>
+References: <263711@nixpkgs.nixlore.dev> <263711.rc1374513164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263963/commits/817ede9515c9cceda35d3b5fa31387a63665660a
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263711#discussion_r1375253447
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/buildbot/master.nix        | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/lib/systems/inspect.nix b/lib/systems/inspect.nix
+> @@ -91,7 +91,9 @@ rec {
+>      isMusl         = with abis; map (a: { abi = a; }) [ musl musleabi musleabihf muslabin32 muslabi64 ];
+>      isUClibc       = with abis; map (a: { abi = a; }) [ uclibc uclibceabi uclibceabihf ];
+>  
+> -    isEfi = [
+> +    # This is the list of platforms which can potentially have a UEFI firmware
+> +    # This is helpful to know when to emit UEFI binaries along your software, e.g. for boot or more.
+> +    hasEfi = [
 
-diff --git a/pkgs/development/tools/continuous-integration/buildbot/master.nix b/pkgs/development/tools/continuous-integration/buildbot/master.nix
-index b89f4e4d2883..d14486f8aeda 100644
---- a/pkgs/development/tools/continuous-integration/buildbot/master.nix
-+++ b/pkgs/development/tools/continuous-integration/buildbot/master.nix
-@@ -31,6 +31,8 @@
- , parameterized
- , git
- , openssh
-+, setuptools
-+, pythonRelaxDepsHook
- , glibcLocales
- , nixosTests
- , callPackage
-@@ -88,6 +90,7 @@ let
-       autobahn
-       pyjwt
-       pyyaml
-+      setuptools
-     ]
-       # tls
-       ++ twisted.optional-dependencies.tls;
-@@ -108,8 +111,11 @@ let
-       git
-       openssh
-       glibcLocales
-+      pythonRelaxDepsHook
-     ];
- 
-+    pythonRelaxDeps = [ "Twisted" ];
-+
-     patches = [
-       # This patch disables the test that tries to read /etc/os-release which
-       # is not accessible in sandboxed builds.
+Or just `isUefi`!

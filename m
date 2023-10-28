@@ -1,15 +1,15 @@
-From: "imlonghao" <imlonghao@users.noreply.github.com>
+From: "brianmay" <brianmay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] borgmatic: fix deprecation warning check failed
-Date: Sat, 28 Oct 2023 03:36:09 +0000
-Message-ID: <262084.c1783684181@nixpkgs.nixlore.dev>
-In-Reply-To: <262084@nixpkgs.nixlore.dev>
-References: <262084@nixpkgs.nixlore.dev>
+Subject: Re: dex module assumes local postgresql
+Date: Sat, 28 Oct 2023 06:53:35 +0000
+Message-ID: <262151.c1783725795@nixpkgs.nixlore.dev>
+In-Reply-To: <262151@nixpkgs.nixlore.dev>
+References: <262151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262084#issuecomment-1783684181
-X-GitHub-Login: imlonghao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262151#issuecomment-1783725795
+X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@therealr5 I have updated the selector code to a new format as suggested by @wegank, would you mind trying again?
+Done: https://github.com/NixOS/nixpkgs/pull/263900

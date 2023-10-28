@@ -1,15 +1,16 @@
-From: "atropos112" <atropos112@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python311Packages.jedi-language-server
-Date: Sat, 28 Oct 2023 18:40:23 +0000
-Message-ID: <263493.c1783894359@nixpkgs.nixlore.dev>
-In-Reply-To: <263493@nixpkgs.nixlore.dev>
-References: <263493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2023-10-26
+Date: Sat, 28 Oct 2023 18:59:45 +0000
+Message-ID: <263535.c1783898168@nixpkgs.nixlore.dev>
+In-Reply-To: <263535@nixpkgs.nixlore.dev>
+References: <263535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263493#issuecomment-1783894359
-X-GitHub-Login: atropos112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263535#issuecomment-1783898168
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not entirely sure how to achieve such stuff with overlays (i am somewhat new to nix/nixos), will wait thank you though
+Fix for perlPackages.IOTty on Darwin:
+- https://github.com/NixOS/nixpkgs/pull/264014 (Thanks, @tssm)

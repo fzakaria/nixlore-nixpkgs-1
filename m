@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-credential-keepassxc: 0.13.0 -> 0.14.0
-Date: Sat, 28 Oct 2023 13:55:43 +0000
-Message-ID: <263186.c1783819207@nixpkgs.nixlore.dev>
-In-Reply-To: <263186@nixpkgs.nixlore.dev>
-References: <263186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] liquidprompt: 2.1.2 -> 2.2.0
+Date: Sat, 28 Oct 2023 14:19:31 +0000
+Message-ID: <263246.c1783826821@nixpkgs.nixlore.dev>
+In-Reply-To: <263246@nixpkgs.nixlore.dev>
+References: <263246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263186#issuecomment-1783819207
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263246#issuecomment-1783826821
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #263971
+Is it expected that you update to a release candidate?

@@ -1,42 +1,60 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.streamlit: 1.27.2 -> 1.28.0
-Date: Sat, 28 Oct 2023 07:22:25 +0000
-Message-ID: <263905@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.streamlit: 1.27.2 -> 1.28.0
+Date: Sat, 28 Oct 2023 07:22:26 +0000
+Message-ID: <263905.patch.5fd29e195830@nixpkgs.nixlore.dev>
+In-Reply-To: <263905@nixpkgs.nixlore.dev>
+References: <263905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263905/commits/5fd29e195830038ae04dd0a2895213209e330621
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/streamlit/streamlit/releases/tag/1.28.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263905
-base-commit: e42650809808da4163882c262a7355ad2db04853
+ .../python-modules/streamlit/default.nix        | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/streamlit/default.nix b/pkgs/development/python-modules/streamlit/default.nix
+index b764d9573451..c770cce0fdff 100644
+--- a/pkgs/development/python-modules/streamlit/default.nix
++++ b/pkgs/development/python-modules/streamlit/default.nix
+@@ -18,7 +18,7 @@
+ , pympler
+ , python-dateutil
+ , pythonOlder
+-, pythonRelaxDepsHook
++, setuptools
+ , requests
+ , rich
+ , tenacity
+@@ -32,21 +32,18 @@
+ 
+ buildPythonPackage rec {
+   pname = "streamlit";
+-  version = "1.27.2";
+-  format = "setuptools";
++  version = "1.28.0";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+-    inherit pname version format;
+-    hash = "sha256-M/muDeW31ZzX2rqHdUxU7IN6dsJKz8QdH45RSPIJA+4=";
++    inherit pname version;
++    hash = "sha256-vm/SQOKQvip5hXsa14IrU6PJDxXPbOl9iev02ALX7bE=";
+   };
+ 
+-  nativeBuildInputs = [ pythonRelaxDepsHook ];
+-
+-  pythonRelaxDeps = [
+-    "pillow"
+-    "pydeck"
++  nativeBuildInputs = [
++    setuptools
+   ];
+ 
+   propagatedBuildInputs = [

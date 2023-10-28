@@ -1,17 +1,17 @@
-From: "MinerSebas" <MinerSebas@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] multitail: 7.0.0 -> 7.1.1
-Date: Sat, 28 Oct 2023 12:46:21 +0000
-Message-ID: <263859.r1702785506@nixpkgs.nixlore.dev>
-In-Reply-To: <263859@nixpkgs.nixlore.dev>
-References: <263859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peazip: use system compression programs
+Date: Sat, 28 Oct 2023 12:47:25 +0000
+Message-ID: <263848.c1783800208@nixpkgs.nixlore.dev>
+In-Reply-To: <263848@nixpkgs.nixlore.dev>
+References: <263848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263859#pullrequestreview-1702785506
-X-GitHub-Login: MinerSebas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263848#issuecomment-1783800208
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The value `https://github.com/halturin/multitail` of `meta.homepage` is out of date, as the fetcher actually sources it from `https://github.com/folkertvanheusden/multitail/` instead.
+hmm, the only relevant plugin seems to be the *additional formats* one. the other 2 plugins have security issues or are now obsolete because 7zip got support for the formats they added.
 
-Looking further the `folkertvanheusden` version is also Apache2, compared to the `halturin` version which is GPL2.
+the plugins are really just more executables installed into `res/bin`. for nixpkgs, all those executables would have to be packaged for in nixpkgs first.

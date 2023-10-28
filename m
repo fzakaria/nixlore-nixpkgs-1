@@ -1,44 +1,99 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python311Packages.numba: 0.58.0rc2 -> 0.58.1
-Date: Sat, 28 Oct 2023 21:10:42 +0000
-Message-ID: <264037.patch.1cebab038156@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python311Packages.greenlet: 2.0.2 -> 3.0.1
+Date: Sat, 28 Oct 2023 21:10:43 +0000
+Message-ID: <264037.patch.7606692796f6@nixpkgs.nixlore.dev>
 In-Reply-To: <264037@nixpkgs.nixlore.dev>
 References: <264037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264037/commits/1cebab03815672ee6be2861397fb3b5182a46d2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264037/commits/7606692796f67182bf5d6831c2698d22b45158ef
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/numba/numba/compare/refs/tags/0.58.0rc2...0.58.1
----
- pkgs/development/python-modules/numba/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/python-greenlet/greenlet/blob/3.0.1/CHANGES.rst
 
-diff --git a/pkgs/development/python-modules/numba/default.nix b/pkgs/development/python-modules/numba/default.nix
-index 51a043b8d7f3..cbf8fa40d78c 100644
---- a/pkgs/development/python-modules/numba/default.nix
-+++ b/pkgs/development/python-modules/numba/default.nix
-@@ -28,9 +28,9 @@ let
- in buildPythonPackage rec {
-   # Using an untagged version, with numpy 1.25 support, when it's released
-   # also drop the versioneer patch in postPatch
--  version = "0.58.0rc2";
-+  version = "0.58.1";
-   pname = "numba";
+Enable tests in passthru.tests, since using objgraph causes an infinite
+recursion.
+---
+ .../python-modules/greenlet/default.nix       | 45 ++++++++++++++-----
+ 1 file changed, 35 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/greenlet/default.nix b/pkgs/development/python-modules/greenlet/default.nix
+index 3c5049a8a619..8b885133cf2a 100644
+--- a/pkgs/development/python-modules/greenlet/default.nix
++++ b/pkgs/development/python-modules/greenlet/default.nix
+@@ -1,32 +1,56 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, isPyPy
++
++# build-system
++, setuptools
++
++# tests
+ , objgraph
+ , psutil
+-, pytestCheckHook
++, python
++, unittestCheckHook
+ }:
+ 
+-
+-buildPythonPackage rec {
++let greenlet = buildPythonPackage rec {
+   pname = "greenlet";
+-  version = "2.0.2";
 -  format = "setuptools";
++  version = "3.0.1";
 +  pyproject = true;
  
-   disabled = pythonOlder "3.8" || pythonAtLeast "3.12";
- 
-@@ -50,7 +50,7 @@ in buildPythonPackage rec {
-     # use `forceFetchGit = true;`.` If in the future we'll observe the hash
-     # changes too often, we can always use forceFetchGit, and inject the
-     # relevant strings ourselves, using `sed` commands, in extraPostFetch.
--    hash = "sha256-ktFBjzd2vEahdr86lhVLVFEadCIhPP3hRF/EuZhHCC4=";
-+    hash = "sha256-1Tj2GFoUwRRCWBFxhreF+0Mr+Tjyb7+X4peO+T0qGNs=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-58jcE699sJe+1koFHS3Unp8K9JXCaZXACp7oQmkNNMA=";
++    hash = "sha256-gWvZSIqUy6eNk+GrtYAA6CZvqcwqqczdbrBpasskAFs=";
    };
-   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.isDarwin "-I${lib.getDev libcxx}/include/c++/v1";
  
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  # tests in passthru, infinite recursion via objgraph/graphviz
++  doCheck = false;
++
+   nativeCheckInputs = [
+     objgraph
+     psutil
+-    pytestCheckHook
++    unittestCheckHook
+   ];
+ 
+-  doCheck = false; # installed tests need to be executed, not sure how to accomplish that
++  preCheck = ''
++    pushd ${placeholder "out"}/${python.sitePackages}
++  '';
++
++  unittestFlagsArray = [
++    "greenlet.tests"
++  ];
++
++  postCheck = ''
++    popd
++  '';
++
++  passthru.tests.pytest = greenlet.overridePythonAttrs (_: { doCheck = true; });
+ 
+   meta = with lib; {
++    changelog = "https://github.com/python-greenlet/greenlet/blob/${version}/CHANGES.rst";
+     homepage = "https://github.com/python-greenlet/greenlet";
+     description = "Module for lightweight in-process concurrent programming";
+     license = with licenses; [
+@@ -34,4 +58,5 @@ buildPythonPackage rec {
+       mit
+     ];
+   };
+-}
++};
++in greenlet

@@ -1,42 +1,46 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "arcnmx" <git@git.arcn.mx>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] parsec-bin: 150_86e -> 150_90c
-Date: Sat, 28 Oct 2023 21:41:49 +0000
-Message-ID: <264046@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] parsec-bin: 150_86e -> 150_90c
+Date: Sat, 28 Oct 2023 21:41:50 +0000
+Message-ID: <264046.patch.5e251ed1c685@nixpkgs.nixlore.dev>
+In-Reply-To: <264046@nixpkgs.nixlore.dev>
+References: <264046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264046/commits/5e251ed1c685ea1eebed19d9cf5d9babbdcf058b
 X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updated to latest available package.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264046
-base-commit: b59bd02274e166da7098c58182979f4d0416b127
+ pkgs/applications/misc/parsec/bin.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/parsec/bin.nix b/pkgs/applications/misc/parsec/bin.nix
+index f631312b6faa..a52729d52c77 100644
+--- a/pkgs/applications/misc/parsec/bin.nix
++++ b/pkgs/applications/misc/parsec/bin.nix
+@@ -24,11 +24,11 @@
+ 
+ stdenvNoCC.mkDerivation {
+   pname = "parsec-bin";
+-  version = "150_86e";
++  version = "150_90c";
+ 
+   src = fetchurl {
+-    url = "https://web.archive.org/web/20230531105208/https://builds.parsec.app/package/parsec-linux.deb";
+-    sha256 = "sha256-wwBy86TdrHaH9ia40yh24yd5G84WTXREihR+9I6o6uU=";
++    url = "https://web.archive.org/web/20231028212419/https://builds.parsec.app/package/parsec-linux.deb";
++    sha256 = "sha256-rFSdl7BgnuJAj6w5in0/yszO8b5qcr9b+wjF1WkAU70=";
+   };
+ 
+   unpackPhase = ''
+@@ -104,7 +104,7 @@ stdenvNoCC.mkDerivation {
+   '';
+ 
+   meta = with lib; {
+-    homepage = "https://parsecgaming.com/";
++    homepage = "https://parsec.app/";
+     changelog = "https://parsec.app/changelog";
+     description = "Remote streaming service client";
+     license = licenses.unfree;

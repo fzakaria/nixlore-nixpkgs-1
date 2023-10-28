@@ -1,15 +1,25 @@
 From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] Replace simple activationScripts
-Date: Sat, 28 Oct 2023 08:17:16 +0000
-Message-ID: <263203.merged.1698481036@nixpkgs.nixlore.dev>
-In-Reply-To: <263203@nixpkgs.nixlore.dev>
-References: <263203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Rebuildable system & appliance
+Date: Sat, 28 Oct 2023 08:19:27 +0000
+Message-ID: <263462.rc1375211134@nixpkgs.nixlore.dev>
+In-Reply-To: <263462.patch.996cf6ac5669@nixpkgs.nixlore.dev>
+References: <263462@nixpkgs.nixlore.dev> <263462.patch.996cf6ac5669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263462#discussion_r1375211134
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86707945659e730bc7af48969d0898a765ee4c05.
+> diff --git a/nixos/doc/manual/development/non-switchable-systems.section.md b/nixos/doc/manual/development/non-switchable-systems.section.md
+> @@ -0,0 +1,21 @@
+> +# Non Switchable Systems {#sec-non-switchable-system}
+> +
+> +In certain systems, most notably image based appliances, updates are handled
+> +outside the system. This means that you do not need to re-build your
+
+```suggestion
+outside the system. This means that you do not need to rebuild your
+```
+for consistency with ~everything else

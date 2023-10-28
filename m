@@ -1,54 +1,46 @@
-From: "Anton Mosich" <anton@mosich.at>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vkdt: 0.6.0 -> 0.7.0
-Date: Sat, 28 Oct 2023 11:34:48 +0000
-Message-ID: <263949.patch.3743b24bf93a@nixpkgs.nixlore.dev>
-In-Reply-To: <263949@nixpkgs.nixlore.dev>
-References: <263949@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lkrg: 0.9.5 -> 0.9.7, switch to finalAttrs
+Date: Sat, 28 Oct 2023 11:38:33 +0000
+Message-ID: <263950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263949/commits/3743b24bf93ac75d94cdc2d0402d401ab4a6bb5e
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263950
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also adds a test checking the version of vkdt for sanity
----
- pkgs/applications/graphics/vkdt/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/graphics/vkdt/default.nix b/pkgs/applications/graphics/vkdt/default.nix
-index ef7cba998dd7..e7776062de44 100644
---- a/pkgs/applications/graphics/vkdt/default.nix
-+++ b/pkgs/applications/graphics/vkdt/default.nix
-@@ -19,15 +19,17 @@
- , ffmpeg
- , libvorbis
- , libmad
-+, testers
-+, vkdt
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "vkdt";
--  version = "0.6.0";
-+  version = "0.7.0";
- 
-   src = fetchurl {
-     url = "https://github.com/hanatos/${pname}/releases/download/${version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-Au0S+9Y+H0FuoHZacnN4azQFQB0tarT2bHNsLxujfLw=";
-+    hash = "sha256-Sk/K+EWvJBkwwD5R1gH9ZQHetojrJTTJrKW9Dvr+lHA=";
-   };
- 
-   strictDeps = true;
-@@ -61,6 +63,10 @@ stdenv.mkDerivation rec {
- 
-   makeFlags = [ "DESTDIR=$(out)" "prefix=" ];
- 
-+  passthru.tests.version = testers.testVersion {
-+    package = vkdt;
-+  };
-+
-   meta = with lib; {
-     description = "A vulkan-powered raw image processor";
-     homepage = "https://github.com/hanatos/vkdt";
+Updated lkrg so it's compatible with 6.1+
+
+Also added a patch to set umh_enforce to 0 by default (but the patch itself has to be applied explicitly). Not sure if it'll be useful but I load lkrg in stage 1 before everything and in this case I think it's the best way of making umh log-only.
+
+Switched to finalAttrs instead of rec because why not.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/263950
+base-commit: b48c676462b98542e10ae82862016c2dc0357ffe

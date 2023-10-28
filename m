@@ -1,39 +1,44 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "jgoux" <jgoux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lilv: 0.24.20 -> 0.24.22
-Date: Sat, 28 Oct 2023 08:42:29 +0000
-Message-ID: <263921.patch.0a9b7f2e945f@nixpkgs.nixlore.dev>
-In-Reply-To: <263921@nixpkgs.nixlore.dev>
-References: <263921@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] infisical: 0.14.2 -> 0.14.3
+Date: Sat, 28 Oct 2023 08:51:42 +0000
+Message-ID: <263922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263921/commits/0a9b7f2e945f0cae67eec8689ff3f3fc82be0cdb
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263922
+X-GitHub-Login: jgoux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/lv2/lilv/compare/v0.24.20...v0.24.22
----
- pkgs/development/libraries/audio/lilv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/audio/lilv/default.nix b/pkgs/development/libraries/audio/lilv/default.nix
-index a0869edf4fbd..9827e6f52a77 100644
---- a/pkgs/development/libraries/audio/lilv/default.nix
-+++ b/pkgs/development/libraries/audio/lilv/default.nix
-@@ -18,13 +18,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lilv";
--  version = "0.24.20";
-+  version = "0.24.22";
- 
-   outputs = [ "out" "dev" "man" ];
- 
-   src = fetchurl {
-     url = "https://download.drobilla.net/${pname}-${version}.tar.xz";
--    hash = "sha256-T7CCubiyhuqSu7cb3mt1Ykzsq23wzGOe51oqCWIS7rw=";
-+    hash = "sha256-dvlJ0OWfyDNjQJtexeFcEEb7fdZYnTwbkgzsH9Kfn/M=";
-   };
- 
-   nativeBuildInputs = [ meson ninja pkg-config python3 ];
+I totally rewrote the derivation so updates can be fully automated. I took inspiration from the `buck2` package which also downloads prebuilt binaries from GitHub.
+
+https://github.com/Infisical/infisical/releases/tag/infisical-cli%2Fv0.14.3
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/263922
+base-commit: 3406dd96b3aa82d67c1cfceb6e47322c6abb0125

@@ -1,12 +1,12 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_lib.systems.inspect:_isEfi_=E2=86=92_hasEfi_ren?= =?utf-8?q?ame?=
-Date: Sat, 28 Oct 2023 13:26:16 +0000
-Message-ID: <263711.rc1375254580@nixpkgs.nixlore.dev>
+Date: Sat, 28 Oct 2023 13:26:39 +0000
+Message-ID: <263711.rc1375254615@nixpkgs.nixlore.dev>
 In-Reply-To: <263711.rc1374513164@nixpkgs.nixlore.dev>
 References: <263711@nixpkgs.nixlore.dev> <263711.rc1374513164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263711#discussion_r1375254580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263711#discussion_r1375254615
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    # This is helpful to know when to emit UEFI binaries along your software, e.g. for boot or more.
 > +    hasEfi = [
 
-Implemented deprecation warning and backward.
+We can move on the discussion on the new temporary name in the PR when I obtain the holy gnu-config triples for UEFI.

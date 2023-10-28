@@ -1,31 +1,27 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.pyocr: 0.8.3->0.8.5
-Date: Sat, 28 Oct 2023 04:30:53 +0000
-Message-ID: <263437.rc1375163915@nixpkgs.nixlore.dev>
-In-Reply-To: <263437.patch.a2abc8e2e898@nixpkgs.nixlore.dev>
-References: <263437@nixpkgs.nixlore.dev> <263437.patch.a2abc8e2e898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.sqlite-migrate: init at version 0.1a2
+Date: Sat, 28 Oct 2023 04:33:28 +0000
+Message-ID: <263355.rc1375164208@nixpkgs.nixlore.dev>
+In-Reply-To: <263355.patch.b19edaec41ea@nixpkgs.nixlore.dev>
+References: <263355@nixpkgs.nixlore.dev> <263355.patch.b19edaec41ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263437#discussion_r1375163915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263355#discussion_r1375164208
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyocr/default.nix b/pkgs/development/python-modules/pyocr/default.nix
-> @@ -7,12 +7,15 @@
+> diff --git a/pkgs/development/python-modules/sqlite-migrate/default.nix b/pkgs/development/python-modules/sqlite-migrate/default.nix
+> @@ -0,0 +1,41 @@
 > [...]
->  }:
->  
->  buildPythonPackage rec {
->    pname = "pyocr";
-> -  version = "0.8.3";
-> +  version = "0.8.5";
->    disabled = !isPy3k;
-> +  format = "pyproject";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    hash = "sha256-wztAqe3TW0SQ4JX1XPWeA4KNJci5c3fNih97cmlPwRE=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    pytestCheckHook
 
-```suggestion
-  pyproject = true;
-```
-FYI: We have a new parameter for pyproject.
-https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#buildpythonpackage-parameters-buildpythonpackage-parameters
+`pytestCheckHook` should go to `nativeCheckInputs`.

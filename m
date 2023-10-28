@@ -1,17 +1,19 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "ashkitten" <ashkitten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quictls: 3.1.2-quic1 -> 3.1.4-quic1
-Date: Sat, 28 Oct 2023 04:51:29 +0000
-Message-ID: <263888.r1702698606@nixpkgs.nixlore.dev>
-In-Reply-To: <263888@nixpkgs.nixlore.dev>
-References: <263888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cinny: 3.0.0 -> 3.1.0
+Date: Sat, 28 Oct 2023 04:56:05 +0000
+Message-ID: <263790.r1702699206@nixpkgs.nixlore.dev>
+In-Reply-To: <263790@nixpkgs.nixlore.dev>
+References: <263790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263888#pullrequestreview-1702698606
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263790#pullrequestreview-1702699206
+X-GitHub-Login: ashkitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
+lgtm
+
+Reviewed-by: ashkitten <ashkitten@users.noreply.github.com>

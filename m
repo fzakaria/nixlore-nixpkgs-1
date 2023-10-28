@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "tu-maurice" <tu-maurice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pytest-flask: 1.2.0 -> 1.3.0
-Date: Sat, 28 Oct 2023 05:45:46 +0000
-Message-ID: <263226.merged.1698471946@nixpkgs.nixlore.dev>
-In-Reply-To: <263226@nixpkgs.nixlore.dev>
-References: <263226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishnet: 2.5.1 -> 2.7.1
+Date: Sat, 28 Oct 2023 05:47:26 +0000
+Message-ID: <263247.r1702703489@nixpkgs.nixlore.dev>
+In-Reply-To: <263247@nixpkgs.nixlore.dev>
+References: <263247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263226
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263247#pullrequestreview-1702703489
+X-GitHub-Login: tu-maurice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e7347a94477b7059062ce99a3ed124f6538a055.
+Changes requested.

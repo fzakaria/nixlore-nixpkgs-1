@@ -1,15 +1,16 @@
-From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 1Password segfaults on startup
-Date: Sat, 28 Oct 2023 04:56:20 +0000
-Message-ID: <263863.c1783701892@nixpkgs.nixlore.dev>
-In-Reply-To: <263863@nixpkgs.nixlore.dev>
-References: <263863@nixpkgs.nixlore.dev>
+Subject: Re: python31xPackages.polars is broken
+Date: Sat, 28 Oct 2023 04:58:35 +0000
+Message-ID: <263799.c1783702343@nixpkgs.nixlore.dev>
+In-Reply-To: <263799@nixpkgs.nixlore.dev>
+References: <263799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263863#issuecomment-1783701892
-X-GitHub-Login: LudovicoPiero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263799#issuecomment-1783702343
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested on sway, didn't get any segfault.
+If you have time to update the package first, it might save you some headaches.
+Thanks for taking the time to look into this!

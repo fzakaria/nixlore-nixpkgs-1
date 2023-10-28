@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pytorch-lightning: 2.0.9 -> 2.1.0
-Date: Sat, 28 Oct 2023 01:25:42 +0000
-Message-ID: <261297.merged.1698456342@nixpkgs.nixlore.dev>
-In-Reply-To: <261297@nixpkgs.nixlore.dev>
-References: <261297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.traits: 6.4.2 -> 6.4.3
+Date: Sat, 28 Oct 2023 01:26:15 +0000
+Message-ID: <261365.merged.1698456375@nixpkgs.nixlore.dev>
+In-Reply-To: <261365@nixpkgs.nixlore.dev>
+References: <261365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261365
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0df4ebcffecc860550b1137b3869e191e65c146b.
+Merged into master as 98d4a79ae86122f55679817420e6757f72f86de5.

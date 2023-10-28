@@ -1,46 +1,49 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.sourceforge.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildDartApplication: Generate Dart wrapper with symlinkJoin
-Date: Sat, 28 Oct 2023 10:55:39 +0000
-Message-ID: <263939@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildDartApplication: Generate Dart wrapper with symlinkJoin
+Date: Sat, 28 Oct 2023 10:55:40 +0000
+Message-ID: <263939.patch.bc82281e01e5@nixpkgs.nixlore.dev>
+In-Reply-To: <263939@nixpkgs.nixlore.dev>
+References: <263939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263939/commits/bc82281e01e50c5049059530e99635934be78da6
 X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This wraps Dart for use in fixed-output vendor derivations with `symlinkJoin` instead of `runCommand`. This allows other binaries installed alongside Dart, such as `flutter`, to remain available.
-
-Closes #263723.
-
-@NixOS/flutter
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263939
-base-commit: 1b3b4528d12fe65f692723e5179e96762fb62f9e
+ .../dart/build-dart-application/default.nix      | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/build-support/dart/build-dart-application/default.nix b/pkgs/build-support/dart/build-dart-application/default.nix
+index 76328e5645f6..1a98f98fb8e6 100644
+--- a/pkgs/build-support/dart/build-dart-application/default.nix
++++ b/pkgs/build-support/dart/build-dart-application/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, callPackage, fetchDartDeps, runCommand, writeText, dartHooks, makeWrapper, dart, cacert, nodejs, darwin, jq }:
++{ lib, stdenv, callPackage, fetchDartDeps, writeText, symlinkJoin, dartHooks, makeWrapper, dart, cacert, nodejs, darwin, jq }:
+ 
+ { sdkSetupScript ? ""
+ , pubGetScript ? "dart pub get"
+@@ -36,11 +36,15 @@
+ 
+ let
+   dartDeps = (fetchDartDeps.override {
+-    dart = runCommand "dart-fod" { nativeBuildInputs = [ makeWrapper ]; } ''
+-      mkdir -p "$out/bin"
+-      makeWrapper "${dart}/bin/dart" "$out/bin/dart" \
+-        --add-flags "--root-certs-file=${cacert}/etc/ssl/certs/ca-bundle.crt"
+-    '';
++    dart = symlinkJoin {
++      name = "dart-fod";
++      paths = [ dart ];
++      nativeBuildInputs = [ makeWrapper ];
++      postBuild = ''
++        wrapProgram "$out/bin/dart" \
++          --add-flags "--root-certs-file=${cacert}/etc/ssl/certs/ca-bundle.crt"
++      '';
++    };
+   }) {
+     buildDrvArgs = args;
+     inherit sdkSetupScript pubGetScript vendorHash pubspecLockFile;

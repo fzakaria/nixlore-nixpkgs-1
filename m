@@ -1,13 +1,13 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] syslogng: Late cleanup
-Date: Sat, 28 Oct 2023 16:06:25 +0000
-Message-ID: <261862.rc1375276332@nixpkgs.nixlore.dev>
+Date: Sat, 28 Oct 2023 16:24:22 +0000
+Message-ID: <261862.rc1375278384@nixpkgs.nixlore.dev>
 In-Reply-To: <261862.rc1375267505@nixpkgs.nixlore.dev>
 References: <261862@nixpkgs.nixlore.dev> <261862.rc1375267505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261862#discussion_r1375276332
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261862#discussion_r1375278384
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      "--enable-smtp"
 > -    "--with-python-packages=system"
 
-At some point, I think `modules/python-modules/Makefile.am` tries to run setup.py and pip if `[ "$(with_python_packages)" != "none" ]`.
+did you check that it installs as much, as opposed to disabling building/installing python modules ?

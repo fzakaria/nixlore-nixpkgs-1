@@ -1,44 +1,57 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] makeModulesClosure: handle firmware glob patterns
-Date: Sat, 28 Oct 2023 22:29:56 +0000
-Message-ID: <264052@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] makeModulesClosure: handle firmware glob patterns
+Date: Sat, 28 Oct 2023 22:29:57 +0000
+Message-ID: <264052.patch.c8455c2ec8b3@nixpkgs.nixlore.dev>
+In-Reply-To: <264052@nixpkgs.nixlore.dev>
+References: <264052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264052/commits/c8455c2ec8b38d4b3278dad1ab23d7f9bfe24415
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-A handful of kernel modules use glob patterns to express their firmware dependencies.  (`git grep 'MODULE_FIRMWARE.*\*'`)
+A handful of kernel modules use glob patterns to express their
+firmware dependencies.  (`git grep 'MODULE_FIRMWARE.*\*'`)
 
 Previously, we weren't handling these patterns.  Now, we are.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264052
-base-commit: 1c92b1f03bd4c8c98f355554592e21a9d3e8a6da
+ pkgs/build-support/kernel/modules-closure.sh | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/build-support/kernel/modules-closure.sh b/pkgs/build-support/kernel/modules-closure.sh
+index 74bc490eb15c..5f61bac751af 100644
+--- a/pkgs/build-support/kernel/modules-closure.sh
++++ b/pkgs/build-support/kernel/modules-closure.sh
+@@ -66,8 +66,8 @@ for module in $rootModules; do
+     fi
+ done
+ 
+-mkdir -p $out/lib/firmware
+-for module in $(cat closure); do
++cd "$firmware"
++for module in $(< ~-/closure); do
+     # for builtin modules, modinfo will reply with a wrong output looking like:
+     #   $ modinfo -F firmware unix
+     #   name:           unix
+@@ -78,16 +78,15 @@ for module in $(cat closure); do
+     #
+     # For now, the workaround is just to filter out the extraneous lines out
+     # of its output.
+-    for i in $(modinfo -b $kernel --set-version "$version" -F firmware $module | grep -v '^name:'); do
+-        mkdir -p "$out/lib/firmware/$(dirname "$i")"
++    modinfo -b $kernel --set-version "$version" -F firmware $module | grep -v '^name:' | while read -r i; do
+         echo "firmware for $module: $i"
+         for name in "$i" "$i.xz" ""; do
+             [ -z "$name" ] && echo "WARNING: missing firmware $i for module $module"
+-            if cp "$firmware/lib/firmware/$name" "$out/lib/firmware/$name" 2>/dev/null; then
++            if cp -v --parents --no-preserve=mode lib/firmware/$name "$out" 2>/dev/null; then
+                 break
+             fi
+         done
+-    done
++    done || :
+ done
+ 
+ # copy module ordering hints for depmod

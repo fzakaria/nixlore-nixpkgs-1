@@ -1,33 +1,43 @@
-From: "Herwig Hochleitner" <herwig@bendlas.net>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cutter: update notice about python 3.11 compat
-Date: Sat, 28 Oct 2023 11:55:35 +0000
-Message-ID: <263951.patch.d0c6a4b79496@nixpkgs.nixlore.dev>
-In-Reply-To: <263951@nixpkgs.nixlore.dev>
-References: <263951@nixpkgs.nixlore.dev>
+Subject: amdgpu-arch: Failed to 'dlopen' libhsa-runtime64.so
+Date: Sat, 28 Oct 2023 12:00:03 +0000
+Message-ID: <263952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263951/commits/d0c6a4b79496a9235f0af57d9e0b38facaa26b93
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263952
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+### Describe the bug
+```
+❯ amdgpu-arch
+Failed to 'dlopen' libhsa-runtime64.so
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. nix shell nixos\#rocmPackages.llvm.clang-unwrapped or nix shell nixos#llvmPackages_16.clang-unwrapped
+2. amdgpu-arch
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f10cb173e89d..f50cdfdd77fa 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19920,7 +19920,9 @@ with pkgs;
-   rizinPlugins = recurseIntoAttrs rizin.plugins;
- 
-   cutter = libsForQt5.callPackage ../development/tools/analysis/rizin/cutter.nix {
--    ## as of 2023-10-27: pyside2 is unsupported on python 3.11
-+    ## as of 2023-11-06: cutter does not compile on python 3.11:
-+    ##  include/shiboken2/pep384impl.h:337:3: error: #error Please check the buffer compatibility for this python version!
-+    ##  https://github.com/NixOS/nixpkgs/pull/263951#discussion_r1382380743
-     python = python310;
-   };
- 
+### Additional context
+Also, why is amdgpu-arch only avaliable in clang-unwrapped and not in clang?
+
+### Notify maintainers
+
+ @acowley @lovesegfault @Madouura @Flakebi
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.5.8, NixOS, 23.11 (Tapir), 23.11.20231026.63678e9`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.1`
+ - nixpkgs: `/run/current-system/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/263952

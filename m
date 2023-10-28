@@ -1,44 +1,41 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] pkgsCross.wasi32.stdenv: fix build with LLVM 16
-Date: Sat, 28 Oct 2023 01:10:25 +0000
-Message-ID: <263876@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] wasilibc: 19 -> 20
+Date: Sat, 28 Oct 2023 01:10:26 +0000
+Message-ID: <263876.patch.b3cc6b829bc1@nixpkgs.nixlore.dev>
+In-Reply-To: <263876@nixpkgs.nixlore.dev>
+References: <263876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263876/commits/b3cc6b829bc1b1d3ac9510d39927cea6d7c0725e
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This fixes the staging-next build failure reported by @trofi. #263535
-
-I was able to successfully build firefoxPackages.firefox after these changes.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/WebAssembly/wasi-libc/releases/tag/wasi-sdk-20
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263876
-base-commit: 4791949f6a3ea7e06e0ff75a9954075b3b4117bd
+ pkgs/development/libraries/wasilibc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/wasilibc/default.nix b/pkgs/development/libraries/wasilibc/default.nix
+index 0dce309ef5c7..4c49788464d4 100644
+--- a/pkgs/development/libraries/wasilibc/default.nix
++++ b/pkgs/development/libraries/wasilibc/default.nix
+@@ -8,7 +8,7 @@
+ 
+ let
+   pname = "wasilibc";
+-  version = "19";
++  version = "20";
+ in
+ stdenv.mkDerivation {
+   inherit pname version;
+@@ -17,7 +17,7 @@ stdenv.mkDerivation {
+     owner = "WebAssembly";
+     repo = "wasi-libc";
+     rev = "refs/tags/wasi-sdk-${version}";
+-    hash = "sha256-yQSKoSil/C/1lIHwEO9eQKC/ye3PJIFGYjHyNDn61y4=";
++    hash = "sha256-H92PDrH1FL7S3eMCK1+wqclryjhwghl21bOlRCAr1U4=";
+     fetchSubmodules = true;
+   };
+ 

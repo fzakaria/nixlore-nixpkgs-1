@@ -1,104 +1,40 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] scons: cleanup
-Date: Sat, 28 Oct 2023 23:22:24 +0000
-Message-ID: <264057.patch.77ca53c2ea10@nixpkgs.nixlore.dev>
-In-Reply-To: <264057@nixpkgs.nixlore.dev>
-References: <264057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] Scons: refactor
+Date: Sat, 28 Oct 2023 23:22:26 +0000
+Message-ID: <264058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264057/commits/77ca53c2ea1087aaa8be0a6363aa0d17a4c09553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264058
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The generator files are now useless.
----
- .../tools/build-managers/scons/default.nix    |  8 ---
- .../tools/build-managers/scons/make-scons.nix | 62 -------------------
- 2 files changed, 70 deletions(-)
- delete mode 100644 pkgs/development/tools/build-managers/scons/default.nix
- delete mode 100644 pkgs/development/tools/build-managers/scons/make-scons.nix
+## Description of changes
 
-diff --git a/pkgs/development/tools/build-managers/scons/default.nix b/pkgs/development/tools/build-managers/scons/default.nix
-deleted file mode 100644
-index 4829b97d6682..000000000000
---- a/pkgs/development/tools/build-managers/scons/default.nix
-+++ /dev/null
-@@ -1,8 +0,0 @@
--{ callPackage, python2, python3 }:
--
--let
--  mkScons = args: callPackage (import ./make-scons.nix args) {
--    python = python3;
--  };
--in {
--}
-diff --git a/pkgs/development/tools/build-managers/scons/make-scons.nix b/pkgs/development/tools/build-managers/scons/make-scons.nix
-deleted file mode 100644
-index 64890d12cea9..000000000000
---- a/pkgs/development/tools/build-managers/scons/make-scons.nix
-+++ /dev/null
-@@ -1,62 +0,0 @@
--{ version, sha256 }:
--
--{ fetchurl, python, lib }:
--
--python.pkgs.buildPythonApplication rec {
--  pname = "scons";
--  inherit version;
--
--  src = fetchurl {
--    url =
--      if lib.versionAtLeast version "4.3.0" then
--        "mirror://sourceforge/project/scons/scons/${version}/SCons-${version}.tar.gz"
--      else
--        "mirror://sourceforge/scons/scons-${version}.tar.gz";
--    inherit sha256;
--  };
--
--  setupHook = ./setup-hook.sh;
--
--  patches = lib.optionals (lib.versionAtLeast version "4.3.0") [
--    ./env.patch
--  ];
--
--  postPatch = lib.optionalString (lib.versionAtLeast version "4.0.0") ''
--    substituteInPlace setup.cfg \
--      --replace "build/dist" "dist"
--  '' + lib.optionalString (lib.versionAtLeast version "4.1.0") ''
--    substituteInPlace setup.cfg \
--      --replace "build/doc/man/" ""
--  '';
--
--  # The release tarballs don't contain any tests (runtest.py and test/*):
--  doCheck = lib.versionOlder version "4.0.0";
--
--  postInstall = lib.optionalString (lib.versionAtLeast version "4.1.0") ''
--    mkdir -p "$out/share/man/man1"
--    mv "$out/"*.1 "$out/share/man/man1/"
--  '';
--
--  passthru = {
--    # expose the used python version so tools using this (and extensing scos with other python modules)
--    # can use the exact same python version.
--    inherit python;
--  };
--
--  meta = with lib; {
--    description = "An improved, cross-platform substitute for Make";
--    longDescription = ''
--      SCons is an Open Source software construction tool. Think of
--      SCons as an improved, cross-platform substitute for the classic
--      Make utility with integrated functionality similar to
--      autoconf/automake and compiler caches such as ccache. In short,
--      SCons is an easier, more reliable and faster way to build
--      software.
--    '';
--    homepage = "https://scons.org/";
--    changelog = "https://raw.githubusercontent.com/SConsProject/scons/rel_${version}/src/CHANGES.txt";
--    license = licenses.mit;
--    platforms = platforms.all;
--    maintainers = with lib.maintainers; [ AndersonTorres ];
--  };
--}
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/264058
+base-commit: fac16fbfae144461f41accc3455682e052e6ce49

@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gpxsee: 13.9 -> 13.10
-Date: Sat, 28 Oct 2023 20:26:14 +0000
-Message-ID: <264027.patch.e3008e720fc3@nixpkgs.nixlore.dev>
-In-Reply-To: <264027@nixpkgs.nixlore.dev>
-References: <264027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] treewide: rewrite stateVersion docs (again), clean up some stateVersion usages (again)
+Date: Sat, 28 Oct 2023 20:26:37 +0000
+Message-ID: <263744.rc1375318177@nixpkgs.nixlore.dev>
+In-Reply-To: <263744.patch.fb1ccc91f74d@nixpkgs.nixlore.dev>
+References: <263744@nixpkgs.nixlore.dev> <263744.patch.fb1ccc91f74d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264027/commits/e3008e720fc3b426b9ec8f116aea60a7c3b2ecad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263744#discussion_r1375318177
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gpxsee/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
+> @@ -224,12 +224,23 @@ in
+> [...]
+> +        #
+> +        # This value being lower than the current NixOS release does NOT mean your system is
+> +        # out of date, out of support, or vulnerable.
+> +        #
+> +        # Do NOT change this value unless you have manually inspected all the changes it would make to your configuration,
+> +        # and migrated your data accordingly.
+> +        #
+> +        # For more information, see `man configuration.nix`.
 
-diff --git a/pkgs/applications/misc/gpxsee/default.nix b/pkgs/applications/misc/gpxsee/default.nix
-index 99fc36783566..72acbe02bbae 100644
---- a/pkgs/applications/misc/gpxsee/default.nix
-+++ b/pkgs/applications/misc/gpxsee/default.nix
-@@ -18,13 +18,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gpxsee";
--  version = "13.9";
-+  version = "13.10";
- 
-   src = fetchFromGitHub {
-     owner = "tumic0";
-     repo = "GPXSee";
-     rev = finalAttrs.version;
--    hash = "sha256-vzbZN+0lDSmvZnQCuvNJCYHTYKqErFhW4RI5Mfbgr6o=";
-+    hash = "sha256-84F4B2yQREPosH1bK74nOby3o/C0isKq4t2CJprsblU=";
-   };
- 
-   buildInputs = [
+I think this is good and clear. A few thoughts:
+* "This option defines the first version of NixOS you have installed on this particular machine" kinda blurs the difference between the current install and previous installs of nixos on the same machine. It’s hopefully not a confusion anyone runs into, but it seems like an unneccessary confusion. Maybe "This option is neccessary to remember the version of NixOS used during initial install on this particular machine."?
+
+* "with data not managed by NixOS configuration" this is confusing. The data is not generated from NixOS configuration, but file location, services, etc. are managed by NixOS configuration. We are looking for a beginner friendly term for "stateful data", right? How about simply "compatibility with application data (e.g. databases) that was created by older NixOS versions."
+
+* For my personal taste, this comment is too long. I would confine more of the warnings into the option documentation. That’s exactly why the comment previously said "a) just leave this, it’s fine and b) before changing read the docs".  In the end I have no clue what works better for users. Just saying, that we maybe need a different solution before half of configuration.nix is an essay about stateVersion.^^
+
+* Why drop the the nixos.org link? I assume for many users it is the more natural interface to read options than the man-page which is arguably only semi-made for this.
+
+I would love to see my first two points considered somehow, the second two are nice to have.

@@ -1,79 +1,44 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.heatzypy: 2.1.5 -> 2.1.7
-Date: Sat, 28 Oct 2023 21:11:25 +0000
-Message-ID: <264039.patch.1ab0c8098120@nixpkgs.nixlore.dev>
-In-Reply-To: <264039@nixpkgs.nixlore.dev>
-References: <264039@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.griffe: 0.36.8 -> 0.36.9
+Date: Sat, 28 Oct 2023 21:11:32 +0000
+Message-ID: <264040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264039/commits/1ab0c80981205f5cfe756310bcaa09ea6b7af0a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264040
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Cyr-ius/heatzypy/compare/refs/tags/2.1.5...2.1.7
+Diff: https://github.com/mkdocstrings/griffe/compare/refs/tags/0.36.8...0.36.9
 
-Changelog: https://github.com/cyr-ius/heatzypy/releases/tag/2.1.7
+Changelog: https://github.com/mkdocstrings/griffe/blob/0.36.9/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/heatzypy/default.nix       | 25 ++++++++++++-------
- 1 file changed, 16 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/development/python-modules/heatzypy/default.nix b/pkgs/development/python-modules/heatzypy/default.nix
-index 7cb1daa10cf2..ed9ea595a1af 100644
---- a/pkgs/development/python-modules/heatzypy/default.nix
-+++ b/pkgs/development/python-modules/heatzypy/default.nix
-@@ -5,28 +5,34 @@
- , requests
- , pytestCheckHook
- , pythonOlder
-+, setuptools
-+, wheel
- }:
- 
- buildPythonPackage rec {
-   pname = "heatzypy";
--  version = "2.1.5";
--  format = "setuptools";
-+  version = "2.1.7";
-+  pyproject = true;
- 
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.11";
- 
-   src = fetchFromGitHub {
-     owner = "Cyr-ius";
--    repo = pname;
-+    repo = "heatzypy";
-     rev = "refs/tags/${version}";
--    hash = "sha256-Z60apquRzhkPbxgGKgDswtW9GUXGt9MbdAsh3Yh31b0=";
-+    hash = "sha256-bMhxxVZs6fTKlUWtSO0jfzYCHa1WPf2faEjfrmfUg8E=";
-   };
- 
-   postPatch = ''
--    # https://github.com/Cyr-ius/heatzypy/issues/7
--    substituteInPlace setup.py \
--      --replace 'version="replace_by_workflow"' 'version="${version}"'
-+    substituteInPlace pyproject.toml \
-+      --replace "replace_by_workflow" "${version}"
-   '';
- 
-+  nativeBuildInputs = [
-+    setuptools
-+    wheel
-+  ];
-+
-   propagatedBuildInputs = [
-     aiohttp
-     requests
-@@ -40,8 +46,9 @@ buildPythonPackage rec {
-   ];
- 
-   meta = with lib; {
--    description = "Python module to interact with Heatzy devices";
-+    description = "Module to interact with Heatzy devices";
-     homepage = "https://github.com/Cyr-ius/heatzypy";
-+    changelog = "https://github.com/cyr-ius/heatzypy/releases/tag/${version}";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ fab ];
-   };
+GitHub: https://github.com/NixOS/nixpkgs/pull/264040
+base-commit: aacbfcdeb11d2ab0fa10d6554d6a4a34eb6daf0a

@@ -1,78 +1,44 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] nongnu-packages: updated 2023-10-28 (from overlay)
-Date: Sat, 28 Oct 2023 15:03:09 +0000
-Message-ID: <263982.patch.57907d2b0948@nixpkgs.nixlore.dev>
-In-Reply-To: <263982@nixpkgs.nixlore.dev>
-References: <263982@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] guile: do not strip on darwin
+Date: Sat, 28 Oct 2023 15:09:45 +0000
+Message-ID: <263983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263982/commits/57907d2b09481e65155234dcecb7138972f0e7a5
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263983
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../emacs/elisp-packages/nongnu-generated.nix | 24 +++++++++----------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/nongnu-generated.nix b/pkgs/applications/editors/emacs/elisp-packages/nongnu-generated.nix
-index 063e4cac1f56..d0499184b785 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/nongnu-generated.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/nongnu-generated.nix
-@@ -361,10 +361,10 @@
-       elpaBuild {
-         pname = "cider";
-         ename = "cider";
--        version = "1.8.3";
-+        version = "1.9.0";
-         src = fetchurl {
--          url = "https://elpa.nongnu.org/nongnu/cider-1.8.3.tar";
--          sha256 = "0c77rlpyda4x05fj3d10cpww0pkbsjcbrvwcwy4gh74c9m9xmq1d";
-+          url = "https://elpa.nongnu.org/nongnu/cider-1.9.0.tar";
-+          sha256 = "08vc1v4gzh1njvqhg10c07wq28r2s9qq3y7i4b5clrzgy9l872cw";
-         };
-         packageRequires = [
-           clojure-mode
-@@ -3001,10 +3001,10 @@
-       elpaBuild {
-         pname = "sweeprolog";
-         ename = "sweeprolog";
--        version = "0.25.5";
-+        version = "0.26.0";
-         src = fetchurl {
--          url = "https://elpa.nongnu.org/nongnu/sweeprolog-0.25.5.tar";
--          sha256 = "1gxy68a26h65rzf8815iifcnr67rpw69ll14d4cbq9qsxvrmy50h";
-+          url = "https://elpa.nongnu.org/nongnu/sweeprolog-0.26.0.tar";
-+          sha256 = "0pgxz3ckw3qjzqyn6vr8k8y1gdiybsm47ik8j62ybsnqs7ivs208";
-         };
-         packageRequires = [ compat emacs ];
-         meta = {
-@@ -3307,10 +3307,10 @@
-       elpaBuild {
-         pname = "web-mode";
-         ename = "web-mode";
--        version = "17.3.14";
-+        version = "17.3.15";
-         src = fetchurl {
--          url = "https://elpa.nongnu.org/nongnu/web-mode-17.3.14.tar";
--          sha256 = "1a13lra62vqcxr31ivx1r68wj1d59hkbrfxxmy8f7afm1v4aqbz2";
-+          url = "https://elpa.nongnu.org/nongnu/web-mode-17.3.15.tar";
-+          sha256 = "028p034793pkkwgaqgc3zw23ji39ss5gma5g8fhml6v8pc4ri2w8";
-         };
-         packageRequires = [ emacs ];
-         meta = {
-@@ -3470,10 +3470,10 @@
-       elpaBuild {
-         pname = "xah-fly-keys";
-         ename = "xah-fly-keys";
--        version = "24.13.20231009115302";
-+        version = "24.13.20231025112537";
-         src = fetchurl {
--          url = "https://elpa.nongnu.org/nongnu/xah-fly-keys-24.13.20231009115302.tar";
--          sha256 = "0k530ihjjwcvl24f815nk9jqfnbhzb95xlfm8721dlsbrsmsaiwc";
-+          url = "https://elpa.nongnu.org/nongnu/xah-fly-keys-24.13.20231025112537.tar";
-+          sha256 = "1h7z9g3307w0cg361md8mbhsia2534ncqihdfsasg5qhw9184sib";
-         };
-         packageRequires = [ emacs ];
-         meta = {
+Same failure as in https://github.com/termux/termux-packages/issues/14806.
+
+Same fix as in https://github.com/termux/termux-packages/pull/14830.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/263983
+base-commit: e01f6abe2454a588b8bbbde4c692dee275237d39

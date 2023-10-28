@@ -1,19 +1,16 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nxpmicro-mfgtools
-Date: Sat, 28 Oct 2023 18:47:37 +0000
-Message-ID: <264006.c1783895843@nixpkgs.nixlore.dev>
-In-Reply-To: <264006@nixpkgs.nixlore.dev>
-References: <264006@nixpkgs.nixlore.dev>
+Subject: Re: amdgpu-arch: Failed to 'dlopen' libhsa-runtime64.so
+Date: Sat, 28 Oct 2023 18:50:29 +0000
+Message-ID: <263952.c1783896305@nixpkgs.nixlore.dev>
+In-Reply-To: <263952@nixpkgs.nixlore.dev>
+References: <263952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264006#issuecomment-1783895843
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263952#issuecomment-1783896305
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A side-effect of two conflicting merges:
-- https://github.com/NixOS/nixpkgs/pull/261251
-- https://github.com/NixOS/nixpkgs/pull/260539
-
-Proposed patch drop as https://github.com/NixOS/nixpkgs/pull/264012 as a possible fix.
+We will have to do this in ``rocmPackages.clang``, until ``rocm-device-libs``, ``rocm-comgr``, and ``hipcc`` are in the ROCm LLVM repo. (``5.8.0``? ``6.0.0``?)
+Right now putting ``rocm-runtime`` into ``clang-unwrapped`` would just lead to a nasty circular dependency.

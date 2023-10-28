@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bluedevil-wizard coredumps when trying to connect to airpods
-Date: Sat, 28 Oct 2023 09:57:32 +0000
-Message-ID: <263935.c1783765532@nixpkgs.nixlore.dev>
-In-Reply-To: <263935@nixpkgs.nixlore.dev>
-References: <263935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchFromBittorrent: Rename to fetchtorrent
+Date: Sat, 28 Oct 2023 09:57:38 +0000
+Message-ID: <263862.r1702761160@nixpkgs.nixlore.dev>
+In-Reply-To: <263862@nixpkgs.nixlore.dev>
+References: <263862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263935#issuecomment-1783765532
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263862#pullrequestreview-1702761160
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That error is likely unrelated and is a Qt bug that has been fixed in nixos-unstable (and the upcoming 23.11). I'd probably look at the logs for BlueZ and Pulseaudio or Pipewire (whichever you're using).
+Approved.
+
+Reviewed-by: MatthewCroughan <MatthewCroughan@users.noreply.github.com>

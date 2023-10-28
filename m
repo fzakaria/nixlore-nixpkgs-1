@@ -1,27 +1,22 @@
 From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lanzaboote-tool: init at 0.3.0
-Date: Sat, 28 Oct 2023 11:31:21 +0000
-Message-ID: <263712.rc1375238267@nixpkgs.nixlore.dev>
+Date: Sat, 28 Oct 2023 11:31:31 +0000
+Message-ID: <263712.rc1375238283@nixpkgs.nixlore.dev>
 In-Reply-To: <263712@nixpkgs.nixlore.dev>
 References: <263712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263712#discussion_r1375238267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263712#discussion_r1375238283
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/lanzaboote/tool.nix b/pkgs/tools/system/lanzaboote/tool.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "Lanzaboote UEFI tooling for SecureBoot enablement on NixOS systems";
-> +    homepage = "https://github.com/nix-community/lanzaboote";
-> +    license = licenses.gpl3Only;
-> +    mainProgram = "lzbt";
-> +    maintainers = with maintainers; [ raitobezarius nikstur ];
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -10355,6 +10355,8 @@ with pkgs;
+>  
+>    jump = callPackage ../tools/system/jump { };
+>  
+> +  lanzaboote-tool = callPackage ../tools/system/lanzaboote/tool.nix { };
 
-This needs a platforms attribute.
+Should we put this in `by-name`?

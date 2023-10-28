@@ -1,15 +1,15 @@
-From: "KueckiEben" <KueckiEben@users.noreply.github.com>
+From: "zakame" <zakame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Heroic Launcher gog's games won't install
-Date: Sat, 28 Oct 2023 09:21:13 +0000
-Message-ID: <262299.c1783757921@nixpkgs.nixlore.dev>
-In-Reply-To: <262299@nixpkgs.nixlore.dev>
-References: <262299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] convos: 7.02 -> 8.05
+Date: Sat, 28 Oct 2023 10:24:07 +0000
+Message-ID: <262104.c1783771174@nixpkgs.nixlore.dev>
+In-Reply-To: <262104@nixpkgs.nixlore.dev>
+References: <262104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262299#issuecomment-1783757921
-X-GitHub-Login: KueckiEben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262104#issuecomment-1783771174
+X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found that heroic needs unzip to be installed to extract the gog linux installers. When I have pkgs.unzip somewhere in my installed packages (home or system), it just works. Probably it will have to be added to the heroic wrapper.
+Updating for `convos-8.02` - Needs a new dep via https://github.com/NixOS/nixpkgs/pull/263937

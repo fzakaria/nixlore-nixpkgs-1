@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] document differences to built-in fetchers
-Date: Sat, 28 Oct 2023 11:11:45 +0000
-Message-ID: <263569.rc1375235103@nixpkgs.nixlore.dev>
-In-Reply-To: <263569.patch.171e5b2568d9@nixpkgs.nixlore.dev>
-References: <263569@nixpkgs.nixlore.dev> <263569.patch.171e5b2568d9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushellPlugins.regex: fix darwin build
+Date: Sat, 28 Oct 2023 11:13:05 +0000
+Message-ID: <263897.merged.1698491585@nixpkgs.nixlore.dev>
+In-Reply-To: <263897@nixpkgs.nixlore.dev>
+References: <263897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263569#discussion_r1375235103
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263897
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/builders/fetchers.chapter.md b/doc/builders/fetchers.chapter.md
-> @@ -1,12 +1,21 @@
-> [...]
-> +As opposed to built-in fetchers such as [`builtins.fetchTarball`][https://nixos.org/manual/nix/stable/language/builtins.html#builtins-fetchTarball], which return a store path, Nixpkgs fetchers create [fixed output derivations](https://nixos.org/manual/nix/stable/#fixed-output-drvs).
-> +This means that files are downloaded at build time instead of at evaluation time, and are kept in the Nix store.
-> +The following table shows an overview of the differences:
-> +
-> +| Fetchers | Download | Output | Cache |
-> +|-|-|-|-|
-> +| `builtins.fetch*` | evaluation time | store path | `~/.cache/nix` |
-> +| `lib.fetch*` | build time | fixed output derivation | `/nix/store` |
-
-The fetchers are under `pkgs`.
+Merged into master as 16920f9fe9bfe247a38c3f3c781683324c122e48.

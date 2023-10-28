@@ -1,42 +1,52 @@
-From: "tssm" <tssm@users.noreply.github.com>
+From: "Tae Selene Sandoval Murgan" <tssm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] perlPackages.IOTty: Fix build on Darwin
-Date: Sat, 28 Oct 2023 18:57:22 +0000
-Message-ID: <264014@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.IOTty: Fix build on Darwin
+Date: Sat, 28 Oct 2023 18:57:23 +0000
+Message-ID: <264014.patch.daba2eb22dae@nixpkgs.nixlore.dev>
+In-Reply-To: <264014@nixpkgs.nixlore.dev>
+References: <264014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264014/commits/daba2eb22daef581d5dc5d7d166fb6c396f7ba1c
 X-GitHub-Login: tssm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Ported patch from https://cgit.freebsd.org/ports/commit/devel/p5-IO-Tty/files/patch-Makefile.PL?id=0f85c4d7e4ceb4237ff6562a6b97c7051db01bf0
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Stig <git@stig.io>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264014
-base-commit: 52b6b902433085b135c30c8024e0c5c28ed757c5
+ .../perl-modules/IO-Tty-fix-makefile.patch          | 13 +++++++++++++
+ pkgs/top-level/perl-packages.nix                    |  1 +
+ 2 files changed, 14 insertions(+)
+ create mode 100644 pkgs/development/perl-modules/IO-Tty-fix-makefile.patch
+
+diff --git a/pkgs/development/perl-modules/IO-Tty-fix-makefile.patch b/pkgs/development/perl-modules/IO-Tty-fix-makefile.patch
+new file mode 100644
+index 000000000000..65c6d238bdb3
+--- /dev/null
++++ b/pkgs/development/perl-modules/IO-Tty-fix-makefile.patch
+@@ -0,0 +1,13 @@
++diff --git a/Makefile.PL b/Makefile.PL
++index eaf47e0..32766d7 100644
++--- a/Makefile.PL
+++++ b/Makefile.PL
++@@ -146,7 +146,7 @@ extern "C"
++ /* We use char because int might match the return type of a gcc2
++    builtin and then its argument prototype would still apply.  */
++ char $f ();
++-char (*f) ();
+++char f;
++ 
++ #ifdef F77_DUMMY_MAIN
++ #  ifdef __cplusplus
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 8d02ad89658e..b735e7bd8966 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -12950,6 +12950,7 @@ with self; {
+       url = "mirror://cpan/authors/id/T/TO/TODDR/IO-Tty-1.17.tar.gz";
+       hash = "sha256-pfGoMCC8W13WwbVw9Ix1RuCo9/rBCgaHQLA5Ja2eFOg=";
+     };
++    patches = [ ../development/perl-modules/IO-Tty-fix-makefile.patch ];
+     doCheck = !stdenv.isDarwin;  # openpty fails in the sandbox
+     meta = {
+       description = "Low-level allocate a pseudo-Tty, import constants";

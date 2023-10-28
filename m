@@ -1,44 +1,54 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "Anton Mosich" <anton@mosich.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vkdt: 0.6.0 -> 0.7.0
-Date: Sat, 28 Oct 2023 11:34:47 +0000
-Message-ID: <263949@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vkdt: 0.6.0 -> 0.7.0
+Date: Sat, 28 Oct 2023 11:34:48 +0000
+Message-ID: <263949.patch.3743b24bf93a@nixpkgs.nixlore.dev>
+In-Reply-To: <263949@nixpkgs.nixlore.dev>
+References: <263949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263949/commits/3743b24bf93ac75d94cdc2d0402d401ab4a6bb5e
 X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Also adds a test checking the version of vkdt for sanity
-
-vkdt is dependent on llvm >= 12.0, so I'll wait for the current staging-next to merge into master.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263949
-base-commit: 8abd30d9c304d21cdbbe6fac23e9665a28c25943
+ pkgs/applications/graphics/vkdt/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/vkdt/default.nix b/pkgs/applications/graphics/vkdt/default.nix
+index ef7cba998dd7..e7776062de44 100644
+--- a/pkgs/applications/graphics/vkdt/default.nix
++++ b/pkgs/applications/graphics/vkdt/default.nix
+@@ -19,15 +19,17 @@
+ , ffmpeg
+ , libvorbis
+ , libmad
++, testers
++, vkdt
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "vkdt";
+-  version = "0.6.0";
++  version = "0.7.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/hanatos/${pname}/releases/download/${version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-Au0S+9Y+H0FuoHZacnN4azQFQB0tarT2bHNsLxujfLw=";
++    hash = "sha256-Sk/K+EWvJBkwwD5R1gH9ZQHetojrJTTJrKW9Dvr+lHA=";
+   };
+ 
+   strictDeps = true;
+@@ -61,6 +63,10 @@ stdenv.mkDerivation rec {
+ 
+   makeFlags = [ "DESTDIR=$(out)" "prefix=" ];
+ 
++  passthru.tests.version = testers.testVersion {
++    package = vkdt;
++  };
++
+   meta = with lib; {
+     description = "A vulkan-powered raw image processor";
+     homepage = "https://github.com/hanatos/vkdt";

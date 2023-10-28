@@ -1,99 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python311Packages.greenlet: 2.0.2 -> 3.0.1
-Date: Sat, 28 Oct 2023 21:10:43 +0000
-Message-ID: <264037.patch.7606692796f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python312Packages.pkgconfig: disable tests
+Date: Sat, 28 Oct 2023 21:10:44 +0000
+Message-ID: <264037.patch.ad821a1c2ec1@nixpkgs.nixlore.dev>
 In-Reply-To: <264037@nixpkgs.nixlore.dev>
 References: <264037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264037/commits/7606692796f67182bf5d6831c2698d22b45158ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264037/commits/ad821a1c2ec10044d79d01e0afa92727242d4c71
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/python-greenlet/greenlet/blob/3.0.1/CHANGES.rst
-
-Enable tests in passthru.tests, since using objgraph causes an infinite
-recursion.
+They rely on distutils, which has been removed from the stdlib.
 ---
- .../python-modules/greenlet/default.nix       | 45 ++++++++++++++-----
- 1 file changed, 35 insertions(+), 10 deletions(-)
+ pkgs/development/python-modules/pkgconfig/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/greenlet/default.nix b/pkgs/development/python-modules/greenlet/default.nix
-index 3c5049a8a619..8b885133cf2a 100644
---- a/pkgs/development/python-modules/greenlet/default.nix
-+++ b/pkgs/development/python-modules/greenlet/default.nix
-@@ -1,32 +1,56 @@
+diff --git a/pkgs/development/python-modules/pkgconfig/default.nix b/pkgs/development/python-modules/pkgconfig/default.nix
+index b5fc0c4499c9..89fc2fd32f74 100644
+--- a/pkgs/development/python-modules/pkgconfig/default.nix
++++ b/pkgs/development/python-modules/pkgconfig/default.nix
+@@ -1,6 +1,7 @@
  { lib
  , buildPythonPackage
- , fetchPypi
--, isPyPy
-+
-+# build-system
-+, setuptools
-+
-+# tests
- , objgraph
- , psutil
--, pytestCheckHook
-+, python
-+, unittestCheckHook
- }:
+ , fetchFromGitHub
++, pythonOlder
+ , poetry-core
+ , pkg-config
+ , pytestCheckHook
+@@ -37,6 +38,10 @@ buildPythonPackage rec {
  
--
--buildPythonPackage rec {
-+let greenlet = buildPythonPackage rec {
-   pname = "greenlet";
--  version = "2.0.2";
--  format = "setuptools";
-+  version = "3.0.1";
-+  pyproject = true;
+   nativeBuildInputs = [ poetry-core ];
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-58jcE699sJe+1koFHS3Unp8K9JXCaZXACp7oQmkNNMA=";
-+    hash = "sha256-gWvZSIqUy6eNk+GrtYAA6CZvqcwqqczdbrBpasskAFs=";
-   };
++  # ModuleNotFoundError: No module named 'distutils'
++  # https://github.com/matze/pkgconfig/issues/64
++  doCheck = pythonOlder "3.12";
++
+   nativeCheckInputs = [ pytestCheckHook ];
  
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-+  # tests in passthru, infinite recursion via objgraph/graphviz
-+  doCheck = false;
-+
-   nativeCheckInputs = [
-     objgraph
-     psutil
--    pytestCheckHook
-+    unittestCheckHook
-   ];
- 
--  doCheck = false; # installed tests need to be executed, not sure how to accomplish that
-+  preCheck = ''
-+    pushd ${placeholder "out"}/${python.sitePackages}
-+  '';
-+
-+  unittestFlagsArray = [
-+    "greenlet.tests"
-+  ];
-+
-+  postCheck = ''
-+    popd
-+  '';
-+
-+  passthru.tests.pytest = greenlet.overridePythonAttrs (_: { doCheck = true; });
- 
-   meta = with lib; {
-+    changelog = "https://github.com/python-greenlet/greenlet/blob/${version}/CHANGES.rst";
-     homepage = "https://github.com/python-greenlet/greenlet";
-     description = "Module for lightweight in-process concurrent programming";
-     license = with licenses; [
-@@ -34,4 +58,5 @@ buildPythonPackage rec {
-       mit
-     ];
-   };
--}
-+};
-+in greenlet
+   pythonImportsCheck = [ "pkgconfig" ];

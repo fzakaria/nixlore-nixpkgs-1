@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nxpmicro-mfgtools: drop conflicting patch
-Date: Sat, 28 Oct 2023 18:46:01 +0000
-Message-ID: <264012@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nxpmicro-mfgtools: drop conflicting patch
+Date: Sat, 28 Oct 2023 18:46:02 +0000
+Message-ID: <264012.patch.bc16a8dfd3ce@nixpkgs.nixlore.dev>
+In-Reply-To: <264012@nixpkgs.nixlore.dev>
+References: <264012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264012/commits/bc16a8dfd3ceeccd3ce68360bf37df683dabc7b4
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,32 +15,35 @@ Content-Transfer-Encoding: 8bit
 Fixed build failure reported by SoRoot.
 
 Closes: https://github.com/NixOS/nixpkgs/issues/264006
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264012
-base-commit: de47b2e8a5e13afe8581f76bcb59ac5f17b4ac57
+ .../tools/misc/nxpmicro-mfgtools/default.nix          | 11 -----------
+ 1 file changed, 11 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/nxpmicro-mfgtools/default.nix b/pkgs/development/tools/misc/nxpmicro-mfgtools/default.nix
+index 2145c9a249a0..cfcd86f9dc2b 100644
+--- a/pkgs/development/tools/misc/nxpmicro-mfgtools/default.nix
++++ b/pkgs/development/tools/misc/nxpmicro-mfgtools/default.nix
+@@ -1,6 +1,5 @@
+ { lib, stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ , cmake
+ , pkg-config
+ , bzip2
+@@ -22,16 +21,6 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-f9Nt303xXZzLSu3GtOEpyaL91WVFUmKO7mxi8UNX3go=";
+   };
+ 
+-  patches = [
+-    # Backport upstream fix for gcc-13 support:
+-    #   https://github.com/nxp-imx/mfgtools/pull/360
+-    (fetchpatch {
+-      name = "gcc-13.patch";
+-      url = "https://github.com/nxp-imx/mfgtools/commit/24fd043225903247f71ac10666d820277c0b10b1.patch";
+-      hash = "sha256-P7n6+Tiz10GIQ7QOd/qQ3BI7Wo5/66b0EwjFSpOUSJg=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ cmake pkg-config installShellFiles ];
+ 
+   buildInputs = [ bzip2 libusb1 libzip openssl zstd ];

@@ -1,99 +1,44 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING: Add hotlinks to package and module reviewing guides, minor touchups
-Date: Sat, 28 Oct 2023 03:14:00 +0000
-Message-ID: <263575.c1783679445@nixpkgs.nixlore.dev>
-In-Reply-To: <263575@nixpkgs.nixlore.dev>
-References: <263575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] typos: 1.16.20 -> 1.16.21
+Date: Sat, 28 Oct 2023 03:14:12 +0000
+Message-ID: <263891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263575#issuecomment-1783679445
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263891
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've committed heinous crimes, but alas we do have a prototype:
-```nix
-{ pkgs ? import ./. {}
-, lib ? pkgs.lib
-}:
+Diff: https://github.com/crate-ci/typos/compare/v1.16.20...v1.16.21
 
-with pkgs;
+Changelog: https://github.com/crate-ci/typos/blob/v1.16.21/CHANGELOG.md
 
-let
-  src = let
-    toLink = path: {
-      inherit path;
-      name = lib.removePrefix "${toString ./.}/" (toString path);
-    };
-  in pkgs.linkFarm "nixpkgs-gfm-docs" (map toLink [
-    ./CONTRIBUTING.md
-    ./README.md
-    ./doc/README.md
-    ./lib/README.md
-    ./lib/path/README.md
-    ./maintainers/README.md
-    ./nixos/README.md
-    ./pkgs/README.md
-    ./pkgs/by-name/README.md
-    ./pkgs/test/nixpkgs-check-by-name/README.md
-  ]);
-in
-  runCommand "test-nixpkgs-gfm-links" {
-    nativeBuildInputs = [ htmlq pandoc ];
-  } ''
-    md2html() {
-      local fname="$1" # relative to ${src}
-      if test -f html-cache/"$fname"; then
-        cat html-cache/"$fname"
-      else
-        mkdir -p "$(dirname html-cache/"$fname")"
-        pandoc ${src}/"$fname" --from gfm --to html | tee html-cache/"$fname"
-      fi
-    }
+## Description of changes
 
-    return_code=0
+## Things done
 
-    shopt -s globstar
-    for fname in ${src}/**/*.md; do
-      fname="''${fname#${src}/}" # strip nix store prefix
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-      get_links() (
-        set +o pipefail
-        md2html "$fname" \
-          | htmlq a --attribute href --base file:///"$fname" \
-          | grep '^file:///' \
-          | cut -d/ -f4- \
-          | grep -E '\.md(#.*)?$' \
-          | sort -u
-      )
-
-      while IFS=# read target anchor; do
-        if ! test -f ${src}/"$target"; then
-          >&2 echo "ERROR ($fname): resolved reference not found: $target"
-          return_code=1
-          continue
-        fi
-
-        test -n "$anchor" || continue
-
-        if test -z "$(md2html "$target" | htmlq "#$anchor")"; then
-          >&2 echo "ERROR ($fname): resolved reference not found: $target#$anchor"
-          return_code=1
-        fi
-      done < <(get_links)
-
-    done
-
-    touch $out
-    exit $return_code
-  ''
-```
-Output:
-```
-test-nixpkgs-gfm-links> ERROR (CONTRIBUTING.md): resolved reference not found: CONTRIBUTING.md#backporting-changes
-test-nixpkgs-gfm-links> ERROR (CONTRIBUTING.md): resolved reference not found: CONTRIBUTING.md#sec-package-naming
-test-nixpkgs-gfm-links> ERROR (nixos/README.md): resolved reference not found: CONTRIBUTING.md#file-naming
-test-nixpkgs-gfm-links> ERROR (pkgs/README.md): resolved reference not found: CONTRIBUTING.md#file-naming
-```
-The first two are genuine errors, and the last two are due to my code not handling `name=...` in addition to `id=...`. This could be fixed.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/263891
+base-commit: 57da103e788e3590b40cec186c45ca082a6cf62c

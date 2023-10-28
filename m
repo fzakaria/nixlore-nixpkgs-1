@@ -1,42 +1,41 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mesa: build with llvm 16
-Date: Sat, 28 Oct 2023 10:14:00 +0000
-Message-ID: <263936@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mesa: build with llvm 16
+Date: Sat, 28 Oct 2023 10:14:01 +0000
+Message-ID: <263936.patch.1925f13417b8@nixpkgs.nixlore.dev>
+In-Reply-To: <263936@nixpkgs.nixlore.dev>
+References: <263936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263936/commits/1925f13417b8d742ac4bbd9bbf6073f508d77660
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 to reduce the number of llvm versions required
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263936
-base-commit: cb64b504a0a80c4df9e96426d830f94080760628
+ pkgs/development/libraries/mesa/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index ea0059e34b61..84be71371a4a 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -2,7 +2,7 @@
+ , meson, pkg-config, ninja
+ , intltool, bison, flex, file, python3Packages, wayland-scanner
+ , expat, libdrm, xorg, wayland, wayland-protocols, openssl
+-, llvmPackages_15, libffi, libomxil-bellagio, libva-minimal
++, llvmPackages_16, libffi, libomxil-bellagio, libva-minimal
+ , libelf, libvdpau
+ , libglvnd, libunwind, lm_sensors
+ , vulkan-loader, glslang
+@@ -95,7 +95,7 @@ let
+ 
+   withLibdrm = lib.meta.availableOn stdenv.hostPlatform libdrm;
+ 
+-  llvmPackages = llvmPackages_15;
++  llvmPackages = llvmPackages_16;
+   # Align all the Mesa versions used. Required to prevent explosions when
+   # two different LLVMs are loaded in the same process.
+   # FIXME: these should really go into some sort of versioned LLVM package set

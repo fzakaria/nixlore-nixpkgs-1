@@ -1,31 +1,38 @@
 From: "Fugi" <me@fugi.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: update fugi
-Date: Sat, 28 Oct 2023 18:52:34 +0000
-Message-ID: <264013.patch.72205983aac0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] agdsn-zsh-config: 0.7.1 -> 0.8.0
+Date: Sat, 28 Oct 2023 18:52:35 +0000
+Message-ID: <264013.patch.94bd41f14fb3@nixpkgs.nixlore.dev>
 In-Reply-To: <264013@nixpkgs.nixlore.dev>
 References: <264013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264013/commits/72205983aac053e1a21d0332c87fe4da9afdcc0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264013/commits/94bd41f14fb3fec64c45f6a6b23540a430b112cc
 X-GitHub-Login: fugidev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/shells/zsh/agdsn-zsh-config/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 75c6dd0b60e9..df19f362c2c3 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6102,7 +6102,7 @@
+diff --git a/pkgs/shells/zsh/agdsn-zsh-config/default.nix b/pkgs/shells/zsh/agdsn-zsh-config/default.nix
+index 248cd8e2f0dd..6efbb285f29f 100644
+--- a/pkgs/shells/zsh/agdsn-zsh-config/default.nix
++++ b/pkgs/shells/zsh/agdsn-zsh-config/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "agdsn-zsh-config";
+-  version = "0.7.1";
++  version = "0.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "agdsn";
+     repo = "agdsn-zsh-config";
+     rev = "v${version}";
+-    sha256 = "sha256-79bD3YQcpNTKYvEoKu22gqOKvNH7eZPGS/iU+/4IbAU=";
++    sha256 = "sha256-kbpiA+aI3mXQAanmTyZo2rJNOKX77FKjpVsQywyyq90=";
    };
-   fugi = {
-     email = "me@fugi.dev";
--    github = "FugiMuffi";
-+    github = "fugidev";
-     githubId = 21362942;
-     name = "Fugi";
-   };
+ 
+   dontBuild = true;

@@ -1,15 +1,27 @@
-From: "scvalex" <scvalex@users.noreply.github.com>
+From: "dmytrokyrychuk" <dmytrokyrychuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] livebook: add systemd user service and test
-Date: Sat, 28 Oct 2023 10:45:38 +0000
-Message-ID: <263188.c1783775638@nixpkgs.nixlore.dev>
-In-Reply-To: <263188@nixpkgs.nixlore.dev>
-References: <263188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishnet: 2.5.1 -> 2.7.1
+Date: Sat, 28 Oct 2023 11:19:10 +0000
+Message-ID: <263247.rc1375236721@nixpkgs.nixlore.dev>
+In-Reply-To: <263247.rc1375170983@nixpkgs.nixlore.dev>
+References: <263247@nixpkgs.nixlore.dev> <263247.rc1375170983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263188#issuecomment-1783775638
-X-GitHub-Login: scvalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263247#discussion_r1375236721
+X-GitHub-Login: dmytrokyrychuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@h7x4 I think I've responded to all the comments.  Could you have another look, please?
+> diff --git a/pkgs/servers/fishnet/default.nix b/pkgs/servers/fishnet/default.nix
+> @@ -29,19 +29,18 @@ rustPlatform.buildRustPackage rec {
+> [...]
+>    meta = with lib; {
+>      description = "Distributed Stockfish analysis for lichess.org";
+> -    homepage = "https://github.com/niklasf/fishnet";
+> +    homepage = "https://github.com/lichess-org/fishnet";
+>      license = licenses.gpl3Plus;
+>      maintainers = with maintainers; [ tu-maurice ];
+> -    platforms = [ "x86_64-linux" ];
+> +    platforms = [ "aarch64-linux" "x6_64-linux" ];
+
+Good catch!

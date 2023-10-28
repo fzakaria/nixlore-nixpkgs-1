@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "aveltras" <aveltras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trivy: 0.46.0 -> 0.46.1
-Date: Sat, 28 Oct 2023 09:14:24 +0000
-Message-ID: <263913.merged.1698484464@nixpkgs.nixlore.dev>
-In-Reply-To: <263913@nixpkgs.nixlore.dev>
-References: <263913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cinny: 3.0.0 -> 3.1.0
+Date: Sat, 28 Oct 2023 09:14:27 +0000
+Message-ID: <263790.r1702750199@nixpkgs.nixlore.dev>
+In-Reply-To: <263790@nixpkgs.nixlore.dev>
+References: <263790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263913
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263790#pullrequestreview-1702750199
+X-GitHub-Login: aveltras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e8de547ab14c40218c088c77454dd6cfd50719b.
+Approved.
+
+can't test the system tray as i'm on wsl now but the app starts
+
+Reviewed-by: aveltras <aveltras@users.noreply.github.com>

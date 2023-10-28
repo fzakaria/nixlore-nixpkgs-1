@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pyeconet: 0.1.21 -> 0.1.22
-Date: Sat, 28 Oct 2023 08:28:40 +0000
-Message-ID: <263883.merged.1698481720@nixpkgs.nixlore.dev>
-In-Reply-To: <263883@nixpkgs.nixlore.dev>
-References: <263883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aesara: 2.9.2 -> 2.9.3
+Date: Sat, 28 Oct 2023 08:29:23 +0000
+Message-ID: <263875.r1702745586@nixpkgs.nixlore.dev>
+In-Reply-To: <263875@nixpkgs.nixlore.dev>
+References: <263875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263875#pullrequestreview-1702745586
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26026cdbe99c241732ed9630a061ccd4d96a9637.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

@@ -1,36 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gthumb: 3.12.3 -> 3.12.4
-Date: Sat, 28 Oct 2023 22:17:24 +0000
-Message-ID: <264050.patch.e2a7dd9c5ff5@nixpkgs.nixlore.dev>
-In-Reply-To: <264050@nixpkgs.nixlore.dev>
-References: <264050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nordic: make sddm a separate output
+Date: Sat, 28 Oct 2023 22:23:01 +0000
+Message-ID: <263855.c1783932741@nixpkgs.nixlore.dev>
+In-Reply-To: <263855@nixpkgs.nixlore.dev>
+References: <263855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264050/commits/e2a7dd9c5ff54d17200e965aa4a7261ac169e05e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263855#issuecomment-1783932741
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/gthumb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/graphics/gthumb/default.nix b/pkgs/applications/graphics/gthumb/default.nix
-index f0f796ed59f3..c284774bd362 100644
---- a/pkgs/applications/graphics/gthumb/default.nix
-+++ b/pkgs/applications/graphics/gthumb/default.nix
-@@ -35,11 +35,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gthumb";
--  version = "3.12.3";
-+  version = "3.12.4";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-k9s11xQCxIoILVDPQIW7a4DkvVyLmxYaH3tRhBsQBxE=";
-+    sha256 = "sha256-rdaTrArrmjDYKboDoGIIKJ0/aGjcOwJXNUnogZDHlOg=";
-   };
- 
-   nativeBuildInputs = [
+> What you are proposing is something in the lines of having several other outputs, like the following?
+> 
+> ```nix
+> nordic.aurorae
+> nordic.cinnamon
+> nordic.color-schemes
+> nordic.gnome-shell
+> nordic.gtk2
+> nordic.gtk3
+> nordic.gtk4
+> nordic.icons
+> nordic.konsole
+> nordic.kvantum
+> nordic.metacity
+> nordic.plasma
+> nordic.sddm
+> nordic.wallpapers
+> nordic.xfwm4
+> ```
+
+Not necessarily. Just that if one is using SDDM then it would additionally fetch that special output too. Otherwise it only fetches `out`. It's more like a usability thing, people shouldn't have issues about enabling the module and having also to add that specific output to `environment.systemPackages`.

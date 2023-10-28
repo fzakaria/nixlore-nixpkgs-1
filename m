@@ -1,42 +1,55 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nushellPlugins.regex: fix darwin build
-Date: Sat, 28 Oct 2023 06:30:07 +0000
-Message-ID: <263897@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nushellPlugins.regex: fix darwin build
+Date: Sat, 28 Oct 2023 06:30:08 +0000
+Message-ID: <263897.patch.21976f2d9d3c@nixpkgs.nixlore.dev>
+In-Reply-To: <263897@nixpkgs.nixlore.dev>
+References: <263897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263897/commits/21976f2d9d3cc150c3a0cf37309e92b7207b4d15
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-small fix for darwin build
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263897
-base-commit: 55acef40315608123114a79613afd8a2ac1c5b53
+ pkgs/shells/nushell/plugins/default.nix | 2 +-
+ pkgs/shells/nushell/plugins/regex.nix   | 6 +++++-
+ 2 files changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/shells/nushell/plugins/default.nix b/pkgs/shells/nushell/plugins/default.nix
+index bb3f631cf225..f4571d4da002 100644
+--- a/pkgs/shells/nushell/plugins/default.nix
++++ b/pkgs/shells/nushell/plugins/default.nix
+@@ -4,6 +4,6 @@ lib.makeScope newScope (self: with self; {
+   gstat = callPackage ./gstat.nix { inherit Security; };
+   formats = callPackage ./formats.nix { inherit IOKit Foundation; };
+   query = callPackage ./query.nix { inherit IOKit CoreFoundation; };
+-  regex = callPackage ./regex.nix { };
++  regex = callPackage ./regex.nix { inherit IOKit; };
+   net = callPackage ./net.nix { inherit IOKit CoreFoundation; };
+ })
+diff --git a/pkgs/shells/nushell/plugins/regex.nix b/pkgs/shells/nushell/plugins/regex.nix
+index 24cffddc27c2..4689a8390257 100644
+--- a/pkgs/shells/nushell/plugins/regex.nix
++++ b/pkgs/shells/nushell/plugins/regex.nix
+@@ -1,7 +1,9 @@
+-{ lib
++{ stdenv
++, lib
+ , rustPlatform
+ , fetchFromGitHub
+ , nix-update-script
++, IOKit
+ }:
+ 
+ rustPlatform.buildRustPackage {
+@@ -17,6 +19,8 @@ rustPlatform.buildRustPackage {
+ 
+   cargoHash = "sha256-AACpzSavY6MlYnl1lDYxVlfsEvEpNK0u8SzsoSZbqFc=";
+ 
++  buildInputs = lib.optionals stdenv.isDarwin [ IOKit ];
++
+   passthru = {
+     updateScript = nix-update-script { };
+   };

@@ -1,19 +1,29 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zarf: 0.29.2 -> 0.30.0
-Date: Sat, 28 Oct 2023 13:45:09 +0000
-Message-ID: <262189.c1783815914@nixpkgs.nixlore.dev>
-In-Reply-To: <262189@nixpkgs.nixlore.dev>
-References: <262189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/incus: init module and tests
+Date: Sat, 28 Oct 2023 14:12:00 +0000
+Message-ID: <262347.rc1375260315@nixpkgs.nixlore.dev>
+In-Reply-To: <262347.patch.3132ba6cdaf6@nixpkgs.nixlore.dev>
+References: <262347@nixpkgs.nixlore.dev> <262347.patch.3132ba6cdaf6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262189#issuecomment-1783815914
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262347#discussion_r1375260315
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 262189` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/virtualisation/incus.nix b/nixos/modules/virtualisation/incus.nix
+> @@ -0,0 +1,235 @@
+> [...]
+> +                config = {
+> +                  source = "/var/lib/incus/storage-pools/default";
+> +                };
+> +              }
+> +            ];
+> +          }
+> +        '';
+> +      };
 
-  1 package built:
+While this is quite a large expression, it only seems to use simple types, and the `literalExpression` can therefore be removed.
 
-- zarf
+https://github.com/NixOS/nixpkgs/blob/c8e7ce71bbdb32ae51f53a6c5f6810c5e0a7e1e4/lib/options.nix#L373-L380

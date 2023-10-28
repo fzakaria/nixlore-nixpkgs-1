@@ -1,34 +1,30 @@
 From: "paumr" <paum@bdisk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add paumr
-Date: Sat, 28 Oct 2023 09:39:56 +0000
-Message-ID: <263932.patch.493f2e15bdc5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] archi: added paumr as maintainer
+Date: Sat, 28 Oct 2023 09:39:57 +0000
+Message-ID: <263932.patch.d0580c2d49e0@nixpkgs.nixlore.dev>
 In-Reply-To: <263932@nixpkgs.nixlore.dev>
 References: <263932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263932/commits/493f2e15bdc58a3338103d93cc37ccf0d06d74d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263932/commits/d0580c2d49e0704ef8f5235a5d8faa2c9a9adc3d
 X-GitHub-Login: paumr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/tools/misc/archi/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 7cb5249a76fd..1fc9077b3901 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -13595,6 +13595,11 @@
-     githubId = 15645854;
-     name = "Brad Christensen";
+diff --git a/pkgs/tools/misc/archi/default.nix b/pkgs/tools/misc/archi/default.nix
+index c9a647d000a0..f74d1a8c803a 100644
+--- a/pkgs/tools/misc/archi/default.nix
++++ b/pkgs/tools/misc/archi/default.nix
+@@ -65,6 +65,6 @@ stdenv.mkDerivation rec {
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     license = licenses.mit;
+     platforms = platforms.linux ++ platforms.darwin;
+-    maintainers = with maintainers; [ earldouglas ];
++    maintainers = with maintainers; [ earldouglas paumr ];
    };
-+  paumr = {
-+    github = "paumr";
-+    name = "Michael Bergmeister";
-+    githubId = 53442728;
-+  };
-   paveloom = {
-     email = "paveloom@riseup.net";
-     github = "paveloom";
+ }

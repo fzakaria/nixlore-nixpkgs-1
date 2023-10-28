@@ -1,31 +1,20 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_freedv_1.9.3_=E2=86=92_1.9.4?=
-Date: Sat, 28 Oct 2023 19:48:05 +0000
-Message-ID: <264021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lanzaboote-tool: init at 0.3.0
+Date: Sat, 28 Oct 2023 19:50:21 +0000
+Message-ID: <263712.c1783908240@nixpkgs.nixlore.dev>
+In-Reply-To: <263712@nixpkgs.nixlore.dev>
+References: <263712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264021
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263712#issuecomment-1783908240
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: freedv
-- Latest released version: 1.9.4
-- Current version on the unstable channel: 1.9.3
-- Current version on the stable/release channel: 1.8.9
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+> The tests fail on aarch64-linux. Should we just mark it as a bad platform for now to get this merged?
 
-**Notify maintainers**
+I adopted rather an allow-list than a block-list because every other architecture won't work with lanzaboote for now.
+In the future, we should adopt the `badPlatforms = [ lib.systems.inspect.patterns.hasEfi ];` mechanism, in my opinon.
 
-@illdefined  
-@wegank  
-
-https://github.com/drowe67/freedv-gui/releases/tag/v1.9.4
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/264021
+So we filter out any platform that is not known to possess UEFI for that specific variant of the lanzatool which will anyway be UEFI-only.

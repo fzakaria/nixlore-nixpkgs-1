@@ -1,40 +1,43 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.dvclive: 3.0.1 -> 3.1.0, python311Packages.dvc-data: 2.18.2 -> 2.19.0
-Date: Sat, 28 Oct 2023 09:00:12 +0000
-Message-ID: <263926@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.dvclive: 3.0.1 -> 3.1.0
+Date: Sat, 28 Oct 2023 09:00:13 +0000
+Message-ID: <263926.patch.b41939786144@nixpkgs.nixlore.dev>
+In-Reply-To: <263926@nixpkgs.nixlore.dev>
+References: <263926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263926/commits/b419397861444782f6c907bd451494aa7827c3ae
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Diff: https://github.com/iterative/dvclive/compare/refs/tags/3.0.1...3.1.0
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/iterative/dvclive/releases/tag/3.1.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263926
-base-commit: 3406dd96b3aa82d67c1cfceb6e47322c6abb0125
+ pkgs/development/python-modules/dvclive/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dvclive/default.nix b/pkgs/development/python-modules/dvclive/default.nix
+index a07eb1c2d07c..d0c3e46dcc66 100644
+--- a/pkgs/development/python-modules/dvclive/default.nix
++++ b/pkgs/development/python-modules/dvclive/default.nix
+@@ -14,7 +14,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "dvclive";
+-  version = "3.0.1";
++  version = "3.1.0";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.8";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "iterative";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-jcgNNraMgsqTPNCbBcqEewe3jAXer4wn0aKqiUos+k8=";
++    hash = "sha256-qPGtYMpUFGQfSYEPabn4eC74lmr8xvet07RR5brV5No=";
+   };
+ 
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;

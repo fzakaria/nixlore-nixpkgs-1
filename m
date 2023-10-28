@@ -1,13 +1,13 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pywebview: fix failing build
-Date: Sat, 28 Oct 2023 07:54:37 +0000
-Message-ID: <263548.rc1375196080@nixpkgs.nixlore.dev>
+Date: Sat, 28 Oct 2023 08:11:06 +0000
+Message-ID: <263548.rc1375210290@nixpkgs.nixlore.dev>
 In-Reply-To: <263548.rc1375160295@nixpkgs.nixlore.dev>
 References: <263548@nixpkgs.nixlore.dev> <263548.rc1375160295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263548#discussion_r1375196080
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263548#discussion_r1375210290
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    inherit pname version;
 > +    hash = "sha256-BI6JyYKESAGOsn1Q1G+0p75M3AJOTaz48DU72hfqSoE=";
 
-Can we use `env.SETUPTOOLS_SCM_PRETEND_VERSION = version;` instead?
+done!

@@ -1,52 +1,44 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "StarGate01" <StarGate01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] llvmPackages_16.libcxxabi: fix wasi32 build
+Subject: [PATCH 0/1] pythonPackages.adafruit-nrfutil: fix tests for 0.5.3.post17
 Date: Sat, 28 Oct 2023 01:10:29 +0000
-Message-ID: <263876.patch.9b7792576254@nixpkgs.nixlore.dev>
-In-Reply-To: <263876@nixpkgs.nixlore.dev>
-References: <263876@nixpkgs.nixlore.dev>
+Message-ID: <263877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263876/commits/9b77925762541cb8b8b217c08b41c698771d3e2f
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263877
+X-GitHub-Login: StarGate01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/llvm/16/libcxxabi/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/compilers/llvm/16/libcxxabi/default.nix b/pkgs/development/compilers/llvm/16/libcxxabi/default.nix
-index 04bfee14aa18..90c57dc52a2d 100644
---- a/pkgs/development/compilers/llvm/16/libcxxabi/default.nix
-+++ b/pkgs/development/compilers/llvm/16/libcxxabi/default.nix
-@@ -28,8 +28,6 @@ stdenv.mkDerivation rec {
- 
-   postUnpack = lib.optionalString stdenv.isDarwin ''
-     export TRIPLE=x86_64-apple-darwin
--  '' + lib.optionalString stdenv.hostPlatform.isWasm ''
--    patch -p1 -d llvm -i ${../../common/libcxxabi/wasm.patch}
-   '';
- 
-   prePatch = ''
-@@ -65,7 +63,7 @@ stdenv.mkDerivation rec {
-     # CMake however checks for this anyways; this flag tells it not to. See:
-     # https://github.com/llvm/llvm-project/blob/4bd3f3759259548e159aeba5c76efb9a0864e6fa/llvm/runtimes/CMakeLists.txt#L243
-     "-DCMAKE_CXX_COMPILER_WORKS=ON"
--  ] ++ lib.optionals (stdenv.hostPlatform.useLLVM or false) [
-+  ] ++ lib.optionals (stdenv.hostPlatform.useLLVM or false && !stdenv.hostPlatform.isWasm) [
-     "-DLLVM_ENABLE_LIBCXX=ON"
-     "-DLIBCXXABI_USE_LLVM_UNWINDER=ON"
-     # libcxxabi's CMake looks as though it treats -nostdlib++ as implying -nostdlib,
-@@ -74,8 +72,11 @@ stdenv.mkDerivation rec {
-     "-DCMAKE_EXE_LINKER_FLAGS=-nostdlib"
-     "-DCMAKE_SHARED_LINKER_FLAGS=-nostdlib"
-   ] ++ lib.optionals stdenv.hostPlatform.isWasm [
-+    "-DCMAKE_C_COMPILER_WORKS=ON"
-+    "-DCMAKE_CXX_COMPILER_WORKS=ON"
-     "-DLIBCXXABI_ENABLE_THREADS=OFF"
-     "-DLIBCXXABI_ENABLE_EXCEPTIONS=OFF"
-+    "-DUNIX=ON" # Required otherwise libc++ fails to detect the correct linker
-   ] ++ lib.optionals (!enableShared) [
-     "-DLIBCXXABI_ENABLE_SHARED=OFF"
-   ];
+This PR fixes the build and tests for the Python package `adafruit-nrfutil`. The PR #251878 broke this package by resetting its source to some ancient version (see https://github.com/NixOS/nixpkgs/commit/6597fe2a5e0efc963a403eb339e85ee93b3c6bcc , the tag [appveyor-test-release-1](https://github.com/adafruit/Adafruit_nRF52_nrfutil/tree/appveyor-test-release-1) is a lot older than the newest [0.5.3.post17 ](https://github.com/adafruit/Adafruit_nRF52_nrfutil/tree/0.5.3.post17) release which should be used).
+
+My PR https://github.com/adafruit/Adafruit_nRF52_nrfutil/pull/38 in the package repo to fix its tests for Python 3 has since been merged into master, so I use that as source instead of manually applying the patch.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/263877
+base-commit: eb0037836a5cf0eda3360ca5c2c6655f72a83018

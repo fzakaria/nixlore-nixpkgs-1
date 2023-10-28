@@ -1,44 +1,32 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] guile: do not strip on darwin
-Date: Sat, 28 Oct 2023 15:09:45 +0000
-Message-ID: <263983@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] guile: do not strip on darwin
+Date: Sat, 28 Oct 2023 15:09:46 +0000
+Message-ID: <263983.patch.7b538a844c7b@nixpkgs.nixlore.dev>
+In-Reply-To: <263983@nixpkgs.nixlore.dev>
+References: <263983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263983/commits/7b538a844c7b86cf0b3fd985f514f44908a6ebc0
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Same failure as in https://github.com/termux/termux-packages/issues/14806.
-
-Same fix as in https://github.com/termux/termux-packages/pull/14830.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263983
-base-commit: e01f6abe2454a588b8bbbde4c692dee275237d39
+ pkgs/development/interpreters/guile/3.0.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/interpreters/guile/3.0.nix b/pkgs/development/interpreters/guile/3.0.nix
+index 7b45ba50dedf..5fe8da175074 100644
+--- a/pkgs/development/interpreters/guile/3.0.nix
++++ b/pkgs/development/interpreters/guile/3.0.nix
+@@ -131,6 +131,9 @@ builder rec {
+   doCheck = false;
+   doInstallCheck = doCheck;
+ 
++  # In procedure bytevector-u8-ref: Argument 2 out of range
++  dontStrip = stdenv.isDarwin;
++
+   setupHook = ./setup-hook-3.0.sh;
+ 
+   passthru = rec {

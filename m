@@ -1,32 +1,15 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] guile: do not strip on darwin
-Date: Sat, 28 Oct 2023 15:09:46 +0000
-Message-ID: <263983.patch.7b538a844c7b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guile: do not strip on darwin
+Date: Sat, 28 Oct 2023 15:10:50 +0000
+Message-ID: <263983.c1783843092@nixpkgs.nixlore.dev>
 In-Reply-To: <263983@nixpkgs.nixlore.dev>
 References: <263983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263983/commits/7b538a844c7b86cf0b3fd985f514f44908a6ebc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263983#issuecomment-1783843092
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/guile/3.0.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/development/interpreters/guile/3.0.nix b/pkgs/development/interpreters/guile/3.0.nix
-index 7b45ba50dedf..5fe8da175074 100644
---- a/pkgs/development/interpreters/guile/3.0.nix
-+++ b/pkgs/development/interpreters/guile/3.0.nix
-@@ -131,6 +131,9 @@ builder rec {
-   doCheck = false;
-   doInstallCheck = doCheck;
- 
-+  # In procedure bytevector-u8-ref: Argument 2 out of range
-+  dontStrip = stdenv.isDarwin;
-+
-   setupHook = ./setup-hook-3.0.sh;
- 
-   passthru = rec {
+@ofborg build gash

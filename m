@@ -1,23 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/48] stdenv and base packages: fix with __structuredAttrs enabled
-Date: Sat, 28 Oct 2023 13:46:59 +0000
-Message-ID: <263773.rc1375257004@nixpkgs.nixlore.dev>
-In-Reply-To: <263773@nixpkgs.nixlore.dev>
-References: <263773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cadence: remove, archived upstream
+Date: Sat, 28 Oct 2023 13:50:42 +0000
+Message-ID: <263920.merged.1698501042@nixpkgs.nixlore.dev>
+In-Reply-To: <263920@nixpkgs.nixlore.dev>
+References: <263920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263773#discussion_r1375257004
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263920
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gobject-introspection/default.nix b/pkgs/development/libraries/gobject-introspection/default.nix
-> @@ -54,14 +54,14 @@ stdenv.mkDerivation (finalAttrs: {
->      # with LD_LIBRARY_PATH environment variable.
->      (substituteAll {
->        src = ./absolute_shlib_path.patch;
-> -      inherit nixStoreDir;
-> +      env = { inherit nixStoreDir; };
-
-You did a change in substitute-all.nix so this should be unnecessary now
+Merged into master as a9aafd97cc5dd33dd938addcbb503b1b3c032b7a.

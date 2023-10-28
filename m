@@ -1,40 +1,49 @@
-From: "aveltras" <aveltras@users.noreply.github.com>
+From: "aveltras" <romain.viallard@outlook.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: remove aveltras
-Date: Sat, 28 Oct 2023 09:20:28 +0000
-Message-ID: <263929@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: remove aveltras
+Date: Sat, 28 Oct 2023 09:20:29 +0000
+Message-ID: <263929.patch.e42d982f2253@nixpkgs.nixlore.dev>
+In-Reply-To: <263929@nixpkgs.nixlore.dev>
+References: <263929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263929/commits/e42d982f22532fcf1885a244768dd15e8f8564be
 X-GitHub-Login: aveltras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263929
-base-commit: 2353abf8a5324c41b1646737625c542ab7e82a16
+ maintainers/maintainer-list.nix                             | 6 ------
+ .../networking/instant-messengers/cinny-desktop/default.nix | 2 +-
+ 2 files changed, 1 insertion(+), 7 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 7cb5249a76fd..2b43447c5efc 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1771,12 +1771,6 @@
+     githubId = 1217745;
+     name = "Aldwin Vlasblom";
+   };
+-  aveltras = {
+-    email = "romain.viallard@outlook.fr";
+-    github = "aveltras";
+-    githubId = 790607;
+-    name = "Romain Viallard";
+-  };
+   averelld = {
+     email = "averell+nixos@rxd4.com";
+     github = "averelld";
+diff --git a/pkgs/applications/networking/instant-messengers/cinny-desktop/default.nix b/pkgs/applications/networking/instant-messengers/cinny-desktop/default.nix
+index 2dbe74d3b34e..528741060e8f 100644
+--- a/pkgs/applications/networking/instant-messengers/cinny-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/cinny-desktop/default.nix
+@@ -67,7 +67,7 @@ rustPlatform.buildRustPackage rec {
+   meta = with lib; {
+     description = "Yet another matrix client for desktop";
+     homepage = "https://github.com/cinnyapp/cinny-desktop";
+-    maintainers = [ maintainers.aveltras ];
++    maintainers = [ ];
+     license = licenses.agpl3Only;
+     platforms = platforms.linux;
+     mainProgram = "cinny";

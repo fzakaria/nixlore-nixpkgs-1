@@ -1,16 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] multitail: 7.0.0 -> 7.1.1
-Date: Sat, 28 Oct 2023 13:05:48 +0000
-Message-ID: <263859.c1783805117@nixpkgs.nixlore.dev>
-In-Reply-To: <263859@nixpkgs.nixlore.dev>
-References: <263859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlfluff: 2.3.4 -> 2.3.5
+Date: Sat, 28 Oct 2023 13:05:52 +0000
+Message-ID: <263918.merged.1698498352@nixpkgs.nixlore.dev>
+In-Reply-To: <263918@nixpkgs.nixlore.dev>
+References: <263918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263859#issuecomment-1783805117
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263918
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How can one version be apache and one GPL?
-That sounds a lot like different tools to me, tbh. Didn't check tho.
+Merged into master as 4425bc0303c6f29b9b326026957a03a55d198df4.

@@ -1,43 +1,33 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "Julien Malka" <julien@malka.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tests/netdata: fix test after upgrade to 1.43.0
-Date: Sat, 28 Oct 2023 14:46:15 +0000
-Message-ID: <263977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tests/netdata: fix test after upgrade to 1.43.0
+Date: Sat, 28 Oct 2023 14:46:16 +0000
+Message-ID: <263977.patch.a000d9fff682@nixpkgs.nixlore.dev>
+In-Reply-To: <263977@nixpkgs.nixlore.dev>
+References: <263977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263977/commits/a000d9fff682f4117b7587bf5050c5c60fd51e1b
 X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes the netdata nixos test, see [here](https://hydra.nixos.org/build/239409678).
-Broken by update in https://github.com/NixOS/nixpkgs/pull/262517, see releases notes [here](https://github.com/netdata/netdata/releases/tag/v1.43.0#v1430-deprecation-notice)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263977
-base-commit: 72a0006e04a5c5ac9c7101a06695fc8da1f153d7
+ nixos/tests/netdata.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/tests/netdata.nix b/nixos/tests/netdata.nix
+index c5f7294f79ab..e3438f63404e 100644
+--- a/nixos/tests/netdata.nix
++++ b/nixos/tests/netdata.nix
+@@ -30,8 +30,8 @@ import ./make-test-python.nix ({ pkgs, ...} : {
+     # check if netdata can read disk ops for root owned processes.
+     # if > 0, successful. verifies both netdata working and
+     # apps.plugin has elevated capabilities.
+-    url = "http://localhost:19999/api/v1/data\?chart=users.pwrites"
+-    filter = '[.data[range(10)][.labels | indices("root")[0]]] | add | . > 0'
++    url = "http://localhost:19999/api/v1/data\?chart=user.root_disk_physical_io"
++    filter = '[.data[range(10)][2]] | add | . < 0'
+     cmd = f"curl -s {url} | jq -e '{filter}'"
+     netdata.wait_until_succeeds(cmd)
+ 

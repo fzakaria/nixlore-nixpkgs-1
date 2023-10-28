@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.awkward-cpp: 24 -> 25
-Date: Sat, 28 Oct 2023 01:18:29 +0000
-Message-ID: <263879.patch.f300e2d336f4@nixpkgs.nixlore.dev>
-In-Reply-To: <263879@nixpkgs.nixlore.dev>
-References: <263879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] treewide: rewrite stateVersion docs (again), clean up some stateVersion usages (again)
+Date: Sat, 28 Oct 2023 01:22:25 +0000
+Message-ID: <263744.rc1375141252@nixpkgs.nixlore.dev>
+In-Reply-To: <263744.patch.424b0cefa44c@nixpkgs.nixlore.dev>
+References: <263744@nixpkgs.nixlore.dev> <263744.patch.424b0cefa44c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263879/commits/f300e2d336f47621d1ad302e00ec62babec2148e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263744#discussion_r1375141252
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/awkward-cpp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
+> @@ -121,22 +121,33 @@ in
+> [...]
+> +        upgraded to version XX.YY+1, which ships AwesomeDB version N+1, the existing databases
+> +        may no longer be compatible, causing applications to fail, or even leading to data loss.
+> +
+> +        The `stateVersion` mechanism avoids this situation by making the default version of such packages
+> +        conditional on the first version of NixOS you've installed (encoded in `stateVersion`), instead of
+> +        simply always using the latest one.
+> +
+> +        Note that this generally only affects applications that can't upgrade their data automatically -
 
-diff --git a/pkgs/development/python-modules/awkward-cpp/default.nix b/pkgs/development/python-modules/awkward-cpp/default.nix
-index b55977ffdb61..00e01ba80bf1 100644
---- a/pkgs/development/python-modules/awkward-cpp/default.nix
-+++ b/pkgs/development/python-modules/awkward-cpp/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "awkward-cpp";
--  version = "24";
-+  version = "25";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-KJE/zw9+5NaZNXQsED+kIu1R+Ng7ZOywy+mebmY/SwY=";
-+    hash = "sha256-Fhq6XUt5CYz/l+Lf9WcCnt9rs3byMQIQs7hFexr2tjM=";
-   };
- 
-   nativeBuildInputs = [
+Even if an application can upgrade automatically its data, often it can not downgrade the data, making rollbacks obsolete. I understood  `stateVersion` also as a warning to make sure I create backups otherwise I would not be able to rollback.

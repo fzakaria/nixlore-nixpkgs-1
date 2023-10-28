@@ -1,171 +1,93 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] scons: move common.nix to make-scons.nix
-Date: Sat, 28 Oct 2023 23:22:27 +0000
-Message-ID: <264058.patch.221c92c43e32@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] scons_3_1_2: detach from sconsPackages
+Date: Sat, 28 Oct 2023 23:22:28 +0000
+Message-ID: <264058.patch.4aafc49e4e75@nixpkgs.nixlore.dev>
 In-Reply-To: <264058@nixpkgs.nixlore.dev>
 References: <264058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264058/commits/221c92c43e32f44d40e604831cb84cd7e6a321df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264058/commits/4aafc49e4e75e3c2b44ba2ae410071c333a31065
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/build-managers/scons/common.nix     | 62 -------------------
- .../tools/build-managers/scons/default.nix    |  2 +-
- .../tools/build-managers/scons/make-scons.nix | 62 +++++++++++++++++++
- 3 files changed, 63 insertions(+), 63 deletions(-)
- delete mode 100644 pkgs/development/tools/build-managers/scons/common.nix
- create mode 100644 pkgs/development/tools/build-managers/scons/make-scons.nix
+ .../tools/build-managers/scons/3.1.2.nix      | 38 +++++++++++++++++++
+ .../tools/build-managers/scons/default.nix    |  4 --
+ pkgs/top-level/all-packages.nix               |  2 +
+ 3 files changed, 40 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/development/tools/build-managers/scons/3.1.2.nix
 
-diff --git a/pkgs/development/tools/build-managers/scons/common.nix b/pkgs/development/tools/build-managers/scons/common.nix
-deleted file mode 100644
-index 64890d12cea9..000000000000
---- a/pkgs/development/tools/build-managers/scons/common.nix
-+++ /dev/null
-@@ -1,62 +0,0 @@
--{ version, sha256 }:
--
--{ fetchurl, python, lib }:
--
--python.pkgs.buildPythonApplication rec {
--  pname = "scons";
--  inherit version;
--
--  src = fetchurl {
--    url =
--      if lib.versionAtLeast version "4.3.0" then
--        "mirror://sourceforge/project/scons/scons/${version}/SCons-${version}.tar.gz"
--      else
--        "mirror://sourceforge/scons/scons-${version}.tar.gz";
--    inherit sha256;
--  };
--
--  setupHook = ./setup-hook.sh;
--
--  patches = lib.optionals (lib.versionAtLeast version "4.3.0") [
--    ./env.patch
--  ];
--
--  postPatch = lib.optionalString (lib.versionAtLeast version "4.0.0") ''
--    substituteInPlace setup.cfg \
--      --replace "build/dist" "dist"
--  '' + lib.optionalString (lib.versionAtLeast version "4.1.0") ''
--    substituteInPlace setup.cfg \
--      --replace "build/doc/man/" ""
--  '';
--
--  # The release tarballs don't contain any tests (runtest.py and test/*):
--  doCheck = lib.versionOlder version "4.0.0";
--
--  postInstall = lib.optionalString (lib.versionAtLeast version "4.1.0") ''
--    mkdir -p "$out/share/man/man1"
--    mv "$out/"*.1 "$out/share/man/man1/"
--  '';
--
--  passthru = {
--    # expose the used python version so tools using this (and extensing scos with other python modules)
--    # can use the exact same python version.
--    inherit python;
--  };
--
--  meta = with lib; {
--    description = "An improved, cross-platform substitute for Make";
--    longDescription = ''
--      SCons is an Open Source software construction tool. Think of
--      SCons as an improved, cross-platform substitute for the classic
--      Make utility with integrated functionality similar to
--      autoconf/automake and compiler caches such as ccache. In short,
--      SCons is an easier, more reliable and faster way to build
--      software.
--    '';
--    homepage = "https://scons.org/";
--    changelog = "https://raw.githubusercontent.com/SConsProject/scons/rel_${version}/src/CHANGES.txt";
--    license = licenses.mit;
--    platforms = platforms.all;
--    maintainers = with lib.maintainers; [ AndersonTorres ];
--  };
--}
-diff --git a/pkgs/development/tools/build-managers/scons/default.nix b/pkgs/development/tools/build-managers/scons/default.nix
-index f338d346a701..8b0a10dbcf55 100644
---- a/pkgs/development/tools/build-managers/scons/default.nix
-+++ b/pkgs/development/tools/build-managers/scons/default.nix
-@@ -1,7 +1,7 @@
- { callPackage, python2, python3 }:
- 
- let
--  mkScons = args: callPackage (import ./common.nix args) {
-+  mkScons = args: callPackage (import ./make-scons.nix args) {
-     python = python3;
-   };
- in {
-diff --git a/pkgs/development/tools/build-managers/scons/make-scons.nix b/pkgs/development/tools/build-managers/scons/make-scons.nix
+diff --git a/pkgs/development/tools/build-managers/scons/3.1.2.nix b/pkgs/development/tools/build-managers/scons/3.1.2.nix
 new file mode 100644
-index 000000000000..64890d12cea9
+index 000000000000..097a8ffd519e
 --- /dev/null
-+++ b/pkgs/development/tools/build-managers/scons/make-scons.nix
-@@ -0,0 +1,62 @@
-+{ version, sha256 }:
++++ b/pkgs/development/tools/build-managers/scons/3.1.2.nix
+@@ -0,0 +1,38 @@
++{ lib, fetchurl, python3 }:
 +
-+{ fetchurl, python, lib }:
-+
-+python.pkgs.buildPythonApplication rec {
++let
 +  pname = "scons";
-+  inherit version;
-+
++  version = "3.1.2";
 +  src = fetchurl {
-+    url =
-+      if lib.versionAtLeast version "4.3.0" then
-+        "mirror://sourceforge/project/scons/scons/${version}/SCons-${version}.tar.gz"
-+      else
-+        "mirror://sourceforge/scons/scons-${version}.tar.gz";
-+    inherit sha256;
++    url = "mirror://sourceforge/scons/scons-${version}.tar.gz";
++    hash = "sha256-eAHz9i9lRSjict94C+EMDpM36JdlC2Ldzunzn94T+Ps=";
 +  };
++in
++python3.pkgs.buildPythonApplication {
++  inherit pname version src;
 +
 +  setupHook = ./setup-hook.sh;
 +
-+  patches = lib.optionals (lib.versionAtLeast version "4.3.0") [
-+    ./env.patch
-+  ];
-+
-+  postPatch = lib.optionalString (lib.versionAtLeast version "4.0.0") ''
-+    substituteInPlace setup.cfg \
-+      --replace "build/dist" "dist"
-+  '' + lib.optionalString (lib.versionAtLeast version "4.1.0") ''
-+    substituteInPlace setup.cfg \
-+      --replace "build/doc/man/" ""
-+  '';
-+
-+  # The release tarballs don't contain any tests (runtest.py and test/*):
-+  doCheck = lib.versionOlder version "4.0.0";
-+
-+  postInstall = lib.optionalString (lib.versionAtLeast version "4.1.0") ''
-+    mkdir -p "$out/share/man/man1"
-+    mv "$out/"*.1 "$out/share/man/man1/"
-+  '';
++  doCheck = true;
 +
 +  passthru = {
-+    # expose the used python version so tools using this (and extensing scos with other python modules)
-+    # can use the exact same python version.
-+    inherit python;
++    # expose the used python version so tools using this (and extensing scos
++    # with other python modules) can use the exact same python version.
++    inherit python3;
++    python = python3;
 +  };
 +
-+  meta = with lib; {
++  meta = {
 +    description = "An improved, cross-platform substitute for Make";
 +    longDescription = ''
-+      SCons is an Open Source software construction tool. Think of
-+      SCons as an improved, cross-platform substitute for the classic
-+      Make utility with integrated functionality similar to
-+      autoconf/automake and compiler caches such as ccache. In short,
-+      SCons is an easier, more reliable and faster way to build
-+      software.
++      SCons is an Open Source software construction tool. Think of SCons as an
++      improved, cross-platform substitute for the classic Make utility with
++      integrated functionality similar to autoconf/automake and compiler caches
++      such as ccache. In short, SCons is an easier, more reliable and faster way
++      to build software.
 +    '';
 +    homepage = "https://scons.org/";
-+    changelog = "https://raw.githubusercontent.com/SConsProject/scons/rel_${version}/src/CHANGES.txt";
-+    license = licenses.mit;
-+    platforms = platforms.all;
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ AndersonTorres ];
 +  };
 +}
+diff --git a/pkgs/development/tools/build-managers/scons/default.nix b/pkgs/development/tools/build-managers/scons/default.nix
+index 8b0a10dbcf55..7bfc392e3e22 100644
+--- a/pkgs/development/tools/build-managers/scons/default.nix
++++ b/pkgs/development/tools/build-managers/scons/default.nix
+@@ -5,10 +5,6 @@ let
+     python = python3;
+   };
+ in {
+-  scons_3_1_2 = (mkScons {
+-    version = "3.1.2";
+-    sha256 = "1yzq2gg9zwz9rvfn42v5jzl3g4qf1khhny6zfbi2hib55zvg60bq";
+-  });
+   scons_4_1_0 = mkScons {
+     version = "4.1.0";
+     sha256 = "11axk03142ziax6i3wwy9qpqp7r3i7h5jg9y2xzph9i15rv8vlkj";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 92da00a96077..277d3046929e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20047,6 +20047,8 @@ with pkgs;
+ 
+   sca2d = callPackage ../development/tools/sca2d {  };
+ 
++  scons_3_1_2 = callPackage ../development/tools/build-managers/scons/3.1.2.nix { };
++
+   sconsPackages = dontRecurseIntoAttrs (callPackage ../development/tools/build-managers/scons { });
+   scons = sconsPackages.scons_latest;
+ 

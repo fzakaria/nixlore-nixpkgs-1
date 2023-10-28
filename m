@@ -1,93 +1,44 @@
-From: "Rob" <86313040+robert-manchester@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.nuitka: add propagatedBuildInputs and enable pythonImportsCheck and checkPhase
-Date: Sat, 28 Oct 2023 20:09:36 +0000
-Message-ID: <264023.patch.211bc94a8909@nixpkgs.nixlore.dev>
-In-Reply-To: <264023@nixpkgs.nixlore.dev>
-References: <264023@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.mocket: 3.11.1 -> 3.12.0
+Date: Sat, 28 Oct 2023 20:10:02 +0000
+Message-ID: <264024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264023/commits/211bc94a890968aa61fc05763fdb6864f3945123
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264024
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/nuitka/default.nix         | 42 ++++++++++---------
- 1 file changed, 22 insertions(+), 20 deletions(-)
+https://github.com/mindflayer/python-mocket/releases/tag/3.12.0
 
-diff --git a/pkgs/development/python-modules/nuitka/default.nix b/pkgs/development/python-modules/nuitka/default.nix
-index e7637eda16d3..f10cbb749304 100644
---- a/pkgs/development/python-modules/nuitka/default.nix
-+++ b/pkgs/development/python-modules/nuitka/default.nix
-@@ -1,17 +1,19 @@
--{ lib, stdenv
-+{ lib
-+, stdenv
- , buildPythonPackage
-+, ccache
- , fetchFromGitHub
--, vmprof
- , isPyPy
--, pkgs
--, scons
--, chrpath
-+, ordered-set
-+, python3
-+, setuptools
-+, zstandard
- }:
- 
- buildPythonPackage rec {
-   pname = "nuitka";
-   version = "1.8.4";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Nuitka";
-@@ -20,30 +22,30 @@ buildPythonPackage rec {
-     hash = "sha256-spa3V9KEjqmwnHSuxLLIu9hJk5PrRwNyOw72sfxBVKo=";
-   };
- 
--  nativeCheckInputs = [ vmprof ];
--  nativeBuildInputs = [ scons ];
--  propagatedBuildInputs = [ chrpath ];
-+  nativeBuildInputs = [ setuptools ];
-+  nativeCheckInputs = [ ccache  ];
- 
--  postPatch = ''
--    patchShebangs tests/run-tests
--  '' + lib.optionalString stdenv.isLinux ''
--    substituteInPlace nuitka/plugins/standard/ImplicitImports.py --replace 'locateDLL("uuid")' '"${lib.getLib pkgs.util-linux}/lib/libuuid.so"'
--  '';
--
--  # We do not want any wrappers here.
--  postFixup = "";
-+  propagatedBuildInputs = [
-+    ordered-set
-+    zstandard
-+  ];
- 
-   checkPhase = ''
--    tests/run-tests
-+    runHook preCheck
-+
-+    ${python3.interpreter} tests/basics/run_all.py search
-+
-+    runHook postCheck
-   '';
- 
--  # Problem with a subprocess (parts)
--  doCheck = false;
-+  pythonImportsCheck = [ "nuitka" ];
- 
-   # Requires CPython
-   disabled = isPyPy;
- 
-   meta = with lib; {
-+    # tests fail with linker errors on darwin
-+    broken = stdenv.isDarwin;
-     description = "Python compiler with full language support and CPython compatibility";
-     license = licenses.asl20;
-     homepage = "https://nuitka.net/";
+Test with redis-server on Linux, reorganize dependencies
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/264024
+base-commit: 1ca64d6d366bda303147074561e89c615cbfc136

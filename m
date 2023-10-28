@@ -1,27 +1,16 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] grpc: 1.57.0 -> 1.59.1
-Date: Sat, 28 Oct 2023 06:45:50 +0000
-Message-ID: <263700.rc1375184826@nixpkgs.nixlore.dev>
-In-Reply-To: <263700.rc1374070278@nixpkgs.nixlore.dev>
-References: <263700@nixpkgs.nixlore.dev> <263700.rc1374070278@nixpkgs.nixlore.dev>
+Subject: Re: Package request: discord-canary
+Date: Sat, 28 Oct 2023 06:50:29 +0000
+Message-ID: <263647.c1783725210@nixpkgs.nixlore.dev>
+In-Reply-To: <263647@nixpkgs.nixlore.dev>
+References: <263647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263700#discussion_r1375184826
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263647#issuecomment-1783725210
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/grpc/default.nix b/pkgs/development/libraries/grpc/default.nix
-> @@ -21,33 +21,18 @@
-> [...]
->      fetchSubmodules = true;
->    };
->  
-> -  patches = [
-> -    (fetchpatch {
-> -      # armv6l support, https://github.com/grpc/grpc/pull/21341
-> -      name = "grpc-link-libatomic.patch";
-> -      url = "https://github.com/lopsided98/grpc/commit/164f55260262c816e19cd2c41b564486097d62fe.patch";
-
-thanks a lot!
+Can you explain a bit more what you mean? The commit your are referring is updating the dawin canary and belongs to [this PR](https://github.com/NixOS/nixpkgs/pull/262164/files) that also updates the Linux Variant, but just not in one commit. 
+So at least I am not sure what is the request and a bit more explanation may help (at least me).

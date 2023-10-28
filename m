@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Dex support remote postgresql
-Date: Sat, 28 Oct 2023 21:18:14 +0000
-Message-ID: <263900.rc1375322986@nixpkgs.nixlore.dev>
-In-Reply-To: <263900.patch.86dd074daf86@nixpkgs.nixlore.dev>
-References: <263900@nixpkgs.nixlore.dev> <263900.patch.86dd074daf86@nixpkgs.nixlore.dev>
+Date: Sat, 28 Oct 2023 21:18:18 +0000
+Message-ID: <263900.r1702853420@nixpkgs.nixlore.dev>
+In-Reply-To: <263900@nixpkgs.nixlore.dev>
+References: <263900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263900#discussion_r1375322986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263900#pullrequestreview-1702853420
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/dex.nix b/nixos/modules/services/web-apps/dex.nix
-> @@ -4,22 +4,31 @@ with lib;
-> [...]
-> -    secretFiles));
-> -in
-> -{
-> +    '') secretFiles));
-> +in {
->    options.services.dex = {
-> -    enable = mkEnableOption (lib.mdDoc "the OpenID Connect and OAuth2 identity provider");
-> +    enable = mkEnableOption
-
-Please revert all the formatting changes.
+Changes requested.

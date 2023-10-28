@@ -1,55 +1,42 @@
-From: "Christoph Honal" <christoph.honal@web.de>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.adafruit-nrfutil: fix tests
-Date: Sat, 28 Oct 2023 01:10:30 +0000
-Message-ID: <263877.patch.d5308456a65c@nixpkgs.nixlore.dev>
-In-Reply-To: <263877@nixpkgs.nixlore.dev>
-References: <263877@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] qt5.qtbase: switch to overrideSDK
+Date: Sat, 28 Oct 2023 01:16:29 +0000
+Message-ID: <263878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263877/commits/d5308456a65c1b4c14c33d6b2bdae5c6384285c3
-X-GitHub-Login: StarGate01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263878
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ad/adafruit-nrfutil/package.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/by-name/ad/adafruit-nrfutil/package.nix b/pkgs/by-name/ad/adafruit-nrfutil/package.nix
-index 64dc160ff1fb..a521154aa253 100644
---- a/pkgs/by-name/ad/adafruit-nrfutil/package.nix
-+++ b/pkgs/by-name/ad/adafruit-nrfutil/package.nix
-@@ -1,6 +1,7 @@
- { lib
- , python3Packages
- , fetchFromGitHub
-+, fetchpatch
- }:
- 
- python3Packages.buildPythonApplication rec {
-@@ -15,6 +16,16 @@ python3Packages.buildPythonApplication rec {
-     hash = "sha256-mHHKOQE9AGBX8RAyaPOy+JS3fTs98+AFdq9qsVy7go4=";
-   };
- 
-+  patches = [
-+    # Pull a patch which fixes the tests, but is not yet released in a new version:
-+    # https://github.com/adafruit/Adafruit_nRF52_nrfutil/pull/38
-+    (fetchpatch {
-+      name = "fix-tests.patch";
-+      url = "https://github.com/adafruit/Adafruit_nRF52_nrfutil/commit/e5fbcc8ee5958041db38c04139ba686bf7d1b845.patch";
-+      sha256 = "sha256-0tbJldGtYcDdUzA3wZRv0lenXVn6dqV016U9nMpQ6/w=";
-+    })
-+  ];
-+
-   nativeBuildInputs = with python3Packages; [
-     setuptools
-   ];
-@@ -28,6 +39,7 @@ python3Packages.buildPythonApplication rec {
-   nativeCheckInputs = with python3Packages; [
-     behave
-     nose
-+    pytestCheckHook
-   ];
- 
-   preCheck = ''
+Fixes staging-next build failure on x86_64-darwin: https://hydra.nixos.org/build/239500595. #263535
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/263878
+base-commit: 6e4f3b7d86106f8696b083992ddd22eba530ce8e

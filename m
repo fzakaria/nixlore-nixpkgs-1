@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.aioesphomeapi: refactor
-Date: Sat, 28 Oct 2023 11:10:10 +0000
-Message-ID: <263942@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.aioesphomeapi: refactor
+Date: Sat, 28 Oct 2023 11:10:11 +0000
+Message-ID: <263942.patch.a1e00e2f5da8@nixpkgs.nixlore.dev>
+In-Reply-To: <263942@nixpkgs.nixlore.dev>
+References: <263942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263942/commits/a1e00e2f5da807cb456e743e6487a8753c439226
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,32 +15,85 @@ Content-Transfer-Encoding: 8bit
 - reorganize argument list
 - build optional cython module
 - convert to pep517 build
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263942
-base-commit: 1b3b4528d12fe65f692723e5179e96762fb62f9e
+ .../python-modules/aioesphomeapi/default.nix  | 33 +++++++++++++------
+ 1 file changed, 23 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aioesphomeapi/default.nix b/pkgs/development/python-modules/aioesphomeapi/default.nix
+index c6e7ce228e1b..de5d1184b2b7 100644
+--- a/pkgs/development/python-modules/aioesphomeapi/default.nix
++++ b/pkgs/development/python-modules/aioesphomeapi/default.nix
+@@ -1,21 +1,29 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, pythonOlder
++
++# build-system
++, cython_3
++, setuptools
++
++# dependencies
+ , async-timeout
+ , chacha20poly1305-reuseable
+-, mock
+ , noiseprotocol
+ , protobuf
++, zeroconf
++
++# tests
++, mock
+ , pytest-asyncio
+ , pytestCheckHook
+-, pythonOlder
+-, zeroconf
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "aioesphomeapi";
+   version = "18.2.0";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
+ 
+@@ -26,28 +34,33 @@ buildPythonPackage rec {
+     hash = "sha256-uOF9VSASzGA4pVW3puQtGrr2dy7sRESa1a6DPUsMmL4=";
+   };
+ 
++  nativeBuildInputs = [
++    setuptools
++    cython_3
++  ];
++
+   propagatedBuildInputs = [
+-    async-timeout
+     chacha20poly1305-reuseable
+     noiseprotocol
+     protobuf
+     zeroconf
++  ] ++ lib.optionals (pythonOlder "3.11") [
++    async-timeout
+   ];
+ 
++  pythonImportsCheck = [
++    "aioesphomeapi"
++  ];
+   nativeCheckInputs = [
+     mock
+     pytest-asyncio
+     pytestCheckHook
+   ];
+ 
+-  pythonImportsCheck = [
+-    "aioesphomeapi"
+-  ];
+-
+   meta = with lib; {
++    changelog = "https://github.com/esphome/aioesphomeapi/releases/tag/v${version}";
+     description = "Python Client for ESPHome native API";
+     homepage = "https://github.com/esphome/aioesphomeapi";
+-    changelog = "https://github.com/esphome/aioesphomeapi/releases/tag/v${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ fab hexa ];
+   };

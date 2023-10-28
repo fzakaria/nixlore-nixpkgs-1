@@ -1,16 +1,17 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {ungoogled-,}chromium: 118.0.5993.88 -> 118.0.5993.117
-Date: Sat, 28 Oct 2023 19:20:14 +0000
-Message-ID: <263825.c1783902279@nixpkgs.nixlore.dev>
-In-Reply-To: <263825@nixpkgs.nixlore.dev>
-References: <263825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc: patch build of docs after sphinx update
+Date: Sat, 28 Oct 2023 19:20:47 +0000
+Message-ID: <263923.r1702842734@nixpkgs.nixlore.dev>
+In-Reply-To: <263923@nixpkgs.nixlore.dev>
+References: <263923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263825#issuecomment-1783902279
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263923#pullrequestreview-1702842734
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport in
-- #264017
+Approved.
+
+Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>

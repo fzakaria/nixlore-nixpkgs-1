@@ -1,41 +1,75 @@
-From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
+From: "jfvillablanca" <31008330+jfvillablanca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] revolver: init at 0.2.3
-Date: Sat, 28 Oct 2023 12:42:53 +0000
-Message-ID: <263960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] revolver: init at 0.2.3
+Date: Sat, 28 Oct 2023 12:42:54 +0000
+Message-ID: <263960.patch.0f9c39b8070a@nixpkgs.nixlore.dev>
+In-Reply-To: <263960@nixpkgs.nixlore.dev>
+References: <263960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263960/commits/0f9c39b8070a3ba8ae33b87d478012fff3a63f0a
 X-GitHub-Login: jfvillablanca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Resolves https://github.com/NixOS/nixpkgs/issues/263959
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263960
-base-commit: 7bdd297dc218b6c41996a270da9a2b5d0f1dd8d3
+ pkgs/development/tools/revolver/default.nix | 38 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/tools/revolver/default.nix
+
+diff --git a/pkgs/development/tools/revolver/default.nix b/pkgs/development/tools/revolver/default.nix
+new file mode 100644
+index 000000000000..b2ca38ae1d77
+--- /dev/null
++++ b/pkgs/development/tools/revolver/default.nix
+@@ -0,0 +1,38 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++}:
++
++let
++  pname = "revolver";
++  version = "0.2.3";
++in
++stdenv.mkDerivation {
++    inherit pname version;
++
++    src = fetchFromGitHub {
++      owner = "molovo";
++      repo = "revolver";
++      rev = "v${version}";
++      hash = "sha256-ACYoMERjn/uv906mffNF1qu2j08nktqQFgwrfXdZX4g=";
++    };
++
++    preInstall = "mkdir -p $out/bin";
++
++    installFlags = [ "PREFIX=$(out)" ];
++
++    installPhase = ''
++      runHook preInstall
++
++      cp revolver $out/bin/revolver
++
++      runHook postInstall
++    '';
++
++    meta = with lib; {
++      homepage = "https://github.com/molovo/revolver";
++      description = "A progress spinner for ZSH scripts";
++      license = licenses.mit;
++      maintainers = with maintainers; [ jfvillablanca ];
++    };
++  }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 32606f11a506..17a97df32f5e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -42098,4 +42098,6 @@ with pkgs;
+   code-maat = callPackage ../development/tools/code-maat {};
+ 
+   mdhtml = callPackage ../tools/text/mdhtml { };
++
++  revolver = callPackage ../development/tools/revolver { };
+ }

@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cnspec: 9.2.3 -> 9.4.0
-Date: Sat, 28 Oct 2023 08:11:08 +0000
-Message-ID: <263912@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cnspec: 9.2.3 -> 9.4.0
+Date: Sat, 28 Oct 2023 08:11:09 +0000
+Message-ID: <263912.patch.9f2d30ada021@nixpkgs.nixlore.dev>
+In-Reply-To: <263912@nixpkgs.nixlore.dev>
+References: <263912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263912/commits/9f2d30ada021ed78a0df54b289c3d85d473d280e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,32 +15,32 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/mondoohq/cnspec/compare/refs/tags/v9.2.3...v9.4.0
 
 Changelog: https://github.com/mondoohq/cnspec/releases/tag/v9.4.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263912
-base-commit: 0643b928c86e6f8e1786ad2ffb666331a42add51
+ pkgs/tools/security/cnspec/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/security/cnspec/default.nix b/pkgs/tools/security/cnspec/default.nix
+index bcfadcc4da71..2b51ba0f7f94 100644
+--- a/pkgs/tools/security/cnspec/default.nix
++++ b/pkgs/tools/security/cnspec/default.nix
+@@ -5,17 +5,17 @@
+ 
+ buildGoModule rec {
+   pname = "cnspec";
+-  version = "9.2.3";
++  version = "9.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mondoohq";
+     repo = "cnspec";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-gCKmaioBko4UsfhPBcpVxHC7knhZGZU54HZFu/rHIbw=";
++    hash = "sha256-rAvSC+MqgS47n/DFbGoeyvN1GyidvQ37TS+buSYwxME=";
+   };
+ 
+   proxyVendor = true;
+-  vendorHash = "sha256-YN1y+K/9EdZ7RlZRVWK/HEppZv/dX6XrkaqIlZVoC8c=";
++  vendorHash = "sha256-xghScwfR82Q9lhx2cNc1JZShppCKQR+tZynk+ee/81c=";
+ 
+   subPackages = [
+     "apps/cnspec"

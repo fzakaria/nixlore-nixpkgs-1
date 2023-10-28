@@ -1,50 +1,58 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] installer: allow to disable bundled channel (big size saving)
-Date: Sat, 28 Oct 2023 14:16:33 +0000
-Message-ID: <263974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] installer/cd-dvd/channel: stop using lib
+Date: Sat, 28 Oct 2023 14:16:34 +0000
+Message-ID: <263974.patch.393cb28083ac@nixpkgs.nixlore.dev>
+In-Reply-To: <263974@nixpkgs.nixlore.dev>
+References: <263974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263974/commits/393cb28083ac15724f6c4930cdede717fc058326
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-before:
-
-% du -sh ./result/nixos-kexec-installer-noninteractive-x86_64-linux.tar.gz
-364M nixos-kexec-installer-noninteractive-x86_64-linux.tar.gz
-
-after:
-
-% du -sh ./result-1/nixos-kexec-installer-noninteractive2-x86_64-linux.tar.gz
-336M nixos-kexec-installer-noninteractive2-x86_64-linux.tar.gz
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+the lack of with allows lsp's to spot errors better
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263974
-base-commit: 96ed7260120f397e71eb4ef60933c071b88a1a51
+ nixos/modules/installer/cd-dvd/channel.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/modules/installer/cd-dvd/channel.nix b/nixos/modules/installer/cd-dvd/channel.nix
+index 8426ba8fac00..b97534d34dd7 100644
+--- a/nixos/modules/installer/cd-dvd/channel.nix
++++ b/nixos/modules/installer/cd-dvd/channel.nix
+@@ -3,8 +3,6 @@
+ 
+ { config, lib, pkgs, ... }:
+ 
+-with lib;
+-
+ let
+   # This is copied into the installer image, so it's important that it is filtered
+   # to avoid including a large .git directory.
+@@ -27,7 +25,7 @@ let
+       if [ ! -e $out/nixos/nixpkgs ]; then
+         ln -s . $out/nixos/nixpkgs
+       fi
+-      ${optionalString (config.system.nixos.revision != null) ''
++      ${lib.optionalString (config.system.nixos.revision != null) ''
+         echo -n ${config.system.nixos.revision} > $out/nixos/.git-revision
+       ''}
+       echo -n ${config.system.nixos.versionSuffix} > $out/nixos/.version-suffix
+@@ -47,14 +45,14 @@ in
+ 
+   # Provide the NixOS/Nixpkgs sources in /etc/nixos.  This is required
+   # for nixos-install.
+-  boot.postBootCommands = mkAfter
++  boot.postBootCommands = lib.mkAfter
+     ''
+       if ! [ -e /var/lib/nixos/did-channel-init ]; then
+         echo "unpacking the NixOS/Nixpkgs sources..."
+         mkdir -p /nix/var/nix/profiles/per-user/root
+         ${config.nix.package.out}/bin/nix-env -p /nix/var/nix/profiles/per-user/root/channels \
+           -i ${channelSources} --quiet --option build-use-substitutes false \
+-          ${optionalString config.boot.initrd.systemd.enable "--option sandbox false"} # There's an issue with pivot_root
++          ${lib.optionalString config.boot.initrd.systemd.enable "--option sandbox false"} # There's an issue with pivot_root
+         mkdir -m 0700 -p /root/.nix-defexpr
+         ln -s /nix/var/nix/profiles/per-user/root/channels /root/.nix-defexpr/channels
+         mkdir -m 0755 -p /var/lib/nixos

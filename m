@@ -1,42 +1,23 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hurl: 4.0.0 -> 4.1.0
-Date: Sat, 28 Oct 2023 20:47:27 +0000
-Message-ID: <264032.patch.b6e1d7ddd072@nixpkgs.nixlore.dev>
-In-Reply-To: <264032@nixpkgs.nixlore.dev>
-References: <264032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpxsee: 13.9 -> 13.10
+Date: Sat, 28 Oct 2023 20:50:04 +0000
+Message-ID: <264027.c1783918375@nixpkgs.nixlore.dev>
+In-Reply-To: <264027@nixpkgs.nixlore.dev>
+References: <264027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264032/commits/b6e1d7ddd072fc935715f9ecba50f2b0aa6a1ea6
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264027#issuecomment-1783918375
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/hurl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 264027` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/networking/hurl/default.nix b/pkgs/tools/networking/hurl/default.nix
-index d34d00f56b51..231a28f8935a 100644
---- a/pkgs/tools/networking/hurl/default.nix
-+++ b/pkgs/tools/networking/hurl/default.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "hurl";
--  version = "4.0.0";
-+  version = "4.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "Orange-OpenSource";
-     repo = pname;
-     rev = version;
--    hash = "sha256-ubzcCY3ccjt2VSZNx9+l3M/z4o7wWcE7USAlA9BnQY0=";
-+    hash = "sha256-JsgAdLjDQQkLyLFoZCVG2jZ8vQDaGUPtPmHYAcwADQg";
-   };
- 
--  cargoHash = "sha256-C8WeYFaqF748QZkp/CppqJjF3QW1k7OWXycxSoxKPOI=";
-+  cargoHash = "sha256-IE9c57rj8EANyj4KmbyagafJyMovzHOhp0PFCQBzqdA=";
- 
-   nativeBuildInputs = [
-     pkg-config
+  1 package marked as broken and skipped:
+
+- gpxsee-qt6
+
+  1 package built:
+
+- gpxsee

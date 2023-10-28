@@ -1,15 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python31xPackages.polars is broken
-Date: Fri, 27 Oct 2023 23:59:13 +0000
-Message-ID: <263799.c1783622802@nixpkgs.nixlore.dev>
-In-Reply-To: <263799@nixpkgs.nixlore.dev>
-References: <263799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freefilesync: 13.0 -> 13.1
+Date: Sat, 28 Oct 2023 00:01:36 +0000
+Message-ID: <263798.merged.1698451296@nixpkgs.nixlore.dev>
+In-Reply-To: <263798@nixpkgs.nixlore.dev>
+References: <263798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263799#issuecomment-1783622802
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263798
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Happy to investigate on the Linux side though.
+Merged into master as d9d2af680a932f6f916724b852db90e92e535fbe.

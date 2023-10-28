@@ -1,17 +1,54 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpgme: 1.22.0 -> 1.23.0
-Date: Sat, 28 Oct 2023 15:04:25 +0000
-Message-ID: <263372.r1702803568@nixpkgs.nixlore.dev>
-In-Reply-To: <263372@nixpkgs.nixlore.dev>
-References: <263372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/32] dart: Use Nix instead of Pub
+Date: Sat, 28 Oct 2023 15:06:37 +0000
+Message-ID: <263345.c1783841690@nixpkgs.nixlore.dev>
+In-Reply-To: <263345@nixpkgs.nixlore.dev>
+References: <263345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263372#pullrequestreview-1702803568
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263345#issuecomment-1783841690
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 263345` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: Stunkymonkey <Stunkymonkey@users.noreply.github.com>
+  4 packages marked as broken and skipped:
+
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+
+  2 packages failed to build:
+
+- fluffychat
+- fluffychat.pubcache
+
+  24 packages built:
+
+- dart-sass
+- dart-sass.pubcache
+- discourse
+- discourseAllPlugins
+- domine
+- domine.pubcache
+- expidus.file-manager
+- expidus.file-manager.pubcache
+- firmware-updater
+- firmware-updater.pubcache
+- flutter
+- flutter-unwrapped
+- hover
+- protoc-gen-dart
+- protoc-gen-dart.pubcache
+- python310Packages.nbdev
+- python310Packages.nbdev.dist
+- python311Packages.nbdev
+- python311Packages.nbdev.dist
+- quarto
+- quartoMinimal
+- shopware-cli
+- yubioath-flutter
+- yubioath-flutter.pubcache

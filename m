@@ -1,15 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/incus: init module and tests
-Date: Sat, 28 Oct 2023 14:54:51 +0000
-Message-ID: <262347.r1702795304@nixpkgs.nixlore.dev>
-In-Reply-To: <262347@nixpkgs.nixlore.dev>
-References: <262347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentelemetry-cpp: init at 1.13.0
+Date: Sat, 28 Oct 2023 15:50:28 +0000
+Message-ID: <262139.c1783854865@nixpkgs.nixlore.dev>
+In-Reply-To: <262139@nixpkgs.nixlore.dev>
+References: <262139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262347#pullrequestreview-1702795304
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262139#issuecomment-1783854865
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is looking almost ready for merge if you ask me. Just a few last comments.
+You could enable most of the unit tests, see https://github.com/panicgh/nixpkgs/commit/d22827c52242e217b35b02bdf307dbc659056529.
+
+I tried other ways to disable the tests than a patch, e.g. `GTEST_FILTER` or passing it to ctests (`ARGS="-E pattern"`), but it appears that they are always overwritten.

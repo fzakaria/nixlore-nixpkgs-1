@@ -1,44 +1,124 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wayqt: init at 0.2.0
-Date: Sat, 28 Oct 2023 13:27:16 +0000
-Message-ID: <263965@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qt6Packages.wayqt: init at 0.2.0
+Date: Sat, 28 Oct 2023 13:27:17 +0000
+Message-ID: <263965.patch.1fb9ffecd447@nixpkgs.nixlore.dev>
+In-Reply-To: <263965@nixpkgs.nixlore.dev>
+References: <263965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263965/commits/1fb9ffecd44731c2268d45f01c4731a40c622571
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://gitlab.com/desktop-frameworks/wayqt
-
-dependencies for qtgreet and paper desktop （https://github.com/NixOS/nixpkgs/pull/195371 and https://github.com/NixOS/nixpkgs/pull/218112 ）
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263965
-base-commit: 7057cc800bd132fc9b13d6be23dbe788632ef807
+ pkgs/development/libraries/wayqt/default.nix  | 61 +++++++++++++++++++
+ .../wayqt/fix-qtwayland-header-path.diff      | 16 +++++
+ pkgs/top-level/qt6-packages.nix               |  2 +
+ 3 files changed, 79 insertions(+)
+ create mode 100644 pkgs/development/libraries/wayqt/default.nix
+ create mode 100644 pkgs/development/libraries/wayqt/fix-qtwayland-header-path.diff
+
+diff --git a/pkgs/development/libraries/wayqt/default.nix b/pkgs/development/libraries/wayqt/default.nix
+new file mode 100644
+index 000000000000..47e11c9f10d0
+--- /dev/null
++++ b/pkgs/development/libraries/wayqt/default.nix
+@@ -0,0 +1,61 @@
++{ stdenv
++, lib
++, fetchFromGitLab
++, substituteAll
++, meson
++, pkg-config
++, qttools
++, ninja
++, qtbase
++, qtwayland
++, wayland
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "wayqt";
++  version = "0.2.0";
++
++  src = fetchFromGitLab {
++    owner = "desktop-frameworks";
++    repo = "wayqt";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-qlRRkqhKlcsd9lzlqfE0V0gjudELyENu4IH1NfO/+pI=";
++  };
++
++  patches = [
++    # qmake get qtbase's path, but wayqt need qtwayland
++    (substituteAll {
++      src = ./fix-qtwayland-header-path.diff;
++      qtWaylandPath = "${qtwayland}/include";
++    })
++  ];
++
++  nativeBuildInputs = [
++    meson
++    pkg-config
++    qttools
++    ninja
++  ];
++
++  buildInputs = [
++    qtbase
++    qtwayland
++    wayland
++  ];
++
++  mesonFlags = [
++    "-Duse_qt_version=qt6"
++  ];
++
++  dontWrapQtApps = true;
++
++  outputs = [ "out" "dev" ];
++
++  meta = {
++    homepage = "https://gitlab.com/desktop-frameworks/wayqt";
++    description = "Qt-based library to handle Wayland and Wlroots protocols to be used with any Qt project";
++    maintainers = with lib.maintainers; [ rewine ];
++    platforms = lib.platforms.linux;
++    license = lib.licenses.mit;
++  };
++})
+diff --git a/pkgs/development/libraries/wayqt/fix-qtwayland-header-path.diff b/pkgs/development/libraries/wayqt/fix-qtwayland-header-path.diff
+new file mode 100644
+index 000000000000..648cecd918e8
+--- /dev/null
++++ b/pkgs/development/libraries/wayqt/fix-qtwayland-header-path.diff
+@@ -0,0 +1,16 @@
++diff --git a/meson.build b/meson.build
++index 5c09644..fc65d37 100644
++--- a/meson.build
+++++ b/meson.build
++@@ -39,9 +39,8 @@ elif get_option('use_qt_version') == 'qt6'
++ 		private_headers: [ 'Gui', 'WaylandClient', 'WaylandGlobalPrivate' ],
++ 	)
++ 
++-	qmake = find_program( [ 'qmake-qt6', 'qmake6' ], required: true )
++-	ret = run_command( qmake, '-query', 'QT_INSTALL_HEADERS', check: true )
++-	QtHeaderPath = ret.stdout().strip()
+++	qmake = find_program( [ 'qmake-qt6', 'qmake6' ], required: false )
+++	QtHeaderPath = '@qtWaylandPath@'
++ 
++ 	QtGlobal = '@0@/QtWaylandGlobal/@1@'.format( QtHeaderPath, QtDeps.version() )
++ 
+diff --git a/pkgs/top-level/qt6-packages.nix b/pkgs/top-level/qt6-packages.nix
+index 571a12ef50d6..3732386d8688 100644
+--- a/pkgs/top-level/qt6-packages.nix
++++ b/pkgs/top-level/qt6-packages.nix
+@@ -90,6 +90,8 @@ makeScopeWithSplicing' {
+ 
+   waylib = callPackage ../development/libraries/waylib { };
+ 
++  wayqt = callPackage ../development/libraries/wayqt { };
++
+   } // lib.optionalAttrs pkgs.config.allowAliases {
+     # Convert to a throw on 01-01-2023.
+     # Warnings show up in various cli tool outputs, throws do not.

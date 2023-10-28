@@ -1,26 +1,27 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/iso-minimal: timestamps on empty files
-Date: Sat, 28 Oct 2023 06:40:33 +0000
-Message-ID: <263898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] grpc: 1.57.0 -> 1.59.1
+Date: Sat, 28 Oct 2023 06:45:50 +0000
+Message-ID: <263700.rc1375184826@nixpkgs.nixlore.dev>
+In-Reply-To: <263700.rc1374070278@nixpkgs.nixlore.dev>
+References: <263700@nixpkgs.nixlore.dev> <263700.rc1374070278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263898
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263700#discussion_r1375184826
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The iso-minimal squashfs contains a number of empty files:
+> diff --git a/pkgs/development/libraries/grpc/default.nix b/pkgs/development/libraries/grpc/default.nix
+> @@ -21,33 +21,18 @@
+> [...]
+>      fetchSubmodules = true;
+>    };
+>  
+> -  patches = [
+> -    (fetchpatch {
+> -      # armv6l support, https://github.com/grpc/grpc/pull/21341
+> -      name = "grpc-link-libatomic.patch";
+> -      url = "https://github.com/lopsided98/grpc/commit/164f55260262c816e19cd2c41b564486097d62fe.patch";
 
-```
-bn8y1ibzcvbqbl7d43zszl180ghy4rsn-lingering-users
-31cmbwil5awd20rvcbb13nps9mrw6gmj-etc-netgroup
-6cn8wcl7c850rfs52sw2598c2qhh1njc-mdadm.conf
-```
-
-... which when built on Hydra have timestamp `Jan  1  1980`, but when built locally here have timestamp `Jan  1  1970`. Also the permissions are 644 instead of 444. 
-
-This reminds of https://github.com/NixOS/nixpkgs/issues/125380#issuecomment-853836315
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/263898
+thanks a lot!

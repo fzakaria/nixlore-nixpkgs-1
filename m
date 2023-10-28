@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] endgame-singularity: add "mainProgram"
-Date: Sat, 28 Oct 2023 11:26:31 +0000
-Message-ID: <263946@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] endgame-singularity: add "mainProgram"
+Date: Sat, 28 Oct 2023 11:26:32 +0000
+Message-ID: <263946.patch.1c82965b062c@nixpkgs.nixlore.dev>
+In-Reply-To: <263946@nixpkgs.nixlore.dev>
+References: <263946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263946/commits/1c82965b062c2ea39f52c19dfc50be6fe17565e7
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,32 +16,19 @@ Withtout the change `nix run` fails to run the game:
 
     $ nix run -f. endgame-singularity
     error: unable to execute '...-endgame-singularity-1.00/bin/endgame-singularity': No such file or directory
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/263946
-base-commit: 16920f9fe9bfe247a38c3f3c781683324c122e48
+ pkgs/games/endgame-singularity/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/games/endgame-singularity/default.nix b/pkgs/games/endgame-singularity/default.nix
+index ceb3d74816a0..57766c2e8446 100644
+--- a/pkgs/games/endgame-singularity/default.nix
++++ b/pkgs/games/endgame-singularity/default.nix
+@@ -54,6 +54,7 @@ python3.pkgs.buildPythonApplication rec {
+       free # earth images from NASA, some fonts
+       cc0 # cick0.wav
+     ];
++    mainProgram = "singularity";
+     maintainers = with lib.maintainers; [ fgaz ];
+   };
+ }

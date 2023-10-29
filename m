@@ -1,43 +1,44 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "muscaln" <muscaln@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/18] nodejs_18: fix build with clang 16 mk2
-Date: Sun, 29 Oct 2023 03:54:26 +0000
-Message-ID: <264091.patch.f33a85889fc3@nixpkgs.nixlore.dev>
-In-Reply-To: <264091@nixpkgs.nixlore.dev>
-References: <264091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fritzing: unstable-2022-07-01 -> 1.0.1
+Date: Sun, 29 Oct 2023 03:57:22 +0000
+Message-ID: <264092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264091/commits/f33a85889fc35ab95ec02817e2e9b46ccac65349
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264092
+X-GitHub-Login: muscaln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Trying to backport the fixes from v8 caused crashes with npm when
-building other packages, so just build it with clang 15
----
- pkgs/development/web/nodejs/v18.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/development/web/nodejs/v18.nix b/pkgs/development/web/nodejs/v18.nix
-index 3c8abbb29188..bfc6ed4488b2 100644
---- a/pkgs/development/web/nodejs/v18.nix
-+++ b/pkgs/development/web/nodejs/v18.nix
-@@ -1,8 +1,17 @@
--{ callPackage, fetchpatch, openssl, python3, enableNpm ? true }:
-+{ callPackage, lib, overrideCC, pkgs, buildPackages, fetchpatch, openssl, python3, enableNpm ? true }:
- 
- let
-+  # Clang 16+ cannot build Node v14 due to -Wenum-constexpr-conversion errors.
-+  # Use an older version of clang with the current libc++ for compatibility (e.g., with icu).
-+  ensureCompatibleCC = packages:
-+    if packages.stdenv.cc.isClang && lib.versionAtLeast (lib.getVersion packages.stdenv.cc.cc) "16"
-+      then packages.llvmPackages_15.stdenv
-+      else packages.stdenv;
-+
-   buildNodejs = callPackage ./nodejs.nix {
-     inherit openssl;
-+    stdenv = ensureCompatibleCC pkgs;
-+    buildPackages = buildPackages // { stdenv = ensureCompatibleCC buildPackages; };
-     python = python3;
-   };
- in
+Bumped version
+
+https://blog.fritzing.org/2023/09/06/fritzing-1-0-1
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/264092
+base-commit: 854f4671883250e456dc1553c783ac9741a0e9a4

@@ -1,15 +1,26 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guitarix: fix build
-Date: Sun, 29 Oct 2023 14:54:16 +0000
-Message-ID: <264045.c1784135747@nixpkgs.nixlore.dev>
-In-Reply-To: <264045@nixpkgs.nixlore.dev>
-References: <264045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxqt-openssh-askpass: explicit `meta.mainProgram`
+Date: Sun, 29 Oct 2023 15:01:36 +0000
+Message-ID: <264054.rc1375453717@nixpkgs.nixlore.dev>
+In-Reply-To: <264054.patch.8f1f42449333@nixpkgs.nixlore.dev>
+References: <264054@nixpkgs.nixlore.dev> <264054.patch.8f1f42449333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264045#issuecomment-1784135747
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264054#discussion_r1375453717
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a working workaround. Is there any upstream movement to support 3.11? If not, this is better than marking it broken :P
+> diff --git a/pkgs/desktops/lxqt/lxqt-openssh-askpass/default.nix b/pkgs/desktops/lxqt/lxqt-openssh-askpass/default.nix
+> @@ -47,5 +47,6 @@ mkDerivation rec {
+>      license = licenses.lgpl21Plus;
+>      platforms = platforms.linux;
+>      maintainers = teams.lxqt.members;
+> +    mainProgram = pname;
+
+A small nit. 😇
+
+```suggestion
+    mainProgram = "lxqt-openssh-askpass";
+```

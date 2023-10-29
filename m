@@ -1,15 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zarf: 0.29.2 -> 0.30.0
-Date: Sun, 29 Oct 2023 09:03:59 +0000
-Message-ID: <262189.merged.1698570239@nixpkgs.nixlore.dev>
-In-Reply-To: <262189@nixpkgs.nixlore.dev>
-References: <262189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] bazel_6: 6.3.2 -> 6.4.0
+Date: Sun, 29 Oct 2023 09:39:51 +0000
+Message-ID: <262238.merged.1698572391@nixpkgs.nixlore.dev>
+In-Reply-To: <262238@nixpkgs.nixlore.dev>
+References: <262238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262189
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262238
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7484c3dd1ad8c29f4ad3c120c3f356f8e60b45ff.
+Merged into master as 48da240fc5056129a8bf0e5a7b3976cf54a521ae.

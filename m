@@ -1,27 +1,24 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "brianmay" <brianmay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sketchybar: 2.17.1 -> 2.18.0
-Date: Sun, 29 Oct 2023 00:50:53 +0000
-Message-ID: <263975.rc1375340636@nixpkgs.nixlore.dev>
-In-Reply-To: <263975.patch.508da6535508@nixpkgs.nixlore.dev>
-References: <263975@nixpkgs.nixlore.dev> <263975.patch.508da6535508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Dex support remote postgresql
+Date: Sun, 29 Oct 2023 00:52:34 +0000
+Message-ID: <263900.rc1375340717@nixpkgs.nixlore.dev>
+In-Reply-To: <263900.rc1375322812@nixpkgs.nixlore.dev>
+References: <263900@nixpkgs.nixlore.dev> <263900.rc1375322812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263975#discussion_r1375340636
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263900#discussion_r1375340717
+X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/sketchybar/default.nix b/pkgs/os-specific/darwin/sketchybar/default.nix
-> @@ -21,17 +22,18 @@ let
-> [...]
->      rev = "v${finalAttrs.version}";
-> -    hash = "sha256-QilZurp4QkwOo4jbYXMs4SesqyXXsEgF8dDwt/Kv94s=";
-> +    hash = "sha256-GeFB+eE/NW9ZopwVSmSfMK3WiJLCJNXOdmQpYc3m8WE=";
->    };
->  
->    buildInputs = [
->      AppKit
-> +    Carbon
+> diff --git a/nixos/modules/services/web-apps/dex.nix b/nixos/modules/services/web-apps/dex.nix
+> @@ -70,7 +87,8 @@ in
+>      systemd.services.dex = {
+>        description = "dex identity provider";
+>        wantedBy = [ "multi-user.target" ];
+> -      after = [ "networking.target" ] ++ (optional (cfg.settings.storage.type == "postgres") "postgresql.service");
+> +      after = [ "networking.target" ]
+> +        ++ (optional (cfg.mount_postgresql) "postgresql.service");
 
-Thanks, looks like I missed Carbon being re-added in in 16.4 when I bumped to 17.0.
+Always a bit nervous with precedence working against me. But this change seems OK...

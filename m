@@ -1,27 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cherrypy-cors: init at 1.7.0
-Date: Sun, 29 Oct 2023 17:09:44 +0000
-Message-ID: <263671.rc1375475373@nixpkgs.nixlore.dev>
-In-Reply-To: <263671.patch.9f3a78c8f218@nixpkgs.nixlore.dev>
-References: <263671@nixpkgs.nixlore.dev> <263671.patch.9f3a78c8f218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxqt-openssh-askpass: explicit `meta.mainProgram`
+Date: Sun, 29 Oct 2023 17:12:17 +0000
+Message-ID: <264054.r1702997790@nixpkgs.nixlore.dev>
+In-Reply-To: <264054@nixpkgs.nixlore.dev>
+References: <264054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263671#discussion_r1375475373
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264054#pullrequestreview-1702997790
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cherrypy-cors/default.nix b/pkgs/development/python-modules/cherrypy-cors/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +    hash = "sha256-gzhM1mSnq4uat9SSb+lxOs/gvONmXuKBiaD6BLnyEtY=";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    pythonRelaxDepsHook
-> +    pytestCheckHook
-> +  ];
-> +  pythonRelaxDeps = true;
+Approved.
 
-Can we remove this?
+LGTM.
+
+Reviewed-by: MikaelFangel <MikaelFangel@users.noreply.github.com>

@@ -1,29 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ducc0: 0.31.0 -> 0.32.0
-Date: Sun, 29 Oct 2023 16:41:15 +0000
-Message-ID: <264164.rc1375470807@nixpkgs.nixlore.dev>
-In-Reply-To: <264164.patch.4e33273a8499@nixpkgs.nixlore.dev>
-References: <264164@nixpkgs.nixlore.dev> <264164.patch.4e33273a8499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] (dlang-dfmt): (init at version v0.15.0)
+Date: Sun, 29 Oct 2023 16:43:05 +0000
+Message-ID: <264148.rc1375471118@nixpkgs.nixlore.dev>
+In-Reply-To: <264148.patch.23a5aa7e44a0@nixpkgs.nixlore.dev>
+References: <264148@nixpkgs.nixlore.dev> <264148.patch.23a5aa7e44a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264164#discussion_r1375470807
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264148#discussion_r1375471118
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ducc0/default.nix b/pkgs/development/python-modules/ducc0/default.nix
-> @@ -2,7 +2,7 @@
->  
->  buildPythonPackage rec {
->    pname = "ducc0";
-> -  version = "0.31.0";
-> +  version = "0.32.0";
->  
->    disabled = pythonOlder "3.7";
+> diff --git a/pkgs/development/tools/misc/dlang-dfmt/default.nix b/pkgs/development/tools/misc/dlang-dfmt/default.nix
+> @@ -0,0 +1,2 @@
+> +{ pkgs ? import <nixpkgs> { } }: pkgs.callPackage ./dfmt.nix { }
 
-```suggestion
-  disabled = pythonOlder "3.8";
-```
-Could you please update this?
-https://gitlab.mpcdf.mpg.de/mtr/ducc/-/blob/ducc0_0_32_0/pyproject.toml?ref_type=tags#L2
+I think this file doesn't belong here. The file currently named `dfmt.nix` should be renamed to `default.nix`, and this can be deleted.

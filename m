@@ -1,62 +1,40 @@
-From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hylafaxplus: fix by downgrading libtiff to 4.5.1
-Date: Sun, 29 Oct 2023 20:14:51 +0000
-Message-ID: <264226.patch.cd3771c7097b@nixpkgs.nixlore.dev>
-In-Reply-To: <264226@nixpkgs.nixlore.dev>
-References: <264226@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Remove mistakenly committed test output
+Date: Sun, 29 Oct 2023 20:14:58 +0000
+Message-ID: <264227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264226/commits/cd3771c7097b1ce25b0b3cd4e16361bf2929aa15
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264227
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libtiff 4.6.0 (updated with
-0a74a54ac2600656cd0b640d5ea1c8efb5c35d68)
-drops many tiff-processing utility executables, like
-tiff2ps and fax2ps, that are needed by hylafaxplus.
-As a result, the build fails with
+## Description of changes
 
-> FATAL ERROR: /nix/store/5i80biwsgjb4yhp4z81nsk3kp5rivd8f-libtiff-4.6.0-bin/bin/tiff2ps does not exist or is not an executable program!
+## Things done
 
-see https://hydra.nixos.org/build/239580858 .
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-The commit at hand fixes the package by using libtiff_4_5
-which got introduced in the previous commit.
-
-Note on long-term prospect for this situation:
-According to hylafaxplus developer Lee Howard,
-it might take months before one of these options
-(or a combination thereof) might be implemented:
-
-* a new package "tifftools" with the utility executables emerges
-* The hylafaxplus package incorporates the source
-  of these executables and builds them by itself
-* hylafaxplus is rewritten so as to not use these programs
-* libtiff reincorporates the programs, maybe after fixing them
-
-Cf. https://sourceforge.net/p/hylafax/mailman/message/38259441/
-
-Another reference: a discussion on the libtiff mailing list:
-https://www.asmail.be/msg0054915176.html
 ---
- pkgs/top-level/all-packages.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9ad483982cbd..504a206948b1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9296,7 +9296,10 @@ with pkgs;
-     stdenv = gcc8Stdenv;
-   };
- 
--  hylafaxplus = callPackage ../servers/hylafaxplus { };
-+  hylafaxplus = callPackage ../servers/hylafaxplus {
-+    # libtiff >= 4.6 dropped many executables needed by hylafaxplus
-+    libtiff = libtiff_4_5;
-+  };
- 
-   hyphen = callPackage ../development/libraries/hyphen { };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/264227
+base-commit: f15e58cbeb6bf7a01c171ed6d36d53ea2f8505ea

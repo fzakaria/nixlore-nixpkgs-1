@@ -1,13 +1,13 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.nuitka: 1.1.5 -> 1.8.4
-Date: Sun, 29 Oct 2023 07:23:46 +0000
-Message-ID: <264023.rc1375382837@nixpkgs.nixlore.dev>
-In-Reply-To: <264023.patch.211bc94a8909@nixpkgs.nixlore.dev>
-References: <264023@nixpkgs.nixlore.dev> <264023.patch.211bc94a8909@nixpkgs.nixlore.dev>
+Date: Sun, 29 Oct 2023 07:26:29 +0000
+Message-ID: <264023.rc1375383224@nixpkgs.nixlore.dev>
+In-Reply-To: <264023.rc1375382837@nixpkgs.nixlore.dev>
+References: <264023@nixpkgs.nixlore.dev> <264023.rc1375382837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264023#discussion_r1375382837
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264023#discussion_r1375383224
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 >    meta = with lib; {
 
-```suggestion
-  meta = with lib; {
-    # tests fail with linker errors on darwin
-    broken = stdenv.isDarwin;
-```
-Besides this, LGTM
+fixed

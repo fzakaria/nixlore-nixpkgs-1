@@ -1,15 +1,15 @@
-From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
+From: "M-Gregoire" <M-Gregoire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sozu: 0.15.6 -> 0.15.7
-Date: Sun, 29 Oct 2023 10:16:28 +0000
-Message-ID: <262877.closed.1698574588@nixpkgs.nixlore.dev>
-In-Reply-To: <262877@nixpkgs.nixlore.dev>
-References: <262877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] feat: Add catchuptvandmore and dependencies
+Date: Sun, 29 Oct 2023 10:18:12 +0000
+Message-ID: <262693.c1784057173@nixpkgs.nixlore.dev>
+In-Reply-To: <262693@nixpkgs.nixlore.dev>
+References: <262693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262877
-X-GitHub-Login: gaelreyrol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262693#issuecomment-1784057173
+X-GitHub-Login: M-Gregoire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thanks a lot, I tried investigating the issue but apart from the error mentionned above, I was not able to find the culprit.

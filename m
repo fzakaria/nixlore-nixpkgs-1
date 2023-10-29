@@ -1,35 +1,54 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "mtroberts" <mtroberts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pyspread: 2.0.2 -> 2.2.2
-Date: Sun, 29 Oct 2023 21:24:41 +0000
-Message-ID: <264238.patch.5713a9046ff1@nixpkgs.nixlore.dev>
-In-Reply-To: <264238@nixpkgs.nixlore.dev>
-References: <264238@nixpkgs.nixlore.dev>
+Subject: Build failure: trackma-qt
+Date: Sun, 29 Oct 2023 21:45:28 +0000
+Message-ID: <264239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264238/commits/5713a9046ff1afb1fc44eb859706697b7bbcd064
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264239
+X-GitHub-Login: mtroberts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/py/pyspread/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/by-name/py/pyspread/package.nix b/pkgs/by-name/py/pyspread/package.nix
-index c5b578f6e9e6..43aa9b304f03 100644
---- a/pkgs/by-name/py/pyspread/package.nix
-+++ b/pkgs/by-name/py/pyspread/package.nix
-@@ -9,10 +9,10 @@
- let
-   # get rid of rec
-   pname = "pyspread";
--  version = "2.0.2";
-+  version = "2.2.2";
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-rg2T9Y9FU2a+aWg0XM8jyQB9t8zDVlpad3TjUcx4//8=";
-+    hash = "sha256-vbBu/dMXQf14F7qWvyHX5T8/AkjeZhaQt1eQ6Nidpsc=";
-   };
-   inherit (libsForQt5)
-     qtsvg
+Steps to reproduce the behavior:
+1. Add trackma-qt to package list and nixos-rebuild switch after pulling latest updates nixpkgs.
+
+### Build log
+
+```
+       … while evaluating attribute 'propagatedBuildInputs' of derivation 'trackma-0.8.6'
+
+         at /nix/store/35dcag44a0ymww0vy0s4jjgxwpv9g62d-source/pkgs/stdenv/generic/make-derivation.nix:354:7:
+
+          353|       depsHostHostPropagated      = lib.elemAt (lib.elemAt propagatedDependencies 1) 0;
+          354|       propagatedBuildInputs       = lib.elemAt (lib.elemAt propagatedDependencies 1) 1;
+             |       ^
+          355|       depsTargetTargetPropagated  = lib.elemAt (lib.elemAt propagatedDependencies 2) 0;
+
+       error: pydbus-0.6.0 not supported for interpreter python3.11
+```
+
+### Additional context
+
+May affect the other versions.
+
+### Notify maintainers
+
+@toyo-chi 
+
+### Metadata
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.5.7-xanmod1, NixOS, 23.11 (Tapir), 23.11.20231019.7c9cc5a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.1`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/4jfc6vrkmq7z5pb651jh5b4kra5f1kwp-source`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/264239

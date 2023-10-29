@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] paumr: add maintainer, archi: add paumr as maintainer
-Date: Sun, 29 Oct 2023 14:51:32 +0000
-Message-ID: <263932.merged.1698591092@nixpkgs.nixlore.dev>
-In-Reply-To: <263932@nixpkgs.nixlore.dev>
-References: <263932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guitarix: fix build
+Date: Sun, 29 Oct 2023 14:54:16 +0000
+Message-ID: <264045.c1784135747@nixpkgs.nixlore.dev>
+In-Reply-To: <264045@nixpkgs.nixlore.dev>
+References: <264045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263932
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264045#issuecomment-1784135747
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec43978695742fd41b7981aea23d9665928280bc.
+This is a working workaround. Is there any upstream movement to support 3.11? If not, this is better than marking it broken :P

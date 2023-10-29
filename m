@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] enchant: 2.6.1 -> 2.6.2
-Date: Sun, 29 Oct 2023 13:22:28 +0000
-Message-ID: <264167.patch.d28fd3e886d5@nixpkgs.nixlore.dev>
-In-Reply-To: <264167@nixpkgs.nixlore.dev>
-References: <264167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miniaudio: 0.11.17 -> 0.11.18
+Date: Sun, 29 Oct 2023 13:26:00 +0000
+Message-ID: <264145.r1702961042@nixpkgs.nixlore.dev>
+In-Reply-To: <264145@nixpkgs.nixlore.dev>
+References: <264145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264167/commits/d28fd3e886d51810abf8324d2f3fff583d477d9d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264145#pullrequestreview-1702961042
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/enchant/2.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/enchant/2.x.nix b/pkgs/development/libraries/enchant/2.x.nix
-index 8d25e36ad734..1b31cef96550 100644
---- a/pkgs/development/libraries/enchant/2.x.nix
-+++ b/pkgs/development/libraries/enchant/2.x.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "enchant";
--  version = "2.6.1";
-+  version = "2.6.2";
- 
-   outputs = [ "out" "dev" ];
- 
-   src = fetchurl {
-     url = "https://github.com/AbiWord/${pname}/releases/download/v${version}/${pname}-${version}.tar.gz";
--    hash = "sha256-8k4SRpE3rh0DFAu5AypHpZR8NvTR4vErkpBhAF6xUnk=";
-+    hash = "sha256-ZoanKOVudg+N7gmiLw+1O0bunb59ZM+eW7NaZYv/fh0=";
-   };
- 
-   nativeBuildInputs = [
+Tauon (still) works fine with this.
+
+Reviewed-by: jansol <jansol@users.noreply.github.com>

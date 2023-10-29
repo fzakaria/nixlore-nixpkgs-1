@@ -1,43 +1,61 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ddcutil: 1.4.2 -> 2.0.0
-Date: Sun, 29 Oct 2023 15:51:17 +0000
-Message-ID: <264189@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ddcutil: 1.4.2 -> 2.0.0
+Date: Sun, 29 Oct 2023 15:51:18 +0000
+Message-ID: <264189.patch.c2ac35cf624d@nixpkgs.nixlore.dev>
+In-Reply-To: <264189@nixpkgs.nixlore.dev>
+References: <264189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264189/commits/c2ac35cf624de17e03fb74fe24cb82daa33caf5a
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Major update, it would be useful to do some testing
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files
-- [x] Tested ddcutil get/set 10 on HDMI monitor 
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264189
-base-commit: ed0f304e3329cbd272cebc83cef712f9dba71328
+ pkgs/tools/misc/ddcutil/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/misc/ddcutil/default.nix b/pkgs/tools/misc/ddcutil/default.nix
+index 0a5bc1cec7ca..903f923b5d8a 100644
+--- a/pkgs/tools/misc/ddcutil/default.nix
++++ b/pkgs/tools/misc/ddcutil/default.nix
+@@ -4,9 +4,8 @@
+ , autoreconfHook
+ , pkg-config
+ , glib
+-, i2c-tools
++, jansson
+ , udev
+-, kmod
+ , libgudev
+ , libusb1
+ , libdrm
+@@ -15,23 +14,23 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ddcutil";
+-  version = "1.4.2";
++  version = "2.0.0";
+ 
+   src = fetchurl {
+     url = "https://www.ddcutil.com/tarballs/ddcutil-${version}.tar.gz";
+-    hash = "sha256-wGwTZheRHi5pGf6WB9hGd8m/pLOmnlYYrS5dd+QItAQ=";
++    hash = "sha256-CunFRQHKk3q8CU60TSRnRoCW7+9X1+JpJHm773HhmZs=";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
+ 
+   buildInputs = [
+     glib
+-    i2c-tools
+-    kmod
++    jansson
+     libdrm
+     libgudev
+     libusb1
+     udev
++    xorg.libXext
+     xorg.libXrandr
+   ];
+ 

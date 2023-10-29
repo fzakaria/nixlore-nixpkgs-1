@@ -1,27 +1,22 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] treewide: rewrite stateVersion docs (again), clean up some stateVersion usages (again)
-Date: Sun, 29 Oct 2023 08:44:53 +0000
-Message-ID: <263744.rc1375394295@nixpkgs.nixlore.dev>
-In-Reply-To: <263744.rc1375318177@nixpkgs.nixlore.dev>
-References: <263744@nixpkgs.nixlore.dev> <263744.rc1375318177@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python311Packages.shapely:_2.0.1_=E2=86=92_2.0.?= =?utf-8?q?2?=
+Date: Sun, 29 Oct 2023 08:56:06 +0000
+Message-ID: <263989.rc1375395946@nixpkgs.nixlore.dev>
+In-Reply-To: <263989.rc1375276452@nixpkgs.nixlore.dev>
+References: <263989@nixpkgs.nixlore.dev> <263989.rc1375276452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263744#discussion_r1375394295
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263989#discussion_r1375395946
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
-> @@ -224,12 +224,23 @@ in
-> [...]
-> +        #
-> +        # This value being lower than the current NixOS release does NOT mean your system is
-> +        # out of date, out of support, or vulnerable.
-> +        #
-> +        # Do NOT change this value unless you have manually inspected all the changes it would make to your configuration,
-> +        # and migrated your data accordingly.
-> +        #
-> +        # For more information, see `man configuration.nix`.
+> diff --git a/pkgs/development/python-modules/shapely/default.nix b/pkgs/development/python-modules/shapely/default.nix
+> @@ -45,7 +45,10 @@ buildPythonPackage rec {
+>    ];
+>  
+>    preCheck = ''
+> -    rm -r shapely # prevent import of local shapely
 
-Applied [2] and [4]. Still thinking of a good way to phrase [1].
+I noticed that `cd $out` works but decided against it because then it would run tests installed to `$out` and I am not sure all tests are installed (and if they should be).

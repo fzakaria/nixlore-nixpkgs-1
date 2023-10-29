@@ -1,23 +1,38 @@
-From: "eliasnaur" <eliasnaur@users.noreply.github.com>
+From: "arachnist" <arachnist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodejs_18: fix build with clang 16
-Date: Sun, 29 Oct 2023 14:13:36 +0000
-Message-ID: <263847.rc1375445446@nixpkgs.nixlore.dev>
-In-Reply-To: <263847.rc1375439251@nixpkgs.nixlore.dev>
-References: <263847@nixpkgs.nixlore.dev> <263847.rc1375439251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klipper-firmware: use gcc-arm-embedded-11
+Date: Sun, 29 Oct 2023 14:14:40 +0000
+Message-ID: <263813.rc1375445591@nixpkgs.nixlore.dev>
+In-Reply-To: <263813@nixpkgs.nixlore.dev>
+References: <263813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263847#discussion_r1375445446
-X-GitHub-Login: eliasnaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263813#discussion_r1375445591
+X-GitHub-Login: arachnist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/nodejs/v18.nix b/pkgs/development/web/nodejs/v18.nix
-> @@ -1,8 +1,20 @@
-> -{ callPackage, fetchpatch, openssl, python3, enableNpm ? true }:
-> +{ callPackage, lib, overrideCC, pkgs, buildPackages, fetchpatch, openssl, python3, enableNpm ? true }:
->  
->  let
-> +  # Clang 16+ cannot build Node v14 due to -Wenum-constexpr-conversion errors.
+> diff --git a/pkgs/servers/klipper/klipper-firmware.nix b/pkgs/servers/klipper/klipper-firmware.nix
+> @@ -7,7 +7,7 @@
+>  , libusb1
+>  , wxGTK32
+>  , python3
+> -, gcc-arm-embedded
+> +, gcc-arm-embedded-11
 
-Thank you. An update wasn't necessary; I'm just an eager onlooker from the peanut gallery.
+Wouldn't it be better to override this in `all-packages.nix` like this?
+
+```diff
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index eacb266e2ff7..f039b169a82c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5783,7 +5783,7 @@ with pkgs;
+ 
+   klipper = callPackage ../servers/klipper { };
+ 
+-  klipper-firmware = callPackage ../servers/klipper/klipper-firmware.nix { };
++  klipper-firmware = callPackage ../servers/klipper/klipper-firmware.nix { gcc-arm-embedded = gcc-arm-embedded-11; };
+ 
+   klipper-flash = callPackage ../servers/klipper/klipper-flash.nix { };
+```

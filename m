@@ -1,310 +1,44 @@
-From: "Flakebi" <flakebi@t-online.de>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] flask-seasurf: use patch files
-Date: Sun, 29 Oct 2023 20:45:49 +0000
-Message-ID: <264232.patch.e73f3d007e45@nixpkgs.nixlore.dev>
-In-Reply-To: <264232@nixpkgs.nixlore.dev>
-References: <264232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] salt: 3006.3 -> 3006.4
+Date: Sun, 29 Oct 2023 20:51:30 +0000
+Message-ID: <264233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264232/commits/e73f3d007e456c39bb4e155a5dee42b049a64a28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264233
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- ...001-Fix-with-new-dependency-versions.patch | 257 ++++++++++++++++++
- .../python-modules/flask-seasurf/default.nix  |  13 +-
- 2 files changed, 259 insertions(+), 11 deletions(-)
- create mode 100644 pkgs/development/python-modules/flask-seasurf/0001-Fix-with-new-dependency-versions.patch
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/flask-seasurf/0001-Fix-with-new-dependency-versions.patch b/pkgs/development/python-modules/flask-seasurf/0001-Fix-with-new-dependency-versions.patch
-new file mode 100644
-index 000000000000..c12c85e0de25
---- /dev/null
-+++ b/pkgs/development/python-modules/flask-seasurf/0001-Fix-with-new-dependency-versions.patch
-@@ -0,0 +1,257 @@
-+From 001549503eed364d4baaa5804242f67c6236f6c2 Mon Sep 17 00:00:00 2001
-+From: Flakebi <flakebi@t-online.de>
-+Date: Sat, 2 Dec 2023 16:55:05 +0100
-+Subject: [PATCH] Fix with new dependency versions
-+
-+- cookie_jar is private in werkzeug 2.3, so recreate the client instead
-+- set_cookie does not take a hostname argument anymore, use domain instead
-+- Headers need to specify a content type
-+---
-+ test_seasurf.py | 63 ++++++++++++++++++++++++-------------------------
-+ 1 file changed, 31 insertions(+), 32 deletions(-)
-+
-+diff --git a/test_seasurf.py b/test_seasurf.py
-+index 517b2d7..501f82d 100644
-+--- a/test_seasurf.py
-++++ b/test_seasurf.py
-+@@ -71,18 +71,18 @@ class SeaSurfTestCase(BaseTestCase):
-+         self.assertEqual(type(token), str)
-+ 
-+     def test_exempt_view(self):
-+-        rv = self.app.test_client().post('/foo')
-++        rv = self.app.test_client().post('/foo', content_type='application/json')
-+         self.assertIn(b('bar'), rv.data)
-+ 
-+-        rv = self.app.test_client().post(u'/foo/\xf8')
-++        rv = self.app.test_client().post(u'/foo/\xf8', content_type='application/json')
-+         self.assertIn(b('bar'), rv.data)
-+ 
-+     def test_token_validation(self):
-+         # should produce a logger warning
-+-        rv = self.app.test_client().post('/bar')
-++        rv = self.app.test_client().post('/bar', content_type='application/json')
-+         self.assertIn(b('403 Forbidden'), rv.data)
-+ 
-+-        rv = self.app.test_client().post(u'/bar/\xf8')
-++        rv = self.app.test_client().post(u'/bar/\xf8', content_type='application/json')
-+         self.assertIn(b('403 Forbidden'), rv.data)
-+ 
-+     def test_json_token_validation_bad(self):
-+@@ -107,7 +107,7 @@ class SeaSurfTestCase(BaseTestCase):
-+         data = {'_csrf_token': token}
-+         with self.app.test_client() as client:
-+             with client.session_transaction() as sess:
-+-                client.set_cookie('www.example.com', self.csrf._csrf_name, token)
-++                client.set_cookie(self.csrf._csrf_name, token, domain='www.example.com')
-+                 sess[self.csrf._csrf_name] = token
-+ 
-+             rv = client.post('/bar', data=data)
-+@@ -121,7 +121,7 @@ class SeaSurfTestCase(BaseTestCase):
-+             with client.session_transaction() as sess:
-+                 token = self.csrf._generate_token()
-+ 
-+-                client.set_cookie('www.example.com', self.csrf._csrf_name, token)
-++                client.set_cookie(self.csrf._csrf_name, token, domain='www.example.com')
-+                 sess[self.csrf._csrf_name] = token
-+ 
-+             # once this is reached the session was stored
-+@@ -144,7 +144,7 @@ class SeaSurfTestCase(BaseTestCase):
-+             with client.session_transaction() as sess:
-+                 token = self.csrf._generate_token()
-+ 
-+-                client.set_cookie('www.example.com', self.csrf._csrf_name, token)
-++                client.set_cookie(self.csrf._csrf_name, token, domain='www.example.com')
-+                 sess[self.csrf._csrf_name] = token
-+ 
-+             # once this is reached the session was stored
-+@@ -167,7 +167,7 @@ class SeaSurfTestCase(BaseTestCase):
-+             with client.session_transaction() as sess:
-+                 token = self.csrf._generate_token()
-+ 
-+-                client.set_cookie('www.example.com', self.csrf._csrf_name, token)
-++                client.set_cookie(self.csrf._csrf_name, token, domain='www.example.com')
-+                 sess[self.csrf._csrf_name] = token
-+ 
-+             rv = client.post('/bar',
-+@@ -187,10 +187,10 @@ class SeaSurfTestCase(BaseTestCase):
-+                 self.csrf._csrf_header_name: token,
-+             }
-+ 
-+-            rv = client.post('/bar', headers=headers)
-++            rv = client.post('/bar', headers=headers, content_type='application/json')
-+             self.assertEqual(rv.status_code, 200, rv)
-+ 
-+-            rv = client.post(u'/bar/\xf8', headers=headers)
-++            rv = client.post(u'/bar/\xf8', headers=headers, content_type='application/json')
-+             self.assertEqual(rv.status_code, 200, rv)
-+ 
-+     def test_token_in_form_data(self):
-+@@ -280,14 +280,14 @@ class SeaSurfTestCaseExemptViews(BaseTestCase):
-+ 
-+     def test_exempt_view(self):
-+         with self.app.test_client() as c:
-+-            rv = c.post('/foo')
-++            rv = c.post('/foo', content_type='application/json')
-+             self.assertIn(b('bar'), rv.data)
-+             cookie = get_cookie(rv, self.csrf._csrf_name)
-+             self.assertEqual(cookie, None)
-+ 
-+     def test_token_validation(self):
-+         # should produce a logger warning
-+-        rv = self.app.test_client().post('/bar')
-++        rv = self.app.test_client().post('/bar', content_type='application/json')
-+         self.assertIn(b('403 Forbidden'), rv.data)
-+ 
-+ 
-+@@ -319,18 +319,18 @@ class SeaSurfTestCaseIncludeViews(BaseTestCase):
-+             return 'foo'
-+ 
-+     def test_include_view(self):
-+-        rv = self.app.test_client().post('/foo')
-++        rv = self.app.test_client().post('/foo', content_type='application/json')
-+         self.assertIn(b('403 Forbidden'), rv.data)
-+ 
-+-        rv = self.app.test_client().post(u'/foo/\xf8')
-++        rv = self.app.test_client().post(u'/foo/\xf8', content_type='application/json')
-+         self.assertIn(b('403 Forbidden'), rv.data)
-+ 
-+     def test_token_validation(self):
-+         # should produce a logger warning
-+-        rv = self.app.test_client().post('/bar')
-++        rv = self.app.test_client().post('/bar', content_type='application/json')
-+         self.assertIn(b('foo'), rv.data)
-+ 
-+-        rv = self.app.test_client().post(u'/bar/\xf8')
-++        rv = self.app.test_client().post(u'/bar/\xf8', content_type='application/json')
-+         self.assertIn(b('foo'), rv.data)
-+ 
-+ 
-+@@ -363,10 +363,10 @@ class SeaSurfTestCaseExemptUrls(BaseTestCase):
-+             return 'foo'
-+ 
-+     def test_exempt_view(self):
-+-        rv = self.app.test_client().post('/foo/baz')
-++        rv = self.app.test_client().post('/foo/baz', content_type='application/json')
-+         self.assertIn(b('bar'), rv.data)
-+         with self.app.test_client() as c:
-+-            rv = c.post('/foo/quz')
-++            rv = c.post('/foo/quz', content_type='application/json')
-+             self.assertIn(b('bar'), rv.data)
-+             cookie = get_cookie(rv, self.csrf._csrf_name)
-+             self.assertEqual(cookie, None)
-+@@ -374,7 +374,7 @@ class SeaSurfTestCaseExemptUrls(BaseTestCase):
-+     def test_token_validation(self):
-+         with self.app.test_client() as c:
-+             # should produce a logger warning
-+-            rv = c.post('/bar')
-++            rv = c.post('/bar', content_type='application/json')
-+             self.assertIn(b('403 Forbidden'), rv.data)
-+             cookie = get_cookie(rv, self.csrf._csrf_name)
-+             token = self.csrf._get_token()
-+@@ -434,7 +434,7 @@ class SeaSurfTestCaseDisableCookie(unittest.TestCase):
-+ 
-+     def test_no_csrf_cookie_even_after_manually_validated(self):
-+         with self.app.test_client() as c:
-+-            rv = c.post('/manual')
-++            rv = c.post('/manual', content_type='application/json')
-+             self.assertIn(b('403 Forbidden'), rv.data)
-+             cookie = get_cookie(rv, self.csrf._csrf_name)
-+             self.assertEqual(cookie, None)
-+@@ -474,14 +474,14 @@ class SeaSurfTestCaseEnableCookie(unittest.TestCase):
-+ 
-+     def test_has_csrf_cookie(self):
-+         with self.app.test_client() as c:
-+-            rv = c.post('/exempt_with_cookie')
-++            rv = c.post('/exempt_with_cookie', content_type='application/json')
-+             cookie = get_cookie(rv, self.csrf._csrf_name)
-+             token = self.csrf._get_token()
-+             self.assertEqual(cookie, token)
-+ 
-+     def test_has_csrf_cookie_but_doesnt_validate(self):
-+         with self.app.test_client() as c:
-+-            rv = c.post('/exempt_with_cookie')
-++            rv = c.post('/exempt_with_cookie', content_type='application/json')
-+             self.assertIn(b('exempt_with_cookie'), rv.data)
-+             cookie = get_cookie(rv, self.csrf._csrf_name)
-+             token = self.csrf._get_token()
-+@@ -530,7 +530,7 @@ class SeaSurfTestCaseSkipValidation(unittest.TestCase):
-+ 
-+     def test_skips_validation(self):
-+         with self.app.test_client() as c:
-+-            rv = c.post('/foo/quz')
-++            rv = c.post('/foo/quz', content_type='application/json')
-+             self.assertIn(b('bar'), rv.data)
-+             cookie = get_cookie(rv, self.csrf._csrf_name)
-+             token = self.csrf._get_token()
-+@@ -538,20 +538,20 @@ class SeaSurfTestCaseSkipValidation(unittest.TestCase):
-+ 
-+     def test_enforces_validation_reject(self):
-+         with self.app.test_client() as c:
-+-            rv = c.delete('/foo/baz')
-++            rv = c.delete('/foo/baz', content_type='application/json')
-+             self.assertIn(b('403 Forbidden'), rv.data)
-+ 
-+     def test_enforces_validation_accept(self):
-+         with self.app.test_client() as c:
-+             # GET generates CSRF token
-+             c.get('/foo/baz')
-+-            rv = c.delete('/foo/baz',
-++            rv = c.delete('/foo/baz', content_type='application/json',
-+                           headers={'X-CSRFToken': self.csrf._get_token()})
-+             self.assertIn(b('bar'), rv.data)
-+ 
-+     def test_manual_validation(self):
-+         with self.app.test_client() as c:
-+-            rv = c.post('/manual')
-++            rv = c.post('/manual', content_type='application/json')
-+             self.assertIn(b('403 Forbidden'), rv.data)
-+ 
-+ 
-+@@ -578,7 +578,7 @@ class SeaSurfTestManualValidation(unittest.TestCase):
-+ 
-+     def test_can_manually_validate_exempt_views(self):
-+         with self.app.test_client() as c:
-+-            rv = c.post('/manual')
-++            rv = c.post('/manual', content_type='application/json')
-+             self.assertIn(b('403 Forbidden'), rv.data)
-+             cookie = get_cookie(rv, self.csrf._csrf_name)
-+             token = self.csrf._get_token()
-+@@ -651,7 +651,7 @@ class SeaSurfTestCaseReferer(BaseTestCase):
-+             with client.session_transaction() as sess:
-+                 token = self.csrf._generate_token()
-+ 
-+-                client.set_cookie('www.example.com', self.csrf._csrf_name, token)
-++                client.set_cookie(self.csrf._csrf_name, token, domain='www.example.com')
-+                 sess[self.csrf._csrf_name] = token
-+ 
-+             # once this is reached the session was stored
-+@@ -728,8 +728,7 @@ class SeaSurfTestCaseSetCookie(BaseTestCase):
-+                           res3.headers.get('Set-Cookie', ''),
-+                           'CSRF cookie always be re-set if a token is requested by the template')
-+ 
-+-            client.cookie_jar.clear()
-+-
-++        with self.app.test_client() as client:
-+             res4 = client.get('/foo')
-+ 
-+             self.assertIn(self.csrf._csrf_name,
-+@@ -739,14 +738,14 @@ class SeaSurfTestCaseSetCookie(BaseTestCase):
-+     def test_header_set_on_post(self):
-+         with self.app.test_client() as client:
-+             headers = {}
-+-            res1 = client.post('/bar', headers=headers)
-++            res1 = client.post('/bar', headers=headers, content_type='application/json')
-+             self.assertEqual(res1.status_code, 403)
-+ 
-+             for cookie in client.cookie_jar:
-+                 if cookie.name == self.csrf._csrf_name:
-+                     headers[self.csrf._csrf_header_name] = cookie.value
-+ 
-+-            res2 = client.post('/bar', headers=headers)
-++            res2 = client.post('/bar', headers=headers, content_type='application/json')
-+             self.assertEqual(res2.status_code, 200)
-+ 
-+     def test_header_set_cookie_samesite(self):
-+-- 
-+2.42.0
-+
-diff --git a/pkgs/development/python-modules/flask-seasurf/default.nix b/pkgs/development/python-modules/flask-seasurf/default.nix
-index c46e9520b946..26dd2d7f5e08 100644
---- a/pkgs/development/python-modules/flask-seasurf/default.nix
-+++ b/pkgs/development/python-modules/flask-seasurf/default.nix
-@@ -18,20 +18,11 @@ buildPythonPackage rec {
-       url = "https://github.com/maxcountryman/flask-seasurf/commit/9039764a4e44aeb1acb6ae7747deb438bee0826b.patch";
-       hash = "sha256-bVYzJN6MXzH3fNMknd2bh+04JlPJRkU0cLcWv+Rigqc=";
-     })
-+    ./0001-Fix-with-new-dependency-versions.patch
-   ];
- 
-   postPatch = ''
--    # - cookie_jar is private in werkzeug 2.3, so recreate the client instead
--    # - set_cookie does not take a hostname argument anymore, use domain instead
--    substituteInPlace test_seasurf.py \
--      --replace '    client.cookie_jar.clear()' 'with self.app.test_client() as client:' \
--      --replace "client.set_cookie('www.example.com', self.csrf._csrf_name, token)" "client.set_cookie(self.csrf._csrf_name, token, domain='www.example.com')" \
--      --replace "c.delete('/foo/baz'," "c.delete('/foo/baz', content_type='application/json'," \
--
--    # Headers need to specify a content type
--    sed -i "s#\(post\|delete\)(\(u\?'[^']*'\(, headers=headers\)\?\))#\1(\2, content_type='application/json')#g" test_seasurf.py
--
--    # Disable some tests
-+    # Disable some tests, pytest is not supported
-     sed -i "s#\(\(test_header_set_on_post\|test_https_good_referer\|test_https_referer_check_disabled\)(self):\)#\1\n        return#g" test_seasurf.py
-   '';
- 
+Changelog: https://docs.saltproject.io/en/latest/topics/releases/3006.4.html
+
+> Fix CVE-2023-34049 by ensuring we do not use a predictable name for the script and correctly check returncode of scp command. This only impacts salt-ssh users using the pre-flight option.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/264233
+base-commit: 707696ccd6a493c062dd14b60cea1d1ab208fac0

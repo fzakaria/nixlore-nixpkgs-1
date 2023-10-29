@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lexicon: 3.16.0 -> 3.16.1
-Date: Sun, 29 Oct 2023 12:47:42 +0000
-Message-ID: <264099.merged.1698583662@nixpkgs.nixlore.dev>
-In-Reply-To: <264099@nixpkgs.nixlore.dev>
-References: <264099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubeseal: 0.24.1 -> 0.24.2
+Date: Sun, 29 Oct 2023 12:50:41 +0000
+Message-ID: <264089.r1702955564@nixpkgs.nixlore.dev>
+In-Reply-To: <264089@nixpkgs.nixlore.dev>
+References: <264089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264089#pullrequestreview-1702955564
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7bdbf056239719d6fa5c716e3489f3d012018b63.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

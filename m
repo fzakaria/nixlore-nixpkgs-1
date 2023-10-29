@@ -1,57 +1,44 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pysignalclirestapi: 0.3.18 -> 0.3.21
-Date: Sun, 29 Oct 2023 17:38:24 +0000
-Message-ID: <264203.patch.4b4cc103b772@nixpkgs.nixlore.dev>
-In-Reply-To: <264203@nixpkgs.nixlore.dev>
-References: <264203@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spidermonkey_91: fix build with python311
+Date: Sun, 29 Oct 2023 17:41:10 +0000
+Message-ID: <264204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264203/commits/4b4cc103b772cbfd6f3f4ff993059a99a6188745
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264204
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bbernhard/pysignalclirestapi/compare/0.3.18...0.3.21
+## Description of changes
 
-Changelog: https://github.com/bbernhard/pysignalclirestapi/releases/tag/0.3.21
+The recent change of `python3` to be `python311` breaks the build of `spidermonkey_91` due to its use of a deprecated file mode. Although `spidermonkey_91` is EOL, it's still required by `couchdb3` -- this PR adds a patch borrowed from Fedora to fix the file modes and allow building with `python311`.
+
+ZHF: https://github.com/NixOS/nixpkgs/issues/265948
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/pysignalclirestapi/default.nix     | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pysignalclirestapi/default.nix b/pkgs/development/python-modules/pysignalclirestapi/default.nix
-index 023b6dde3eb8..0e033ad99ff8 100644
---- a/pkgs/development/python-modules/pysignalclirestapi/default.nix
-+++ b/pkgs/development/python-modules/pysignalclirestapi/default.nix
-@@ -1,23 +1,28 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, setuptools
- , requests
- , future
- }:
- 
- buildPythonPackage rec {
-   pname = "pysignalclirestapi";
--  version = "0.3.18";
-+  version = "0.3.21";
- 
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "bbernhard";
-     repo = "pysignalclirestapi";
-     rev = version;
--    hash = "sha256-BF4BmnQVfrj7f0N+TN/d7GNuDTbDQfwsCkUn2pVmMWo=";
-+    hash = "sha256-CAZ6UgGz7ZDXlQlngi+hEhczOphvAT/Yl9vLqnrS1Qc=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     requests
-     future
+GitHub: https://github.com/NixOS/nixpkgs/pull/264204
+base-commit: c9e3cc43c7baea00c41a4aa24a5e31a08fbfb894

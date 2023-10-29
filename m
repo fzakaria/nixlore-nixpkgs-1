@@ -1,48 +1,45 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] perlPackages.XMLEntities: init at 1.0002
-Date: Sun, 29 Oct 2023 14:09:56 +0000
-Message-ID: <264172.patch.c4dab4b23090@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] perlPackages.MacPropertyList: init at 1.504
+Date: Sun, 29 Oct 2023 14:09:57 +0000
+Message-ID: <264172.patch.f35eefd3d603@nixpkgs.nixlore.dev>
 In-Reply-To: <264172@nixpkgs.nixlore.dev>
 References: <264172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264172/commits/c4dab4b230907dfc2f2f4df51d66037318588032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264172/commits/f35eefd3d603ca5dd65a55ddf323af48fbb947db
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://metacpan.org/pod/XML::Entities
+https://github.com/briandfoy/mac-propertylist
 ---
- pkgs/top-level/perl-packages.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 3051a19010b1..3952e67501ed 100644
+index 3952e67501ed..7a0db7fa2165 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -28093,6 +28093,24 @@ with self; {
+@@ -14657,6 +14657,21 @@ with self; {
      };
    };
  
-+  XMLEntities = buildPerlPackage {
-+    pname = "XML-Entities";
-+    version = "1.0002";
++  MacPropertyList = buildPerlPackage {
++    pname = "Mac-PropertyList";
++    version = "1.504";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/S/SI/SIXTEASE/XML-Entities-1.0002.tar.gz";
-+      hash = "sha256-wyqk8wlXPXZIqy5Bb2K2sgZS8q2c/T7sgv1REB/nMQ0=";
++      url = "mirror://cpan/authors/id/B/BD/BDFOY/Mac-PropertyList-1.504.tar.gz";
++      hash = "sha256-aIl96Yw2j76c22iF1H3qADxG7Ho3MmNSPvZkVwc7eq4=";
 +    };
-+    nativeBuildInputs = lib.optional stdenv.isDarwin shortenPerlShebang;
-+    propagatedBuildInputs = [ LWP ];
-+    postInstall = lib.optionalString stdenv.isDarwin ''
-+      shortenPerlShebang $out/bin/download-entities.pl
-+    '';
++    propagatedBuildInputs = [ XMLEntities ];
 +    meta = {
-+      description = "Mapping of XML entities to Unicode";
-+      license = with lib.licenses; [ artistic1 gpl1Plus ];
++      description = "Work with Mac plists at a low level";
++      homepage = "https://github.com/briandfoy/mac-propertylist";
++      license = lib.licenses.artistic2;
 +    };
 +  };
 +
-   XMLDOM = buildPerlPackage {
-     pname = "XML-DOM";
-     version = "1.46";
+   MacSysProfile = buildPerlPackage {
+     pname = "Mac-SysProfile";
+     version = "0.05";

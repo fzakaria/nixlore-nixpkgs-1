@@ -1,44 +1,29 @@
 From: "imrying" <philiprying@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] (dlang-dfmt): (init at version v0.15.0) Adding dlang language formatter
-Date: Sun, 29 Oct 2023 10:31:48 +0000
-Message-ID: <264148.patch.2c0812182a37@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] rename dfmt.nix to default.nix
+Date: Sun, 29 Oct 2023 10:31:49 +0000
+Message-ID: <264148.patch.8cb77fbc8814@nixpkgs.nixlore.dev>
 In-Reply-To: <264148@nixpkgs.nixlore.dev>
 References: <264148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264148/commits/2c0812182a3735fc78062783d520ca3b2ffebe4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264148/commits/8cb77fbc88140dd383288d4c616c6ef6da3ea2fd
 X-GitHub-Login: imrying
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(dlang-dfmt): fix formatting
-
-remove maintainer
 ---
- .../tools/misc/dlang-dfmt/default.nix         |   2 +
- .../tools/misc/dlang-dfmt/dfmt.nix            |  32 ++++
- .../tools/misc/dlang-dfmt/mkDub.nix           | 141 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   2 +
- 4 files changed, 177 insertions(+)
- create mode 100644 pkgs/development/tools/misc/dlang-dfmt/default.nix
- create mode 100644 pkgs/development/tools/misc/dlang-dfmt/dfmt.nix
- create mode 100644 pkgs/development/tools/misc/dlang-dfmt/mkDub.nix
+ .../tools/misc/dlang-dfmt/default.nix         | 32 ++++++++++++++++++-
+ .../tools/misc/dlang-dfmt/dfmt.nix            | 32 -------------------
+ 2 files changed, 31 insertions(+), 33 deletions(-)
+ delete mode 100644 pkgs/development/tools/misc/dlang-dfmt/dfmt.nix
 
 diff --git a/pkgs/development/tools/misc/dlang-dfmt/default.nix b/pkgs/development/tools/misc/dlang-dfmt/default.nix
-new file mode 100644
-index 000000000000..bc65a12a4fd8
---- /dev/null
+index bc65a12a4fd8..c330925d8907 100644
+--- a/pkgs/development/tools/misc/dlang-dfmt/default.nix
 +++ b/pkgs/development/tools/misc/dlang-dfmt/default.nix
-@@ -0,0 +1,2 @@
-+{ pkgs ? import <nixpkgs> { } }: pkgs.callPackage ./dfmt.nix { }
-+
-diff --git a/pkgs/development/tools/misc/dlang-dfmt/dfmt.nix b/pkgs/development/tools/misc/dlang-dfmt/dfmt.nix
-new file mode 100644
-index 000000000000..c330925d8907
---- /dev/null
-+++ b/pkgs/development/tools/misc/dlang-dfmt/dfmt.nix
-@@ -0,0 +1,32 @@
+@@ -1,2 +1,32 @@
+-{ pkgs ? import <nixpkgs> { } }: pkgs.callPackage ./dfmt.nix { }
 +{ pkgs, dcompiler ? pkgs.ldc, fetchFromGitHub }:
 +with (import ./mkDub.nix { inherit pkgs dcompiler; });
 +mkDubDerivation {
@@ -65,169 +50,47 @@ index 000000000000..c330925d8907
 +      path = "/nix/store/i8ysxxib53kknswghdin9k59xk6r24x4-libdparse";
 +    };
 +  }];
-+
+ 
 +  meta = with pkgs.lib; {
 +    homepage = "https://github.com/dlang-community/dfmt";
 +  };
 +
 +}
-diff --git a/pkgs/development/tools/misc/dlang-dfmt/mkDub.nix b/pkgs/development/tools/misc/dlang-dfmt/mkDub.nix
-new file mode 100644
-index 000000000000..7348454aa387
---- /dev/null
-+++ b/pkgs/development/tools/misc/dlang-dfmt/mkDub.nix
-@@ -0,0 +1,141 @@
-+{ pkgs ? import <nixpkgs> { }, stdenv ? pkgs.stdenv, lib ? pkgs.lib
-+, dtools ? pkgs.dtools or pkgs.rdmd, dmd ? pkgs.dmd, dcompiler ? dmd
-+, dub ? pkgs.dub }:
-+
-+with stdenv;
-+let
-+  # Filter function to remove the .dub package folder from src
-+  filterDub = name: type:
-+    let baseName = baseNameOf (toString name);
-+    in !(type == "directory" && baseName == ".dub");
-+
-+  # Convert a GIT rev string (tag) to a simple semver version
-+  rev-to-version = builtins.replaceStrings [ "v" "refs/tags/v" ] [ "" "" ];
-+
-+  dep2src = dubDep:
-+    pkgs.fetchgit { inherit (dubDep.fetch) url rev sha256 fetchSubmodules; };
-+
-+  # Fetch a dependency (source only for now)
-+  fromDub = dubDep:
-+    mkDerivation rec {
-+      name = "${src.name}-${version}";
-+      version = rev-to-version dubDep.fetch.rev;
-+      nativeBuildInputs = [ dcompiler dtools dub ];
-+      src = dep2src dubDep;
-+
-+      buildPhase = ''
-+        runHook preBuild
-+        export HOME=$PWD
-+        dub build -b=release
-+        runHook postBuild
-+      '';
-+
-+      # outputs = [ "lib" ];
-+
-+      # installPhase = ''
-+      #   runHook preInstall
-+      #   mkdir -p $out/bin
-+      #   runHook postInstall
-+      # '';
-+    };
-+
-+  # Adds a local package directory (e.g. a git repository) to Dub
-+  dub-add-local = dubDep:
-+    "dub add-local ${(fromDub dubDep).src.outPath} ${
-+      rev-to-version dubDep.fetch.rev
-+    }";
-+
-+  # The target output of the Dub package
-+  targetOf = package:
-+    "${package.targetPath or "."}/${package.targetName or package.name}";
-+
-+  # Remove reference to build tools and library sources
-+  disallowedReferences = deps:
-+    [ dcompiler dtools dub ] ++ builtins.map dep2src deps;
-+
-+  removeExpr = refs:
-+    "remove-references-to ${lib.concatMapStrings (ref: " -t ${ref}") refs}";
-+
-+  # Like split, but only keep the matches
-+  matches = regex: str: builtins.filter lib.isList (builtins.split regex str);
-+
-+  # Very primitive parsing of SDL files, but suffices for name, description, homepage, etc.
-+  importSDL = path:
-+    builtins.foldl' (a: l: a // { "${lib.elemAt l 1}" = lib.elemAt l 2; }) { }
-+    (matches ''
-+      (^|
-+      )([a-z]+) "([^"]+)"'' (builtins.readFile path));
-+
-+  importPackage = sdl: json:
-+    if builtins.pathExists sdl then importSDL sdl else lib.importJSON json;
-+
-+in {
-+  inherit fromDub;
-+
-+  mkDubDerivation = lib.makeOverridable ({ src, nativeBuildInputs ? [ ]
-+    , dubJSON ? src + "/dub.json", dubSDL ? src + "/dub.sdl"
-+    , buildType ? "release", dubFlags ? "--combined", extraDubFlags ? ""
-+    , selections ? src + "/dub.selections.nix", deps ? import selections
-+    , package ? importPackage dubSDL dubJSON, passthru ? { }, ... }@attrs:
-+    stdenv.mkDerivation
-+    ((removeAttrs attrs [ "package" "deps" "selections" "dubJSON" "dubSDL" ])
-+      // {
-+
-+        pname = package.name;
-+
-+        nativeBuildInputs = [ dcompiler dtools dub pkgs.removeReferencesTo ]
-+          ++ nativeBuildInputs;
-+        disallowedReferences = disallowedReferences deps;
-+
-+        passthru = passthru // { inherit dub dcompiler dtools pkgs; };
-+
-+        src = lib.cleanSourceWith {
-+          filter = filterDub;
-+          src = lib.cleanSource src;
-+        };
-+
-+        preFixup = ''
-+          find $out/bin -type f -exec ${
-+            removeExpr (disallowedReferences deps)
-+          } '{}' + || true
-+        '';
-+
-+        buildPhase = ''
-+          runHook preBuild
-+
-+          export HOME=$PWD
-+          ${lib.concatMapStringsSep "\n" dub-add-local deps}
-+          dub build -b ${buildType} ${dubFlags} --skip-registry=all ${extraDubFlags}
-+
-+          runHook postBuild
-+        '';
-+
-+        checkPhase = ''
-+          runHook preCheck
-+
-+          export HOME=$PWD
-+          ${lib.concatMapStringsSep "\n" dub-add-local deps}
-+          dub test ${dubFlags} --skip-registry=all ${extraDubFlags}
-+
-+          runHook postCheck
-+        '';
-+
-+        installPhase = ''
-+          runHook preInstall
-+
-+          mkdir -p $out/bin
-+          cp -r "${targetOf package}" $out/bin
-+
-+          runHook postInstall
-+        '';
-+
-+        meta = lib.optionalAttrs (package ? description) {
-+          description = package.description;
-+        } // lib.optionalAttrs (package ? homepage) {
-+          homepage = package.homepage;
-+        } // attrs.meta or { };
-+      } // lib.optionalAttrs (!(attrs ? version)) {
-+        # Use name from dub.json, unless pname and version are specified
-+        name = package.name;
-+      }));
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1d5029170dc9..4b6c5b8598ba 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5139,6 +5139,8 @@ with pkgs;
- 
-   dtools = callPackage ../development/tools/dtools { };
- 
-+  dlang-dfmt = callPackage ../development/tools/misc/dlang-dfmt { };
-+
-   dwt1-shell-color-scripts = callPackage ../tools/misc/dwt1-shell-color-scripts { };
- 
-   dtrx = callPackage ../tools/compression/dtrx { };
+diff --git a/pkgs/development/tools/misc/dlang-dfmt/dfmt.nix b/pkgs/development/tools/misc/dlang-dfmt/dfmt.nix
+deleted file mode 100644
+index c330925d8907..000000000000
+--- a/pkgs/development/tools/misc/dlang-dfmt/dfmt.nix
++++ /dev/null
+@@ -1,32 +0,0 @@
+-{ pkgs, dcompiler ? pkgs.ldc, fetchFromGitHub }:
+-with (import ./mkDub.nix { inherit pkgs dcompiler; });
+-mkDubDerivation {
+-  src = fetchFromGitHub {
+-    owner = "dlang-community";
+-    repo = "dfmt";
+-    rev = "v0.15.0";
+-    hash = "sha256-JC/6XZxMT/2JY14SkrTBntlO5gPhteZN+k112DKrCIc=";
+-  };
+-  buildInputs = [ pkgs.makeWrapper pkgs.cacert pkgs.nix-prefetch-git ];
+-  postFixup = ''
+-    wrapProgram $out/bin/dfmt --prefix PATH : ${pkgs.nix-prefetch-git}/bin
+-  '';
+-  deps = [{
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/dlang-community/libdparse.git";
+-      rev = "v0.23.2";
+-      sha256 = "0051pl8g7wwcgyqzs8yi0yq366mmiqv423hblaml4x0bq5q6ny5g";
+-      fetchSubmodules = false;
+-      date = "2023-07-05T20:33:47+02:00";
+-      deepClone = false;
+-      leaveDotGit = false;
+-      path = "/nix/store/i8ysxxib53kknswghdin9k59xk6r24x4-libdparse";
+-    };
+-  }];
+-
+-  meta = with pkgs.lib; {
+-    homepage = "https://github.com/dlang-community/dfmt";
+-  };
+-
+-}

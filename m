@@ -1,33 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "f2k1de" <f2k1de@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.objsize: 0.6.1 -> 0.7.0
-Date: Sun, 29 Oct 2023 15:44:07 +0000
-Message-ID: <264186.c1784148329@nixpkgs.nixlore.dev>
-In-Reply-To: <264186@nixpkgs.nixlore.dev>
-References: <264186@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nextcloud27: 27.1.2 -> 27.1.3
+Date: Sun, 29 Oct 2023 15:49:47 +0000
+Message-ID: <264188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264186#issuecomment-1784148329
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264188
+X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 264186` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  8 packages marked as broken and skipped:
+## Things done
 
-- python310Packages.apache-beam
-- python310Packages.apache-beam.dist
-- python310Packages.dm-sonnet
-- python310Packages.dm-sonnet.dist
-- python310Packages.tensorflow-datasets
-- python310Packages.tensorflow-datasets.dist
-- python311Packages.apache-beam
-- python311Packages.apache-beam.dist
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  4 packages built:
-
-- python310Packages.objsize
-- python310Packages.objsize.dist
-- python311Packages.objsize
-- python311Packages.objsize.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/264188
+base-commit: ed0f304e3329cbd272cebc83cef712f9dba71328

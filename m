@@ -1,44 +1,35 @@
 From: "giomf" <giomf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] numbat: init at 1.6.3
-Date: Sun, 29 Oct 2023 21:52:17 +0000
-Message-ID: <264241@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainer: add giomf
+Date: Sun, 29 Oct 2023 21:52:18 +0000
+Message-ID: <264241.patch.ab20fb6a905d@nixpkgs.nixlore.dev>
+In-Reply-To: <264241@nixpkgs.nixlore.dev>
+References: <264241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264241/commits/ab20fb6a905db61ea4085a1502e83055ff9ff577
 X-GitHub-Login: giomf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Hi,
-
-I want to contribute my first package called [numbat](https://numbat.dev/) which is a _High precision scientific calculator with full support for physical units._
-Since it is my first package please point me into the right direction if I did something wrong.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264241
-base-commit: b01b09e7b5f01831054ef94b61bc5baf5a254e36
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 40fbec456dc9..9b882f968049 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6469,6 +6469,12 @@
+     githubId = 1713676;
+     name = "Luis G. Torres";
+   };
++  giomf = {
++    email = "giomf@mailbox.org";
++    github = "giomf";
++    githubId = 35076723;
++    name = "Guillaume Fournier";
++  };
+   giorgiga = {
+     email = "giorgio.gallo@bitnic.it";
+     github = "giorgiga";

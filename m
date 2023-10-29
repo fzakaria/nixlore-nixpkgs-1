@@ -1,17 +1,17 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clamav: 1.2.0 -> 1.2.1
-Date: Sun, 29 Oct 2023 13:22:29 +0000
-Message-ID: <263772.r1702960513@nixpkgs.nixlore.dev>
-In-Reply-To: <263772@nixpkgs.nixlore.dev>
-References: <263772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] treewide: rewrite stateVersion docs (again), clean up some stateVersion usages (again)
+Date: Sun, 29 Oct 2023 13:25:18 +0000
+Message-ID: <263744.r1702960940@nixpkgs.nixlore.dev>
+In-Reply-To: <263744@nixpkgs.nixlore.dev>
+References: <263744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263772#pullrequestreview-1702960513
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263744#pullrequestreview-1702960940
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Stunkymonkey <Stunkymonkey@users.noreply.github.com>
+Reviewed-by: maralorn <maralorn@users.noreply.github.com>

@@ -1,17 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guitarix: fix build
-Date: Sun, 29 Oct 2023 20:55:20 +0000
-Message-ID: <264045.c1784222528@nixpkgs.nixlore.dev>
-In-Reply-To: <264045@nixpkgs.nixlore.dev>
-References: <264045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.bip32: init at 3.4
+Date: Sun, 29 Oct 2023 21:37:16 +0000
+Message-ID: <263636.c1784231846@nixpkgs.nixlore.dev>
+In-Reply-To: <263636@nixpkgs.nixlore.dev>
+References: <263636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264045#issuecomment-1784222528
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263636#issuecomment-1784231846
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is a working workaround. Is there any upstream movement to support 3.11? If not, this is better than marking it broken :P
+> Is the license correct?
 
-there is an upstream fix, I've applied it manually.
+Good catch! It seems like the [license is inaccurately listed in its metadata](https://github.com/darosior/python-bip32/blob/1492d39312f1d9630363c292f6ab8beb8ceb16dd/setup.py#L20), but it is indeed bsd3.

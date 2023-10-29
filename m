@@ -1,12 +1,12 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/18] llvmPackages_11.clang: use the stdenv libc++ on Darwin
-Date: Sun, 29 Oct 2023 03:54:15 +0000
-Message-ID: <264091.patch.0ab9dddc84c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/18] llvmPackages_12.clang: use the stdenv libc++ on Darwin
+Date: Sun, 29 Oct 2023 03:54:16 +0000
+Message-ID: <264091.patch.e6a8275fb0f0@nixpkgs.nixlore.dev>
 In-Reply-To: <264091@nixpkgs.nixlore.dev>
 References: <264091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264091/commits/0ab9dddc84c9c5ab475da9275f21b1d020435e11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264091/commits/e6a8275fb0f0fa6c08482ec98e363411f8f0ff2d
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,14 +25,14 @@ different versions of libc++ and (probably) crash at runtime. Examples of
 where this is an issue include older versions of nodejs building with
 clang 15 and darktable (which is currently built with clang 13).
 ---
- .../development/compilers/llvm/11/default.nix | 45 +++++++++++++++++++
+ .../development/compilers/llvm/12/default.nix | 45 +++++++++++++++++++
  1 file changed, 45 insertions(+)
 
-diff --git a/pkgs/development/compilers/llvm/11/default.nix b/pkgs/development/compilers/llvm/11/default.nix
-index 6ce7d86c835e..213d698f9d94 100644
---- a/pkgs/development/compilers/llvm/11/default.nix
-+++ b/pkgs/development/compilers/llvm/11/default.nix
-@@ -118,6 +118,51 @@ let
+diff --git a/pkgs/development/compilers/llvm/12/default.nix b/pkgs/development/compilers/llvm/12/default.nix
+index b976dd2ee67a..3641d7a1c1e9 100644
+--- a/pkgs/development/compilers/llvm/12/default.nix
++++ b/pkgs/development/compilers/llvm/12/default.nix
+@@ -106,6 +106,51 @@ let
      # pick clang appropriate for package set we are targeting
      clang =
        /**/ if stdenv.targetPlatform.libc == null then tools.clangNoLibc

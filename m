@@ -1,19 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "lizelive" <lizelive@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron: Support updating electron-bin with update.py
-Date: Sun, 29 Oct 2023 17:04:25 +0000
-Message-ID: <262136.r1702995903@nixpkgs.nixlore.dev>
-In-Reply-To: <262136@nixpkgs.nixlore.dev>
-References: <262136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.diffusers: init at 0.21.4
+Date: Sun, 29 Oct 2023 17:42:51 +0000
+Message-ID: <262469.c1784179681@nixpkgs.nixlore.dev>
+In-Reply-To: <262469@nixpkgs.nixlore.dev>
+References: <262469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262136#pullrequestreview-1702995903
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262469#issuecomment-1784179681
+X-GitHub-Login: lizelive
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I haven't looked at the update script changes in detail, but I approve of the idea
-
-Reviewed-by: yu-re-ka <yu-re-ka@users.noreply.github.com>
+do you mind if I add you as a maintainer @natsukium ?

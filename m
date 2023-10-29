@@ -1,28 +1,25 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "brb-afk" <brb-afk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] airlift: init at 0.3.0
-Date: Sun, 29 Oct 2023 16:22:04 +0000
-Message-ID: <264166.rc1375467865@nixpkgs.nixlore.dev>
-In-Reply-To: <264166.r1702988700@nixpkgs.nixlore.dev>
-References: <264166@nixpkgs.nixlore.dev> <264166.r1702988700@nixpkgs.nixlore.dev>
+Subject: Package request: wireguird
+Date: Sun, 29 Oct 2023 16:25:18 +0000
+Message-ID: <264195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264166#discussion_r1375467865
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264195
+X-GitHub-Login: brb-afk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/airlift/default.nix b/pkgs/development/python-modules/airlift/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +    pyyaml
-> +    hiyapyco
-> +    jinja2
-> +    dotmap
-> +    requests
-> +    kubernetes-helm
-> +    kind
-> +    docker
+**Project description**
 
-I don't think we need these packages.
-https://github.com/jl178/airlift/blob/d0cd62f85b5694f81f11298d5d34bd94001210bd/pyproject.toml#L9-L17
+[a linux gtk gui client for ](https://github.com/UnnoTed/wireguird#a-linux-gtk-gui-client-for-wireguard)[Wireguard](https://www.wireguard.com/)
+
+**Metadata**
+
+* homepage URL: https://github.com/UnnoTed/wireguird
+* source URL: https://github.com/UnnoTed/wireguird
+* license: MIT License
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/264195

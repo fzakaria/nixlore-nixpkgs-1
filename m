@@ -1,43 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.hap-python: 4.9.0 -> 4.9.1
-Date: Sun, 29 Oct 2023 15:12:19 +0000
-Message-ID: <264182.patch.55d04ca0df74@nixpkgs.nixlore.dev>
-In-Reply-To: <264182@nixpkgs.nixlore.dev>
-References: <264182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodiPackages.radioparadise: init at 1.0.5
+Date: Sun, 29 Oct 2023 15:17:17 +0000
+Message-ID: <264168.r1702979394@nixpkgs.nixlore.dev>
+In-Reply-To: <264168@nixpkgs.nixlore.dev>
+References: <264168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264182/commits/55d04ca0df7485ec681f95236b8c9c758e436729
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264168#pullrequestreview-1702979394
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ikalchev/HAP-python/compare/refs/tags/4.9.0...4.9.1
+Approved.
 
-Changelog: https://github.com/ikalchev/HAP-python/blob/4.9.1/CHANGELOG.md
----
- pkgs/development/python-modules/hap-python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/hap-python/default.nix b/pkgs/development/python-modules/hap-python/default.nix
-index cb7e154887e0..0bb7f35e288f 100644
---- a/pkgs/development/python-modules/hap-python/default.nix
-+++ b/pkgs/development/python-modules/hap-python/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "hap-python";
--  version = "4.9.0";
-+  version = "4.9.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "ikalchev";
-     repo = "HAP-python";
-     rev = "refs/tags/${version}";
--    hash = "sha256-bFSqMAZWE3xTfnc7FSQMfAhxhKlYm65VFpm+q3yrqpE=";
-+    hash = "sha256-nnh8PSEcuPN1qGuInJ7uYe83zdne8axbTrHd4g1xoJs=";
-   };
- 
-   propagatedBuildInputs = [
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>

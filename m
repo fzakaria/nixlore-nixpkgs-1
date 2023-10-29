@@ -1,19 +1,21 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] maintainers: fix IDs and update github handles
-Date: Sun, 29 Oct 2023 01:55:31 +0000
-Message-ID: <264035.c1783975305@nixpkgs.nixlore.dev>
-In-Reply-To: <264035@nixpkgs.nixlore.dev>
-References: <264035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.nuitka: 1.1.5 -> 1.8.4
+Date: Sun, 29 Oct 2023 02:20:07 +0000
+Message-ID: <264023.c1783979058@nixpkgs.nixlore.dev>
+In-Reply-To: <264023@nixpkgs.nixlore.dev>
+References: <264023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264035#issuecomment-1783975305
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264023#issuecomment-1783979058
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Github is the only place to contribute, and maintainership requires keeping aware of and interacting with PRs and issues related to their package. (Which requires a GH account.)
+Could you also update the format, nativeBuildInputs, propagatedBuildInputs?
+I would like to enable pythonImportsCheck and checkPhase.
+I could not get the test passed on darwin.
 
-So if their account is deleted, it does not make sense for them to stay as package maintainers, it is just bad data quality.
-
-Also I think my question was unclear - `picnoir`'s name on GH is Pic Noir, but a different name in this list; my question was more specifically why you chose to change Ocean's name but not Pic's and if we can formalise this more. I wasn't referring to the attribute name
+related PRs
+https://github.com/NixOS/nixpkgs/pull/242426
+https://github.com/NixOS/nixpkgs/pull/253880

@@ -1,40 +1,28 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.rotary-embedding-torch: 0.3.3 -> 0.3.5
-Date: Sun, 29 Oct 2023 11:39:42 +0000
-Message-ID: <264159.patch.baad7d67f354@nixpkgs.nixlore.dev>
-In-Reply-To: <264159@nixpkgs.nixlore.dev>
-References: <264159@nixpkgs.nixlore.dev>
+Subject: Re: talosctl go vendor FOD fails to assemble with go 1.20, worked with 1.19
+Date: Sun, 29 Oct 2023 11:43:10 +0000
+Message-ID: <264127.c1784079070@nixpkgs.nixlore.dev>
+In-Reply-To: <264127@nixpkgs.nixlore.dev>
+References: <264127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264159/commits/baad7d67f35465acb01e4b5323dc08056e3befff
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264127#issuecomment-1784079070
+X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/lucidrains/rotary-embedding-torch/compare/0.3.3...0.3.5
----
- .../python-modules/rotary-embedding-torch/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fails for me on master (245bad8).
 
-diff --git a/pkgs/development/python-modules/rotary-embedding-torch/default.nix b/pkgs/development/python-modules/rotary-embedding-torch/default.nix
-index 450fa9c8bee2..8a65e0249e70 100644
---- a/pkgs/development/python-modules/rotary-embedding-torch/default.nix
-+++ b/pkgs/development/python-modules/rotary-embedding-torch/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "rotary-embedding-torch";
--  version = "0.3.3";
-+  version = "0.3.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "lucidrains";
-     repo = "rotary-embedding-torch";
-     rev = version;
--    hash = "sha256-uTOKdxqbSLRJl0gnz3TvpVwhrfqflAp0wfn6d13+YrM=";
-+    hash = "sha256-dST3eJnOcG2s9tiD/Fb9BvLS6nIpE8RXly92PK/gCC8=";
-   };
- 
-   nativeBuildInputs = [
+![image](https://github.com/NixOS/nixpkgs/assets/17461028/f01b8d3d-7fc0-4c71-9cd6-b934e0ea4e40)
+
+```sh
+󰄛 /nixos on  main took 16s 
+at 12:41   ❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.58, NixOS, 23.11 (Tapir), 23.11.20231026.63678e9`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.1`
+ - nixpkgs: `/nix/store/4jfc6vrkmq7z5pb651jh5b4kra5f1kwp-source`
+```

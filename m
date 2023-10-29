@@ -1,73 +1,45 @@
-From: "Donovan Glover" <donovan@dglover.co>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprdim: 2.2.1 -> 2.2.2
-Date: Sun, 29 Oct 2023 23:15:50 +0000
-Message-ID: <264259.patch.caa33d11696e@nixpkgs.nixlore.dev>
-In-Reply-To: <264259@nixpkgs.nixlore.dev>
-References: <264259@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixosTests.xfce: Check if any coredumps are found
+Date: Sun, 29 Oct 2023 23:25:07 +0000
+Message-ID: <264260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264259/commits/caa33d11696ed3f2e7816b07b3c19ee1feccfe52
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264260
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/hyprdim/default.nix | 21 ++++++++++++---------
- 1 file changed, 12 insertions(+), 9 deletions(-)
+Adds a regression test for https://gitlab.xfce.org/xfce/xfconf/-/issues/35.
 
-diff --git a/pkgs/applications/misc/hyprdim/default.nix b/pkgs/applications/misc/hyprdim/default.nix
-index f7cf680ad0d1..c59277a154f9 100644
---- a/pkgs/applications/misc/hyprdim/default.nix
-+++ b/pkgs/applications/misc/hyprdim/default.nix
-@@ -2,38 +2,41 @@
- , rustPlatform
- , fetchFromGitHub
- , installShellFiles
-+, nix-update-script
- }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "hyprdim";
--  version = "2.2.1";
-+  version = "2.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "donovanglover";
--    repo = pname;
-+    repo = "hyprdim";
-     rev = version;
--    hash = "sha256-6HeVLgEJDPy4cWL5td3Xl7+a6WUFZWUFynvBzPhItcg=";
-+    hash = "sha256-b2T/ueinKiheuK+siV29vJfEsEodq6qT2J3XxvoD/14=";
-   };
- 
--  cargoHash = "sha256-qYX5o64X8PsFcTYuZ82lIShyUN69oTzQIHrQH4B7iIw=";
-+  cargoHash = "sha256-Sf32vaqcxVdg6/kDidxBSr5XDWg3aNEBpEl31do2ZJ8=";
- 
-   nativeBuildInputs = [
-     installShellFiles
-   ];
- 
-   postInstall = ''
--    installManPage man/hyprdim.1
-+    installManPage target/man/hyprdim.1
- 
-     installShellCompletion --cmd hyprdim \
--      --bash <(cat completions/hyprdim.bash) \
--      --fish <(cat completions/hyprdim.fish) \
--      --zsh <(cat completions/_hyprdim)
-+      --bash <(cat target/completions/hyprdim.bash) \
-+      --fish <(cat target/completions/hyprdim.fish) \
-+      --zsh <(cat target/completions/_hyprdim)
-   '';
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = with lib; {
-     description = "Automatically dim windows in Hyprland when switching between them";
-     homepage = "https://github.com/donovanglover/hyprdim";
--    license = licenses.mit;
-+    license = licenses.gpl3Plus;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ donovanglover ];
-     mainProgram = "hyprdim";
+## Description of changes
+
+- Xfce version of https://github.com/NixOS/nixpkgs/pull/249561
+- cc #264230
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/264260
+base-commit: 3e8293e8934f5870b2c5be84fe37d5b61deda6af

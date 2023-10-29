@@ -1,27 +1,27 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] `qemu-utils`: reduce build closure size
-Date: Sun, 29 Oct 2023 06:29:56 +0000
-Message-ID: <262579.rc1375377029@nixpkgs.nixlore.dev>
-In-Reply-To: <262579.rc1367859940@nixpkgs.nixlore.dev>
-References: <262579@nixpkgs.nixlore.dev> <262579.rc1367859940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/test-driver: provide a global timeout
+Date: Sun, 29 Oct 2023 06:39:20 +0000
+Message-ID: <262839.rc1375377907@nixpkgs.nixlore.dev>
+In-Reply-To: <262839.patch.d4d7550108e4@nixpkgs.nixlore.dev>
+References: <262839@nixpkgs.nixlore.dev> <262839.patch.d4d7550108e4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262579#discussion_r1375377029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262839#discussion_r1375377907
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-> @@ -243,10 +248,62 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +                echo "make sure the build only produced the tools and nothing else"
-> +              fi
-> +              ;;
-> +            qemu-system-*) # custom message, but just a special case of *)
-> +              echo "unexpected binary in qemu-utils package: $bin"
-> +              echo "qemu-utils is not supposed to contain the emulator"
-> +              exit 1
-> +              ;;
+> diff --git a/nixos/lib/test-driver/test_driver/driver.py b/nixos/lib/test-driver/test_driver/driver.py
+> @@ -161,6 +172,12 @@ def join_all(self) -> None:
+>          with rootlog.nested("wait for all VMs to finish"):
+>              for machine in self.machines:
+>                  machine.wait_for_shutdown()
+> +            self.race_timer.cancel()
+> +
+> +    def terminate_test(self) -> None:
+> +        with rootlog.nested("timeout reached; test termination..."):
 
-Ok. I've removed the check.
+```suggestion
+        with rootlog.nested("timeout reached; test terminating..."):
+```

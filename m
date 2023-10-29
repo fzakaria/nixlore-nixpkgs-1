@@ -1,41 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jumppad: 0.5.51 -> 0.5.53
-Date: Sun, 29 Oct 2023 16:36:53 +0000
-Message-ID: <264196.patch.0dc617f3cb04@nixpkgs.nixlore.dev>
-In-Reply-To: <264196@nixpkgs.nixlore.dev>
-References: <264196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] WIP: python3Packages.pytestCheckXfailHook: init
+Date: Sun, 29 Oct 2023 16:37:20 +0000
+Message-ID: <264175.rc1375470187@nixpkgs.nixlore.dev>
+In-Reply-To: <264175.rc1375457445@nixpkgs.nixlore.dev>
+References: <264175@nixpkgs.nixlore.dev> <264175.rc1375457445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264196/commits/0dc617f3cb047a46e2adf3fc542eb802bee05566
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264175#discussion_r1375470187
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/virtualization/jumppad/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/gradio/client.nix b/pkgs/development/python-modules/gradio/client.nix
+> @@ -86,10 +88,11 @@ buildPythonPackage rec {
+>      gradio' # ensuring we don't propagate this intermediate build
+>    ];
+>  
+> -  # Add a pytest hook skipping tests that access network, marking them as "Expected fail" (xfail).
+> +  # A pytest hook which xfails FileNotFoundError.
+> +  # Gradio devs often fail to upload test assets to pypi.
 
-diff --git a/pkgs/tools/virtualization/jumppad/default.nix b/pkgs/tools/virtualization/jumppad/default.nix
-index a993fe9484d2..174fe292f459 100644
---- a/pkgs/tools/virtualization/jumppad/default.nix
-+++ b/pkgs/tools/virtualization/jumppad/default.nix
-@@ -2,15 +2,15 @@
- 
- buildGoModule rec {
-   pname = "jumppad";
--  version = "0.5.51";
-+  version = "0.5.53";
- 
-   src = fetchFromGitHub {
-     owner = "jumppad-labs";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-Az/rNkGwwrYZfay+KjINjIT2PNsoGDNCwZnXZTeKqM4=";
-+    hash = "sha256-93KTi7m+7zS6hSIF4dA995Z8jUdmE5u3O8ytCLsEqdE=";
-   };
--  vendorHash = "sha256-onUs7ZbnzJGbs+Q+1jvqUp9y9ecOxhtcdx/fkxZntmc=";
-+  vendorHash = "sha256-o3jA1gVKW6KUHzy5zZO4aaGVoCBFN96hbK0/usQ32fw=";
- 
-   ldflags = [
-     "-s" "-w" "-X main.version=${version}"
+now that `buildNpmPackage` is a thing it may be possible, but better left to a separate PR :)

@@ -1,12 +1,12 @@
 From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] livebook: add systemd user service and test
-Date: Sun, 29 Oct 2023 20:01:45 +0000
-Message-ID: <263188.rc1375503563@nixpkgs.nixlore.dev>
+Date: Sun, 29 Oct 2023 20:11:08 +0000
+Message-ID: <263188.rc1375504756@nixpkgs.nixlore.dev>
 In-Reply-To: <263188.rc1370762903@nixpkgs.nixlore.dev>
 References: <263188@nixpkgs.nixlore.dev> <263188.rc1370762903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263188#discussion_r1375503563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263188#discussion_r1375504756
 X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,11 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      };
 > +      path = [ pkgs.bash ];
 
-From the pleroma service:
-
-```
-# disksup requires bash
-path = [ pkgs.bash ];
-```
-
-I'm going through all the Elixir apps now and I'll post what I find.
+The akkoma service adds coreutils to the path (and a bunch of other things).

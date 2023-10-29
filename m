@@ -1,27 +1,29 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ocsinventory-agent: init at 2.10.1
-Date: Sun, 29 Oct 2023 20:48:38 +0000
-Message-ID: <264172.rc1375509730@nixpkgs.nixlore.dev>
-In-Reply-To: <264172.rc1375493120@nixpkgs.nixlore.dev>
-References: <264172@nixpkgs.nixlore.dev> <264172.rc1375493120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/matter-server: init
+Date: Sun, 29 Oct 2023 20:51:32 +0000
+Message-ID: <264087.rc1375510097@nixpkgs.nixlore.dev>
+In-Reply-To: <264087.patch.c0846f900a71@nixpkgs.nixlore.dev>
+References: <264087@nixpkgs.nixlore.dev> <264087.patch.c0846f900a71@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264172#discussion_r1375509730
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264087#discussion_r1375510097
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/oc/ocsinventory-agent/package.nix b/pkgs/by-name/oc/ocsinventory-agent/package.nix
-> @@ -0,0 +1,95 @@
+> diff --git a/nixos/modules/services/home-automation/matter-server.nix b/nixos/modules/services/home-automation/matter-server.nix
+> @@ -0,0 +1,123 @@
 > [...]
-> +    '';
-> +    homepage = "https://ocsinventory-ng.org";
-> +    changelog = "https://github.com/OCSInventory-NG/UnixAgent/releases/tag/v${version}";
-> +    downloadPage = "https://github.com/OCSInventory-NG/UnixAgent/releases";
-> +    license = licenses.gpl2;
-> +    mainProgram = "ocsinventory-agent";
-> +    maintainers = with maintainers; [ totoroot anthonyroussel ];
-> +    platforms = platforms.linux;
+> +          "--fabricid" (toString cfg.fabricId)
+> +          "--storage-path" "/var/lib/${cfg.storagePath}"
+> +          "--log-level" "${cfg.logLevel}"
+> +          "${escapeShellArgs cfg.extraArgs}"
+> +        ]);
+> +        TemporaryFileSystem = "/data:rw /var/lib:ro";
+> +        BindPaths = "/var/lib/${cfg.storagePath}:/data";
+> +        StateDirectory = "${cfg.storagePath}";
 
-You could ask in the #macos:nixos.org matrix channel if anyone can help with that
+```suggestion
+        StateDirectory = cfg.storagePath;
+```

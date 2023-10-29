@@ -1,17 +1,58 @@
-From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minify: 2.19.10 -> 2.20.0
-Date: Sun, 29 Oct 2023 07:50:50 +0000
-Message-ID: <263957.r1702910699@nixpkgs.nixlore.dev>
-In-Reply-To: <263957@nixpkgs.nixlore.dev>
-References: <263957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.identify: 2.5.30 -> 2.5.31
+Date: Sun, 29 Oct 2023 08:07:01 +0000
+Message-ID: <264038.c1784028830@nixpkgs.nixlore.dev>
+In-Reply-To: <264038@nixpkgs.nixlore.dev>
+References: <264038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263957#pullrequestreview-1702910699
-X-GitHub-Login: gaelreyrol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264038#issuecomment-1784028830
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 264038` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: gaelreyrol <gaelreyrol@users.noreply.github.com>
+  40 packages built:
+
+- pentestgpt
+- pentestgpt.dist
+- pre-commit
+- pre-commit.dist
+- python310Packages.fastai
+- python310Packages.fastai.dist
+- python310Packages.identify
+- python310Packages.identify.dist
+- python310Packages.langchain
+- python310Packages.langchain.dist
+- python310Packages.spacy
+- python310Packages.spacy-lookups-data
+- python310Packages.spacy-lookups-data.dist
+- python310Packages.spacy-transformers
+- python310Packages.spacy-transformers.dist
+- python310Packages.spacy.dist
+- python310Packages.textacy
+- python310Packages.textacy.dist
+- python310Packages.textnets
+- python310Packages.textnets.dist
+- python310Packages.weasel
+- python310Packages.weasel.dist
+- python311Packages.fastai
+- python311Packages.fastai.dist
+- python311Packages.identify
+- python311Packages.identify.dist
+- python311Packages.langchain
+- python311Packages.langchain.dist
+- python311Packages.spacy
+- python311Packages.spacy-lookups-data
+- python311Packages.spacy-lookups-data.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.spacy.dist
+- python311Packages.textacy
+- python311Packages.textacy.dist
+- python311Packages.textnets
+- python311Packages.textnets.dist
+- python311Packages.weasel
+- python311Packages.weasel.dist

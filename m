@@ -1,76 +1,220 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hylafaxplus: fix with new `libtiff_4_5`
-Date: Sun, 29 Oct 2023 20:14:49 +0000
-Message-ID: <264226@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libtiff: introduce libtiff_4_5
+Date: Sun, 29 Oct 2023 20:14:50 +0000
+Message-ID: <264226.patch.f57a4b0ac1b9@nixpkgs.nixlore.dev>
+In-Reply-To: <264226@nixpkgs.nixlore.dev>
+References: <264226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264226/commits/f57a4b0ac1b954eec0c8def2a99e2a464ac6ff7a
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+With the update to libtiff 4.6 in
+0a74a54ac2600656cd0b640d5ea1c8efb5c35d68 ,
+many tiff-processing utility executables got dropped:
 
-With the [update to libtiff 4.6.0](https://github.com/NixOS/nixpkgs/pull/261791), the library [dropped many tiff processing utility executables](https://github.com/NixOS/nixpkgs/pull/261791#issuecomment-1771689841), like `tiff2ps` and `fax2ps`.  These executables are needed at least by `hylafaxplus` (possibly also by other packages).
+http://www.simplesystems.org/libtiff/releases/v4.6.0.html
 
-The pull request at hand introduces `libtiff_4_5` to nixpkgs in order to ~~avoid breaking the `hylafaxplus` package when https://github.com/NixOS/nixpkgs/pull/263535 gets merged~~ fix `hylafaxplus`.
+Some of these executables can still be "restored" with
+the configure switch `--enable-tools-unsupported`,
+but unfortunatelly,
+at least hylafaxplus (maybe more packages) relies on
+utilities that even cannot be restored with this switch.
 
-libtiff 4.6.0 also [fixed two CVEs](https://github.com/NixOS/nixpkgs/pull/261791#issuecomment-1768177356).  `libtiff_4_5` includes the corresponding patches from the libtiff development repository.
+The commit at hand reintroduces the old libtiff
+version 4.5.1 as `libtiff_4_5` into nixpkgs.
+It restores the old build recipe with the following changes:
 
-## Long-term prospect
+* passthru.updateScript is dropped as it is of no use here
+* passthru.tests is dropped as it only contains
+  packages that now build with the new libtiff version
+* patches are applied for the two CVEs that are fixed in 4.6.0
 
-[According to HylaFAX+ developer Lee Howard](https://sourceforge.net/p/hylafax/mailman/message/38259441/), it might take months before one of these options (or a combination thereof) might be implemented:
-
-*   a new package `tifftools` with the utility executables emerges
-*   the HylaFAX+ source repository incorporates the source of the required executables and builds them by itself
-*   HylaFAX+ gets rewritten so as to not use these programs
-*   libtiff reincorporates the programs, maybe after fixing them
-
-He already initiated [a discussion on the libtiff mailing list](https://www.asmail.be/msg0054915176.html).  In the meantime, [he recommends](https://sourceforge.net/p/hylafax/mailman/message/39730813/) for distributions with rolling releases to do what they usually do when such a situation arises.
-
-## Notifications
-
-*   libitff maintainer @alyssais : Should I also mention you as maintainer of `libtiff_4_5` ?
-*   @trofi @risicle due to [your discussion about the removal of the executables](https://github.com/NixOS/nixpkgs/pull/261791#issuecomment-1771689841)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/tes>
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkg>
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/bl>
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-I tested the `hylafaxplus` package (with asterisk and a couple of iaxmodem instances) to send and receive some faxes, and it still works as before -- which is to be expected, as the only change from HylaFAX+' perspective are a few patches for libtiff 4.5.1.
-
-## Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  7 packages built:
-
-- hylafaxplus
-- libtiff_4_5
-- libtiff_4_5.bin
-- libtiff_4_5.dev
-- libtiff_4_5.dev_private
-- libtiff_4_5.doc
-- libtiff_4_5.man
-
+As libtiff 4.5 is no longer supported by libtiff developers,
+new vulnerabilities will likely go unnoticed
+unless they also affect the current version.
+To not disable hydra builds, we don't add
+`knownVulnerabilities` *for now*, but add comments to alert
+updaters of the current libtiff version so patches can
+be backported or the situation be reevaluated as a whole.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264226
-base-commit: af8afbe31bd3baa77a128e37e7f45280f0e0fc28
+ pkgs/development/libraries/libtiff/4.5.nix    | 86 +++++++++++++++++++
+ .../development/libraries/libtiff/default.nix |  3 +
+ .../libraries/libtiff/headers-4.5.patch       | 16 ++++
+ .../libtiff/rename-version-4.5.patch          | 21 +++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 5 files changed, 127 insertions(+)
+ create mode 100644 pkgs/development/libraries/libtiff/4.5.nix
+ create mode 100644 pkgs/development/libraries/libtiff/headers-4.5.patch
+ create mode 100644 pkgs/development/libraries/libtiff/rename-version-4.5.patch
+
+diff --git a/pkgs/development/libraries/libtiff/4.5.nix b/pkgs/development/libraries/libtiff/4.5.nix
+new file mode 100644
+index 000000000000..3b24c6f1a2e1
+--- /dev/null
++++ b/pkgs/development/libraries/libtiff/4.5.nix
+@@ -0,0 +1,86 @@
++{ lib
++, stdenv
++, fetchFromGitLab
++, fetchpatch
++
++, autoreconfHook
++, pkg-config
++, sphinx
++
++, libdeflate
++, libjpeg
++, xz
++, zlib
++}:
++
++stdenv.mkDerivation rec {
++  pname = "libtiff";
++  version = "4.5.1";
++
++  src = fetchFromGitLab {
++    owner = "libtiff";
++    repo = "libtiff";
++    rev = "v${version}";
++    hash = "sha256-qQEthy6YhNAQmdDMyoCIvK8f3Tx25MgqhJZW74CB93E=";
++  };
++
++  patches = [
++    # cf. https://bugzilla.redhat.com/2224974
++    (fetchpatch {
++      name = "CVE-2023-40745.patch";
++      url = "https://gitlab.com/libtiff/libtiff/-/commit/bdf7b2621c62e04d0408391b7d5611502a752cd0.diff";
++      hash = "sha256-HdU02YJ1/T3dnCT+yG03tUyAHkgeQt1yjZx/auCQxyw=";
++    })
++    # cf. https://bugzilla.redhat.com/2224971
++    (fetchpatch {
++      name = "CVE-2023-41175.patch";
++      url = "https://gitlab.com/libtiff/libtiff/-/commit/965fa243004e012adc533ae8e38db3055f101a7f.diff";
++      hash = "sha256-Pvg6JfJWOIaTrfFF0YSREZkS9saTG9IsXnsXtcyKILA=";
++    })
++    # FreeImage needs this patch
++    ./headers-4.5.patch
++    # libc++abi 11 has an `#include <version>`, this picks up files name
++    # `version` in the project's include paths
++    ./rename-version-4.5.patch
++  ];
++
++  postPatch = ''
++    mv VERSION VERSION.txt
++  '';
++
++  outputs = [ "bin" "dev" "dev_private" "out" "man" "doc" ];
++
++  postFixup = ''
++    moveToOutput include/tif_config.h $dev_private
++    moveToOutput include/tif_dir.h $dev_private
++    moveToOutput include/tif_hash_set.h $dev_private
++    moveToOutput include/tiffiop.h $dev_private
++  '';
++
++  # If you want to change to a different build system, please make
++  # sure cross-compilation works first!
++  nativeBuildInputs = [ autoreconfHook pkg-config sphinx ];
++
++  propagatedBuildInputs = [
++    libdeflate
++    libjpeg
++    xz
++    zlib
++  ];
++
++  enableParallelBuilding = true;
++
++  doCheck = true;
++
++  meta = with lib; {
++    description = "Library and utilities for working with the TIFF image file format";
++    homepage = "https://libtiff.gitlab.io/libtiff";
++    changelog = "https://libtiff.gitlab.io/libtiff/v${version}.html";
++    # XXX not enabled for now to keep hydra builds running,
++    # but we have to keep an eye on security updates in supported version
++    #knownVulnerabilities = [ "support for version 4.5 ended in Sept 2023" ];
++    maintainers = with maintainers; [ yarny ];
++    license = licenses.libtiff;
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/development/libraries/libtiff/default.nix b/pkgs/development/libraries/libtiff/default.nix
+index 8055704b0890..22b0f8af2043 100644
+--- a/pkgs/development/libraries/libtiff/default.nix
++++ b/pkgs/development/libraries/libtiff/default.nix
+@@ -26,6 +26,9 @@ stdenv.mkDerivation rec {
+   pname = "libtiff";
+   version = "4.6.0";
+ 
++  # if you update this, please consider adding patches and/or
++  # setting `knownVulnerabilities` in libtiff `4.5.nix`
++
+   src = fetchFromGitLab {
+     owner = "libtiff";
+     repo = "libtiff";
+diff --git a/pkgs/development/libraries/libtiff/headers-4.5.patch b/pkgs/development/libraries/libtiff/headers-4.5.patch
+new file mode 100644
+index 000000000000..49af1abb0a54
+--- /dev/null
++++ b/pkgs/development/libraries/libtiff/headers-4.5.patch
+@@ -0,0 +1,16 @@
++export private headers for freeimage
++--- i/libtiff/Makefile.am
+++++ w/libtiff/Makefile.am
++@@ -36,8 +36,12 @@ EXTRA_DIST = \
++ 	tiffconf.h.cmake.in
++
++ libtiffinclude_HEADERS = \
+++	tif_config.h \
+++	tif_dir.h \
+++	tif_hash_set.h \
++ 	tiff.h \
++ 	tiffio.h \
+++	tiffiop.h \
++ 	tiffvers.h
++
++ if HAVE_CXX
+diff --git a/pkgs/development/libraries/libtiff/rename-version-4.5.patch b/pkgs/development/libraries/libtiff/rename-version-4.5.patch
+new file mode 100644
+index 000000000000..3e93569d4245
+--- /dev/null
++++ b/pkgs/development/libraries/libtiff/rename-version-4.5.patch
+@@ -0,0 +1,21 @@
++fix case-insensitive build
++--- a/Makefile.am
+++++ b/Makefile.am
++@@ -34,7 +34,7 @@ docfiles = \
++ 	README.md \
++ 	RELEASE-DATE \
++ 	TODO \
++-	VERSION
+++	VERSION.txt
++
++ EXTRA_DIST = \
++ 	cmake \
++@@ -61,7 +61,7 @@ SUBDIRS = port libtiff tools build contrib test doc
++
++ release:
++	(rm -f $(top_srcdir)/RELEASE-DATE && echo $(LIBTIFF_RELEASE_DATE) > $(top_srcdir)/RELEASE-DATE)
++-	(rm -f $(top_srcdir)/VERSION && echo $(LIBTIFF_VERSION) > $(top_srcdir)/VERSION)
+++	(rm -f $(top_srcdir)/VERSION.txt && echo $(LIBTIFF_VERSION) > $(top_srcdir)/VERSION.txt)
++	(rm -f $(top_srcdir)/libtiff/tiffvers.h && sed 's,LIBTIFF_VERSION,$(LIBTIFF_VERSION),;s,LIBTIFF_RELEASE_DATE,$(LIBTIFF_RELEASE_DATE),;s,LIBTIFF_MAJOR_VERSION,$(LIBTIFF_MAJOR_VERSION),;s,LIBTIFF_MINOR_VERSION,$(LIBTIFF_MINOR_VERSION),;s,LIBTIFF_MICRO_VERSION,$(LIBTIFF_MICRO_VERSION),' $(top_srcdir)/libtiff/tiffvers.h.in > $(top_srcdir)/libtiff/tiffvers.h)
++
++ pkgconfigdir = $(libdir)/pkgconfig
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b100c5c3633a..9ad483982cbd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23537,6 +23537,7 @@ with pkgs;
+   libtifiles2 = callPackage ../development/libraries/libtifiles2 { };
+ 
+   libtiff = callPackage ../development/libraries/libtiff { };
++  libtiff_4_5 = callPackage ../development/libraries/libtiff/4.5.nix { };
+ 
+   libtiger = callPackage ../development/libraries/libtiger { };
+ 

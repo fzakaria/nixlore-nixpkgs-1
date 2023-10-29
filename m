@@ -1,40 +1,36 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sketchybar-app-font: 1.0.17 -> 1.0.18
-Date: Sun, 29 Oct 2023 00:27:35 +0000
-Message-ID: <264063@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sketchybar-app-font: 1.0.17 -> 1.0.18
+Date: Sun, 29 Oct 2023 00:27:36 +0000
+Message-ID: <264063.patch.e171f47cf8c3@nixpkgs.nixlore.dev>
+In-Reply-To: <264063@nixpkgs.nixlore.dev>
+References: <264063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264063/commits/e171f47cf8c33a2de7524fb6c3e12e57789f49dd
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264063
-base-commit: fac16fbfae144461f41accc3455682e052e6ce49
+ pkgs/data/fonts/sketchybar-app-font/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/fonts/sketchybar-app-font/default.nix b/pkgs/data/fonts/sketchybar-app-font/default.nix
+index df68dbb844c5..77bc7420464a 100644
+--- a/pkgs/data/fonts/sketchybar-app-font/default.nix
++++ b/pkgs/data/fonts/sketchybar-app-font/default.nix
+@@ -5,11 +5,11 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "sketchybar-app-font";
+-  version = "1.0.17";
++  version = "1.0.18";
+ 
+   src = fetchurl {
+     url = "https://github.com/kvndrsslr/sketchybar-app-font/releases/download/v${finalAttrs.version}/sketchybar-app-font.ttf";
+-    hash = "sha256-sDMasHVcITTSUP9B87w4I7IZ44tYmabNNWl+kE3dUoE=";
++    hash = "sha256-nKuSam7sRH/VEnEVjysTvj6/Ie7hODd9OqW8Dnyt82s=";
+   };
+ 
+   dontUnpack = true;

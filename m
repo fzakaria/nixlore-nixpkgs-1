@@ -1,42 +1,65 @@
-From: "mguentner" <mguentner@users.noreply.github.com>
+From: =?utf-8?q?Maximilian_G=C3=BCntner?= <code@mguentner.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kodiPackages.somafm: init at 2.0.1
-Date: Sun, 29 Oct 2023 14:58:31 +0000
-Message-ID: <264179@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kodiPackages.somafm: init at 2.0.1
+Date: Sun, 29 Oct 2023 14:58:32 +0000
+Message-ID: <264179.patch.200c2340f0bc@nixpkgs.nixlore.dev>
+In-Reply-To: <264179@nixpkgs.nixlore.dev>
+References: <264179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264179/commits/200c2340f0bc3a26092aaa574feffc1ab86f54cc
 X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Inits [the SomaFM  addon for Kodi](https://kodi.tv/addons/nexus/plugin.audio.somafm/) at 2.0.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264179
-base-commit: ec43978695742fd41b7981aea23d9665928280bc
+ .../video/kodi/addons/somafm/default.nix      | 26 +++++++++++++++++++
+ pkgs/top-level/kodi-packages.nix              |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/applications/video/kodi/addons/somafm/default.nix
+
+diff --git a/pkgs/applications/video/kodi/addons/somafm/default.nix b/pkgs/applications/video/kodi/addons/somafm/default.nix
+new file mode 100644
+index 000000000000..4ffc69791298
+--- /dev/null
++++ b/pkgs/applications/video/kodi/addons/somafm/default.nix
+@@ -0,0 +1,26 @@
++{ lib, buildKodiAddon, fetchzip, addonUpdateScript }:
++
++buildKodiAddon rec {
++  pname = "somafm";
++  namespace = "plugin.audio.somafm";
++  version = "2.0.1";
++
++  src = fetchzip {
++    url = "https://mirrors.kodi.tv/addons/nexus/plugin.audio.somafm/plugin.audio.somafm-${version}.zip";
++    sha256 = "sha256-auPLm7QFabU4tXJPjTl17KpE+lqWM2Edbd2HrXPRx40=";
++  };
++
++  passthru = {
++    pythonPath = "resources/lib";
++    updateScript = addonUpdateScript {
++      attrPath = "kodi.packages.somafm";
++    };
++  };
++
++  meta = with lib; {
++    homepage = "https://github.com/Soma-FM-Kodi-Add-On/plugin.audio.somafm";
++    description = "SomaFM addon for Kodi";
++    license = licenses.gpl3Plus;
++    maintainers = teams.kodi.members;
++  };
++}
+diff --git a/pkgs/top-level/kodi-packages.nix b/pkgs/top-level/kodi-packages.nix
+index c9d57a8d1470..688e2a27138c 100644
+--- a/pkgs/top-level/kodi-packages.nix
++++ b/pkgs/top-level/kodi-packages.nix
+@@ -92,6 +92,8 @@ let self = rec {
+ 
+   steam-library = callPackage ../applications/video/kodi/addons/steam-library { };
+ 
++  somafm = callPackage ../applications/video/kodi/addons/somafm { };
++
+   pdfreader = callPackage ../applications/video/kodi/addons/pdfreader { };
+ 
+   pvr-hts = callPackage ../applications/video/kodi/addons/pvr-hts { };

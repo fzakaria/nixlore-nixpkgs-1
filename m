@@ -1,25 +1,24 @@
 From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] luarocks-packages-update: init
-Date: Sun, 29 Oct 2023 18:26:06 +0000
-Message-ID: <262156.rc1375490929@nixpkgs.nixlore.dev>
+Date: Sun, 29 Oct 2023 18:45:05 +0000
+Message-ID: <262156.rc1375493374@nixpkgs.nixlore.dev>
 In-Reply-To: <262156.patch.d0c75fc43b03@nixpkgs.nixlore.dev>
 References: <262156@nixpkgs.nixlore.dev> <262156.patch.d0c75fc43b03@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262156#discussion_r1375490929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262156#discussion_r1375493374
 X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-> @@ -160,6 +160,10 @@
+> diff --git a/pkgs/development/lua-modules/updater/updater.py b/pkgs/development/lua-modules/updater/updater.py
+> @@ -201,7 +196,7 @@ def generate_pkg_nix(plug: LuaPlugin):
 >  
->  - `getent` has been moved from `glibc`'s `bin` output to its own dedicated output, reducing closure size for many dependents. Dependents using the `getent` alias should not be affected; others should move from using `glibc.bin` or `getBin glibc` to `getent` (which also improves compatibility with non-glibc platforms).
+>      log.debug("running %s", " ".join(cmd))
 >  
-> +- `maintainers/scripts/update-luarocks-packages` is now a proper package
-> +  `luarocks-packages-updater` that can be run to maintain out-of-tree luarocks
-> +  packages
-> +
+> -    output = subprocess.check_output(cmd, env=custom_env, text=True)
+> +    output = subprocess.check_output(cmd, text=True)
 
-question: Is a release notes entry necessary for something like this? To me, it feels more internal, and less interesting to NixOS users.
+suggestion: Not directly related to this PR. I just ran the updater to test it and it failed with a large stack trace (because `luarocks-nix` failed with a non-zero exit code).
+Maybe we should add some error handling here, and output the package that caused the error + the luarocks output.

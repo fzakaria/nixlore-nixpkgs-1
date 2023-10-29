@@ -1,17 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] treewide: rewrite stateVersion docs (again), clean up some stateVersion usages (again)
-Date: Sun, 29 Oct 2023 13:25:18 +0000
-Message-ID: <263744.r1702960940@nixpkgs.nixlore.dev>
+Date: Sun, 29 Oct 2023 13:25:48 +0000
+Message-ID: <263744.merged.1698585948@nixpkgs.nixlore.dev>
 In-Reply-To: <263744@nixpkgs.nixlore.dev>
 References: <263744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263744#pullrequestreview-1702960940
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263744
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: maralorn <maralorn@users.noreply.github.com>
+Merged into master as 220241421f7498a7072ec650b7e7b61caf3545e0.

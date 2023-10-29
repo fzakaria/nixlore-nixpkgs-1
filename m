@@ -1,20 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "frontsideair" <frontsideair@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hurl: 4.0.0 -> 4.1.0
-Date: Sun, 29 Oct 2023 12:10:32 +0000
-Message-ID: <264032.c1784086820@nixpkgs.nixlore.dev>
-In-Reply-To: <264032@nixpkgs.nixlore.dev>
-References: <264032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyctl: 0.1.104 -> 0.1.112
+Date: Sun, 29 Oct 2023 12:11:52 +0000
+Message-ID: <263595.c1784087188@nixpkgs.nixlore.dev>
+In-Reply-To: <263595@nixpkgs.nixlore.dev>
+References: <263595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264032#issuecomment-1784086820
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263595#issuecomment-1784087188
+X-GitHub-Login: frontsideair
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 264032` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- hurl
-- vimPlugins.hurl
+@adtya Thanks for the heads up! I tried simply changing `version` to `buildVersion`, but it didn't do the trick. I'll investigate more.

@@ -1,130 +1,36 @@
-From: "Anthony Roussel" <anthony@roussel.dev>
+From: "Ryoschin" <Ryoschin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] ocsinventory-agent: init at 2.10.1
-Date: Sun, 29 Oct 2023 14:09:58 +0000
-Message-ID: <264172.patch.5954b622091b@nixpkgs.nixlore.dev>
-In-Reply-To: <264172@nixpkgs.nixlore.dev>
-References: <264172@nixpkgs.nixlore.dev>
+Subject: Grapejuice: RobloxPlayer always installing
+Date: Sun, 29 Oct 2023 14:13:45 +0000
+Message-ID: <264173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264172/commits/5954b622091ba75b90e9de221e45beeb3e417422
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264173
+X-GitHub-Login: Ryoschin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/OCSInventory-NG/UnixAgent
+So, whenever I open Player, it starts installing Roblox, finishes, and does nothing. Even when launched from the website, starts installing, finishes, and most likely just exits. Logs show nothing important. However, when trying open Studio, the error saying "RobloxStudioBeta.exe not found".
 
-Co-authored-by: Matthias Thym <git@thym.at>
+Steps to reproduce the behavior:
+1. Download the grapejuice package (just write grapejuice in the with pkgs section)
+2. Download wine-wayland package (not sure if it is required, however I did)
+2. Open Grapejuice (I used rofi (drun), but I suppose $ `grapejuice app` would work)
+3. In the message box that pops out (from wine), press "Install" to install the wine-mono thingy
+4. Either press the Open RobloxPlayer button, or go into Player, Initialize and Install Roblox, the behavior is the same
+5. Enjoy Roblox installing and doing nothing...
+
+I expected RobloxPlayer to actually open, not install and exit...
+```console
+[xceptional@nixos:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.58, NixOS, 23.11 (Tapir), 23.11pre537656.7c9cc5a6e5d3`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.1`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
 ---
- .../by-name/oc/ocsinventory-agent/package.nix | 102 ++++++++++++++++++
- 1 file changed, 102 insertions(+)
- create mode 100644 pkgs/by-name/oc/ocsinventory-agent/package.nix
-
-diff --git a/pkgs/by-name/oc/ocsinventory-agent/package.nix b/pkgs/by-name/oc/ocsinventory-agent/package.nix
-new file mode 100644
-index 000000000000..0240966e2d86
---- /dev/null
-+++ b/pkgs/by-name/oc/ocsinventory-agent/package.nix
-@@ -0,0 +1,102 @@
-+{ lib
-+, stdenv
-+, perlPackages
-+, fetchFromGitHub
-+, makeWrapper
-+, shortenPerlShebang
-+, coreutils
-+, dmidecode
-+, findutils
-+, inetutils
-+, ipmitool
-+, iproute2
-+, lvm2
-+, nmap
-+, pciutils
-+, usbutils
-+, util-linux
-+, testers
-+, ocsinventory-agent
-+, nix-update-script
-+}:
-+
-+perlPackages.buildPerlPackage rec {
-+  version = "2.10.1";
-+  pname = "ocsinventory-agent";
-+
-+  src = fetchFromGitHub {
-+    owner = "OCSInventory-NG";
-+    repo = "UnixAgent";
-+    rev = "refs/tags/v${version}-MAC";
-+    hash = "sha256-aFzBrUsVttUhpYGEYd/yYuXmE90PGCiBmBsVjtHcHLg=";
-+  };
-+
-+  nativeBuildInputs = [ makeWrapper ] ++ lib.optional stdenv.isDarwin shortenPerlShebang;
-+
-+  buildInputs = with perlPackages; [
-+    perl
-+    DataUUID
-+    IOCompress
-+    IOSocketSSL
-+    LWP
-+    LWPProtocolHttps
-+    NetIP
-+    NetNetmask
-+    NetSNMP
-+    ParseEDID
-+    ProcDaemon
-+    ProcPIDFile
-+    XMLSimple
-+  ] ++ lib.optionals stdenv.isLinux (with perlPackages; [
-+    NetCUPS # cups-filters is broken on darwin
-+  ]) ++ lib.optionals stdenv.isDarwin (with perlPackages; [
-+    MacSysProfile
-+  ]);
-+
-+  postInstall = let
-+    runtimeDependencies = [
-+      coreutils # uname, cut, df, stat, uptime
-+      findutils # find
-+      inetutils # ifconfig
-+      ipmitool # ipmitool
-+      nmap # nmap
-+      pciutils # lspci
-+    ] ++ lib.optionals stdenv.isLinux [
-+      dmidecode # dmidecode
-+      iproute2 # ip
-+      lvm2 # pvs
-+      usbutils # lsusb
-+      util-linux # last, lsblk, mount
-+    ];
-+  in lib.optionalString stdenv.isDarwin ''
-+    shortenPerlShebang $out/bin/ocsinventory-agent
-+  '' + ''
-+    wrapProgram $out/bin/ocsinventory-agent --prefix PATH : ${lib.makeBinPath runtimeDependencies}
-+  '';
-+
-+  passthru = {
-+    tests.version = testers.testVersion {
-+      package = ocsinventory-agent;
-+      command = "ocsinventory-agent --version";
-+      # upstream has not updated version in lib/Ocsinventory/Agent/Config.pm
-+      version = "2.10.0";
-+    };
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = with lib; {
-+    description = "OCS Inventory unified agent for Unix operating systems";
-+    longDescription = ''
-+      Open Computers and Software Inventory (OCS) is an application designed
-+      to help a network or system administrator to keep track of the hardware and
-+      software configurations of computers that are installed on the network.
-+    '';
-+    homepage = "https://ocsinventory-ng.org";
-+    changelog = "https://github.com/OCSInventory-NG/UnixAgent/releases/tag/v${version}";
-+    downloadPage = "https://github.com/OCSInventory-NG/UnixAgent/releases";
-+    license = licenses.gpl2Only;
-+    mainProgram = "ocsinventory-agent";
-+    maintainers = with maintainers; [ totoroot anthonyroussel ];
-+    platforms = platforms.unix;
-+  };
-+}
+GitHub: https://github.com/NixOS/nixpkgs/issues/264173

@@ -1,15 +1,15 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 1Password segfaults on startup
-Date: Sun, 29 Oct 2023 09:33:12 +0000
-Message-ID: <263863.c1784047191@nixpkgs.nixlore.dev>
-In-Reply-To: <263863@nixpkgs.nixlore.dev>
-References: <263863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: 1.27.1 -> 1.27.7 [ backport 23.05 ]
+Date: Sun, 29 Oct 2023 09:33:20 +0000
+Message-ID: <263966.c1784047221@nixpkgs.nixlore.dev>
+In-Reply-To: <263966@nixpkgs.nixlore.dev>
+References: <263966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263863#issuecomment-1784047191
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263966#issuecomment-1784047221
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I might also try to change some settings to see if I can find the cause of this segfault (:
+We could do that, yes. I would argue however that bringing in an old package is pretty easy in NixOS compared to other places, and the really really scarce resource is maintainer time. I'm not so sure drawing yet more on it with more than one release is a great idea, compared to the relatively small benefit.

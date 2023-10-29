@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] airlift: init at 0.3.0
-Date: Sun, 29 Oct 2023 16:27:29 +0000
-Message-ID: <264166.r1702988700@nixpkgs.nixlore.dev>
-In-Reply-To: <264166@nixpkgs.nixlore.dev>
-References: <264166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gimoji: set meta.mainProgram
+Date: Sun, 29 Oct 2023 16:29:00 +0000
+Message-ID: <264192.r1702991051@nixpkgs.nixlore.dev>
+In-Reply-To: <264192@nixpkgs.nixlore.dev>
+References: <264192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264166#pullrequestreview-1702988700
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264192#pullrequestreview-1702991051
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>

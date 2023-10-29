@@ -1,17 +1,23 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "eliasnaur" <eliasnaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.bip32: init at 3.4
-Date: Sun, 29 Oct 2023 13:36:08 +0000
-Message-ID: <263636.c1784114439@nixpkgs.nixlore.dev>
-In-Reply-To: <263636@nixpkgs.nixlore.dev>
-References: <263636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nodejs_18: fix build with clang 16
+Date: Sun, 29 Oct 2023 13:36:50 +0000
+Message-ID: <263847.rc1375439251@nixpkgs.nixlore.dev>
+In-Reply-To: <263847.patch.b034e4cbf12f@nixpkgs.nixlore.dev>
+References: <263847@nixpkgs.nixlore.dev> <263847.patch.b034e4cbf12f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263636#issuecomment-1784114439
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263847#discussion_r1375439251
+X-GitHub-Login: eliasnaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> setuptools failed to work with the pypi distribution (it looks like `setup.py` or `requires.txt` need patching/renaming?),
+> diff --git a/pkgs/development/web/nodejs/v18.nix b/pkgs/development/web/nodejs/v18.nix
+> @@ -1,8 +1,20 @@
+> -{ callPackage, fetchpatch, openssl, python3, enableNpm ? true }:
+> +{ callPackage, lib, overrideCC, pkgs, buildPackages, fetchpatch, openssl, python3, enableNpm ? true }:
+>  
+>  let
+> +  # Clang 16+ cannot build Node v14 due to -Wenum-constexpr-conversion errors.
 
-That's fair. But it's better to comment this in the code.
+Nit: did you mean Node v18 here, or did I misunderstand something?

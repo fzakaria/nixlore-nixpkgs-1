@@ -1,81 +1,45 @@
-From: "fazo96" <fazo96@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: heroic
-Date: Sun, 29 Oct 2023 11:10:23 +0000
-Message-ID: <264156@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] citra: nightly 1963 -> 2043, canary 2573 -> 2695
+Date: Sun, 29 Oct 2023 11:15:26 +0000
+Message-ID: <264157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264156
-X-GitHub-Login: fazo96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264157
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. add `heroic` to `environment.systemPackages` on unstable
-2. `sudo nixos-rebuild switch --upgrade`
+Vulkan's here!
+~One problem, though: the SDL frontend segfaults.~ That's an upstream issue, and not a regression here.
 
-### Build log
+Another thing: upstream switched to Clang for performance reasons. However, if I try that here, LTO doesn't work.
 
-```
-   … while evaluating derivation 'heroic-unwrapped-2.9.2'
-         whose name attribute is located at /nix/store/bmcm18ngcq3pplprdkypa348qmi8lcps-nixos/nixos/pkgs/stdenv/generic/make-derivation.nix:300:7
+## Things done
 
-       … while evaluating attribute 'installPhase' of derivation 'heroic-unwrapped-2.9.2'
-
-         at /nix/store/bmcm18ngcq3pplprdkypa348qmi8lcps-nixos/nixos/pkgs/games/heroic/default.nix:75:3:
-
-           74|   # https://github.com/electron/electron/issues/32317
-           75|   installPhase = let
-             |   ^
-           76|     binPlatform = if stdenv.isDarwin then "darwin" else "linux";
-
-       … from call site
-
-         at /nix/store/bmcm18ngcq3pplprdkypa348qmi8lcps-nixos/nixos/pkgs/stdenv/generic/check-meta.nix:449:16:
-
-          448|         {
-          449|           no = handleEvalIssue { inherit meta attrs; } { inherit (validity) reason errormsg; };
-             |                ^
-          450|           warn = handleEvalWarning { inherit meta attrs; } { inherit (validity) reason errormsg; };
-
-       … while calling 'handleEvalIssue'
-
-         at /nix/store/bmcm18ngcq3pplprdkypa348qmi8lcps-nixos/nixos/pkgs/stdenv/generic/check-meta.nix:226:38:
-
-          225|
-          226|   handleEvalIssue = { meta, attrs }: { reason , errormsg ? "" }:
-             |                                      ^
-          227|     let
-
-       error: Package ‘electron-24.8.6’ in /nix/store/bmcm18ngcq3pplprdkypa348qmi8lcps-nixos/nixos/pkgs/development/tools/electron/binary/generic.nix:35 is marked as insecure, refusing to evaluate.
-
-```
-
-### Additional context
-
-The package is locked to Electron 24 by this PR it seems https://github.com/NixOS/nixpkgs/pull/254075 but Electron 24 is EOL now so it doesn't build
-
-### Notify maintainers
-
-@aidalgol 
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[fazo@namyra:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.5.7, NixOS, 23.11 (Tapir), 23.11pre537656.7c9cc5a6e5d3`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.1`
- - channels(root): `"home-manager, nixos"`
- - channels(fazo): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/264156
+GitHub: https://github.com/NixOS/nixpkgs/pull/264157
+base-commit: 238efb901493a7a04c5fff9ff8553ec513081642

@@ -1,17 +1,15 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.identify: 2.5.30 -> 2.5.31
-Date: Sun, 29 Oct 2023 08:07:44 +0000
-Message-ID: <264038.r1702912664@nixpkgs.nixlore.dev>
+Date: Sun, 29 Oct 2023 08:07:52 +0000
+Message-ID: <264038.merged.1698566872@nixpkgs.nixlore.dev>
 In-Reply-To: <264038@nixpkgs.nixlore.dev>
 References: <264038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264038#pullrequestreview-1702912664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264038
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: natsukium <natsukium@users.noreply.github.com>
+Merged into master as eaa49cde522862e0a0a391739d36920d93ec7a54.

@@ -1,22 +1,41 @@
-From: "Feyorsh" <Feyorsh@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Sage: Fix on Darwin
-Date: Sun, 29 Oct 2023 20:00:25 +0000
-Message-ID: <264126.rc1375503388@nixpkgs.nixlore.dev>
-In-Reply-To: <264126.rc1375398399@nixpkgs.nixlore.dev>
-References: <264126@nixpkgs.nixlore.dev> <264126.rc1375398399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flarectl: init at 0.80.0
+Date: Sun, 29 Oct 2023 20:01:54 +0000
+Message-ID: <264090.r1703028842@nixpkgs.nixlore.dev>
+In-Reply-To: <264090@nixpkgs.nixlore.dev>
+References: <264090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264126#discussion_r1375503388
-X-GitHub-Login: Feyorsh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264090#pullrequestreview-1703028842
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/m4rie/default.nix b/pkgs/development/libraries/science/math/m4rie/default.nix
-> @@ -21,6 +21,7 @@ stdenv.mkDerivation rec {
->      m4ri
->    ];
->  
-> +  makeFlags = [] ++ lib.optionals stdenv.isDarwin [ "CFLAGS=-O0" ];
+Approved.
 
-Gotcha. Could you please try to build m4rie using `clangStdenv` to see if this codegen issue affects Linux too? This one-liner should do the trick: `nix-build -E "with import <nixpkgs> {}; pkgs.m4rie.override{ stdenv = pkgs.clangStdenv; }"`
+Built and tested binary, looks good!
+
+- [x] package path fits guidelines
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package build on x86_64-linux
+- [x] executables tested on x86_64-linux
+- [x] `meta.description` is set and fits guidelines
+- [x] `meta.license` fits upstream license
+- [ ] <del>`meta.platforms` is set</del> (not relevant since go sets `platforms.all` by default and upstream doesn't seem to specify platform restrictions)
+- [x] `meta.maintainers` is set
+- [x] build time only dependencies are declared in `nativeBuildInputs`
+- [x] source is fetched using the appropriate function
+- [x] the list of `phases` is not overridden
+- [x] when a phase (like `installPhase`) is overridden it starts with `runHook preInstall` and ends with `runHook postInstall`.
+- [x] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed
+- [x] patches that are remotely available are fetched rather than vendored
+
+Result of `nixpkgs-review pr 264090` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- flarectl
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>

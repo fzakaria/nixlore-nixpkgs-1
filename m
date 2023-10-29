@@ -1,100 +1,44 @@
 From: "George Huebner" <george@feyor.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] singular: fix docbuilding on non-sandboxed builds
-Date: Sun, 29 Oct 2023 08:33:41 +0000
-Message-ID: <264126.patch.240ca368e530@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] sympow: add sage self tests
+Date: Sun, 29 Oct 2023 08:33:42 +0000
+Message-ID: <264126.patch.a9f9650802d3@nixpkgs.nixlore.dev>
 In-Reply-To: <264126@nixpkgs.nixlore.dev>
 References: <264126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264126/commits/240ca368e53007b0b1ddd6964a85f2e338b9d34d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264126/commits/a9f9650802d3136a6daea9818986fed9ab570daa
 X-GitHub-Login: Feyorsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This upgrade fixes the issue with drawTropicalCurve docbuilding
-on Darwin (although said doctest is pretty useless now that Apple has
-removed postscript from macOS).
-
-Removed enableGfanlib; you can still overrideAttrs
-
-Added mpfr to be more consistent with upstream packaging
-recommendations
 ---
- .../science/math/singular/default.nix          | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+ .../libraries/science/math/sympow/default.nix     | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/science/math/singular/default.nix b/pkgs/applications/science/math/singular/default.nix
-index ee84ae440b30..6ec1c9a2b74e 100644
---- a/pkgs/applications/science/math/singular/default.nix
-+++ b/pkgs/applications/science/math/singular/default.nix
-@@ -7,6 +7,7 @@
- , getconf
- , flint3
- , ntl
-+, mpfr
- , cddlib
- , gfan
- , lrcalc
-@@ -15,8 +16,7 @@
- , latex2html
- , texinfo
- , texliveSmall
--, enableDocs ? !stdenv.isDarwin
--, enableGfanlib ? true
-+, enableDocs ? true
- }:
+diff --git a/pkgs/development/libraries/science/math/sympow/default.nix b/pkgs/development/libraries/science/math/sympow/default.nix
+index 91daf30686f8..57506785a721 100644
+--- a/pkgs/development/libraries/science/math/sympow/default.nix
++++ b/pkgs/development/libraries/science/math/sympow/default.nix
+@@ -59,10 +59,17 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-@@ -40,12 +40,11 @@ stdenv.mkDerivation rec {
-   };
+   # Example from the README as a sanity check.
+   doInstallCheck = true;
+-  installCheckPhase = ''
+-    export HOME=$TMPDIR
+-    "$out/bin/sympow" -sp 2p16 -curve "[1,2,3,4,5]" | grep '8.3705'
+-  '';
++  installCheckPhase =
++    ''
++      export HOME=$TMPDIR
++      "$out/bin/sympow" -curve "[1,2,3,4,5]" -moddeg | grep 'Modular Degree is 464'
++      echo "[1,-1,0,-79,289]" | "$out/bin/sympow" -analrank | grep ^"Analytic Rank is 4"
++      "$out/bin/sympow" -curve "[1,-1,0,-79,289]" -analrank | grep ^"Analytic Rank is 4"
++      "$out/bin/sympow" -curve "[0,1,1,-2,0]" -analrank | grep ^"Analytic Rank is 2"
++    ''
++    + lib.optionalString (!stdenv.isAarch64) ''
++      "$out/bin/sympow" -sp 2p16 -curve "[1,2,3,4,5]" | grep '8.3705'
++    '';
  
-   configureFlags = [
-+    "--enable-gfanlib"
-     "--with-ntl=${ntl}"
--    "--disable-pyobject-module"
-+    "--with-flint=${flint3}"
-   ] ++ lib.optionals enableDocs [
-     "--enable-doc-build"
--  ] ++ lib.optionals enableGfanlib [
--    "--enable-gfanlib"
-   ];
- 
-   prePatch = ''
-@@ -61,14 +60,15 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     # necessary
-     gmp
-+    flint3
-     # by upstream recommended but optional
-     ncurses
-     readline
-     ntl
--    flint3
-+    mpfr
-     lrcalc
-+    # for gfanlib
-     gfan
--  ] ++ lib.optionals enableGfanlib [
-     cddlib
-   ];
- 
-@@ -100,6 +100,8 @@ stdenv.mkDerivation rec {
-   doCheck = true; # very basic checks, does not test any libraries
- 
-   installPhase = ''
-+    # clean up any artefacts a previous non-sandboxed docbuild may have left behind
-+    rm /tmp/conic.log /tmp/conic.tex /tmp/tropicalcurve*.tex || true
-     make install
-   '' + lib.optionalString enableDocs ''
-     # Sage uses singular.info, which is not installed by default
-@@ -118,8 +120,8 @@ stdenv.mkDerivation rec {
-     "Buch/buch.lst"
-     "Plural/short.lst"
-     "Old/factor.tst"
--  ] ++ lib.optionals enableGfanlib [
-     # tests that require gfanlib
-+    # requires "DivRemIdU", a syzextra (undocumented) command
-     "Short/ok_s.lst"
-   ];
- 
+   meta = {
+     description = "Compute special values of symmetric power elliptic curve L-functions";

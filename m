@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/test-driver: provide a global timeout
-Date: Sun, 29 Oct 2023 16:21:10 +0000
-Message-ID: <262839.merged.1698596470@nixpkgs.nixlore.dev>
-In-Reply-To: <262839@nixpkgs.nixlore.dev>
-References: <262839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-stage-1: Support for user shells
+Date: Sun, 29 Oct 2023 17:22:48 +0000
+Message-ID: <262583.merged.1698600168@nixpkgs.nixlore.dev>
+In-Reply-To: <262583@nixpkgs.nixlore.dev>
+References: <262583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262839
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262583
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92fdbd284c262f3e478033e4b41029dc160b7812.
+Merged into master as 5cea7ee4527d3bbe2ba9675f9fb24c69d22c044d.

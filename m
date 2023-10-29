@@ -1,37 +1,30 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/matter-server: init
-Date: Sun, 29 Oct 2023 21:07:04 +0000
-Message-ID: <264087.rc1375512577@nixpkgs.nixlore.dev>
-In-Reply-To: <264087.patch.c0846f900a71@nixpkgs.nixlore.dev>
-References: <264087@nixpkgs.nixlore.dev> <264087.patch.c0846f900a71@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] (dlang-dfmt): (init at version v0.15.0)
+Date: Sun, 29 Oct 2023 21:15:50 +0000
+Message-ID: <264148.c1784227181@nixpkgs.nixlore.dev>
+In-Reply-To: <264148@nixpkgs.nixlore.dev>
+References: <264148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264087#discussion_r1375512577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264148#issuecomment-1784227181
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/matter-server.nix b/nixos/tests/matter-server.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +        output = machine.succeed("echo \"\" | ${pkgs.websocat}/bin/websocat ws://localhost:1234/ws")
-> +        machine.log(output)
-> +
-> +        with subtest("Check CHIP version \"${chipVersion}\" present in websocket message"):
-> +            assert '"sdk_version": "${chipVersion}"' in output
-> +
-> +        with subtest("Check fabric ID propagates to server"):
-> +            assert '"fabric_id": 7654' in output
+I believe it has to do with this line:
 
-nested subtests for only a single assert seems overkill. Let's just add the message to the assert itself?
-
-```suggestion
-        assert '"sdk_version": "${chipVersion}"' in output, (
-          "CHIP version \"${chipVersion}\" not present in websocket message"
-        )
-
-        assert '"fabric_id": 7654' in output, (
-            "fabric_id not propagated to server"
-        )
+```nix
+with (import ./mkDub.nix { inherit dcompiler; });
 ```
+
+There's this function called `callPackage` that we use to import files. Among the other magic things it does (e.g. make it overridable), one very iconic feature is the ability to inspect your function and fill out the arguments using the attributes in `pkgs`.
+
+However, when you do a simple `import` and only provide `dcompiler`, nix complains that you haven't provided the `lib` argument (and neither of the other arguments). If you swap it out with this, it will probably resolve:
+
+```nix
+with (callPackage ./mkDub.nix { inherit dcompiler; });
+```
+
+- https://nixos.org/guides/nix-pills/callpackage-design-pattern.html
+- https://summer.nixos.org/blog/callpackage-a-tool-for-the-lazy/

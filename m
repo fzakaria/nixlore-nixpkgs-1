@@ -1,19 +1,17 @@
-From: "tu-maurice" <tu-maurice@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fishnet: 2.5.1 -> 2.7.1
-Date: Sun, 29 Oct 2023 18:58:10 +0000
-Message-ID: <263247.r1703021253@nixpkgs.nixlore.dev>
-In-Reply-To: <263247@nixpkgs.nixlore.dev>
-References: <263247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] Replace simple activationScripts
+Date: Sun, 29 Oct 2023 19:26:18 +0000
+Message-ID: <263203.c1784203497@nixpkgs.nixlore.dev>
+In-Reply-To: <263203@nixpkgs.nixlore.dev>
+References: <263203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263247#pullrequestreview-1703021253
-X-GitHub-Login: tu-maurice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263203#issuecomment-1784203497
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Reverting in https://github.com/NixOS/nixpkgs/pull/264200
 
-Looks good to me. Ran it a few hours without issue.
-
-Reviewed-by: tu-maurice <tu-maurice@users.noreply.github.com>
+Thank you for taking the time to only revert the offending commit!

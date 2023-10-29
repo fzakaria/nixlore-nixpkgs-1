@@ -1,40 +1,39 @@
 From: "Julian Stecklina" <js@alien8.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/15] openldap: use systemdLibs instead of systemdMinimal
-Date: Sun, 29 Oct 2023 12:15:26 +0000
-Message-ID: <264163.patch.99a1dd96b160@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/15] eois-installer: use systemdLibs instead of systemdMinimal
+Date: Sun, 29 Oct 2023 12:15:27 +0000
+Message-ID: <264163.patch.14b52272ae19@nixpkgs.nixlore.dev>
 In-Reply-To: <264163@nixpkgs.nixlore.dev>
 References: <264163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264163/commits/99a1dd96b16036dd3d65f1980f71761bc09d5570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264163/commits/14b52272ae1988a223c8283a063c18ead4c85ef2
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/openldap/default.nix | 4 ++--
+ pkgs/applications/misc/eos-installer/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/openldap/default.nix b/pkgs/development/libraries/openldap/default.nix
-index 277d3008bf2a..2a088d773513 100644
---- a/pkgs/development/libraries/openldap/default.nix
-+++ b/pkgs/development/libraries/openldap/default.nix
-@@ -8,7 +8,7 @@
- , libsodium
- , libtool
- , openssl
--, systemdMinimal
-+, systemdLibs
- , libxcrypt
+diff --git a/pkgs/applications/misc/eos-installer/default.nix b/pkgs/applications/misc/eos-installer/default.nix
+index 67e6b2bc97ad..267546c42f85 100644
+--- a/pkgs/applications/misc/eos-installer/default.nix
++++ b/pkgs/applications/misc/eos-installer/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, fetchFromGitHub, writeText
+ , glib, meson, ninja, pkg-config, python3
+-, coreutils, gnome-desktop, gnupg, gtk3, systemdMinimal, udisks
++, coreutils, gnome-desktop, gnupg, gtk3, systemdLibs, udisks
+ }:
  
- # passthru
-@@ -49,7 +49,7 @@ stdenv.mkDerivation rec {
-     openssl
-   ] ++ lib.optionals (stdenv.isLinux) [
-     libxcrypt # causes linking issues on *-darwin
--    systemdMinimal
-+    systemdLibs
+ stdenv.mkDerivation rec {
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [
+     glib gnupg meson ninja pkg-config python3
    ];
+-  buildInputs = [ gnome-desktop gtk3 systemdMinimal udisks ];
++  buildInputs = [ gnome-desktop gtk3 systemdLibs udisks ];
  
-   preConfigure = lib.optionalString (lib.versionAtLeast stdenv.hostPlatform.darwinMinVersion "11") ''
+   preConfigure = ''
+     patchShebangs tests

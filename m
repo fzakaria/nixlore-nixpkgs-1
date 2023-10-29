@@ -1,88 +1,45 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresql_jit: fix build
-Date: Sun, 29 Oct 2023 22:58:21 +0000
-Message-ID: <264253.patch.8fbd381b8a46@nixpkgs.nixlore.dev>
-In-Reply-To: <264253@nixpkgs.nixlore.dev>
-References: <264253@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.vaderSentiment: init at 3.3.2
+Date: Sun, 29 Oct 2023 22:59:21 +0000
+Message-ID: <264254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264253/commits/8fbd381b8a46988b8e183a3fdd56091b07f26d3a
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264254
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failing Hydra build: https://hydra.nixos.org/build/239477682/nixlog/1
+## Description of changes
 
-This got fixed upstream already in the release branches, applying the
-patches here solves the issue.
+Closes https://github.com/NixOS/nixpkgs/issues/262828
 
-This skips v11 since there's no patch available and it will be dropped
-soon anyways[1].
+The name is capitalized the same as the Pypi package.
+(There is a fork of the project with the `vader-sentiment` name on Pypi which is not the main one)
 
-[1] #264250
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/servers/sql/postgresql/default.nix | 36 ++++++++++++++++++++++---
- 1 file changed, 33 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-index 6bf881d52815..448715171e41 100644
---- a/pkgs/servers/sql/postgresql/default.nix
-+++ b/pkgs/servers/sql/postgresql/default.nix
-@@ -37,6 +37,8 @@ let
-     pname = "postgresql";
- 
-     stdenv' = if jitSupport then llvmPackages.stdenv else stdenv;
-+
-+    majorVersion = lib.versions.major version;
-   in stdenv'.mkDerivation (finalAttrs: {
-     inherit pname version;
- 
-@@ -110,8 +112,36 @@ let
-         src = ./locale-binary-path.patch;
-         locale = "${if stdenv.isDarwin then darwin.adv_cmds else lib.getBin stdenv.cc.libc}/bin/locale";
-       })
--
--    ] ++ lib.optionals stdenv'.hostPlatform.isMusl (
-+    ] ++ (let
-+      llvmJITPatches = {
-+        "12" = {
-+          rev = "15ddc9725eb73d97a16652c7c90d993302773544";
-+          hash = "sha256-3dsaN/YTmc9JfIO/eXTr6tUqxMXHih58yhhtCW6Cz4E=";
-+        };
-+        "13" = {
-+          rev = "f28956b239f19858e7c429d3065678ce79c5104b";
-+          hash = "sha256-C31RF6sPYr0iSmGBjKWIq9oPMpLkZ1FIkPGhGANJecU=";
-+        };
-+        "14" = {
-+          rev = "82d9a782a29633a7d2c8c0785e4162a46f93d23b";
-+          hash = "sha256-qDStZ2fQyTnng3sjf502aNLIsqRsa59bpaZLY3cE2BY=";
-+        };
-+        "15" = {
-+          rev = "eed1feb3fee1a558b67b04cbd709f31142f071d5";
-+          hash = "sha256-IflqFi93Pyr/VfgS+jMdI/lYu4ISrgVlInWKueYqpZc=";
-+        };
-+        "16" = {
-+          rev = "74d19ec096dfbda5782e62892de7e86a104f8265";
-+          hash = "sha256-VB1Uc5waS8u5LjtvjLfeZcrHPSxmP2PyRVpMhK9+Xgc=";
-+        };
-+      };
-+    in lib.optional
-+      (jitSupport && llvmJITPatches?${majorVersion})
-+      (fetchpatch {
-+        url = "https://github.com/postgres/postgres/commit/${llvmJITPatches.${majorVersion}.rev}.patch";
-+        inherit (llvmJITPatches.${majorVersion}) hash;
-+      })
-+    ) ++ lib.optionals stdenv'.hostPlatform.isMusl (
-       let
-         self = {
-           "12" = {
-@@ -151,7 +181,7 @@ let
-           };
-         };
- 
--        patchesForVersion = self.${lib.versions.major version} or (throw "no musl patches for postgresql ${version}");
-+        patchesForVersion = self.${majorVersion} or (throw "no musl patches for postgresql ${version}");
-       in
-         lib.attrValues patchesForVersion
-     ) ++ lib.optionals stdenv'.isLinux  [
+GitHub: https://github.com/NixOS/nixpkgs/pull/264254
+base-commit: 800965ce8c3d8d7abb91267886f6b43e37f2bf18

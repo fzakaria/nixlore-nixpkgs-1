@@ -1,59 +1,76 @@
 From: "Guillaume DELVIT" <guiguid@free.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] netdata: add systemd-journal plugin
-Date: Sun, 29 Oct 2023 20:53:13 +0000
-Message-ID: <264234.patch.7d517bfb76d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/services/netdata: add systemd-journald plugin as a privileged wrapper
+Date: Sun, 29 Oct 2023 20:53:14 +0000
+Message-ID: <264234.patch.043522789b99@nixpkgs.nixlore.dev>
 In-Reply-To: <264234@nixpkgs.nixlore.dev>
 References: <264234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264234/commits/7d517bfb76d71fa662228f99fae536f86d602b38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264234/commits/043522789b997c51b9eb2de84add68896f917860
 X-GitHub-Login: guiguid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://learn.netdata.cloud/docs/logs/systemd-journal/
----
- pkgs/tools/system/netdata/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+need acces to
 
-diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
-index 3c48c53bf90c..44230181dce6 100644
---- a/pkgs/tools/system/netdata/default.nix
-+++ b/pkgs/tools/system/netdata/default.nix
-@@ -13,6 +13,7 @@
- , withConnPubSub ? false, google-cloud-cpp, grpc
- , withConnPrometheus ? false, snappy
- , withSsl ? true, openssl
-+, withSystemdJournal ? (!stdenv.isDarwin), systemd
- , withDebug ? false
- }:
+    Kernel Logs (dmesg):
+        Capability: CAP_SYSLOG
+        Description: This capability allows the program to read kernel logs using the dmesg command or by reading the /dev/kmsg file.
+
+    System Logs (e.g., /var/log/syslog):
+        Capability: CAP_DAC_READ_SEARCH
+        Description: This capability allows the program to read system logs located in directories such as /var/log/.
+
+    User Logs (e.g., /var/log/auth.log):
+        Capability: CAP_DAC_READ_SEARCH
+        Description: This capability allows the program to read user logs located in directories such as /var/log/.
+---
+ nixos/modules/services/monitoring/netdata.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
+index 3833418b5add..de0e044453ee 100644
+--- a/nixos/modules/services/monitoring/netdata.nix
++++ b/nixos/modules/services/monitoring/netdata.nix
+@@ -12,6 +12,7 @@ let
+     ln -s /run/wrappers/bin/perf.plugin $out/libexec/netdata/plugins.d/perf.plugin
+     ln -s /run/wrappers/bin/slabinfo.plugin $out/libexec/netdata/plugins.d/slabinfo.plugin
+     ln -s /run/wrappers/bin/freeipmi.plugin $out/libexec/netdata/plugins.d/freeipmi.plugin
++    ln -s /run/wrappers/bin/systemd-journal.plugin $out/libexec/netdata/plugins.d/systemd-journal.plugin
+   '';
  
-@@ -52,6 +53,7 @@ stdenv.mkDerivation rec {
-     ++ lib.optionals withConnPubSub [ google-cloud-cpp grpc ]
-     ++ lib.optionals withConnPrometheus [ snappy ]
-     ++ lib.optionals (withCloud || withConnPrometheus) [ protobuf ]
-+    ++ lib.optionals withSystemdJournal [ systemd ]
-     ++ lib.optionals withSsl [ openssl ];
+   plugins = [
+@@ -254,7 +255,7 @@ in {
+         # Capabilities
+         CapabilityBoundingSet = [
+           "CAP_DAC_OVERRIDE"      # is required for freeipmi and slabinfo plugins
+-          "CAP_DAC_READ_SEARCH"   # is required for apps plugin
++          "CAP_DAC_READ_SEARCH"   # is required for apps and systemd-journal plugin
+           "CAP_FOWNER"            # is required for freeipmi plugin
+           "CAP_SETPCAP"           # is required for apps, perf and slabinfo plugins
+           "CAP_SYS_ADMIN"         # is required for perf plugin
+@@ -263,6 +264,7 @@ in {
+           "CAP_NET_RAW"           # is required for fping app
+           "CAP_SYS_CHROOT"        # is required for cgroups plugin
+           "CAP_SETUID"            # is required for cgroups and cgroups-network plugins
++          "CAP_SYSLOG"            # is required for systemd-journal plugin
+         ];
+         # Sandboxing
+         ProtectSystem = "full";
+@@ -318,6 +320,14 @@ in {
+         permissions = "u+rx,g+x,o-rwx";
+       };
  
-   patches = [
-@@ -93,6 +95,10 @@ stdenv.mkDerivation rec {
-        $out/libexec/netdata/plugins.d/perf.plugin.org
-     mv $out/libexec/netdata/plugins.d/slabinfo.plugin \
-        $out/libexec/netdata/plugins.d/slabinfo.plugin.org
-+    ${lib.optionalString withSystemdJournal ''
-+      mv $out/libexec/netdata/plugins.d/systemd-journal.plugin \
-+         $out/libexec/netdata/plugins.d/systemd-journal.plugin.org
-+    ''}
-     ${lib.optionalString withIpmi ''
-       mv $out/libexec/netdata/plugins.d/freeipmi.plugin \
-          $out/libexec/netdata/plugins.d/freeipmi.plugin.org
-@@ -109,6 +115,8 @@ stdenv.mkDerivation rec {
-     "--sysconfdir=/etc"
-     "--disable-ebpf"
-     "--with-jemalloc=${jemalloc}"
-+  ] ++ lib.optionals (withSystemdJournal) [
-+    "--enable-plugin-systemd-journal"
-   ] ++ lib.optionals (!withDBengine) [
-     "--disable-dbengine"
-   ] ++ lib.optionals (!withCloud) [
++      "systemd-journal.plugin" = {
++        source = "${cfg.package}/libexec/netdata/plugins.d/systemd-journal.plugin.org";
++        capabilities = "cap_dac_read_search,cap_syslog+ep";
++        owner = cfg.user;
++        group = cfg.group;
++        permissions = "u+rx,g+x,o-rwx";
++      };
++
+       "slabinfo.plugin" = {
+         source = "${cfg.package}/libexec/netdata/plugins.d/slabinfo.plugin.org";
+         capabilities = "cap_dac_override+ep";

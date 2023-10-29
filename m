@@ -1,36 +1,28 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/test-driver: provide a global timeout
-Date: Sun, 29 Oct 2023 12:20:39 +0000
-Message-ID: <262839.rc1375426890@nixpkgs.nixlore.dev>
-In-Reply-To: <262839.rc1375378456@nixpkgs.nixlore.dev>
-References: <262839@nixpkgs.nixlore.dev> <262839.rc1375378456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] feat: Add catchuptvandmore and dependencies
+Date: Sun, 29 Oct 2023 15:15:39 +0000
+Message-ID: <262693.c1784140878@nixpkgs.nixlore.dev>
+In-Reply-To: <262693@nixpkgs.nixlore.dev>
+References: <262693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262839#discussion_r1375426890
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262693#issuecomment-1784140878
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/test_driver/driver.py b/nixos/lib/test-driver/test_driver/driver.py
-> @@ -161,6 +172,12 @@ def join_all(self) -> None:
-> [...]
->              for machine in self.machines:
->                  machine.wait_for_shutdown()
-> +            self.race_timer.cancel()
-> +
-> +    def terminate_test(self) -> None:
-> +        with rootlog.nested("timeout reached; test termination..."):
-> +            for machine in self.machines:
-> +                machine.release()
+errors encountered:
+- `Error Contents: module 'kodi_six.xbmc' has no attribute 'translatePath'` - looks like the addon needs updating perhaps?
+- `2023-10-29 11:05:39.290 T:1259724   error <general>: GetDirectory - Error getting plugin://plugin.video.catchuptvandmore/resources/lib/channels/ch/srgssr/list_sub_categories/?_pickle_=8004956f000000000000007d94288c075f7469746c655f948c06436f6d656479948c076974656d5f6964948c03737266948c0c63617465676f72795f75726e948c3575726e3a7372663a746f7069633a74763a65353230383066632d663336622d343831652d393535662d30373162366338643664633394752e` looks to me like the menu structure doesn't match the website... so again an issue with the addon
+- `2023-10-29 11:09:58.479 T:1265861   error <general>: [Catch-up-TV-&-More.support] list indices must be integers or slices, not str` - definitely an issue with the addon
+- `2023-10-29 11:11:07.540 T:1266868   error <general>: [Catch-up-TV-&-More.support] 'in <string>' requires string as left operand, not NoneType` - addon
+- `2023-10-29 11:11:47.471 T:1267475   error <general>: [Catch-up-TV-&-More.support] 'url'` - addon
+- `2023-10-29 11:13:10.962 T:1270956   error <general>: [Catch-up-TV-&-More.support] ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))` - looks to be that the video might not be available, or just a connection issue with the provider
 
-For non-interactive usecase, this is exactly what we want, I would say.
-For interactive usecase, well… it was ruled out of scope from the get-go and I would argue that timeout should be disabled in the interactive usecase.
+---
 
-Using `sys.exit` is impossible because there's no way we can propagate the `threading.Timer` exception back to the main thread.
+i was able to start a bunch of videos from a number of countries, though i ran into a ton of issues... all of which seemed to be from the addon itself
+i did not run into any widevine issue at all :man_shrugging:
 
-We would need our own way to control error handling and offer a chance to terminate gracefully, I would expect this would require some serious back'n'forth in the code to achieve this, including running the test script on its own thread and having the main thread as a manager.
-
-AFAIK, out of process resources should still be killed in interactive because they are spawned off from a unique hierarchy (the interactive runner).
-
-So… I would argue this is as good as we can go without investing much more time, which I am afraid I won't be able to commit to this in particular.
+have you ever used this addon before? it doesn't seem well maintained...

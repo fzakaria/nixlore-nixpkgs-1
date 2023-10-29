@@ -1,44 +1,42 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] karmor: 0.14 -> 0.14.2
-Date: Sun, 29 Oct 2023 06:59:58 +0000
-Message-ID: <264112@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] karmor: 0.14 -> 0.14.2
+Date: Sun, 29 Oct 2023 06:59:59 +0000
+Message-ID: <264112.patch.726ca9bdb939@nixpkgs.nixlore.dev>
+In-Reply-To: <264112@nixpkgs.nixlore.dev>
+References: <264112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264112/commits/726ca9bdb9392d827c58d00f3bff3c2dc59e1766
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/kubearmor/kubearmor-client/releases/tag/v0.14.2
-
-https://github.com/kubearmor/kubearmor-client/compare/v0.14...v0.14.2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264112
-base-commit: 6dd28903028f0c12f2714cfb85a54779183adacd
+ pkgs/applications/networking/cluster/karmor/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/karmor/default.nix b/pkgs/applications/networking/cluster/karmor/default.nix
+index ae15ac80259e..e4bd3be1e78e 100644
+--- a/pkgs/applications/networking/cluster/karmor/default.nix
++++ b/pkgs/applications/networking/cluster/karmor/default.nix
+@@ -8,16 +8,16 @@
+ 
+ buildGoModule rec {
+   pname = "karmor";
+-  version = "0.14";
++  version = "0.14.2";
+ 
+   src = fetchFromGitHub {
+     owner = "kubearmor";
+     repo = "kubearmor-client";
+     rev = "v${version}";
+-    hash = "sha256-5o2bIjO9eF+NDAAhVssHJXmKE/eTHMuEwz4F48OBKaE=";
++    hash = "sha256-SHijhYZyvaBkRVt0BO37OXEjaDGUIeO+PfrmUqPJf/M=";
+   };
+ 
+-  vendorHash = "sha256-e7VLDipadGa/Zzss2jgj0fyCKr92Sq2urshnFob4SSE=";
++  vendorHash = "sha256-fxbyAd2NaU1WQCPE+Feb1mrz6dzwCyZqanm+wfBL/IE=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 

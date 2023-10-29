@@ -1,73 +1,57 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "ShalokShalom" <ShalokShalom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wayland-proxy-virtwl: unstable-2023-08-13 -> unstable-2023-10-27
-Date: Sun, 29 Oct 2023 11:53:40 +0000
-Message-ID: <264161.patch.52510ff94391@nixpkgs.nixlore.dev>
-In-Reply-To: <264161@nixpkgs.nixlore.dev>
-References: <264161@nixpkgs.nixlore.dev>
+Subject: Dolphin - Menubar setting
+Date: Sun, 29 Oct 2023 11:55:28 +0000
+Message-ID: <264162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264161/commits/52510ff94391f3f4f8f1b0b44f4e8590605b16e1
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264162
+X-GitHub-Login: ShalokShalom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/wayland/wayland-proxy-virtwl/default.nix | 11 +++++------
- pkgs/top-level/all-packages.nix                     |  4 +++-
- 2 files changed, 8 insertions(+), 7 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/tools/wayland/wayland-proxy-virtwl/default.nix b/pkgs/tools/wayland/wayland-proxy-virtwl/default.nix
-index 25123ec9b244..4e829d1e0b66 100644
---- a/pkgs/tools/wayland/wayland-proxy-virtwl/default.nix
-+++ b/pkgs/tools/wayland/wayland-proxy-virtwl/default.nix
-@@ -8,17 +8,16 @@
- 
- ocamlPackages.buildDunePackage rec {
-   pname = "wayland-proxy-virtwl";
--  version = "unstable-2023-08-13";
-+  version = "unstable-2023-10-27";
- 
-   src = fetchFromGitHub {
-     owner = "talex5";
-     repo = pname;
--    rev = "050c49a377808105b895e81e7e498f35cc151e58";
--    sha256 = "sha256-6YJv3CCED6LUSPFwYQyHUFkkvOWZGPNHVzw60b5F8+c=";
-+    rev = "cc9548c4980ff33f86d5645ce337a79bf95d6139";
-+    sha256 = "sha256-aAqbPslTu+RLQPKPJQH2iYjcI8/De2WPk5nHULdfocU=";
-   };
- 
--  minimalOCamlVersion = "4.12";
--  duneVersion = "3";
-+  minimalOCamlVersion = "5.0";
- 
-   nativeBuildInputs = [
-     pkg-config
-@@ -26,11 +25,11 @@ ocamlPackages.buildDunePackage rec {
- 
-   buildInputs = [ libdrm ] ++ (with ocamlPackages; [
-     dune-configurator
-+    eio_main
-     ppx_cstruct
-     wayland
-     cmdliner
-     logs
--    cstruct-lwt
-     ppx_cstruct
-   ]);
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7c53be487167..78b911aade5f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4796,7 +4796,9 @@ with pkgs;
- 
-   wayland-utils = callPackage ../tools/wayland/wayland-utils { };
- 
--  wayland-proxy-virtwl = callPackage ../tools/wayland/wayland-proxy-virtwl { };
-+  wayland-proxy-virtwl = callPackage ../tools/wayland/wayland-proxy-virtwl {
-+    ocamlPackages = ocaml-ng.ocamlPackages_5_0;
-+  };
- 
-   waylogout = callPackage ../tools/wayland/waylogout { };
- 
+Tracking another issue, I discovered that the dolphinrc setting for menubar is off: 
+
+![Screenshot_20231029_121443](https://github.com/pjones/plasma-manager/assets/6344099/bd8c087e-bd8c-4135-b796-922a47c78368)
+
+As you see, does it comes without a [category] and sits lonely on top for some reason. 
+This breaks rc2nix, as an example. 
+
+When I remove that line, and then trigger the insertion by Dolphin itself (by setting the option there at the GUI) it does insert correctly:
+
+![Screenshot_20231029_124655](https://github.com/NixOS/nixpkgs/assets/6344099/cd2193d0-0baf-437d-9a68-bc1a36280b61)
+
+There seems to be no custom patch, so I am questioning if this is an upstream issue. 
+I had not found a report on that, and Garuda does not come with this issue. 
+
+
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. install vanilla NixOS from live media
+2. look into /.config/dolphinrc
+
+### Expected behavior
+MenuBar=disabled should be located below [MainWindow] 
+It is actually located at the first line, without a [Category] tag.
+
+### Notify maintainers
+
+@ttuegel 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.57, NixOS, 23.05 (Stoat), 23.05.4335.898cb2064b6e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.5`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/264162

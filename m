@@ -1,13 +1,13 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] treewide: rewrite stateVersion docs (again), clean up some stateVersion usages (again)
-Date: Sun, 29 Oct 2023 11:53:18 +0000
-Message-ID: <263744.rc1375422316@nixpkgs.nixlore.dev>
+Date: Sun, 29 Oct 2023 11:55:25 +0000
+Message-ID: <263744.rc1375422655@nixpkgs.nixlore.dev>
 In-Reply-To: <263744.rc1375422198@nixpkgs.nixlore.dev>
 References: <263744@nixpkgs.nixlore.dev> <263744.rc1375422198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263744#discussion_r1375422316
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263744#discussion_r1375422655
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        # Most users should NEVER change this value after the initial install, for any reason,
 > +        # even if you've upgraded your system.
 
-It applies to either, though?
+It does, but I keep seeing people think "but release upgrades are special, right?", so I think it's best to avoid that misunderstanding. Also, given the values this option takes, people shouldn't think they needed to change it for normal updates anyway, after all, what would they be changing it to in that case?

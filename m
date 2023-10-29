@@ -1,46 +1,37 @@
-From: "mrtnvgr" <mrtnvgr@users.noreply.github.com>
+From: "mrtnvgr" <root@unixis.fun>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libvterm-neovim: 0.3.2 -> 0.3.3
-Date: Sun, 29 Oct 2023 04:22:45 +0000
-Message-ID: <264096@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libvterm-neovim: 0.3.2 -> 0.3.3
+Date: Sun, 29 Oct 2023 04:22:46 +0000
+Message-ID: <264096.patch.2e5606745539@nixpkgs.nixlore.dev>
+In-Reply-To: <264096@nixpkgs.nixlore.dev>
+References: <264096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264096/commits/2e5606745539e05e426d4b72c5cb612d234c73a4
 X-GitHub-Login: mrtnvgr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR updates `libvterm-neovim` package to 0.3.3 version.
-
-Previous [source link](http://www.leonerd.org.uk/code/libvterm/) does not contain new version of this package.
-
-Closes nix-community/neovim-nightly-overlay#332
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264096
-base-commit: 1ca64d6d366bda303147074561e89c615cbfc136
+ pkgs/development/libraries/libvterm-neovim/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/libvterm-neovim/default.nix b/pkgs/development/libraries/libvterm-neovim/default.nix
+index 27ce41d20f62..d461e42fbf7b 100644
+--- a/pkgs/development/libraries/libvterm-neovim/default.nix
++++ b/pkgs/development/libraries/libvterm-neovim/default.nix
+@@ -8,11 +8,11 @@
+ stdenv.mkDerivation rec {
+   pname = "libvterm-neovim";
+   # Releases are not tagged, look at commit history to find latest release
+-  version = "0.3.2";
++  version = "0.3.3";
+ 
+   src = fetchurl {
+-    url = "https://www.leonerd.org.uk/code/libvterm/libvterm-${version}.tar.gz";
+-    sha256 = "sha256-ketQiAafTm7atp4UxCEvbaAZLmVpWVbcBIAWoNq4vPY=";
++    url = "https://launchpad.net/libvterm/trunk/v0.3/+download/libvterm-${version}.tar.gz";
++    sha256 = "1q16fbznm54p24hqvw8c9v3347apk86ybsxyghsbsa11vm1ny589";
+   };
+ 
+   nativeBuildInputs = [ perl libtool ];

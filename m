@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] treewide: rewrite stateVersion docs (again), clean up some stateVersion usages (again)
-Date: Sun, 29 Oct 2023 11:46:39 +0000
-Message-ID: <263744.c1784079924@nixpkgs.nixlore.dev>
-In-Reply-To: <263744@nixpkgs.nixlore.dev>
-References: <263744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tests/netdata: fix test after upgrade to 1.43.0
+Date: Sun, 29 Oct 2023 11:48:27 +0000
+Message-ID: <263977.r1702945946@nixpkgs.nixlore.dev>
+In-Reply-To: <263977@nixpkgs.nixlore.dev>
+References: <263977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263744#issuecomment-1784079924
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263977#pullrequestreview-1702945946
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not scary enough, IMO.
+Approved.
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>

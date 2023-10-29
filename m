@@ -1,45 +1,19 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] chezmoi: 2.40.3 -> 2.40.4
-Date: Sun, 29 Oct 2023 14:24:35 +0000
-Message-ID: <264176.patch.22c601148eb2@nixpkgs.nixlore.dev>
-In-Reply-To: <264176@nixpkgs.nixlore.dev>
-References: <264176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] maintainers: add NewDawn0
+Date: Sun, 29 Oct 2023 14:28:17 +0000
+Message-ID: <264174.c1784129414@nixpkgs.nixlore.dev>
+In-Reply-To: <264174@nixpkgs.nixlore.dev>
+References: <264174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264176/commits/22c601148eb296a0d19e285d6a46e0b404f22834
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264174#issuecomment-1784129414
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/twpayne/chezmoi/compare/v2.40.3...v2.40.4
-
-Changelog: https://github.com/twpayne/chezmoi/releases/tag/v2.40.4
----
- pkgs/tools/misc/chezmoi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/misc/chezmoi/default.nix b/pkgs/tools/misc/chezmoi/default.nix
-index 5c8e03e23291..88812357a9c0 100644
---- a/pkgs/tools/misc/chezmoi/default.nix
-+++ b/pkgs/tools/misc/chezmoi/default.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "chezmoi";
--  version = "2.40.3";
-+  version = "2.40.4";
- 
-   src = fetchFromGitHub {
-     owner = "twpayne";
-     repo = "chezmoi";
-     rev = "v${version}";
--    hash = "sha256-J5U2rYG6pTl6cYXxBkLJqG5fv7KNO6ZMlI7PCMI4GXI=";
-+    hash = "sha256-PtIT2PS88jkX/ERHYKRwhvCnCnlAP0lM0FDv74zi32M=";
-   };
- 
--  vendorHash = "sha256-iNPV+ZLrT9DjAyrR3eYDrAxzYBe+4LLD9XXotTzMdRc=";
-+  vendorHash = "sha256-O9Ywq8LunS/0yBX9p9M2mzm+auvX1ynYaAY4EoBaE94=";
- 
-   doCheck = false;
- 
+Hi, welcome to nixpkgs!
+What package do you want to maintain?
+Could you please commit this with the same PR as the addition or change to that package?
+If you are not ready to maintain it yet, I would appreciate it if you would add the maintainer again when you are ready.
+Thanks.

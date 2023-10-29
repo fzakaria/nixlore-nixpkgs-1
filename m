@@ -1,18 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freetube: use current Electron
-Date: Sun, 29 Oct 2023 09:33:35 +0000
-Message-ID: <264134.c1784047288@nixpkgs.nixlore.dev>
-In-Reply-To: <264134@nixpkgs.nixlore.dev>
-References: <264134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd domainname unit - use nix store path of `net tools` for `domainname`
+Date: Sun, 29 Oct 2023 09:35:00 +0000
+Message-ID: <264082.r1702925528@nixpkgs.nixlore.dev>
+In-Reply-To: <264082@nixpkgs.nixlore.dev>
+References: <264082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264134#issuecomment-1784047288
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264082#pullrequestreview-1702925528
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dscottboggs  greetings !
-can you please update commit message and PR title to match contribution guidelines https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+Approved.
 
-also, is it possible not pining electron and just use latest ? I am not that across breakages in electron land
+Reviewed-by: nikstur <nikstur@users.noreply.github.com>

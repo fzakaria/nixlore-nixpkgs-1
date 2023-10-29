@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc: update r-b issue template
-Date: Sun, 29 Oct 2023 09:48:00 +0000
-Message-ID: <263993.rc1375403691@nixpkgs.nixlore.dev>
+Date: Sun, 29 Oct 2023 09:49:25 +0000
+Message-ID: <263993.rc1375403909@nixpkgs.nixlore.dev>
 In-Reply-To: <263993.rc1375402538@nixpkgs.nixlore.dev>
 References: <263993@nixpkgs.nixlore.dev> <263993.rc1375402538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263993#discussion_r1375403691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263993#discussion_r1375403909
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,9 @@ Content-Transfer-Encoding: 8bit
 > 
 > +In the following steps, replace `<package>` with the canonical name of the package.
 
-But that's precisely the instruction, is it missing something?
+Something like this:
+```
+<!-- Dear reporter, replace <package> with the canonical name of the package
+you create this issue for. -->
+```
+On top of the issue ?

@@ -1,40 +1,49 @@
 From: "Julian Stecklina" <js@alien8.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/15] partition-manager: use systemd instead of systemdMinimal
-Date: Sun, 29 Oct 2023 12:15:28 +0000
-Message-ID: <264163.patch.3fde2707926d@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/15] xdg-desktop-portal: use systemd instead of systemdMinimal
+Date: Sun, 29 Oct 2023 12:15:29 +0000
+Message-ID: <264163.patch.e08025b5a239@nixpkgs.nixlore.dev>
 In-Reply-To: <264163@nixpkgs.nixlore.dev>
 References: <264163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264163/commits/3fde2707926d44a304bc9099c947c9b0e8cf0079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264163/commits/e08025b5a239467c5de365645e223689a8c28cc4
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/partition-manager/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/xdg-desktop-portal/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/partition-manager/default.nix b/pkgs/tools/misc/partition-manager/default.nix
-index 6fdc0e32bea6..8adc898ffb68 100644
---- a/pkgs/tools/misc/partition-manager/default.nix
-+++ b/pkgs/tools/misc/partition-manager/default.nix
-@@ -13,7 +13,7 @@
- , lvm2
- , mdadm
- , smartmontools
+diff --git a/pkgs/development/libraries/xdg-desktop-portal/default.nix b/pkgs/development/libraries/xdg-desktop-portal/default.nix
+index 2cadab4a6742..ee20b819eec0 100644
+--- a/pkgs/development/libraries/xdg-desktop-portal/default.nix
++++ b/pkgs/development/libraries/xdg-desktop-portal/default.nix
+@@ -6,7 +6,7 @@
+ , flatpak
+ , fuse3
+ , bubblewrap
 -, systemdMinimal
 +, systemd
- , util-linux
- , btrfs-progs
- , dosfstools
-@@ -42,7 +42,7 @@ let
-     lvm2
-     mdadm
-     smartmontools
--    systemdMinimal
-+    systemd
-     util-linux
+ , geoclue2
+ , glib
+ , gsettings-desktop-schemas
+@@ -61,13 +61,16 @@ stdenv.mkDerivation (finalAttrs: {
+     flatpak
+     fuse3
+     bubblewrap
+-    systemdMinimal # libsystemd
+     glib
+     gsettings-desktop-schemas
+     json-glib
+     libportal
+     pipewire
  
-     btrfs-progs
++    # For libsystemd. We could use systemdLibs, but systemd is already
++    # in the closure due to dbus.
++    systemd
++
+     # For icon validator
+     gdk-pixbuf
+     librsvg

@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "folliehiyuki" <folliehiyuki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] greetd.gtkgreet: 0.7 -> 0.8
-Date: Sun, 29 Oct 2023 09:47:06 +0000
-Message-ID: <264140.patch.ea702e25db5b@nixpkgs.nixlore.dev>
-In-Reply-To: <264140@nixpkgs.nixlore.dev>
-References: <264140@nixpkgs.nixlore.dev>
+Subject: Package request: codelldb (standalone binary)
+Date: Sun, 29 Oct 2023 09:50:43 +0000
+Message-ID: <264141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264140/commits/ea702e25db5be8a3f529f7d3a5aea7688b3e9a85
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264141
+X-GitHub-Login: folliehiyuki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/display-managers/greetd/gtkgreet.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/applications/display-managers/greetd/gtkgreet.nix b/pkgs/applications/display-managers/greetd/gtkgreet.nix
-index cc78e8758489..674257e8526e 100644
---- a/pkgs/applications/display-managers/greetd/gtkgreet.nix
-+++ b/pkgs/applications/display-managers/greetd/gtkgreet.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gtkgreet";
--  version = "0.7";
-+  version = "0.8";
- 
-   src = fetchFromSourcehut {
-     owner = "~kennylevinsen";
-     repo = pname;
-     rev = version;
--    sha256 = "ms+2FdtzzNlmlzNxFhu4cpX5H+5H+9ZOtZ0p8uVA3lo=";
-+    sha256 = "sha256-GKBYql0hzqB6uY87SsAqHwf3qLAr7xznMnAjRtP4HS8=";
-   };
- 
-   nativeBuildInputs = [
+Debugger program for Rust/C/C++ and others.
+
+**Metadata**
+
+* source URL: https://github.com/vadimcn/codelldb
+* license: mit
+* platforms: linux, darwin (both x86_64 and aarch64)
+
+**Additional context**
+
+We have [vscode-extensions.vadimcn.vscode-lldb](https://search.nixos.org/packages?channel=unstable&show=vscode-extensions.vadimcn.vscode-lldb&from=0&size=50&sort=relevance&type=packages&query=lldb) in nixpkgs, but it is more suited to be used within VSCode. I'd like to have only `codelldb` binary installed and exposed to PATH, as I use another editor with DAP supported for my programming need.
+
+I also want the VSCode extension to use the external binary from this new package, rather than the built one inside the extension's directory.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/264141

@@ -1,42 +1,38 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nvme-cli: fix eval
-Date: Sun, 29 Oct 2023 20:03:31 +0000
-Message-ID: <264224@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libhugetlbfs: move broken to badPlatforms + update brokenness status
+Date: Sun, 29 Oct 2023 20:03:32 +0000
+Message-ID: <264224.patch.5061ffb8c3f8@nixpkgs.nixlore.dev>
+In-Reply-To: <264224@nixpkgs.nixlore.dev>
+References: <264224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264224/commits/5061ffb8c3f8ede7d050e5121fde6652d52d62a0
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes #263768.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264224
-base-commit: f15e58cbeb6bf7a01c171ed6d36d53ea2f8505ea
+ pkgs/development/libraries/libhugetlbfs/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libhugetlbfs/default.nix b/pkgs/development/libraries/libhugetlbfs/default.nix
+index 2ad7539ef1fd..f6662f7ffcfb 100644
+--- a/pkgs/development/libraries/libhugetlbfs/default.nix
++++ b/pkgs/development/libraries/libhugetlbfs/default.nix
+@@ -40,10 +40,14 @@ stdenv.mkDerivation rec {
+   installTargets = [ "install" "install-docs" ];
+ 
+   meta = with lib; {
+-    broken = (stdenv.isLinux && stdenv.isAarch64);
+     description = "library and utilities for Linux hugepages";
+     maintainers = with maintainers; [ qyliss ];
+     license = licenses.lgpl21Plus;
+     platforms = platforms.linux;
++    badPlatforms = [
++      systems.inspect.platformPatterns.isStatic
++      systems.inspect.patterns.isMusl
++      systems.inspect.patterns.isAarch64
++    ];
+   };
+ }

@@ -1,17 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] mupdf: 1.23.0 -> 1.23.5; only build and install shared libraries
-Date: Sat, 28 Oct 2023 13:14:54 +0000
-Message-ID: <261113.r1702788472@nixpkgs.nixlore.dev>
-In-Reply-To: <261113@nixpkgs.nixlore.dev>
-References: <261113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cmake: 3.26.4 -> 3.27.7
+Date: Sun, 29 Oct 2023 02:38:57 +0000
+Message-ID: <261427.merged.1698547137@nixpkgs.nixlore.dev>
+In-Reply-To: <261427@nixpkgs.nixlore.dev>
+References: <261427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261113#pullrequestreview-1702788472
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261427
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: teto <teto@users.noreply.github.com>
+Merged into staging as cc9458e2b9a56c085a34e3b648300e46a87e94a3.

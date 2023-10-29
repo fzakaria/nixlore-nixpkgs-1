@@ -1,17 +1,24 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "NewDawn0" <NewDawn0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] airlift: init at 0.3.0
-Date: Sun, 29 Oct 2023 14:34:21 +0000
-Message-ID: <264166.c1784130896@nixpkgs.nixlore.dev>
-In-Reply-To: <264166@nixpkgs.nixlore.dev>
-References: <264166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] maintainers: add NewDawn0
+Date: Sun, 29 Oct 2023 14:40:18 +0000
+Message-ID: <264174.c1784132458@nixpkgs.nixlore.dev>
+In-Reply-To: <264174@nixpkgs.nixlore.dev>
+References: <264174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264166#issuecomment-1784130896
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264174#issuecomment-1784132458
+X-GitHub-Login: NewDawn0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to nixpkgs. Please separate your commit into one adding you to the maintainers list 'maintainers: add your-handle' and one containing the package commit. In that particular order (:
+Hi there,
 
-The package commit should also include the text 'init at 0.3.0'.
+Thank you for the warm welcome! I'm looking to maintain a package for an operating system I'm currently developing, and I wanted to ensure it's buildable using Nix. I figured adding myself here allows me to also include myself as a maintainer in the metadata section of my project.
+
+Since this is my initial commit to the project, I'm still getting familiar with the process. If there are specific steps or guidelines you recommend, I'd greatly appreciate your advice.
+
+Thanks again for your help!
+
+Best regards,
+NewDawn0

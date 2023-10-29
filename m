@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-run-bin: 1.4.1 -> 1.5.0
-Date: Sun, 29 Oct 2023 03:54:10 +0000
-Message-ID: <264020.merged.1698551650@nixpkgs.nixlore.dev>
-In-Reply-To: <264020@nixpkgs.nixlore.dev>
-References: <264020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.python-on-whales: init at 0.65.0
+Date: Sun, 29 Oct 2023 03:54:56 +0000
+Message-ID: <263811.merged.1698551696@nixpkgs.nixlore.dev>
+In-Reply-To: <263811@nixpkgs.nixlore.dev>
+References: <263811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263811
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6d643f352fc75767d9660b92884af4711446ebd.
+Merged into master as 16f39dd70fe17ea5bd32762a32ed02e309601ebd.

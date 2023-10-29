@@ -1,15 +1,22 @@
-From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freetube: fix build, use latest electron
-Date: Sun, 29 Oct 2023 19:41:20 +0000
-Message-ID: <264084.c1784206743@nixpkgs.nixlore.dev>
-In-Reply-To: <264084@nixpkgs.nixlore.dev>
-References: <264084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jitsi-meet: 1.0.7322 -> 1.0.7531
+Date: Sun, 29 Oct 2023 19:45:20 +0000
+Message-ID: <264066.c1784207554@nixpkgs.nixlore.dev>
+In-Reply-To: <264066@nixpkgs.nixlore.dev>
+References: <264066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264084#issuecomment-1784206743
-X-GitHub-Login: cyclic-pentane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264066#issuecomment-1784207554
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My idea was that every time a new freetube version comes out, we check which electron version was packaged with it and change the pin in nixpkgs accordingly. I agree that _27 being marked as insecure/etc could be a problem though - it's a tradeoff, and a rather uncertain one, because we don't know what further breakages might be introduced with future versions. So yeah, let's remove the pin for now and add it in again in case an electron version mismatch is causing problems in the future.
+Result of `nixpkgs-review pr 264066` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- element-desktop
+- element-desktop-wayland
+- element-web (element-web-unwrapped)
+- jitsi-meet

@@ -1,42 +1,53 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] waylock: 0.6.2 -> 0.6.3
-Date: Sun, 29 Oct 2023 23:42:57 +0000
-Message-ID: <264263@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] waylock: 0.6.2 -> 0.6.3
+Date: Sun, 29 Oct 2023 23:42:58 +0000
+Message-ID: <264263.patch.8569ee55f7ce@nixpkgs.nixlore.dev>
+In-Reply-To: <264263@nixpkgs.nixlore.dev>
+References: <264263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264263/commits/8569ee55f7ce7112c814ace32965442bc508d3f6
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/ifreund/waylock/releases/tag/v0.6.3
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264263
-base-commit: b27bf82fba6e9d52496bbf58950bb4cc4004ef18
+ pkgs/applications/misc/waylock/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/waylock/default.nix b/pkgs/applications/misc/waylock/default.nix
+index 9445ed8f1f92..26c0f4bca05a 100644
+--- a/pkgs/applications/misc/waylock/default.nix
++++ b/pkgs/applications/misc/waylock/default.nix
+@@ -7,26 +7,26 @@
+ , scdoc
+ , wayland
+ , wayland-protocols
+-, zig_0_10
++, zig_0_11
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "waylock";
+-  version = "0.6.2";
++  version = "0.6.3";
+ 
+   src = fetchFromGitHub {
+     owner = "ifreund";
+     repo = "waylock";
+     rev = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-jl4jSDWvJB6OfBbVXfVQ7gv/aDkN6bBy+/yK+AQDQL0=";
++    hash = "sha256-Q1FlahawsnJ77gP6QVs9AR058rhMU92iueRPudPf+sE=";
+   };
+ 
+   nativeBuildInputs = [
+     pkg-config
+     scdoc
+     wayland
+-    zig_0_10.hook
++    zig_0_11.hook
+   ];
+ 
+   buildInputs = [

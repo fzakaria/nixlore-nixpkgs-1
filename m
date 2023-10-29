@@ -1,19 +1,23 @@
-From: "jl178" <jl178@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] airlift: init at 0.3.0
-Date: Sun, 29 Oct 2023 15:58:46 +0000
-Message-ID: <264166.c1784151859@nixpkgs.nixlore.dev>
-In-Reply-To: <264166@nixpkgs.nixlore.dev>
-References: <264166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miniaudio: 0.11.17 -> 0.11.18
+Date: Sun, 29 Oct 2023 16:00:00 +0000
+Message-ID: <264145.c1784152197@nixpkgs.nixlore.dev>
+In-Reply-To: <264145@nixpkgs.nixlore.dev>
+References: <264145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264166#issuecomment-1784151859
-X-GitHub-Login: jl178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264145#issuecomment-1784152197
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for contributing to nixpkgs. Please separate your commit into one adding you to the maintainers list 'maintainers: add your-handle' and one containing the package commit. In that particular order (:
-> 
-> The package commit should also include the text 'init at 0.3.0'.
+Result of `nixpkgs-review pr 264145` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Thank you for the feedback @MikaelFangel & bearing with me, since this is my first contribution. This is done now!
+  1 package marked as broken and skipped:
+
+- tauon
+
+  1 package built:
+
+- miniaudio

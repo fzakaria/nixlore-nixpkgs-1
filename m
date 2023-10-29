@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python311Packages.shapely:_2.0.1_=E2=86=92_2.0.?= =?utf-8?q?2?=
-Date: Sun, 29 Oct 2023 09:03:47 +0000
-Message-ID: <263989.c1784040363@nixpkgs.nixlore.dev>
-In-Reply-To: <263989@nixpkgs.nixlore.dev>
-References: <263989@nixpkgs.nixlore.dev>
+Subject: Re: 1Password segfaults on startup
+Date: Sun, 29 Oct 2023 09:33:12 +0000
+Message-ID: <263863.c1784047191@nixpkgs.nixlore.dev>
+In-Reply-To: <263863@nixpkgs.nixlore.dev>
+References: <263863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263989#issuecomment-1784040363
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263863#issuecomment-1784047191
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python311Packages.shapely
+I might also try to change some settings to see if I can find the cause of this segfault (:

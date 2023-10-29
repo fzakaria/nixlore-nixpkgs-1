@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Munksgaard" <Munksgaard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] batik: 1.16 -> 1.17
-Date: Sun, 29 Oct 2023 13:57:45 +0000
-Message-ID: <264170.patch.2c8a98cacbf9@nixpkgs.nixlore.dev>
-In-Reply-To: <264170@nixpkgs.nixlore.dev>
-References: <264170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] livebook: 0.11.1 -> 0.11.3
+Date: Sun, 29 Oct 2023 14:00:24 +0000
+Message-ID: <264160.c1784122339@nixpkgs.nixlore.dev>
+In-Reply-To: <264160@nixpkgs.nixlore.dev>
+References: <264160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264170/commits/2c8a98cacbf9697eeb41eb4e15c34433f0c74e10
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264160#issuecomment-1784122339
+X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e30077bd523eaa253b279d80352c1675ce0419e0)
----
- pkgs/applications/graphics/batik/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/graphics/batik/default.nix b/pkgs/applications/graphics/batik/default.nix
-index ca1639f811ed..1ff914c2740d 100644
---- a/pkgs/applications/graphics/batik/default.nix
-+++ b/pkgs/applications/graphics/batik/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "batik";
--  version = "1.16";
-+  version = "1.17";
- 
-   src = fetchurl {
-     url = "mirror://apache/xmlgraphics/batik/binaries/batik-bin-${version}.tar.gz";
--    sha256 = "sha256-Y4bJ6X46sKx1+fmNkOS2RU7gn7n0fKDnkOYMq0S8fYM=";
-+    sha256 = "sha256-sEJphF3grlwZCEt3gHHm4JF8RpvKKBLLvKXf2lu/dhA=";
-   };
- 
-   meta = with lib; {
+Yes, thank you for your work @scvalex :heart:

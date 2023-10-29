@@ -1,15 +1,23 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "eliasnaur" <eliasnaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustCrate: fix cross
-Date: Sun, 29 Oct 2023 14:07:36 +0000
-Message-ID: <264042.c1784124571@nixpkgs.nixlore.dev>
-In-Reply-To: <264042@nixpkgs.nixlore.dev>
-References: <264042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nodejs_18: fix build with clang 16
+Date: Sun, 29 Oct 2023 14:13:36 +0000
+Message-ID: <263847.rc1375445446@nixpkgs.nixlore.dev>
+In-Reply-To: <263847.rc1375439251@nixpkgs.nixlore.dev>
+References: <263847@nixpkgs.nixlore.dev> <263847.rc1375439251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264042#issuecomment-1784124571
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263847#discussion_r1375445446
+X-GitHub-Login: eliasnaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 I know you got crate2nix working with cross-compilation in https://github.com/alamgu/alamgu — would you happen to know if our `buildRustCrate` is deficient when it comes to select the linker to link? I feel this is the case but I am clueless at how to fix it without getting into the context of debugging rustc…
+> diff --git a/pkgs/development/web/nodejs/v18.nix b/pkgs/development/web/nodejs/v18.nix
+> @@ -1,8 +1,20 @@
+> -{ callPackage, fetchpatch, openssl, python3, enableNpm ? true }:
+> +{ callPackage, lib, overrideCC, pkgs, buildPackages, fetchpatch, openssl, python3, enableNpm ? true }:
+>  
+>  let
+> +  # Clang 16+ cannot build Node v14 due to -Wenum-constexpr-conversion errors.
+
+Thank you. An update wasn't necessary; I'm just an eager onlooker from the peanut gallery.

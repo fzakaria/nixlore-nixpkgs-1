@@ -1,12 +1,12 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/test-driver: provide a global timeout
-Date: Sun, 29 Oct 2023 11:45:18 +0000
-Message-ID: <262839.rc1375421122@nixpkgs.nixlore.dev>
+Date: Sun, 29 Oct 2023 11:45:52 +0000
+Message-ID: <262839.rc1375421231@nixpkgs.nixlore.dev>
 In-Reply-To: <262839.rc1375378456@nixpkgs.nixlore.dev>
 References: <262839@nixpkgs.nixlore.dev> <262839.rc1375378456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262839#discussion_r1375421122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262839#discussion_r1375421231
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            for machine in self.machines:
 > +                machine.release()
 
-Here's a proposal, I will kill the main thread in the termination sequence.
+(more precisely: I will kill the process and let the kernel do the right thing.)

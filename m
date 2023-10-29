@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/iso-minimal: timestamps on empty files
-Date: Sun, 29 Oct 2023 10:46:46 +0000
-Message-ID: <263898.c1784063307@nixpkgs.nixlore.dev>
-In-Reply-To: <263898@nixpkgs.nixlore.dev>
-References: <263898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] honggfuzz: 2.5 -> 2.6
+Date: Sun, 29 Oct 2023 11:12:57 +0000
+Message-ID: <263867.c1784070270@nixpkgs.nixlore.dev>
+In-Reply-To: <263867@nixpkgs.nixlore.dev>
+References: <263867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263898#issuecomment-1784063307
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263867#issuecomment-1784070270
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 263867` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/nixos-reproducible-builds-minimal-installation-iso-successfully-independently-rebuilt/34756/1
+  1 package built:
+
+- honggfuzz

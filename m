@@ -1,40 +1,90 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.garminconnect: 0.2.8 -> 0.2.9
-Date: Sun, 29 Oct 2023 07:04:00 +0000
-Message-ID: <264113@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.withings-sync: init at 4.2.1
+Date: Sun, 29 Oct 2023 07:04:01 +0000
+Message-ID: <264113.patch.eb42414431d5@nixpkgs.nixlore.dev>
+In-Reply-To: <264113@nixpkgs.nixlore.dev>
+References: <264113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264113/commits/eb42414431d5f61ec18f779e5d2eaaeff7ebfafb
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Synchronisation of Withings weight
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/jaroslawhartman/withings-sync
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264113
-base-commit: 8b385c91c3b16e4f6afe3765bc7b58187391f08e
+ .../python-modules/withings-sync/default.nix  | 48 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/withings-sync/default.nix
+
+diff --git a/pkgs/development/python-modules/withings-sync/default.nix b/pkgs/development/python-modules/withings-sync/default.nix
+new file mode 100644
+index 000000000000..60cce387fa62
+--- /dev/null
++++ b/pkgs/development/python-modules/withings-sync/default.nix
+@@ -0,0 +1,48 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, garth
++, lxml
++, pythonOlder
++, requests
++, setuptools
++, wheel
++}:
++
++buildPythonPackage rec {
++  pname = "withings-sync";
++  version = "4.2.1";
++  pyproject = true;
++
++  disabled = pythonOlder "3.10";
++
++  src = fetchFromGitHub {
++    owner = "jaroslawhartman";
++    repo = "withings-sync";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-6igjUmgIA077/1SQMt10tRpnLVKxGFNJN1GeLhQLROg=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++    wheel
++  ];
++
++  propagatedBuildInputs = [
++    garth
++    lxml
++    requests
++  ];
++
++  pythonImportsCheck = [
++    "withings_sync"
++  ];
++
++  meta = with lib; {
++    description = "Synchronisation of Withings weight";
++    homepage = "https://github.com/jaroslawhartman/withings-sync";
++    changelog = "https://github.com/jaroslawhartman/withings-sync/releases/tag/v${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 73bd3bb17c1f..857327a50007 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15664,6 +15664,8 @@ self: super: with self; {
+ 
+   withings-api = callPackage ../development/python-modules/withings-api { };
+ 
++  withings-sync = callPackage ../development/python-modules/withings-sync { };
++
+   wktutils = callPackage ../development/python-modules/wktutils { };
+ 
+   wled = callPackage ../development/python-modules/wled { };

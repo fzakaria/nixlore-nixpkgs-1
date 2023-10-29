@@ -1,40 +1,51 @@
 From: "Julian Stecklina" <js@alien8.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/15] bluez: use systemd instead of systemdMinimal
-Date: Sun, 29 Oct 2023 12:15:23 +0000
-Message-ID: <264163.patch.cd5ac2734685@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/15] dbus: use systemd instead of systemdMinimal
+Date: Sun, 29 Oct 2023 12:15:24 +0000
+Message-ID: <264163.patch.e53e9e548e49@nixpkgs.nixlore.dev>
 In-Reply-To: <264163@nixpkgs.nixlore.dev>
 References: <264163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264163/commits/cd5ac273468593ed8a020387f94d342890a922ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264163/commits/e53e9e548e49cfd91fafeb43443f36469a230e3d
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/bluez/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/dbus/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/bluez/default.nix b/pkgs/os-specific/linux/bluez/default.nix
-index c6c7d9d0f509..616e5fe296bb 100644
---- a/pkgs/os-specific/linux/bluez/default.nix
-+++ b/pkgs/os-specific/linux/bluez/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/development/libraries/dbus/default.nix b/pkgs/development/libraries/dbus/default.nix
+index e9f0f013fe29..08e4e2f5b018 100644
+--- a/pkgs/development/libraries/dbus/default.nix
++++ b/pkgs/development/libraries/dbus/default.nix
+@@ -3,8 +3,8 @@
+ , fetchurl
  , pkg-config
- , python3
- , readline
+ , expat
+-, enableSystemd ? lib.meta.availableOn stdenv.hostPlatform systemdMinimal
 -, systemdMinimal
++, enableSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd
 +, systemd
- , udev
- , withExperimental ? false
- }: let
-@@ -60,7 +60,7 @@ in stdenv.mkDerivation rec {
+ , audit
+ , libapparmor
+ , dbus
+@@ -63,7 +63,7 @@ stdenv.mkDerivation rec {
+       libX11
+       libICE
+       libSM
+-    ]) ++ lib.optional enableSystemd systemdMinimal
++    ]) ++ lib.optional enableSystemd systemd
+     ++ lib.optionals stdenv.isLinux [ audit libapparmor ];
+   # ToDo: optional selinux?
  
-   postPatch = ''
-     substituteInPlace tools/hid2hci.rules \
--      --replace /sbin/udevadm ${systemdMinimal}/bin/udevadm \
-+      --replace /sbin/udevadm ${systemd}/bin/udevadm \
-       --replace "hid2hci " "$out/lib/udev/hid2hci "
-     # Disable some tests:
-     # - test-mesh-crypto depends on the following kernel settings:
+@@ -84,7 +84,7 @@ stdenv.mkDerivation rec {
+     "--with-systemduserunitdir=${placeholder "out"}/etc/systemd/user"
+   ] ++ lib.optional (!x11Support) "--without-x"
+   ++ lib.optionals stdenv.isLinux [ "--enable-apparmor" "--enable-libaudit" ]
+-  ++ lib.optionals enableSystemd [ "SYSTEMCTL=${systemdMinimal}/bin/systemctl" ];
++  ++ lib.optionals enableSystemd [ "SYSTEMCTL=${systemd}/bin/systemctl" ];
+ 
+   NIX_CFLAGS_LINK = lib.optionalString (!stdenv.isDarwin) "-Wl,--as-needed";
+ 

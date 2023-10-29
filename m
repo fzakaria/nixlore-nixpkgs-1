@@ -1,57 +1,17 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libepoxy: move test-disable to postPatch
-Date: Sun, 29 Oct 2023 21:54:14 +0000
-Message-ID: <264242.patch.cca0912245b0@nixpkgs.nixlore.dev>
-In-Reply-To: <264242@nixpkgs.nixlore.dev>
-References: <264242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] numbat: init at 1.6.3
+Date: Sun, 29 Oct 2023 21:54:45 +0000
+Message-ID: <264241.c1784235644@nixpkgs.nixlore.dev>
+In-Reply-To: <264241@nixpkgs.nixlore.dev>
+References: <264241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264242/commits/cca0912245b04da89f7c97ad65e35581336ba7e9
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264241#issuecomment-1784235644
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the Hydra failures on staging-next. #263535.
+Hello @giomf, welcome to nixpkgs!
 
-https://github.com/NixOS/nixpkgs/pull/263535#issuecomment-1784141355.
----
- .../development/libraries/libepoxy/default.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/development/libraries/libepoxy/default.nix b/pkgs/development/libraries/libepoxy/default.nix
-index 6c7b55914296..cd98e2229fe2 100644
---- a/pkgs/development/libraries/libepoxy/default.nix
-+++ b/pkgs/development/libraries/libepoxy/default.nix
-@@ -31,6 +31,15 @@ stdenv.mkDerivation rec {
-   ''
-   + lib.optionalString stdenv.isDarwin ''
-     substituteInPlace src/dispatch_common.h --replace "PLATFORM_HAS_GLX 0" "PLATFORM_HAS_GLX 1"
-+  ''
-+  # cgl_core and cgl_epoxy_api fail in darwin sandbox and on Hydra (because it's headless?)
-+  + lib.optionalString stdenv.isDarwin ''
-+    substituteInPlace test/meson.build \
-+      --replace "[ 'cgl_epoxy_api', [ 'cgl_epoxy_api.c' ] ]," ""
-+  ''
-+  + lib.optionalString (stdenv.isDarwin && stdenv.isx86_64) ''
-+    substituteInPlace test/meson.build \
-+      --replace "[ 'cgl_core', [ 'cgl_core.c' ] ]," ""
-   '';
- 
-   outputs = [ "out" "dev" ];
-@@ -55,15 +64,6 @@ stdenv.mkDerivation rec {
- 
-   env.NIX_CFLAGS_COMPILE = lib.optionalString (x11Support && !stdenv.isDarwin) ''-DLIBGL_PATH="${lib.getLib libGL}/lib"'';
- 
--  # cgl_core and cgl_epoxy_api fail in darwin sandbox and on Hydra (because it's headless?)
--  preCheck = lib.optionalString stdenv.isDarwin ''
--    substituteInPlace ../test/meson.build \
--      --replace "[ 'cgl_epoxy_api', [ 'cgl_epoxy_api.c' ] ]," ""
--  '' + lib.optionalString (stdenv.isDarwin && stdenv.isx86_64) ''
--    substituteInPlace ../test/meson.build \
--      --replace "[ 'cgl_core', [ 'cgl_core.c' ] ]," ""
--  '';
--
-   doCheck = true;
- 
-   meta = with lib; {
+We have a few contributing guidelines as you might've seen, in particular I'd like to point you to the [commit conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions). You'll have to split up your commit into two - one that adds you to the maintainer list and another which is the init numbat commit.

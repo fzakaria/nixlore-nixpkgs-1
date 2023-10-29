@@ -1,15 +1,17 @@
-From: "ToppDev" <ToppDev@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_openrct2_0.4.5_=E2=86=92_0.4.6?=
-Date: Sat, 28 Oct 2023 22:24:15 +0000
-Message-ID: <263025.c1783932941@nixpkgs.nixlore.dev>
-In-Reply-To: <263025@nixpkgs.nixlore.dev>
-References: <263025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cyclonedds-cxx: init at v0.10.4
+Date: Sun, 29 Oct 2023 00:35:24 +0000
+Message-ID: <263036.c1783953247@nixpkgs.nixlore.dev>
+In-Reply-To: <263036@nixpkgs.nixlore.dev>
+References: <263036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263025#issuecomment-1783932941
-X-GitHub-Login: ToppDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263036#issuecomment-1783953247
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I experienced the same when I tried 0.4.6 with an overlay. Also could not connect to multiplayer games because he could not load the map. Hoped that somebody more knowledgeable in NixOS could solve this.
+Your current commit should be separated into one commit adding you as a maintainer with the format `maintainers: add <handle>` and one initializing the package. The commits should be in that particular order.
+
+The placement of your package should be `pkgs/by-name/so/some-package/package.nix` if possible (:

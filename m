@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alacritty-theme: unstable-2023-10-12 -> unstable-2023-10-26
-Date: Sun, 29 Oct 2023 10:00:11 +0000
-Message-ID: <264142.patch.fcafe52bfe44@nixpkgs.nixlore.dev>
-In-Reply-To: <264142@nixpkgs.nixlore.dev>
-References: <264142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.openrazer: 3.5.1 -> 3.6.1
+Date: Sun, 29 Oct 2023 10:02:28 +0000
+Message-ID: <264068.c1784053610@nixpkgs.nixlore.dev>
+In-Reply-To: <264068@nixpkgs.nixlore.dev>
+References: <264068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264142/commits/fcafe52bfe44549ddf296a4cfe9a44ca50b1fd70
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264068#issuecomment-1784053610
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/alacritty-theme/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 264068` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/data/themes/alacritty-theme/default.nix b/pkgs/data/themes/alacritty-theme/default.nix
-index 9ac00f8f687f..203b260e251b 100644
---- a/pkgs/data/themes/alacritty-theme/default.nix
-+++ b/pkgs/data/themes/alacritty-theme/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenvNoCC.mkDerivation (self: {
-   name = "alacritty-theme";
--  version = "unstable-2023-10-12";
-+  version = "unstable-2023-10-26";
- 
-   src = fetchFromGitHub {
-     owner = "alacritty";
-     repo = "alacritty-theme";
--    rev = "4cb179606c3dfc7501b32b6f011f9549cee949d3";
--    hash = "sha256-Ipe6LHr83oBdBMV3u4xrd+4zudHXiRBamUa/cOuHleY=";
-+    rev = "e1b08b5bc06d07dd65f5e72b12fd7f736e0e7928";
-+    hash = "sha256-wf0aT2uGe/6Ifv//lQStTm24yt2FX3kWQq5ebdmdPJ0=";
-   };
- 
-   dontConfigure = true;
+  30 packages built:
+
+- linuxKernel.packages.linux_4_19.openrazer
+- linuxPackages_4_19_hardened.openrazer (linuxKernel.packages.linux_4_19_hardened.openrazer)
+- linuxKernel.packages.linux_5_10.openrazer
+- linuxPackages_5_10_hardened.openrazer (linuxKernel.packages.linux_5_10_hardened.openrazer)
+- linuxKernel.packages.linux_5_15.openrazer
+- linuxPackages_5_15_hardened.openrazer (linuxKernel.packages.linux_5_15_hardened.openrazer)
+- linuxKernel.packages.linux_5_4.openrazer
+- linuxPackages_5_4_hardened.openrazer (linuxKernel.packages.linux_5_4_hardened.openrazer)
+- linuxPackages.openrazer (linuxKernel.packages.linux_6_1.openrazer)
+- linuxPackages_hardened.openrazer (linuxPackages_6_1_hardened.openrazer)
+- linuxPackages_latest.openrazer (linuxKernel.packages.linux_6_5.openrazer)
+- linuxPackages_6_5_hardened.openrazer (linuxKernel.packages.linux_6_5_hardened.openrazer)
+- linuxPackages_latest-libre.openrazer (linuxKernel.packages.linux_latest_libre.openrazer)
+- linuxPackages-libre.openrazer (linuxKernel.packages.linux_libre.openrazer)
+- linuxPackages_lqx.openrazer (linuxKernel.packages.linux_lqx.openrazer)
+- linuxPackages_testing_bcachefs.openrazer (linuxKernel.packages.linux_testing_bcachefs.openrazer)
+- linuxPackages_xanmod.openrazer (linuxKernel.packages.linux_xanmod.openrazer)
+- linuxPackages_xanmod_latest.openrazer (linuxKernel.packages.linux_xanmod_latest.openrazer ,linuxPackages_xanmod_stable.openrazer)
+- linuxPackages_zen.openrazer (linuxKernel.packages.linux_zen.openrazer)
+- openrazer-daemon (python311Packages.openrazer-daemon)
+- openrazer-daemon.dist (python311Packages.openrazer-daemon.dist)
+- openrazer-daemon.man (python311Packages.openrazer-daemon.man)
+- polychromatic
+- python310Packages.openrazer
+- python310Packages.openrazer-daemon
+- python310Packages.openrazer-daemon.dist
+- python310Packages.openrazer-daemon.man
+- python310Packages.openrazer.dist
+- python311Packages.openrazer
+- python311Packages.openrazer.dist

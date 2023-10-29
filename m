@@ -1,15 +1,15 @@
 From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: 1Password segfaults on startup
-Date: Sun, 29 Oct 2023 17:48:31 +0000
-Message-ID: <263863.c1784180894@nixpkgs.nixlore.dev>
+Date: Sun, 29 Oct 2023 17:52:39 +0000
+Message-ID: <263863.c1784181819@nixpkgs.nixlore.dev>
 In-Reply-To: <263863@nixpkgs.nixlore.dev>
 References: <263863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263863#issuecomment-1784180894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263863#issuecomment-1784181819
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmmm.. how strange! Now it doesn't segfault, and the only difference I can be certain of is that I moved to another part of town today, where there's a stable internet connection. Everything else is the same — the NixOS generation is the same, the Hyprland configs and such are the same... I don't like making unsubstantiated hypotheses but perhaps there's something wrong with my previous network config that 1Pass just fails to handle. (It was by all means quite poorly configured; DHCP made completely bogus IP routes, for example) :woman_shrugging: With closed source software, you never know
+Yeah no, I couldn't repro this anymore. Software truly works in mysterious ways...

@@ -1,42 +1,72 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.objsize: 0.6.1 -> 0.7.0
-Date: Sun, 29 Oct 2023 15:25:41 +0000
-Message-ID: <264186@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.objsize: 0.6.1 -> 0.7.0
+Date: Sun, 29 Oct 2023 15:25:42 +0000
+Message-ID: <264186.patch.2b9f28d01bab@nixpkgs.nixlore.dev>
+In-Reply-To: <264186@nixpkgs.nixlore.dev>
+References: <264186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264186/commits/2b9f28d01babe3307b99394797ef547679c331fe
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/liran-funaro/objsize/compare/refs/tags/0.6.1...0.7.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264186
-base-commit: c0bcdc924517d660fc503b3fb8b58480bded59c9
+ .../python-modules/objsize/default.nix        | 33 ++++++++++++++++---
+ 1 file changed, 28 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/objsize/default.nix b/pkgs/development/python-modules/objsize/default.nix
+index 18efa2b3494a..a002597da50a 100644
+--- a/pkgs/development/python-modules/objsize/default.nix
++++ b/pkgs/development/python-modules/objsize/default.nix
+@@ -1,20 +1,43 @@
+ { lib
+-, python
+ , buildPythonPackage
+ , fetchFromGitHub
++, pytestCheckHook
++, pythonOlder
++, setuptools
++, wheel
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "objsize";
+-  version = "0.6.1";
++  version = "0.7.0";
++  pyproject= true;
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "liran-funaro";
+-    repo = pname;
+-    rev = version;
+-    hash = "sha256-FgRB7EENwNOlC7ynIRxcwucoywNjko494s75kOp5O+w=";
++    repo = "objsize";
++    rev = "refs/tags/${version}";
++    hash = "sha256-wy4Tj+Q+4zymRdoN8Z7wcazJTb2lQ+XHY1Kta02R3R0=";
+   };
+ 
++  nativeBuildInputs = [
++    setuptools
++    wheel
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "objsize"
++  ];
++
++  pytestFlagsArray = [
++    "test_objsize.py"
++  ];
++
+   meta = with lib; {
+     description = "Traversal over objects subtree and calculate the total size";
+     homepage = "https://github.com/liran-funaro/objsize";

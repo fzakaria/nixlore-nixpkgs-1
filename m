@@ -1,28 +1,23 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/test-driver: provide a global timeout
-Date: Sun, 29 Oct 2023 06:44:57 +0000
-Message-ID: <262839.rc1375378456@nixpkgs.nixlore.dev>
-In-Reply-To: <262839.patch.d4d7550108e4@nixpkgs.nixlore.dev>
-References: <262839@nixpkgs.nixlore.dev> <262839.patch.d4d7550108e4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] types.anything: fix merge for stringCoercibleSet
+Date: Sun, 29 Oct 2023 07:31:43 +0000
+Message-ID: <262570.c1784022318@nixpkgs.nixlore.dev>
+In-Reply-To: <262570@nixpkgs.nixlore.dev>
+References: <262570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262839#discussion_r1375378456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262570#issuecomment-1784022318
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/test_driver/driver.py b/nixos/lib/test-driver/test_driver/driver.py
-> @@ -161,6 +172,12 @@ def join_all(self) -> None:
-> [...]
->              for machine in self.machines:
->                  machine.wait_for_shutdown()
-> +            self.race_timer.cancel()
-> +
-> +    def terminate_test(self) -> None:
-> +        with rootlog.nested("timeout reached; test termination..."):
-> +            for machine in self.machines:
-> +                machine.release()
+Generic equality doesn't exist, so let's manage expectations. I'll try to say things that need to be said, but it's not going to be very helpful (:
 
-This doesn't seem to handle non-termination in the `testScript`.
-Also what happens if the `testScript` has a `try`/`except`? The option doc claims that the script will fail, but this does not seem to be guaranteed.
+Wild idea: ignore the unspecified parts. In merging, filter out everything that isn't part of the specified interface. Works for multi-drv packages (`{ outputs }` + attributes referred to by `outputs`).
+
+Problem is of course that this is about `types.anything`, which is, of course, the worst type (after `types.enum []`, which is actually really cool, being an identity).
+
+`types.package` is a little weird. Maybe it could at least do the multi-drv-style check?
+
+Did I say don't use `types.anything`? I should have started with that.

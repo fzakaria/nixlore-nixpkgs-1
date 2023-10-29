@@ -1,41 +1,45 @@
-From: "olus2000" <alsabak@gmail.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] factor-lang: fix upgrade to include changes from 8d999d4
-Date: Sun, 29 Oct 2023 20:29:10 +0000
-Message-ID: <264231.patch.85d04f272abf@nixpkgs.nixlore.dev>
-In-Reply-To: <264231@nixpkgs.nixlore.dev>
-References: <264231@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] powerdns-admin: fix build
+Date: Sun, 29 Oct 2023 20:45:45 +0000
+Message-ID: <264232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264231/commits/85d04f272abfca4a2dc5bd91ca128bf1fe1a49e8
-X-GitHub-Login: olus2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264232
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/factor-lang/factor99.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/development/compilers/factor-lang/factor99.nix b/pkgs/development/compilers/factor-lang/factor99.nix
-index 5d60f1d51568..85ff98a28ba1 100644
---- a/pkgs/development/compilers/factor-lang/factor99.nix
-+++ b/pkgs/development/compilers/factor-lang/factor99.nix
-@@ -150,6 +150,11 @@ stdenv.mkDerivation {
-       done)> $out/lib/factor/ld.so.cache
- 
-     make -j$NIX_BUILD_CORES linux-x86-64
-+    printf "First build from upstream boot image\n" >&2
-+    ./build.sh bootstrap
-+    printf "Rebuild boot image\n" >&2
-+    ./factor -script -e='"unix-x86.64" USING: system bootstrap.image memory ; make-image save 0 exit'
-+    printf "Second build from local boot image\n" >&2
-     ./build.sh bootstrap
-     runHook postBuild
-   '';
-@@ -214,5 +219,6 @@ stdenv.mkDerivation {
-     license = licenses.bsd2;
-     maintainers = with maintainers; [ vrthra spacefrogg ];
-     platforms = lib.intersectLists platforms.x86_64 platforms.linux;
-+    mainProgram = "factor";
-   };
- }
+Fix the build of flask-seasurf and powerdns-admin.
+Things got broken by the last flask and werkzeug update.
+
+`powerdns-admin.tests` succeed with these fixes.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/264232
+base-commit: 2580b79ca42c46225339ad80d4d29894659e31ed

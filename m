@@ -1,40 +1,39 @@
 From: "Matthias Thym" <git@thym.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] perlPackages.ProcDaemon: init at 0.23
-Date: Sun, 29 Oct 2023 14:09:51 +0000
-Message-ID: <264172.patch.f6642aaf8b64@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] perlPackages.ProcPIDFile: init at 1.29
+Date: Sun, 29 Oct 2023 14:09:52 +0000
+Message-ID: <264172.patch.3c7dd692d3f6@nixpkgs.nixlore.dev>
 In-Reply-To: <264172@nixpkgs.nixlore.dev>
 References: <264172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264172/commits/f6642aaf8b64bf6f74483938928f70452a3d79bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264172/commits/3c7dd692d3f6eb59042d922ac3f093a2b5e50cd4
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ pkgs/top-level/perl-packages.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index d35504c58931..4a18417480d0 100644
+index 4a18417480d0..ee61cdcfb4d3 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -20734,6 +20734,21 @@ with self; {
+@@ -20749,6 +20749,20 @@ with self; {
      };
    };
  
-+  ProcDaemon = buildPerlPackage {
-+    pname = "Proc-Daemon";
-+    version = "0.23";
++  ProcPIDFile = buildPerlPackage {
++    pname = "Proc-PID-File";
++    version = "1.29";
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/A/AK/AKREAL/Proc-Daemon-0.23.tar.gz";
-+      hash = "sha256-NMC4W3lItDHLq8l87lgINeUVzPQ7rb2DOesQlHQIm2k=";
++      url = "mirror://cpan/authors/id/D/DM/DMITRI/Proc-PID-File-1.29.tar.gz";
++      hash = "sha256-O87aSd8YLT2BaLcMKlGyBW8v1FlQptBCipmS/TVc1KQ=";
 +    };
-+    buildInputs = [ ProcProcessTable ];
 +    meta = {
-+      description = "Run Perl program(s) as a daemon process";
-+      homepage = "https://github.com/akreal/Proc-Daemon";
++      description = "Manage process id files";
++      homepage = "https://github.com/dtikhonov/Proc-PID-File";
 +      license = with lib.licenses; [ artistic1 gpl1Plus ];
 +    };
 +  };

@@ -1,15 +1,15 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_freedv_1.9.3_=E2=86=92_1.9.4?=
-Date: Sun, 29 Oct 2023 01:43:46 +0000
-Message-ID: <264021.c1783972433@nixpkgs.nixlore.dev>
-In-Reply-To: <264021@nixpkgs.nixlore.dev>
-References: <264021@nixpkgs.nixlore.dev>
+Subject: Re: 1Password segfaults on startup
+Date: Sun, 29 Oct 2023 01:52:01 +0000
+Message-ID: <263863.c1783974850@nixpkgs.nixlore.dev>
+In-Reply-To: <263863@nixpkgs.nixlore.dev>
+References: <263863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264021#issuecomment-1783972433
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263863#issuecomment-1783974850
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I could of swore i did. Sorry.
+That's very weird... I'll try to find what the problem might be then. It's quite vital for me to fix this issue because I couldn't sign my commits for the mean time xD

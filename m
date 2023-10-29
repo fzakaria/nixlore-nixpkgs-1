@@ -1,17 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] (dlang-dfmt): (init at version v0.15.0)
-Date: Sun, 29 Oct 2023 16:57:12 +0000
-Message-ID: <264148.r1702992988@nixpkgs.nixlore.dev>
-In-Reply-To: <264148@nixpkgs.nixlore.dev>
-References: <264148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netdata: don't use absolute path for `echo`
+Date: Sun, 29 Oct 2023 17:03:35 +0000
+Message-ID: <264073.c1784168404@nixpkgs.nixlore.dev>
+In-Reply-To: <264073@nixpkgs.nixlore.dev>
+References: <264073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264148#pullrequestreview-1702992988
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264073#issuecomment-1784168404
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I haven't gone through everything, see the comment about the builder. I think it would help if you opened another PR, so we could continue to review the builder there, before continuing with the package.
+Good, please add a comment mentioning that PR so we remove this substitution when not needed anymore.

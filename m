@@ -1,15 +1,27 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: heroic
-Date: Sun, 29 Oct 2023 17:58:18 +0000
-Message-ID: <264156.c1784183106@nixpkgs.nixlore.dev>
-In-Reply-To: <264156@nixpkgs.nixlore.dev>
-References: <264156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erigon: add package option to override default version
+Date: Sun, 29 Oct 2023 17:59:38 +0000
+Message-ID: <264122.rc1375483183@nixpkgs.nixlore.dev>
+In-Reply-To: <264122.rc1375481596@nixpkgs.nixlore.dev>
+References: <264122@nixpkgs.nixlore.dev> <264122.rc1375481596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264156#issuecomment-1784183106
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264122#discussion_r1375483183
+X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How do you track it down to a package like this? The error I'm getting on nixos-upgrade is simply about electron, though I suspect that's also Heroic.
+> diff --git a/nixos/modules/services/blockchain/ethereum/erigon.nix b/nixos/modules/services/blockchain/ethereum/erigon.nix
+> @@ -13,6 +13,13 @@ in {
+> [...]
+>        enable = mkEnableOption (lib.mdDoc "Ethereum implementation on the efficiency frontier");
+>  
+> +      package = mkOption {
+> +        default = pkgs.erigon;
+> +        defaultText = literalExpression "pkgs.erigon";
+> +        type = types.package;
+> +        description = lib.mdDoc "Package to use as Erigon node.";
+> +      };
+
+Done.

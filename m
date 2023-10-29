@@ -1,43 +1,22 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] p11-kit: 0.25.0 -> 0.25.3
-Date: Sun, 29 Oct 2023 19:07:43 +0000
-Message-ID: <264218.patch.ff08829fddcd@nixpkgs.nixlore.dev>
-In-Reply-To: <264218@nixpkgs.nixlore.dev>
-References: <264218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.peaqevcore: 19.5.10 -> 19.5.12
+Date: Sun, 29 Oct 2023 19:18:22 +0000
+Message-ID: <264216.c1784201909@nixpkgs.nixlore.dev>
+In-Reply-To: <264216@nixpkgs.nixlore.dev>
+References: <264216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264218/commits/ff08829fddcd2d388e90f75f72ea40420d67871e
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264216#issuecomment-1784201909
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
-- https://github.com/p11-glue/p11-kit/releases/tag/0.25.1
-- https://github.com/p11-glue/p11-kit/releases/tag/0.25.2
-- https://github.com/p11-glue/p11-kit/releases/tag/0.25.3
----
- pkgs/development/libraries/p11-kit/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 264216` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/p11-kit/default.nix b/pkgs/development/libraries/p11-kit/default.nix
-index 1d089774cc67..1e01ed4a607a 100644
---- a/pkgs/development/libraries/p11-kit/default.nix
-+++ b/pkgs/development/libraries/p11-kit/default.nix
-@@ -16,13 +16,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "p11-kit";
--  version = "0.25.0";
-+  version = "0.25.3";
- 
-   src = fetchFromGitHub {
-     owner = "p11-glue";
-     repo = pname;
-     rev = version;
--    hash = "sha256-paLiRYgYshuedgDgW2nEsv4/Loq6qFyQMjfBJwqtHzw=";
-+    hash = "sha256-zIbkw0pwt4TdyjncnSDeTN6Gsx7cc+x7Un4rnagZxQk=";
-+    fetchSubmodules = true;
-   };
- 
-   outputs = [ "out" "bin" "dev" ];
+  4 packages built:
+
+- python310Packages.peaqevcore
+- python310Packages.peaqevcore.dist
+- python311Packages.peaqevcore
+- python311Packages.peaqevcore.dist

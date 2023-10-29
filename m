@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] schildichat: use electron 25
-Date: Sun, 29 Oct 2023 12:57:18 +0000
-Message-ID: <264018.c1784101005@nixpkgs.nixlore.dev>
-In-Reply-To: <264018@nixpkgs.nixlore.dev>
-References: <264018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pymongo-inmemory: 0.3.1 -> 0.4.0
+Date: Sun, 29 Oct 2023 13:00:11 +0000
+Message-ID: <263981.c1784101897@nixpkgs.nixlore.dev>
+In-Reply-To: <263981@nixpkgs.nixlore.dev>
+References: <263981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264018#issuecomment-1784101005
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263981#issuecomment-1784101897
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nitpick: the commit message should look like `schildichat-desktop: ....` to match the attribute name.
+unable to reproduce failure /shrug

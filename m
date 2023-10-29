@@ -1,19 +1,17 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nextcloud26: 26.0.7 -> 26.0.8, nextcloud27: 27.1.2 -> 27.1.3
-Date: Sun, 29 Oct 2023 10:25:15 +0000
-Message-ID: <263979.r1702934412@nixpkgs.nixlore.dev>
-In-Reply-To: <263979@nixpkgs.nixlore.dev>
-References: <263979@nixpkgs.nixlore.dev>
+Subject: Re: nixos/manual: lengthScale default value formatting depends on nix version
+Date: Sun, 29 Oct 2023 10:46:44 +0000
+Message-ID: <263730.c1784063296@nixpkgs.nixlore.dev>
+In-Reply-To: <263730@nixpkgs.nixlore.dev>
+References: <263730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263979#pullrequestreview-1702934412
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263730#issuecomment-1784063296
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-All checks passed.
-
-Reviewed-by: bachp <bachp@users.noreply.github.com>
+https://discourse.nixos.org/t/nixos-reproducible-builds-minimal-installation-iso-successfully-independently-rebuilt/34756/1

@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] karmor: 0.14 -> 0.14.2
-Date: Sun, 29 Oct 2023 12:45:40 +0000
-Message-ID: <264112.merged.1698583540@nixpkgs.nixlore.dev>
-In-Reply-To: <264112@nixpkgs.nixlore.dev>
-References: <264112@nixpkgs.nixlore.dev>
+Subject: Re: talosctl go vendor FOD fails to assemble with go 1.20, worked with 1.19
+Date: Sun, 29 Oct 2023 12:46:42 +0000
+Message-ID: <264127.c1784097813@nixpkgs.nixlore.dev>
+In-Reply-To: <264127@nixpkgs.nixlore.dev>
+References: <264127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264112
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264127#issuecomment-1784097813
+X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc96eebc69463e0c021b8380e1a19b98fbac5462.
+My bad, it builds.

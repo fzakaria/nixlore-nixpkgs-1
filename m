@@ -1,21 +1,23 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-cli: fix build failure
-Date: Sun, 29 Oct 2023 01:10:42 +0000
-Message-ID: <263637.r1702876682@nixpkgs.nixlore.dev>
-In-Reply-To: <263637@nixpkgs.nixlore.dev>
-References: <263637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] revolver: init at 0.2.3
+Date: Sun, 29 Oct 2023 01:34:26 +0000
+Message-ID: <263960.rc1375353359@nixpkgs.nixlore.dev>
+In-Reply-To: <263960.rc1375283582@nixpkgs.nixlore.dev>
+References: <263960@nixpkgs.nixlore.dev> <263960.rc1375283582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263637#pullrequestreview-1702876682
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263960#discussion_r1375353359
+X-GitHub-Login: jfvillablanca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -42098,4 +42098,6 @@ with pkgs;
+>    code-maat = callPackage ../development/tools/code-maat {};
+>  
+>    mdhtml = callPackage ../tools/text/mdhtml { };
+> +
+> +  revolver = callPackage ../development/tools/revolver { };
 
-It looks like it does fix the build, there is also an upstream issue opened about Python 3.11 live testing being broken, they mention a temporary fix at the moment : https://github.com/Azure/azure-cli/issues/27641
-
-I will try and test if this workaround still works for version 2.53.1 (which is the latest to this day) however it'd be best to do the latest release test, after merging #263909
-
-Reviewed-by: AkechiShiro <AkechiShiro@users.noreply.github.com>
+i figured it was used like a library by other scripts so I placed it under pkgs/development/tools

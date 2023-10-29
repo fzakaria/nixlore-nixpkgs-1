@@ -1,55 +1,30 @@
 From: "Mikael Fangel" <34864484+MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] changedetection-io: 0.45.3 -> 0.45.7.3
-Date: Sun, 29 Oct 2023 00:15:54 +0000
-Message-ID: <264062.patch.a43f8ce90357@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] changedetection-io: add mikaelfangel as maintainer
+Date: Sun, 29 Oct 2023 00:15:55 +0000
+Message-ID: <264062.patch.05dabf68247a@nixpkgs.nixlore.dev>
 In-Reply-To: <264062@nixpkgs.nixlore.dev>
 References: <264062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264062/commits/a43f8ce903571709b3e9964b3c4c2a2d7b7797e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264062/commits/05dabf68247a7a8d56b3a053be27e2b6722413ef
 X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../web-apps/changedetection-io/default.nix        | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/servers/web-apps/changedetection-io/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/servers/web-apps/changedetection-io/default.nix b/pkgs/servers/web-apps/changedetection-io/default.nix
-index 29d8eb1fdfc5..b8945caa01d7 100644
+index b8945caa01d7..142e83edbfe0 100644
 --- a/pkgs/servers/web-apps/changedetection-io/default.nix
 +++ b/pkgs/servers/web-apps/changedetection-io/default.nix
-@@ -5,25 +5,25 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "changedetection-io";
--  version = "0.45.3";
-+  version = "0.45.7.3";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "dgtlmoon";
-     repo = "changedetection.io";
--    rev = "refs/tags/${version}";
--    hash = "sha256-QTkkMFGyEGSakvFCiJ36Xr3IiG9K7GDy2dpNGWjUngs=";
-+    rev = version;
-+    hash = "sha256-axj23LEZgSNpwkVtXQ/2QZVbbV+xTpkf57ajYnqTGFA=";
+@@ -75,6 +75,6 @@ python3.pkgs.buildPythonApplication rec {
+     homepage = "https://github.com/dgtlmoon/changedetection.io";
+     changelog = "https://github.com/dgtlmoon/changedetection.io/releases/tag/${version}";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ mikaelfangel ];
    };
- 
-   postPatch = ''
-     substituteInPlace requirements.txt \
--      --replace "apprise~=1.5.0" "apprise" \
-+      --replace "apprise~=1.6.0" "apprise" \
-       --replace "cryptography~=3.4" "cryptography" \
--      --replace "dnspython<2.3.0" "dnspython" \
-+      --replace "dnspython~=2.4" "dnspython" \
-       --replace "pytest ~=7.2" "" \
-       --replace "pytest-flask ~=1.2" "" \
--      --replace "selenium~=4.1.0" "selenium" \
--      --replace "werkzeug~=2.0.0" "werkzeug"
-+      --replace "selenium~=4.14.0" "selenium" \
-+      --replace "werkzeug~=3.0" "werkzeug"
-   '';
- 
-   propagatedBuildInputs = with python3.pkgs; [
+ }

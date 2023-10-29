@@ -1,40 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.peaqevcore: 19.5.10 -> 19.5.12
-Date: Sun, 29 Oct 2023 18:56:02 +0000
-Message-ID: <264216.patch.a771cbe75e01@nixpkgs.nixlore.dev>
-In-Reply-To: <264216@nixpkgs.nixlore.dev>
-References: <264216@nixpkgs.nixlore.dev>
+Subject: Re: wyoming.faster-whisper NixOS Module CUDA acceleration not working.
+Date: Sun, 29 Oct 2023 18:56:04 +0000
+Message-ID: <264209.c1784196968@nixpkgs.nixlore.dev>
+In-Reply-To: <264209@nixpkgs.nixlore.dev>
+References: <264209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264216/commits/a771cbe75e0122bb8bd2da5156ff6837b2fa2872
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264209#issuecomment-1784196968
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/elden1337/peaqev-core/releases/tag/19.5.12
----
- pkgs/development/python-modules/peaqevcore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+That looks actionable. We did indeed not build ctranslate2 with CUDA support.
 
-diff --git a/pkgs/development/python-modules/peaqevcore/default.nix b/pkgs/development/python-modules/peaqevcore/default.nix
-index 9fe9539bf810..cc2d71914dc6 100644
---- a/pkgs/development/python-modules/peaqevcore/default.nix
-+++ b/pkgs/development/python-modules/peaqevcore/default.nix
-@@ -6,14 +6,14 @@
- 
- buildPythonPackage rec {
-   pname = "peaqevcore";
--  version = "19.5.10";
-+  version = "19.5.12";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-izw41TUmqKOy34/RMHjBROQr88SChheKJVpPMaOubnE=";
-+    hash = "sha256-NsQrfJQ1+WZ4wNBH8ZGGo9IMJ+yvWrVQmesDBQrfRKg=";
-   };
- 
-   postPatch = ''
+I can try to set that up, but it won't be the default, because that would make the package unfree. We possibly need multiple ctranslate2 attributes.

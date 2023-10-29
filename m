@@ -1,55 +1,72 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.pyparted: fix build after update to 3.13.0
-Date: Sun, 29 Oct 2023 20:16:50 +0000
-Message-ID: <264228@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.pyparted: fix build for version 3.13.0
+Date: Sun, 29 Oct 2023 20:16:51 +0000
+Message-ID: <264228.patch.18597c8aa70b@nixpkgs.nixlore.dev>
+In-Reply-To: <264228@nixpkgs.nixlore.dev>
+References: <264228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264228/commits/18597c8aa70b439faff09d66d656b3f12f874209
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+The update to version 3.13.0 in
+1916d387bdb02bf0cba668bd5d526722f0c2c2c7
+broke the build (for all python versions and architectures).
 
-The [update to version 3.13.0](https://github.com/NixOS/nixpkgs/pull/251878) broke the package.  The commit at hand drops two (now unneeded) patches and adapts the third one.
+The following changes are required to fix the package:
 
-Notifying pyparted maintainer @lsix
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-I tested by creating some mbr and gpt disk labels and some partitions with python 3.11 and pyparted, so basic functionality seems to be restored.
-
-## Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python310Packages.pyparted
-- python310Packages.pyparted.dist
-- python311Packages.pyparted
-- python311Packages.pyparted.dist
-
+* the two cherry-picked patches from upstream are dropped
+  as they are already included in version 3.13.0
+* "our" patch is adapted to chanes in the Makefile, see
+  https://github.com/dcantrell/pyparted/commit/9131fcf6088cbad120c4fbb1d96c429e38cee543
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264228
-base-commit: 2962158b12ccfaec9fc37562f66a1c7f95e1c82e
+ pkgs/development/python-modules/pyparted/default.nix     | 9 ---------
+ .../python-modules/pyparted/fix-test-pythonpath.patch    | 6 +++---
+ 2 files changed, 3 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyparted/default.nix b/pkgs/development/python-modules/pyparted/default.nix
+index 4d473ae094d8..935e700c4790 100644
+--- a/pkgs/development/python-modules/pyparted/default.nix
++++ b/pkgs/development/python-modules/pyparted/default.nix
+@@ -1,6 +1,5 @@
+ { lib, stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ , buildPythonPackage
+ , isPyPy
+ , pkgs
+@@ -33,14 +32,6 @@ buildPythonPackage rec {
+ 
+   patches = [
+     ./fix-test-pythonpath.patch
+-    (fetchpatch {
+-      url = "https://github.com/dcantrell/pyparted/commit/07ba882d04fa2099b53d41370416b97957d2abcb.patch";
+-      hash = "sha256-yYfLdy+TOKfN3gtTMgOWPebPTRYyaOYh/yFTowCbdjg=";
+-    })
+-    (fetchpatch {
+-      url = "https://github.com/dcantrell/pyparted/commit/a01b4eeecf63b0580c192c7c2db7a5c406a7ad6d.patch";
+-      hash = "sha256-M/8hYiKUBzaTOxPYDFK5BAvCm6WJGx+693qwj3HzdRA=";
+-    })
+   ];
+ 
+   preConfigure = ''
+diff --git a/pkgs/development/python-modules/pyparted/fix-test-pythonpath.patch b/pkgs/development/python-modules/pyparted/fix-test-pythonpath.patch
+index 740bffbef6d8..3f084dc8bea5 100644
+--- a/pkgs/development/python-modules/pyparted/fix-test-pythonpath.patch
++++ b/pkgs/development/python-modules/pyparted/fix-test-pythonpath.patch
+@@ -18,9 +18,9 @@ diff -ur a/Makefile b/Makefile
+  	$(COVERAGE) report --include="build/lib.*/parted/*" > coverage-report.log
+  
+  check: clean
+- 	env PYTHON=python3 $(MAKE) ; \
+--	env PYTHON=python3 PYTHONPATH=$$(find $$(pwd) -name "*.so" | head -n 1 | xargs dirname):src/parted:src \
+-+	env PYTHON=python3 PYTHONPATH=$$(find $$(pwd) -name "*.so" | head -n 1 | xargs dirname):src/parted:src:$$PYTHONPATH \
++ 	$(MAKE) ; \
++-	env PYTHONPATH=$$(find $$(pwd) -name "*.so" | head -n 1 | xargs dirname):src/parted:src \
+++	env PYTHONPATH=$$(find $$(pwd) -name "*.so" | head -n 1 | xargs dirname):src/parted:src:$$PYTHONPATH \
+  	tests/pylint/runpylint.py
+  
+  dist:

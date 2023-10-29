@@ -1,26 +1,31 @@
-From: "ragingpastry" <ragingpastry@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zarf: 0.29.2 -> 0.30.0
-Date: Sun, 29 Oct 2023 01:59:45 +0000
-Message-ID: <262189.rc1375355028@nixpkgs.nixlore.dev>
-In-Reply-To: <262189.rc1375256760@nixpkgs.nixlore.dev>
-References: <262189@nixpkgs.nixlore.dev> <262189.rc1375256760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Set pname, version and name correctly in buildFHSEnvBubblewrap
+Date: Sun, 29 Oct 2023 05:12:24 +0000
+Message-ID: <262506.rc1375370175@nixpkgs.nixlore.dev>
+In-Reply-To: <262506.patch.5ab4b6890d56@nixpkgs.nixlore.dev>
+References: <262506@nixpkgs.nixlore.dev> <262506.patch.5ab4b6890d56@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262189#discussion_r1375355028
-X-GitHub-Login: ragingpastry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262506#discussion_r1375370175
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/zarf/default.nix b/pkgs/applications/networking/cluster/zarf/default.nix
-> @@ -1,20 +1,20 @@
->  { lib
-> -, buildGoModule
-> +, buildGo121Module
->  , fetchFromGitHub
->  }:
+> diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/default.nix b/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
+> @@ -27,11 +27,22 @@
+> [...]
+>  assert (pname != null || version != null) -> (name == null && pname != null); # You must declare either a name or pname + version (preferred).
 >  
-> -buildGoModule rec {
-> +buildGo121Module rec {
+>  with builtins;
+>  let
+> -  pname = if args ? name && args.name != null then args.name else args.pname;
+> +  pnameAndVersion =
+> +  if args ? pname && args.pname != null then {
+> +    pname = args.pname;
 
-Great question... I'll change it back. It was not working until I specified Go121 specifically, but now it appears to be working... hmm
+Nit:
+
+```suggestion
+    inherit (args) pname;
+```

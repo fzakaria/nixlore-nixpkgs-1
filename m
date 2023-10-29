@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/test-driver: provide a global timeout
-Date: Sun, 29 Oct 2023 12:10:52 +0000
-Message-ID: <262839.rc1375425109@nixpkgs.nixlore.dev>
+Date: Sun, 29 Oct 2023 12:20:39 +0000
+Message-ID: <262839.rc1375426890@nixpkgs.nixlore.dev>
 In-Reply-To: <262839.rc1375378456@nixpkgs.nixlore.dev>
 References: <262839@nixpkgs.nixlore.dev> <262839.rc1375378456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262839#discussion_r1375425109
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262839#discussion_r1375426890
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,13 @@ Content-Transfer-Encoding: 8bit
 > +            for machine in self.machines:
 > +                machine.release()
 
-Usually we have Nix to fall back on as a kind of process manager, but that's not the case with interactive use (`nix run .#foo.driverInteractive`).
+For non-interactive usecase, this is exactly what we want, I would say.
+For interactive usecase, well… it was ruled out of scope from the get-go and I would argue that timeout should be disabled in the interactive usecase.
+
+Using `sys.exit` is impossible because there's no way we can propagate the `threading.Timer` exception back to the main thread.
+
+We would need our own way to control error handling and offer a chance to terminate gracefully, I would expect this would require some serious back'n'forth in the code to achieve this, including running the test script on its own thread and having the main thread as a manager.
+
+AFAIK, out of process resources should still be killed in interactive because they are spawned off from a unique hierarchy (the interactive runner).
+
+So… I would argue this is as good as we can go without investing much more time, which I am afraid I won't be able to commit to this in particular.

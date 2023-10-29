@@ -1,65 +1,45 @@
-From: "adrlau" <adrlau@users.noreply.github.com>
+From: "tmarkov" <tmarkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zpix-pixel-font: init at 3.1.8
-Date: Sun, 29 Oct 2023 23:02:15 +0000
-Message-ID: <264255.patch.3e548066a4e7@nixpkgs.nixlore.dev>
-In-Reply-To: <264255@nixpkgs.nixlore.dev>
-References: <264255@nixpkgs.nixlore.dev>
+Subject: Conda not working on WSL
+Date: Sun, 29 Oct 2023 23:02:32 +0000
+Message-ID: <264256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264255/commits/3e548066a4e7a896c7d24e1ea105902d5458e417
-X-GitHub-Login: adrlau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264256
+X-GitHub-Login: tmarkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zp/zpix-pixel-font/package.nix | 40 +++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/zp/zpix-pixel-font/package.nix
+### Describe the bug
+`conda-shell` fails to start on WSL with the following message:
+```
+» conda-shell
+bwrap: Can't mount tmpfs on /newroot/tmp/.X11-unix: No such file or directory
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. I'm using ubuntu on WSL with nix installed
+2. `> nix-shell -p conda`
+3. `> conda-shell`
 
-diff --git a/pkgs/by-name/zp/zpix-pixel-font/package.nix b/pkgs/by-name/zp/zpix-pixel-font/package.nix
-new file mode 100644
-index 000000000000..6a785c9d8fac
---- /dev/null
-+++ b/pkgs/by-name/zp/zpix-pixel-font/package.nix
-@@ -0,0 +1,40 @@
-+{ lib
-+, stdenvNoCC
-+, fetchurl
-+}:
-+stdenvNoCC.mkDerivation rec {
-+  pname = "zpix-pixel-font";
-+  version = "3.1.8";
-+
-+  srcs = [
-+    (fetchurl {
-+      name = "zpix-pixel-font.bdf";
-+      url = "https://github.com/SolidZORO/zpix-pixel-font/releases/download/v${version}/zpix.bdf";
-+      hash = "sha256-qE6YPKuk1FRRrTvmy4YIDuxRfslma264piUDj1FWtk4=";
-+    })
-+    (fetchurl {
-+      name = "zpix-pixel-font.ttf";
-+      url = "https://github.com/SolidZORO/zpix-pixel-font/releases/download/v${version}/zpix.ttf";
-+      hash = "sha256-UIgLGsVTbyhYMKfTYiA+MZmV4dFT9HX3sxTdrcc4vE0=";
-+    })
-+  ];
-+
-+  dontUnpack = true;
-+  __structuredAttrs = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm444 ''${srcs[0]} $out/share/fonts/misc/zpix.bdf
-+    install -Dm444 ''${srcs[1]} $out/share/fonts/truetype/zpix.ttf
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "A pixel font supporting multiple languages like English, Chinese and Japanese";
-+    homepage = "https://github.com/SolidZORO/zpix-pixel-font/";
-+    changelog = "https://github.com/SolidZORO/zpix-pixel-font/blob/master/CHANGELOG.md";
-+    license = licenses.unfree;
-+    maintainers = [ maintainers.adriangl ];
-+    platforms = platforms.all;
-+  };
-+}
+### Expected behavior
+Opens a shell with a conda env
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
+  /nix/store/kajzlkh8kydmflf8ir8iid9ig0zrd90n-nix-info
+copying path '/nix/store/kajzlkh8kydmflf8ir8iid9ig0zrd90n-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.102.1-microsoft-standard-WSL2, Ubuntu, 22.04.2 LTS (Jammy Jellyfish), nobuild`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.1`
+ - channels(user): `"nixpkgs"`
+ - nixpkgs: `/home/user/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/264256

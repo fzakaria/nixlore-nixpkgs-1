@@ -1,12 +1,12 @@
 From: "NewDawn0" <aci.v.i.iv@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Add self as maintainer
-Date: Sun, 29 Oct 2023 14:17:21 +0000
-Message-ID: <264174.patch.a0511833ca77@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] maintainers: add NewDawn0
+Date: Sun, 29 Oct 2023 14:17:22 +0000
+Message-ID: <264174.patch.faf2a39c0d9f@nixpkgs.nixlore.dev>
 In-Reply-To: <264174@nixpkgs.nixlore.dev>
 References: <264174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264174/commits/a0511833ca772d6f28b41b5e93469bf7b3c80bac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264174/commits/faf2a39c0d9f827e927b07e8fd15b54bef1cb1a1
 X-GitHub-Login: NewDawn0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

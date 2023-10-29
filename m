@@ -1,116 +1,65 @@
-From: "tormeh" <tormeh@users.noreply.github.com>
+From: "evilbulgarian" <evilbulgarian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: Freetube
-Date: Sun, 29 Oct 2023 02:18:48 +0000
-Message-ID: <264075@nixpkgs.nixlore.dev>
+Subject: wireguard peer fails to connect after upgrade from 23.05 ot 23.11 ( unstable )
+Date: Sun, 29 Oct 2023 02:19:17 +0000
+Message-ID: <264076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264075
-X-GitHub-Login: tormeh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264076
+X-GitHub-Login: evilbulgarian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+### Describe the bug
+working wire guard setup in 23.05 client > server after upgrade to unstable stops working unless a `systemctl restart wireguard-\*` is done after which connection is established again. Ivan in irc channel also verified the issue and told me about fix.
+
 ### Steps To Reproduce
-
 Steps to reproduce the behavior:
-1. build system configuration with Freetube in it.
+1. start with working wireguard setup on 23.05
+2. update nixpkgs to 23.11
+3. reboot
 
-### Build log
+### Expected behavior
+get wireguard tunnel from a clean reboot
 
-```
-       … while evaluating derivation 'freetube-0.19.1'
-         whose name attribute is located at /nix/store/bmcm18ngcq3pplprdkypa348qmi8lcps-nixos/nixos/pkgs/stdenv/generic/make-derivation.nix:300:7
-
-       … while evaluating attribute 'postFixup' of derivation 'freetube-0.19.1'
-
-         at /nix/store/bmcm18ngcq3pplprdkypa348qmi8lcps-nixos/nixos/pkgs/applications/video/freetube/default.nix:39:3:
-
-           38|   # Electron version is set to 22 in order to match upstream
-           39|   postFixup = ''
-             |   ^
-           40|     makeWrapper ${electron_22}/bin/electron $out/bin/${pname} \
-
-       … from call site
-
-         at /nix/store/bmcm18ngcq3pplprdkypa348qmi8lcps-nixos/nixos/pkgs/stdenv/generic/check-meta.nix:449:16:
-
-          448|         {
-          449|           no = handleEvalIssue { inherit meta attrs; } { inherit (validity) reason errormsg; };
-             |                ^
-          450|           warn = handleEvalWarning { inherit meta attrs; } { inherit (validity) reason errormsg; };
-
-       … while calling 'handleEvalIssue'
-
-         at /nix/store/bmcm18ngcq3pplprdkypa348qmi8lcps-nixos/nixos/pkgs/stdenv/generic/check-meta.nix:226:38:
-
-          225|
-          226|   handleEvalIssue = { meta, attrs }: { reason , errormsg ? "" }:
-             |                                      ^
-          227|     let
-
-       error: Package ‘electron-22.3.27’ in /nix/store/bmcm18ngcq3pplprdkypa348qmi8lcps-nixos/nixos/pkgs/development/tools/electron/binary/generic.nix:35 is marked as insecure, refusing to evaluate.
-
-
-       Known issues:
-        - Electron version 22.3.27 is EOL
-
-       You can install it anyway by allowing this package, using the
-       following methods:
-
-       a) To temporarily allow all insecure packages, you can use an environment
-          variable for a single invocation of the nix tools:
-
-            $ export NIXPKGS_ALLOW_INSECURE=1
-
-        Note: For `nix shell`, `nix build`, `nix develop` or any other Nix 2.4+
-        (Flake) command, `--impure` must be passed in order to read this
-        environment variable.
-
-       b) for `nixos-rebuild` you can add ‘electron-22.3.27’ to
-          `nixpkgs.config.permittedInsecurePackages` in the configuration.nix,
-          like so:
-
-            {
-              nixpkgs.config.permittedInsecurePackages = [
-                "electron-22.3.27"
-              ];
-            }
-
-       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-          ‘electron-22.3.27’ to `permittedInsecurePackages` in
-          ~/.config/nixpkgs/config.nix, like so:
-
-            {
-              permittedInsecurePackages = [
-                "electron-22.3.27"
-              ];
-            }
-```
+### Screenshots
+If applicable, add screenshots to help explain your problem.
 
 ### Additional context
-
-See https://github.com/NixOS/nixpkgs/issues/263654 and https://github.com/NixOS/nixpkgs/pull/263685 for the exact same issue with Morgen.
-
-Electron version lock seems to have been introduced with https://github.com/NixOS/nixpkgs/pull/252061 .
-
-Upstream seems to be at Electron 27: https://github.com/FreeTubeApp/FreeTube/blob/development/yarn.lock#L3468 .
+Add any other context about the problem here.
 
 ### Notify maintainers
-
-@ryneeverett and @alyaeanyx 
+@bjornfor @SEIAROTg 
 
 ### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
 
 ```console
-[tormod@nixos:~]$ nix-shell -p nix-info --run "nix-info -m"
  - system: `"x86_64-linux"`
- - host os: `Linux 6.5.7, NixOS, 23.11 (Tapir), 23.11pre537656.7c9cc5a6e5d3`
+ - host os: `Linux 6.5.7, NixOS, 23.11 (Tapir), 23.11.20231019.7c9cc5a`
  - multi-user?: `yes`
  - sandbox: `yes`
  - version: `nix-env (Nix) 2.17.1`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+ - nixpkgs: `/nix/store/jxqmbf290yk88cil7h6yp9hvkxx38ddb-source`
+```
+
+```
+Oct 28 19:42:58 monroe systemd[1]: Starting WireGuard Peer - wg0 - GaRK\x2b-Wejh72faouTZrVI2SlmKlJH36sN9VLpW7GSEk\x3d (GaRK+/Wejh72faouTZrVI2SlmKlJH36sN9VLpW7GSEk=)...
+Oct 28 19:42:58 monroe wireguard-wg0-peer-GaRK--x2b-Wejh72faouTZrVI2SlmKlJH36sN9VLpW7GSEk--x3d-start[1113]: Name or service not known: `vpn.aresgate.net:51820'
+Oct 28 19:42:58 monroe systemd[1]: wireguard-wg0-peer-GaRK\x2b-Wejh72faouTZrVI2SlmKlJH36sN9VLpW7GSEk\x3d.service: Main process exited, code=exited, status=1/FAILURE
+Oct 28 19:42:58 monroe wireguard-wg0-peer-GaRK--x2b-Wejh72faouTZrVI2SlmKlJH36sN9VLpW7GSEk--x3d-post-stop[1132]: RTNETLINK answers: No such process
+Oct 28 19:42:58 monroe systemd[1]: wireguard-wg0-peer-GaRK\x2b-Wejh72faouTZrVI2SlmKlJH36sN9VLpW7GSEk\x3d.service: Control process exited, code=exited, status=2/INVALIDARGUMENT
+Oct 28 19:42:58 monroe systemd[1]: wireguard-wg0-peer-GaRK\x2b-Wejh72faouTZrVI2SlmKlJH36sN9VLpW7GSEk\x3d.service: Failed with result 'exit-code'.
+Oct 28 19:42:58 monroe systemd[1]: Failed to start WireGuard Peer - wg0 - GaRK\x2b-Wejh72faouTZrVI2SlmKlJH36sN9VLpW7GSEk\x3d (GaRK+/Wejh72faouTZrVI2SlmKlJH36sN9VLpW7GSEk=).
+Oct 28 19:45:04 monroe systemd[1]: Starting WireGuard Peer - wg0 - GaRK\x2b-Wejh72faouTZrVI2SlmKlJH36sN9VLpW7GSEk\x3d (GaRK+/Wejh72faouTZrVI2SlmKlJH36sN9VLpW7GSEk=)...
+Oct 28 19:45:04 monroe systemd[1]: wireguard-wg0-peer-GaRK\x2b-Wejh72faouTZrVI2SlmKlJH36sN9VLpW7GSEk\x3d.service: Main process exited, code=killed, status=15/TERM
+Oct 28 19:45:04 monroe wireguard-wg0-peer-GaRK--x2b-Wejh72faouTZrVI2SlmKlJH36sN9VLpW7GSEk--x3d-post-stop[2352]: RTNETLINK answers: No such process
+Oct 28 19:45:04 monroe systemd[1]: wireguard-wg0-peer-GaRK\x2b-Wejh72faouTZrVI2SlmKlJH36sN9VLpW7GSEk\x3d.service: Control process exited, code=exited, status=2/INVALIDARGUMENT
+Oct 28 19:45:04 monroe systemd[1]: wireguard-wg0-peer-GaRK\x2b-Wejh72faouTZrVI2SlmKlJH36sN9VLpW7GSEk\x3d.service: Failed with result 'signal'.
+Oct 28 19:45:04 monroe systemd[1]: Stopped WireGuard Peer - wg0 - GaRK\x2b-Wejh72faouTZrVI2SlmKlJH36sN9VLpW7GSEk\x3d (GaRK+/Wejh72faouTZrVI2SlmKlJH36sN9VLpW7GSEk=).
+Oct 28 19:45:04 monroe systemd[1]: Starting WireGuard Peer - wg0 - GaRK\x2b-Wejh72faouTZrVI2SlmKlJH36sN9VLpW7GSEk\x3d (GaRK+/Wejh72faouTZrVI2SlmKlJH36sN9VLpW7GSEk=)...
+Oct 28 19:45:05 monroe systemd[1]: Finished WireGuard Peer - wg0 - GaRK\x2b-Wejh72faouTZrVI2SlmKlJH36sN9VLpW7GSEk\x3d (GaRK+/Wejh72faouTZrVI2SlmKlJH36sN9VLpW7GSEk=).
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/264075
+GitHub: https://github.com/NixOS/nixpkgs/issues/264076

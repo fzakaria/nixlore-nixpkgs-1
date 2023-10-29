@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/manual: lengthScale default value formatting depends on nix version
-Date: Sun, 29 Oct 2023 10:46:44 +0000
-Message-ID: <263730.c1784063296@nixpkgs.nixlore.dev>
-In-Reply-To: <263730@nixpkgs.nixlore.dev>
-References: <263730@nixpkgs.nixlore.dev>
+Subject: Re: nixos/iso-minimal: timestamps on empty files
+Date: Sun, 29 Oct 2023 10:46:46 +0000
+Message-ID: <263898.c1784063307@nixpkgs.nixlore.dev>
+In-Reply-To: <263898@nixpkgs.nixlore.dev>
+References: <263898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263730#issuecomment-1784063296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263898#issuecomment-1784063307
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

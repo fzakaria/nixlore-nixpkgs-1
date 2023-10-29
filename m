@@ -1,44 +1,48 @@
-From: "aserowy" <aserowy@users.noreply.github.com>
+From: "aserowy" <serowy@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] microsoft-edge: added capability to add additional cmd line args and NIXOS_OZONE_WL support
-Date: Sun, 29 Oct 2023 10:58:31 +0000
-Message-ID: <264153@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] microsoft-edge: added overwriteable command line args
+Date: Sun, 29 Oct 2023 10:58:32 +0000
+Message-ID: <264153.patch.ed759c8bd872@nixpkgs.nixlore.dev>
+In-Reply-To: <264153@nixpkgs.nixlore.dev>
+References: <264153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264153/commits/ed759c8bd872a139069a6bbd5b5447c01a727f0b
 X-GitHub-Login: aserowy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Signed-off-by: aserowy <serowy@hotmail.com>
 
-Added flags to edge to enable overwrite for additional cmd line args. Enabled wayland support with NIXOS_OZONE_WL flag.
+added nixos_ozone_wl flag
 
-Both changes were copied from the chrome integration.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: aserowy <serowy@hotmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264153
-base-commit: 423b31f1b24ec8d82baec9a5bb969da892010e6d
+ .../networking/browsers/microsoft-edge/browser.nix         | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/browsers/microsoft-edge/browser.nix b/pkgs/applications/networking/browsers/microsoft-edge/browser.nix
+index d6898e9d86c2..3577c2a12b25 100644
+--- a/pkgs/applications/networking/browsers/microsoft-edge/browser.nix
++++ b/pkgs/applications/networking/browsers/microsoft-edge/browser.nix
+@@ -32,6 +32,9 @@
+ , libuuid
+ , systemd
+ , wayland
++
++# command line arguments which are always set e.g "--disable-gpu"
++, commandLineArgs ? ""
+ }:
+ 
+ let
+@@ -179,7 +182,9 @@ stdenv.mkDerivation rec {
+ 
+   postFixup = ''
+     wrapProgram "$out/bin/${longName}" \
+-      --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.pname}-${gtk3.version}"
++      --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.pname}-${gtk3.version}" \
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
++      --add-flags ${lib.escapeShellArg commandLineArgs}
+   '';
+ 
+   passthru.updateScript = ./update.py;

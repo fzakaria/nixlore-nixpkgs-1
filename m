@@ -1,42 +1,70 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Rob" <86313040+robert-manchester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.nuitka: change default of lto to off on darwin
-Date: Sun, 29 Oct 2023 18:24:48 +0000
-Message-ID: <264211@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.nuitka: default to lto off for darwin
+Date: Sun, 29 Oct 2023 18:24:49 +0000
+Message-ID: <264211.patch.d5965022f2ec@nixpkgs.nixlore.dev>
+In-Reply-To: <264211@nixpkgs.nixlore.dev>
+References: <264211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264211/commits/d5965022f2ecfa26149ae18e28e5b546c4f004df
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-fix the darwin link stage by defaulting to lto off
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264211
-base-commit: 4d32327bb04299bd7596cf98266e926656494b14
+ .../python-modules/nuitka/darwin-lto.patch        | 15 +++++++++++++++
+ .../development/python-modules/nuitka/default.nix |  6 +++---
+ 2 files changed, 18 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/development/python-modules/nuitka/darwin-lto.patch
+
+diff --git a/pkgs/development/python-modules/nuitka/darwin-lto.patch b/pkgs/development/python-modules/nuitka/darwin-lto.patch
+new file mode 100644
+index 000000000000..bd3a65905498
+--- /dev/null
++++ b/pkgs/development/python-modules/nuitka/darwin-lto.patch
+@@ -0,0 +1,15 @@
++diff --git a/nuitka/build/SconsCompilerSettings.py b/nuitka/build/SconsCompilerSettings.py
++index 319b72c4e..89d40f2a2 100644
++--- a/nuitka/build/SconsCompilerSettings.py
+++++ b/nuitka/build/SconsCompilerSettings.py
++@@ -173,8 +173,8 @@ def _enableLtoSettings(
++         lto_mode = False
++         reason = "known to be not supported (CondaCC)"
++     elif isMacOS() and env.gcc_mode and env.clang_mode:
++-        lto_mode = True
++-        reason = "known to be supported (macOS clang)"
+++        lto_mode = False
+++        reason = "known to not be supported (macOS nix clang)"
++     elif env.mingw_mode and env.clang_mode:
++         lto_mode = False
++         reason = "known to not be supported (new MinGW64 Clang)"
+diff --git a/pkgs/development/python-modules/nuitka/default.nix b/pkgs/development/python-modules/nuitka/default.nix
+index f10cbb749304..fee04a0e40f4 100644
+--- a/pkgs/development/python-modules/nuitka/default.nix
++++ b/pkgs/development/python-modules/nuitka/default.nix
+@@ -1,5 +1,4 @@
+ { lib
+-, stdenv
+ , buildPythonPackage
+ , ccache
+ , fetchFromGitHub
+@@ -22,6 +21,9 @@ buildPythonPackage rec {
+     hash = "sha256-spa3V9KEjqmwnHSuxLLIu9hJk5PrRwNyOw72sfxBVKo=";
+   };
+ 
++  # default lto off for darwin
++  patches = [ ./darwin-lto.patch ];
++
+   nativeBuildInputs = [ setuptools ];
+   nativeCheckInputs = [ ccache  ];
+ 
+@@ -44,8 +46,6 @@ buildPythonPackage rec {
+   disabled = isPyPy;
+ 
+   meta = with lib; {
+-    # tests fail with linker errors on darwin
+-    broken = stdenv.isDarwin;
+     description = "Python compiler with full language support and CPython compatibility";
+     license = licenses.asl20;
+     homepage = "https://nuitka.net/";

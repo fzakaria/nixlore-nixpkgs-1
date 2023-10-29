@@ -1,25 +1,28 @@
-From: "brb-afk" <brb-afk@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: wireguird
-Date: Sun, 29 Oct 2023 16:25:18 +0000
-Message-ID: <264195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] airlift: init at 0.3.0
+Date: Sun, 29 Oct 2023 16:26:07 +0000
+Message-ID: <264166.rc1375468535@nixpkgs.nixlore.dev>
+In-Reply-To: <264166.r1702988700@nixpkgs.nixlore.dev>
+References: <264166@nixpkgs.nixlore.dev> <264166.r1702988700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264195
-X-GitHub-Login: brb-afk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264166#discussion_r1375468535
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/development/python-modules/airlift/default.nix b/pkgs/development/python-modules/airlift/default.nix
+> @@ -0,0 +1,38 @@
+> +{ lib, poetry-core, argparse, halo, pyyaml, hiyapyco, jinja2, dotmap, requests
+> +, kubernetes-helm, kind, docker, pythonOlder, buildPythonPackage
+> +, fetchFromGitHub }:
+> +
+> +buildPythonPackage rec {
 
-[a linux gtk gui client for ](https://github.com/UnnoTed/wireguird#a-linux-gtk-gui-client-for-wireguard)[Wireguard](https://www.wireguard.com/)
+Is this package a library?
+If not, we should use `buildPythonApplication` instead.
+https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#buildpythonapplication-function-buildpythonapplication-function
 
-**Metadata**
-
-* homepage URL: https://github.com/UnnoTed/wireguird
-* source URL: https://github.com/UnnoTed/wireguird
-* license: MIT License
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/264195
+Also, this section is helpful for you.
+https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#contributing-guidelines-contributing-guidelines

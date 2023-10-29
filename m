@@ -1,19 +1,29 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] (dlang-dfmt): (init at version v0.15.0)
-Date: Sun, 29 Oct 2023 16:41:12 +0000
-Message-ID: <264148.r1702992679@nixpkgs.nixlore.dev>
-In-Reply-To: <264148@nixpkgs.nixlore.dev>
-References: <264148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ducc0: 0.31.0 -> 0.32.0
+Date: Sun, 29 Oct 2023 16:41:15 +0000
+Message-ID: <264164.rc1375470807@nixpkgs.nixlore.dev>
+In-Reply-To: <264164.patch.4e33273a8499@nixpkgs.nixlore.dev>
+References: <264164@nixpkgs.nixlore.dev> <264164.patch.4e33273a8499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264148#pullrequestreview-1702992679
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264164#discussion_r1375470807
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/ducc0/default.nix b/pkgs/development/python-modules/ducc0/default.nix
+> @@ -2,7 +2,7 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "ducc0";
+> -  version = "0.31.0";
+> +  version = "0.32.0";
+>  
+>    disabled = pythonOlder "3.7";
 
-Hello @imrying, welcome to nixpkgs!
-
-There's quite a bit to go through here, especially considering that introducing `mkDub` is the start of a new language ecosystem. Some of the code just needs cleanup, and some other things are in direct contrast with our guidelines. I'd urge you to at least skim through [`CONTRIBUTING.md`](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md) and [`pkgs/README.md`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md) to get a better idea of which guidelines are in place. I'm planning to leave some more particular comments in a little while.
+```suggestion
+  disabled = pythonOlder "3.8";
+```
+Could you please update this?
+https://gitlab.mpcdf.mpg.de/mtr/ducc/-/blob/ducc0_0_32_0/pyproject.toml?ref_type=tags#L2

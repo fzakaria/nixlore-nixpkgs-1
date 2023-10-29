@@ -1,41 +1,42 @@
-From: =?utf-8?q?Jakub_Soko=C5=82owski?= <jakub@status.im>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] erigon: add package option to override default version
-Date: Sun, 29 Oct 2023 08:24:25 +0000
-Message-ID: <264122.patch.c250a4f38ebb@nixpkgs.nixlore.dev>
-In-Reply-To: <264122@nixpkgs.nixlore.dev>
-References: <264122@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.google-cloud-kms: 2.19.1 -> 2.19.2
+Date: Sun, 29 Oct 2023 08:24:28 +0000
+Message-ID: <264123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264122/commits/c250a4f38ebbc02da4fca078911c6ef8078badba
-X-GitHub-Login: jakubgs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264123
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Jakub Sokołowski <jakub@status.im>
----
- nixos/modules/services/blockchain/ethereum/erigon.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Changelog: https://github.com/googleapis/python-kms/blob/v2.19.2/CHANGELOG.md
 
-diff --git a/nixos/modules/services/blockchain/ethereum/erigon.nix b/nixos/modules/services/blockchain/ethereum/erigon.nix
-index 8ebe0fcaff54..945a373d1274 100644
---- a/nixos/modules/services/blockchain/ethereum/erigon.nix
-+++ b/nixos/modules/services/blockchain/ethereum/erigon.nix
-@@ -13,6 +13,8 @@ in {
-     services.erigon = {
-       enable = mkEnableOption (lib.mdDoc "Ethereum implementation on the efficiency frontier");
- 
-+      package = mkPackageOptionMD pkgs "erigon" { };
-+
-       extraArgs = mkOption {
-         type = types.listOf types.str;
-         description = lib.mdDoc "Additional arguments passed to Erigon";
-@@ -92,7 +94,7 @@ in {
- 
-       serviceConfig = {
-         LoadCredential = "ERIGON_JWT:${cfg.secretJwtPath}";
--        ExecStart = "${pkgs.erigon}/bin/erigon --config ${configFile} --authrpc.jwtsecret=%d/ERIGON_JWT ${lib.escapeShellArgs cfg.extraArgs}";
-+        ExecStart = "${cfg.package}/bin/erigon --config ${configFile} --authrpc.jwtsecret=%d/ERIGON_JWT ${lib.escapeShellArgs cfg.extraArgs}";
-         DynamicUser = true;
-         Restart = "on-failure";
-         StateDirectory = "erigon";
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/264123
+base-commit: eaa49cde522862e0a0a391739d36920d93ec7a54

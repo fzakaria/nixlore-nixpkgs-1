@@ -1,15 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepin.dde-daemon: fix build with ddcutil 2
-Date: Mon, 30 Oct 2023 21:33:41 +0000
-Message-ID: <264280.merged.1698701621@nixpkgs.nixlore.dev>
-In-Reply-To: <264280@nixpkgs.nixlore.dev>
-References: <264280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gatekeeper: 3.13.2 -> 3.13.3
+Date: Mon, 30 Oct 2023 21:34:04 +0000
+Message-ID: <264384.r1705112048@nixpkgs.nixlore.dev>
+In-Reply-To: <264384@nixpkgs.nixlore.dev>
+References: <264384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264280
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264384#pullrequestreview-1705112048
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63982e51edc485796ec23946a672befef6889833.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

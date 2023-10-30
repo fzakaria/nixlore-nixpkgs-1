@@ -1,39 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] python311Packages.azure-mgmt-netapp: 10.1.0 -> 11.0.0
-Date: Mon, 30 Oct 2023 19:17:38 +0000
-Message-ID: <264423.patch.1194ff06b0d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] python311Packages.azure-mgmt-containerregistry: 10.1.0 -> 10.2.0
+Date: Mon, 30 Oct 2023 19:17:39 +0000
+Message-ID: <264423.patch.42782fdf6a9d@nixpkgs.nixlore.dev>
 In-Reply-To: <264423@nixpkgs.nixlore.dev>
 References: <264423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264423/commits/1194ff06b0d94851b20b724281963c544754177e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264423/commits/42782fdf6a9dc7e0dd11f9d97deec4a3340034d4
 X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-netapp_11.0.0/sdk/netapp/azure-mgmt-netapp/CHANGELOG.md
+Changelog: https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-containerregistry_10.2.0/sdk/containerregistry/azure-mgmt-containerregistry/CHANGELOG.md
 ---
- .../python-modules/azure-mgmt-netapp/default.nix   | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+ .../azure-mgmt-containerregistry/default.nix      | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-netapp/default.nix b/pkgs/development/python-modules/azure-mgmt-netapp/default.nix
-index 46061f5a0028..8b5ae2435d0d 100644
---- a/pkgs/development/python-modules/azure-mgmt-netapp/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-netapp/default.nix
-@@ -4,28 +4,25 @@
+diff --git a/pkgs/development/python-modules/azure-mgmt-containerregistry/default.nix b/pkgs/development/python-modules/azure-mgmt-containerregistry/default.nix
+index f75b262df3a0..bc20dcdfb602 100644
+--- a/pkgs/development/python-modules/azure-mgmt-containerregistry/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-containerregistry/default.nix
+@@ -4,29 +4,25 @@
  , pythonOlder
  , azure-common
  , azure-mgmt-core
 -, msrest
--, msrestazure
+-, typing-extensions
 +, isodate
  }:
  
  buildPythonPackage rec {
-   pname = "azure-mgmt-netapp";
+   pname = "azure-mgmt-containerregistry";
 -  version = "10.1.0";
-+  version = "11.0.0";
++  version = "10.2.0";
    format = "setuptools";
  
 -  disabled = pythonOlder "3.7";
@@ -41,25 +41,26 @@ index 46061f5a0028..8b5ae2435d0d 100644
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-eJiWTOCk2C79Jotku9bKlu3vU6H8004hWrX+h76MjQM=";
+-    hash = "sha256-VrX9YfYNvlA8+eNqHCp35BAeQZzQKakZs7ZZKwT8oYc=";
 -    extension = "zip";
-+    hash = "sha256-00cDFHpaEciRQLHM+Kt3uOtw/geOn5+onrY7lav6EeU=";
++    hash = "sha256-i7i/5ofGxiF9/wTAPnUOaZ6FAgK3EaBqoHeSC8HuXCo=";
    };
  
    propagatedBuildInputs = [
      azure-common
      azure-mgmt-core
 -    msrest
--    msrestazure
+-  ] ++ lib.optionals (pythonOlder "3.8") [
+-    typing-extensions
 +    isodate
    ];
  
    # no tests included
-@@ -39,6 +36,7 @@ buildPythonPackage rec {
+@@ -40,6 +36,7 @@ buildPythonPackage rec {
    meta = with lib; {
-     description = "Microsoft Azure NetApp Files Management Client Library for Python";
+     description = "Microsoft Azure Container Registry Client Library for Python";
      homepage = "https://github.com/Azure/azure-sdk-for-python";
-+    changelog = "https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-netapp_${version}/sdk/netapp/azure-mgmt-netapp/CHANGELOG.md";
++    changelog = "https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-containerregistry_${version}/sdk/containerregistry/azure-mgmt-containerregistry/CHANGELOG.md";
      license = licenses.mit;
      maintainers = with maintainers; [ jonringer ];
    };

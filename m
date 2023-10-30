@@ -1,86 +1,42 @@
-From: "~noodlez1232" <contact@nathanielbarragan.xyz>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] joycond-cemuhook: init at unstable-2023-08-09
-Date: Mon, 30 Oct 2023 18:40:29 +0000
-Message-ID: <264419.patch.f1047f611df1@nixpkgs.nixlore.dev>
-In-Reply-To: <264419@nixpkgs.nixlore.dev>
-References: <264419@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux-firmware: 20230919 -> 20231030
+Date: Mon, 30 Oct 2023 18:40:39 +0000
+Message-ID: <264420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264419/commits/f1047f611df1754555bd98d6f90cac7f02c5f24f
-X-GitHub-Login: Noodlez1232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264420
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/joycond-cemuhook.nix  | 17 +++++++++
- pkgs/by-name/jo/joycond-cemuhook/package.nix | 36 ++++++++++++++++++++
- 2 files changed, 53 insertions(+)
- create mode 100644 nixos/modules/programs/joycond-cemuhook.nix
- create mode 100644 pkgs/by-name/jo/joycond-cemuhook/package.nix
+## Description of changes
 
-diff --git a/nixos/modules/programs/joycond-cemuhook.nix b/nixos/modules/programs/joycond-cemuhook.nix
-new file mode 100644
-index 000000000000..7b129868db28
---- /dev/null
-+++ b/nixos/modules/programs/joycond-cemuhook.nix
-@@ -0,0 +1,17 @@
-+{ lib, pkgs, config, ... }:
-+with lib;
-+{
-+  options.programs.joycond-cemuhook = {
-+    enable = mkEnableOption (lib.mdDoc "joycond-cemuhook, a program to enable support for cemuhook's UDP protocol for joycond devices.");
-+  };
-+
-+  config = lib.mkIf config.programs.joycond-cemuhook.enable {
-+    assertions = [
-+      {
-+        assertion = config.services.joycond.enable;
-+        message = "joycond must be enabled through `services.joycond.enable`";
-+      }
-+    ];
-+    environment.systemPackages = [ pkgs.joycond-cemuhook ];
-+  };
-+}
-diff --git a/pkgs/by-name/jo/joycond-cemuhook/package.nix b/pkgs/by-name/jo/joycond-cemuhook/package.nix
-new file mode 100644
-index 000000000000..9913aaf8af94
---- /dev/null
-+++ b/pkgs/by-name/jo/joycond-cemuhook/package.nix
-@@ -0,0 +1,36 @@
-+{ lib, python3Packages, fetchFromGitHub}:
-+
-+python3Packages.buildPythonApplication {
-+  pname = "joycond-cemuhook";
-+  pyproject = true;
-+  version = "unstable-2023-08-09";
-+
-+  src = fetchFromGitHub {
-+    owner = "joaorb64";
-+    repo = "joycond-cemuhook";
-+    rev = "3c0e07374ff431a0f8ae70dbb0b5a62fb3de06ee";
-+    hash = "sha256-K24CEmYWhgkvVX4geg2bylH8TSvHIpsWjsPwY5BpquI=";
-+  };
-+
-+  nativeBuildInputs = with python3Packages; [
-+    setuptools
-+    setuptools-git-versioning
-+    setuptools-git
-+  ];
-+
-+  propagatedBuildInputs = with python3Packages; [
-+    dbus-python
-+    evdev
-+    pyudev
-+    termcolor
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/joaorb64/joycond-cemuhook";
-+    description = "Support for cemuhook's UDP protocol for joycond devices";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.noodlez1232 ];
-+    mainProgram = "joycond-cemuhook";
-+    platforms = platforms.linux;
-+  };
-+}
+Lots of Intel wireless, lots of amdgpu, not much else.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/264420
+base-commit: fe1e9d524b7ac9fac5f8be3ea2a7d177a5a4b4dc

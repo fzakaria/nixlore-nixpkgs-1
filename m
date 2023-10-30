@@ -1,39 +1,42 @@
-From: "Sophie Tauchert" <sophie@999eagle.moe>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] searxng: unstable-2023-10-01 -> unstable-2023-10-31
-Date: Mon, 30 Oct 2023 13:11:38 +0000
-Message-ID: <264348.patch.d10adb0177a5@nixpkgs.nixlore.dev>
-In-Reply-To: <264348@nixpkgs.nixlore.dev>
-References: <264348@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shadow: 4.14.1 -> 4.14.2
+Date: Mon, 30 Oct 2023 13:15:41 +0000
+Message-ID: <264349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264348/commits/d10adb0177a5ee967dbcc7a345d27233c62b9ca6
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264349
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/searxng/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes: https://github.com/shadow-maint/shadow/releases/tag/4.14.2
 
-diff --git a/pkgs/by-name/se/searxng/package.nix b/pkgs/by-name/se/searxng/package.nix
-index db5c9f6b3419..24fd8be88478 100644
---- a/pkgs/by-name/se/searxng/package.nix
-+++ b/pkgs/by-name/se/searxng/package.nix
-@@ -5,13 +5,13 @@
- 
- python3.pkgs.toPythonModule (python3.pkgs.buildPythonApplication rec {
-   pname = "searxng";
--  version = "unstable-2023-10-01";
-+  version = "unstable-2023-10-31";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
--    rev = "d56b31d67473e0970bc457469b0cbec2e35f8b10";
--    hash = "sha256-/lMjL2dl7UVYRjafFKmV3XsIH6QehUWCozCuBuxFgpQ=";
-+    rev = "b05a15540e1dc2dfb8e4e25aa537b2a68e713844";
-+    hash = "sha256-x0PyS+A4KjbBnTpca17Wx3BQjtOHvVuWpusPPc1ULnU=";
-   };
- 
-   postPatch = ''
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/264349
+base-commit: 23f19700d20ba26500274e7f5ac9f981348ca64f

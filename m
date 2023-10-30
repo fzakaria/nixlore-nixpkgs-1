@@ -1,80 +1,45 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] nordic: make sddm a separate output
-Date: Mon, 30 Oct 2023 19:17:42 +0000
-Message-ID: <264423.patch.11c482767a68@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] mystmd: 1.1.22 -> 1.1.23
+Date: Mon, 30 Oct 2023 19:17:43 +0000
+Message-ID: <264423.patch.15287929d340@nixpkgs.nixlore.dev>
 In-Reply-To: <264423@nixpkgs.nixlore.dev>
 References: <264423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264423/commits/11c482767a6849fdfdd09ca095bc180cc52ae286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264423/commits/15287929d3400e1b7af713e30ff287a2dc56aa22
 X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It brings some kde stuff into the environment, and that may not be
-desirable when one does not need it.
----
- pkgs/data/themes/nordic/default.nix | 26 ++++++++++++++++++--------
- 1 file changed, 18 insertions(+), 8 deletions(-)
+Diff: https://github.com/executablebooks/mystmd/compare/mystmd@1.1.22...mystmd@1.1.23
 
-diff --git a/pkgs/data/themes/nordic/default.nix b/pkgs/data/themes/nordic/default.nix
-index a64b870d12b9..16eefee7bbb9 100644
---- a/pkgs/data/themes/nordic/default.nix
-+++ b/pkgs/data/themes/nordic/default.nix
-@@ -80,14 +80,11 @@ stdenv.mkDerivation rec {
+Changelog: https://github.com/executablebooks/mystmd/blob/mystmd@1.1.23/packages/myst-cli/CHANGELOG.md
+---
+ pkgs/by-name/my/mystmd/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/my/mystmd/package.nix b/pkgs/by-name/my/mystmd/package.nix
+index 5bf90c7d90cd..a8c571af3603 100644
+--- a/pkgs/by-name/my/mystmd/package.nix
++++ b/pkgs/by-name/my/mystmd/package.nix
+@@ -2,16 +2,16 @@
  
-   sourceRoot = ".";
+ buildNpmPackage rec {
+   pname = "mystmd";
+-  version = "1.1.22";
++  version = "1.1.23";
  
-+  outputs = [ "out" "sddm" ];
-+
-   nativeBuildInputs = [ jdupes ];
+   src = fetchFromGitHub {
+     owner = "executablebooks";
+     repo = "mystmd";
+     rev = "mystmd@${version}";
+-    hash = "sha256-jx/UCC/Cl5kqAbMzeikTmrx9xWS02OCp3rn0pvtIAPY=";
++    hash = "sha256-+zgAm3v7XcNhhVOFueRqJijteQqMCZmE33hDyR4d5bA=";
+   };
  
--  propagatedUserEnvPkgs = [
--    gtk-engine-murrine
--    breeze-icons
--    plasma-framework
--    plasma-workspace
--  ];
-+  propagatedUserEnvPkgs = [ gtk-engine-murrine ];
+-  npmDepsHash = "sha256-1qQ19iB7N+KvO1uUdEMU1iN91FMQs4wzfTCdv6wfn30=";
++  npmDepsHash = "sha256-8brgDSV0BBggYUnizV+24RQMXxPd6HUBDYrw9fJtL+M=";
  
-   dontWrapQtApps = true;
+   dontNpmInstall = true;
  
-@@ -119,15 +116,18 @@ stdenv.mkDerivation rec {
-     rmdir $out/share/themes/Nordic/extras{/wallpapers,}
- 
-     # move kde related contents to appropriate directories
--    mkdir -p $out/share/{aurorae/themes,color-schemes,Kvantum,plasma,sddm/themes,icons}
-+    mkdir -p $out/share/{aurorae/themes,color-schemes,Kvantum,plasma,icons}
-     mv -v $out/share/themes/Nordic/kde/aurorae/* $out/share/aurorae/themes/
-     mv -v $out/share/themes/Nordic/kde/colorschemes/* $out/share/color-schemes/
-     mv -v $out/share/themes/Nordic/kde/konsole $out/share/
-     mv -v $out/share/themes/Nordic/kde/kvantum/* $out/share/Kvantum/
-     mv -v $out/share/themes/Nordic/kde/plasma/look-and-feel $out/share/plasma/
--    mv -v $out/share/themes/Nordic/kde/sddm/* $out/share/sddm/themes/
-     mv -v $out/share/themes/Nordic/kde/folders/* $out/share/icons/
-     mv -v $out/share/themes/Nordic/kde/cursors/*-cursors $out/share/icons/
-+
-+    mkdir -p $sddm/share/sddm/themes
-+    mv -v $out/share/themes/Nordic/kde/sddm/* $sddm/share/sddm/themes/
-+
-     rm -rf $out/share/themes/Nordic/kde
- 
-     # Replace duplicate files with symbolic links to the first file in
-@@ -137,6 +137,16 @@ stdenv.mkDerivation rec {
-     runHook postInstall
-   '';
- 
-+  postFixup = ''
-+    # Propagate sddm theme dependencies to user env otherwise sddm
-+    # does find them. Putting them in buildInputs is not enough.
-+
-+    mkdir -p $sddm/nix-support
-+
-+    printWords ${breeze-icons} ${plasma-framework} ${plasma-workspace} \
-+      >> $sddm/nix-support/propagated-user-env-packages
-+  '';
-+
-   meta = with lib; {
-     description = "Gtk and KDE themes using the Nord color pallete";
-     homepage = "https://github.com/EliverLara/Nordic";

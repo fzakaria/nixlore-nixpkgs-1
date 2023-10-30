@@ -1,15 +1,23 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mystmd: 1.1.22 -> 1.1.23
-Date: Mon, 30 Oct 2023 05:55:13 +0000
-Message-ID: <264000.merged.1698645313@nixpkgs.nixlore.dev>
-In-Reply-To: <264000@nixpkgs.nixlore.dev>
-References: <264000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pr-tracker: 1.2.0 -> 1.3.0
+Date: Mon, 30 Oct 2023 06:02:14 +0000
+Message-ID: <263948.r1703315444@nixpkgs.nixlore.dev>
+In-Reply-To: <263948@nixpkgs.nixlore.dev>
+References: <263948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264000
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263948#pullrequestreview-1703315444
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 382b0bb6ece2bea3d90a24f0f0966a0badd5db63.
+Approved.
+
+Result of `nixpkgs-review pr 263948` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- pr-tracker
+
+Reviewed-by: sumnerevans <sumnerevans@users.noreply.github.com>

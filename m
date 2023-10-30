@@ -1,101 +1,42 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] ruby_3_0: drop
-Date: Mon, 30 Oct 2023 14:13:07 +0000
-Message-ID: <264361.patch.529892d918e5@nixpkgs.nixlore.dev>
-In-Reply-To: <264361@nixpkgs.nixlore.dev>
-References: <264361@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ripgrep-all: 0.9.6 -> 1.0.0-alpha.5
+Date: Mon, 30 Oct 2023 14:13:28 +0000
+Message-ID: <264362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264361/commits/529892d918e5165e5f13a441799e13eeeedc2519
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264362
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ruby EOL is 31 March 2024, that is, during NixOS 23.11.
-We drop it early now to avoid any problem during the release time.
----
- pkgs/development/interpreters/ruby/default.nix | 18 ------------------
- pkgs/top-level/all-packages.nix                |  2 --
- pkgs/top-level/pkg-config/pkg-config-data.json |  5 -----
- 3 files changed, 25 deletions(-)
+Fixes #250306
 
-diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
-index 903a101aa490..3ccbe1e855a3 100644
---- a/pkgs/development/interpreters/ruby/default.nix
-+++ b/pkgs/development/interpreters/ruby/default.nix
-@@ -15,13 +15,6 @@ let
-   config = import ./config.nix { inherit fetchFromSavannah; };
-   rubygems = import ./rubygems { inherit stdenv lib fetchurl; };
- 
--  openssl3Gem = fetchFromGitHub {
--    owner = "ruby";
--    repo = "openssl";
--    rev = "v3.0.2";
--    hash = "sha256-KhuKRP1JkMJv7CagGRQ0KKGOd5Oh0FP0fbj0VZ4utGo=";
--  };
--
-   # Contains the ruby version heuristics
-   rubyVersion = import ./ruby-version.nix { inherit lib; };
- 
-@@ -156,12 +149,6 @@ let
-           rm -rf $sourceRoot/{lib,test}/rubygems*
-           cp -r ${rubygems}/lib/rubygems* $sourceRoot/lib
-           cp -r ${rubygems}/test/rubygems $sourceRoot/test
--        '' + opString (ver.majMin == "3.0" && opensslSupport) ''
--          # Replace the Gem by a OpenSSL3-compatible one.
--          echo "Hotpatching the OpenSSL gem with a 3.x series for OpenSSL 3 support..."
--          cp -vr ${openssl3Gem}/ext/openssl $sourceRoot/ext/
--          cp -vr ${openssl3Gem}/lib/ $sourceRoot/ext/openssl/
--          cp -vr ${openssl3Gem}/{History.md,openssl.gemspec} $sourceRoot/ext/openssl/
-         '';
- 
-         postPatch = ''
-@@ -334,11 +321,6 @@ in {
-     sha256 = "sha256-wtq2PLyPKgVSYQitQZ76Y6Z+1AdNu8+fwrHKZky0W6A=";
-   };
- 
--  ruby_3_0 = generic {
--    version = rubyVersion "3" "0" "6" "";
--    sha256 = "sha256-bmy9SQAw15EMD/IO3vq0KU380QRvD49H94tZeYesaD4=";
--  };
--
-   ruby_3_1 = generic {
-     version = rubyVersion "3" "1" "4" "";
-     sha256 = "sha256-o9VYeaDfqx1xQf3xDSKgfb+OXNxEFdob3gYSfVzDx7Y=";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index caef0bfaf5b1..c2f79cf924d7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18046,7 +18046,6 @@ with pkgs;
-     mkRubyVersion
-     mkRuby
-     ruby_2_7
--    ruby_3_0
-     ruby_3_1
-     ruby_3_2
-     ruby_3_3;
-@@ -18055,7 +18054,6 @@ with pkgs;
-   rubyPackages = rubyPackages_3_1;
- 
-   rubyPackages_2_7 = recurseIntoAttrs ruby_2_7.gems;
--  rubyPackages_3_0 = recurseIntoAttrs ruby_3_0.gems;
-   rubyPackages_3_1 = recurseIntoAttrs ruby_3_1.gems;
-   rubyPackages_3_2 = recurseIntoAttrs ruby_3_2.gems;
-   rubyPackages_3_3 = recurseIntoAttrs ruby_3_3.gems;
-diff --git a/pkgs/top-level/pkg-config/pkg-config-data.json b/pkgs/top-level/pkg-config/pkg-config-data.json
-index 4578b0f92b25..50eae9ac572d 100644
---- a/pkgs/top-level/pkg-config/pkg-config-data.json
-+++ b/pkgs/top-level/pkg-config/pkg-config-data.json
-@@ -773,11 +773,6 @@
-         "ruby_2_7"
-       ]
-     },
--    "ruby-3.0": {
--      "attrPath": [
--        "ruby_3_0"
--      ]
--    },
-     "ruby-3.1": {
-       "attrPath": [
-         "ruby_3_1"
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/264362
+base-commit: 3e8293e8934f5870b2c5be84fe37d5b61deda6af

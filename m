@@ -1,27 +1,20 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "aserowy" <aserowy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] airlift: init at 0.3.0
-Date: Mon, 30 Oct 2023 08:36:38 +0000
-Message-ID: <264166.rc1375849677@nixpkgs.nixlore.dev>
-In-Reply-To: <264166.rc1375467114@nixpkgs.nixlore.dev>
-References: <264166@nixpkgs.nixlore.dev> <264166.rc1375467114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: added capability to add additional cmd line args and NIXOS_OZONE_WL support
+Date: Mon, 30 Oct 2023 08:55:35 +0000
+Message-ID: <264153.c1784745712@nixpkgs.nixlore.dev>
+In-Reply-To: <264153@nixpkgs.nixlore.dev>
+References: <264153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264166#discussion_r1375849677
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264153#issuecomment-1784745712
+X-GitHub-Login: aserowy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/airlift/default.nix b/pkgs/development/python-modules/airlift/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +    hiyapyco
-> +    jinja2
-> +    dotmap
-> +    requests
-> +    kubernetes-helm
-> +    kind
-> +    docker
-> +  ];
+Heho @MikaelFangel,
 
-OK, then, could you please add `pythonImportsCheck` for a simple check?
+rebased the changes into one commit. Hope this is what you meant.
+
+Kind regards
+Alexander

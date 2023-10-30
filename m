@@ -1,23 +1,27 @@
 From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] Make openai-triton/pytorch free again (and various fixes)
-Date: Mon, 30 Oct 2023 22:58:35 +0000
-Message-ID: <263048.rc1376883622@nixpkgs.nixlore.dev>
-In-Reply-To: <263048.rc1376828352@nixpkgs.nixlore.dev>
-References: <263048@nixpkgs.nixlore.dev> <263048.rc1376828352@nixpkgs.nixlore.dev>
+Date: Mon, 30 Oct 2023 22:59:30 +0000
+Message-ID: <263048.rc1376884472@nixpkgs.nixlore.dev>
+In-Reply-To: <263048.rc1376824194@nixpkgs.nixlore.dev>
+References: <263048@nixpkgs.nixlore.dev> <263048.rc1376824194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263048#discussion_r1376883622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263048#discussion_r1376884472
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -14060,6 +14070,7 @@ self: super: with self; {
->  
->    torchWithRocm = self.torch.override {
->      magma = pkgs.magma-hip;
-> +    openai-triton = self.openai-triton;
+> diff --git a/pkgs/development/python-modules/torchmetrics/default.nix b/pkgs/development/python-modules/torchmetrics/default.nix
+> @@ -40,46 +41,47 @@ buildPythonPackage {
+> [...]
+> -    pytorch-lightning
+> -    scikit-learn
+> -    scikit-image
+> -    cloudpickle
+> -    psutil
+> -    pytestCheckHook
+> -  ];
+> +  buildInputs = [ torch ];
 
-Wait no, I don't think I can do that.
-It would have to be something like ``openai-triton-no-cuda`` instead.
+?

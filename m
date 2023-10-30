@@ -1,124 +1,59 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "avdv" <avdv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.peewee: 3.16.3 -> 3.17.0
-Date: Mon, 30 Oct 2023 08:46:02 +0000
-Message-ID: <264302.c1784731233@nixpkgs.nixlore.dev>
-In-Reply-To: <264302@nixpkgs.nixlore.dev>
-References: <264302@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bazel_6: Fix `pythonBinPath` and `pythonBinPathWithNixHacks` tests
+Date: Mon, 30 Oct 2023 08:59:08 +0000
+Message-ID: <264317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264302#issuecomment-1784731233
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264317
+X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 264302` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  12 packages marked as broken and skipped:
+The tests started to fail after the repo-wide python 3.10 -> 3.11 update.
 
-- python310Packages.nplusone
-- python310Packages.nplusone.dist
-- python310Packages.qiskit
-- python310Packages.qiskit-finance
-- python310Packages.qiskit-finance.dist
-- python310Packages.qiskit.dist
-- python311Packages.nplusone
-- python311Packages.nplusone.dist
-- python311Packages.qiskit
-- python311Packages.qiskit-finance
-- python311Packages.qiskit-finance.dist
-- python311Packages.qiskit.dist
+This is caused by Bazel's py_binary rule setting the [`PYTHONSAFEPATH`][1]
+environment variable, which only has an effect for Python >= 3.11.
 
-  14 packages failed to build:
+Setting this variable avoids prepending the current working directory and the
+script's directory to the `PYTHONPATH`. The current test code relied on this behavior and thus
+failed with:
+```
+Traceback (most recent call last):
+  File "/build/.cache/bazel/_bazel_build/8bcfff1c77854f2a2b07d1413b0fc106/execroot/our_workspace/bazel-out/k8-fastbuild/bin/python/bin.runfiles/our_workspace/python/bin.py", line 6, in <module>
+    from lib import foo
+ModuleNotFoundError: No module named 'lib'
+```
+See also [bazelbuild/bazel#7091][2]
 
-- etesync-dav
-- etesync-dav.dist
-- pgadmin4
-- pgadmin4-desktopmode
-- pgadmin4-desktopmode.dist
-- pgadmin4.dist
-- python310Packages.flask-admin
-- python310Packages.flask-admin.dist
-- python310Packages.flask-security-too
-- python310Packages.flask-security-too.dist
-- python311Packages.flask-admin
-- python311Packages.flask-admin.dist
-- python311Packages.flask-security-too
-- python311Packages.flask-security-too.dist
+[1]: https://docs.python.org/3.11/using/cmdline.html#envvar-PYTHONSAFEPATH
+[2]: https://github.com/bazelbuild/bazel/issues/7091
 
-  74 packages built:
+## Things done
 
-- activitywatch
-- aw-qt
-- aw-qt.dist
-- aw-watcher-afk
-- aw-watcher-afk.dist
-- aw-watcher-window
-- aw-watcher-window.dist
-- cozy
-- frigate
-- gkraken
-- gwe
-- home-assistant-component-tests.matrix
-- matrix-commander
-- matrix-commander.dist
-- mirage-im
-- open-interpreter
-- open-interpreter.dist
-- opsdroid
-- opsdroid.dist
-- pantalaimon
-- pantalaimon-headless
-- pantalaimon-headless.dist
-- pantalaimon.dist
-- pentestgpt
-- pentestgpt.dist
-- python310Packages.aw-client
-- python310Packages.aw-client.dist
-- python310Packages.aw-core
-- python310Packages.aw-core.dist
-- python310Packages.etesync
-- python310Packages.etesync.dist
-- python310Packages.langchain
-- python310Packages.langchain.dist
-- python310Packages.matrix-nio
-- python310Packages.matrix-nio.dist
-- python310Packages.peewee
-- python310Packages.peewee-migrate
-- python310Packages.peewee-migrate.dist
-- python310Packages.peewee.dist
-- python310Packages.pgvector
-- python310Packages.pgvector.dist
-- python310Packages.wtf-peewee
-- python310Packages.wtf-peewee.dist
-- python310Packages.yfinance
-- python310Packages.yfinance.dist
-- python311Packages.aw-client
-- python311Packages.aw-client.dist
-- python311Packages.aw-core
-- python311Packages.aw-core.dist
-- python311Packages.etesync
-- python311Packages.etesync.dist
-- python311Packages.langchain
-- python311Packages.langchain.dist
-- python311Packages.matrix-nio
-- python311Packages.matrix-nio.dist
-- python311Packages.peewee
-- python311Packages.peewee-migrate
-- python311Packages.peewee-migrate.dist
-- python311Packages.peewee.dist
-- python311Packages.pgvector
-- python311Packages.pgvector.dist
-- python311Packages.wtf-peewee
-- python311Packages.wtf-peewee.dist
-- python311Packages.yfinance
-- python311Packages.yfinance.dist
-- semgrep
-- semgrep.dist
-- sqlite-web
-- sqlite-web.dist
-- sublime-music
-- sublime-music.dist
-- vorta
-- vorta.dist
-- weechatScripts.weechat-matrix
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/264317
+base-commit: 423b31f1b24ec8d82baec9a5bb969da892010e6d

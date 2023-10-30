@@ -1,44 +1,35 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python311Packages.parsedmarc: add missing input
-Date: Mon, 30 Oct 2023 06:46:27 +0000
-Message-ID: <264305@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python311Packages.parsedmarc: use new style for format
+Date: Mon, 30 Oct 2023 06:46:28 +0000
+Message-ID: <264305.patch.c2a01567db13@nixpkgs.nixlore.dev>
+In-Reply-To: <264305@nixpkgs.nixlore.dev>
+References: <264305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264305/commits/c2a01567db13e1f197dad8f55a873f3ffca634a2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- refactor
-
-## Description of changes
-
-Fix build (https://hydra.nixos.org/build/239143068)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264305
-base-commit: 7c3e584ea5036750280eb89f3f592690e644703d
+ pkgs/development/python-modules/parsedmarc/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/parsedmarc/default.nix b/pkgs/development/python-modules/parsedmarc/default.nix
+index 912768621d10..8b4892d14b59 100644
+--- a/pkgs/development/python-modules/parsedmarc/default.nix
++++ b/pkgs/development/python-modules/parsedmarc/default.nix
+@@ -42,11 +42,10 @@ in
+ buildPythonPackage rec {
+   pname = "parsedmarc";
+   version = "8.6.1";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+-  format = "pyproject";
+-
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-lnIhXkBodvLWVeqiwFcnU4M53zwWDmtFz+9TThQY63I=";

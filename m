@@ -1,278 +1,105 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] tests.nixpkgs-check-by-name: Refactor
-Date: Mon, 30 Oct 2023 19:17:20 +0000
-Message-ID: <264423.patch.bb89ca72dfd7@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] tests.nixpkgs-check-by-name: Support for combining check results
+Date: Mon, 30 Oct 2023 19:17:21 +0000
+Message-ID: <264423.patch.83b887504c9a@nixpkgs.nixlore.dev>
 In-Reply-To: <264423@nixpkgs.nixlore.dev>
 References: <264423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264423/commits/bb89ca72dfd79d88f7e3de2460c96a0255ebac11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264423/commits/83b887504c9a4aaa4e25f89bbf3dc19074fba29e
 X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../nixpkgs-check-by-name/src/structure.rs    | 226 +++++++++---------
- 1 file changed, 116 insertions(+), 110 deletions(-)
+ .../nixpkgs-check-by-name/src/check_result.rs | 12 +++++++++++
+ .../nixpkgs-check-by-name/src/structure.rs    | 21 +++++++++++--------
+ 2 files changed, 24 insertions(+), 9 deletions(-)
 
+diff --git a/pkgs/test/nixpkgs-check-by-name/src/check_result.rs b/pkgs/test/nixpkgs-check-by-name/src/check_result.rs
+index b970c7d63063..818ba1a9afd7 100644
+--- a/pkgs/test/nixpkgs-check-by-name/src/check_result.rs
++++ b/pkgs/test/nixpkgs-check-by-name/src/check_result.rs
+@@ -1,5 +1,6 @@
+ use crate::utils::PACKAGE_NIX_FILENAME;
+ use crate::ErrorWriter;
++use itertools::concat;
+ use itertools::{Either, Itertools};
+ use rnix::parser::ParseError;
+ use std::ffi::OsString;
+@@ -245,6 +246,17 @@ pub fn pass<A>(value: A) -> CheckResult<A> {
+ 
+ pub type CheckResult<A> = anyhow::Result<Either<Vec<CheckError>, A>>;
+ 
++pub fn sequence_check_results<A>(first: CheckResult<()>, second: CheckResult<A>) -> CheckResult<A> {
++    match (first?, second?) {
++        (Either::Right(_), Either::Right(right_value)) => pass(right_value),
++        (Either::Left(errors), Either::Right(_)) => Ok(Either::Left(errors)),
++        (Either::Right(_), Either::Left(errors)) => Ok(Either::Left(errors)),
++        (Either::Left(errors_l), Either::Left(errors_r)) => {
++            Ok(Either::Left(concat([errors_l, errors_r])))
++        }
++    }
++}
++
+ pub fn flatten_check_results<I, O>(
+     check_results: impl IntoIterator<Item = CheckResult<I>>,
+     value_transform: impl Fn(Vec<I>) -> O,
 diff --git a/pkgs/test/nixpkgs-check-by-name/src/structure.rs b/pkgs/test/nixpkgs-check-by-name/src/structure.rs
-index 17eece94d61c..2f225ecd2ec3 100644
+index 2f225ecd2ec3..d1655dc2e3fe 100644
 --- a/pkgs/test/nixpkgs-check-by-name/src/structure.rs
 +++ b/pkgs/test/nixpkgs-check-by-name/src/structure.rs
-@@ -49,139 +49,145 @@ impl Nixpkgs {
-     ) -> anyhow::Result<Nixpkgs> {
-         let base_dir = path.join(BASE_SUBPATH);
- 
--        let mut package_names = Vec::new();
--
--        for shard_entry in utils::read_dir_sorted(&base_dir)? {
--            let shard_path = shard_entry.path();
--            let shard_name = shard_entry.file_name().to_string_lossy().into_owned();
--            let relative_shard_path = Nixpkgs::relative_dir_for_shard(&shard_name);
--
--            if shard_name == "README.md" {
--                // README.md is allowed to be a file and not checked
--                continue;
--            }
--
--            let check_result = if !shard_path.is_dir() {
--                CheckError::ShardNonDir {
--                    relative_shard_path: relative_shard_path.clone(),
--                }
--                .into_result()
--                // we can't check for any other errors if it's a file, since there's no subdirectories to check
--            } else {
--                let shard_name_valid = SHARD_NAME_REGEX.is_match(&shard_name);
--                let shard_name_valid_check_result = if !shard_name_valid {
--                    CheckError::InvalidShardName {
-+        let check_results = utils::read_dir_sorted(&base_dir)?
-+            .into_iter()
-+            .map(|shard_entry| {
-+                let shard_path = shard_entry.path();
-+                let shard_name = shard_entry.file_name().to_string_lossy().into_owned();
-+                let relative_shard_path = Nixpkgs::relative_dir_for_shard(&shard_name);
-+
-+                if shard_name == "README.md" {
-+                    // README.md is allowed to be a file and not checked
-+                    pass(vec![])
-+                } else if !shard_path.is_dir() {
-+                    CheckError::ShardNonDir {
-                         relative_shard_path: relative_shard_path.clone(),
--                        shard_name: shard_name.clone(),
-                     }
-                     .into_result()
-+                    // we can't check for any other errors if it's a file, since there's no subdirectories to check
+@@ -1,4 +1,6 @@
+-use crate::check_result::{flatten_check_results, pass, write_check_result, CheckError};
++use crate::check_result::{
++    flatten_check_results, pass, sequence_check_results, write_check_result, CheckError,
++};
+ use crate::utils;
+ use crate::utils::{ErrorWriter, BASE_SUBPATH, PACKAGE_NIX_FILENAME};
+ use lazy_static::lazy_static;
+@@ -67,7 +69,7 @@ impl Nixpkgs {
+                     // we can't check for any other errors if it's a file, since there's no subdirectories to check
                  } else {
--                    pass(())
--                };
--
--                write_check_result(error_writer, shard_name_valid_check_result)?;
--
--                let entries = utils::read_dir_sorted(&shard_path)?;
--
--                let duplicate_check_results = entries
--                    .iter()
--                    .zip(entries.iter().skip(1))
--                    .filter(|(l, r)| {
--                        l.file_name().to_ascii_lowercase() == r.file_name().to_ascii_lowercase()
--                    })
--                    .map(|(l, r)| {
--                        CheckError::CaseSensitiveDuplicate {
-+                    let shard_name_valid = SHARD_NAME_REGEX.is_match(&shard_name);
-+                    let shard_name_valid_check_result = if !shard_name_valid {
-+                        CheckError::InvalidShardName {
+                     let shard_name_valid = SHARD_NAME_REGEX.is_match(&shard_name);
+-                    let shard_name_valid_check_result = if !shard_name_valid {
++                    let check_result = if !shard_name_valid {
+                         CheckError::InvalidShardName {
                              relative_shard_path: relative_shard_path.clone(),
--                            first: l.file_name(),
--                            second: r.file_name(),
-+                            shard_name: shard_name.clone(),
+                             shard_name: shard_name.clone(),
+@@ -77,8 +79,6 @@ impl Nixpkgs {
+                         pass(())
+                     };
+ 
+-                    write_check_result(error_writer, shard_name_valid_check_result)?;
+-
+                     let entries = utils::read_dir_sorted(&shard_path)?;
+ 
+                     let duplicate_check_results = entries
+@@ -96,10 +96,10 @@ impl Nixpkgs {
+                             .into_result::<()>()
+                         });
+ 
+-                    let duplicate_check_result =
+-                        flatten_check_results(duplicate_check_results, |_| ());
+-
+-                    write_check_result(error_writer, duplicate_check_result)?;
++                    let check_result = sequence_check_results(
++                        check_result,
++                        flatten_check_results(duplicate_check_results, |_| ()),
++                    );
+ 
+                     let check_results = entries.into_iter().map(|package_entry| {
+                         let package_path = package_entry.path();
+@@ -170,7 +170,10 @@ impl Nixpkgs {
                          }
--                        .into_result::<()>()
--                    });
-+                        .into_result()
-+                    } else {
-+                        pass(())
-+                    };
-+
-+                    write_check_result(error_writer, shard_name_valid_check_result)?;
-+
-+                    let entries = utils::read_dir_sorted(&shard_path)?;
-+
-+                    let duplicate_check_results = entries
-+                        .iter()
-+                        .zip(entries.iter().skip(1))
-+                        .filter(|(l, r)| {
-+                            l.file_name().to_ascii_lowercase() == r.file_name().to_ascii_lowercase()
-+                        })
-+                        .map(|(l, r)| {
-+                            CheckError::CaseSensitiveDuplicate {
-+                                relative_shard_path: relative_shard_path.clone(),
-+                                first: l.file_name(),
-+                                second: r.file_name(),
-+                            }
-+                            .into_result::<()>()
-+                        });
+                     });
  
--                let duplicate_check_result = flatten_check_results(duplicate_check_results, |_| ());
-+                    let duplicate_check_result =
-+                        flatten_check_results(duplicate_check_results, |_| ());
+-                    flatten_check_results(check_results, |x| x)
++                    sequence_check_results(
++                        check_result,
++                        flatten_check_results(check_results, |x| x),
++                    )
+                 }
+             });
  
--                write_check_result(error_writer, duplicate_check_result)?;
-+                    write_check_result(error_writer, duplicate_check_result)?;
- 
--                let check_results = entries.into_iter().map(|package_entry| {
--                    let package_path = package_entry.path();
--                    let package_name = package_entry.file_name().to_string_lossy().into_owned();
--                    let relative_package_dir =
--                        PathBuf::from(format!("{BASE_SUBPATH}/{shard_name}/{package_name}"));
-+                    let check_results = entries.into_iter().map(|package_entry| {
-+                        let package_path = package_entry.path();
-+                        let package_name = package_entry.file_name().to_string_lossy().into_owned();
-+                        let relative_package_dir =
-+                            PathBuf::from(format!("{BASE_SUBPATH}/{shard_name}/{package_name}"));
- 
--                    if !package_path.is_dir() {
--                        CheckError::PackageNonDir {
--                            relative_package_dir: relative_package_dir.clone(),
--                        }
--                        .into_result()
--                    } else {
--                        let package_name_valid = PACKAGE_NAME_REGEX.is_match(&package_name);
--                        let name_check_result = if !package_name_valid {
--                            CheckError::InvalidPackageName {
-+                        if !package_path.is_dir() {
-+                            CheckError::PackageNonDir {
-                                 relative_package_dir: relative_package_dir.clone(),
--                                package_name: package_name.clone(),
-                             }
-                             .into_result()
-                         } else {
--                            pass(())
--                        };
--
--                        let correct_relative_package_dir =
--                            Nixpkgs::relative_dir_for_package(&package_name);
--                        let shard_check_result =
--                            if relative_package_dir != correct_relative_package_dir {
--                                // Only show this error if we have a valid shard and package name
--                                // Because if one of those is wrong, you should fix that first
--                                if shard_name_valid && package_name_valid {
--                                    CheckError::IncorrectShard {
--                                        relative_package_dir: relative_package_dir.clone(),
--                                        correct_relative_package_dir: correct_relative_package_dir
--                                            .clone(),
-+                            let package_name_valid = PACKAGE_NAME_REGEX.is_match(&package_name);
-+                            let name_check_result = if !package_name_valid {
-+                                CheckError::InvalidPackageName {
-+                                    relative_package_dir: relative_package_dir.clone(),
-+                                    package_name: package_name.clone(),
-+                                }
-+                                .into_result()
-+                            } else {
-+                                pass(())
-+                            };
-+
-+                            let correct_relative_package_dir =
-+                                Nixpkgs::relative_dir_for_package(&package_name);
-+                            let shard_check_result =
-+                                if relative_package_dir != correct_relative_package_dir {
-+                                    // Only show this error if we have a valid shard and package name
-+                                    // Because if one of those is wrong, you should fix that first
-+                                    if shard_name_valid && package_name_valid {
-+                                        CheckError::IncorrectShard {
-+                                            relative_package_dir: relative_package_dir.clone(),
-+                                            correct_relative_package_dir:
-+                                                correct_relative_package_dir.clone(),
-+                                        }
-+                                        .into_result()
-+                                    } else {
-+                                        pass(())
-                                     }
--                                    .into_result()
-                                 } else {
-                                     pass(())
-+                                };
-+
-+                            let package_nix_path = package_path.join(PACKAGE_NIX_FILENAME);
-+                            let package_nix_check_result = if !package_nix_path.exists() {
-+                                CheckError::PackageNixNonExistent {
-+                                    relative_package_dir: relative_package_dir.clone(),
-                                 }
-+                                .into_result()
-+                            } else if package_nix_path.is_dir() {
-+                                CheckError::PackageNixDir {
-+                                    relative_package_dir: relative_package_dir.clone(),
-+                                }
-+                                .into_result()
-                             } else {
-                                 pass(())
-                             };
- 
--                        let package_nix_path = package_path.join(PACKAGE_NIX_FILENAME);
--                        let package_nix_check_result = if !package_nix_path.exists() {
--                            CheckError::PackageNixNonExistent {
--                                relative_package_dir: relative_package_dir.clone(),
--                            }
--                            .into_result()
--                        } else if package_nix_path.is_dir() {
--                            CheckError::PackageNixDir {
--                                relative_package_dir: relative_package_dir.clone(),
--                            }
--                            .into_result()
--                        } else {
--                            pass(())
--                        };
--
--                        flatten_check_results(
--                            [
--                                name_check_result,
--                                shard_check_result,
--                                package_nix_check_result,
--                            ],
--                            |_| package_name.clone(),
--                        )
--                    }
--                });
--
--                flatten_check_results(check_results, |x| x)
--            };
-+                            flatten_check_results(
-+                                [
-+                                    name_check_result,
-+                                    shard_check_result,
-+                                    package_nix_check_result,
-+                                ],
-+                                |_| package_name.clone(),
-+                            )
-+                        }
-+                    });
- 
--            if let Some(shard_package_names) = write_check_result(error_writer, check_result)? {
--                package_names.extend(shard_package_names)
--            }
-+                    flatten_check_results(check_results, |x| x)
-+                }
-+            });
-+
-+        let check_result = flatten_check_results(check_results, |x| {
-+            x.into_iter().flatten().collect::<Vec<_>>()
-+        });
-+
-+        if let Some(package_names) = write_check_result(error_writer, check_result)? {
-+            Ok(Nixpkgs {
-+                path: path.to_owned(),
-+                package_names,
-+            })
-+        } else {
-+            Ok(Nixpkgs {
-+                path: path.to_owned(),
-+                package_names: vec![],
-+            })
-         }
--
--        Ok(Nixpkgs {
--            path: path.to_owned(),
--            package_names,
--        })
-     }
- }

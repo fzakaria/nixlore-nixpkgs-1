@@ -1,97 +1,19 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] bitwarden: use copyDesktopItems
-Date: Mon, 30 Oct 2023 23:03:44 +0000
-Message-ID: <264472.patch.0dbab00fc5df@nixpkgs.nixlore.dev>
-In-Reply-To: <264472@nixpkgs.nixlore.dev>
-References: <264472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] microsoft-edge: 118.0.2088.46 -> 118.0.2088.76
+Date: Mon, 30 Oct 2023 23:06:15 +0000
+Message-ID: <264462.r1705208197@nixpkgs.nixlore.dev>
+In-Reply-To: <264462@nixpkgs.nixlore.dev>
+References: <264462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264472/commits/0dbab00fc5df3d0690147f75fe32c63d42b492c3
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264462#pullrequestreview-1705208197
+X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 33981053289592b9fccc1c491dd385d47be26b90)
----
- pkgs/tools/security/bitwarden/default.nix | 30 +++++++++++++----------
- 1 file changed, 17 insertions(+), 13 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/security/bitwarden/default.nix b/pkgs/tools/security/bitwarden/default.nix
-index de7fb9a807ce..825915a4b6d6 100644
---- a/pkgs/tools/security/bitwarden/default.nix
-+++ b/pkgs/tools/security/bitwarden/default.nix
-@@ -1,7 +1,7 @@
- { lib
--, applyPatches
- , buildNpmPackage
- , cargo
-+, copyDesktopItems
- , dbus
- , electron_25
- , fetchFromGitHub
-@@ -27,15 +27,6 @@ let
- 
-   buildNpmPackage' = buildNpmPackage.override { nodejs = nodejs_18; };
-   electron = electron_25;
--
--  desktopItem = makeDesktopItem {
--    name = "bitwarden";
--    exec = "bitwarden %U";
--    inherit icon;
--    comment = description;
--    desktopName = "Bitwarden";
--    categories = [ "Utility" ];
--  };
- in buildNpmPackage' rec {
-   pname = "bitwarden";
-   version = "2023.9.3";
-@@ -63,6 +54,7 @@ in buildNpmPackage' rec {
- 
-   nativeBuildInputs = [
-     cargo
-+    copyDesktopItems
-     jq
-     makeWrapper
-     moreutils
-@@ -128,6 +120,8 @@ in buildNpmPackage' rec {
-   '';
- 
-   installPhase = ''
-+    runHook preInstall
-+
-     mkdir $out
- 
-     pushd apps/desktop/dist/linux-unpacked
-@@ -141,9 +135,6 @@ in buildNpmPackage' rec {
-       --set-default ELECTRON_IS_DEV 0 \
-       --inherit-argv0
- 
--    mkdir -p $out/share/applications
--    cp ${desktopItem}/share/applications/* $out/share/applications
--
-     pushd apps/desktop/resources/icons
-     for icon in *.png; do
-       dir=$out/share/icons/hicolor/"''${icon%.png}"/apps
-@@ -151,8 +142,21 @@ in buildNpmPackage' rec {
-       cp "$icon" "$dir"/${icon}.png
-     done
-     popd
-+
-+    runHook postInstall
-   '';
- 
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "bitwarden";
-+      exec = "bitwarden %U";
-+      inherit icon;
-+      comment = description;
-+      desktopName = "Bitwarden";
-+      categories = [ "Utility" ];
-+    })
-+  ];
-+
-   meta = {
-     changelog = "https://github.com/bitwarden/clients/releases/tag/${src.rev}";
-     inherit description;
+Did some browsing and it seems to work
+
+Reviewed-by: rhysmdnz <rhysmdnz@users.noreply.github.com>

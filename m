@@ -1,45 +1,79 @@
-From: "figsoda" <figsoda@pm.me>
+From: "Euan Kemp" <euank@euank.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oxlint: 0.0.14 -> 0.0.15
-Date: Mon, 30 Oct 2023 19:18:02 +0000
-Message-ID: <264424.patch.f473e10b0d9d@nixpkgs.nixlore.dev>
-In-Reply-To: <264424@nixpkgs.nixlore.dev>
-References: <264424@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] k3s: build with go_1_20
+Date: Mon, 30 Oct 2023 19:18:03 +0000
+Message-ID: <264423.patch.d30bd8a8cc0e@nixpkgs.nixlore.dev>
+In-Reply-To: <264423@nixpkgs.nixlore.dev>
+References: <264423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264424/commits/f473e10b0d9d38a72abd376da9a7201d8b6c0eb3
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264423/commits/d30bd8a8cc0e11b873367dc37e24af7755a357a2
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/web-infra-dev/oxc/compare/oxlint_v0.0.14...oxlint_v0.0.15
+k3s upstream does not support go 1.21, so we're stuck on 1.20 for now.
 
-Changelog: https://github.com/web-infra-dev/oxc/releases/tag/oxlint_v0.0.15
+Fixes #263580
 ---
- pkgs/development/tools/oxlint/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/cluster/k3s/default.nix            | 13 ++++++++++---
+ pkgs/top-level/all-packages.nix                   | 15 +++++++++------
+ 2 files changed, 19 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/tools/oxlint/default.nix b/pkgs/development/tools/oxlint/default.nix
-index 79afce5dd830..48c7cbba5679 100644
---- a/pkgs/development/tools/oxlint/default.nix
-+++ b/pkgs/development/tools/oxlint/default.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/applications/networking/cluster/k3s/default.nix b/pkgs/applications/networking/cluster/k3s/default.nix
+index 503a4ff0c0d1..e2ba162b7581 100644
+--- a/pkgs/applications/networking/cluster/k3s/default.nix
++++ b/pkgs/applications/networking/cluster/k3s/default.nix
+@@ -1,16 +1,23 @@
+-{ lib, stdenv, callPackage }:
++{ lib, callPackage, ... }@args:
  
- rustPlatform.buildRustPackage rec {
-   pname = "oxlint";
--  version = "0.0.14";
-+  version = "0.0.15";
+ let
+   k3s_builder = import ./builder.nix lib;
+   common = opts: callPackage (k3s_builder opts);
++  # extraArgs is the extra arguments passed in by the caller to propogate downward.
++  # This is to allow all-packages.nix to do:
++  #
++  #     let k3s_1_23 = (callPackage ./path/to/k3s {
++  #       commonK3sArg = ....
++  #     }).k3s_1_23;
++  extraArgs = builtins.removeAttrs args [ "callPackage" ];
+ in
+ {
+   k3s_1_26 = common ((import ./1_26/versions.nix) // {
+     updateScript = [ ./update-script.sh "26" ];
+-  }) { };
++  }) extraArgs;
  
-   src = fetchFromGitHub {
-     owner = "web-infra-dev";
-     repo = "oxc";
-     rev = "oxlint_v${version}";
--    hash = "sha256-qvUVS/PjocMX57z27Xu6tlqz5bXpvlTuC9ZF+ndfkW8=";
-+    hash = "sha256-zjTJF8yU3Hb8CTzzsPdo2EJI7QriEsjUyXVwprb22xQ=";
-   };
+   # 1_27 can be built with the same builder as 1_26
+   k3s_1_27 = common ((import ./1_27/versions.nix) // {
+     updateScript = [ ./update-script.sh "27" ];
+-  }) { };
++  }) extraArgs;
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 32606f11a506..031122ad6258 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32999,12 +32999,15 @@ with pkgs;
  
--  cargoHash = "sha256-KGs9cEDvLXO26oNv867jMzaQs5I9+8go00FFSH6qexY=";
-+  cargoHash = "sha256-mRmoCH0VVO9LhFfEd4VfDbCfl5VCpcIKBkaNzU0+9SU=";
+   jwm-settings-manager = callPackage ../applications/window-managers/jwm/jwm-settings-manager.nix { };
  
-   buildInputs = lib.optionals stdenv.isDarwin [
-     darwin.apple_sdk.frameworks.Security
+-  k3s_1_24 = callPackage ../applications/networking/cluster/k3s/1_24 { };
+-  k3s_1_25 = callPackage ../applications/networking/cluster/k3s/1_25 { };
+-  inherit (callPackage ../applications/networking/cluster/k3s { })
+-    k3s_1_26
+-    k3s_1_27
+-  ;
++  k3s_1_24 = callPackage ../applications/networking/cluster/k3s/1_24 {
++    buildGoModule = buildGo120Module;
++  };
++  k3s_1_25 = callPackage ../applications/networking/cluster/k3s/1_25 {
++    buildGoModule = buildGo120Module;
++  };
++  inherit (callPackage ../applications/networking/cluster/k3s {
++    buildGoModule = buildGo120Module;
++  }) k3s_1_26 k3s_1_27;
+   k3s = k3s_1_27;
+ 
+   k3sup = callPackage ../applications/networking/cluster/k3sup { };

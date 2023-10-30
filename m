@@ -1,42 +1,38 @@
-From: "seirl" <seirl@users.noreply.github.com>
+From: "Antoine Pietri" <antoine.pietri1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] escrotum: add ffmpeg-full to PATH of wrapper
-Date: Mon, 30 Oct 2023 00:26:24 +0000
-Message-ID: <264270@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] escrotum: add ffmpeg-full to PATH of wrapper
+Date: Mon, 30 Oct 2023 00:26:25 +0000
+Message-ID: <264270.patch.433fe023817d@nixpkgs.nixlore.dev>
+In-Reply-To: <264270@nixpkgs.nixlore.dev>
+References: <264270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264270/commits/433fe023817d45abcda828c48f27512c212d398f
 X-GitHub-Login: seirl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Screen recording requires ffmpeg with --enable-libxcb. Instead of requiring users to pollute their own PATH, this makes it work out of the box by adding ffmpeg-full to the PATH of the wrapper program.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Screen recording requires ffmpeg with --enable-libxcb.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264270
-base-commit: fd60b2a5ce46b5dd24748950170b9e17d208bdc0
+ pkgs/tools/graphics/escrotum/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/tools/graphics/escrotum/default.nix b/pkgs/tools/graphics/escrotum/default.nix
+index 08136f57ef88..04c245dbd9a6 100644
+--- a/pkgs/tools/graphics/escrotum/default.nix
++++ b/pkgs/tools/graphics/escrotum/default.nix
+@@ -1,4 +1,5 @@
+ { lib, python3Packages, fetchFromGitHub
++, ffmpeg-full
+ , gtk3
+ , pango
+ , gobject-introspection
+@@ -33,6 +34,8 @@ with python3Packages; buildPythonApplication {
+ 
+   outputs = [ "out" "man" ];
+ 
++  makeWrapperArgs = ["--prefix PATH : ${lib.makeBinPath [ ffmpeg-full ]}"];
++
+   postInstall = ''
+     mkdir -p $man/share/man/man1
+     cp man/escrotum.1 $man/share/man/man1/

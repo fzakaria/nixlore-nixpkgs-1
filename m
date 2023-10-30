@@ -1,42 +1,80 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "Niko Cantero" <97130632+nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] portmaster: init at 1.6.18; nixos/portmaster: init module
-Date: Mon, 30 Oct 2023 21:16:44 +0000
-Message-ID: <264454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] portmaster: init at 1.6.23
+Date: Mon, 30 Oct 2023 21:16:45 +0000
+Message-ID: <264454.patch.614c4028226b@nixpkgs.nixlore.dev>
+In-Reply-To: <264454@nixpkgs.nixlore.dev>
+References: <264454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264454/commits/614c4028226b0e885b6df89c394661d15f11d1d7
 X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Add Portmaster Module
-Add Portmaster Package
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264454
-base-commit: 31e9ac86d6382f1abf14ef8be0bd46f6549e4faa
+ pkgs/by-name/po/portmaster/package.nix | 55 ++++++++++++++++++++++++++
+ 1 file changed, 55 insertions(+)
+ create mode 100644 pkgs/by-name/po/portmaster/package.nix
+
+diff --git a/pkgs/by-name/po/portmaster/package.nix b/pkgs/by-name/po/portmaster/package.nix
+new file mode 100644
+index 000000000000..af3af09e8f2d
+--- /dev/null
++++ b/pkgs/by-name/po/portmaster/package.nix
+@@ -0,0 +1,55 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  iptables,
++}:
++
++buildGoModule rec {
++  pname = "portmaster";
++  version = "1.6.23";
++
++  src = fetchFromGitHub {
++    owner = "safing";
++    repo = "portmaster";
++    rev = "v${version}";
++    hash = "sha256-N7JljpWp6p9BsOI8Fh0sII0GzaBuhmTM/KBGAjZ8I2s=";
++  };
++
++  postPatch = ''
++    substituteInPlace service/updates/main.go --replace-fail 'DisableSoftwareAutoUpdate = false' 'DisableSoftwareAutoUpdate = true'
++  '';
++
++  vendorHash = "sha256-HWoLfAWfZeHcVCp0q/AxJ3q/1KzOpoft2TZwaxORTL8=";
++
++  CGO_ENABLED = 0;
++
++  runtimeDependencies = [ iptables ];
++
++  ldflags =
++    let
++      BUILD_PATH = "github.com/safing/portbase/info";
++    in
++    [
++      "-X ${BUILD_PATH}.commit=v${version}"
++      "-X ${BUILD_PATH}.buildOptions="
++      "-X ${BUILD_PATH}.buildUser=nixpkgs"
++      "-X ${BUILD_PATH}.buildHost=hydra"
++      "-X ${BUILD_PATH}.buildDate=30.08.2024"
++      "-X ${BUILD_PATH}.buildSource=${src.gitRepoUrl}"
++    ];
++
++  # integration tests require root access
++  doCheck = false;
++
++  meta = {
++    changelog = "https://github.com/safing/portmaster/releases/tag/v${version}";
++    description = "Free and open-source application firewall that does the heavy lifting for you";
++    homepage = "https://safing.io";
++    license = lib.licenses.agpl3Plus;
++    maintainers = with lib.maintainers; [
++      nyanbinary
++      griffi-gh
++    ];
++  };
++}

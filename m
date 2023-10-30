@@ -1,79 +1,44 @@
-From: "Euan Kemp" <euank@euank.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] k3s: build with go_1_20
-Date: Mon, 30 Oct 2023 19:18:03 +0000
-Message-ID: <264423.patch.d30bd8a8cc0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] cargo-insta: 1.32.0 -> 1.33.0
+Date: Mon, 30 Oct 2023 19:18:04 +0000
+Message-ID: <264423.patch.ee42262830ec@nixpkgs.nixlore.dev>
 In-Reply-To: <264423@nixpkgs.nixlore.dev>
 References: <264423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264423/commits/d30bd8a8cc0e11b873367dc37e24af7755a357a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264423/commits/ee42262830ecf480ede731d7567ef9d046a9c911
 X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-k3s upstream does not support go 1.21, so we're stuck on 1.20 for now.
-
-Fixes #263580
 ---
- .../networking/cluster/k3s/default.nix            | 13 ++++++++++---
- pkgs/top-level/all-packages.nix                   | 15 +++++++++------
- 2 files changed, 19 insertions(+), 9 deletions(-)
+ pkgs/development/tools/rust/cargo-insta/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/k3s/default.nix b/pkgs/applications/networking/cluster/k3s/default.nix
-index 503a4ff0c0d1..e2ba162b7581 100644
---- a/pkgs/applications/networking/cluster/k3s/default.nix
-+++ b/pkgs/applications/networking/cluster/k3s/default.nix
-@@ -1,16 +1,23 @@
--{ lib, stdenv, callPackage }:
-+{ lib, callPackage, ... }@args:
+diff --git a/pkgs/development/tools/rust/cargo-insta/default.nix b/pkgs/development/tools/rust/cargo-insta/default.nix
+index 18842a94a997..36f13c7fc890 100644
+--- a/pkgs/development/tools/rust/cargo-insta/default.nix
++++ b/pkgs/development/tools/rust/cargo-insta/default.nix
+@@ -5,18 +5,18 @@
  
- let
-   k3s_builder = import ./builder.nix lib;
-   common = opts: callPackage (k3s_builder opts);
-+  # extraArgs is the extra arguments passed in by the caller to propogate downward.
-+  # This is to allow all-packages.nix to do:
-+  #
-+  #     let k3s_1_23 = (callPackage ./path/to/k3s {
-+  #       commonK3sArg = ....
-+  #     }).k3s_1_23;
-+  extraArgs = builtins.removeAttrs args [ "callPackage" ];
- in
- {
-   k3s_1_26 = common ((import ./1_26/versions.nix) // {
-     updateScript = [ ./update-script.sh "26" ];
--  }) { };
-+  }) extraArgs;
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-insta";
+-  version = "1.32.0";
++  version = "1.33.0";
  
-   # 1_27 can be built with the same builder as 1_26
-   k3s_1_27 = common ((import ./1_27/versions.nix) // {
-     updateScript = [ ./update-script.sh "27" ];
--  }) { };
-+  }) extraArgs;
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 32606f11a506..031122ad6258 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -32999,12 +32999,15 @@ with pkgs;
+   src = fetchFromGitHub {
+     owner = "mitsuhiko";
+     repo = "insta";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-s6d0q4K2UTG+BWzvH5KOAllzYAkEapEuDoiI9KQW31I=";
++    hash = "sha256-w/dxIQ7KRrn86PwiE/g5L9Gn8KszPF9u/zlwE/FYDu4=";
+   };
  
-   jwm-settings-manager = callPackage ../applications/window-managers/jwm/jwm-settings-manager.nix { };
+   sourceRoot = "${src.name}/cargo-insta";
  
--  k3s_1_24 = callPackage ../applications/networking/cluster/k3s/1_24 { };
--  k3s_1_25 = callPackage ../applications/networking/cluster/k3s/1_25 { };
--  inherit (callPackage ../applications/networking/cluster/k3s { })
--    k3s_1_26
--    k3s_1_27
--  ;
-+  k3s_1_24 = callPackage ../applications/networking/cluster/k3s/1_24 {
-+    buildGoModule = buildGo120Module;
-+  };
-+  k3s_1_25 = callPackage ../applications/networking/cluster/k3s/1_25 {
-+    buildGoModule = buildGo120Module;
-+  };
-+  inherit (callPackage ../applications/networking/cluster/k3s {
-+    buildGoModule = buildGo120Module;
-+  }) k3s_1_26 k3s_1_27;
-   k3s = k3s_1_27;
+-  cargoHash = "sha256-ZQUzoKE3OGaY22VYiku7GqjGN9jUNx09a0EcgCRzzcM=";
++  cargoHash = "sha256-mEtmZ+wFo1WI1IMNYsVqSVScFDLdiXBbghH7c0l/3NQ=";
  
-   k3sup = callPackage ../applications/networking/cluster/k3sup { };
+   meta = with lib; {
+     description = "A Cargo subcommand for snapshot testing";

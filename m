@@ -1,30 +1,27 @@
-From: "a-kenji" <aks.kenji@protonmail.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] hebbot: set meta.mainProgram
-Date: Mon, 30 Oct 2023 19:18:37 +0000
-Message-ID: <264423.patch.def8bfe0c759@nixpkgs.nixlore.dev>
-In-Reply-To: <264423@nixpkgs.nixlore.dev>
-References: <264423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] joycond-cemuhook: init at unstable-2023-08-09
+Date: Mon, 30 Oct 2023 19:19:11 +0000
+Message-ID: <264419.rc1376702102@nixpkgs.nixlore.dev>
+In-Reply-To: <264419@nixpkgs.nixlore.dev>
+References: <264419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264423/commits/def8bfe0c7595fd24a4a44c2c1f08aac973d30a6
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264419#discussion_r1376702102
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/matrix-hebbot/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/os-specific/linux/joycond-cemuhook/default.nix b/pkgs/os-specific/linux/joycond-cemuhook/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  propagatedBuildInputs = with python3Packages; [
+> +    dbus-python
+> +    evdev
+> +    pyudev
+> +    termcolor
+> +    setuptools
+> +    setuptools-git-versioning
+> +    setuptools-git
 
-diff --git a/pkgs/servers/matrix-hebbot/default.nix b/pkgs/servers/matrix-hebbot/default.nix
-index 83b1ff007032..59e4ca1b1916 100644
---- a/pkgs/servers/matrix-hebbot/default.nix
-+++ b/pkgs/servers/matrix-hebbot/default.nix
-@@ -39,6 +39,7 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://github.com/haecker-felix/hebbot";
-     changelog = "https://github.com/haecker-felix/hebbot/releases/tag/v${version}";
-     license = with licenses; [ agpl3 ];
-+    mainProgram = "hebbot";
-     maintainers = with maintainers; [ a-kenji ];
-   };
- }
+These should be in nativeBuildInputs.

@@ -1,15 +1,23 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "SeineEloquenz" <SeineEloquenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] postgresql_11: remove
-Date: Mon, 30 Oct 2023 13:27:35 +0000
-Message-ID: <264250.c1785197885@nixpkgs.nixlore.dev>
-In-Reply-To: <264250@nixpkgs.nixlore.dev>
-References: <264250@nixpkgs.nixlore.dev>
+Subject: Package request: omnetpp
+Date: Mon, 30 Oct 2023 13:31:09 +0000
+Message-ID: <264352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264250#issuecomment-1785197885
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264352
+X-GitHub-Login: SeineEloquenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@marsam done :)
+OMNeT++ is an extensible, modular, component-based C++ simulation library and framework, primarily for building network simulators.
+
+**Metadata**
+
+* homepage URL: https://omnetpp.org/
+* source URL: https://github.com/omnetpp/omnetpp
+* license: Academic Public License
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/264352

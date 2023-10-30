@@ -1,40 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python311Packages.parsedmarc: replace publicsuffix2 with publicsuffixlist
-Date: Mon, 30 Oct 2023 06:46:32 +0000
-Message-ID: <264305.patch.037aa356fcd1@nixpkgs.nixlore.dev>
-In-Reply-To: <264305@nixpkgs.nixlore.dev>
-References: <264305@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zuo: unstable-2023-01-02 -> unstable-2023-10-17
+Date: Mon, 30 Oct 2023 06:48:34 +0000
+Message-ID: <264306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264305/commits/037aa356fcd18f808cdd794925a82028f62ce3b0
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264306
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/parsedmarc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/racket/zuo/compare/464aae9ae90dcb43ab003b922e4ae4d08611c55b...493e9cd08147add01bba9247f36759f095b87678
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/parsedmarc/default.nix b/pkgs/development/python-modules/parsedmarc/default.nix
-index a7df20791397..5f1686902798 100644
---- a/pkgs/development/python-modules/parsedmarc/default.nix
-+++ b/pkgs/development/python-modules/parsedmarc/default.nix
-@@ -22,7 +22,7 @@
- , mailsuite
- , msgraph-core
- , nixosTests
--, publicsuffix2
-+, publicsuffixlist
- , pythonOlder
- , requests
- , tqdm
-@@ -76,7 +76,7 @@ buildPythonPackage rec {
-     lxml
-     mailsuite
-     msgraph-core
--    publicsuffix2
-+    publicsuffixlist
-     requests
-     tqdm
-     urllib3
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/264306
+base-commit: fab8bbf389e63ffc2e0e43eb6c5a19e834b81249

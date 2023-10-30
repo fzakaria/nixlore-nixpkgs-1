@@ -1,35 +1,42 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_5/5]_ocamlPackages.dum:_fix_build_with_OCaml_=E2=89=A5_5?= =?utf-8?q?.0?=
-Date: Mon, 30 Oct 2023 06:51:01 +0000
-Message-ID: <264307.patch.6cac6d21b005@nixpkgs.nixlore.dev>
-In-Reply-To: <264307@nixpkgs.nixlore.dev>
-References: <264307@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.qcodes-loop: remove patch
+Date: Mon, 30 Oct 2023 06:57:08 +0000
+Message-ID: <264308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264307/commits/6cac6d21b0050c570528d56d86c2e05c4dac7905
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264308
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/dum/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/development/ocaml-modules/dum/default.nix b/pkgs/development/ocaml-modules/dum/default.nix
-index 3faef36e8ec4..43584461af18 100644
---- a/pkgs/development/ocaml-modules/dum/default.nix
-+++ b/pkgs/development/ocaml-modules/dum/default.nix
-@@ -13,6 +13,12 @@ stdenv.mkDerivation rec {
-     sha256 = "0yrxl97szjc0s2ghngs346x3y0xszx2chidgzxk93frjjpsr1mlr";
-   };
- 
-+  postPatch = ''
-+      substituteInPlace "dum.ml" \
-+      --replace "Lazy.lazy_is_val" "Lazy.is_val" \
-+      --replace "Obj.final_tag" "Obj.custom_tag"
-+  '';
-+
-   nativeBuildInputs = [ ocaml findlib ];
-   propagatedBuildInputs = [ easy-format ];
- 
+Fix build (https://hydra.nixos.org/build/239412543). Failed after https://github.com/NixOS/nixpkgs/pull/251878
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/264308
+base-commit: fab8bbf389e63ffc2e0e43eb6c5a19e834b81249

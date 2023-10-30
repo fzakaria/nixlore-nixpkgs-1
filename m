@@ -1,119 +1,52 @@
-From: "henkery" <jim@reupload.nl>
+From: "henkery" <henkery@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] code-server: 4.16.1 -> 4.18.0
-Date: Mon, 30 Oct 2023 19:54:57 +0000
-Message-ID: <264431.patch.c72b4d1f9f1a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-server: 4.16.1 -> 4.18.0
+Date: Mon, 30 Oct 2023 19:56:10 +0000
+Message-ID: <264431.c1785939767@nixpkgs.nixlore.dev>
 In-Reply-To: <264431@nixpkgs.nixlore.dev>
 References: <264431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264431/commits/c72b4d1f9f1ab33034da4b37d23c4b3d78ac5257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264431#issuecomment-1785939767
 X-GitHub-Login: henkery
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/code-server/default.nix | 21 ++++++++++++++-------
- pkgs/top-level/all-packages.nix      |  2 +-
- 2 files changed, 15 insertions(+), 8 deletions(-)
+@code-asher hi, for some reason no matter how hard I try the `yarn release` command at the end wants to download a package from the outside world breaking the build.
+do you know how I could suppress that behaviour?
 
-diff --git a/pkgs/servers/code-server/default.nix b/pkgs/servers/code-server/default.nix
-index 0c5cb2310852..0638ba28fb26 100644
---- a/pkgs/servers/code-server/default.nix
-+++ b/pkgs/servers/code-server/default.nix
-@@ -75,14 +75,14 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "code-server";
--  version = "4.16.1";
-+  version = "4.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "coder";
-     repo = "code-server";
-     rev = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-h4AooHHKV/EfN2S1z7CQKqnYW3uA3sKhSW4senlzjxI=";
-+    hash = "sha256-qzlQinfr0Grb0XVQiwmTH6QDppKW52FexSxGle2FGAs=";
-   };
- 
-   yarnCache = stdenv.mkDerivation {
-@@ -109,12 +109,15 @@ stdenv.mkDerivation (finalAttrs: {
-         xargs -I {} yarn --cwd {} \
-           --ignore-scripts --ignore-engines
- 
-+      # can't find the file that specifies we need this but we do :/
-+      yarn add @microsoft/1ds-core-js --ignore-scripts --ignore-engines
-+
-       runHook postBuild
-     '';
- 
-     outputHashMode = "recursive";
-     outputHashAlgo = "sha256";
--    outputHash = "sha256-vkju+oxEYrEXFAnjz/Mf1g0ZhxBALLAaRuWE0swSWwM=";
-+    outputHash = "sha256-iqTtwRheyp9A+mi4NGG6w32gviIjm7gBQiDUqCneJoU=";
-   };
- 
-   nativeBuildInputs = [
-@@ -193,6 +196,8 @@ stdenv.mkDerivation (finalAttrs: {
-   buildPhase = ''
-     runHook preBuild
- 
-+    echo '--offline true' >> .yarnrc
-+
-     # install code-server dependencies
-     yarn --offline --ignore-scripts
- 
-@@ -234,7 +239,7 @@ stdenv.mkDerivation (finalAttrs: {
-     # Fetch packages for vscode
-     find ./lib/vscode -name "yarn.lock" -printf "%h\n" | \
-         xargs -I {} yarn --cwd {} \
--          --frozen-lockfile --ignore-scripts --ignore-engines
-+          --frozen-lockfile --ignore-scripts --ignore-engines --offline
- 
-     # patch shebangs of everything to allow binary packages to build
-     patchShebangs .
-@@ -262,10 +267,10 @@ stdenv.mkDerivation (finalAttrs: {
-         xargs -I {} sh -c 'jq -e ".scripts.postinstall" {}/package.json >/dev/null && yarn --cwd {} postinstall --frozen-lockfile --offline || true'
- 
-     # build code-server
--    yarn build
-+    yarn build --offline
- 
-     # build vscode
--    VERSION=${finalAttrs.version} yarn build:vscode
-+    VERSION=${finalAttrs.version} yarn build:vscode --offline
- 
-     # inject version into package.json
-     jq --slurp '.[0] * .[1]' ./package.json <(
-@@ -277,7 +282,7 @@ stdenv.mkDerivation (finalAttrs: {
-     ) | sponge ./package.json
- 
-     # create release
--    yarn release
-+    yarn release --offline --ignore-scripts
- 
-     runHook postBuild
-   '';
-@@ -285,6 +290,8 @@ stdenv.mkDerivation (finalAttrs: {
-   installPhase = ''
-     runHook preInstall
- 
-+    echo '--offline true' >> .yarnrc
-+
-     mkdir -p $out/libexec/code-server $out/bin
- 
-     # copy release to libexec path
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 546e6a6e66d8..d17d3fa930e0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -36335,7 +36335,7 @@ with pkgs;
-   };
- 
-   code-server = callPackage ../servers/code-server {
--    nodejs = nodejs_16;
-+    nodejs = nodejs_18;
-     inherit (darwin.apple_sdk.frameworks) AppKit Cocoa CoreServices Security;
-     inherit (darwin) cctools;
-     inherit (nodePackages) node-gyp;
+```$ ./ci/build/build-release.sh --offline --ignore-scripts
+npm notice created a lockfile as npm-shrinkwrap.json with version 3
+npm notice created a lockfile as npm-shrinkwrap.json with version 3
+npm notice created a lockfile as npm-shrinkwrap.json with version 3
+Done in 2.26s.
+buildPhase completed in 21 minutes 36 seconds
+glibPreInstallPhase
+installing
+yarn install v1.22.19
+info No lockfile found.
+warning npm-shrinkwrap.json found. This will not be updated or respected. See https://yarnpkg.com/en/docs/migrating-from-npm for more information.
+[1/5] Validating package.json...
+[2/5] Resolving packages...
+warning Resolution field "qs@6.9.7" is incompatible with requested version "qs@6.7.0"
+warning Resolution field "qs@6.9.7" is incompatible with requested version "qs@6.7.0"
+[3/5] Fetching packages...
+[] 0/534[4/5] Linking dependencies...
+[] 534/534[] 0/187[] 0/1973[] 1082/1973[] 0/351[5/5] Building fresh packages...
+[] 351/351success Saved lockfile.
+$ sh ./postinstall.sh
+Installing Code dependencies...
+User agent: yarn/1.22.19 npm/? node/v18.18.2 linux x64
+yarn install v1.22.19
+warning You don't appear to have an internet connection. Try the --offline flag to use the cache for registry queries.
+info No lockfile found.
+warning npm-shrinkwrap.json found. This will not be updated or respected. See https://yarnpkg.com/en/docs/migrating-from-npm for more information.
+[1/4] Resolving packages...
+error An unexpected error occurred: "https://registry.yarnpkg.com/@microsoft%2f1ds-core-js: getaddrinfo EAI_AGAIN registry.yarnpkg.com".
+info If you think this is a bug, please open a bug report with the information provided in "/nix/store/jp2sf4iz2cpbggak1h5aapx2mzbbc9wn-code-server-4.18.0/libexec/code-server/lib/vscode/yarn-error.log".
+info Visit https://yarnpkg.com/en/docs/cli/install for documentation about this command.
+You may not have the required dependencies to build the native modules.
+Please see https://github.com/coder/code-server/blob/main/docs/npm.md
+error Command failed with exit code 1.
+info Visit https://yarnpkg.com/en/docs/cli/install for documentation about this command.
+````

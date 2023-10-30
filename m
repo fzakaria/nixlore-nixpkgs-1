@@ -1,27 +1,33 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nodejs_(14|16): drop
-Date: Mon, 30 Oct 2023 22:05:39 +0000
-Message-ID: <264358.rc1376849247@nixpkgs.nixlore.dev>
-In-Reply-To: <264358.patch.72911a99d34a@nixpkgs.nixlore.dev>
-References: <264358@nixpkgs.nixlore.dev> <264358.patch.72911a99d34a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] salt: 3006.3 -> 3006.4
+Date: Mon, 30 Oct 2023 22:06:04 +0000
+Message-ID: <264233.r1705147931@nixpkgs.nixlore.dev>
+In-Reply-To: <264233@nixpkgs.nixlore.dev>
+References: <264233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264358#discussion_r1376849247
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264233#pullrequestreview-1705147931
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -613,8 +615,10 @@ mapAliases ({
->    nixopsUnstable = nixops_unstable; # Added 2022-03-03
->    nixosTest = testers.nixosTest; # Added 2022-05-05
->    nmap-unfree = nmap; # Added 2021-04-06
-> +  nodejs_14 = throw "nodejs_14 has been removed as it is EOL."; # Added 2023-30-10
+Approved.
 
-looks like ofborg is failing because of this, we might also need to same thing for nodejs 16
+No new failures.
 
-```suggestion
-  nodejs_14 = throw "nodejs_14 has been removed as it is EOL."; # Added 2023-30-10
-  nodejs-slim_14 = throw "nodejs-slim_14 has been removed as it is EOL."; # Added 2023-30-10
-```
+Result of `nixpkgs-review pr 264233` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- python310Packages.pytest-testinfra
+- python310Packages.pytest-testinfra.dist
+
+  4 packages built:
+
+- python311Packages.pytest-testinfra
+- python311Packages.pytest-testinfra.dist
+- salt
+- salt.dist
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

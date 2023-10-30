@@ -1,37 +1,27 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt5.qtmultimedia: fix build with clang 16
-Date: Mon, 30 Oct 2023 16:18:03 +0000
-Message-ID: <264391.patch.f0a33c775e23@nixpkgs.nixlore.dev>
-In-Reply-To: <264391@nixpkgs.nixlore.dev>
-References: <264391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geist-font: init at 1.1.0
+Date: Mon, 30 Oct 2023 16:20:59 +0000
+Message-ID: <264285.rc1376493610@nixpkgs.nixlore.dev>
+In-Reply-To: <264285.rc1375915118@nixpkgs.nixlore.dev>
+References: <264285@nixpkgs.nixlore.dev> <264285.rc1375915118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264391/commits/f0a33c775e238a30b75d2152ba641837efb642e2
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264285#discussion_r1376493610
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qt-5/5.15/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+> diff --git a/pkgs/by-name/ge/geist-font/package.nix b/pkgs/by-name/ge/geist-font/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    repo = "geist-font";
+> +    rev = version;
+> +    hash = "sha256-WAzNsA80qhBvhutYoHTbp7QbcScNfGWBKIvOA3/ERlc=";
+> +  };
+> +
+> +  postInstall = ''
+> +    install -Dm444 packages/next/dist/fonts/geist-{mono,sans}/*.woff2 -t $out/share/fonts/woff2
+> +  '';
 
-diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
-index b09c7af54a5b..bf2663fdaae0 100644
---- a/pkgs/development/libraries/qt-5/5.15/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.15/default.nix
-@@ -52,6 +52,14 @@ let
-       # prevent headaches from stale qmlcache data
-       ./qtdeclarative-default-disable-qmlcache.patch
-     ];
-+    qtmultimedia = lib.optionals stdenv.isDarwin [
-+      # build patch for qtmultimedia with xcode 15
-+      (fetchpatch {
-+        url = "https://raw.githubusercontent.com/Homebrew/formula-patches/3f509180/qt5/qt5-qtmultimedia-xcode15.patch";
-+        stripLen = 1;
-+        hash = "sha256-HrEqfmm8WbapWgLM0L4AKW8168pwT2zYI8HOJruEPSs=";
-+      })
-+    ];
-     qtpim = [
-       ## Upstream patches after the Qt6 transition that apply without problems & fix bugs
- 
+less boilerplate

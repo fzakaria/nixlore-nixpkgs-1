@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "traxys" <traxys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nominatim: fix issues with package
-Date: Mon, 30 Oct 2023 18:00:09 +0000
-Message-ID: <264411.rc1376619469@nixpkgs.nixlore.dev>
-In-Reply-To: <264411.patch.758e0ef541aa@nixpkgs.nixlore.dev>
-References: <264411@nixpkgs.nixlore.dev> <264411.patch.758e0ef541aa@nixpkgs.nixlore.dev>
+Date: Mon, 30 Oct 2023 18:01:00 +0000
+Message-ID: <264411.rc1376620333@nixpkgs.nixlore.dev>
+In-Reply-To: <264411.rc1376619469@nixpkgs.nixlore.dev>
+References: <264411@nixpkgs.nixlore.dev> <264411.rc1376619469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264411#discussion_r1376619469
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264411#discussion_r1376620333
+X-GitHub-Login: traxys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,8 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +# Nominatim needs to be built with the same postgres version it will target
 > +, postgres ? postgresql_12
 
-```suggestion
-, postgresql
-```
-
-Then add the override `postgresql = postgresql_12;` in `all-packages.nix`.
+There already is an attribute postgresql, but it's set to postgresql_14, I didn't want to break the version used (though because the package is quite broken I think I could)

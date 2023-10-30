@@ -1,17 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-semver-checks: 0.24.1 -> 0.24.2
-Date: Mon, 30 Oct 2023 20:51:14 +0000
-Message-ID: <264383.r1705043988@nixpkgs.nixlore.dev>
-In-Reply-To: <264383@nixpkgs.nixlore.dev>
-References: <264383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hylafaxplus: fix with new `libtiff_4_5`
+Date: Mon, 30 Oct 2023 20:51:37 +0000
+Message-ID: <264226.c1786019961@nixpkgs.nixlore.dev>
+In-Reply-To: <264226@nixpkgs.nixlore.dev>
+References: <264226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264383#pullrequestreview-1705043988
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264226#issuecomment-1786019961
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Honestly, these are just the CVEs listed in https://github.com/NixOS/nixpkgs/pull/261791#issuecomment-1768177356. There might be more.
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+But I can't see how those CVE numbers lead to the patches you're pulling.

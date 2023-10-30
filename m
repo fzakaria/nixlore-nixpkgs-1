@@ -1,40 +1,83 @@
-From: "fsagbuya" <fsagbuya@users.noreply.github.com>
+From: "Florian Agbuya" <fa@m-labs.ph>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.sphinxcontrib-wavedrom: init at 3.0.4
-Date: Mon, 30 Oct 2023 09:30:27 +0000
-Message-ID: <264321@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.sphinxcontrib-wavedrom: init at 3.0.4
+Date: Mon, 30 Oct 2023 09:30:28 +0000
+Message-ID: <264321.patch.3d65cbd816d7@nixpkgs.nixlore.dev>
+In-Reply-To: <264321@nixpkgs.nixlore.dev>
+References: <264321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264321/commits/3d65cbd816d7f5ddb6e2c980fc78bbeb0239013a
 X-GitHub-Login: fsagbuya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264321
-base-commit: 0bf755e9d1637587e56e20cffd435c436d5c1faf
+ .../sphinxcontrib-wavedrom/default.nix        | 44 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sphinxcontrib-wavedrom/default.nix
+
+diff --git a/pkgs/development/python-modules/sphinxcontrib-wavedrom/default.nix b/pkgs/development/python-modules/sphinxcontrib-wavedrom/default.nix
+new file mode 100644
+index 000000000000..6f35e2b59e32
+--- /dev/null
++++ b/pkgs/development/python-modules/sphinxcontrib-wavedrom/default.nix
+@@ -0,0 +1,44 @@
++{ lib
++, buildPythonPackage
++, pythonOlder
++, fetchPypi
++, setuptools-scm
++, sphinx
++, wavedrom
++, xcffib
++, cairosvg
++}:
++
++buildPythonPackage rec {
++  pname = "sphinxcontrib-wavedrom";
++  version = "3.0.4";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-0zTHVBr9kXwMEo4VRTFsxdX2HI31DxdHfLUHCQmw1Ko=";
++  };
++
++  nativeBuildInputs = [ setuptools-scm ];
++
++  propagatedBuildInputs = [
++    sphinx
++    wavedrom
++    xcffib
++    cairosvg
++  ];
++
++  # No tests included
++  doCheck = false;
++
++  pythonImportsCheck = [ "sphinxcontrib.wavedrom" ];
++
++  pythonNamespaces = [ "sphinxcontrib" ];
++
++  meta = with lib; {
++    description = "A sphinx extension that allows including wavedrom diagrams by using its text-based representation";
++    homepage = "https://github.com/bavovanachte/sphinx-wavedrom";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fsagbuya ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 789abd0da23b..32824dc5348a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13127,6 +13127,8 @@ self: super: with self; {
+     texLive = pkgs.texlive.combine { inherit (pkgs.texlive) scheme-small standalone pgfplots; };
+   };
+ 
++  sphinxcontrib-wavedrom = callPackage ../development/python-modules/sphinxcontrib-wavedrom { };
++
+   sphinxcontrib-websupport = callPackage ../development/python-modules/sphinxcontrib-websupport { };
+ 
+   sphinxcontrib-youtube = callPackage ../development/python-modules/sphinxcontrib-youtube { };

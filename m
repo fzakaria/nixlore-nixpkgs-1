@@ -1,21 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libfprint-2-tod1-elan: init at 0.0.8
-Date: Mon, 30 Oct 2023 18:04:22 +0000
-Message-ID: <264410.c1785775790@nixpkgs.nixlore.dev>
-In-Reply-To: <264410@nixpkgs.nixlore.dev>
-References: <264410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nominatim: fix issues with package
+Date: Mon, 30 Oct 2023 18:04:42 +0000
+Message-ID: <264411.rc1376624167@nixpkgs.nixlore.dev>
+In-Reply-To: <264411.rc1376619469@nixpkgs.nixlore.dev>
+References: <264411@nixpkgs.nixlore.dev> <264411.rc1376619469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264410#issuecomment-1785775790
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264411#discussion_r1376624167
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please make sure your commit messages follow https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md.
+> diff --git a/pkgs/servers/nominatim/default.nix b/pkgs/servers/nominatim/default.nix
+> @@ -1,7 +1,9 @@
+>  { stdenv, lib, fetchFromGitHub, fetchurl
+> -, clang-tools, cmake, bzip2, zlib, expat, boost, git, pandoc, gzip
+> +, clang-tools, cmake, bzip2, zlib, expat, boost, git, pandoc
+>  , postgresql_12
+> -, python3, python3Packages, php
+> +# Nominatim needs to be built with the same postgres version it will target
+> +, postgres ? postgresql_12
 
-Result of `nixpkgs-review pr 264410` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> There already is an attribute postgresql, but it's set to postgresql_14
 
-  1 package built:
-
-- libfprint-2-tod1-elan
+Yes, that's why the additional override in `all-packages.nix` to set `postgresql_12` by default.

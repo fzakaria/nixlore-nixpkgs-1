@@ -1,15 +1,21 @@
-From: "techyporcupine" <techyporcupine@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wyoming.faster-whisper NixOS Module CUDA acceleration not working.
-Date: Mon, 30 Oct 2023 23:50:38 +0000
-Message-ID: <264209.c1786220676@nixpkgs.nixlore.dev>
-In-Reply-To: <264209@nixpkgs.nixlore.dev>
-References: <264209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.objax: disable tests to fix build
+Date: Mon, 30 Oct 2023 23:53:11 +0000
+Message-ID: <264463.r1705241027@nixpkgs.nixlore.dev>
+In-Reply-To: <264463@nixpkgs.nixlore.dev>
+References: <264463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264209#issuecomment-1786220676
-X-GitHub-Login: techyporcupine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264463#pullrequestreview-1705241027
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No problem. I attempted to use just the new packages, but it became a little difficult because my old nixpkgs didn't think that ctranslate2 could have CUDA enabled, so I'll just wait for master to get pushed to NixOS-Unstable (Hopefully soon!)
+Approved.
+
+I'd really prefer for us to debug and resolve the underlying duplicate packages issue. (I'm guessing it might have something to do with all the package overrides for tensorflow?)
+
+But I think this PR is an improvement in the sense that it fixes the build and documents the problem in a code comment.
+
+Reviewed-by: samuela <samuela@users.noreply.github.com>

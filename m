@@ -1,15 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Mickael-Roger" <Mickael-Roger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmrig: add meta.mainProgram
-Date: Mon, 30 Oct 2023 17:21:25 +0000
-Message-ID: <264008.merged.1698686485@nixpkgs.nixlore.dev>
-In-Reply-To: <264008@nixpkgs.nixlore.dev>
-References: <264008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] substitue-all-files: Change the separator from \0 to \n.
+Date: Mon, 30 Oct 2023 18:08:44 +0000
+Message-ID: <263834.c1785782207@nixpkgs.nixlore.dev>
+In-Reply-To: <263834@nixpkgs.nixlore.dev>
+References: <263834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264008
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263834#issuecomment-1785782207
+X-GitHub-Login: Mickael-Roger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb3474f8262f8b36ae46d18cb6ef9f4cd5d9b44b.
+I got your point about the filename that could contains '\n' (Even if that's very uncommon).
+
+What about replacing `echo -ne "${lib.concatStringsSep "\\0" args.files}"` with `echo -ne "${lib.concatStringsSep "\\0./" args.files}"`, this could solve both the actual bug and still work with filename that contains '\n'

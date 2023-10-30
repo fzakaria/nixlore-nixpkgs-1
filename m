@@ -1,46 +1,19 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "foxfriends" <foxfriends@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [WIP] syncat: init at 3.5.0
-Date: Sun, 29 Oct 2023 21:14:50 +0000
-Message-ID: <261889.c1784226963@nixpkgs.nixlore.dev>
+Date: Mon, 30 Oct 2023 00:27:04 +0000
+Message-ID: <261889.c1784300259@nixpkgs.nixlore.dev>
 In-Reply-To: <261889@nixpkgs.nixlore.dev>
 References: <261889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261889#issuecomment-1784226963
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261889#issuecomment-1784300259
+X-GitHub-Login: foxfriends
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been fiddling around with the new issue I found when trying to install a language for treesitter. Any suggestions on how to make the cc available at runtime or other solutions to this?
+Possible these are bugs in syncat, let me know if i need to update it in any way. It's hardly a battle tested application at this point, especially not the language plugin/installation part.
 
-### Issue with output
-```
-❯ ./result/bin/syncat install python
-Installing python...
-Already up to date.
-cargo:rerun-if-env-changed=CC_x86_64-unknown-linux-gnu
-CC_x86_64-unknown-linux-gnu = None
-cargo:rerun-if-env-changed=CC_x86_64_unknown_linux_gnu
-CC_x86_64_unknown_linux_gnu = None
-cargo:rerun-if-env-changed=HOST_CC
-HOST_CC = None
-cargo:rerun-if-env-changed=CC
-CC = None
-cargo:rerun-if-env-changed=CRATE_CC_NO_DEFAULTS
-CRATE_CC_NO_DEFAULTS = None
-DEBUG = None
-CARGO_CFG_TARGET_FEATURE = None
-cargo:rerun-if-env-changed=CFLAGS_x86_64-unknown-linux-gnu
-CFLAGS_x86_64-unknown-linux-gnu = None
-cargo:rerun-if-env-changed=CFLAGS_x86_64_unknown_linux_gnu
-CFLAGS_x86_64_unknown_linux_gnu = None
-cargo:rerun-if-env-changed=HOST_CFLAGS
-HOST_CFLAGS = None
-cargo:rerun-if-env-changed=CFLAGS
-CFLAGS = None
-running: "cc" "-O3" "-ffunction-sections" "-fdata-sections" "-fPIC" "-m64" "-shared" "-I" "/home/mikael/.config/syncat/languages/tree-sitter-python/src" "-o" "/tmp/syncat.g0plOac937Fo/78e87c7aacfb70a2-scanner.o" "-c" "/home/mikael/.config/syncat/languages/tree-sitter-python/src/scanner.c"
+A small workaround probably worth adding, since finding cc is going to be a problem for every platform anyone tries to run syncat on, would be to detect that the built in usage of cc will not work and print out some error that explains how to manually build the tree-sitter. That doesn't technically need to happen inside of syncat, it's just going to be dynamically linking to whatever grammar you have in the expected location. Worth noting that `npm` is also a dependency in the same way (used if the tree-sitter C files are not checked in to the language's repo). I'll try and add better failure handling around here soon
 
-
-error occurred: Failed to find tool. Is `cc` installed?
-```
+Admittedly the runtime cc dependency is a bit of a hack, but originally I had it with languages built into syncat at compile time. Problem was the resulting binary size was HUGE and crates.io was rejecting me publishing it like that, so I don't think switching back to that is really an option.

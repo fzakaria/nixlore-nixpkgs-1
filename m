@@ -1,55 +1,38 @@
-From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
+From: =?utf-8?q?=E5=8C=97=E9=9B=81_Cryolitia?= <Cryolitia@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] tests.nixpkgs-check-by-name: Minor doc updates
-Date: Mon, 30 Oct 2023 19:17:28 +0000
-Message-ID: <264423.patch.03c58ad1d687@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] maintainers: add Cryolitia
+Date: Mon, 30 Oct 2023 19:17:29 +0000
+Message-ID: <264423.patch.622b059af98b@nixpkgs.nixlore.dev>
 In-Reply-To: <264423@nixpkgs.nixlore.dev>
 References: <264423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264423/commits/03c58ad1d687e8928b2b59f8dc44fb2c4c43300f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264423/commits/622b059af98bd4e0701131da054eafeffa9c7dae
 X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/test/nixpkgs-check-by-name/README.md   | 4 ++--
- pkgs/test/nixpkgs-check-by-name/src/main.rs | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ maintainers/maintainer-list.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/test/nixpkgs-check-by-name/README.md b/pkgs/test/nixpkgs-check-by-name/README.md
-index 2d2db9a58bc5..146cea0a64ba 100644
---- a/pkgs/test/nixpkgs-check-by-name/README.md
-+++ b/pkgs/test/nixpkgs-check-by-name/README.md
-@@ -1,6 +1,6 @@
- # Nixpkgs pkgs/by-name checker
- 
--This directory implements a program to check the [validity](#validity-checks) of the `pkgs/by-name` Nixpkgs directory once introduced.
-+This directory implements a program to check the [validity](#validity-checks) of the `pkgs/by-name` Nixpkgs directory.
- It is being used by [this GitHub Actions workflow](../../../.github/workflows/check-by-name.yml).
- This is part of the implementation of [RFC 140](https://github.com/NixOS/rfcs/pull/140).
- 
-@@ -24,7 +24,7 @@ This API may be changed over time if the CI workflow making use of it is adjuste
-   - `2`: If an unexpected I/O error occurs
- - Standard error:
-   - Informative messages
--  - Error messages if validation is not successful
-+  - Detected problems if validation is not successful
- 
- ## Validity checks
- 
-diff --git a/pkgs/test/nixpkgs-check-by-name/src/main.rs b/pkgs/test/nixpkgs-check-by-name/src/main.rs
-index 1651624f3f40..1f52d81c36cf 100644
---- a/pkgs/test/nixpkgs-check-by-name/src/main.rs
-+++ b/pkgs/test/nixpkgs-check-by-name/src/main.rs
-@@ -68,8 +68,8 @@ fn main() -> ExitCode {
- ///
- /// # Return value
- /// - `Err(e)` if an I/O-related error `e` occurred.
--/// - `Ok(false)` if the structure is invalid, all the structural errors have been written to `error_writer`.
--/// - `Ok(true)` if the structure is valid, nothing will have been written to `error_writer`.
-+/// - `Ok(false)` if there are problems, all of which will be written to `error_writer`.
-+/// - `Ok(true)` if there are no problems
- pub fn check_nixpkgs<W: io::Write>(
-     nixpkgs_path: &Path,
-     version: Version,
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 83b0477c8a7c..5f7e9ba0e1af 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3674,6 +3674,15 @@
+       fingerprint = "2017 E152 BB81 5C16 955C  E612 45BC C1E2 709B 1788";
+     }];
+   };
++  Cryolitia = {
++    name = "Beiyan Cryolitia";
++    email = "Cryolitia@gmail.com";
++    github = "Cryolitia";
++    githubId = 23723294;
++    keys = [{
++      fingerprint = "1C3C 6547 538D 7152 310C 0EEA 84DD 0C01 30A5 4DF7";
++    }];
++  };
+   cryptix = {
+     email = "cryptix@riseup.net";
+     github = "cryptix";

@@ -1,12 +1,12 @@
 From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] livebook: add systemd user service and test
-Date: Mon, 30 Oct 2023 00:19:00 +0000
-Message-ID: <263188.rc1375556998@nixpkgs.nixlore.dev>
+Date: Mon, 30 Oct 2023 00:29:58 +0000
+Message-ID: <263188.rc1375559506@nixpkgs.nixlore.dev>
 In-Reply-To: <263188.rc1375445384@nixpkgs.nixlore.dev>
 References: <263188@nixpkgs.nixlore.dev> <263188.rc1375445384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263188#discussion_r1375556998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263188#discussion_r1375559506
 X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,11 @@ Content-Transfer-Encoding: 8bit
 > +  config = mkIf cfg.enableUserService {
 > +    systemd.user.services.livebook = {
 
-Maybe I object to it being exclusively a system service.  I don't understand how some things would work.
+A more livebook specific question: it's possible to connect a notebook to a running node.  You might want to do this if you want to use livebook to control the apps running on that node of if you want to access data on that node.  I think `epmd` will just enable this to work even if livebook and the node have different users, but I think this then gives all the users with access to livebook full access as the user running the attached node.
 
-How would security work?  Wouldn't that just give all users with access to the notebooks root access?
+I guess what I'm saying with all these questions is that there are two ways to run livebook:
 
-What happens when the server saves a notebook as a *.livemd file?  Would that be owned by root?  That sounds like it would be annoying for users.
+A. Each user runs livebook as their own tool and they don't care about security at all because they're the only one with access.
+B. Somebody runs livebook for multiple users.  They care about security, so they lock down the systemd service as much as possible.  They probably also then force livebook to only use S3 as storage or something else that's shared.
+
+I think A basically has to be a user service and B has to be a system service.  I'm personally only interested in use-case A.

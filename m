@@ -1,60 +1,37 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] monero-{cli,gui}: 0.18.2.2 -> 0.18.3.1
-Date: Mon, 30 Oct 2023 18:38:14 +0000
-Message-ID: <264417.patch.703b68a966d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] libxls: mark knownVulnerabilities CVE-2023-38851 - CVE-2023-38856
+Date: Mon, 30 Oct 2023 18:38:15 +0000
+Message-ID: <264417.patch.ce8c7b9c746b@nixpkgs.nixlore.dev>
 In-Reply-To: <264417@nixpkgs.nixlore.dev>
 References: <264417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264417/commits/703b68a966d86943d5ebcaa1396ce3afc8b38f26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264417/commits/ce8c7b9c746b0fd6e665b726b1d4e66f85849f82
 X-GitHub-Login: kohrar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7c2bcf14b504dd9022f60476a257ea3e346e649e)
+(cherry picked from commit 2a8f6ebd6044c3161d553fdd648ccbb5f8d76e77)
 ---
- pkgs/applications/blockchains/monero-cli/default.nix | 4 ++--
- pkgs/applications/blockchains/monero-gui/default.nix | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/libxls/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/applications/blockchains/monero-cli/default.nix b/pkgs/applications/blockchains/monero-cli/default.nix
-index 8322a67dd5a1..d70e51cf9c51 100644
---- a/pkgs/applications/blockchains/monero-cli/default.nix
-+++ b/pkgs/applications/blockchains/monero-cli/default.nix
-@@ -25,13 +25,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "monero-cli";
--  version = "0.18.2.2";
-+  version = "0.18.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "monero-project";
-     repo = "monero";
-     rev = "v${version}";
--    sha256 = "6VI5D3vP6NKdrEE5qOpKnv1wr6AWriixdOxkAa8HaCQ=";
-+    hash = "sha256-PYcSbwbuQm6/r9RH+vjDy7NW1AiKhK/DG1pYYt4/drg=";
+diff --git a/pkgs/development/libraries/libxls/default.nix b/pkgs/development/libraries/libxls/default.nix
+index 8ba48e15f226..4c9b77d7c387 100644
+--- a/pkgs/development/libraries/libxls/default.nix
++++ b/pkgs/development/libraries/libxls/default.nix
+@@ -30,5 +30,13 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ abbradar ];
+     mainProgram = "xls2csv";
+     platforms = platforms.unix;
++    knownVulnerabilities = [
++      "CVE-2023-38851"
++      "CVE-2023-38852"
++      "CVE-2023-38853"
++      "CVE-2023-38854"
++      "CVE-2023-38855"
++      "CVE-2023-38856"
++    ];
    };
- 
-   patches = [
-diff --git a/pkgs/applications/blockchains/monero-gui/default.nix b/pkgs/applications/blockchains/monero-gui/default.nix
-index dae02aba1d02..53fe5976ed50 100644
---- a/pkgs/applications/blockchains/monero-gui/default.nix
-+++ b/pkgs/applications/blockchains/monero-gui/default.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "monero-gui";
--  version = "0.18.2.2";
-+  version = "0.18.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "monero-project";
-     repo = "monero-gui";
-     rev = "v${version}";
--    sha256 = "c5+bgu+hF3mOwF3ZxksPMiYUFyDRMFLA3f5FWeLsSBU=";
-+    hash = "sha256-1xgecaScGLFbv0V5QlpettdvCcb9+xu7eO/J9MyPzmY=";
-   };
- 
-   nativeBuildInputs = [
+ }

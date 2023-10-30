@@ -1,44 +1,98 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <2012gdwu+github@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] video-downloader: init at 0.12.20
-Date: Mon, 30 Oct 2023 20:52:08 +0000
-Message-ID: <264447@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] video-downloader: init at 0.12.20
+Date: Mon, 30 Oct 2023 20:52:09 +0000
+Message-ID: <264447.patch.b42224fbbf42@nixpkgs.nixlore.dev>
+In-Reply-To: <264447@nixpkgs.nixlore.dev>
+References: <264447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264447/commits/b42224fbbf424b50b61fbf09e7c0e3e5221852ce
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Simple package of https://github.com/Unrud/video-downloader.
-
-Fixes #239832
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`): downloading works
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Aleksana <alexander.huang.y@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264447
-base-commit: 17f74f9de97d8395c0d7b056183c899ea76e5907
+ pkgs/by-name/vi/video-downloader/package.nix | 72 ++++++++++++++++++++
+ 1 file changed, 72 insertions(+)
+ create mode 100644 pkgs/by-name/vi/video-downloader/package.nix
+
+diff --git a/pkgs/by-name/vi/video-downloader/package.nix b/pkgs/by-name/vi/video-downloader/package.nix
+new file mode 100644
+index 000000000000..57548ff3433d
+--- /dev/null
++++ b/pkgs/by-name/vi/video-downloader/package.nix
+@@ -0,0 +1,72 @@
++{
++  lib,
++  fetchFromGitHub,
++  ffmpeg,
++  python3Packages,
++  meson,
++  yt-dlp,
++  wrapGAppsHook4,
++  desktop-file-utils,
++  ninja,
++  gobject-introspection,
++  glib,
++  pkg-config,
++  gtk4,
++  librsvg,
++  libadwaita,
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "video-downloader";
++  version = "0.12.20";
++  pyproject = false; # Built with meson
++
++  src = fetchFromGitHub {
++    owner = "Unrud";
++    repo = "video-downloader";
++    tag = "v${version}";
++    hash = "sha256-UaSEcqD4hYRacQfLHgkXgO+/lIV5GxMX9NDOTLhTw+o=";
++  };
++
++  propagatedBuildInputs = with python3Packages; [
++    pygobject3
++    yt-dlp
++  ];
++
++  nativeBuildInputs = [
++    pkg-config
++    meson
++    ninja
++    wrapGAppsHook4
++    desktop-file-utils
++    gobject-introspection
++  ];
++
++  buildInputs = [
++    glib
++    gtk4
++    librsvg
++    libadwaita
++  ];
++
++  # would require network connectivity
++  doCheck = false;
++
++  dontWrapGApps = true;
++
++  preFixup = ''
++    makeWrapperArgs+=(
++      "''${gappsWrapperArgs[@]}"
++      --prefix PATH : ${lib.makeBinPath [ ffmpeg ]}
++    )
++  '';
++
++  meta = {
++    homepage = "https://github.com/Unrud/video-downloader";
++    changelog = "https://github.com/Unrud/video-downloader/releases";
++    description = "GUI application based on yt-dlp";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ fliegendewurst ];
++    mainProgram = "video-downloader";
++  };
++}

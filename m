@@ -1,16 +1,20 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] atuin: 16.0.0 -> 17.0.1
-Date: Mon, 30 Oct 2023 17:58:09 +0000
-Message-ID: <263530.c1785766112@nixpkgs.nixlore.dev>
-In-Reply-To: <263530@nixpkgs.nixlore.dev>
-References: <263530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] monophony: init at 2.3.0
+Date: Mon, 30 Oct 2023 18:06:51 +0000
+Message-ID: <263242.c1785779405@nixpkgs.nixlore.dev>
+In-Reply-To: <263242@nixpkgs.nixlore.dev>
+References: <263242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263530#issuecomment-1785766112
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263242#issuecomment-1785779405
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Believe the NixOS tests fail because of https://github.com/NixOS/nixpkgs/pull/254268 and https://github.com/NixOS/nixpkgs/issues/216989 and the fact that the module uses `ensureUsers` -- not related to this PR.
-Have not seen a final decision on what the fix will be to make changes to the module, but don't think it should affect merging this one.
+> > LGTM! built and ran on x64 linux. verified python-3.11 via `nix-store -q --references`
+> 
+> I assume songs played fine here, correct?
+
+it is playing songs for me.
+try removing `~/.cache/gstreamer-1.0` and trying again.

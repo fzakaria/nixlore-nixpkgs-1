@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "michaeladler" <michaeladler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.05] thunderbird*: 115.3.x -> 115.4.1
-Date: Mon, 30 Oct 2023 06:24:01 +0000
-Message-ID: <263679.c1784554239@nixpkgs.nixlore.dev>
-In-Reply-To: <263679@nixpkgs.nixlore.dev>
-References: <263679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.notmuch2: add missing runtime dependency cffi
+Date: Mon, 30 Oct 2023 06:55:23 +0000
+Message-ID: <263561.rc1375743000@nixpkgs.nixlore.dev>
+In-Reply-To: <263561.rc1375270605@nixpkgs.nixlore.dev>
+References: <263561@nixpkgs.nixlore.dev> <263561.rc1375270605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263679#issuecomment-1784554239
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263561#discussion_r1375743000
+X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I used these 23.05 builds for a couple days without noticing an issue.
+> diff --git a/pkgs/development/python-modules/notmuch2/default.nix b/pkgs/development/python-modules/notmuch2/default.nix
+> @@ -19,6 +19,8 @@ buildPythonPackage {
+>      python notmuch cffi
+
+Done

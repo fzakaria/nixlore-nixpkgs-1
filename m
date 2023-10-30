@@ -1,64 +1,63 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] graphite-kde-theme: 2022-02-08 -> unstable-2023-10-25
-Date: Mon, 30 Oct 2023 19:02:48 +0000
-Message-ID: <264422.patch.01a3f1a169c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] graphite-kde-theme: propagate sddm theme dependencies to user env
+Date: Mon, 30 Oct 2023 19:02:49 +0000
+Message-ID: <264422.patch.8fd860844114@nixpkgs.nixlore.dev>
 In-Reply-To: <264422@nixpkgs.nixlore.dev>
 References: <264422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264422/commits/01a3f1a169c45dbf9c2bb67c08e5fa329827e6a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264422/commits/8fd860844114f7c380a25cdc7ef4500d62906d83
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../themes/graphite-kde-theme/default.nix     | 21 ++++++++++++-------
- 1 file changed, 13 insertions(+), 8 deletions(-)
+ pkgs/data/themes/graphite-kde-theme/default.nix | 11 +++++++++++
+ pkgs/top-level/all-packages.nix                 |  4 +++-
+ 2 files changed, 14 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/data/themes/graphite-kde-theme/default.nix b/pkgs/data/themes/graphite-kde-theme/default.nix
-index dd3a215a0385..4ffcc318357f 100644
+index 4ffcc318357f..a50c5908491e 100644
 --- a/pkgs/data/themes/graphite-kde-theme/default.nix
 +++ b/pkgs/data/themes/graphite-kde-theme/default.nix
-@@ -5,28 +5,33 @@
+@@ -1,6 +1,9 @@
+ { stdenv
+ , lib
+ , fetchFromGitHub
++, kdeclarative
++, plasma-framework
++, plasma-workspace
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "graphite-kde-theme";
--  version = "2022-02-08";
-+  version = "unstable-2023-10-25";
- 
-   src = fetchFromGitHub {
-     owner = "vinceliuice";
-     repo = pname;
--    rev = version;
--    sha256 = "0pnn5s1vfdgkpsy5sc838731ly1imi8pbyd4asibw4zi238l0nvf";
-+    rev = "33cc85c49c424dfcba73e6ee84b0dc7fb9e52566";
-+    hash = "sha256-iQGT2x0wY2EIuYw/a1MB8rT9BxiqWrOyBo6EGIJwsFw=";
+@@ -14,6 +17,14 @@ stdenv.mkDerivation rec {
+     hash = "sha256-iQGT2x0wY2EIuYw/a1MB8rT9BxiqWrOyBo6EGIJwsFw=";
    };
  
--  installPhase = ''
--    runHook preInstall
--
-+  postPatch = ''
++  # Propagate sddm theme dependencies to user env otherwise sddm does
++  # not find them. Putting them in buildInputs is not enough.
++  propagatedUserEnvPkgs = [
++    kdeclarative.bin
++    plasma-framework
++    plasma-workspace
++  ];
++
+   postPatch = ''
      patchShebangs install.sh
  
-     substituteInPlace install.sh \
-       --replace '$HOME/.local' $out \
-       --replace '$HOME/.config' $out/share
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 546e6a6e66d8..3cee478d2772 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29374,7 +29374,9 @@ with pkgs;
  
--    name= ./install.sh --dest $out/share/themes
-+    substituteInPlace sddm/*/Main.qml \
-+      --replace /usr $out
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    name= ./install.sh
+   graphite-gtk-theme = callPackage ../data/themes/graphite-gtk-theme { };
  
-     mkdir -p $out/share/sddm/themes
--    cp -a sddm/Graphite $out/share/sddm/themes/
-+    cp -a sddm/Graphite* $out/share/sddm/themes/
+-  graphite-kde-theme = callPackage ../data/themes/graphite-kde-theme { };
++  graphite-kde-theme = callPackage ../data/themes/graphite-kde-theme {
++    inherit (libsForQt5) kdeclarative plasma-framework plasma-workspace;
++  };
  
-     runHook postInstall
-   '';
+   greybird = callPackage ../data/themes/greybird { };
+ 

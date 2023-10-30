@@ -1,40 +1,66 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "Hraban Luyat" <hraban@0brg.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sbcl: 2.3.9 -> 2.3.10
-Date: Mon, 30 Oct 2023 20:26:02 +0000
-Message-ID: <264435@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sbcl: 2.3.9 -> 2.3.10
+Date: Mon, 30 Oct 2023 20:26:03 +0000
+Message-ID: <264435.patch.8b04b30e747d@nixpkgs.nixlore.dev>
+In-Reply-To: <264435@nixpkgs.nixlore.dev>
+References: <264435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264435/commits/8b04b30e747d1ca8e38fe72318b8955169955e31
 X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264435
-base-commit: 13f5021c1cd9b05d215774b08bae2d4903d7ed5b
+ pkgs/development/compilers/sbcl/2.x.nix |  6 +++---
+ pkgs/top-level/all-packages.nix         | 10 +++++-----
+ 2 files changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/compilers/sbcl/2.x.nix b/pkgs/development/compilers/sbcl/2.x.nix
+index 8156c48256b0..d6a3209a15c1 100644
+--- a/pkgs/development/compilers/sbcl/2.x.nix
++++ b/pkgs/development/compilers/sbcl/2.x.nix
+@@ -18,12 +18,12 @@ let
+       sha256 = "189gjqzdz10xh3ybiy4ch1r98bsmkcb4hpnrmggd4y2g5kqnyx4y";
+     };
+ 
+-    "2.3.8" = {
+-      sha256 = "sha256-QhVxsqyRbli+jrzqXvSr+NeQKGPbah0KXvqVAK3KDSk=";
+-    };
+     "2.3.9" = {
+       sha256 = "sha256-fSiakSMgIgKL8BKJAMMr8A5MVDDDLyivBZTIpZKphlQ=";
+     };
++    "2.3.10" = {
++      sha256 = "sha256-NYAzMV0H5MWmyDjufyLPxNSelISOtx7BOJ1JS8Mt0qs=";
++    };
+   };
+   # Collection of pre-built SBCL binaries for platforms that need them for
+   # bootstrapping. Ideally these are to be avoided.  If CLISP (or any other
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b909016e862c..afef158241ff 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26037,17 +26037,17 @@ with pkgs;
+   };
+ 
+   # Steel Bank Common Lisp
+-  sbcl_2_3_8 = wrapLisp {
+-    pkg = callPackage ../development/compilers/sbcl/2.x.nix { version = "2.3.8"; };
++  sbcl_2_3_9 = wrapLisp {
++    pkg = callPackage ../development/compilers/sbcl/2.x.nix { version = "2.3.9"; };
+     faslExt = "fasl";
+     flags = [ "--dynamic-space-size" "3000" ];
+   };
+-  sbcl_2_3_9 = wrapLisp {
+-    pkg = callPackage ../development/compilers/sbcl/2.x.nix { version = "2.3.9"; };
++  sbcl_2_3_10 = wrapLisp {
++    pkg = callPackage ../development/compilers/sbcl/2.x.nix { version = "2.3.10"; };
+     faslExt = "fasl";
+     flags = [ "--dynamic-space-size" "3000" ];
+   };
+-  sbcl = sbcl_2_3_9;
++  sbcl = sbcl_2_3_10;
+ 
+   sbclPackages = recurseIntoAttrs sbcl.pkgs;
+ 

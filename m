@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "juliendehos" <juliendehos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.garminconnect: 0.2.8 -> 0.2.9
+Subject: Re: [PATCH 0/1] armadillo: 12.6.4 -> 12.6.5
 Date: Mon, 30 Oct 2023 07:05:19 +0000
-Message-ID: <264113.merged.1698649519@nixpkgs.nixlore.dev>
-In-Reply-To: <264113@nixpkgs.nixlore.dev>
-References: <264113@nixpkgs.nixlore.dev>
+Message-ID: <264117.r1703382690@nixpkgs.nixlore.dev>
+In-Reply-To: <264117@nixpkgs.nixlore.dev>
+References: <264117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264113
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264117#pullrequestreview-1703382690
+X-GitHub-Login: juliendehos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab940810a050f0548a11add0d99955c8216df8a9.
+Approved.
+
+Reviewed-by: juliendehos <juliendehos@users.noreply.github.com>

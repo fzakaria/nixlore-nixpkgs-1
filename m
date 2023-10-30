@@ -1,43 +1,89 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] restic: 0.16.1 -> 0.16.2
-Date: Mon, 30 Oct 2023 18:39:23 +0000
-Message-ID: <264418@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] tor-browser: adjust update script for upcoming changes
+Date: Mon, 30 Oct 2023 18:39:24 +0000
+Message-ID: <264417.patch.142f3a880bae@nixpkgs.nixlore.dev>
+In-Reply-To: <264417@nixpkgs.nixlore.dev>
+References: <264417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264418
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264417/commits/142f3a880bae1e180e3369863f615f0f79aec558
+X-GitHub-Login: kohrar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Diff: https://github.com/restic/restic/compare/v0.16.1...v0.16.2
+Both Tor Browser & Mullvad Browser will use slightly different archive
+names beginnign with release 13.0. In addition to adjusting to those
+changes, the update script now supports prereleases via an argument.
 
-Changelog: https://github.com/restic/restic/blob/v0.16.2/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 08683fb768b3575bf0d2fe769476af6654ebb694)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264418
-base-commit: fe1e9d524b7ac9fac5f8be3ea2a7d177a5a4b4dc
+ .../browsers/mullvad-browser/default.nix      |  2 +-
+ .../tor-browser-bundle-bin/update.nix         | 21 +++++++++++--------
+ 2 files changed, 13 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/mullvad-browser/default.nix b/pkgs/applications/networking/browsers/mullvad-browser/default.nix
+index 9cabc9365d59..f88f81919ff6 100644
+--- a/pkgs/applications/networking/browsers/mullvad-browser/default.nix
++++ b/pkgs/applications/networking/browsers/mullvad-browser/default.nix
+@@ -232,7 +232,7 @@ stdenv.mkDerivation rec {
+     updateScript = callPackage ../tor-browser-bundle-bin/update.nix {
+       inherit pname version meta;
+       baseUrl = "https://cdn.mullvad.net/browser/";
+-      prefix = "mullvad-browser-";
++      name = "mullvad-browser";
+     };
+   };
+ 
+diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/update.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/update.nix
+index f169bd3c4efa..4edb644d59f9 100644
+--- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/update.nix
++++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/update.nix
+@@ -13,13 +13,16 @@
+ , version
+ , meta
+ , baseUrl ? "https://dist.torproject.org/torbrowser/"
+-# prefix used to match published archive
+-, prefix ? "tor-browser-"
+-# suffix used to match published archive
+-, suffix ? "_ALL.tar.xz"
++# name used to match published archive
++, name ? "tor-browser"
++, prerelease ? false
+ }:
+ 
+-writeShellScript "update-${pname}" ''
++let
++  versionMatch = if prerelease
++    then ''[0-9]+(\.[0-9]+)*.*''
++    else ''[0-9]+(\.[0-9]+)*'';
++in writeShellScript "update-${pname}" ''
+   PATH="${lib.makeBinPath [ coreutils curl gnugrep gnused gnupg nix common-updater-scripts ]}"
+   set -euo pipefail
+ 
+@@ -27,7 +30,7 @@ writeShellScript "update-${pname}" ''
+ 
+   url=${baseUrl}
+   version=$(curl -s $url \
+-            | sed -rne 's,^.*href="([0-9]+(\.[0-9]+)*)/".*,\1,p' \
++            | sed -rne 's,^.*href="(${versionMatch})/".*,\1,p' \
+             | sort --version-sort | tail -1)
+ 
+   if [[ "${version}" = "$version" ]]; then
+@@ -47,13 +50,13 @@ writeShellScript "update-${pname}" ''
+   gpgv --keyring=$HOME/tor.keyring $HOME/shasums.asc $HOME/shasums
+ 
+   declare -A platforms=(
+-    ['x86_64-linux']='linux64'
+-    ['i686-linux']='linux32'
++    ['x86_64-linux']='linux-x86_64'
++    ['i686-linux']='linux-i686'
+   )
+ 
+   for platform in ${lib.escapeShellArgs meta.platforms}; do
+     arch="''${platforms[$platform]}"
+-    sha256=$(cat "$HOME/shasums" | grep "${prefix}""$arch-$version""${suffix}" | cut -d" " -f1)
++    sha256=$(grep "${name}-$arch-$version.tar.xz" "$HOME/shasums" | cut -d" " -f1)
+     hash=$(nix hash to-sri --type sha256 "$sha256")
+ 
+     update-source-version "${pname}" "0" "sha256-${lib.fakeSha256}" --source-key="sources.$platform"

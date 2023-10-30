@@ -1,40 +1,36 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] python311Packages.google-cloud-vision: 3.4.4 -> 3.4.5
-Date: Mon, 30 Oct 2023 19:17:59 +0000
-Message-ID: <264423.patch.9ea4504f6b74@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] bitwig-studio: 5.0.9 -> 5.0.11
+Date: Mon, 30 Oct 2023 19:18:00 +0000
+Message-ID: <264423.patch.d1abf5ed08be@nixpkgs.nixlore.dev>
 In-Reply-To: <264423@nixpkgs.nixlore.dev>
 References: <264423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264423/commits/9ea4504f6b746d40690f76ef1997fa7ddd8eec20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264423/commits/d1abf5ed08be8261e0f63c1b52b195613ef9977b
 X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/googleapis/python-vision/blob/v3.4.5/CHANGELOG.md
 ---
- .../python-modules/google-cloud-vision/default.nix            | 4 ++--
+ pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-vision/default.nix b/pkgs/development/python-modules/google-cloud-vision/default.nix
-index 91d97e68b096..95c2ed0662ca 100644
---- a/pkgs/development/python-modules/google-cloud-vision/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-vision/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix b/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix
+index 9591cc6137d0..d1540fd1cea0 100644
+--- a/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix
++++ b/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix
+@@ -27,11 +27,11 @@
  
- buildPythonPackage rec {
-   pname = "google-cloud-vision";
--  version = "3.4.4";
-+  version = "3.4.5";
-   format = "setuptools";
+ stdenv.mkDerivation rec {
+   pname = "bitwig-studio";
+-  version = "5.0.9";
++  version = "5.0.11";
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-QFdErlCFIDTMR7MqmxuuUNP7Cc0eIWABQYKJHvV2ZpU=";
-+    hash = "sha256-DfgkGrJ3GZuRnKODen3oUFk2P+oOPWYAYIcL587/wEc=";
+   src = fetchurl {
+     url = "https://downloads.bitwig.com/stable/${version}/${pname}-${version}.deb";
+-    sha256 = "sha256-B6s8FuNvJ3NdU7uZ+AsZkiFf9p6WcLzoZPsfzors1kk=";
++    sha256 = "sha256-c9bRWVWCC9hLxmko6EHgxgmghrxskJP4PQf3ld2BHoY=";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [ dpkg makeWrapper wrapGAppsHook ];

@@ -1,40 +1,36 @@
-From: "Noodlez1232" <Noodlez1232@users.noreply.github.com>
+From: "~noodlez1232" <contact@nathanielbarragan.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] joycond-cemuhook: init at unstable-2023-08-09
-Date: Mon, 30 Oct 2023 18:40:27 +0000
-Message-ID: <264419@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainer: add noodlez1232
+Date: Mon, 30 Oct 2023 18:40:28 +0000
+Message-ID: <264419.patch.47b7aae9d00c@nixpkgs.nixlore.dev>
+In-Reply-To: <264419@nixpkgs.nixlore.dev>
+References: <264419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264419/commits/47b7aae9d00cacacf7242cdae24fe26574280c22
 X-GitHub-Login: Noodlez1232
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264419
-base-commit: f32145f2e437123a7aaf6263678aed961068920d
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 2d6774de786c..63db0736c203 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12995,6 +12995,13 @@
+     githubId = 40049608;
+     name = "Andy Chun";
+   };
++  noodlez1232 = {
++    email = "contact@nathanielbarragan.xyz";
++    matrix = "@noodlez1232:matrix.org";
++    github = "Noodlez1232";
++    githubId = 12480453;
++    name = "Nathaniel Barragan";
++  };
+   nook = {
+     name = "Tom Nook";
+     email = "0xnook@protonmail.com";

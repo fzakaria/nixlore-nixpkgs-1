@@ -1,17 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guitarix: fix build
-Date: Mon, 30 Oct 2023 12:44:03 +0000
-Message-ID: <264045.r1704029773@nixpkgs.nixlore.dev>
-In-Reply-To: <264045@nixpkgs.nixlore.dev>
-References: <264045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.notmuch2: add missing runtime dependency cffi
+Date: Mon, 30 Oct 2023 12:53:48 +0000
+Message-ID: <263561.merged.1698670428@nixpkgs.nixlore.dev>
+In-Reply-To: <263561@nixpkgs.nixlore.dev>
+References: <263561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264045#pullrequestreview-1704029773
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263561
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+Merged into master as 7950c700e89662ea6ba2d09f6b78ac20b6fde5ab.

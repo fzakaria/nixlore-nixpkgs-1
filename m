@@ -1,19 +1,24 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix redirected and broken URLs
-Date: Mon, 30 Oct 2023 21:22:01 +0000
-Message-ID: <264442.rc1376816954@nixpkgs.nixlore.dev>
-In-Reply-To: <264442.patch.e30f48be9482@nixpkgs.nixlore.dev>
-References: <264442@nixpkgs.nixlore.dev> <264442.patch.e30f48be9482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] netdata: 1.43.0 -> 1.43.2 and add systemd-journal plugin
+Date: Mon, 30 Oct 2023 21:24:09 +0000
+Message-ID: <264234.rc1376818611@nixpkgs.nixlore.dev>
+In-Reply-To: <264234.patch.043522789b99@nixpkgs.nixlore.dev>
+References: <264234@nixpkgs.nixlore.dev> <264234.patch.043522789b99@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264442#discussion_r1376816954
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264234#discussion_r1376818611
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ctpp2/default.nix b/pkgs/development/libraries/ctpp2/default.nix
-> @@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
->    version = "2.8.3";
+> diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
+> @@ -318,6 +319,14 @@ in {
+>          permissions = "u+rx,g+x,o-rwx";
+>        };
+>  
+> +      "systemd-journal.plugin" = {
+> +        source = "${cfg.package}/libexec/netdata/plugins.d/systemd-journal.plugin.org";
+> +        capabilities = "cap_sys_admin+ep";
 
-could be upgraded to v2.9.0 in another PR
+If I read your commit message, I still cannot know why I do need `CAP_SYS_ADMIN`, is this recommended by netdata? Is this the most minimal capability? See https://man7.org/linux/man-pages/man7/capabilities.7.html for examples (`CAP_SYS_ADMIN` is explicitly a capability to **avoid**, it is too powerful).

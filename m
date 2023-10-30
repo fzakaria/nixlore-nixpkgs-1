@@ -1,41 +1,35 @@
-From: "Jonathan Davies" <jpds@protonmail.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_prometheus-systemd-exporter:_0.5.0_=E2=86=92_0.6.0?=
-Date: Mon, 30 Oct 2023 17:00:38 +0000
-Message-ID: <264403.patch.753b33c620fa@nixpkgs.nixlore.dev>
-In-Reply-To: <264403@nixpkgs.nixlore.dev>
-References: <264403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geist-font: init at 1.1.0
+Date: Mon, 30 Oct 2023 17:03:17 +0000
+Message-ID: <264285.rc1376548970@nixpkgs.nixlore.dev>
+In-Reply-To: <264285.rc1375915118@nixpkgs.nixlore.dev>
+References: <264285@nixpkgs.nixlore.dev> <264285.rc1375915118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264403/commits/753b33c620fa97de5af74f4cee450b3a08c6a404
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264285#discussion_r1376548970
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/prometheus/systemd-exporter.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ge/geist-font/package.nix b/pkgs/by-name/ge/geist-font/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    repo = "geist-font";
+> +    rev = version;
+> +    hash = "sha256-WAzNsA80qhBvhutYoHTbp7QbcScNfGWBKIvOA3/ERlc=";
+> +  };
+> +
+> +  postInstall = ''
+> +    install -Dm444 packages/next/dist/fonts/geist-{mono,sans}/*.woff2 -t $out/share/fonts/woff2
+> +  '';
 
-diff --git a/pkgs/servers/monitoring/prometheus/systemd-exporter.nix b/pkgs/servers/monitoring/prometheus/systemd-exporter.nix
-index 767f6ebd61d5..7abe243d3036 100644
---- a/pkgs/servers/monitoring/prometheus/systemd-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/systemd-exporter.nix
-@@ -2,15 +2,15 @@
- 
- buildGoModule rec {
-   pname = "systemd_exporter";
--  version = "0.5.0";
-+  version = "0.6.0";
- 
--  vendorHash = "sha256-XkwBhj2M1poirPkWzS71NbRTshc8dTKwaHoDfFxpykU=";
-+  vendorHash = "sha256-D5ASUP6XHNeHZqH/ui5GvxWis/NQrRpN/+wkO4fKkA8=";
- 
-   src = fetchFromGitHub {
-     owner = "prometheus-community";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-q6rnD8JCtB1zTkUfZt6f2Uyo91uFi3HYI7WFlZdzpBM=";
-+    sha256 = "sha256-zLg4cOZUh50OFPp4mKR/FY0JfzVmXmDFcKkhB6DalGc=";
-   };
- 
-   ldflags = [
+I had a look in the documentation. It states no hard rules, but the wording seems to suggest that the pre- and post- hooks are only intended for packages where the default part of the install is already done by the `installPhase`, and downstream users that want to override the package. This package has no such default install action, and the main part of the install happens in `postInstall`.
+
+https://nixos.org/manual/nixpkgs/unstable/#sec-stdenv-phases
+
+> [...] However, typically one only wants to add some commands to a phase, e.g. by defining postInstall or preFixup, as skipping some of the default actions may have unexpected consequences.
+>
+> When overriding a phase, for example installPhase, it is important to start with runHook preInstall and end it with runHook postInstall, otherwise preInstall and postInstall will not be run. Even if you don’t use them directly, it is good practice to do so anyways for downstream users who would want to add a postInstall by overriding your derivation.
+
+In any case, this makes the package less overridable. But I'll stop messing around here, and rather open a new PR with suggested additions to contributing.

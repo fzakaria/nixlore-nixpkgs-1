@@ -1,15 +1,28 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pr-tracker: 1.2.0 -> 1.3.0
-Date: Mon, 30 Oct 2023 08:13:14 +0000
-Message-ID: <263948.merged.1698653594@nixpkgs.nixlore.dev>
-In-Reply-To: <263948@nixpkgs.nixlore.dev>
-References: <263948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.publicsuffixlist: 0.10.0.20231026 -> 0.10.0.20231028
+Date: Mon, 30 Oct 2023 08:46:06 +0000
+Message-ID: <263924.c1784731336@nixpkgs.nixlore.dev>
+In-Reply-To: <263924@nixpkgs.nixlore.dev>
+References: <263924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263948
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263924#issuecomment-1784731336
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 423b31f1b24ec8d82baec9a5bb969da892010e6d.
+Result of `nixpkgs-review pr 263924` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  10 packages built:
+
+- python310Packages.checkdmarc
+- python310Packages.checkdmarc.dist
+- python310Packages.publicsuffixlist
+- python310Packages.publicsuffixlist.dist
+- python311Packages.checkdmarc
+- python311Packages.checkdmarc.dist
+- python311Packages.publicsuffixlist
+- python311Packages.publicsuffixlist.dist
+- trustymail
+- trustymail.dist

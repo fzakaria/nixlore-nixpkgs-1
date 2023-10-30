@@ -1,42 +1,41 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_prometheus-systemd-exporter:_0.5.0_=E2=86=92_0.6.0?=
-Date: Mon, 30 Oct 2023 17:00:37 +0000
-Message-ID: <264403@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_prometheus-systemd-exporter:_0.5.0_=E2=86=92_0.6.0?=
+Date: Mon, 30 Oct 2023 17:00:38 +0000
+Message-ID: <264403.patch.753b33c620fa@nixpkgs.nixlore.dev>
+In-Reply-To: <264403@nixpkgs.nixlore.dev>
+References: <264403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264403/commits/753b33c620fa97de5af74f4cee450b3a08c6a404
 X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-New release: https://github.com/prometheus-community/systemd_exporter/compare/v0.5.0...v0.6.0
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264403
-base-commit: 70f835f9aac39630643391f152d67d111303c128
+ pkgs/servers/monitoring/prometheus/systemd-exporter.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/prometheus/systemd-exporter.nix b/pkgs/servers/monitoring/prometheus/systemd-exporter.nix
+index 767f6ebd61d5..7abe243d3036 100644
+--- a/pkgs/servers/monitoring/prometheus/systemd-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/systemd-exporter.nix
+@@ -2,15 +2,15 @@
+ 
+ buildGoModule rec {
+   pname = "systemd_exporter";
+-  version = "0.5.0";
++  version = "0.6.0";
+ 
+-  vendorHash = "sha256-XkwBhj2M1poirPkWzS71NbRTshc8dTKwaHoDfFxpykU=";
++  vendorHash = "sha256-D5ASUP6XHNeHZqH/ui5GvxWis/NQrRpN/+wkO4fKkA8=";
+ 
+   src = fetchFromGitHub {
+     owner = "prometheus-community";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-q6rnD8JCtB1zTkUfZt6f2Uyo91uFi3HYI7WFlZdzpBM=";
++    sha256 = "sha256-zLg4cOZUh50OFPp4mKR/FY0JfzVmXmDFcKkhB6DalGc=";
+   };
+ 
+   ldflags = [

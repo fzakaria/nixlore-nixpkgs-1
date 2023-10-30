@@ -1,38 +1,45 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] yt-dlp: 2023.10.7 -> 2023.10.13
-Date: Mon, 30 Oct 2023 18:38:17 +0000
-Message-ID: <264417.patch.89dbff4ba31a@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] nixos/release: don't block on firefox tests
+Date: Mon, 30 Oct 2023 18:38:18 +0000
+Message-ID: <264417.patch.ea94c069ac57@nixpkgs.nixlore.dev>
 In-Reply-To: <264417@nixpkgs.nixlore.dev>
 References: <264417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264417/commits/89dbff4ba31a0bbf37091b3a74cc80dd5c29a1fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264417/commits/ea94c069ac579f3f35a3057b1ce2b5cd5ecf2590
 X-GitHub-Login: kohrar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/yt-dlp/yt-dlp/releases/tag/2023.10.13
-(cherry picked from commit 984dee9fb41740b522d01510016441cfec7b8cac)
----
- pkgs/tools/misc/yt-dlp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I can't recall when these tests last discovered a real problem.
+Having to do many manual restarts is annoying, e.g.
+  https://hydra.nixos.org/build/237622614#tabs-buildsteps
 
-diff --git a/pkgs/tools/misc/yt-dlp/default.nix b/pkgs/tools/misc/yt-dlp/default.nix
-index d5d0efbe45a2..8fe478716ede 100644
---- a/pkgs/tools/misc/yt-dlp/default.nix
-+++ b/pkgs/tools/misc/yt-dlp/default.nix
-@@ -22,11 +22,11 @@ buildPythonPackage rec {
-   # The websites yt-dlp deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2023.10.7";
-+  version = "2023.10.13";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-/IZlepskDPZf7z/2J+Sg3jNeclk2/nDUQCxx3ZdFLzY=";
-+    hash = "sha256-4CbqHENf827vEhW8TFu4xHmTi5AFSZe6mfY6RUH+Y7Q=";
-   };
- 
-   propagatedBuildInputs = [
+(cherry picked from commit 3b6389aa2f49e87846760c8220387a2f4d27279f)
+---
+ nixos/release-combined.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
+index 29dcdab7d18e..9c46409312aa 100644
+--- a/nixos/release-combined.nix
++++ b/nixos/release-combined.nix
+@@ -67,8 +67,15 @@ in rec {
+         (onSystems ["x86_64-linux"] "nixos.tests.docker")
+         (onFullSupported "nixos.tests.ecryptfs")
+         (onFullSupported "nixos.tests.env")
+-        (onFullSupported "nixos.tests.firefox-esr")
+-        (onFullSupported "nixos.tests.firefox")
++
++        # Way too many manual retries required on Hydra.
++        #  Apparently it's hard to track down the cause.
++        #  So let's depend just on the packages for now.
++        #(onFullSupported "nixos.tests.firefox-esr")
++        #(onFullSupported "nixos.tests.firefox")
++        (onFullSupported "nixpkgs.firefox-esr")
++        (onFullSupported "nixpkgs.firefox")
++
+         (onFullSupported "nixos.tests.firewall")
+         (onFullSupported "nixos.tests.fontconfig-default-fonts")
+         (onFullSupported "nixos.tests.gnome")

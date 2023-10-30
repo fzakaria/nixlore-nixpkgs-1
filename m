@@ -1,15 +1,17 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-modules: 0.9.4 -> 0.10.2
-Date: Mon, 30 Oct 2023 03:00:12 +0000
-Message-ID: <264171.merged.1698634812@nixpkgs.nixlore.dev>
-In-Reply-To: <264171@nixpkgs.nixlore.dev>
-References: <264171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-insta: 1.32.0 -> 1.33.0
+Date: Mon, 30 Oct 2023 03:01:04 +0000
+Message-ID: <264169.r1703178440@nixpkgs.nixlore.dev>
+In-Reply-To: <264169@nixpkgs.nixlore.dev>
+References: <264169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264169#pullrequestreview-1703178440
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13493d45479b13ae7dce2edc735eb10ae5cd0aca.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>

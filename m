@@ -1,21 +1,28 @@
-From: "luisnquin" <luisnquin@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgweb: 0.14.1 -> 0.14.2
-Date: Mon, 30 Oct 2023 15:07:44 +0000
-Message-ID: <264339.c1785424064@nixpkgs.nixlore.dev>
-In-Reply-To: <264339@nixpkgs.nixlore.dev>
-References: <264339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.langchain: 0.0.320 -> 0.0.325; python311Packages.langsmith: 0.0.49 -> 0.0.53
+Date: Mon, 30 Oct 2023 15:09:19 +0000
+Message-ID: <264368.c1785427386@nixpkgs.nixlore.dev>
+In-Reply-To: <264368@nixpkgs.nixlore.dev>
+References: <264368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264339#issuecomment-1785424064
-X-GitHub-Login: luisnquin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264368#issuecomment-1785427386
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![image](https://github.com/NixOS/nixpkgs/assets/86449787/22af925f-d9e1-47f5-8e0c-bf67510ec645)
+Result of `nixpkgs-review pr 264368` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-It works fine with
+  10 packages failed to build:
 
-```console
-$ nixpkgs-review pr 264339
-```
+- pentestgpt
+- pentestgpt.dist
+- python310Packages.langchain
+- python310Packages.langchain.dist
+- python310Packages.langsmith
+- python310Packages.langsmith.dist
+- python311Packages.langchain
+- python311Packages.langchain.dist
+- python311Packages.langsmith
+- python311Packages.langsmith.dist

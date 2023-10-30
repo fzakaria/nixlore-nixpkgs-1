@@ -1,40 +1,57 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.scrapy: fix build
-Date: Mon, 30 Oct 2023 05:32:25 +0000
-Message-ID: <264298@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.scrapy: fix build
+Date: Mon, 30 Oct 2023 05:32:26 +0000
+Message-ID: <264298.patch.58da932d40f4@nixpkgs.nixlore.dev>
+In-Reply-To: <264298@nixpkgs.nixlore.dev>
+References: <264298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264298/commits/58da932d40f4e387f1125c5e66ebd57cf3608c67
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264298
-base-commit: e0c778859ce4dd897aa5e2230ad963dd8bb7aac8
+ pkgs/development/python-modules/scrapy/default.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/pkgs/development/python-modules/scrapy/default.nix b/pkgs/development/python-modules/scrapy/default.nix
+index c0ec21bf6afd..88ecd6f2be8a 100644
+--- a/pkgs/development/python-modules/scrapy/default.nix
++++ b/pkgs/development/python-modules/scrapy/default.nix
+@@ -14,6 +14,7 @@
+ , lxml
+ , packaging
+ , parsel
++, pexpect
+ , protego
+ , pydispatcher
+ , pyopenssl
+@@ -42,6 +43,18 @@ buildPythonPackage rec {
+     hash = "sha256-PL3tzgw/DgSC1hvi10WGg758188UsO5q37rduA9bNqU=";
+   };
+ 
++  patches = [
++    # Fix compatiblity with Twisted>=23.8. Remove with the next release.
++    (fetchpatch {
++      url = "https://github.com/scrapy/scrapy/commit/aa95ada42cdf570f840f55c463375f8a81b303f8.patch";
++      hash = "sha256-LuhA5BqtjSUgkotplvUCtvGNYOTrl0MJRCXiSBMDFzY=";
++      excludes = [
++        "tests/CrawlerProcess/sleeping.py"
++        "tests/test_crawler.py"
++      ];
++    })
++  ];
++
+   nativeBuildInputs = [
+     installShellFiles
+   ];
+@@ -69,6 +82,7 @@ buildPythonPackage rec {
+     botocore
+     glibcLocales
+     jmespath
++    pexpect
+     pytestCheckHook
+     sybil
+     testfixtures

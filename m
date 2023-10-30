@@ -1,70 +1,29 @@
-From: "Adrian Pistol" <vifino@posteo.net>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wolfssl: 5.6.3 -> 5.6.4
-Date: Mon, 30 Oct 2023 20:39:00 +0000
-Message-ID: <264440.patch.93e3f6046c57@nixpkgs.nixlore.dev>
-In-Reply-To: <264440@nixpkgs.nixlore.dev>
-References: <264440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dps8m: init at 3.0.1
+Date: Mon, 30 Oct 2023 20:39:51 +0000
+Message-ID: <264416.rc1376776032@nixpkgs.nixlore.dev>
+In-Reply-To: <264416.patch.1760a2314da1@nixpkgs.nixlore.dev>
+References: <264416@nixpkgs.nixlore.dev> <264416.patch.1760a2314da1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264440/commits/93e3f6046c5790df7c66fc3de14becd9f80eda37
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264416#discussion_r1376776032
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/wolfssl/default.nix | 6 ++++--
- pkgs/top-level/all-packages.nix                | 4 ++--
- 2 files changed, 6 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/dp/dps8m/package.nix b/pkgs/by-name/dp/dps8m/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  buildInputs = [
+> +    libuv
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "DPS8M: GE / Honeywell / Bull DPS‑8/M mainframe simulator";
+> +    homepage = "https://gitlab.com/dps8m/dps8m";
+> +    license = licenses.icu;
 
-diff --git a/pkgs/development/libraries/wolfssl/default.nix b/pkgs/development/libraries/wolfssl/default.nix
-index ceb5bf0303b8..d43571247476 100644
---- a/pkgs/development/libraries/wolfssl/default.nix
-+++ b/pkgs/development/libraries/wolfssl/default.nix
-@@ -6,6 +6,7 @@
- , autoreconfHook
- , util-linux
- , openssl
-+, cacert
- # The primary --enable-XXX variant. 'all' enables most features, but causes build-errors for some software,
- # requiring to build a special variant for that software. Example: 'haproxy'
- , variant ? "all"
-@@ -14,13 +15,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wolfssl-${variant}";
--  version = "5.6.3";
-+  version = "5.6.4";
- 
-   src = fetchFromGitHub {
-     owner = "wolfSSL";
-     repo = "wolfssl";
-     rev = "refs/tags/v${finalAttrs.version}-stable";
--    hash = "sha256-UN4zs+Rxh/bsLD1BQA+f1YN/UOJ6OB2HduhoetEp10Y=";
-+    hash = "sha256-a9a3ca4Zb/XTS5YfPJwnXPYbDjmgD8qylhPQg5pjzJM=";
-   };
- 
-   patches = [
-@@ -92,6 +93,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeCheckInputs = [
-     openssl
-+    cacert
-   ];
- 
-   postInstall = ''
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ca9236620428..1bd2c552e793 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24403,8 +24403,8 @@ with pkgs;
- 
-   boringssl = callPackage ../development/libraries/boringssl { };
- 
--  wolfssl = callPackage ../development/libraries/wolfssl {
--    inherit (darwin.apple_sdk.frameworks) Security;
-+  wolfssl = darwin.apple_sdk_11_0.callPackage ../development/libraries/wolfssl {
-+    inherit (darwin.apple_sdk_11_0.frameworks) Security;
-   };
- 
-   openssl = openssl_3;
+Shouldn't this also include the multics license?
+
+https://gitlab.com/dps8m/dps8m/-/blob/master/LICENSE.md

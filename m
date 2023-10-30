@@ -1,42 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] cargo-make: 0.37.2 -> 0.37.3
-Date: Mon, 30 Oct 2023 19:17:48 +0000
-Message-ID: <264423.patch.16d0952b6725@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] linux_xanmod: 6.1.58 -> 6.1.60
+Date: Mon, 30 Oct 2023 19:17:49 +0000
+Message-ID: <264423.patch.c3a571942825@nixpkgs.nixlore.dev>
 In-Reply-To: <264423@nixpkgs.nixlore.dev>
 References: <264423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264423/commits/16d0952b67256806ba00f7448697500f403c8bac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264423/commits/c3a57194282506295398036a4abd504bd4d19527
 X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/rust/cargo-make/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-make/default.nix b/pkgs/development/tools/rust/cargo-make/default.nix
-index f057155988c8..fe02f0b78e0a 100644
---- a/pkgs/development/tools/rust/cargo-make/default.nix
-+++ b/pkgs/development/tools/rust/cargo-make/default.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-make";
--  version = "0.37.2";
-+  version = "0.37.3";
- 
-   src = fetchFromGitHub {
-     owner = "sagiegurari";
-     repo = "cargo-make";
-     rev = version;
--    hash = "sha256-uYMPRbh2stIkNxehPnJPryIo+bGxDG7g+l4bTkEQWoY=";
-+    hash = "sha256-7xWxIvMaoKZ1TVgfdBUDvK8VJzW6alrO8xFvSlMusOY=";
+diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+index 336c8c7fc325..7a4a618a8d61 100644
+--- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+@@ -3,8 +3,8 @@
+ let
+   # These names are how they are designated in https://xanmod.org.
+   ltsVariant = {
+-    version = "6.1.58";
+-    hash = "sha256-Lnp1CSh1jLbIkEx9hLfxhdIA12iQZmywhOec9uZ7UjI=";
++    version = "6.1.60";
++    hash = "sha256-KYCeONJxyFPee4pvBLRw/MBTzPU7D2oZCrAVr3t/yPM=";
+     variant = "lts";
    };
- 
--  cargoHash = "sha256-CXGar3Xp6iBldBGOxjXRBGBwjNh4Kv6SwIkaNKEnkQs=";
-+  cargoHash = "sha256-2I+VZD4KLTtoTIb2NNpfLcFH/lmD6Z/TTPJrr3FcZzI=";
- 
-   nativeBuildInputs = [ pkg-config ];
  

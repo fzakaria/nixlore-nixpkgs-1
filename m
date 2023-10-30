@@ -1,19 +1,23 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "ryneeverett" <ryneeverett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.05] electron_27-bin: init at 27.0.0
-Date: Mon, 30 Oct 2023 03:01:25 +0000
-Message-ID: <264191.c1784400876@nixpkgs.nixlore.dev>
-In-Reply-To: <264191@nixpkgs.nixlore.dev>
-References: <264191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freetube: fix build, use latest electron
+Date: Mon, 30 Oct 2023 03:03:22 +0000
+Message-ID: <264084.c1784402041@nixpkgs.nixlore.dev>
+In-Reply-To: <264084@nixpkgs.nixlore.dev>
+References: <264084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264191#issuecomment-1784400876
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264084#issuecomment-1784402041
+X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 264191` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+That does not currently work as a regression test because it succeeds on the parent commit of #252061:
 
-  1 package built:
+```sh
+git checkout c236073d10820c7147f89c3dd2dd5de161c79136
+git cherry-pick -n aa06a9c77a5bbc45520875523539c60096c3e7d2
+nix-build -A pkgs.freetube.passthru.tests
+```
 
-- electron_27 (electron_27-bin)
+Looking at the test it makes sense because you'd need to run it on a wayland VM to reproduce the bug and it appears to be X.

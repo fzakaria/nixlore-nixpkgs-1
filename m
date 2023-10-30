@@ -1,57 +1,17 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "the-furry-hubofeverything" <the-furry-hubofeverything@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.scrapy: fix build
-Date: Mon, 30 Oct 2023 05:32:26 +0000
-Message-ID: <264298.patch.58da932d40f4@nixpkgs.nixlore.dev>
-In-Reply-To: <264298@nixpkgs.nixlore.dev>
-References: <264298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] postgresql_11: remove
+Date: Mon, 30 Oct 2023 05:34:30 +0000
+Message-ID: <264250.r1703293837@nixpkgs.nixlore.dev>
+In-Reply-To: <264250@nixpkgs.nixlore.dev>
+References: <264250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264298/commits/58da932d40f4e387f1125c5e66ebd57cf3608c67
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264250#pullrequestreview-1703293837
+X-GitHub-Login: the-furry-hubofeverything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/scrapy/default.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+Should an entry be added in `pkgs/top-level/aliases.nix`?
 
-diff --git a/pkgs/development/python-modules/scrapy/default.nix b/pkgs/development/python-modules/scrapy/default.nix
-index c0ec21bf6afd..88ecd6f2be8a 100644
---- a/pkgs/development/python-modules/scrapy/default.nix
-+++ b/pkgs/development/python-modules/scrapy/default.nix
-@@ -14,6 +14,7 @@
- , lxml
- , packaging
- , parsel
-+, pexpect
- , protego
- , pydispatcher
- , pyopenssl
-@@ -42,6 +43,18 @@ buildPythonPackage rec {
-     hash = "sha256-PL3tzgw/DgSC1hvi10WGg758188UsO5q37rduA9bNqU=";
-   };
- 
-+  patches = [
-+    # Fix compatiblity with Twisted>=23.8. Remove with the next release.
-+    (fetchpatch {
-+      url = "https://github.com/scrapy/scrapy/commit/aa95ada42cdf570f840f55c463375f8a81b303f8.patch";
-+      hash = "sha256-LuhA5BqtjSUgkotplvUCtvGNYOTrl0MJRCXiSBMDFzY=";
-+      excludes = [
-+        "tests/CrawlerProcess/sleeping.py"
-+        "tests/test_crawler.py"
-+      ];
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     installShellFiles
-   ];
-@@ -69,6 +82,7 @@ buildPythonPackage rec {
-     botocore
-     glibcLocales
-     jmespath
-+    pexpect
-     pytestCheckHook
-     sybil
-     testfixtures
+@natsukium The eval is failing because https://github.com/NixOS/nixpkgs/pull/264290 isn't included, needs rebase

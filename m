@@ -1,50 +1,95 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Rob" <86313040+robert-manchester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gst_all_1.gst-plugins-good: dlopen before calling g_module_open
-Date: Mon, 30 Oct 2023 03:55:39 +0000
-Message-ID: <264293@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gst_all_1.gst-plugins-good: dlopen before calling g_module_open
+Date: Mon, 30 Oct 2023 03:55:40 +0000
+Message-ID: <264293.patch.9b91ee2606b1@nixpkgs.nixlore.dev>
+In-Reply-To: <264293@nixpkgs.nixlore.dev>
+References: <264293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264293/commits/9b91ee2606b1054ad81cb00ef6722c15597019ae
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-the gstreamer plugin libgstsoup.so (and libgstadaptivedemux2.so) try to dlopen the libsoup-xx.so shared library via the glib g_module_load interface. g_module_load is unable to locate libsoup-xx.so and thus the load fails.
-
-this change adds libsoup_3 to the rpath of libgstsoup.so and libgstadaptivedemux2.so and adds a patch with a hack so the rpaths are searched.
-
-the hack is to perform a dlopen before the call to g_module_open. the dlopen will search the rpaths and find libsoup-xx.so so when the call to g_module_open is made its call to dlopen will succeed as the library is already loaded. without the additional dlopen call g_module_open will just search the rpath of libgmodule.so and fail to find libsoup-xx.so
-
-with this change gstreamer can stream media using gst-plugins-good -- though glib-networking is required for authentication, TLS, eg: https.
-
-patch developed with @lilyinstarlight
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264293
-base-commit: 059348710f842cfd5c2fc32d57e00e803d3d41c3
+ .../libraries/gstreamer/good/default.nix      | 15 +++++++++++--
+ .../libraries/gstreamer/good/souploader.patch | 21 +++++++++++++++++++
+ 2 files changed, 34 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/libraries/gstreamer/good/souploader.patch
+
+diff --git a/pkgs/development/libraries/gstreamer/good/default.nix b/pkgs/development/libraries/gstreamer/good/default.nix
+index 9599da0fdf52..102f4cbe87f7 100644
+--- a/pkgs/development/libraries/gstreamer/good/default.nix
++++ b/pkgs/development/libraries/gstreamer/good/default.nix
+@@ -23,9 +23,10 @@
+ , gdk-pixbuf
+ , aalib
+ , libcaca
+-, libsoup
++, libsoup_3
+ , libpulseaudio
+ , libintl
++, libxml2
+ , Cocoa
+ , lame
+ , mpg123
+@@ -100,8 +101,9 @@ stdenv.mkDerivation rec {
+     gdk-pixbuf
+     aalib
+     libcaca
+-    libsoup
++    libsoup_3
+     libshout
++    libxml2
+     lame
+     mpg123
+     twolame
+@@ -166,11 +168,20 @@ stdenv.mkDerivation rec {
+     "-Drpicamsrc=disabled"
+   ]);
+ 
++  # perform a dlopen on libsoup-xx.so before the call to g_module_open so that
++  # the rpath in libgstsoup.so is used as the search path
++  patches = [ ./souploader.patch ];
++
+   postPatch = ''
+     patchShebangs \
+       scripts/extract-release-date-from-doap-file.py
+   '';
+ 
++  postFixup = lib.optionalString stdenv.isLinux ''
++    patchelf --add-rpath ${lib.getLib libsoup_3}/lib $out/lib/gstreamer-1.0/libgstsoup.so
++    patchelf --add-rpath ${lib.getLib libsoup_3}/lib $out/lib/gstreamer-1.0/libgstadaptivedemux2.so
++  '';
++
+   NIX_LDFLAGS = [
+     # linking error on Darwin
+     # https://github.com/NixOS/nixpkgs/pull/70690#issuecomment-553694896
+diff --git a/pkgs/development/libraries/gstreamer/good/souploader.patch b/pkgs/development/libraries/gstreamer/good/souploader.patch
+new file mode 100644
+index 000000000000..1743d75d2cfd
+--- /dev/null
++++ b/pkgs/development/libraries/gstreamer/good/souploader.patch
+@@ -0,0 +1,21 @@
++diff --git a/ext/soup/gstsouploader.c b/ext/soup/gstsouploader.c
++index b65cfdab52..1173bf0a4c 100644
++--- a/ext/soup/gstsouploader.c
+++++ b/ext/soup/gstsouploader.c
++@@ -235,9 +235,16 @@ gst_soup_load_library (void)
++   len = g_strv_length ((gchar **) libsoup_sonames);
++ 
++   for (guint i = 0; i < len; i++) {
+++    /*
+++     * calling dlopen will search the rpath of this module for libsoup and make
+++     * it available when g_module_open looks for it. Otherwise, the rpath in
+++     * libgmodule.so is used instead.
+++     */
+++    gpointer module_handle = dlopen (libsoup_sonames[i], RTLD_LAZY | RTLD_LOCAL);
++     module =
++         g_module_open (libsoup_sonames[i],
++         G_MODULE_BIND_LAZY | G_MODULE_BIND_LOCAL);
+++    g_clear_pointer (&module_handle, dlclose);
++     if (module) {
++       GST_DEBUG ("Loaded %s", g_module_name (module));
++       if (g_strstr_len (libsoup_sonames[i], -1, "soup-2")) {

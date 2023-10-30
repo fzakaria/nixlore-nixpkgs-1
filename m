@@ -1,25 +1,25 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nextcloudPackages: added e2e app
-Date: Mon, 30 Oct 2023 09:38:04 +0000
-Message-ID: <263332.rc1375923660@nixpkgs.nixlore.dev>
-In-Reply-To: <263332.patch.02a4db061d6c@nixpkgs.nixlore.dev>
-References: <263332@nixpkgs.nixlore.dev> <263332.patch.02a4db061d6c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_libbap:_2020-11-25_=E2=86=92_2022-07-13?=
+Date: Mon, 30 Oct 2023 09:39:41 +0000
+Message-ID: <263212.rc1375925635@nixpkgs.nixlore.dev>
+In-Reply-To: <263212.patch.af6873dfa196@nixpkgs.nixlore.dev>
+References: <263212@nixpkgs.nixlore.dev> <263212.patch.af6873dfa196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263332#discussion_r1375923660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263212#discussion_r1375925635
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nextcloud/packages/26.json b/pkgs/servers/nextcloud/packages/26.json
-> @@ -49,6 +49,16 @@
->        "agpl"
->      ]
->    },
-> +  "end_to_end_encryption": {
-> +    "sha256": "19vp0ggllplm84hwaqwn95122hsgfglmlk2lbwlgsjv8d36fv1wr",
-> +    "url": "https://github.com/nextcloud-releases/end_to_end_encryption/releases/download/v1.12.5/end_to_end_encryption-v1.12.5.tar.gz",
-> +    "version": "1.12.5",
+> diff --git a/pkgs/development/libraries/libbap/default.nix b/pkgs/development/libraries/libbap/default.nix
+> @@ -3,20 +3,15 @@
+>  
+>  stdenv.mkDerivation {
+>    pname = "libbap";
+> -  version = "master-2020-11-25";
+> +  version = "master-2022-07-13";
 
-Why not version 1.13.1? https://github.com/nextcloud-releases/end_to_end_encryption/releases/tag/v1.13.1
+```suggestion
+  version = "unstable-2022-07-13";
+```

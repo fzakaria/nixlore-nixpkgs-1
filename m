@@ -1,58 +1,48 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] pandoc: remove GHC & haskell deps from closure, 5.2G => 250M
-Date: Mon, 30 Oct 2023 19:16:57 +0000
-Message-ID: <264423@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] nixos/switch-to-configuration: Lock the switch
+Date: Mon, 30 Oct 2023 19:16:58 +0000
+Message-ID: <264423.patch.5d7723dd5ba1@nixpkgs.nixlore.dev>
+In-Reply-To: <264423@nixpkgs.nixlore.dev>
+References: <264423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264423/commits/5d7723dd5ba1ee02595f03554acc139b627b3834
 X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The Haskell dependencies were leaking through a haskellPackages.pandoc stray references:
-
-$ strings ./result/bin/pandoc | grep /nix/store
- (...)
-/nix/store/xk2acjd6587wyskg85xg54lj89mrvrv0-pandoc-3.1.8/etc /nix/store/xk2acjd6587wyskg85xg54lj89mrvrv0-pandoc-3.1.8/libexec/x86_64-linux-ghc-9.4.7/pandoc-3.1.8 /nix/store/l9mzh2nlq5qs50yfvb3ymphfpas0j7pd-pandoc-3.1.8-data/share/ghc-9.4.7/x86_64-linux-ghc-9.4.7/pandoc-3.1.8 /nix/store/xk2acjd6587wyskg85xg54lj89mrvrv0-pandoc-3.1.8/lib/ghc-9.4.7/x86_64-linux-ghc-9.4.7 /nix/store/xk2acjd6587wyskg85xg54lj89mrvrv0-pandoc-3.1.8/lib/ghc-9.4.7/x86_64-linux-ghc-9.4.7/pandoc-3.1.8-DUwbvTsa4nj3Hikhs5AQGF /nix/store/xk2acjd6587wyskg85xg54lj89mrvrv0-pandoc-3.1.8/bin
-
-Removing these references using "remove-reference-to".
-
-Before:
-$ nix path-info --closure-size -h $(nix-build -A pandoc)
-/nix/store/np2f5g1x25fgkp6q10n5p14352899km7-pandoc-cli-0.1.1.1     5.2G
-
-After:
-$ nix path-info --closure-size -h $(nix-build -A pandoc)
-/nix/store/fpl2h3qs6vm0vb5cibb7cswzm90hc4yx-pandoc-cli-0.1.1.1   250.5M
-
-Fixes https://github.com/NixOS/nixpkgs/issues/264399
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This prevents any concurrent switches from happening which is not an
+issue I have seen people complaining about but it seems like a good
+measure.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264423
-base-commit: b666d2178c64589bffaf78f8b273f5ad12eada80
+ nixos/modules/system/activation/switch-to-configuration.pl | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
+index e05f89bb0fb4..31b24f855285 100755
+--- a/nixos/modules/system/activation/switch-to-configuration.pl
++++ b/nixos/modules/system/activation/switch-to-configuration.pl
+@@ -22,6 +22,7 @@ use JSON::PP;
+ use IPC::Cmd;
+ use Sys::Syslog qw(:standard :macros);
+ use Cwd qw(abs_path);
++use Fcntl ':flock';
+ 
+ ## no critic(ControlStructures::ProhibitDeepNests)
+ ## no critic(ErrorHandling::RequireCarping)
+@@ -91,6 +92,8 @@ if (!-f "/etc/NIXOS" && (read_file("/etc/os-release", err_mode => "quiet") // ""
+ }
+ 
+ make_path("/run/nixos", { mode => oct(755) });
++open(my $stc_lock, '>>', '/run/nixos/switch-to-configuration.lock') or die "Could not open lock - $!";
++flock($stc_lock, LOCK_EX) or die "Could not acquire lock - $!";
+ openlog("nixos", "", LOG_USER);
+ 
+ # Install or update the bootloader.
+@@ -983,4 +986,5 @@ if ($res == 0) {
+     syslog(LOG_ERR, "switching to system configuration $toplevel failed (status $res)");
+ }
+ 
++close($stc_lock) or die "Could not close lock - $!";
+ exit($res);

@@ -1,17 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Pgadmin4: fix build. Also fix flask-security-too
-Date: Mon, 30 Oct 2023 02:05:33 +0000
-Message-ID: <262702.c1784364240@nixpkgs.nixlore.dev>
-In-Reply-To: <262702@nixpkgs.nixlore.dev>
-References: <262702@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_openrct2_0.4.5_=E2=86=92_0.4.6?=
+Date: Mon, 30 Oct 2023 07:50:03 +0000
+Message-ID: <263025.c1784648727@nixpkgs.nixlore.dev>
+In-Reply-To: <263025@nixpkgs.nixlore.dev>
+References: <263025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262702#issuecomment-1784364240
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263025#issuecomment-1784648727
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I deployed this, still runs.
-
-since unstable is currently broken: can we merge this, and open a new PR in case we get more feedback?
+Please excuse the late reply. When 0.4.6 came out, I tried bumping the versions as I did before and ran in the same buggy behavior as @PedroHLC and @ToppDev did. Since then I procrastinated debugging it. I'm hoping that I'll find time this week. If someone else beats me with that, I would also be happy.

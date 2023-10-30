@@ -1,44 +1,50 @@
-From: "someplaceguy" <someplaceguy@users.noreply.github.com>
+From: "someplaceguy" <someplaceguy@wizy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] polyml: enable tests
-Date: Mon, 30 Oct 2023 15:39:00 +0000
-Message-ID: <264385@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] polyml: move definition of `src` attribute to standard location
+Date: Mon, 30 Oct 2023 15:39:01 +0000
+Message-ID: <264385.patch.69d4020bbbf0@nixpkgs.nixlore.dev>
+In-Reply-To: <264385@nixpkgs.nixlore.dev>
+References: <264385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264385/commits/69d4020bbbf061029f80f5956ee5a5064c25d64a
 X-GitHub-Login: someplaceguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Enable tests for polyml.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @maggesi @KoviRobi
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264385
-base-commit: 72061433dd3711fe9a06b177323e4ffd4a81847a
+ pkgs/development/compilers/polyml/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/compilers/polyml/default.nix b/pkgs/development/compilers/polyml/default.nix
+index 951678847076..9cbc72111be1 100644
+--- a/pkgs/development/compilers/polyml/default.nix
++++ b/pkgs/development/compilers/polyml/default.nix
+@@ -10,6 +10,13 @@ stdenv.mkDerivation rec {
+   pname = "polyml";
+   version = "5.9.1";
+ 
++  src = fetchFromGitHub {
++    owner = "polyml";
++    repo = "polyml";
++    rev = "v${version}";
++    sha256 = "sha256-72wm8dt+Id59A5058mVE5P9TkXW5/LZRthZoxUustVA=";
++  };
++
+   prePatch = lib.optionalString stdenv.isDarwin ''
+     substituteInPlace configure.ac --replace stdc++ c++
+   '';
+@@ -24,13 +31,6 @@ stdenv.mkDerivation rec {
+     "--with-gmp"
+   ];
+ 
+-  src = fetchFromGitHub {
+-    owner = "polyml";
+-    repo = "polyml";
+-    rev = "v${version}";
+-    sha256 = "sha256-72wm8dt+Id59A5058mVE5P9TkXW5/LZRthZoxUustVA=";
+-  };
+-
+   meta = with lib; {
+     description = "Standard ML compiler and interpreter";
+     longDescription = ''

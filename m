@@ -1,17 +1,27 @@
-From: "scvalex" <scvalex@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elixir: make 1.15 default and pin existing pkgs to 1.14
-Date: Mon, 30 Oct 2023 16:34:47 +0000
-Message-ID: <264236.c1785597892@nixpkgs.nixlore.dev>
-In-Reply-To: <264236@nixpkgs.nixlore.dev>
-References: <264236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geist-font: init at 1.1.0
+Date: Mon, 30 Oct 2023 16:35:46 +0000
+Message-ID: <264285.rc1376512741@nixpkgs.nixlore.dev>
+In-Reply-To: <264285.rc1375915118@nixpkgs.nixlore.dev>
+References: <264285@nixpkgs.nixlore.dev> <264285.rc1375915118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264236#issuecomment-1785597892
-X-GitHub-Login: scvalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264285#discussion_r1376512741
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@happysalada Here's the feature to bump Elixir to 1.15.
+> diff --git a/pkgs/by-name/ge/geist-font/package.nix b/pkgs/by-name/ge/geist-font/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    repo = "geist-font";
+> +    rev = version;
+> +    hash = "sha256-WAzNsA80qhBvhutYoHTbp7QbcScNfGWBKIvOA3/ERlc=";
+> +  };
+> +
+> +  postInstall = ''
+> +    install -Dm444 packages/next/dist/fonts/geist-{mono,sans}/*.woff2 -t $out/share/fonts/woff2
+> +  '';
 
-I believe it's correct because, trying to build the apps just fetches them from the cache, so the inputs should be unchanged.  That said, it's not really testable because basically all the affected apps either have broken tests or no tests at all.
+I don't think boilerplate is a good reason to put commands in semantically incorrect phases.

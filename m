@@ -1,60 +1,55 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] treewide: cleanup references to nodejs_14
-Date: Mon, 30 Oct 2023 13:47:35 +0000
-Message-ID: <264358.patch.ad11438d0913@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] github-runner: drop Node.js 16-related code
+Date: Mon, 30 Oct 2023 13:47:36 +0000
+Message-ID: <264358.patch.a2976db919af@nixpkgs.nixlore.dev>
 In-Reply-To: <264358@nixpkgs.nixlore.dev>
 References: <264358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264358/commits/ad11438d0913939b07ac95e6871d76b3e83ff713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264358/commits/a2976db919afc97b69ce3b7699a1a44ce61bbe5f
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Those packages didn't use Node.js 14 in practice, but Node.js 18 or more.
+As Node.js 16 is dropped from nixpkgs, we don't need support code for Node.js 16 anymore.
 ---
- pkgs/development/compilers/elm/packages/node-composition.nix | 2 +-
- pkgs/development/web/playwright-test/default.nix             | 2 +-
- pkgs/servers/mx-puppet-discord/node-composition.nix          | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+ .../tools/continuous-integration/github-runner/default.nix | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
 
-diff --git a/pkgs/development/compilers/elm/packages/node-composition.nix b/pkgs/development/compilers/elm/packages/node-composition.nix
-index b6110ac4db99..c825c6c66349 100644
---- a/pkgs/development/compilers/elm/packages/node-composition.nix
-+++ b/pkgs/development/compilers/elm/packages/node-composition.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/development/tools/continuous-integration/github-runner/default.nix b/pkgs/development/tools/continuous-integration/github-runner/default.nix
+index 57a78dbb3101..c0c15a121738 100644
+--- a/pkgs/development/tools/continuous-integration/github-runner/default.nix
++++ b/pkgs/development/tools/continuous-integration/github-runner/default.nix
+@@ -15,12 +15,11 @@
+ , runtimeShell
+   # List of Node.js runtimes the package should support
+ , nodeRuntimes ? [ "node20" ]
+-, nodejs_16
+ , nodejs_20
+ }:
  
- {pkgs ? import <nixpkgs> {
-     inherit system;
--  }, system ? builtins.currentSystem, nodejs ? pkgs."nodejs_14"}:
-+  }, system ? builtins.currentSystem, nodejs ? pkgs."nodejs_18"}:
+ # Node.js runtimes supported by upstream
+-assert builtins.all (x: builtins.elem x [ "node16" "node20" ]) nodeRuntimes;
++assert builtins.all (x: builtins.elem x [ "node20" ]) nodeRuntimes;
  
- let
-   nodeEnv = import ../../../node-packages/node-env.nix {
-diff --git a/pkgs/development/web/playwright-test/default.nix b/pkgs/development/web/playwright-test/default.nix
-index b795f708f189..d9c0daef7834 100644
---- a/pkgs/development/web/playwright-test/default.nix
-+++ b/pkgs/development/web/playwright-test/default.nix
-@@ -2,7 +2,7 @@
+ buildDotnetModule rec {
+   pname = "github-runner";
+@@ -210,8 +209,6 @@ buildDotnetModule rec {
  
- {pkgs ? import <nixpkgs> {
-     inherit system;
--  }, system ? builtins.currentSystem, nodejs ? pkgs."nodejs_14"}:
-+  }, system ? builtins.currentSystem, nodejs ? pkgs."nodejs_18"}:
- 
- let
-   nodeEnv = import ./node-env.nix {
-diff --git a/pkgs/servers/mx-puppet-discord/node-composition.nix b/pkgs/servers/mx-puppet-discord/node-composition.nix
-index 2042629fe9f5..bd96f550554b 100644
---- a/pkgs/servers/mx-puppet-discord/node-composition.nix
-+++ b/pkgs/servers/mx-puppet-discord/node-composition.nix
-@@ -2,7 +2,7 @@
- 
- {pkgs ? import ../../.. {
-     inherit system;
--  }, system ? builtins.currentSystem, nodejs ? pkgs."nodejs_14"}:
-+  }, system ? builtins.currentSystem, nodejs ? pkgs."nodejs_18"}:
- 
- let
-   nodeEnv = import ../../development/node-packages/node-env.nix {
+   preCheck = ''
+     mkdir -p _layout/externals
+-  '' + lib.optionalString (lib.elem "node16" nodeRuntimes) ''
+-    ln -s ${nodejs_16} _layout/externals/node16
+   '' + lib.optionalString (lib.elem "node20" nodeRuntimes) ''
+     ln -s ${nodejs_20} _layout/externals/node20
+   '';
+@@ -250,8 +247,6 @@ buildDotnetModule rec {
+     # externals/node$version. As opposed to the official releases, we don't
+     # link the Alpine Node flavors.
+     mkdir -p $out/lib/externals
+-  '' + lib.optionalString (lib.elem "node16" nodeRuntimes) ''
+-    ln -s ${nodejs_16} $out/lib/externals/node16
+   '' + lib.optionalString (lib.elem "node20" nodeRuntimes) ''
+     ln -s ${nodejs_20} $out/lib/externals/node20
+   '' + ''

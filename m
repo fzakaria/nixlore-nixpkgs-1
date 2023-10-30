@@ -1,39 +1,44 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pdm: 2.9.3 -> 2.10.0
-Date: Mon, 30 Oct 2023 08:09:03 +0000
-Message-ID: <264312.patch.1689fed51fe6@nixpkgs.nixlore.dev>
-In-Reply-To: <264312@nixpkgs.nixlore.dev>
-References: <264312@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Kernel 6.6
+Date: Mon, 30 Oct 2023 08:13:25 +0000
+Message-ID: <264313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264312/commits/1689fed51fe68d88e6bf93001753ce720d7328de
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264313
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/pdm-project/pdm/releases/tag/2.10.0
----
- pkgs/tools/package-management/pdm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/package-management/pdm/default.nix b/pkgs/tools/package-management/pdm/default.nix
-index bc6c2be1060d..dff2375199e9 100644
---- a/pkgs/tools/package-management/pdm/default.nix
-+++ b/pkgs/tools/package-management/pdm/default.nix
-@@ -31,13 +31,13 @@ in
- with python.pkgs;
- buildPythonApplication rec {
-   pname = "pdm";
--  version = "2.9.3";
-+  version = "2.10.0";
-   format = "pyproject";
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-CxGVtR6WMLWgsGPyffywEgy26ihPGkzZdaOibwhW0lM=";
-+    hash = "sha256-ziJJWVr59hsJJqCJljLfSbHHESYegFak+uFLU/k9kZM=";
-   };
- 
-   nativeBuildInputs = [
+Shadow stacks are opt-in for userspace, so nothing will use them yet, but we should have them for the future.
+
+RANDOM_KMALLOC_CACHES adds some minimal overhead, but seems worth it: https://lwn.net/Articles/938246/
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/264313
+base-commit: 423b31f1b24ec8d82baec9a5bb969da892010e6d

@@ -1,21 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.prometheus-pandas: init at 0.3.2
-Date: Mon, 30 Oct 2023 09:37:42 +0000
-Message-ID: <264268.rc1375923269@nixpkgs.nixlore.dev>
-In-Reply-To: <264268.patch.6583bd180ce5@nixpkgs.nixlore.dev>
-References: <264268@nixpkgs.nixlore.dev> <264268.patch.6583bd180ce5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Kernel 6.6
+Date: Mon, 30 Oct 2023 09:38:43 +0000
+Message-ID: <264313.r1703662827@nixpkgs.nixlore.dev>
+In-Reply-To: <264313@nixpkgs.nixlore.dev>
+References: <264313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264268#discussion_r1375923269
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264313#pullrequestreview-1703662827
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/prometheus-pandas/default.nix b/pkgs/development/python-modules/prometheus-pandas/default.nix
-> @@ -0,0 +1,38 @@
-> +{ lib
-> +, pkgs
+Approved.
 
-```suggestion
-```
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>

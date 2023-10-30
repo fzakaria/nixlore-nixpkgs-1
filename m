@@ -1,43 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] python311Packages.hap-python: 4.9.0 -> 4.9.1
-Date: Mon, 30 Oct 2023 19:18:07 +0000
-Message-ID: <264423.patch.55d04ca0df74@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] git-cliff: 1.3.1 -> 1.4.0
+Date: Mon, 30 Oct 2023 19:18:08 +0000
+Message-ID: <264423.patch.287e151ee1a0@nixpkgs.nixlore.dev>
 In-Reply-To: <264423@nixpkgs.nixlore.dev>
 References: <264423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264423/commits/55d04ca0df7485ec681f95236b8c9c758e436729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264423/commits/287e151ee1a0385dcf0de42ba37595e1b1e1dd89
 X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ikalchev/HAP-python/compare/refs/tags/4.9.0...4.9.1
-
-Changelog: https://github.com/ikalchev/HAP-python/blob/4.9.1/CHANGELOG.md
 ---
- pkgs/development/python-modules/hap-python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/version-management/git-cliff/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hap-python/default.nix b/pkgs/development/python-modules/hap-python/default.nix
-index cb7e154887e0..0bb7f35e288f 100644
---- a/pkgs/development/python-modules/hap-python/default.nix
-+++ b/pkgs/development/python-modules/hap-python/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/applications/version-management/git-cliff/default.nix b/pkgs/applications/version-management/git-cliff/default.nix
+index 5e82daa496fd..7a1179dba301 100644
+--- a/pkgs/applications/version-management/git-cliff/default.nix
++++ b/pkgs/applications/version-management/git-cliff/default.nix
+@@ -7,16 +7,16 @@
  
- buildPythonPackage rec {
-   pname = "hap-python";
--  version = "4.9.0";
-+  version = "4.9.1";
-   format = "setuptools";
+ rustPlatform.buildRustPackage rec {
+   pname = "git-cliff";
+-  version = "1.3.1";
++  version = "1.4.0";
  
-   disabled = pythonOlder "3.6";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "ikalchev";
-     repo = "HAP-python";
-     rev = "refs/tags/${version}";
--    hash = "sha256-bFSqMAZWE3xTfnc7FSQMfAhxhKlYm65VFpm+q3yrqpE=";
-+    hash = "sha256-nnh8PSEcuPN1qGuInJ7uYe83zdne8axbTrHd4g1xoJs=";
+   src = fetchFromGitHub {
+     owner = "orhun";
+     repo = "git-cliff";
+     rev = "v${version}";
+-    hash = "sha256-DzlCy8Y3OW3FiXO45wuUh3t87Za2jWQ4rnztZGRySYA=";
++    hash = "sha256-OK2eoWlqlpf/X8EGMnWTv9Gs5FkYvW5rmQDB/Mkbp60=";
    };
  
-   propagatedBuildInputs = [
+-  cargoHash = "sha256-+XyZqxjiOAIyc+FmnexIdV1RMzc+iqmo8nPahzUo43E=";
++  cargoHash = "sha256-gtkpZKOaG5p79uJ9cbbGdiOX57bDFTf2/Bd8+WToJrw=";
+ 
+   # attempts to run the program on .git in src which is not deterministic
+   doCheck = false;

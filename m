@@ -1,16 +1,15 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitwarden: 2023.9.0 -> 2023.9.3
-Date: Mon, 30 Oct 2023 10:57:26 +0000
-Message-ID: <262797.c1784944113@nixpkgs.nixlore.dev>
-In-Reply-To: <262797@nixpkgs.nixlore.dev>
-References: <262797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Pgadmin4: fix build. Also fix flask-security-too
+Date: Mon, 30 Oct 2023 11:49:41 +0000
+Message-ID: <262702.merged.1698666581@nixpkgs.nixlore.dev>
+In-Reply-To: <262702@nixpkgs.nixlore.dev>
+References: <262702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262797#issuecomment-1784944113
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262702
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @dotlambda, sorry for the ping.
-It's possible to fix the the backport on 23.05, so there is no need to enable insicure package?
+Merged into master as 3e93e2445ab48d167d27cf0d45f684cb0a389810.

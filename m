@@ -1,38 +1,73 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Donovan Glover" <donovan@dglover.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] der-ascii: 0.1.0 -> 0.3.0
-Date: Mon, 30 Oct 2023 19:18:17 +0000
-Message-ID: <264423.patch.a0cf0dfae15d@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] hyprdim: 2.2.1 -> 2.2.2
+Date: Mon, 30 Oct 2023 19:18:18 +0000
+Message-ID: <264423.patch.caa33d11696e@nixpkgs.nixlore.dev>
 In-Reply-To: <264423@nixpkgs.nixlore.dev>
 References: <264423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264423/commits/a0cf0dfae15d47abcc1f73208ec361989282f2f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264423/commits/caa33d11696ed3f2e7816b07b3c19ee1feccfe52
 X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/der-ascii/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/hyprdim/default.nix | 21 ++++++++++++---------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/tools/security/der-ascii/default.nix b/pkgs/tools/security/der-ascii/default.nix
-index 5fc3b179b3ad..28cab27731b1 100644
---- a/pkgs/tools/security/der-ascii/default.nix
-+++ b/pkgs/tools/security/der-ascii/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/applications/misc/hyprdim/default.nix b/pkgs/applications/misc/hyprdim/default.nix
+index f7cf680ad0d1..c59277a154f9 100644
+--- a/pkgs/applications/misc/hyprdim/default.nix
++++ b/pkgs/applications/misc/hyprdim/default.nix
+@@ -2,38 +2,41 @@
+ , rustPlatform
+ , fetchFromGitHub
+ , installShellFiles
++, nix-update-script
+ }:
  
- buildGoModule rec {
-   pname = "der-ascii";
--  version = "0.1.0";
-+  version = "0.3.0";
+ rustPlatform.buildRustPackage rec {
+   pname = "hyprdim";
+-  version = "2.2.1";
++  version = "2.2.2";
  
    src = fetchFromGitHub {
-     owner = "google";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1my93m1rx08kn2yms6k8w43byr8k61r1nra4b082j8b393wwxkqc";
-+    sha256 = "sha256-LgxGSZQNxwx08mK9G8mSuBFTOd3pC1mvz3Wz7Y+6XR4=";
+     owner = "donovanglover";
+-    repo = pname;
++    repo = "hyprdim";
+     rev = version;
+-    hash = "sha256-6HeVLgEJDPy4cWL5td3Xl7+a6WUFZWUFynvBzPhItcg=";
++    hash = "sha256-b2T/ueinKiheuK+siV29vJfEsEodq6qT2J3XxvoD/14=";
    };
-   vendorHash = null;
  
+-  cargoHash = "sha256-qYX5o64X8PsFcTYuZ82lIShyUN69oTzQIHrQH4B7iIw=";
++  cargoHash = "sha256-Sf32vaqcxVdg6/kDidxBSr5XDWg3aNEBpEl31do2ZJ8=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
+   ];
+ 
+   postInstall = ''
+-    installManPage man/hyprdim.1
++    installManPage target/man/hyprdim.1
+ 
+     installShellCompletion --cmd hyprdim \
+-      --bash <(cat completions/hyprdim.bash) \
+-      --fish <(cat completions/hyprdim.fish) \
+-      --zsh <(cat completions/_hyprdim)
++      --bash <(cat target/completions/hyprdim.bash) \
++      --fish <(cat target/completions/hyprdim.fish) \
++      --zsh <(cat target/completions/_hyprdim)
+   '';
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = with lib; {
+     description = "Automatically dim windows in Hyprland when switching between them";
+     homepage = "https://github.com/donovanglover/hyprdim";
+-    license = licenses.mit;
++    license = licenses.gpl3Plus;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ donovanglover ];
+     mainProgram = "hyprdim";

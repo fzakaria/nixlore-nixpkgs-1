@@ -1,54 +1,24 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: libhugetlbfs
-Date: Mon, 30 Oct 2023 14:02:26 +0000
-Message-ID: <264360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] postgresql_11: remove
+Date: Mon, 30 Oct 2023 14:04:21 +0000
+Message-ID: <264250.rc1376277524@nixpkgs.nixlore.dev>
+In-Reply-To: <264250.rc1376269285@nixpkgs.nixlore.dev>
+References: <264250@nixpkgs.nixlore.dev> <264250.rc1376269285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264360
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264250#discussion_r1376277524
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+> diff --git a/pkgs/servers/sql/postgresql/ext/pipelinedb.nix b/pkgs/servers/sql/postgresql/ext/pipelinedb.nix
+> @@ -34,6 +34,5 @@ stdenv.mkDerivation rec {
+>      license = licenses.asl20;
+>      platforms = postgresql.meta.platforms;
+>      maintainers = [ maintainers.marsam ];
+> -    broken = versions.major postgresql.version != "11";
 
-Steps to reproduce the behavior:
+(not to self: `== != !=` :upside_down_face: )
 
-1. Look at ofborg crying:
-
-https://gist.github.com/GrahamcOfBorg/52478f78686d832a258dcd4ad980fad0
-
->        error: evaluation aborted with the following error message: 'Failed to evaluate libhugetlbfs-2.23: «unknown-meta»: has an invalid meta attrset:
->          - key 'meta.badPlatforms' has invalid value; expected list of (string or attribute set of anything), got
-
-(a huge incomprehensible set)
-
-### Build log
-
-Already above
-
-### Additional context
-
-### Notify maintainers
-
-@alyssais 
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-
-   
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.60, NixOS, 23.11 (Tapir), 23.11.20231029.90e85bc`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - nixpkgs: `/nix/store/kii30vrsz832yg94v9w2imlwn8pp69xq-source`
-
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/264360
+Anyways, dropped it now!

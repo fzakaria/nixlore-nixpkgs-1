@@ -1,19 +1,17 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "paumr" <paumr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python311Packages.shapely:_2.0.1_=E2=86=92_2.0.?= =?utf-8?q?2?=
-Date: Mon, 30 Oct 2023 18:41:44 +0000
-Message-ID: <263989.r1704845490@nixpkgs.nixlore.dev>
-In-Reply-To: <263989@nixpkgs.nixlore.dev>
-References: <263989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] archi: build package from source and bump to 5.1.0
+Date: Mon, 30 Oct 2023 18:53:34 +0000
+Message-ID: <263873.c1785850841@nixpkgs.nixlore.dev>
+In-Reply-To: <263873@nixpkgs.nixlore.dev>
+References: <263873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263989#pullrequestreview-1704845490
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263873#issuecomment-1785850841
+X-GitHub-Login: paumr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This build doesn't seem to be reproducible, I marked this PR as draft till this issue was solved.
 
-Thank you. Version bump and tests workaround looks good to me.
-
-Reviewed-by: imincik <imincik@users.noreply.github.com>
+Making the build reproducible by following the maven docs ( https://maven.apache.org/guides/mini/guide-reproducible-builds.html ) was without success.

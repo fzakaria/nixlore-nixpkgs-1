@@ -1,17 +1,17 @@
-From: "ocfox" <ocfox@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.objsize: 0.6.1 -> 0.7.0
-Date: Mon, 30 Oct 2023 11:47:36 +0000
-Message-ID: <264186.r1703898796@nixpkgs.nixlore.dev>
-In-Reply-To: <264186@nixpkgs.nixlore.dev>
-References: <264186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.img2pdf: 0.4.4 -> 0.5.0
+Date: Mon, 30 Oct 2023 11:48:22 +0000
+Message-ID: <264119.c1785019681@nixpkgs.nixlore.dev>
+In-Reply-To: <264119@nixpkgs.nixlore.dev>
+References: <264119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264186#pullrequestreview-1703898796
-X-GitHub-Login: ocfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264119#issuecomment-1785019681
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Last time I interacted with upstream they appreciated our bug reports.
 
-Reviewed-by: ocfox <ocfox@users.noreply.github.com>
+https://gitlab.mister-muffin.de/josch/img2pdf/issues/148#issuecomment-816

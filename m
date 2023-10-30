@@ -1,17 +1,15 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdrangel: 7.16.0 -> 7.17.0
-Date: Mon, 30 Oct 2023 07:56:04 +0000
-Message-ID: <264220.r1703454705@nixpkgs.nixlore.dev>
-In-Reply-To: <264220@nixpkgs.nixlore.dev>
-References: <264220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.libusb1: 3.0.0 -> 3.1.0
+Date: Mon, 30 Oct 2023 07:59:52 +0000
+Message-ID: <264278.c1784661361@nixpkgs.nixlore.dev>
+In-Reply-To: <264278@nixpkgs.nixlore.dev>
+References: <264278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264220#pullrequestreview-1703454705
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264278#issuecomment-1784661361
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Tungsten842 <Tungsten842@users.noreply.github.com>
+@GrahamcOfBorg build python3Packages.libusb1

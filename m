@@ -1,64 +1,42 @@
-From: "Otavio Salvador" <otavio@ossystems.com.br>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mcuboot-imgtool: init at 1.10.0
-Date: Mon, 30 Oct 2023 20:44:26 +0000
-Message-ID: <264443.patch.d10118ab7d1c@nixpkgs.nixlore.dev>
-In-Reply-To: <264443@nixpkgs.nixlore.dev>
-References: <264443@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fend: add tests and `meta.changelog`
+Date: Mon, 30 Oct 2023 20:44:44 +0000
+Message-ID: <264444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264443/commits/d10118ab7d1cd53b77a6ed043e13e915a424cfa9
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264444
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
----
- pkgs/by-name/mc/mcuboot-imgtool/package.nix | 38 +++++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/by-name/mc/mcuboot-imgtool/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/mc/mcuboot-imgtool/package.nix b/pkgs/by-name/mc/mcuboot-imgtool/package.nix
-new file mode 100644
-index 000000000000..3e618c47c486
---- /dev/null
-+++ b/pkgs/by-name/mc/mcuboot-imgtool/package.nix
-@@ -0,0 +1,38 @@
-+{ lib
-+, fetchPypi
-+, python3Packages
-+, nix-update-script
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "mfgtool-imgtool";
-+  version = "1.10.0";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    inherit version;
-+    pname = "imgtool";
-+    hash = "sha256-A7NOdZNKw9lufEK2vK8Rzq9PRT98bybBfXJr0YMQS0A=";
-+  };
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  nativeBuildInputs = with python3Packages; [
-+    setuptools
-+  ];
-+
-+  propagatedBuildInputs = with python3Packages; [
-+    cbor2
-+    click
-+    cryptography
-+    intelhex
-+  ];
-+
-+  meta = with lib; {
-+    description = "MCUboot's image signing and key management";
-+    homepage = "https://github.com/mcu-tools/mcuboot/tree/main/scripts";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ otavio ];
-+    mainProgram = "imgtool";
-+  };
-+}
+Add simple package tests for the benefit of automatic updates.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/264444
+base-commit: dd77cbd17561f51584cf70750671b88c087674b2

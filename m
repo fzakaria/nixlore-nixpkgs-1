@@ -1,80 +1,214 @@
 From: "Niko Cantero" <97130632+nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] portmaster: init at 1.6.23
-Date: Mon, 30 Oct 2023 21:16:45 +0000
-Message-ID: <264454.patch.614c4028226b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/portmaster: init
+Date: Mon, 30 Oct 2023 21:16:46 +0000
+Message-ID: <264454.patch.6aafa6983ba5@nixpkgs.nixlore.dev>
 In-Reply-To: <264454@nixpkgs.nixlore.dev>
 References: <264454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264454/commits/614c4028226b0e885b6df89c394661d15f11d1d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264454/commits/6aafa6983ba5c677d3c8b542475a3f5cb41c908f
 X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/po/portmaster/package.nix | 55 ++++++++++++++++++++++++++
- 1 file changed, 55 insertions(+)
- create mode 100644 pkgs/by-name/po/portmaster/package.nix
+ nixos/modules/module-list.nix                 |   1 +
+ .../services/networking/portmaster.nix        | 122 ++++++++++++++++++
+ pkgs/by-name/po/portmaster-app/package.nix    |  46 +++++++
+ 3 files changed, 169 insertions(+)
+ create mode 100644 nixos/modules/services/networking/portmaster.nix
+ create mode 100644 pkgs/by-name/po/portmaster-app/package.nix
 
-diff --git a/pkgs/by-name/po/portmaster/package.nix b/pkgs/by-name/po/portmaster/package.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index efa81f833fb5..8031b84040b7 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1231,6 +1231,7 @@
+   ./services/networking/pixiecore.nix
+   ./services/networking/pleroma.nix
+   ./services/networking/polipo.nix
++  ./services/networking/portmaster.nix
+   ./services/networking/powerdns.nix
+   ./services/networking/pppd.nix
+   ./services/networking/pptpd.nix
+diff --git a/nixos/modules/services/networking/portmaster.nix b/nixos/modules/services/networking/portmaster.nix
 new file mode 100644
-index 000000000000..af3af09e8f2d
+index 000000000000..6d31cfb3c303
 --- /dev/null
-+++ b/pkgs/by-name/po/portmaster/package.nix
-@@ -0,0 +1,55 @@
++++ b/nixos/modules/services/networking/portmaster.nix
+@@ -0,0 +1,122 @@
 +{
++  config,
 +  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  iptables,
++  pkgs,
++  ...
 +}:
++let
++  cfg = config.services.portmaster;
++  inherit (lib)
++    mkOption
++    mkEnableOption
++    types
++    mkIf
++    optionalString
++    maintainers
++    ;
++in
++{
++  options.services.portmaster = {
++    enable = mkEnableOption "Portmaster Core Daemon";
 +
-+buildGoModule rec {
-+  pname = "portmaster";
-+  version = "1.6.23";
++    devmode.enable = mkOption {
++      type = types.bool;
++      default = false;
++      description = ''
++        This option enables the Portmaster Core devmode.
 +
-+  src = fetchFromGitHub {
-+    owner = "safing";
-+    repo = "portmaster";
-+    rev = "v${version}";
-+    hash = "sha256-N7JljpWp6p9BsOI8Fh0sII0GzaBuhmTM/KBGAjZ8I2s=";
++        The devmode makes the Portmaster UI available at `127.0.0.1:817`.
++      '';
++    };
++
++    user = mkOption {
++      type = types.str;
++      default = "portmaster";
++      description = ''
++        The user to run Portmaster as.
++      '';
++    };
++
++    group = mkOption {
++      type = types.str;
++      default = "portmaster";
++      description = ''
++        The group to run Portmaster under.
++      '';
++    };
++
++    dataDir = mkOption {
++      type = types.path;
++      default = "/var/lib/portmaster";
++      description = ''
++        The directory where Portmaster stores its data files.
++      '';
++    };
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace service/updates/main.go --replace-fail 'DisableSoftwareAutoUpdate = false' 'DisableSoftwareAutoUpdate = true'
-+  '';
++  config = mkIf cfg.enable {
++    users.users.${cfg.user} = {
++      group = cfg.group;
++      home = cfg.dataDir;
++      createHome = true;
++      isSystemUser = true;
++      description = "Portmaster daemon user";
++    };
 +
-+  vendorHash = "sha256-HWoLfAWfZeHcVCp0q/AxJ3q/1KzOpoft2TZwaxORTL8=";
++    users.groups.${cfg.group}.gid = config.users.users.${cfg.user}.uid;
 +
-+  CGO_ENABLED = 0;
++    systemd.services.portmaster = {
++      enable = true;
++      description = "Portmaster by Safing";
++      documentation = [ "https://docs.safing.io" ];
 +
-+  runtimeDependencies = [ iptables ];
++      after = [ "network.target" ];
++      wantedBy = [ "multi-user.target" ];
 +
-+  ldflags =
-+    let
-+      BUILD_PATH = "github.com/safing/portbase/info";
-+    in
-+    [
-+      "-X ${BUILD_PATH}.commit=v${version}"
-+      "-X ${BUILD_PATH}.buildOptions="
-+      "-X ${BUILD_PATH}.buildUser=nixpkgs"
-+      "-X ${BUILD_PATH}.buildHost=hydra"
-+      "-X ${BUILD_PATH}.buildDate=30.08.2024"
-+      "-X ${BUILD_PATH}.buildSource=${src.gitRepoUrl}"
-+    ];
++      path = [ pkgs.iptables ];
 +
-+  # integration tests require root access
-+  doCheck = false;
++      preStart = "${pkgs.portmaster}/bin/portmaster-start" + " --data \"${cfg.dataDir}\"" + " update";
++
++      script =
++        lib.getExe' pkgs.portmaster "portmaster-core"
++        + " --data \"${cfg.dataDir}\""
++        + optionalString cfg.devmode.enable " -devmode";
++
++      postStop =
++        lib.getExe' pkgs.portmaster "portmaster-start" + " --data \"${cfg.dataDir}\"" + " recover-iptables";
++
++      serviceConfig = {
++        Type = "simple";
++        Restart = "on-failure";
++        RestartSec = "10";
++        LockPersonality = "yes";
++        MemoryDenyWriteExecute = "yes";
++        NoNewPrivileges = "yes";
++        User = cfg.user;
++        Group = cfg.group;
++        PrivateTmp = "yes";
++        PIDFile = "${cfg.dataDir}/core-lock.pid";
++        Environment = [ "LOGLEVEL=info" ];
++        ProtectSystem = "true";
++        ReadWritePaths = [ cfg.dataDir ];
++        RestrictAddressFamilies = "AF_UNIX AF_NETLINK AF_INET AF_INET6";
++        RestrictNamespaces = "yes";
++        ProtectHome = "read-only";
++        ProtectKernelTunables = "yes";
++        ProtectKernelLogs = "yes";
++        ProtectControlGroups = "yes";
++        PrivateDevices = "yes";
++        AmbientCapabilities = "cap_chown cap_kill cap_net_admin cap_net_bind_service cap_net_broadcast cap_net_raw cap_sys_module cap_sys_ptrace cap_dac_override cap_fowner cap_fsetid";
++        CapabilityBoundingSet = "cap_chown cap_kill cap_net_admin cap_net_bind_service cap_net_broadcast cap_net_raw cap_sys_module cap_sys_ptrace cap_dac_override cap_fowner cap_fsetid";
++        SystemCallArchitectures = "native";
++        SystemCallFilter = "@system-service @module";
++        SystemCallErrorNumber = "EPERM";
++      };
++    };
++  };
++
++  meta.maintainers = with maintainers; [
++    nyanbinary
++    sntx
++  ];
++}
+diff --git a/pkgs/by-name/po/portmaster-app/package.nix b/pkgs/by-name/po/portmaster-app/package.nix
+new file mode 100644
+index 000000000000..0e37e7025b73
+--- /dev/null
++++ b/pkgs/by-name/po/portmaster-app/package.nix
+@@ -0,0 +1,46 @@
++{
++  portmaster,
++
++  buildNpmPackage,
++
++  lib,
++  rustPlatform,
++  cargo-tauri,
++  nodejs,
++  npmHooks,
++  fetchNpmDeps,
++  importNpmLock,
++  ...
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "portmaster-app";
++
++  inherit (portmaster) version src;
++
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-Noi1ft7P36AQSyutxHZY0966ZwAuXoqu2oLviN/qM0w=";
++
++  cargoRoot = "desktop/tauri/src-tauri";
++  buildAndTestSubdir = finalAttrs.cargoRoot;
++
++  npmDeps = fetchNpmDeps {
++    pname = "${finalAttrs.pname}-npm-deps";
++    inherit (finalAttrs) version;
++    src = "${finalAttrs.src}/desktop/angular";
++    hash = "sha256-Mqg6+3YYxJk0VJneprCEfSJ6MKGzR6j+BupojODJDEg=";
++  };
++
++  nativeBuildInputs = [
++    cargo-tauri.hook
++    nodejs
++  ];
 +
 +  meta = {
-+    changelog = "https://github.com/safing/portmaster/releases/tag/v${version}";
-+    description = "Free and open-source application firewall that does the heavy lifting for you";
-+    homepage = "https://safing.io";
-+    license = lib.licenses.agpl3Plus;
++    inherit (portmaster.meta) homepage license changelog;
++    description = portmaster.meta.description + " (desktop app)";
 +    maintainers = with lib.maintainers; [
 +      nyanbinary
 +      griffi-gh
 +    ];
 +  };
-+}
++})

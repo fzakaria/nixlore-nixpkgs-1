@@ -1,43 +1,72 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "Donovan Glover" <donovan@dglover.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hyprnome: 0.1.0 -> 0.2.0
-Date: Mon, 30 Oct 2023 22:56:43 +0000
-Message-ID: <264470@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hyprnome: 0.1.0 -> 0.2.0
+Date: Mon, 30 Oct 2023 22:56:44 +0000
+Message-ID: <264470.patch.0067b13bfa95@nixpkgs.nixlore.dev>
+In-Reply-To: <264470@nixpkgs.nixlore.dev>
+References: <264470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264470/commits/0067b13bfa95a610e0ecf1b9b3e976dfd21a6d37
 X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Release: https://github.com/donovanglover/hyprnome/releases/tag/0.2.0
-Changes: https://github.com/donovanglover/hyprnome/compare/0.1.0...0.2.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264470
-base-commit: 19b031cbd5cd1a31967f9d8b29a5cddfe50eb64d
+ pkgs/applications/misc/hyprnome/default.nix | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/misc/hyprnome/default.nix b/pkgs/applications/misc/hyprnome/default.nix
+index 906bc00dce52..d8d6ba70c8f7 100644
+--- a/pkgs/applications/misc/hyprnome/default.nix
++++ b/pkgs/applications/misc/hyprnome/default.nix
+@@ -2,38 +2,41 @@
+ , rustPlatform
+ , fetchFromGitHub
+ , installShellFiles
++, nix-update-script
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "hyprnome";
+-  version = "0.1.0";
++  version = "0.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "donovanglover";
+     repo = "hyprnome";
+     rev = version;
+-    hash = "sha256-jb21hnPSzrCTuW7Yhs6jFzS2WUVQjkn6nCCi6LvoTGA=";
++    hash = "sha256-zlXiT2EOIdgIDI4NQuU3C903SSq5bylBAFJXyv7mdJ4=";
+   };
+ 
+-  cargoHash = "sha256-QM5v2hKP3E9W3Aek6kFyFFNAp9s0oTFb4CEtxEHyny0=";
++  cargoHash = "sha256-DpbRs97sr5wpJSrYF99ZiQ0SZOZdoQjfaLhKIAU95HA=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
+   ];
+ 
+   postInstall = ''
+-    installManPage man/hyprnome.1
++    installManPage target/man/hyprnome.1
+ 
+     installShellCompletion --cmd hyprnome \
+-      --bash <(cat completions/hyprnome.bash) \
+-      --fish <(cat completions/hyprnome.fish) \
+-      --zsh <(cat completions/_hyprnome)
++      --bash <(cat target/completions/hyprnome.bash) \
++      --fish <(cat target/completions/hyprnome.fish) \
++      --zsh <(cat target/completions/_hyprnome)
+   '';
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = with lib; {
+     description = "GNOME-like workspace switching in Hyprland";
+     homepage = "https://github.com/donovanglover/hyprnome";
+-    license = licenses.mit;
++    license = licenses.gpl3Plus;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ donovanglover ];
+     mainProgram = "hyprnome";

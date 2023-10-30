@@ -1,38 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gqrx: 2.17.2 -> 2.17.3
-Date: Mon, 30 Oct 2023 04:31:57 +0000
-Message-ID: <264294.patch.4e9938a45f25@nixpkgs.nixlore.dev>
-In-Reply-To: <264294@nixpkgs.nixlore.dev>
-References: <264294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.nuitka: change default of lto to off on darwin
+Date: Mon, 30 Oct 2023 04:34:53 +0000
+Message-ID: <264211.c1784465004@nixpkgs.nixlore.dev>
+In-Reply-To: <264211@nixpkgs.nixlore.dev>
+References: <264211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264294/commits/4e9938a45f25e117fea26a137eb26ea0cf85c88a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264211#issuecomment-1784465004
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/gqrx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/radio/gqrx/default.nix b/pkgs/applications/radio/gqrx/default.nix
-index 5d47712f4426..dc8df1683845 100644
---- a/pkgs/applications/radio/gqrx/default.nix
-+++ b/pkgs/applications/radio/gqrx/default.nix
-@@ -27,13 +27,13 @@ assert !(pulseaudioSupport && portaudioSupport);
- 
- gnuradioMinimal.pkgs.mkDerivation rec {
-   pname = "gqrx";
--  version = "2.17.2";
-+  version = "2.17.3";
- 
-   src = fetchFromGitHub {
-     owner = "gqrx-sdr";
-     repo = "gqrx";
-     rev = "v${version}";
--    hash = "sha256-dwqb/TYNkaXSLXQ0QJEQpy1es0hgNrkNnZww9RpfTt8=";
-+    hash = "sha256-dHbDy/aIsqBQG1raeN9nM/QtiFgy+Qhoj/ThN8LV6gI=";
-   };
- 
-   nativeBuildInputs = [
+Looks good.
+I'm testing it on x86_64-darwin now.

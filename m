@@ -1,45 +1,70 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "Adrian Pistol" <vifino@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wolfssl: 5.6.3 -> 5.6.4
-Date: Mon, 30 Oct 2023 20:38:59 +0000
-Message-ID: <264440@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wolfssl: 5.6.3 -> 5.6.4
+Date: Mon, 30 Oct 2023 20:39:00 +0000
+Message-ID: <264440.patch.93e3f6046c57@nixpkgs.nixlore.dev>
+In-Reply-To: <264440@nixpkgs.nixlore.dev>
+References: <264440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264440/commits/93e3f6046c5790df7c66fc3de14becd9f80eda37
 X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Changelog: https://github.com/wolfSSL/wolfssl/releases/tag/v5.6.4-stable
-
-A lovely new release.
-Tests required /etc/ssl/certs during check phase, so I added cacerts.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264440
-base-commit: f2bd8adf7b78d7616b52d0ef08865c7c2fcf189d
+ pkgs/development/libraries/wolfssl/default.nix | 6 ++++--
+ pkgs/top-level/all-packages.nix                | 4 ++--
+ 2 files changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/wolfssl/default.nix b/pkgs/development/libraries/wolfssl/default.nix
+index ceb5bf0303b8..d43571247476 100644
+--- a/pkgs/development/libraries/wolfssl/default.nix
++++ b/pkgs/development/libraries/wolfssl/default.nix
+@@ -6,6 +6,7 @@
+ , autoreconfHook
+ , util-linux
+ , openssl
++, cacert
+ # The primary --enable-XXX variant. 'all' enables most features, but causes build-errors for some software,
+ # requiring to build a special variant for that software. Example: 'haproxy'
+ , variant ? "all"
+@@ -14,13 +15,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "wolfssl-${variant}";
+-  version = "5.6.3";
++  version = "5.6.4";
+ 
+   src = fetchFromGitHub {
+     owner = "wolfSSL";
+     repo = "wolfssl";
+     rev = "refs/tags/v${finalAttrs.version}-stable";
+-    hash = "sha256-UN4zs+Rxh/bsLD1BQA+f1YN/UOJ6OB2HduhoetEp10Y=";
++    hash = "sha256-a9a3ca4Zb/XTS5YfPJwnXPYbDjmgD8qylhPQg5pjzJM=";
+   };
+ 
+   patches = [
+@@ -92,6 +93,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeCheckInputs = [
+     openssl
++    cacert
+   ];
+ 
+   postInstall = ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ca9236620428..1bd2c552e793 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24403,8 +24403,8 @@ with pkgs;
+ 
+   boringssl = callPackage ../development/libraries/boringssl { };
+ 
+-  wolfssl = callPackage ../development/libraries/wolfssl {
+-    inherit (darwin.apple_sdk.frameworks) Security;
++  wolfssl = darwin.apple_sdk_11_0.callPackage ../development/libraries/wolfssl {
++    inherit (darwin.apple_sdk_11_0.frameworks) Security;
+   };
+ 
+   openssl = openssl_3;

@@ -1,15 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clp: 1.17.8 -> 1.17.9
-Date: Mon, 30 Oct 2023 22:31:03 +0000
-Message-ID: <263781.merged.1698705063@nixpkgs.nixlore.dev>
-In-Reply-To: <263781@nixpkgs.nixlore.dev>
-References: <263781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nextcloud26: 26.0.7 -> 26.0.8, nextcloud27: 27.1.2 -> 27.1.3
+Date: Mon, 30 Oct 2023 23:19:17 +0000
+Message-ID: <263979.c1786194191@nixpkgs.nixlore.dev>
+In-Reply-To: <263979@nixpkgs.nixlore.dev>
+References: <263979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263781
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263979#issuecomment-1786194191
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83dbda68a86d63d0d736daa8f5e0305584eb054e.
+Will backport tomorrow unless someone's faster.

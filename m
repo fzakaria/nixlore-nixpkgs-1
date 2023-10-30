@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] git-cliff: 1.3.1 -> 1.4.0
-Date: Mon, 30 Oct 2023 19:18:08 +0000
-Message-ID: <264423.patch.287e151ee1a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] pipecontrol: 0.2.10 -> 0.2.11
+Date: Mon, 30 Oct 2023 19:18:09 +0000
+Message-ID: <264423.patch.8622d2043981@nixpkgs.nixlore.dev>
 In-Reply-To: <264423@nixpkgs.nixlore.dev>
 References: <264423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264423/commits/287e151ee1a0385dcf0de42ba37595e1b1e1dd89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264423/commits/8622d20439815a28fad3b9c678358b5bacf94c9b
 X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/version-management/git-cliff/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/audio/pipecontrol/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/git-cliff/default.nix b/pkgs/applications/version-management/git-cliff/default.nix
-index 5e82daa496fd..7a1179dba301 100644
---- a/pkgs/applications/version-management/git-cliff/default.nix
-+++ b/pkgs/applications/version-management/git-cliff/default.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/applications/audio/pipecontrol/default.nix b/pkgs/applications/audio/pipecontrol/default.nix
+index 60226952820d..0f302bc72e5d 100644
+--- a/pkgs/applications/audio/pipecontrol/default.nix
++++ b/pkgs/applications/audio/pipecontrol/default.nix
+@@ -16,13 +16,13 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "git-cliff";
--  version = "1.3.1";
-+  version = "1.4.0";
+ stdenv.mkDerivation rec {
+   pname = "pipecontrol";
+-  version = "0.2.10";
++  version = "0.2.11";
  
    src = fetchFromGitHub {
-     owner = "orhun";
-     repo = "git-cliff";
+     owner = "portaloffreedom";
+     repo = pname;
      rev = "v${version}";
--    hash = "sha256-DzlCy8Y3OW3FiXO45wuUh3t87Za2jWQ4rnztZGRySYA=";
-+    hash = "sha256-OK2eoWlqlpf/X8EGMnWTv9Gs5FkYvW5rmQDB/Mkbp60=";
+-    sha256 = "sha256-MSm9rW41x8qvPuDermOPIYpxgblk5hlKIQsUEAvCzMo=";
++    sha256 = "sha256-jMP8hPv0Rv/OIVIzR/5R8LmEcyzwtcof9Ire86WtISc=";
    };
  
--  cargoHash = "sha256-+XyZqxjiOAIyc+FmnexIdV1RMzc+iqmo8nPahzUo43E=";
-+  cargoHash = "sha256-gtkpZKOaG5p79uJ9cbbGdiOX57bDFTf2/Bd8+WToJrw=";
- 
-   # attempts to run the program on .git in src which is not deterministic
-   doCheck = false;
+   nativeBuildInputs = [

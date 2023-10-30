@@ -1,25 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: enable multithreading for `xz` decompression
-Date: Mon, 30 Oct 2023 21:20:57 +0000
-Message-ID: <263446.rc1376816184@nixpkgs.nixlore.dev>
-In-Reply-To: <263446.patch.80627bfe8ff3@nixpkgs.nixlore.dev>
-References: <263446@nixpkgs.nixlore.dev> <263446.patch.80627bfe8ff3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.59.120 -> 1.59.124
+Date: Mon, 30 Oct 2023 21:56:15 +0000
+Message-ID: <263434.r1705138090@nixpkgs.nixlore.dev>
+In-Reply-To: <263434@nixpkgs.nixlore.dev>
+References: <263434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263446#discussion_r1376816184
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263434#pullrequestreview-1705138090
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -1057,7 +1057,11 @@ _defaultUnpack() {
->          case "$fn" in
->              *.tar.xz | *.tar.lzma | *.txz)
->                  # Don't rely on tar knowing about .xz.
-> -                xz -d < "$fn" | tar xf - --warning=no-timestamp
-> +                # Additionally, we have mutliple different xz binaries with different feature sets in different
+Approved.
 
-```suggestion
-                # Additionally, we have multiple different xz binaries with different feature sets in different
-```
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

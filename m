@@ -1,27 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "AleXoundOS" <AleXoundOS@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nominatim: fix issues with package
-Date: Mon, 30 Oct 2023 18:04:42 +0000
-Message-ID: <264411.rc1376624167@nixpkgs.nixlore.dev>
-In-Reply-To: <264411.rc1376619469@nixpkgs.nixlore.dev>
-References: <264411@nixpkgs.nixlore.dev> <264411.rc1376619469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.selenium: fix regression in 4.12.0
+Date: Mon, 30 Oct 2023 18:06:30 +0000
+Message-ID: <264386.c1785778876@nixpkgs.nixlore.dev>
+In-Reply-To: <264386@nixpkgs.nixlore.dev>
+References: <264386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264411#discussion_r1376624167
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264386#issuecomment-1785778876
+X-GitHub-Login: AleXoundOS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nominatim/default.nix b/pkgs/servers/nominatim/default.nix
-> @@ -1,7 +1,9 @@
->  { stdenv, lib, fetchFromGitHub, fetchurl
-> -, clang-tools, cmake, bzip2, zlib, expat, boost, git, pandoc, gzip
-> +, clang-tools, cmake, bzip2, zlib, expat, boost, git, pandoc
->  , postgresql_12
-> -, python3, python3Packages, php
-> +# Nominatim needs to be built with the same postgres version it will target
-> +, postgres ? postgresql_12
-
-> There already is an attribute postgresql, but it's set to postgresql_14
-
-Yes, that's why the additional override in `all-packages.nix` to set `postgresql_12` by default.
+Btw, the current patch from #257728 also fixes the problem.

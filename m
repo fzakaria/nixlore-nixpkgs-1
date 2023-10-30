@@ -1,71 +1,73 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] bitwarden: 2023.8.3 -> 2023.9.0
-Date: Mon, 30 Oct 2023 23:03:42 +0000
-Message-ID: <264472.patch.5a5902ecee72@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] bitwarden: 2023.9.0 -> 2023.9.3
+Date: Mon, 30 Oct 2023 23:03:43 +0000
+Message-ID: <264472.patch.ccbcf2a5c84d@nixpkgs.nixlore.dev>
 In-Reply-To: <264472@nixpkgs.nixlore.dev>
 References: <264472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264472/commits/5a5902ecee72c0def11c4d208f7c2a81d65fc017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264472/commits/ccbcf2a5c84d8e47f36725fb37e72c151f7b5dd0
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bitwarden/clients/compare/desktop-v2023.8.3...desktop-v2023.9.0
+Diff: https://github.com/bitwarden/clients/compare/desktop-v2023.9.0...desktop-v2023.9.3
 
-Changelog: https://github.com/bitwarden/clients/releases/tag/desktop-v2023.9.0
-(cherry picked from commit 7c5f79e5a1f812b205988b97f702c221ac1dc8cb)
+Changelog: https://github.com/bitwarden/clients/releases/tag/desktop-v2023.9.3
+(cherry picked from commit 5dab9d0ffce42f22bf69b8a8c048cf933f97b1f5)
 ---
- pkgs/tools/security/bitwarden/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/tools/security/bitwarden/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/tools/security/bitwarden/default.nix b/pkgs/tools/security/bitwarden/default.nix
-index 4a2695497763..f9ca4059c6e3 100644
+index f9ca4059c6e3..de7fb9a807ce 100644
 --- a/pkgs/tools/security/bitwarden/default.nix
 +++ b/pkgs/tools/security/bitwarden/default.nix
-@@ -13,6 +13,7 @@
- , makeDesktopItem
- , makeWrapper
- , moreutils
-+, napi-rs-cli
- , nodejs_18
- , pkg-config
- , python3
-@@ -37,24 +38,24 @@ let
+@@ -3,7 +3,7 @@
+ , buildNpmPackage
+ , cargo
+ , dbus
+-, electron_24
++, electron_25
+ , fetchFromGitHub
+ , glib
+ , gnome
+@@ -26,7 +26,7 @@ let
+   icon = "bitwarden";
+ 
+   buildNpmPackage' = buildNpmPackage.override { nodejs = nodejs_18; };
+-  electron = electron_24;
++  electron = electron_25;
+ 
+   desktopItem = makeDesktopItem {
+     name = "bitwarden";
+@@ -38,24 +38,24 @@ let
    };
  in buildNpmPackage' rec {
    pname = "bitwarden";
--  version = "2023.8.3";
-+  version = "2023.9.0";
+-  version = "2023.9.0";
++  version = "2023.9.3";
  
    src = fetchFromGitHub {
      owner = "bitwarden";
      repo = "clients";
      rev = "desktop-v${version}";
--    hash = "sha256-ZsAc9tC087Em/VzgaVm5fU+JnI4gIsSAphxicdJWztU=";
-+    hash = "sha256-8rNJmDpKLzTre5c2wktle7tthp1owZK5WAQP80/2R0g=";
+-    hash = "sha256-8rNJmDpKLzTre5c2wktle7tthp1owZK5WAQP80/2R0g=";
++    hash = "sha256-NiMJmtCx+yD24BCyMgHLpRApNwoIJRps5qmmlVdB0G0=";
    };
  
    makeCacheWritable = true;
    npmWorkspace = "apps/desktop";
--  npmDepsHash = "sha256-ARq6iYOkL9CMyAX37g8+Wf+UQsH7hU1jCq/52I1qS9A=";
-+  npmDepsHash = "sha256-0q3XoC87kfC2PYMsNse4DV8M8OXjckiLTdN3LK06lZY=";
+-  npmDepsHash = "sha256-0q3XoC87kfC2PYMsNse4DV8M8OXjckiLTdN3LK06lZY=";
++  npmDepsHash = "sha256-HQPxmATA9bUc4NTfvYsL6fGuicU9baySCmNHahs8EF4=";
  
    cargoDeps = rustPlatform.fetchCargoTarball {
      name = "${pname}-${version}";
      inherit src;
      sourceRoot = "${src.name}/${cargoRoot}";
--    hash = "sha256-ABMrFXOR0IwsMv0pxvkebzCUbs18BOGwiuGcEZFntd0=";
-+    hash = "sha256-YF3UHQWCSuWAg2frE8bo1XrLn44P6+1A7YUh4RZxwo0=";
+-    hash = "sha256-YF3UHQWCSuWAg2frE8bo1XrLn44P6+1A7YUh4RZxwo0=";
++    hash = "sha256-mFxvK9cmSBRVnUwEbzADUa5W5TCL51wcUHxuR5JZwLE=";
    };
    cargoRoot = "apps/desktop/desktop_native";
  
-@@ -65,6 +66,7 @@ in buildNpmPackage' rec {
-     jq
-     makeWrapper
-     moreutils
-+    napi-rs-cli
-     pkg-config
-     python3
-     rustc

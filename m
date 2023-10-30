@@ -1,17 +1,15 @@
-From: "luisnquin" <luisnquin@users.noreply.github.com>
+From: "techyporcupine" <techyporcupine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgweb: 0.14.1 -> 0.14.2
-Date: Mon, 30 Oct 2023 16:24:07 +0000
-Message-ID: <264339.r1704584168@nixpkgs.nixlore.dev>
-In-Reply-To: <264339@nixpkgs.nixlore.dev>
-References: <264339@nixpkgs.nixlore.dev>
+Subject: Re: wyoming.faster-whisper NixOS Module CUDA acceleration not working.
+Date: Mon, 30 Oct 2023 16:32:15 +0000
+Message-ID: <264209.c1785593334@nixpkgs.nixlore.dev>
+In-Reply-To: <264209@nixpkgs.nixlore.dev>
+References: <264209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264339#pullrequestreview-1704584168
-X-GitHub-Login: luisnquin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264209#issuecomment-1785593334
+X-GitHub-Login: techyporcupine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: luisnquin <luisnquin@users.noreply.github.com>
+Also, @mweinelt, is there an easy way for me to test out this updated package before it gets merged?

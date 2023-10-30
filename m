@@ -1,44 +1,87 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "Anton Mosich" <anton@mosich.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] todoman: 4.3.2 -> 4.4.0
-Date: Mon, 30 Oct 2023 10:06:41 +0000
-Message-ID: <264328@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] todoman: 4.3.2 -> 4.4.0
+Date: Mon, 30 Oct 2023 10:06:42 +0000
+Message-ID: <264328.patch.f68143e8cdcc@nixpkgs.nixlore.dev>
+In-Reply-To: <264328@nixpkgs.nixlore.dev>
+References: <264328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264328/commits/f68143e8cdcc6df87d609710736e0b5d226cb645
 X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-A small version update which makes fetching the patch I removed obsolete. I also included a small refactor.
-
-See https://todoman.readthedocs.io/en/stable/changelog.html#v4-4-0 for the changelog.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+A small version update which makes fetching the patch I removed
+obsolete. I also included a small refactor.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264328
-base-commit: 73b2187e5f6a15af405269a1e9c59438327cf63d
+ pkgs/applications/office/todoman/default.nix | 23 ++++++--------------
+ 1 file changed, 7 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/applications/office/todoman/default.nix b/pkgs/applications/office/todoman/default.nix
+index 56c2219af67d..f2940b1e3fb9 100644
+--- a/pkgs/applications/office/todoman/default.nix
++++ b/pkgs/applications/office/todoman/default.nix
+@@ -5,29 +5,20 @@
+ , installShellFiles
+ , jq
+ , python3
+-, fetchpatch
+ }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "todoman";
+-  version = "4.3.2";
++  version = "4.4.0";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "pimutils";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-dxyI9ypZZBouTUF72wzvi7j+CeoQ9JNSiXrVeV7ForY=";
++    hash = "sha256-5tQaNT6QVN9mxa9t6OvMux4ZGy4flUqszTAwet2QL0w=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "disable-broken-urwid-test.patch";
+-      url = "https://github.com/pimutils/todoman/commit/7ff0d2e2e69e24df5d66fecc58f8cd0b4e5ced6d.patch";
+-      hash = "sha256-MMNnnIthNqobexd8GaA6lYxzv5gr1l0e9YK+Ygeje2w=";
+-    })
+-  ];
+-
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+ 
+   nativeBuildInputs = [
+@@ -64,7 +55,7 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   postInstall = ''
+     installShellCompletion --bash contrib/completion/bash/_todo
+-    substituteInPlace contrib/completion/zsh/_todo --replace "jq " "${jq}/bin/jq "
++    substituteInPlace contrib/completion/zsh/_todo --replace "jq " "${lib.getExe jq} "
+     installShellCompletion --zsh contrib/completion/zsh/_todo
+   '';
+ 
+@@ -85,7 +76,7 @@ python3.pkgs.buildPythonApplication rec {
+     "todoman"
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://github.com/pimutils/todoman";
+     description = "Standards-based task manager based on iCalendar";
+     longDescription = ''
+@@ -99,9 +90,9 @@ python3.pkgs.buildPythonApplication rec {
+       now.
+       Unsupported fields may not be shown but are never deleted or altered.
+     '';
+-    changelog = "https://github.com/pimutils/todoman/raw/v${version}/CHANGELOG.rst";
+-    license = licenses.isc;
+-    maintainers = with maintainers; [ leenaars antonmosich ];
++    changelog = "https://todoman.readthedocs.io/en/stable/changelog.html#v${builtins.replaceStrings ["."] ["-"] version}";
++    license = lib.licenses.isc;
++    maintainers = with lib.maintainers; [ leenaars antonmosich ];
+     mainProgram = "todo";
+   };
+ }

@@ -1,59 +1,40 @@
-From: "Andreas Erdes" <socialcoms@posteo.de>
+From: "henkery" <henkery@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] keym: init at unstable-2022-07-10
-Date: Mon, 30 Oct 2023 19:50:16 +0000
-Message-ID: <264430.patch.64a508ca1445@nixpkgs.nixlore.dev>
-In-Reply-To: <264430@nixpkgs.nixlore.dev>
-References: <264430@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] code-server: 4.16.1 -> 4.18.0
+Date: Mon, 30 Oct 2023 19:54:56 +0000
+Message-ID: <264431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264430/commits/64a508ca14454d8fc93ef673fb62d9712703c125
-X-GitHub-Login: Compile-Time
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264431
+X-GitHub-Login: henkery
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ke/keym/package.nix | 34 ++++++++++++++++++++++++++++++++
- 1 file changed, 34 insertions(+)
- create mode 100644 pkgs/by-name/ke/keym/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/ke/keym/package.nix b/pkgs/by-name/ke/keym/package.nix
-new file mode 100644
-index 000000000000..387706b207ce
---- /dev/null
-+++ b/pkgs/by-name/ke/keym/package.nix
-@@ -0,0 +1,34 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, libX11
-+, libXtst
-+, libXi
-+}:
-+
-+stdenv.mkDerivation {
-+  pname = "keym";
-+  version = "unstable-2022-07-10";
-+
-+  src = fetchFromGitHub {
-+    owner = "cwkx";
-+    repo = "keym";
-+    rev = "67a6d39d45e17221353e06c39283b5636b46d25c";
-+    hash = "sha256-v2eS7un2ABnpWBwuKq+0CeLX8ivtlNUjM2jRboKumOE=";
-+  };
-+
-+  buildInputs = [ libX11 libXtst libXi ];
-+
-+  makeFlags = [
-+    "PREFIX=$(out)"
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/cwkx/keym";
-+    description = "C tool to control mouse with keyboard for X11";
-+    license = licenses.mit;
-+    platforms = platforms.linux;
-+    mainProgram = "keym";
-+    maintainers = with maintainers; [ CompileTime ];
-+  };
-+}
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/264431
+base-commit: 3b8a1a7a70b528c6dd31b160fd7ad3b32d983dbf

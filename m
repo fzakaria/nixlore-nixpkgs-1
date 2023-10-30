@@ -1,28 +1,17 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "dougkeiller" <dougkeiller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ocsinventory-agent: init at 2.10.1
-Date: Mon, 30 Oct 2023 15:47:35 +0000
-Message-ID: <264172.rc1376442325@nixpkgs.nixlore.dev>
-In-Reply-To: <264172.rc1375493120@nixpkgs.nixlore.dev>
-References: <264172@nixpkgs.nixlore.dev> <264172.rc1375493120@nixpkgs.nixlore.dev>
+Subject: Re: Error in
+Date: Mon, 30 Oct 2023 15:47:58 +0000
+Message-ID: <264085.c1785506448@nixpkgs.nixlore.dev>
+In-Reply-To: <264085@nixpkgs.nixlore.dev>
+References: <264085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264172#discussion_r1376442325
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264085#issuecomment-1785506448
+X-GitHub-Login: dougkeiller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/oc/ocsinventory-agent/package.nix b/pkgs/by-name/oc/ocsinventory-agent/package.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +    '';
-> +    homepage = "https://ocsinventory-ng.org";
-> +    changelog = "https://github.com/OCSInventory-NG/UnixAgent/releases/tag/v${version}";
-> +    downloadPage = "https://github.com/OCSInventory-NG/UnixAgent/releases";
-> +    license = licenses.gpl2;
-> +    mainProgram = "ocsinventory-agent";
-> +    maintainers = with maintainers; [ totoroot anthonyroussel ];
-> +    platforms = platforms.linux;
+Sorry, guys! Apologies for the obvious question...forgot to do that.
 
-I managed to get a green build for x86_64-darwin from Ofborg.
-I'll ask volunteers on #macos:nixos.org to check that the binary works :)
+As a clearly non-technical NixOS user, I'm super happy and grateful for your work on this!

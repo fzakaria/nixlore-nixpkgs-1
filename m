@@ -1,42 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Harsh Shandilya" <me@msfjarvis.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] walk: 1.6.2 -> 1.7.0
-Date: Mon, 30 Oct 2023 19:18:11 +0000
-Message-ID: <264423.patch.b21f9d398fb4@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] spicetify-cli: 2.25.1 -> 2.25.2
+Date: Mon, 30 Oct 2023 19:18:12 +0000
+Message-ID: <264423.patch.16936f4313f1@nixpkgs.nixlore.dev>
 In-Reply-To: <264423@nixpkgs.nixlore.dev>
 References: <264423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264423/commits/b21f9d398fb434beab4fe6d31a6b8351bdf24c92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264423/commits/16936f4313f19d269c12494ef15ea9bb19bb7d61
 X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/spicetify/spicetify-cli/compare/v2.25.1...v2.25.2
 ---
- pkgs/applications/file-managers/walk/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/spicetify-cli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/file-managers/walk/default.nix b/pkgs/applications/file-managers/walk/default.nix
-index 2a15b12a9f30..d6273cf07ed5 100644
---- a/pkgs/applications/file-managers/walk/default.nix
-+++ b/pkgs/applications/file-managers/walk/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/applications/misc/spicetify-cli/default.nix b/pkgs/applications/misc/spicetify-cli/default.nix
+index 8e6e293aee52..ee7d7974fb64 100644
+--- a/pkgs/applications/misc/spicetify-cli/default.nix
++++ b/pkgs/applications/misc/spicetify-cli/default.nix
+@@ -2,13 +2,13 @@
  
  buildGoModule rec {
-   pname = "walk";
--  version = "1.6.2";
-+  version = "1.7.0";
+   pname = "spicetify-cli";
+-  version = "2.25.1";
++  version = "2.25.2";
  
    src = fetchFromGitHub {
-     owner = "antonmedv";
-     repo = "walk";
+     owner = "spicetify";
+     repo = "spicetify-cli";
      rev = "v${version}";
--    hash = "sha256-Wo8i0nPAuzADLXlsEho9TSSbNh3d13iNsXXx5onPnIs=";
-+    hash = "sha256-hif62WAyJyFHpJoP3ph7gJk1QkEL7qkcv/BJuoXkwFU=";
+-    hash = "sha256-81dfAekWvMcp1Jar+jlXRiJr6UmHCdJZ0ML/6fFnvRs=";
++    hash = "sha256-llPxR4awKBBv0jiLr5MbE33D5KZx3LmBo5BDwZI8ZM0=";
    };
  
--  vendorHash = "sha256-AmgCyq+N+EMdpIUCe6Lzd8bDXHsbOzclsHPp+H5ROMc=";
-+  vendorHash = "sha256-e292ke0JiFEopLSozb+FkpwzSuhpIs/PdWOYuNI2M2o=";
- 
-   meta = with lib; {
-     description = "Terminal file manager";
+   vendorHash = "sha256-VktAO3yKCdm5yz/RRLeLv6zzyGrwuHC/i8WdJtqZoYc=";

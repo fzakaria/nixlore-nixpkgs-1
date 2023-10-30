@@ -1,50 +1,41 @@
-From: "Claudio Bley" <claudio.bley@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bazel_6: Fix `pythonBinPath` and `pythonBinPathWithNixHacks` tests
-Date: Mon, 30 Oct 2023 08:59:09 +0000
-Message-ID: <264317.patch.c871ce0f51bc@nixpkgs.nixlore.dev>
-In-Reply-To: <264317@nixpkgs.nixlore.dev>
-References: <264317@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] massdns: init at 1.0.0
+Date: Mon, 30 Oct 2023 09:04:57 +0000
+Message-ID: <264318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264317/commits/c871ce0f51bcc77e033d85204ca77efcb167d356
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264318
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tests started to fail after the repo-wide python 3.10 -> 3.11 update.
+## Description of changes
+Add new package `massdns`
 
-This is caused by Bazel's py_binary rule setting the [`PYTHONSAFEPATH`][1]
-environment variable, which only has an effect for Python >= 3.11.
+## Things done
 
-Setting this variable avoids prepending the current working directory and the
-script's directory. The current test code relied on this behavior and thus
-failed with:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-```
-Traceback (most recent call last):
-  File "/build/.cache/bazel/_bazel_build/8bcfff1c77854f2a2b07d1413b0fc106/execroot/our_workspace/bazel-out/k8-fastbuild/bin/python/bin.runfiles/our_workspace/python/bin.py", line 6, in <module>
-    from lib import foo
-ModuleNotFoundError: No module named 'lib'
-```
-
-See also [bazelbuild/bazel#7091][2]
-
-[1]: https://docs.python.org/3.11/using/cmdline.html#envvar-PYTHONSAFEPATH
-[2]: https://github.com/bazelbuild/bazel/issues/7091
 ---
- .../tools/build-managers/bazel/python-bin-path-test.nix          | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/tools/build-managers/bazel/python-bin-path-test.nix b/pkgs/development/tools/build-managers/bazel/python-bin-path-test.nix
-index d560b0af848c..1ab073a64c85 100644
---- a/pkgs/development/tools/build-managers/bazel/python-bin-path-test.nix
-+++ b/pkgs/development/tools/build-managers/bazel/python-bin-path-test.nix
-@@ -51,6 +51,7 @@ let
-     py_binary(
-       name = "bin",
-       srcs = [ "bin.py" ],
-+      imports = [ "." ],
-       deps = [ ":lib" ],
-     )
-   '';
+GitHub: https://github.com/NixOS/nixpkgs/pull/264318
+base-commit: 3bc49cbf845ab64d8153cb84c654592dffad8a6a

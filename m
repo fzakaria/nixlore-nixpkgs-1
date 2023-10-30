@@ -1,21 +1,29 @@
-From: "eddyb" <eddyb@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Obsidian does not work with Electron 25 with `NIXOS_OZONE_WL`
-Date: Mon, 30 Oct 2023 13:20:38 +0000
-Message-ID: <263764.c1785184655@nixpkgs.nixlore.dev>
-In-Reply-To: <263764@nixpkgs.nixlore.dev>
-References: <263764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] azure-cli: 2.53.0 -> 2.53.1, dependency cleanup
+Date: Mon, 30 Oct 2023 14:09:09 +0000
+Message-ID: <263909.rc1376284150@nixpkgs.nixlore.dev>
+In-Reply-To: <263909.patch.04a55352f895@nixpkgs.nixlore.dev>
+References: <263909@nixpkgs.nixlore.dev> <263909.patch.04a55352f895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263764#issuecomment-1785184655
-X-GitHub-Login: eddyb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263909#discussion_r1376284150
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there any chance we could somehow confirm whether this is the same bug as:
-- https://github.com/NixOS/nixpkgs/issues/237978
-  (I suppose if someone can repro w/ `vscodium` instead of `vscode`, they should be able to get debuginfo for `electron_25` from nixpkgs and compare the crashes in both cases)
+> diff --git a/pkgs/development/python-modules/pycomposefile/default.nix b/pkgs/development/python-modules/pycomposefile/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  ];
+> +
+> +  doCheck = false; # tests are broken
+> +
+> +  meta = with lib; {
+> +    description = "Python library for structured deserialization of Docker Compose files";
+> +    homepage = "https://github.com/smurawski/pycomposefile";
+> +    licenses = licenses.mit;
 
-On my end, I've had to start running them both via e.g. `env WAYLAND_DISPLAY= obsidian --disable-gpu`, so I'm worried all apps that eventually upgrade to Electron 25 will hit this *and* there might not be a fix for a while...
-
-(**EDIT**: posted to https://github.com/NixOS/nixpkgs/issues/237978#issuecomment-1785186389 as well, apologies if that's confusing)
+```suggestion licenses = licenses.mit;
+    license = licenses.mit;
+```

@@ -1,42 +1,53 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] circom: init at 2.1.6
-Date: Mon, 30 Oct 2023 15:12:27 +0000
-Message-ID: <264376@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] circom: init at 2.1.6
+Date: Mon, 30 Oct 2023 15:12:28 +0000
+Message-ID: <264376.patch.b827052e1d92@nixpkgs.nixlore.dev>
+In-Reply-To: <264376@nixpkgs.nixlore.dev>
+References: <264376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264376/commits/b827052e1d92836278bc2115eab0e2d337a45093
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 https://github.com/iden3/circom
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264376
-base-commit: 2ab8359bdd56006534babd35844803551086a1f5
+ pkgs/by-name/ci/circom/package.nix | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+ create mode 100644 pkgs/by-name/ci/circom/package.nix
+
+diff --git a/pkgs/by-name/ci/circom/package.nix b/pkgs/by-name/ci/circom/package.nix
+new file mode 100644
+index 000000000000..6d74c5e268e3
+--- /dev/null
++++ b/pkgs/by-name/ci/circom/package.nix
+@@ -0,0 +1,27 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "circom";
++  version = "2.1.6";
++
++  src = fetchFromGitHub {
++    owner = "iden3";
++    repo = "circom";
++    rev = "v${version}";
++    hash = "sha256-2YusBWAYDrTvFHYIjKpALphhmtsec7jjKHb1sc9lt3Q=";
++  };
++
++  cargoHash = "sha256-G6z+DxIhmm1Kzv8EQCqvfGAhQn5Vrx9LXrl+bWBVKaM=";
++  doCheck = false;
++
++  meta = with lib; {
++    description = "zkSnark circuit compiler";
++    homepage = "https://github.com/iden3/circom";
++    changelog = "https://github.com/iden3/circom/blob/${src.rev}/RELEASES.md";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ raitobezarius ];
++  };
++}

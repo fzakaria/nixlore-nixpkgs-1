@@ -1,57 +1,45 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] mailpit: 1.7.1 -> 1.9.9
-Date: Mon, 30 Oct 2023 19:18:32 +0000
-Message-ID: <264423.patch.d761372b5cf1@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] chezmoi: 2.40.3 -> 2.40.4
+Date: Mon, 30 Oct 2023 19:18:33 +0000
+Message-ID: <264423.patch.22c601148eb2@nixpkgs.nixlore.dev>
 In-Reply-To: <264423@nixpkgs.nixlore.dev>
 References: <264423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264423/commits/d761372b5cf1bc52ebad1b333339c3921d0b00f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264423/commits/22c601148eb296a0d19e285d6a46e0b404f22834
 X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/axllent/mailpit/releases/tag/v1.9.9
----
- pkgs/servers/mail/mailpit/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Diff: https://github.com/twpayne/chezmoi/compare/v2.40.3...v2.40.4
 
-diff --git a/pkgs/servers/mail/mailpit/default.nix b/pkgs/servers/mail/mailpit/default.nix
-index 9c8b683373c3..dfed398a33ed 100644
---- a/pkgs/servers/mail/mailpit/default.nix
-+++ b/pkgs/servers/mail/mailpit/default.nix
-@@ -11,13 +11,13 @@
+Changelog: https://github.com/twpayne/chezmoi/releases/tag/v2.40.4
+---
+ pkgs/tools/misc/chezmoi/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/chezmoi/default.nix b/pkgs/tools/misc/chezmoi/default.nix
+index 5c8e03e23291..88812357a9c0 100644
+--- a/pkgs/tools/misc/chezmoi/default.nix
++++ b/pkgs/tools/misc/chezmoi/default.nix
+@@ -6,16 +6,16 @@
  
- let
- 
--  version = "1.7.1";
-+  version = "1.9.9";
+ buildGoModule rec {
+   pname = "chezmoi";
+-  version = "2.40.3";
++  version = "2.40.4";
  
    src = fetchFromGitHub {
-     owner = "axllent";
-     repo = "mailpit";
+     owner = "twpayne";
+     repo = "chezmoi";
      rev = "v${version}";
--    hash = "sha256-jT9QE0ikp9cJlT8qtfPPjKOUuqWyQk94D3UbkyaGXa8=";
-+    hash = "sha256-WPfr1LHOgOFsF2g3junJ0km0gOk/LC52jekJ8BXlqP0=";
+-    hash = "sha256-J5U2rYG6pTl6cYXxBkLJqG5fv7KNO6ZMlI7PCMI4GXI=";
++    hash = "sha256-PtIT2PS88jkX/ERHYKRwhvCnCnlAP0lM0FDv74zi32M=";
    };
  
-   # Separate derivation, because if we mix this in buildGoModule, the separate
-@@ -29,7 +29,7 @@ let
+-  vendorHash = "sha256-iNPV+ZLrT9DjAyrR3eYDrAxzYBe+4LLD9XXotTzMdRc=";
++  vendorHash = "sha256-O9Ywq8LunS/0yBX9p9M2mzm+auvX1ynYaAY4EoBaE94=";
  
-     npmDeps = fetchNpmDeps {
-       inherit src;
--      hash = "sha256-6VCs8125fTJkZW+eZgK56j7ccK8tcGhIXiq2HkYp4XM=";
-+      hash = "sha256-RaXD+WfNywItveKzc+KWOw38H1EZ2yukgbMrtOfPSJc=";
-     };
- 
-     nativeBuildInputs = [ nodejs python3 libtool npmHooks.npmConfigHook ];
-@@ -49,7 +49,7 @@ buildGoModule {
-   pname = "mailpit";
-   inherit src version;
- 
--  vendorHash = "sha256-XBYIO7fdo5EahJB7EcAuY9SGKZb8dsvoJHp/D5LO5Qo=";
-+  vendorHash = "sha256-akt72aBoiQKp1Hxf3NgzSmfgmsnjpheIh62lPCTyHBs=";
- 
-   CGO_ENABLED = 0;
+   doCheck = false;
  

@@ -1,38 +1,21 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "luisnquin" <luisnquin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] colloid-gtk-theme: 2023-08-12 -> 2023-10-28
-Date: Mon, 30 Oct 2023 15:01:46 +0000
-Message-ID: <264375.patch.d4989a045a5b@nixpkgs.nixlore.dev>
-In-Reply-To: <264375@nixpkgs.nixlore.dev>
-References: <264375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgweb: 0.14.1 -> 0.14.2
+Date: Mon, 30 Oct 2023 15:07:44 +0000
+Message-ID: <264339.c1785424064@nixpkgs.nixlore.dev>
+In-Reply-To: <264339@nixpkgs.nixlore.dev>
+References: <264339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264375/commits/d4989a045a5b150123698faed907f310055e821d
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264339#issuecomment-1785424064
+X-GitHub-Login: luisnquin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/colloid-gtk-theme/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+![image](https://github.com/NixOS/nixpkgs/assets/86449787/22af925f-d9e1-47f5-8e0c-bf67510ec645)
 
-diff --git a/pkgs/data/themes/colloid-gtk-theme/default.nix b/pkgs/data/themes/colloid-gtk-theme/default.nix
-index 9559754d98f7..71e7fb9a2863 100644
---- a/pkgs/data/themes/colloid-gtk-theme/default.nix
-+++ b/pkgs/data/themes/colloid-gtk-theme/default.nix
-@@ -22,13 +22,13 @@ lib.checkListOfEnum "${pname}: tweaks" [ "nord" "dracula" "gruvbox" "all" "black
- 
- stdenvNoCC.mkDerivation rec {
-   inherit pname;
--  version = "2023-08-12";
-+  version = "2023-10-28";
- 
-   src = fetchFromGitHub {
-     owner = "vinceliuice";
-     repo = pname;
-     rev = version;
--    hash = "sha256-Ss6IXd4vYUvIF5/Hn4IVLNvDSaewTY0GNZp7X5Lmz/c=";
-+    hash = "sha256-NxIWH3qLW8sEguovAv9wfgnlnmPlTipRJTmMo3rSHNY=";
-   };
- 
-   nativeBuildInputs = [
+It works fine with
+
+```console
+$ nixpkgs-review pr 264339
+```

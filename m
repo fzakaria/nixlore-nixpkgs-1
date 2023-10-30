@@ -1,225 +1,71 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] bitwarden: simplify expression
-Date: Mon, 30 Oct 2023 23:03:41 +0000
-Message-ID: <264472.patch.f0384fd6f564@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] bitwarden: 2023.8.3 -> 2023.9.0
+Date: Mon, 30 Oct 2023 23:03:42 +0000
+Message-ID: <264472.patch.5a5902ecee72@nixpkgs.nixlore.dev>
 In-Reply-To: <264472@nixpkgs.nixlore.dev>
 References: <264472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264472/commits/f0384fd6f564138eaf3a45c0fba430f5d3e8298d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264472/commits/5a5902ecee72c0def11c4d208f7c2a81d65fc017
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We now use hooks to setup Rust dependencies, rely on upstream's
-package.json to compile the Rust code, and support nix-update.
+Diff: https://github.com/bitwarden/clients/compare/desktop-v2023.8.3...desktop-v2023.9.0
 
-(cherry picked from commit 8aba8953dc6c4814022748eea02eece4002adcd7)
+Changelog: https://github.com/bitwarden/clients/releases/tag/desktop-v2023.9.0
+(cherry picked from commit 7c5f79e5a1f812b205988b97f702c221ac1dc8cb)
 ---
- pkgs/tools/security/bitwarden/default.nix | 130 +++++++++++-----------
- 1 file changed, 64 insertions(+), 66 deletions(-)
+ pkgs/tools/security/bitwarden/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/tools/security/bitwarden/default.nix b/pkgs/tools/security/bitwarden/default.nix
-index 0762cd59659a..4a2695497763 100644
+index 4a2695497763..f9ca4059c6e3 100644
 --- a/pkgs/tools/security/bitwarden/default.nix
 +++ b/pkgs/tools/security/bitwarden/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , applyPatches
- , buildNpmPackage
-+, cargo
- , dbus
- , electron_24
- , fetchFromGitHub
-@@ -15,8 +16,8 @@
+@@ -13,6 +13,7 @@
+ , makeDesktopItem
+ , makeWrapper
+ , moreutils
++, napi-rs-cli
  , nodejs_18
  , pkg-config
  , python3
-+, rustc
- , rustPlatform
--, wrapGAppsHook
- }:
- 
- let
-@@ -26,56 +27,6 @@ let
-   buildNpmPackage' = buildNpmPackage.override { nodejs = nodejs_18; };
-   electron = electron_24;
- 
--  version = "2023.8.3";
--  src = applyPatches {
--    src = fetchFromGitHub {
--      owner = "bitwarden";
--      repo = "clients";
--      rev = "desktop-v${version}";
--      hash = "sha256-ZsAc9tC087Em/VzgaVm5fU+JnI4gIsSAphxicdJWztU=";
--    };
--
--    patches = [ ];
--  };
--
--  desktop-native = rustPlatform.buildRustPackage {
--    pname = "bitwarden-desktop-native";
--    inherit src version;
--    sourceRoot = "${src.name}/apps/desktop/desktop_native";
--    cargoHash = "sha256-iBZvdBfuZtcoSgyU4B58ARIBplqUuT5bRev9qnk9LpE=";
--
--    nativeBuildInputs = [
--      pkg-config
--      wrapGAppsHook
--    ];
--
--    buildInputs = [
--      glib
--      gtk3
--      libsecret
--    ];
--
--    nativeCheckInputs = [
--      dbus
--      (gnome.gnome-keyring.override { useWrappedDaemon = false; })
--    ];
--
--    checkFlags = [
--      "--skip=password::password::tests::test"
--    ];
--
--    checkPhase = ''
--      runHook preCheck
--
--      export HOME=$(mktemp -d)
--      export -f cargoCheckHook runHook _eval _callImplicitHook
--      dbus-run-session \
--        --config-file=${dbus}/share/dbus-1/session.conf \
--        -- bash -e -c cargoCheckHook
--      runHook postCheck
--    '';
--  };
--
-   desktopItem = makeDesktopItem {
-     name = "bitwarden";
-     exec = "bitwarden %U";
-@@ -84,26 +35,47 @@ let
-     desktopName = "Bitwarden";
-     categories = [ "Utility" ];
+@@ -37,24 +38,24 @@ let
    };
--
--in
--
--buildNpmPackage' {
-+in buildNpmPackage' rec {
+ in buildNpmPackage' rec {
    pname = "bitwarden";
--  inherit src version;
-+  version = "2023.8.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "bitwarden";
-+    repo = "clients";
-+    rev = "desktop-v${version}";
-+    hash = "sha256-ZsAc9tC087Em/VzgaVm5fU+JnI4gIsSAphxicdJWztU=";
-+  };
+-  version = "2023.8.3";
++  version = "2023.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "bitwarden";
+     repo = "clients";
+     rev = "desktop-v${version}";
+-    hash = "sha256-ZsAc9tC087Em/VzgaVm5fU+JnI4gIsSAphxicdJWztU=";
++    hash = "sha256-8rNJmDpKLzTre5c2wktle7tthp1owZK5WAQP80/2R0g=";
+   };
  
    makeCacheWritable = true;
--  npmBuildFlags = [
--    "--workspace apps/desktop"
--  ];
-+  npmWorkspace = "apps/desktop";
-   npmDepsHash = "sha256-ARq6iYOkL9CMyAX37g8+Wf+UQsH7hU1jCq/52I1qS9A=";
+   npmWorkspace = "apps/desktop";
+-  npmDepsHash = "sha256-ARq6iYOkL9CMyAX37g8+Wf+UQsH7hU1jCq/52I1qS9A=";
++  npmDepsHash = "sha256-0q3XoC87kfC2PYMsNse4DV8M8OXjckiLTdN3LK06lZY=";
  
--  ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
-+  cargoDeps = rustPlatform.fetchCargoTarball {
-+    name = "${pname}-${version}";
-+    inherit src;
-+    sourceRoot = "${src.name}/${cargoRoot}";
-+    hash = "sha256-ABMrFXOR0IwsMv0pxvkebzCUbs18BOGwiuGcEZFntd0=";
-+  };
-+  cargoRoot = "apps/desktop/desktop_native";
-+
-+  env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     name = "${pname}-${version}";
+     inherit src;
+     sourceRoot = "${src.name}/${cargoRoot}";
+-    hash = "sha256-ABMrFXOR0IwsMv0pxvkebzCUbs18BOGwiuGcEZFntd0=";
++    hash = "sha256-YF3UHQWCSuWAg2frE8bo1XrLn44P6+1A7YUh4RZxwo0=";
+   };
+   cargoRoot = "apps/desktop/desktop_native";
  
-   nativeBuildInputs = [
-+    cargo
+@@ -65,6 +66,7 @@ in buildNpmPackage' rec {
      jq
      makeWrapper
      moreutils
-+    pkg-config
++    napi-rs-cli
+     pkg-config
      python3
-+    rustc
-+    rustPlatform.cargoCheckHook
-+    rustPlatform.cargoSetupHook
-+  ];
-+
-+  buildInputs = [
-+    glib
-+    gtk3
-+    libsecret
-   ];
- 
-   preBuild = ''
-@@ -111,15 +83,14 @@ buildNpmPackage' {
-       echo 'ERROR: electron version mismatch'
-       exit 1
-     fi
--
--    jq 'del(.scripts.postinstall)' apps/desktop/package.json | sponge apps/desktop/package.json
--    jq '.scripts.build = ""' apps/desktop/desktop_native/package.json | sponge apps/desktop/desktop_native/package.json
--    cp ${desktop-native}/lib/libdesktop_native.so apps/desktop/desktop_native/desktop_native.linux-x64-musl.node
-   '';
- 
-   postBuild = ''
-     pushd apps/desktop
- 
-+    # desktop_native/index.js loads a file of that name regarldess of the libc being used
-+    mv desktop_native/desktop_native.* desktop_native/desktop_native.linux-x64-musl.node
-+
-     npm exec electron-builder -- \
-       --dir \
-       -c.electronDist=${electron}/lib/electron \
-@@ -128,6 +99,32 @@ buildNpmPackage' {
-     popd
-   '';
- 
-+  doCheck = true;
-+
-+  nativeCheckInputs = [
-+    dbus
-+    (gnome.gnome-keyring.override { useWrappedDaemon = false; })
-+  ];
-+
-+  checkFlags = [
-+    "--skip=password::password::tests::test"
-+  ];
-+
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    pushd ${cargoRoot}
-+    export HOME=$(mktemp -d)
-+    export -f cargoCheckHook runHook _eval _callImplicitHook
-+    export cargoCheckType=release
-+    dbus-run-session \
-+      --config-file=${dbus}/share/dbus-1/session.conf \
-+      -- bash -e -c cargoCheckHook
-+    popd
-+
-+    runHook postCheck
-+  '';
-+
-   installPhase = ''
-     mkdir $out
- 
-@@ -154,11 +151,12 @@ buildNpmPackage' {
-     popd
-   '';
- 
--  meta = with lib; {
-+  meta = {
-+    changelog = "https://github.com/bitwarden/clients/releases/tag/${src.rev}";
-     inherit description;
-     homepage = "https://bitwarden.com";
-     license = lib.licenses.gpl3;
--    maintainers = with maintainers; [ amarshall kiwi ];
-+    maintainers = with lib.maintainers; [ amarshall kiwi ];
-     platforms = [ "x86_64-linux" ];
-   };
- }
+     rustc

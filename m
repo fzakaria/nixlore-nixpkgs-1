@@ -1,41 +1,34 @@
-From: "nix-julia" <nix-julia@users.noreply.github.com>
+From: "nix-julia" <nix-julia@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hunspellDicts add fa-IR (Persian)
-Date: Mon, 30 Oct 2023 17:42:52 +0000
-Message-ID: <264409@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add nix-julia
+Date: Mon, 30 Oct 2023 17:42:53 +0000
+Message-ID: <264409.patch.6d9d8456aec6@nixpkgs.nixlore.dev>
+In-Reply-To: <264409@nixpkgs.nixlore.dev>
+References: <264409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264409/commits/6d9d8456aec6cee966ddd000b1347b514aaaf580
 X-GitHub-Login: nix-julia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-adding fa-IR to hunspellDicts using https://github.com/b00f/lilak
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264409
-base-commit: a5e0fd8ecbcb6606261c2e94134b847c17b475c0
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a17d17034645..f66aa761bd12 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12914,6 +12914,11 @@
+     githubId = 66913205;
+     name = "Rick Sanchez";
+   };
++  nix-julia = {
++    name = "nix-julia";
++    github = "nix-julia";
++    githubId = 149073815;
++  };
+   nixy = {
+     email = "nixy@nixy.moe";
+     github = "nixy";

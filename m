@@ -1,17 +1,27 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mstflint: 4.17 -> 4.26
-Date: Mon, 30 Oct 2023 12:33:42 +0000
-Message-ID: <263149.r1703991119@nixpkgs.nixlore.dev>
-In-Reply-To: <263149@nixpkgs.nixlore.dev>
-References: <263149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] livebook: add systemd user service and test
+Date: Mon, 30 Oct 2023 12:39:51 +0000
+Message-ID: <263188.rc1376148591@nixpkgs.nixlore.dev>
+In-Reply-To: <263188.rc1375445384@nixpkgs.nixlore.dev>
+References: <263188@nixpkgs.nixlore.dev> <263188.rc1375445384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263149#pullrequestreview-1703991119
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263188#discussion_r1376148591
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/development/livebook.nix b/nixos/modules/services/development/livebook.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +        The address to start the web application on.  Must be a valid IPv4 or
+> +        IPv6 address.
+> +      '';
+> +    };
+> +  };
+> +
+> +  config = mkIf cfg.enableUserService {
+> +    systemd.user.services.livebook = {
 
-After you remove the patches, this is good to go.
+Ok.  I've added the comment to the Nix service file.

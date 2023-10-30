@@ -1,45 +1,48 @@
-From: "figsoda" <figsoda@pm.me>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] erg: 0.6.23 -> 0.6.24
-Date: Mon, 30 Oct 2023 21:10:43 +0000
-Message-ID: <264452.patch.33094aea3e00@nixpkgs.nixlore.dev>
-In-Reply-To: <264452@nixpkgs.nixlore.dev>
-References: <264452@nixpkgs.nixlore.dev>
+Subject: Errormessage in CI is not very helpful when trying to use an alias
+Date: Mon, 30 Oct 2023 21:11:31 +0000
+Message-ID: <264453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264452/commits/33094aea3e007f79558fdd3cd157d9d216205e07
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264453
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/erg-lang/erg/compare/v0.6.23...v0.6.24
+### Describe the bug
 
-Changelog: https://github.com/erg-lang/erg/releases/tag/v0.6.24
+I ran into an error when creating this PR https://github.com/NixOS/nixpkgs/pull/264389 because I was using `alsaLib` instead of `alsa-lib`.
+
+The error message shown is not very helpful and didn't allow me to solve the problem.
+This is the build log: https://gist.github.com/GrahamcOfBorg/0b3f5d6c8d88a9e65bbdb06597c8e808
+
+Thankfully @infinisil  over on matrix was able to help and also asked me to open an issue to improve the error message.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Build https://github.com/NixOS/nixpkgs/pull/264389 but with `alsaLib` instead of `alsa-lib`
+
+### Expected behavior
+A error message telling me what I did wrong is shown
+
+### Notify maintainers
+
+@infinisil
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.60, NixOS, 23.11 (Tapir), 23.11.20231026.63678e9`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.1`
+ - channels(root): `""`
+ - channels(pinpox): `"home-manager"`
+ - nixpkgs: `/nix/store/35dcag44a0ymww0vy0s4jjgxwpv9g62d-source`
+```
+
 ---
- pkgs/development/compilers/erg/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/compilers/erg/default.nix b/pkgs/development/compilers/erg/default.nix
-index 4518659d9f7f..27e32df06312 100644
---- a/pkgs/development/compilers/erg/default.nix
-+++ b/pkgs/development/compilers/erg/default.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "erg";
--  version = "0.6.23";
-+  version = "0.6.24";
- 
-   src = fetchFromGitHub {
-     owner = "erg-lang";
-     repo = "erg";
-     rev = "v${version}";
--    hash = "sha256-7UzITXvEpzMdKj9YIsuz6uYBLtk//OmTlnUegTLu+HA=";
-+    hash = "sha256-J8Zw79TXYpDfnsx6UgB4sqY1vdwVHildqtCcXlBvUxQ=";
-   };
- 
--  cargoHash = "sha256-A2HjobYgM22CIWYJusJUfPObNHlhN7y1lsv2mVzvluk=";
-+  cargoHash = "sha256-4FhD9MvAhP88WGqVIUG2JHxd/gbDYf++bdlS6lVW0xs=";
- 
-   nativeBuildInputs = [
-     makeWrapper
+GitHub: https://github.com/NixOS/nixpkgs/issues/264453

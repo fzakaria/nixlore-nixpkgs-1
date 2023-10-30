@@ -1,44 +1,36 @@
-From: "LAURAilway" <laurailway.git@posteo.net>
+From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] freetube: change electron to electron_22 (#252061)
-Date: Mon, 30 Oct 2023 18:38:06 +0000
-Message-ID: <264417.patch.b23fa56df097@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] freetube: add darwin support
+Date: Mon, 30 Oct 2023 18:38:07 +0000
+Message-ID: <264417.patch.9e397a4c2375@nixpkgs.nixlore.dev>
 In-Reply-To: <264417@nixpkgs.nixlore.dev>
 References: <264417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264417/commits/b23fa56df0979e6c6c350e06015d15a6104492d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264417/commits/9e397a4c2375c4ce9c101fcde4bc65216318099f
 X-GitHub-Login: kohrar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* freetube: changed electron version to _22
+Freetube is an electron app, distributed for Apple/Darwin Arch as well.
+I tested this on aarch64-darwin and the platform is supported and it
+works as expected.
 
-electron changed to fix https://github.com/FreeTubeApp/FreeTube/issues/3953#issue-1868288184
-
-(cherry picked from commit b3dacf0b74edaeec8a54af0d5dcc8bad9dc73e1c)
+Co-authored-by: Weijia Wang <9713184+wegank@users.noreply.github.com>
+(cherry picked from commit 495afc1071391c1b0573791e39a49338476e3807)
 ---
- pkgs/applications/video/freetube/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/applications/video/freetube/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/video/freetube/default.nix b/pkgs/applications/video/freetube/default.nix
-index 389a3d06cd5e..82bcb8c85668 100644
+index 82bcb8c85668..33034d9ef97a 100644
 --- a/pkgs/applications/video/freetube/default.nix
 +++ b/pkgs/applications/video/freetube/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchurl, appimageTools, makeWrapper, electron }:
-+{ stdenv, lib, fetchurl, appimageTools, makeWrapper, electron_22 }:
- 
- stdenv.mkDerivation rec {
-   pname = "freetube";
-@@ -35,8 +35,9 @@ stdenv.mkDerivation rec {
-     runHook postInstall
-   '';
- 
-+  # Electron version is set to 22 in order to match upstream
-   postFixup = ''
--    makeWrapper ${electron}/bin/electron $out/bin/${pname} \
-+    makeWrapper ${electron_22}/bin/electron $out/bin/${pname} \
-       --add-flags $out/share/${pname}/resources/app.asar
-   '';
- 
+@@ -46,6 +46,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://freetubeapp.io/";
+     license = licenses.agpl3Only;
+     maintainers = with maintainers; [ ryneeverett alyaeanyx ];
+-    platforms = [ "x86_64-linux" ];
++    inherit (electron_22.meta) platforms;
+   };
+ }

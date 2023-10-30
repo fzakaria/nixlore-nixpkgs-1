@@ -1,17 +1,28 @@
-From: "ryneeverett" <ryneeverett@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freetube: fix build, use latest electron
-Date: Mon, 30 Oct 2023 13:59:29 +0000
-Message-ID: <264084.r1704211757@nixpkgs.nixlore.dev>
-In-Reply-To: <264084@nixpkgs.nixlore.dev>
-References: <264084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] ocsinventory-agent: init at 2.10.1
+Date: Mon, 30 Oct 2023 15:47:35 +0000
+Message-ID: <264172.rc1376442325@nixpkgs.nixlore.dev>
+In-Reply-To: <264172.rc1375493120@nixpkgs.nixlore.dev>
+References: <264172@nixpkgs.nixlore.dev> <264172.rc1375493120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264084#pullrequestreview-1704211757
-X-GitHub-Login: ryneeverett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264172#discussion_r1376442325
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/oc/ocsinventory-agent/package.nix b/pkgs/by-name/oc/ocsinventory-agent/package.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +    '';
+> +    homepage = "https://ocsinventory-ng.org";
+> +    changelog = "https://github.com/OCSInventory-NG/UnixAgent/releases/tag/v${version}";
+> +    downloadPage = "https://github.com/OCSInventory-NG/UnixAgent/releases";
+> +    license = licenses.gpl2;
+> +    mainProgram = "ocsinventory-agent";
+> +    maintainers = with maintainers; [ totoroot anthonyroussel ];
+> +    platforms = platforms.linux;
 
-Reviewed-by: ryneeverett <ryneeverett@users.noreply.github.com>
+I managed to get a green build for x86_64-darwin from Ofborg.
+I'll ask volunteers on #macos:nixos.org to check that the binary works :)

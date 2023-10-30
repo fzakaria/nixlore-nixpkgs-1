@@ -1,90 +1,113 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] tests.nixpkgs-check-by-name: Intermediate InvalidPackageName error
-Date: Mon, 30 Oct 2023 19:17:15 +0000
-Message-ID: <264423.patch.e7d9cc96ed0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] tests.nixpkgs-check-by-name: Intermediate CaseSensitiveDuplicate error
+Date: Mon, 30 Oct 2023 19:17:16 +0000
+Message-ID: <264423.patch.935f82267a84@nixpkgs.nixlore.dev>
 In-Reply-To: <264423@nixpkgs.nixlore.dev>
 References: <264423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264423/commits/e7d9cc96ed0f8edeb52a2dbeefdcf00e4aedf8ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264423/commits/935f82267a84a69a7aa66b2b849fc57f15d24685
 X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../nixpkgs-check-by-name/src/check_result.rs | 10 ++++++++
- .../nixpkgs-check-by-name/src/structure.rs    | 25 +++++++++++++------
- 2 files changed, 27 insertions(+), 8 deletions(-)
+ .../nixpkgs-check-by-name/src/check_result.rs | 12 +++++++
+ .../nixpkgs-check-by-name/src/structure.rs    | 33 ++++++++++++-------
+ 2 files changed, 33 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/test/nixpkgs-check-by-name/src/check_result.rs b/pkgs/test/nixpkgs-check-by-name/src/check_result.rs
-index e42652039c2c..ff90ea7c5092 100644
+index ff90ea7c5092..2bceadbf807c 100644
 --- a/pkgs/test/nixpkgs-check-by-name/src/check_result.rs
 +++ b/pkgs/test/nixpkgs-check-by-name/src/check_result.rs
-@@ -7,6 +7,10 @@ use std::io;
+@@ -2,11 +2,17 @@ use crate::utils::PACKAGE_NIX_FILENAME;
+ use crate::ErrorWriter;
+ use itertools::{Either, Itertools};
+ use rnix::parser::ParseError;
++use std::ffi::OsString;
+ use std::fmt;
+ use std::io;
  use std::path::PathBuf;
  
  pub enum CheckError {
-+    InvalidPackageName {
-+        relative_package_dir: PathBuf,
-+        package_name: String,
++    CaseSensitiveDuplicate {
++        relative_shard_path: PathBuf,
++        first: OsString,
++        second: OsString,
 +    },
-     IncorrectShard {
+     InvalidPackageName {
          relative_package_dir: PathBuf,
-         correct_relative_package_dir: PathBuf,
-@@ -79,6 +83,12 @@ impl CheckError {
+         package_name: String,
+@@ -83,6 +89,12 @@ impl CheckError {
  impl fmt::Display for CheckError {
      fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
          match self {
-+            CheckError::InvalidPackageName { relative_package_dir, package_name } =>
++            CheckError::CaseSensitiveDuplicate { relative_shard_path, first, second } =>
 +                write!(
 +                    f,
-+                    "{}: Invalid package directory name \"{package_name}\", must be ASCII characters consisting of a-z, A-Z, 0-9, \"-\" or \"_\".",
-+                    relative_package_dir.display(),
++                    "{}: Duplicate case-sensitive package directories {first:?} and {second:?}.",
++                    relative_shard_path.display(),
 +                ),
-             CheckError::IncorrectShard { relative_package_dir, correct_relative_package_dir } =>
+             CheckError::InvalidPackageName { relative_package_dir, package_name } =>
                  write!(
                      f,
 diff --git a/pkgs/test/nixpkgs-check-by-name/src/structure.rs b/pkgs/test/nixpkgs-check-by-name/src/structure.rs
-index 8dc9ca61940a..e2d03d83a53f 100644
+index e2d03d83a53f..f64f80d381aa 100644
 --- a/pkgs/test/nixpkgs-check-by-name/src/structure.rs
 +++ b/pkgs/test/nixpkgs-check-by-name/src/structure.rs
-@@ -105,12 +105,15 @@ impl Nixpkgs {
+@@ -3,7 +3,6 @@ use crate::utils;
+ use crate::utils::{ErrorWriter, BASE_SUBPATH, PACKAGE_NIX_FILENAME};
+ use lazy_static::lazy_static;
+ use regex::Regex;
+-use std::collections::HashMap;
+ use std::io;
+ use std::path::{Path, PathBuf};
+ 
+@@ -79,9 +78,28 @@ impl Nixpkgs {
+                 ))?;
+             }
+ 
+-            let mut unique_package_names = HashMap::new();
++            let entries = utils::read_dir_sorted(&shard_path)?;
++
++            let duplicate_check_results = entries
++                .iter()
++                .zip(entries.iter().skip(1))
++                .filter(|(l, r)| {
++                    l.file_name().to_ascii_lowercase() == r.file_name().to_ascii_lowercase()
++                })
++                .map(|(l, r)| {
++                    CheckError::CaseSensitiveDuplicate {
++                        relative_shard_path: relative_shard_path.clone(),
++                        first: l.file_name(),
++                        second: r.file_name(),
++                    }
++                    .into_result::<()>()
++                });
++
++            let duplicate_check_result = flatten_check_results(duplicate_check_results, |_| ());
+ 
+-            for package_entry in utils::read_dir_sorted(&shard_path)? {
++            write_check_result(error_writer, duplicate_check_result)?;
++
++            for package_entry in entries {
+                 let package_path = package_entry.path();
+                 let package_name = package_entry.file_name().to_string_lossy().into_owned();
+                 let relative_package_dir =
+@@ -95,15 +113,6 @@ impl Nixpkgs {
+                     continue;
                  }
  
-                 let package_name_valid = PACKAGE_NAME_REGEX.is_match(&package_name);
--                if !package_name_valid {
+-                if let Some(duplicate_package_name) =
+-                    unique_package_names.insert(package_name.to_lowercase(), package_name.clone())
+-                {
 -                    error_writer.write(&format!(
--                        "{}: Invalid package directory name \"{package_name}\", must be ASCII characters consisting of a-z, A-Z, 0-9, \"-\" or \"_\".",
--                        relative_package_dir.display(),
+-                        "{}: Duplicate case-sensitive package directories \"{duplicate_package_name}\" and \"{package_name}\".",
+-                        relative_shard_path.display(),
 -                    ))?;
 -                }
-+                let name_check_result = if !package_name_valid {
-+                    CheckError::InvalidPackageName {
-+                        relative_package_dir: relative_package_dir.clone(),
-+                        package_name: package_name.clone(),
-+                    }
-+                    .into_result()
-+                } else {
-+                    pass(())
-+                };
- 
-                 let correct_relative_package_dir = Nixpkgs::relative_dir_for_package(&package_name);
-                 let shard_check_result = if relative_package_dir != correct_relative_package_dir {
-@@ -144,8 +147,14 @@ impl Nixpkgs {
-                     pass(())
-                 };
- 
--                let check_result =
--                    flatten_check_results([shard_check_result, package_nix_check_result], |_| ());
-+                let check_result = flatten_check_results(
-+                    [
-+                        name_check_result,
-+                        shard_check_result,
-+                        package_nix_check_result,
-+                    ],
-+                    |_| (),
-+                );
- 
-                 write_check_result(error_writer, check_result)?;
- 
+-
+                 let package_name_valid = PACKAGE_NAME_REGEX.is_match(&package_name);
+                 let name_check_result = if !package_name_valid {
+                     CheckError::InvalidPackageName {

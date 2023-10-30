@@ -1,12 +1,12 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pterm: init at 6.0.4
-Date: Mon, 30 Oct 2023 05:24:23 +0000
-Message-ID: <264288.c1784505125@nixpkgs.nixlore.dev>
-In-Reply-To: <264288@nixpkgs.nixlore.dev>
-References: <264288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godot4-mono: init at 4.1.1
+Date: Mon, 30 Oct 2023 05:24:27 +0000
+Message-ID: <264287.c1784505172@nixpkgs.nixlore.dev>
+In-Reply-To: <264287@nixpkgs.nixlore.dev>
+References: <264287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264288#issuecomment-1784505125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264287#issuecomment-1784505172
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,44 +1,90 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Kernel 6.6
-Date: Mon, 30 Oct 2023 08:13:25 +0000
-Message-ID: <264313@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linux_6_6: init at 6.6
+Date: Mon, 30 Oct 2023 08:13:26 +0000
+Message-ID: <264313.patch.419eba9ab1a8@nixpkgs.nixlore.dev>
+In-Reply-To: <264313@nixpkgs.nixlore.dev>
+References: <264313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264313/commits/419eba9ab1a86c5fb01cee802ee47120c8efa78f
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Shadow stacks are opt-in for userspace, so nothing will use them yet, but we should have them for the future.
-
-RANDOM_KMALLOC_CACHES adds some minimal overhead, but seems worth it: https://lwn.net/Articles/938246/
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264313
-base-commit: 423b31f1b24ec8d82baec9a5bb969da892010e6d
+ pkgs/os-specific/linux/kernel/kernels-org.json |  4 ++++
+ pkgs/top-level/aliases.nix                     |  2 ++
+ pkgs/top-level/linux-kernels.nix               | 11 ++++++++++-
+ 3 files changed, 16 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 926a172a7240..ab2775ab922d 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -34,5 +34,9 @@
+     "4.14": {
+         "version": "4.14.328",
+         "hash": "sha256:1igcpvnhwwrczfdsafmszvi0456k7f6j4cgpfw6v6afw09p95d8x"
++    },
++    "6.6": {
++        "version": "6.6",
++        "hash": "sha256:1l2nisx9lf2vdgkq910n5ldbi8z25ky1zvl67zgwg2nxcdna09nr"
+     }
+ }
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index a6986c88419f..85ac74fae7db 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -493,6 +493,7 @@ mapAliases ({
+   linuxPackages_6_3 = linuxKernel.packages.linux_6_3;
+   linuxPackages_6_4 = linuxKernel.packages.linux_6_4;
+   linuxPackages_6_5 = linuxKernel.packages.linux_6_5;
++  linuxPackages_6_6 = linuxKernel.packages.linux_6_6;
+   linuxPackages_rpi0 = linuxKernel.packages.linux_rpi1;
+   linuxPackages_rpi02w = linuxKernel.packages.linux_rpi3;
+   linuxPackages_rpi1 = linuxKernel.packages.linux_rpi1;
+@@ -517,6 +518,7 @@ mapAliases ({
+   linux_6_3 = linuxKernel.kernels.linux_6_3;
+   linux_6_4 = linuxKernel.kernels.linux_6_4;
+   linux_6_5 = linuxKernel.kernels.linux_6_5;
++  linux_6_6 = linuxKernel.kernels.linux_6_6;
+   linux_rpi0 = linuxKernel.kernels.linux_rpi1;
+   linux_rpi02w = linuxKernel.kernels.linux_rpi3;
+   linux_rpi1 = linuxKernel.kernels.linux_rpi1;
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index d796fa7164d0..e4b1133109f9 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -178,6 +178,14 @@ in {
+       ];
+     };
+ 
++    linux_6_6 = callPackage ../os-specific/linux/kernel/mainline.nix {
++      branch = "6.6";
++      kernelPatches = [
++        kernelPatches.bridge_stp_helper
++        kernelPatches.request_key_helper
++      ];
++    };
++
+     linux_testing = let
+       testing = callPackage ../os-specific/linux/kernel/mainline.nix {
+         # A special branch that tracks the kernel under the release process
+@@ -573,6 +581,7 @@ in {
+     linux_5_15 = recurseIntoAttrs (packagesFor kernels.linux_5_15);
+     linux_6_1 = recurseIntoAttrs (packagesFor kernels.linux_6_1);
+     linux_6_5 = recurseIntoAttrs (packagesFor kernels.linux_6_5);
++    linux_6_6 = recurseIntoAttrs (packagesFor kernels.linux_6_6);
+   } // lib.optionalAttrs config.allowAliases {
+     linux_4_9 = throw "linux 4.9 was removed because it will reach its end of life within 22.11"; # Added 2022-11-08
+     linux_4_14 = throw "linux 4.14 was removed because it will reach its end of life within 23.11"; # Added 2023-10-11
+@@ -633,7 +642,7 @@ in {
+   packageAliases = {
+     linux_default = packages.linux_6_1;
+     # Update this when adding the newest kernel major version!
+-    linux_latest = packages.linux_6_5;
++    linux_latest = packages.linux_6_6;
+     linux_mptcp = throw "'linux_mptcp' has been moved to https://github.com/teto/mptcp-flake";
+     linux_rt_default = packages.linux_rt_5_4;
+     linux_rt_latest = packages.linux_rt_6_1;

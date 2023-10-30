@@ -1,28 +1,42 @@
-From: "alejandrosame" <alejandrosame@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-render-docs: Missing styles for some admonition types
-Date: Mon, 30 Oct 2023 13:45:28 +0000
-Message-ID: <264357@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] nodejs_(14|16): drop
+Date: Mon, 30 Oct 2023 13:47:31 +0000
+Message-ID: <264358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264357
-X-GitHub-Login: alejandrosame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264358
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+## Description of changes
 
-From the [supported admonition types](https://github.com/NixOS/nixpkgs/tree/3e8293e8934f5870b2c5be84fe37d5b61deda6af/doc#admonitions); `caution`, `important` and `tip` admonitions are lacking special styling.
+Security support EOLed for a while, dropping all the packages depending upon it.
 
-![Screenshot 2023-10-30 at 12-55-21 Nixpkgs Manual](https://github.com/NixOS/nixpkgs/assets/1078000/49e9daac-1b5f-4de7-9080-0beb5b676a4a)
+## Things done
 
-![Screenshot 2023-10-30 at 13-44-05 Nixpkgs Manual](https://github.com/NixOS/nixpkgs/assets/1078000/19ee40ff-27b3-40d8-b838-549c98be320e)
-
-![Screenshot 2023-10-30 at 12-56-39 Nixpkgs Manual](https://github.com/NixOS/nixpkgs/assets/1078000/cbab80b9-43b2-46f1-8847-343d0d433e40)
-
-![Screenshot 2023-10-30 at 12-56-58 Nixpkgs Manual](https://github.com/NixOS/nixpkgs/assets/1078000/1876c9dc-ebf4-49cc-9cbf-4ab8aa59cc3e)
-
-![Screenshot 2023-10-30 at 13-44-12 Nixpkgs Manual](https://github.com/NixOS/nixpkgs/assets/1078000/fb6571cb-b8a2-4f2e-8a19-37b31fea7fd0)
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/264357
+GitHub: https://github.com/NixOS/nixpkgs/pull/264358
+base-commit: 7870f05ada73ad75aa769b16c73f4b4ccb26cbad

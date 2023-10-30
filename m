@@ -1,42 +1,58 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "Tobias Bora" <tobias.bora@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] glaxnimate: 0.5.1 -> 0.5.4 + fix #263731
-Date: Mon, 30 Oct 2023 15:46:51 +0000
-Message-ID: <264387@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] glaxnimate: 0.5.1 -> 0.5.4 + fix #263731
+Date: Mon, 30 Oct 2023 15:46:52 +0000
+Message-ID: <264387.patch.a95e6c23964f@nixpkgs.nixlore.dev>
+In-Reply-To: <264387@nixpkgs.nixlore.dev>
+References: <264387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264387/commits/a95e6c23964f8212d642bfec9b8f8b0cbe2f2074
 X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fix #263731 and upgrade glaxnimate.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264387
-base-commit: e434c7622cc94665605b04221dff34203661a9a8
+ pkgs/applications/video/glaxnimate/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/glaxnimate/default.nix b/pkgs/applications/video/glaxnimate/default.nix
+index 0878c2f1ed59..bd8e5ea8d29a 100644
+--- a/pkgs/applications/video/glaxnimate/default.nix
++++ b/pkgs/applications/video/glaxnimate/default.nix
+@@ -37,19 +37,20 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "glaxnimate";
+-  version = "0.5.1";
++  version = "0.5.4";
+ 
+   src = fetchFromGitLab {
+     owner = "mattbas";
+     repo = "${pname}";
+     rev = version;
+-    sha256 = "G4ykcOvXXnVIQZUYpRIrALtDSsGqxMvDtcmobjjtlKw=";
++    sha256 = "sha256-8oHJCQdP2xxSSDM0MDkSrG89WgCtMKm1AKlddnq3gig=";
+     fetchSubmodules = true;
+   };
+ 
+   nativeBuildInputs = [
+     cmake
+     wrapQtAppsHook
++    qttools
+   ];
+ 
+   buildInputs = [
+@@ -65,6 +66,12 @@ stdenv.mkDerivation rec {
+     python3WithLibs
+   ];
+ 
++  # Translation needs to be separately compiled
++  # https://gitlab.com/mattbas/glaxnimate/-/issues/648
++  postBuild = ''
++    make translations
++  '';
++  
+   qtWrapperArgs = [ ''--prefix PATH : ${python3WithLibs}/bin'' ];
+ 
+   passthru.tests.version = lib.optionalAttrs stdenv.isLinux (testers.testVersion {

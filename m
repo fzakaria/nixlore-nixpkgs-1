@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs/installation-usb: add more flags to dd
-Date: Mon, 30 Oct 2023 09:34:54 +0000
-Message-ID: <263794.c1784809674@nixpkgs.nixlore.dev>
-In-Reply-To: <263794@nixpkgs.nixlore.dev>
-References: <263794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guitarix: fix build
+Date: Mon, 30 Oct 2023 09:37:57 +0000
+Message-ID: <264045.r1703661443@nixpkgs.nixlore.dev>
+In-Reply-To: <264045@nixpkgs.nixlore.dev>
+References: <264045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263794#issuecomment-1784809674
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264045#pullrequestreview-1703661443
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What effect does `conv=fsync` have with `oflag=direct`? Wouldn't the latter already be sufficient?
+Approved.
+
+Reviewed-by: toastal <toastal@users.noreply.github.com>

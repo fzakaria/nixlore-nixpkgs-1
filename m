@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] Make openai-triton/pytorch free again (and various fixes)
-Date: Mon, 30 Oct 2023 21:37:59 +0000
-Message-ID: <263048.rc1376829485@nixpkgs.nixlore.dev>
-In-Reply-To: <263048.patch.3aab2bc41924@nixpkgs.nixlore.dev>
-References: <263048@nixpkgs.nixlore.dev> <263048.patch.3aab2bc41924@nixpkgs.nixlore.dev>
+Date: Mon, 30 Oct 2023 21:41:46 +0000
+Message-ID: <263048.rc1376832453@nixpkgs.nixlore.dev>
+In-Reply-To: <263048.rc1376829485@nixpkgs.nixlore.dev>
+References: <263048@nixpkgs.nixlore.dev> <263048.rc1376829485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263048#discussion_r1376829485
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263048#discussion_r1376832453
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      "src/torchmetrics"
 > +    ];
 
-Are they moved to passthru.tests on purpose? Asking because people seem to mostly keep `nativeCheckInputs`&c in the parent expression even when `doCheck = false`
+Yes.
+There's no point in having ``nativeCheckInputs`` in the parent expression in this particular case.
+Normally, I'd keep them though.

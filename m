@@ -1,44 +1,68 @@
-From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
+From: =?utf-8?q?Ga=C3=ABl_Reyrol?= <me@gaelreyrol.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pgweb: 0.14.1 -> 0.14.2
-Date: Mon, 30 Oct 2023 11:48:20 +0000
-Message-ID: <264339@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pgweb: 0.14.1 -> 0.14.2
+Date: Mon, 30 Oct 2023 11:48:21 +0000
+Message-ID: <264339.patch.441a4c04da8f@nixpkgs.nixlore.dev>
+In-Reply-To: <264339@nixpkgs.nixlore.dev>
+References: <264339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264339/commits/441a4c04da8f4fbe8fc33f5a9a1c621c51e7dd4a
 X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR updates pgweb to its latest release: https://github.com/sosedoff/pgweb/releases/tag/v0.14.2.
-
-I also added the `changelog, mainProgram` in the meta section and a version test.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264339
-base-commit: 38e0d826c8896d0d6d14877e4b843f5812fd972d
+ .../tools/database/pgweb/default.nix          | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/database/pgweb/default.nix b/pkgs/development/tools/database/pgweb/default.nix
+index a60ad380ce7d..affda7ff49e2 100644
+--- a/pkgs/development/tools/database/pgweb/default.nix
++++ b/pkgs/development/tools/database/pgweb/default.nix
+@@ -1,14 +1,19 @@
+-{ buildGoModule, fetchFromGitHub, lib }:
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, testers
++, pgweb
++}:
+ 
+ buildGoModule rec {
+   pname = "pgweb";
+-  version = "0.14.1";
++  version = "0.14.2";
+ 
+   src = fetchFromGitHub {
+     owner = "sosedoff";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-0wwDye7Iku9+brYoVqlCpnm+A3xsr8tL2dyWaBVvres=";
++    hash = "sha256-gM7hqFriXkcwNO+I3d138kfp1F4YsO/Qbq0NzMszkwM=";
+   };
+ 
+   postPatch = ''
+@@ -29,7 +34,14 @@ buildGoModule rec {
+     in
+     [ "-skip" "${builtins.concatStringsSep "|" skippedTests}" ];
+ 
++    passthru.tests.version = testers.testVersion {
++      version = "v${version}";
++      package = pgweb;
++      command = "pgweb --version";
++    };
++
+   meta = with lib; {
++    changelog = "https://github.com/sosedoff/pgweb/releases/tag/v${version}";
+     description = "A web-based database browser for PostgreSQL";
+     longDescription = ''
+       A simple postgres browser that runs as a web server. You can view data,
+@@ -37,6 +49,7 @@ buildGoModule rec {
+     '';
+     homepage = "https://sosedoff.github.io/pgweb/";
+     license = licenses.mit;
++    mainProgram = "pgweb";
+     maintainers = with maintainers; [ zupo luisnquin ];
+   };
+ }

@@ -1,25 +1,23 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nextcloud26: 26.0.7 -> 26.0.8, nextcloud27: 27.1.2 -> 27.1.3
-Date: Mon, 30 Oct 2023 22:06:38 +0000
-Message-ID: <263979.c1786120408@nixpkgs.nixlore.dev>
-In-Reply-To: <263979@nixpkgs.nixlore.dev>
-References: <263979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.dask-awkward: 2023.10.1 -> 2023.10.2, python311Packages.awkward: 2.4.6 -> 2.4.8, python311Packages.dask: 2023.10.0 -> 2023.10.1
+Date: Mon, 30 Oct 2023 22:26:48 +0000
+Message-ID: <263709.rc1376864275@nixpkgs.nixlore.dev>
+In-Reply-To: <263709.patch.439e57613cd5@nixpkgs.nixlore.dev>
+References: <263709@nixpkgs.nixlore.dev> <263709.patch.439e57613cd5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263979#issuecomment-1786120408
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263709#discussion_r1376864275
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/development/python-modules/awkward/default.nix b/pkgs/development/python-modules/awkward/default.nix
+> @@ -23,14 +23,16 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "awkward";
+> -  version = "2.4.6";
+> +  version = "2.5.0rc0";
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-23.05
-git worktree add -d .worktree/backport-263979-to-release-23.05 origin/release-23.05
-cd .worktree/backport-263979-to-release-23.05
-git checkout -b backport-263979-to-release-23.05
-ancref=$(git merge-base 72a0006e04a5c5ac9c7101a06695fc8da1f153d7 91239bc459a8a182305a43885f602183adafdba9)
-git cherry-pick -x $ancref..91239bc459a8a182305a43885f602183adafdba9
-```
+Fine by me, but is there a reason we don't wait for the release?

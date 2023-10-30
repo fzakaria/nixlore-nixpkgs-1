@@ -1,25 +1,21 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mailpit: 1.7.1 -> 1.9.9
-Date: Mon, 30 Oct 2023 11:43:29 +0000
-Message-ID: <264299.r1703892238@nixpkgs.nixlore.dev>
-In-Reply-To: <264299@nixpkgs.nixlore.dev>
-References: <264299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/guix: init
+Date: Mon, 30 Oct 2023 11:47:56 +0000
+Message-ID: <264331.c1785019099@nixpkgs.nixlore.dev>
+In-Reply-To: <264331@nixpkgs.nixlore.dev>
+References: <264331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264299#pullrequestreview-1703892238
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264331#issuecomment-1785019099
+X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Maybe since you've done most of the work on guix you'd want to add yourself to the maintainers on the `guix` package as well?
 
-Tested an looks good, thanks!
+Sure. That's fine by me.
 
-Result of `nixpkgs-review pr 264299` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> Note that there is also #264323. Maybe we could try to combine the efforts somehow?
 
-  1 package built:
-
-- mailpit
-
-Reviewed-by: stephank <stephank@users.noreply.github.com>
+I'm open for ideas. (I find it amusing both PRs are drafted just within an hour)

@@ -1,24 +1,22 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pdm: 2.9.3 -> 2.10.0; python311Packages.unearth: 0.11.2 -> 0.12.1
-Date: Mon, 30 Oct 2023 08:29:01 +0000
-Message-ID: <264312.c1784706086@nixpkgs.nixlore.dev>
-In-Reply-To: <264312@nixpkgs.nixlore.dev>
-References: <264312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.qcodes-loop: remove patch
+Date: Mon, 30 Oct 2023 08:45:22 +0000
+Message-ID: <264308.c1784730263@nixpkgs.nixlore.dev>
+In-Reply-To: <264308@nixpkgs.nixlore.dev>
+References: <264308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264312#issuecomment-1784706086
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264308#issuecomment-1784730263
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 264312` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 264308` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  6 packages built:
+  4 packages built:
 
-- pdm
-- pdm.dist
-- python310Packages.unearth
-- python310Packages.unearth.dist
-- python311Packages.unearth
-- python311Packages.unearth.dist
+- python310Packages.qcodes-loop
+- python310Packages.qcodes-loop.dist
+- python311Packages.qcodes-loop
+- python311Packages.qcodes-loop.dist

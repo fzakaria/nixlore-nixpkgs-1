@@ -1,31 +1,19 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "traxys" <traxys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] uiua368: update description
-Date: Mon, 30 Oct 2023 22:52:00 +0000
-Message-ID: <264469.patch.6252f792d250@nixpkgs.nixlore.dev>
-In-Reply-To: <264469@nixpkgs.nixlore.dev>
-References: <264469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nominatim: fix issues with package
+Date: Mon, 30 Oct 2023 22:54:47 +0000
+Message-ID: <264411.c1786171925@nixpkgs.nixlore.dev>
+In-Reply-To: <264411@nixpkgs.nixlore.dev>
+References: <264411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264469/commits/6252f792d250dd957291ddddebd6c774a04647de
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264411#issuecomment-1786171925
+X-GitHub-Login: traxys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ui/uiua386/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> > nominatim needs to be built with the same postgres version it will run on.
+> 
+> I think this is only true when using the legacy (non-ICU) tokenizer? I don't mind the change tbh, I only use the ICU tokenizer 🙂
 
-diff --git a/pkgs/by-name/ui/uiua386/package.nix b/pkgs/by-name/ui/uiua386/package.nix
-index fefec669b7ba..aa659df3b4de 100644
---- a/pkgs/by-name/ui/uiua386/package.nix
-+++ b/pkgs/by-name/ui/uiua386/package.nix
-@@ -14,7 +14,7 @@ stdenvNoCC.mkDerivation {
-   '';
- 
-   meta = {
--    description = "An Uiua font";
-+    description = "A Uiua font";
-     homepage = "https://uiua.org/";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ skykanin ];
+The installer still tries to insert the nominatim postgres module and that fails I think (at least that's what happened to me). I'm not sure it's going to use it though

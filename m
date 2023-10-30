@@ -1,15 +1,15 @@
-From: "mhwombat" <mhwombat@users.noreply.github.com>
+From: "someplaceguy" <someplaceguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Perl
-Date: Mon, 30 Oct 2023 16:04:38 +0000
-Message-ID: <264359.closed.1698681878@nixpkgs.nixlore.dev>
-In-Reply-To: <264359@nixpkgs.nixlore.dev>
-References: <264359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] polyml: enable tests
+Date: Mon, 30 Oct 2023 16:08:20 +0000
+Message-ID: <264385.c1785548600@nixpkgs.nixlore.dev>
+In-Reply-To: <264385@nixpkgs.nixlore.dev>
+References: <264385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264359
-X-GitHub-Login: mhwombat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264385#issuecomment-1785548600
+X-GitHub-Login: someplaceguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Split the commit into two, as requested by @h7x4. Thanks!

@@ -1,30 +1,30 @@
-From: "I-Want-ToBelieve" <I-Want-ToBelieve@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: v2ray-core
-Date: Mon, 30 Oct 2023 23:20:53 +0000
-Message-ID: <263528.c1786195627@nixpkgs.nixlore.dev>
-In-Reply-To: <263528@nixpkgs.nixlore.dev>
-References: <263528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] axmldec: init at 1.2.0
+Date: Mon, 30 Oct 2023 23:57:20 +0000
+Message-ID: <263474.rc1376913854@nixpkgs.nixlore.dev>
+In-Reply-To: <263474.patch.e3453eac4aa9@nixpkgs.nixlore.dev>
+References: <263474@nixpkgs.nixlore.dev> <263474.patch.e3453eac4aa9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263528#issuecomment-1786195627
-X-GitHub-Login: I-Want-ToBelieve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263474#discussion_r1376913854
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> https://hydra.nixos.org/job/nixpkgs/trunk/v2ray.x86_64-linux
-> 
-> Please try updating your nixpkgs checkout to a commit that contains #262647.
+> diff --git a/pkgs/by-name/ax/axmldec/package.nix b/pkgs/by-name/ax/axmldec/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "axmldec";
+> +  version = "1.2.0";
+> +
+> +  src = fetchFromGitHub {
+> +    repo = "axmldec";
+> +    owner = "ytsutano";
 
-hi ! 
-how do this in flake.nix? 
-```nix
-{
-  inputs = {
-      nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-  };
-}
+```suggestion
+    owner = "ytsutano";
+    repo = "axmldec";
 ```
-
-https://github.com/NixOS/nix/issues/3920
-https://discourse.nixos.org/t/how-do-i-apply-a-github-commit-to-my-configuration-nix/19776

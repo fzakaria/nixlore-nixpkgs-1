@@ -1,22 +1,25 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nvme-cli: fix eval
-Date: Mon, 30 Oct 2023 20:47:20 +0000
-Message-ID: <264224.rc1376782687@nixpkgs.nixlore.dev>
-In-Reply-To: <264224.rc1375828047@nixpkgs.nixlore.dev>
-References: <264224@nixpkgs.nixlore.dev> <264224.rc1375828047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: fix redirected and broken URLs
+Date: Mon, 30 Oct 2023 20:50:39 +0000
+Message-ID: <264442.rc1376785990@nixpkgs.nixlore.dev>
+In-Reply-To: <264442.patch.e30f48be9482@nixpkgs.nixlore.dev>
+References: <264442@nixpkgs.nixlore.dev> <264442.patch.e30f48be9482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264224#discussion_r1376782687
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264442#discussion_r1376785990
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libhugetlbfs/default.nix b/pkgs/development/libraries/libhugetlbfs/default.nix
-> @@ -40,10 +40,14 @@ stdenv.mkDerivation rec {
->    installTargets = [ "install" "install-docs" ];
+> diff --git a/pkgs/applications/misc/yate/default.nix b/pkgs/applications/misc/yate/default.nix
+> @@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
 >  
->    meta = with lib; {
-> -    broken = (stdenv.isLinux && stdenv.isAarch64);
+>    meta = {
+>      description = "Yet another telephony engine";
+> -    homepage = "http://yate.ro/";
+> +    homepage = "https://yate.ro/";
 
-Then should we just drop it?
+Also fix the broken download yate.null.ro and switch src to archive.org
+
+EDIT archive.org does not have the tarball, and Github does not have exact same sources, so maybe we should consider migrating to fetchFromGitHub in another PR: https://github.com/yatevoip/yate.

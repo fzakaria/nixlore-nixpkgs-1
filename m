@@ -1,41 +1,27 @@
-From: "mdekstrand" <mdekstrand@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Pandoc closure size has exploded again
-Date: Mon, 30 Oct 2023 16:42:07 +0000
-Message-ID: <264399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geist-font: init at 1.1.0
+Date: Mon, 30 Oct 2023 16:42:27 +0000
+Message-ID: <264285.rc1376522560@nixpkgs.nixlore.dev>
+In-Reply-To: <264285.rc1375915118@nixpkgs.nixlore.dev>
+References: <264285@nixpkgs.nixlore.dev> <264285.rc1375915118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264399
-X-GitHub-Login: mdekstrand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264285#discussion_r1376522560
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+> diff --git a/pkgs/by-name/ge/geist-font/package.nix b/pkgs/by-name/ge/geist-font/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    repo = "geist-font";
+> +    rev = version;
+> +    hash = "sha256-WAzNsA80qhBvhutYoHTbp7QbcScNfGWBKIvOA3/ERlc=";
+> +  };
+> +
+> +  postInstall = ''
+> +    install -Dm444 packages/next/dist/fonts/geist-{mono,sans}/*.woff2 -t $out/share/fonts/woff2
+> +  '';
 
-The Pandoc package has an extremely large closure size (over 5GB, see [Hydra log](https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.pandoc.x86_64-linux#tabs-charts)).
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. install Pandoc
-2. observe 5GB taken up in the nix store
-
-### Expected behavior
-Pandoc installs a much smaller set of dependencies actually needed at runtime.
-
-### Screenshots
-Hydra log linked above shows the closure size.
-
-### Additional context
-
-This was previously discussed in #34376, where it appears to have been fixed.
-
-On Aug. 17, a new build of Pandoc ballooned its closure size from ~250MB to over 5GB: <https://hydra.nixos.org/build/231799723#tabs-summary>. It has been larger ever since.
-
-Looking at the Git log, c1b77b8641b9943b6532dff178dd268b3b7d4d92 by @sternenseemann, or the infrastructure changes this commit applies, may be the trigger? It's the Aug. 17 log most likely to touch Pandoc (and thus this issue is probably not Pandoc-specific).
-
-### Notify maintainers
-
-@maralorn?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/264399
+`postInstall` is part of the install phase, there is nothing "semantically incorrect" here

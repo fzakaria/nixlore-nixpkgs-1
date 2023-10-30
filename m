@@ -1,44 +1,64 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] graphite-kde-theme: 2022-02-08 -> unstable-2023-10-25
-Date: Mon, 30 Oct 2023 19:02:47 +0000
-Message-ID: <264422@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] graphite-kde-theme: 2022-02-08 -> unstable-2023-10-25
+Date: Mon, 30 Oct 2023 19:02:48 +0000
+Message-ID: <264422.patch.01a3f1a169c4@nixpkgs.nixlore.dev>
+In-Reply-To: <264422@nixpkgs.nixlore.dev>
+References: <264422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264422/commits/01a3f1a169c45dbf9c2bb67c08e5fa329827e6a7
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Update to version unstable-2023-10-25
-- Propagate sddm theme dependencies to user env
-- Add update script
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264422
-base-commit: a90ad78067774e17065fa7a01e6e44e5fa9eceaa
+ .../themes/graphite-kde-theme/default.nix     | 21 ++++++++++++-------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/data/themes/graphite-kde-theme/default.nix b/pkgs/data/themes/graphite-kde-theme/default.nix
+index dd3a215a0385..4ffcc318357f 100644
+--- a/pkgs/data/themes/graphite-kde-theme/default.nix
++++ b/pkgs/data/themes/graphite-kde-theme/default.nix
+@@ -5,28 +5,33 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "graphite-kde-theme";
+-  version = "2022-02-08";
++  version = "unstable-2023-10-25";
+ 
+   src = fetchFromGitHub {
+     owner = "vinceliuice";
+     repo = pname;
+-    rev = version;
+-    sha256 = "0pnn5s1vfdgkpsy5sc838731ly1imi8pbyd4asibw4zi238l0nvf";
++    rev = "33cc85c49c424dfcba73e6ee84b0dc7fb9e52566";
++    hash = "sha256-iQGT2x0wY2EIuYw/a1MB8rT9BxiqWrOyBo6EGIJwsFw=";
+   };
+ 
+-  installPhase = ''
+-    runHook preInstall
+-
++  postPatch = ''
+     patchShebangs install.sh
+ 
+     substituteInPlace install.sh \
+       --replace '$HOME/.local' $out \
+       --replace '$HOME/.config' $out/share
+ 
+-    name= ./install.sh --dest $out/share/themes
++    substituteInPlace sddm/*/Main.qml \
++      --replace /usr $out
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    name= ./install.sh
+ 
+     mkdir -p $out/share/sddm/themes
+-    cp -a sddm/Graphite $out/share/sddm/themes/
++    cp -a sddm/Graphite* $out/share/sddm/themes/
+ 
+     runHook postInstall
+   '';

@@ -1,26 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Feyorsh" <Feyorsh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freetube: fix build, use latest electron
-Date: Mon, 30 Oct 2023 03:07:38 +0000
-Message-ID: <264084.c1784404973@nixpkgs.nixlore.dev>
-In-Reply-To: <264084@nixpkgs.nixlore.dev>
-References: <264084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Sage: Fix on Darwin
+Date: Mon, 30 Oct 2023 03:24:32 +0000
+Message-ID: <264126.c1784415290@nixpkgs.nixlore.dev>
+In-Reply-To: <264126@nixpkgs.nixlore.dev>
+References: <264126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264084#issuecomment-1784404973
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264126#issuecomment-1784415290
+X-GitHub-Login: Feyorsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That does not currently work as a regression test because it succeeds on the parent commit of #252061:
-> 
-> ```shell
-> git checkout c236073d10820c7147f89c3dd2dd5de161c79136
-> git cherry-pick -n aa06a9c77a5bbc45520875523539c60096c3e7d2
-> nix-build -A pkgs.freetube.passthru.tests
-> ```
-> 
-> Looking at the test it makes sense because you'd need to run it on a wayland VM to reproduce the bug and it appears to be X.
-
-fair point !
-i'll adjust test so that run against both xorg and wayland
+Fixed **fpylll** by disabling `HAVE_LONG_DOUBLE` in both fplll and fpylll. I backported a patch from the 0.6.0 release of fpylll because updating would require switching to Cython3, which causes conflicts with other packages in Sage that use Cython2. We should update all packages to Cython3 at the same time when Sage adds support for it, probably as part of the [10.2](https://github.com/sagemath/sage/wiki/Sage-10.2-Release-Tour) release.

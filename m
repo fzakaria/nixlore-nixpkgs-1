@@ -1,46 +1,61 @@
-From: "emilylange" <git@emilylange.de>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] grafana-loki,promtail: 2.8.4 -> 2.8.6
-Date: Mon, 30 Oct 2023 18:39:36 +0000
-Message-ID: <264417.patch.5b71c3c14ca4@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] losslesscut-bin: 3.55.2 -> 3.58.0
+Date: Mon, 30 Oct 2023 18:39:37 +0000
+Message-ID: <264417.patch.76a6343be8b6@nixpkgs.nixlore.dev>
 In-Reply-To: <264417@nixpkgs.nixlore.dev>
 References: <264417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264417/commits/5b71c3c14ca41b2fe9ed64ed59dfedd612f190d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264417/commits/76a6343be8b6c3477f3a92b8f7b7ad110287def9
 X-GitHub-Login: kohrar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/grafana/loki/releases/tag/v2.8.6
-https://github.com/grafana/loki/blob/v2.8.6/CHANGELOG.md
-diff: https://github.com/grafana/loki/compare/v2.8.5...v2.8.6
+Provide Electron update against CVE-2023-4863 and CVE-2023-5129
 
-https://github.com/grafana/loki/releases/tag/v2.8.5
-https://github.com/grafana/loki/blob/v2.8.5/CHANGELOG.md
-diff: https://github.com/grafana/loki/compare/v2.8.4...v2.8.5
+(cherry picked from commit f4e599a7756807c8a23d96fb383c5b803fcc6f2a)
 ---
- pkgs/servers/monitoring/loki/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/video/losslesscut-bin/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/loki/default.nix b/pkgs/servers/monitoring/loki/default.nix
-index 407aa5fc5f73..295811cde7eb 100644
---- a/pkgs/servers/monitoring/loki/default.nix
-+++ b/pkgs/servers/monitoring/loki/default.nix
-@@ -8,14 +8,14 @@
- }:
+diff --git a/pkgs/applications/video/losslesscut-bin/default.nix b/pkgs/applications/video/losslesscut-bin/default.nix
+index bd6f41c7fe78..0e6b52f8f7ab 100644
+--- a/pkgs/applications/video/losslesscut-bin/default.nix
++++ b/pkgs/applications/video/losslesscut-bin/default.nix
+@@ -6,7 +6,7 @@
  
- buildGoModule rec {
--  version = "2.8.4";
-+  version = "2.8.6";
-   pname = "grafana-loki";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "loki";
-     rev = "v${version}";
--    hash = "sha256-imMtVjDOkm+cFjyKbP/QNUTYLoLo8TbDQroT0fvbe10=";
-+    hash = "sha256-tOHzFCG3dK7e4XSM1O59RmIhWwImCKxQ2E/4g+v9TlQ=";
+ let
+   pname = "losslesscut";
+-  version = "3.55.2";
++  version = "3.58.0";
+   metaCommon = with lib; {
+     description = "The swiss army knife of lossless video/audio editing";
+     homepage = "https://mifi.no/losslesscut/";
+@@ -15,22 +15,22 @@ let
    };
- 
-   vendorHash = null;
+   x86_64-appimage = callPackage ./build-from-appimage.nix {
+     inherit pname version metaCommon;
+-    hash = "sha256-oQYDK/BHxC/zJuocDH+HcItcPQIsxAaKoD+49TAA+ds=";
++    hash = "sha256-wmOdW5LdGLs6Wrt/VBlbC1ScFZBmd5gVQaj/cYADnWc=";
+     inherit (buildPackages) makeWrapper;
+   };
+   x86_64-dmg = callPackage ./build-from-dmg.nix {
+     inherit pname version metaCommon;
+-    hash = "sha256-dmtnGv5XQn2ANpYyFu9jtTGr1b7GdDrV3Oajd5bMr0k=";
++    hash = "sha256-ZNUkzxpFTmsFcdC4oJWDxvqunpaBKz7Fnmrsa4W12Bg=";
+     isAarch64 = false;
+   };
+   aarch64-dmg = callPackage ./build-from-dmg.nix {
+     inherit pname version metaCommon;
+-    hash = "sha256-uU48Clhk4FllM7osHRR4D7xGZCmcvylqlUt6JqCrm/8=";
++    hash = "sha256-PpQF31qsn9TOIRVzOdDoLUqti+m1uRpBQrrqKtxFleE=";
+     isAarch64 = true;
+   };
+   x86_64-windows = callPackage ./build-from-windows.nix {
+     inherit pname version metaCommon;
+-    hash = "sha256-YkPF6sgL/oGXSXCdQt+7iW2n5f9Tk2ItchwRAwq7IPY=";
++    hash = "sha256-AgWvLU9m2q7fxZYXgHGMgEj1WLP5XzERq7tWcin2/30=";
+   };
+ in
+ (

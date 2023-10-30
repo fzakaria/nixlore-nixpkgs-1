@@ -1,66 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] python311Packages.azure-mgmt-containerregistry: 10.1.0 -> 10.2.0
-Date: Mon, 30 Oct 2023 19:17:39 +0000
-Message-ID: <264423.patch.42782fdf6a9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] dendrite: 0.13.3 -> 0.13.4
+Date: Mon, 30 Oct 2023 19:17:40 +0000
+Message-ID: <264423.patch.1252a65d4e19@nixpkgs.nixlore.dev>
 In-Reply-To: <264423@nixpkgs.nixlore.dev>
 References: <264423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264423/commits/42782fdf6a9dc7e0dd11f9d97deec4a3340034d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264423/commits/1252a65d4e19b094db92baf06609073bbf76fbc4
 X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-containerregistry_10.2.0/sdk/containerregistry/azure-mgmt-containerregistry/CHANGELOG.md
 ---
- .../azure-mgmt-containerregistry/default.nix      | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+ pkgs/servers/dendrite/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-containerregistry/default.nix b/pkgs/development/python-modules/azure-mgmt-containerregistry/default.nix
-index f75b262df3a0..bc20dcdfb602 100644
---- a/pkgs/development/python-modules/azure-mgmt-containerregistry/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-containerregistry/default.nix
-@@ -4,29 +4,25 @@
- , pythonOlder
- , azure-common
- , azure-mgmt-core
--, msrest
--, typing-extensions
-+, isodate
- }:
+diff --git a/pkgs/servers/dendrite/default.nix b/pkgs/servers/dendrite/default.nix
+index 82ee6d59547a..d722f6beb0ab 100644
+--- a/pkgs/servers/dendrite/default.nix
++++ b/pkgs/servers/dendrite/default.nix
+@@ -3,16 +3,16 @@
  
- buildPythonPackage rec {
-   pname = "azure-mgmt-containerregistry";
--  version = "10.1.0";
-+  version = "10.2.0";
-   format = "setuptools";
+ buildGoModule rec {
+   pname = "matrix-dendrite";
+-  version = "0.13.3";
++  version = "0.13.4";
  
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-VrX9YfYNvlA8+eNqHCp35BAeQZzQKakZs7ZZKwT8oYc=";
--    extension = "zip";
-+    hash = "sha256-i7i/5ofGxiF9/wTAPnUOaZ6FAgK3EaBqoHeSC8HuXCo=";
+   src = fetchFromGitHub {
+     owner = "matrix-org";
+     repo = "dendrite";
+     rev = "v${version}";
+-    hash = "sha256-wM9ayB3L9pc3696Ze5hVZPKGwrB5fD+64Wf8DUIjf1k=";
++    hash = "sha256-Hy3QuwAHmZSsjy5A/1mrmrxdtle466HsQtDat3tYS8s=";
    };
  
-   propagatedBuildInputs = [
-     azure-common
-     azure-mgmt-core
--    msrest
--  ] ++ lib.optionals (pythonOlder "3.8") [
--    typing-extensions
-+    isodate
-   ];
+-  vendorHash = "sha256-COljILLiAFoX8IShpAmLrxkw6yw7YQE4lpe8IR92j6g=";
++  vendorHash = "sha256-M7ogR1ya+sqlWVQpaXlvJy9YwhdM4XBDw8e2ZBPvEGY=";
  
-   # no tests included
-@@ -40,6 +36,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Microsoft Azure Container Registry Client Library for Python";
-     homepage = "https://github.com/Azure/azure-sdk-for-python";
-+    changelog = "https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-containerregistry_${version}/sdk/containerregistry/azure-mgmt-containerregistry/CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [ jonringer ];
-   };
+   subPackages = [
+     # The server

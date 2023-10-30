@@ -1,55 +1,45 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python311Packages.langsmith: 0.0.49 -> 0.0.53
-Date: Mon, 30 Oct 2023 14:28:40 +0000
-Message-ID: <264368.patch.7578c597fa55@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python311Packages.langchain: 0.0.320 -> 0.0.325
+Date: Mon, 30 Oct 2023 14:28:41 +0000
+Message-ID: <264368.patch.9d89f7ceef37@nixpkgs.nixlore.dev>
 In-Reply-To: <264368@nixpkgs.nixlore.dev>
 References: <264368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264368/commits/7578c597fa551cec1561ae6afdde3f49ce3e9739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264368/commits/9d89f7ceef377d9c0294386873e138012c0b1ae7
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/langchain-ai/langsmith-sdk/compare/refs/tags/v0.0.49...v0.0.53
+Diff: https://github.com/hwchase17/langchain/compare/refs/tags/v0.0.320...v0.0.325
 
-Changelog: https://github.com/langchain-ai/langsmith-sdk/releases/tag/v0.0.53
+Changelog: https://github.com/hwchase17/langchain/releases/tag/v0.0.325
 ---
- pkgs/development/python-modules/langsmith/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/langchain/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langsmith/default.nix b/pkgs/development/python-modules/langsmith/default.nix
-index 5d85b5d69501..bf3230c910bd 100644
---- a/pkgs/development/python-modules/langsmith/default.nix
-+++ b/pkgs/development/python-modules/langsmith/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/development/python-modules/langchain/default.nix b/pkgs/development/python-modules/langchain/default.nix
+index a2d00f4ba836..3abd60644a24 100644
+--- a/pkgs/development/python-modules/langchain/default.nix
++++ b/pkgs/development/python-modules/langchain/default.nix
+@@ -88,8 +88,8 @@
  
  buildPythonPackage rec {
-   pname = "langsmith";
--  version = "0.0.49";
-+  version = "0.0.53";
-   format = "pyproject";
+   pname = "langchain";
+-  version = "0.0.320";
+-  format = "pyproject";
++  version = "0.0.325";
++  pyproject = true;
  
    disabled = pythonOlder "3.8";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "langchain-ai";
-     repo = "langsmith-sdk";
+ 
+@@ -97,7 +97,7 @@ buildPythonPackage rec {
+     owner = "hwchase17";
+     repo = "langchain";
      rev = "refs/tags/v${version}";
--    hash = "sha256-vOa9FNzeJB8QgJ6FW+4vxNfDnBbrKtByIwW3sGP8/ho=";
-+    hash = "sha256-5w6bCNYoZAIrFkruw7E3Tw0G0no05x/g2hHESC3T2lw=";
+-    hash = "sha256-Yw3gGt/OvrQ4IYauFUt6pBWOecy+PaWiGXoo5dWev5M=";
++    hash = "sha256-/bk4RafDDL4nozyFOiikyU4auBSftej21m5/FnEtDog=";
    };
  
-   sourceRoot = "${src.name}/python";
-@@ -44,6 +44,11 @@ buildPythonPackage rec {
-   disabledTests = [
-     # These tests require network access
-     "integration_tests"
-+    # due to circular import
-+    "test_as_runnable"
-+    "test_as_runnable_batch"
-+    "test_as_runnable_async"
-+    "test_as_runnable_async_batch"
-   ];
- 
-   disabledTestPaths = [
+   sourceRoot = "${src.name}/libs/langchain";

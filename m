@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Pgadmin4: fix build. Also fix flask-security-too
-Date: Mon, 30 Oct 2023 11:49:41 +0000
-Message-ID: <262702.merged.1698666581@nixpkgs.nixlore.dev>
-In-Reply-To: <262702@nixpkgs.nixlore.dev>
-References: <262702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maptool: fix JS (extract application JARs from package)
+Date: Mon, 30 Oct 2023 13:54:33 +0000
+Message-ID: <262650.rc1376262683@nixpkgs.nixlore.dev>
+In-Reply-To: <262650.patch.d768bf69a1ee@nixpkgs.nixlore.dev>
+References: <262650@nixpkgs.nixlore.dev> <262650.patch.d768bf69a1ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262702
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262650#discussion_r1376262683
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e93e2445ab48d167d27cf0d45f684cb0a389810.
+> diff --git a/pkgs/games/maptool/default.nix b/pkgs/games/maptool/default.nix
+> @@ -99,15 +97,20 @@ stdenvNoCC.mkDerivation {
+> [...]
+> +    install -dm755 "$dest"
+> +    makeWrapper ${jre}/bin/java "$dest"/${binName} \
+> +      "''${gappsWrapperArgs[@]}" \
+> +      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ ffmpeg ]} \
+> +      --add-flags "${lib.concatStringsSep " " jvmArgs} net.rptools.maptool.client.LaunchInstructions"
+>  
+>      runHook postInstall
+>    '';
+
+Please get the url via src.url

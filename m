@@ -1,41 +1,127 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] meritous: 1.4 -> 1.5
-Date: Mon, 30 Oct 2023 20:28:33 +0000
-Message-ID: <264436@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] meritous: migrate to by-name
+Date: Mon, 30 Oct 2023 20:28:34 +0000
+Message-ID: <264436.patch.398758b86b50@nixpkgs.nixlore.dev>
+In-Reply-To: <264436@nixpkgs.nixlore.dev>
+References: <264436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264436/commits/398758b86b506192aafe93b6d44d9af6c853d6ea
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://gitlab.com/meritous/meritous/-/compare/v1.4...v1.5
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264436
-base-commit: 2ae5616536ffcb9093659d35467dda64a0762ac8
+ pkgs/by-name/me/meritous/package.nix | 40 ++++++++++++++++++++++++++++
+ pkgs/games/meritous/default.nix      | 40 ----------------------------
+ pkgs/top-level/all-packages.nix      |  2 --
+ 3 files changed, 40 insertions(+), 42 deletions(-)
+ create mode 100644 pkgs/by-name/me/meritous/package.nix
+ delete mode 100644 pkgs/games/meritous/default.nix
+
+diff --git a/pkgs/by-name/me/meritous/package.nix b/pkgs/by-name/me/meritous/package.nix
+new file mode 100644
+index 000000000000..c7631f2370db
+--- /dev/null
++++ b/pkgs/by-name/me/meritous/package.nix
+@@ -0,0 +1,40 @@
++{ lib, stdenv, fetchFromGitLab, SDL, SDL_image, SDL_mixer, zlib }:
++
++stdenv.mkDerivation {
++  pname = "meritous";
++  version = "1.4";
++
++  src = fetchFromGitLab {
++    owner = "meritous";
++    repo = "meritous";
++    rev = "314af46d84d2746eec4c30a0f63cbc2e651d5303";
++    sha256 = "1hrwm65isg5nwzydyd8gvgl3p36sbj09rsn228sppr8g5p9sm10x";
++  };
++
++  prePatch = ''
++    substituteInPlace Makefile \
++      --replace "CPPFLAGS +=" "CPPFLAGS += -DSAVES_IN_HOME -DDATADIR=\\\"$out/share/meritous\\\"" \
++      --replace sld-config ${lib.getDev SDL}/bin/sdl-config
++    substituteInPlace src/audio.c \
++      --replace "filename[64]" "filename[256]"
++  '';
++
++  buildInputs = [ SDL SDL_image SDL_mixer zlib ];
++
++  installPhase = ''
++    install -m 555 -D meritous $out/bin/meritous
++    mkdir -p $out/share/meritous
++    cp -r dat/* $out/share/meritous/
++  '';
++
++  hardeningDisable = [ "stackprotector" "fortify" ];
++
++  meta = with lib; {
++    description = "Action-adventure dungeon crawl game";
++    homepage = "http://www.asceai.net/meritous/";
++    license = licenses.gpl3;
++    maintainers = [ maintainers.alexvorobiev ];
++    platforms = platforms.linux;
++  };
++}
++
+diff --git a/pkgs/games/meritous/default.nix b/pkgs/games/meritous/default.nix
+deleted file mode 100644
+index c7631f2370db..000000000000
+--- a/pkgs/games/meritous/default.nix
++++ /dev/null
+@@ -1,40 +0,0 @@
+-{ lib, stdenv, fetchFromGitLab, SDL, SDL_image, SDL_mixer, zlib }:
+-
+-stdenv.mkDerivation {
+-  pname = "meritous";
+-  version = "1.4";
+-
+-  src = fetchFromGitLab {
+-    owner = "meritous";
+-    repo = "meritous";
+-    rev = "314af46d84d2746eec4c30a0f63cbc2e651d5303";
+-    sha256 = "1hrwm65isg5nwzydyd8gvgl3p36sbj09rsn228sppr8g5p9sm10x";
+-  };
+-
+-  prePatch = ''
+-    substituteInPlace Makefile \
+-      --replace "CPPFLAGS +=" "CPPFLAGS += -DSAVES_IN_HOME -DDATADIR=\\\"$out/share/meritous\\\"" \
+-      --replace sld-config ${lib.getDev SDL}/bin/sdl-config
+-    substituteInPlace src/audio.c \
+-      --replace "filename[64]" "filename[256]"
+-  '';
+-
+-  buildInputs = [ SDL SDL_image SDL_mixer zlib ];
+-
+-  installPhase = ''
+-    install -m 555 -D meritous $out/bin/meritous
+-    mkdir -p $out/share/meritous
+-    cp -r dat/* $out/share/meritous/
+-  '';
+-
+-  hardeningDisable = [ "stackprotector" "fortify" ];
+-
+-  meta = with lib; {
+-    description = "Action-adventure dungeon crawl game";
+-    homepage = "http://www.asceai.net/meritous/";
+-    license = licenses.gpl3;
+-    maintainers = [ maintainers.alexvorobiev ];
+-    platforms = platforms.linux;
+-  };
+-}
+-
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 48a4b0d74373..cd8536255e00 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -37436,8 +37436,6 @@ with pkgs;
+ 
+   mar1d = callPackage ../games/mar1d { } ;
+ 
+-  meritous = callPackage ../games/meritous { };
+-
+   oh-my-git = callPackage ../games/oh-my-git { };
+ 
+   opendune = callPackage ../games/opendune { };

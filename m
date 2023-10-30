@@ -1,43 +1,64 @@
-From: "raphaelr" <raphaelr@users.noreply.github.com>
+From: "Raphael Robatsch" <raphael-git@tapesoftware.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] librist: 0.2.8 -> 0.2.10
-Date: Mon, 30 Oct 2023 22:09:49 +0000
-Message-ID: <264466@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librist: 0.2.8 -> 0.2.10
+Date: Mon, 30 Oct 2023 22:09:50 +0000
+Message-ID: <264466.patch.b79e68d11147@nixpkgs.nixlore.dev>
+In-Reply-To: <264466@nixpkgs.nixlore.dev>
+References: <264466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264466/commits/b79e68d1114704509d2d0eca3c522726ff768e13
 X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Changelog: https://code.videolan.org/rist/librist/-/releases/v0.2.9
 Changelog: https://code.videolan.org/rist/librist/-/releases/v0.2.10
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264466
-base-commit: b0fb3f62d04be2d827bbe21135d97ff49c47a0e4
+ pkgs/development/libraries/librist/darwin.patch | 6 ++++--
+ pkgs/development/libraries/librist/default.nix  | 4 ++--
+ 2 files changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/librist/darwin.patch b/pkgs/development/libraries/librist/darwin.patch
+index f9571fd434f7..6a5cc8459a36 100644
+--- a/pkgs/development/libraries/librist/darwin.patch
++++ b/pkgs/development/libraries/librist/darwin.patch
+@@ -1,3 +1,5 @@
++diff --git a/tools/srp_shared.c b/tools/srp_shared.c
++index f782126..23e82a5 100644
+ --- a/tools/srp_shared.c
+ +++ b/tools/srp_shared.c
+ @@ -173,7 +173,11 @@ void user_verifier_lookup(char * username,
+@@ -5,9 +7,9 @@
+  		return;
+  
+ +#if defined(__APPLE__)
+-+	*generation = (buf.st_mtimespec.tv_sec << 32) | buf.st_mtimespec.tv_nsec;
+++	*generation = ((uint64_t)buf.st_mtimespec.tv_sec << 32) | buf.st_mtimespec.tv_nsec;
+ +#else
+- 	*generation = (buf.st_mtim.tv_sec << 32) | buf.st_mtim.tv_nsec;
++ 	*generation = ((uint64_t)buf.st_mtim.tv_sec << 32) | buf.st_mtim.tv_nsec;
+ +#endif
+  #endif
+  
+diff --git a/pkgs/development/libraries/librist/default.nix b/pkgs/development/libraries/librist/default.nix
+index c88353090703..3f56ff324876 100644
+--- a/pkgs/development/libraries/librist/default.nix
++++ b/pkgs/development/libraries/librist/default.nix
+@@ -11,14 +11,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "librist";
+-  version = "0.2.8";
++  version = "0.2.10";
+ 
+   src = fetchFromGitLab {
+     domain = "code.videolan.org";
+     owner = "rist";
+     repo = "librist";
+     rev = "v${version}";
+-    hash = "sha256-E12TS+N47UQapkF6oO0Lx66Z3lHAyP0R4tVnx/uKBwQ=";
++    hash = "sha256-8N4wQXxjNZuNGx/c7WVAV5QS48Bff5G3t11UkihT+K0=";
+   };
+ 
+   patches = [

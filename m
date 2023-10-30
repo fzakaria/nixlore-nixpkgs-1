@@ -1,42 +1,53 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.selenium: fix regression in 4.12.0
-Date: Mon, 30 Oct 2023 15:42:44 +0000
-Message-ID: <264386@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.selenium: fix regressions in 4.12.0
+Date: Mon, 30 Oct 2023 15:42:45 +0000
+Message-ID: <264386.patch.d078fd6c8baf@nixpkgs.nixlore.dev>
+In-Reply-To: <264386@nixpkgs.nixlore.dev>
+References: <264386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264386/commits/d078fd6c8bafaab1611a913fbabe36739a2d1112
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Restores the geckodriver default path, that all nixos tests using
+selenium depend on.
+
+Also applies a fix for an upstream regression discovered in
 https://github.com/NixOS/nixpkgs/pull/260518#issuecomment-1785410436
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264386
-base-commit: 7f11b9b46bf4693acc2d94a04b2b59ea239c4cc2
+ pkgs/development/python-modules/selenium/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/selenium/default.nix b/pkgs/development/python-modules/selenium/default.nix
+index fdb052a47499..6684fe4f6fa3 100644
+--- a/pkgs/development/python-modules/selenium/default.nix
++++ b/pkgs/development/python-modules/selenium/default.nix
+@@ -1,5 +1,6 @@
+ { lib
+ , fetchFromGitHub
++, fetchpatch
+ , buildPythonPackage
+ , certifi
+ , geckodriver
+@@ -26,9 +27,17 @@ buildPythonPackage rec {
+     hash = "sha256-A2lI40bPSIri/0yp6C3aJZBX5p6ON1fWGfJTcul9/2o=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      # Fix CONDA_PREFIX access test; https://github.com/SeleniumHQ/selenium/pull/13071
++      url = "https://github.com/SeleniumHQ/selenium/commit/c158a799eae8d1838abfed08532d7fef6612564c.patch";
++      hash = "sha256-lkKSxDKKXVUvDjUhvacH2n5+65mFbkEIt5+yuRbAo4o=";
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace py/selenium/webdriver/firefox/service.py \
+-      --replace 'DEFAULT_EXECUTABLE_PATH = "geckodriver"' 'DEFAULT_EXECUTABLE_PATH = "${geckodriver}/bin/geckodriver"'
++      --replace 'executable_path: str = None,' 'executable_path="${geckodriver}/bin/geckodriver",'
+   '';
+ 
+   preConfigure = ''

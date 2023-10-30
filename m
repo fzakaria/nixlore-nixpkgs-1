@@ -1,40 +1,62 @@
-From: "edef1c" <edef1c@users.noreply.github.com>
+From: "edef" <edef@edef.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.polars: 0.18.13 -> 0.19.12
-Date: Mon, 30 Oct 2023 14:57:18 +0000
-Message-ID: <264373@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.polars: disable jemalloc initial exec TLS
+Date: Mon, 30 Oct 2023 14:57:19 +0000
+Message-ID: <264373.patch.9c3d82c6efce@nixpkgs.nixlore.dev>
+In-Reply-To: <264373@nixpkgs.nixlore.dev>
+References: <264373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264373/commits/9c3d82c6efce8700fbff1ddf9c644e7360cc4552
 X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Otherwise, loading the polars native library fails:
 
-## Things done
+    > python3 -c 'import polars.polars'
+    /nix/store/hncw7v8djk0vm5asy0jcggia0k60dhdv-python3-3.11.5-env/lib/python3.11/site-packages/polars/utils/build_info.py:5: UserWarning: polars binary missing!
+      from polars.utils.polars_version import get_polars_version
+    Traceback (most recent call last):
+      File "<string>", line 1, in <module>
+    ImportError: /nix/store/gsbfr5ar6bki41qwfz6wbrd59z5p9ciw-jemalloc-5.3.0/lib/libjemalloc.so.2: cannot allocate memory in static TLS block
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Normally, the jemalloc-sys disable_initial_exec_tls Cargo feature
+covers this, but we override jemalloc with our own.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264373
-base-commit: 2a3e5c787282bad03fe143e20021dbc1613e5476
+ pkgs/development/python-modules/polars/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/polars/default.nix b/pkgs/development/python-modules/polars/default.nix
+index ccd6f2b79ba9..6ee8a3818be3 100644
+--- a/pkgs/development/python-modules/polars/default.nix
++++ b/pkgs/development/python-modules/polars/default.nix
+@@ -6,6 +6,7 @@
+ , libiconv
+ , fetchFromGitHub
+ , typing-extensions
++, jemalloc
+ , rust-jemalloc-sys
+ , darwin
+ }:
+@@ -18,6 +19,11 @@ let
+     rev = "refs/tags/py-${version}";
+     hash = "sha256-kV30r2wmswpCUmMRaFsCOeRrlTN5/PU0ogaU2JIHq0E=";
+   };
++  rust-jemalloc-sys' = rust-jemalloc-sys.override {
++    jemalloc = jemalloc.override {
++      disableInitExecTls = true;
++    };
++  };
+ in
+ buildPythonPackage {
+   inherit pname version;
+@@ -51,7 +57,7 @@ buildPythonPackage {
+   nativeBuildInputs = with rustPlatform; [ cargoSetupHook maturinBuildHook ];
+ 
+   buildInputs = [
+-    rust-jemalloc-sys
++    rust-jemalloc-sys'
+   ] ++ lib.optionals stdenv.isDarwin [
+     libiconv
+     darwin.apple_sdk.frameworks.Security

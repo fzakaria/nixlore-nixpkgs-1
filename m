@@ -1,41 +1,21 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "savannidgerinel" <savannidgerinel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] azure-cli: 2.53.0 -> 2.53.1, dependency cleanup
-Date: Mon, 30 Oct 2023 01:23:14 +0000
-Message-ID: <263909.rc1375578408@nixpkgs.nixlore.dev>
-In-Reply-To: <263909.rc1375555263@nixpkgs.nixlore.dev>
-References: <263909@nixpkgs.nixlore.dev> <263909.rc1375555263@nixpkgs.nixlore.dev>
+Subject: Re: 1Password segfaults on startup
+Date: Mon, 30 Oct 2023 01:37:53 +0000
+Message-ID: <263863.c1784343795@nixpkgs.nixlore.dev>
+In-Reply-To: <263863@nixpkgs.nixlore.dev>
+References: <263863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263909#discussion_r1375578408
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263863#issuecomment-1784343795
+X-GitHub-Login: savannidgerinel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/azure-cli/python-packages.nix b/pkgs/tools/admin/azure-cli/python-packages.nix
-> @@ -204,370 +126,50 @@ let
-> [...]
-> -
->        azure-mgmt-eventhub = overrideAzureMgmtPackage super.azure-mgmt-eventhub "10.1.0" "zip"
->          "sha256-MZqhSBkwypvEefhoEWEPsBUFidWYD7qAX6edcBDDSSA=";
->  
-> -      azure-mgmt-keyvault = overrideAzureMgmtPackage super.azure-mgmt-keyvault "10.2.2" "zip"
-> -        "sha256-LG6oMTZepgT87KdJrwCpc4ZYEclUsEAHUitZrxFCkL4=";
-> -
-> -      azure-mgmt-cdn = overrideAzureMgmtPackage super.azure-mgmt-cdn "12.0.0" "zip"
+> > That is very odd. Could you reach out to support with a Diagnostic Report? We're not going to have good ways of analyzing a crash yet, but maybe there are hints in the DR.
+> 
+> How would I generate one of these reports? 🤔
 
-Latest version seems to fail, with the same error, only the 12.0.0 (13.0.0 and 12.1b0 fails) works well according to my tests : 
-```
+After you've started 1Password, go to Settings >> Advanced >> Send Diagnostics
 
-[nix-shell:~/.cache/nixpkgs-review/pr-263909-2/nixpkgs]$ /nix/store/rzl0d84mmdwl18bsi8nl4qrjwj18kci5-python3.11-azure-cli-2.53.1/bin/az self-test
-This command has been deprecated and will be removed in a future release.
-Running CLI self-test.
-
-Loading all commands and arguments...
-Commands loaded OK.
-
-Retrieving all help...
-Help loaded OK.
-
-CLI self-test completed: OK
-```
+This won't include crash dumps, but it will include logs and any stack traces that get into the logs. Engineering may be able to figure something out if the logs show something before the segfault occurs.

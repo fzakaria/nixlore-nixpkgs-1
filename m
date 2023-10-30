@@ -1,40 +1,82 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "Otavio Salvador" <otavio@ossystems.com.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.zcbor: init at 0.7.0
-Date: Mon, 30 Oct 2023 20:32:19 +0000
-Message-ID: <264438@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.zcbor: init at 0.7.0
+Date: Mon, 30 Oct 2023 20:32:20 +0000
+Message-ID: <264438.patch.1646eec3be16@nixpkgs.nixlore.dev>
+In-Reply-To: <264438@nixpkgs.nixlore.dev>
+References: <264438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264438/commits/1646eec3be1687c500b45d7886b9f82008f4f279
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264438
-base-commit: dbb68f0b494f4abac5d493ca57b565471aa8af44
+ .../python-modules/zcbor/default.nix          | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/zcbor/default.nix
+
+diff --git a/pkgs/development/python-modules/zcbor/default.nix b/pkgs/development/python-modules/zcbor/default.nix
+new file mode 100644
+index 000000000000..21d6e7e790ed
+--- /dev/null
++++ b/pkgs/development/python-modules/zcbor/default.nix
+@@ -0,0 +1,42 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++
++# build dependencies
++, setuptools
++
++# dependencies
++, cbor2
++, pyyaml
++, regex
++}:
++
++buildPythonPackage rec {
++  pname = "zcbor";
++  version = "0.7.0";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-0mGp7Hnq8ZNEUx/9eQ6UD9/cOuLl6S5Aif1qNh1+jYA=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  propagatedBuildInputs = [
++    cbor2
++    pyyaml
++    regex
++  ];
++
++  pythonImportsCheck = [ "zcbor" ];
++
++  meta = with lib; {
++    description = "A low footprint CBOR library in the C language (C++ compatible), tailored for use in microcontrollers";
++    homepage = "https://pypi.org/project/zcbor/";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ otavio ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ac62b89f9882..ed2bfc7b20c2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15881,6 +15881,8 @@ self: super: with self; {
+ 
+   zc_lockfile = callPackage ../development/python-modules/zc_lockfile { };
+ 
++  zcbor = callPackage ../development/python-modules/zcbor { };
++
+   zconfig = callPackage ../development/python-modules/zconfig { };
+ 
+   zcs = callPackage ../development/python-modules/zcs { };

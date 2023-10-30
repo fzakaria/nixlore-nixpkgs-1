@@ -1,26 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/hostapd: remove managementFrameProtection in favour of clearer default
-Date: Mon, 30 Oct 2023 13:56:57 +0000
-Message-ID: <263138.c1785258652@nixpkgs.nixlore.dev>
-In-Reply-To: <263138@nixpkgs.nixlore.dev>
-References: <263138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] livebook: add systemd user service and test
+Date: Mon, 30 Oct 2023 15:38:50 +0000
+Message-ID: <263188.c1785487478@nixpkgs.nixlore.dev>
+In-Reply-To: <263188@nixpkgs.nixlore.dev>
+References: <263188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263138#issuecomment-1785258652
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263188#issuecomment-1785487478
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oof, It's quite tricky because the usual functions do not work. You can use `warnings` to emulate the behavior, like:
-```nix
-{
-    warnings =
-      builtins.filter (x: x != null) (
-        flip mapAttrsToList cfg.users (name: user:
-          if user.passwordFile != null then
-            ''The option `users.users."${name}".passwordFile' has been renamed to `users.users."${name}".hashedPasswordFile'.''
-          else null)
-      );
-}
-```
+Im good with the PR as is, im leaving a 24h grace period just in case anyone else has anything to say.

@@ -1,15 +1,15 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] atuin: 16.0.0 -> 17.0.1
-Date: Mon, 30 Oct 2023 17:07:53 +0000
-Message-ID: <263530.c1785681959@nixpkgs.nixlore.dev>
-In-Reply-To: <263530@nixpkgs.nixlore.dev>
-References: <263530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] monophony: init at 2.3.0
+Date: Mon, 30 Oct 2023 17:10:47 +0000
+Message-ID: <263242.c1785686763@nixpkgs.nixlore.dev>
+In-Reply-To: <263242@nixpkgs.nixlore.dev>
+References: <263242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263530#issuecomment-1785681959
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263242#issuecomment-1785686763
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the great Darwin support on this PR. :heart:
+Hmm, im suddenly getting `Playback error: No URI handler implemented for "https".` again, i cant play songs

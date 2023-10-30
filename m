@@ -1,17 +1,27 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test-driver: Use consistent naming and types
-Date: Mon, 30 Oct 2023 19:45:06 +0000
-Message-ID: <263718.c1785924542@nixpkgs.nixlore.dev>
-In-Reply-To: <263718@nixpkgs.nixlore.dev>
-References: <263718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix FreeCAD with Python 3.11
+Date: Mon, 30 Oct 2023 20:38:58 +0000
+Message-ID: <263599.rc1376775251@nixpkgs.nixlore.dev>
+In-Reply-To: <263599.rc1376447457@nixpkgs.nixlore.dev>
+References: <263599@nixpkgs.nixlore.dev> <263599.rc1376447457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263718#issuecomment-1785924542
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263599#discussion_r1376775251
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> However, please do not use `_last_try` instead of `_`. The point of naming the variable `_` in all functions where it is not used is telling "we have to define it to meet the interface but we don't use it so it doesn't get a name".
+> diff --git a/pkgs/applications/graphics/freecad/default.nix b/pkgs/applications/graphics/freecad/default.nix
+> @@ -128,8 +128,14 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +  # Python >=3.11 support initializes using the "isolated" config
+> +  # way which ignores environment variables. As an alternative we
+> +  # could provide all our python packages with the `-P` cli option.
+> +  # As of 2023-10-26 HEAD of the main branch (as well as 0.21)
+> +  # still requires both of these modifications.
+>    preConfigure = ''
+>      sed '/putenv("PYTHONPATH/d' -i src/Main/MainGui.cpp
+> +    sed 's/PyConfig_InitIsolatedConfig/PyConfig_InitPythonConfig/' -i src/Base/Interpreter.cpp
 
-"We have to define it to meet the interface but we don't use it so it gets a name starting with `_`" seems just as valid, Starting the name with an underscore is a common practice to allow users to understand what's being passed, even if it's being ignored, which helps with future changes to the code. Of course, people have different preferences, so I guess this means we have one vote for `_` and one vote for `_last_try` so far.
+I agree that talking to upstream might be a good idea. I just think this is a concious decision here as AFAIK this is a new feature of python 3.11.

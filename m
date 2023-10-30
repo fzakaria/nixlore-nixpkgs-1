@@ -1,27 +1,21 @@
-From: "viktornordling" <viktornordling@users.noreply.github.com>
+From: "ShalokShalom" <ShalokShalom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.prometheus-pandas: init at 0.3.2
-Date: Mon, 30 Oct 2023 10:37:34 +0000
-Message-ID: <264268.rc1375996932@nixpkgs.nixlore.dev>
-In-Reply-To: <264268.rc1375920654@nixpkgs.nixlore.dev>
-References: <264268@nixpkgs.nixlore.dev> <264268.rc1375920654@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: hostsblock
+Date: Mon, 30 Oct 2023 10:38:08 +0000
+Message-ID: <264311.c1784911150@nixpkgs.nixlore.dev>
+In-Reply-To: <264311@nixpkgs.nixlore.dev>
+References: <264311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264268#discussion_r1375996932
-X-GitHub-Login: viktornordling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264311#issuecomment-1784911150
+X-GitHub-Login: ShalokShalom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/prometheus-pandas/default.nix b/pkgs/development/python-modules/prometheus-pandas/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +    doCheck = false;
-> +
-> +    meta = with lib; {
-> +      homepage = "https://github.com/dcoles/prometheus-pandas";
-> +      license = licenses.mit;
-> +      description = "Pandas integration for Prometheus.";
-> +      # makefu is not the real maintainer
-> +      maintainers = with maintainers; [viktornordling];
+Nope, I had no idea I am supposed to. 
+I did move it to the `systemPackages` and ran `nixos-rebuild switch`. 
+It does not find the hostsblock services either. 
 
-Ha yeah sorry, this was a leftover from copy pasta. Literally had the removal of that line in my git diff, but hadn't pushed it. 🤦  Cleaning it up!
+I am used to hblock just working out of the box (on Arch) and that one is still maintained, while hostsblock seems deprecated. 
+
+There, I never needed to configure any systemd services, or anything.

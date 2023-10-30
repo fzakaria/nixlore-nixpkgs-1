@@ -1,60 +1,39 @@
-From: "arcnmx" <git@git.arcn.mx>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] xmrig: add meta.mainProgram
-Date: Mon, 30 Oct 2023 19:17:51 +0000
-Message-ID: <264423.patch.0711d3d69bcc@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] ferdium: 6.5.2 -> 6.6.0
+Date: Mon, 30 Oct 2023 19:17:52 +0000
+Message-ID: <264423.patch.e9ddec5936f9@nixpkgs.nixlore.dev>
 In-Reply-To: <264423@nixpkgs.nixlore.dev>
 References: <264423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264423/commits/0711d3d69bcce0f7f94aeb740716bf9d6bcab507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264423/commits/e9ddec5936f9f8b432668ab99fb1743f3c7e1fd3
 X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #246386
 ---
- nixos/modules/services/misc/xmrig.nix        | 4 ++--
- pkgs/applications/misc/xmrig/default.nix     | 1 +
- pkgs/applications/misc/xmrig/moneroocean.nix | 1 +
- 3 files changed, 4 insertions(+), 2 deletions(-)
+ .../networking/instant-messengers/ferdium/default.nix       | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/misc/xmrig.nix b/nixos/modules/services/misc/xmrig.nix
-index 05e63c773205..f75b47ffeced 100644
---- a/nixos/modules/services/misc/xmrig.nix
-+++ b/nixos/modules/services/misc/xmrig.nix
-@@ -59,8 +59,8 @@ with lib;
-       after = [ "network.target" ];
-       description = "XMRig Mining Software Service";
-       serviceConfig = {
--        ExecStartPre = "${cfg.package}/bin/xmrig --config=${configFile} --dry-run";
--        ExecStart = "${cfg.package}/bin/xmrig --config=${configFile}";
-+        ExecStartPre = "${lib.getExe cfg.package} --config=${configFile} --dry-run";
-+        ExecStart = "${lib.getExe cfg.package} --config=${configFile}";
-         # https://xmrig.com/docs/miner/randomx-optimization-guide/msr
-         # If you use recent XMRig with root privileges (Linux) or admin
-         # privileges (Windows) the miner configure all MSR registers
-diff --git a/pkgs/applications/misc/xmrig/default.nix b/pkgs/applications/misc/xmrig/default.nix
-index 2a6ac97c9c31..d93108bdf584 100644
---- a/pkgs/applications/misc/xmrig/default.nix
-+++ b/pkgs/applications/misc/xmrig/default.nix
-@@ -66,6 +66,7 @@ stdenv.mkDerivation rec {
-     description = "Monero (XMR) CPU miner";
-     homepage = "https://github.com/xmrig/xmrig";
-     license = licenses.gpl3Plus;
-+    mainProgram = "xmrig";
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ kim0 ];
-   };
-diff --git a/pkgs/applications/misc/xmrig/moneroocean.nix b/pkgs/applications/misc/xmrig/moneroocean.nix
-index 99d8225f264a..ba643eb77b45 100644
---- a/pkgs/applications/misc/xmrig/moneroocean.nix
-+++ b/pkgs/applications/misc/xmrig/moneroocean.nix
-@@ -15,6 +15,7 @@ xmrig.overrideAttrs (oldAttrs: rec {
-     description = "A fork of the XMRig CPU miner with support for algorithm switching";
-     homepage = "https://github.com/MoneroOcean/xmrig";
-     license = licenses.gpl3Plus;
-+    mainProgram = "xmrig";
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ j0hax ];
-   };
+diff --git a/pkgs/applications/networking/instant-messengers/ferdium/default.nix b/pkgs/applications/networking/instant-messengers/ferdium/default.nix
+index 2dd3f62cba6a..61a85ae4f7c3 100644
+--- a/pkgs/applications/networking/instant-messengers/ferdium/default.nix
++++ b/pkgs/applications/networking/instant-messengers/ferdium/default.nix
+@@ -6,13 +6,13 @@ let
+     aarch64-linux = "arm64";
+   }."${stdenv.hostPlatform.system}" or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+   hash = {
+-    amd64-linux_hash = "sha256-MmDU6Hn/s4IuTYBLYbz5okzHbx+dPOoKDtMXlLmZjQw=";
+-    arm64-linux_hash = "sha256-m8sygpqWiwWzbHe+n8hfVdYr0YpZNfg1B+/nf5QXoyg=";
++    amd64-linux_hash = "sha256-ZCyAz+XVp2NJVUuMWyv5ubjMaoYBsjPAye/1vO2jv/w=";
++    arm64-linux_hash = "sha256-prdVwEn6eynzjLQ+aw2CS4PJ/JgG4QFKs9WDbzjV5oo=";
+   }."${arch}-linux_hash";
+ in mkFranzDerivation rec {
+   pname = "ferdium";
+   name = "Ferdium";
+-  version = "6.5.2";
++  version = "6.6.0";
+   src = fetchurl {
+     url = "https://github.com/ferdium/ferdium-app/releases/download/v${version}/Ferdium-linux-${version}-${arch}.deb";
+     inherit hash;

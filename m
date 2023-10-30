@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "the-furry-hubofeverything" <the-furry-hubofeverything@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libhugetlbfs: make meta.badPlatforms flat; fix ofborg eval error
-Date: Mon, 30 Oct 2023 04:10:55 +0000
-Message-ID: <264290.merged.1698639055@nixpkgs.nixlore.dev>
-In-Reply-To: <264290@nixpkgs.nixlore.dev>
-References: <264290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender: allow functional declaration within withPackages
+Date: Mon, 30 Oct 2023 04:12:34 +0000
+Message-ID: <264292.c1784448942@nixpkgs.nixlore.dev>
+In-Reply-To: <264292@nixpkgs.nixlore.dev>
+References: <264292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264290
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264292#issuecomment-1784448942
+X-GitHub-Login: the-furry-hubofeverything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55af7f3e2c3ab3011a88e26231ade265e07eb72d.
+That should be everything, mostly the breaking changes part.

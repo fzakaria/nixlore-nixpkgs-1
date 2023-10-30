@@ -1,92 +1,54 @@
-From: "qdlmcfresh" <qdlmcfresh@gmail.com>
+From: "traxys" <traxys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libfprint-2-tod1-elan: init at 0.0.8
-Date: Mon, 30 Oct 2023 17:50:39 +0000
-Message-ID: <264410.patch.f8e7a64bfb8b@nixpkgs.nixlore.dev>
-In-Reply-To: <264410@nixpkgs.nixlore.dev>
-References: <264410@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nominatim: fix issues with package
+Date: Mon, 30 Oct 2023 17:53:46 +0000
+Message-ID: <264411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264410/commits/f8e7a64bfb8bc38af22c5730eb02f138965c95b9
-X-GitHub-Login: qdlmcfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264411
+X-GitHub-Login: traxys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libfprint-2-tod1-elan/default.nix         | 53 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/libraries/libfprint-2-tod1-elan/default.nix
+There are two issues that make the package unusable as is:
+- The python dependencies are not taken into account, giving import errors on launch
+   ```
+   Traceback (most recent call last):
+     File "/home/traxys/Documents/nixpkgs/./result/bin/nominatim", line 9, in <module>
+       from nominatim import cli
+     File "/nix/store/nii59hzhnns46wknvmbhc4ifqflmc2qq-nominatim-4.0.1/lib/nominatim/lib-python/nominatim/cli.py", line 11, in <module>
+       from nominatim.config import Configuration
+     File "/nix/store/nii59hzhnns46wknvmbhc4ifqflmc2qq-nominatim-4.0.1/lib/nominatim/lib-python/nominatim/config.py", line 8, in <module>
+       import yaml
+   ModuleNotFoundError: No module named 'yaml'
+   ```
+- nominatim needs to be built with the same postgres version it will run on. It's a bit dirty to do an override `postgresql_12 = postgresql_another_version`, so this commit adds a `postgres` attribute to be more consistent
 
-diff --git a/pkgs/development/libraries/libfprint-2-tod1-elan/default.nix b/pkgs/development/libraries/libfprint-2-tod1-elan/default.nix
-new file mode 100644
-index 000000000000..3e7253a40175
---- /dev/null
-+++ b/pkgs/development/libraries/libfprint-2-tod1-elan/default.nix
-@@ -0,0 +1,53 @@
-+{ stdenvNoCC
-+, lib
-+, fetchzip
-+, libfprint-tod
-+, openssl
-+, gusb
-+, glib
-+, autoPatchelfHook
-+}:
-+
-+stdenvNoCC.mkDerivation {
-+  pname = "libfprint-2-tod1-elan";
-+  version = "0.0.8";
-+
-+  src = fetchzip {
-+    url = "https://download.lenovo.com/pccbbs/mobiles/r1slf01w.zip";
-+    hash = "sha256-GD/BebPto1fFLgyvpiitt+ngwEtdsnKsvdFNeSmVDmw=";
-+    # .so is in a subzip
-+    postFetch = ''
-+      unpackFile $out/*
-+      rm $out/*.zip
-+      mv * $out/
-+    '';
-+  };
-+
-+  nativeBuildInputs = [ autoPatchelfHook];
-+
-+  buildInputs = [
-+    libfprint-tod
-+    openssl
-+    gusb
-+    glib
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm444 libfprint-2-tod1-elan.so -t "$out/lib/libfprint-2/tod-1/"
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.driverPath = "/lib/libfprint-2/tod-1";
-+
-+  meta = with lib; {
-+    description = "Elan(04f3:0c4b) driver module for libfprint-2-tod Touch OEM Driver";
-+    homepage = "https://support.lenovo.com/us/en/downloads/ds560939-elan-fingerprint-driver-for-ubuntu-2204-thinkpad-e14-gen-4-e15-gen-4";
-+    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-+    license = licenses.unfree;
-+    platforms = [ "x86_64-linux" ];
-+    maintainers = with maintainers; [ qdlmcfresh ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 546e6a6e66d8..b104494c8523 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22768,6 +22768,8 @@ with pkgs;
- 
-   libfprint-2-tod1-vfs0090 = callPackage ../development/libraries/libfprint-2-tod1-vfs0090 { };
- 
-+  libfprint-2-tod1-elan = callPackage ../development/libraries/libfprint-2-tod1-elan { };
-+
-   libfpx = callPackage ../development/libraries/libfpx { };
- 
-   libgadu = callPackage ../development/libraries/libgadu { };
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/264411
+base-commit: 627e84e085abbba8716dd38d6c224dfc11ecf966

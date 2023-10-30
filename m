@@ -1,17 +1,17 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.androidtv: 0.0.72 -> 0.0.73
-Date: Mon, 30 Oct 2023 21:17:42 +0000
-Message-ID: <264393.r1705092333@nixpkgs.nixlore.dev>
-In-Reply-To: <264393@nixpkgs.nixlore.dev>
-References: <264393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] portmaster: init at 1.6.18; nixos/portmaster: init module
+Date: Mon, 30 Oct 2023 21:18:49 +0000
+Message-ID: <264454.c1786062208@nixpkgs.nixlore.dev>
+In-Reply-To: <264454@nixpkgs.nixlore.dev>
+References: <264454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264393#pullrequestreview-1705092333
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264454#issuecomment-1786062208
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-in-distress/3604/79

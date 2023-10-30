@@ -1,19 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/systems: add aarch64-windows
-Date: Mon, 30 Oct 2023 06:55:28 +0000
-Message-ID: <263714.c1784584357@nixpkgs.nixlore.dev>
-In-Reply-To: <263714@nixpkgs.nixlore.dev>
-References: <263714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dendrite: 0.13.3 -> 0.13.4
+Date: Mon, 30 Oct 2023 06:58:53 +0000
+Message-ID: <263693.c1784587943@nixpkgs.nixlore.dev>
+In-Reply-To: <263693@nixpkgs.nixlore.dev>
+References: <263693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263714#issuecomment-1784584357
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263693#issuecomment-1784587943
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is for building UEFI binaries, right?  Just checking.
+Result of `nixpkgs-review pr 263693` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> Building compiler-rt for aarch64-windows is possible and yield a working LLVM cross-compiler to aarch64-windows.
+  1 package built:
 
-Won't LLVM accept `aarch64-unknown-uefi`?
+- dendrite

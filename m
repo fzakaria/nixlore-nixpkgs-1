@@ -1,40 +1,34 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_080/100]_qarte:_4.17.1_=E2=86=92_5.5.0?=
-Date: Mon, 30 Oct 2023 18:39:21 +0000
-Message-ID: <264417.patch.88a11a833892@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] tor-browser: update licenses
+Date: Mon, 30 Oct 2023 18:39:22 +0000
+Message-ID: <264417.patch.b0c338990e84@nixpkgs.nixlore.dev>
 In-Reply-To: <264417@nixpkgs.nixlore.dev>
 References: <264417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264417/commits/88a11a83389232bb305ff0bfb4ec191f38d3b511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264417/commits/b0c338990e843720afb152ce06a939551c90cc80
 X-GitHub-Login: kohrar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 165a43b6d452cc51c3ab64fc1f2b70be139f93c4)
----
- pkgs/applications/video/qarte/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+To match licenses with mullvad-browser.
 
-diff --git a/pkgs/applications/video/qarte/default.nix b/pkgs/applications/video/qarte/default.nix
-index dd2a7dadc2f7..be2ac3c7413c 100644
---- a/pkgs/applications/video/qarte/default.nix
-+++ b/pkgs/applications/video/qarte/default.nix
-@@ -4,12 +4,12 @@ let
-   pythonEnv = python3.withPackages (ps: with ps; [ m3u8 pyqt5_with_qtmultimedia ]);
- in mkDerivation {
-   pname = "qarte";
--  version = "4.17.1";
-+  version = "5.5.0";
- 
-   src = fetchbzr {
--    url = "http://bazaar.launchpad.net/~vincent-vandevyvre/qarte/qarte-4";
--    rev = "74";
--    sha256 = "sha256:18ky9qwfvbifd0xrbmnfm3cm2vyy5jgf9rrca2hby46sjf2745h4";
-+    url = "http://bazaar.launchpad.net/~vincent-vandevyvre/qarte/qarte-5";
-+    rev = "88";
-+    sha256 = "sha256-+Ixe4bWKubH/XBESwmP2NWS8bH0jq611c3MZn7W87Jw=";
+(cherry picked from commit 6bfcf791aae7ff7dfd33e7021f48f6d158a63e31)
+---
+ .../networking/browsers/tor-browser-bundle-bin/default.nix      | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
+index f1d4051ae0dd..e408990e0a02 100644
+--- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
++++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
+@@ -477,7 +477,7 @@ stdenv.mkDerivation rec {
+     # MPL2.0+, GPL+, &c.  While it's not entirely clear whether
+     # the compound is "libre" in a strict sense (some components place certain
+     # restrictions on redistribution), it's free enough for our purposes.
+-    license = licenses.free;
++    license = with licenses; [ mpl20 lgpl21Plus lgpl3Plus free ];
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
    };
- 
-   buildInputs = [ pythonEnv ];
+ })

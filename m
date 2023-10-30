@@ -1,25 +1,28 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_libbap:_2020-11-25_=E2=86=92_2022-07-13?=
-Date: Mon, 30 Oct 2023 09:39:41 +0000
-Message-ID: <263212.rc1375925635@nixpkgs.nixlore.dev>
-In-Reply-To: <263212.patch.af6873dfa196@nixpkgs.nixlore.dev>
-References: <263212@nixpkgs.nixlore.dev> <263212.patch.af6873dfa196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-23.05] imagemagick: 7.1.1-19 -> 7.1.1-21
+Date: Mon, 30 Oct 2023 09:44:37 +0000
+Message-ID: <263344.c1784825473@nixpkgs.nixlore.dev>
+In-Reply-To: <263344@nixpkgs.nixlore.dev>
+References: <263344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263212#discussion_r1375925635
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263344#issuecomment-1784825473
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libbap/default.nix b/pkgs/development/libraries/libbap/default.nix
-> @@ -3,20 +3,15 @@
->  
->  stdenv.mkDerivation {
->    pname = "libbap";
-> -  version = "master-2020-11-25";
-> +  version = "master-2022-07-13";
+Yes I agree that this was merged into 23.05 too fast, sorry about that.
 
-```suggestion
-  version = "unstable-2022-07-13";
-```
+It appears that this failure in 7.1.1-21 is isolated to i686-linux? The same failure happened for other archs in 7.1.1-20, but this was reverted and not merged into 23.05.
+
+Broken 7.1.1-20 update, reverted:
+- https://github.com/NixOS/nixpkgs/pull/260245
+- https://github.com/NixOS/nixpkgs/pull/263099
+- https://github.com/NixOS/nixpkgs/pull/263183
+
+7.1.1-21 update, backported:
+- https://github.com/NixOS/nixpkgs/pull/263198
+- https://github.com/NixOS/nixpkgs/pull/263344
+
+Should we revert this PR #263344 ?

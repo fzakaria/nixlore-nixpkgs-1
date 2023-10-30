@@ -1,42 +1,44 @@
-From: "Charles Hall" <charles@computer.surgery>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gitlab: read `GITLAB_LOG_PATH` in json_logger too
-Date: Mon, 30 Oct 2023 16:38:42 +0000
-Message-ID: <264397.patch.0f39fda22750@nixpkgs.nixlore.dev>
-In-Reply-To: <264397@nixpkgs.nixlore.dev>
-References: <264397@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.geniushub-client: 0.7.0 -> 0.7.1
+Date: Mon, 30 Oct 2023 16:38:46 +0000
+Message-ID: <264398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264397/commits/0f39fda227505346285bc04c8be3e397be48d806
-X-GitHub-Login: CobaltCause
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264398
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../gitlab/remove-hardcoded-locations.patch         | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+Diff: https://github.com/manzanotti/geniushub-client/compare/refs/tags/v0.7.0...v0.7.1
 
-diff --git a/pkgs/applications/version-management/gitlab/remove-hardcoded-locations.patch b/pkgs/applications/version-management/gitlab/remove-hardcoded-locations.patch
-index 53012149be8b..705af23fd613 100644
---- a/pkgs/applications/version-management/gitlab/remove-hardcoded-locations.patch
-+++ b/pkgs/applications/version-management/gitlab/remove-hardcoded-locations.patch
-@@ -120,6 +120,19 @@ index 00d9480334e2..cd8523fe2a90 100644
-      end
-  
-      def strip(key)
-+diff --git a/lib/gitlab/json_logger.rb b/lib/gitlab/json_logger.rb
-+index 7dbedef44ee9..70eaade1846e 100644
-+--- a/lib/gitlab/json_logger.rb
-++++ b/lib/gitlab/json_logger.rb
-+@@ -38,7 +38,7 @@ def cache_key
-+       end
-+ 
-+       def full_log_path
-+-        Rails.root.join("log", file_name)
-++        File.join(ENV["GITLAB_LOG_PATH"], file_name)
-+       end
-+     end
-+ 
- diff --git a/lib/gitlab/logger.rb b/lib/gitlab/logger.rb
- index cc172bb9b858..b702f8461792 100644
- --- a/lib/gitlab/logger.rb
+Changelog: https://github.com/manzanotti/geniushub-client/releases/tag/v0.7.1
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/264398
+base-commit: 1e333439f129c28213380593a53071f0084ab7b0

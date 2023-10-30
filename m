@@ -1,48 +1,22 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/32] dart: Use Nix instead of Pub
-Date: Mon, 30 Oct 2023 11:02:21 +0000
-Message-ID: <263345.c1784951957@nixpkgs.nixlore.dev>
-In-Reply-To: <263345@nixpkgs.nixlore.dev>
-References: <263345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] imagemagick: 7.1.1-19 -> 7.1.1-21
+Date: Mon, 30 Oct 2023 11:33:13 +0000
+Message-ID: <263198.c1784998160@nixpkgs.nixlore.dev>
+In-Reply-To: <263198@nixpkgs.nixlore.dev>
+References: <263198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263345#issuecomment-1784951957
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263198#issuecomment-1784998160
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 263345` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+There seems to be an upstream issue with linux-i686:
+- https://github.com/ImageMagick/ImageMagick/issues/6820
 
-  30 packages built:
+Maybe these commits will fix the problem:
+- https://github.com/ImageMagick/ImageMagick/commit/3a7b915d9a810ce742987b37c935f6ae8b36df10
+- https://github.com/ImageMagick/ImageMagick/commit/8f3c56fabc619c1672865257e5aafe33cbfaaf3e
 
-- dart-sass
-- dart-sass.pubcache
-- discourse
-- discourseAllPlugins
-- domine
-- domine.pubcache
-- expidus.file-manager
-- expidus.file-manager.pubcache
-- firmware-updater
-- firmware-updater.pubcache
-- fluffychat
-- fluffychat.pubcache
-- flutter
-- flutter-unwrapped
-- hover
-- protoc-gen-dart
-- protoc-gen-dart.pubcache
-- python310Packages.nbdev
-- python310Packages.nbdev.dist
-- python311Packages.nbdev
-- python311Packages.nbdev.dist
-- quarto
-- quartoMinimal
-- rstudio
-- rstudio-server
-- rstudioServerWrapper
-- rstudioWrapper
-- shopware-cli
-- yubioath-flutter
-- yubioath-flutter.pubcache
+See https://hydra.nixos.org/build/239665773/nixlog/1/tail

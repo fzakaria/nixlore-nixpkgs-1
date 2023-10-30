@@ -1,38 +1,42 @@
-From: "Julian Stecklina" <js@alien8.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/image: fix documentation build
-Date: Mon, 30 Oct 2023 23:39:53 +0000
-Message-ID: <264475.patch.ea3ca0b1e3a9@nixpkgs.nixlore.dev>
-In-Reply-To: <264475@nixpkgs.nixlore.dev>
-References: <264475@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wyoming-piper: 1.3.2 -> 1.4.0
+Date: Mon, 30 Oct 2023 23:41:43 +0000
+Message-ID: <264476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264475/commits/ea3ca0b1e3a9e9a4be4bbb313fc0343c50d3c90c
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264476
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-literalExpression triggers the following error when building the
-manual:
+https://github.com/rhasspy/wyoming-piper/blob/560927437c72eca4d334ca503d15863f0b42980d/CHANGELOG.md
 
-Cacheable portion of option doc build failed.
-Usually this means that an option attribute that ends up in documentation (eg `default` or `description`) depends on the restricted module arguments `config` or `pkgs`.
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/image/repart.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
-
-diff --git a/nixos/modules/image/repart.nix b/nixos/modules/image/repart.nix
-index e567485c9d34..926791d85701 100644
---- a/nixos/modules/image/repart.nix
-+++ b/nixos/modules/image/repart.nix
-@@ -90,9 +90,7 @@ in
- 
-     package = lib.mkPackageOption pkgs "systemd-repart" {
-       default = "systemd";
--      example = lib.literalExpression ''
--        pkgs.systemdMinimal.override { withCryptsetup = true; }
--      '';
-+      example = "pkgs.systemdMinimal.override { withCryptsetup = true; }";
-     };
- 
-     partitions = lib.mkOption {
+GitHub: https://github.com/NixOS/nixpkgs/pull/264476
+base-commit: b4c72e070bae648bde39f8016bdbe9668fcb42e5

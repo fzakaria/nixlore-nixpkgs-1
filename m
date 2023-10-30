@@ -1,44 +1,112 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <2012gdwu+github@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] omnetpp: init at 6.0.2
-Date: Mon, 30 Oct 2023 21:47:11 +0000
-Message-ID: <264458@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] omnetpp: init at 6.0.2
+Date: Mon, 30 Oct 2023 21:47:12 +0000
+Message-ID: <264458.patch.f78243217c2b@nixpkgs.nixlore.dev>
+In-Reply-To: <264458@nixpkgs.nixlore.dev>
+References: <264458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264458/commits/f78243217c2b00549f5acfad955fde790f52031a
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Attempt at packaging https://github.com/omnetpp/omnetpp.
-
-It builds successfully, but there are a lot of shell scripts that expect various files in $out that are not yet copied...
-
-Resolves #264352
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264458
-base-commit: 63982e51edc485796ec23946a672befef6889833
+ pkgs/by-name/om/omnetpp/package.nix | 87 +++++++++++++++++++++++++++++
+ 1 file changed, 87 insertions(+)
+ create mode 100644 pkgs/by-name/om/omnetpp/package.nix
+
+diff --git a/pkgs/by-name/om/omnetpp/package.nix b/pkgs/by-name/om/omnetpp/package.nix
+new file mode 100644
+index 000000000000..c60d76595847
+--- /dev/null
++++ b/pkgs/by-name/om/omnetpp/package.nix
+@@ -0,0 +1,87 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, autoreconfHook
++, pkg-config
++, bison
++, flex
++, perl
++, python3
++, libsForQt5
++, libxml2
++, zlib
++, webkitgtk
++, gnumake
++, openscenegraph
++}:
++
++let
++  python3-with-packages = python3.withPackages (ps: with ps; [ numpy pandas matplotlib scipy seaborn posix_ipc ]);
++in
++stdenv.mkDerivation rec {
++  pname = "OMNeT++";
++  version = "6.0.2";
++
++  src = fetchFromGitHub {
++    owner = "omnetpp";
++    repo = "omnetpp";
++    rev = "omnetpp-${version}";
++    hash = "sha256-hxjPYu9W+KlJuttCWS7ooxCMIP2CIKZP4+crt47Yhz4=";
++  };
++
++  nativeBuildInputs = [
++    autoreconfHook
++    gnumake
++    pkg-config
++    bison
++    flex
++    perl
++    python3-with-packages
++    libsForQt5.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    libsForQt5.qtbase
++    libxml2
++    zlib
++    webkitgtk
++    openscenegraph
++  ];
++
++  postPatch = ''
++    cp configure.user.dist configure.user
++    source setenv
++    patchShebangs --build src/utils/*
++  '';
++
++  makeFlags = [ "MODE=release" ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/{bin,lib}
++
++    mv lib/* $out/lib/
++
++    cp ${src}/setenv $out/
++    mv bin/* $out/bin/
++    chmod +x $out/setenv
++    cp configure.user Makefile.inc ${src}/Version $out/
++    cp -r ${src}/include $out/
++
++    runHook postInstall
++  '';
++
++  strictDeps = true;
++  enableParallelBuilding = true;
++
++  meta = {
++    homepage = "https://omnetpp.org/";
++    description = "Extensible, modular, component-based C++ simulation library and framework, primarily for building network simulators";
++    changelog = "https://github.com/omnetpp/omnetpp/blob/master/WHATSNEW.md";
++    license = lib.licenses.unfree; # technically, the "Academic Public License"
++    maintainers = with lib.maintainers; [ ];
++    mainProgram = "omnetpp";
++    platforms = lib.platforms.linux;
++  };
++}

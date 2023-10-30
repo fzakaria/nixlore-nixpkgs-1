@@ -1,17 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dave 0.5.0 and mark as unmaintained
-Date: Sun, 29 Oct 2023 23:45:43 +0000
-Message-ID: <262563.r1703082823@nixpkgs.nixlore.dev>
-In-Reply-To: <262563@nixpkgs.nixlore.dev>
-References: <262563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lazymc: init at 0.2.10
+Date: Mon, 30 Oct 2023 00:17:13 +0000
+Message-ID: <263005.c1784288948@nixpkgs.nixlore.dev>
+In-Reply-To: <263005@nixpkgs.nixlore.dev>
+References: <263005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262563#pullrequestreview-1703082823
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263005#issuecomment-1784288948
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2837

@@ -1,40 +1,102 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "Otavio Salvador" <otavio@ossystems.com.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uuu: init at 1.5.125
-Date: Mon, 30 Oct 2023 16:57:08 +0000
-Message-ID: <264402@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uuu: init at 1.5.125
+Date: Mon, 30 Oct 2023 16:57:09 +0000
+Message-ID: <264402.patch.c3d5929b802a@nixpkgs.nixlore.dev>
+In-Reply-To: <264402@nixpkgs.nixlore.dev>
+References: <264402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264402/commits/c3d5929b802aa58f811f5e94e0a5614e306416dc
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264402
-base-commit: 09e42015ad181544002167a3dc2e92dca116478b
+ pkgs/by-name/uu/uuu/completion.bash |  4 ++
+ pkgs/by-name/uu/uuu/package.nix     | 64 +++++++++++++++++++++++++++++
+ 2 files changed, 68 insertions(+)
+ create mode 100644 pkgs/by-name/uu/uuu/completion.bash
+ create mode 100755 pkgs/by-name/uu/uuu/package.nix
+
+diff --git a/pkgs/by-name/uu/uuu/completion.bash b/pkgs/by-name/uu/uuu/completion.bash
+new file mode 100644
+index 000000000000..702fe98333cf
+--- /dev/null
++++ b/pkgs/by-name/uu/uuu/completion.bash
+@@ -0,0 +1,4 @@
++_uuu_autocomplete() {
++    COMPREPLY=($(uuu $1 $2 $3))
++}
++complete -o nospace -F _uuu_autocomplete  uuu
+diff --git a/pkgs/by-name/uu/uuu/package.nix b/pkgs/by-name/uu/uuu/package.nix
+new file mode 100755
+index 000000000000..831119e1d471
+--- /dev/null
++++ b/pkgs/by-name/uu/uuu/package.nix
+@@ -0,0 +1,64 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, nix-update-script
++
++, cmake
++, installShellFiles
++, pkg-config
++
++, bzip2
++, libusb1
++, openssl
++, zlib
++, zstd
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "uuu";
++  version = "1.5.125";
++
++  src = fetchFromGitHub {
++    owner = "nxp-imx";
++    repo = "mfgtools";
++    rev = "uuu_${finalAttrs.version}";
++    hash = "sha256-f9Nt303xXZzLSu3GtOEpyaL91WVFUmKO7mxi8UNX3go=";
++  };
++
++  passthru.updateScript = nix-update-script { };
++
++  nativeBuildInputs = [
++    cmake
++    installShellFiles
++    pkg-config
++  ];
++
++  buildInputs = [
++    bzip2
++    libusb1
++    openssl
++    zlib
++    zstd
++  ];
++
++  postPatch = ''
++    # Avoid the need of calling Git during the build.
++    echo "uuu_${finalAttrs.version}" > .tarball-version
++  '';
++
++  postInstall = ''
++    installShellCompletion --bash --name uuu.bash ${./completion.bash}
++
++    mkdir -p $out/lib/udev/rules.d
++    cat <($out/bin/uuu -udev) > $out/lib/udev/rules.d/70-uuu.rules
++  '';
++
++  meta = with lib; {
++    description = "Freescale/NXP I.MX Chip image deploy tools";
++    homepage = "https://github.com/nxp-imx/mfgtools";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ otavio ];
++    mainProgram = "uuu";
++    platforms = platforms.all;
++  };
++})

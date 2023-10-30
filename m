@@ -1,15 +1,18 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.libusb1: 3.0.0 -> 3.1.0
-Date: Mon, 30 Oct 2023 22:36:18 +0000
-Message-ID: <264278.merged.1698705378@nixpkgs.nixlore.dev>
-In-Reply-To: <264278@nixpkgs.nixlore.dev>
-References: <264278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nominatim: fix issues with package
+Date: Mon, 30 Oct 2023 22:47:32 +0000
+Message-ID: <264411.c1786165795@nixpkgs.nixlore.dev>
+In-Reply-To: <264411@nixpkgs.nixlore.dev>
+References: <264411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264278
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264411#issuecomment-1786165795
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19b031cbd5cd1a31967f9d8b29a5cddfe50eb64d.
+> nominatim needs to be built with the same postgres version it will run on.
+
+I think this is only true when using the legacy (non-ICU) tokenizer?
+I don't mind the change tbh, I only use the ICU tokenizer :slightly_smiling_face:

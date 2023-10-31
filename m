@@ -1,13 +1,13 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "the-furry-hubofeverything" <the-furry-hubofeverything@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] blender: allow functional declaration within withPackages
-Date: Tue, 31 Oct 2023 22:22:23 +0000
-Message-ID: <264292.rc1378217618@nixpkgs.nixlore.dev>
+Date: Tue, 31 Oct 2023 22:24:50 +0000
+Message-ID: <264292.rc1378219039@nixpkgs.nixlore.dev>
 In-Reply-To: <264292.rc1378193847@nixpkgs.nixlore.dev>
 References: <264292@nixpkgs.nixlore.dev> <264292.rc1378193847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264292#discussion_r1378217618
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264292#discussion_r1378219039
+X-GitHub-Login: the-furry-hubofeverything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  }:
 > +{ name ? "wrapped" }:
 
-> Is this actually useful? I feel like moving it to `overrideAttrs` is fine, if people really really want this behavior for some reason.
-
-It's for the suffix of some stuff like desktop items so when installing it differentiate between each wrapper generated. As far as I remember.
+I'm going to sweep everything under `pname`

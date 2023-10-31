@@ -1,42 +1,37 @@
-From: "kjeremy" <kjeremy@users.noreply.github.com>
+From: "Jeremy Kolb" <kjeremy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] open-vm-tools: Fix CVE-2023-34059
-Date: Tue, 31 Oct 2023 15:14:07 +0000
-Message-ID: <264603@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] open-vm-tools: Fix CVE-2023-34059
+Date: Tue, 31 Oct 2023 15:14:08 +0000
+Message-ID: <264603.patch.c873b918f2af@nixpkgs.nixlore.dev>
+In-Reply-To: <264603@nixpkgs.nixlore.dev>
+References: <264603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264603/commits/c873b918f2af2c30691de4c9da1ce0fe25ecddf6
 X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 https://github.com/vmware/open-vm-tools/blob/CVE-2023-34059.patch/README.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264603
-base-commit: fe74d948b59f71ac2c535d795b0d56b0dec0d0ff
+ pkgs/applications/virtualization/open-vm-tools/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/applications/virtualization/open-vm-tools/default.nix b/pkgs/applications/virtualization/open-vm-tools/default.nix
+index 102d0bffc89c..66470cd70077 100644
+--- a/pkgs/applications/virtualization/open-vm-tools/default.nix
++++ b/pkgs/applications/virtualization/open-vm-tools/default.nix
+@@ -98,6 +98,13 @@ stdenv.mkDerivation rec {
+       hash = "sha256-KC99LzGcWTXUhtOLQ6UbqxGJ+0Uj4QLWyuRYeGle3a4=";
+       stripLen = 1;
+     })
++
++    (fetchpatch {
++      name = "CVE-2023-34059";
++      url = "https://raw.githubusercontent.com/vmware/open-vm-tools/CVE-2023-34059.patch/CVE-2023-34059.patch";
++      hash = "sha256-RMQh1DyVdNlHbhUb9oGGUX0a2r6fUWN5urr0HlMlm2c=";
++      stripLen = 1;
++    })
+   ];
+ 
+   postPatch = ''

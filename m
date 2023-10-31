@@ -1,42 +1,78 @@
-From: "adtya" <adtya@users.noreply.github.com>
+From: "Adithya Nair" <adtya@adtya.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] smc-chilanka: init at 1.7
-Date: Tue, 31 Oct 2023 09:43:25 +0000
-Message-ID: <264555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] smc-chilanka: init at 1.7
+Date: Tue, 31 Oct 2023 09:43:26 +0000
+Message-ID: <264555.patch.e690006ede3a@nixpkgs.nixlore.dev>
+In-Reply-To: <264555@nixpkgs.nixlore.dev>
+References: <264555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264555/commits/e690006ede3afabff0835331fd9000464116a652
 X-GitHub-Login: adtya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adding the Chilanka Font from Swanthanthra Malayalam Computing, https://smc.org.in/fonts/chilanka
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264555
-base-commit: 33576fdfce2d11204067d6cfa99a2f990ef2169a
+ pkgs/data/fonts/smc-chilanka/default.nix | 39 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/data/fonts/smc-chilanka/default.nix
+
+diff --git a/pkgs/data/fonts/smc-chilanka/default.nix b/pkgs/data/fonts/smc-chilanka/default.nix
+new file mode 100644
+index 000000000000..f5e5ee2cb5d8
+--- /dev/null
++++ b/pkgs/data/fonts/smc-chilanka/default.nix
+@@ -0,0 +1,39 @@
++{ lib, stdenvNoCC, fetchFromGitLab, python3Packages, gnumake, truetype ? false }:
++
++stdenvNoCC.mkDerivation rec {
++  pname = "chilanka";
++  version = "1.7";
++
++  src = fetchFromGitLab {
++    group = "smc";
++    owner = "fonts";
++    repo = "chilanka";
++    rev = "Version${version}";
++    hash = "sha256-VvotRUQks8vUqJOcYHqy6cuwaAKYg4OqtiAjaBIdBRk=";
++  };
++
++  nativeBuildInputs = [ gnumake python3Packages.fontmake ];
++
++  buildFlags = [ "otf" ] ++ lib.optional truetype "ttf";
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm444 -t $out/share/fonts/opentype build/*.otf
++    ${lib.optionalString truetype "install -Dm444 -t $out/share/fonts/truetype build/*.ttf"}
++
++    install -Dm444 -t $out/etc/fonts/conf.d *.conf
++
++    install -Dm644 -t $out/share/doc/${pname}-${version} OFL.txt FONTLOG.md
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    homepage = "https://smc.org.in/fonts/chilanka";
++    description = "Chilanka Malayalam Typeface";
++    license = licenses.ofl;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ adtya ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8a8bffa5c7bf..4dd407b70b59 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30027,6 +30027,8 @@ with pkgs;
+ 
+   siji = callPackage ../data/fonts/siji { };
+ 
++  smc-chilanka = callPackage ../data/fonts/smc-chilanka { };
++
+   sound-theme-freedesktop = callPackage ../data/misc/sound-theme-freedesktop { };
+ 
+   source-code-pro = callPackage ../data/fonts/source-code-pro { };

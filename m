@@ -1,15 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Invalid channels added to root channels list
-Date: Tue, 31 Oct 2023 17:42:08 +0000
-Message-ID: <264602.closed.1698774128@nixpkgs.nixlore.dev>
-In-Reply-To: <264602@nixpkgs.nixlore.dev>
-References: <264602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: NVCC aarch64 intrinsics are unsupported
+Date: Tue, 31 Oct 2023 17:54:06 +0000
+Message-ID: <264599.c1787708543@nixpkgs.nixlore.dev>
+In-Reply-To: <264599@nixpkgs.nixlore.dev>
+References: <264599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264602
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264599#issuecomment-1787708543
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@ofborg build python3Minimal

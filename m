@@ -1,20 +1,17 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] menulibre: init at 2.2.3
-Date: Tue, 31 Oct 2023 13:40:17 +0000
-Message-ID: <264513.c1787242092@nixpkgs.nixlore.dev>
+Date: Tue, 31 Oct 2023 13:49:00 +0000
+Message-ID: <264513.c1787257773@nixpkgs.nixlore.dev>
 In-Reply-To: <264513@nixpkgs.nixlore.dev>
 References: <264513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264513#issuecomment-1787242092
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264513#issuecomment-1787257773
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 264513` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  2 packages built:
-
-- menulibre
-- menulibre.dist
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2850

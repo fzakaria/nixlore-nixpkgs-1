@@ -1,15 +1,23 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "vtuan10" <vtuan10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vcsi: 7.0.13 -> 7.0.16
-Date: Tue, 31 Oct 2023 12:05:26 +0000
-Message-ID: <263997.merged.1698753926@nixpkgs.nixlore.dev>
-In-Reply-To: <263997@nixpkgs.nixlore.dev>
-References: <263997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klipper-firmware: use gcc-arm-embedded-11
+Date: Tue, 31 Oct 2023 12:45:22 +0000
+Message-ID: <263813.rc1377531547@nixpkgs.nixlore.dev>
+In-Reply-To: <263813.rc1375445591@nixpkgs.nixlore.dev>
+References: <263813@nixpkgs.nixlore.dev> <263813.rc1375445591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263997
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263813#discussion_r1377531547
+X-GitHub-Login: vtuan10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c8817a5e25af57f4ba58d12cb1342adcc405d4d.
+> diff --git a/pkgs/servers/klipper/klipper-firmware.nix b/pkgs/servers/klipper/klipper-firmware.nix
+> @@ -7,7 +7,7 @@
+>  , libusb1
+>  , wxGTK32
+>  , python3
+> -, gcc-arm-embedded
+> +, gcc-arm-embedded-11
+
+Yeah makes more sense. Updated it

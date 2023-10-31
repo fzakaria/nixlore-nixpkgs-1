@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thud: 0.3.0 -> 0.3.1
-Date: Tue, 31 Oct 2023 19:21:20 +0000
-Message-ID: <264258.merged.1698780080@nixpkgs.nixlore.dev>
-In-Reply-To: <264258@nixpkgs.nixlore.dev>
-References: <264258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] memtree: init at unstable-2023-11-04
+Date: Tue, 31 Oct 2023 19:36:11 +0000
+Message-ID: <264471.c1787914010@nixpkgs.nixlore.dev>
+In-Reply-To: <264471@nixpkgs.nixlore.dev>
+References: <264471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264258
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264471#issuecomment-1787914010
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea7d2a1d48f598bfa0a5964d7c548ab411c86dab.
+Updated to include a bugfix I just pushed upstream

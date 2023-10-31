@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.hahomematic: 2023.10.13 -> 2023.10.14
-Date: Tue, 31 Oct 2023 21:30:48 +0000
-Message-ID: <264673@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.hahomematic: 2023.10.13 -> 2023.10.14
+Date: Tue, 31 Oct 2023 21:30:49 +0000
+Message-ID: <264673.patch.5e6994ea37b7@nixpkgs.nixlore.dev>
+In-Reply-To: <264673@nixpkgs.nixlore.dev>
+References: <264673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264673/commits/5e6994ea37b7839977fa4d7de6722e0794b09594
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,32 +15,29 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/danielperna84/hahomematic/compare/refs/tags/2023.10.13...2023.10.14
 
 Changelog: https://github.com/danielperna84/hahomematic/releases/tag/2023.10.14
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264673
-base-commit: 4bd96bdbc5a15794694c30b7154ccc0600529202
+ pkgs/development/python-modules/hahomematic/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/hahomematic/default.nix b/pkgs/development/python-modules/hahomematic/default.nix
+index 77d57a0a500b..f77caa08bdad 100644
+--- a/pkgs/development/python-modules/hahomematic/default.nix
++++ b/pkgs/development/python-modules/hahomematic/default.nix
+@@ -18,7 +18,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "hahomematic";
+-  version = "2023.10.13";
++  version = "2023.10.14";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.11";
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+     owner = "danielperna84";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-7zJhdFgEP/QSX78XMt+dxt0x7gUj011LHGi/+grPux0=";
++    hash = "sha256-P3JDXoxDfolgHN4dgHJqojWbWb88vbvgYhYv2B/myKY=";
+   };
+ 
+   postPatch = ''

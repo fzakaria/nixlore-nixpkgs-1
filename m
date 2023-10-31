@@ -1,15 +1,17 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad_1_6: 1.6.2 -> 1.6.3
-Date: Tue, 31 Oct 2023 21:36:02 +0000
-Message-ID: <264666.merged.1698788162@nixpkgs.nixlore.dev>
-In-Reply-To: <264666@nixpkgs.nixlore.dev>
-References: <264666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CONTRIBUTING: offer clearer guidelines about blocker vs. non-blocker issues
+Date: Tue, 31 Oct 2023 21:38:53 +0000
+Message-ID: <264651.c1788073400@nixpkgs.nixlore.dev>
+In-Reply-To: <264651@nixpkgs.nixlore.dev>
+References: <264651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264666
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264651#issuecomment-1788073400
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 938bc8e379f9c64ae59c8b65125a02e3c055bc25.
+> don't want to increase the scope of this PR, but how about something like [conventionalcomments.org](https://conventionalcomments.org/) ? so that suggestions during review are very obviously different from requests
+
+I'm okay with mentioning as an example.

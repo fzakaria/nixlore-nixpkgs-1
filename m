@@ -1,17 +1,15 @@
-From: "ShalokShalom" <ShalokShalom@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Window Buttons: kdecorations missing
-Date: Tue, 31 Oct 2023 09:28:13 +0000
-Message-ID: <264489.c1786830208@nixpkgs.nixlore.dev>
-In-Reply-To: <264489@nixpkgs.nixlore.dev>
-References: <264489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.50.1 -> 1.52.0
+Date: Tue, 31 Oct 2023 09:43:21 +0000
+Message-ID: <264449.c1786858939@nixpkgs.nixlore.dev>
+In-Reply-To: <264449@nixpkgs.nixlore.dev>
+References: <264449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264489#issuecomment-1786830208
-X-GitHub-Login: ShalokShalom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264449#issuecomment-1786858939
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is, how appletdecoration is implemented. 
-
-P.S: I do get the same error with the version from the KDE widget store (the inbuild one from Plasma itself, that you reach with the "Get new Stuff" button)
+Seems to build fine on ofborg.

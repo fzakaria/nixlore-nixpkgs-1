@@ -1,15 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] uiua: 0.0.23 -> 0.0.25
-Date: Tue, 31 Oct 2023 13:39:04 +0000
-Message-ID: <264469.merged.1698759544@nixpkgs.nixlore.dev>
-In-Reply-To: <264469@nixpkgs.nixlore.dev>
-References: <264469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] menulibre: init at 2.2.3
+Date: Tue, 31 Oct 2023 13:40:17 +0000
+Message-ID: <264513.c1787242092@nixpkgs.nixlore.dev>
+In-Reply-To: <264513@nixpkgs.nixlore.dev>
+References: <264513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264469
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264513#issuecomment-1787242092
+X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1a105f7038608063ffeac33e18948323714afc0.
+Result of `nixpkgs-review pr 264513` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- menulibre
+- menulibre.dist

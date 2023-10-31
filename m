@@ -1,56 +1,42 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] c0: unstable-2022-10-25 -> unstable-2023-09-05
-Date: Tue, 31 Oct 2023 04:27:38 +0000
-Message-ID: <264516.patch.99835e7d6b21@nixpkgs.nixlore.dev>
-In-Reply-To: <264516@nixpkgs.nixlore.dev>
-References: <264516@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] niri: Init at unstable-2023-10-31
+Date: Tue, 31 Oct 2023 04:28:55 +0000
+Message-ID: <264517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264516/commits/99835e7d6b212c7eb682ee4b026bcac68fbcc601
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264517
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://bitbucket.org/c0-lang/c0/branches/compare/608f97eef5d81bb85963d66f955730dd93996f67%0D7ef3bc9ca232ec41936e93ec8957051e48cacfba#diff
----
- pkgs/development/compilers/c0/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/compilers/c0/default.nix b/pkgs/development/compilers/c0/default.nix
-index 9722d466ae28..179326cfeb83 100644
---- a/pkgs/development/compilers/c0/default.nix
-+++ b/pkgs/development/compilers/c0/default.nix
-@@ -10,17 +10,18 @@
- , libpng
- , ncurses
- , readline
-+, unstableGitUpdater
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "c0";
--  version = "unstable-2022-10-25";
-+  version = "unstable-2023-09-05";
- 
-   src = fetchFromBitbucket {
-     owner = "c0-lang";
-     repo = "c0";
--    rev = "7ef3bc9ca232ec41936e93ec8957051e48cacfba";
--    sha256 = "sha256-uahF8fOp2ZJE8EhZke46sbPmN0MNHzsLkU4EXkV710U=";
-+    rev = "608f97eef5d81bb85963d66f955730dd93996f67";
-+    hash = "sha256-lRIEtclx+NKxAO72nsvnxVeEGCEe6glC6w8MXh1HEwY=";
-   };
- 
-   patches = [
-@@ -67,6 +68,10 @@ stdenv.mkDerivation rec {
-     mv $out/c0-mode/ $out/share/emacs/site-lisp/
-   '';
- 
-+  passthru.updateScript = unstableGitUpdater {
-+    url = "https://bitbucket.org/c0-lang/c0.git";
-+  };
-+
-   meta = with lib; {
-     description = "A small safe subset of the C programming language, augmented with contracts";
-     homepage = "https://c0.cs.cmu.edu/";
+Closes #262804
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/264517
+base-commit: d36ef80a8f97344f1f1d581e55b3d1ba720c9a59

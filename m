@@ -1,36 +1,19 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "potjesoep" <potjesoep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] hdf4: fix build with clang 16
-Date: Tue, 31 Oct 2023 23:35:38 +0000
-Message-ID: <264692.patch.d5f9e4c783c3@nixpkgs.nixlore.dev>
-In-Reply-To: <264692@nixpkgs.nixlore.dev>
-References: <264692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11: 530.41.03 -> 545.29.02
+Date: Tue, 31 Oct 2023 23:36:35 +0000
+Message-ID: <264614.c1788177563@nixpkgs.nixlore.dev>
+In-Reply-To: <264614@nixpkgs.nixlore.dev>
+References: <264614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264692/commits/d5f9e4c783c36ebba13b66a26ca0ee3696cf026a
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264614#issuecomment-1788177563
+X-GitHub-Login: potjesoep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/hdf4/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+> nvidia just released the kernel module as `545.29.03`, I'll check back in a few hours to see if the release version superposition has collapsed. 😛
 
-diff --git a/pkgs/tools/misc/hdf4/default.nix b/pkgs/tools/misc/hdf4/default.nix
-index b6577a17bb19..2636cb71717b 100644
---- a/pkgs/tools/misc/hdf4/default.nix
-+++ b/pkgs/tools/misc/hdf4/default.nix
-@@ -95,6 +95,13 @@ stdenv.mkDerivation rec {
-   else [ "-DHDF4_BUILD_FORTRAN=OFF" ]
-   );
- 
-+  env = lib.optionalAttrs stdenv.cc.isClang {
-+    NIX_CFLAGS_COMPILE = toString [
-+      "-Wno-error=implicit-function-declaration"
-+      "-Wno-error=implicit-int"
-+    ];
-+  };
-+
-   doCheck = true;
- 
-   excludedTests = lib.optionals stdenv.isDarwin [
+https://github.com/NVIDIA/open-gpu-kernel-modules/commit/a2f89d6b590cb9ff631b218fb0694a3da5191373
+
+looks like it just collapsed (i happened to be checking it because i was wondering about the version discrepency and noticed they made a new commit with 545.29.02 again)

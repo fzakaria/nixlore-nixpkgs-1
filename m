@@ -1,31 +1,42 @@
-From: "ckie" <git-525ff67@ckie.dev>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] CODEOWNERS: add ckiee to libconfig format
-Date: Tue, 31 Oct 2023 18:27:59 +0000
-Message-ID: <264638.patch.3eaa06f86f24@nixpkgs.nixlore.dev>
-In-Reply-To: <264638@nixpkgs.nixlore.dev>
-References: <264638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] consul: 1.16.1 -> 1.16.3
+Date: Tue, 31 Oct 2023 18:30:17 +0000
+Message-ID: <264639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264638/commits/3eaa06f86f24de3d5e50733f09f549b7e24c76fb
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264639
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/CODEOWNERS | 2 ++
- 1 file changed, 2 insertions(+)
+Diff: https://github.com/hashicorp/consul/compare/v1.16.1...v1.16.3
 
-diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index a206164d6685..f8278d1cbe48 100644
---- a/.github/CODEOWNERS
-+++ b/.github/CODEOWNERS
-@@ -48,6 +48,8 @@
- /pkgs/build-support/setup-hooks/auto-patchelf.sh @layus
- /pkgs/build-support/setup-hooks/auto-patchelf.py @layus
- /pkgs/pkgs-lib                                   @infinisil
-+## Format generators/serializers
-+/pkgs/pkgs-lib/formats/libconfig                 @ckiee
- 
- # pkgs/by-name
- /pkgs/test/nixpkgs-check-by-name @infinisil
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/264639
+base-commit: 09e42015ad181544002167a3dc2e92dca116478b

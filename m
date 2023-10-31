@@ -1,22 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nvme-cli: fix eval
-Date: Tue, 31 Oct 2023 08:20:17 +0000
-Message-ID: <264224.rc1377205510@nixpkgs.nixlore.dev>
-In-Reply-To: <264224.rc1375828047@nixpkgs.nixlore.dev>
-References: <264224@nixpkgs.nixlore.dev> <264224.rc1375828047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libhugetlbfs: mark supported on aarch64
+Date: Tue, 31 Oct 2023 08:21:11 +0000
+Message-ID: <264539.r1705686410@nixpkgs.nixlore.dev>
+In-Reply-To: <264539@nixpkgs.nixlore.dev>
+References: <264539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264224#discussion_r1377205510
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264539#pullrequestreview-1705686410
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libhugetlbfs/default.nix b/pkgs/development/libraries/libhugetlbfs/default.nix
-> @@ -40,10 +40,14 @@ stdenv.mkDerivation rec {
->    installTargets = [ "install" "install-docs" ];
->  
->    meta = with lib; {
-> -    broken = (stdenv.isLinux && stdenv.isAarch64);
+Approved.
 
-https://github.com/NixOS/nixpkgs/pull/264539
+Reviewed-by: K900 <K900@users.noreply.github.com>

@@ -1,17 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-icons: init at unstable-2023-08-30
-Date: Tue, 31 Oct 2023 15:12:22 +0000
-Message-ID: <264225.r1706575992@nixpkgs.nixlore.dev>
-In-Reply-To: <264225@nixpkgs.nixlore.dev>
-References: <264225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thud: 0.3.0 -> 0.3.1
+Date: Tue, 31 Oct 2023 15:19:59 +0000
+Message-ID: <264258.rc1377764937@nixpkgs.nixlore.dev>
+In-Reply-To: <264258.rc1377751825@nixpkgs.nixlore.dev>
+References: <264258@nixpkgs.nixlore.dev> <264258.rc1377751825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264225#pullrequestreview-1706575992
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264258#discussion_r1377764937
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/th/thud/package.nix b/pkgs/by-name/th/thud/package.nix
+> @@ -25,14 +26,16 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> -      --fish <(cat completions/thud.fish) \
+> -      --zsh <(cat completions/_thud)
+> +      --bash <(cat target/completions/thud.bash) \
+> +      --fish <(cat target/completions/thud.fish) \
+> +      --zsh <(cat target/completions/_thud)
+>    '';
+> 
+> +  passthru.updateScript = nix-update-script { };
 
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+Fixed

@@ -1,19 +1,15 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "kjeremy" <kjeremy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Documentation for the builders (renamed: build helpers)
-Date: Tue, 31 Oct 2023 11:17:34 +0000
-Message-ID: <262648.r1706047480@nixpkgs.nixlore.dev>
-In-Reply-To: <262648@nixpkgs.nixlore.dev>
-References: <262648@nixpkgs.nixlore.dev>
+Subject: Re: makeRustPlatform prevents cargo*Hook from being spliced
+Date: Tue, 31 Oct 2023 13:03:59 +0000
+Message-ID: <263019.c1787179352@nixpkgs.nixlore.dev>
+In-Reply-To: <263019@nixpkgs.nixlore.dev>
+References: <263019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262648#pullrequestreview-1706047480
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263019#issuecomment-1787179352
+X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-This has seen quite a bit of work now, and it's a very strong improvement over the previous state of affairs.
-
-Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>
+@amjoseph-nixpkgs Is there a plan to solve this? I can't seem to work around the `python.cryptography` issue.

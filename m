@@ -1,44 +1,46 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ci: automatically maintain PR approval labels via a GH action
-Date: Tue, 31 Oct 2023 17:39:53 +0000
-Message-ID: <264633@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ci: automatically maintain PR approval labels via a GH action
+Date: Tue, 31 Oct 2023 17:39:54 +0000
+Message-ID: <264633.patch.7fe2ded06a8b@nixpkgs.nixlore.dev>
+In-Reply-To: <264633@nixpkgs.nixlore.dev>
+References: <264633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264633/commits/7fe2ded06a8b7d9f137e3b15000e7a2206f843b5
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Replaces the bot currently running as my personal account. This is the same codebase, so there should be no major change in behavior.
-
-Not fully tested end-to-end since it's kinda difficult to do so with GH actions, but tested as well as I could on my own nixpkgs fork.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Replaces the bot currently running as my personal account. This is the
+same codebase, so there should be no major change in behavior.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264633
-base-commit: 627e84e085abbba8716dd38d6c224dfc11ecf966
+ .github/workflows/label-approved.yml | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+ create mode 100644 .github/workflows/label-approved.yml
+
+diff --git a/.github/workflows/label-approved.yml b/.github/workflows/label-approved.yml
+new file mode 100644
+index 000000000000..0602b21fa2d2
+--- /dev/null
++++ b/.github/workflows/label-approved.yml
+@@ -0,0 +1,19 @@
++name: Update Pull Request Approval Labels
++on:
++  pull_request_review:
++  pull_request:
++    types: [synchronize]
++
++permissions:
++  issues: write
++  pull-requests: write
++
++jobs:
++  label-approved:
++    runs-on: ubuntu-latest
++    if: "github.repository_owner == 'NixOS'"
++    steps:
++      - uses: nix-community/label-approved@v1
++        with:
++          github_token: ${{ secrets.GITHUB_TOKEN }}
++          pr_number: ${{ github.event.pull_request.number || github.event.number }}

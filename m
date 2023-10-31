@@ -1,55 +1,60 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] qt6.qtwebengine: fix QtWebEngine build crash
-Date: Tue, 31 Oct 2023 02:28:20 +0000
-Message-ID: <264497.patch.1c1ce083f7d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] stdenvAdapters.overrideSDK: override xcodebuild to use the requested SDK
+Date: Tue, 31 Oct 2023 02:28:21 +0000
+Message-ID: <264497.patch.3440df992e8a@nixpkgs.nixlore.dev>
 In-Reply-To: <264497@nixpkgs.nixlore.dev>
 References: <264497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264497/commits/1c1ce083f7d97e72dc11e8a127091f2f9ddebd7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264497/commits/3440df992e8ae2ae592b4359064765811e1ad2bd
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-QtWebEngine tries to build with clang 14, which links libc++ 14, but the
-top-level libc++ on Dariwn is libc++ 16. This results in a crash during
-the build, which is fixed by building with the default stdenv.
 ---
- pkgs/development/libraries/qt-6/default.nix             | 2 +-
- pkgs/development/libraries/qt-6/modules/qtwebengine.nix | 2 --
- 2 files changed, 1 insertion(+), 3 deletions(-)
+ pkgs/stdenv/adapters.nix | 23 ++++++++++++++++++++++-
+ 1 file changed, 22 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/qt-6/default.nix b/pkgs/development/libraries/qt-6/default.nix
-index 6629f618a2e6..3372797051ab 100644
---- a/pkgs/development/libraries/qt-6/default.nix
-+++ b/pkgs/development/libraries/qt-6/default.nix
-@@ -141,7 +141,7 @@ let
-       qtwebchannel = callPackage ./modules/qtwebchannel.nix { };
-       qtwebengine = callPackage ./modules/qtwebengine.nix {
-         inherit (darwin) bootstrap_cmds cctools xnu;
--        inherit (darwin.apple_sdk_11_0) libpm libunwind llvmPackages_14;
-+        inherit (darwin.apple_sdk_11_0) libpm libunwind;
-         inherit (darwin.apple_sdk_11_0.libs) sandbox;
-         inherit (darwin.apple_sdk_11_0.frameworks)
-           AGL AVFoundation Accelerate Cocoa CoreLocation CoreML ForceFeedback
-diff --git a/pkgs/development/libraries/qt-6/modules/qtwebengine.nix b/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
-index 8670fba6bb2a..4b4172897e08 100644
---- a/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
-@@ -60,7 +60,6 @@
- , mesa
- , enableProprietaryCodecs ? true
-   # darwin
--, llvmPackages_14
- , bootstrap_cmds
- , cctools
- , xcbuild
-@@ -106,7 +105,6 @@ qtModule {
-     gn
-     nodejs
-   ] ++ lib.optionals stdenv.isDarwin [
--    llvmPackages_14.clang
-     bootstrap_cmds
-     cctools
-     xcbuild
+diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
+index a7985b474ed7..dd3dcfd6f3ac 100644
+--- a/pkgs/stdenv/adapters.nix
++++ b/pkgs/stdenv/adapters.nix
+@@ -323,8 +323,27 @@ rec {
+           then sdk.frameworks."${framework}"
+           else replacePropagatedFrameworks pkg;
+ 
++      mapRuntimeToSDK = pkg:
++        # Only remap xcbuild for now, which exports the SDK used to build it.
++        if pkg != null && lib.getName pkg == "xcodebuild"
++          then pkg.override { stdenv = overrideSDK stdenv { inherit darwinMinVersion darwinSdkVersion; }; }
++          else pkg;
++
+       mapInputsToSDK = inputs: args:
+-        lib.genAttrs inputs (input: map mapPackageToSDK (args."${input}" or [ ]));
++        let
++          runsAtBuild = lib.flip lib.elem [
++            "depsBuildBuild"
++            "depsBuildBuildPropagated"
++            "nativeBuildInputs"
++            "propagatedNativeBuildInputs"
++            "depsBuildTarget"
++            "depsBuildTargetPropagated"
++          ];
++          atBuildInputs = lib.filter runsAtBuild inputs;
++          atRuntimeInputs = lib.subtractLists atBuildInputs inputs;
++        in
++        lib.genAttrs atRuntimeInputs (input: map mapPackageToSDK (args."${input}" or [ ]))
++        // lib.genAttrs atBuildInputs (input: map mapRuntimeToSDK (args."${input}" or [ ]));
+ 
+       mkCC = cc: cc.override {
+         bintools = cc.bintools.override { libc = sdk.Libsystem; };
+@@ -343,6 +362,8 @@ rec {
+       extraBuildInputs = [sdk.frameworks.CoreFoundation ];
+       mkDerivationFromStdenv = extendMkDerivationArgs old (mapInputsToSDK [
+         "buildInputs"
++        "nativeBuildInputs"
++        "propagatedNativeBuildInputs"
+       ]);
+     });
+ }

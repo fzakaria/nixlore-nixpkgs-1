@@ -1,20 +1,43 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "MaxHearnden" <maxoscarhearnden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.05] shairport-sync: add xxd to the nativeBuildInputs
-Date: Tue, 31 Oct 2023 21:15:13 +0000
-Message-ID: <264667@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shairport-sync: add xxd to the nativeBuildInputs
+Date: Tue, 31 Oct 2023 21:15:14 +0000
+Message-ID: <264667.patch.adf7ceeca5e7@nixpkgs.nixlore.dev>
+In-Reply-To: <264667@nixpkgs.nixlore.dev>
+References: <264667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264667/commits/adf7ceeca5e7b7c243937b37af2d87a4e30392ce
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #259137.
+it is run while building shairport-sync and strictdeps means that it is
+not added to the path in buildInputs
 
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit c49eefdfe2216c13043c3b6ae507ed632fcf945b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264667
-base-commit: e35741a05ce30048992cc1571602526b47a5623b
+ pkgs/servers/shairport-sync/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/shairport-sync/default.nix b/pkgs/servers/shairport-sync/default.nix
+index e7f83db00940..c583fa4ceca7 100644
+--- a/pkgs/servers/shairport-sync/default.nix
++++ b/pkgs/servers/shairport-sync/default.nix
+@@ -58,6 +58,8 @@ stdenv.mkDerivation rec {
+     # To achieve this, we coerce the output to a string to prevent
+     # mkDerivation's splicing logic from kicking in.
+     "${glib.dev}"
++  ] ++ optional enableAirplay2 [
++    unixtools.xxd
+   ];
+ 
+   makeFlags = [
+@@ -83,7 +85,6 @@ stdenv.mkDerivation rec {
+     libgcrypt
+     libuuid
+     ffmpeg
+-    unixtools.xxd
+   ]
+   ++ optional stdenv.isLinux glib;
+ 

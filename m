@@ -1,47 +1,78 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shellcheck-minimal: init
-Date: Tue, 31 Oct 2023 22:42:03 +0000
-Message-ID: <264684@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shellcheck-minimal: init
+Date: Tue, 31 Oct 2023 22:42:04 +0000
+Message-ID: <264684.patch.409f95731e36@nixpkgs.nixlore.dev>
+In-Reply-To: <264684@nixpkgs.nixlore.dev>
+References: <264684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264684/commits/409f95731e3653c08118c5985b7a29b0da886a46
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Expose the minimal and stripped shellcheck package used by `writeShellApplication`, to
-
-1. Make the minimal shellcheck package available for other tooling and Bash project packaging.
-2. Bring us a little bit closer toward automated build command validation. (#21166)
-
-Cc: @Artturin
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Expose the minimal and stripped shellcheck package used by writeShellApplication.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264684
-base-commit: 0a040b6fbf10b686f3c5ecf66e42922b5acd0d4f
+ pkgs/build-support/trivial-builders/default.nix | 6 +++---
+ pkgs/top-level/all-packages.nix                 | 6 ++++++
+ pkgs/top-level/stage.nix                        | 4 ++--
+ 3 files changed, 11 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
+index f7adfad455bd..744c7807f463 100644
+--- a/pkgs/build-support/trivial-builders/default.nix
++++ b/pkgs/build-support/trivial-builders/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, stdenvNoCC, lndir, runtimeShell, shellcheck, haskell }:
++{ lib, stdenv, stdenvNoCC, lndir, runtimeShell, shellcheck-minimal }:
+ 
+ let
+   inherit (lib)
+@@ -365,12 +365,12 @@ rec {
+         # GHC (=> shellcheck) isn't supported on some platforms (such as risc-v)
+         # but we still want to use writeShellApplication on those platforms
+         let
+-          shellcheckSupported = lib.meta.availableOn stdenv.buildPlatform shellcheck.compiler;
++          shellcheckSupported = lib.meta.availableOn stdenv.buildPlatform shellcheck-minimal.compiler;
+           excludeOption = lib.optionalString (excludeShellChecks != [  ]) "--exclude '${lib.concatStringsSep "," excludeShellChecks}'";
+           shellcheckCommand = lib.optionalString shellcheckSupported ''
+             # use shellcheck which does not include docs
+             # pandoc takes long to build and documentation isn't needed for just running the cli
+-            ${lib.getExe (haskell.lib.compose.justStaticExecutables shellcheck.unwrapped)} ${excludeOption} "$target"
++            ${lib.getExe shellcheck-minimal} ${excludeOption} "$target"
+           '';
+         in
+         if checkPhase == null then ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 41b2e5493717..9503ef15776f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20088,6 +20088,12 @@ with pkgs;
+     inherit (__splicedPackages.haskellPackages) ShellCheck;
+   };
+ 
++
++  # Minimal shellcheck executable for package checks.
++  # Use shellcheck which does not include docs, as
++  # pandoc takes long to build and documentation isn't needed for just running the cli
++  shellcheck-minimal = haskell.lib.compose.justStaticExecutables shellcheck.unwrapped;
++
+   shellharden = callPackage ../development/tools/shellharden { };
+ 
+   schemaspy = callPackage ../development/tools/database/schemaspy { };
+diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
+index 1f37bbb70bda..1cc05167cee8 100644
+--- a/pkgs/top-level/stage.nix
++++ b/pkgs/top-level/stage.nix
+@@ -110,8 +110,8 @@ let
+   trivialBuilders = self: super:
+     import ../build-support/trivial-builders {
+       inherit lib;
+-      inherit (self) runtimeShell stdenv stdenvNoCC haskell;
+-      inherit (self.pkgsBuildHost) shellcheck;
++      inherit (self) runtimeShell stdenv stdenvNoCC;
++      inherit (self.pkgsBuildHost) shellcheck-minimal;
+       inherit (self.pkgsBuildHost.xorg) lndir;
+     };
+ 

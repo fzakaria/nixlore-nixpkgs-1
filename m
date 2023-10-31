@@ -1,44 +1,58 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "Alexandre Iooss" <erdnaxe@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mono: use strictDeps
-Date: Tue, 31 Oct 2023 11:34:29 +0000
-Message-ID: <264569@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mono: use strictDeps
+Date: Tue, 31 Oct 2023 11:34:30 +0000
+Message-ID: <264569.patch.3fbf12bd525a@nixpkgs.nixlore.dev>
+In-Reply-To: <264569@nixpkgs.nixlore.dev>
+References: <264569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264569/commits/3fbf12bd525a51d395bbf516b6e4808e84588c9a
 X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fix mono build when `nixpkgs.config.strictDepsByDefault = true;` is set.
-
-Related to https://github.com/NixOS/nixpkgs/issues/178468
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264569
-base-commit: e5bad1e6070dba6efd1c19ce3a85a6ec152e1a2b
+ pkgs/development/compilers/mono/generic.nix | 24 ++++++++++++++++++---
+ 1 file changed, 21 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/mono/generic.nix b/pkgs/development/compilers/mono/generic.nix
+index 26e8653209fa..a3705de4ccb5 100644
+--- a/pkgs/development/compilers/mono/generic.nix
++++ b/pkgs/development/compilers/mono/generic.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, bison, pkg-config, glib, gettext, perl, libgdiplus, libX11, callPackage, ncurses, zlib
++{ lib, stdenv, fetchurl, bison, pkg-config, glib, gettext, perl, libgdiplus, libX11, callPackage, ncurses, zlib, bash
+ , withLLVM ? false, cacert, Foundation, libobjc, python3, version, sha256, autoconf, libtool, automake, cmake, which
+ , gnumake42
+ , enableParallelBuilding ? true
+@@ -18,9 +18,27 @@ stdenv.mkDerivation rec {
+     url = "https://download.mono-project.com/sources/mono/${pname}-${version}.${srcArchiveSuffix}";
+   };
+ 
+-  nativeBuildInputs = [ automake bison cmake pkg-config which gnumake42 ];
++  strictDeps = true;
++  nativeBuildInputs = [
++    autoconf
++    automake
++    bison
++    cmake
++    libtool
++    perl
++    pkg-config
++    python3
++    which
++    gnumake42
++  ];
+   buildInputs = [
+-    glib gettext perl libgdiplus libX11 ncurses zlib python3 autoconf libtool
++    glib
++    gettext
++    libgdiplus
++    libX11
++    ncurses
++    zlib
++    bash
+   ] ++ lib.optionals stdenv.isDarwin [ Foundation libobjc ];
+ 
+   configureFlags = [

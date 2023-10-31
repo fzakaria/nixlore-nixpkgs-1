@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] benchexec: init at 3.21
-Date: Tue, 31 Oct 2023 20:37:16 +0000
-Message-ID: <263375.rc1378139381@nixpkgs.nixlore.dev>
-In-Reply-To: <263375@nixpkgs.nixlore.dev>
-References: <263375@nixpkgs.nixlore.dev>
+Date: Tue, 31 Oct 2023 21:05:16 +0000
+Message-ID: <263375.rc1378165212@nixpkgs.nixlore.dev>
+In-Reply-To: <263375.rc1378136795@nixpkgs.nixlore.dev>
+References: <263375@nixpkgs.nixlore.dev> <263375.rc1378136795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263375#discussion_r1378139381
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263375#discussion_r1378165212
+X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/cpu-energy-meter/default.nix b/pkgs/tools/misc/cpu-energy-meter/default.nix
-> @@ -0,0 +1,44 @@
+> diff --git a/nixos/modules/programs/benchexec.nix b/nixos/modules/programs/benchexec.nix
+> @@ -0,0 +1,95 @@
 > [...]
-> +  postInstall = ''
-> +    install -Dm444 -t $out/etc/udev/rules.d $src/debian/additional_files/59-msr.rules
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "A tool for measuring energy consumption of Intel CPUs";
-> +    homepage = "https://github.com/sosy-lab/cpu-energy-meter";
-> +    changelog = "https://github.com/sosy-lab/cpu-energy-meter/blob/c528f65/CHANGELOG.md#cpu-energy-meter-12";
+> +  # by `options.programs.benchexec.users.type` (see below).
+> +  # NOTE: If `x` is a string, existence of `config.users.users.${x}.uid`
+> +  # is asserted by `config.assertions` (see below).
+> +  # However, it is possible that this function is evaluated on a
+> +  # nonexistent user before the assertion is evaluated, so
+> +  # the case of a nonexistent user still does not throw an error,
+> +  # but instead uses 'nobody'.
+> +  uid = x: if builtins.isString x then (config.users.users.${x} or config.users.users.nobody).uid else x;
 
-This link shouldn't be static nor use a short hash
+Do you have a suggestion on how to handle this better? "nobody" is not used, since in the cases it would, an assertion would fail (described in the comment above the commented line).

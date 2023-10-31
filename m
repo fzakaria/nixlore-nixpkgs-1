@@ -1,70 +1,35 @@
-From: "CobaltCause" <CobaltCause@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cargo-llvm-cov: 0.5.33 -> 0.5.35
-Date: Mon, 30 Oct 2023 23:34:29 +0000
-Message-ID: <261650.c1786206678@nixpkgs.nixlore.dev>
-In-Reply-To: <261650@nixpkgs.nixlore.dev>
-References: <261650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] haskell-language-server: allow specifying a set of formatters that should be included
+Date: Tue, 31 Oct 2023 03:58:41 +0000
+Message-ID: <261848.c1786402507@nixpkgs.nixlore.dev>
+In-Reply-To: <261848@nixpkgs.nixlore.dev>
+References: <261848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261650#issuecomment-1786206678
-X-GitHub-Login: CobaltCause
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261848#issuecomment-1786402507
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The secret sauce was
-```
-preCheck = ''
-  git restore --staged .
-'';
-```
-because for some reason doing `fetchFromGitHub { leaveDotGit = true; ... }` leaves every file staged as deleted but then also still in the working tree as untracked. You can see this for yourself by doing e.g.
-```
-preCheck = ''
-  git status
-  exit 1
-'';
-```
-and then looking at the logs. Pretty surprising behavior, if you ask me. Anyway, this matters for `cargo-llvm-cov` because its test suite relies on `git ls-files` to figure out which files to copy to generate the test projects.
+My 2 cents here is that we should go with a default of
 
-Click to expand fully working patch
-```diff
-diff --git a/pkgs/development/tools/rust/cargo-llvm-cov/default.nix b/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
-index b384187c8d14..d9a1d5c10d07 100644
---- a/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
-+++ b/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
-@@ -21,6 +21,7 @@
- , fetchFromGitHub
- , rustPlatform
- , rustc
-+, git
- }:
- 
- let
-@@ -54,7 +55,8 @@ rustPlatform.buildRustPackage {
-     inherit owner;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-ux4vVpejMkHwXxYS+LGoJufb4CiBHU7jjLX8glubnVU=";
-+    sha256 = "sha256-059k2z+ZtpWgZjoFZKIHF+OHYnBcUUO/4REWW5XRHkw=";
-+    leaveDotGit = true;
-   };
- 
-   # Upstream doesn't include the lockfile so we need to add it back
-@@ -69,6 +71,14 @@ rustPlatform.buildRustPackage {
-   LLVM_COV = "${llvm}/bin/llvm-cov";
-   LLVM_PROFDATA = "${llvm}/bin/llvm-profdata";
- 
-+  nativeCheckInputs = [
-+    git
-+  ];
-+
-+  preCheck = ''
-+    git restore --staged .
-+  '';
-+
-   meta = {
-     inherit homepage;
-     changelog = homepage + "/blob/v${version}/CHANGELOG.md";
+```nix
+, supportedFormatters ? [ "fourmolu" "ormolu" "stylish-haskell" "floskell" ]
 ```
-Also, <https://github.com/taiki-e/cargo-llvm-cov/releases/tag/v0.5.36> exists now.
+
+And have `[]` mean "disable all formatters".
+
+If specifying the full list doesn't work for some reason, then I agree that `null` should mean "enable all formatters".
+
+I agree that it is confusing to use `[]` to mean "enable all formatters".
+
+> > We could also just set the list to all known formatters as default.
+>
+> okay, but I feel like that is even more confusing. The semantics is “remove everything that we know about that was not specified”, but if the top lists all formatters and a new one is added, that one is gonna be there as well, so “I don’t want any formatter” is not a guarantee we can give.
+
+I agree with maralorn that setting to the list of all formatters is a good default and in general not confusing for end users.
+
+> if the top lists all formatters and a new one is added
+
+While I can imagine this happening (well, not currently, since Maralorn does a really good job maintaining HLS), this situation would just be considered a bug in the packaging here.  It would be straightforward for someone to find, fix, and send a PR.  I'd be pretty surprised if anyone was confused about this.

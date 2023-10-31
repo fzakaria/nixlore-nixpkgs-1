@@ -1,88 +1,204 @@
-From: "Lucas Bergman" <lucas@bergmans.us>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/unpoller: allow host paths for password files
-Date: Tue, 31 Oct 2023 16:35:21 +0000
-Message-ID: <264616.patch.7e8aa4e38db4@nixpkgs.nixlore.dev>
-In-Reply-To: <264616@nixpkgs.nixlore.dev>
-References: <264616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11: 530.41.03 -> 545.29.02
+Date: Tue, 31 Oct 2023 16:40:25 +0000
+Message-ID: <264614.c1787587426@nixpkgs.nixlore.dev>
+In-Reply-To: <264614@nixpkgs.nixlore.dev>
+References: <264614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264616/commits/7e8aa4e38db402dfdface8de941a7509fdf1501c
-X-GitHub-Login: lucasbergman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264614#issuecomment-1787587426
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the current module, the type checker restricts password files to paths;
-those are then coerced to strings (the resulting paths in the Nix store) and
-plugged into the unpoller config file as `file://${s}`. This isn't
-compatible with secret provisioning schemes (e.g. sops) that avoid having
-secrets in the Nix store.
+Result of `nixpkgs-review pr 264614` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Just switching the type to str avoids the problem. Configs that use paths
-will continue to work transparently via the coercion from path to str, and
-users that prefer provisioning secrets to paths on the host can do so.
----
- .../modules/services/monitoring/unpoller.nix  | 27 ++++++++++++-------
- 1 file changed, 18 insertions(+), 9 deletions(-)
+  29 packages failed to build:
 
-diff --git a/nixos/modules/services/monitoring/unpoller.nix b/nixos/modules/services/monitoring/unpoller.nix
-index 557e2bff4c26..aee845427786 100644
---- a/nixos/modules/services/monitoring/unpoller.nix
-+++ b/nixos/modules/services/monitoring/unpoller.nix
-@@ -89,12 +89,15 @@ in {
-         '';
-       };
-       pass = mkOption {
--        type = types.path;
-+        type = types.str;
-         default = pkgs.writeText "unpoller-influxdb-default.password" "unifipoller";
-         defaultText = literalExpression "unpoller-influxdb-default.password";
-         description = lib.mdDoc ''
--          Path of a file containing the password for influxdb.
--          This file needs to be readable by the unifi-poller user.
-+          Path of a file containing the password for influxdb. This can be
-+          either a string or a path. In the first case, it represents a path
-+          on the host system; that file must be readable by the unifi-poller
-+          user. In the second case, note that the password will be
-+          world-readable in the Nix store.
-         '';
-         apply = v: "file://${v}";
-       };
-@@ -138,12 +141,15 @@ in {
-         '';
-       };
-       pass = mkOption {
--        type = types.path;
-+        type = types.str;
-         default = pkgs.writeText "unpoller-loki-default.password" "";
-         defaultText = "unpoller-influxdb-default.password";
-         description = lib.mdDoc ''
--          Path of a file containing the password for Loki.
--          This file needs to be readable by the unifi-poller user.
-+          Path of a file containing the password for Loki. This can be
-+          either a string or a path. In the first case, it represents a path
-+          on the host system; that file must be readable by the unifi-poller
-+          user. In the second case, note that the password will be
-+          world-readable in the Nix store.
-         '';
-         apply = v: "file://${v}";
-       };
-@@ -187,12 +193,15 @@ in {
-           '';
-         };
-         pass = mkOption {
--          type = types.path;
-+          type = types.str;
-           default = pkgs.writeText "unpoller-unifi-default.password" "unifi";
-           defaultText = literalExpression "unpoller-unifi-default.password";
-           description = lib.mdDoc ''
--            Path of a file containing the password for the unifi service user.
--            This file needs to be readable by the unifi-poller user.
-+            Path of a file containing the password for the Unifi service user.
-+            This can be either a string or a path. In the first case, it
-+            represents a path on the host system; that file must be readable
-+            by the unifi-poller user. In the second case, note that the
-+            password will be world-readable in the Nix store.
-           '';
-           apply = v: "file://${v}";
-         };
+- bottles
+- bottles-unwrapped
+- gl-gsync-demo
+- gwe
+- linuxKernel.packages.linux_4_19.nvidia_x11_beta_open
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_beta_open
+- linuxKernel.packages.linux_5_10.nvidia_x11_beta_open
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_beta_open
+- linuxKernel.packages.linux_5_15.nvidia_x11_beta_open
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_beta_open
+- linuxKernel.packages.linux_5_4.nvidia_x11_beta_open
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_beta_open
+- linuxKernel.packages.linux_6_1.nvidia_x11_beta_open
+- linuxKernel.packages.linux_hardened.nvidia_x11_beta_open (linuxKernel.packages.linux_6_1_hardened.nvidia_x11_beta_open)
+- linuxKernel.packages.linux_6_5.nvidia_x11_beta_open
+- linuxKernel.packages.linux_6_5_hardened.nvidia_x11_beta_open
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_beta_open
+- linuxKernel.packages.linux_libre.nvidia_x11_beta_open
+- linuxKernel.packages.linux_lqx.nvidia_x11_beta_open
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_beta_open
+- linuxKernel.packages.linux_xanmod.nvidia_x11_beta_open
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_beta_open (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_beta_open)
+- linuxKernel.packages.linux_zen.nvidia_x11_beta_open
+- mangohud
+- mangohud.doc
+- mangohud.man
+- monitor
+- nvfancontrol
+- psensor
+
+  154 packages built:
+
+- linuxKernel.packages.linux_4_19.nvidia_x11
+- linuxKernel.packages.linux_4_19.nvidia_x11.bin
+- linuxKernel.packages.linux_4_19.nvidia_x11.firmware
+- linuxKernel.packages.linux_4_19.nvidia_x11.lib32
+- linuxKernel.packages.linux_4_19.nvidia_x11_production
+- linuxKernel.packages.linux_4_19.nvidia_x11_production.bin
+- linuxKernel.packages.linux_4_19.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_4_19.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11.bin
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11.firmware
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11.lib32
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_production
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_production.bin
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_5_10.nvidia_x11
+- linuxKernel.packages.linux_5_10.nvidia_x11.bin
+- linuxKernel.packages.linux_5_10.nvidia_x11.firmware
+- linuxKernel.packages.linux_5_10.nvidia_x11.lib32
+- linuxKernel.packages.linux_5_10.nvidia_x11_production
+- linuxKernel.packages.linux_5_10.nvidia_x11_production.bin
+- linuxKernel.packages.linux_5_10.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_5_10.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11.bin
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11.firmware
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11.lib32
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_production
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_production.bin
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_5_15.nvidia_x11
+- linuxKernel.packages.linux_5_15.nvidia_x11.bin
+- linuxKernel.packages.linux_5_15.nvidia_x11.firmware
+- linuxKernel.packages.linux_5_15.nvidia_x11.lib32
+- linuxKernel.packages.linux_5_15.nvidia_x11_production
+- linuxKernel.packages.linux_5_15.nvidia_x11_production.bin
+- linuxKernel.packages.linux_5_15.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_5_15.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11.bin
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11.firmware
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11.lib32
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_production
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_production.bin
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_5_4.nvidia_x11
+- linuxKernel.packages.linux_5_4.nvidia_x11.bin
+- linuxKernel.packages.linux_5_4.nvidia_x11.firmware
+- linuxKernel.packages.linux_5_4.nvidia_x11.lib32
+- linuxKernel.packages.linux_5_4.nvidia_x11_production
+- linuxKernel.packages.linux_5_4.nvidia_x11_production.bin
+- linuxKernel.packages.linux_5_4.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_5_4.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11.bin
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11.firmware
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11.lib32
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_production
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_production.bin
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_6_1.nvidia_x11
+- linuxKernel.packages.linux_6_1.nvidia_x11.bin
+- linuxKernel.packages.linux_6_1.nvidia_x11.firmware
+- linuxKernel.packages.linux_6_1.nvidia_x11.lib32
+- linuxKernel.packages.linux_6_1.nvidia_x11_production
+- linuxKernel.packages.linux_6_1.nvidia_x11_production.bin
+- linuxKernel.packages.linux_6_1.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_6_1.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_hardened.nvidia_x11 (linuxKernel.packages.linux_6_1_hardened.nvidia_x11)
+- linuxKernel.packages.linux_hardened.nvidia_x11.bin (linuxKernel.packages.linux_6_1_hardened.nvidia_x11.bin)
+- linuxKernel.packages.linux_hardened.nvidia_x11.firmware (linuxKernel.packages.linux_6_1_hardened.nvidia_x11.firmware)
+- linuxKernel.packages.linux_hardened.nvidia_x11.lib32 (linuxKernel.packages.linux_6_1_hardened.nvidia_x11.lib32)
+- linuxKernel.packages.linux_hardened.nvidia_x11_production (linuxKernel.packages.linux_6_1_hardened.nvidia_x11_production)
+- linuxKernel.packages.linux_hardened.nvidia_x11_production.bin (linuxKernel.packages.linux_6_1_hardened.nvidia_x11_production.bin)
+- linuxKernel.packages.linux_hardened.nvidia_x11_production.firmware (linuxKernel.packages.linux_6_1_hardened.nvidia_x11_production.firmware)
+- linuxKernel.packages.linux_hardened.nvidia_x11_production.lib32 (linuxKernel.packages.linux_6_1_hardened.nvidia_x11_production.lib32)
+- linuxKernel.packages.linux_6_5.nvidia_x11
+- linuxKernel.packages.linux_6_5.nvidia_x11.bin
+- linuxKernel.packages.linux_6_5.nvidia_x11.firmware
+- linuxKernel.packages.linux_6_5.nvidia_x11.lib32
+- linuxKernel.packages.linux_6_5.nvidia_x11_production
+- linuxKernel.packages.linux_6_5.nvidia_x11_production.bin
+- linuxKernel.packages.linux_6_5.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_6_5.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_6_5_hardened.nvidia_x11
+- linuxKernel.packages.linux_6_5_hardened.nvidia_x11.bin
+- linuxKernel.packages.linux_6_5_hardened.nvidia_x11.firmware
+- linuxKernel.packages.linux_6_5_hardened.nvidia_x11.lib32
+- linuxKernel.packages.linux_6_5_hardened.nvidia_x11_production
+- linuxKernel.packages.linux_6_5_hardened.nvidia_x11_production.bin
+- linuxKernel.packages.linux_6_5_hardened.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_6_5_hardened.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_latest_libre.nvidia_x11
+- linuxKernel.packages.linux_latest_libre.nvidia_x11.bin
+- linuxKernel.packages.linux_latest_libre.nvidia_x11.firmware
+- linuxKernel.packages.linux_latest_libre.nvidia_x11.lib32
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_production
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_production.bin
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_libre.nvidia_x11
+- linuxKernel.packages.linux_libre.nvidia_x11.bin
+- linuxKernel.packages.linux_libre.nvidia_x11.firmware
+- linuxKernel.packages.linux_libre.nvidia_x11.lib32
+- linuxKernel.packages.linux_libre.nvidia_x11_production
+- linuxKernel.packages.linux_libre.nvidia_x11_production.bin
+- linuxKernel.packages.linux_libre.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_libre.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_lqx.nvidia_x11
+- linuxKernel.packages.linux_lqx.nvidia_x11.bin
+- linuxKernel.packages.linux_lqx.nvidia_x11.firmware
+- linuxKernel.packages.linux_lqx.nvidia_x11.lib32
+- linuxKernel.packages.linux_lqx.nvidia_x11_production
+- linuxKernel.packages.linux_lqx.nvidia_x11_production.bin
+- linuxKernel.packages.linux_lqx.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_lqx.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11.bin
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11.firmware
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11.lib32
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_production
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_production.bin
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_xanmod.nvidia_x11
+- linuxKernel.packages.linux_xanmod.nvidia_x11.bin
+- linuxKernel.packages.linux_xanmod.nvidia_x11.firmware
+- linuxKernel.packages.linux_xanmod.nvidia_x11.lib32
+- linuxKernel.packages.linux_xanmod.nvidia_x11_production
+- linuxKernel.packages.linux_xanmod.nvidia_x11_production.bin
+- linuxKernel.packages.linux_xanmod.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_xanmod.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11.bin (linuxKernel.packages.linux_xanmod_stable.nvidia_x11.bin)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11.firmware (linuxKernel.packages.linux_xanmod_stable.nvidia_x11.firmware)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11.lib32 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11.lib32)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_production (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_production)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_production.bin (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_production.bin)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_production.firmware (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_production.firmware)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_production.lib32 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_production.lib32)
+- linuxKernel.packages.linux_zen.nvidia_x11
+- linuxKernel.packages.linux_zen.nvidia_x11.bin
+- linuxKernel.packages.linux_zen.nvidia_x11.firmware
+- linuxKernel.packages.linux_zen.nvidia_x11.lib32
+- linuxKernel.packages.linux_zen.nvidia_x11_production
+- linuxKernel.packages.linux_zen.nvidia_x11_production.bin
+- linuxKernel.packages.linux_zen.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_zen.nvidia_x11_production.lib32
+- xpraWithNvenc
+- xpraWithNvenc.dist

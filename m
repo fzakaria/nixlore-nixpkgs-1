@@ -1,30 +1,15 @@
-From: "paumr" <paum@bdisk.eu>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] archi: removed unnecessary input
-Date: Tue, 31 Oct 2023 00:09:10 +0000
-Message-ID: <264480.patch.00d475e53c98@nixpkgs.nixlore.dev>
-In-Reply-To: <264480@nixpkgs.nixlore.dev>
-References: <264480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.androidtv: 0.0.72 -> 0.0.73
+Date: Tue, 31 Oct 2023 00:09:23 +0000
+Message-ID: <264393.merged.1698710963@nixpkgs.nixlore.dev>
+In-Reply-To: <264393@nixpkgs.nixlore.dev>
+References: <264393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264480/commits/00d475e53c981fdd4ccad6947333f48cdf8c2560
-X-GitHub-Login: paumr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264393
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/archi/default.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/tools/misc/archi/default.nix b/pkgs/tools/misc/archi/default.nix
-index 525c34e9a051..793e06fb3d05 100644
---- a/pkgs/tools/misc/archi/default.nix
-+++ b/pkgs/tools/misc/archi/default.nix
-@@ -7,7 +7,6 @@
- , webkitgtk
- , wrapGAppsHook
- , _7zz
--, archi
- , nixosTests
- }:
- 
+Merged into master as ac40f006677a82991e63d60a66066fdc73ad91ec.

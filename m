@@ -1,19 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "evanrichter" <evanrichter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qpwgraph: enable Wayland
-Date: Tue, 31 Oct 2023 17:02:46 +0000
-Message-ID: <264604.r1706830953@nixpkgs.nixlore.dev>
-In-Reply-To: <264604@nixpkgs.nixlore.dev>
-References: <264604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oneVPL for intel gpus
+Date: Tue, 31 Oct 2023 17:03:52 +0000
+Message-ID: <264621.c1787626150@nixpkgs.nixlore.dev>
+In-Reply-To: <264621@nixpkgs.nixlore.dev>
+References: <264621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264604#pullrequestreview-1706830953
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264621#issuecomment-1787626150
+X-GitHub-Login: evanrichter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. Seems to work. Could you add a comment that `qtwayland` would be a runtime dependency once we move this to Qt 6?
-
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+currently building/running the passthru tests for ffmpeg-full which is taking a long time on my machine (x86_64-linux), but trying to be as thorough as I can. I'll run nixpkgs-review next

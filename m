@@ -1,17 +1,27 @@
-From: "khaled" <khaled@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nftables firewall blocks requests to dnsmasq DHCP
-Date: Tue, 31 Oct 2023 18:48:44 +0000
-Message-ID: <263359.c1787805041@nixpkgs.nixlore.dev>
-In-Reply-To: <263359@nixpkgs.nixlore.dev>
-References: <263359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] benchexec: init at 3.21
+Date: Tue, 31 Oct 2023 20:34:04 +0000
+Message-ID: <263375.rc1378136795@nixpkgs.nixlore.dev>
+In-Reply-To: <263375.patch.88d736df69da@nixpkgs.nixlore.dev>
+References: <263375@nixpkgs.nixlore.dev> <263375.patch.88d736df69da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263359#issuecomment-1787805041
-X-GitHub-Login: khaled
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263375#discussion_r1378136795
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FlyingWombat thanks for the informative note + explanation!  Agreed that this should probably not be closed yet.   I'm wondering why the behavior seemed to have changed between nixpkgs revisions.  Previously I did not have to set trusted interfaces or open any ports. 
+> diff --git a/nixos/modules/programs/benchexec.nix b/nixos/modules/programs/benchexec.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +  # by `options.programs.benchexec.users.type` (see below).
+> +  # NOTE: If `x` is a string, existence of `config.users.users.${x}.uid`
+> +  # is asserted by `config.assertions` (see below).
+> +  # However, it is possible that this function is evaluated on a
+> +  # nonexistent user before the assertion is evaluated, so
+> +  # the case of a nonexistent user still does not throw an error,
+> +  # but instead uses 'nobody'.
+> +  uid = x: if builtins.isString x then (config.users.users.${x} or config.users.users.nobody).uid else x;
 
-I had only run into this issue with LXD, but just now tried libvirt after setting `network.nftables = true;` and have the same issue there too.
+Nobody should never be used

@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "kjeremy" <kjeremy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] utterly-nord-plasma: init at 2.1
-Date: Tue, 31 Oct 2023 15:09:30 +0000
-Message-ID: <263786.c1787413443@nixpkgs.nixlore.dev>
-In-Reply-To: <263786@nixpkgs.nixlore.dev>
-References: <263786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-vm-tools: Address CVE-2023-34058
+Date: Tue, 31 Oct 2023 15:14:48 +0000
+Message-ID: <263838.c1787425664@nixpkgs.nixlore.dev>
+In-Reply-To: <263838@nixpkgs.nixlore.dev>
+References: <263838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263786#issuecomment-1787413443
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263838#issuecomment-1787425664
+X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> @kjeremy What about [CVE-2023-34059](https://github.com/vmware/open-vm-tools/blob/CVE-2023-34059.patch/README.md)? Shouldn't we backport that one as well?
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2852
+https://github.com/NixOS/nixpkgs/pull/264603

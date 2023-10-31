@@ -1,86 +1,44 @@
-From: "lelgenio" <lelgenio@disroot.org>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] menulibre: init at 2.2.3
-Date: Tue, 31 Oct 2023 03:59:56 +0000
-Message-ID: <264513.patch.0fb4434d0e90@nixpkgs.nixlore.dev>
-In-Reply-To: <264513@nixpkgs.nixlore.dev>
-References: <264513@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lean4: 4.1.0 -> 4.2.0
+Date: Tue, 31 Oct 2023 04:03:24 +0000
+Message-ID: <264514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264513/commits/0fb4434d0e90d6466866864149895b73b751fc97
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264514
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/menulibre/package.nix | 61 +++++++++++++++++++++++++++
- 1 file changed, 61 insertions(+)
- create mode 100644 pkgs/by-name/me/menulibre/package.nix
+Diff: https://github.com/leanprover/lean4/compare/v4.1.0...v4.2.0
 
-diff --git a/pkgs/by-name/me/menulibre/package.nix b/pkgs/by-name/me/menulibre/package.nix
-new file mode 100644
-index 000000000000..5abe3a2bb47a
---- /dev/null
-+++ b/pkgs/by-name/me/menulibre/package.nix
-@@ -0,0 +1,61 @@
-+{ lib
-+, fetchFromGitHub
-+, python3Packages
-+, gnome-menus
-+, gtk3
-+, intltool
-+, gobject-introspection
-+, wrapGAppsHook
-+, testers
-+, menulibre
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  name = "menulibre";
-+  version = "2.2.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "bluesabre";
-+    repo = "menulibre";
-+    rev = "menulibre-${version}";
-+    hash = "sha256-E0ukq3q4YaakOI2mDs3dh0ncZX/dqspCA+97r3JwWyA=";
-+  };
-+
-+  propagatedBuildInputs = with python3Packages; [
-+    pygobject3
-+    gnome-menus
-+    psutil
-+    distutils-extra
-+  ];
-+
-+  nativeBuildInputs = [
-+    gtk3
-+    intltool
-+    gobject-introspection
-+    wrapGAppsHook
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail 'data_dir =' "data_dir = '$out/share/menulibre' #" \
-+      --replace-fail 'update_desktop_file(desktop_file, script_path)' ""
-+  '';
-+
-+  preBuild = ''
-+    export HOME=$TMPDIR
-+  '';
-+
-+  passthru.tests.version = testers.testVersion {
-+    package = menulibre;
-+    command = "HOME=$TMPDIR menulibre --version | cut -d' ' -f2";
-+  };
-+
-+  meta = with lib; {
-+    description = "An advanced menu editor with an easy-to-use interface";
-+    homepage = "https://bluesabre.org/projects/menulibre";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ lelgenio ];
-+    mainProgram = "menulibre";
-+    platforms = platforms.linux;
-+  };
-+}
+Changelog: https://github.com/leanprover/lean4/blob/v4.2.0/RELEASES.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/264514
+base-commit: 04ba740f89b23001077df136c216a885371533ad

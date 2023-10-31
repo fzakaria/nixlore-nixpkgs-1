@@ -1,15 +1,16 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] saldl: update waf
-Date: Tue, 31 Oct 2023 06:43:21 +0000
-Message-ID: <264495.merged.1698734601@nixpkgs.nixlore.dev>
-In-Reply-To: <264495@nixpkgs.nixlore.dev>
-References: <264495@nixpkgs.nixlore.dev>
+Subject: Re: Package request: intel compute-runtime (Intel GPU driver)
+Date: Tue, 31 Oct 2023 06:55:28 +0000
+Message-ID: <264522.c1786554418@nixpkgs.nixlore.dev>
+In-Reply-To: <264522@nixpkgs.nixlore.dev>
+References: <264522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264495
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264522#issuecomment-1786554418
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52f32fe37c1a819f735bbd5ab3f80d74c8cc034e.
+This is already packaged
+https://search.nixos.org/packages?channel=23.05&show=intel-compute-runtime&from=0&size=50&sort=relevance&type=packages&query=compute+runtime

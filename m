@@ -1,27 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blender: allow functional declaration within withPackages
-Date: Tue, 31 Oct 2023 21:44:18 +0000
-Message-ID: <264292.rc1378193847@nixpkgs.nixlore.dev>
-In-Reply-To: <264292.patch.fe4c776ae9c4@nixpkgs.nixlore.dev>
-References: <264292@nixpkgs.nixlore.dev> <264292.patch.fe4c776ae9c4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] numbat: init at 1.6.3
+Date: Tue, 31 Oct 2023 21:44:59 +0000
+Message-ID: <264241.c1788080149@nixpkgs.nixlore.dev>
+In-Reply-To: <264241@nixpkgs.nixlore.dev>
+References: <264241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264292#discussion_r1378193847
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264241#issuecomment-1788080149
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/blender/wrapper.nix b/pkgs/applications/misc/blender/wrapper.nix
-> @@ -2,17 +2,15 @@
-> [...]
->  , makeWrapper
-> -, python3Packages
-> -}:
-> -{ name ? "wrapped"
-> -, packages ? []
-> +, extraModules ? []
->  }:
-> +{ name ? "wrapped" }:
+I don't think so. Not necessarily at least. You could ask someone with an ARM mac to verify that the package works correctly if you suspect it won't, but I think this is ready for merge despite the queued test. You'll just have to wait for someone with commit rights to have a look at it.
 
-Is this actually useful? I feel like moving it to `overrideAttrs` is fine, if people really really want this behavior for some reason.
+I'm not sure how familiar you are with the process of getting things merged in nixpkgs, considering this is your first PR. It can be a bit of a slow process, because we have so many PRs compared to the number of reviewers and committers. There are ways you can try to ask for more reviews, namely through the "PRs ready for *" threads on discourse, or in our matrix dev channels.
+
+Alternatively, if you feel like you're up to the challenge, we would be really happy to have some more reviewers. There are several ways to help out with this that doesn't require deep internal knowledge of nix, NixOS or nixpkgs. Something like just building and testing out the software (using tools like [nixpkgs-review](https://github.com/Mic92/nixpkgs-review)) in the different PRs would be a great help. This would speed up the process for everyone.

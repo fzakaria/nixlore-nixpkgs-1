@@ -1,31 +1,22 @@
-From: "the-furry-hubofeverything" <the-furry-hubofeverything@users.noreply.github.com>
+From: "andrevmatos" <andrevmatos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blender: allow functional declaration within withPackages
-Date: Tue, 31 Oct 2023 21:52:55 +0000
-Message-ID: <264292.rc1378199597@nixpkgs.nixlore.dev>
-In-Reply-To: <264292.rc1378193847@nixpkgs.nixlore.dev>
-References: <264292@nixpkgs.nixlore.dev> <264292.rc1378193847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Kernel 6.6
+Date: Tue, 31 Oct 2023 21:53:55 +0000
+Message-ID: <264313.c1788089919@nixpkgs.nixlore.dev>
+In-Reply-To: <264313@nixpkgs.nixlore.dev>
+References: <264313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264292#discussion_r1378199597
-X-GitHub-Login: the-furry-hubofeverything
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264313#issuecomment-1788089919
+X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/blender/wrapper.nix b/pkgs/applications/misc/blender/wrapper.nix
-> @@ -2,17 +2,15 @@
-> [...]
->  , makeWrapper
-> -, python3Packages
-> -}:
-> -{ name ? "wrapped"
-> -, packages ? []
-> +, extraModules ? []
->  }:
-> +{ name ? "wrapped" }:
+Hmm, the effects seem similar, but on NixOS's `/proc/config.gz`, `# CONFIG_DRM_SIMPLEDRM is not set`;
 
-I have no idea. @lucasew wrote that line, and I may need a sec to figure out how to migrate this to work with overrideAttrs. 
+OTOH, diff'ing 6.5 and 6.6's configs, I see `# CONFIG_FRAMEBUFFER_CONSOLE_DETECT_PRIMARY is not set` only in the later, which may be caused by this big FB refactor in 6.6 (e.g. torvalds/linux@bb6c4507fe825f1b4904fc3ffd329ab196c5e645), which affected Kconfig default options detection and may have gotten that option disabled in our config.
 
-I don't know a way to override `withPackages` directly, but it probably will require overriding blender's `buildEnv` that's declared in `default.nix`, so it'd be something like `(blender.override { wrapperName = "withBpycv" }).withPackages ( ... )` or something
+I'm rebuilding 6.6 now with `structuredExtraConfig`, to see if this fixes the issue.
 
-If we remove that outright it will be a breaking change
+Edit: unfortunately, enabling that option didn't fix the issue
+Edit 2: it did fix it, together with DRM_FBDEV_EMULATION; see my comment below

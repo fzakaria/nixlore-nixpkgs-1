@@ -1,15 +1,15 @@
-From: "ldtjcdrs" <ldtjcdrs@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3.11.prawcore
-Date: Tue, 31 Oct 2023 16:31:21 +0000
-Message-ID: <263839.c1787572007@nixpkgs.nixlore.dev>
-In-Reply-To: <263839@nixpkgs.nixlore.dev>
-References: <263839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: update r-b issue template
+Date: Tue, 31 Oct 2023 16:33:24 +0000
+Message-ID: <263993.merged.1698770004@nixpkgs.nixlore.dev>
+In-Reply-To: <263993@nixpkgs.nixlore.dev>
+References: <263993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263839#issuecomment-1787572007
-X-GitHub-Login: ldtjcdrs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263993
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is also broken on `aarch64-darwin`.
+Merged into master as b35234334e6fca53a3d89b92f23392438ac8d8e7.

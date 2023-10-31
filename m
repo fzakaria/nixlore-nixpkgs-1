@@ -1,22 +1,27 @@
-From: "andrevmatos" <andrevmatos@users.noreply.github.com>
+From: "the-furry-hubofeverything" <the-furry-hubofeverything@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Kernel 6.6
-Date: Tue, 31 Oct 2023 21:53:55 +0000
-Message-ID: <264313.c1788089919@nixpkgs.nixlore.dev>
-In-Reply-To: <264313@nixpkgs.nixlore.dev>
-References: <264313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender: allow functional declaration within withPackages
+Date: Tue, 31 Oct 2023 21:55:08 +0000
+Message-ID: <264292.rc1378201032@nixpkgs.nixlore.dev>
+In-Reply-To: <264292.rc1378193847@nixpkgs.nixlore.dev>
+References: <264292@nixpkgs.nixlore.dev> <264292.rc1378193847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264313#issuecomment-1788089919
-X-GitHub-Login: andrevmatos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264292#discussion_r1378201032
+X-GitHub-Login: the-furry-hubofeverything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, the effects seem similar, but on NixOS's `/proc/config.gz`, `# CONFIG_DRM_SIMPLEDRM is not set`;
+> diff --git a/pkgs/applications/misc/blender/wrapper.nix b/pkgs/applications/misc/blender/wrapper.nix
+> @@ -2,17 +2,15 @@
+> [...]
+>  , makeWrapper
+> -, python3Packages
+> -}:
+> -{ name ? "wrapped"
+> -, packages ? []
+> +, extraModules ? []
+>  }:
+> +{ name ? "wrapped" }:
 
-OTOH, diff'ing 6.5 and 6.6's configs, I see `# CONFIG_FRAMEBUFFER_CONSOLE_DETECT_PRIMARY is not set` only in the later, which may be caused by this big FB refactor in 6.6 (e.g. torvalds/linux@bb6c4507fe825f1b4904fc3ffd329ab196c5e645), which affected Kconfig default options detection and may have gotten that option disabled in our config.
-
-I'm rebuilding 6.6 now with `structuredExtraConfig`, to see if this fixes the issue.
-
-Edit: unfortunately, enabling that option didn't fix the issue
-Edit 2: it did fix it, together with DRM_FBDEV_EMULATION; see my comment below
+@K900 I don't know how github comments work, do people preferred being pinged? Should I ping you?

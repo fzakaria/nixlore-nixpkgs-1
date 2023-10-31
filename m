@@ -1,49 +1,26 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python311Packages.cle: 9.2.74 -> 9.2.75
-Date: Tue, 31 Oct 2023 21:27:29 +0000
-Message-ID: <264671.patch.c01648ac7477@nixpkgs.nixlore.dev>
-In-Reply-To: <264671@nixpkgs.nixlore.dev>
-References: <264671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] CONTRIBUTING: offer clearer guidelines about blocker vs. non-blocker issues
+Date: Tue, 31 Oct 2023 21:27:52 +0000
+Message-ID: <264651.rc1378182551@nixpkgs.nixlore.dev>
+In-Reply-To: <264651.patch.038313080b66@nixpkgs.nixlore.dev>
+References: <264651@nixpkgs.nixlore.dev> <264651.patch.038313080b66@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264671/commits/c01648ac7477c20f1d2073148ec8de8e090d0e51
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264651#discussion_r1378182551
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/angr/cle/compare/refs/tags/v9.2.74...v9.2.75
----
- pkgs/development/python-modules/cle/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -316,6 +316,12 @@ When reviewing a pull request, please always be nice and polite. Controversial c
+>  
+>  GitHub provides reactions as a simple and quick way to provide feedback to pull requests or any comments. The thumb-down reaction should be used with care and if possible accompanied with some explanation so the submitter has directions to improve their contribution.
+>  
+> +When doing a review, consider focusing on the changes proposed, if you find out about anything that could be improved but is not part of the proposed changes, consider tracking it as an issue, **offer** the original contributor to do a follow-up pull request or do it in that pull request, but remember that you should ideally not make this a blocker or give the impression to the contributor this would be a blocker for this merge. If the follow-up change is structural for the contribution, make your point clear about why you feel it is important to do it before the proposed changes.
+> +
+> +Also, consider giving to the contributor a clear representation of what you consider to be blocker and not to help them prioritize their efforts towards a potential merge.
 
-diff --git a/pkgs/development/python-modules/cle/default.nix b/pkgs/development/python-modules/cle/default.nix
-index 6dbaac73b6bd..3f4e7addb778 100644
---- a/pkgs/development/python-modules/cle/default.nix
-+++ b/pkgs/development/python-modules/cle/default.nix
-@@ -16,14 +16,14 @@
- 
- let
-   # The binaries are following the argr projects release cycle
--  version = "9.2.74";
-+  version = "9.2.75";
- 
-   # Binary files from https://github.com/angr/binaries (only used for testing and only here)
-   binaries = fetchFromGitHub {
-     owner = "angr";
-     repo = "binaries";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-KaHAgGPspFGFPNULfXcVwXpl5RdkKHAQV/coJeMSGLQ=";
-+    hash = "sha256-xiYkXC3/JPgXJ23ISl0LVrdm368hDPCG5NqQM6lDXf4=";
-   };
- 
- in
-@@ -38,7 +38,7 @@ buildPythonPackage rec {
-     owner = "angr";
-     repo = "cle";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-e13tsrLAZu67eyUvBYtfkBASEsxdcVwJmKCHBiU78Dg=";
-+    hash = "sha256-F2kgEffFWK7i1BgU5ulsNJitGcGcEziYRU+y86wKgXU=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+Also, consider giving the contributor a clear representation of what you consider to be blockers to help them prioritize their efforts towards a potential merge.
+```

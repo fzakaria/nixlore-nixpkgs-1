@@ -1,47 +1,44 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tuicr: 0.30.0 -> 0.31.0
-Date: Sat, 12 Dec 2026 18:06:44 +0000
-Message-ID: <601449.patch.9a0097ad7ea1@nixpkgs.nixlore.dev>
-In-Reply-To: <601449@nixpkgs.nixlore.dev>
-References: <601449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ntpd-rs: 0.3.7 -> 1.1.0, add module & test
+Date: Tue, 31 Oct 2023 14:34:44 +0000
+Message-ID: <264593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601449/commits/9a0097ad7ea1c060f9f636a342a5db7cf6acf825
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264593
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/agavra/tuicr/compare/v0.30.0...v0.31.0
+## Description of changes
 
-Changelog: https://github.com/agavra/tuicr/blob/v0.31.0/CHANGELOG.md
+Bump ntp-rs. Add a NixOS module plus accompanying test.
+
+Changelog: https://github.com/pendulum-project/ntpd-rs/releases/tag/v1.0.0
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/tu/tuicr/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/tu/tuicr/package.nix b/pkgs/by-name/tu/tuicr/package.nix
-index 7d506d26f1e0..a6a6e4656bb8 100644
---- a/pkgs/by-name/tu/tuicr/package.nix
-+++ b/pkgs/by-name/tu/tuicr/package.nix
-@@ -13,7 +13,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tuicr";
--  version = "0.30.0";
-+  version = "0.31.0";
- 
-   __structuredAttrs = true;
- 
-@@ -21,10 +21,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "agavra";
-     repo = "tuicr";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-NmQGLpZrwaI0jEz6Nj7y7E5bLfM6cXVS2ASM+p3Iusw=";
-+    hash = "sha256-zz5Zk9anj0OcHkb/HDcBR6kn2HtJxanz5iksJiRRke4=";
-   };
- 
--  cargoHash = "sha256-bAHBnC0AmlETp262/Wx9INBv9QX7WUw6c3tXQ3K8x5s=";
-+  cargoHash = "sha256-iX3Tx+/HgkuVNfvs0jLLDw1SI7nNTyKhF8v2uRqocD4=";
- 
-   buildInputs = [
-     libgit2
+GitHub: https://github.com/NixOS/nixpkgs/pull/264593
+base-commit: bbeff329cf867869f6433637c392569a101acdf8

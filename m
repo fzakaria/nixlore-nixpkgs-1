@@ -1,42 +1,36 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "huantian" <davidtianli@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unityhub: 3.5.2 -> 3.6.0
-Date: Tue, 31 Oct 2023 02:50:26 +0000
-Message-ID: <264504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unityhub: 3.5.2 -> 3.6.0
+Date: Tue, 31 Oct 2023 02:50:27 +0000
+Message-ID: <264504.patch.0da7c0350c46@nixpkgs.nixlore.dev>
+In-Reply-To: <264504@nixpkgs.nixlore.dev>
+References: <264504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264504/commits/0da7c0350c4674e063467c9958f8351afb10694c
 X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://unity.com/unity-hub/release-notes#360
-Tested launching and playing a project.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264504
-base-commit: 0ff30cd3bacc3c54e118cd4539089bb6646b56af
+ pkgs/development/tools/unityhub/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/unityhub/default.nix b/pkgs/development/tools/unityhub/default.nix
+index 1f3f0765db2b..f64e261d052f 100644
+--- a/pkgs/development/tools/unityhub/default.nix
++++ b/pkgs/development/tools/unityhub/default.nix
+@@ -10,11 +10,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "unityhub";
+-  version = "3.5.2";
++  version = "3.6.0";
+ 
+   src = fetchurl {
+     url = "https://hub-dist.unity3d.com/artifactory/hub-debian-prod-local/pool/main/u/unity/unityhub_amd64/unityhub-amd64-${version}.deb";
+-    sha256 = "sha256-MiehcBs+Egfen7MzkzzWxLuTrWrHkqIj1y47sPI3Y74=";
++    sha256 = "sha256-6Y6uF9Zs9jYEGCoGA790//MKRzi2P1uwuy6vaFwkrtg=";
+   };
+ 
+   nativeBuildInputs = [

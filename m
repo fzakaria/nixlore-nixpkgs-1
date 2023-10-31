@@ -1,42 +1,92 @@
-From: "paumr" <paumr@users.noreply.github.com>
+From: "paumr" <paum@bdisk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/tests/archi: init smoke tests for Archi
-Date: Tue, 31 Oct 2023 00:09:08 +0000
-Message-ID: <264480@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/tests/archi: init smoke tests for Archi
+Date: Tue, 31 Oct 2023 00:09:09 +0000
+Message-ID: <264480.patch.f561320b8e8d@nixpkgs.nixlore.dev>
+In-Reply-To: <264480@nixpkgs.nixlore.dev>
+References: <264480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264480/commits/f561320b8e8dc67f9b6e2d24d5cbf4ba8e27b11e
 X-GitHub-Login: paumr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR adds Smoke Tests to Archi.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264480
-base-commit: d4f9180ac2703bf178be0ee4c667c4eeb28ee891
+ nixos/tests/all-tests.nix         |  1 +
+ nixos/tests/archi.nix             | 31 +++++++++++++++++++++++++++++++
+ pkgs/tools/misc/archi/default.nix |  4 ++++
+ 3 files changed, 36 insertions(+)
+ create mode 100644 nixos/tests/archi.nix
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index fdd95a9b4f94..6c127efa4cea 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -124,6 +124,7 @@ in {
+   apfs = runTest ./apfs.nix;
+   appliance-repart-image = runTest ./appliance-repart-image.nix;
+   apparmor = handleTest ./apparmor.nix {};
++  archi = handleTest ./archi.nix {};
+   atd = handleTest ./atd.nix {};
+   atop = handleTest ./atop.nix {};
+   atuin = handleTest ./atuin.nix {};
+diff --git a/nixos/tests/archi.nix b/nixos/tests/archi.nix
+new file mode 100644
+index 000000000000..59f2e940c005
+--- /dev/null
++++ b/nixos/tests/archi.nix
+@@ -0,0 +1,31 @@
++import ./make-test-python.nix ({ lib, ... }: {
++  name = "archi";
++  meta.maintainers = with lib.maintainers; [ paumr ];
++
++  nodes.machine = { pkgs, ... }: {
++    imports = [
++      ./common/x11.nix
++    ];
++
++    environment.systemPackages = with pkgs; [ archi ];
++  };
++
++  enableOCR = true;
++
++  testScript = ''
++    machine.wait_for_x()
++
++    with subtest("createEmptyModel via CLI"):
++         machine.succeed("Archi -application com.archimatetool.commandline.app -consoleLog -nosplash --createEmptyModel --saveModel smoke.archimate")
++         machine.copy_from_vm("smoke.archimate", "")
++
++    with subtest("UI smoketest"):
++         machine.succeed("DISPLAY=:0 Archi --createEmptyModel >&2 &")
++         machine.wait_for_window("Archi")
++
++         # wait till main UI is open
++         machine.wait_for_text("Welcome to Archi")
++
++         machine.screenshot("welcome-screen")
++  '';
++})
+diff --git a/pkgs/tools/misc/archi/default.nix b/pkgs/tools/misc/archi/default.nix
+index cf9055c78c6a..525c34e9a051 100644
+--- a/pkgs/tools/misc/archi/default.nix
++++ b/pkgs/tools/misc/archi/default.nix
+@@ -7,6 +7,8 @@
+ , webkitgtk
+ , wrapGAppsHook
+ , _7zz
++, archi
++, nixosTests
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -64,6 +66,8 @@ stdenv.mkDerivation rec {
+         mv Archi.app "$out/Applications/"
+       '';
+ 
++  passthru.tests = { inherit (nixosTests) archi; };
++
+   meta = with lib; {
+     description = "ArchiMate modelling toolkit";
+     longDescription = ''

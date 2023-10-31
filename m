@@ -1,15 +1,19 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Factorio
-Date: Tue, 31 Oct 2023 17:01:45 +0000
-Message-ID: <264620.merged.1698771705@nixpkgs.nixlore.dev>
-In-Reply-To: <264620@nixpkgs.nixlore.dev>
-References: <264620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yggdrasil: 0.4.7 -> 0.5.1 - backport 23.05
+Date: Tue, 31 Oct 2023 17:02:18 +0000
+Message-ID: <264622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264620
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264622
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d36ef80a8f97344f1f1d581e55b3d1ba720c9a59.
+## Description of changes
+
+Backport of #264401
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/264622
+base-commit: 82cbd152f53a46f6669f39053c0734ed7d0ea367

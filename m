@@ -1,47 +1,42 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mvapich: fix RPATH issues and infiniband build
-Date: Tue, 31 Oct 2023 10:15:36 +0000
-Message-ID: <264563.patch.b8f2bc0768ef@nixpkgs.nixlore.dev>
-In-Reply-To: <264563@nixpkgs.nixlore.dev>
-References: <264563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/image: move repart image builder docs into manual
+Date: Tue, 31 Oct 2023 10:29:52 +0000
+Message-ID: <264564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264563/commits/b8f2bc0768ef9f01f76d08f1b4d9cfeb0f033a6e
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264564
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The rpath fix elimnated too much and thus disabled the mpichversion
-binary. Diasabling dlopen for infiniband libraries fixes the build for
-the infinband interface option.
+## Description of changes
 
-With this patch scalapack completes all tests for the infiniband and
-omnipath interface selection. However, ethernet is still broken with
-for the scalapack tests. See https://github.com/NixOS/nixpkgs/issues/258599
+Move the repart image builder docs into the manual. Previously neither the options nor the prose was rendered in the docs.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/mvapich/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/mvapich/default.nix b/pkgs/development/libraries/mvapich/default.nix
-index 9c5046415e64..2182c4083376 100644
---- a/pkgs/development/libraries/mvapich/default.nix
-+++ b/pkgs/development/libraries/mvapich/default.nix
-@@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
-     "FFLAGS=-fallow-argument-mismatch" # fix build with gfortran 10
-   ] ++ optional useSlurm "--with-pm=slurm"
-     ++ optional (network == "ethernet") "--with-device=ch3:sock"
--    ++ optionals (network == "infiniband") [ "--with-device=ch3:mrail" "--with-rdma=gen2" ]
-+    ++ optionals (network == "infiniband") [ "--with-device=ch3:mrail" "--with-rdma=gen2" "--disable-ibv-dlopen" ]
-     ++ optionals (network == "omnipath") ["--with-device=ch3:psm" "--with-psm2=${libpsm2}"];
- 
-   doCheck = true;
-@@ -54,7 +54,7 @@ stdenv.mkDerivation rec {
-     # /tmp/nix-build... ends up in the RPATH, fix it manually
-     for entry in $out/bin/mpichversion $out/bin/mpivars; do
-       echo "fix rpath: $entry"
--      patchelf --set-rpath "$out/lib" $entry
-+      patchelf --allowed-rpath-prefixes ${builtins.storeDir} --shrink-rpath $entry
-     done
- 
-     # Ensure the default compilers are the ones mvapich was built with
+GitHub: https://github.com/NixOS/nixpkgs/pull/264564
+base-commit: 363459e763d043248cc162abb0e50bcc0cb7d971

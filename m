@@ -1,17 +1,29 @@
-From: "rrbutani" <rrbutani@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_12.openmp,llvmPackages_13.openmp: fix cross
-Date: Tue, 31 Oct 2023 22:12:30 +0000
-Message-ID: <264344.r1707310604@nixpkgs.nixlore.dev>
-In-Reply-To: <264344@nixpkgs.nixlore.dev>
-References: <264344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender: allow functional declaration within withPackages
+Date: Tue, 31 Oct 2023 22:22:23 +0000
+Message-ID: <264292.rc1378217618@nixpkgs.nixlore.dev>
+In-Reply-To: <264292.rc1378193847@nixpkgs.nixlore.dev>
+References: <264292@nixpkgs.nixlore.dev> <264292.rc1378193847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264344#pullrequestreview-1707310604
-X-GitHub-Login: rrbutani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264292#discussion_r1378217618
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/blender/wrapper.nix b/pkgs/applications/misc/blender/wrapper.nix
+> @@ -2,17 +2,15 @@
+> [...]
+>  , makeWrapper
+> -, python3Packages
+> -}:
+> -{ name ? "wrapped"
+> -, packages ? []
+> +, extraModules ? []
+>  }:
+> +{ name ? "wrapped" }:
 
-Reviewed-by: rrbutani <rrbutani@users.noreply.github.com>
+> Is this actually useful? I feel like moving it to `overrideAttrs` is fine, if people really really want this behavior for some reason.
+
+It's for the suffix of some stuff like desktop items so when installing it differentiate between each wrapper generated. As far as I remember.

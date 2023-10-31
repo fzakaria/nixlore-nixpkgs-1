@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] findomain: 9.0.2 -> 9.0.3
-Date: Tue, 31 Oct 2023 02:38:26 +0000
-Message-ID: <264501@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] findomain: 9.0.2 -> 9.0.3
+Date: Tue, 31 Oct 2023 02:38:27 +0000
+Message-ID: <264501.patch.62416b7a8f2c@nixpkgs.nixlore.dev>
+In-Reply-To: <264501@nixpkgs.nixlore.dev>
+References: <264501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264501/commits/62416b7a8f2c32de474b0dd0a020ecd96f6b791c
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,32 +15,41 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/findomain/findomain/compare/refs/tags/9.0.2...9.0.3
 
 Changelog: https://github.com/Findomain/Findomain/releases/tag/9.0.3
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264501
-base-commit: 2e6507ecf3c82d0ea2e9ff8609196ed2bc52d7d5
+ pkgs/tools/networking/findomain/Cargo.lock  | 2 +-
+ pkgs/tools/networking/findomain/default.nix | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/networking/findomain/Cargo.lock b/pkgs/tools/networking/findomain/Cargo.lock
+index 07b8e2894bb5..81f9d4667a65 100644
+--- a/pkgs/tools/networking/findomain/Cargo.lock
++++ b/pkgs/tools/networking/findomain/Cargo.lock
+@@ -609,7 +609,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "findomain"
+-version = "9.0.1"
++version = "9.0.3"
+ dependencies = [
+  "addr",
+  "anyhow",
+diff --git a/pkgs/tools/networking/findomain/default.nix b/pkgs/tools/networking/findomain/default.nix
+index 1f5d4c8b01af..636dcc709462 100644
+--- a/pkgs/tools/networking/findomain/default.nix
++++ b/pkgs/tools/networking/findomain/default.nix
+@@ -10,13 +10,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "findomain";
+-  version = "9.0.2";
++  version = "9.0.3";
+ 
+   src = fetchFromGitHub {
+     owner = "findomain";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-CFnjZHTga70+b7XUdxGC/ycqY2snkLvFKPApTRlN11s=";
++    hash = "sha256-M6i62JI4HjaM0C2rSK8P5O19JeugFP5xIy1E6vE8KP4=";
+   };
+ 
+   cargoLock = {

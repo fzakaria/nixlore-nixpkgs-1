@@ -1,10 +1,12 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iredis: 1.13.2 -> 1.14.0
-Date: Tue, 31 Oct 2023 12:48:28 +0000
-Message-ID: <264579@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iredis: 1.13.2 -> 1.14.0
+Date: Tue, 31 Oct 2023 12:48:29 +0000
+Message-ID: <264579.patch.3c46bb4528b1@nixpkgs.nixlore.dev>
+In-Reply-To: <264579@nixpkgs.nixlore.dev>
+References: <264579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264579/commits/3c46bb4528b125956e36d66d9ead5fc422450616
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,32 +15,48 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/laixintao/iredis/compare/refs/tags/v1.13.2...v1.14.0
 
 Changelog: https://github.com/laixintao/iredis/raw/refs/tags/v1.14.0/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264579
-base-commit: ccd110837b0e48de648d04cf598e38e26b8f7328
+ pkgs/tools/admin/iredis/default.nix | 15 ++++-----------
+ 1 file changed, 4 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/tools/admin/iredis/default.nix b/pkgs/tools/admin/iredis/default.nix
+index bc38b606b2e7..95f8a98ed4a4 100644
+--- a/pkgs/tools/admin/iredis/default.nix
++++ b/pkgs/tools/admin/iredis/default.nix
+@@ -6,26 +6,18 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "iredis";
+-  version = "1.13.2";
+-  format = "pyproject";
++  version = "1.14.0";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "laixintao";
+     repo = "iredis";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-dGOB7emhuP+V0pHlSdS1L1OC4jO3jtf5RFOy0UFYiuY=";
++    hash = "sha256-5TMO1c29ahAQDbAJZb3u2oY0Z8M+6b8hwbNfqMsuPzM=";
+   };
+ 
+-  pythonRelaxDeps = [
+-    "configobj"
+-    "wcwidth"
+-    "click"
+-    "packaging"
+-  ];
+-
+   nativeBuildInputs = with python3.pkgs; [
+     poetry-core
+-    pythonRelaxDepsHook
+   ];
+ 
+   propagatedBuildInputs = with python3.pkgs; [
+@@ -65,5 +57,6 @@ python3.pkgs.buildPythonApplication rec {
+     homepage = "https://iredis.io/";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ marsam ];
++    mainProgram = "iredis";
+   };
+ }

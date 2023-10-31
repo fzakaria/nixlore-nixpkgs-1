@@ -1,17 +1,17 @@
-From: "kjeremy" <kjeremy@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-vm-tools: Address CVE-2023-34058
-Date: Tue, 31 Oct 2023 15:14:48 +0000
-Message-ID: <263838.c1787425664@nixpkgs.nixlore.dev>
-In-Reply-To: <263838@nixpkgs.nixlore.dev>
-References: <263838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clifm 1.14.6 -> 1.15
+Date: Tue, 31 Oct 2023 15:42:55 +0000
+Message-ID: <263659.c1787481667@nixpkgs.nixlore.dev>
+In-Reply-To: <263659@nixpkgs.nixlore.dev>
+References: <263659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263838#issuecomment-1787425664
-X-GitHub-Login: kjeremy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263659#issuecomment-1787481667
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @kjeremy What about [CVE-2023-34059](https://github.com/vmware/open-vm-tools/blob/CVE-2023-34059.patch/README.md)? Shouldn't we backport that one as well?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://github.com/NixOS/nixpkgs/pull/264603
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2853

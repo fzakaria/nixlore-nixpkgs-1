@@ -1,19 +1,22 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "hughobrien" <hughobrien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/incus: init module and tests
-Date: Tue, 31 Oct 2023 22:25:08 +0000
-Message-ID: <262347.r1707321112@nixpkgs.nixlore.dev>
-In-Reply-To: <262347@nixpkgs.nixlore.dev>
-References: <262347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kismet: 2022-08 -> 2023-07. disable coconut.
+Date: Tue, 31 Oct 2023 23:22:38 +0000
+Message-ID: <262454.rc1378252856@nixpkgs.nixlore.dev>
+In-Reply-To: <262454.rc1378212378@nixpkgs.nixlore.dev>
+References: <262454@nixpkgs.nixlore.dev> <262454.rc1378212378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262347#pullrequestreview-1707321112
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262454#discussion_r1378252856
+X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/sniffers/kismet/default.nix b/pkgs/applications/networking/sniffers/kismet/default.nix
+> @@ -87,6 +87,7 @@ stdenv.mkDerivation rec {
+>    ];
+>  
+>    configureFlags = [
+> +  "--disable-wifi-coconut"  # Until https://github.com/kismetwireless/kismet/issues/478
 
-Cool stuff! Great work :tada:
-
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+good catch. fixed.

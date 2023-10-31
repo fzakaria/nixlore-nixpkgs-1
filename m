@@ -1,60 +1,46 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] stdenvAdapters.overrideSDK: override xcodebuild to use the requested SDK
-Date: Tue, 31 Oct 2023 02:28:21 +0000
-Message-ID: <264497.patch.3440df992e8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] qt6.qtwebengine: fix build with clang 16
+Date: Tue, 31 Oct 2023 02:28:22 +0000
+Message-ID: <264497.patch.3f3a59424987@nixpkgs.nixlore.dev>
 In-Reply-To: <264497@nixpkgs.nixlore.dev>
 References: <264497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264497/commits/3440df992e8ae2ae592b4359064765811e1ad2bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264497/commits/3f3a594249877179c5395ac74d4625a5f0c23e4c
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Specify a deployment target of 10.13 to avoid errors due to clang’s
+having a hard-coded check for 10.13 when using them (even though it
+implements them with `posix_memalign`, which is available on earlier
+versions of macOS).
 ---
- pkgs/stdenv/adapters.nix | 23 ++++++++++++++++++++++-
- 1 file changed, 22 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/qt-6/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
-index a7985b474ed7..dd3dcfd6f3ac 100644
---- a/pkgs/stdenv/adapters.nix
-+++ b/pkgs/stdenv/adapters.nix
-@@ -323,8 +323,27 @@ rec {
-           then sdk.frameworks."${framework}"
-           else replacePropagatedFrameworks pkg;
+diff --git a/pkgs/development/libraries/qt-6/default.nix b/pkgs/development/libraries/qt-6/default.nix
+index 3372797051ab..987e31b9ed54 100644
+--- a/pkgs/development/libraries/qt-6/default.nix
++++ b/pkgs/development/libraries/qt-6/default.nix
+@@ -9,6 +9,7 @@
+ , gst_all_1
+ , libglvnd
+ , darwin
++, overrideSDK
+ , buildPackages
+ , python3
  
-+      mapRuntimeToSDK = pkg:
-+        # Only remap xcbuild for now, which exports the SDK used to build it.
-+        if pkg != null && lib.getName pkg == "xcodebuild"
-+          then pkg.override { stdenv = overrideSDK stdenv { inherit darwinMinVersion darwinSdkVersion; }; }
-+          else pkg;
-+
-       mapInputsToSDK = inputs: args:
--        lib.genAttrs inputs (input: map mapPackageToSDK (args."${input}" or [ ]));
-+        let
-+          runsAtBuild = lib.flip lib.elem [
-+            "depsBuildBuild"
-+            "depsBuildBuildPropagated"
-+            "nativeBuildInputs"
-+            "propagatedNativeBuildInputs"
-+            "depsBuildTarget"
-+            "depsBuildTargetPropagated"
-+          ];
-+          atBuildInputs = lib.filter runsAtBuild inputs;
-+          atRuntimeInputs = lib.subtractLists atBuildInputs inputs;
-+        in
-+        lib.genAttrs atRuntimeInputs (input: map mapPackageToSDK (args."${input}" or [ ]))
-+        // lib.genAttrs atBuildInputs (input: map mapRuntimeToSDK (args."${input}" or [ ]));
- 
-       mkCC = cc: cc.override {
-         bintools = cc.bintools.override { libc = sdk.Libsystem; };
-@@ -343,6 +362,8 @@ rec {
-       extraBuildInputs = [sdk.frameworks.CoreFoundation ];
-       mkDerivationFromStdenv = extendMkDerivationArgs old (mapInputsToSDK [
-         "buildInputs"
-+        "nativeBuildInputs"
-+        "propagatedNativeBuildInputs"
-       ]);
-     });
- }
+@@ -148,6 +149,11 @@ let
+           GameController ImageCaptureCore LocalAuthentication
+           MediaAccessibility MediaPlayer MetalKit Network OpenDirectory Quartz
+           ReplayKit SecurityInterface Vision;
++        qtModule = qtModule.override {
++          stdenv = if stdenv.isDarwin
++            then overrideSDK stdenv { darwinMinVersion = "10.13"; darwinSdkVersion = "11.0"; }
++            else stdenv;
++        };
+         xcbuild = buildPackages.xcbuild.override {
+           productBuildVer = "20A2408";
+         };

@@ -1,24 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wayland-proxy-virtwl: unstable-2023-08-13 -> unstable-2023-10-27
-Date: Tue, 31 Oct 2023 07:57:10 +0000
-Message-ID: <264161.rc1377182323@nixpkgs.nixlore.dev>
-In-Reply-To: <264161.rc1377075964@nixpkgs.nixlore.dev>
-References: <264161@nixpkgs.nixlore.dev> <264161.rc1377075964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.objsize: 0.6.1 -> 0.7.0
+Date: Tue, 31 Oct 2023 07:59:25 +0000
+Message-ID: <264186.r1705652260@nixpkgs.nixlore.dev>
+In-Reply-To: <264186@nixpkgs.nixlore.dev>
+References: <264186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264161#discussion_r1377182323
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264186#pullrequestreview-1705652260
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -4796,7 +4796,9 @@ with pkgs;
->  
->    wayland-utils = callPackage ../tools/wayland/wayland-utils { };
->  
-> -  wayland-proxy-virtwl = callPackage ../tools/wayland/wayland-proxy-virtwl { };
-> +  wayland-proxy-virtwl = callPackage ../tools/wayland/wayland-proxy-virtwl {
-> +    ocamlPackages = ocaml-ng.ocamlPackages_5_0;
+Approved.
 
-Sounds like a strong argument!
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

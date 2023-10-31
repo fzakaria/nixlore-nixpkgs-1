@@ -1,86 +1,42 @@
-From: "nikstur" <nikstur@outlook.com>
+From: "allusive-dev" <allusive-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/image: fix layout of option examples in repart builder
-Date: Tue, 31 Oct 2023 10:29:55 +0000
-Message-ID: <264564.patch.14152f80bbe3@nixpkgs.nixlore.dev>
-In-Reply-To: <264564@nixpkgs.nixlore.dev>
-References: <264564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] picom-allusive: 0.3.2 -> 1.2.3
+Date: Tue, 31 Oct 2023 10:42:27 +0000
+Message-ID: <264565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264564/commits/14152f80bbe39216755fc6c09bd995be4833dea8
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264565
+X-GitHub-Login: allusive-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/image/repart.nix | 46 ++++++++++++++++++----------------
- 1 file changed, 24 insertions(+), 22 deletions(-)
+## Description of changes
 
-diff --git a/nixos/modules/image/repart.nix b/nixos/modules/image/repart.nix
-index e006ce83ce77..41e6110885b8 100644
---- a/nixos/modules/image/repart.nix
-+++ b/nixos/modules/image/repart.nix
-@@ -34,12 +34,13 @@ let
-           };
-         });
-         default = { };
--        example = lib.literalExpression '' {
--          "/EFI/BOOT/BOOTX64.EFI".source =
--            "''${pkgs.systemd}/lib/systemd/boot/efi/systemd-bootx64.efi";
-+        example = lib.literalExpression ''
-+          {
-+            "/EFI/BOOT/BOOTX64.EFI".source =
-+              "''${pkgs.systemd}/lib/systemd/boot/efi/systemd-bootx64.efi";
- 
--          "/loader/entries/nixos.conf".source = systemdBootEntry;
--        }
-+            "/loader/entries/nixos.conf".source = systemdBootEntry;
-+          }
-         '';
-         description = lib.mdDoc "The contents to end up in the filesystem image.";
-       };
-@@ -96,26 +97,27 @@ in
-     partitions = lib.mkOption {
-       type = with lib.types; attrsOf (submodule partitionOptions);
-       default = { };
--      example = lib.literalExpression '' {
--        "10-esp" = {
--          contents = {
--            "/EFI/BOOT/BOOTX64.EFI".source =
--              "''${pkgs.systemd}/lib/systemd/boot/efi/systemd-bootx64.efi";
--          }
--          repartConfig = {
--            Type = "esp";
--            Format = "fat";
-+      example = lib.literalExpression ''
-+        {
-+          "10-esp" = {
-+            contents = {
-+              "/EFI/BOOT/BOOTX64.EFI".source =
-+                "''${pkgs.systemd}/lib/systemd/boot/efi/systemd-bootx64.efi";
-+            }
-+            repartConfig = {
-+              Type = "esp";
-+              Format = "fat";
-+            };
-           };
--        };
--        "20-root" = {
--          storePaths = [ config.system.build.toplevel ];
--          repartConfig = {
--            Type = "root";
--            Format = "ext4";
--            Minimize = "guess";
-+          "20-root" = {
-+            storePaths = [ config.system.build.toplevel ];
-+            repartConfig = {
-+              Type = "root";
-+              Format = "ext4";
-+              Minimize = "guess";
-+            };
-           };
-         };
--      };
-       '';
-       description = lib.mdDoc ''
-         Specify partitions as a set of the names of the partitions with their
+picom-allusive: 0.3.2 -> 1.2.3
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/264565
+base-commit: 747e3067461e130d9540c6a284b4e5c33fc0dde7

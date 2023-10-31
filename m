@@ -1,34 +1,17 @@
-From: "ShalokShalom" <ShalokShalom@users.noreply.github.com>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: OpenSUSE patched KDE Firefox
-Date: Tue, 31 Oct 2023 01:36:17 +0000
-Message-ID: <264491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.50.1 -> 1.52.0
+Date: Tue, 31 Oct 2023 01:39:41 +0000
+Message-ID: <264449.r1705308104@nixpkgs.nixlore.dev>
+In-Reply-To: <264449@nixpkgs.nixlore.dev>
+References: <264449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264491
-X-GitHub-Login: ShalokShalom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264449#pullrequestreview-1705308104
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-Firefox is a GTK based browser, and does utilize usually the GTK file dialog, also within a KDE session. 
-
-OpenSUSE has developed a patch that allows Firefox to be compatible with KDE tools. 
-
-So that can we use the native KDE file dialog and other goodies: 
-https://github.com/openSUSE/firefox-maintenance/blob/master/mozilla-kde.patch
-
-The global appmenu widget is also possible to use thanks to that patch, although that seems currently broken as far as I am aware. 🙂 
-
-(There are also other patches in this repository, who might be useful.)
-
-**Metadata**
-
-* homepage URL: 
-* source URL: https://github.com/openSUSE/firefox-maintenance/blob/master/mozilla-kde.patch
-* license: mpl2
-* platforms: all
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/264491
+Reviewed-by: danderson <danderson@users.noreply.github.com>

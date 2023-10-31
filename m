@@ -1,19 +1,17 @@
-From: "IogaMaster" <IogaMaster@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Logseq window turns blank after launch
-Date: Tue, 31 Oct 2023 19:13:17 +0000
-Message-ID: <264531.c1787860870@nixpkgs.nixlore.dev>
-In-Reply-To: <264531@nixpkgs.nixlore.dev>
-References: <264531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thud: 0.3.0 -> 0.3.1
+Date: Tue, 31 Oct 2023 19:21:11 +0000
+Message-ID: <264258.r1707083563@nixpkgs.nixlore.dev>
+In-Reply-To: <264258@nixpkgs.nixlore.dev>
+References: <264258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264531#issuecomment-1787860870
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264258#pullrequestreview-1707083563
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@OleMussmann this package is compatible with the `NIXOS_OZONE_WL` environment variable.
-Please set `NIXOS_OZONE_WL=1`
+Approved.
 
-Ping me with results.
-:smile:
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>

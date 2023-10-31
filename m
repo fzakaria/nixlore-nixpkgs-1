@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "allusive-dev" <allusive-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dolphin-emu: fix build, use bundled zlib-ng
-Date: Tue, 31 Oct 2023 03:15:57 +0000
-Message-ID: <264325.c1786373171@nixpkgs.nixlore.dev>
-In-Reply-To: <264325@nixpkgs.nixlore.dev>
-References: <264325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picom-allusive: update to 1.0.0
+Date: Tue, 31 Oct 2023 03:20:24 +0000
+Message-ID: <264309.c1786376010@nixpkgs.nixlore.dev>
+In-Reply-To: <264309@nixpkgs.nixlore.dev>
+References: <264309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264325#issuecomment-1786373171
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264309#issuecomment-1786376010
+X-GitHub-Login: allusive-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@majiru thank you for looking into this as well.  I've pushed you changes, also for some reason on darwin versionTest was failing
+I'm going to close this pull request because I need to prioritize the latest major update that I am releasing.

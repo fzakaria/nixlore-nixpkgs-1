@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.streamlit: 1.27.2 -> 1.28.0
-Date: Tue, 31 Oct 2023 09:15:59 +0000
-Message-ID: <263905.merged.1698743759@nixpkgs.nixlore.dev>
-In-Reply-To: <263905@nixpkgs.nixlore.dev>
-References: <263905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustCrate: fix cross
+Date: Tue, 31 Oct 2023 11:30:02 +0000
+Message-ID: <264042.c1787032658@nixpkgs.nixlore.dev>
+In-Reply-To: <264042@nixpkgs.nixlore.dev>
+References: <264042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263905
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264042#issuecomment-1787032658
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3b8e124964e9708b24d3d1f540dca7f6d6d5fdb.
+@RaitoBezarius this can now be closed in favor of https://github.com/NixOS/nixpkgs/pull/220429?

@@ -1,41 +1,64 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "The Galaxy" <galaxy@dmc.chat>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] guile-sjson: init at 0.2.2
-Date: Tue, 31 Oct 2023 06:27:37 +0000
-Message-ID: <264527@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] guile-sjson: init at 0.2.2
+Date: Tue, 31 Oct 2023 06:27:38 +0000
+Message-ID: <264527.patch.4739992a1584@nixpkgs.nixlore.dev>
+In-Reply-To: <264527@nixpkgs.nixlore.dev>
+References: <264527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264527/commits/4739992a158467ae331e3dc46e85f4eaab8fc3e0
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Add new package `guile-sjson`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264527
-base-commit: 04ba740f89b23001077df136c216a885371533ad
+ pkgs/by-name/gu/guile-sjson/package.nix | 39 +++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/gu/guile-sjson/package.nix
+
+diff --git a/pkgs/by-name/gu/guile-sjson/package.nix b/pkgs/by-name/gu/guile-sjson/package.nix
+new file mode 100644
+index 000000000000..8f9b49f95e06
+--- /dev/null
++++ b/pkgs/by-name/gu/guile-sjson/package.nix
+@@ -0,0 +1,39 @@
++{ lib
++, stdenv
++, fetchFromGitLab
++, autoreconfHook
++, guile
++, pkg-config
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "guile-sjson";
++  version = "0.2.2";
++
++  src = fetchFromGitLab {
++    owner = "dustyweb";
++    repo = "guile-sjson";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-MmnEZhJTbZDIO8vWVCoTt4rGbOjfPZQ3bqAGv4ei69o=";
++  };
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    autoreconfHook
++    guile
++    pkg-config
++  ];
++
++  buildInputs = [
++    guile
++  ];
++
++  meta = with lib; {
++    description = "S-expression based json reader/writer for Guile";
++    homepage = "https://gitlab.com/dustyweb/guile-sjson";
++    license = licenses.lgpl3Plus;
++    maintainers = with maintainers; [ galaxy ];
++    platforms = guile.meta.platforms;
++  };
++})

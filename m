@@ -1,15 +1,26 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] sing-box: 1.5.4 -> 1.5.5
-Date: Tue, 31 Oct 2023 12:50:58 +0000
-Message-ID: <264481.merged.1698756658@nixpkgs.nixlore.dev>
-In-Reply-To: <264481@nixpkgs.nixlore.dev>
-References: <264481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.polars: 0.18.13 -> 0.19.12
+Date: Tue, 31 Oct 2023 12:51:50 +0000
+Message-ID: <264373.c1787159812@nixpkgs.nixlore.dev>
+In-Reply-To: <264373@nixpkgs.nixlore.dev>
+References: <264373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264481
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264373#issuecomment-1787159812
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as fe74d948b59f71ac2c535d795b0d56b0dec0d0ff.
+I successfully built and import it via `polars.polars` (on `aarch64-darwin`):
+
+```
+[nix-shell:~/nixpkgs]$ nix-shell -p python3 -p python3.pkgs.polars --run bash
+Florians-Air:nixpkgs flokli$ python3
+Python 3.10.12 (main, Sep 17 2023, 17:18:18) [Clang 11.1.0 ] on darwin
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import polars.polars
+>>> polars.__version__
+'0.19.12'
+>>> 
+```

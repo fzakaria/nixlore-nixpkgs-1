@@ -1,22 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python311Packages.parsedmarc: add missing input
-Date: Tue, 31 Oct 2023 09:48:02 +0000
-Message-ID: <264305.c1786866586@nixpkgs.nixlore.dev>
-In-Reply-To: <264305@nixpkgs.nixlore.dev>
-References: <264305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrapFirefox: update URL in comment
+Date: Tue, 31 Oct 2023 10:04:46 +0000
+Message-ID: <264554.merged.1698746686@nixpkgs.nixlore.dev>
+In-Reply-To: <264554@nixpkgs.nixlore.dev>
+References: <264554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264305#issuecomment-1786866586
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264554
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 264305` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- parsedmarc (python311Packages.parsedmarc)
-- parsedmarc.dist (python311Packages.parsedmarc.dist)
-- python310Packages.parsedmarc
-- python310Packages.parsedmarc.dist
+Merged into master as 662ee2ba4d77981cb05f5deb6c22fa3cc312c4f8.

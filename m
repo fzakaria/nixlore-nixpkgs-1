@@ -1,33 +1,27 @@
-From: "Stephen Huan" <stephen03.huan@gmail.com>
+From: "Cyberavater" <Cyberavater@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/mullvad-vpn: use resolvconf if enabled
-Date: Tue, 31 Oct 2023 05:13:46 +0000
-Message-ID: <264521.patch.09cc3285cc6a@nixpkgs.nixlore.dev>
-In-Reply-To: <264521@nixpkgs.nixlore.dev>
-References: <264521@nixpkgs.nixlore.dev>
+Subject: Package request: intel compute-runtime (Intel GPU driver)
+Date: Tue, 31 Oct 2023 05:52:18 +0000
+Message-ID: <264522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264521/commits/09cc3285cc6aaf641ad1f61f3100358cd7afe048
-X-GitHub-Login: stephen-huan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264522
+X-GitHub-Login: Cyberavater
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/mullvad-vpn.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+**Project description**
+This package actually includes `intel-opencl-icd`, `intel-level-zero-gpu` and `intel-gmmlib`. They're not found in Nix packages. You can find `intel-gmmlib` on Nix but that is very old.
 
-diff --git a/nixos/modules/services/networking/mullvad-vpn.nix b/nixos/modules/services/networking/mullvad-vpn.nix
-index 82e68bf92af1..00289f1d917a 100644
---- a/nixos/modules/services/networking/mullvad-vpn.nix
-+++ b/nixos/modules/services/networking/mullvad-vpn.nix
-@@ -65,7 +65,9 @@ with lib;
-         pkgs.iproute2
-         # Needed for ping
-         "/run/wrappers"
--      ];
-+        # See https://github.com/NixOS/nixpkgs/issues/262681
-+      ] ++ (lib.optional config.networking.resolvconf.enable
-+        config.networking.resolvconf.package);
-       startLimitBurst = 5;
-       startLimitIntervalSec = 20;
-       serviceConfig = {
+On ubuntu we can add the repo and easily download it
+https://www.intel.com/content/www/us/en/docs/oneapi/installation-guide-linux/2023-2/configure-wsl-2-for-gpu-workflows.html
+
+**Metadata**
+
+* homepage URL: https://github.com/intel/compute-runtime
+* source URL: https://github.com/intel/compute-runtime/releases/tag/23.30.26918.9
+* license: [MIT](https://github.com/intel/compute-runtime/blob/master/LICENSE.md)
+* platforms: Linux (Ubuntu)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/264522

@@ -1,35 +1,21 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Function for transforming store path contents
-Date: Tue, 31 Oct 2023 08:22:02 +0000
-Message-ID: <264541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.3.39 -> 6.3.40
+Date: Tue, 31 Oct 2023 08:22:37 +0000
+Message-ID: <264538.c1786724211@nixpkgs.nixlore.dev>
+In-Reply-To: <264538@nixpkgs.nixlore.dev>
+References: <264538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264541
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264538#issuecomment-1786724211
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I've been working on the new [file set library](https://github.com/NixOS/nixpkgs/pull/222981) in recent months, which allows selecting _local_ eval-time paths to add to the store. Notably this library does _not_ support handling of store paths, see https://github.com/NixOS/nixpkgs/issues/264537 for why not.
+Result of `nixpkgs-review pr 264538` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-However, it would be very doable to have a simple function for doing arbitrary transformations over store paths with a command. I can imagine an interface like this:
+  3 packages built:
 
-```nix
-pkgs.transformStorePath {
-  path = pkgs.hello;
-  command = ''
-    rm -rf share
-    mv $out/bin/{hello,hallo}
-  '';
-}
-```
-
-I can also imagine there being alternate more convenient approaches, suggestions welcome.
-
-Ping @roberth @fricklerhandwerk
-
-This issue is sponsored by [Antithesis](https://antithesis.com/) :sparkles:
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/264541
+- metasploit
+- msfpc
+- social-engineer-toolkit

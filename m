@@ -1,17 +1,35 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libhugetlbfs: mark supported on aarch64
-Date: Tue, 31 Oct 2023 08:21:11 +0000
-Message-ID: <264539.r1705686410@nixpkgs.nixlore.dev>
-In-Reply-To: <264539@nixpkgs.nixlore.dev>
-References: <264539@nixpkgs.nixlore.dev>
+Subject: Function for transforming store path contents
+Date: Tue, 31 Oct 2023 08:22:02 +0000
+Message-ID: <264541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264539#pullrequestreview-1705686410
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264541
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Issue description
+I've been working on the new [file set library](https://github.com/NixOS/nixpkgs/pull/222981) in recent months, which allows selecting _local_ eval-time paths to add to the store. Notably this library does _not_ support handling of store paths, see https://github.com/NixOS/nixpkgs/issues/264537 for why not.
 
-Reviewed-by: K900 <K900@users.noreply.github.com>
+However, it would be very doable to have a simple function for doing arbitrary transformations over store paths with a command. I can imagine an interface like this:
+
+```nix
+pkgs.transformStorePath {
+  path = pkgs.hello;
+  command = ''
+    rm -rf share
+    mv $out/bin/{hello,hallo}
+  '';
+}
+```
+
+I can also imagine there being alternate more convenient approaches, suggestions welcome.
+
+Ping @roberth @fricklerhandwerk
+
+This issue is sponsored by [Antithesis](https://antithesis.com/) :sparkles:
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/264541

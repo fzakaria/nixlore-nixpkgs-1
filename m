@@ -1,17 +1,29 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: intel compute-runtime (Intel GPU driver)
-Date: Tue, 31 Oct 2023 16:15:15 +0000
-Message-ID: <264522.c1787543507@nixpkgs.nixlore.dev>
-In-Reply-To: <264522@nixpkgs.nixlore.dev>
-References: <264522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] portmaster: init at 1.6.18; nixos/portmaster: init module
+Date: Tue, 31 Oct 2023 16:21:58 +0000
+Message-ID: <264454.rc1377858753@nixpkgs.nixlore.dev>
+In-Reply-To: <264454.rc1376887012@nixpkgs.nixlore.dev>
+References: <264454@nixpkgs.nixlore.dev> <264454.rc1376887012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264522#issuecomment-1787543507
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264454#discussion_r1377858753
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Having taken a scan of the upstream CMake definition: https://github.com/intel/compute-runtime/blob/master/CMakeLists.txt - the up-to-date Nix package here: https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/os-specific/linux/intel-compute-runtime/default.nix#L27 is missing the NEO_BUILD_WITH_OCL and BUILD_WITH_L0. You can download this Nix file, edit it to include these options at the linked line and build it on your machine with:
+> diff --git a/pkgs/applications/networking/portmaster/default.nix b/pkgs/applications/networking/portmaster/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    rev = "v${version}";
+> +    hash = "sha256-XlFPM6EaoSGOV39aZW6fG9Quacw7Z4lSxDeSW2excL0=";
+> +  };
+> +
+> +  vendorHash = "sha256-dj+XDrcbZXdIj1WlTb5Y+v88by54t3R8zLujjtKiudA=";
+> +
+> +  # integration tests require root access
+> +  doCheck = false;
 
-I think BUILD_WITH_L0 gets turned on automatically? if NEO_BITS is 64, and same with NEO_BUILD_WITH_OCL as my clinfo output says " Device Version                                  OpenCL 3.0 NEO "
+> Not sure, pretty new to packaging in general, at it current state it just compiles and doesn't even start yet.
+
+Before implementing a NixOS test, there should be a NixOS module... How do you plan to use this package @Nyabinary ?

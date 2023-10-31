@@ -1,30 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "packruler" <packruler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] benchexec: init at 3.21
-Date: Tue, 31 Oct 2023 21:17:30 +0000
-Message-ID: <263375.rc1378174742@nixpkgs.nixlore.dev>
-In-Reply-To: <263375.patch.c250e8ee9496@nixpkgs.nixlore.dev>
-References: <263375@nixpkgs.nixlore.dev> <263375.patch.c250e8ee9496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocket-casts: 0.6.0 -> 0.7.0
+Date: Tue, 31 Oct 2023 21:30:50 +0000
+Message-ID: <263364.c1788064965@nixpkgs.nixlore.dev>
+In-Reply-To: <263364@nixpkgs.nixlore.dev>
+References: <263364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263375#discussion_r1378174742
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263364#issuecomment-1788064965
+X-GitHub-Login: packruler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/cpu-energy-meter.nix b/nixos/modules/programs/cpu-energy-meter.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +
-> +  config =
-> +    let
-> +      cfg = config.programs.cpu-energy-meter;
-> +    in
-> +    lib.mkIf cfg.enable {
-> +      hardware.cpu.x86.msr.enable = true;
-> +
+You will need to use `electron_27` because I am getting a warning about `electron-22.3.27` being EOL when I try to install.
 
-```suggestion
-      boot.kernelModules = [ "cpuid" ];
-```
-The [readme](https://github.com/sosy-lab/cpu-energy-meter) suggests that cpuid should be loaded I believe.
+Update: I was able to confirm replace `electron` with `electron_27` on line 4 and `${electron}` with `${electron_27}` on line 46 fixed this issue.

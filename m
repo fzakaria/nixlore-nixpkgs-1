@@ -1,22 +1,23 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blender: allow functional declaration within withPackages
-Date: Tue, 31 Oct 2023 21:17:22 +0000
-Message-ID: <264292.rc1378174652@nixpkgs.nixlore.dev>
-In-Reply-To: <264292.rc1377126952@nixpkgs.nixlore.dev>
-References: <264292@nixpkgs.nixlore.dev> <264292.rc1377126952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] portmaster: init at 1.6.18; nixos/portmaster: init module
+Date: Tue, 31 Oct 2023 21:17:24 +0000
+Message-ID: <264454.rc1378174682@nixpkgs.nixlore.dev>
+In-Reply-To: <264454.rc1378165291@nixpkgs.nixlore.dev>
+References: <264454@nixpkgs.nixlore.dev> <264454.rc1378165291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264292#discussion_r1378174652
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264454#discussion_r1378174682
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -92,6 +92,7 @@ mapAliases ({
->    bird2 = bird; # Added 2022-02-21
->    bitwig-studio1 = throw "bitwig-studio1 has been removed, you can upgrade to 'bitwig-studio'"; # Added 2023-01-03
->    bitwig-studio2 = throw "bitwig-studio2 has been removed, you can upgrade to 'bitwig-studio'"; # Added 2023-01-03
-> +  blender-with-packages = args: lib.warn "blender-with-packages is deprecated and will be removed in later versions" blender.withPackages (_: args.packages) { name = args.name; }; # Added 2023-10-30
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -32571,6 +32571,8 @@ with pkgs;
+>  
+>    popura = callPackage ../tools/networking/popura { };
+>  
+> +  portmaster = callPackage ../by-name/po/portmaster {};
+> +
 
-Don't worry about it. Also, the message should probably refer people to `blender.withPackages`.
+Done

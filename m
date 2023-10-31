@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] melpa-packages: build osx-dictionary helper executable
-Date: Tue, 31 Oct 2023 22:14:48 +0000
-Message-ID: <264588.merged.1698790488@nixpkgs.nixlore.dev>
-In-Reply-To: <264588@nixpkgs.nixlore.dev>
-References: <264588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fly: 7.10.0 -> 7.11.0
+Date: Tue, 31 Oct 2023 23:43:14 +0000
+Message-ID: <264560.merged.1698795794@nixpkgs.nixlore.dev>
+In-Reply-To: <264560@nixpkgs.nixlore.dev>
+References: <264560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264588
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264560
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a040b6fbf10b686f3c5ecf66e42922b5acd0d4f.
+Merged into master as 26ad83bc7bf6cf3c3c7ac0a2240825680b87513f.

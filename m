@@ -1,17 +1,15 @@
-From: "IogaMaster" <IogaMaster@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ispell: 3.4.05 -> 3.4.06
-Date: Tue, 31 Oct 2023 22:05:42 +0000
-Message-ID: <264648.r1707304640@nixpkgs.nixlore.dev>
-In-Reply-To: <264648@nixpkgs.nixlore.dev>
-References: <264648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.meross-iot: 0.4.5.9 -> 0.4.6.0
+Date: Tue, 31 Oct 2023 22:05:53 +0000
+Message-ID: <264598.merged.1698789953@nixpkgs.nixlore.dev>
+In-Reply-To: <264598@nixpkgs.nixlore.dev>
+References: <264598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264648#pullrequestreview-1707304640
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264598
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: IogaMaster <IogaMaster@users.noreply.github.com>
+Merged into master as fe040f4dd95717a8044d40035c91ed167ec12993.

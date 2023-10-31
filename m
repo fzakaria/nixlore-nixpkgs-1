@@ -1,33 +1,40 @@
-From: "guiguid" <guiguid@users.noreply.github.com>
+From: "janvotava" <janvotava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] netdata: 1.43.0 -> 1.43.2 and add systemd-journal plugin
-Date: Tue, 31 Oct 2023 06:09:22 +0000
-Message-ID: <264234.rc1377094678@nixpkgs.nixlore.dev>
-In-Reply-To: <264234.rc1376818611@nixpkgs.nixlore.dev>
-References: <264234@nixpkgs.nixlore.dev> <264234.rc1376818611@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] timoni: 0.14.2 -> 0.15.0
+Date: Tue, 31 Oct 2023 06:17:14 +0000
+Message-ID: <264526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264234#discussion_r1377094678
-X-GitHub-Login: guiguid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264526
+X-GitHub-Login: janvotava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
-> @@ -318,6 +319,14 @@ in {
->          permissions = "u+rx,g+x,o-rwx";
->        };
->  
-> +      "systemd-journal.plugin" = {
-> +        source = "${cfg.package}/libexec/netdata/plugins.d/systemd-journal.plugin.org";
-> +        capabilities = "cap_sys_admin+ep";
+## Description of changes
 
-Sure, it seems CAP_SYS_ADMIN is overkill with this plugin.
-I need some time to test if limiting to:
-```
-CAP_DAC_READ_SEARCH
-              •  Bypass file read permission checks and directory read
-                 and execute permission checks;
-```
-is enough.
-or investigate doing this with  systemd "Protect*" unit options in [systemd.exec(5)](https://man7.org/linux/man-pages/man5/systemd.exec.5.html).
-any advices or help are welcome.
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/264526
+base-commit: 04ba740f89b23001077df136c216a885371533ad

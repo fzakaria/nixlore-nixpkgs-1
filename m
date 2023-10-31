@@ -1,15 +1,15 @@
-From: "A7R7" <A7R7@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thorium-browser: init at 117.0.5938.157
-Date: Tue, 31 Oct 2023 16:44:37 +0000
-Message-ID: <261718.c1787594515@nixpkgs.nixlore.dev>
-In-Reply-To: <261718@nixpkgs.nixlore.dev>
-References: <261718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnet-sdk_6: 6.0.414 -> 6.0.416, dotnet-sdk: 7.0.401 -> 7.0.403, dotnet-sdk_8: 8.0.100-rc.1.23455.8 -> 8.0.100-rc.2.23502.2
+Date: Tue, 31 Oct 2023 18:09:47 +0000
+Message-ID: <261689.c1787732116@nixpkgs.nixlore.dev>
+In-Reply-To: <261689@nixpkgs.nixlore.dev>
+References: <261689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261718#issuecomment-1787594515
-X-GitHub-Login: A7R7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261689#issuecomment-1787732116
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It may be better to replace unrar with _7zz, since unrar has an unfree license. I tried replace unrar with _7zz and it can still build and run
+backported in https://github.com/NixOS/nixpkgs/pull/258618

@@ -1,27 +1,27 @@
-From: "the-furry-hubofeverything" <the-furry-hubofeverything@users.noreply.github.com>
+From: "adrlau" <adrlau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blender: allow functional declaration within withPackages
-Date: Tue, 31 Oct 2023 22:24:50 +0000
-Message-ID: <264292.rc1378219039@nixpkgs.nixlore.dev>
-In-Reply-To: <264292.rc1378193847@nixpkgs.nixlore.dev>
-References: <264292@nixpkgs.nixlore.dev> <264292.rc1378193847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zpix-pixel-font: init at 3.1.8
+Date: Tue, 31 Oct 2023 22:32:07 +0000
+Message-ID: <264255.rc1378223158@nixpkgs.nixlore.dev>
+In-Reply-To: <264255.rc1377683290@nixpkgs.nixlore.dev>
+References: <264255@nixpkgs.nixlore.dev> <264255.rc1377683290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264292#discussion_r1378219039
-X-GitHub-Login: the-furry-hubofeverything
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264255#discussion_r1378223158
+X-GitHub-Login: adrlau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/blender/wrapper.nix b/pkgs/applications/misc/blender/wrapper.nix
-> @@ -2,17 +2,15 @@
+> diff --git a/pkgs/by-name/zp/zpix-pixel-font/package.nix b/pkgs/by-name/zp/zpix-pixel-font/package.nix
+> @@ -0,0 +1,40 @@
 > [...]
->  , makeWrapper
-> -, python3Packages
-> -}:
-> -{ name ? "wrapped"
-> -, packages ? []
-> +, extraModules ? []
->  }:
-> +{ name ? "wrapped" }:
+> +  ];
+> +
+> +  dontUnpack = true;
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    install -Dm444 $srcs/*.bdf $out/share/fonts/misc/zpix.bdf
+> +    install -Dm444 $srcs/*.ttf $out/share/fonts/truetype/zpix.ttf
 
-I'm going to sweep everything under `pname`
+I ended up pinning it to ```$srcs/*zpix-pixel-font.bdf```` (and same for .ttf ) .    *.ttf for example seemed to be pretty standard when it comes to fonts in the nixpackages.

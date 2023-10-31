@@ -1,15 +1,22 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Kernel 6.6
-Date: Tue, 31 Oct 2023 21:15:34 +0000
-Message-ID: <264313.c1788045819@nixpkgs.nixlore.dev>
-In-Reply-To: <264313@nixpkgs.nixlore.dev>
-References: <264313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender: allow functional declaration within withPackages
+Date: Tue, 31 Oct 2023 21:17:22 +0000
+Message-ID: <264292.rc1378174652@nixpkgs.nixlore.dev>
+In-Reply-To: <264292.rc1377126952@nixpkgs.nixlore.dev>
+References: <264292@nixpkgs.nixlore.dev> <264292.rc1377126952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264313#issuecomment-1788045819
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264292#discussion_r1378174652
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This sounds very much like [this issue](https://lore.kernel.org/lkml/ZQf-4r1K1Dx_LQ5t@debian.me/) being discussed upstream.
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -92,6 +92,7 @@ mapAliases ({
+>    bird2 = bird; # Added 2022-02-21
+>    bitwig-studio1 = throw "bitwig-studio1 has been removed, you can upgrade to 'bitwig-studio'"; # Added 2023-01-03
+>    bitwig-studio2 = throw "bitwig-studio2 has been removed, you can upgrade to 'bitwig-studio'"; # Added 2023-01-03
+> +  blender-with-packages = args: lib.warn "blender-with-packages is deprecated and will be removed in later versions" blender.withPackages (_: args.packages) { name = args.name; }; # Added 2023-10-30
+
+Don't worry about it. Also, the message should probably refer people to `blender.withPackages`.

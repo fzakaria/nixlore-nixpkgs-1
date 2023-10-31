@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] menulibre: init at 2.2.3
-Date: Tue, 31 Oct 2023 13:49:00 +0000
-Message-ID: <264513.c1787257773@nixpkgs.nixlore.dev>
-In-Reply-To: <264513@nixpkgs.nixlore.dev>
-References: <264513@nixpkgs.nixlore.dev>
+Subject: Re: `python3Packages.jaxlib` build failure on x86_64-linux as of `c7943e15`
+Date: Tue, 31 Oct 2023 14:05:25 +0000
+Message-ID: <264499.c1787288620@nixpkgs.nixlore.dev>
+In-Reply-To: <264499@nixpkgs.nixlore.dev>
+References: <264499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264513#issuecomment-1787257773
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264499#issuecomment-1787288620
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2850
+Works for me, please fix your CI pipeline. Try https://github.com/easimon/maximize-build-space if you need to

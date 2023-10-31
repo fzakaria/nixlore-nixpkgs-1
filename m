@@ -1,31 +1,29 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "brb-afk" <brb-afk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.array-record: 0.4.1 -> 0.5.0
-Date: Tue, 31 Oct 2023 21:47:38 +0000
-Message-ID: <264634.rc1378196108@nixpkgs.nixlore.dev>
-In-Reply-To: <264634.patch.0ab756441cbb@nixpkgs.nixlore.dev>
-References: <264634@nixpkgs.nixlore.dev> <264634.patch.0ab756441cbb@nixpkgs.nixlore.dev>
+Subject: Package request: thinkfan-ui
+Date: Tue, 31 Oct 2023 21:50:42 +0000
+Message-ID: <264677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264634#discussion_r1378196108
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264677
+X-GitHub-Login: brb-afk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/array-record/default.nix b/pkgs/development/python-modules/array-record/default.nix
-> @@ -1,27 +1,36 @@
-> [...]
->  buildPythonPackage rec {
->    pname = "array-record";
-> -  version = "0.4.1";
-> +  version = "0.5.0";
->    format = "wheel";
->  
-> -  disabled = python.pythonVersion != "3.10";
-> +  disabled = pythonOlder "3.9";
+**Project description**
 
-```suggestion
-  # As of 2023-10-31, PyPI includes wheels for Python 3.9, 3.10, and 3.11.
-  disabled = pythonOlder "3.9";
-```
-not sure what the best way to implement that version constraint is off the top of my head, but you get the idea
+This is a complete rewrite of [scientifichackers/thinkfan-control-gui](https://github.com/scientifichackers/thinkfan-control-gui) using PyQt5.
+
+This is an application for controlling fan speed on IBM/Lenovo ThinkPads.
+
+It can also monitor CPU temp and fan RPM.
+
+**Metadata**
+
+* homepage URL: https://github.com/zocker-160/thinkfan-ui
+* source URL: https://github.com/zocker-160/thinkfan-ui
+* license:  GPL-3.0 license 
+* platforms: Linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/264677

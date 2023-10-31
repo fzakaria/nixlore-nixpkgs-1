@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Djabx" <Djabx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.aiopegelonline: 0.0.6 -> 0.0.7
-Date: Tue, 31 Oct 2023 16:11:47 +0000
-Message-ID: <264597.merged.1698768707@nixpkgs.nixlore.dev>
-In-Reply-To: <264597@nixpkgs.nixlore.dev>
-References: <264597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-cloud-sdk: 446.0.1 -> 452.0.1
+Date: Tue, 31 Oct 2023 16:15:52 +0000
+Message-ID: <264589.c1787544606@nixpkgs.nixlore.dev>
+In-Reply-To: <264589@nixpkgs.nixlore.dev>
+References: <264589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264597
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264589#issuecomment-1787544606
+X-GitHub-Login: Djabx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f24ee0c1e239ec00b12bc466d2aa1b8efa152191.
+cc: @iammrinal0 @pradyuman @stephenmw @zimbatm

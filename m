@@ -1,17 +1,16 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] portmaster: init at 1.6.18; nixos/portmaster: init module
-Date: Tue, 31 Oct 2023 16:28:30 +0000
-Message-ID: <264454.c1787567095@nixpkgs.nixlore.dev>
-In-Reply-To: <264454@nixpkgs.nixlore.dev>
-References: <264454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] niri: Init at unstable-2023-10-31
+Date: Tue, 31 Oct 2023 16:34:17 +0000
+Message-ID: <264517.c1787576992@nixpkgs.nixlore.dev>
+In-Reply-To: <264517@nixpkgs.nixlore.dev>
+References: <264517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264454#issuecomment-1787567095
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264517#issuecomment-1787576992
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> BTW there are EditorConfig issues appearing in CI.
-
-Huh weird how do I fix that?
+This package does build on darwin, let me know if it need's to be linux only.
+idk darwin use cases

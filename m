@@ -1,15 +1,22 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.50.1 -> 1.52.0
-Date: Tue, 31 Oct 2023 09:43:34 +0000
-Message-ID: <264449.merged.1698745414@nixpkgs.nixlore.dev>
-In-Reply-To: <264449@nixpkgs.nixlore.dev>
-References: <264449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python311Packages.parsedmarc: add missing input
+Date: Tue, 31 Oct 2023 09:48:02 +0000
+Message-ID: <264305.c1786866586@nixpkgs.nixlore.dev>
+In-Reply-To: <264305@nixpkgs.nixlore.dev>
+References: <264305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264449
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264305#issuecomment-1786866586
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7281699c1b3967356c5a6b33492edf89823c34fc.
+Result of `nixpkgs-review pr 264305` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- parsedmarc (python311Packages.parsedmarc)
+- parsedmarc.dist (python311Packages.parsedmarc.dist)
+- python310Packages.parsedmarc
+- python310Packages.parsedmarc.dist

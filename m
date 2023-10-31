@@ -1,75 +1,42 @@
-From: "Tad Fisher" <tadfisher@gmail.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fruit: init at 3.7.1
-Date: Tue, 31 Oct 2023 18:36:06 +0000
-Message-ID: <264642.patch.fe0686de1b4b@nixpkgs.nixlore.dev>
-In-Reply-To: <264642@nixpkgs.nixlore.dev>
-References: <264642@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ytt: 0.46.0 -> 0.46.2
+Date: Tue, 31 Oct 2023 18:36:21 +0000
+Message-ID: <264643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264642/commits/fe0686de1b4b947fa3aed2af1fe91d78d36d5471
-X-GitHub-Login: tadfisher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264643
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/fruit/package.nix | 50 +++++++++++++++++++++++++++++++
- 1 file changed, 50 insertions(+)
- create mode 100644 pkgs/by-name/fr/fruit/package.nix
+Diff: https://github.com/vmware-tanzu/carvel-ytt/compare/v0.46.0...v0.46.2
 
-diff --git a/pkgs/by-name/fr/fruit/package.nix b/pkgs/by-name/fr/fruit/package.nix
-new file mode 100644
-index 000000000000..63bc0317d91b
---- /dev/null
-+++ b/pkgs/by-name/fr/fruit/package.nix
-@@ -0,0 +1,50 @@
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, cmake
-+, withBoost ? true, boost ? null
-+}:
-+
-+assert withBoost -> boost != null;
-+
-+let
-+  version = "3.7.1";
-+
-+in
-+stdenv.mkDerivation {
-+  pname = "fruit";
-+  inherit version;
-+
-+  src = fetchFromGitHub {
-+    owner = "google";
-+    repo = "fruit";
-+    rev = "v${version}";
-+    hash = "sha256-G1xlSKVUOYPEpbd/F7kTPPUUjnnb9TRYeQZyJjpbPIQ=";
-+  };
-+
-+  nativeBuildInputs =
-+    [ cmake ]
-+    ++ lib.optional withBoost boost;
-+
-+  cmakeFlags = [ (lib.cmakeBool "FRUIT_USES_BOOST" withBoost) ];
-+  enableParallelBuilding = true;
-+  enableParallelInstalling = true;
-+
-+  meta = {
-+    homepage = "https://github.com/google/fruit";
-+    description = "Fruit, a dependency injection framework for C++";
-+    longDescription = ''
-+      Fruit is a dependency injection framework for C++, loosely inspired by the
-+      Guice framework for Java. It uses C++ metaprogramming together with some
-+      C++11 features to detect most injection problems at compile-time. It
-+      allows to split the implementation code in "components" (aka modules) that
-+      can be assembled to form other components. From a component with no
-+      requirements it's then possible to create an injector, that provides an
-+      instance of the interfaces exposed by the component.
-+    '';
-+    changelog = "https://github.com/google/fruit/releases/tag/v${version}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ tadfisher ];
-+    platforms = lib.platforms.all;
-+  };
-+}
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/264643
+base-commit: b4c5c6db4d5230dda022d21dc1e407a33c2373f6

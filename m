@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] benchexec: init at 3.21
-Date: Tue, 31 Oct 2023 20:34:04 +0000
-Message-ID: <263375.rc1378136795@nixpkgs.nixlore.dev>
+Date: Tue, 31 Oct 2023 20:34:44 +0000
+Message-ID: <263375.rc1378137328@nixpkgs.nixlore.dev>
 In-Reply-To: <263375.patch.88d736df69da@nixpkgs.nixlore.dev>
 References: <263375@nixpkgs.nixlore.dev> <263375.patch.88d736df69da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263375#discussion_r1378136795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263375#discussion_r1378137328
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/programs/benchexec.nix b/nixos/modules/programs/benchexec.nix
 > @@ -0,0 +1,95 @@
 > [...]
-> +  # by `options.programs.benchexec.users.type` (see below).
-> +  # NOTE: If `x` is a string, existence of `config.users.users.${x}.uid`
-> +  # is asserted by `config.assertions` (see below).
-> +  # However, it is possible that this function is evaluated on a
-> +  # nonexistent user before the assertion is evaluated, so
-> +  # the case of a nonexistent user still does not throw an error,
-> +  # but instead uses 'nobody'.
-> +  uid = x: if builtins.isString x then (config.users.users.${x} or config.users.users.nobody).uid else x;
+> +      })
+> +      (builtins.filter builtins.isInt cfg.users)
+> +    );
+> +
+> +    environment.systemPackages = [ cfg.package ];
+> +
+> +    systemd = {
+> +      enableUnifiedCgroupHierarchy = true;
 
-Nobody should never be used
+This should already be the case, isn't it?

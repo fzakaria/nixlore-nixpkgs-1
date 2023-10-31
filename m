@@ -1,46 +1,48 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "Christoph Heiss" <christoph@c8h4.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trurl: 0.8 -> 0.9
-Date: Tue, 31 Oct 2023 20:45:31 +0000
-Message-ID: <264659@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trurl: 0.8 -> 0.9
+Date: Tue, 31 Oct 2023 20:45:32 +0000
+Message-ID: <264659.patch.e5440111301c@nixpkgs.nixlore.dev>
+In-Reply-To: <264659@nixpkgs.nixlore.dev>
+References: <264659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264659/commits/e5440111301c432989471f96df0ed4416cf7185a
 X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Changelog/release notes: https://github.com/curl/trurl/releases/tag/trurl-0.9
-
-A trivial fixup for the version number is needed, as it was [forgotten to be updated](https://github.com/curl/trurl/discussions/244#discussioncomment-7436369).
-
-Also fixes #264377.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Christoph Heiss <christoph@c8h4.io>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264659
-base-commit: e55f8275702354ba73b02100d3a897169090fb34
+ pkgs/tools/networking/trurl/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/trurl/default.nix b/pkgs/tools/networking/trurl/default.nix
+index 3b5139873209..50b70e3f574b 100644
+--- a/pkgs/tools/networking/trurl/default.nix
++++ b/pkgs/tools/networking/trurl/default.nix
+@@ -2,15 +2,22 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "trurl";
+-  version = "0.8";
++  version = "0.9";
+ 
+   src = fetchFromGitHub {
+     owner = "curl";
+     repo = pname;
+     rev = "${pname}-${version}";
+-    hash = "sha256-KHJMxzHqHW8WbeD6jxyuzZhuHc5x4B7fP/rYAK687ac=";
++    hash = "sha256-R/7Saea84iqUICAAQz9zcfDLDud4uFedY2752xyg+oE=";
+   };
+ 
++  # The version number was forgotten to be updated for the release,
++  # so do it manually in the meantime.
++  # See https://github.com/curl/trurl/discussions/244#discussioncomment-7436369
++  postPatch = ''
++    substituteInPlace version.h --replace 0.8 0.9
++  '';
++
+   outputs = [ "out" "dev" "man" ];
+   separateDebugInfo = stdenv.isLinux;
+ 

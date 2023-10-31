@@ -1,54 +1,42 @@
-From: "figsoda" <figsoda@pm.me>
+From: "ShalokShalom" <ShalokShalom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-dist: 0.4.0 -> 0.4.1
-Date: Tue, 31 Oct 2023 01:05:11 +0000
-Message-ID: <264488.patch.5a5792d8df63@nixpkgs.nixlore.dev>
-In-Reply-To: <264488@nixpkgs.nixlore.dev>
-References: <264488@nixpkgs.nixlore.dev>
+Subject: Window Buttons: kdecorations missing
+Date: Tue, 31 Oct 2023 01:07:01 +0000
+Message-ID: <264489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264488/commits/5a5792d8df635e1fb7fd2f9826b1228f2e23d68d
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264489
+X-GitHub-Login: ShalokShalom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/axodotdev/cargo-dist/compare/v0.4.0...v0.4.1
+### Describe the bug
 
-Changelog: https://github.com/axodotdev/cargo-dist/blob/v0.4.1/CHANGELOG.md
+![Screenshot_20231031_015950](https://github.com/NixOS/nixpkgs/assets/6344099/04c262b3-aec0-47fd-9237-ab6191db02e9)
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install [libsForQt5.applet-window-buttons](https://search.nixos.org/packages?channel=23.05&show=libsForQt5.applet-window-buttons&from=0&size=50&sort=relevance&type=packages&query=window+button)
+2. Try to apply them
+
+### Additional context
+
+I get the same issue, when I download the variant from the build in KDE Store (Get new widgets)
+
+The library in question is [this one](https://github.com/KDE/kdecoration).
+
+### Notify maintainers
+
+@dotlambda
+
+### Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.57, NixOS, 23.05 (Stoat), 23.05.4335.898cb2064b6e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.5`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
 ---
- pkgs/development/tools/rust/cargo-dist/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/tools/rust/cargo-dist/default.nix b/pkgs/development/tools/rust/cargo-dist/default.nix
-index 075363057bc8..95458eda9d46 100644
---- a/pkgs/development/tools/rust/cargo-dist/default.nix
-+++ b/pkgs/development/tools/rust/cargo-dist/default.nix
-@@ -13,16 +13,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-dist";
--  version = "0.4.0";
-+  version = "0.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "axodotdev";
-     repo = "cargo-dist";
-     rev = "v${version}";
--    hash = "sha256-Y4dCkyOAOQRnaHWMuPTpjgIqlnzYw+sQbTyxp1pO7oo=";
-+    hash = "sha256-P1wDsCMg0CfGZ9px1SiEDNT9plYlcrl9UrCLJ0pOra0=";
-   };
- 
--  cargoHash = "sha256-Fuc5lToojwcRbcKrApQ8vxd8ZdjEJTDQULYfzV4K4GA=";
-+  cargoHash = "sha256-sIFe5/2/FZA+vTYxo6wZ0w655ZjB8EThsEP7q1PaJjQ=";
- 
-   nativeBuildInputs = [
-     pkg-config
-@@ -33,7 +33,7 @@ rustPlatform.buildRustPackage rec {
-     xz
-     zstd
-   ] ++ lib.optionals stdenv.isDarwin [
--    darwin.apple_sdk.frameworks.Security
-+    darwin.apple_sdk.frameworks.SystemConfiguration
-   ];
- 
-   nativeCheckInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/issues/264489

@@ -1,43 +1,36 @@
-From: "MaxHearnden" <maxoscarhearnden@gmail.com>
+From: "mxkrsv" <mxkrsv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shairport-sync: add xxd to the nativeBuildInputs
-Date: Tue, 31 Oct 2023 21:15:14 +0000
-Message-ID: <264667.patch.adf7ceeca5e7@nixpkgs.nixlore.dev>
-In-Reply-To: <264667@nixpkgs.nixlore.dev>
-References: <264667@nixpkgs.nixlore.dev>
+Subject: qutebrowser is broken on some systems if vulkan support is enabled
+Date: Tue, 31 Oct 2023 21:16:27 +0000
+Message-ID: <264668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264667/commits/adf7ceeca5e7b7c243937b37af2d87a4e30392ce
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264668
+X-GitHub-Login: mxkrsv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it is run while building shairport-sync and strictdeps means that it is
-not added to the path in buildInputs
+### Describe the bug
+Some critical graphics-related QtWebEngine problem arose after https://github.com/NixOS/nixpkgs/commit/8fa4bf50c1695b18e9f02a0030e00a5d58f3ef6c (#229149), rendering the browser unusable (hangs completely shortly after start) on an unknown range of NixOS systems.
 
-(cherry picked from commit c49eefdfe2216c13043c3b6ae507ed632fcf945b)
+Successfully worked it around for now with
+```nix
+pkgs.qutebrowser.override { enableVulkan = false; };
+```
+
+### Steps To Reproduce
+1. Launch qutebrowser
+
+Reproduced on latest nixos-unstable (`Linux 6.5.9, NixOS, 23.11 (Tapir), 23.11.20231029.0cbe9f6`) on a Vega 8 graphics laptop (therefore the driver is mesa's `radv`).
+
+### Screenshots
+![image](https://github.com/NixOS/nixpkgs/assets/59313755/9ab695e2-c966-40b8-8357-12dc88bcb427)
+
+### Additional context
+Under valgrind it crashes immediately.
+
+### Notify maintainers
+@nrdxp @jagajaga @rnhmjoj @ebzzry @dotlambda
+
 ---
- pkgs/servers/shairport-sync/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/shairport-sync/default.nix b/pkgs/servers/shairport-sync/default.nix
-index e7f83db00940..c583fa4ceca7 100644
---- a/pkgs/servers/shairport-sync/default.nix
-+++ b/pkgs/servers/shairport-sync/default.nix
-@@ -58,6 +58,8 @@ stdenv.mkDerivation rec {
-     # To achieve this, we coerce the output to a string to prevent
-     # mkDerivation's splicing logic from kicking in.
-     "${glib.dev}"
-+  ] ++ optional enableAirplay2 [
-+    unixtools.xxd
-   ];
- 
-   makeFlags = [
-@@ -83,7 +85,6 @@ stdenv.mkDerivation rec {
-     libgcrypt
-     libuuid
-     ffmpeg
--    unixtools.xxd
-   ]
-   ++ optional stdenv.isLinux glib;
- 
+GitHub: https://github.com/NixOS/nixpkgs/issues/264668

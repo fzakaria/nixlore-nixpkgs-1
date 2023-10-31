@@ -1,46 +1,67 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Rob" <86313040+robert-manchester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tkdiff: trigger redraw when inline recursive diff requested
-Date: Tue, 31 Oct 2023 07:45:31 +0000
-Message-ID: <264533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tkdiff: patch to trigger recursive inline diffs
+Date: Tue, 31 Oct 2023 07:45:32 +0000
+Message-ID: <264533.patch.3d8ba076a53f@nixpkgs.nixlore.dev>
+In-Reply-To: <264533@nixpkgs.nixlore.dev>
+References: <264533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264533/commits/3d8ba076a53fa8738c5fe25f565d9eccaf36228c
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-add patch from upstream to fix regression so recursive inline diffs are shown when activated without requiring a reload (`ctrl-r`)
-
-patch extracted from this commit
-https://sourceforge.net/p/tkdiff/code/194/
-
-testing: toggling `recursive inline diffs` in the menu shows the diffs without requiring a reload.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+add patch to fix regression to trigger recursive inline diffs when
+selected
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264533
-base-commit: 2784272f5baa2ade2347c1e02a9665d85b85d723
+ pkgs/by-name/tk/tkdiff/194.patch   | 15 +++++++++++++++
+ pkgs/by-name/tk/tkdiff/package.nix | 13 ++++++++++---
+ 2 files changed, 25 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/by-name/tk/tkdiff/194.patch
+
+diff --git a/pkgs/by-name/tk/tkdiff/194.patch b/pkgs/by-name/tk/tkdiff/194.patch
+new file mode 100644
+index 000000000000..0fc50db3028b
+--- /dev/null
++++ b/pkgs/by-name/tk/tkdiff/194.patch
+@@ -0,0 +1,15 @@
++Index: tkdiff
++===================================================================
++diff --git a/tkdiff b/tkdiff
++--- a/tkdiff	(revision 193)
+++++ b/tkdiff	(revision 194)
++@@ -4557,7 +4557,8 @@
++                 }
++             }
++         }
++-    }
+++        # But KICK scroll to *LOOK* for Ratcliff (when ON); otherwise is a NOOP
+++    } { $w(acTxWdg) SEE @1,1 }
++ }
++ 
++ ###############################################################################
+diff --git a/pkgs/by-name/tk/tkdiff/package.nix b/pkgs/by-name/tk/tkdiff/package.nix
+index 478ee4e29ff9..329b7144202e 100644
+--- a/pkgs/by-name/tk/tkdiff/package.nix
++++ b/pkgs/by-name/tk/tkdiff/package.nix
+@@ -9,9 +9,16 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-EpbIdjsejkkTaSpoZRM5AHz0r1Cio+YzRryK0BoghBk=";
+   };
+ 
+-  # fix regression: allow /dev/null again. eg: "tkdiff /dev/null file"
+-  # svn diff --git -r188:189 https://svn.code.sf.net/p/tkdiff/code/trunk
+-  patches = [ ./189.patch ];
++  patches = [
++    # fix regression: allow /dev/null again. eg: "tkdiff /dev/null file"
++    # svn diff --git -r188:189 https://svn.code.sf.net/p/tkdiff/code/trunk
++    ./189.patch
++
++    # fix regression: trigger redraw when inline recursive diff requested
++    # svn diff --git -r193:194 https://svn.code.sf.net/p/tkdiff/code/trunk | \
++    #   sed -e '/^@@ -4545,7/,14d' -e '/^@@ -18063,7/,$d'
++    ./194.patch
++  ];
+ 
+   nativeBuildInputs = [ makeBinaryWrapper ];
+ 

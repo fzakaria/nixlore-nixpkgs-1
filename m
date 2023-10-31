@@ -1,245 +1,440 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] sphinx: 5.3.0 -> 7.2.6
-Date: Tue, 31 Oct 2023 20:10:37 +0000
-Message-ID: <264657.patch.ce209976f569@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] python311Packages.sphinxcontrib: add pythonNamespaces to remove nspkg.pth
+Date: Tue, 31 Oct 2023 20:10:38 +0000
+Message-ID: <264657.patch.4087ddd6480e@nixpkgs.nixlore.dev>
 In-Reply-To: <264657@nixpkgs.nixlore.dev>
 References: <264657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264657/commits/ce209976f569f4e62c406fa3b4344c8e9b23830f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264657/commits/4087ddd6480ec1adab85687b8fa172155e819c78
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/sphinx-doc/sphinx/compare/v5.3.0...v7.2.6
-Changelog: https://www.sphinx-doc.org/en/master/changes.html#release-7-2-6-released-sep-13-2023
-
-Co-authored-by: Theodore Ni <3806110+tjni@users.noreply.github.com>
-Co-authored-by: Anderson Torres <torres.anderson.85@protonmail.com>
-Co-authored-by: OTABI Tomoya <tomoya.otabi@gmail.com>
+This change fixes the import error reported in the following comment.
+It is caused by the legacy setuptools namespace.
+https://github.com/NixOS/nixpkgs/pull/210338#issuecomment-1447063024
 ---
- ...e-normalization-equivalent-character.patch |  35 ------
- .../python-modules/sphinx/default.nix         | 113 ++++++++----------
- 2 files changed, 47 insertions(+), 101 deletions(-)
- delete mode 100644 pkgs/development/python-modules/sphinx/0001-test-images-Use-normalization-equivalent-character.patch
+ .../python-modules/sphinxcontrib-actdiag/default.nix            | 2 ++
+ .../development/python-modules/sphinxcontrib-apidoc/default.nix | 2 ++
+ .../python-modules/sphinxcontrib-applehelp/default.nix          | 2 ++
+ .../python-modules/sphinxcontrib-asyncio/default.nix            | 2 ++
+ .../python-modules/sphinxcontrib-bayesnet/default.nix           | 2 ++
+ .../development/python-modules/sphinxcontrib-bibtex/default.nix | 2 ++
+ .../python-modules/sphinxcontrib-blockdiag/default.nix          | 2 ++
+ .../python-modules/sphinxcontrib-confluencebuilder/default.nix  | 2 ++
+ .../python-modules/sphinxcontrib-devhelp/default.nix            | 2 ++
+ .../python-modules/sphinxcontrib-excel-table/default.nix        | 2 ++
+ .../python-modules/sphinxcontrib-fulltoc/default.nix            | 2 ++
+ .../python-modules/sphinxcontrib-htmlhelp/default.nix           | 2 ++
+ .../development/python-modules/sphinxcontrib-jquery/default.nix | 2 ++
+ .../development/python-modules/sphinxcontrib-jsmath/default.nix | 2 ++
+ pkgs/development/python-modules/sphinxcontrib-katex/default.nix | 2 ++
+ .../python-modules/sphinxcontrib-log-cabinet/default.nix        | 2 ++
+ .../development/python-modules/sphinxcontrib-mscgen/default.nix | 2 ++
+ .../development/python-modules/sphinxcontrib-nwdiag/default.nix | 2 ++
+ .../python-modules/sphinxcontrib-openapi/default.nix            | 2 ++
+ .../python-modules/sphinxcontrib-plantuml/default.nix           | 2 ++
+ .../python-modules/sphinxcontrib-programoutput/default.nix      | 2 ++
+ .../development/python-modules/sphinxcontrib-qthelp/default.nix | 2 ++
+ .../python-modules/sphinxcontrib-seqdiag/default.nix            | 2 ++
+ .../python-modules/sphinxcontrib-serializinghtml/default.nix    | 2 ++
+ .../python-modules/sphinxcontrib-spelling/default.nix           | 2 ++
+ pkgs/development/python-modules/sphinxcontrib-tikz/default.nix  | 2 ++
+ .../python-modules/sphinxcontrib-websupport/default.nix         | 2 ++
+ .../python-modules/sphinxcontrib-youtube/default.nix            | 2 ++
+ .../python-modules/sphinxcontrib_httpdomain/default.nix         | 2 ++
+ .../python-modules/sphinxcontrib_newsfeed/default.nix           | 2 ++
+ 30 files changed, 60 insertions(+)
 
-diff --git a/pkgs/development/python-modules/sphinx/0001-test-images-Use-normalization-equivalent-character.patch b/pkgs/development/python-modules/sphinx/0001-test-images-Use-normalization-equivalent-character.patch
-deleted file mode 100644
-index 805e724d0c8c..000000000000
---- a/pkgs/development/python-modules/sphinx/0001-test-images-Use-normalization-equivalent-character.patch
-+++ /dev/null
-@@ -1,35 +0,0 @@
--From 181617387841b695ee77b162babf9fb177002fcb Mon Sep 17 00:00:00 2001
--From: toonn <toonn@toonn.io>
--Date: Mon, 20 Sep 2021 11:39:46 +0200
--Subject: [PATCH] test-images: Use normalization equivalent character
--MIME-Version: 1.0
--Content-Type: text/plain; charset=UTF-8
--Content-Transfer-Encoding: 8bit
--
--One of the test images used a combining character `ä` that can be
--encoded multiple ways. This means the file's name can end up encoded
--differently depending on whether/which normal form the filesystem uses.
--
--For Nix this causes a different hash for a FOD depending on the
--filesystem where it is evaluated. This is problematic because hashes
--fail to match up when evaluating the FOD across multiple platforms.
-----
-- tests/roots/test-images/index.rst | 2 +-
-- 1 file changed, 1 insertion(+), 1 deletion(-)
--
--diff --git a/tests/roots/test-images/index.rst b/tests/roots/test-images/index.rst
--index 14a2987..219842e 100644
----- a/tests/roots/test-images/index.rst
--+++ b/tests/roots/test-images/index.rst
--@@ -13,7 +13,7 @@ test-image
-- 
--    The caption of img
-- 
---.. image:: testimäge.png
--+.. image:: testimæge.png
-- 
-- .. image:: rimg.png
--    :target: https://www.sphinx-doc.org/
---- 
--2.17.2 (Apple Git-113)
--
-diff --git a/pkgs/development/python-modules/sphinx/default.nix b/pkgs/development/python-modules/sphinx/default.nix
-index eb559c414860..6dac59106f5f 100644
---- a/pkgs/development/python-modules/sphinx/default.nix
-+++ b/pkgs/development/python-modules/sphinx/default.nix
-@@ -1,5 +1,5 @@
--{ stdenv
--, lib
-+{ lib
-+, stdenv
- , buildPythonPackage
- , pythonOlder
- , fetchFromGitHub
-@@ -30,29 +30,29 @@
- 
- # check phase
- , cython
-+, filelock
- , html5lib
- , pytestCheckHook
--, typed-ast
- }:
- 
- buildPythonPackage rec {
-   pname = "sphinx";
--  version = "5.3.0";
-+  version = "7.2.6";
-   format = "pyproject";
--
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.9";
- 
-   src = fetchFromGitHub {
-     owner = "sphinx-doc";
--    repo = pname;
-+    repo = "sphinx";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-80bVg1rfBebgSOKbWkzP84vpm39iLgM8lWlVD64nSsQ=";
-     postFetch = ''
--      cd $out
--      mv tests/roots/test-images/testimäge.png \
--        tests/roots/test-images/testimæge.png
--      patch -p1 < ${./0001-test-images-Use-normalization-equivalent-character.patch}
-+      # Change ä to æ in file names, since ä can be encoded multiple ways on different
-+      # filesystems, leading to different hashes on different platforms.
-+      cd "$out";
-+      mv tests/roots/test-images/{testimäge,testimæge}.png
-+      sed -i 's/testimäge/testimæge/g' tests/{test_build*.py,roots/test-images/index.rst}
-     '';
-+    hash = "sha256-IjpRGeGpGfzrEvwIKtuu2l1S74w8W+AbqDOGnWwtRck=";
-   };
- 
-   nativeBuildInputs = [
-@@ -60,8 +60,8 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/sphinxcontrib-actdiag/default.nix b/pkgs/development/python-modules/sphinxcontrib-actdiag/default.nix
+index 32470e98b4e0..bfe5739b2a7b 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-actdiag/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-actdiag/default.nix
+@@ -29,6 +29,8 @@ buildPythonPackage rec {
+     "sphinxcontrib.actdiag"
    ];
  
-   propagatedBuildInputs = [
--    babel
-     alabaster
-+    babel
-     docutils
-     imagesize
-     jinja2
-@@ -84,66 +84,22 @@ buildPythonPackage rec {
-     importlib-metadata
-   ];
- 
-+  __darwinAllowLocalNetworking = true;
++  pythonNamespaces = [ "sphinxcontrib" ];
 +
-   nativeCheckInputs = [
-     cython
-+    filelock
-     html5lib
-     pytestCheckHook
--  ] ++ lib.optionals (pythonOlder "3.8") [
--    typed-ast
+   meta = with lib; {
+     description = "Sphinx actdiag extension";
+     homepage = "https://github.com/blockdiag/sphinxcontrib-actdiag";
+diff --git a/pkgs/development/python-modules/sphinxcontrib-apidoc/default.nix b/pkgs/development/python-modules/sphinxcontrib-apidoc/default.nix
+index ad89521a5b59..77fe8929b2fa 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-apidoc/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-apidoc/default.nix
+@@ -25,6 +25,8 @@ buildPythonPackage rec {
+   # Check is disabled due to circular dependency of sphinx
+   doCheck = false;
+ 
++  pythonNamespaces = [ "sphinxcontrib" ];
++
+   meta = with lib; {
+     description = "Sphinx extension for running sphinx-apidoc on each build";
+     homepage = "https://github.com/sphinx-contrib/apidoc";
+diff --git a/pkgs/development/python-modules/sphinxcontrib-applehelp/default.nix b/pkgs/development/python-modules/sphinxcontrib-applehelp/default.nix
+index ef7a50382c6e..f65c9edc9b10 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-applehelp/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-applehelp/default.nix
+@@ -17,6 +17,8 @@ buildPythonPackage rec {
+   # Check is disabled due to circular dependency of sphinx
+   doCheck = false;
+ 
++  pythonNamespaces = [ "sphinxcontrib" ];
++
+   meta = with lib; {
+     description = "sphinxcontrib-applehelp is a sphinx extension which outputs Apple help books";
+     homepage = "https://github.com/sphinx-doc/sphinxcontrib-applehelp";
+diff --git a/pkgs/development/python-modules/sphinxcontrib-asyncio/default.nix b/pkgs/development/python-modules/sphinxcontrib-asyncio/default.nix
+index 2da9c2d92f6a..597dac22a015 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-asyncio/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-asyncio/default.nix
+@@ -24,6 +24,8 @@ buildPythonPackage rec {
+     "sphinxcontrib.asyncio"
    ];
  
-   preCheck = ''
--    export HOME=$(mktemp -d)
-+    export HOME=$TMPDIR
-   '';
++  pythonNamespaces = [ "sphinxcontrib" ];
++
+   meta = with lib; {
+     description = "Sphinx extension to add asyncio-specific markups";
+     homepage = "https://github.com/aio-libs/sphinxcontrib-asyncio";
+diff --git a/pkgs/development/python-modules/sphinxcontrib-bayesnet/default.nix b/pkgs/development/python-modules/sphinxcontrib-bayesnet/default.nix
+index 8589689ec8d1..ca968f3f232c 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-bayesnet/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-bayesnet/default.nix
+@@ -21,6 +21,8 @@ buildPythonPackage rec {
+   doCheck = false;
+   pythonImportsCheck = [ "sphinxcontrib.bayesnet" ];
  
-   disabledTests = [
-     # requires network access
--    "test_anchors_ignored"
--    "test_defaults"
--    "test_defaults_json"
-     "test_latex_images"
--
--    # requires imagemagick (increases build closure size), doesn't
--    # test anything substantial
--    "test_ext_imgconverter"
--
--    # fails with pygments 2.14
--    # TODO remove for sphinx 6
--    "test_viewcode"
--    "test_additional_targets_should_be_translated"
--    "test_additional_targets_should_not_be_translated"
--
--    # sphinx.errors.VersionRequirementError: The alabaster extension
--    # used by this project needs at least Sphinx v1.6; it therefore
--    # cannot be built with this version.
--    "test_needs_sphinx"
--
--    # Likely due to pygments 2.14 update
--    #  AssertionError: assert '5:11:17\u202fAM' == '5:11:17 AM'
--    "test_format_date"
--  ] ++ lib.optionals stdenv.isDarwin [
--    # Due to lack of network sandboxing can't guarantee port 7777 isn't bound
--    "test_inspect_main_url"
--    "test_auth_header_uses_first_match"
--    "test_linkcheck_allowed_redirects"
--    "test_linkcheck_request_headers"
--    "test_linkcheck_request_headers_no_slash"
--    "test_follows_redirects_on_HEAD"
--    "test_get_after_head_raises_connection_error"
--    "test_invalid_ssl"
--    "test_connect_to_selfsigned_with_tls_verify_false"
--    "test_connect_to_selfsigned_with_tls_cacerts"
--    "test_connect_to_selfsigned_with_requests_env_var"
--    "test_connect_to_selfsigned_nonexistent_cert_file"
--    "test_TooManyRedirects_on_HEAD"
--    "test_too_many_requests_retry_after_int_del"
--    "test_too_many_requests_retry_after_HTTP_date"
--    "test_too_many_requests_retry_after_without_header"
--    "test_too_many_requests_user_timeout"
--    "test_raises_for_invalid_status"
--    "test_auth_header_no_match"
--    "test_follows_redirects_on_GET"
--    "test_connect_to_selfsigned_fails"
-   ] ++ lib.optionals isPyPy [
-     # PyPy has not __builtins__ which get asserted
-     # https://doc.pypy.org/en/latest/cpython_differences.html#miscellaneous
-@@ -159,14 +115,39 @@ buildPythonPackage rec {
-     "test_partialfunction"
++  pythonNamespaces = [ "sphinxcontrib" ];
++
+   meta = with lib; {
+     homepage = "https://github.com/jluttine/sphinx-bayesnet";
+     description = "Bayesian networks and factor graphs in Sphinx using TikZ syntax";
+diff --git a/pkgs/development/python-modules/sphinxcontrib-bibtex/default.nix b/pkgs/development/python-modules/sphinxcontrib-bibtex/default.nix
+index 8c7cd9b966a9..2d8dca991290 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-bibtex/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-bibtex/default.nix
+@@ -32,6 +32,8 @@ buildPythonPackage rec {
+     "sphinxcontrib.bibtex"
    ];
  
--  meta = with lib; {
-+  meta = {
-     description = "Python documentation generator";
++  pythonNamespaces = [ "sphinxcontrib" ];
++
+   meta = with lib; {
+     description = "A Sphinx extension for BibTeX style citations";
+     homepage = "https://github.com/mcmtroffaes/sphinxcontrib-bibtex";
+diff --git a/pkgs/development/python-modules/sphinxcontrib-blockdiag/default.nix b/pkgs/development/python-modules/sphinxcontrib-blockdiag/default.nix
+index 8d22c5806764..44c4de9570dd 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-blockdiag/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-blockdiag/default.nix
+@@ -27,6 +27,8 @@ buildPythonPackage rec {
+ 
+   unittestFlagsArray = [ "-s" "tests" ];
+ 
++  pythonNamespaces = [ "sphinxcontrib" ];
++
+   meta = with lib; {
+     description = "Sphinx blockdiag extension";
+     homepage = "https://github.com/blockdiag/sphinxcontrib-blockdiag";
+diff --git a/pkgs/development/python-modules/sphinxcontrib-confluencebuilder/default.nix b/pkgs/development/python-modules/sphinxcontrib-confluencebuilder/default.nix
+index 111db7922b49..dc7798015cb7 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-confluencebuilder/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-confluencebuilder/default.nix
+@@ -37,6 +37,8 @@ buildPythonPackage rec {
+     "sphinxcontrib.confluencebuilder"
+   ];
+ 
++  pythonNamespaces = [ "sphinxcontrib" ];
++
+   meta = with lib; {
+     description = "Confluence builder for sphinx";
+     homepage = "https://github.com/sphinx-contrib/confluencebuilder";
+diff --git a/pkgs/development/python-modules/sphinxcontrib-devhelp/default.nix b/pkgs/development/python-modules/sphinxcontrib-devhelp/default.nix
+index 293f4c856ef5..946e7eeabd47 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-devhelp/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-devhelp/default.nix
+@@ -15,6 +15,8 @@ buildPythonPackage rec {
+   # Check is disabled due to circular dependency of sphinx
+   doCheck = false;
+ 
++  pythonNamespaces = [ "sphinxcontrib" ];
++
+   meta = with lib; {
+     description = "sphinxcontrib-devhelp is a sphinx extension which outputs Devhelp document.";
+     homepage = "https://github.com/sphinx-doc/sphinxcontrib-devhelp";
+diff --git a/pkgs/development/python-modules/sphinxcontrib-excel-table/default.nix b/pkgs/development/python-modules/sphinxcontrib-excel-table/default.nix
+index e48b24c3644f..d7cea5a6418a 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-excel-table/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-excel-table/default.nix
+@@ -21,6 +21,8 @@ buildPythonPackage rec {
+   # No tests present upstream
+   doCheck = false;
+ 
++  pythonNamespaces = [ "sphinxcontrib" ];
++
+   meta = with lib; {
+     description = "Sphinx excel-table extension";
+     homepage = "https://github.com/hackerain/sphinxcontrib-excel-table";
+diff --git a/pkgs/development/python-modules/sphinxcontrib-fulltoc/default.nix b/pkgs/development/python-modules/sphinxcontrib-fulltoc/default.nix
+index 57535c6f137c..79a326150073 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-fulltoc/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-fulltoc/default.nix
+@@ -21,6 +21,8 @@ buildPythonPackage rec {
+   # Ensure package importing works
+   pythonImportsCheck = [ "sphinxcontrib.fulltoc" ];
+ 
++  pythonNamespaces = [ "sphinxcontrib" ];
++
+   meta = with lib; {
+     description = "Include a full table of contents in your Sphinx HTML sidebar";
+     homepage = "https://sphinxcontrib-fulltoc.readthedocs.org/";
+diff --git a/pkgs/development/python-modules/sphinxcontrib-htmlhelp/default.nix b/pkgs/development/python-modules/sphinxcontrib-htmlhelp/default.nix
+index 901132176ed9..29a7bc9e5404 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-htmlhelp/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-htmlhelp/default.nix
+@@ -17,6 +17,8 @@ buildPythonPackage rec {
+   # Check is disabled due to circular dependency of sphinx
+   doCheck = false;
+ 
++  pythonNamespaces = [ "sphinxcontrib" ];
++
+   meta = with lib; {
+     description = "Sphinx extension which renders HTML help files";
+     homepage = "https://github.com/sphinx-doc/sphinxcontrib-htmlhelp";
+diff --git a/pkgs/development/python-modules/sphinxcontrib-jquery/default.nix b/pkgs/development/python-modules/sphinxcontrib-jquery/default.nix
+index 1905659b25f0..2d433044f71c 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-jquery/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-jquery/default.nix
+@@ -31,6 +31,8 @@ buildPythonPackage rec {
+     sphinx
+   ];
+ 
++  pythonNamespaces = [ "sphinxcontrib" ];
++
+   meta = with lib; {
+     description = "Extension to include jQuery on newer Sphinx releases";
      longDescription = ''
--      A tool that makes it easy to create intelligent and beautiful
--      documentation for Python projects
-+      Sphinx makes it easy to create intelligent and beautiful documentation.
+diff --git a/pkgs/development/python-modules/sphinxcontrib-jsmath/default.nix b/pkgs/development/python-modules/sphinxcontrib-jsmath/default.nix
+index da630c6ee96d..2b8c2cd75826 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-jsmath/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-jsmath/default.nix
+@@ -17,6 +17,8 @@ buildPythonPackage rec {
+   # Check is disabled due to circular dependency of sphinx
+   doCheck = false;
+ 
++  pythonNamespaces = [ "sphinxcontrib" ];
 +
-+      Here are some of Sphinx’s major features:
-+      - Output formats: HTML (including Windows HTML Help), LaTeX (for printable
-+        PDF versions), ePub, Texinfo, manual pages, plain text
-+      - Extensive cross-references: semantic markup and automatic links for
-+        functions, classes, citations, glossary terms and similar pieces of
-+        information
-+      - Hierarchical structure: easy definition of a document tree, with
-+        automatic links to siblings, parents and children
-+      - Automatic indices: general index as well as a language-specific module
-+        indices
-+      - Code handling: automatic highlighting using the Pygments highlighter
-+      - Extensions: automatic testing of code snippets, inclusion of docstrings
-+        from Python modules (API docs) via built-in extensions, and much more
-+        functionality via third-party extensions.
-+      - Themes: modify the look and feel of outputs via creating themes, and
-+        re-use many third-party themes.
-+      - Contributed extensions: dozens of extensions contributed by users; most
-+        of them installable from PyPI.
+   meta = with lib; {
+     description = "sphinxcontrib-jsmath is a sphinx extension which renders display math in HTML via JavaScript.";
+     homepage = "https://github.com/sphinx-doc/sphinxcontrib-jsmath";
+diff --git a/pkgs/development/python-modules/sphinxcontrib-katex/default.nix b/pkgs/development/python-modules/sphinxcontrib-katex/default.nix
+index 248030c241bf..30c94a088fbf 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-katex/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-katex/default.nix
+@@ -28,6 +28,8 @@ buildPythonPackage rec {
+     "sphinxcontrib.katex"
+   ];
+ 
++  pythonNamespaces = [ "sphinxcontrib" ];
 +
-+      Sphinx uses the reStructuredText markup language by default, and can read
-+      MyST markdown via third-party extensions. Both of these are powerful and
-+      straightforward to use, and have functionality for complex documentation
-+      and publishing workflows. They both build upon Docutils to parse and write
-+      documents.
-     '';
-     homepage = "https://www.sphinx-doc.org";
--    license = licenses.bsd3;
--    maintainers = teams.sphinx.members;
-+    changelog = "https://www.sphinx-doc.org/en/master/changes.html";
-+    license = lib.licenses.bsd3;
-+    maintainers = lib.teams.sphinx.members;
-   };
- }
+   meta = with lib; {
+     description = "Sphinx extension using KaTeX to render math in HTML";
+     homepage = "https://github.com/hagenw/sphinxcontrib-katex";
+diff --git a/pkgs/development/python-modules/sphinxcontrib-log-cabinet/default.nix b/pkgs/development/python-modules/sphinxcontrib-log-cabinet/default.nix
+index 867d5acc9bae..2dfc743a60f9 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-log-cabinet/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-log-cabinet/default.nix
+@@ -18,6 +18,8 @@ buildPythonPackage rec {
+ 
+   doCheck = false; # no tests
+ 
++  pythonNamespaces = [ "sphinxcontrib" ];
++
+   meta = with lib; {
+     homepage = "https://github.com/davidism/sphinxcontrib-log-cabinet";
+     description = "Sphinx extension to organize changelogs";
+diff --git a/pkgs/development/python-modules/sphinxcontrib-mscgen/default.nix b/pkgs/development/python-modules/sphinxcontrib-mscgen/default.nix
+index 0a283dd81a4d..7350b837a7f8 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-mscgen/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-mscgen/default.nix
+@@ -30,6 +30,8 @@ buildPythonPackage rec {
+     "sphinxcontrib.mscgen"
+   ];
+ 
++  pythonNamespaces = [ "sphinxcontrib" ];
++
+   meta = with lib; {
+     description = "Sphinx extension using mscgen to render diagrams";
+     homepage = "https://github.com/sphinx-contrib/mscgen";
+diff --git a/pkgs/development/python-modules/sphinxcontrib-nwdiag/default.nix b/pkgs/development/python-modules/sphinxcontrib-nwdiag/default.nix
+index 47573ad609a8..de4ebf723bf1 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-nwdiag/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-nwdiag/default.nix
+@@ -29,6 +29,8 @@ buildPythonPackage rec {
+     "sphinxcontrib.nwdiag"
+   ];
+ 
++  pythonNamespaces = [ "sphinxcontrib" ];
++
+   meta = with lib; {
+     description = "Sphinx nwdiag extension";
+     homepage = "https://github.com/blockdiag/sphinxcontrib-nwdiag";
+diff --git a/pkgs/development/python-modules/sphinxcontrib-openapi/default.nix b/pkgs/development/python-modules/sphinxcontrib-openapi/default.nix
+index 0ed95a19b98f..c132829d8842 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-openapi/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-openapi/default.nix
+@@ -36,6 +36,8 @@ buildPythonPackage rec {
+ 
+   doCheck = false;
+ 
++  pythonNamespaces = [ "sphinxcontrib" ];
++
+   meta = with lib; {
+     homepage = "https://github.com/ikalnytskyi/sphinxcontrib-openapi";
+     description = "OpenAPI (fka Swagger) spec renderer for Sphinx";
+diff --git a/pkgs/development/python-modules/sphinxcontrib-plantuml/default.nix b/pkgs/development/python-modules/sphinxcontrib-plantuml/default.nix
+index cfdfd6de623b..23186ea25cfb 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-plantuml/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-plantuml/default.nix
+@@ -26,6 +26,8 @@ buildPythonPackage rec {
+   # No tests included.
+   doCheck = false;
+ 
++  pythonNamespaces = [ "sphinxcontrib" ];
++
+   meta = with lib; {
+     description = "Provides a Sphinx domain for embedding UML diagram with PlantUML";
+     homepage = "https://github.com/sphinx-contrib/plantuml/";
+diff --git a/pkgs/development/python-modules/sphinxcontrib-programoutput/default.nix b/pkgs/development/python-modules/sphinxcontrib-programoutput/default.nix
+index 17f2d5dcbe64..67d7d9b587f9 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-programoutput/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-programoutput/default.nix
+@@ -23,6 +23,8 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "sphinxcontrib.programoutput" ];
+ 
++  pythonNamespaces = [ "sphinxcontrib" ];
++
+   meta = with lib; {
+     description = "Sphinx extension to include program output";
+     homepage = "https://github.com/NextThought/sphinxcontrib-programoutput";
+diff --git a/pkgs/development/python-modules/sphinxcontrib-qthelp/default.nix b/pkgs/development/python-modules/sphinxcontrib-qthelp/default.nix
+index 4364fcb99dc6..43c8737afb5c 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-qthelp/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-qthelp/default.nix
+@@ -17,6 +17,8 @@ buildPythonPackage rec {
+   # Check is disabled due to circular dependency of sphinx
+   doCheck = false;
+ 
++  pythonNamespaces = [ "sphinxcontrib" ];
++
+   meta = with lib; {
+     description = "sphinxcontrib-qthelp is a sphinx extension which outputs QtHelp document.";
+     homepage = "https://github.com/sphinx-doc/sphinxcontrib-qthelp";
+diff --git a/pkgs/development/python-modules/sphinxcontrib-seqdiag/default.nix b/pkgs/development/python-modules/sphinxcontrib-seqdiag/default.nix
+index cc3a96086e4e..085cb5730548 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-seqdiag/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-seqdiag/default.nix
+@@ -29,6 +29,8 @@ buildPythonPackage rec {
+     "sphinxcontrib.seqdiag"
+   ];
+ 
++  pythonNamespaces = [ "sphinxcontrib" ];
++
+   meta = with lib; {
+     description = "Sphinx seqdiag extension";
+     homepage = "https://github.com/blockdiag/sphinxcontrib-seqdiag";
+diff --git a/pkgs/development/python-modules/sphinxcontrib-serializinghtml/default.nix b/pkgs/development/python-modules/sphinxcontrib-serializinghtml/default.nix
+index 85ed3cdc596d..87cb66dc19b6 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-serializinghtml/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-serializinghtml/default.nix
+@@ -17,6 +17,8 @@ buildPythonPackage rec {
+   # Check is disabled due to circular dependency of sphinx
+   doCheck = false;
+ 
++  pythonNamespaces = [ "sphinxcontrib" ];
++
+   meta = with lib; {
+     description = "sphinxcontrib-serializinghtml is a sphinx extension which outputs \"serialized\" HTML files (json and pickle).";
+     homepage = "https://github.com/sphinx-doc/sphinxcontrib-serializinghtml";
+diff --git a/pkgs/development/python-modules/sphinxcontrib-spelling/default.nix b/pkgs/development/python-modules/sphinxcontrib-spelling/default.nix
+index 2a8085de7c23..b7a71f891c32 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-spelling/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-spelling/default.nix
+@@ -42,6 +42,8 @@ buildPythonPackage rec {
+     "sphinxcontrib.spelling"
+   ];
+ 
++  pythonNamespaces = [ "sphinxcontrib" ];
++
+   meta = with lib; {
+     description = "Sphinx spelling extension";
+     homepage = "https://github.com/sphinx-contrib/spelling";
+diff --git a/pkgs/development/python-modules/sphinxcontrib-tikz/default.nix b/pkgs/development/python-modules/sphinxcontrib-tikz/default.nix
+index 62e7df21ab8c..a03f0e54985d 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-tikz/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-tikz/default.nix
+@@ -28,6 +28,8 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "sphinxcontrib.tikz" ];
+ 
++  pythonNamespaces = [ "sphinxcontrib" ];
++
+   meta = with lib; {
+     description = "TikZ extension for Sphinx";
+     homepage = "https://bitbucket.org/philexander/tikz";
+diff --git a/pkgs/development/python-modules/sphinxcontrib-websupport/default.nix b/pkgs/development/python-modules/sphinxcontrib-websupport/default.nix
+index ad800984ee46..bd9ae779c081 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-websupport/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-websupport/default.nix
+@@ -28,6 +28,8 @@ buildPythonPackage rec {
+ 
+   doCheck = false;
+ 
++  pythonNamespaces = [ "sphinxcontrib" ];
++
+   meta = {
+     description = "Sphinx API for Web Apps";
+     homepage = "http://sphinx-doc.org/";
+diff --git a/pkgs/development/python-modules/sphinxcontrib-youtube/default.nix b/pkgs/development/python-modules/sphinxcontrib-youtube/default.nix
+index 67249bd88283..6193bfb75068 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-youtube/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-youtube/default.nix
+@@ -27,6 +27,8 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "sphinxcontrib.youtube" ];
+ 
++  pythonNamespaces = [ "sphinxcontrib" ];
++
+   meta = with lib; {
+     description = "Youtube extension for Sphinx";
+     homepage = "https://github.com/sphinx-contrib/youtube";
+diff --git a/pkgs/development/python-modules/sphinxcontrib_httpdomain/default.nix b/pkgs/development/python-modules/sphinxcontrib_httpdomain/default.nix
+index ae4a571f0bb5..96dad44be8bf 100644
+--- a/pkgs/development/python-modules/sphinxcontrib_httpdomain/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib_httpdomain/default.nix
+@@ -19,6 +19,8 @@ buildPythonPackage rec {
+   # https://bitbucket.org/pypa/setuptools/issue/137/typeerror-unorderable-types-str-nonetype
+   doCheck = false;
+ 
++  pythonNamespaces = [ "sphinxcontrib" ];
++
+   meta = with lib; {
+     description = "Provides a Sphinx domain for describing RESTful HTTP APIs";
+     homepage = "https://bitbucket.org/birkenfeld/sphinx-contrib";
+diff --git a/pkgs/development/python-modules/sphinxcontrib_newsfeed/default.nix b/pkgs/development/python-modules/sphinxcontrib_newsfeed/default.nix
+index a298025f8ba3..4c3ca4e16063 100644
+--- a/pkgs/development/python-modules/sphinxcontrib_newsfeed/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib_newsfeed/default.nix
+@@ -15,6 +15,8 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [ sphinx ];
+ 
++  pythonNamespaces = [ "sphinxcontrib" ];
++
+   meta = with lib; {
+     description = "Extension for adding a simple Blog, News or Announcements section to a Sphinx website";
+     homepage = "https://bitbucket.org/prometheus/sphinxcontrib-newsfeed";

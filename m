@@ -1,27 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thud: 0.3.0 -> 0.3.1
-Date: Tue, 31 Oct 2023 15:19:59 +0000
-Message-ID: <264258.rc1377764937@nixpkgs.nixlore.dev>
-In-Reply-To: <264258.rc1377751825@nixpkgs.nixlore.dev>
-References: <264258@nixpkgs.nixlore.dev> <264258.rc1377751825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tempo: 2.2.3 -> 2.3.0
+Date: Tue, 31 Oct 2023 15:21:29 +0000
+Message-ID: <264408.merged.1698765689@nixpkgs.nixlore.dev>
+In-Reply-To: <264408@nixpkgs.nixlore.dev>
+References: <264408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264258#discussion_r1377764937
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264408
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/th/thud/package.nix b/pkgs/by-name/th/thud/package.nix
-> @@ -25,14 +26,16 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> -      --fish <(cat completions/thud.fish) \
-> -      --zsh <(cat completions/_thud)
-> +      --bash <(cat target/completions/thud.bash) \
-> +      --fish <(cat target/completions/thud.fish) \
-> +      --zsh <(cat target/completions/_thud)
->    '';
-> 
-> +  passthru.updateScript = nix-update-script { };
-
-Fixed
+Merged into master as 16cfcd2ef6919e6e34ef34b460ad4fcbf6bade07.

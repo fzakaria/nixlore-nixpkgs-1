@@ -1,34 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] visidata: 2.11 -> 2.11.1, praw: fix tests
-Date: Tue, 31 Oct 2023 14:44:52 +0000
-Message-ID: <264217.c1787364223@nixpkgs.nixlore.dev>
-In-Reply-To: <264217@nixpkgs.nixlore.dev>
-References: <264217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-icons: init at unstable-2023-08-30
+Date: Tue, 31 Oct 2023 14:45:16 +0000
+Message-ID: <264225.rc1377708746@nixpkgs.nixlore.dev>
+In-Reply-To: <264225.patch.d26fb8f0ba5f@nixpkgs.nixlore.dev>
+References: <264225@nixpkgs.nixlore.dev> <264225.patch.d26fb8f0ba5f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264217#issuecomment-1787364223
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264225#discussion_r1377708746
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 264217` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/co/cosmic-icons/package.nix b/pkgs/by-name/co/cosmic-icons/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  dontDropIconThemeCache = true;
+> +
+> +  meta = with lib; {
+> +    description = "System76 Cosmic icon theme for Linux";
+> +    homepage = "https://github.com/pop-os/cosmic-icons";
+> +    license = with licenses; [
+> +      cc-by-sa-40
+> +      gpl3
 
-  16 packages built:
-
-- giara
-- home-assistant-component-tests.reddit
-- python310Packages.praw
-- python310Packages.praw.dist
-- python310Packages.prawcore
-- python310Packages.prawcore.dist
-- python310Packages.sopel
-- python310Packages.sopel.dist
-- python311Packages.praw
-- python311Packages.praw.dist
-- python311Packages.prawcore
-- python311Packages.prawcore.dist
-- python311Packages.sopel
-- python311Packages.sopel.dist
-- visidata
-- visidata.dist
+Maybe add a comment to clarify if it's "CC-BY-SA-4.0 _and_ GPL3" or "CC-BY-SA-4.0 _or_ GPL3".

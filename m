@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python3Packages.jaxlib` build failure on x86_64-linux as of `c7943e15`
-Date: Tue, 31 Oct 2023 14:05:25 +0000
-Message-ID: <264499.closed.1698761125@nixpkgs.nixlore.dev>
-In-Reply-To: <264499@nixpkgs.nixlore.dev>
-References: <264499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sphinxcontrib-wavedrom: init at 3.0.4
+Date: Tue, 31 Oct 2023 14:11:47 +0000
+Message-ID: <264321.c1787299754@nixpkgs.nixlore.dev>
+In-Reply-To: <264321@nixpkgs.nixlore.dev>
+References: <264321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264499
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264321#issuecomment-1787299754
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+@ofborg build python311Packages.sphinxcontrib-wavedrom

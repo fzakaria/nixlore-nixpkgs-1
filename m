@@ -1,42 +1,51 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "Pamplemousse" <git@xaviermaso.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grafanaPlugins.yesoreyeram-infinity-datasource: init at 2.0.0
-Date: Tue, 31 Oct 2023 10:45:06 +0000
-Message-ID: <264566@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grafanaPlugins.yesoreyeram-infinity-datasource: init at 2.0.0
+Date: Tue, 31 Oct 2023 10:45:07 +0000
+Message-ID: <264566.patch.3b788f817e40@nixpkgs.nixlore.dev>
+In-Reply-To: <264566@nixpkgs.nixlore.dev>
+References: <264566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264566/commits/3b788f817e401fa170fd892909d4a56d8b738490
 X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adding the [Infinity plugin](https://grafana.com/grafana/plugins/yesoreyeram-infinity-datasource) for `grafana`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264566
-base-commit: 363459e763d043248cc162abb0e50bcc0cb7d971
+ pkgs/servers/monitoring/grafana/plugins/plugins.nix |  1 +
+ .../yesoreyeram-infinity-datasource/default.nix     | 13 +++++++++++++
+ 2 files changed, 14 insertions(+)
+ create mode 100644 pkgs/servers/monitoring/grafana/plugins/yesoreyeram-infinity-datasource/default.nix
+
+diff --git a/pkgs/servers/monitoring/grafana/plugins/plugins.nix b/pkgs/servers/monitoring/grafana/plugins/plugins.nix
+index 8bbd738f7ab9..b9d649266437 100644
+--- a/pkgs/servers/monitoring/grafana/plugins/plugins.nix
++++ b/pkgs/servers/monitoring/grafana/plugins/plugins.nix
+@@ -6,6 +6,7 @@
+ 
+   doitintl-bigquery-datasource = callPackage ./doitintl-bigquery-datasource { };
+   grafadruid-druid-datasource = callPackage ./grafadruid-druid-datasource { };
++  yesoreyeram-infinity-datasource = callPackage ./yesoreyeram-infinity-datasource { };
+   grafana-clickhouse-datasource = callPackage ./grafana-clickhouse-datasource { };
+   grafana-clock-panel = callPackage ./grafana-clock-panel { };
+   grafana-piechart-panel = callPackage ./grafana-piechart-panel { };
+diff --git a/pkgs/servers/monitoring/grafana/plugins/yesoreyeram-infinity-datasource/default.nix b/pkgs/servers/monitoring/grafana/plugins/yesoreyeram-infinity-datasource/default.nix
+new file mode 100644
+index 000000000000..babed7d48ac3
+--- /dev/null
++++ b/pkgs/servers/monitoring/grafana/plugins/yesoreyeram-infinity-datasource/default.nix
+@@ -0,0 +1,13 @@
++{ grafanaPlugin, lib }:
++
++grafanaPlugin rec {
++  pname = "yesoreyeram-infinity-datasource";
++  version = "2.0.0";
++  zipHash = "sha256-IL1XZcinX1er4kqpQYP0oV0SDXO6o0us1i3NY9ANDLk=";
++  meta = with lib; {
++    description = "Visualize data from JSON, CSV, XML, GraphQL and HTML endpoints";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ pamplemousse ];
++    platforms = platforms.unix;
++  };
++}

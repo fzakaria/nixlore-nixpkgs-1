@@ -1,17 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.50.1 -> 1.52.0
-Date: Tue, 31 Oct 2023 08:45:40 +0000
-Message-ID: <264449.c1786759718@nixpkgs.nixlore.dev>
-In-Reply-To: <264449@nixpkgs.nixlore.dev>
-References: <264449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.polars: 0.18.13 -> 0.19.12
+Date: Tue, 31 Oct 2023 08:48:24 +0000
+Message-ID: <264373.c1786763616@nixpkgs.nixlore.dev>
+In-Reply-To: <264373@nixpkgs.nixlore.dev>
+References: <264373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264449#issuecomment-1786759718
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264373#issuecomment-1786763616
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-trayscale just takes forever to build, because it's a cgo GTK4 app, and it's building one C file at a time.
+I also tested this, and verified the build on `aarch64-darwin` too.
 
-@ofborg build trayscale
+We ran into some jemalloc-related issues when using it in a jupyter notebook, but that can probably be addressed in a followup.

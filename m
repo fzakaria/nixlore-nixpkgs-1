@@ -1,15 +1,24 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] CONTRIBUTING: offer clearer guidelines about blocker vs. non-blocker issues
-Date: Tue, 31 Oct 2023 19:00:17 +0000
-Message-ID: <264651.r1707051515@nixpkgs.nixlore.dev>
-In-Reply-To: <264651@nixpkgs.nixlore.dev>
-References: <264651@nixpkgs.nixlore.dev>
+Subject: Package request: sshttp
+Date: Tue, 31 Oct 2023 19:06:49 +0000
+Message-ID: <264652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264651#pullrequestreview-1707051515
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264652
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This section is quite large already, would be nice to have this new part (or all of its parts really) in sub sections. This way they can also be linked to.
+**Project description**
+
+SSH/HTTP(S) multiplexer. Run a webserver and a sshd on the same port w/o changes. 
+
+**Metadata**
+
+* homepage/source URL: https://github.com/stealth/sshttp
+* license: unknown / unlicensed
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/264652

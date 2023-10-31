@@ -1,18 +1,19 @@
-From: "IogaMaster" <IogaMaster@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: clamtk
-Date: Tue, 31 Oct 2023 19:40:21 +0000
-Message-ID: <264653.c1787923796@nixpkgs.nixlore.dev>
-In-Reply-To: <264653@nixpkgs.nixlore.dev>
-References: <264653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-{web,desktop}: 1.11.46 -> 1.11.47
+Date: Tue, 31 Oct 2023 19:47:17 +0000
+Message-ID: <264627.r1707126800@nixpkgs.nixlore.dev>
+In-Reply-To: <264627@nixpkgs.nixlore.dev>
+References: <264627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264653#issuecomment-1787923796
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264627#pullrequestreview-1707126800
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was already an issue, but this one has more information
-[#263331](https://github.com/NixOS/nixpkgs/issues/263331)
+Approved.
 
-Maybe we should close the other one.
+tested the wayland binary with success
+
+Reviewed-by: teto <teto@users.noreply.github.com>

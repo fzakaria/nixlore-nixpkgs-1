@@ -1,44 +1,53 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "Anthony Cowley" <acowley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] melpa-packages: build osx-dictionary helper executable
-Date: Tue, 31 Oct 2023 13:39:29 +0000
-Message-ID: <264588@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] melpa-packages: build osx-dictionary helper executable
+Date: Tue, 31 Oct 2023 13:39:30 +0000
+Message-ID: <264588.patch.86e4d00f309b@nixpkgs.nixlore.dev>
+In-Reply-To: <264588@nixpkgs.nixlore.dev>
+References: <264588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264588/commits/86e4d00f309bc447c3add1ce65eb9a72a941ced7
 X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The `osx-dictionary` emacs package tries to build a helper executable if it is not found at runtime. This fails with `nix` installations of the package, so we build it at build time.
-
-I was clued in to what was breaking with the package by [this Issue](https://github.com/xuchunyang/osx-dictionary.el/issues/32).
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The `osx-dictionary` emacs package tries to build a helper executable
+if it is not found at runtime. This fails with `nix` installations of
+the package, so we build it at build time.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264588
-base-commit: e1a105f7038608063ffeac33e18948323714afc0
+ .../emacs/elisp-packages/melpa-packages.nix   | 21 +++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+index 2cf64953628d..c2754d7fc30f 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+@@ -688,6 +688,27 @@ let
+               --replace '"mozc_emacs_helper"' '"${pkgs.ibus-engines.mozc}/lib/mozc/mozc_emacs_helper"'
+           '';
+         });
++
++        # Build a helper executable that interacts with the macOS Dictionary.app
++        osx-dictionary =
++          if pkgs.stdenv.isDarwin
++          then super.osx-dictionary.overrideAttrs (old: {
++            buildInputs =
++              old.buildInputs ++
++              (with pkgs.darwin.apple_sdk.frameworks; [CoreServices Foundation]);
++            dontUnpack = false;
++            buildPhase = (old.buildPhase or "") + ''
++              cd source
++              $CXX -O3 -framework CoreServices -framework Foundation osx-dictionary.m -o osx-dictionary-cli
++            '';
++            postInstall = (old.postInstall or "") + "\n" + ''
++              outd=$out/share/emacs/site-lisp/elpa/osx-dictionary-*
++              mkdir -p $out/bin
++              install -m444 -t $out/bin osx-dictionary-cli
++              rm $outd/osx-dictionary.m
++            '';
++          })
++          else super.osx-dictionary;
+       };
+ 
+     in lib.mapAttrs (n: v: if lib.hasAttr n overrides then overrides.${n} else v) super);

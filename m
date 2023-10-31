@@ -1,35 +1,27 @@
-From: "evanrichter" <evanrichter@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oneVPL for intel gpus
-Date: Tue, 31 Oct 2023 22:28:17 +0000
-Message-ID: <264621.c1788121758@nixpkgs.nixlore.dev>
-In-Reply-To: <264621@nixpkgs.nixlore.dev>
-References: <264621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.array-record: 0.4.1 -> 0.5.0
+Date: Tue, 31 Oct 2023 22:31:59 +0000
+Message-ID: <264634.rc1378223088@nixpkgs.nixlore.dev>
+In-Reply-To: <264634.rc1378196108@nixpkgs.nixlore.dev>
+References: <264634@nixpkgs.nixlore.dev> <264634.rc1378196108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264621#issuecomment-1788121758
-X-GitHub-Login: evanrichter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264634#discussion_r1378223088
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the cause of onevpl-intel-gpu being broken on aarch64-linux is this part of upstream's cmake:
-```cmake
-add_library(mfx_require_sse4_properties INTERFACE)
+> diff --git a/pkgs/development/python-modules/array-record/default.nix b/pkgs/development/python-modules/array-record/default.nix
+> @@ -1,27 +1,36 @@
+> [...]
+>  buildPythonPackage rec {
+>    pname = "array-record";
+> -  version = "0.4.1";
+> +  version = "0.5.0";
+>    format = "wheel";
+>  
+> -  disabled = python.pythonVersion != "3.10";
+> +  disabled = pythonOlder "3.9";
 
-if (CMAKE_C_COMPILER_ID MATCHES Intel)
-  target_compile_options(mfx_require_sse4_properties
-    INTERFACE
-      $<$<PLATFORM_ID:Windows>: /arch:sse4.2>
-      $<$<PLATFORM_ID:Linux>:   -xsse4.2>
-    )
-else()
-  target_compile_options(mfx_require_sse4_properties
-    INTERFACE
-      # on Windows MSVC SSE4.2 supported by default
-      $<$<PLATFORM_ID:Linux>:   -msse4.2>
-    )
-endif()
-```
-which goes beyond my cmake ability to patch. I agree that aarch64-linux hosts should be able to use this intel gpu driver, but obviously intel has been narrow-minded in their implementation as of now :)
-
-I marked this driver as broken for aarch64 for now
+I just added the comment.

@@ -1,16 +1,22 @@
-From: "giomf" <giomf@users.noreply.github.com>
+From: "the-furry-hubofeverything" <the-furry-hubofeverything@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] numbat: init at 1.6.3
-Date: Tue, 31 Oct 2023 21:07:12 +0000
-Message-ID: <264241.c1788036694@nixpkgs.nixlore.dev>
-In-Reply-To: <264241@nixpkgs.nixlore.dev>
-References: <264241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender: allow functional declaration within withPackages
+Date: Tue, 31 Oct 2023 21:14:38 +0000
+Message-ID: <264292.rc1378172546@nixpkgs.nixlore.dev>
+In-Reply-To: <264292.rc1377126952@nixpkgs.nixlore.dev>
+References: <264292@nixpkgs.nixlore.dev> <264292.rc1377126952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264241#issuecomment-1788036694
-X-GitHub-Login: giomf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264292#discussion_r1378172546
+X-GitHub-Login: the-furry-hubofeverything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, thanks for the clarification.
-So I will have to wait before I can merge...
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -92,6 +92,7 @@ mapAliases ({
+>    bird2 = bird; # Added 2022-02-21
+>    bitwig-studio1 = throw "bitwig-studio1 has been removed, you can upgrade to 'bitwig-studio'"; # Added 2023-01-03
+>    bitwig-studio2 = throw "bitwig-studio2 has been removed, you can upgrade to 'bitwig-studio'"; # Added 2023-01-03
+> +  blender-with-packages = args: lib.warn "blender-with-packages is deprecated and will be removed in later versions" blender.withPackages (_: args.packages) { name = args.name; }; # Added 2023-10-30
+
+Changed message to be more clearer, thought that line has become quite a bit longer...

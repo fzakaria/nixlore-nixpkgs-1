@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: update r-b issue template
-Date: Tue, 31 Oct 2023 16:33:24 +0000
-Message-ID: <263993.merged.1698770004@nixpkgs.nixlore.dev>
-In-Reply-To: <263993@nixpkgs.nixlore.dev>
-References: <263993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.05] linux_xanmod, linux_xanmod_latest: 2023-10-21
+Date: Tue, 31 Oct 2023 16:40:00 +0000
+Message-ID: <263999.merged.1698770400@nixpkgs.nixlore.dev>
+In-Reply-To: <263999@nixpkgs.nixlore.dev>
+References: <263999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263993
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263999
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b35234334e6fca53a3d89b92f23392438ac8d8e7.
+Merged into release-23.05 as 82cbd152f53a46f6669f39053c0734ed7d0ea367.

@@ -1,31 +1,39 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Documentation for the builders (renamed: build helpers)
-Date: Tue, 31 Oct 2023 16:52:02 +0000
-Message-ID: <262648.rc1377897758@nixpkgs.nixlore.dev>
-In-Reply-To: <262648@nixpkgs.nixlore.dev>
-References: <262648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] Make openai-triton/pytorch free again (and various fixes)
+Date: Tue, 31 Oct 2023 16:57:09 +0000
+Message-ID: <263048.rc1377904490@nixpkgs.nixlore.dev>
+In-Reply-To: <263048.rc1372750072@nixpkgs.nixlore.dev>
+References: <263048@nixpkgs.nixlore.dev> <263048.rc1372750072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262648#discussion_r1377897758
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263048#discussion_r1377904490
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/build-helpers/build-helpers.chapter.md b/doc/build-helpers/build-helpers.chapter.md
-> @@ -0,0 +1,106 @@
-> [...]
-> +As mentioned above, `stdenv.mkDerivation` could alternatively accept a fixed-point function. The input of such function, typically named `finalAttrs`, is expected to be the final state of the attribute set.
-> +A build helper like this is said to accept **fixed-point arguments**.
+> diff --git a/pkgs/development/libraries/rapidjson/unstable.nix b/pkgs/development/libraries/rapidjson/unstable.nix
+> @@ -30,6 +30,9 @@ stdenv.mkDerivation rec {
+>        url = "https://git.alpinelinux.org/aports/plain/community/rapidjson/do-not-include-gtest-src-dir.patch?id=9e5eefc7a5fcf5938a8dc8a3be8c75e9e6809909";
+>        hash = "sha256-BjSZEwfCXA/9V+kxQ/2JPWbc26jQn35CfN8+8NW24s4=";
+>      })
 > +
-> +As [`stdenv.mkDerivation`'s support of fixed-point arguments](#mkderivation-recursive-attributes) was first included in the Nixpkgs release 22.05, `mkDerivation`-style build helpers don't always come with such support yet.doc/nixos
-> +
-> +### Defining a build helper with `lib.extendMkDerivation` {#ssec-build-helper-extendMkDerivation}
-> +
-> +The Nixpkgs library function `lib.customisation.extendMkDerivation` can be used to define a build helper with fixed-point arguments support from an existing one. It can also bring fixed-point argument support to existing builders as a slight wrapper around the original definition.
+> +    # Due to some update in nixpkgs, valgrind is broken here
 
-This function does not actually exist..?
-
-Also, if it does exist, this would be much better in the documentation of the function itself and linking to it from here.
-
-Edit: Oh I see it's only part of https://github.com/NixOS/nixpkgs/pull/234651, then this PR isn't ready yet, I'll mark it as a draft to prevent merging.
+I think I see what you mean now, and after inspecting it I wonder if these lines are the issue.
+```console
+==719== Source and destination overlap in memcpy_chk(0x1ffeffe352, 0x1ffeffe351, 7)
+==719==    at 0x484D592: __memcpy_chk (in /nix/store/x8bsr30scw226s3w74frdrpvfg637pwl-valgrind-3.21.0/libexec/valgrind/vgpreload_memcheck-amd64-linux.so)
+==719==    by 0x67A098: dtoa_normal_Test::TestBody() (in /build/source/build/bin/unittest)
+==719==    by 0x48AFCAC: void testing::internal::HandleExceptionsInMethodIfSupported<testing::Test, void>(testing::Test*, void (testing::Test::*)(), char const*) (in /nix/store/jswc4nv9v8n64pcb5mljjf3g0cjv0fm6-g>
+==719==    by 0x489E47D: testing::Test::Run() (in /nix/store/jswc4nv9v8n64pcb5mljjf3g0cjv0fm6-gtest-1.12.1/lib/libgtest.so.1.12.1)
+==719==    by 0x489E634: testing::TestInfo::Run() (in /nix/store/jswc4nv9v8n64pcb5mljjf3g0cjv0fm6-gtest-1.12.1/lib/libgtest.so.1.12.1)
+==719==    by 0x489E754: testing::TestSuite::Run() (in /nix/store/jswc4nv9v8n64pcb5mljjf3g0cjv0fm6-gtest-1.12.1/lib/libgtest.so.1.12.1)
+==719==    by 0x48A558E: testing::internal::UnitTestImpl::RunAllTests() (in /nix/store/jswc4nv9v8n64pcb5mljjf3g0cjv0fm6-gtest-1.12.1/lib/libgtest.so.1.12.1)
+==719==    by 0x489E91A: testing::UnitTest::Run() (in /nix/store/jswc4nv9v8n64pcb5mljjf3g0cjv0fm6-gtest-1.12.1/lib/libgtest.so.1.12.1)
+==719==    by 0x5FAB2D: main (in /build/source/build/bin/unittest)
+==719==
+...
+```
+Never used valgrind before so I didn't think that was an error before.
+[log.txt](https://github.com/NixOS/nixpkgs/files/13219310/log.txt)

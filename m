@@ -1,19 +1,76 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Documentation for the builders (renamed: build helpers)
-Date: Tue, 31 Oct 2023 17:12:10 +0000
-Message-ID: <262648.rc1377922052@nixpkgs.nixlore.dev>
-In-Reply-To: <262648.rc1377892827@nixpkgs.nixlore.dev>
-References: <262648@nixpkgs.nixlore.dev> <262648.rc1377892827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] electron: updates
+Date: Tue, 31 Oct 2023 17:32:58 +0000
+Message-ID: <262557.c1787672801@nixpkgs.nixlore.dev>
+In-Reply-To: <262557@nixpkgs.nixlore.dev>
+References: <262557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262648#discussion_r1377922052
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262557#issuecomment-1787672801
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/build-helpers/build-helpers.chapter.md b/doc/build-helpers/build-helpers.chapter.md
-> @@ -0,0 +1,106 @@
-> +# Build helpers {#chap-build-helpers}
+Result of `nixpkgs-review pr 262557` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I was just imitating `doc/stdenv/stdenv.chapter.md`. At the time this commit was made, there are still `.xml` files, and neither `doc/stdenv.md` nor `doc/builder.md` exists.
+  48 packages failed to build:
+
+- authy
+- bilibili
+- bitwarden
+- blockbench-electron
+- camunda-modeler
+- drawio
+- drawio-headless
+- electron
+- electron_25
+- freetube
+- geogebra6
+- headset
+- indigenous-desktop
+- jitsi-meet-electron
+- micropad
+- morgen
+- nix-tour
+- obsidian
+- open-stage-control
+- pandoc-drawio-filter
+- pandoc-drawio-filter.dist
+- podman-desktop
+- pritunl-client
+- python310Packages.mkdocs-drawio-exporter
+- python310Packages.mkdocs-drawio-exporter.dist
+- python311Packages.mkdocs-drawio-exporter
+- python311Packages.mkdocs-drawio-exporter.dist
+- r2modman
+- redisinsight
+- revolt-desktop
+- schildichat-desktop
+- schildichat-desktop-wayland
+- sharedown
+- standardnotes
+- stretchly
+- super-productivity
+- teams-for-linux
+- terra-station
+- thedesk
+- threema-desktop
+- todoist-electron
+- tutanota-desktop
+- uivonim
+- vesktop
+- vieb
+- webcord
+- webcord-vencord
+- youtube-music
+
+  7 packages built:
+
+- electron-bin (electron_26-bin)
+- electron_25-bin
+- electron_26
+- electron_27-bin
+- element-desktop
+- element-desktop-wayland
+- mattermost-desktop

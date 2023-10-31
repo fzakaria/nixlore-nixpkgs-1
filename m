@@ -1,22 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing packages when running nixos tests
-Date: Tue, 31 Oct 2023 20:01:12 +0000
-Message-ID: <264577.c1787950540@nixpkgs.nixlore.dev>
-In-Reply-To: <264577@nixpkgs.nixlore.dev>
-References: <264577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] commit-mono: 1.138 -> 1.139
+Date: Tue, 31 Oct 2023 20:44:07 +0000
+Message-ID: <264573.merged.1698785047@nixpkgs.nixlore.dev>
+In-Reply-To: <264573@nixpkgs.nixlore.dev>
+References: <264573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264577#issuecomment-1787950540
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264573
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jan-kouba greetings ! this is deliberate
-
-`gitAndTools` is an alias, defined in `top-level/aliases.nix`
-
-aliases are disallowed in nixosTests to improve the speed of evaluation
-
-you can see it being disabled here
-https://github.com/NixOS/nixpkgs/blob/master/nixos/lib/testing/nodes.nix#L35
+Merged into master as e55f8275702354ba73b02100d3a897169090fb34.

@@ -1,55 +1,41 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: python3Packages.pyarrow on x86_64-darwin
-Date: Tue, 31 Oct 2023 21:02:11 +0000
-Message-ID: <264662@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mediamtx: 1.2.0 -> 1.2.1
+Date: Tue, 31 Oct 2023 21:07:02 +0000
+Message-ID: <264663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264662
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264663
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
+https://github.com/bluenviron/mediamtx/releases/tag/v1.2.1
 
-Steps to reproduce the behavior:
-1. `nix-build -A python3Package.pyarrow --check`
+## Things done
 
-### Build log
-
-Including only relevant tail, the error being `Illegal instruction: 4`:
-
-```
-@nix { "action": "setPhase", "phase": "pythonImportsCheckPhase" }
-pythonImportsCheckPhase
-Executing pythonImportsCheckPhase
-Check whether the following modules can be imported: pyarrow pyarrow.compute pyarrow.csv pyarrow.dataset pyarrow.feather pyarrow.flight pyarrow.fs pyarrow.hdfs pyarrow.json pyarrow.parquet
-/nix/store/kd2yqqygy3md7mhswhvzqyldw1vchphs-python-imports-check-hook.sh/nix-support/setup-hook: line 10: 50824 Illegal instruction: 4  /nix/store/0sh7ry5mxdiimiw44g0b91vf68wdv519-python3-3.10.12/bin/python3.10 -c 'import os; import importlib; list(map(lambda mod: importlib.import_module(mod), os.environ["pythonImportsCheck"].split()))'
-```
-
-### Additional context
-
-- This occurs on nixos-unstable (0cbe9f69c234a7700596e943bfae7ef27a31b735) and nixos-23.05 (4f77ea639305f1de0a14d9d41eef83313360638c), and even nixos-22.11 and nixos-22.05 (I didn’t check further back)
-- While it is currently failing on Hydra, it wasn’t a few days ago and checking-out commits that succeeded on Hydra fail to build locally. This may be due to Hydra building x86_64-darwin via Rosetta 2 on aarch64-darwin, making this potentially a native x86_64-darwin issue only.
-- I tested both with and without sandbox enabled
-
-### Notify maintainers
-
-@veprbl @cpcloud 
-
-### Metadata
-
-
-```console
-nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-darwin"`
- - host os: `Darwin 23.1.0, macOS 10.16`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.1`
-```
-
-(nixpkgs info omitted as am building from source tree, commits mentioned above)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/264662
+GitHub: https://github.com/NixOS/nixpkgs/pull/264663
+base-commit: bbb31295845463773eabbf178f86813b9b5b4d23

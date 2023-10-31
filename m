@@ -1,17 +1,17 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vcsi: 7.0.13 -> 7.0.16
-Date: Tue, 31 Oct 2023 11:34:57 +0000
-Message-ID: <263997.r1706078108@nixpkgs.nixlore.dev>
-In-Reply-To: <263997@nixpkgs.nixlore.dev>
-References: <263997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustCrate: fix cross
+Date: Tue, 31 Oct 2023 11:38:36 +0000
+Message-ID: <264042.c1787046470@nixpkgs.nixlore.dev>
+In-Reply-To: <264042@nixpkgs.nixlore.dev>
+References: <264042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263997#pullrequestreview-1706078108
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264042#issuecomment-1787046470
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @RaitoBezarius this can now be closed in favor of #220429?
 
-Reviewed-by: D4ndellion <D4ndellion@users.noreply.github.com>
+Absolutely.

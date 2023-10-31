@@ -1,28 +1,17 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-icons: init at unstable-2023-08-30
-Date: Tue, 31 Oct 2023 14:55:06 +0000
-Message-ID: <264225.rc1377723832@nixpkgs.nixlore.dev>
-In-Reply-To: <264225.rc1377709506@nixpkgs.nixlore.dev>
-References: <264225@nixpkgs.nixlore.dev> <264225.rc1377709506@nixpkgs.nixlore.dev>
+Subject: Re: Package request: intel compute-runtime (Intel GPU driver)
+Date: Tue, 31 Oct 2023 14:56:30 +0000
+Message-ID: <264522.c1787386459@nixpkgs.nixlore.dev>
+In-Reply-To: <264522@nixpkgs.nixlore.dev>
+References: <264522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264225#discussion_r1377723832
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264522#issuecomment-1787386459
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-icons/package.nix b/pkgs/by-name/co/cosmic-icons/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    "--set"
-> +    "prefix"
-> +    (placeholder "out")
-> +  ];
-> +
-> +  propagatedBuildInputs = [
-> +    pop-icon-theme
-> +    hicolor-icon-theme
+> Also, after installing only this I can't verify my GPU as I can on Ubuntu after installing from their repo check here
 
-Yes, since they are propagated, they create symlinks in `share`.
-The `cosmic-icons` inherit from both of these icon sets: https://github.com/pop-os/cosmic-icons/blob/14d8e2048087be1ad444f9b3ebb75885509f72c6/index.theme#L5
+You need to add `intel-compute-runtime` to `hardware.opengl.extraPackages`. `clinfo` works for me after doing that.

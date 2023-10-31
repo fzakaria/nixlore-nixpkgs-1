@@ -1,36 +1,20 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: various ld_preload tools
-Date: Tue, 31 Oct 2023 08:01:08 +0000
-Message-ID: <264535@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] librewolf-unwrapped: 118.0.1-1 -> 119.0-5
+Date: Tue, 31 Oct 2023 08:04:24 +0000
+Message-ID: <264536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264535
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264536
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add various tools from https://github.com/gaul/awesome-ld-preload its open issues, and its open PRs.
-I believe I may have found another list at some point but I don't know where it is now.
-There are some other tools at https://news.ycombinator.com/item?id=22151212 as well.
-Several more tools listed in https://github.com/gaul/awesome-ld-preload/issues/3
+Bot-based backport to `release-23.05`, triggered by a label in #264118.
 
-Probably various repositories by https://github.com/yugr
-- [ ] https://github.com/yugr/valgrind-preload  LD_PRELOAD-able library which runs all spawned processes under Valgrind. 
-
-Maybe a few things under https://github.com/topics/preload-library
-
-These can be nice for some quick hacks sometimes.
-
-Ones I've actually used:
-- [ ] ld-preload-open
-- [ ] libleakmydata (it may be desirable to disable / patch out the webkit dependency in this by default?)
-- [x] ip2unix (already packaged)
-- [ ] https://github.com/ericpruitt/homeishome Override passwd->pw_dir for the current user's password database entry with $HOME. 
-
-Edit, some more random links:
-- https://github.com/AGWA/ldpreload
-- https://github.com/msantos/libproxyproto
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/264535
+GitHub: https://github.com/NixOS/nixpkgs/pull/264536
+base-commit: 40478d364f004a853f2272ec749768317ee5c248

@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "badboy" <badboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] azure-cli: 2.53.0 -> 2.53.1, dependency cleanup
-Date: Tue, 31 Oct 2023 18:27:59 +0000
-Message-ID: <263909.r1707001269@nixpkgs.nixlore.dev>
-In-Reply-To: <263909@nixpkgs.nixlore.dev>
-References: <263909@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3.11.prawcore
+Date: Tue, 31 Oct 2023 18:37:01 +0000
+Message-ID: <263839.c1787778996@nixpkgs.nixlore.dev>
+In-Reply-To: <263839@nixpkgs.nixlore.dev>
+References: <263839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263909#pullrequestreview-1707001269
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263839#issuecomment-1787778996
+X-GitHub-Login: badboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for working on this, appreciate the help :)
+Probably fixed in #264217

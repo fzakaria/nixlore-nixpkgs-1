@@ -1,61 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luddite: 1.0.2 -> 1.0.3
-Date: Tue, 31 Oct 2023 19:58:39 +0000
-Message-ID: <264656.patch.ecdfa2f4c7f3@nixpkgs.nixlore.dev>
-In-Reply-To: <264656@nixpkgs.nixlore.dev>
-References: <264656@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] python3Packages.icontract: fix build
+Date: Tue, 31 Oct 2023 20:09:00 +0000
+Message-ID: <264657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264656/commits/ecdfa2f4c7f3374ad695298258e42e85d2bc95b3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264657
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/luddite/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/luddite/default.nix b/pkgs/development/python-modules/luddite/default.nix
-index 26570a1540b6..e70493e750c0 100644
---- a/pkgs/development/python-modules/luddite/default.nix
-+++ b/pkgs/development/python-modules/luddite/default.nix
-@@ -1,31 +1,31 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
--, setuptools
-+, packaging
- , pytestCheckHook
--, pytest-socket
- , pytest-mock
- }:
- 
- buildPythonPackage rec {
-   pname = "luddite";
--  version = "1.0.2";
-+  version = "1.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "jumptrading";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "8/7uwO5HLhyXYt+T6VUO/O7TN9+FfRlT8y0r5+CJ/l4=";
-+    hash = "sha256-JXIM7/5LO95oabM16GwAt3v3a8uldGpGXDWmVic8Ins=";
-   };
- 
-   postPatch = ''
-     substituteInPlace pytest.ini \
--      --replace "--cov=luddite --cov-report=html --cov-report=term --no-cov-on-fail" ""
-+      --replace "--cov=luddite --cov-report=html --cov-report=term --no-cov-on-fail" "" \
-+      --replace "--disable-socket" ""
-   '';
- 
--  propagatedBuildInputs = [ setuptools ];
-+  propagatedBuildInputs = [ packaging ];
- 
--  nativeCheckInputs = [ pytestCheckHook pytest-socket pytest-mock ];
-+  nativeCheckInputs = [ pytestCheckHook pytest-mock ];
-   pythonImportsCheck = [ "luddite" ];
- 
-   meta = with lib; {
+Fix `python3Packages.icontract` by fixing a bunch of issues:
+- `python3Packages.deal`: not building because of a bunch of `typeguard` errors since we were using an older version that doesn't support the new `typeguard`. Disabled the tests that depends on `typeguard`
+- `python3Packages.typeguard`: disable some tests to fix the build
+- `python3Packages.icontract`: disable the `typeguard` tests since this does just replicate the same `typeguard` tests that were failing
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/264657
+base-commit: 2ccc9c7567f3be1fb519c4897e10af5882cf88f9

@@ -1,43 +1,48 @@
-From: "stehessel" <stehessel@users.noreply.github.com>
+From: =?utf-8?q?Stephan_He=C3=9Felmann?= <shesselm@redhat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openshift: 4.13.0 -> 4.14.0
-Date: Tue, 31 Oct 2023 23:36:58 +0000
-Message-ID: <264693@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openshift: 4.13.0 -> 4.14.0
+Date: Tue, 31 Oct 2023 23:36:59 +0000
+Message-ID: <264693.patch.4305607bb83c@nixpkgs.nixlore.dev>
+In-Reply-To: <264693@nixpkgs.nixlore.dev>
+References: <264693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264693/commits/4305607bb83cf08c96dbe43d47bbc3003122471a
 X-GitHub-Login: stehessel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-* bump to `4.14.0`.
-* removed `meta.platforms` as it is set via `buildGoModule`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264693
-base-commit: 4c035af93bd358a4ecf4c27addbd64d9e4506b7b
+ .../networking/cluster/openshift/default.nix             | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/openshift/default.nix b/pkgs/applications/networking/cluster/openshift/default.nix
+index 8dbe03f3ba2e..39020d87d999 100644
+--- a/pkgs/applications/networking/cluster/openshift/default.nix
++++ b/pkgs/applications/networking/cluster/openshift/default.nix
+@@ -9,14 +9,14 @@
+ }:
+ buildGoModule rec {
+   pname = "openshift";
+-  version = "4.13.0";
+-  gitCommit = "e561d37";
++  version = "4.14.0";
++  gitCommit = "0c63f9d";
+ 
+   src = fetchFromGitHub {
+     owner = "openshift";
+     repo = "oc";
+-    rev = "e561d37285c8bde273ce00d086bea599a9cdd3be";
+-    hash = "sha256-/ar96N+MSy0DPdza3UWiyolg1EZPBR6LCku4GV+HppM=";
++    rev = "0c63f9da2694c080257111616c60005f32a5bf47";
++    hash = "sha256-viNSRwGNB0TGgw501cQuj4ajmAgvqk4vj2RmW8/DCB8=";
+   };
+ 
+   vendorHash = null;
+@@ -62,6 +62,5 @@ buildGoModule rec {
+     license = licenses.asl20;
+     maintainers = with maintainers; [ offline bachp moretea stehessel ];
+     mainProgram = "oc";
+-    platforms = platforms.unix;
+   };
+ }

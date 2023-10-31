@@ -1,17 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-dist: 0.4.0 -> 0.4.1
-Date: Tue, 31 Oct 2023 07:53:24 +0000
-Message-ID: <264488.r1705642729@nixpkgs.nixlore.dev>
-In-Reply-To: <264488@nixpkgs.nixlore.dev>
-References: <264488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ripgrep-all: 0.9.6 -> 1.0.0-alpha.5
+Date: Tue, 31 Oct 2023 07:56:08 +0000
+Message-ID: <264362.c1786687886@nixpkgs.nixlore.dev>
+In-Reply-To: <264362@nixpkgs.nixlore.dev>
+References: <264362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264488#pullrequestreview-1705642729
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264362#issuecomment-1786687886
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+I can take a look later today and merge if everything seems OK :)

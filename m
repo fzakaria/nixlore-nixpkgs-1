@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "giomf" <giomf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5.qtmultimedia: fix build with clang 16
-Date: Tue, 31 Oct 2023 20:16:24 +0000
-Message-ID: <264391.c1787969516@nixpkgs.nixlore.dev>
-In-Reply-To: <264391@nixpkgs.nixlore.dev>
-References: <264391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] numbat: init at 1.6.3
+Date: Tue, 31 Oct 2023 20:27:46 +0000
+Message-ID: <264241.c1787983158@nixpkgs.nixlore.dev>
+In-Reply-To: <264241@nixpkgs.nixlore.dev>
+References: <264241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264391#issuecomment-1787969516
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264241#issuecomment-1787983158
+X-GitHub-Login: giomf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Emmm, too many rebuilds on the Linux side. I'll make it conditional.
+@h7x4 have I missed something or why does it takes so long to complete the checks?

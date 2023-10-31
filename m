@@ -1,79 +1,44 @@
-From: "FliegendeWurst" <2012gdwu+github@posteo.de>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpvScripts.youtube-chat: init at 0-unstable-2024-06-08
-Date: Tue, 31 Oct 2023 12:45:09 +0000
-Message-ID: <264578.patch.cba2ff695603@nixpkgs.nixlore.dev>
-In-Reply-To: <264578@nixpkgs.nixlore.dev>
-References: <264578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iredis: 1.13.2 -> 1.14.0
+Date: Tue, 31 Oct 2023 12:48:28 +0000
+Message-ID: <264579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264578/commits/cba2ff695603b32d7d4dc74561a46f769941633d
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264579
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../video/mpv/scripts/default.nix             |  1 +
- .../video/mpv/scripts/youtube-chat.nix        | 41 +++++++++++++++++++
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/applications/video/mpv/scripts/youtube-chat.nix
+Diff: https://github.com/laixintao/iredis/compare/refs/tags/v1.13.2...v1.14.0
 
-diff --git a/pkgs/applications/video/mpv/scripts/default.nix b/pkgs/applications/video/mpv/scripts/default.nix
-index 4947bf7a4dd1..29db7660b186 100644
---- a/pkgs/applications/video/mpv/scripts/default.nix
-+++ b/pkgs/applications/video/mpv/scripts/default.nix
-@@ -133,6 +133,7 @@ let
-       visualizer = callPackage ./visualizer.nix { };
-       vr-reversal = callPackage ./vr-reversal.nix { };
-       webtorrent-mpv-hook = callPackage ./webtorrent-mpv-hook.nix { };
-+      youtube-chat = callPackage ./youtube-chat.nix { };
-       youtube-upnext = callPackage ./youtube-upnext.nix { };
-     };
- 
-diff --git a/pkgs/applications/video/mpv/scripts/youtube-chat.nix b/pkgs/applications/video/mpv/scripts/youtube-chat.nix
-new file mode 100644
-index 000000000000..d621b92989da
---- /dev/null
-+++ b/pkgs/applications/video/mpv/scripts/youtube-chat.nix
-@@ -0,0 +1,41 @@
-+{
-+  lib,
-+  buildLua,
-+  fetchFromGitHub,
-+  yt-dlp,
-+}:
-+
-+buildLua {
-+  pname = "youtube-chat";
-+  version = "unstable-2024-06-08";
-+
-+  src = fetchFromGitHub {
-+    owner = "BanchouBoo";
-+    repo = "mpv-youtube-chat";
-+    rev = "4b8d6d5d3ace40d467bc0ed75f3af2a1aefce161";
-+    hash = "sha256-uZC7iDYqLUuXnqSLke4j6rLoufc/vFTE6Ehnpu//dxY=";
-+  };
-+
-+  scriptPath = "youtube-chat";
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -D -t $out/share/mpv/scripts/youtube-chat main.lua
-+    runHook postInstall
-+  '';
-+
-+  passthru.extraWrapperArgs = [
-+    "--prefix"
-+    "PATH"
-+    ":"
-+    (lib.makeBinPath [ yt-dlp ])
-+  ];
-+
-+  meta = {
-+    description = "MPV script to overlay youtube chat on top of a video using yt-dlp";
-+    homepage = "https://github.com/BanchouBoo/mpv-youtube-chat";
-+    license = lib.licenses.mit;
-+    platforms = yt-dlp.meta.platforms;
-+    maintainers = with lib.maintainers; [ fliegendewurst ];
-+  };
-+}
+Changelog: https://github.com/laixintao/iredis/raw/refs/tags/v1.14.0/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/264579
+base-commit: ccd110837b0e48de648d04cf598e38e26b8f7328

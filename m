@@ -1,39 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mame: 0.259 -> 0.260
-Date: Tue, 31 Oct 2023 00:44:08 +0000
-Message-ID: <264486.patch.e2c89cb7d368@nixpkgs.nixlore.dev>
-In-Reply-To: <264486@nixpkgs.nixlore.dev>
-References: <264486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.objax: disable tests to fix build
+Date: Tue, 31 Oct 2023 00:46:05 +0000
+Message-ID: <264463.rc1376935316@nixpkgs.nixlore.dev>
+In-Reply-To: <264463.rc1376857159@nixpkgs.nixlore.dev>
+References: <264463@nixpkgs.nixlore.dev> <264463.rc1376857159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264486/commits/e2c89cb7d368a1869ad87db5096b0e42bc34e96a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264463#discussion_r1376935316
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/mame/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/objax/default.nix b/pkgs/development/python-modules/objax/default.nix
+> @@ -40,6 +40,10 @@ buildPythonPackage rec {
+>      "objax"
+>    ];
+>  
+> +  # Tests require tensorflow which causes conflicts in the closure due to duplicates of the
+> +  # following packages: grpcio, protobuf, tensorboard and tensorboard-plugin-profile.
+> +  doCheck = false;
 
-diff --git a/pkgs/applications/emulators/mame/default.nix b/pkgs/applications/emulators/mame/default.nix
-index 730ed7b7ac0a..0688947f6ba1 100644
---- a/pkgs/applications/emulators/mame/default.nix
-+++ b/pkgs/applications/emulators/mame/default.nix
-@@ -38,14 +38,14 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "mame";
--  version = "0.259";
-+  version = "0.260";
-   srcVersion = builtins.replaceStrings [ "." ] [ "" ] version;
- 
-   src = fetchFromGitHub {
-     owner = "mamedev";
-     repo = "mame";
-     rev = "mame${srcVersion}";
--    hash = "sha256-F8psPvwuaILXZF7dCStJApVTD9zzzBwjf1CKGelHlqE=";
-+    hash = "sha256-spWnaf7xXK2xzgdUagsgN5doVrpJk7EA6fzYd9FlFm0=";
-   };
- 
-   outputs = [ "out" "tools" ];
+You can also just make passthru.tests.check and ``dontInstall``.
+Since the purpose is for testing, and it's  a passthru attribute, you can work around the conflict without affecting the actual used package.

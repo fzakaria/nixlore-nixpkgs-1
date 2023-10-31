@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timoni: 0.14.2 -> 0.15.0
-Date: Tue, 31 Oct 2023 12:15:32 +0000
-Message-ID: <264526.merged.1698754532@nixpkgs.nixlore.dev>
-In-Reply-To: <264526@nixpkgs.nixlore.dev>
-References: <264526@nixpkgs.nixlore.dev>
+Subject: Re: Package request: mpv-youtube-chat
+Date: Tue, 31 Oct 2023 12:45:17 +0000
+Message-ID: <264549.c1787149921@nixpkgs.nixlore.dev>
+In-Reply-To: <264549@nixpkgs.nixlore.dev>
+References: <264549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264526
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264549#issuecomment-1787149921
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 562782d76b94f3099d44ebddcc5d063bace1f28e.
+PR: #264578

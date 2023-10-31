@@ -1,54 +1,53 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] meson: 1.2.2 -> 1.2.3
-Date: Tue, 31 Oct 2023 20:09:39 +0000
-Message-ID: <264657.patch.b0678c6c6d0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] vulkan: fix update-script for new tag format
+Date: Tue, 31 Oct 2023 20:09:40 +0000
+Message-ID: <264657.patch.5a2142085777@nixpkgs.nixlore.dev>
 In-Reply-To: <264657@nixpkgs.nixlore.dev>
 References: <264657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264657/commits/b0678c6c6d0cdd33e3922e56115a610f49914590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264657/commits/5a21420857779b4b4e95af43cd344c11d2825d8c
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/build-managers/meson/default.nix          | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+ pkgs/development/libraries/vulkan-headers/update.sh | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
-index f6002a7607c8..6674fbe7819f 100644
---- a/pkgs/development/tools/build-managers/meson/default.nix
-+++ b/pkgs/development/tools/build-managers/meson/default.nix
-@@ -18,13 +18,13 @@
+diff --git a/pkgs/development/libraries/vulkan-headers/update.sh b/pkgs/development/libraries/vulkan-headers/update.sh
+index 7f6292ed23b7..da4e42ded84a 100755
+--- a/pkgs/development/libraries/vulkan-headers/update.sh
++++ b/pkgs/development/libraries/vulkan-headers/update.sh
+@@ -3,7 +3,7 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "meson";
--  version = "1.2.2";
-+  version = "1.2.3";
+ set -euf -o pipefail
  
-   src = fetchFromGitHub {
-     owner = "mesonbuild";
-     repo = "meson";
-     rev = "refs/tags/${version}";
--    hash = "sha256-SujnalAooIlzKZcjt0E4tSBO0J5QRkSE0X1PVpnbIF4=";
-+    hash = "sha256-dgYYz3tQDG6Z4eE77WO2dXdardxVzzGaFLQ5znPcTlw=";
-   };
- 
-   patches = [
-@@ -75,15 +75,6 @@ python3.pkgs.buildPythonApplication rec {
-         "docs/yaml/objects/dep.yaml"
-       ];
-     })
+-V_PACKAGES=(
++SDK_PACKAGES=(
+     "vulkan-headers"
+     "vulkan-loader"
+     "vulkan-validation-layers"
+@@ -11,9 +11,6 @@ V_PACKAGES=(
+     "vulkan-tools-lunarg"
+     "vulkan-extension-layer"
+     "vulkan-utility-libraries"
+-)
 -
--    # Revert patch breaking mesa build on bindgen:
--    #   https://github.com/mesonbuild/meson/issues/12326
--    (fetchpatch {
--      name = "bindgen-flags-revert.patch";
--      url = "https://github.com/mesonbuild/meson/commit/d5546bdceaa2f3040d16a33fcbd824ba94b8cfde.patch";
--      hash = "sha256-qOSiWGkjfxJmUfXmqV05yl7wTgAIE0Z7qZqTko9f/LE=";
--      revert = true;
--    })
-   ];
+-SDK_PACKAGES=(
+     "spirv-headers"
+     "spirv-cross"
+     "spirv-tools"
+@@ -21,10 +18,6 @@ SDK_PACKAGES=(
  
-   setupHook = ./setup-hook.sh;
+ nix-update glslang --version-regex '(\d+\.\d+\.\d+)' --commit
+ 
+-for P in "${V_PACKAGES[@]}"; do
+-    nix-update "$P" --version-regex "(?:v)(.*)" --commit
+-done
+-
+ for P in "${SDK_PACKAGES[@]}"; do
+-    nix-update "$P" --version-regex "(?:sdk-)(.*)" --commit
++    nix-update "$P" --version-regex "(?:vulkan-sdk-)(.*)" --commit
+ done

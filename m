@@ -1,15 +1,20 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "kanashimia" <kanashimia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] infracost: 0.10.29 -> 0.10.30
-Date: Tue, 31 Oct 2023 23:42:10 +0000
-Message-ID: <264629.merged.1698795730@nixpkgs.nixlore.dev>
-In-Reply-To: <264629@nixpkgs.nixlore.dev>
-References: <264629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qpwgraph: switch to Qt 6
+Date: Tue, 31 Oct 2023 23:44:12 +0000
+Message-ID: <264683.r1707384100@nixpkgs.nixlore.dev>
+In-Reply-To: <264683@nixpkgs.nixlore.dev>
+References: <264683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264629
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264683#pullrequestreview-1707384100
+X-GitHub-Login: kanashimia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b51667aaf0c17b6ad2e1e78f99c52874d3ca434.
+Approved.
+
+Looks good, thank you for making a PR!
+Didn't know that you could pass a function now in the `mkDerivation`.
+
+Reviewed-by: kanashimia <kanashimia@users.noreply.github.com>

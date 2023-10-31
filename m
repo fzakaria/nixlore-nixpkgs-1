@@ -1,42 +1,51 @@
-From: "jim3692" <jim3692@users.noreply.github.com>
+From: "jim3692" <31220180+jim3692@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] firefox-{beta,devedition}-unwrapped: 119.0b9 -> 120.0b4
-Date: Tue, 31 Oct 2023 09:10:46 +0000
-Message-ID: <264553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefox-{beta,devedition}-unwrapped: 119.0b9 -> 120.0b4
+Date: Tue, 31 Oct 2023 09:10:47 +0000
+Message-ID: <264553.patch.7ca5ea8022af@nixpkgs.nixlore.dev>
+In-Reply-To: <264553@nixpkgs.nixlore.dev>
+References: <264553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264553/commits/7ca5ea8022afd2dee422a94cf3012176e7e0983e
 X-GitHub-Login: jim3692
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I haven't tried building yet, I will remove the draft flag after giving it a try.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264553
-base-commit: 77eb94fa5c5ef665763d36ae5c5fea4b682c4353
+ .../applications/networking/browsers/firefox/packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index e58ee63d08c6..f5a914a8469b 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -30,11 +30,11 @@
+ 
+   firefox-beta = buildMozillaMach rec {
+     pname = "firefox-beta";
+-    version = "119.0b9";
++    version = "120.0b4";
+     applicationName = "Mozilla Firefox Beta";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-      sha512 = "11d07474e3ca72a4e2f60053882e09a215e0d29d6830d0cd41447bb67370118356090af7adcbacd7703ad9fcdda83c9f909419c86b8f3bf2eacd9ca3d3aa3f54";
++      sha512 = "e131977aa529d7efac2ff0999a00f169eeb85c2ace8aeb08a16df1da590afa740cca68a7993d94ad3855d72d4c4b9d8b40301f0d177dfd700055396ab1d3aa66";
+     };
+ 
+     meta = {
+@@ -58,12 +58,12 @@
+ 
+   firefox-devedition = (buildMozillaMach rec {
+     pname = "firefox-devedition";
+-    version = "119.0b9";
++    version = "120.0b4";
+     applicationName = "Mozilla Firefox Developer Edition";
+     branding = "browser/branding/aurora";
+     src = fetchurl {
+       url = "mirror://mozilla/devedition/releases/${version}/source/firefox-${version}.source.tar.xz";
+-      sha512 = "ce3e2adb3171aa05c7af3b7a4ea25eaafbc109c522b90e26aad577192a0902000fb7d705fa5707a9a7d0be2ab1c0cddc5a98abbe6549e1377c0a1d765bda62eb";
++      sha512 = "f063b826ded391fb58a64337560b3bf1551a7af21a4552baab2fabd969c77bf4e5c8719ae539488c8ab7e7081c150d51d15278988801608a94314b20ef387c93";
+     };
+ 
+     meta = {

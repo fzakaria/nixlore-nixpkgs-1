@@ -1,23 +1,27 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] Make openai-triton/pytorch free again (and various fixes)
-Date: Tue, 31 Oct 2023 18:01:21 +0000
-Message-ID: <263048.rc1377987626@nixpkgs.nixlore.dev>
-In-Reply-To: <263048.rc1372750072@nixpkgs.nixlore.dev>
-References: <263048@nixpkgs.nixlore.dev> <263048.rc1372750072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Documentation for the builders (renamed: build helpers)
+Date: Tue, 31 Oct 2023 18:14:07 +0000
+Message-ID: <262648.rc1378001159@nixpkgs.nixlore.dev>
+In-Reply-To: <262648.rc1377888776@nixpkgs.nixlore.dev>
+References: <262648@nixpkgs.nixlore.dev> <262648.rc1377888776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263048#discussion_r1377987626
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262648#discussion_r1378001159
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/rapidjson/unstable.nix b/pkgs/development/libraries/rapidjson/unstable.nix
-> @@ -30,6 +30,9 @@ stdenv.mkDerivation rec {
->        url = "https://git.alpinelinux.org/aports/plain/community/rapidjson/do-not-include-gtest-src-dir.patch?id=9e5eefc7a5fcf5938a8dc8a3be8c75e9e6809909";
->        hash = "sha256-BjSZEwfCXA/9V+kxQ/2JPWbc26jQn35CfN8+8NW24s4=";
->      })
+> diff --git a/doc/build-helpers/build-helpers.chapter.md b/doc/build-helpers/build-helpers.chapter.md
+> @@ -0,0 +1,106 @@
+> [...]
+> +  inherit
+> +    preferLocalBuild
+> +    allowSubstitute
+> +    ;
+> +})
+> +```
 > +
-> +    # Due to some update in nixpkgs, valgrind is broken here
+> +and call the definition in [`all-packages.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/all-packages.nix):
 
-Yes, I think they are, and I think we should open an issue upstream. Also maybe we leave the link to the issue and move on with your PR
+Addressed.

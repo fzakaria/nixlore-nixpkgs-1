@@ -1,42 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "guiguid" <guiguid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] melt: 0.5.0 -> 0.6.0
-Date: Tue, 31 Oct 2023 05:57:20 +0000
-Message-ID: <264525.patch.e6b0c49eb928@nixpkgs.nixlore.dev>
-In-Reply-To: <264525@nixpkgs.nixlore.dev>
-References: <264525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] netdata: 1.43.0 -> 1.43.2 and add systemd-journal plugin
+Date: Tue, 31 Oct 2023 06:09:22 +0000
+Message-ID: <264234.rc1377094678@nixpkgs.nixlore.dev>
+In-Reply-To: <264234.rc1376818611@nixpkgs.nixlore.dev>
+References: <264234@nixpkgs.nixlore.dev> <264234.rc1376818611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264525/commits/e6b0c49eb928548e0ed271cdcfc8c8a4ac18d353
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264234#discussion_r1377094678
+X-GitHub-Login: guiguid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/melt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
+> @@ -318,6 +319,14 @@ in {
+>          permissions = "u+rx,g+x,o-rwx";
+>        };
+>  
+> +      "systemd-journal.plugin" = {
+> +        source = "${cfg.package}/libexec/netdata/plugins.d/systemd-journal.plugin.org";
+> +        capabilities = "cap_sys_admin+ep";
 
-diff --git a/pkgs/tools/security/melt/default.nix b/pkgs/tools/security/melt/default.nix
-index 99186a40c170..01664f2118b1 100644
---- a/pkgs/tools/security/melt/default.nix
-+++ b/pkgs/tools/security/melt/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "melt";
--  version = "0.5.0";
-+  version = "0.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "charmbracelet";
-     repo = "melt";
-     rev = "v${version}";
--    sha256 = "sha256-ZDUvwBxPFE0RBgNGoZlU+LkyIXINZITqBnKDFnr59+Q=";
-+    sha256 = "sha256-LKHAVVzVhHlYRDgQCIQDQ8MLnTzxsKo198BITdHjTDA=";
-   };
- 
--  vendorHash = "sha256-vTSLyRdv4rAYvy/2S7NnQNs144wyJOLzFkyBBW0TRmo=";
-+  vendorHash = "sha256-xTisSPACxuBrv0R2GYinFGYNXD0zoCD8DFkirdc9gIE=";
- 
-   ldflags = [ "-s" "-w" "-X=main.Version=${version}" ];
- 
+Sure, it seems CAP_SYS_ADMIN is overkill with this plugin.
+I need some time to test if limiting to:
+```
+CAP_DAC_READ_SEARCH
+              •  Bypass file read permission checks and directory read
+                 and execute permission checks;
+```
+is enough.
+or investigate doing this with  systemd "Protect*" unit options in [systemd.exec(5)](https://man7.org/linux/man-pages/man5/systemd.exec.5.html).
+any advices or help are welcome.

@@ -1,42 +1,57 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "Adrian Pistol" <vifino@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] watchdogd: init at 4.0; add module
-Date: Tue, 31 Oct 2023 08:58:33 +0000
-Message-ID: <264552@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] watchdogd: init at 4.0
+Date: Tue, 31 Oct 2023 08:58:34 +0000
+Message-ID: <264552.patch.13203a721647@nixpkgs.nixlore.dev>
+In-Reply-To: <264552@nixpkgs.nixlore.dev>
+References: <264552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264552/commits/13203a72164794dd7ee7541952a8d6228076f09a
 X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://troglobit.com/projects/watchdogd/
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264552
-base-commit: 2521f0b588072e239b467bae94471db1a83b5e10
+ pkgs/by-name/wa/watchdogd/package.nix | 32 +++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/wa/watchdogd/package.nix
+
+diff --git a/pkgs/by-name/wa/watchdogd/package.nix b/pkgs/by-name/wa/watchdogd/package.nix
+new file mode 100644
+index 000000000000..34567dbe566d
+--- /dev/null
++++ b/pkgs/by-name/wa/watchdogd/package.nix
+@@ -0,0 +1,32 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, pkg-config
++, autoreconfHook
++, libite
++, libuev
++, libconfuse
++}:
++stdenv.mkDerivation rec {
++  pname = "watchdogd";
++  version = "4.0";
++
++  src = fetchFromGitHub {
++    owner = "troglobit";
++    repo = "watchdogd";
++    rev = version;
++    hash = "sha256-JNJj0CJGJXuIRpob2RXYqDRrU4Cn20PRxOjQ6TFsVYQ=";
++  };
++
++  nativeBuildInputs = [ pkg-config autoreconfHook ];
++  buildInputs = [ libite libuev libconfuse ];
++
++  meta = with lib; {
++    description = "Advanced system & process supervisor for Linux";
++    homepage = "https://troglobit.com/watchdogd.html";
++    changelog = "https://github.com/troglobit/watchdogd/releases/tag/${version}";
++    license = licenses.isc;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ vifino ];
++  };
++}

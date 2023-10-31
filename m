@@ -1,15 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rspamd: 3.7.2 -> 3.7.3
-Date: Tue, 31 Oct 2023 07:47:20 +0000
-Message-ID: <263996.merged.1698738440@nixpkgs.nixlore.dev>
-In-Reply-To: <263996@nixpkgs.nixlore.dev>
-References: <263996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.streamlit: 1.27.2 -> 1.28.0
+Date: Tue, 31 Oct 2023 09:15:59 +0000
+Message-ID: <263905.merged.1698743759@nixpkgs.nixlore.dev>
+In-Reply-To: <263905@nixpkgs.nixlore.dev>
+References: <263905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263996
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263905
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78c5ce77e0d5c402b864bd3247a67aec2a4b2f9f.
+Merged into master as d3b8e124964e9708b24d3d1f540dca7f6d6d5fdb.

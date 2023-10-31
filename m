@@ -1,12 +1,12 @@
 From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] Make openai-triton/pytorch free again (and various fixes)
-Date: Tue, 31 Oct 2023 19:33:01 +0000
-Message-ID: <263048.rc1378081730@nixpkgs.nixlore.dev>
+Date: Tue, 31 Oct 2023 20:21:27 +0000
+Message-ID: <263048.rc1378125681@nixpkgs.nixlore.dev>
 In-Reply-To: <263048.rc1372750072@nixpkgs.nixlore.dev>
 References: <263048@nixpkgs.nixlore.dev> <263048.rc1372750072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263048#discussion_r1378081730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263048#discussion_r1378125681
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    # Due to some update in nixpkgs, valgrind is broken here
 
-@SomeoneSerge https://github.com/Tencent/rapidjson/issues/2214
+Fixed at 507def8a464c6c94cf7e82014f65fccc57f7c09b

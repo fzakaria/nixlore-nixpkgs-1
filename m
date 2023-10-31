@@ -1,19 +1,17 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "timlinux" <timlinux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boinc: 7.24.1 -> 7.24.2
-Date: Tue, 31 Oct 2023 10:51:51 +0000
-Message-ID: <264551.r1706000864@nixpkgs.nixlore.dev>
-In-Reply-To: <264551@nixpkgs.nixlore.dev>
-References: <264551@nixpkgs.nixlore.dev>
+Subject: Re: Update request: QGIS 3.32 -> QGIS 3.34
+Date: Tue, 31 Oct 2023 11:05:54 +0000
+Message-ID: <264482.c1786996020@nixpkgs.nixlore.dev>
+In-Reply-To: <264482@nixpkgs.nixlore.dev>
+References: <264482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264551#pullrequestreview-1706000864
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264482#issuecomment-1786996020
+X-GitHub-Login: timlinux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Maybe update the title to include the name of the application
 
-This should only contain macOS specific changes, so Linux should be unaffected.
-
-Reviewed-by: Luflosi <Luflosi@users.noreply.github.com>
+Apologies, fixed now, thanks!

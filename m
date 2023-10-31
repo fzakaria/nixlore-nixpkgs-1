@@ -1,19 +1,29 @@
-From: "stephen-huan" <stephen-huan@users.noreply.github.com>
+From: "thielema" <thielema@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mullvad-daemon doesn't pick up resolvconf
-Date: Tue, 31 Oct 2023 05:33:58 +0000
-Message-ID: <262681.c1786477582@nixpkgs.nixlore.dev>
-In-Reply-To: <262681@nixpkgs.nixlore.dev>
-References: <262681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: llvm-ffi switch to LLVM-16
+Date: Tue, 31 Oct 2023 08:37:10 +0000
+Message-ID: <262690.c1786745087@nixpkgs.nixlore.dev>
+In-Reply-To: <262690@nixpkgs.nixlore.dev>
+References: <262690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262681#issuecomment-1786477582
-X-GitHub-Login: stephen-huan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262690#issuecomment-1786745087
+X-GitHub-Login: thielema
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That makes sense to me. Were you planning to open a PR?
 
-@arcuru I opened #264521. From the maintainer perspective, for trivial changes, is it easier to review a PR?
+On Mon, 30 Oct 2023, Dennis Gosnell wrote:
 
- I wasn't sure whether I should open a PR or to just leave it to you.
+> @thielema I think I remember seeing various comments about this, but 
+> could you remind me why this is necessary again?
+
+Here is the previous discussion:
+   https://github.com/NixOS/nixpkgs/pull/227424
+
+> Could you also write it as a comment in the source code so that the next 
+> person that finds this will know what is up?
+
+You mean I should add notes to the llvm-ffi package as released to 
+Hackage? Would it help to add a default.nix file to the llvm-ffi Cabal 
+package?

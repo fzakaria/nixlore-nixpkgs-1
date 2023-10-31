@@ -1,17 +1,28 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "I-Want-ToBelieve" <I-Want-ToBelieve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] axmldec: init at 1.2.0
-Date: Mon, 30 Oct 2023 23:58:24 +0000
-Message-ID: <263474.r1705243700@nixpkgs.nixlore.dev>
-In-Reply-To: <263474@nixpkgs.nixlore.dev>
-References: <263474@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: v2ray-core
+Date: Tue, 31 Oct 2023 00:51:15 +0000
+Message-ID: <263528.c1786265766@nixpkgs.nixlore.dev>
+In-Reply-To: <263528@nixpkgs.nixlore.dev>
+References: <263528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263474#pullrequestreview-1705243700
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263528#issuecomment-1786265766
+X-GitHub-Login: I-Want-ToBelieve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Optional nits. Besides, lgtm
+```fish
+gh repo fork NixOS/nixpkgs --clone
+cd nixpkgs
+gh repo set-default NixOS/nixpkgs
+gh pr checkout 262647
+git push origin
+```
+```nix
+{
+  inputs = {
+        nixpkgs.url = "github:I-Want-ToBelieve/nixpkgs/auto-update/v2ray";
+  };
+}
+```

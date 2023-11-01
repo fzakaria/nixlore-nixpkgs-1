@@ -1,27 +1,22 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] terraform-plugin-docs: rename from tfplugindocs
-Date: Wed, 01 Nov 2023 07:53:27 +0000
-Message-ID: <264756.rc1378489595@nixpkgs.nixlore.dev>
-In-Reply-To: <264756.patch.dcb886fba705@nixpkgs.nixlore.dev>
-References: <264756@nixpkgs.nixlore.dev> <264756.patch.dcb886fba705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.nomadnet: 0.4.0 -> 0.4.1
+Date: Wed, 01 Nov 2023 07:56:30 +0000
+Message-ID: <264745.c1788555536@nixpkgs.nixlore.dev>
+In-Reply-To: <264745@nixpkgs.nixlore.dev>
+References: <264745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264756#discussion_r1378489595
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264745#issuecomment-1788555536
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/terraform-plugin-docs/package.nix b/pkgs/by-name/te/terraform-plugin-docs/package.nix
-> @@ -19,10 +21,14 @@ buildGoModule rec {
-> [...]
->  
-> +  nativeBuildInputs = [ makeWrapper ];
-> +
->    subPackages = [
->      "cmd/tfplugindocs"
->    ];
->  
-> +  allowGoReference = true;
+Result of `nixpkgs-review pr 264745` at 5dfafba3 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Since the `tfpluginsdocs` binary is wrapped to add go in the PATH, do we really need this?
+  4 packages built successfully:
+
+- python310Packages.nomadnet
+- python310Packages.nomadnet.dist
+- python311Packages.nomadnet
+- python311Packages.nomadnet.dist

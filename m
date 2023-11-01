@@ -1,48 +1,29 @@
-From: "Matt Whiteley" <mwhiteley@fastly.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] maintainers: add whiteley
-Date: Wed, 01 Nov 2023 00:45:21 +0000
-Message-ID: <264701.patch.6ef9394016d9@nixpkgs.nixlore.dev>
-In-Reply-To: <264701@nixpkgs.nixlore.dev>
-References: <264701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ntpd-rs: 0.3.7 -> 1.1.0, add module & test
+Date: Wed, 01 Nov 2023 00:49:27 +0000
+Message-ID: <264593.rc1378289173@nixpkgs.nixlore.dev>
+In-Reply-To: <264593.patch.a39d50f8b3a2@nixpkgs.nixlore.dev>
+References: <264593@nixpkgs.nixlore.dev> <264593.patch.a39d50f8b3a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264701/commits/6ef9394016d9be6235e93d744a538546a66ad49d
-X-GitHub-Login: whiteley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264593#discussion_r1378289173
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix   | 6 ++++++
- pkgs/by-name/si/simde/package.nix | 1 +
- 2 files changed, 7 insertions(+)
+> diff --git a/pkgs/tools/networking/ntpd-rs/default.nix b/pkgs/tools/networking/ntpd-rs/default.nix
+> @@ -5,36 +5,30 @@
+> [...]
+> -    # seems flaky
+> +    # seems flaky?
+>      "--skip=algorithm::kalman::peer::tests::test_offset_steering_and_measurements"
+>      # needs networking
+>      "--skip=hwtimestamp::tests::get_hwtimestamp"
+>    ];
+>  
+>    postInstall = ''
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 343b75f6c0e2..03031b89177a 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -18989,6 +18989,12 @@
-       fingerprint = "640B EDDE 9734 310A BFA3  B257 52ED AE6A 3995 AFAB";
-     }];
-   };
-+  whiteley = {
-+    email = "mattwhiteley@gmail.com";
-+    github = "whiteley";
-+    githubId = 2215;
-+    name = "Matt Whiteley";
-+  };
-   WhittlesJr = {
-     email = "alex.joseph.whitt@gmail.com";
-     github = "WhittlesJr";
-diff --git a/pkgs/by-name/si/simde/package.nix b/pkgs/by-name/si/simde/package.nix
-index f6f3364f210e..c79cbf38f7cd 100644
---- a/pkgs/by-name/si/simde/package.nix
-+++ b/pkgs/by-name/si/simde/package.nix
-@@ -17,6 +17,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://simd-everywhere.github.io";
-     description = "Implementations of SIMD instruction sets for systems which don't natively support them";
-     license = with licenses; [mit];
-+    maintainers = with maintainers; [ whiteley ];
-     platforms = flatten (with platforms; [
-       arm
-       armv7
+I had a look at the [changelog](https://github.com/pendulum-project/ntpd-rs/releases/tag/v1.0.0), and I couldn't find anything about the deprecation of these test programs. Have they been removed, or is there another reason you're removing this block?
+
+I also see a note about newly introduced manpages. Maybe you could ensure these are installed correctly (unless they already are)?

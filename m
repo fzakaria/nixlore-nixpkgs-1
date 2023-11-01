@@ -1,15 +1,24 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.elixir-lsp.vscode-elixir-ls: 0.17.1 -> 0.17.5
-Date: Wed, 01 Nov 2023 13:51:46 +0000
-Message-ID: <264548.c1788993571@nixpkgs.nixlore.dev>
-In-Reply-To: <264548@nixpkgs.nixlore.dev>
-References: <264548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] numbat: init at 1.6.3
+Date: Wed, 01 Nov 2023 13:57:33 +0000
+Message-ID: <264241.rc1378837618@nixpkgs.nixlore.dev>
+In-Reply-To: <264241.patch.53da5fe99640@nixpkgs.nixlore.dev>
+References: <264241@nixpkgs.nixlore.dev> <264241.patch.53da5fe99640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264548#issuecomment-1788993571
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264241#discussion_r1378837618
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should not be backported, I forgot about https://github.com/NixOS/nixpkgs/pull/239309#issuecomment-1604029315.
+> diff --git a/pkgs/by-name/nu/numbat/package.nix b/pkgs/by-name/nu/numbat/package.nix
+> @@ -0,0 +1,31 @@
+> +{ lib
+> +, fetchFromGitHub
+> +, rustPlatform
+
+```suggestion
+, rustPlatform
+, darwin
+```

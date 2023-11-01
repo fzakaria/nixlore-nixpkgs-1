@@ -1,68 +1,47 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] papirus-icon-theme: add update script
-Date: Wed, 01 Nov 2023 17:14:54 +0000
-Message-ID: <264845.patch.c689e8404080@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] papirus-icon-theme: 20230901 -> 20231101
+Date: Wed, 01 Nov 2023 17:14:55 +0000
+Message-ID: <264845.patch.d28775dde568@nixpkgs.nixlore.dev>
 In-Reply-To: <264845@nixpkgs.nixlore.dev>
 References: <264845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264845/commits/c689e8404080c451f9495d75ce57dbdc428c717f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264845/commits/d28775dde5684dd625a8ffdb89dbb10329154393
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../data/icons/papirus-icon-theme/default.nix | 21 +++++++++++++++++--
- 1 file changed, 19 insertions(+), 2 deletions(-)
+ pkgs/data/icons/papirus-icon-theme/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/data/icons/papirus-icon-theme/default.nix b/pkgs/data/icons/papirus-icon-theme/default.nix
-index be53cafa434a..4c4b14d412e1 100644
+index 4c4b14d412e1..5b037a82269d 100644
 --- a/pkgs/data/icons/papirus-icon-theme/default.nix
 +++ b/pkgs/data/icons/papirus-icon-theme/default.nix
-@@ -1,4 +1,15 @@
--{ lib, stdenvNoCC, fetchFromGitHub, gtk3, pantheon, breeze-icons, gnome-icon-theme, hicolor-icon-theme, papirus-folders, color ? null }:
-+{ lib
-+, stdenvNoCC
-+, fetchFromGitHub
-+, gtk3
-+, pantheon
-+, breeze-icons
-+, gnome-icon-theme
-+, hicolor-icon-theme
-+, papirus-folders
-+, color ? null
-+, gitUpdater
-+}:
+@@ -13,13 +13,13 @@
  
  stdenvNoCC.mkDerivation rec {
    pname = "papirus-icon-theme";
-@@ -11,7 +22,10 @@ stdenvNoCC.mkDerivation rec {
-     hash = "sha256-FcTNZgCdPlYjpheA3PfZBR3apOkDi4+RafQtXdqchGI=";
+-  version = "20230901";
++  version = "20231101";
+ 
+   src = fetchFromGitHub {
+     owner = "PapirusDevelopmentTeam";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-FcTNZgCdPlYjpheA3PfZBR3apOkDi4+RafQtXdqchGI=";
++    hash = "sha256-0ooHuMqGzlMLVTR/u+kCJLibfqTAtq662EG8i3JIzPA=";
    };
  
--  nativeBuildInputs = [ gtk3 papirus-folders ];
-+  nativeBuildInputs = [
-+    gtk3
-+    papirus-folders
-+  ];
+   nativeBuildInputs = [
+@@ -53,7 +53,7 @@ stdenvNoCC.mkDerivation rec {
+   passthru.updateScript = gitUpdater { };
  
-   propagatedBuildInputs = [
-     pantheon.elementary-icon-theme
-@@ -24,6 +38,7 @@ stdenvNoCC.mkDerivation rec {
- 
-   installPhase = ''
-     runHook preInstall
-+
-     mkdir -p $out/share/icons
-     mv {,e}Papirus* $out/share/icons
- 
-@@ -35,6 +50,8 @@ stdenvNoCC.mkDerivation rec {
-     runHook postInstall
-   '';
- 
-+  passthru.updateScript = gitUpdater { };
-+
    meta = with lib; {
-     description = "Papirus icon theme";
+-    description = "Papirus icon theme";
++    description = "Pixel perfect icon theme for Linux";
      homepage = "https://github.com/PapirusDevelopmentTeam/papirus-icon-theme";
+     license = licenses.gpl3Only;
+     # darwin gives hash mismatch in source, probably because of file names differing only in case

@@ -1,17 +1,27 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "flandweber" <flandweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocket-casts: 0.6.0 -> 0.7.0
-Date: Wed, 01 Nov 2023 12:47:38 +0000
-Message-ID: <263364.r1708149402@nixpkgs.nixlore.dev>
-In-Reply-To: <263364@nixpkgs.nixlore.dev>
-References: <263364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nextcloudPackages: added e2e app
+Date: Wed, 01 Nov 2023 12:58:34 +0000
+Message-ID: <263332.rc1378768059@nixpkgs.nixlore.dev>
+In-Reply-To: <263332.rc1375923660@nixpkgs.nixlore.dev>
+References: <263332@nixpkgs.nixlore.dev> <263332.rc1375923660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263364#pullrequestreview-1708149402
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263332#discussion_r1378768059
+X-GitHub-Login: flandweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/servers/nextcloud/packages/26.json b/pkgs/servers/nextcloud/packages/26.json
+> @@ -49,6 +49,16 @@
+>        "agpl"
+>      ]
+>    },
+> +  "end_to_end_encryption": {
+> +    "sha256": "19vp0ggllplm84hwaqwn95122hsgfglmlk2lbwlgsjv8d36fv1wr",
+> +    "url": "https://github.com/nextcloud-releases/end_to_end_encryption/releases/download/v1.12.5/end_to_end_encryption-v1.12.5.tar.gz",
+> +    "version": "1.12.5",
 
-The electron version is pinned to `electron_22` in [`pkgs/top-level/all-packages.nix`](https://github.com/NixOS/nixpkgs/blob/c781d8d24ab46c61510f88b81177fa849f33448a/pkgs/top-level/all-packages.nix#L6241). Please change it to `electron_27` to match with upstream.
+because nextcloud 26 is still on 12.5: https://apps.nextcloud.com/apps/end_to_end_encryption
+
+The generate.sh script added those lines automatically (See [README.md](https://github.com/NixOS/nixpkgs/tree/master/pkgs/servers/nextcloud/packages))

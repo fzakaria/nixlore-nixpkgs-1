@@ -1,15 +1,18 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "sk4rd" <sk4rd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] owl-lisp: 0.2.1 -> 0.2.2
-Date: Wed, 01 Nov 2023 20:08:03 +0000
-Message-ID: <264681.merged.1698869283@nixpkgs.nixlore.dev>
-In-Reply-To: <264681@nixpkgs.nixlore.dev>
-References: <264681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buuf-icon-theme: init at 3.45
+Date: Wed, 01 Nov 2023 20:12:12 +0000
+Message-ID: <264867.c1789606951@nixpkgs.nixlore.dev>
+In-Reply-To: <264867@nixpkgs.nixlore.dev>
+References: <264867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264681
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264867#issuecomment-1789606951
+X-GitHub-Login: sk4rd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 747e3067461e130d9540c6a284b4e5c33fc0dde7.
+Hey @h7x4,
+I have applied the tips from your comments to the derivation.
+I was unsure about picking the correct message for the new commit.
+Is it okay?

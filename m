@@ -1,31 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mrtnvgr" <mrtnvgr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.dvc: update checksum
-Date: Wed, 01 Nov 2023 12:09:42 +0000
-Message-ID: <264798.patch.03f045505106@nixpkgs.nixlore.dev>
-In-Reply-To: <264798@nixpkgs.nixlore.dev>
-References: <264798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] celeste-classic: init at unstable-2020-12-08
+Date: Wed, 01 Nov 2023 12:15:41 +0000
+Message-ID: <264717.c1788855476@nixpkgs.nixlore.dev>
+In-Reply-To: <264717@nixpkgs.nixlore.dev>
+References: <264717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264798/commits/03f045505106599ccd9a7b3e6ca2efd8799568ab
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264717#issuecomment-1788855476
+X-GitHub-Login: mrtnvgr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dvc/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> the order has to be reverse (first the maintainer commit, then the package; this is what the rebase command i sent would've done)
 
-diff --git a/pkgs/development/python-modules/dvc/default.nix b/pkgs/development/python-modules/dvc/default.nix
-index 1d969b58839a..ccaf67aadd27 100644
---- a/pkgs/development/python-modules/dvc/default.nix
-+++ b/pkgs/development/python-modules/dvc/default.nix
-@@ -62,7 +62,7 @@ buildPythonPackage rec {
-     owner = "iterative";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-0XuljGj+gvYGhYD4CqGgZlESNuXG0V896mztEbJErb8=";
-+    hash = "sha256-oCNszhLGNXNGiQtp91wT4GfuNzDhbZrVR55K41Ykhdg=";
-   };
- 
-   pythonRelaxDeps = [
+Thanks a lot! Is it normal that this tries to rebase 10566 commits?

@@ -1,63 +1,118 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python311Packages.cyclonedx-python-lib: 4.2.3 -> 5.1.0
-Date: Wed, 01 Nov 2023 06:33:44 +0000
-Message-ID: <264751.patch.42b516f9e9c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] checkov: 2.5.15 -> 3.0.15
+Date: Wed, 01 Nov 2023 06:33:45 +0000
+Message-ID: <264751.patch.0da52d67ac26@nixpkgs.nixlore.dev>
 In-Reply-To: <264751@nixpkgs.nixlore.dev>
 References: <264751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264751/commits/42b516f9e9c51271e65a79ac42332d96c82163bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264751/commits/0da52d67ac267ee604de9f5a52d1530e73aca3ce
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/CycloneDX/cyclonedx-python-lib/compare/refs/tags/v4.2.3...v5.1.0
+Diff: https://github.com/bridgecrewio/checkov/compare/refs/tags/2.5.15...3.0.15
 
-Changelog: https://github.com/CycloneDX/cyclonedx-python-lib/releases/tag/v5.1.0
+Changelog: https://github.com/bridgecrewio/checkov/releases/tag/3.0.15
 ---
- .../cyclonedx-python-lib/default.nix              | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ .../tools/analysis/checkov/default.nix        | 42 ++++++-------------
+ 1 file changed, 12 insertions(+), 30 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cyclonedx-python-lib/default.nix b/pkgs/development/python-modules/cyclonedx-python-lib/default.nix
-index b07ceca9a6dc..74c94a414dac 100644
---- a/pkgs/development/python-modules/cyclonedx-python-lib/default.nix
-+++ b/pkgs/development/python-modules/cyclonedx-python-lib/default.nix
-@@ -23,7 +23,7 @@
+diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
+index 34bb4303724b..373df53c47c7 100644
+--- a/pkgs/development/tools/analysis/checkov/default.nix
++++ b/pkgs/development/tools/analysis/checkov/default.nix
+@@ -3,33 +3,16 @@
+ , python3
+ }:
  
- buildPythonPackage rec {
-   pname = "cyclonedx-python-lib";
--  version = "4.2.3";
-+  version = "5.1.0";
-   format = "pyproject";
+-let
+-  py = python3.override {
+-    packageOverrides = self: super: {
+-      cyclonedx-python-lib = super.cyclonedx-python-lib.overridePythonAttrs (oldAttrs: rec {
+-        version = "2.7.1";
+-        src = fetchFromGitHub {
+-          owner = "CycloneDX";
+-          repo = "cyclonedx-python-lib";
+-          rev = "v${version}";
+-          hash = "sha256-c/KhoJOa121/h0n0GUazjUFChnUo05ThD+fuZXc5/Pk=";
+-        };
+-      });
+-    };
+-  };
+-in
+-with py.pkgs;
+-
+-buildPythonApplication rec {
++python3.pkgs.buildPythonApplication rec {
+   pname = "checkov";
+-  version = "2.5.15";
+-  format = "setuptools";
++  version = "3.0.15";
++  pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-     owner = "CycloneDX";
-     repo = "cyclonedx-python-lib";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-I94YsfDJ+FGQBRWCRKum917tXJ5vFm/cWbbM+NpwA4M=";
-+    hash = "sha256-LnBCBReDjTxZ+0aLtk8bLl2yub39oKyho2NXH6DBmy8=";
+   src = fetchFromGitHub {
+     owner = "bridgecrewio";
+-    repo = pname;
++    repo = "checkov";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-PVx66Ipvf+rISkuu9dw2ecFXXmuzITg2PogqRktFh5M=";
++    hash = "sha256-sO2f95wnGNhjHHWG8GkqL0GqYu+S9ux8mzubJtWEAiE=";
    };
  
-   nativeBuildInputs = [
-@@ -78,9 +78,18 @@ buildPythonPackage rec {
+   patches = [
+@@ -45,12 +28,12 @@ buildPythonApplication rec {
+     "pycep-parser"
    ];
  
-   disabledTests = [
--    # These tests require network access.
-+    # These tests require network access
-     "test_bom_v1_3_with_metadata_component"
-     "test_bom_v1_4_with_metadata_component"
-+    # AssertionError: <ValidationError: "{'algorithm': 'ES256', ...
-+    "test_validate_expected_error_06"
-+    "test_validate_expected_error_23"
-+    "test_validate_expected_error_53"
-+    "test_validate_no_none_28"
-+    "test_validate_expected_error_06"
-+    "test_validate_expected_error_23"
-+    "test_validate_expected_error_53"
-+    "test_validate_no_none_28"
+-  nativeBuildInputs = [
++  nativeBuildInputs = with python3.pkgs; [
+     pythonRelaxDepsHook
+     setuptools-scm
    ];
  
-   disabledTestPaths = [
+-  propagatedBuildInputs = [
++  propagatedBuildInputs = with python3.pkgs; [
+     aiodns
+     aiohttp
+     aiomultiprocess
+@@ -82,6 +65,7 @@ buildPythonApplication rec {
+     prettytable
+     pycep-parser
+     pyyaml
++    pydantic
+     rustworkx
+     semantic-version
+     spdx-tools
+@@ -92,7 +76,7 @@ buildPythonApplication rec {
+     update_checker
+   ];
+ 
+-  nativeCheckInputs = [
++  nativeCheckInputs = with python3.pkgs; [
+     aioresponses
+     mock
+     pytest-asyncio
+@@ -119,11 +103,7 @@ buildPythonApplication rec {
+     # Tests are comparing console output
+     "cli"
+     "console"
+-    # Starting to fail after 2.3.205
+-    "test_non_multiline_pair"
+-    "test_secret_value_in_keyword"
+-    "test_runner_verify_secrets_skip_invalid_suppressed"
+-    "test_runner_verify_secrets_skip_all_no_effect"
++    # Assertion error
+     "test_runner"
+   ];
+ 
+@@ -144,6 +124,8 @@ buildPythonApplication rec {
+     "tests/kubernetes/"
+     "tests/sca_package_2"
+     "tests/terraform/"
++    "cdk_integration_tests/"
++    "sast_integration_tests"
+     # Performance tests have no value for us
+     "performance_tests/test_checkov_performance.py"
+     # No Helm

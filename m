@@ -1,15 +1,15 @@
-From: "OleMussmann" <OleMussmann@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Logseq window turns blank after launch
-Date: Wed, 01 Nov 2023 11:12:32 +0000
-Message-ID: <264531.c1788783312@nixpkgs.nixlore.dev>
-In-Reply-To: <264531@nixpkgs.nixlore.dev>
-References: <264531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbcl: 2.3.9 -> 2.3.10
+Date: Wed, 01 Nov 2023 11:12:45 +0000
+Message-ID: <264435.c1788783563@nixpkgs.nixlore.dev>
+In-Reply-To: <264435@nixpkgs.nixlore.dev>
+References: <264435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264531#issuecomment-1788783312
-X-GitHub-Login: OleMussmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264435#issuecomment-1788783563
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @IogaMaster , thanks for your reply. I have `NIXOS_OZONE_WL=1` already set. Explicitly setting it again, or unsetting it does not change the outcome. Playing around with `--add-flags "--use-gl=desktop"` neither. 😕
+@ofborg build sbcl.pkgs.iolib stumpwm

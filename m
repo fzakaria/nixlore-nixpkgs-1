@@ -1,24 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "pjlover95" <pjlover95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pandas: fix build on 32-bit platforms
-Date: Wed, 01 Nov 2023 21:22:09 +0000
-Message-ID: <264813.rc1379346376@nixpkgs.nixlore.dev>
-In-Reply-To: <264813.rc1379337061@nixpkgs.nixlore.dev>
-References: <264813@nixpkgs.nixlore.dev> <264813.rc1379337061@nixpkgs.nixlore.dev>
+Subject: Re: Infinite recursion blocking upgrade on boot.swraid.mdadmConf setting to config value.
+Date: Wed, 01 Nov 2023 21:22:31 +0000
+Message-ID: <264669.c1789707425@nixpkgs.nixlore.dev>
+In-Reply-To: <264669@nixpkgs.nixlore.dev>
+References: <264669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264813#discussion_r1379346376
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264669#issuecomment-1789707425
+X-GitHub-Login: pjlover95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pandas/default.nix b/pkgs/development/python-modules/pandas/default.nix
-> @@ -251,9 +254,6 @@ buildPythonPackage rec {
->    ];
->  
->    meta = with lib; {
-> -    # https://github.com/pandas-dev/pandas/issues/14866
-> -    # pandas devs are no longer testing i686 so safer to assume it's broken
-> -    broken = stdenv.isi686;
-
-Done!
+Thanks for the direction, @eclairevoyant .  The odd thing: this exact config was working just fine until a recent ```nix-channel --update```.  I went ahead and removed the 2 environment references, and just directly set the boot.swraid.mdadmConf variable instead, and now it's working.  So thanks for the pointer. :)

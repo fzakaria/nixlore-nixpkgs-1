@@ -1,44 +1,54 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nix-channnel: fix setting up the default channel again
-Date: Wed, 01 Nov 2023 15:03:32 +0000
-Message-ID: <264831@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nix-channnel: fix setting up the default channel again
+Date: Wed, 01 Nov 2023 15:03:33 +0000
+Message-ID: <264831.patch.7d0b5b3a94af@nixpkgs.nixlore.dev>
+In-Reply-To: <264831@nixpkgs.nixlore.dev>
+References: <264831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264831/commits/7d0b5b3a94afcb751e4e79ec83f9ee8e3c5b8a0b
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes the issue that I tried to fix in https://github.com/NixOS/nixpkgs/pull/264608
-The previous solution was not entirely correct because it appends the default channel on each boot/switch.
-Hopefully this time the behaviour is completely correctly.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264831
-base-commit: 3c1ba669e147f86ca308578783a33332d38260b5
+ nixos/modules/config/nix-channel.nix   | 3 +--
+ nixos/tests/activation/nix-channel.nix | 9 +++++++++
+ 2 files changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/config/nix-channel.nix b/nixos/modules/config/nix-channel.nix
+index 0565c9cc8dad..a7ca7a5c74a4 100644
+--- a/nixos/modules/config/nix-channel.nix
++++ b/nixos/modules/config/nix-channel.nix
+@@ -98,8 +98,7 @@ in
+     nix.settings.nix-path = mkIf (! cfg.channel.enable) (mkDefault "");
+ 
+     systemd.tmpfiles.rules = lib.mkIf cfg.channel.enable [
+-      "f /root/.nix-channels -"
+-      ''w+ "/root/.nix-channels" - - - - ${config.system.defaultChannel} nixos\n''
++      ''f /root/.nix-channels - - - - ${config.system.defaultChannel} nixos\n''
+     ];
+   };
+ }
+diff --git a/nixos/tests/activation/nix-channel.nix b/nixos/tests/activation/nix-channel.nix
+index a01a66ebc1bf..d26ea98e56cc 100644
+--- a/nixos/tests/activation/nix-channel.nix
++++ b/nixos/tests/activation/nix-channel.nix
+@@ -11,7 +11,16 @@
+   };
+ 
+   testScript = { nodes, ... }: ''
++    machine.start(allow_reboot=True)
++
+     assert machine.succeed("cat /root/.nix-channels") == "${nodes.machine.system.defaultChannel} nixos\n"
++
++    nixpkgs_unstable_channel = "https://nixos.org/channels/nixpkgs-unstable nixpkgs"
++    machine.succeed(f"echo '{nixpkgs_unstable_channel}' > /root/.nix-channels")
++
++    machine.reboot()
++
++    assert machine.succeed("cat /root/.nix-channels") == f"{nixpkgs_unstable_channel}\n"
+   '';
+ 
+ }

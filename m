@@ -1,15 +1,17 @@
-From: "IogaMaster" <IogaMaster@users.noreply.github.com>
+From: "siph" <siph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nufmt: init at unstable-2023-09-25
-Date: Wed, 01 Nov 2023 19:49:36 +0000
-Message-ID: <264500.c1789571390@nixpkgs.nixlore.dev>
+Date: Wed, 01 Nov 2023 20:02:47 +0000
+Message-ID: <264500.r1708998240@nixpkgs.nixlore.dev>
 In-Reply-To: <264500@nixpkgs.nixlore.dev>
 References: <264500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264500#issuecomment-1789571390
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264500#pullrequestreview-1708998240
+X-GitHub-Login: siph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@siph Complete
+Approved.
+
+Reviewed-by: siph <siph@users.noreply.github.com>

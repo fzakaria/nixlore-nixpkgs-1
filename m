@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.aiocomelit: 0.0.9 -> 0.3.0
-Date: Wed, 01 Nov 2023 17:49:15 +0000
-Message-ID: <262213.closed.1698860955@nixpkgs.nixlore.dev>
-In-Reply-To: <262213@nixpkgs.nixlore.dev>
-References: <262213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libaom: 3.6.1 -> 3.7.0
+Date: Wed, 01 Nov 2023 18:01:28 +0000
+Message-ID: <262117.r1708753388@nixpkgs.nixlore.dev>
+In-Reply-To: <262117@nixpkgs.nixlore.dev>
+References: <262117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262213
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262117#pullrequestreview-1708753388
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: marsam <marsam@users.noreply.github.com>

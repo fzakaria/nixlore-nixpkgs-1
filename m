@@ -1,15 +1,19 @@
-From: "nixinator" <nixinator@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fioctl: 0.35 -> 0.38
-Date: Wed, 01 Nov 2023 14:02:15 +0000
-Message-ID: <263701.closed.1698847335@nixpkgs.nixlore.dev>
-In-Reply-To: <263701@nixpkgs.nixlore.dev>
-References: <263701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.bip32: init at 3.4
+Date: Wed, 01 Nov 2023 14:09:08 +0000
+Message-ID: <263636.r1708303047@nixpkgs.nixlore.dev>
+In-Reply-To: <263636@nixpkgs.nixlore.dev>
+References: <263636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263701
-X-GitHub-Login: nixinator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263636#pullrequestreview-1708303047
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+LGTM, thanks.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

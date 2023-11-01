@@ -1,35 +1,29 @@
-From: "FliegendeWurst" <2012gdwu+github@posteo.de>
+From: "tretinha" <tretinha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnunet-gtk: copy missing logo image
-Date: Wed, 01 Nov 2023 22:22:23 +0000
-Message-ID: <264898.patch.b2f5063aeddb@nixpkgs.nixlore.dev>
-In-Reply-To: <264898@nixpkgs.nixlore.dev>
-References: <264898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add bashtop v0.9.25
+Date: Wed, 01 Nov 2023 22:22:37 +0000
+Message-ID: <264894.rc1379389908@nixpkgs.nixlore.dev>
+In-Reply-To: <264894.rc1379378161@nixpkgs.nixlore.dev>
+References: <264894@nixpkgs.nixlore.dev> <264894.rc1379378161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264898/commits/b2f5063aeddbe51337b61d9d39fb04675dc49236
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264894#discussion_r1379389908
+X-GitHub-Login: tretinha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/p2p/gnunet/gtk.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/tools/system/bashtop/default.nix b/pkgs/tools/system/bashtop/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +    license = licenses.asl20;
+> +    platforms = platforms.linux;
+> +    maintainers = [ maintainers.tretinha ];
+> +  };
+> +
+> +  installFlags = [ "PREFIX=${placeholder "out"}" ];
+> +
+> +  src = fetchFromGitHub {
 
-diff --git a/pkgs/applications/networking/p2p/gnunet/gtk.nix b/pkgs/applications/networking/p2p/gnunet/gtk.nix
-index a915e3fed8e0..94504f2b9956 100644
---- a/pkgs/applications/networking/p2p/gnunet/gtk.nix
-+++ b/pkgs/applications/networking/p2p/gnunet/gtk.nix
-@@ -38,7 +38,11 @@ stdenv.mkDerivation rec {
- 
-   configureFlags = [ "--with-gnunet=${gnunet}" ];
- 
--  patchPhase = "patchShebangs pixmaps/icon-theme-installer";
-+  postPatch = "patchShebangs pixmaps/icon-theme-installer";
-+
-+  postInstall = ''
-+    ln -s $out/share/gnunet-gtk/gnunet_logo.png $out/share/gnunet/gnunet-logo-color.png
-+  '';
- 
-   meta = gnunet.meta // {
-     description = "GNUnet GTK User Interface";
+Hey, thank you for your review.
+
+EDIT: removed part where I said I would open another PR, I just rebased it to fix the issues.

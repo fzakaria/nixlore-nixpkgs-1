@@ -1,15 +1,15 @@
-From: "chayleaf" <chayleaf@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] celeste-classic: init at unstable-2020-12-08
-Date: Wed, 01 Nov 2023 12:50:19 +0000
-Message-ID: <264717.c1788902018@nixpkgs.nixlore.dev>
-In-Reply-To: <264717@nixpkgs.nixlore.dev>
-References: <264717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vencord: 1.6.1 -> 1.6.2
+Date: Wed, 01 Nov 2023 12:50:21 +0000
+Message-ID: <264781.merged.1698843021@nixpkgs.nixlore.dev>
+In-Reply-To: <264781@nixpkgs.nixlore.dev>
+References: <264781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264717#issuecomment-1788902018
-X-GitHub-Login: chayleaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264781
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry for the confusion, in the current state you can do `git rebase -i HEAD~2` and reorder the commits (just swap the two lines)
+Merged into master as 101e0bc350c0bd4620d81fcad31030e2dfbc71c4.

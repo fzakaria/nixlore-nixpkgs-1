@@ -1,42 +1,38 @@
-From: "aacebedo" <aacebedo@users.noreply.github.com>
+From: "Alexandre Acebedo" <alexandre@acebedo.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tmuxPlugins.tmux-fzf: unstable-2023-07-06 -> unstable-2023-10-24
-Date: Wed, 01 Nov 2023 19:53:27 +0000
-Message-ID: <264878@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tmuxPlugins.tmux-fzf: unstable-2023-07-06 -> unstable-2023-10-24
+Date: Wed, 01 Nov 2023 19:53:28 +0000
+Message-ID: <264878.patch.5bf69e4eb248@nixpkgs.nixlore.dev>
+In-Reply-To: <264878@nixpkgs.nixlore.dev>
+References: <264878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264878/commits/5bf69e4eb24852ae04f8a4de22bcb18ada82ce6c
 X-GitHub-Login: aacebedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update to new version of the plugin
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264878
-base-commit: d75a8623e779c73e347154ac66379b1456b98505
+ pkgs/misc/tmux-plugins/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
+index 5705087ed6ae..bab1b1335d17 100644
+--- a/pkgs/misc/tmux-plugins/default.nix
++++ b/pkgs/misc/tmux-plugins/default.nix
+@@ -611,12 +611,12 @@ in rec {
+   tmux-fzf = mkTmuxPlugin {
+     pluginName = "tmux-fzf";
+     rtpFilePath = "main.tmux";
+-    version = "unstable-2023-07-06";
++    version = "unstable-2023-10-24";
+     src = fetchFromGitHub {
+       owner = "sainnhe";
+       repo = "tmux-fzf";
+-      rev = "51081a2688579228d860b3cb410f4437e857fc6e";
+-      sha256 = "sha256-qElRHAbnZ+qRasvkfo+lKNahRHklvLOH0BmbQ1oyN6A=";
++      rev = "d62b6865c0e7c956ad1f0396823a6f34cf7452a7";
++      hash = "sha256-hVkSQYvBXrkXbKc98V9hwwvFp6z7/mX1K4N3N9j4NN4=";
+     };
+     postInstall = ''
+       find $target -type f -print0 | xargs -0 sed -i -e 's|fzf |${pkgs.fzf}/bin/fzf |g'

@@ -1,13 +1,13 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "qdlmcfresh" <qdlmcfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] libfprint-2-tod1-elan: init at 0.0.8
-Date: Wed, 01 Nov 2023 20:54:57 +0000
-Message-ID: <264410.rc1379323259@nixpkgs.nixlore.dev>
+Date: Wed, 01 Nov 2023 21:01:54 +0000
+Message-ID: <264410.rc1379329231@nixpkgs.nixlore.dev>
 In-Reply-To: <264410.rc1379284371@nixpkgs.nixlore.dev>
 References: <264410@nixpkgs.nixlore.dev> <264410.rc1379284371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264410#discussion_r1379323259
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264410#discussion_r1379329231
+X-GitHub-Login: qdlmcfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = licenses.unfree;
 > +    platforms = platforms.linux;
 
-I've hit these issues quite a lot while reviewing packages. A lot of the `platforms.<name>` are unintuitive, and the defaults for the builders even more so. There are probably several thousands, if not tens of thousands of packages with incorrect platforms set. Right now, it's more of a best effort thing I think, until someone sits down to revamp it completely. At least it helps hydra know whether it should build for darwin, i386, etc.
+by the way: whats "the way" to incorporate the changes you guys suggest? just squash everything on the first commit and force push as i did or is there a better way?

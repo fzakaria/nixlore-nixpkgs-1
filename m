@@ -1,40 +1,42 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "Gerg-L" <GregLeyda@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] webcord: 4.5.0 -> 4.5.1
-Date: Wed, 01 Nov 2023 11:51:23 +0000
-Message-ID: <264795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] webcord: 4.5.0 -> 4.5.1
+Date: Wed, 01 Nov 2023 11:51:24 +0000
+Message-ID: <264795.patch.021b5dc73110@nixpkgs.nixlore.dev>
+In-Reply-To: <264795@nixpkgs.nixlore.dev>
+References: <264795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264795/commits/021b5dc73110fc277681bfac8f98092b9952fe7a
 X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264795
-base-commit: 05e8361387301551045b988e30c4c926e804b739
+ .../networking/instant-messengers/webcord/default.nix       | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/webcord/default.nix b/pkgs/applications/networking/instant-messengers/webcord/default.nix
+index 8c292d444206..df995010198d 100644
+--- a/pkgs/applications/networking/instant-messengers/webcord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/webcord/default.nix
+@@ -13,16 +13,16 @@
+ 
+ buildNpmPackage rec {
+   pname = "webcord";
+-  version = "4.5.0";
++  version = "4.5.1";
+ 
+   src = fetchFromGitHub {
+     owner = "SpacingBat3";
+     repo = "WebCord";
+     rev = "v${version}";
+-    hash = "sha256-SIGV/Hl5O+xs1DbA25TGasXJVYgCzAP/GCtsDmxKDvI=";
++    hash = "sha256-isrExJeONhIxJUXOsMMq8l9xF9amInBGnb5D+DKuzHw=";
+   };
+ 
+-  npmDepsHash = "sha256-ClPcLHO4+CzOswQaItbFYHVlb0W6Y5NZF140jGpoSJ8=";
++  npmDepsHash = "sha256-RTYPxS6uLLCIu4JfQqMQP8y8+S5uwe3KXWNlbe7/A7Q=";
+ 
+   nativeBuildInputs = [
+     copyDesktopItems

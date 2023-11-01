@@ -1,22 +1,31 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.asana: unbreak
-Date: Wed, 01 Nov 2023 08:35:05 +0000
-Message-ID: <264679.c1788596875@nixpkgs.nixlore.dev>
-In-Reply-To: <264679@nixpkgs.nixlore.dev>
-References: <264679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libaribcaption: init at 1.1.1
+Date: Wed, 01 Nov 2023 08:37:21 +0000
+Message-ID: <264675.rc1378523303@nixpkgs.nixlore.dev>
+In-Reply-To: <264675.patch.4ae49638cd9d@nixpkgs.nixlore.dev>
+References: <264675@nixpkgs.nixlore.dev> <264675.patch.4ae49638cd9d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264679#issuecomment-1788596875
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264675#discussion_r1378523303
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 264679` at c4d1155d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/li/libaribcaption/package.nix b/pkgs/by-name/li/libaribcaption/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  };
+> +
+> +  nativeBuildInputs = [ cmake ];
+> +
+> +  cmakeFlags = [ "-DBUILD_SHARED_LIBS=ON" ];
+> +
+> +  buildInputs =
+> +    lib.optionals (!stdenv.isDarwin) [
 
-  4 packages built successfully:
+Nit: This is a bit ugly. You'd usually see this instead:
 
-- python310Packages.asana
-- python310Packages.asana.dist
-- python311Packages.asana
-- python311Packages.asana.dist
+```suggestion
+  buildInputs = lib.optionals (!stdenv.isDarwin) [
+```

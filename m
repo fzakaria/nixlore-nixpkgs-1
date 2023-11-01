@@ -1,43 +1,48 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/18] python311Packages.bleak-retry-connector: 3.2.1 -> 3.3.0
-Date: Wed, 01 Nov 2023 18:54:06 +0000
-Message-ID: <264866.patch.7fbf06ccace6@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/18] python311Package.blinkpy: 0.22.0 -> 0.22.2
+Date: Wed, 01 Nov 2023 18:54:07 +0000
+Message-ID: <264866.patch.5b4858966bcc@nixpkgs.nixlore.dev>
 In-Reply-To: <264866@nixpkgs.nixlore.dev>
 References: <264866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264866/commits/7fbf06ccace68da3ac1cb1841c4cfa418d9dfb2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264866/commits/5b4858966bcc421fb3ac18ffaeb50238b1b8876a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Bluetooth-Devices/bleak-retry-connector/compare/refs/tags/v3.2.1...v3.3.0
-
-Changelog: https://github.com/bluetooth-devices/bleak-retry-connector/blob/v3.3.0/CHANGELOG.md
+https://github.com/fronzbot/blinkpy/blob/refs/tags/v0.22.2/CHANGES.rst
 ---
- .../python-modules/bleak-retry-connector/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/blinkpy/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bleak-retry-connector/default.nix b/pkgs/development/python-modules/bleak-retry-connector/default.nix
-index 8ee08646d1e9..041fd9d84cff 100644
---- a/pkgs/development/python-modules/bleak-retry-connector/default.nix
-+++ b/pkgs/development/python-modules/bleak-retry-connector/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/blinkpy/default.nix b/pkgs/development/python-modules/blinkpy/default.nix
+index f40eb9b0b44f..951acb313d15 100644
+--- a/pkgs/development/python-modules/blinkpy/default.nix
++++ b/pkgs/development/python-modules/blinkpy/default.nix
+@@ -14,7 +14,7 @@
  
  buildPythonPackage rec {
-   pname = "bleak-retry-connector";
--  version = "3.2.1";
-+  version = "3.3.0";
-   format = "pyproject";
+   pname = "blinkpy";
+-  version = "0.22.0";
++  version = "0.22.2";
+   pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "Bluetooth-Devices";
-     repo = pname;
+   disabled = pythonOlder "3.8";
+@@ -23,9 +23,14 @@ buildPythonPackage rec {
+     owner = "fronzbot";
+     repo = "blinkpy";
      rev = "refs/tags/v${version}";
--    hash = "sha256-3dftk/C6g6Hclc/N8LlsYcZfxA1I6bMiXkzRcUg69Oc=";
-+    hash = "sha256-5yhr+W2ZSy/uSgmz23pyIKcoJ34h/eDsoyv+N9Hi36w=";
+-    hash = "sha256-r8kf5L6bvtivqd9dSi8om1wIi8IHmipKFckNMPT515I=";
++    hash = "sha256-T6ryiWVpraaXzwHYBXjuIO8PUqUcQBcLi1+O+iNBaoc=";
    };
  
-   postPatch = ''
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace ', "wheel~=0.40.0"' ""
++  '';
++
+   nativeBuildInputs = [
+     setuptools
+   ];

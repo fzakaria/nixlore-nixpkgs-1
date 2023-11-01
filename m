@@ -1,46 +1,72 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "Christoph Heiss" <christoph@c8h4.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gatus: init at 5.7.0
-Date: Wed, 01 Nov 2023 00:18:35 +0000
-Message-ID: <264698@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gatus: init at 5.7.0
+Date: Wed, 01 Nov 2023 00:18:36 +0000
+Message-ID: <264698.patch.10a6d8c3ba38@nixpkgs.nixlore.dev>
+In-Reply-To: <264698@nixpkgs.nixlore.dev>
+References: <264698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264698/commits/10a6d8c3ba38559a7595e32e98d546fa32a1030c
 X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This adds [Gatus](https://github.com/TwiN/gatus), a developer-oriented service status page for self-hosting.
-
-When this gets merged, I will also provide a service module.
-
-Edit 14-11-2023: Updated initial PR 5.6.0 -> 5.7.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Christoph Heiss <christoph@c8h4.io>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264698
-base-commit: 8d1ddf4343e28a56129b689960387b05ea8ed681
+ pkgs/by-name/ga/gatus/package.nix | 46 +++++++++++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 pkgs/by-name/ga/gatus/package.nix
+
+diff --git a/pkgs/by-name/ga/gatus/package.nix b/pkgs/by-name/ga/gatus/package.nix
+new file mode 100644
+index 000000000000..83b62ad49b6e
+--- /dev/null
++++ b/pkgs/by-name/ga/gatus/package.nix
+@@ -0,0 +1,46 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "gatus";
++  version = "5.7.0";
++
++  src = fetchFromGitHub {
++    owner = "TwiN";
++    repo = "gatus";
++    rev = "v${version}";
++    hash = "sha256-GG5p2sAIameGo6IFt3IBwFuLfVFRbfHjrQrG6Ei9odA=";
++  };
++
++  vendorHash = "sha256-VYHBqVFXX7fUuW2UqPOlbRDEfcysYvjSlfm0UJ2mMGM=";
++
++  # Disable all tests that require network access in some form
++  checkFlags = let disabledTests = [
++    "TestCanCreateTCPConnection"
++    "TestCanPerformStartTLS"
++    "TestCanPerformTLS"
++    "TestChecker_IsConnected"
++    "TestConfig_RegisterHandlers"
++    "TestEndpoint/domain-expiration"
++    "TestEndpoint/endpoint-that-will-time-out-and-hidden-hostname"
++    "TestEndpoint/endpoint-that-will-time-out-and-hidden-url"
++    "TestGetDomainExpiration"
++    "TestIntegrationEvaluateHealth"
++    "TestIntegrationQuery"
++    "TestOIDCConfig_callbackHandler"
++    "TestPing"
++  ]; in [
++    "-skip=${builtins.concatStringsSep "|" disabledTests}"
++  ];
++
++  meta = {
++    description = "Automated developer-oriented status page";
++    homepage = "https://gatus.io";
++    changelog = "https://github.com/TwiN/gatus/releases/tag/v${version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ christoph-heiss ];
++    platforms = lib.platforms.linux;
++  };
++}

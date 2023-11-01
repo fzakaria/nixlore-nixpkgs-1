@@ -1,35 +1,51 @@
 From: "tretinha" <gustavo@tretinha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add tretinha
-Date: Wed, 01 Nov 2023 22:01:25 +0000
-Message-ID: <264894.patch.c48bb103278c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bashtop: init at 0.9.25
+Date: Wed, 01 Nov 2023 22:01:26 +0000
+Message-ID: <264894.patch.afbd9d901d86@nixpkgs.nixlore.dev>
 In-Reply-To: <264894@nixpkgs.nixlore.dev>
 References: <264894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264894/commits/c48bb103278c1db1301cd76f32ad78dd51d6ff9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264894/commits/afbd9d901d86dd217523d96f6b95a46911a68e93
 X-GitHub-Login: tretinha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ba/bashtop/package.nix | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+ create mode 100644 pkgs/by-name/ba/bashtop/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 40bebe6285c5..01b260ac501d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -18095,6 +18095,12 @@
-     githubId = 25440339;
-     name = "Tom Repetti";
-   };
-+  tretinha = {
-+    email = "gustavo@tretinha.com";
-+    github = "tretinha";
-+    githubId = 11623571;
-+    name = "Gustavo Colombini";
+diff --git a/pkgs/by-name/ba/bashtop/package.nix b/pkgs/by-name/ba/bashtop/package.nix
+new file mode 100644
+index 000000000000..6ffb128de953
+--- /dev/null
++++ b/pkgs/by-name/ba/bashtop/package.nix
+@@ -0,0 +1,26 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitHub
++}:
++
++stdenv.mkDerivation {
++  pname = "bashtop";
++  version = "0.9.25";
++
++  src = fetchFromGitHub {
++    owner = "aristocratos";
++    repo = "bashtop";
++    rev = "v0.9.25";
++    hash = "sha256-ewR1Z9z6GQfSFknTaqhsk8NKiSDXBdkVjP4sX7fJ1B4=";
 +  };
-   trevdev = {
-     email = "trev@trevdev.ca";
-     matrix = "@trevdev:matrix.org";
++
++  installFlags = [ "PREFIX=${placeholder "out"}" ];
++
++  meta = with lib; {
++    homepage = "https://github.com/aristocratos/bashtop";
++    license = licenses.asl20;
++    platforms = platforms.linux;
++    maintainers = [ maintainers.tretinha ];
++  };
++}

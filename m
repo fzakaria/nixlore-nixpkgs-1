@@ -1,42 +1,35 @@
-From: "IogaMaster" <IogaMaster@users.noreply.github.com>
+From: "IogaMaster" <iogamastercode@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] logseq: 0.9.19 -> 0.9.20
-Date: Wed, 01 Nov 2023 20:40:18 +0000
-Message-ID: <264884@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add iogamaster
+Date: Wed, 01 Nov 2023 20:40:19 +0000
+Message-ID: <264884.patch.148fb5c3faf9@nixpkgs.nixlore.dev>
+In-Reply-To: <264884@nixpkgs.nixlore.dev>
+References: <264884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264884/commits/148fb5c3faf9995158fbd2ac28e11c37937931f4
 X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Resolves: #264531
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264884
-base-commit: 747e3067461e130d9540c6a284b4e5c33fc0dde7
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 183b0963f35f..26f0fc96923d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7643,6 +7643,12 @@
+     githubId = 88038050;
+     name = "Souvik Sen";
+   };
++  iogamaster = {
++    email = "iogamastercode+nixpkgs@gmail.com";
++    name = "IogaMaster";
++    github = "iogamaster";
++    githubId = 67164465;
++  };
+   ionutnechita = {
+     email = "ionut_n2001@yahoo.com";
+     github = "ionutnechita";

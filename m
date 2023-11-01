@@ -1,122 +1,126 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.sentry-sdk: 1.32.0 -> 1.33.1
-Date: Wed, 01 Nov 2023 08:44:23 +0000
-Message-ID: <264742.c1788607042@nixpkgs.nixlore.dev>
-In-Reply-To: <264742@nixpkgs.nixlore.dev>
-References: <264742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] superlu, apbs, hdf4: fix build with clang 16
+Date: Wed, 01 Nov 2023 08:45:15 +0000
+Message-ID: <264692.c1788608003@nixpkgs.nixlore.dev>
+In-Reply-To: <264692@nixpkgs.nixlore.dev>
+References: <264692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264742#issuecomment-1788607042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264692#issuecomment-1788608003
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 264742` at 861b1c6b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 264692` at d5f9e4c7 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package marked as broken and skipped:
+  17 packages marked as broken and skipped:
 
-- netbox_3_5
+- gplates
+- openorienteering-mapper
+- python310Packages.bsuite
+- python310Packages.bsuite.dist
+- python310Packages.pygmt
+- python310Packages.pygmt.dist
+- python310Packages.worldengine
+- python310Packages.worldengine.dist
+- python311Packages.bsuite
+- python311Packages.bsuite.dist
+- python311Packages.pygmt
+- python311Packages.pygmt.dist
+- python311Packages.worldengine
+- python311Packages.worldengine.dist
+- t-rex
+- worldengine-cli
+- worldengine-cli.dist
 
-  12 packages failed to build:
+  78 packages failed to build:
 
-- python310Packages.dalle-mini
-- python310Packages.dalle-mini.dist
-- python310Packages.skrl <https://gist.github.com/natsukium/3f74dbb15e3293161df6a41d4a44456d>
-- python310Packages.skrl.dist <https://gist.github.com/natsukium/e0e2fb52832b200d82a1e89464c67e1a>
-- python310Packages.wagtail-localize <https://gist.github.com/natsukium/d3416437e610fda9c64876d717500a8c>
-- python310Packages.wagtail-localize.dist <https://gist.github.com/natsukium/84f274df6f3e8894fd2c7dfcd83a1dc1>
-- python311Packages.dalle-mini
-- python311Packages.dalle-mini.dist
-- python311Packages.skrl <https://gist.github.com/natsukium/693655c04a0ff2e78bd25a993ed31e5b>
-- python311Packages.skrl.dist <https://gist.github.com/natsukium/8b68fed37373fa0f1f521070a0880f77>
-- python311Packages.wagtail-localize <https://gist.github.com/natsukium/c2c178e829f722d7fc7c3615245d501c>
-- python311Packages.wagtail-localize.dist <https://gist.github.com/natsukium/5be9709e962459e3eeb719ab2c8012e2>
+- gdal (python311Packages.gdal)
+- gnudatalanguage
+- grass
+- haskellPackages.hgdal
+- haskellPackages.hgdal.doc
+- mapcache
+- mapnik
+- mapproxy
+- mapproxy.dist
+- mapserver
+- merkaartor
+- pdal
+- perl536Packages.Tirex
+- perl536Packages.Tirex.devdoc
+- perl538Packages.Tirex
+- perl538Packages.Tirex.devdoc
+- postgresql12JitPackages.postgis
+- postgresql12JitPackages.postgis.doc
+- postgresql12Packages.postgis
+- postgresql12Packages.postgis.doc
+- postgresql13JitPackages.postgis
+- postgresql13JitPackages.postgis.doc
+- postgresql13Packages.postgis
+- postgresql13Packages.postgis.doc
+- postgresql14JitPackages.postgis
+- postgresql14JitPackages.postgis.doc
+- postgresql14Packages.postgis
+- postgresql14Packages.postgis.doc
+- postgresqlJitPackages.postgis (postgresql15JitPackages.postgis)
+- postgresqlJitPackages.postgis.doc (postgresql15JitPackages.postgis.doc)
+- postgresqlPackages.postgis (postgresql15Packages.postgis)
+- postgresqlPackages.postgis.doc (postgresql15Packages.postgis.doc)
+- postgresql16JitPackages.postgis
+- postgresql16JitPackages.postgis.doc
+- postgresql16Packages.postgis
+- postgresql16Packages.postgis.doc
+- python310Packages.cartopy
+- python310Packages.cartopy.dist
+- python310Packages.django-bootstrap4
+- python310Packages.django-bootstrap4.dist
+- python310Packages.fiona
+- python310Packages.fiona.dist
+- python310Packages.folium
+- python310Packages.folium.dist
+- python310Packages.gdal
+- python310Packages.geopandas
+- python310Packages.geopandas.dist
+- python310Packages.osmnx
+- python310Packages.osmnx.dist
+- python310Packages.plotnine
+- python310Packages.plotnine.dist
+- python310Packages.python-mapnik
+- python310Packages.python-mapnik.dist
+- python310Packages.rasterio
+- python310Packages.rasterio.dist
+- python310Packages.wktutils
+- python310Packages.wktutils.dist
+- python311Packages.cartopy
+- python311Packages.cartopy.dist
+- python311Packages.django-bootstrap4
+- python311Packages.django-bootstrap4.dist
+- python311Packages.fiona
+- python311Packages.fiona.dist
+- python311Packages.folium
+- python311Packages.folium.dist
+- python311Packages.geopandas
+- python311Packages.geopandas.dist
+- python311Packages.osmnx
+- python311Packages.osmnx.dist
+- python311Packages.plotnine
+- python311Packages.plotnine.dist
+- python311Packages.python-mapnik
+- python311Packages.python-mapnik.dist
+- python311Packages.rasterio
+- python311Packages.rasterio.dist
+- python311Packages.wktutils
+- python311Packages.wktutils.dist
+- saga
 
-  85 packages built successfully:
+  7 packages built successfully:
 
-- alerta-server
-- alerta-server.dist
-- cura
-- gns3-gui
-- gns3-gui.dist
-- gns3-server
-- gns3-server.dist
-- home-assistant-component-tests.sentry
-- ledfx
-- ledfx.dist
-- matrix-synapse
-- matrix-synapse-plugins.matrix-synapse-ldap3
-- matrix-synapse-plugins.matrix-synapse-ldap3.dist
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam.dist
-- matrix-synapse-plugins.matrix-synapse-s3-storage-provider
-- matrix-synapse-plugins.matrix-synapse-s3-storage-provider.dist
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth.dist
-- matrix-synapse-unwrapped
-- matrix-synapse-unwrapped.dist
-- moodle-dl
-- moodle-dl.dist
-- mozphab
-- mozphab.dist
-- netbox (netbox_3_6)
-- notus-scanner (python311Packages.notus-scanner)
-- notus-scanner.dist (python311Packages.notus-scanner.dist)
-- octoprint
-- octoprint.dist
-- openai-full
-- openai-full.dist
-- ospd-openvas
-- ospd-openvas.dist
-- peering-manager
-- python310Packages.django-rq
-- python310Packages.django-rq.dist
-- python310Packages.fastai
-- python310Packages.fastai.dist
-- python310Packages.k-diffusion
-- python310Packages.k-diffusion.dist
-- python310Packages.notus-scanner
-- python310Packages.notus-scanner.dist
-- python310Packages.sentry-sdk
-- python310Packages.sentry-sdk.dist
-- python310Packages.spacy
-- python310Packages.spacy-loggers
-- python310Packages.spacy-loggers.dist
-- python310Packages.spacy-lookups-data
-- python310Packages.spacy-lookups-data.dist
-- python310Packages.spacy-transformers
-- python310Packages.spacy-transformers.dist
-- python310Packages.spacy.dist
-- python310Packages.textacy
-- python310Packages.textacy.dist
-- python310Packages.textnets
-- python310Packages.textnets.dist
-- python310Packages.wandb
-- python310Packages.wandb.dist
-- python311Packages.django-rq
-- python311Packages.django-rq.dist
-- python311Packages.fastai
-- python311Packages.fastai.dist
-- python311Packages.k-diffusion
-- python311Packages.k-diffusion.dist
-- python311Packages.sentry-sdk
-- python311Packages.sentry-sdk.dist
-- python311Packages.spacy
-- python311Packages.spacy-loggers
-- python311Packages.spacy-loggers.dist
-- python311Packages.spacy-lookups-data
-- python311Packages.spacy-lookups-data.dist
-- python311Packages.spacy-transformers
-- python311Packages.spacy-transformers.dist
-- python311Packages.spacy.dist
-- python311Packages.textacy
-- python311Packages.textacy.dist
-- python311Packages.textnets
-- python311Packages.textnets.dist
-- python311Packages.wandb
-- python311Packages.wandb.dist
-- skytemple
-- skytemple.dist
-- tts
-- tts.dist
+- apbs
+- armadillo
+- hdf4
+- hdf4.bin
+- hdf4.dev
+- hdfview
+- superlu

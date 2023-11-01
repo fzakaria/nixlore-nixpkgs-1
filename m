@@ -1,26 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] open-vm-tools: Fix CVE-2023-34059
-Date: Wed, 01 Nov 2023 21:50:31 +0000
-Message-ID: <264603.rc1379368394@nixpkgs.nixlore.dev>
-In-Reply-To: <264603.patch.92aa080fccba@nixpkgs.nixlore.dev>
-References: <264603@nixpkgs.nixlore.dev> <264603.patch.92aa080fccba@nixpkgs.nixlore.dev>
+Subject: Re: discord-canary: error at startup
+Date: Wed, 01 Nov 2023 21:51:43 +0000
+Message-ID: <264888.c1789742418@nixpkgs.nixlore.dev>
+In-Reply-To: <264888@nixpkgs.nixlore.dev>
+References: <264888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264603#discussion_r1379368394
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264888#issuecomment-1789742418
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/open-vm-tools/default.nix b/pkgs/applications/virtualization/open-vm-tools/default.nix
-> @@ -98,6 +98,13 @@ stdenv.mkDerivation rec {
->        hash = "sha256-KC99LzGcWTXUhtOLQ6UbqxGJ+0Uj4QLWyuRYeGle3a4=";
->        stripLen = 1;
->      })
-> +
-> +    (fetchpatch {
-> +      name = "CVE-2023-34059";
-
-```suggestion
-      name = "CVE-2023-34059.patch";
-```
+I've been getting it too. Did some basic checking by removing generated things in `~/.config/discordcanary` to see if that drifted, but it didn't change anything. If nobody has done it by the end of the day, I'll go ahead and bisect the changes.

@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodejs_18: fix build with clang 16
-Date: Tue, 31 Oct 2023 21:12:44 +0000
-Message-ID: <263847.c1788042758@nixpkgs.nixlore.dev>
-In-Reply-To: <263847@nixpkgs.nixlore.dev>
-References: <263847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint: 0.41.0 -> 0.42.2
+Date: Wed, 01 Nov 2023 07:02:03 +0000
+Message-ID: <263756.c1788506811@nixpkgs.nixlore.dev>
+In-Reply-To: <263756@nixpkgs.nixlore.dev>
+References: <263756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263847#issuecomment-1788042758
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263756#issuecomment-1788506811
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, I think there's been enough time for feedback.
+Closed in favor of https://github.com/NixOS/nixpkgs/pull/264277

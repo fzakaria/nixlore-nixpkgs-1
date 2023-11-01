@@ -1,42 +1,51 @@
-From: "Eliot00" <Eliot00@users.noreply.github.com>
+From: "Elliot" <hack00mind@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-swift: init at 0.4.0
-Date: Wed, 01 Nov 2023 04:05:09 +0000
-Message-ID: <264725@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-swift: init at 0.4.0
+Date: Wed, 01 Nov 2023 04:05:10 +0000
+Message-ID: <264725.patch.84de6c2816f4@nixpkgs.nixlore.dev>
+In-Reply-To: <264725@nixpkgs.nixlore.dev>
+References: <264725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264725/commits/84de6c2816f43ff10e3df3cb45bfb0c7a503bbf1
 X-GitHub-Login: Eliot00
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add [cargo-swift](https://github.com/antoniusnaumann/cargo-swift), a cargo plugin to easily build Swift packages from Rust code.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264725
-base-commit: 4c50bae573308a28c9f67329d2336c24faa5b4fa
+ pkgs/by-name/ca/cargo-swift/package.nix | 26 +++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+ create mode 100644 pkgs/by-name/ca/cargo-swift/package.nix
+
+diff --git a/pkgs/by-name/ca/cargo-swift/package.nix b/pkgs/by-name/ca/cargo-swift/package.nix
+new file mode 100644
+index 000000000000..e98dab10b058
+--- /dev/null
++++ b/pkgs/by-name/ca/cargo-swift/package.nix
+@@ -0,0 +1,26 @@
++{ lib
++, stdenv
++, rustPlatform
++, fetchFromGitHub
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "cargo-swift";
++  version = "0.4.0";
++
++  src = fetchFromGitHub {
++    owner = "antoniusnaumann";
++    repo = "cargo-swift";
++    rev = "v${version}";
++    hash = "sha256-dW0/h7uS0BEstiochACIySSKXsz+E6Tj5MaLtdin7gw=";
++  };
++
++  cargoHash = "sha256-LsjDeKfAvgVYM4qYyWq9MoXB4jIh870urrFHpiGCGPc=";
++
++  meta = with lib; {
++    description = "A cargo plugin to easily build Swift packages from Rust code";
++    homepage = "https://github.com/antoniusnaumann/cargo-swift";
++    license = with licenses; [ asl20 mit ];
++    maintainers = with maintainers; [ elliot ];
++  };
++}

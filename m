@@ -1,15 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix-channnel: fix setting up the default channel again
-Date: Wed, 01 Nov 2023 16:26:52 +0000
-Message-ID: <264831.c1789263880@nixpkgs.nixlore.dev>
-In-Reply-To: <264831@nixpkgs.nixlore.dev>
-References: <264831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3: 4.22 -> 4.23
+Date: Wed, 01 Nov 2023 16:32:51 +0000
+Message-ID: <264611.merged.1698856371@nixpkgs.nixlore.dev>
+In-Reply-To: <264611@nixpkgs.nixlore.dev>
+References: <264611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264831#issuecomment-1789263880
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264611
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test activation-nix-channel
+Merged into master as b6d8a18e090f2414266a30ca486be9b2c2a7b49d.

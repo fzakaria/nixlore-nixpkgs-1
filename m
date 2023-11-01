@@ -1,43 +1,26 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "MatthewCash" <MatthewCash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.django_3: 3.2.22 -> 3.2.23
-Date: Wed, 01 Nov 2023 23:44:55 +0000
-Message-ID: <264907.patch.2a7f0dd7f0a5@nixpkgs.nixlore.dev>
-In-Reply-To: <264907@nixpkgs.nixlore.dev>
-References: <264907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-lib: fix building of empty unit files
+Date: Wed, 01 Nov 2023 23:46:53 +0000
+Message-ID: <264811.rc1379435662@nixpkgs.nixlore.dev>
+In-Reply-To: <264811.patch.6c7ad5e73242@nixpkgs.nixlore.dev>
+References: <264811@nixpkgs.nixlore.dev> <264811.patch.6c7ad5e73242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264907/commits/2a7f0dd7f0a55c44ac2233c6fb6076a8c8e74df9
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264811#discussion_r1379435662
+X-GitHub-Login: MatthewCash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.djangoproject.com/en/3.2/releases/3.2.23/
-https://www.djangoproject.com/weblog/2023/nov/01/security-releases/
+> diff --git a/nixos/lib/systemd-lib.nix b/nixos/lib/systemd-lib.nix
+> @@ -20,7 +20,10 @@ in rec {
+>        pkgs.runCommand "unit-${mkPathSafeName name}"
+>          { preferLocalBuild = true;
+>            allowSubstitutes = false;
+> -          inherit (unit) text;
+> +          # unit.text can be null. But variables that are null listed in
+> +          # passAsFile are ignored by nix, resulting in no file being created,
+> +          # making the mv operation fail.
+> +          text = unit.text ? "";
 
-Fixes: CVE-2023-46695 (on Windows only)
----
- pkgs/development/python-modules/django/3.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/django/3.nix b/pkgs/development/python-modules/django/3.nix
-index 7796c31ebd0e..077ea73bd8b9 100644
---- a/pkgs/development/python-modules/django/3.nix
-+++ b/pkgs/development/python-modules/django/3.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "django";
--  version = "3.2.22";
-+  version = "3.2.23";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     pname = "Django";
-     inherit version;
--    hash = "sha256-g7bWawbkhIB9d4Jj/cf5GG1NwYYvz6ZQeDBEasawYLo=";
-+    hash = "sha256-gpaPNkDinvSnc68sKESPX3oI0AHGrAWzLQKu7mUJUIs=";
-   };
- 
-   patches = [
+Unless I am missing something obvious here, `?` is not a nullish coalescing operator (like `??` in JavaScript), but it is the "has attribute" operator. This would check if the attribute `""` is in `unit.text`, which will always return false.

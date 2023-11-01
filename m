@@ -1,59 +1,44 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/18] python311Packages.aiocomelit: 0.0.9 -> 0.3.0
-Date: Wed, 01 Nov 2023 18:54:02 +0000
-Message-ID: <264866.patch.4e995d14fc9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/18] python311Packages.aiohomekit: 3.0.6 -> 3.0.8 (#262700)
+Date: Wed, 01 Nov 2023 18:54:03 +0000
+Message-ID: <264866.patch.c894753fb90b@nixpkgs.nixlore.dev>
 In-Reply-To: <264866@nixpkgs.nixlore.dev>
 References: <264866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264866/commits/4e995d14fc9d57b102c89351cef3ed6a63508776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264866/commits/c894753fb90b722319d17c141d157defc2f7dd94
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/chemelli74/aiocomelit/compare/refs/tags/v0.0.9...v0.3.0
-
-Changelog: https://github.com/chemelli74/aiocomelit/blob/0.3.0/CHANGELOG.md
+Diff: https://github.com/Jc2k/aiohomekit/compare/refs/tags/3.0.6...3.0.9
+Changelog:
+- https://github.com/Jc2k/aiohomekit/releases/tag/3.0.8
+- https://github.com/Jc2k/aiohomekit/releases/tag/3.0.9
 ---
- pkgs/development/python-modules/aiocomelit/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/aiohomekit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiocomelit/default.nix b/pkgs/development/python-modules/aiocomelit/default.nix
-index f20d38b7266f..e413aca84766 100644
---- a/pkgs/development/python-modules/aiocomelit/default.nix
-+++ b/pkgs/development/python-modules/aiocomelit/default.nix
-@@ -2,6 +2,7 @@
- , aiohttp
- , buildPythonPackage
- , fetchFromGitHub
-+, pint
- , poetry-core
- , pytestCheckHook
- , pythonOlder
-@@ -9,7 +10,7 @@
+diff --git a/pkgs/development/python-modules/aiohomekit/default.nix b/pkgs/development/python-modules/aiohomekit/default.nix
+index 644c3cda0801..86c186f4220f 100644
+--- a/pkgs/development/python-modules/aiohomekit/default.nix
++++ b/pkgs/development/python-modules/aiohomekit/default.nix
+@@ -19,7 +19,7 @@
  
  buildPythonPackage rec {
-   pname = "aiocomelit";
--  version = "0.0.9";
-+  version = "0.3.0";
+   pname = "aiohomekit";
+-  version = "3.0.6";
++  version = "3.0.9";
    format = "pyproject";
  
-   disabled = pythonOlder "3.10";
-@@ -18,7 +19,7 @@ buildPythonPackage rec {
-     owner = "chemelli74";
-     repo = "aiocomelit";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-xVSxXiHSyUa31X+eOK5ZXH/+Uwm8lfStY0nZ2mKWFpI=";
-+    hash = "sha256-o8i1H4MsK21kJVbLD22PAUqj5Q9k31JfdZQYARPQICc=";
+   disabled = pythonOlder "3.9";
+@@ -28,7 +28,7 @@ buildPythonPackage rec {
+     owner = "Jc2k";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-e7KSgUOEA3iAR4QdUhjYcHsPdtCJRxu6u+uxuDMaghQ=";
++    hash = "sha256-YaLSpWSaiEP7X+IujrQgXgWl3aPc1WDMq2yaMUTu328=";
    };
  
-   postPatch = ''
-@@ -32,6 +33,7 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [
-     aiohttp
-+    pint
-   ];
- 
-   nativeCheckInputs = [
+   nativeBuildInputs = [

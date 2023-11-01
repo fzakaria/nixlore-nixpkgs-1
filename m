@@ -1,17 +1,29 @@
-From: "konst-aa" <konst-aa@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chickenPackages.chickenEggs.{taglib,sdl-base}: fix build
-Date: Wed, 01 Nov 2023 02:40:15 +0000
-Message-ID: <264421.r1707495339@nixpkgs.nixlore.dev>
-In-Reply-To: <264421@nixpkgs.nixlore.dev>
-References: <264421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] watchdogd: init at 4.0; add module
+Date: Wed, 01 Nov 2023 03:15:15 +0000
+Message-ID: <264552.rc1378351819@nixpkgs.nixlore.dev>
+In-Reply-To: <264552.patch.58cbe00eb63f@nixpkgs.nixlore.dev>
+References: <264552@nixpkgs.nixlore.dev> <264552.patch.58cbe00eb63f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264421#pullrequestreview-1707495339
-X-GitHub-Login: konst-aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264552#discussion_r1378351819
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/monitoring/watchdogd.nix b/nixos/modules/services/monitoring/watchdogd.nix
+> @@ -0,0 +1,128 @@
+> [...]
+> +with lib;
+> +let
+> +  cfg = config.services.watchdogd;
+> +
+> +  mkPluginOpts = plugin: {
+> +    enable = mkEnableOption "watchdogd plugin ${plugin}";
+> +    interval = mkOption {
+> +      type = types.int;
 
-Reviewed-by: konst-aa <konst-aa@users.noreply.github.com>
+```suggestion
+      type = types.ints.unsigned;
+```

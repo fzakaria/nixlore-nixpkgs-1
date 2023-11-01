@@ -1,17 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: fix make unit failed when unit too large
-Date: Wed, 01 Nov 2023 12:14:50 +0000
-Message-ID: <263555.c1788853974@nixpkgs.nixlore.dev>
-In-Reply-To: <263555@nixpkgs.nixlore.dev>
-References: <263555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] vscode-extensions.svelte.svelte-vscode: 107.4.3 -> 107.12.0
+Date: Wed, 01 Nov 2023 12:28:30 +0000
+Message-ID: <263553.merged.1698841710@nixpkgs.nixlore.dev>
+In-Reply-To: <263553@nixpkgs.nixlore.dev>
+References: <263553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263555#issuecomment-1788853974
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263553
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It should not have. This should not have been breaking.
-
-Currently looking into this.
+Merged into release-23.05 as f9d25531cc073c6ae78c6988e12455eb1e015134.

@@ -1,47 +1,162 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/x11: move extraLayouts into xkb attrset
-Date: Wed, 01 Nov 2023 11:00:45 +0000
-Message-ID: <264787@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/x11: move extraLayouts into xkb attrset
+Date: Wed, 01 Nov 2023 11:00:46 +0000
+Message-ID: <264787.patch.143680787eb5@nixpkgs.nixlore.dev>
+In-Reply-To: <264787@nixpkgs.nixlore.dev>
+References: <264787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264787/commits/143680787eb5e885b0d7e2af223c7884cef5ed32
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+[Motivation](NixOS#257817 (comment))
 
-[Motivation](https://github.com/NixOS/nixpkgs/issues/257817 (comment))
-
-`extraLayouts` was missed in https://github.com/NixOS/nixpkgs/pull/259891, so moving it to the other xkb
+`extraLayouts` was missed in #259891, so moving it to the other xkb
 options with this PR.
 
-I've tested this with `nix build .#nixosTests.keymap.custom`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264787
-base-commit: 5363991a6fbb672549b6c379cdc1e423e5bf2d06
+ .../manual/configuration/x-windows.chapter.md |  6 +--
+ .../manual/release-notes/rl-2311.section.md   |  2 +-
+ nixos/modules/services/x11/extra-layouts.nix  | 42 +++++++++++--------
+ nixos/tests/keymap.nix                        |  2 +-
+ 4 files changed, 30 insertions(+), 22 deletions(-)
+
+diff --git a/nixos/doc/manual/configuration/x-windows.chapter.md b/nixos/doc/manual/configuration/x-windows.chapter.md
+index 5a870a46cbb8..0451e4d25265 100644
+--- a/nixos/doc/manual/configuration/x-windows.chapter.md
++++ b/nixos/doc/manual/configuration/x-windows.chapter.md
+@@ -208,7 +208,7 @@ qt.style = "gtk2";
+ 
+ It is possible to install custom [ XKB
+ ](https://en.wikipedia.org/wiki/X_keyboard_extension) keyboard layouts
+-using the option `services.xserver.extraLayouts`.
++using the option `services.xserver.xkb.extraLayouts`.
+ 
+ As a first example, we are going to create a layout based on the basic
+ US layout, with an additional layer to type some greek symbols by
+@@ -235,7 +235,7 @@ xkb_symbols "us-greek"
+ A minimal layout specification must include the following:
+ 
+ ```nix
+-services.xserver.extraLayouts.us-greek = {
++services.xserver.xkb.extraLayouts.us-greek = {
+   description = "US layout with alt-gr greek";
+   languages   = [ "eng" ];
+   symbolsFile = /yourpath/symbols/us-greek;
+@@ -298,7 +298,7 @@ xkb_symbols "media"
+ As before, to install the layout do
+ 
+ ```nix
+-services.xserver.extraLayouts.media = {
++services.xserver.xkb.extraLayouts.media = {
+   description  = "Multimedia keys remapping";
+   languages    = [ "eng" ];
+   symbolsFile  = /path/to/media-key;
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index 74d29ab1cf9c..071d9a135e0f 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -318,7 +318,7 @@
+   order, or relying on `mkBefore` and `mkAfter`, but may impact users calling
+   `mkOrder n` with n ≤ 400.
+ 
+-- X keyboard extension (XKB) options have been reorganized into a single attribute set, `services.xserver.xkb`. Specifically, `services.xserver.layout` is now `services.xserver.xkb.layout`, `services.xserver.xkbModel` is now `services.xserver.xkb.model`, `services.xserver.xkbOptions` is now `services.xserver.xkb.options`, `services.xserver.xkbVariant` is now `services.xserver.xkb.variant`, and `services.xserver.xkbDir` is now `services.xserver.xkb.dir`.
++- X keyboard extension (XKB) options have been reorganized into a single attribute set, `services.xserver.xkb`. Specifically, `services.xserver.layout` is now `services.xserver.xkb.layout`, `services.xserver.extraLayouts` is now `services.xserver.xkb.extraLayouts`, `services.xserver.xkbModel` is now `services.xserver.xkb.model`, `services.xserver.xkbOptions` is now `services.xserver.xkb.options`, `services.xserver.xkbVariant` is now `services.xserver.xkb.variant`, and `services.xserver.xkbDir` is now `services.xserver.xkb.dir`.
+ 
+ - `networking.networkmanager.firewallBackend` was removed as NixOS is now using iptables-nftables-compat even when using iptables, therefore Networkmanager now uses the nftables backend unconditionally.
+ 
+diff --git a/nixos/modules/services/x11/extra-layouts.nix b/nixos/modules/services/x11/extra-layouts.nix
+index 3941f50b7550..ab7e39739eeb 100644
+--- a/nixos/modules/services/x11/extra-layouts.nix
++++ b/nixos/modules/services/x11/extra-layouts.nix
+@@ -3,7 +3,7 @@
+ with lib;
+ 
+ let
+-  layouts = config.services.xserver.extraLayouts;
++  layouts = config.services.xserver.xkb.extraLayouts;
+ 
+   layoutOpts = {
+     options = {
+@@ -15,10 +15,10 @@ let
+       languages = mkOption {
+         type = types.listOf types.str;
+         description =
+-        lib.mdDoc ''
+-          A list of languages provided by the layout.
+-          (Use ISO 639-2 codes, for example: "eng" for english)
+-        '';
++          lib.mdDoc ''
++            A list of languages provided by the layout.
++            (Use ISO 639-2 codes, for example: "eng" for english)
++          '';
+       };
+ 
+       compatFile = mkOption {
+@@ -80,29 +80,37 @@ let
+   };
+ 
+   xkb_patched = pkgs.xorg.xkeyboardconfig_custom {
+-    layouts = config.services.xserver.extraLayouts;
++    layouts = config.services.xserver.xkb.extraLayouts;
+   };
+ 
+ in
+ 
+ {
+ 
++  imports = [
++    (lib.mkRenamedOptionModuleWith {
++      sinceRelease = 2311;
++      from = [ "services" "xserver" "extraLayouts" ];
++      to = [ "services" "xserver" "xkb" "extraLayouts" ];
++    })
++  ];
++
+   ###### interface
+ 
+-  options.services.xserver = {
++  options.services.xserver.xkb = {
+     extraLayouts = mkOption {
+       type = types.attrsOf (types.submodule layoutOpts);
+-      default = {};
++      default = { };
+       example = literalExpression
+-      ''
+-        {
+-          mine = {
+-            description = "My custom xkb layout.";
+-            languages = [ "eng" ];
+-            symbolsFile = /path/to/my/layout;
+-          };
+-        }
+-      '';
++        ''
++          {
++            mine = {
++              description = "My custom xkb layout.";
++              languages = [ "eng" ];
++              symbolsFile = /path/to/my/layout;
++            };
++          }
++        '';
+       description = lib.mdDoc ''
+         Extra custom layouts that will be included in the xkb configuration.
+         Information on how to create a new layout can be found here:
+diff --git a/nixos/tests/keymap.nix b/nixos/tests/keymap.nix
+index 0e160269304b..e8973a50f852 100644
+--- a/nixos/tests/keymap.nix
++++ b/nixos/tests/keymap.nix
+@@ -213,7 +213,7 @@ in pkgs.lib.mapAttrs mkKeyboardTest {
+ 
+     extraConfig.console.useXkbConfig = true;
+     extraConfig.services.xserver.xkb.layout = "us-greek";
+-    extraConfig.services.xserver.extraLayouts.us-greek =
++    extraConfig.services.xserver.xkb.extraLayouts.us-greek =
+       { description = "US layout with alt-gr greek";
+         languages   = [ "eng" ];
+         symbolsFile = pkgs.writeText "us-greek" ''

@@ -1,26 +1,40 @@
-From: "ShalokShalom" <ShalokShalom@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox: make KDE File Dialog default on KDE ISO and installation
-Date: Wed, 01 Nov 2023 19:10:39 +0000
-Message-ID: <264806.c1789505980@nixpkgs.nixlore.dev>
-In-Reply-To: <264806@nixpkgs.nixlore.dev>
-References: <264806@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/predictable-interface-names: fix eval for systemd-stage1
+Date: Wed, 01 Nov 2023 19:10:42 +0000
+Message-ID: <264870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264806#issuecomment-1789505980
-X-GitHub-Login: ShalokShalom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264870
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I see. 
+## Description of changes
 
-Well, I am using Firefox with xdg portals enabled since ~ 7 years, and had yet to run into this or any related issue. 
+## Things done
 
-But I guess that's depending on the individual system. The question would be, if such a potential issue would be out-weight by the disadvantages of the GTK dialog. 
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Personally, I would rather switch to a Chrome based browser than using the GTK Filedialog, and I see that this is a highly subjective decision. 
-
-I can see how this could speak against such a setting, although I am questioning if we can ever achieve a complete bug free release of anything. 
-
-In this case, it seems rather we have to decide between two different bugs. 
-One that is reproducible in every case and one that seems rather setup specific.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/264870
+base-commit: da939a89352e034c705bf3e7634e9a5e1de972b3

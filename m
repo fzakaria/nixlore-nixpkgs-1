@@ -1,22 +1,27 @@
-From: "hughobrien" <hughobrien@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kismet: 2022-08 -> 2023-07. disable coconut.
-Date: Tue, 31 Oct 2023 23:22:38 +0000
-Message-ID: <262454.rc1378252856@nixpkgs.nixlore.dev>
-In-Reply-To: <262454.rc1378212378@nixpkgs.nixlore.dev>
-References: <262454@nixpkgs.nixlore.dev> <262454.rc1378212378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/40] bazel_7: init at 7.0.0
+Date: Wed, 01 Nov 2023 02:13:45 +0000
+Message-ID: <262152.rc1378325984@nixpkgs.nixlore.dev>
+In-Reply-To: <262152.patch.166e47c58b24@nixpkgs.nixlore.dev>
+References: <262152@nixpkgs.nixlore.dev> <262152.patch.166e47c58b24@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262454#discussion_r1378252856
-X-GitHub-Login: hughobrien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262152#discussion_r1378325984
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/sniffers/kismet/default.nix b/pkgs/applications/networking/sniffers/kismet/default.nix
-> @@ -87,6 +87,7 @@ stdenv.mkDerivation rec {
->    ];
->  
->    configureFlags = [
-> +  "--disable-wifi-coconut"  # Until https://github.com/kismetwireless/kismet/issues/478
+> diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/bazel-repository-cache.nix b/pkgs/development/tools/build-managers/bazel/bazel_7/bazel-repository-cache.nix
+> @@ -0,0 +1,124 @@
+> [...]
+> +
+> +      # 2. --distdir format:
+> +      # Just a file with the right basename
+> +      # Mostly to keep old tests happy, and because symlinks cost nothing.
+> +      # This is brittle because of expected file name conflicts
+> +      ln -sn ${drv} $filename || true
+> +    '')
+> +    (builtins.attrValues requiredDeps ++ extraDeps)
 
-good catch. fixed.
+`extraDeps` isn't used right now so maybe we don't need to add it yet? If it becomes necessary we can add it later.

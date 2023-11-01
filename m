@@ -1,17 +1,15 @@
-From: "earldouglas" <earldouglas@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] archi: 4.7.1 -> 5.2.0
-Date: Wed, 01 Nov 2023 19:11:46 +0000
-Message-ID: <264678.r1708862300@nixpkgs.nixlore.dev>
-In-Reply-To: <264678@nixpkgs.nixlore.dev>
-References: <264678@nixpkgs.nixlore.dev>
+Subject: Re: Firefox: make KDE File Dialog default on KDE ISO and installation
+Date: Wed, 01 Nov 2023 19:11:58 +0000
+Message-ID: <264806.c1789509126@nixpkgs.nixlore.dev>
+In-Reply-To: <264806@nixpkgs.nixlore.dev>
+References: <264806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264678#pullrequestreview-1708862300
-X-GitHub-Login: earldouglas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264806#issuecomment-1789509126
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: earldouglas <earldouglas@users.noreply.github.com>
+It's not just about bug or no bug, it's about not diverging from upstream unnecessarily. I'm pretty sure Chrome based browsers also won't use portals when not running in Flatpak.

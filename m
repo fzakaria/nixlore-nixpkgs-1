@@ -1,32 +1,17 @@
-From: "chayleaf" <chayleaf-git@pavluk.org>
+From: "earldouglas" <earldouglas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: add chayleaf's GPG key
-Date: Wed, 01 Nov 2023 13:26:55 +0000
-Message-ID: <264814.patch.157a6e7d0bde@nixpkgs.nixlore.dev>
-In-Reply-To: <264814@nixpkgs.nixlore.dev>
-References: <264814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] archi: 4.7.1 -> 5.2.0
+Date: Wed, 01 Nov 2023 13:26:56 +0000
+Message-ID: <264678.r1708222765@nixpkgs.nixlore.dev>
+In-Reply-To: <264678@nixpkgs.nixlore.dev>
+References: <264678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264814/commits/157a6e7d0bde56fefdb1377c1991020349503bc2
-X-GitHub-Login: chayleaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264678#pullrequestreview-1708222765
+X-GitHub-Login: earldouglas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Approved.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 40fbec456dc9..df8ce44b9b23 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3048,6 +3048,9 @@
-     email = "chayleaf-nix@pavluk.org";
-     github = "chayleaf";
-     githubId = 9590981;
-+    keys = [{
-+      fingerprint = "4314 3701 154D 9E5F 7051  7ECF 7817 1AD4 6227 E68E";
-+    }];
-     matrix = "@chayleaf:matrix.pavluk.org";
-     name = "Anna Pavlyuk";
-   };
+Reviewed-by: earldouglas <earldouglas@users.noreply.github.com>

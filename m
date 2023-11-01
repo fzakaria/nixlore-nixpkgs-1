@@ -1,15 +1,26 @@
-From: "JerrySM64" <JerrySM64@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_zen: 6.5.9-zen2 -> 6.6-zen1 ; linuxKernel.kernels.linux_lqx: 6.5.9-lqx1 ->6.5.9-lqx2
-Date: Wed, 01 Nov 2023 23:56:30 +0000
-Message-ID: <264908.c1789849797@nixpkgs.nixlore.dev>
-In-Reply-To: <264908@nixpkgs.nixlore.dev>
-References: <264908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-lib: fix building of empty unit files
+Date: Wed, 01 Nov 2023 23:57:21 +0000
+Message-ID: <264811.rc1379441855@nixpkgs.nixlore.dev>
+In-Reply-To: <264811.rc1379435662@nixpkgs.nixlore.dev>
+References: <264811@nixpkgs.nixlore.dev> <264811.rc1379435662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264908#issuecomment-1789849797
-X-GitHub-Login: JerrySM64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264811#discussion_r1379441855
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @thiagokokada if you want to review it.
+> diff --git a/nixos/lib/systemd-lib.nix b/nixos/lib/systemd-lib.nix
+> @@ -20,7 +20,10 @@ in rec {
+>        pkgs.runCommand "unit-${mkPathSafeName name}"
+>          { preferLocalBuild = true;
+>            allowSubstitutes = false;
+> -          inherit (unit) text;
+> +          # unit.text can be null. But variables that are null listed in
+> +          # passAsFile are ignored by nix, resulting in no file being created,
+> +          # making the mv operation fail.
+> +          text = unit.text ? "";
+
+Yes, you are very much right.

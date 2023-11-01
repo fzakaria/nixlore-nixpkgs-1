@@ -1,27 +1,15 @@
-From: "viktornordling" <viktornordling@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.prometheus-pandas: init at 0.3.2
-Date: Wed, 01 Nov 2023 22:32:08 +0000
-Message-ID: <264268.rc1379396799@nixpkgs.nixlore.dev>
-In-Reply-To: <264268.rc1378801654@nixpkgs.nixlore.dev>
-References: <264268@nixpkgs.nixlore.dev> <264268.rc1378801654@nixpkgs.nixlore.dev>
+Subject: Re: Package request: intel compute-runtime (Intel GPU driver)
+Date: Wed, 01 Nov 2023 22:39:08 +0000
+Message-ID: <264522.c1789786569@nixpkgs.nixlore.dev>
+In-Reply-To: <264522@nixpkgs.nixlore.dev>
+References: <264522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264268#discussion_r1379396799
-X-GitHub-Login: viktornordling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264522#issuecomment-1789786569
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/prometheus-pandas/default.nix b/pkgs/development/python-modules/prometheus-pandas/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    propagatedBuildInputs = [
-> +      ipython
-> +      matplotlib
-> +      numpy
-> +      pandas
-> +      requests
-> +    ];
-> +    # Tests fail because: "NameError: name 'get_ipython' is not defined"
-
-Oh. Updated the comment.
+If you just want hw-accelerated video, all you need is `intel-media-driver` added to `hardware.opengl.extraPackages`. The -sdk package is for development.

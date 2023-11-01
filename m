@@ -1,40 +1,75 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ncnn: 20220729 -> 20231027
-Date: Wed, 01 Nov 2023 20:04:03 +0000
-Message-ID: <264880@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ncnn: 20220729 -> 20231027
+Date: Wed, 01 Nov 2023 20:04:04 +0000
+Message-ID: <264880.patch.007705190394@nixpkgs.nixlore.dev>
+In-Reply-To: <264880@nixpkgs.nixlore.dev>
+References: <264880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264880/commits/007705190394e8b7844ac052645b0b60ac10b86c
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264880
-base-commit: 9ec80ed610eaaffd7bc1c72d4c24896214aa86ec
+ .../libraries/ncnn/cmakelists.patch            | 18 +++++++++---------
+ pkgs/development/libraries/ncnn/default.nix    |  5 +++--
+ 2 files changed, 12 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/libraries/ncnn/cmakelists.patch b/pkgs/development/libraries/ncnn/cmakelists.patch
+index 30f39a7a3f50..bdb3063acec4 100644
+--- a/pkgs/development/libraries/ncnn/cmakelists.patch
++++ b/pkgs/development/libraries/ncnn/cmakelists.patch
+@@ -2,15 +2,15 @@ diff --git a/CMakeLists.txt b/CMakeLists.txt
+ index c453d23e..66b4aa24 100644
+ --- a/CMakeLists.txt
+ +++ b/CMakeLists.txt
+-@@ -478,6 +478,8 @@ if(NCNN_VULKAN)
+- 
+-             find_package(Threads)
+- 
+-+            include("${GLSLANG_TARGET_DIR}/SPIRV-Tools/SPIRV-ToolsTarget.cmake")
+-+            include("${GLSLANG_TARGET_DIR}/SPIRV-Tools-opt/SPIRV-Tools-optTargets.cmake")
+-             include("${GLSLANG_TARGET_DIR}/OSDependentTargets.cmake")
+-             include("${GLSLANG_TARGET_DIR}/OGLCompilerTargets.cmake")
+-             if(EXISTS "${GLSLANG_TARGET_DIR}/HLSLTargets.cmake")
++@@ -560,6 +560,8 @@ if(NCNN_VULKAN)
++                 message(WARNING "GLSLANG_TARGET_DIR must be defined! NCNN_SYSTEM_GLSLANG will be turned off.")
++                 set(NCNN_SYSTEM_GLSLANG OFF)
++             else()
+++                include("${GLSLANG_TARGET_DIR}/SPIRV-Tools/SPIRV-ToolsTarget.cmake")
+++                include("${GLSLANG_TARGET_DIR}/SPIRV-Tools-opt/SPIRV-Tools-optTargets.cmake")
++                 include("${GLSLANG_TARGET_DIR}/OSDependentTargets.cmake")
++                 include("${GLSLANG_TARGET_DIR}/OGLCompilerTargets.cmake")
++                 if(EXISTS "${GLSLANG_TARGET_DIR}/HLSLTargets.cmake")
+ diff --git a/src/ncnn.pc.in b/src/ncnn.pc.in
+ index b580fcee..be2becd0 100644
+ --- a/src/ncnn.pc.in
+diff --git a/pkgs/development/libraries/ncnn/default.nix b/pkgs/development/libraries/ncnn/default.nix
+index 0b07fab8668c..69967eae160d 100644
+--- a/pkgs/development/libraries/ncnn/default.nix
++++ b/pkgs/development/libraries/ncnn/default.nix
+@@ -11,13 +11,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ncnn";
+-  version = "20220729";
++  version = "20231027";
+ 
+   src = fetchFromGitHub {
+     owner = "Tencent";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-hZVeW3svuVpwQhQz67uqTPZ7B9pisLCwHhXB2zMLygo=";
++    sha256 = "sha256-ak/5QTOptg5M2I+3olnrBK6JZ01haIE6oh+sagEboAc=";
+   };
+ 
+   patches = [
+@@ -45,5 +45,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/Tencent/ncnn";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ tilcreator ];
++    platforms = platforms.all;
+   };
+ }

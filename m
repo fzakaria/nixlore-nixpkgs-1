@@ -1,59 +1,64 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "robryk" <robryk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.aioquic-mitmproxy: 0.9.20.3 -> 0.9.21.1
-Date: Wed, 01 Nov 2023 17:26:44 +0000
-Message-ID: <264848.patch.14c2a59f5ddc@nixpkgs.nixlore.dev>
-In-Reply-To: <264848@nixpkgs.nixlore.dev>
-References: <264848@nixpkgs.nixlore.dev>
+Subject: Re: Restic: Service assumes --files-from is in use.
+Date: Wed, 01 Nov 2023 17:26:50 +0000
+Message-ID: <264696.c1789360610@nixpkgs.nixlore.dev>
+In-Reply-To: <264696@nixpkgs.nixlore.dev>
+References: <264696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264848/commits/14c2a59f5ddc93391bab18cfcb1b97764df75f3a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264696#issuecomment-1789360610
+X-GitHub-Login: robryk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/meitinger/aioquic_mitmproxy/compare/refs/tags/0.9.20.3...0.9.21.1
----
- .../python-modules/aioquic-mitmproxy/default.nix      | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+Ah, I see. I'll send a fix in the evening. In the meantime, you can work
+around the problem by setting `initialize = true;` (which does not change
+anything if the repository already exists).
 
-diff --git a/pkgs/development/python-modules/aioquic-mitmproxy/default.nix b/pkgs/development/python-modules/aioquic-mitmproxy/default.nix
-index 7fab497b2603..75ccd6072741 100644
---- a/pkgs/development/python-modules/aioquic-mitmproxy/default.nix
-+++ b/pkgs/development/python-modules/aioquic-mitmproxy/default.nix
-@@ -6,20 +6,24 @@
- , pylsqpack
- , pyopenssl
- , pytestCheckHook
-+, pythonOlder
-+, service-identity
- , setuptools
- , wheel
- }:
- 
- buildPythonPackage rec {
-   pname = "aioquic-mitmproxy";
--  version = "0.9.20.3";
--  format = "pyproject";
-+  version = "0.9.21.1";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "meitinger";
-     repo = "aioquic_mitmproxy";
-     rev = "refs/tags/${version}";
--    hash = "sha256-VcIbtrcA0dBEE52ZD90IbXoh6L3wDUbr2kFJikts6+w=";
-+    hash = "sha256-eD3eICE9jS1jyqMgWwcv6w3gkR0EyGcKwgSXhasXNeA=";
-   };
- 
-   nativeBuildInputs = [
-@@ -32,6 +36,7 @@ buildPythonPackage rec {
-     cryptography
-     pylsqpack
-     pyopenssl
-+    service-identity
-   ];
- 
-   nativeCheckInputs = [
+hughobrien ***@***.***> schrieb am Mi., 1. Nov. 2023, 15:08:
+
+> The problematic section is unconditional so I do not believe the config
+> matters. Nevertheless
+>
+>     restic.backups = {
+>       "${hostName}" = {
+>         paths = [ "/home/${user}" "/persist" ];
+>         repository = "sftp:storage:restic-${hostName}";
+>         passwordFile = "/persist/restic/storage-pass";
+>         user = "root";
+>         extraBackupArgs = [ "--verbose" "--compression=max" "--exclude-file=/persist/restic/storage-exclude" ];
+>         extraOptions = [ "sftp.command='ssh storage -F /persist/restic/config -s sftp'" ];
+>         pruneOpts = [ "--keep-daily 14" "--keep-weekly 12" "--keep-monthly 18" "--keep-yearly 100" ];
+>         checkOpts = [ "--with-cache" ];
+>         timerConfig = {
+>           OnCalendar = "05:00";
+>           RandomizedDelaySec = "30m";
+>         };
+>       };
+>
+>
+> × restic-backups-fw.service
+>      Loaded: loaded (/etc/systemd/system/restic-backups-fw.service; linked; preset: enabled)
+>      Active: failed (Result: exit-code) since Wed 2023-11-01 05:28:29 EDT; 4h 38min ago
+> TriggeredBy: ● restic-backups-fw.timer
+>     Process: 136119 ExecStart=/nix/store/wigwy3s2kssq28z2nxjxyqc2yqd6ckvq-restic-0.16.1/bin/restic -o sftp.command=ssh storage -F /persist/restic/config -s sftp backup --verbose --compression=max --exclude-file=/persist/restic/storage-exclude --files-from=/run/restic-backups-fw/includes (code=exited, status=1/FAILURE)
+>    Main PID: 136119 (code=exited, status=1/FAILURE)
+>          IP: 0B in, 0B out
+>         CPU: 10ms
+>
+> Nov 01 05:28:29 fw systemd[1]: Starting restic-backups-fw.service...
+> Nov 01 05:28:29 fw restic[136119]: open /run/restic-backups-fw/includes: no such file or directory
+> Nov 01 05:28:29 fw systemd[1]: restic-backups-fw.service: Main process exited, code=exited, status=1/FAILURE
+> Nov 01 05:28:29 fw systemd[1]: restic-backups-fw.service: Failed with result 'exit-code'.
+> Nov 01 05:28:29 fw systemd[1]: Failed to start restic-backups-fw.service.
+>
+> —
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/issues/264696#issuecomment-1789021822>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AALHHI7XUBSTBIPT3HQ3EGTYCJJWZAVCNFSM6AAAAAA6YQAL52VHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMYTOOBZGAZDCOBSGI>
+> .
+> You are receiving this because you were mentioned.Message ID:
+> ***@***.***>
+>

@@ -1,33 +1,22 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libaribcaption: init at 1.1.1
-Date: Wed, 01 Nov 2023 08:34:52 +0000
-Message-ID: <264675.rc1378521380@nixpkgs.nixlore.dev>
-In-Reply-To: <264675.rc1378313254@nixpkgs.nixlore.dev>
-References: <264675@nixpkgs.nixlore.dev> <264675.rc1378313254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.asana: unbreak
+Date: Wed, 01 Nov 2023 08:35:05 +0000
+Message-ID: <264679.c1788596875@nixpkgs.nixlore.dev>
+In-Reply-To: <264679@nixpkgs.nixlore.dev>
+References: <264679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264675#discussion_r1378521380
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264679#issuecomment-1788596875
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libaribcaption/package.nix b/pkgs/by-name/li/libaribcaption/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description = "Portable ARIB STD-B24 Caption Decoder/Renderer";
-> +    homepage = "https://github.com/xqq/libaribcaption";
-> +    changelog = "https://github.com/xqq/libaribcaption/releases/tag/${src.rev}";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ chayleaf ];
-> +    platforms = platforms.all;
+Result of `nixpkgs-review pr 264679` at c4d1155d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Unless this purely data processing library explicitly *doesn't* support a certain platform, platforms.all is accurate.
+  4 packages built successfully:
 
-Platforms is about what *could* be supported, not what currently is supported by Nixpkgs packaging of a software.
-
-There's no reason why i.e. `hello` couldn't work on i.e. `wasm64-wasi` for example but it probably doesn't work right now.
-
-Restricting platforms should be done when a package is explicitly only meant for a specific platform such as macOS apps or things that have hard dependencies on Linux-specific libraries.
+- python310Packages.asana
+- python310Packages.asana.dist
+- python311Packages.asana
+- python311Packages.asana.dist

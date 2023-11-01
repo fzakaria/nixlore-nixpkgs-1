@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: bitwarden
-Date: Wed, 01 Nov 2023 12:02:12 +0000
-Message-ID: <264793.c1788838603@nixpkgs.nixlore.dev>
-In-Reply-To: <264793@nixpkgs.nixlore.dev>
-References: <264793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mapcidr: 1.1.13 -> 1.1.14
+Date: Wed, 01 Nov 2023 12:02:15 +0000
+Message-ID: <264765.merged.1698840135@nixpkgs.nixlore.dev>
+In-Reply-To: <264765@nixpkgs.nixlore.dev>
+References: <264765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264793#issuecomment-1788838603
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264765
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Besides that, there is a PR to upgrade to a newer Electron version #264492
+Merged into master as 90b0f71e5dde473bff380aa1776015da194556bd.

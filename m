@@ -1,29 +1,27 @@
-From: "the-furry-hubofeverything" <the-furry-hubofeverything@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blender: allow functional declaration within withPackages
-Date: Wed, 01 Nov 2023 00:02:33 +0000
-Message-ID: <264292.rc1378270142@nixpkgs.nixlore.dev>
-In-Reply-To: <264292.rc1378193847@nixpkgs.nixlore.dev>
-References: <264292@nixpkgs.nixlore.dev> <264292.rc1378193847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libfprint-2-tod1-elan: init at 0.0.8
+Date: Wed, 01 Nov 2023 00:02:57 +0000
+Message-ID: <264410.rc1378270315@nixpkgs.nixlore.dev>
+In-Reply-To: <264410.patch.f8e7a64bfb8b@nixpkgs.nixlore.dev>
+References: <264410@nixpkgs.nixlore.dev> <264410.patch.f8e7a64bfb8b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264292#discussion_r1378270142
-X-GitHub-Login: the-furry-hubofeverything
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264410#discussion_r1378270315
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/blender/wrapper.nix b/pkgs/applications/misc/blender/wrapper.nix
-> @@ -2,17 +2,15 @@
+> diff --git a/pkgs/development/libraries/libfprint-2-tod1-elan/default.nix b/pkgs/development/libraries/libfprint-2-tod1-elan/default.nix
+> @@ -0,0 +1,36 @@
 > [...]
->  , makeWrapper
-> -, python3Packages
-> -}:
-> -{ name ? "wrapped"
-> -, packages ? []
-> +, extraModules ? []
->  }:
-> +{ name ? "wrapped" }:
+> +
+> +
+> +  src = fetchzip {
+> +    url = "https://download.lenovo.com/pccbbs/mobiles/r1slf01w.zip";
+> +    sha256 = "sha256-eY3QsoiBMVuIlT9XY2wI5kc89opgHE7nQa9n71vFpsM=";
+> +  };
+> +
+> +  nativeBuildInputs = [ unzip ];
 
-> You get emails when people reply to your thread, so no need for a ping. You can basically achieve this (I think?) with `blender.overrideAttrs(old: { name = "blender-fancy-${old.version}"; })`, which can be done in the `blender-with-packages` shim.
-
-now its `(blender.withPackages ( ... )).overrideAttrs ({ pname = "blender-whatever"; })`
+Just making sure, have you tested this package? This seems like something we would need to [patchelf](https://nixos.wiki/wiki/Packaging/Binaries)

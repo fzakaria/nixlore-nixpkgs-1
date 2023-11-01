@@ -1,47 +1,48 @@
-From: "head-gardener" <head-gardener@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: flowblade-2.10.0.4 built with mlt-7.20 doesn't start
-Date: Wed, 01 Nov 2023 19:03:02 +0000
-Message-ID: <264868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/quicktun: clean up module, add tests
+Date: Wed, 01 Nov 2023 19:04:30 +0000
+Message-ID: <264869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264868
-X-GitHub-Login: head-gardener
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264869
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-FLOWBLADE MOVIE EDITOR 2.10.0.4
--------------------------------
-Launch script dir: /nix/store/kddzdraycracw4r0q4qva1yvhxclznq7-flowblade-2.10.0.4/flowblade
-Running from filesystem...
-MLT found, version: 7.20.0
-numpy version: 1.25.2
-Application version: 2.10.0
-OS: NixOS 23.05 (Stoat)
-Python 3.11.5 (main, Aug 24 2023, 12:23:19) [GCC 12.3.0]
-GTK+ version: 3.24.38
-...
-restacking compositors!
-Adding full track compositors DONE
-G'MIC found
-Player initialized with profile:  HD 1080p 30 fps
-Selected color NOT detected
-BG color detected
-[mlt_producer 0x2238330] <playlist>
-    Playlist can not create blank producer without profile
-[mlt_producer 0x2238330] <playlist>
-    Playlist can not create blank producer without profile
-fish: Job 1, 'flowblade' terminated by signal SIGSEGV (Address boundary error)
-```
-`flowblade-2.10.0.2`, installed from unstable doesn't start. `2.10.0.2` from 5a86504, which ships `mlt-7.16.0`, runs fine.
+## Description of changes
 
-This issue has recently been reported [on arch forums](https://bbs.archlinux.org/viewtopic.php?id=289742) and [project's issues](https://github.com/jliljebl/flowblade/issues/1129).
+This PR does not really change up the functionality of this module much (other than deprecating an option), but it adds a lot of missing documentation, fixes up some types and defaults, adds a very basic test, and adds marks me as maintainer of the package. If everything is implemented as intended, there is not going to be any breaking changes for any valid config.
 
-I'm fairly new to Nix, but my assumption is that `mlt` should be a runtime dependency of `flowblade`, since the script imports `mlt7` at runtime. Does that mean `flowblade` should be a referrer of `mlt`? Because it isn't. On that note, `gmic` is basically a runtime dependency - mostly unusable on stable due to gmic's command rework. Wish `flowblade` had it's dependencies pinned, since they are quite specific for the two mentioned packages.
-Edit: the mlt referrer digression turns out to be incorrect, but pinning still bothers me.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-@polygon
+No changes to the package:
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package blacklisted:
+
+- nixos-install-tools
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/264868
+GitHub: https://github.com/NixOS/nixpkgs/pull/264869
+base-commit: da939a89352e034c705bf3e7634e9a5e1de972b3

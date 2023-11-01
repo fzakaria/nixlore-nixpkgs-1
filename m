@@ -1,22 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nncp: 8.9.0 -> 8.10.0
-Date: Wed, 01 Nov 2023 19:42:04 +0000
-Message-ID: <264773.rc1379230941@nixpkgs.nixlore.dev>
-In-Reply-To: <264773.rc1378777861@nixpkgs.nixlore.dev>
-References: <264773@nixpkgs.nixlore.dev> <264773.rc1378777861@nixpkgs.nixlore.dev>
+Subject: Re: Firefox: make KDE File Dialog default on KDE ISO and installation
+Date: Wed, 01 Nov 2023 19:42:18 +0000
+Message-ID: <264806.c1789551866@nixpkgs.nixlore.dev>
+In-Reply-To: <264806@nixpkgs.nixlore.dev>
+References: <264806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264773#discussion_r1379230941
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264806#issuecomment-1789551866
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -34063,8 +34063,6 @@ with pkgs;
->  
->    ninjas2 = callPackage ../applications/audio/ninjas2 { };
->  
-> -  nncp = darwin.apple_sdk_11_0.callPackage ../tools/misc/nncp { };
-
-That was intended, packages are moving to `pkgs/by-name` and if it breaks darwin then that is an apple fanboy problem.
+As de facto Plasma maintainer, I don't consider this to be anywhere close to "critical" or a big issue at all. If you want to invest resources into fixing this, your best option is to help upstream triage and fix the issues people are reporting with this feature until they're confident enough to enable it by default.

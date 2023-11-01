@@ -1,17 +1,22 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] python3Packages.icontract: fix build
-Date: Wed, 01 Nov 2023 09:35:01 +0000
-Message-ID: <264657.c1788666937@nixpkgs.nixlore.dev>
-In-Reply-To: <264657@nixpkgs.nixlore.dev>
-References: <264657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.jinja2-pluralize: rename from jinja2_pluralize
+Date: Wed, 01 Nov 2023 09:35:34 +0000
+Message-ID: <264721.rc1378577634@nixpkgs.nixlore.dev>
+In-Reply-To: <264721.rc1378574184@nixpkgs.nixlore.dev>
+References: <264721@nixpkgs.nixlore.dev> <264721.rc1378574184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264657#issuecomment-1788666937
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264721#discussion_r1378577634
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for fixing the build! Changes look good to me. Please target `staging` due to the massive rebuild.
+> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+> @@ -203,6 +203,7 @@ mapAliases ({
+>    jaraco_text = jaraco-text; # added 2023-07-14
+>    jaraco_stream = jaraco-stream; # added 2023-07-14
+>    JayDeBeApi = jaydebeapi; # added 2023-02-19
+> +  jinja2_pluralize = jinja2-pluralize; # added 2023-11-1
 
-Done.
+eagle eye, thanks

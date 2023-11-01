@@ -1,55 +1,44 @@
-From: "kilianar" <mail@kilianar.de>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] logseq: 0.9.19 -> 0.9.20
-Date: Wed, 01 Nov 2023 14:42:52 +0000
-Message-ID: <264827.patch.c52843c96733@nixpkgs.nixlore.dev>
-In-Reply-To: <264827@nixpkgs.nixlore.dev>
-References: <264827@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/mobilizon: fix integration test by using postgresql_14
+Date: Wed, 01 Nov 2023 14:45:57 +0000
+Message-ID: <264828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264827/commits/c52843c96733430374790359d68c3cd401c66092
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264828
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/logseq/logseq/releases/tag/0.9.20
----
- pkgs/applications/misc/logseq/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/misc/logseq/default.nix b/pkgs/applications/misc/logseq/default.nix
-index 4b07723fea99..a40064bb5ff8 100644
---- a/pkgs/applications/misc/logseq/default.nix
-+++ b/pkgs/applications/misc/logseq/default.nix
-@@ -4,7 +4,7 @@
- , appimageTools
- , makeWrapper
- # graphs will not sync without matching upstream's major electron version
--, electron_24
-+, electron_25
- , git
- , nix-update-script
- }:
-@@ -14,11 +14,11 @@ stdenv.mkDerivation (finalAttrs: let
- 
- in {
-   pname = "logseq";
--  version = "0.9.19";
-+  version = "0.9.20";
- 
-   src = fetchurl {
-     url = "https://github.com/logseq/logseq/releases/download/${version}/logseq-linux-x64-${version}.AppImage";
--    hash = "sha256-Y3AeeJc+PYJdckpOma5ZDbVtBbjBTfNNDqTip4l02/E=";
-+    hash = "sha256-iT0Gc/ePx1tUNTPoE2Ol+dHUmbS4CkneZbyraRBx5Ak=";
-     name = "${pname}-${version}.AppImage";
-   };
- 
-@@ -57,7 +57,7 @@ in {
- 
-   postFixup = ''
-     # set the env "LOCAL_GIT_DIRECTORY" for dugite so that we can use the git in nixpkgs
--    makeWrapper ${electron_24}/bin/electron $out/bin/${pname} \
-+    makeWrapper ${electron_25}/bin/electron $out/bin/${pname} \
-       --set "LOCAL_GIT_DIRECTORY" ${git} \
-       --add-flags $out/share/${pname}/resources/app \
-       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
+The test broke with 204e0caee0287f49b685ca96f722e09721d16d09
+
+Let's use postgresql_14 for now.
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/264828
+base-commit: 7f8c9b338ff8388d893e9d6c2928870613a073ed

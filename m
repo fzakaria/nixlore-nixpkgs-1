@@ -1,40 +1,97 @@
-From: "fwam" <fwam@users.noreply.github.com>
+From: "Legion Orsetti" <fwam@queereen.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vencord: 1.6.1 -> 1.6.2
-Date: Wed, 01 Nov 2023 10:27:30 +0000
-Message-ID: <264781@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vencord: 1.6.1 -> 1.6.2
+Date: Wed, 01 Nov 2023 10:27:31 +0000
+Message-ID: <264781.patch.afe0759ba413@nixpkgs.nixlore.dev>
+In-Reply-To: <264781@nixpkgs.nixlore.dev>
+References: <264781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264781/commits/afe0759ba413757fba32a5f638225cb511caa2fa
 X-GitHub-Login: fwam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264781
-base-commit: 954929831db44dc0f7cfb44a233ae13d040a9f81
+ pkgs/misc/vencord/default.nix       |  8 ++++----
+ pkgs/misc/vencord/package-lock.json | 16 ++++++++--------
+ 2 files changed, 12 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/misc/vencord/default.nix b/pkgs/misc/vencord/default.nix
+index 34cd82b55292..a44b87795936 100644
+--- a/pkgs/misc/vencord/default.nix
++++ b/pkgs/misc/vencord/default.nix
+@@ -5,8 +5,8 @@
+ , buildWebExtension ? false
+ }:
+ let
+-  version = "1.6.1";
+-  gitHash = "a9e67e2";
++  version = "1.6.2";
++  gitHash = "dd61b0c";
+ in
+ buildNpmPackage rec {
+   pname = "vencord";
+@@ -16,7 +16,7 @@ buildNpmPackage rec {
+     owner = "Vendicated";
+     repo = "Vencord";
+     rev = "v${version}";
+-    hash = "sha256-t4+8ybPzqcCtTSukBBgvbD7HiKG4K51WPVnJg0RQbs8=";
++    hash = "sha256-AqyUnDMIASJ/kUTeICdN94W5U0E52RFs6hM2/E8AjXI=";
+   };
+ 
+   ESBUILD_BINARY_PATH = lib.getExe (esbuild.overrideAttrs (final: _: {
+@@ -34,7 +34,7 @@ buildNpmPackage rec {
+   npmRebuildFlags = [ "|| true" ];
+ 
+   makeCacheWritable = true;
+-  npmDepsHash = "sha256-PWasfMX75emOwOtHd4FrVA6TDfFcOowXsAxgZqMsgP8=";
++  npmDepsHash = "sha256-RzOv8LekJqX0C/AjC5ONkfkMK36bAGWFxyM9Akn1CIg=";
+   npmFlags = [ "--legacy-peer-deps" ];
+   npmBuildScript = if buildWebExtension then "buildWeb" else "build";
+   npmBuildFlags = [ "--" "--standalone" "--disable-updater" ];
+diff --git a/pkgs/misc/vencord/package-lock.json b/pkgs/misc/vencord/package-lock.json
+index 933bf6d63885..6934811f65e2 100644
+--- a/pkgs/misc/vencord/package-lock.json
++++ b/pkgs/misc/vencord/package-lock.json
+@@ -1,12 +1,12 @@
+ {
+     "name": "vencord",
+-    "version": "1.6.1",
++    "version": "1.6.2",
+     "lockfileVersion": 3,
+     "requires": true,
+     "packages": {
+         "": {
+             "name": "vencord",
+-            "version": "1.6.1",
++            "version": "1.6.2",
+             "license": "GPL-3.0-or-later",
+             "dependencies": {
+                 "@sapphi-red/web-noise-suppressor": "0.3.3",
+@@ -893,9 +893,9 @@
+             "dev": true
+         },
+         "node_modules/@types/node": {
+-            "version": "18.18.7",
+-            "resolved": "https://registry.npmjs.org/@types/node/-/node-18.18.7.tgz",
+-            "integrity": "sha512-bw+lEsxis6eqJYW8Ql6+yTqkE6RuFtsQPSe5JxXbqYRFQEER5aJA9a5UH9igqDWm3X4iLHIKOHlnAXLM4mi7uQ==",
++            "version": "18.18.8",
++            "resolved": "https://registry.npmjs.org/@types/node/-/node-18.18.8.tgz",
++            "integrity": "sha512-OLGBaaK5V3VRBS1bAkMVP2/W9B+H8meUfl866OrMNQqt7wDgdpWPp5o6gmIc9pB+lIQHSq4ZL8ypeH1vPxcPaQ==",
+             "dev": true,
+             "dependencies": {
+                 "undici-types": "~5.26.4"
+@@ -4169,9 +4169,9 @@
+             }
+         },
+         "node_modules/punycode": {
+-            "version": "2.3.0",
+-            "resolved": "https://registry.npmjs.org/punycode/-/punycode-2.3.0.tgz",
+-            "integrity": "sha512-rRV+zQD8tVFys26lAGR9WUuS4iUAngJScM+ZRSKtvl5tKeZ2t5bvdNFdNHBW9FWR4guGHlgmsZ1G7BSm2wTbuA==",
++            "version": "2.3.1",
++            "resolved": "https://registry.npmjs.org/punycode/-/punycode-2.3.1.tgz",
++            "integrity": "sha512-vYt7UD1U9Wg6138shLtLOvdAu+8DsC/ilFtEVHcH+wydcSpNE20AfSOduf6MkRFahL5FY7X1oU7nKVZFtfq8Fg==",
+             "dev": true,
+             "engines": {
+                 "node": ">=6"

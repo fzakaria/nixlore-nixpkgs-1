@@ -1,29 +1,35 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <2012gdwu+github@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnunet-gtk: copy missing logo image
-Date: Wed, 01 Nov 2023 22:22:22 +0000
-Message-ID: <264898@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnunet-gtk: copy missing logo image
+Date: Wed, 01 Nov 2023 22:22:23 +0000
+Message-ID: <264898.patch.b2f5063aeddb@nixpkgs.nixlore.dev>
+In-Reply-To: <264898@nixpkgs.nixlore.dev>
+References: <264898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264898/commits/b2f5063aeddbe51337b61d9d39fb04675dc49236
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes #121435
-
-I assume "gnunet_logo.png" is the logo that's supposed to show up:
-
-![image](https://github.com/NixOS/nixpkgs/assets/12560461/5d8bccbe-9aa5-4d06-99a3-b7a7793aa3a5)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264898
-base-commit: 2c732a9b5a5a60d91c685c92b87db5b8f5cf5812
+ pkgs/applications/networking/p2p/gnunet/gtk.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/p2p/gnunet/gtk.nix b/pkgs/applications/networking/p2p/gnunet/gtk.nix
+index a915e3fed8e0..94504f2b9956 100644
+--- a/pkgs/applications/networking/p2p/gnunet/gtk.nix
++++ b/pkgs/applications/networking/p2p/gnunet/gtk.nix
+@@ -38,7 +38,11 @@ stdenv.mkDerivation rec {
+ 
+   configureFlags = [ "--with-gnunet=${gnunet}" ];
+ 
+-  patchPhase = "patchShebangs pixmaps/icon-theme-installer";
++  postPatch = "patchShebangs pixmaps/icon-theme-installer";
++
++  postInstall = ''
++    ln -s $out/share/gnunet-gtk/gnunet_logo.png $out/share/gnunet/gnunet-logo-color.png
++  '';
+ 
+   meta = gnunet.meta // {
+     description = "GNUnet GTK User Interface";

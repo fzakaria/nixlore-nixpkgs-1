@@ -1,18 +1,25 @@
-From: "ShalokShalom" <ShalokShalom@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox: make KDE File Dialog default on KDE ISO and installation
-Date: Wed, 01 Nov 2023 18:51:44 +0000
-Message-ID: <264806.c1789481039@nixpkgs.nixlore.dev>
-In-Reply-To: <264806@nixpkgs.nixlore.dev>
-References: <264806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.awscrt: 0.19.3 -> 0.19.7
+Date: Wed, 01 Nov 2023 18:52:04 +0000
+Message-ID: <264851.c1789481516@nixpkgs.nixlore.dev>
+In-Reply-To: <264851@nixpkgs.nixlore.dev>
+References: <264851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264806#issuecomment-1789481039
-X-GitHub-Login: ShalokShalom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264851#issuecomment-1789481516
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You mean security related bugs? 
-Maybe we can track them here, so we get an overview when this might be sensible. 
+Result of `nixpkgs-review pr 264851` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I did not find such bugs easily at the [bugzilla.](https://bugzilla.mozilla.org/buglist.cgi?classification=Client%20Software&classification=Developer%20Infrastructure&classification=Components&classification=Server%20Software&classification=Other&resolution=---&short_desc=xdg%20portal&short_desc_type=allwordssubstr&query_format=advanced)
+  7 packages built:
+
+- awscli2
+- awscli2.dist
+- liquidsoap
+- python310Packages.awscrt
+- python310Packages.awscrt.dist
+- python311Packages.awscrt
+- python311Packages.awscrt.dist

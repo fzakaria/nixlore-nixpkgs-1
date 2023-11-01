@@ -1,41 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] konstraint: 0.31.0 -> 0.32.0
-Date: Wed, 01 Nov 2023 11:14:46 +0000
-Message-ID: <264789.patch.4607ae3f83e8@nixpkgs.nixlore.dev>
-In-Reply-To: <264789@nixpkgs.nixlore.dev>
-References: <264789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] celeste-classic: init at unstable-2020-12-08
+Date: Wed, 01 Nov 2023 11:17:24 +0000
+Message-ID: <264717.c1788788601@nixpkgs.nixlore.dev>
+In-Reply-To: <264717@nixpkgs.nixlore.dev>
+References: <264717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264789/commits/4607ae3f83e87adb4cb8bf6a82a9e9705fb2fa37
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264717#issuecomment-1788788601
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/konstraint/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/konstraint/default.nix b/pkgs/development/tools/konstraint/default.nix
-index cbe77811faba..f5afe959967a 100644
---- a/pkgs/development/tools/konstraint/default.nix
-+++ b/pkgs/development/tools/konstraint/default.nix
-@@ -2,15 +2,15 @@
- 
- buildGoModule rec {
-   pname = "konstraint";
--  version = "0.31.0";
-+  version = "0.32.0";
- 
-   src = fetchFromGitHub {
-     owner = "plexsystems";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-4OEc5NfCF8DHCyQfQL2ZmSFBkwYr32dGThVZHsRutVA=";
-+    sha256 = "sha256-PSJNPN5hd5Tgt6F70II2gMiUiU0irncSefm6Q7WjUDE=";
-   };
--  vendorHash = "sha256-5B1gA8cigwBNYNYmLb9Jq9wXl/d3hP3+brJFecnKxCY=";
-+  vendorHash = "sha256-0zWTVE82GaSyWfgbRASpNdO/d4kKOts1XdPspmgfpV8=";
- 
-   # Exclude go within .github folder
-   excludedPackages = ".github";
+by the way, you can put the maintainer commit in this PR as well (otherwise it's unmergeable in its current state), git is smart enough to not apply it twice (just run `git rebase -i b5f97b03a312d72bc19da535a504f25db481139e` on this branch)

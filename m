@@ -1,29 +1,42 @@
-From: "ludat" <ludat@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dotbot: init at 1.20.1
-Date: Wed, 01 Nov 2023 18:28:21 +0000
-Message-ID: <264729.rc1379160819@nixpkgs.nixlore.dev>
-In-Reply-To: <264729.rc1378539749@nixpkgs.nixlore.dev>
-References: <264729@nixpkgs.nixlore.dev> <264729.rc1378539749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xz: 5.4.4 -> 5.4.5
+Date: Wed, 01 Nov 2023 18:29:12 +0000
+Message-ID: <264862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264729#discussion_r1379160819
-X-GitHub-Login: ludat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264862
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dotbot/default.nix b/pkgs/development/python-modules/dotbot/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +, buildPythonPackage
-> +, fetchFromGitHub
-> +, fetchPypi
-> +, pytestCheckHook
-> +, pyyaml
-> +}:
-> +
-> +buildPythonPackage rec {
+Changes: https://github.com/tukaani-project/xz/releases/tag/v5.4.5
 
-Yeah, I think this is not meant to be used as a library, I'll update it
+## Description of changes
 
-Should it still be placed in the `/pkg/development/python-modules/` path? I see that chezmoi (which does something similar) lives on `/pkg/tools/misc/`
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/264862
+base-commit: 9666abf5fd9576e3dd7760247f7325816bc81272

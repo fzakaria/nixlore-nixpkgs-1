@@ -1,41 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.types-awscrt: 0.19.6 -> 0.19.7
-Date: Wed, 01 Nov 2023 08:53:27 +0000
-Message-ID: <264767.patch.38458de9286c@nixpkgs.nixlore.dev>
-In-Reply-To: <264767@nixpkgs.nixlore.dev>
-References: <264767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dotbot: init at 1.20.1
+Date: Wed, 01 Nov 2023 08:56:25 +0000
+Message-ID: <264729.rc1378539749@nixpkgs.nixlore.dev>
+In-Reply-To: <264729.r1707790045@nixpkgs.nixlore.dev>
+References: <264729@nixpkgs.nixlore.dev> <264729.r1707790045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264767/commits/38458de9286cc5c1bf5ff790458ec6a52a593dcc
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264729#discussion_r1378539749
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/youtype/types-awscrt/releases/tag/0.19.7
----
- pkgs/development/python-modules/types-awscrt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/dotbot/default.nix b/pkgs/development/python-modules/dotbot/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +, buildPythonPackage
+> +, fetchFromGitHub
+> +, fetchPypi
+> +, pytestCheckHook
+> +, pyyaml
+> +}:
+> +
+> +buildPythonPackage rec {
 
-diff --git a/pkgs/development/python-modules/types-awscrt/default.nix b/pkgs/development/python-modules/types-awscrt/default.nix
-index 158948d7dd55..77f1acb86871 100644
---- a/pkgs/development/python-modules/types-awscrt/default.nix
-+++ b/pkgs/development/python-modules/types-awscrt/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "types-awscrt";
--  version = "0.19.6";
-+  version = "0.19.7";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "types_awscrt";
-     inherit version;
--    hash = "sha256-GdSGfysTK7NPLdruHz/rp8xCqGivXgVcxqWAtC+heTM=";
-+    hash = "sha256-OkqKWCnwpNgGR2vZTEp+IxpWGHn6xP4ERwWsxEshKmQ=";
-   };
- 
-   nativeBuildInputs = [
+I think this package is an application but not a library.
+If so, could you please use `buildPythonApplication` instead?
+https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#buildpythonapplication-function-buildpythonapplication-function

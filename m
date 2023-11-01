@@ -1,31 +1,18 @@
-From: "ShalokShalom" <ShalokShalom@users.noreply.github.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: OpenSUSE patched KDE Firefox
-Date: Wed, 01 Nov 2023 18:48:15 +0000
-Message-ID: <264491.c1789476105@nixpkgs.nixlore.dev>
-In-Reply-To: <264491@nixpkgs.nixlore.dev>
-References: <264491@nixpkgs.nixlore.dev>
+Subject: Re: Logseq window turns blank after launch
+Date: Wed, 01 Nov 2023 18:50:55 +0000
+Message-ID: <264531.c1789480033@nixpkgs.nixlore.dev>
+In-Reply-To: <264531@nixpkgs.nixlore.dev>
+References: <264531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264491#issuecomment-1789476105
-X-GitHub-Login: ShalokShalom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264531#issuecomment-1789480033
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You are correct. If someone wants to track the proposal to make this the default in KDE:  https://github.com/NixOS/nixpkgs/issues/264806
-
-If someone likes to enable this
-
-```nix
-  programs.firefox = {
-    enable = true;
-    preferences = {
-      "widget.use-xdg-desktop-portal.file-picker" = 1;
-    };
-  };
-```
-
- 
-I think we can close this, at least according to me. 
-
-Any objections?
+Okay, this seems to be related to https://github.com/logseq/logseq/issues/10031
+I will become a logseq maintainer and attempt to fix it.
+Thanks for the report!
+:wink:

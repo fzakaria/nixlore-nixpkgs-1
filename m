@@ -1,38 +1,41 @@
 From: "sohalt" <sohalt@sohalt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bbin: 0.1.5 -> 0.2.1
-Date: Wed, 01 Nov 2023 13:48:00 +0000
-Message-ID: <264819.patch.86c4da960837@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bbin: add updateScript
+Date: Wed, 01 Nov 2023 13:48:01 +0000
+Message-ID: <264819.patch.3d830355df1f@nixpkgs.nixlore.dev>
 In-Reply-To: <264819@nixpkgs.nixlore.dev>
 References: <264819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264819/commits/86c4da960837e34a6b39f76896b9082130638060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264819/commits/3d830355df1f901df12ac5c534649f78b8fd7579
 X-GitHub-Login: Sohalt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/bbin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/bbin/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/development/tools/bbin/default.nix b/pkgs/development/tools/bbin/default.nix
-index 3bbece578ab4..9354134d3b88 100644
+index 9354134d3b88..ab8638e5033c 100644
 --- a/pkgs/development/tools/bbin/default.nix
 +++ b/pkgs/development/tools/bbin/default.nix
-@@ -7,13 +7,13 @@
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenvNoCC
+ , fetchFromGitHub
++, gitUpdater
+ , makeWrapper
+ , babashka-unwrapped
+ }:
+@@ -33,6 +34,10 @@ stdenvNoCC.mkDerivation rec {
+     runHook postInstall
+   '';
  
- stdenvNoCC.mkDerivation rec {
-   pname = "bbin";
--  version = "0.1.5";
-+  version = "0.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "babashka";
-     repo = "bbin";
-     rev = "v${version}";
--    sha256 = "sha256-5hohAr6a8C9jPwhQi3E66onSa6+P9plS939fQM/fl9Q=";
-+    sha256 = "sha256-mF8+Fm1vwLUw5l2PqV+vFFlr6y2JpKBwc+J3PdKQ6Fo=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
++  passthru = {
++    updateScript = gitUpdater { rev-prefix = "v"; };
++  };
++
+   meta = with lib; {
+     homepage = "https://github.com/babashka/bbin";
+     description = "Install any Babashka script or project with one command";

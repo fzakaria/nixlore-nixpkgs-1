@@ -1,67 +1,47 @@
-From: "Mikolaj Bajtkiewicz" <mikolaj.bajtkiewicz@tutanota.de>
+From: "head-gardener" <head-gardener@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] buuf-icon-theme: init at 3.45
-Date: Wed, 01 Nov 2023 19:01:34 +0000
-Message-ID: <264867.patch.072c69cc22f8@nixpkgs.nixlore.dev>
-In-Reply-To: <264867@nixpkgs.nixlore.dev>
-References: <264867@nixpkgs.nixlore.dev>
+Subject: flowblade-2.10.0.4 built with mlt-7.20 doesn't start
+Date: Wed, 01 Nov 2023 19:03:02 +0000
+Message-ID: <264868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264867/commits/072c69cc22f8ef22fa2a0655e09933566d671352
-X-GitHub-Login: sk4rd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264868
+X-GitHub-Login: head-gardener
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/icons/buuf-icon-theme/default.nix | 28 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/data/icons/buuf-icon-theme/default.nix
+```
+FLOWBLADE MOVIE EDITOR 2.10.0.4
+-------------------------------
+Launch script dir: /nix/store/kddzdraycracw4r0q4qva1yvhxclznq7-flowblade-2.10.0.4/flowblade
+Running from filesystem...
+MLT found, version: 7.20.0
+numpy version: 1.25.2
+Application version: 2.10.0
+OS: NixOS 23.05 (Stoat)
+Python 3.11.5 (main, Aug 24 2023, 12:23:19) [GCC 12.3.0]
+GTK+ version: 3.24.38
+...
+restacking compositors!
+Adding full track compositors DONE
+G'MIC found
+Player initialized with profile:  HD 1080p 30 fps
+Selected color NOT detected
+BG color detected
+[mlt_producer 0x2238330] <playlist>
+    Playlist can not create blank producer without profile
+[mlt_producer 0x2238330] <playlist>
+    Playlist can not create blank producer without profile
+fish: Job 1, 'flowblade' terminated by signal SIGSEGV (Address boundary error)
+```
+`flowblade-2.10.0.2`, installed from unstable doesn't start. `2.10.0.2` from 5a86504, which ships `mlt-7.16.0`, runs fine.
 
-diff --git a/pkgs/data/icons/buuf-icon-theme/default.nix b/pkgs/data/icons/buuf-icon-theme/default.nix
-new file mode 100644
-index 000000000000..4c7ad9ecd03e
---- /dev/null
-+++ b/pkgs/data/icons/buuf-icon-theme/default.nix
-@@ -0,0 +1,28 @@
-+{ lib, stdenvNoCC, fetchzip }:
-+
-+stdenvNoCC.mkDerivation {
-+  pname = "buuf-icon-theme";
-+  version = "3.45";
-+
-+  src = fetchzip {
-+    url = "http://buuficontheme.free.fr/buuf3.45.tar.xz";
-+    hash = "sha256-TrUHW3W4fMR8esirEenKxV+cxnzjC5U0raPfutear+g=";
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/icons/
-+    cp -r . $out/share/icons/buuf-icon-theme
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "A whimsical and unique icon theme adapted for Gnome";
-+    homepage = "http://buuficontheme.free.fr/";
-+    platforms = platforms.all;
-+    license = licenses.cc-by-nc-sa-25;
-+    maintainers = with maintainers; [ sk4rd ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f0fe2f5436b7..6d66b7c3b9de 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -29076,6 +29076,8 @@ with pkgs;
- 
-   arc-theme = callPackage ../data/themes/arc { };
- 
-+  buuf-icon-theme = callPackage ../data/icons/buuf-icon-theme { };
-+
-   arkpandora_ttf = callPackage ../data/fonts/arkpandora { };
- 
-   aurulent-sans = callPackage ../data/fonts/aurulent-sans { };
+This issue has recently been reported [on arch forums](https://bbs.archlinux.org/viewtopic.php?id=289742) and [project's issues](https://github.com/jliljebl/flowblade/issues/1129).
+
+I'm fairly new to Nix, but my assumption is that `mlt` should be a runtime dependency of `flowblade`, since the script imports `mlt7` at runtime. Does that mean `flowblade` should be a referrer of `mlt`? Because it isn't. On that note, `gmic` is basically a runtime dependency - mostly unusable on stable due to gmic's command rework. Wish `flowblade` had it's dependencies pinned, since they are quite specific for the two mentioned packages.
+Edit: the mlt referrer digression turns out to be incorrect, but pinning still bothers me.
+
+@polygon
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/264868

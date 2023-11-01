@@ -1,72 +1,42 @@
-From: "mhwombat" <mhwombat@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix-channel: fix subscribing to default channel
-Date: Wed, 01 Nov 2023 14:25:17 +0000
-Message-ID: <264608.c1789051382@nixpkgs.nixlore.dev>
-In-Reply-To: <264608@nixpkgs.nixlore.dev>
-References: <264608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fava: 1.26.1 -> 1.26.2
+Date: Wed, 01 Nov 2023 14:29:43 +0000
+Message-ID: <264826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264608#issuecomment-1789051382
-X-GitHub-Login: mhwombat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264826
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that the PR has been merged, I have a new symptom that I think is related. I did the fix:
-```
-sudo nix-channel --remove nixos && sudo nix-channel --remove \"
-sudo nix-channel --add https://channels.nixos.org/nixos-unstable nixos
-```
-So now I have:
-```
-✦ ❯ sudo nix-channel --list
-nixos https://channels.nixos.org/nixos-unstable
-```
-But when I rebuild, I get this error:
-```
-✦ ❯ sudo nixos-rebuild switch --upgrade
-[sudo] password for amy: 
-warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels/nixos' does not exist, ignoring
-error:
-       … <borked>
+## Description of changes
+https://github.com/beancount/fava/releases/tag/v1.26.2
 
-         at «none»:0: (source not available)
+Upstream has recently introduced a constraint in setuptools_scm, requiring a version of 8.0 or higher. Currently, Nixpkgs offers only version 7.1.0. Consequently, we need to remove this constraint in order to ensure a successful build.
 
-       … while calling the 'import' builtin
+## Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-         at «string»:1:6:
-
-            1| with import <nixpkgs/nixos> {}; config.system.build.nixos-rebuild
-             |      ^
-
-       (stack trace truncated; use '--show-trace' to show the full trace)
-
-       error: file 'nixpkgs/nixos' was not found in the Nix search path (add it using $NIX_PATH or -I)
-
-       at «none»:0: (source not available)
-building Nix...
-warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels/nixos' does not exist, ignoring
-error: file 'nixpkgs/nixos' was not found in the Nix search path (add it using $NIX_PATH or -I)
-
-       at «none»:0: (source not available)
-warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels/nixos' does not exist, ignoring
-error: file 'nixpkgs' was not found in the Nix search path (add it using $NIX_PATH or -I)
-
-       at «none»:0: (source not available)
-warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels/nixos' does not exist, ignoring
-error: file 'nixpkgs/nixos/modules/installer/tools/nix-fallback-paths.nix' was not found in the Nix search path (add it using $NIX_PATH or -I)
-
-       at «none»:0: (source not available)
-/tmp/nixos-rebuild.86Fpgf/nix
-warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels/nixos' does not exist, ignoring
-error: file 'nixpkgs' was not found in the Nix search path (add it using $NIX_PATH or -I)
-
-       at «none»:0: (source not available)
-building the system configuration...
-warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels/nixos' does not exist, ignoring
-error: file 'nixpkgs/nixos' was not found in the Nix search path (add it using $NIX_PATH or -I)
-
-       at «none»:0: (source not available)
-
-nixos on  main [!?] took 3s 
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/264826
+base-commit: d64dbf725396bd6c2371de5b5e3683a626cb7e45

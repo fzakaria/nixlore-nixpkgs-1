@@ -1,44 +1,38 @@
-From: "mrtnvgr" <mrtnvgr@users.noreply.github.com>
+From: "mrtnvgr" <root@unixis.fun>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] celeste-classic: init at unstable-2020-12-08
-Date: Wed, 01 Nov 2023 03:17:44 +0000
-Message-ID: <264717@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add mrtnvgr
+Date: Wed, 01 Nov 2023 03:17:45 +0000
+Message-ID: <264717.patch.6a0d5a8384fd@nixpkgs.nixlore.dev>
+In-Reply-To: <264717@nixpkgs.nixlore.dev>
+References: <264717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264717/commits/6a0d5a8384fd520790e83d03d156be58917e54ed
 X-GitHub-Login: mrtnvgr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR adds [celeste-classic](https://celesteclassic.github.io/) game with optional support for Practice Mod.
-
-NOTE: requires [this](https://github.com/NixOS/nixpkgs/pull/258963/commits/b5f97b03a312d72bc19da535a504f25db481139e) commit
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit b5f97b03a312d72bc19da535a504f25db481139e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264717
-base-commit: 356764f2766f62e8a8184278402401ec4961340b
+ maintainers/maintainer-list.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 343b75f6c0e2..590c1b0f24ee 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12116,6 +12116,14 @@
+     github = "MrTarantoga";
+     githubId = 53876219;
+   };
++  mrtnvgr = {
++    name = "Egor Martynov";
++    github = "mrtnvgr";
++    githubId = 48406064;
++    keys = [{
++      fingerprint = "6FAD DB43 D5A5 FE52 6835  0943 5B33 79E9 81EF 48B1";
++    }];
++  };
+   mrVanDalo = {
+     email = "contact@ingolf-wagner.de";
+     github = "mrVanDalo";

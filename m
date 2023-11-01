@@ -1,45 +1,56 @@
-From: "whiteley" <whiteley@users.noreply.github.com>
+From: "Matt Whiteley" <mwhiteley@fastly.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] simde: init at 0.7.6
-Date: Wed, 01 Nov 2023 00:45:16 +0000
-Message-ID: <264701@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] simde: init at 0.7.6
+Date: Wed, 01 Nov 2023 00:45:17 +0000
+Message-ID: <264701.patch.15f640cc9eff@nixpkgs.nixlore.dev>
+In-Reply-To: <264701@nixpkgs.nixlore.dev>
+References: <264701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264701/commits/15f640cc9eff7bba35b92d519e1d00b758cfa211
 X-GitHub-Login: whiteley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-SIMDe is a header-only library with implementations of SIMD instruction sets for systems which don't natively support them.
-https://simd-everywhere.github.io
-
-I looked around a bit in nixpkgs for something similar since I wasn't sure what all should be done here. For example, is it preferred to set `dontConfigure`, `dontBuild`, etc to `true` to be explicit or accept the fact that the tooling correctly skips those phases? The [fedora spec](https://src.fedoraproject.org/rpms/simde/blob/rawhide/f/simde.spec) does some checks around making sure all the copied files are `*.h`. I'm happy to do add more here if someone has suggestions.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264701
-base-commit: 9a7ca05d018d48f0d95d2aecc92d0c2912bd4c21
+ pkgs/by-name/si/simde/package.nix | 31 +++++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+ create mode 100644 pkgs/by-name/si/simde/package.nix
+
+diff --git a/pkgs/by-name/si/simde/package.nix b/pkgs/by-name/si/simde/package.nix
+new file mode 100644
+index 000000000000..686fed8182a9
+--- /dev/null
++++ b/pkgs/by-name/si/simde/package.nix
+@@ -0,0 +1,31 @@
++{ stdenv, lib, fetchFromGitHub }:
++
++stdenv.mkDerivation rec {
++  pname = "simde";
++  version = "0.7.6";
++
++  src = fetchFromGitHub {
++    owner = "simd-everywhere";
++    repo = "simde";
++    rev = "v${version}";
++    hash = "sha256-pj+zaD5o9XYkTavezcQFzM6ao0IdQP1zjP9L4vcCyEY=";
++  };
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/include
++    cp -a ${pname} $out/include
++
++    install -Dt $out/share/doc/${pname} README.md
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    homepage = "https://simd-everywhere.github.io";
++    description = "Implementations of SIMD instruction sets for systems which don't natively support them.";
++    license = with licenses; [mit];
++    platforms = platforms.unix;
++  };
++}

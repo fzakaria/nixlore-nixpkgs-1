@@ -1,39 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hughobrien" <hughobrien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.enlighten: 1.12.0 -> 1.12.2
-Date: Tue, 31 Oct 2023 23:49:08 +0000
-Message-ID: <264695.patch.52b417d02dbd@nixpkgs.nixlore.dev>
-In-Reply-To: <264695@nixpkgs.nixlore.dev>
-References: <264695@nixpkgs.nixlore.dev>
+Subject: Restic: Service assumes --files-from is in use.
+Date: Wed, 01 Nov 2023 00:05:55 +0000
+Message-ID: <264696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264695/commits/52b417d02dbdc468916201531a487fcb82ac22e8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264696
+X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/enlighten/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/enlighten/default.nix b/pkgs/development/python-modules/enlighten/default.nix
-index 76ff49c6a4c0..af24162ada3e 100644
---- a/pkgs/development/python-modules/enlighten/default.nix
-+++ b/pkgs/development/python-modules/enlighten/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "enlighten";
--  version = "1.12.0";
-+  version = "1.12.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-a4r20HG13gUBOjjoDhaHJtxv+yhY3oF/d+QV+Fss6Bk=";
-+    hash = "sha256-jAn2VxEZdGzuZ3bL9OfASkjoiPTMrm2zd6WHZ0HwiZ8=";
-   };
- 
-   propagatedBuildInputs = [
+Recent changes to the nixos/modules/services/backup/restic.nix assume the presence of the `--files-from` list even when it is not in use (it defaults to null). This prevents the service from running.
+
+Problem line: https://github.com/NixOS/nixpkgs/blob/26ad83bc7bf6cf3c3c7ac0a2240825680b87513f/nixos/modules/services/backup/restic.nix#L338
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Create  a backup service without the 'dynamicFilesFrom' option
+2. Observe that `--files-from=` is included in the service's ExecStart
+3. Observe service failing due to `no such file or directory` error
+
+### Expected behavior
+Argument should not be passed if `dynamicFilesFrom` is not in use
+
+### Screenshots
+
+### Additional context
+
+### Notify maintainers
+
+@i077 @mbrgm @dotlambda
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.5.9, NixOS, 23.11 (Tapir), 23.11.20231029.0cbe9f6`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.1`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/264696

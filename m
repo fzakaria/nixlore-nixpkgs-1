@@ -1,31 +1,27 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "whiteley" <whiteley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unimatrix: init at unstable-2023-04-25
-Date: Wed, 01 Nov 2023 03:42:39 +0000
-Message-ID: <264716.rc1378362656@nixpkgs.nixlore.dev>
-In-Reply-To: <264716.patch.861c59269ad7@nixpkgs.nixlore.dev>
-References: <264716@nixpkgs.nixlore.dev> <264716.patch.861c59269ad7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] simde: init at 0.7.6
+Date: Wed, 01 Nov 2023 03:43:00 +0000
+Message-ID: <264701.rc1378362763@nixpkgs.nixlore.dev>
+In-Reply-To: <264701.rc1378306055@nixpkgs.nixlore.dev>
+References: <264701@nixpkgs.nixlore.dev> <264701.rc1378306055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264716#discussion_r1378362656
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264701#discussion_r1378362763
+X-GitHub-Login: whiteley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/un/unimatrix/package.nix b/pkgs/by-name/un/unimatrix/package.nix
-> @@ -0,0 +1,33 @@
+> diff --git a/pkgs/by-name/si/simde/package.nix b/pkgs/by-name/si/simde/package.nix
+> @@ -0,0 +1,31 @@
 > [...]
-> +  nativeBuildInputs = [
-> +    python3.pkgs.setuptools-scm
-> +    python3.pkgs.pip
-> +    git
-> +  ];
 > +
-> +  meta = with lib; {
-> +    description = "Python script to simulate the display from \"The Matrix\" in terminal.";
+> +    mkdir -p $out/include
+> +    cp -a ${pname} $out/include
+> +
+> +    install -Dt $out/share/doc/${pname} README.md
+> +
+> +    runHook postInstall
+> +  '';
 
-Let's avoid the escaped quotes 
-
-```suggestion
-    description = ''Python script to simulate the display from "The Matrix" in terminal'';
-```
+Honestly, I'm not that familar with meson and I didn't see a `Makefile` or similar and combined with the fedora spec file manually copying the files I assumed that was the most straightforward path. Thanks for the suggestion it bundled up nicely.

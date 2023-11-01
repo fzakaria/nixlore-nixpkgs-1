@@ -1,60 +1,57 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] electron_27-bin: init at 27.0.0
-Date: Wed, 01 Nov 2023 10:49:38 +0000
-Message-ID: <264785.patch.56a201395418@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] freetube: use electron_27 instead of electron_22
+Date: Wed, 01 Nov 2023 10:49:39 +0000
+Message-ID: <264785.patch.54cbb5e75896@nixpkgs.nixlore.dev>
 In-Reply-To: <264785@nixpkgs.nixlore.dev>
 References: <264785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264785/commits/56a201395418ee1f9b5ed64778b5cd87c3151d8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264785/commits/54cbb5e75896254cf1fbee0db0b10529a0b80382
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 46e2044bf501d38a2ef63f35ccd865b58fff74f7)
----
- pkgs/development/tools/electron/binary/default.nix | 9 +++++++++
- pkgs/top-level/all-packages.nix                    | 4 +++-
- 2 files changed, 12 insertions(+), 1 deletion(-)
+Upstream freetube-19.1 uses electron-27, so match that.
 
-diff --git a/pkgs/development/tools/electron/binary/default.nix b/pkgs/development/tools/electron/binary/default.nix
-index ab4b2accf3ab..42fccd4b87db 100644
---- a/pkgs/development/tools/electron/binary/default.nix
-+++ b/pkgs/development/tools/electron/binary/default.nix
-@@ -195,4 +195,13 @@ rec {
-     aarch64-darwin = "97cb2d00d06f331b4c028fa96373abdd7b5a71c2aa31b56cdf67d391f889f384";
-     headers = "00r11n0i0j7brkjbb8b0b4df6kgkwdplic4l50y9l4a7sbg6i43m";
+This fixes the issue that electron_22 is marked as insecure and results
+in eval error by default. And with e.g. the default electron in the
+stable branch (electron_26) we hit
+https://github.com/FreeTubeApp/FreeTube/issues/3953 ("App turns entirely
+white a few moments after startup on wayland-WM-only-setups").
+
+This patch is only for the stable branch, as unstable has electron_27 as
+default and unpinned electron in freetube.
+---
+ pkgs/applications/video/freetube/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/video/freetube/default.nix b/pkgs/applications/video/freetube/default.nix
+index 75f3cc910953..14d39184706a 100644
+--- a/pkgs/applications/video/freetube/default.nix
++++ b/pkgs/applications/video/freetube/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, appimageTools, makeWrapper, electron_22 }:
++{ stdenv, lib, fetchurl, appimageTools, makeWrapper, electron_27 }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "freetube";
+@@ -35,9 +35,8 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
+-  # Electron version is set to 22 in order to match upstream
+   postFixup = ''
+-    makeWrapper ${electron_22}/bin/electron $out/bin/${pname} \
++    makeWrapper ${electron_27}/bin/electron $out/bin/${pname} \
+       --add-flags $out/share/${pname}/resources/app.asar
+   '';
+ 
+@@ -46,6 +45,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://freetubeapp.io/";
+     license = licenses.agpl3Only;
+     maintainers = with maintainers; [ ryneeverett alyaeanyx ];
+-    inherit (electron_22.meta) platforms;
++    inherit (electron_27.meta) platforms;
    };
-+
-+  electron_27-bin = mkElectron "27.0.0" {
-+    armv7l-linux = "81070012b0abbd763c59301044585be7a0f0092d80f9a8507744720e267dae2e";
-+    aarch64-linux = "202c5c6817081739e7bf15127c17c84ce2e553457c69a17557dec0928d40f354";
-+    x86_64-linux = "6c31e5733513c86eb5bb30169800bba5de8a055baadd9e0a5d153ea8fd2324ae";
-+    x86_64-darwin = "8c2b944f3949265526410704ecd925c85ebb20d61f5c739081336bd1d29bd083";
-+    aarch64-darwin = "2fc319c53f6dc61e2e424d46712caead7022b5124c9674f3b15b45c556dd0623";
-+    headers = "1pb8xhaarkmgss00ap4jbf693i03z4mwh5ilpkz6dsg1b9fka84q";
-+  };
  }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d2706fde43ca..6cc8e3e26e53 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17766,7 +17766,8 @@ with pkgs;
-     electron_23-bin
-     electron_24-bin
-     electron_25-bin
--    electron_26-bin;
-+    electron_26-bin
-+    electron_27-bin;
- 
-   electron = electron-bin;
-   electron_9 = electron_9-bin;
-@@ -17787,6 +17788,7 @@ with pkgs;
-   electron_24 = electron_24-bin;
-   electron_25 = electron_25-bin;
-   electron_26 = electron_26-bin;
-+  electron_27 = electron_27-bin;
- 
-   autobuild = callPackage ../development/tools/misc/autobuild { };
- 

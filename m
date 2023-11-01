@@ -1,59 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.casbin: 1.32.0 -> 1.33.0
-Date: Wed, 01 Nov 2023 17:45:28 +0000
-Message-ID: <264855.patch.fe2d872327d7@nixpkgs.nixlore.dev>
-In-Reply-To: <264855@nixpkgs.nixlore.dev>
-References: <264855@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.bleach: 6.0.0 -> 6.1.0
+Date: Wed, 01 Nov 2023 17:45:39 +0000
+Message-ID: <264856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264855/commits/fe2d872327d7b171fc9f2f757c09e8466a6f37f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264856
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/casbin/pycasbin/compare/refs/tags/v1.32.0...v1.33.0
+## Description of changes
 
-Changelog: https://github.com/casbin/pycasbin/blob/v1.33.0/CHANGELOG.md
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/casbin/default.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/python-modules/casbin/default.nix b/pkgs/development/python-modules/casbin/default.nix
-index 91f8b98a191b..3583f0e5544e 100644
---- a/pkgs/development/python-modules/casbin/default.nix
-+++ b/pkgs/development/python-modules/casbin/default.nix
-@@ -3,24 +3,29 @@
- , fetchFromGitHub
- , pytestCheckHook
- , pythonOlder
-+, setuptools
- , simpleeval
- , wcmatch
- }:
- 
- buildPythonPackage rec {
-   pname = "casbin";
--  version = "1.32.0";
--  format = "setuptools";
-+  version = "1.33.0";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
--    owner = pname;
-+    owner = "casbin";
-     repo = "pycasbin";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-voabnGdtYci6rV5aLSdEAD3sWEva1tjJSm0EwpjdTj8=";
-+    hash = "sha256-/0yYU33zMtC6Pjm4yyQNavMDoI+5uC2zZci5IL/EY7Q=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     simpleeval
-     wcmatch
+GitHub: https://github.com/NixOS/nixpkgs/pull/264856
+base-commit: 10e860ea3be494f043adff47658a411be46fe25d

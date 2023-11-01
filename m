@@ -1,15 +1,22 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] act: 0.2.52 -> 0.2.53
-Date: Wed, 01 Nov 2023 17:52:38 +0000
-Message-ID: <264782.merged.1698861158@nixpkgs.nixlore.dev>
-In-Reply-To: <264782@nixpkgs.nixlore.dev>
-References: <264782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.casbin: 1.32.0 -> 1.33.0
+Date: Wed, 01 Nov 2023 17:53:49 +0000
+Message-ID: <264855.c1789400477@nixpkgs.nixlore.dev>
+In-Reply-To: <264855@nixpkgs.nixlore.dev>
+References: <264855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264782
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264855#issuecomment-1789400477
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b6bb56d412fec32860dbd35310a622f84119f5f.
+Result of `nixpkgs-review pr 264855` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.casbin
+- python310Packages.casbin.dist
+- python311Packages.casbin
+- python311Packages.casbin.dist

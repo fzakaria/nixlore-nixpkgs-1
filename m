@@ -1,22 +1,36 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python311Packages.jinja2-pluralize: rename from jinja2_pluralize
-Date: Wed, 01 Nov 2023 09:35:34 +0000
-Message-ID: <264721.rc1378577634@nixpkgs.nixlore.dev>
-In-Reply-To: <264721.rc1378574184@nixpkgs.nixlore.dev>
-References: <264721@nixpkgs.nixlore.dev> <264721.rc1378574184@nixpkgs.nixlore.dev>
+Date: Wed, 01 Nov 2023 09:37:54 +0000
+Message-ID: <264721.r1707865996@nixpkgs.nixlore.dev>
+In-Reply-To: <264721@nixpkgs.nixlore.dev>
+References: <264721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264721#discussion_r1378577634
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264721#pullrequestreview-1707865996
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-> @@ -203,6 +203,7 @@ mapAliases ({
->    jaraco_text = jaraco-text; # added 2023-07-14
->    jaraco_stream = jaraco-stream; # added 2023-07-14
->    JayDeBeApi = jaydebeapi; # added 2023-02-19
-> +  jinja2_pluralize = jinja2-pluralize; # added 2023-11-1
+Approved.
 
-eagle eye, thanks
+Result of `nixpkgs-review pr 264721` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  14 packages built:
+
+- python310Packages.diff-cover
+- python310Packages.diff-cover.dist
+- python310Packages.jinja2-pluralize
+- python310Packages.jinja2-pluralize.dist
+- python310Packages.pipdeptree
+- python310Packages.pipdeptree.dist
+- python311Packages.diff-cover
+- python311Packages.diff-cover.dist
+- python311Packages.jinja2-pluralize
+- python311Packages.jinja2-pluralize.dist
+- python311Packages.pipdeptree
+- python311Packages.pipdeptree.dist
+- sqlfluff
+- sqlfluff.dist
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

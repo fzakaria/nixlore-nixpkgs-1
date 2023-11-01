@@ -1,25 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.awscrt: 0.19.3 -> 0.19.7
-Date: Wed, 01 Nov 2023 18:52:04 +0000
-Message-ID: <264851.c1789481516@nixpkgs.nixlore.dev>
-In-Reply-To: <264851@nixpkgs.nixlore.dev>
-References: <264851@nixpkgs.nixlore.dev>
+Subject: Re: Firefox: make KDE File Dialog default on KDE ISO and installation
+Date: Wed, 01 Nov 2023 18:53:27 +0000
+Message-ID: <264806.c1789483220@nixpkgs.nixlore.dev>
+In-Reply-To: <264806@nixpkgs.nixlore.dev>
+References: <264806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264851#issuecomment-1789481516
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264806#issuecomment-1789483220
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 264851` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  7 packages built:
-
-- awscli2
-- awscli2.dist
-- liquidsoap
-- python310Packages.awscrt
-- python310Packages.awscrt.dist
-- python311Packages.awscrt
-- python311Packages.awscrt.dist
+No, not security related issues. "The sandbox" here is Flatpak, where accessing files _without_ portals is impossible.

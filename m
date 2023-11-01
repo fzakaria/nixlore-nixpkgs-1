@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fstar: 2023.04.25 -> 2023.09.03
-Date: Wed, 01 Nov 2023 12:52:10 +0000
-Message-ID: <264479.merged.1698843130@nixpkgs.nixlore.dev>
-In-Reply-To: <264479@nixpkgs.nixlore.dev>
-References: <264479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.mastodon-py: 1.8.1 -> unstable-2023-06-24 (fixes build)
+Date: Wed, 01 Nov 2023 13:01:50 +0000
+Message-ID: <264528.merged.1698843710@nixpkgs.nixlore.dev>
+In-Reply-To: <264528@nixpkgs.nixlore.dev>
+References: <264528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264479
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264528
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e82c3910987c224a6f4cdd446bcb9c046abaec16.
+Merged into master as 9750e40bd2f63d5a039f7adf4ff8b11c9b649b3b.

@@ -1,33 +1,29 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libbladeRF: fix build with clang 16
-Date: Wed, 01 Nov 2023 00:16:41 +0000
-Message-ID: <264697.patch.75e44d561940@nixpkgs.nixlore.dev>
-In-Reply-To: <264697@nixpkgs.nixlore.dev>
-References: <264697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ntpd-rs: 0.3.7 -> 1.1.0, add module & test
+Date: Wed, 01 Nov 2023 00:17:28 +0000
+Message-ID: <264593.rc1378276239@nixpkgs.nixlore.dev>
+In-Reply-To: <264593.patch.9707745cf8af@nixpkgs.nixlore.dev>
+References: <264593@nixpkgs.nixlore.dev> <264593.patch.9707745cf8af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264697/commits/75e44d561940ee3ef9c91741203e329259743d9c
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264593#discussion_r1378276239
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libbladeRF/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/nixos/modules/services/networking/ntp/ntpd-rs.nix b/nixos/modules/services/networking/ntp/ntpd-rs.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +  options.services.ntpd-rs = {
+> +    enable = lib.mkEnableOption "Network Time Service (ntpd-rs)";
+> +    metrics.enable = lib.mkEnableOption "ntpd-rs Prometheus Metrics Exporter";
+> +    useNetworkingTimeServers = lib.mkOption {
+> +      type = lib.types.bool;
+> +      default = true;
+> +      description = lib.mdDoc ''
+> +        Use source time servers from NixOS option networking.timeServers in config.
 
-diff --git a/pkgs/development/libraries/libbladeRF/default.nix b/pkgs/development/libraries/libbladeRF/default.nix
-index 937937ae8260..ce570b76bc08 100644
---- a/pkgs/development/libraries/libbladeRF/default.nix
-+++ b/pkgs/development/libraries/libbladeRF/default.nix
-@@ -35,6 +35,10 @@ stdenv.mkDerivation rec {
-     "-DBLADERF_GROUP=bladerf"
-   ];
- 
-+  env = lib.optionalAttrs stdenv.cc.isClang {
-+    NIX_CFLAGS_COMPILE = "-Wno-error=unused-but-set-variable";
-+  };
-+
-   hardeningDisable = [ "fortify" ];
- 
-   meta = with lib; {
+```suggestion
+        Use source time servers from {var}`networking.timeServers` in config.
+```

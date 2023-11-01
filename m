@@ -1,44 +1,98 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "Ivan Mincik" <ivan.mincik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qgis: 3.32.3 -> 3.34.0
-Date: Wed, 01 Nov 2023 19:10:45 +0000
-Message-ID: <264871@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qgis: 3.32.3 -> 3.34.0
+Date: Wed, 01 Nov 2023 19:10:46 +0000
+Message-ID: <264871.patch.f495f2355407@nixpkgs.nixlore.dev>
+In-Reply-To: <264871@nixpkgs.nixlore.dev>
+References: <264871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264871/commits/f495f235540757b21deeb702e9305dcbc5439889
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Co-authored-by: timlinux
 
-Update QGIS to the latest version.
-
-Changelog: https://changelog.qgis.org/en/qgis/version/3.34/
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+closes: #264482
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264871
-base-commit: 747e3067461e130d9540c6a284b4e5c33fc0dde7
+ pkgs/applications/gis/qgis/unwrapped.nix | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/gis/qgis/unwrapped.nix b/pkgs/applications/gis/qgis/unwrapped.nix
+index 8d01ce5f7a52..3faf4d304a5f 100644
+--- a/pkgs/applications/gis/qgis/unwrapped.nix
++++ b/pkgs/applications/gis/qgis/unwrapped.nix
+@@ -1,6 +1,5 @@
+ { lib
+ , fetchFromGitHub
+-, fetchpatch
+ , makeWrapper
+ , mkDerivation
+ , substituteAll
+@@ -12,6 +11,7 @@
+ 
+ , bison
+ , cmake
++, draco
+ , exiv2
+ , fcgi
+ , flex
+@@ -64,8 +64,8 @@ let
+     owslib
+     psycopg2
+     pygments
+-    pyqt-builder
+     pyqt5
++    pyqt-builder
+     python-dateutil
+     pytz
+     pyyaml
+@@ -77,14 +77,14 @@ let
+     urllib3
+   ];
+ in mkDerivation rec {
+-  version = "3.32.3";
++  version = "3.34.0";
+   pname = "qgis-unwrapped";
+ 
+   src = fetchFromGitHub {
+     owner = "qgis";
+     repo = "QGIS";
+     rev = "final-${lib.replaceStrings [ "." ] [ "_" ] version}";
+-    hash = "sha256-ge5ne22sDLKbrJk2vYQxpu3iRXSoOk9924c/RdtD3Nc=";
++    hash = "sha256-+Yzp8kfd7cfxTwsrxRo+6uS+2Aj4HfKA2E8hSf7htsU=";
+   };
+ 
+   passthru = {
+@@ -104,6 +104,7 @@ in mkDerivation rec {
+   ];
+ 
+   buildInputs = [
++    draco
+     exiv2
+     fcgi
+     geos
+@@ -142,11 +143,6 @@ in mkDerivation rec {
+       pyQt5PackageDir = "${py.pkgs.pyqt5}/${py.pkgs.python.sitePackages}";
+       qsciPackageDir = "${py.pkgs.qscintilla-qt5}/${py.pkgs.python.sitePackages}";
+     })
+-    (fetchpatch {
+-      name = "exiv2-0.28.patch";
+-      url = "https://github.com/qgis/QGIS/commit/32f5418fc4f7bb2ee986dee1824ff2989c113a94.patch";
+-      hash = "sha256-zWyf+kLro4ZyUJLX/nDjY0nLneTaI1DxHvRsvwoWq14=";
+-    })
+   ];
+ 
+   # Add path to Qt platform plugins
+@@ -156,8 +152,9 @@ in mkDerivation rec {
+   '';
+ 
+   cmakeFlags = [
++    "-DCMAKE_BUILD_TYPE=Release"
+     "-DWITH_3D=True"
+-    "-DWITH_PDAL=TRUE"
++    "-DWITH_PDAL=True"
+     "-DENABLE_TESTS=False"
+   ] ++ lib.optional (!withWebKit) "-DWITH_QTWEBKIT=OFF"
+     ++ lib.optional withGrass (let

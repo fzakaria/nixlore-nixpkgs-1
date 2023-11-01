@@ -1,17 +1,20 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ntpd-rs: 0.3.7 -> 1.1.0, add module & test
-Date: Wed, 01 Nov 2023 00:51:05 +0000
-Message-ID: <264593.r1707402889@nixpkgs.nixlore.dev>
-In-Reply-To: <264593@nixpkgs.nixlore.dev>
-References: <264593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.05] mosquitto: 2.0.17 -> 2.0.18
+Date: Wed, 01 Nov 2023 01:01:23 +0000
+Message-ID: <264702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264593#pullrequestreview-1707402889
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264702
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Bot-based backport to `release-23.05`, triggered by a label in #256051.
 
-Seems cool! Here are a few comments.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/264702
+base-commit: 864814c092a7b9965104ce0b6639dc986350050b

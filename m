@@ -1,46 +1,44 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pandas: fix build on 32-bit platforms
-Date: Wed, 01 Nov 2023 13:25:05 +0000
-Message-ID: <264813@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pandas: fix build on 32-bit platforms
+Date: Wed, 01 Nov 2023 13:25:06 +0000
+Message-ID: <264813.patch.2a3aff2620ec@nixpkgs.nixlore.dev>
+In-Reply-To: <264813@nixpkgs.nixlore.dev>
+References: <264813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264813/commits/2a3aff2620ec165364d93ae6341e0c067c90223d
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-pandas is required to build inscape which is required to build noto-fonts-emoji on armv7l-linux
-
-Upstream issue: https://github.com/pandas-dev/pandas/issues/55789
-
-## Things done
-
-- Built on platform(s)
-  - [X] armv7l-linux (native)
-  - [X] i686-linux
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264813
-base-commit: 747e3067461e130d9540c6a284b4e5c33fc0dde7
+ pkgs/development/python-modules/pandas/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pandas/default.nix b/pkgs/development/python-modules/pandas/default.nix
+index 147366a2c514..d044c76ae8d3 100644
+--- a/pkgs/development/python-modules/pandas/default.nix
++++ b/pkgs/development/python-modules/pandas/default.nix
+@@ -227,6 +227,9 @@ buildPythonPackage rec {
+     "test_binops"
+     # These tests are unreliable on aarch64-darwin. See https://github.com/pandas-dev/pandas/issues/38921.
+     "test_rolling"
++  ] ++ lib.optional stdenv.is32bit [
++    # https://github.com/pandas-dev/pandas/issues/37398
++    "test_rolling_var_numerical_issues"
+   ];
+ 
+   # Tests have relative paths, and need to reference compiled C extensions
+@@ -251,9 +254,8 @@ buildPythonPackage rec {
+   ];
+ 
+   meta = with lib; {
+-    # https://github.com/pandas-dev/pandas/issues/14866
+-    # pandas devs are no longer testing i686 so safer to assume it's broken
+-    broken = stdenv.isi686;
++    # pandas devs no longer test i686, it's commonly broken
++    # broken = stdenv.isi686;
+     changelog = "https://pandas.pydata.org/docs/whatsnew/index.html";
+     description = "Powerful data structures for data analysis, time series, and statistics";
+     downloadPage = "https://github.com/pandas-dev/pandas";

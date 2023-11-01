@@ -1,24 +1,27 @@
-From: "stephen-huan" <stephen-huan@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mullvad-vpn: use resolvconf if enabled
-Date: Wed, 01 Nov 2023 20:48:37 +0000
-Message-ID: <264521.rc1379317788@nixpkgs.nixlore.dev>
-In-Reply-To: <264521.rc1378479787@nixpkgs.nixlore.dev>
-References: <264521@nixpkgs.nixlore.dev> <264521.rc1378479787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libfprint-2-tod1-elan: init at 0.0.8
+Date: Wed, 01 Nov 2023 20:49:11 +0000
+Message-ID: <264410.rc1379318257@nixpkgs.nixlore.dev>
+In-Reply-To: <264410.rc1379284371@nixpkgs.nixlore.dev>
+References: <264410@nixpkgs.nixlore.dev> <264410.rc1379284371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264521#discussion_r1379317788
-X-GitHub-Login: stephen-huan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264410#discussion_r1379318257
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/mullvad-vpn.nix b/nixos/modules/services/networking/mullvad-vpn.nix
-> @@ -65,6 +65,9 @@ with lib;
->          pkgs.iproute2
->          # Needed for ping
->          "/run/wrappers"
-> +        # See https://github.com/NixOS/nixpkgs/issues/262681
-> +        (mkIf config.networking.resolvconf.enable
-> +          config.networking.resolvconf.package)
+> diff --git a/pkgs/development/libraries/libfprint-2-tod1-elan/default.nix b/pkgs/development/libraries/libfprint-2-tod1-elan/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  passthru.driverPath = "/lib/libfprint-2/tod-1";
+> +
+> +  meta = with lib; {
+> +    description = "Elan(04f3:0c4b) driver module for libfprint-2-tod Touch OEM Driver";
+> +    homepage = "https://support.lenovo.com/us/en/downloads/ds560939-elan-fingerprint-driver-for-ubuntu-2204-thinkpad-e14-gen-4-e15-gen-4";
+> +    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+> +    license = licenses.unfree;
+> +    platforms = platforms.linux;
 
-thanks, updated
+I guess it doesn't matter all that much. I don't think very many people will try to use these drivers for hardware not mentioned in the package description.

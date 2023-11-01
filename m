@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.pysolcast: 1.0.15 -> 2.0.0
-Date: Wed, 01 Nov 2023 08:37:50 +0000
-Message-ID: <264766@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.pysolcast: 1.0.15 -> 2.0.0
+Date: Wed, 01 Nov 2023 08:37:51 +0000
+Message-ID: <264766.patch.6547a841a164@nixpkgs.nixlore.dev>
+In-Reply-To: <264766@nixpkgs.nixlore.dev>
+References: <264766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264766/commits/6547a841a1645dbc16e82ed509d465b8a47f8067
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,32 +15,56 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/mcaulifn/solcast/compare/refs/tags/v1.0.15...v2.0.0
 
 Changelog: https://github.com/mcaulifn/solcast/releases/tag/v2.0.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264766
-base-commit: 463f275c23acc5258c35b732390e83c1dde7c4fd
+ .../python-modules/pysolcast/default.nix        | 17 +++++------------
+ 1 file changed, 5 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pysolcast/default.nix b/pkgs/development/python-modules/pysolcast/default.nix
+index e63ecdc66690..f4121a53e794 100644
+--- a/pkgs/development/python-modules/pysolcast/default.nix
++++ b/pkgs/development/python-modules/pysolcast/default.nix
+@@ -7,13 +7,13 @@
+ , pyyaml
+ , requests
+ , responses
+-, setuptools-scm
++, poetry-core
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pysolcast";
+-  version = "1.0.15";
+-  format = "setuptools";
++  version = "2.0.0";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
+ 
+@@ -21,13 +21,11 @@ buildPythonPackage rec {
+     owner = "mcaulifn";
+     repo = "solcast";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-CvijYl6zSwQ6BrGZPJWp75jAApc2y/7cPdZxMq5AjmI=";
++    hash = "sha256-jLhM47o6LvkPux0kusOrRk4TDS6VLWE0QMEiQxlBCwo=";
+   };
+ 
+-  SETUPTOOLS_SCM_PRETEND_VERSION = version;
+-
+   nativeBuildInputs = [
+-    setuptools-scm
++    poetry-core
+   ];
+ 
+   propagatedBuildInputs = [
+@@ -41,11 +39,6 @@ buildPythonPackage rec {
+     responses
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace setup.cfg \
+-      --replace "pytest-runner" ""
+-  '';
+-
+   pythonImportsCheck = [
+     "pysolcast"
+   ];

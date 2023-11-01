@@ -1,17 +1,17 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "babariviere" <babariviere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocket-casts: 0.6.0 -> 0.7.0
-Date: Wed, 01 Nov 2023 13:41:12 +0000
-Message-ID: <263364.r1708249092@nixpkgs.nixlore.dev>
-In-Reply-To: <263364@nixpkgs.nixlore.dev>
-References: <263364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-compose: 2.21.0 -> 2.23.0
+Date: Wed, 01 Nov 2023 14:15:21 +0000
+Message-ID: <263532.r1708315140@nixpkgs.nixlore.dev>
+In-Reply-To: <263532@nixpkgs.nixlore.dev>
+References: <263532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263364#pullrequestreview-1708249092
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263532#pullrequestreview-1708315140
+X-GitHub-Login: babariviere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Please remove the electron override in [`pkgs/top-level/all-packages.nix`](https://github.com/NixOS/nixpkgs/blob/c781d8d24ab46c61510f88b81177fa849f33448a/pkgs/top-level/all-packages.nix#L6241)
+Reviewed-by: babariviere <babariviere@users.noreply.github.com>

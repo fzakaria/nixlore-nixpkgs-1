@@ -1,15 +1,26 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Jackaed" <Jackaed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.icontract: fix build by bumping dependencies
-Date: Wed, 01 Nov 2023 12:43:19 +0000
-Message-ID: <264801.c1788892416@nixpkgs.nixlore.dev>
-In-Reply-To: <264801@nixpkgs.nixlore.dev>
-References: <264801@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_lapce_0.28_=E2=86=92_030?=
+Date: Wed, 01 Nov 2023 12:47:29 +0000
+Message-ID: <264802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264801#issuecomment-1788892416
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264802
+X-GitHub-Login: Jackaed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python39Packages.pylint
+- Package name: Lapce
+- Latest released version: 0.3.0
+
+- Current version on the unstable channel: 0.2.8
+- Current version on the stable/release channel: 0.2.7
+- [ x ] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@Eliot00
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/264802

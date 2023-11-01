@@ -1,15 +1,15 @@
-From: "fwam" <fwam@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vencord: 1.6.1 -> 1.6.2
-Date: Wed, 01 Nov 2023 13:52:28 +0000
-Message-ID: <264781.c1788994552@nixpkgs.nixlore.dev>
-In-Reply-To: <264781@nixpkgs.nixlore.dev>
-References: <264781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] strace: 6.5 -> 6.6
+Date: Wed, 01 Nov 2023 13:56:12 +0000
+Message-ID: <264800.merged.1698846972@nixpkgs.nixlore.dev>
+In-Reply-To: <264800@nixpkgs.nixlore.dev>
+References: <264800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264781#issuecomment-1788994552
-X-GitHub-Login: fwam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264800
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-btw, shouldn't `vesktop` be added for review?
+Merged into release-23.05 as 01c8900eba0d189c3463b2825b534baa616bec39.

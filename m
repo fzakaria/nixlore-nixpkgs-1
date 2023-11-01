@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "ShalokShalom" <ShalokShalom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uuu: init at 1.5.125
-Date: Wed, 01 Nov 2023 00:29:20 +0000
-Message-ID: <264402.merged.1698798560@nixpkgs.nixlore.dev>
-In-Reply-To: <264402@nixpkgs.nixlore.dev>
-References: <264402@nixpkgs.nixlore.dev>
+Subject: Re: Package request: OpenSUSE patched KDE Firefox
+Date: Wed, 01 Nov 2023 00:47:29 +0000
+Message-ID: <264491.c1788230201@nixpkgs.nixlore.dev>
+In-Reply-To: <264491@nixpkgs.nixlore.dev>
+References: <264491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264402
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264491#issuecomment-1788230201
+X-GitHub-Login: ShalokShalom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a7ca05d018d48f0d95d2aecc92d0c2912bd4c21.
+Yeah, we dont have xdg-desktop-portal(-kde) either.

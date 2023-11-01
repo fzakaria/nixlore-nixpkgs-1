@@ -1,15 +1,15 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] syncat: init at 3.5.0
-Date: Wed, 01 Nov 2023 21:06:00 +0000
-Message-ID: <261889.c1789685491@nixpkgs.nixlore.dev>
-In-Reply-To: <261889@nixpkgs.nixlore.dev>
-References: <261889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] `lib.fileset.fromSource`: init
+Date: Wed, 01 Nov 2023 22:49:46 +0000
+Message-ID: <261732.c1789795121@nixpkgs.nixlore.dev>
+In-Reply-To: <261732@nixpkgs.nixlore.dev>
+References: <261732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261889#issuecomment-1789685491
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261732#issuecomment-1789795121
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's still giving the issue from cc, so I'll try and ask in the matrix channel for help maybe (:
+I'm wondering if this will still be necessary with https://github.com/NixOS/nixpkgs/pull/264891 :thinking:

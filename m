@@ -1,44 +1,100 @@
-From: "paveloom" <paveloom@users.noreply.github.com>
+From: "Pavel Sobolev" <paveloom@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] obs-studio-plugins.obs-teleport: 0.6.6 -> 0.7.0
-Date: Wed, 01 Nov 2023 13:13:04 +0000
-Message-ID: <264809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] obs-studio-plugins.obs-teleport: 0.6.6 -> 0.7.0
+Date: Wed, 01 Nov 2023 13:13:05 +0000
+Message-ID: <264809.patch.ab2f63672da2@nixpkgs.nixlore.dev>
+In-Reply-To: <264809@nixpkgs.nixlore.dev>
+References: <264809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264809/commits/ab2f63672da278986815bddb87c015636b2d6726
 X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/fzwoch/obs-teleport/releases/tag/0.7.0
-
-Depends on https://github.com/NixOS/nixpkgs/pull/248969.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264809
-base-commit: 9750e40bd2f63d5a039f7adf4ff8b11c9b649b3b
+ .../plugins/obs-teleport/default.nix          | 38 ++++++++++++-------
+ 1 file changed, 25 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-teleport/default.nix b/pkgs/applications/video/obs-studio/plugins/obs-teleport/default.nix
+index c7ee1d4f2598..45199cb4bf3b 100644
+--- a/pkgs/applications/video/obs-studio/plugins/obs-teleport/default.nix
++++ b/pkgs/applications/video/obs-studio/plugins/obs-teleport/default.nix
+@@ -1,33 +1,42 @@
+-{ buildGoModule
++{ lib
++, buildGoModule
+ , fetchFromGitHub
+-, lib
+-, libjpeg
+ , nix-update-script
++
++, libjpeg_turbo
+ , obs-studio
+ }:
+ 
+ buildGoModule rec {
+   pname = "obs-teleport";
+-  version = "0.6.6";
++  version = "0.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "fzwoch";
+     repo = "obs-teleport";
+     rev = version;
+-    sha256 = "sha256-fDLe1GbLZb/rXLiTtvcMqfQo2cG1guDCwLOEf3piPcU=";
++    hash = "sha256-r9j9hePA7MFIECCwHJYLHJMUKmYQrHkJ7FM3LhXGFOY=";
+   };
+ 
+-  vendorHash = "sha256-GhIFGnGnwDmuDobMlOWCRFpHTbQlRtJrqXSFwxFydG0=";
++  vendorHash = "sha256-d7Wtc4nrVEf2TA8BI96Vj9BPOgTtfY+1dQVcEsED1ww=";
+ 
+   buildInputs = [
+-    libjpeg
++    libjpeg_turbo
+     obs-studio
+   ];
+ 
+   ldflags = [ "-s" "-w" ];
+ 
+-  CGO_CFLAGS = "-I${obs-studio}/include/obs";
+-  CGO_LDFLAGS = "-L${obs-studio}/lib -lobs -lobs-frontend-api";
++  env = {
++    CGO_CFLAGS = toString [
++      "-I${libjpeg_turbo.dev}/include"
++      "-I${obs-studio}/include/obs"
++    ];
++    CGO_LDFLAGS = toString [
++      "-L${libjpeg_turbo}/lib -lturbojpeg"
++      "-L${obs-studio}/lib -lobs -lobs-frontend-api"
++    ];
++  };
+ 
+   buildPhase = ''
+     runHook preBuild
+@@ -37,9 +46,12 @@ buildGoModule rec {
+     runHook postBuild
+   '';
+ 
+-  postInstall = ''
+-    mkdir -p $out/lib/obs-plugins
+-    mv obs-teleport.so $out/lib/obs-plugins
++  installPhase = ''
++    runHook preInstall
++
++    install -D -m 0644 obs-teleport.so -t $out/lib/obs-plugins
++
++    runHook postInstall
+   '';
+ 
+   passthru.updateScript = nix-update-script { };
+@@ -47,8 +59,8 @@ buildGoModule rec {
+   meta = {
+     description = "An OBS Studio plugin for an open NDI-like replacement";
+     homepage = "https://github.com/fzwoch/obs-teleport";
+-    maintainers = [ lib.maintainers.paveloom ];
+     license = lib.licenses.gpl2Plus;
+     platforms = obs-studio.meta.platforms;
++    maintainers = [ lib.maintainers.paveloom ];
+   };
+ }

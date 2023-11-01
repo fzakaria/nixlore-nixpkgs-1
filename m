@@ -1,16 +1,17 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python311Packages.sphinxcontrib_newsfeed
-Date: Wed, 01 Nov 2023 11:49:32 +0000
-Message-ID: <263504.c1788824417@nixpkgs.nixlore.dev>
-In-Reply-To: <263504@nixpkgs.nixlore.dev>
-References: <263504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: fix make unit failed when unit too large
+Date: Wed, 01 Nov 2023 12:14:50 +0000
+Message-ID: <263555.c1788853974@nixpkgs.nixlore.dev>
+In-Reply-To: <263555@nixpkgs.nixlore.dev>
+References: <263555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263504#issuecomment-1788824417
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263555#issuecomment-1788853974
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I'm not mistaken 91bf7eff618ee531a5510115ebaab4890780a8c1 does fix this build failure, and will be merged with #263535, the current staging cycle.
-At least I was able to build khal on the current staging-next branch
+It should not have. This should not have been breaking.
+
+Currently looking into this.

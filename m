@@ -1,42 +1,53 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/18] home-assistant: 2023.10.5 -> 2023.11.0
-Date: Wed, 01 Nov 2023 18:54:00 +0000
-Message-ID: <264866@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/18] python311Packages.aioairzone-cloud: 0.3.0 -> 0.3.1
+Date: Wed, 01 Nov 2023 18:54:01 +0000
+Message-ID: <264866.patch.f75ae44378c7@nixpkgs.nixlore.dev>
+In-Reply-To: <264866@nixpkgs.nixlore.dev>
+References: <264866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264866/commits/f75ae44378c7e76e2396e58ba2afa0b53598d78e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://www.home-assistant.io/blog/2023/11/01/release-202311/
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/Noltari/aioairzone-cloud/releases/tag/0.3.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264866
-base-commit: 8698f9f081fb65fd8a99bca65f262ed92a4c20d5
+ .../python-modules/aioairzone-cloud/default.nix           | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aioairzone-cloud/default.nix b/pkgs/development/python-modules/aioairzone-cloud/default.nix
+index 11ba9a203237..2325bf4ff0fc 100644
+--- a/pkgs/development/python-modules/aioairzone-cloud/default.nix
++++ b/pkgs/development/python-modules/aioairzone-cloud/default.nix
+@@ -4,13 +4,12 @@
+ , fetchFromGitHub
+ , pythonOlder
+ , setuptools
+-, wheel
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "aioairzone-cloud";
+-  version = "0.3.0";
+-  format = "pyproject";
++  version = "0.3.1";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+@@ -18,12 +17,11 @@ buildPythonPackage rec {
+     owner = "Noltari";
+     repo = "aioairzone-cloud";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-tsx98DG/TvTrVwUy9fscErf+3zUC5XVs50lHKW/9pdQ=";
++    hash = "sha256-PWdyyzdPXDOfZgyLasT9TW+g+So2wOkcf9Fy77Oydl4=";
+   };
+ 
+   nativeBuildInputs = [
+     setuptools
+-    wheel
+   ];
+ 
+   propagatedBuildInputs = [

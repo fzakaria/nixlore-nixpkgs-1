@@ -1,17 +1,17 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: fix make unit failed when unit too large
-Date: Wed, 01 Nov 2023 13:38:15 +0000
-Message-ID: <263555.c1788973082@nixpkgs.nixlore.dev>
-In-Reply-To: <263555@nixpkgs.nixlore.dev>
-References: <263555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocket-casts: 0.6.0 -> 0.7.0
+Date: Wed, 01 Nov 2023 13:41:12 +0000
+Message-ID: <263364.r1708249092@nixpkgs.nixlore.dev>
+In-Reply-To: <263364@nixpkgs.nixlore.dev>
+References: <263364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263555#issuecomment-1788973082
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263364#pullrequestreview-1708249092
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please try again. I had a typo. Should be fixed now.
+Changes requested.
 
-Also, could we move future comments about that #264811 into #264811?
+Please remove the electron override in [`pkgs/top-level/all-packages.nix`](https://github.com/NixOS/nixpkgs/blob/c781d8d24ab46c61510f88b81177fa849f33448a/pkgs/top-level/all-packages.nix#L6241)

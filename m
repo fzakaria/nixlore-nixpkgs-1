@@ -1,21 +1,18 @@
-From: "cpnfeeny" <cpnfeeny@users.noreply.github.com>
+From: "ShalokShalom" <ShalokShalom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qutebrowser is broken on some systems if vulkan support is enabled
-Date: Wed, 01 Nov 2023 18:51:21 +0000
-Message-ID: <264668.c1789480568@nixpkgs.nixlore.dev>
-In-Reply-To: <264668@nixpkgs.nixlore.dev>
-References: <264668@nixpkgs.nixlore.dev>
+Subject: Re: Firefox: make KDE File Dialog default on KDE ISO and installation
+Date: Wed, 01 Nov 2023 18:51:44 +0000
+Message-ID: <264806.c1789481039@nixpkgs.nixlore.dev>
+In-Reply-To: <264806@nixpkgs.nixlore.dev>
+References: <264806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264668#issuecomment-1789480568
-X-GitHub-Login: cpnfeeny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264806#issuecomment-1789481039
+X-GitHub-Login: ShalokShalom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This workaround in configuration.nix sorted it for me:
+You mean security related bugs? 
+Maybe we can track them here, so we get an overview when this might be sensible. 
 
-```
-nixpkgs.config.packageOverrides = pkgs: {
-    qutebrowser = pkgs.qutebrowser.override { enableVulkan = false; };
-};
-```
+I did not find such bugs easily at the [bugzilla.](https://bugzilla.mozilla.org/buglist.cgi?classification=Client%20Software&classification=Developer%20Infrastructure&classification=Components&classification=Server%20Software&classification=Other&resolution=---&short_desc=xdg%20portal&short_desc_type=allwordssubstr&query_format=advanced)

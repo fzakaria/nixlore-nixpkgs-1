@@ -1,31 +1,26 @@
-From: "h7x4" <h7x4@nani.wtf>
+From: "ShalokShalom" <ShalokShalom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] quicktun: add h7x4 as maintainer
-Date: Wed, 01 Nov 2023 19:04:33 +0000
-Message-ID: <264869.patch.1a409a92aaf5@nixpkgs.nixlore.dev>
-In-Reply-To: <264869@nixpkgs.nixlore.dev>
-References: <264869@nixpkgs.nixlore.dev>
+Subject: Re: Firefox: make KDE File Dialog default on KDE ISO and installation
+Date: Wed, 01 Nov 2023 19:10:39 +0000
+Message-ID: <264806.c1789505980@nixpkgs.nixlore.dev>
+In-Reply-To: <264806@nixpkgs.nixlore.dev>
+References: <264806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264869/commits/1a409a92aaf5b223dae7447c20daf174faf17dd7
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264806#issuecomment-1789505980
+X-GitHub-Login: ShalokShalom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/quicktun/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Ah, I see. 
 
-diff --git a/pkgs/tools/networking/quicktun/default.nix b/pkgs/tools/networking/quicktun/default.nix
-index b5321725cca9..2c1799387df8 100644
---- a/pkgs/tools/networking/quicktun/default.nix
-+++ b/pkgs/tools/networking/quicktun/default.nix
-@@ -28,7 +28,7 @@ stdenv.mkDerivation {
-     broken = stdenv.isDarwin;
-     description = "Very simple, yet secure VPN software";
-     homepage = "http://wiki.ucis.nl/QuickTun";
--    maintainers = [ ];
-+    maintainers = with maintainers; [ h7x4 ];
-     platforms = platforms.unix;
-     license = licenses.bsd2;
-   };
+Well, I am using Firefox with xdg portals enabled since ~ 7 years, and had yet to run into this or any related issue. 
+
+But I guess that's depending on the individual system. The question would be, if such a potential issue would be out-weight by the disadvantages of the GTK dialog. 
+
+Personally, I would rather switch to a Chrome based browser than using the GTK Filedialog, and I see that this is a highly subjective decision. 
+
+I can see how this could speak against such a setting, although I am questioning if we can ever achieve a complete bug free release of anything. 
+
+In this case, it seems rather we have to decide between two different bugs. 
+One that is reproducible in every case and one that seems rather setup specific.

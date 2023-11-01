@@ -1,17 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_6_6: fix framebuffer console
-Date: Wed, 01 Nov 2023 15:17:49 +0000
-Message-ID: <264832.r1708444746@nixpkgs.nixlore.dev>
-In-Reply-To: <264832@nixpkgs.nixlore.dev>
-References: <264832@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Thorium
+Date: Wed, 01 Nov 2023 15:19:07 +0000
+Message-ID: <264825.c1789143842@nixpkgs.nixlore.dev>
+In-Reply-To: <264825@nixpkgs.nixlore.dev>
+References: <264825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264832#pullrequestreview-1708444746
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264825#issuecomment-1789143842
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+dupe of #184823

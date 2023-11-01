@@ -1,42 +1,59 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.aioquic-mitmproxy: 0.9.20.3 -> 0.9.21.1
-Date: Wed, 01 Nov 2023 17:26:43 +0000
-Message-ID: <264848@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.aioquic-mitmproxy: 0.9.20.3 -> 0.9.21.1
+Date: Wed, 01 Nov 2023 17:26:44 +0000
+Message-ID: <264848.patch.14c2a59f5ddc@nixpkgs.nixlore.dev>
+In-Reply-To: <264848@nixpkgs.nixlore.dev>
+References: <264848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264848/commits/14c2a59f5ddc93391bab18cfcb1b97764df75f3a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/meitinger/aioquic_mitmproxy/compare/refs/tags/0.9.20.3...0.9.21.1
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264848
-base-commit: f77fc56a81c77884f339396a77ba9defef2b2a05
+ .../python-modules/aioquic-mitmproxy/default.nix      | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aioquic-mitmproxy/default.nix b/pkgs/development/python-modules/aioquic-mitmproxy/default.nix
+index 7fab497b2603..75ccd6072741 100644
+--- a/pkgs/development/python-modules/aioquic-mitmproxy/default.nix
++++ b/pkgs/development/python-modules/aioquic-mitmproxy/default.nix
+@@ -6,20 +6,24 @@
+ , pylsqpack
+ , pyopenssl
+ , pytestCheckHook
++, pythonOlder
++, service-identity
+ , setuptools
+ , wheel
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "aioquic-mitmproxy";
+-  version = "0.9.20.3";
+-  format = "pyproject";
++  version = "0.9.21.1";
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "meitinger";
+     repo = "aioquic_mitmproxy";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-VcIbtrcA0dBEE52ZD90IbXoh6L3wDUbr2kFJikts6+w=";
++    hash = "sha256-eD3eICE9jS1jyqMgWwcv6w3gkR0EyGcKwgSXhasXNeA=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -32,6 +36,7 @@ buildPythonPackage rec {
+     cryptography
+     pylsqpack
+     pyopenssl
++    service-identity
+   ];
+ 
+   nativeCheckInputs = [

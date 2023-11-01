@@ -1,32 +1,42 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "Eliot00" <Eliot00@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.ax: disable some failing tests
-Date: Wed, 01 Nov 2023 04:03:47 +0000
-Message-ID: <264724.patch.7089676a1b91@nixpkgs.nixlore.dev>
-In-Reply-To: <264724@nixpkgs.nixlore.dev>
-References: <264724@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-swift: init at 0.4.0
+Date: Wed, 01 Nov 2023 04:05:09 +0000
+Message-ID: <264725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264724/commits/7089676a1b91b18bdec0ee048b474762f1df8cc3
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264725
+X-GitHub-Login: Eliot00
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ax/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/ax/default.nix b/pkgs/development/python-modules/ax/default.nix
-index 150065ad3835..0bac4d1434ee 100644
---- a/pkgs/development/python-modules/ax/default.nix
-+++ b/pkgs/development/python-modules/ax/default.nix
-@@ -63,6 +63,9 @@ buildPythonPackage rec {
-     "--ignore=ax/core/tests/test_utils.py"
-     "--ignore=ax/early_stopping/tests/test_strategies.py"
-     "--ignore=ax/service/tests/test_scheduler.py"
-+    # bogus typing failures
-+    "--ignore=ax/service/tests/test_report_utils.py"
-+    "--ignore=ax/utils/common/tests/test_kwargutils.py"
-   ];
-   disabledTests = [
-     # exact comparison of floating points
+Add [cargo-swift](https://github.com/antoniusnaumann/cargo-swift), a cargo plugin to easily build Swift packages from Rust code.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/264725
+base-commit: 4c50bae573308a28c9f67329d2336c24faa5b4fa

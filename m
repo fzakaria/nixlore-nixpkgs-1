@@ -1,45 +1,38 @@
-From: "Sohalt" <Sohalt@users.noreply.github.com>
+From: "sohalt" <sohalt@sohalt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bbin: 0.1.5 -> 0.2.1
-Date: Wed, 01 Nov 2023 13:47:59 +0000
-Message-ID: <264819@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bbin: 0.1.5 -> 0.2.1
+Date: Wed, 01 Nov 2023 13:48:00 +0000
+Message-ID: <264819.patch.86c4da960837@nixpkgs.nixlore.dev>
+In-Reply-To: <264819@nixpkgs.nixlore.dev>
+References: <264819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264819/commits/86c4da960837e34a6b39f76896b9082130638060
 X-GitHub-Login: Sohalt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add `passthru.updateScript`.
-Update from 0.1.5 -> 0.2.1
-
-[Changelog](https://github.com/babashka/bbin/blob/main/CHANGELOG.md)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264819
-base-commit: e72754e08096f7961ac618c4f2603bf268f696c5
+ pkgs/development/tools/bbin/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/bbin/default.nix b/pkgs/development/tools/bbin/default.nix
+index 3bbece578ab4..9354134d3b88 100644
+--- a/pkgs/development/tools/bbin/default.nix
++++ b/pkgs/development/tools/bbin/default.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "bbin";
+-  version = "0.1.5";
++  version = "0.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "babashka";
+     repo = "bbin";
+     rev = "v${version}";
+-    sha256 = "sha256-5hohAr6a8C9jPwhQi3E66onSa6+P9plS939fQM/fl9Q=";
++    sha256 = "sha256-mF8+Fm1vwLUw5l2PqV+vFFlr6y2JpKBwc+J3PdKQ6Fo=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];

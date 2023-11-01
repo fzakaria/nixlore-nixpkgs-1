@@ -1,97 +1,60 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.pylint: 2.17.5 -> 3.0.2
-Date: Wed, 01 Nov 2023 12:38:51 +0000
-Message-ID: <264801.patch.5e76c31aba5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.deal: 4.24.2 -> 4.24.3
+Date: Wed, 01 Nov 2023 12:38:52 +0000
+Message-ID: <264801.patch.413e361354a8@nixpkgs.nixlore.dev>
 In-Reply-To: <264801@nixpkgs.nixlore.dev>
 References: <264801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264801/commits/5e76c31aba5ddca60a026d02a1b04771fd1fa6de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264801/commits/413e361354a8935a28cd222a6bdae6b12a48c03f
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pylint/default.nix         | 31 +++----------------
- 1 file changed, 4 insertions(+), 27 deletions(-)
+ pkgs/development/python-modules/deal/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylint/default.nix b/pkgs/development/python-modules/pylint/default.nix
-index d4a89aa000bf..a384f5e662fd 100644
---- a/pkgs/development/python-modules/pylint/default.nix
-+++ b/pkgs/development/python-modules/pylint/default.nix
-@@ -2,7 +2,6 @@
- , lib
- , buildPythonPackage
- , fetchFromGitHub
--, fetchpatch
- , pythonOlder
- , astroid
- , dill
-@@ -24,32 +23,18 @@
+diff --git a/pkgs/development/python-modules/deal/default.nix b/pkgs/development/python-modules/deal/default.nix
+index 0333bb37ce3b..941efb131111 100644
+--- a/pkgs/development/python-modules/deal/default.nix
++++ b/pkgs/development/python-modules/deal/default.nix
+@@ -19,7 +19,7 @@
  
  buildPythonPackage rec {
-   pname = "pylint";
--  version = "2.17.5";
-+  version = "3.0.2";
+   pname = "deal";
+-  version = "4.24.2";
++  version = "4.24.3";
    format = "pyproject";
+   disabled = pythonOlder "3.7";
  
--  disabled = pythonOlder "3.7.2";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "pylint-dev";
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+     owner = "life4";
      repo = pname;
-     rev = "v${version}";
--    hash = "sha256-cmH6Q6/XJXx8EXDIsik1Aheu9hYGvvlNvWBUCdmC3P8=";
-+    hash = "sha256-q0UZ146jxzWV/ld5I+Zz1SQ4dq+SncoptiXVOX6vI3c=";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-bdIoKOOC7qSer9Cp9A55HG960xunKXT2WiXp0UC6tsI=";
++    hash = "sha256-QlM3d/jmg6v3L3D45+cgcCej71U1dl4uZ6sAYGGm3tU=";
    };
  
--  patches = [
--    (fetchpatch {
--      name = "update-setuptools.patch";
--      url = "https://github.com/pylint-dev/pylint/commit/1d029b594aa258fa01570632d001e801f9257d60.patch";
--      hash = "sha256-brQwelZVkSX9h0POH8OJeapZuWZ8p7BY/ZzhYzGbiHY=";
--    })
--    # https://github.com/pylint-dev/pylint/pull/8961
--    (fetchpatch {
--      name = "unpin-setuptools.patch";
--      url = "https://github.com/pylint-dev/pylint/commit/a0ac282d6f8df381cc04adc0a753bec66fc4db63.patch";
--      hash = "sha256-15O72LE2WQK590htNc3jghdbVoGLHUIngERDpqT8pK8=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     setuptools
-     wheel
-@@ -64,7 +49,7 @@ buildPythonPackage rec {
-     tomlkit
-   ] ++ lib.optionals (pythonOlder "3.11") [
-     tomli
--  ] ++ lib.optionals (pythonOlder "3.9") [
-+  ] ++ lib.optionals (pythonOlder "3.10") [
-     typing-extensions
+   postPatch = ''
+@@ -77,13 +77,17 @@ buildPythonPackage rec {
+     "test_scheme_contract_is_satisfied_when_setting_arg"
+     "test_scheme_contract_is_satisfied_within_chain"
+     "test_scheme_errors_rewrite_message"
+-    # broken since pytest > 7.1.3
+-    "test_exception_hook"
++    # assert errors
++    "test_doctest"
++    "test_no_violations"
    ];
- 
-@@ -80,11 +65,6 @@ buildPythonPackage rec {
-   ];
- 
-   pytestFlagsArray = [
--    # DeprecationWarning: pyreverse will drop support for resolving and
--    # displaying implemented interfaces in pylint 3.0. The
--    # implementation relies on the '__implements__'  attribute proposed
--    # in PEP 245, which was rejected in 2006.
--    "-W" "ignore::DeprecationWarning"
-     "-v"
-   ];
- 
-@@ -96,9 +76,6 @@ buildPythonPackage rec {
  
    disabledTestPaths = [
-     "tests/benchmark"
--    # tests miss multiple input files
--    # FileNotFoundError: [Errno 2] No such file or directory
--    "tests/pyreverse/test_writer.py"
+     # needs internet access
+     "tests/test_runtime/test_offline.py"
++    # depends on typeguard <4.0.0 for tests, but >=4.0.0 seems fine for runtime
++    # https://github.com/life4/deal/blob/9be70fa1c5a0635880619b2cea83a9f6631eb236/pyproject.toml#L40
++    "tests/test_testing.py"
    ];
  
-   disabledTests = [
+   pythonImportsCheck = [ "deal" ];

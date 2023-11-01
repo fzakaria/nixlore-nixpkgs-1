@@ -1,35 +1,72 @@
-From: "Rinkakazi" <Rinkakazi@users.noreply.github.com>
+From: "mhwombat" <mhwombat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Thorium
-Date: Wed, 01 Nov 2023 14:19:36 +0000
-Message-ID: <264825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nix-channel: fix subscribing to default channel
+Date: Wed, 01 Nov 2023 14:25:17 +0000
+Message-ID: <264608.c1789051382@nixpkgs.nixlore.dev>
+In-Reply-To: <264608@nixpkgs.nixlore.dev>
+References: <264608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264825
-X-GitHub-Login: Rinkakazi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264608#issuecomment-1789051382
+X-GitHub-Login: mhwombat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Chromium fork for Linux, Windows, MacOS, Android, and Raspberry
+Now that the PR has been merged, I have a new symptom that I think is related. I did the fix:
+```
+sudo nix-channel --remove nixos && sudo nix-channel --remove \"
+sudo nix-channel --add https://channels.nixos.org/nixos-unstable nixos
+```
+So now I have:
+```
+✦ ❯ sudo nix-channel --list
+nixos https://channels.nixos.org/nixos-unstable
+```
+But when I rebuild, I get this error:
+```
+✦ ❯ sudo nixos-rebuild switch --upgrade
+[sudo] password for amy: 
+warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels/nixos' does not exist, ignoring
+error:
+       … <borked>
 
-The fastest browser on Earth.
+         at «none»:0: (source not available)
 
-Highlights:
-Flying Thorium
-Compiler optimizations include SSE4.2, AVX, AES, and modifications to CFLAGS, LDFLAGS, thinLTO flags, import_instr_limit flags, and PGO, as well as other compiler flags.
-LLVM LOOP optimizations as -mllvm flags
-Learn more about these compiler optimizations and how they work [Here](https://thorium.rocks/optimizations).
-UI Changes and Patches for Linux and Windows that fix bugs, enhance useability, and strengthen privacy/security.
+       … while calling the 'import' builtin
 
-This nets a [8-38% performance](https://thorium.rocks/performance) improvement over vanilla Chromium, depending on the benchmark and OS. See [PATCHES.md](https://github.com/Alex313031/Thorium/blob/main/infra/PATCHES.md) for a detailed overview of all modifications compared to vanilla Chromium regarding performance, security and useability.
+         at «string»:1:6:
 
-**Metadata**
+            1| with import <nixpkgs/nixos> {}; config.system.build.nixos-rebuild
+             |      ^
 
-* homepage URL: https://thorium.rocks/
-* source URL:
-* license: mit, bsd, gpl2+ , ...
-* platforms: unix, linux, darwin, ...
+       (stack trace truncated; use '--show-trace' to show the full trace)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/264825
+       error: file 'nixpkgs/nixos' was not found in the Nix search path (add it using $NIX_PATH or -I)
+
+       at «none»:0: (source not available)
+building Nix...
+warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels/nixos' does not exist, ignoring
+error: file 'nixpkgs/nixos' was not found in the Nix search path (add it using $NIX_PATH or -I)
+
+       at «none»:0: (source not available)
+warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels/nixos' does not exist, ignoring
+error: file 'nixpkgs' was not found in the Nix search path (add it using $NIX_PATH or -I)
+
+       at «none»:0: (source not available)
+warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels/nixos' does not exist, ignoring
+error: file 'nixpkgs/nixos/modules/installer/tools/nix-fallback-paths.nix' was not found in the Nix search path (add it using $NIX_PATH or -I)
+
+       at «none»:0: (source not available)
+/tmp/nixos-rebuild.86Fpgf/nix
+warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels/nixos' does not exist, ignoring
+error: file 'nixpkgs' was not found in the Nix search path (add it using $NIX_PATH or -I)
+
+       at «none»:0: (source not available)
+building the system configuration...
+warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels/nixos' does not exist, ignoring
+error: file 'nixpkgs/nixos' was not found in the Nix search path (add it using $NIX_PATH or -I)
+
+       at «none»:0: (source not available)
+
+nixos on  main [!?] took 3s 
+```

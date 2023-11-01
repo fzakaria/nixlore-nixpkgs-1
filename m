@@ -1,41 +1,78 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/18] python311Packages.google-nest-sdm: 3.0.2 -> 3.0.3
-Date: Wed, 01 Nov 2023 18:54:08 +0000
-Message-ID: <264866.patch.d835d8825c23@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/18] python311Packages.hass-nabucasa: 0.71.0 -> 0.74.0
+Date: Wed, 01 Nov 2023 18:54:09 +0000
+Message-ID: <264866.patch.29f7506f5908@nixpkgs.nixlore.dev>
 In-Reply-To: <264866@nixpkgs.nixlore.dev>
 References: <264866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264866/commits/d835d8825c235b9135d4f7c791b6d23160b7c957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264866/commits/29f7506f5908f048a69f2a95e26388143a6bff41
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/allenporter/python-google-nest-sdm/releases/tag/3.0.3
+https://github.com/NabuCasa/hass-nabucasa/releases/tag/0.74.0
 ---
- pkgs/development/python-modules/google-nest-sdm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/hass-nabucasa/default.nix    | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-nest-sdm/default.nix b/pkgs/development/python-modules/google-nest-sdm/default.nix
-index 7a2f0de78b21..31564a0536d9 100644
---- a/pkgs/development/python-modules/google-nest-sdm/default.nix
-+++ b/pkgs/development/python-modules/google-nest-sdm/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/development/python-modules/hass-nabucasa/default.nix b/pkgs/development/python-modules/hass-nabucasa/default.nix
+index b93ddbaf1dfd..e27ef7ffce6b 100644
+--- a/pkgs/development/python-modules/hass-nabucasa/default.nix
++++ b/pkgs/development/python-modules/hass-nabucasa/default.nix
+@@ -4,12 +4,15 @@
+ , atomicwrites-homeassistant
+ , attrs
+ , buildPythonPackage
++, ciso8601
++, cryptography
+ , fetchFromGitHub
+ , pycognito
+ , pytest-aiohttp
+ , pytest-timeout
+ , pytestCheckHook
+ , pythonOlder
++, setuptools
+ , snitun
+ , syrupy
+ , xmltodict
+@@ -17,16 +20,16 @@
  
  buildPythonPackage rec {
-   pname = "google-nest-sdm";
--  version = "3.0.2";
-+  version = "3.0.3";
-   format = "setuptools";
+   pname = "hass-nabucasa";
+-  version = "0.71.0";
+-  format = "setuptools";
++  version = "0.74.0";
++  pyproject = true;
  
-   disabled = pythonOlder "3.10";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "allenporter";
-     repo = "python-google-nest-sdm";
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.10";
+ 
+   src = fetchFromGitHub {
+     owner = "nabucasa";
+     repo = pname;
      rev = "refs/tags/${version}";
--    hash = "sha256-NNHkcOCoG5Xagc0jTR50uHMA5mMgsh3BIzVJ77OEEjk=";
-+    hash = "sha256-VO/TY/QBzVFxqIumVJjw+Ic0hrqkRBS+7wQKBhcN9Jw=";
+-    hash = "sha256-2v8LEVYY7PEzcIMaXcy9h+8O2KrU0zTKyZb2IrO35JQ=";
++    hash = "sha256-r4Huvn9mBqnASpUd+drwORE+fApLV/l6Y3aO/UIiEC8=";
    };
  
+   postPatch = ''
+@@ -36,11 +39,17 @@ buildPythonPackage rec {
+       --replace "snitun==" "snitun>=" \
+   '';
+ 
++  nativeBuildInputs = [
++    setuptools
++  ];
++
    propagatedBuildInputs = [
+     acme
+     aiohttp
+     atomicwrites-homeassistant
+     attrs
++    ciso8601
++    cryptography
+     pycognito
+     snitun
+   ];

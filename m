@@ -1,33 +1,17 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "mrtnvgr" <mrtnvgr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] geos: build with clang 14
-Date: Wed, 01 Nov 2023 14:52:22 +0000
-Message-ID: <264830.patch.4bd78634059c@nixpkgs.nixlore.dev>
-In-Reply-To: <264830@nixpkgs.nixlore.dev>
-References: <264830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] celeste-classic: init at unstable-2020-12-08
+Date: Wed, 01 Nov 2023 14:59:51 +0000
+Message-ID: <264717.c1789109715@nixpkgs.nixlore.dev>
+In-Reply-To: <264717@nixpkgs.nixlore.dev>
+References: <264717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264830/commits/4bd78634059ccfad8b29a1604d30d706243511d7
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264717#issuecomment-1789109715
+X-GitHub-Login: mrtnvgr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> A better approach than this would be packaging [picolove](https://github.com/picolove/picolove) and making this simply run the celeste-classic cartridge via picolove (this would keep unfree lua code but remove unfree native code). But it's completely up to you, and I'm approving this since it works fine.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 52e689c749c8..59b2f5a4ab72 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21512,7 +21512,9 @@ with pkgs;
- 
-   geomyidae = callPackage ../applications/networking/gopher/geomyidae { };
- 
--  geos = callPackage ../development/libraries/geos { };
-+  geos = callPackage ../development/libraries/geos {
-+    stdenv = if stdenv.cc.isClang then overrideLibcxx llvmPackages_14.stdenv else stdenv;
-+  };
- 
-   geos39 = callPackage ../development/libraries/geos/3.9.nix { };
- 
+Yeah, I think this would be nice, but the repo looks unmaintained and its not packaged for nix yet. I'll try to make some wrapper function (`mkPico8`?), but I'm not sure how and what name I should use.

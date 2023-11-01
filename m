@@ -1,51 +1,19 @@
-From: "hughobrien" <hughobrien@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Restic: Service assumes --files-from is in use.
-Date: Wed, 01 Nov 2023 14:08:33 +0000
-Message-ID: <264696.c1789021822@nixpkgs.nixlore.dev>
-In-Reply-To: <264696@nixpkgs.nixlore.dev>
-References: <264696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.array-record: 0.4.1 -> 0.5.0
+Date: Wed, 01 Nov 2023 14:10:57 +0000
+Message-ID: <264634.r1708306600@nixpkgs.nixlore.dev>
+In-Reply-To: <264634@nixpkgs.nixlore.dev>
+References: <264634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264696#issuecomment-1789021822
-X-GitHub-Login: hughobrien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264634#pullrequestreview-1708306600
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problematic section is unconditional so I do not believe the config matters. Nevertheless
+Approved.
 
-```
-    restic.backups = {
-      "${hostName}" = {
-        paths = [ "/home/${user}" "/persist" ];
-        repository = "sftp:storage:restic-${hostName}";
-        passwordFile = "/persist/restic/storage-pass";
-        user = "root";
-        extraBackupArgs = [ "--verbose" "--compression=max" "--exclude-file=/persist/restic/storage-exclude" ];
-        extraOptions = [ "sftp.command='ssh storage -F /persist/restic/config -s sftp'" ];
-        pruneOpts = [ "--keep-daily 14" "--keep-weekly 12" "--keep-monthly 18" "--keep-yearly 100" ];
-        checkOpts = [ "--with-cache" ];
-        timerConfig = {
-          OnCalendar = "05:00";
-          RandomizedDelaySec = "30m";
-        };
-      };
+LGTM
 
-```
-
-```
-× restic-backups-fw.service
-     Loaded: loaded (/etc/systemd/system/restic-backups-fw.service; linked; preset: enabled)
-     Active: failed (Result: exit-code) since Wed 2023-11-01 05:28:29 EDT; 4h 38min ago
-TriggeredBy: ● restic-backups-fw.timer
-    Process: 136119 ExecStart=/nix/store/wigwy3s2kssq28z2nxjxyqc2yqd6ckvq-restic-0.16.1/bin/restic -o sftp.command=ssh storage -F /persist/restic/config -s sftp backup --verbose --compression=max --exclude-file=/persist/restic/storage-exclude --files-from=/run/restic-backups-fw/includes (code=exited, status=1/FAILURE)
-   Main PID: 136119 (code=exited, status=1/FAILURE)
-         IP: 0B in, 0B out
-        CPU: 10ms
-
-Nov 01 05:28:29 fw systemd[1]: Starting restic-backups-fw.service...
-Nov 01 05:28:29 fw restic[136119]: open /run/restic-backups-fw/includes: no such file or directory
-Nov 01 05:28:29 fw systemd[1]: restic-backups-fw.service: Main process exited, code=exited, status=1/FAILURE
-Nov 01 05:28:29 fw systemd[1]: restic-backups-fw.service: Failed with result 'exit-code'.
-Nov 01 05:28:29 fw systemd[1]: Failed to start restic-backups-fw.service.
-```
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

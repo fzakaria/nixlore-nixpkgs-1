@@ -1,15 +1,20 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "jan-kouba" <jan-kouba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] sageWithDoc: import sphinx 7 and 7.2 upgrade patches
-Date: Wed, 01 Nov 2023 07:53:39 +0000
-Message-ID: <264591.merged.1698825219@nixpkgs.nixlore.dev>
-In-Reply-To: <264591@nixpkgs.nixlore.dev>
-References: <264591@nixpkgs.nixlore.dev>
+Subject: Re: Missing packages when running nixos tests
+Date: Wed, 01 Nov 2023 09:32:45 +0000
+Message-ID: <264577.c1788664177@nixpkgs.nixlore.dev>
+In-Reply-To: <264577@nixpkgs.nixlore.dev>
+References: <264577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264591
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264577#issuecomment-1788664177
+X-GitHub-Login: jan-kouba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 2849cfb6e6fec0c6e6a4a4dbf4e2b7279c251d62.
+Hi @kirillrdy, thanks for quick response!
+
+OK, I understand now. I fixed the issue by not using the aliases (`pkgs.gitAndTools.git` -> `pkgs.git`, `pkgs.kate` -> `pkgs.plasma5Packages.kate`).
+
+It would be helpful, if there is some note about this (aliases not being included) in the NixOS manual.
+Also a suggestion how to find the non-aliased package path would help. I just used `nix search nixpkgs <package-name>` and just guessed what is the non aliased path.

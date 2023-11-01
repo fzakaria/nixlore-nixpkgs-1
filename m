@@ -1,27 +1,17 @@
-From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] benchexec: init at 3.21
-Date: Wed, 01 Nov 2023 19:52:53 +0000
-Message-ID: <263375.rc1379268592@nixpkgs.nixlore.dev>
-In-Reply-To: <263375.rc1378136795@nixpkgs.nixlore.dev>
-References: <263375@nixpkgs.nixlore.dev> <263375.rc1378136795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: enable multithreading for `xz` decompression
+Date: Wed, 01 Nov 2023 20:50:05 +0000
+Message-ID: <263446.r1709065642@nixpkgs.nixlore.dev>
+In-Reply-To: <263446@nixpkgs.nixlore.dev>
+References: <263446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263375#discussion_r1379268592
-X-GitHub-Login: lorenzleutgeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263446#pullrequestreview-1709065642
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/benchexec.nix b/nixos/modules/programs/benchexec.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +  # by `options.programs.benchexec.users.type` (see below).
-> +  # NOTE: If `x` is a string, existence of `config.users.users.${x}.uid`
-> +  # is asserted by `config.assertions` (see below).
-> +  # However, it is possible that this function is evaluated on a
-> +  # nonexistent user before the assertion is evaluated, so
-> +  # the case of a nonexistent user still does not throw an error,
-> +  # but instead uses 'nobody'.
-> +  uid = x: if builtins.isString x then (config.users.users.${x} or config.users.users.nobody).uid else x;
+Approved.
 
-Fixed by an additional filtering in 8a4cc816e0ff
+Reviewed-by: pbsds <pbsds@users.noreply.github.com>

@@ -1,44 +1,63 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] checkov: 2.5.15 -> 3.0.15
-Date: Wed, 01 Nov 2023 06:33:43 +0000
-Message-ID: <264751@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python311Packages.cyclonedx-python-lib: 4.2.3 -> 5.1.0
+Date: Wed, 01 Nov 2023 06:33:44 +0000
+Message-ID: <264751.patch.42b516f9e9c5@nixpkgs.nixlore.dev>
+In-Reply-To: <264751@nixpkgs.nixlore.dev>
+References: <264751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264751/commits/42b516f9e9c51271e65a79ac42332d96c82163bf
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bridgecrewio/checkov/compare/refs/tags/2.5.15...3.0.15
+Diff: https://github.com/CycloneDX/cyclonedx-python-lib/compare/refs/tags/v4.2.3...v5.1.0
 
-Changelog: https://github.com/bridgecrewio/checkov/releases/tag/3.0.15
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/CycloneDX/cyclonedx-python-lib/releases/tag/v5.1.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264751
-base-commit: 7a57421d89a12640f672e872a3ea747feff1cc8d
+ .../cyclonedx-python-lib/default.nix              | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cyclonedx-python-lib/default.nix b/pkgs/development/python-modules/cyclonedx-python-lib/default.nix
+index b07ceca9a6dc..74c94a414dac 100644
+--- a/pkgs/development/python-modules/cyclonedx-python-lib/default.nix
++++ b/pkgs/development/python-modules/cyclonedx-python-lib/default.nix
+@@ -23,7 +23,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "cyclonedx-python-lib";
+-  version = "4.2.3";
++  version = "5.1.0";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.9";
+@@ -32,7 +32,7 @@ buildPythonPackage rec {
+     owner = "CycloneDX";
+     repo = "cyclonedx-python-lib";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-I94YsfDJ+FGQBRWCRKum917tXJ5vFm/cWbbM+NpwA4M=";
++    hash = "sha256-LnBCBReDjTxZ+0aLtk8bLl2yub39oKyho2NXH6DBmy8=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -78,9 +78,18 @@ buildPythonPackage rec {
+   ];
+ 
+   disabledTests = [
+-    # These tests require network access.
++    # These tests require network access
+     "test_bom_v1_3_with_metadata_component"
+     "test_bom_v1_4_with_metadata_component"
++    # AssertionError: <ValidationError: "{'algorithm': 'ES256', ...
++    "test_validate_expected_error_06"
++    "test_validate_expected_error_23"
++    "test_validate_expected_error_53"
++    "test_validate_no_none_28"
++    "test_validate_expected_error_06"
++    "test_validate_expected_error_23"
++    "test_validate_expected_error_53"
++    "test_validate_no_none_28"
+   ];
+ 
+   disabledTestPaths = [

@@ -1,15 +1,22 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkvtoolnix: 79.0 -> 80.0
-Date: Wed, 01 Nov 2023 06:40:37 +0000
-Message-ID: <264595.merged.1698820837@nixpkgs.nixlore.dev>
-In-Reply-To: <264595@nixpkgs.nixlore.dev>
-References: <264595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/throttled: load required kernel module
+Date: Wed, 01 Nov 2023 07:39:56 +0000
+Message-ID: <264582.rc1378480468@nixpkgs.nixlore.dev>
+In-Reply-To: <264582.rc1378391115@nixpkgs.nixlore.dev>
+References: <264582@nixpkgs.nixlore.dev> <264582.rc1378391115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264595
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264582#discussion_r1378480468
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 996ff1d3461379e3fcdd272f35b29215f7cf580e.
+> diff --git a/nixos/modules/services/hardware/throttled.nix b/nixos/modules/services/hardware/throttled.nix
+> @@ -27,6 +27,7 @@ in {
+>        then pkgs.writeText "throttled.conf" cfg.extraConfig
+>        else "${pkgs.throttled}/etc/throttled.conf";
+>  
+> +    hardware.cpu.x86.msr.enable = true;
+
+Stylistic choice. Above this line, systemd is not merged either.

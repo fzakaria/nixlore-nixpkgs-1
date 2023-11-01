@@ -1,68 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.azure-mgmt-search: 9.0.0 -> 9.1.0
-Date: Wed, 01 Nov 2023 17:38:16 +0000
-Message-ID: <264850.patch.7804201cfc74@nixpkgs.nixlore.dev>
-In-Reply-To: <264850@nixpkgs.nixlore.dev>
-References: <264850@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.awscrt: 0.19.3 -> 0.19.7
+Date: Wed, 01 Nov 2023 17:38:24 +0000
+Message-ID: <264851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264850/commits/7804201cfc74c1ca423d2f8ac8075d608424e93c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264851
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-search_9.1.0/sdk/search/azure-mgmt-search/CHANGELOG.md
----
- .../python-modules/azure-mgmt-search/default.nix   | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+Changelog: https://github.com/awslabs/aws-crt-python/releases/tag/v0.19.7
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-search/default.nix b/pkgs/development/python-modules/azure-mgmt-search/default.nix
-index 4683d1e29412..5ba74007734a 100644
---- a/pkgs/development/python-modules/azure-mgmt-search/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-search/default.nix
-@@ -1,30 +1,29 @@
- { lib
--, buildPythonPackage
--, fetchPypi
--, msrest
- , azure-common
- , azure-mgmt-core
-+, buildPythonPackage
-+, fetchPypi
-+, isodate
- , pythonOlder
- , typing-extensions
- }:
- 
- buildPythonPackage rec {
-   pname = "azure-mgmt-search";
--  version = "9.0.0";
-+  version = "9.1.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    extension = "zip";
--    hash = "sha256-Gc+qoTa1EE4/YmJvUSqVG+zZ50wfohvWOe/fLJ/vgb0=";
-+    hash = "sha256-U7xu6tsJdNIfEguyG7Xmgn321lDhc0dGD9g+LWiINZk=";
-   };
- 
-   propagatedBuildInputs = [
-     azure-common
-     azure-mgmt-core
--    msrest
-+    isodate
-   ] ++ lib.optionals (pythonOlder "3.8") [
-     typing-extensions
-   ];
-@@ -39,6 +38,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "This is the Microsoft Azure Search Management Client Library";
-     homepage = "https://github.com/Azure/azure-sdk-for-python";
-+    changelog = "https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-search_${version}/sdk/search/azure-mgmt-search/CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [ maxwilson ];
-   };
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/264851
+base-commit: ec2e217c52bf8461d090d3887791da0506814e97

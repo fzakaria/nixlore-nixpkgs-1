@@ -1,12 +1,12 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] watchdogd: init at 4.0; add module
-Date: Wed, 01 Nov 2023 03:17:55 +0000
-Message-ID: <264552.rc1378352976@nixpkgs.nixlore.dev>
+Date: Wed, 01 Nov 2023 03:18:05 +0000
+Message-ID: <264552.rc1378353046@nixpkgs.nixlore.dev>
 In-Reply-To: <264552.patch.58cbe00eb63f@nixpkgs.nixlore.dev>
 References: <264552@nixpkgs.nixlore.dev> <264552.patch.58cbe00eb63f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264552#discussion_r1378352976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264552#discussion_r1378353046
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/monitoring/watchdogd.nix b/nixos/modules/services/monitoring/watchdogd.nix
 > @@ -0,0 +1,128 @@
 > [...]
-> +      default = pkgs.watchdogd;
-> +      defaultText = "pkgs.watchdogd";
-> +      type = types.package;
-> +      description = "watchdogd package to use";
 > +    };
 > +
 > +    timeout = mkOption {
 > +      type = types.int;
+> +      default = 15;
+> +      description = ''
+> +        The WDT timeout before reset.
+> +        Defaults to 15 seconds.
 
 ```suggestion
-      type = types.ints.unsigned;
+        The WDT timeout before reset.
 ```

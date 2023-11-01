@@ -1,19 +1,29 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "robryk" <robryk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yersinia: 0.8.2 -> unstable-2022-11-20 unmark broken aarch64-linux
-Date: Wed, 01 Nov 2023 07:37:20 +0000
-Message-ID: <264755.c1788537965@nixpkgs.nixlore.dev>
-In-Reply-To: <264755@nixpkgs.nixlore.dev>
-References: <264755@nixpkgs.nixlore.dev>
+Subject: Re: Restic: Service assumes --files-from is in use.
+Date: Wed, 01 Nov 2023 07:47:53 +0000
+Message-ID: <264696.c1788547573@nixpkgs.nixlore.dev>
+In-Reply-To: <264696@nixpkgs.nixlore.dev>
+References: <264696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264755#issuecomment-1788537965
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264696#issuecomment-1788547573
+X-GitHub-Login: robryk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 264755` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Please provide the relevant part of your configuration
 
-  1 package built:
+hughobrien ***@***.***> schrieb am Mi., 1. Nov. 2023, 01:07:
 
-- yersinia
+> cc @robryk <https://github.com/robryk>
+>
+> —
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/issues/264696#issuecomment-1788199706>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AALHHI4BAUQ22Z2G43GQCBDYCGHFHAVCNFSM6AAAAAA6YQAL52VHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMYTOOBYGE4TSNZQGY>
+> .
+> You are receiving this because you were mentioned.Message ID:
+> ***@***.***>
+>

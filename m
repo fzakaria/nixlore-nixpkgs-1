@@ -1,44 +1,39 @@
-From: "babariviere" <babariviere@users.noreply.github.com>
+From: "Bastien Riviere" <me@babariviere.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] air: 1.46.0 -> 1.49.0
-Date: Wed, 01 Nov 2023 14:13:47 +0000
-Message-ID: <264824@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] air: 1.46.0 -> 1.49.0
+Date: Wed, 01 Nov 2023 14:13:48 +0000
+Message-ID: <264824.patch.7f9d454a92ab@nixpkgs.nixlore.dev>
+In-Reply-To: <264824@nixpkgs.nixlore.dev>
+References: <264824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264824/commits/7f9d454a92abaa48fadecde5d2b0fd679df4f1dd
 X-GitHub-Login: babariviere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/cosmtrek/air/compare/v1.46.0...v1.49.0
-
-## Description of changes
-
-Update air to latest version.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264824
-base-commit: d64dbf725396bd6c2371de5b5e3683a626cb7e45
+ pkgs/development/tools/air/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/air/default.nix b/pkgs/development/tools/air/default.nix
+index 5c35251a9025..ce51efafdbad 100644
+--- a/pkgs/development/tools/air/default.nix
++++ b/pkgs/development/tools/air/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "air";
+-  version = "1.46.0";
++  version = "1.49.0";
+ 
+   src = fetchFromGitHub {
+     owner = "cosmtrek";
+     repo = "air";
+     rev = "v${version}";
+-    hash = "sha256-Y5tvCKpcqCkjUOs6awSE5giRKmtofhGypWN1pT7BEXU=";
++    hash = "sha256-6XQakQXGFMepX29KeiLlGM6EI8tiIfmKQuqZQXYNoto=";
+   };
+ 
+   vendorHash = "sha256-vyuXmQEjy5kPk9cKosHx0JZSZxstYtCNyfLIlRt2bnk=";

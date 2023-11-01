@@ -1,72 +1,45 @@
-From: "Ashvith10" <Ashvith10@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Freenet plugin WebofTrust fails to install
-Date: Wed, 01 Nov 2023 21:31:35 +0000
-Message-ID: <264890@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] `lib.fileset.gitTracked`: init
+Date: Wed, 01 Nov 2023 21:34:40 +0000
+Message-ID: <264891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264890
-X-GitHub-Login: Ashvith10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264891
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-WoT fails to install, even after multiple attempts
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Open Freenet page
-2. Install WoT plugin
-3. Java exception pops up:
-```console
-The plugin WebOfTrust could not be loaded: class com.db4o.ext.ObjectNotStorableException: Add constructor that won't throw exceptions, configure constructor calls, or provide a translator to class 'plugins.WebOfTrust.Configuration' and make sure the class is deployed to the server with the same package/namespace + assembly name.
-       at com.db4o.internal.ClassMetadata.createConstructor(ClassMetadata.java:557)
-       at com.db4o.internal.ClassMetadata.init(ClassMetadata.java:977)
-       at com.db4o.internal.PartialObjectContainer.createClassMetadata(PartialObjectContainer.java:441)
-       at com.db4o.internal.ClassMetadataRepository.createClassMetadata(ClassMetadataRepository.java:117)
-       at com.db4o.internal.ClassMetadataRepository.produceClassMetadata(ClassMetadataRepository.java:222)
-       at com.db4o.internal.PartialObjectContainer.produceClassMetadata(PartialObjectContainer.java:970)
-       at com.db4o.internal.query.processor.QConClass.<init>(QConClass.java:49)
-       at com.db4o.internal.query.processor.QConClass.<init>(QConClass.java:58)
-       at com.db4o.internal.query.processor.QQueryBase.addClassConstraint(QQueryBase.java:190)
-       at com.db4o.internal.query.processor.QQueryBase.constrain(QQueryBase.java:129)
-       at plugins.WebOfTrust.WebOfTrust.peekDatabaseFormatVersion(WebOfTrust.java:1553)
-       at plugins.WebOfTrust.WebOfTrust.openDatabase(WebOfTrust.java:676)
-       at plugins.WebOfTrust.WebOfTrust.runPlugin(WebOfTrust.java:242)
-       at freenet.pluginmanager.PluginHandler.startPlugin(PluginHandler.java:44)
-       at freenet.pluginmanager.PluginManager.realStartPlugin(PluginManager.java:381)
-       at freenet.pluginmanager.PluginManager.startPluginOfficial(PluginManager.java:351)
-       at freenet.pluginmanager.PluginManager.startPluginOfficial(PluginManager.java:343)
-       at freenet.clients.http.PproxyToadlet$2.run(PproxyToadlet.java:142)
-       at freenet.support.PooledExecutor$MyThread.innerRun(PooledExecutor.java:259)
-       at freenet.support.PooledExecutor$MyThread.realRun(PooledExecutor.java:197)
-       at freenet.support.io.NativeThread.run(NativeThread.java:156)
-```
-### Expected behavior
-The plugins should work as expected
+This adds two new functions to `lib.fileset`:
 
-### Screenshots
-\-
+- `lib.fileset.gitTracked :: Path -> FileSet`: Create a file set containing all [Git-tracked files](https://git-scm.com/book/en/v2/Git-Basics-Recording-Changes-to-the-Repository) in the working tree of a local Git repository.
+  ```nix
+  lib.fileset.gitTracked ./.
+  ```
+- `lib.fileset.gitTrackedWith :: { recurseSubmodules :: Bool ? false } -> Path -> FileSet`: Same, but optionally also recurse into submodules.
+  ```nix
+  lib.fileset.gitTrackedWith { recurseSubmodules = true; } ./.
+  ```
 
-### Additional context
-\-
+These functions are useful since it's very common to only want to include files tracked by Git. So much so that Flakes does it by default.
 
-### Notify maintainers
-@nagy
+Combined with the fact that Flakes currently always copies all files to the Nix store, these functions are somewhat useless with Flakes:
+- If you use this for a `git+file:` input, Flakes will have already implicitly filtered out all files not tracked by Git, including `.git`, so this function can't even be called on the local directory then.
+- If you use a `path:.` input instead of implicitly letting Flakes treat it as a Git directory, it will import all files into the Nix store, which is exactly what this library is trying to let you control.
+- Even disregarding the above, there's a problem preventing this function from being usable here as is: https://github.com/NixOS/nix/issues/9292
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.60, NixOS, 23.11 (Tapir), 23.11pre542330.0cbe9f69c234`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.1`
- - channels(ashvith): `""`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+But for stable Nix, these functions are a requirement, since it's not otherwise possible to create a file set from just Git-tracked files (`builtins.fetchGit` returns a store path, which doesn't work with file sets).
+
+This work is sponsored by [Antithesis](https://antithesis.com/) :sparkles:
+
+## Things done
+- [x] Interface decided
+- [x] Code comments
+- [x] User documentation
+- [x] Tests
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/264890
+GitHub: https://github.com/NixOS/nixpkgs/pull/264891
+base-commit: b28c9ac0a4ecb8b978e71555ca52e604b5802e2d

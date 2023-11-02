@@ -1,16 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2023-10-26
-Date: Thu, 02 Nov 2023 12:29:00 +0000
-Message-ID: <263535.c1790637516@nixpkgs.nixlore.dev>
-In-Reply-To: <263535@nixpkgs.nixlore.dev>
-References: <263535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zsnes: fix build against zlib-1.3
+Date: Thu, 02 Nov 2023 12:41:16 +0000
+Message-ID: <263444.c1790654976@nixpkgs.nixlore.dev>
+In-Reply-To: <263444@nixpkgs.nixlore.dev>
+References: <263444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263535#issuecomment-1790637516
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263444#issuecomment-1790654976
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix for perlPackages.XMLLibXML on darwin/clang:
-- https://github.com/NixOS/nixpkgs/pull/265003
+Forgot to actually push the patch. Pushed `zsnes: fix buffer size marking to avoid crash on _FORTIFY_SOURCE=3` now.

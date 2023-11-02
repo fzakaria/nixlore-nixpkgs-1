@@ -1,38 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/27] faudio: 23.10 -> 23.11
-Date: Thu, 02 Nov 2023 01:40:31 +0000
-Message-ID: <264922.patch.b04bc77e564f@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/27] zsnes: amend fortify3 patch and fix initialization
+Date: Thu, 02 Nov 2023 01:40:32 +0000
+Message-ID: <264922.patch.b867bc357aa5@nixpkgs.nixlore.dev>
 In-Reply-To: <264922@nixpkgs.nixlore.dev>
 References: <264922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264922/commits/b04bc77e564fcfa507f25cd08c6b3e499b04aa87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264922/commits/b867bc357aa5c3825b1effecf485635c963f4863
 X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+I was too eager fixing out-of-bounds access and did not notice that
+loop increment is `+= 4` instead of `+= 1`. The loop condition was fine
+as is.
 ---
- pkgs/development/libraries/faudio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/emulators/zsnes/fortify3.patch | 9 ---------
+ 1 file changed, 9 deletions(-)
 
-diff --git a/pkgs/development/libraries/faudio/default.nix b/pkgs/development/libraries/faudio/default.nix
-index 2c23409dc869..8389640e4e59 100644
---- a/pkgs/development/libraries/faudio/default.nix
-+++ b/pkgs/development/libraries/faudio/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "faudio";
--  version = "23.10";
-+  version = "23.11";
- 
-   src = fetchFromGitHub {
-     owner = "FNA-XNA";
-     repo = "FAudio";
-     rev = version;
--    sha256 = "sha256-h4wPUUYG8IZr2jHUlKFO2K3QKGiX9AzyLc2Ma5hR8Tk=";
-+    sha256 = "sha256-iK0cjhq16DU/77p0cM3SMk+gE1PQV0zd96a3kxwXNLk=";
-   };
- 
-   nativeBuildInputs = [cmake];
+diff --git a/pkgs/applications/emulators/zsnes/fortify3.patch b/pkgs/applications/emulators/zsnes/fortify3.patch
+index 83a67b8b7e87..cbd55a1c7af1 100644
+--- a/pkgs/applications/emulators/zsnes/fortify3.patch
++++ b/pkgs/applications/emulators/zsnes/fortify3.patch
+@@ -18,12 +18,3 @@ Detected by _FORTIFY_SOURCE=3:
+  extern unsigned char SPCRAM[65472];
+  unsigned char *SPCState = SPCRAM;
+  
+-@@ -1456,7 +1456,7 @@ void clearmem()
+-   memset(pal16b, 0, 1024);
+-   memset(pal16bcl, 0, 1024);
+-   memset(pal16bclha, 0, 1024);
+--  for (i=0 ; i<1024 ; i+=4)
+-+  for (i=0 ; i<1024-4 ; i+=4)
+-   {
+-     memset(pal16bxcl+i, 255, 2);
+-     memset(pal16bxcl+i+2, 0, 2);

@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "camillemndn" <camillemndn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvscode-server: 1.79.2 -> 1.83.0
-Date: Wed, 01 Nov 2023 23:06:24 +0000
-Message-ID: <261125.c1789810681@nixpkgs.nixlore.dev>
-In-Reply-To: <261125@nixpkgs.nixlore.dev>
-References: <261125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] mupdf: 1.23.0 -> 1.23.5; only build and install shared libraries
+Date: Thu, 02 Nov 2023 11:12:12 +0000
+Message-ID: <261113.rc1379942890@nixpkgs.nixlore.dev>
+In-Reply-To: <261113.patch.09ab507c1624@nixpkgs.nixlore.dev>
+References: <261113@nixpkgs.nixlore.dev> <261113.patch.09ab507c1624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261125#issuecomment-1789810681
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261113#discussion_r1379942890
+X-GitHub-Login: camillemndn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/libclang/default.nix b/pkgs/development/python-modules/libclang/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +
+> +  inherit (libclang) version src;
+> +
+> +  buildInputs = [ setuptools ];
+> +
+> +  postUnpack = ''
+> +    # set source root to python bindings
+> +    sourceRoot="$sourceRoot/clang/bindings/python"
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2860
+    sourceRoot="$sourceRoot/bindings/python"

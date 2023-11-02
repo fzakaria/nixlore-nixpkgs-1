@@ -1,17 +1,29 @@
-From: "mrtnvgr" <mrtnvgr@users.noreply.github.com>
+From: "ocfox" <ocfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] celeste-classic: init at unstable-2020-12-08
-Date: Thu, 02 Nov 2023 02:51:36 +0000
-Message-ID: <264717.c1789979590@nixpkgs.nixlore.dev>
-In-Reply-To: <264717@nixpkgs.nixlore.dev>
-References: <264717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fruit: init at 3.7.1
+Date: Thu, 02 Nov 2023 02:54:17 +0000
+Message-ID: <264642.rc1379534346@nixpkgs.nixlore.dev>
+In-Reply-To: <264642.patch.fe0686de1b4b@nixpkgs.nixlore.dev>
+References: <264642@nixpkgs.nixlore.dev> <264642.patch.fe0686de1b4b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264717#issuecomment-1789979590
-X-GitHub-Login: mrtnvgr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264642#discussion_r1379534346
+X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> congrats! you should get an invite to the nixos github org soon enough, welcome to nixpkgs 🎉
+> diff --git a/pkgs/by-name/fr/fruit/package.nix b/pkgs/by-name/fr/fruit/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +
+> +  nativeBuildInputs =
+> +    [ cmake ]
+> +    ++ lib.optional withBoost boost;
+> +
+> +  cmakeFlags = [ (lib.cmakeBool "FRUIT_USES_BOOST" withBoost) ];
+> +  enableParallelBuilding = true;
+> +  enableParallelInstalling = true;
 
-Thank you all! ♥️♥️♥️
+```suggestion
+```
+Default to true.

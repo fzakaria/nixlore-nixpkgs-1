@@ -1,49 +1,35 @@
 From: "Leah Amelia Chen" <hi@pluie.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] vesktop: 0.4.2 -> 0.4.3
-Date: Thu, 02 Nov 2023 22:43:41 +0000
-Message-ID: <265104.patch.d49f1017ed4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] maintainers: add pluiedev
+Date: Thu, 02 Nov 2023 22:43:42 +0000
+Message-ID: <265104.patch.778f31c1ad18@nixpkgs.nixlore.dev>
 In-Reply-To: <265104@nixpkgs.nixlore.dev>
 References: <265104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265104/commits/d49f1017ed4f81411a7dd6af63b0f4a378369a48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265104/commits/778f31c1ad184b728b30505892437e2e11e54e88
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ve/vesktop/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/ve/vesktop/package.nix b/pkgs/by-name/ve/vesktop/package.nix
-index 67f022e0e10b..2adef11a389a 100644
---- a/pkgs/by-name/ve/vesktop/package.nix
-+++ b/pkgs/by-name/ve/vesktop/package.nix
-@@ -18,13 +18,13 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "vesktop";
--  version = "0.4.2";
-+  version = "0.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "Vencord";
-     repo = "Vesktop";
-     rev = "v${version}";
--    hash = "sha256-elgoX8z8q0+7uUia9gbcCmpDg+qYRWWUxdRuNV53Puw=";
-+    hash = "sha256-wGOyDGY0FpAVS5+MTiKrOpDyd13ng0RLGAENW5tXuR4=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 4ec9ebd18811..2ddce3f70e30 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -14088,6 +14088,12 @@
+     githubId = 7839004;
+     name = "Dmitriy Pleshevskiy";
    };
- 
-   pnpm-deps = stdenvNoCC.mkDerivation {
-@@ -54,8 +54,8 @@ stdenv.mkDerivation rec {
-     dontFixup = true;
-     outputHashMode = "recursive";
-     outputHash = {
--      "aarch64-linux" = "sha256-Fkfq8vBfNXdndVb17aZOTvIOAyiccDzyuFvg6kDy7QI=";
--      "x86_64-linux" = "sha256-KDJ8QmpwGb2lOdwWEl5y62pJiqEvpI59StfQZrN1PPE=";
-+      "aarch64-linux" = "sha256-OcAQbUi+wpBAumncYxP3qtTzjyxiHL69kbQefwaeBfg=";
-+      "x86_64-linux" = "sha256-R5/2MSH/jXHrj2x1Ap2OoOFLBLQp3Sq91o01uW8hWOw=";
-     }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-   };
- 
++  pluiedev = {
++    email = "hi@pluie.me";
++    github = "pluiedev";
++    githubId = 22406910;
++    name = "Leah Amelia Chen";
++  };
+   plumps = {
+     email = "maks.bronsky@web.de";
+     github = "plumps";

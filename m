@@ -1,148 +1,40 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] treewide: drop opentracing
+Subject: [PATCH 0/4] fastfetch: 2.2.0 -> 2.2.1
 Date: Thu, 02 Nov 2023 14:42:34 +0000
-Message-ID: <265032.patch.d297c5a5d3e4@nixpkgs.nixlore.dev>
-In-Reply-To: <265032@nixpkgs.nixlore.dev>
-References: <265032@nixpkgs.nixlore.dev>
+Message-ID: <265033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265032/commits/d297c5a5d3e49f2b613b4cd2d53ac5f2ef9ad546
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265033
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Following https://github.com/opentracing/specification/issues/163
----
- .../libraries/opentracing-cpp/default.nix     | 21 ---------
- .../python-modules/jaeger-client/default.nix  | 41 -----------------
- .../python-modules/opentracing/default.nix    | 44 -------------------
- 3 files changed, 106 deletions(-)
- delete mode 100644 pkgs/development/libraries/opentracing-cpp/default.nix
- delete mode 100644 pkgs/development/python-modules/jaeger-client/default.nix
- delete mode 100644 pkgs/development/python-modules/opentracing/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/libraries/opentracing-cpp/default.nix b/pkgs/development/libraries/opentracing-cpp/default.nix
-deleted file mode 100644
-index a85aa6d14e46..000000000000
---- a/pkgs/development/libraries/opentracing-cpp/default.nix
-+++ /dev/null
-@@ -1,21 +0,0 @@
--{ lib, stdenv, fetchFromGitHub, cmake }:
--stdenv.mkDerivation rec {
--  pname = "opentracing-cpp";
--  version = "1.6.0";
--  src = fetchFromGitHub {
--    owner = "opentracing";
--    repo = "opentracing-cpp";
--    rev = "v${version}";
--    sha256 = "09wdwbz8gbjgyqi764cyb6aw72wng6hwk44xpl432gl7whrrysvi";
--  };
--
--  nativeBuildInputs = [ cmake ];
--
--  meta = {
--    description = "C++ implementation of the OpenTracing API";
--    homepage = "https://opentracing.io";
--    license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ rob ];
--  };
--
--}
-diff --git a/pkgs/development/python-modules/jaeger-client/default.nix b/pkgs/development/python-modules/jaeger-client/default.nix
-deleted file mode 100644
-index c7130c8afc9d..000000000000
---- a/pkgs/development/python-modules/jaeger-client/default.nix
-+++ /dev/null
-@@ -1,41 +0,0 @@
--{ buildPythonPackage
--, fetchPypi
--, lib
--, opentracing
--, threadloop
--, thrift
--, tornado
--}:
--
--buildPythonPackage rec {
--  pname = "jaeger-client";
--  version = "4.8.0";
--  format = "setuptools";
--
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "3157836edab8e2c209bd2d6ae61113db36f7ee399e66b1dcbb715d87ab49bfe0";
--  };
--
--  propagatedBuildInputs = [
--    threadloop
--    thrift
--    tornado
--    opentracing
--  ];
--
--  # FIXME: Missing dependencies: tchannel, opentracing_instrumentation
--  # opentracing_instrumentation: Requires "tornado" lower than 6. Current is 6.1.
--  # https://github.com/uber-common/opentracing-python-instrumentation/pull/115
--  doCheck = false;
--
--  pythonImportsCheck = [ "jaeger_client" ];
--
--  meta = with lib; {
--    description = "Jaeger bindings for Python OpenTracing API";
--    downloadPage = "https://pypi.org/project/jaeger-client/";
--    homepage = "https://github.com/jaegertracing/jaeger-client-python";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ ];
--  };
--}
-diff --git a/pkgs/development/python-modules/opentracing/default.nix b/pkgs/development/python-modules/opentracing/default.nix
-deleted file mode 100644
-index 706c47714afe..000000000000
---- a/pkgs/development/python-modules/opentracing/default.nix
-+++ /dev/null
-@@ -1,44 +0,0 @@
--{ lib
--, buildPythonPackage
--, fetchPypi
--, pythonAtLeast
--, isPy27
--, futures ? null
--, gevent
--, mock
--, pytestCheckHook
--, tornado
--, six
--}:
--
--buildPythonPackage rec {
--  pname = "opentracing";
--  version = "2.4.0";
--  format = "setuptools";
--
--  # incompatible with asyncio changes in 3.11 and deprecated
--  # https://github.com/opentracing/specification/issues/163
--  disabled = pythonAtLeast "3.11";
--
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "a173117e6ef580d55874734d1fa7ecb6f3655160b8b8974a2a1e98e5ec9c840d";
--  };
--
--  propagatedBuildInputs = lib.optional isPy27 futures;
--
--  nativeCheckInputs = [
--    gevent
--    mock
--    pytestCheckHook
--    six
--    tornado
--  ];
--
--  meta = with lib; {
--    homepage = "https://github.com/opentracing/opentracing-python";
--    description = "Platform API for OpenTracing";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ rakesh4g ];
--  };
--}
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265033
+base-commit: 942908f7f565084566819b84f238bbce66051c55

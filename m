@@ -1,49 +1,17 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] harePackages: remove myself from maintainers
-Date: Thu, 02 Nov 2023 14:43:06 +0000
-Message-ID: <265034.patch.c25793501841@nixpkgs.nixlore.dev>
-In-Reply-To: <265034@nixpkgs.nixlore.dev>
-References: <265034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Enable networkd by default
+Date: Thu, 02 Nov 2023 14:46:12 +0000
+Message-ID: <264967.c1790875098@nixpkgs.nixlore.dev>
+In-Reply-To: <264967@nixpkgs.nixlore.dev>
+References: <264967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265034/commits/c2579350184195f36e7a764623c23f8222222784
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264967#issuecomment-1790875098
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not interested on keeping Hare for the foreseeable future.
----
- pkgs/development/compilers/hare/hare/default.nix  | 2 +-
- pkgs/development/compilers/hare/harec/default.nix | 3 ++-
- 2 files changed, 3 insertions(+), 2 deletions(-)
+re "Talk about useDHCP and anyInterface some more -- do the defaults make sense?": [the change that was made in the previous PR](https://github.com/NixOS/nixpkgs/pull/202488/files#diff-aa815d5ee846bd84741aa58cd316f5d8c189cd1b566f8525576d6f19ae2747b8) is now in `master` since #258345. Apparently this is what upstream suggests and there's no way with systemd 254 to avoid a timeout of wait-online if no RequiredForOnline ifs are up.
 
-diff --git a/pkgs/development/compilers/hare/hare/default.nix b/pkgs/development/compilers/hare/hare/default.nix
-index 40f17993a0d6..1845a9c062b8 100644
---- a/pkgs/development/compilers/hare/hare/default.nix
-+++ b/pkgs/development/compilers/hare/hare/default.nix
-@@ -92,7 +92,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description =
-       "A systems programming language designed to be simple, stable, and robust";
-     license = lib.licenses.gpl3Only;
--    maintainers = [ lib.maintainers.AndersonTorres ];
-+    maintainers = [ ];
-     inherit (harec.meta) platforms badPlatforms;
-   };
- })
-diff --git a/pkgs/development/compilers/hare/harec/default.nix b/pkgs/development/compilers/hare/harec/default.nix
-index 15aff4a7d847..0def9fb193ac 100644
---- a/pkgs/development/compilers/hare/harec/default.nix
-+++ b/pkgs/development/compilers/hare/harec/default.nix
-@@ -34,9 +34,10 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "http://harelang.org/";
-     description = "Bootstrapping Hare compiler written in C for POSIX systems";
-     license = lib.licenses.gpl3Only;
--    maintainers = [ lib.maintainers.AndersonTorres ];
-+    maintainers = [ ];
-     # The upstream developers do not like proprietary operating systems; see
-     # https://harelang.org/platforms/
-+    # UPDATE: https://github.com/hshq/harelang provides a MacOS port
-     platforms = with lib.platforms;
-       lib.intersectLists (freebsd ++ linux) (aarch64 ++ x86_64 ++ riscv64);
-     badPlatforms = lib.platforms.darwin;
+The behavior may not be much of an issue with #258680 being merged (`network-online.target` doesn't depend on `multi-user.target` anymore with it), so the system should boot up properly even with no ifs available.

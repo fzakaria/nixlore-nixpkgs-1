@@ -1,33 +1,29 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] qt5.qmake-hook: move libs to depsTargetTargetPropagated
-Date: Thu, 02 Nov 2023 07:33:16 +0000
-Message-ID: <264964.patch.b0e9e6397692@nixpkgs.nixlore.dev>
-In-Reply-To: <264964@nixpkgs.nixlore.dev>
-References: <264964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt-6: use makeScopeWithSplicing properly
+Date: Thu, 02 Nov 2023 07:37:35 +0000
+Message-ID: <264959.rc1379696774@nixpkgs.nixlore.dev>
+In-Reply-To: <264959.patch.4e7437281b8e@nixpkgs.nixlore.dev>
+References: <264959@nixpkgs.nixlore.dev> <264959.patch.4e7437281b8e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264964/commits/b0e9e6397692d381700a16eda752d5e8d7a89821
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264959#discussion_r1379696774
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qt-5/5.15/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+> diff --git a/pkgs/development/libraries/qt-6/default.nix b/pkgs/development/libraries/qt-6/default.nix
+> @@ -174,16 +181,28 @@ let
+> [...]
+> -  # simple example of how to do that in 5568a4d25ca406809530420996d57e0876ca1a01
+> -  baseScope = lib.makeScope newScope addPackages;
+>  
+> -  bootstrapScope = baseScope.overrideScope'(final: prev: {
+> +  baseScope = lib.makeScopeWithSplicing' {
+> +    inherit splicePackages newScope;
+> +  } {
+> +    otherSplices = {
 
-diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
-index 9229b49a864f..72e64f6904bd 100644
---- a/pkgs/development/libraries/qt-5/5.15/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.15/default.nix
-@@ -342,9 +342,7 @@ let
- 
-       qmake = callPackage ({ qtbase }: makeSetupHook {
-         name = "qmake-hook";
--        ${if stdenv.buildPlatform == stdenv.hostPlatform
--          then "propagatedBuildInputs"
--          else "depsTargetTargetPropagated"} = [ qtbase.dev ];
-+        depsTargetTargetPropagated = [ qtbase.dev ];
-         substitutions = {
-           inherit debug;
-           fix_qmake_libtool = ../hooks/fix-qmake-libtool.sh;
+Check how qt5 does it and omit the unnecessary args
+
+Also the commit linked in the commit msg seems wrong

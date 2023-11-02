@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] direwolf: remove fix-strlcpy-usage patch
-Date: Thu, 02 Nov 2023 21:54:45 +0000
-Message-ID: <264520.merged.1698962085@nixpkgs.nixlore.dev>
-In-Reply-To: <264520@nixpkgs.nixlore.dev>
-References: <264520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hysteria: 2.1.1 -> 2.2.0
+Date: Thu, 02 Nov 2023 22:27:25 +0000
+Message-ID: <264301.r1711346370@nixpkgs.nixlore.dev>
+In-Reply-To: <264301@nixpkgs.nixlore.dev>
+References: <264301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264520
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264301#pullrequestreview-1711346370
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66a9c1ed70093d622143ede443e369c4d9621179.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

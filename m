@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] faudio: 23.10 -> 23.11
-Date: Thu, 02 Nov 2023 14:57:07 +0000
-Message-ID: <265036.patch.b04bc77e564f@nixpkgs.nixlore.dev>
-In-Reply-To: <265036@nixpkgs.nixlore.dev>
-References: <265036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waybar: 0.9.22 -> 0.9.23
+Date: Thu, 02 Nov 2023 14:57:25 +0000
+Message-ID: <265025.r1710515774@nixpkgs.nixlore.dev>
+In-Reply-To: <265025@nixpkgs.nixlore.dev>
+References: <265025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265036/commits/b04bc77e564fcfa507f25cd08c6b3e499b04aa87
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265025#pullrequestreview-1710515774
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/faudio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/faudio/default.nix b/pkgs/development/libraries/faudio/default.nix
-index 2c23409dc869..8389640e4e59 100644
---- a/pkgs/development/libraries/faudio/default.nix
-+++ b/pkgs/development/libraries/faudio/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "faudio";
--  version = "23.10";
-+  version = "23.11";
- 
-   src = fetchFromGitHub {
-     owner = "FNA-XNA";
-     repo = "FAudio";
-     rev = version;
--    sha256 = "sha256-h4wPUUYG8IZr2jHUlKFO2K3QKGiX9AzyLc2Ma5hR8Tk=";
-+    sha256 = "sha256-iK0cjhq16DU/77p0cM3SMk+gE1PQV0zd96a3kxwXNLk=";
-   };
- 
-   nativeBuildInputs = [cmake];
+LGTM
+
+Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>

@@ -1,19 +1,27 @@
-From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/guix: init
-Date: Thu, 02 Nov 2023 10:45:08 +0000
-Message-ID: <264331.c1790489551@nixpkgs.nixlore.dev>
-In-Reply-To: <264331@nixpkgs.nixlore.dev>
-References: <264331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: Update manuals bespoke syntax
+Date: Thu, 02 Nov 2023 10:53:26 +0000
+Message-ID: <264450.rc1379923520@nixpkgs.nixlore.dev>
+In-Reply-To: <264450.rc1377916517@nixpkgs.nixlore.dev>
+References: <264450@nixpkgs.nixlore.dev> <264450.rc1377916517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264331#issuecomment-1790489551
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264450#discussion_r1379923520
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please read through the descriptions and make sure they are written in a style suitable for a manual. Also please check that the comments explain the reason something is done and don't just elaborately describe the line below with little extra information.
+> diff --git a/doc/README.md b/doc/README.md
+> @@ -114,3 +119,75 @@ pear
+> [...]
+> +:::{.example #an-attribute-set-example}
+> +# An attribute set example
+> +
+> +You can add text before
+> +
+> +    ```nix
+> +    { a = 1; b = 2;}
+> +    ```
 
-Yeah, I neglected checking for the documentation on this one. My bad.
-
-Will keep that in mind for future modules.
+Ah you need four (strictly more than three) backticks in the surrounding code block!

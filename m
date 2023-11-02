@@ -1,42 +1,70 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "a-kenji" <aks.kenji@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cosmic-settings: wrap cosmic-icons
-Date: Thu, 02 Nov 2023 21:28:41 +0000
-Message-ID: <265091@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cosmic-settings: wrap program with cosmic-icons
+Date: Thu, 02 Nov 2023 21:28:42 +0000
+Message-ID: <265091.patch.889833cf06d7@nixpkgs.nixlore.dev>
+In-Reply-To: <265091@nixpkgs.nixlore.dev>
+References: <265091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265091/commits/889833cf06d76b9cbb55d1a7a171fe00650117f8
 X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Wrap cosmic-settings, so it can find the icon set it is looking for.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265091
-base-commit: 13f373eab6f2b2b366701652372af5cee099f637
+ .../window-managers/cosmic/settings/default.nix    | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/cosmic/settings/default.nix b/pkgs/applications/window-managers/cosmic/settings/default.nix
+index 6767f9638462..dcb454b3f82c 100644
+--- a/pkgs/applications/window-managers/cosmic/settings/default.nix
++++ b/pkgs/applications/window-managers/cosmic/settings/default.nix
+@@ -3,8 +3,9 @@
+ , fetchFromGitHub
+ , rust
+ , rustPlatform
+-, cargo
+ , cmake
++, makeWrapper
++, cosmic-icons
+ , just
+ , pkg-config
+ , libxkbcommon
+@@ -19,13 +20,13 @@
+ , util-linuxMinimal
+ }:
+ 
+-rustPlatform.buildRustPackage {
++rustPlatform.buildRustPackage rec {
+   pname = "cosmic-settings";
+   version = "unstable-2023-10-26";
+ 
+   src = fetchFromGitHub {
+     owner = "pop-os";
+-    repo = "cosmic-settings";
++    repo = pname;
+     rev = "d15ebbd340dee7adf184831311b5da73faaa80f5";
+     hash = "sha256-OlQ2jjT/ygO+hpl5Cc3h8Yp/SVo+pmI/EH7pqvY9GXI=";
+   };
+@@ -50,7 +51,7 @@ rustPlatform.buildRustPackage {
+     substituteInPlace justfile --replace '#!/usr/bin/env' "#!$(command -v env)"
+   '';
+ 
+-  nativeBuildInputs = [ cmake just pkg-config which lld util-linuxMinimal ];
++  nativeBuildInputs = [ cmake just pkg-config which lld util-linuxMinimal makeWrapper ];
+   buildInputs = [ libxkbcommon libinput fontconfig freetype wayland expat udev ];
+ 
+   dontUseJustBuild = true;
+@@ -64,6 +65,11 @@ rustPlatform.buildRustPackage {
+     "target/${rust.lib.toRustTargetSpecShort stdenv.hostPlatform}/release/cosmic-settings"
+   ];
+ 
++  postInstall = ''
++    wrapProgram "$out/bin/cosmic-settings" \
++      --suffix XDG_DATA_DIRS : "${cosmic-icons}/share"
++  '';
++
+   meta = with lib; {
+     homepage = "https://github.com/pop-os/cosmic-settings";
+     description = "Settings for the COSMIC Desktop Environment";

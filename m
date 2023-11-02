@@ -1,79 +1,47 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] opencv3: cuda: add a libstdc++ integration test
-Date: Thu, 02 Nov 2023 18:42:47 +0000
-Message-ID: <265070.patch.c7dbb3ccc979@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] opencv{3,4}: do not ignore config.cudaSupport
+Date: Thu, 02 Nov 2023 18:42:48 +0000
+Message-ID: <265070.patch.866daf5f7c9d@nixpkgs.nixlore.dev>
 In-Reply-To: <265070@nixpkgs.nixlore.dev>
 References: <265070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265070/commits/c7dbb3ccc9795a85f9bda642f783754deae7c111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265070/commits/866daf5f7c9d06464b2007070c1c3e4183603f6f
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+i686 isn't in the meta.platforms for cudaPackages anyway
 ---
- pkgs/development/libraries/opencv/3.x.nix            |  7 ++++++-
- pkgs/development/libraries/opencv/4.x.nix            |  2 +-
- pkgs/development/libraries/opencv/libstdcxx-test.nix | 10 +++++-----
- 3 files changed, 12 insertions(+), 7 deletions(-)
+ pkgs/development/libraries/opencv/3.x.nix | 3 +--
+ pkgs/development/libraries/opencv/4.x.nix | 2 +-
+ 2 files changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/libraries/opencv/3.x.nix b/pkgs/development/libraries/opencv/3.x.nix
-index 037192d871e7..33bb5bfae26d 100644
+index 33bb5bfae26d..e65f7ce01da9 100644
 --- a/pkgs/development/libraries/opencv/3.x.nix
 +++ b/pkgs/development/libraries/opencv/3.x.nix
-@@ -1,6 +1,7 @@
- { lib, stdenv
- , fetchFromGitHub
- , fetchpatch
-+, callPackage
- , cmake, pkg-config, unzip, zlib, pcre, hdf5
- , glog, boost, gflags, protobuf3_21
- , config
-@@ -289,7 +290,11 @@ stdenv.mkDerivation {
+@@ -15,8 +15,7 @@
+ , enableOpenblas  ? true, openblas, blas, lapack
+ , enableContrib   ? true
  
-   hardeningDisable = [ "bindnow" "relro" ];
- 
--  passthru = lib.optionalAttrs enablePython { pythonPath = []; };
-+  passthru = lib.optionalAttrs enablePython { pythonPath = []; } // {
-+    tests = lib.optionalAttrs enableCuda {
-+      no-libstdcxx-errors = callPackage ./libstdcxx-test.nix { attrName = "opencv3"; };
-+    };
-+  };
- 
-   meta = with lib; {
-     description = "Open Computer Vision Library with more than 500 algorithms";
+-, enableCuda      ? config.cudaSupport &&
+-                    stdenv.hostPlatform.isx86_64
++, enableCuda      ? config.cudaSupport
+ , cudaPackages ? { }
+ , enableUnfree    ? false
+ , enableIpp       ? false
 diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
-index 87b116f92eb0..21fcfc432d78 100644
+index 21fcfc432d78..05bb780c2524 100644
 --- a/pkgs/development/libraries/opencv/4.x.nix
 +++ b/pkgs/development/libraries/opencv/4.x.nix
-@@ -495,7 +495,7 @@ effectiveStdenv.mkDerivation {
-       };
-     }
-     // lib.optionalAttrs (enableCuda) {
--      no-libstdcxx-errors = callPackage ./libstdcxx-test.nix { };
-+      no-libstdcxx-errors = callPackage ./libstdcxx-test.nix { attrName = "opencv4"; };
-     };
-   } // lib.optionalAttrs enablePython { pythonPath = [ ]; };
+@@ -37,7 +37,7 @@
+ , blas
+ , enableContrib ? true
  
-diff --git a/pkgs/development/libraries/opencv/libstdcxx-test.nix b/pkgs/development/libraries/opencv/libstdcxx-test.nix
-index aab1101883c2..d8cc483da9a8 100644
---- a/pkgs/development/libraries/opencv/libstdcxx-test.nix
-+++ b/pkgs/development/libraries/opencv/libstdcxx-test.nix
-@@ -1,11 +1,11 @@
--{ python3Packages, runCommand }:
-+{ python3Packages, runCommand, attrName }:
- 
--runCommand "${python3Packages.opencv4.pname}-libstdcxx-test"
-+runCommand "${python3Packages.${attrName}.name}-libstdcxx-test"
- {
-   nativeBuildInputs = [
--    (python3Packages.python.withPackages (ps: with ps; [
--      (opencv4.override { enableCuda = true; })
--      scikit-image
-+    (python3Packages.python.withPackages (ps: [
-+      (ps.${attrName}.override { enableCuda = true; })
-+      ps.scikit-image
-     ]))
-   ];
- } ''
+-, enableCuda ? config.cudaSupport && stdenv.hostPlatform.isx86_64
++, enableCuda ? config.cudaSupport
+ , enableCublas ? enableCuda
+ , enableCudnn ? false # NOTE: CUDNN has a large impact on closure size so we disable it by default
+ , enableCufft ? enableCuda

@@ -1,27 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] watchdogd: init at 4.0; add module
-Date: Thu, 02 Nov 2023 21:39:37 +0000
-Message-ID: <264552.rc1380811413@nixpkgs.nixlore.dev>
-In-Reply-To: <264552.rc1378354873@nixpkgs.nixlore.dev>
-References: <264552@nixpkgs.nixlore.dev> <264552.rc1378354873@nixpkgs.nixlore.dev>
+Subject: Re: Wrong configuration of vfat boot filesystems
+Date: Thu, 02 Nov 2023 21:49:40 +0000
+Message-ID: <264457.c1791586060@nixpkgs.nixlore.dev>
+In-Reply-To: <264457@nixpkgs.nixlore.dev>
+References: <264457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264552#discussion_r1380811413
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264457#issuecomment-1791586060
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/watchdogd.nix b/nixos/modules/services/monitoring/watchdogd.nix
-> @@ -0,0 +1,128 @@
-> [...]
-> +  config = mkIf cfg.enable {
-> +    environment.systemPackages = [ cfg.package ];
-> +
-> +    # Create the service.
-> +    systemd.services.watchdogd = {
-> +      wantedBy = [ "multi-user.target" ];
-> +      description = "Advanced system & process supervisor";
-> +      path = [ cfg.package ];
-
-No that will happen automatically, as the systemd unit itself changes
+Fixed by: https://github.com/NixOS/nixpkgs/pull/263627

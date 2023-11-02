@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnspec: 9.4.0 -> 9.5.0
-Date: Thu, 02 Nov 2023 08:36:28 +0000
-Message-ID: <264972.c1790288266@nixpkgs.nixlore.dev>
-In-Reply-To: <264972@nixpkgs.nixlore.dev>
-References: <264972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slstatus: unstable-2022-12-19 -> 1.0
+Date: Thu, 02 Nov 2023 08:37:47 +0000
+Message-ID: <264901.r1709703391@nixpkgs.nixlore.dev>
+In-Reply-To: <264901@nixpkgs.nixlore.dev>
+References: <264901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264972#issuecomment-1790288266
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264901#pullrequestreview-1709703391
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 264972` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Thanks!
 
-- cnspec
+Reviewed-by: oxzi <oxzi@users.noreply.github.com>

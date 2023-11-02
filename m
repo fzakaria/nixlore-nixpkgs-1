@@ -1,72 +1,42 @@
-From: "Someone Serge" <sergei.kozlukov@aalto.fi>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] opecv4: drop symlinkJoin
-Date: Thu, 02 Nov 2023 18:42:49 +0000
-Message-ID: <265070.patch.d4229c0e327a@nixpkgs.nixlore.dev>
-In-Reply-To: <265070@nixpkgs.nixlore.dev>
-References: <265070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/matrix-sliding-sync: add dependency on matrix-synapse if running locally
+Date: Thu, 02 Nov 2023 18:43:48 +0000
+Message-ID: <265071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265070/commits/d4229c0e327a09eba11b7472c5c329aa44e961bf
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265071
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/opencv/4.x.nix | 29 +++++++++--------------
- 1 file changed, 11 insertions(+), 18 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
-index 05bb780c2524..01e96e8f5b4d 100644
---- a/pkgs/development/libraries/opencv/4.x.nix
-+++ b/pkgs/development/libraries/opencv/4.x.nix
-@@ -42,7 +42,6 @@
- , enableCudnn ? false # NOTE: CUDNN has a large impact on closure size so we disable it by default
- , enableCufft ? enableCuda
- , cudaPackages ? {}
--, symlinkJoin
- , nvidia-optical-flow-sdk
- 
- , enableLto ? true
-@@ -240,22 +239,6 @@ let
-   inherit (cudaPackages) cudaFlags cudaVersion;
-   inherit (cudaFlags) cudaCapabilities;
- 
--  cuda-common-redist = with cudaPackages; [
--    cuda_cudart
--    cuda_cccl # <thrust/*>
--    libnpp # npp.h
--  ] ++ lib.optionals enableCublas [
--    libcublas # cublas_v2.h
--  ] ++ lib.optionals enableCudnn [
--    cudnn # cudnn.h
--  ] ++ lib.optionals enableCufft [
--    libcufft # cufft.h
--  ];
--
--  cuda-redist = symlinkJoin {
--    name = "cuda-redist-${cudaVersion}";
--    paths = cuda-common-redist;
--   };
- in
- 
- effectiveStdenv.mkDerivation {
-@@ -345,7 +328,17 @@ effectiveStdenv.mkDerivation {
-       bzip2 AVFoundation Cocoa VideoDecodeAcceleration CoreMedia MediaToolbox Accelerate
-     ]
-     ++ lib.optionals enableDocs [ doxygen graphviz-nox ]
--    ++ lib.optionals enableCuda [ cuda-redist ];
-+    ++ lib.optionals enableCuda  (with cudaPackages; [
-+      cuda_cudart
-+      cuda_cccl # <thrust/*>
-+      libnpp # npp.h
-+    ] ++ lib.optionals enableCublas [
-+      libcublas # cublas_v2.h
-+    ] ++ lib.optionals enableCudnn [
-+      cudnn # cudnn.h
-+    ] ++ lib.optionals enableCufft [
-+      libcufft # cufft.h
-+  ]);
- 
-   propagatedBuildInputs = lib.optional enablePython pythonPackages.numpy
-     ++ lib.optionals enableCuda [ nvidia-optical-flow-sdk ];
+This makes sure `matrix-sliding-sync` has a dependency on `matrix-synapse` if both are configured on the same host and configures `matrix-sliding-sync` to automatically restart as the service fails if synapse is not reachable yet.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265071
+base-commit: 6e9240e25b81f0f2e8587030c303757150172893

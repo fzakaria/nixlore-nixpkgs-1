@@ -1,27 +1,17 @@
 From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ci: automatically maintain PR approval labels via a GH action
-Date: Thu, 02 Nov 2023 11:52:39 +0000
-Message-ID: <264633.rc1379990448@nixpkgs.nixlore.dev>
-In-Reply-To: <264633.rc1379980369@nixpkgs.nixlore.dev>
-References: <264633@nixpkgs.nixlore.dev> <264633.rc1379980369@nixpkgs.nixlore.dev>
+Date: Thu, 02 Nov 2023 11:55:03 +0000
+Message-ID: <264633.c1790592162@nixpkgs.nixlore.dev>
+In-Reply-To: <264633@nixpkgs.nixlore.dev>
+References: <264633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264633#discussion_r1379990448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264633#issuecomment-1790592162
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/label-approved.yml b/.github/workflows/label-approved.yml
-> @@ -0,0 +1,18 @@
-> [...]
-> +  label-approved:
-> +    runs-on: ubuntu-latest
-> +    if: "github.repository_owner == 'NixOS'"
-> +    steps:
-> +      - uses: nix-community/label-approved@v1
-> +        with:
-> +          github_token: ${{ secrets.GITHUB_TOKEN }}
-> +          pr_number: ${{ github.event.issue.number || github.event.number }}
+Now all properly working (seemingly). Sorry for the noisy tests "in prod".
 
-Hopefully last (noisy) test.
+Next test will happen when someone actually approves the PR :-)

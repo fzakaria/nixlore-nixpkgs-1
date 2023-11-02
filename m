@@ -1,17 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fastfetch: 2.2.0 -> 2.2.1
-Date: Thu, 02 Nov 2023 15:51:06 +0000
-Message-ID: <265033.c1790999765@nixpkgs.nixlore.dev>
-In-Reply-To: <265033@nixpkgs.nixlore.dev>
-References: <265033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] deltachat-desktop: 1.40.4 -> unstable-2023-11-02 (security)
+Date: Thu, 02 Nov 2023 15:51:51 +0000
+Message-ID: <265024.r1710654940@nixpkgs.nixlore.dev>
+In-Reply-To: <265024@nixpkgs.nixlore.dev>
+References: <265024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265033#issuecomment-1790999765
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265024#pullrequestreview-1710654940
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you need the full logs or maybe the concrete error messages?
-
-Nah I see the logs now. Just trying to decipher and figure out what needs to change. I just didn't build it before thinking a patch version bump wouldn't contain a breaking change.
+Let's use https://github.com/deltachat/deltachat-desktop/commit/2be9fccf54f24c9f4a2ab3db051d6adfea8bc9c1 so that the version of deltachat-core-rust aligns with deltachat-node.

@@ -1,19 +1,20 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slstatus: unstable-2022-12-19 -> 1.0
-Date: Thu, 02 Nov 2023 08:37:47 +0000
-Message-ID: <264901.r1709703391@nixpkgs.nixlore.dev>
-In-Reply-To: <264901@nixpkgs.nixlore.dev>
-References: <264901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.evohome-async: 0.3.15 -> 0.4.3
+Date: Thu, 02 Nov 2023 08:46:23 +0000
+Message-ID: <264975.c1790301413@nixpkgs.nixlore.dev>
+In-Reply-To: <264975@nixpkgs.nixlore.dev>
+References: <264975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264901#pullrequestreview-1709703391
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264975#issuecomment-1790301413
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 264975` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks!
+  2 packages built:
 
-Reviewed-by: oxzi <oxzi@users.noreply.github.com>
+- python311Packages.evohome-async
+- python311Packages.evohome-async.dist

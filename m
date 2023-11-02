@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gita: 0.11.9 -> 0.16.6.1
-Date: Thu, 02 Nov 2023 15:49:15 +0000
-Message-ID: <264155.merged.1698940155@nixpkgs.nixlore.dev>
-In-Reply-To: <264155@nixpkgs.nixlore.dev>
-References: <264155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.img2pdf: 0.4.4 -> 0.5.0
+Date: Thu, 02 Nov 2023 16:28:40 +0000
+Message-ID: <264119.merged.1698942520@nixpkgs.nixlore.dev>
+In-Reply-To: <264119@nixpkgs.nixlore.dev>
+References: <264119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264155
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264119
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ecbc93789d9ae973d83c08e537c76a974b0bb36.
+Merged into master as 36824b3f61e8557b723157fd8f70a551d0e20433.

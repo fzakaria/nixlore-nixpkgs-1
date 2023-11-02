@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] `lib.fileset.fromSource`: init
-Date: Thu, 02 Nov 2023 08:16:28 +0000
-Message-ID: <261732.c1790261374@nixpkgs.nixlore.dev>
-In-Reply-To: <261732@nixpkgs.nixlore.dev>
-References: <261732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [wip] cosmopolitan
+Date: Thu, 02 Nov 2023 14:42:11 +0000
+Message-ID: <261748.merged.1698936131@nixpkgs.nixlore.dev>
+In-Reply-To: <261748@nixpkgs.nixlore.dev>
+References: <261748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261732#issuecomment-1790261374
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261748
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Definitely is IMO. Not everything is or should be a git repository.
+Merged into master as 3666c314f8c3d9c9ced2d76a82e9c475faf14339.

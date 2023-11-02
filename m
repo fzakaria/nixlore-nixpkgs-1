@@ -1,23 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "giomf" <giomf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ArchiSteamFarm: Add darwin as supported platforms
-Date: Thu, 02 Nov 2023 15:48:34 +0000
-Message-ID: <264691.rc1380365551@nixpkgs.nixlore.dev>
-In-Reply-To: <264691.rc1379610081@nixpkgs.nixlore.dev>
-References: <264691@nixpkgs.nixlore.dev> <264691.rc1379610081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fastfetch: 2.2.0 -> 2.2.1
+Date: Thu, 02 Nov 2023 15:49:27 +0000
+Message-ID: <265033.c1790996784@nixpkgs.nixlore.dev>
+In-Reply-To: <265033@nixpkgs.nixlore.dev>
+References: <265033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264691#discussion_r1380365551
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265033#issuecomment-1790996784
+X-GitHub-Login: giomf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/ArchiSteamFarm/default.nix b/pkgs/applications/misc/ArchiSteamFarm/default.nix
-> @@ -76,7 +76,7 @@ buildDotnetModule rec {
->      description = "Application with primary purpose of idling Steam cards from multiple accounts simultaneously";
->      homepage = "https://github.com/JustArchiNET/ArchiSteamFarm";
->      license = licenses.asl20;
-> -    platforms = [ "x86_64-linux" "aarch64-linux" ];
-> +    platforms = platforms.unix;
-
-I don't think there's the Windows support in nixpkgs, [the only sources](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/compilers/dotnet/versions/6.0.nix) being from the four platforms.
+Do you need the full logs or maybe the concrete error messages?

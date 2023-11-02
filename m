@@ -1,61 +1,48 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] deltachat-desktop: 1.40.4 -> unstable-2023-10-02
-Date: Thu, 02 Nov 2023 13:53:58 +0000
-Message-ID: <265024.patch.8a7a9d42810c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] deltachat-cursed: 0.7.2 -> 0.8.0
+Date: Thu, 02 Nov 2023 13:53:59 +0000
+Message-ID: <265024.patch.c70594ba755b@nixpkgs.nixlore.dev>
 In-Reply-To: <265024@nixpkgs.nixlore.dev>
 References: <265024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265024/commits/8a7a9d42810c3d30f8bfec7077beb8ee188176aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265024/commits/c70594ba755b6fb5b511611a8fade7d52abc04c7
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/adbenitez/deltachat-cursed/compare/v0.7.2...v0.8.0
 ---
- .../deltachat-desktop/default.nix                   | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ .../instant-messengers/deltachat-cursed/default.nix         | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix b/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
-index 6fae9b25fd52..8a92732f1e9a 100644
---- a/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
-@@ -1,7 +1,7 @@
- { lib
- , buildNpmPackage
- , copyDesktopItems
--, electron_22
-+, electron_26
- , buildGoModule
- , esbuild
- , fetchFromGitHub
-@@ -33,16 +33,15 @@ let
- in
- buildNpmPackage rec {
-   pname = "deltachat-desktop";
--  version = "1.40.4";
-+  version = "unstable-2023-11-02";
+diff --git a/pkgs/applications/networking/instant-messengers/deltachat-cursed/default.nix b/pkgs/applications/networking/instant-messengers/deltachat-cursed/default.nix
+index f1361fea1392..b803224e0f19 100644
+--- a/pkgs/applications/networking/instant-messengers/deltachat-cursed/default.nix
++++ b/pkgs/applications/networking/instant-messengers/deltachat-cursed/default.nix
+@@ -5,13 +5,13 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "deltachat-cursed";
+-  version = "0.7.2";
++  version = "0.8.0";
  
    src = fetchFromGitHub {
-     owner = "deltachat";
-     repo = "deltachat-desktop";
--    rev = "v${version}";
--    hash = "sha256-cNCM0McWBmHUUutMDa/Cy0qOxhx4NJnhjrW++HRl/nU=";
-+    rev = "2be9fccf54f24c9f4a2ab3db051d6adfea8bc9c1";
-+    hash = "sha256-OHpiHwVJb5pJIkehhDG8T52NoJOxENusf4Ns3sC7mZA=";
+     owner = "adbenitez";
+     repo = "deltachat-cursed";
+     rev = "v${version}";
+-    hash = "sha256-Cv2QT8GsPAcA5TTZGfNvFNwnUITSR0PmQE0QCO1nFNk=";
++    hash = "sha256-1QNhNPa6ZKn0lGQXs/cmfdSFHscwlYwFC/2DpnMoHvY=";
    };
--
--  npmDepsHash = "sha256-CoWa0l2If+SGqD47nP91qsvUlTzOEWP5or5zNUdV7P0=";
-+  npmDepsHash = "sha256-g3nkgqZNoq+xuwXbXLHEMVpHH6Sq3792xhITCx7WvOc=";
  
    nativeBuildInputs = [
-     makeWrapper
-@@ -92,7 +91,7 @@ buildNpmPackage rec {
-         $out/lib/node_modules/deltachat-desktop/html-dist/fonts
-     done
+@@ -25,6 +25,8 @@ python3.pkgs.buildPythonApplication rec {
+     emoji
+     notify-py
+     urwid-readline
++    setuptools
++    appdirs
+   ];
  
--    makeWrapper ${electron_22}/bin/electron $out/bin/deltachat \
-+    makeWrapper ${electron_26}/bin/electron $out/bin/deltachat \
-       --set LD_PRELOAD ${sqlcipher}/lib/libsqlcipher${stdenv.hostPlatform.extensions.sharedLibrary} \
-       --add-flags $out/lib/node_modules/deltachat-desktop
- 
+   doCheck = false; # no tests implemented

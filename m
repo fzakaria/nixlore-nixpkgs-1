@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] guile-aspell: init at 0.5.0
-Date: Thu, 02 Nov 2023 16:54:26 +0000
-Message-ID: <265035.c1791113549@nixpkgs.nixlore.dev>
-In-Reply-To: <265035@nixpkgs.nixlore.dev>
-References: <265035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] logseq: 0.9.19 -> 0.9.20
+Date: Thu, 02 Nov 2023 16:54:30 +0000
+Message-ID: <264884.c1791113667@nixpkgs.nixlore.dev>
+In-Reply-To: <264884@nixpkgs.nixlore.dev>
+References: <264884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265035#issuecomment-1791113549
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264884#issuecomment-1791113667
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please split the commit into two, with the first one being `maintainers: add snowflake`, thanks!
+I talked with gerg on discord, electron version bump causes issues.

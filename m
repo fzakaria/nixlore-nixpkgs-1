@@ -1,23 +1,29 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postfix: 3.8.2 -> 3.8.3
-Date: Thu, 02 Nov 2023 17:43:37 +0000
-Message-ID: <265022.c1791248557@nixpkgs.nixlore.dev>
-In-Reply-To: <265022@nixpkgs.nixlore.dev>
-References: <265022@nixpkgs.nixlore.dev>
+Subject: Re: rsync segfaults with `*** buffer overflow detected ***: terminated `
+Date: Thu, 02 Nov 2023 17:44:22 +0000
+Message-ID: <265014.c1791249594@nixpkgs.nixlore.dev>
+In-Reply-To: <265014@nixpkgs.nixlore.dev>
+References: <265014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265022#issuecomment-1791248557
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265014#issuecomment-1791249594
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 265022` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I also tried installing rsync with nix inside an archlinux container, which also works. So the issue seems to be NixOS specific
+```
+[root@arch-container tmp]# nix run --extra-experimental-features 'nix-command flakes' 'nixpkgs#rsync' -- --verbose -e ssh\ -l\ root\ -T -FD --checksum --times --perms --recursive --links --delete-excluded --mkpath  . .
+sending incremental file list
 
-  5 packages built:
+sent 39 bytes  received 12 bytes  102.00 bytes/sec
+total size is 0  speedup is 0.00
+```
+Same hash aswell:
+```
+[root@arch-container tmp]# nix build  --extra-experimental-features 'nix-command flakes' 'nixpkgs#rsync'
 
-- mailman
-- mailman-hyperkitty
-- mailman-hyperkitty.dist
-- mailman.dist
-- postfix
+[root@arch-container tmp]# ls -l ./result
+lrwxrwxrwx 1 root root 55 Nov  2 17:12 ./result -> /nix/store/i9dgn6ymv732q5gzw669y6y9zxsv3x2z-rsync-3.2.7
+```

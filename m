@@ -1,45 +1,38 @@
-From: "Vinetos" <Vinetos@users.noreply.github.com>
+From: "Vinetos" <contact@vinetos.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] minizincide: 2.5.5 -> 2.7.6
-Date: Thu, 02 Nov 2023 18:50:55 +0000
-Message-ID: <265073@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] minizincide: 2.5.5 -> 2.7.6
+Date: Thu, 02 Nov 2023 18:50:56 +0000
+Message-ID: <265073.patch.8df6f5349e14@nixpkgs.nixlore.dev>
+In-Reply-To: <265073@nixpkgs.nixlore.dev>
+References: <265073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265073/commits/8df6f5349e14e515dee9700b9d9468eb60b04aeb
 X-GitHub-Login: Vinetos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-MinizinIDE was unable to be launched because it cannot found plugins
-![image](https://github.com/NixOS/nixpkgs/assets/10145351/8427cddb-8cac-47b6-9456-c581460db025)
-
-This MR update MinizincIDE the to latest version and add `QT_QPA_PLATFORM_PLUGIN_PATH` variable to the wrapper
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265073
-base-commit: 54f00576aa6139a9d54062d0edc2fb31423f0ffb
+ pkgs/development/tools/minizinc/ide.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/minizinc/ide.nix b/pkgs/development/tools/minizinc/ide.nix
+index bacd769271e4..d7b3e3ada3cc 100644
+--- a/pkgs/development/tools/minizinc/ide.nix
++++ b/pkgs/development/tools/minizinc/ide.nix
+@@ -2,13 +2,13 @@
+ 
+ mkDerivation rec {
+   pname = "minizinc-ide";
+-  version = "2.5.5";
++  version = "2.7.6";
+ 
+   src = fetchFromGitHub {
+     owner = "MiniZinc";
+     repo = "MiniZincIDE";
+     rev = version;
+-    sha256 = "sha256-0U3KFRDam8psbCaEOcrwqzICAy1oBgo8SFEiR/PMqZk=";
++    sha256 = "sha256-NUGQmOkdnEZq+wr/VhjSR/IBwF565U4QlTkmpjOYJes=";
+     fetchSubmodules = true;
+   };
+ 

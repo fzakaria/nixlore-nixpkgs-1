@@ -1,42 +1,54 @@
-From: "vinnymeller" <vinnymeller@users.noreply.github.com>
+From: "Vinny Meller" <vinnymeller@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.molten-nvim: init at 2023-10-21
-Date: Thu, 02 Nov 2023 04:57:17 +0000
-Message-ID: <264937@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.molten-nvim: init at 2023-10-21
+Date: Thu, 02 Nov 2023 04:57:18 +0000
+Message-ID: <264937.patch.0f653b69666b@nixpkgs.nixlore.dev>
+In-Reply-To: <264937@nixpkgs.nixlore.dev>
+References: <264937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264937/commits/0f653b69666bed65fc7c0720ddf51fa8d3aa3a49
 X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds the neovim plugin [molten-nvim](https://github.com/benlubas/molten-nvim)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264937
-base-commit: 3919f9de265b354aa9dc92316dce8ad75b89140a
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index e63b4601ebae..6e83943ee5a2 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -5626,6 +5626,18 @@ final: prev:
+     meta.homepage = "https://github.com/tomasr/molokai/";
+   };
+ 
++  molten-nvim = buildVimPlugin {
++    pname = "molten-nvim";
++    version = "2023-10-21";
++    src = fetchFromGitHub {
++      owner = "benlubas";
++      repo = "molten-nvim";
++      rev = "f9c28efc13f7a262e27669b984f3839ff5c50c32";
++      sha256 = "1r8xf3jphgml0pax34p50d67rglnq5mazdlmma1jnfkm67acxaac";
++    };
++    meta.homepage = "https://github.com/benlubas/molten-nvim/";
++  };
++
+   monokai-pro-nvim = buildVimPlugin {
+     pname = "monokai-pro.nvim";
+     version = "2023-10-22";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 514eda395c4e..83de6aabbac3 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -470,6 +470,7 @@ https://github.com/jakewvincent/mkdnflow.nvim/,HEAD,
+ https://github.com/SidOfc/mkdx/,,
+ https://github.com/mawkler/modicator.nvim/,HEAD,
+ https://github.com/tomasr/molokai/,,
++https://github.com/benlubas/molten-nvim/,HEAD,
+ https://github.com/loctvl842/monokai-pro.nvim/,HEAD,
+ https://github.com/shaunsingh/moonlight.nvim/,,pure-lua
+ https://github.com/leafo/moonscript-vim/,HEAD,

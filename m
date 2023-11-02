@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [23.05] nextcloud: 26.0.7 -> 26.0.8, 27.1.2 -> 27.1.3, app updates
-Date: Thu, 02 Nov 2023 14:46:55 +0000
-Message-ID: <264676.merged.1698936415@nixpkgs.nixlore.dev>
-In-Reply-To: <264676@nixpkgs.nixlore.dev>
-References: <264676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waybar: 0.9.22 -> 0.9.23
+Date: Thu, 02 Nov 2023 14:52:05 +0000
+Message-ID: <265025.c1790886436@nixpkgs.nixlore.dev>
+In-Reply-To: <265025@nixpkgs.nixlore.dev>
+References: <265025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264676
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265025#issuecomment-1790886436
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 40c37a9735652cbac03bbef30a1bad7f9edf0e92.
+Result of `nixpkgs-review pr 265025` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- waybar

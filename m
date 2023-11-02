@@ -1,15 +1,19 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SteamVR 2.0.x not working
-Date: Thu, 02 Nov 2023 10:55:26 +0000
-Message-ID: <264896.c1790504331@nixpkgs.nixlore.dev>
-In-Reply-To: <264896@nixpkgs.nixlore.dev>
-References: <264896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coq: fix hompage url
+Date: Thu, 02 Nov 2023 11:05:38 +0000
+Message-ID: <264982.r1709983112@nixpkgs.nixlore.dev>
+In-Reply-To: <264982@nixpkgs.nixlore.dev>
+References: <264982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264896#issuecomment-1790504331
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264982#pullrequestreview-1709983112
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay. I just tried my workaround of launching SteamVR without pressure-vessel-wrap, and it works, without rebooting. I guess pressure-vessel doesn't like it when I switch my NixOS config and don't reboot
+Approved.
+
+LGTM. Looks like a lot of other homepages can be upgraded to https as well. Is this worth automating? I imagine finding dead links and monitoring redirects could be useful.
+
+Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>

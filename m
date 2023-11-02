@@ -1,41 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nexttrace: 1.2.2.2 -> 1.2.3.1
-Date: Thu, 02 Nov 2023 15:06:16 +0000
-Message-ID: <265038.patch.11484de4c5c2@nixpkgs.nixlore.dev>
-In-Reply-To: <265038@nixpkgs.nixlore.dev>
-References: <265038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] typst-lsp: 0.10.1 -> 0.11.0
+Date: Thu, 02 Nov 2023 15:11:31 +0000
+Message-ID: <265019.r1710554156@nixpkgs.nixlore.dev>
+In-Reply-To: <265019@nixpkgs.nixlore.dev>
+References: <265019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265038/commits/11484de4c5c238af987f622dfd596a1966cb1bed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265019#pullrequestreview-1710554156
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/nexttrace/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/networking/nexttrace/default.nix b/pkgs/tools/networking/nexttrace/default.nix
-index 844d2123b272..c4f033184ebe 100644
---- a/pkgs/tools/networking/nexttrace/default.nix
-+++ b/pkgs/tools/networking/nexttrace/default.nix
-@@ -2,15 +2,15 @@
- 
- buildGoModule rec {
-   pname = "nexttrace";
--  version = "1.2.2.2";
-+  version = "1.2.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "nxtrace";
-     repo = "NTrace-core";
-     rev = "v${version}";
--    sha256 = "sha256-a9l6nsrbgwmk6cq/rPBwPwZ8yhH35VxKmn9x5PgcqGI=";
-+    sha256 = "sha256-uY3Cjemv+iFOrWm7lXzRprIljqHCLWOF6DyDURrH39g=";
-   };
--  vendorHash = "sha256-YAmGvmHkR1G2MLlDja5aPJqX2F3etogebasqD72YJ3M=";
-+  vendorHash = "sha256-sugEN7sKBwEKsfX1MBwOiyH1aq1995HL+Yv7Q8XaPAo=";
- 
-   doCheck = false; # Tests require a network connection.
- 
+Excellent !
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

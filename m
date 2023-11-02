@@ -1,15 +1,19 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "derekcollison" <derekcollison@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postfix: 3.8.2 -> 3.8.3
-Date: Thu, 02 Nov 2023 16:18:37 +0000
-Message-ID: <265022.c1791052211@nixpkgs.nixlore.dev>
-In-Reply-To: <265022@nixpkgs.nixlore.dev>
-References: <265022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nats-server: 2.10.2 -> 2.10.4
+Date: Thu, 02 Nov 2023 16:20:41 +0000
+Message-ID: <264940.r1710735102@nixpkgs.nixlore.dev>
+In-Reply-To: <264940@nixpkgs.nixlore.dev>
+References: <264940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265022#issuecomment-1791052211
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264940#pullrequestreview-1710735102
+X-GitHub-Login: derekcollison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good catch. Fixed commit message.
+Approved.
+
+LGTM
+
+Reviewed-by: derekcollison <derekcollison@users.noreply.github.com>

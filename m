@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.sphinxcontrib_newsfeed: fix build
-Date: Thu, 02 Nov 2023 15:55:59 +0000
-Message-ID: <264924.c1791008723@nixpkgs.nixlore.dev>
-In-Reply-To: <264924@nixpkgs.nixlore.dev>
-References: <264924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] telegram-desktop: 4.11.1 -> 4.11.2
+Date: Thu, 02 Nov 2023 15:56:03 +0000
+Message-ID: <265006.merged.1698940563@nixpkgs.nixlore.dev>
+In-Reply-To: <265006@nixpkgs.nixlore.dev>
+References: <265006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264924#issuecomment-1791008723
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265006
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think these changes are already included in [`staging-next`](https://github.com/NixOS/nixpkgs/pull/263535): https://github.com/NixOS/nixpkgs/commit/df59f9411978fea8783ca4843869cc8f02d83b7f and https://github.com/NixOS/nixpkgs/commit/91bf7eff618ee531a5510115ebaab4890780a8c1
+Merged into master as c9f39e357b294b7cfbb285348d8224609d064f69.

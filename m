@@ -1,40 +1,94 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/borgbackup: add `listOf str` types to `extraArgs`
-Date: Thu, 02 Nov 2023 00:44:41 +0000
-Message-ID: <264911@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/borgbackup: add `listOf str` types to `extraArgs`
+Date: Thu, 02 Nov 2023 00:44:42 +0000
+Message-ID: <264911.patch.051b819ac310@nixpkgs.nixlore.dev>
+In-Reply-To: <264911@nixpkgs.nixlore.dev>
+References: <264911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264911/commits/051b819ac310b8dddc265ed8160e66f457221741
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR adds type a coerced `listOf str` type to all of borgbackups `extraArgs`, so that it more closely matches the types of many other `extraArgs` options. It should be completely backwards compatible. The nixos test seems to work fine.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264911
-base-commit: 2c732a9b5a5a60d91c685c92b87db5b8f5cf5812
+ nixos/modules/services/backup/borgbackup.nix | 33 +++++++++++---------
+ 1 file changed, 18 insertions(+), 15 deletions(-)
+
+diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
+index 28887f8e2ad5..9a2ba865f511 100644
+--- a/nixos/modules/services/backup/borgbackup.nix
++++ b/nixos/modules/services/backup/borgbackup.nix
+@@ -602,53 +602,56 @@ in {
+           };
+ 
+           extraArgs = mkOption {
+-            type = types.str;
++            type = with types; coercedTo (listOf str) escapeShellArgs str;
+             description = lib.mdDoc ''
+               Additional arguments for all {command}`borg` calls the
+               service has. Handle with care.
+             '';
+-            default = "";
+-            example = "--remote-path=/path/to/borg";
++            default = [ ];
++            example = [ "--remote-path=/path/to/borg" ];
+           };
+ 
+           extraInitArgs = mkOption {
+-            type = types.str;
++            type = with types; coercedTo (listOf str) escapeShellArgs str;
+             description = lib.mdDoc ''
+               Additional arguments for {command}`borg init`.
+               Can also be set at runtime using `$extraInitArgs`.
+             '';
+-            default = "";
+-            example = "--append-only";
++            default = [ ];
++            example = [ "--append-only" ];
+           };
+ 
+           extraCreateArgs = mkOption {
+-            type = types.str;
++            type = with types; coercedTo (listOf str) escapeShellArgs str;
+             description = lib.mdDoc ''
+               Additional arguments for {command}`borg create`.
+               Can also be set at runtime using `$extraCreateArgs`.
+             '';
+-            default = "";
+-            example = "--stats --checkpoint-interval 600";
++            default = [ ];
++            example = [
++              "--stats"
++              "--checkpoint-interval 600"
++            ];
+           };
+ 
+           extraPruneArgs = mkOption {
+-            type = types.str;
++            type = with types; coercedTo (listOf str) escapeShellArgs str;
+             description = lib.mdDoc ''
+               Additional arguments for {command}`borg prune`.
+               Can also be set at runtime using `$extraPruneArgs`.
+             '';
+-            default = "";
+-            example = "--save-space";
++            default = [ ];
++            example = [ "--save-space" ];
+           };
+ 
+           extraCompactArgs = mkOption {
+-            type = types.str;
++            type = with types; coercedTo (listOf str) escapeShellArgs str;
+             description = lib.mdDoc ''
+               Additional arguments for {command}`borg compact`.
+               Can also be set at runtime using `$extraCompactArgs`.
+             '';
+-            default = "";
+-            example = "--cleanup-commits";
++            default = [ ];
++            example = [ "--cleanup-commits" ];
+           };
+         };
+       }

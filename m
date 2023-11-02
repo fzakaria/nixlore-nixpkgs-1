@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octoprint: fix flask compatibility
-Date: Thu, 02 Nov 2023 08:17:02 +0000
-Message-ID: <264650.c1790262092@nixpkgs.nixlore.dev>
-In-Reply-To: <264650@nixpkgs.nixlore.dev>
-References: <264650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh: 2.37.0 -> 2.38.0
+Date: Thu, 02 Nov 2023 08:19:56 +0000
+Message-ID: <264821.c1790265615@nixpkgs.nixlore.dev>
+In-Reply-To: <264821@nixpkgs.nixlore.dev>
+References: <264821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264650#issuecomment-1790262092
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264821#issuecomment-1790265615
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+@giomf, Welcome and thanks for your contribution🙂 Yes, what you posted—apart from the initial question—is what other contributors have posted on other PRs.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2861
+Thanks for merging, @zowoq, much appreciated 🙏

@@ -1,15 +1,15 @@
-From: "paveloom" <paveloom@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qbittorrent: 4.5.5 -> 4.6.0 + other changes
-Date: Thu, 02 Nov 2023 13:27:02 +0000
-Message-ID: <263111.c1790723444@nixpkgs.nixlore.dev>
-In-Reply-To: <263111@nixpkgs.nixlore.dev>
-References: <263111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zsnes: fix build against zlib-1.3
+Date: Thu, 02 Nov 2023 13:56:43 +0000
+Message-ID: <263444.c1790787799@nixpkgs.nixlore.dev>
+In-Reply-To: <263444@nixpkgs.nixlore.dev>
+References: <263444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263111#issuecomment-1790723444
-X-GitHub-Login: paveloom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263444#issuecomment-1790787799
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why squash all into one? This will make the diff unreadable.
+Works now, you're a wizard

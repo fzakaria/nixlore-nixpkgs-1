@@ -1,31 +1,32 @@
 From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/16] containers: only use host resolv.conf if networkd is disabled
-Date: Thu, 02 Nov 2023 07:58:56 +0000
-Message-ID: <264967.patch.fa29e07a49c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/16] nixos/tests/ncdns: disable resolved
+Date: Thu, 02 Nov 2023 07:58:57 +0000
+Message-ID: <264967.patch.50559ed46303@nixpkgs.nixlore.dev>
 In-Reply-To: <264967@nixpkgs.nixlore.dev>
 References: <264967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264967/commits/fa29e07a49c7bfd7ac2fcfd6265c141500509119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264967/commits/50559ed46303c6e72c40ced9aa81a97a7925fc30
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/virtualisation/container-config.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/tests/ncdns.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/nixos/modules/virtualisation/container-config.nix b/nixos/modules/virtualisation/container-config.nix
-index 2460ec45e3fc..06229bd9403d 100644
---- a/nixos/modules/virtualisation/container-config.nix
-+++ b/nixos/modules/virtualisation/container-config.nix
-@@ -18,7 +18,7 @@ with lib;
-     powerManagement.enable = mkDefault false;
-     documentation.nixos.enable = mkDefault false;
+diff --git a/nixos/tests/ncdns.nix b/nixos/tests/ncdns.nix
+index 3ce39ed3cb55..243698ead757 100644
+--- a/nixos/tests/ncdns.nix
++++ b/nixos/tests/ncdns.nix
+@@ -58,6 +58,9 @@ in
+       identity.address    = "1.0.0.1";
+     };
  
--    networking.useHostResolvConf = mkDefault true;
-+    networking.useHostResolvConf = mkDefault (!config.systemd.network.enable);
++    # Occupies port 53 otherwise
++    services.resolved.enable = false;
++
+     services.pdns-recursor.enable = true;
+     services.pdns-recursor.resolveNamecoin = true;
  
-     # Containers should be light-weight, so start sshd on demand.
-     services.openssh.startWhenNeeded = mkDefault true;

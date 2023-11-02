@@ -1,61 +1,41 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/16] Enable networkd by default
-Date: Thu, 02 Nov 2023 07:58:49 +0000
-Message-ID: <264967@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/16] nixos/networkd: enable by default
+Date: Thu, 02 Nov 2023 07:58:50 +0000
+Message-ID: <264967.patch.7412c1eeaf86@nixpkgs.nixlore.dev>
+In-Reply-To: <264967@nixpkgs.nixlore.dev>
+References: <264967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264967/commits/7412c1eeaf86982a73cf2e65ffce94821acfde6e
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Continuation of #202488
-
-## Things done
-
-- [ ] Make sure all the tests still work
-   - [ ] fix eval on containers-restart-networking
-   - [ ] Fix tests known to be broken by this PR
-      - [ ] all container tests
-      - [x] quorum
-      - [x] initrd-network-ssh
-      - [x] mutableUsers
-      - [x] systemd-networkd-dhcpserver-static-leases
-      - [x] switchTest
-      - [x] openssh
-      - [x] nsd
-      - [x] xandikos
-      - [x] knot
-   - [ ] Work out which other tests break (the following are still unknown)
-      - [ ] blocky
-      - [ ] cage
-      - [ ] cassandra_3_0
-      - [ ] cassandra_3_11
-      - [ ] containers-nested
-      - [ ] engelsystem
-      - [ ] enlightenment
-      - [ ] geth
-      - [ ] installed-tests.flatpak
-      - [ ] kea
-      - [ ] libvirtd
-      - [ ] musescore
-      - [ ] ndppd
-      - [ ] plotinus
-      - [ ] prosody
-      - [ ] prosody-mysql
-      - [ ] samba-wsdd
-      - [ ] sourcehut
-      - [ ] systemd-networkd-dhcpserver
-      - [ ] systemd-networkd-ipv6-prefix-delegation
-      - [ ] trafficserver
-- [ ] Check for any `networking.*` options that are ignored when using networkd
-- [ ] Talk about `useDHCP` and `anyInterface` some more -- do the defaults make sense?
-- [ ] Check whether things make sense when networkmanager is also enabled
-- [ ] Determine whether DNS server modules should warn when resolved is enabled, or even disable it themselves
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264967
-base-commit: b096ab1a29e019705a9d989ca0a6f4178212aac9
+ nixos/modules/tasks/network-interfaces.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/tasks/network-interfaces.nix b/nixos/modules/tasks/network-interfaces.nix
+index 7e3e24c727b2..b8f5cd3a4e30 100644
+--- a/nixos/modules/tasks/network-interfaces.nix
++++ b/nixos/modules/tasks/network-interfaces.nix
+@@ -1305,12 +1305,14 @@ in
+     };
+ 
+     networking.useNetworkd = mkOption {
+-      default = false;
++      default = true;
+       type = types.bool;
+       description = ''
+-        Whether we should use networkd as the network configuration backend or
+-        the legacy script based system. Note that this option is experimental,
+-        enable at your own risk.
++        Whether to use systemd-networkd to manage network interface
++        configuration. networkd provides more declarative, versatile
++        and reliable network configuration than the legacy scripted
++        networking setup, but may require config changes when
++        upgrading.
+       '';
+     };
+ 

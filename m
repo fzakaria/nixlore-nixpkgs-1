@@ -1,39 +1,33 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/17] qutebrowser: take python3 from buildPackages
-Date: Thu, 02 Nov 2023 07:40:13 +0000
-Message-ID: <264965.patch.274da99d2db4@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/17] test.cross.sanity: add qt5.qutebrowser, firefox
+Date: Thu, 02 Nov 2023 07:40:14 +0000
+Message-ID: <264965.patch.753bf0e2933c@nixpkgs.nixlore.dev>
 In-Reply-To: <264965@nixpkgs.nixlore.dev>
 References: <264965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264965/commits/274da99d2db424b89d422627a0a935a8b584249d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264965/commits/753bf0e2933c4d66c0eb8481b60157419bae3629
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/browsers/qutebrowser/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/test/cross/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-index 200f8e48c7e0..62bed5a34f0e 100644
---- a/pkgs/applications/networking/browsers/qutebrowser/default.nix
-+++ b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-@@ -12,6 +12,7 @@
- , widevine-cdm
- , enableVulkan ? stdenv.isLinux
- , vulkan-loader
-+, buildPackages
- }:
+diff --git a/pkgs/test/cross/default.nix b/pkgs/test/cross/default.nix
+index f844fc2b8ec5..9f8209de17ed 100644
+--- a/pkgs/test/cross/default.nix
++++ b/pkgs/test/cross/default.nix
+@@ -151,6 +151,10 @@ let
+     # lots of interesting corner cases.  Only expected to work for
+     # x86_64-linux buildPlatform.
+     pkgs.pkgsMusl.pkgsCross.gnu64.hello
++
++    # Two web browsers -- exercises almost the entire packageset
++    pkgs.pkgsCross.aarch64-multiplatform.qt5.qutebrowser
++    pkgs.pkgsCross.aarch64-multiplatform.firefox
+   ];
  
- let
-@@ -85,7 +86,7 @@ python3.pkgs.buildPythonApplication {
-     runHook preInstall
- 
-     make -f misc/Makefile \
--      PYTHON=${python3}/bin/python3 \
-+      PYTHON=${buildPackages.python3}/bin/python3 \
-       PREFIX=. \
-       DESTDIR="$out" \
-       DATAROOTDIR=/share \
+ in {

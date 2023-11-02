@@ -1,50 +1,42 @@
-From: "plusgut" <github@webentwickler2-0.de>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: add plusgut
-Date: Thu, 02 Nov 2023 20:10:56 +0000
-Message-ID: <265084.patch.f0be1bd5bec1@nixpkgs.nixlore.dev>
-In-Reply-To: <265084@nixpkgs.nixlore.dev>
-References: <265084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fcitx5-bamboo: init at 1.0.4
+Date: Thu, 02 Nov 2023 20:22:31 +0000
+Message-ID: <265085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265084/commits/f0be1bd5bec1c26c9934e3c504c5423308649527
-X-GitHub-Login: plusgut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265085
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix             | 7 +++++++
- pkgs/development/tools/marksman/default.nix | 2 +-
- 2 files changed, 8 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index a970f9363a60..a5f42896179f 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -14082,6 +14082,13 @@
-     githubId = 13000278;
-     name = "Maksim Bronsky";
-   };
-+  plusgut = {
-+    name = "Carlo Jeske";
-+    email = "carlo.jeske+nixpkgs@webentwickler2-0.de";
-+    github = "plusgut";
-+    githubId = 277935;
-+    matrix = "@plusgut5:matrix.org";
-+  };
-   PlushBeaver = {
-     name = "Dmitry Kozlyuk";
-     email = "dmitry.kozliuk+nixpkgs@gmail.com";
-diff --git a/pkgs/development/tools/marksman/default.nix b/pkgs/development/tools/marksman/default.nix
-index 6e15d4aa6b6a..be5419d6c8c8 100644
---- a/pkgs/development/tools/marksman/default.nix
-+++ b/pkgs/development/tools/marksman/default.nix
-@@ -52,7 +52,7 @@ buildDotnetModule rec {
-     '';
-     homepage = "https://github.com/artempyanykh/marksman";
-     license = licenses.mit;
--    maintainers = with maintainers; [ stasjok ];
-+    maintainers = with maintainers; [ stasjok plusgut ];
-     platforms = dotnet-sdk.meta.platforms;
-   };
- }
+Adds fcitx5-bamboo, a Vietnamese input method for Fcitx5.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265085
+base-commit: 4b03a58b87584367ea61d37382000494b40d4ace

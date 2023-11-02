@@ -1,15 +1,17 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] pocket-casts: 0.6.0 -> 0.7.0
-Date: Thu, 02 Nov 2023 10:17:24 +0000
-Message-ID: <264986.merged.1698920244@nixpkgs.nixlore.dev>
-In-Reply-To: <264986@nixpkgs.nixlore.dev>
-References: <264986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eza: 0.15.1 -> 0.15.2
+Date: Thu, 02 Nov 2023 10:17:45 +0000
+Message-ID: <264984.c1790448423@nixpkgs.nixlore.dev>
+In-Reply-To: <264984@nixpkgs.nixlore.dev>
+References: <264984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264986
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264984#issuecomment-1790448423
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as eab3b6d48e6d198a8746fddf4c9eaa8a1d486e5a.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1193

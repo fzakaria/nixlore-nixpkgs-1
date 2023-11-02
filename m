@@ -1,29 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wrapProgram --set PERL5LIB is incompatible with perl -T
-Date: Thu, 02 Nov 2023 08:00:41 +0000
-Message-ID: <263396.c1790241676@nixpkgs.nixlore.dev>
-In-Reply-To: <263396@nixpkgs.nixlore.dev>
-References: <263396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] make-derivation.nix: lib.warn if drv.__spliced missing
+Date: Thu, 02 Nov 2023 09:19:08 +0000
+Message-ID: <263082.rc1379803535@nixpkgs.nixlore.dev>
+In-Reply-To: <263082.rc1372381784@nixpkgs.nixlore.dev>
+References: <263082@nixpkgs.nixlore.dev> <263082.rc1372381784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263396#issuecomment-1790241676
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263082#discussion_r1379803535
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`perl.withPackages` is also implemented with the `PERL5LIB` environment variable.
+> diff --git a/pkgs/development/libraries/cracklib/default.nix b/pkgs/development/libraries/cracklib/default.nix
+> @@ -15,7 +16,7 @@ stdenv.mkDerivation rec {
+>      hash = "sha256-yosEmjwtOyIloejRXWE3mOvHSOOVA4jtomlN5Qe6YCA=";
+>    };
+>  
+> -  nativeBuildInputs = lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) buildPackages.cracklib;
+> +  nativeBuildInputs = lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) cracklib;
 
-The only fix I can think of is to get upstream perl to have another way to configure deps. Then we could use that in `perl.withPackages` at least.
+> This goes against your comment below about using `buildPackages` in `nativeBuildInputs`.
 
-For comparison, `python.withPackages` has this wrapper:
+Indeed!  Nice catch.  If this PR were merged CI would have caught that.
 
-```
-makeCWrapper '/nix/store/c3cjxhn73xa5s8fm79w95d0879bijp04-python3-3.10.13/bin/python3' \
-    --set 'NIX_PYTHONPREFIX' '/nix/store/x6hnbzyflpsm1hawwkw9ji4l88n4fx6m-python3-3.10.13-env' \
-    --set 'NIX_PYTHONEXECUTABLE' '/nix/store/x6hnbzyflpsm1hawwkw9ji4l88n4fx6m-python3-3.10.13-env/bin/python3.10' \
-    --set 'NIX_PYTHONPATH' '/nix/store/x6hnbzyflpsm1hawwkw9ji4l88n4fx6m-python3-3.10.13-env/lib/python3.10/site-packages' \
-    --set 'PYTHONNOUSERSITE' 'true'
-```
-
-So it seems to use nixpkgs specific setup.
+The patch above should, in addition to the changes it makes, also delete the `buildPackages.` before `cracklib`.

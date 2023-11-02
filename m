@@ -1,28 +1,27 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] qt5: fix cross
-Date: Thu, 02 Nov 2023 08:09:44 +0000
-Message-ID: <264965.rc1379726114@nixpkgs.nixlore.dev>
-In-Reply-To: <264965.patch.c8c7a452bb35@nixpkgs.nixlore.dev>
-References: <264965@nixpkgs.nixlore.dev> <264965.patch.c8c7a452bb35@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt-6: use makeScopeWithSplicing properly
+Date: Thu, 02 Nov 2023 08:13:00 +0000
+Message-ID: <264959.rc1379729450@nixpkgs.nixlore.dev>
+In-Reply-To: <264959.rc1379696774@nixpkgs.nixlore.dev>
+References: <264959@nixpkgs.nixlore.dev> <264959.rc1379696774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264965#discussion_r1379726114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264959#discussion_r1379729450
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyqtwebengine/default.nix b/pkgs/development/python-modules/pyqtwebengine/default.nix
-> @@ -44,8 +46,17 @@ in buildPythonPackage rec {
->      qtbase
->      qtsvg
->      qtwebengine
-> +    qtwebchannel
-> +    qtdeclarative
->    ];
+> diff --git a/pkgs/development/libraries/qt-6/default.nix b/pkgs/development/libraries/qt-6/default.nix
+> @@ -174,16 +181,28 @@ let
+> [...]
+> -  # simple example of how to do that in 5568a4d25ca406809530420996d57e0876ca1a01
+> -  baseScope = lib.makeScope newScope addPackages;
 >  
-> +  # TODO: figure out why the env hooks aren't adding these inclusions automatically
+> -  bootstrapScope = baseScope.overrideScope'(final: prev: {
+> +  baseScope = lib.makeScopeWithSplicing' {
+> +    inherit splicePackages newScope;
+> +  } {
+> +    otherSplices = {
 
-Only the `/include` is added , not any sub paths IIRC
-
-Many of the includes in https://github.com/search?q=%2F%23Include.%2BQtWebChannel%2F&type=code have a / so I don't know if they're supposed to be added to it.
+Remove the unused args and use the prefilled makeScopeWithSplicing' from pkgs also remove the keep and extra

@@ -1,41 +1,28 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.homeassistant-stubs: 2023.10.5 -> 2023.11.0
-Date: Thu, 02 Nov 2023 11:34:27 +0000
-Message-ID: <264996.patch.893bdcb8b46d@nixpkgs.nixlore.dev>
-In-Reply-To: <264996@nixpkgs.nixlore.dev>
-References: <264996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci: automatically maintain PR approval labels via a GH action
+Date: Thu, 02 Nov 2023 11:35:09 +0000
+Message-ID: <264633.rc1379966514@nixpkgs.nixlore.dev>
+In-Reply-To: <264633.rc1379961640@nixpkgs.nixlore.dev>
+References: <264633@nixpkgs.nixlore.dev> <264633.rc1379961640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264996/commits/893bdcb8b46db90f4b2e1c43b881bf386531b929
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264633#discussion_r1379966514
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/KapJI/homeassistant-stubs/releases/tag/2023.11.0
----
- pkgs/servers/home-assistant/stubs.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/.github/workflows/label-approved.yml b/.github/workflows/label-approved.yml
+> @@ -0,0 +1,18 @@
+> +name: Update Pull Request Approval Labels
+> +on:
+> +  pull_request_review:
+> +  pull_request:
+> +    types: [synchronize]
+> +
+> +permissions:
+> +  issues: write
 
-diff --git a/pkgs/servers/home-assistant/stubs.nix b/pkgs/servers/home-assistant/stubs.nix
-index 1397abf61cec..292f38b2e8b6 100644
---- a/pkgs/servers/home-assistant/stubs.nix
-+++ b/pkgs/servers/home-assistant/stubs.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "homeassistant-stubs";
--  version = "2023.10.5";
-+  version = "2023.11.0";
-   format = "pyproject";
- 
-   disabled = python.version != home-assistant.python.version;
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "KapJI";
-     repo = "homeassistant-stubs";
-     rev = "refs/tags/${version}";
--    hash = "sha256-QCdNvEs2LFF43lWLLFX+9VMfQFg1oWUCh/cgxdBQV8w=";
-+    hash = "sha256-/yiTNsr22X8orQ8sni50/FeWWZL9OyVZvTngeaGv5SI=";
-   };
- 
-   nativeBuildInputs = [
+Thanks, I didn't look for the docs and I think I remembered from previous experiences with GH's API that the issues permission bit was enough here. Maybe actions are different?
+
+The second link in there isn't really clear on whether both are needed or just one, but the `labels` workflow currently in nixpkgs seems to work fine with just `pull-requests: write`. Updating.

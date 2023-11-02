@@ -1,48 +1,70 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nixos/lxc-container: use upstream systemd generator
-Date: Thu, 02 Nov 2023 03:36:03 +0000
-Message-ID: <264929@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] distrobuilder: 2.1 -> 3.0
+Date: Thu, 02 Nov 2023 03:36:04 +0000
+Message-ID: <264929.patch.92ee9598125f@nixpkgs.nixlore.dev>
+In-Reply-To: <264929@nixpkgs.nixlore.dev>
+References: <264929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264929/commits/92ee9598125f78f4c625f7bb49746a9830d2c85c
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-When distrobuilder builds images, it injects a systemd generator that configures overrides for services at runtime. Previous efforts at porting the systemd logic from distrobuilder have tackled part of this in the form of nixos options. Unfortunately, that means we cannot build a single image that is appropriately configured for plain, nested, and privileged containers.
-
-This PR replaces the nixos options with a patched version of the upstream systemd generator. The upstream script, recently extracted from go, is available here: https://github.com/lxc/distrobuilder/blob/b0234a222d7970702bc4533ce0b71f2fb7d5ae3a/distrobuilder/lxc.generator
-
-Todo:
-- [x] Find a committer to merge https://github.com/NixOS/nixpkgs/pull/262347
-- [x] Create new tests to validate some of the configuration done by the generator.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264929
-base-commit: b0dbba562dc99d14aaa80a50db4330d75fc16582
+ .../virtualization/distrobuilder/default.nix  | 24 ++++---------------
+ 1 file changed, 4 insertions(+), 20 deletions(-)
+
+diff --git a/pkgs/tools/virtualization/distrobuilder/default.nix b/pkgs/tools/virtualization/distrobuilder/default.nix
+index a1a0cfde0fe7..71fbb1722ee4 100644
+--- a/pkgs/tools/virtualization/distrobuilder/default.nix
++++ b/pkgs/tools/virtualization/distrobuilder/default.nix
+@@ -8,7 +8,6 @@
+ , gnutar
+ , squashfsTools
+ , debootstrap
+-, fetchpatch
+ }:
+ 
+ let
+@@ -22,35 +21,20 @@ let
+ in
+ buildGoModule rec {
+   pname = "distrobuilder";
+-  version = "2.1";
++  version = "3.0";
+ 
+-  vendorHash = "sha256-yRMsf8KfpNmVUX4Rn4ZPLUPFZCT/g78MKAfgbFDPVkE=";
++  vendorHash = "sha256-pFrEkZnrcx0d3oM1klQrNHH+MiLvO4V1uFQdE0kXUqM=";
+ 
+   src = fetchFromGitHub {
+     owner = "lxc";
+     repo = "distrobuilder";
+-    rev = "distrobuilder-${version}";
+-    sha256 = "sha256-t3ECLtb0tvIzTWgjmVQDFza+kcm3abTZZMSGYjvw1qQ=";
++    rev = "refs/tags/distrobuilder-${version}";
++    sha256 = "sha256-JfME9VaqaQnrhnzhSLGUy9uU+tki1hXdnwqBUD/5XH0=";
+     fetchSubmodules = false;
+   };
+ 
+   buildInputs = bins;
+ 
+-  patches = [
+-    # go.mod update: needed to to include a newer lxd which contains
+-    # https://github.com/canonical/lxd/commit/d83f061a21f509d42b7a334b97403d2a019a7b52
+-    # which is needed to fix the build w/glibc-2.36.
+-    (fetchpatch {
+-      url = "https://github.com/lxc/distrobuilder/commit/5346bcc77dd7f141a36a8da851f016d0b929835e.patch";
+-      sha256 = "sha256-H6cSbY0v/FThx72AvoAvUCs2VCYN/PQ0W4H82mQQ3SI=";
+-    })
+-    # Fixup to keep it building after go.mod update.
+-    (fetchpatch {
+-      url = "https://github.com/lxc/distrobuilder/commit/2c8cbfbf603e7446efce9f30812812336ccf4f2c.patch";
+-      sha256 = "sha256-qqofghcHGosR2qycGb02c8rwErFyRRhsRKdQfyah8Ds=";
+-    })
+-  ];
+-
+   # tests require a local keyserver (mkg20001/nixpkgs branch distrobuilder-with-tests) but gpg is currently broken in tests
+   doCheck = false;
+ 

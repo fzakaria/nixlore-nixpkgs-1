@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.casbin: 1.32.0 -> 1.33.0
-Date: Thu, 02 Nov 2023 07:05:59 +0000
-Message-ID: <264855.merged.1698908759@nixpkgs.nixlore.dev>
-In-Reply-To: <264855@nixpkgs.nixlore.dev>
-References: <264855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.awscrt: 0.19.3 -> 0.19.7
+Date: Thu, 02 Nov 2023 07:06:17 +0000
+Message-ID: <264851.merged.1698908777@nixpkgs.nixlore.dev>
+In-Reply-To: <264851@nixpkgs.nixlore.dev>
+References: <264851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264851
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25df84f090bf08755851517589f725d14af14eea.
+Merged into master as 32420db1511b7773be18d415250001ff1f6da512.

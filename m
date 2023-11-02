@@ -1,42 +1,36 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "Ashish SHUKLA" <ashish.is@lostca.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fossil: 2.22 -> 2.23
-Date: Thu, 02 Nov 2023 23:48:36 +0000
-Message-ID: <265115@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fossil: 2.22 -> 2.23
+Date: Thu, 02 Nov 2023 23:48:37 +0000
+Message-ID: <265115.patch.33918e56791d@nixpkgs.nixlore.dev>
+In-Reply-To: <265115@nixpkgs.nixlore.dev>
+References: <265115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265115/commits/33918e56791de36cf6faf5ff2cbb51772d927f28
 X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://fossil-scm.org/home/doc/trunk/www/changes.wiki#v2_23
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265115
-base-commit: 529fd47f28707310775d5ddcc5763740e2feed01
+ pkgs/applications/version-management/fossil/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/fossil/default.nix b/pkgs/applications/version-management/fossil/default.nix
+index 4731355ac0f3..59dcaf9fdd31 100644
+--- a/pkgs/applications/version-management/fossil/default.nix
++++ b/pkgs/applications/version-management/fossil/default.nix
+@@ -17,11 +17,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "fossil";
+-  version = "2.22";
++  version = "2.23";
+ 
+   src = fetchurl {
+     url = "https://www.fossil-scm.org/home/tarball/version-${finalAttrs.version}/fossil-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-gdgj/29dF1s4TfqE7roNBS2nOjfNZs1yt4bnFnEhDWs=";
++    hash = "sha256-dfgI6BNRAYqXFnRtnvGh/huxkEcz6LQYZDiB04GYhZM=";
+   };
+ 
+   # required for build time tool `./tools/translate.c`

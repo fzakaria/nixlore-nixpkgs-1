@@ -1,43 +1,27 @@
-From: "kilianar" <mail@kilianar.de>
+From: "Eliot00" <Eliot00@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hugo: 0.120.2 -> 0.120.3
-Date: Thu, 02 Nov 2023 14:08:03 +0000
-Message-ID: <265027.patch.22aec185d805@nixpkgs.nixlore.dev>
-In-Reply-To: <265027@nixpkgs.nixlore.dev>
-References: <265027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lapce: 0.2.8 -> 0.3.1
+Date: Thu, 02 Nov 2023 14:11:35 +0000
+Message-ID: <264957.rc1380209122@nixpkgs.nixlore.dev>
+In-Reply-To: <264957.rc1380020886@nixpkgs.nixlore.dev>
+References: <264957@nixpkgs.nixlore.dev> <264957.rc1380020886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265027/commits/22aec185d805aaa60bf329e97b014067d2462d1c
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264957#discussion_r1380209122
+X-GitHub-Login: Eliot00
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/gohugoio/hugo/releases/tag/v0.120.3
----
- pkgs/applications/misc/hugo/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/editors/lapce/default.nix b/pkgs/applications/editors/lapce/default.nix
+> @@ -22,74 +23,41 @@
+> [...]
+>      repo = pname;
+>      rev = "v${version}";
+> -    sha256 = "sha256-cfQQ+PaInUB6B61sZ9iS/zt3L6Vc/vPOJTtEwR0BLco=";
+> +    sha256 = "sha256-5HJ/ht5L1M6KWsQST2b36kz5RDiG2rMXOMS6O5H9R30=";
+>    };
+>  
+>    cargoLock = {
+>      lockFile = ./Cargo.lock;
 
-diff --git a/pkgs/applications/misc/hugo/default.nix b/pkgs/applications/misc/hugo/default.nix
-index 8ee00acc7536..ef9be284b59d 100644
---- a/pkgs/applications/misc/hugo/default.nix
-+++ b/pkgs/applications/misc/hugo/default.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "hugo";
--  version = "0.120.2";
-+  version = "0.120.3";
- 
-   src = fetchFromGitHub {
-     owner = "gohugoio";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-hCcutRfx0GtnYJYoQ/2S8Y+OmxLCtHWzTCdozWUatXY=";
-+    hash = "sha256-96ikGGKw9IN/ch199oFcucp8aVR+fEiAWBeu39J2Osw=";
-   };
- 
--  vendorHash = "sha256-59Q7IN7VK7tQv5w7qyxSz16G+Kmsrslu8we9S3aJeAg=";
-+  vendorHash = "sha256-kUKnoUQzLbi0ssxvK2viNTHLtqx8vaHLYXO8ZWU2rmw=";
- 
-   doCheck = false;
- 
+`lockFile = "${src}/Cargo.lock" will cause [IFD](https://nixos.org/manual/nix/unstable/language/import-from-derivation)

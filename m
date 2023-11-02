@@ -1,15 +1,15 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wrong configuration of vfat boot filesystems
-Date: Thu, 02 Nov 2023 21:49:40 +0000
-Message-ID: <264457.closed.1698961780@nixpkgs.nixlore.dev>
-In-Reply-To: <264457@nixpkgs.nixlore.dev>
-References: <264457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] direwolf: remove fix-strlcpy-usage patch
+Date: Thu, 02 Nov 2023 21:54:45 +0000
+Message-ID: <264520.merged.1698962085@nixpkgs.nixlore.dev>
+In-Reply-To: <264520@nixpkgs.nixlore.dev>
+References: <264520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264457
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264520
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 66a9c1ed70093d622143ede443e369c4d9621179.

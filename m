@@ -1,15 +1,15 @@
 From: "kjeremy" <kjeremy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] Merge pull request #265638 from fwam/vencord
-Date: Thu, 02 Nov 2023 17:12:08 +0000
-Message-ID: <265060.patch.bd333cfbe5c1@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_041/100]_Merge_pull_request_#265639_from_r-ryantm/auto-u?= =?utf-8?q?pdate/python310Package=E2=80=A6?=
+Date: Thu, 02 Nov 2023 17:12:09 +0000
+Message-ID: <265060.patch.6d032928395b@nixpkgs.nixlore.dev>
 In-Reply-To: <265060@nixpkgs.nixlore.dev>
 References: <265060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265060/commits/bd333cfbe5c11143c0682bbbdc0f995d81661e09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265060/commits/6d032928395b5fd0bd90fe8b5cdc79cc7a09b59c
 X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit bd333cfbe5c11143c0682bbbdc0f995d81661e09 is a merge and has no patch of its own.]
+[nixlore: commit 6d032928395b5fd0bd90fe8b5cdc79cc7a09b59c is a merge and has no patch of its own.]

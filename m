@@ -1,21 +1,17 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanidm: 1.1.0-beta.13 -> 1.1.0-rc.15
-Date: Thu, 02 Nov 2023 21:17:11 +0000
-Message-ID: <264658.r1711252484@nixpkgs.nixlore.dev>
-In-Reply-To: <264658@nixpkgs.nixlore.dev>
-References: <264658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.sphinxcontrib_newsfeed: fix build
+Date: Thu, 02 Nov 2023 21:29:27 +0000
+Message-ID: <264924.c1791563509@nixpkgs.nixlore.dev>
+In-Reply-To: <264924@nixpkgs.nixlore.dev>
+References: <264924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264658#pullrequestreview-1711252484
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264924#issuecomment-1791563509
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Might be related to #250865
 
-Looks good, thanks!
-
-Test runs through (`nix-build -A kanidm.tests`) and seems to work fine on my system.
-
-Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
+No, docutils is not listed in `install_requires`.

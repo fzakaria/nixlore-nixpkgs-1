@@ -1,27 +1,34 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] ncurses: fix splicing
-Date: Thu, 02 Nov 2023 21:33:13 +0000
-Message-ID: <265060.rc1380803876@nixpkgs.nixlore.dev>
-In-Reply-To: <265060.rc1380780012@nixpkgs.nixlore.dev>
-References: <265060@nixpkgs.nixlore.dev> <265060.rc1380780012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] braa: init at 0.82
+Date: Thu, 02 Nov 2023 21:33:36 +0000
+Message-ID: <265083.rc1380804137@nixpkgs.nixlore.dev>
+In-Reply-To: <265083.patch.3843bb6617b0@nixpkgs.nixlore.dev>
+References: <265083@nixpkgs.nixlore.dev> <265083.patch.3843bb6617b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265060#discussion_r1380803876
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265083#discussion_r1380804137
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
-> @@ -48,20 +48,17 @@ stdenv.mkDerivation (finalAttrs: {
->          "/usr/share/terminfo" # upstream default, probably all FHS-based distros
->          "/run/current-system/sw/share/terminfo" # NixOS
->        ]}"
-> -  ];
-> +  ] ++ lib.optional (stdenv.buildPlatform != stdenv.hostPlatform) "--with-build-cc=${stdenv.cc.targetPrefix}cc";
+> diff --git a/pkgs/by-name/br/braa/package.nix b/pkgs/by-name/br/braa/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "braa";
+> +  version = "0.82";
+> +
+> +  src = fetchurl {
+> +    url = "http://s-tech.elsat.net.pl/${pname}/${pname}-${version}.tar.gz";
+> +    sha256 = "d650d34cdf30fcbbbbf4e4f11c8f5d51fd5caa3cca58d620fa1d978b8c18919c";
+> +  };
 
-and indeed `pkgsCross.aarch64-multiplatform.ncurses` fails
+I believe the correct fetcher here would be `fetchzip`
 
-```
-ncurses-aarch64-unknown-linux-gnu> checking if the build-compiler "aarch64-unknown-linux-gnu-cc" works... no
+```suggestion
+  src = fetchzip {
+    url = "http://s-tech.elsat.net.pl/${pname}/${pname}-${version}.tar.gz";
+    hash = "sha256-d650d34cdf30fcbbbbf4e4f11c8f5d51fd5caa3cca58d620fa1d978b8c18919c";
+  };
 ```

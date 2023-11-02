@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbird: 0.24.0 -> 0.24.2
-Date: Thu, 02 Nov 2023 08:01:30 +0000
-Message-ID: <264968.patch.927135894795@nixpkgs.nixlore.dev>
-In-Reply-To: <264968@nixpkgs.nixlore.dev>
-References: <264968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aiowaqi: 2.1.0 -> 3.0.0
+Date: Thu, 02 Nov 2023 08:01:41 +0000
+Message-ID: <264953.merged.1698912101@nixpkgs.nixlore.dev>
+In-Reply-To: <264953@nixpkgs.nixlore.dev>
+References: <264953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264968/commits/927135894795c1906ddde73ee9128e5691c330f3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264953
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/netbird/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
-index 91d34f700121..b9a9aa78d6fc 100644
---- a/pkgs/tools/networking/netbird/default.nix
-+++ b/pkgs/tools/networking/netbird/default.nix
-@@ -30,16 +30,16 @@ let
- in
- buildGoModule rec {
-   pname = "netbird";
--  version = "0.24.0";
-+  version = "0.24.2";
- 
-   src = fetchFromGitHub {
-     owner = "netbirdio";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-tRezJzHlcJOGqHIV19ZAV58F1RVLQTz2PoYiLwXGBpQ=";
-+    hash = "sha256-/gSQiBlcOeQQud8rXPIjY88+jjC0/6S+OTmFqhQxQVM=";
-   };
- 
--  vendorHash = "sha256-Wocd15Uva74Fy3nCwWfoH+80lF5ugvX3itpm9bTIL7c=";
-+  vendorHash = "sha256-mSK5qQqPd6pTDLIBUa2MK8nNdi1VzNRU+GEaW+lGLpY=";
- 
-   nativeBuildInputs = [ installShellFiles ] ++ lib.optional ui pkg-config;
- 
+Merged into master as 8d6c37354eabdc098ee9808553e835a888b92ade.

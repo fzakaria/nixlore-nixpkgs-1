@@ -1,19 +1,18 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fastfetch: 2.2.0 -> 2.2.1
-Date: Thu, 02 Nov 2023 23:03:12 +0000
-Message-ID: <265033.r1711382135@nixpkgs.nixlore.dev>
-In-Reply-To: <265033@nixpkgs.nixlore.dev>
-References: <265033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] tzdata: copy leap-seconds.list to derivation output; hare: patch tzdata's hardcoded paths
+Date: Thu, 02 Nov 2023 23:06:42 +0000
+Message-ID: <264922.c1791684281@nixpkgs.nixlore.dev>
+In-Reply-To: <264922@nixpkgs.nixlore.dev>
+References: <264922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265033#pullrequestreview-1711382135
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264922#issuecomment-1791684281
+X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Sure. I'll also add myself as the maintainer for `harec`, since it was
+orphaned:
 
-looks good for a squash merge
-
-Reviewed-by: Gerg-L <Gerg-L@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/pull/265034

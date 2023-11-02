@@ -1,15 +1,23 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_gajim:_1.8.1_=E2=86=92_1.8.2;_pythonPackages.nb?= =?utf-8?q?xmpp:_4.3.2_=E2=86=92_4.4.0?=
-Date: Thu, 02 Nov 2023 07:12:14 +0000
-Message-ID: <264958.c1790189348@nixpkgs.nixlore.dev>
-In-Reply-To: <264958@nixpkgs.nixlore.dev>
-References: <264958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailwindcss-language-server: init at 0.0.14
+Date: Thu, 02 Nov 2023 07:15:06 +0000
+Message-ID: <264899.r1709583392@nixpkgs.nixlore.dev>
+In-Reply-To: <264899@nixpkgs.nixlore.dev>
+References: <264899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264958#issuecomment-1790189348
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264899#pullrequestreview-1709583392
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abbradar @7c6f434c
+Approved.
+
+Result of `nixpkgs-review pr 264899` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- tailwindcss-language-server
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

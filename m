@@ -1,28 +1,61 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt-6: use makeScopeWithSplicing properly
-Date: Thu, 02 Nov 2023 07:57:48 +0000
-Message-ID: <264959.rc1379714451@nixpkgs.nixlore.dev>
-In-Reply-To: <264959.rc1379696774@nixpkgs.nixlore.dev>
-References: <264959@nixpkgs.nixlore.dev> <264959.rc1379696774@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/16] Enable networkd by default
+Date: Thu, 02 Nov 2023 07:58:49 +0000
+Message-ID: <264967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264959#discussion_r1379714451
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264967
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-6/default.nix b/pkgs/development/libraries/qt-6/default.nix
-> @@ -174,16 +181,28 @@ let
-> [...]
-> -  # simple example of how to do that in 5568a4d25ca406809530420996d57e0876ca1a01
-> -  baseScope = lib.makeScope newScope addPackages;
->  
-> -  bootstrapScope = baseScope.overrideScope'(final: prev: {
-> +  baseScope = lib.makeScopeWithSplicing' {
-> +    inherit splicePackages newScope;
-> +  } {
-> +    otherSplices = {
+## Description of changes
+Continuation of #202488
 
+## Things done
 
-34d8710  (squashed)
+- [ ] Make sure all the tests still work
+   - [ ] fix eval on containers-restart-networking
+   - [ ] Fix tests known to be broken by this PR
+      - [ ] all container tests
+      - [x] quorum
+      - [x] initrd-network-ssh
+      - [x] mutableUsers
+      - [x] systemd-networkd-dhcpserver-static-leases
+      - [x] switchTest
+      - [x] openssh
+      - [x] nsd
+      - [x] xandikos
+      - [x] knot
+   - [ ] Work out which other tests break (the following are still unknown)
+      - [ ] blocky
+      - [ ] cage
+      - [ ] cassandra_3_0
+      - [ ] cassandra_3_11
+      - [ ] containers-nested
+      - [ ] engelsystem
+      - [ ] enlightenment
+      - [ ] geth
+      - [ ] installed-tests.flatpak
+      - [ ] kea
+      - [ ] libvirtd
+      - [ ] musescore
+      - [ ] ndppd
+      - [ ] plotinus
+      - [ ] prosody
+      - [ ] prosody-mysql
+      - [ ] samba-wsdd
+      - [ ] sourcehut
+      - [ ] systemd-networkd-dhcpserver
+      - [ ] systemd-networkd-ipv6-prefix-delegation
+      - [ ] trafficserver
+- [ ] Check for any `networking.*` options that are ignored when using networkd
+- [ ] Talk about `useDHCP` and `anyInterface` some more -- do the defaults make sense?
+- [ ] Check whether things make sense when networkmanager is also enabled
+- [ ] Determine whether DNS server modules should warn when resolved is enabled, or even disable it themselves
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/264967
+base-commit: b096ab1a29e019705a9d989ca0a6f4178212aac9

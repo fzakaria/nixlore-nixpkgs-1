@@ -1,37 +1,44 @@
-From: "Leah Amelia Chen" <hi@pluie.me>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] nixos/greetd: autostart GNOME Keyring when enabled
-Date: Thu, 02 Nov 2023 17:11:35 +0000
-Message-ID: <265060.patch.30f2f955fe8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] python310Packages.derpconf: add format
+Date: Thu, 02 Nov 2023 17:11:36 +0000
+Message-ID: <265060.patch.5bc96d1b9d32@nixpkgs.nixlore.dev>
 In-Reply-To: <265060@nixpkgs.nixlore.dev>
 References: <265060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265060/commits/30f2f955fe8d59abee4ee0521d854a61c4e0fd2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265060/commits/5bc96d1b9d3234222001c78c114a54620d4bfab5
 X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PAM service `greetd` creates now autostarts GNOME Keyring when it is
-enabled via `services.gnome.gnome-keyring.enable`.
-
-Should cause a lot fewer headaches for people like me who didn't know
-why GNOME Keyring was complaining that it was never supplied with login details.
-
-Fixes #246197
+- disable on unsupported Python releases
 ---
- nixos/modules/services/display-managers/greetd.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/python-modules/derpconf/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/display-managers/greetd.nix b/nixos/modules/services/display-managers/greetd.nix
-index 3a0f59f62afb..89cb81f3a78f 100644
---- a/nixos/modules/services/display-managers/greetd.nix
-+++ b/nixos/modules/services/display-managers/greetd.nix
-@@ -59,6 +59,7 @@ in
-     security.pam.services.greetd = {
-       allowNullPassword = true;
-       startSession = true;
-+      enableGnomeKeyring = mkDefault config.services.gnome.gnome-keyring.enable;
-     };
+diff --git a/pkgs/development/python-modules/derpconf/default.nix b/pkgs/development/python-modules/derpconf/default.nix
+index bb8441cdc3f7..b3a4dd9d35d8 100644
+--- a/pkgs/development/python-modules/derpconf/default.nix
++++ b/pkgs/development/python-modules/derpconf/default.nix
+@@ -2,15 +2,19 @@
+ , buildPythonPackage
+ , fetchPypi
+ , six
++, pythonOlder
+ }:
  
-     # This prevents nixos-rebuild from killing greetd by activating getty again
+ buildPythonPackage rec {
+   pname = "derpconf";
+   version = "0.8.4";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.9";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-66MOqcWIiqJrORJDgAH5iUblHyqJvuf9DIBN56XjKwU=";
++    hash = "sha256-66MOqcWIiqJrORJDgAH5iUblHyqJvuf9DIBN56XjKwU=";
+   };
+ 
+   propagatedBuildInputs = [

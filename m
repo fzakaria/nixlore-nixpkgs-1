@@ -1,31 +1,48 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/16] nixos/nsd: start before systemd-resolved.service to bind port 53
-Date: Thu, 02 Nov 2023 07:59:03 +0000
-Message-ID: <264967.patch.d81e81603e50@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/16] nixos/tests/nsd: fix build
+Date: Thu, 02 Nov 2023 07:59:04 +0000
+Message-ID: <264967.patch.166f2ed63a01@nixpkgs.nixlore.dev>
 In-Reply-To: <264967@nixpkgs.nixlore.dev>
 References: <264967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264967/commits/d81e81603e50850ff4734729492c9ce3aae222a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264967/commits/166f2ed63a01d70b08fc619133a8522b9b129bc0
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/nsd.nix | 2 ++
- 1 file changed, 2 insertions(+)
+By default, `systemd-resolved(8)` doesn't permit querying for
+single-label hostnames (i.e. root zones), so the test for a custom root
+server requires `ResolveUnicastSingleLabel` in resolved to work.
 
-diff --git a/nixos/modules/services/networking/nsd.nix b/nixos/modules/services/networking/nsd.nix
-index b17416c1e3d3..95ca2881ea82 100644
---- a/nixos/modules/services/networking/nsd.nix
-+++ b/nixos/modules/services/networking/nsd.nix
-@@ -941,6 +941,8 @@ in
-       description = "NSD authoritative only domain name service";
+Also, run a stub listener on `::1` for the IPv6 testcases.
+---
+ nixos/tests/nsd.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/nixos/tests/nsd.nix b/nixos/tests/nsd.nix
+index eea5a82f6f92..2106a6fe9601 100644
+--- a/nixos/tests/nsd.nix
++++ b/nixos/tests/nsd.nix
+@@ -4,6 +4,10 @@ let
+     networking.useDHCP = false;
+     # for a host utility with IPv6 support
+     environment.systemPackages = [ pkgs.bind ];
++    # allow querying for root zone
++    services.resolved.extraConfig = ''
++      ResolveUnicastSingleLabel=true
++    '';
+   };
+ in import ./make-test-python.nix ({ pkgs, ...} : {
+   name = "nsd";
+@@ -24,6 +28,9 @@ in import ./make-test-python.nix ({ pkgs, ...} : {
  
-       after = [ "network.target" ];
-+      # Ensure that knot can bind port 53 before systemd-resolved's stub resolver attempts to.
-+      before = [ "systemd-resolved.service" ];
-       wantedBy = [ "multi-user.target" ];
- 
-       startLimitBurst = 4;
+     clientv6 = { lib, nodes, ... }: {
+       imports = [ common ];
++      services.resolved.extraConfig = ''
++        DNSStubListenerExtra=::1
++      '';
+       networking.nameservers = lib.mkForce [
+         (lib.head nodes.server.config.networking.interfaces.eth1.ipv6.addresses).address
+       ];

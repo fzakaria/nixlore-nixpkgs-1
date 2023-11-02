@@ -1,45 +1,46 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sqlite, sqlite-analyzer: 3.43.2 -> 3.44.2
-Date: Thu, 02 Nov 2023 03:09:49 +0000
-Message-ID: <264927@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] php81.extensions.sqlite3, php82.extensions.sqlite3: backport sqlite-3.44.0 fix
+Date: Thu, 02 Nov 2023 03:09:50 +0000
+Message-ID: <264927.patch.d1c585a79087@nixpkgs.nixlore.dev>
+In-Reply-To: <264927@nixpkgs.nixlore.dev>
+References: <264927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264927/commits/d1c585a7908737ea6cb8755c54693bdea13194f6
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
-- https://sqlite.org/releaselog/3_44_0.html
-- https://sqlite.org/releaselog/3_44_1.html
-- https://sqlite.org/releaselog/3_44_2.html
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Pol Dellaiera <pol.dellaiera@protonmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264927
-base-commit: e019e7cdb1806ef1a27394d3fffda700860321cd
+ pkgs/top-level/php-packages.nix | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index a6c8905132c6..71d6419c290c 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -607,7 +607,21 @@ lib.makeScope pkgs.newScope (self: with self; {
+           # The `sqlite3_bind_bug68849.phpt` test is currently broken for i686 Linux systems since sqlite 3.43, cf.:
+           # - https://github.com/php/php-src/issues/12076
+           # - https://www.sqlite.org/forum/forumpost/abbb95376ec6cd5f
+-          patches = lib.optional (stdenv.isi686 && stdenv.isLinux) ../development/interpreters/php/skip-sqlite3_bind_bug68849.phpt.patch;
++          patches = lib.optionals (stdenv.isi686 && stdenv.isLinux) [
++            ../development/interpreters/php/skip-sqlite3_bind_bug68849.phpt.patch
++          ] ++ lib.optionals (!(lib.versionAtLeast php.version "8.3")) [
++            # Fix failing "sqlite3_defensive.phpt" test caused by
++            # sqlite-3.44.0 compatibility:
++            #   https://github.com/NixOS/nixpkgs/pull/264927#issuecomment-1830827387
++            # The patch is already backported to php-8.3.0. Older versions are pending
++            # the backport.
++            (fetchpatch {
++              name = "sqlite-3.44.0.patch";
++              url = "https://github.com/php/php-src/commit/2a4775d6a73e9f6d4fc8e7df6f052aa18790a8e9.patch";
++              hash = "sha256-2VNfURGZmIEXtoLxOLX5wec9mqNGEWPY3ofCMw4E7S0=";
++              excludes = [ "NEWS" ];
++            })
++          ];
+         }
+         { name = "sysvmsg"; }
+         { name = "sysvsem"; }

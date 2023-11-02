@@ -1,38 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zsnes: amend fortify3 patch and fix initialization
-Date: Thu, 02 Nov 2023 15:17:31 +0000
-Message-ID: <265039.patch.b867bc357aa5@nixpkgs.nixlore.dev>
-In-Reply-To: <265039@nixpkgs.nixlore.dev>
-References: <265039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waybar: 0.9.22 -> 0.9.23
+Date: Thu, 02 Nov 2023 15:23:03 +0000
+Message-ID: <265025.merged.1698938583@nixpkgs.nixlore.dev>
+In-Reply-To: <265025@nixpkgs.nixlore.dev>
+References: <265025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265039/commits/b867bc357aa5c3825b1effecf485635c963f4863
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265025
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was too eager fixing out-of-bounds access and did not notice that
-loop increment is `+= 4` instead of `+= 1`. The loop condition was fine
-as is.
----
- pkgs/applications/emulators/zsnes/fortify3.patch | 9 ---------
- 1 file changed, 9 deletions(-)
-
-diff --git a/pkgs/applications/emulators/zsnes/fortify3.patch b/pkgs/applications/emulators/zsnes/fortify3.patch
-index 83a67b8b7e87..cbd55a1c7af1 100644
---- a/pkgs/applications/emulators/zsnes/fortify3.patch
-+++ b/pkgs/applications/emulators/zsnes/fortify3.patch
-@@ -18,12 +18,3 @@ Detected by _FORTIFY_SOURCE=3:
-  extern unsigned char SPCRAM[65472];
-  unsigned char *SPCState = SPCRAM;
-  
--@@ -1456,7 +1456,7 @@ void clearmem()
--   memset(pal16b, 0, 1024);
--   memset(pal16bcl, 0, 1024);
--   memset(pal16bclha, 0, 1024);
---  for (i=0 ; i<1024 ; i+=4)
--+  for (i=0 ; i<1024-4 ; i+=4)
--   {
--     memset(pal16bxcl+i, 255, 2);
--     memset(pal16bxcl+i+2, 0, 2);
+Merged into master as 6b47bd453c8a9f78e17aced0e604b78d002b3c4e.

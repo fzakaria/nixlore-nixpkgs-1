@@ -1,47 +1,72 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] opencv{3,4}: do not ignore config.cudaSupport
-Date: Thu, 02 Nov 2023 18:42:48 +0000
-Message-ID: <265070.patch.866daf5f7c9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] opecv4: drop symlinkJoin
+Date: Thu, 02 Nov 2023 18:42:49 +0000
+Message-ID: <265070.patch.d4229c0e327a@nixpkgs.nixlore.dev>
 In-Reply-To: <265070@nixpkgs.nixlore.dev>
 References: <265070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265070/commits/866daf5f7c9d06464b2007070c1c3e4183603f6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265070/commits/d4229c0e327a09eba11b7472c5c329aa44e961bf
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i686 isn't in the meta.platforms for cudaPackages anyway
 ---
- pkgs/development/libraries/opencv/3.x.nix | 3 +--
- pkgs/development/libraries/opencv/4.x.nix | 2 +-
- 2 files changed, 2 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/opencv/4.x.nix | 29 +++++++++--------------
+ 1 file changed, 11 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/development/libraries/opencv/3.x.nix b/pkgs/development/libraries/opencv/3.x.nix
-index 33bb5bfae26d..e65f7ce01da9 100644
---- a/pkgs/development/libraries/opencv/3.x.nix
-+++ b/pkgs/development/libraries/opencv/3.x.nix
-@@ -15,8 +15,7 @@
- , enableOpenblas  ? true, openblas, blas, lapack
- , enableContrib   ? true
- 
--, enableCuda      ? config.cudaSupport &&
--                    stdenv.hostPlatform.isx86_64
-+, enableCuda      ? config.cudaSupport
- , cudaPackages ? { }
- , enableUnfree    ? false
- , enableIpp       ? false
 diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
-index 21fcfc432d78..05bb780c2524 100644
+index 05bb780c2524..01e96e8f5b4d 100644
 --- a/pkgs/development/libraries/opencv/4.x.nix
 +++ b/pkgs/development/libraries/opencv/4.x.nix
-@@ -37,7 +37,7 @@
- , blas
- , enableContrib ? true
- 
--, enableCuda ? config.cudaSupport && stdenv.hostPlatform.isx86_64
-+, enableCuda ? config.cudaSupport
- , enableCublas ? enableCuda
+@@ -42,7 +42,6 @@
  , enableCudnn ? false # NOTE: CUDNN has a large impact on closure size so we disable it by default
  , enableCufft ? enableCuda
+ , cudaPackages ? {}
+-, symlinkJoin
+ , nvidia-optical-flow-sdk
+ 
+ , enableLto ? true
+@@ -240,22 +239,6 @@ let
+   inherit (cudaPackages) cudaFlags cudaVersion;
+   inherit (cudaFlags) cudaCapabilities;
+ 
+-  cuda-common-redist = with cudaPackages; [
+-    cuda_cudart
+-    cuda_cccl # <thrust/*>
+-    libnpp # npp.h
+-  ] ++ lib.optionals enableCublas [
+-    libcublas # cublas_v2.h
+-  ] ++ lib.optionals enableCudnn [
+-    cudnn # cudnn.h
+-  ] ++ lib.optionals enableCufft [
+-    libcufft # cufft.h
+-  ];
+-
+-  cuda-redist = symlinkJoin {
+-    name = "cuda-redist-${cudaVersion}";
+-    paths = cuda-common-redist;
+-   };
+ in
+ 
+ effectiveStdenv.mkDerivation {
+@@ -345,7 +328,17 @@ effectiveStdenv.mkDerivation {
+       bzip2 AVFoundation Cocoa VideoDecodeAcceleration CoreMedia MediaToolbox Accelerate
+     ]
+     ++ lib.optionals enableDocs [ doxygen graphviz-nox ]
+-    ++ lib.optionals enableCuda [ cuda-redist ];
++    ++ lib.optionals enableCuda  (with cudaPackages; [
++      cuda_cudart
++      cuda_cccl # <thrust/*>
++      libnpp # npp.h
++    ] ++ lib.optionals enableCublas [
++      libcublas # cublas_v2.h
++    ] ++ lib.optionals enableCudnn [
++      cudnn # cudnn.h
++    ] ++ lib.optionals enableCufft [
++      libcufft # cufft.h
++  ]);
+ 
+   propagatedBuildInputs = lib.optional enablePython pythonPackages.numpy
+     ++ lib.optionals enableCuda [ nvidia-optical-flow-sdk ];

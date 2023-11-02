@@ -1,40 +1,81 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] WIP: NMQT hack patch fix
-Date: Thu, 02 Nov 2023 11:37:07 +0000
-Message-ID: <264997@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] WIP: NMQT hack patch fix
+Date: Thu, 02 Nov 2023 11:37:08 +0000
+Message-ID: <264997.patch.a2b55199b433@nixpkgs.nixlore.dev>
+In-Reply-To: <264997@nixpkgs.nixlore.dev>
+References: <264997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264997/commits/a2b55199b433edabc434469346130391837cad8e
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264997
-base-commit: fa804edfb7869c9fb230e174182a8a1a7e512c40
+ .../kde-frameworks/networkmanager-qt.nix      |  1 +
+ .../libraries/kde-frameworks/nmqt.patch       | 45 +++++++++++++++++++
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/libraries/kde-frameworks/nmqt.patch
+
+diff --git a/pkgs/development/libraries/kde-frameworks/networkmanager-qt.nix b/pkgs/development/libraries/kde-frameworks/networkmanager-qt.nix
+index e9f812d68da8..a9616946f26b 100644
+--- a/pkgs/development/libraries/kde-frameworks/networkmanager-qt.nix
++++ b/pkgs/development/libraries/kde-frameworks/networkmanager-qt.nix
+@@ -10,4 +10,5 @@ mkDerivation {
+   propagatedBuildInputs = [ networkmanager qtbase ];
+   outputs = [ "out" "dev" ];
+   meta.platforms = lib.platforms.linux;
++  patches = [./nmqt.patch];
+ }
+diff --git a/pkgs/development/libraries/kde-frameworks/nmqt.patch b/pkgs/development/libraries/kde-frameworks/nmqt.patch
+new file mode 100644
+index 000000000000..4ac73421095c
+--- /dev/null
++++ b/pkgs/development/libraries/kde-frameworks/nmqt.patch
+@@ -0,0 +1,45 @@
++diff --git a/src/manager.cpp b/src/manager.cpp
++index 0b7c4f5..0ce20c1 100644
++--- a/src/manager.cpp
+++++ b/src/manager.cpp
++@@ -70,7 +70,7 @@ NetworkManager::NetworkManagerPrivate::NetworkManagerPrivate()
++     : watcher(DBUS_SERVICE, QDBusConnection::sessionBus(), QDBusServiceWatcher::WatchForUnregistration, this)
++     , iface(NetworkManager::NetworkManagerPrivate::DBUS_SERVICE, NetworkManager::NetworkManagerPrivate::DBUS_DAEMON_PATH, QDBusConnection::sessionBus())
++ #else
++-    : watcher(DBUS_SERVICE, QDBusConnection::systemBus(), QDBusServiceWatcher::WatchForUnregistration, this)
+++    : watcher(DBUS_SERVICE, QDBusConnection::systemBus(), QDBusServiceWatcher::WatchForRegistration | QDBusServiceWatcher::WatchForUnregistration, this)
++     , iface(NetworkManager::NetworkManagerPrivate::DBUS_SERVICE, NetworkManager::NetworkManagerPrivate::DBUS_DAEMON_PATH, QDBusConnection::systemBus())
++ #endif
++     , nmState(NetworkManager::Unknown)
++@@ -106,6 +106,7 @@ NetworkManager::NetworkManagerPrivate::NetworkManagerPrivate()
++                                this,
++                                SLOT(dbusInterfacesAdded(QDBusObjectPath, QVariantMap)));
++ 
+++    connect(&watcher, &QDBusServiceWatcher::serviceRegistered, this, &NetworkManagerPrivate::daemonRegistered);
++     connect(&watcher, &QDBusServiceWatcher::serviceUnregistered, this, &NetworkManagerPrivate::daemonUnregistered);
++ 
++     init();
++@@ -899,6 +900,11 @@ void NetworkManager::NetworkManagerPrivate::dbusInterfacesAdded(const QDBusObjec
++         return;
++     }
++ 
+++    daemonRegistered();
+++}
+++
+++void NetworkManager::NetworkManagerPrivate::daemonRegistered()
+++{
++     init();
++     Q_EMIT serviceAppeared();
++ }
++diff --git a/src/manager_p.h b/src/manager_p.h
++index 2b859ff..81d5a39 100644
++--- a/src/manager_p.h
+++++ b/src/manager_p.h
++@@ -120,6 +120,7 @@ protected Q_SLOTS:
++     void dbusPropertiesChanged(const QString &interfaceName, const QVariantMap &properties, const QStringList &invalidatedProperties);
++     void propertiesChanged(const QVariantMap &changedProperties);
++     void dbusInterfacesAdded(const QDBusObjectPath &path, const QVariantMap &addedInterfaces);
+++    void daemonRegistered();
++     void daemonUnregistered();
++ 
++ private:

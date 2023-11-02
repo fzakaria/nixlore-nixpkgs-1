@@ -1,25 +1,22 @@
-From: "IogaMaster" <IogaMaster@users.noreply.github.com>
+From: "ocfox" <ocfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] discord-canary: 0.0.171 -> 0.0.173
-Date: Thu, 02 Nov 2023 02:39:34 +0000
-Message-ID: <264897.r1709358962@nixpkgs.nixlore.dev>
-In-Reply-To: <264897@nixpkgs.nixlore.dev>
-References: <264897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bellepoule: init at 5.5
+Date: Thu, 02 Nov 2023 02:40:23 +0000
+Message-ID: <264799.rc1379527666@nixpkgs.nixlore.dev>
+In-Reply-To: <264799.r1709359645@nixpkgs.nixlore.dev>
+References: <264799@nixpkgs.nixlore.dev> <264799.r1709359645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264897#pullrequestreview-1709358962
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264799#discussion_r1379527666
+X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/bellepoule/default.nix b/pkgs/applications/misc/bellepoule/default.nix
+> @@ -0,0 +1,92 @@
+> +{ lib, stdenv
 
-Result of `nixpkgs-review pr 264897` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- discord
-- discord-canary
-- discord-ptb
-
-Reviewed-by: IogaMaster <IogaMaster@users.noreply.github.com>
+```suggestion
+{ lib
+, stdenv
+```

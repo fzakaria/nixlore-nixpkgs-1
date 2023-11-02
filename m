@@ -1,15 +1,15 @@
 From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] logseq: 0.9.19 -> 0.9.20
-Date: Thu, 02 Nov 2023 16:54:30 +0000
-Message-ID: <264884.c1791113667@nixpkgs.nixlore.dev>
-In-Reply-To: <264884@nixpkgs.nixlore.dev>
-References: <264884@nixpkgs.nixlore.dev>
+Subject: Re: Logseq, search index error
+Date: Thu, 02 Nov 2023 16:55:21 +0000
+Message-ID: <264885.c1791114945@nixpkgs.nixlore.dev>
+In-Reply-To: <264885@nixpkgs.nixlore.dev>
+References: <264885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264884#issuecomment-1791113667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264885#issuecomment-1791114945
 X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I talked with gerg on discord, electron version bump causes issues.
+The issue with logseq is caused by the electron version not matching upstream after #264884. This causes the search index error.

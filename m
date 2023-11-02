@@ -1,23 +1,19 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "qjoly" <qjoly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua-rtoml: init 0.2
-Date: Thu, 02 Nov 2023 19:36:28 +0000
-Message-ID: <265067.c1791433411@nixpkgs.nixlore.dev>
-In-Reply-To: <265067@nixpkgs.nixlore.dev>
-References: <265067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avalanchego: 1.10.11 -> 1.10.15
+Date: Thu, 02 Nov 2023 19:45:55 +0000
+Message-ID: <265072.r1711114878@nixpkgs.nixlore.dev>
+In-Reply-To: <265072@nixpkgs.nixlore.dev>
+References: <265072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265067#issuecomment-1791433411
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265072#pullrequestreview-1711114878
+X-GitHub-Login: qjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-🤔 is the repository private?
-I'm getting 404 for https://github.com/scr1pt0r/lua-rtoml.
+Approved.
 
-> toml-edit.lua has only parser, additionally I need a way to dump lua tables back to toml
+LGTM
 
-I believe @vhyrro plans on implementing that for `toml-edit`, too. So it still might be beneficial to join forces.
-Of course, that's entirely up to you 😃.
-
-The PR looks good to me, but I'm confused by the fact that I can't find the source repo.
+Reviewed-by: qjoly <qjoly@users.noreply.github.com>

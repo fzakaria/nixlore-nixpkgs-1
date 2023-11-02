@@ -1,42 +1,102 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "toastal" <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.eio:_0.12_=E2=86=92_0.13?=
-Date: Thu, 02 Nov 2023 14:21:52 +0000
-Message-ID: <265029@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages:_0.12_=E2=86=92_0.13?=
+Date: Thu, 02 Nov 2023 14:21:53 +0000
+Message-ID: <265029.patch.9c905d311da9@nixpkgs.nixlore.dev>
+In-Reply-To: <265029@nixpkgs.nixlore.dev>
+References: <265029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265029/commits/9c905d311da9898a4ebf8fb604f36bea9047ea00
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+But hold onto 0.12 for OCaml 5.0
 https://github.com/ocaml-multicore/eio/releases/tag/v0.13
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265029
-base-commit: 43cb6e39b22440ce64d4fc10dfacade5db991210
+ .../development/ocaml-modules/eio/default.nix | 22 ++++++++++++++-----
+ pkgs/development/ocaml-modules/eio/linux.nix  |  1 -
+ pkgs/development/ocaml-modules/eio/main.nix   |  1 -
+ pkgs/development/ocaml-modules/eio/posix.nix  |  1 -
+ 4 files changed, 17 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/eio/default.nix b/pkgs/development/ocaml-modules/eio/default.nix
+index 1f9e18e887e0..005364039e02 100644
+--- a/pkgs/development/ocaml-modules/eio/default.nix
++++ b/pkgs/development/ocaml-modules/eio/default.nix
+@@ -1,4 +1,6 @@
+ { lib
++, ocaml
++, version ? if lib.versionAtLeast ocaml.version "5.1" then "0.13" else "0.12"
+ , buildDunePackage
+ , bigstringaf
+ , cstruct
+@@ -16,16 +18,26 @@
+ , mdx
+ }:
+ 
++let
++  param = {
++    "0.12" = {
++      minimalOCamlVersion = "5.0";
++      hash = "sha256-2EhHzoX/t4ZBSWrSS+PGq1zCxohc7a1q4lfsrFnZJqA=";
++    };
++    "0.13" = {
++      minimalOCamlVersion = "5.1";
++      hash = "sha256-glN+4cWxgp/eggdhSk459WC9WCMyhBKQ7V73ZpHzr3A=";
++    };
++  }."${version}";
++in
+ buildDunePackage rec {
+   pname = "eio";
+-  version = "0.12";
+-
+-  minimalOCamlVersion = "5.0";
+-  duneVersion = "3";
++  inherit version;
++  inherit (param) minimalOCamlVersion;
+ 
+   src = fetchurl {
+     url = "https://github.com/ocaml-multicore/${pname}/releases/download/v${version}/${pname}-${version}.tbz";
+-    sha256 = "2EhHzoX/t4ZBSWrSS+PGq1zCxohc7a1q4lfsrFnZJqA=";
++    inherit (param) hash;
+   };
+ 
+   propagatedBuildInputs = [
+diff --git a/pkgs/development/ocaml-modules/eio/linux.nix b/pkgs/development/ocaml-modules/eio/linux.nix
+index 62f9800790b5..b376f709794a 100644
+--- a/pkgs/development/ocaml-modules/eio/linux.nix
++++ b/pkgs/development/ocaml-modules/eio/linux.nix
+@@ -10,7 +10,6 @@ buildDunePackage {
+   inherit (eio) meta src version;
+ 
+   minimalOCamlVersion = "5.0";
+-  duneVersion = "3";
+ 
+   dontStrip = true;
+ 
+diff --git a/pkgs/development/ocaml-modules/eio/main.nix b/pkgs/development/ocaml-modules/eio/main.nix
+index def30f2a0597..410e53551275 100644
+--- a/pkgs/development/ocaml-modules/eio/main.nix
++++ b/pkgs/development/ocaml-modules/eio/main.nix
+@@ -11,7 +11,6 @@ buildDunePackage {
+   inherit (eio) meta src version;
+ 
+   minimalOCamlVersion = "5.0";
+-  duneVersion = "3";
+ 
+   dontStrip = true;
+ 
+diff --git a/pkgs/development/ocaml-modules/eio/posix.nix b/pkgs/development/ocaml-modules/eio/posix.nix
+index 6c3042e65fae..e8dc4072bab1 100644
+--- a/pkgs/development/ocaml-modules/eio/posix.nix
++++ b/pkgs/development/ocaml-modules/eio/posix.nix
+@@ -11,7 +11,6 @@ buildDunePackage {
+   inherit (eio) meta src version;
+ 
+   minimalOCamlVersion = "5.0";
+-  duneVersion = "3";
+ 
+   dontStrip = true;
+ 

@@ -1,15 +1,19 @@
-From: "Lurkki14" <Lurkki14@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] par2cmdline-turbo: init at 1.1.1
-Date: Thu, 02 Nov 2023 17:40:21 +0000
-Message-ID: <264706.c1791243999@nixpkgs.nixlore.dev>
-In-Reply-To: <264706@nixpkgs.nixlore.dev>
-References: <264706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ArchiSteamFarm: Add darwin as supported platforms
+Date: Thu, 02 Nov 2023 17:42:03 +0000
+Message-ID: <264691.c1791246377@nixpkgs.nixlore.dev>
+In-Reply-To: <264691@nixpkgs.nixlore.dev>
+References: <264691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264706#issuecomment-1791243999
-X-GitHub-Login: Lurkki14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264691#issuecomment-1791246377
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit message for adding the package should be `par2cmdline-turbo: init at 1.1.0`   https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions
+Result of `nixpkgs-review pr 264691` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- ArchiSteamFarm

@@ -1,19 +1,22 @@
-From: "giomf" <giomf@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] surrealdb-migrations: 0.9.12 -> 1.0.0->preview.1
-Date: Thu, 02 Nov 2023 10:38:26 +0000
-Message-ID: <264979.c1790479450@nixpkgs.nixlore.dev>
-In-Reply-To: <264979@nixpkgs.nixlore.dev>
-References: <264979@nixpkgs.nixlore.dev>
+Subject: pkgsCross.hostPlatform.bash fails to build if buildPlatform.config==hostPlatform.config but buildPlatform!=hostPlatform
+Date: Thu, 02 Nov 2023 10:39:46 +0000
+Message-ID: <264989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264979#issuecomment-1790479450
-X-GitHub-Login: giomf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264989
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 264979` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+We have a longstanding bug (probably more than one of them) where packages don't build properly if the `buildPlatform` and `hostPlatform` are not equal, but yet have equal `.config` attributes.
 
-  1 package built:
+The equality test for platforms was made more forgiving by
 
-- surrealdb-migrations
+- https://github.com/NixOS/nixpkgs/pull/237512
+
+but this merely concealed the problem.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/264989

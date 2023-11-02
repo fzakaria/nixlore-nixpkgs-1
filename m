@@ -1,48 +1,31 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib.makeScopeWithSplicing': add comments
-Date: Thu, 02 Nov 2023 15:54:52 +0000
-Message-ID: <265045.patch.dd48cb0b3479@nixpkgs.nixlore.dev>
-In-Reply-To: <265045@nixpkgs.nixlore.dev>
-References: <265045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt-6: use makeScopeWithSplicing properly
+Date: Thu, 02 Nov 2023 15:54:55 +0000
+Message-ID: <264959.rc1380374880@nixpkgs.nixlore.dev>
+In-Reply-To: <264959.rc1379696774@nixpkgs.nixlore.dev>
+References: <264959@nixpkgs.nixlore.dev> <264959.rc1379696774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265045/commits/dd48cb0b3479912a9c6adfaa7279dbadabaeae2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264959#discussion_r1380374880
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't add these arguments, so these comments are from my understading of the arguments.
----
- lib/customisation.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+> diff --git a/pkgs/development/libraries/qt-6/default.nix b/pkgs/development/libraries/qt-6/default.nix
+> @@ -174,16 +181,28 @@ let
+> [...]
+> -  # simple example of how to do that in 5568a4d25ca406809530420996d57e0876ca1a01
+> -  baseScope = lib.makeScope newScope addPackages;
+>  
+> -  bootstrapScope = baseScope.overrideScope'(final: prev: {
+> +  baseScope = lib.makeScopeWithSplicing' {
+> +    inherit splicePackages newScope;
+> +  } {
+> +    otherSplices = {
 
-diff --git a/lib/customisation.nix b/lib/customisation.nix
-index 61bb531d2f62..c7d40339d05f 100644
---- a/lib/customisation.nix
-+++ b/lib/customisation.nix
-@@ -343,7 +343,24 @@ rec {
-     , newScope
-     }:
-     { otherSplices
-+    # Attrs from `self` which won't be spliced.
-+    # Avoid using keep, it's only used for a python hook workaround, added in PR #104201.
-+    # ex: `keep = (self: { inherit (self) aAttr; })`
-     , keep ? (_self: {})
-+    # Additional attrs to add to the sets `callPackage`.
-+    # When the package is from a subset (but not a subset within a package IS #211340)
-+    # within `spliced0` it will be spliced.
-+    # When using an package outside the set but it's available from `pkgs`, use the package from `pkgs.__splicedPackages`.
-+    # If the package is not available within the set or in `pkgs`, such as a package in a let binding, it will not be spliced
-+    # ex:
-+    # ```
-+    # nix-repl> darwin.apple_sdk.frameworks.CoreFoundation
-+    #   «derivation ...CoreFoundation-11.0.0.drv»
-+    # nix-repl> darwin.CoreFoundation
-+    #   error: attribute 'CoreFoundation' missing
-+    # nix-repl> darwin.callPackage ({ CoreFoundation }: CoreFoundation) { }
-+    #   «derivation ...CoreFoundation-11.0.0.drv»
-+    # ```
-     , extra ? (_spliced0: {})
-     , f
-     }:
+> > also remove the keep and extra
+> 
+> I wish I understood what those did.
+
+https://github.com/NixOS/nixpkgs/pull/265045

@@ -1,38 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ydict: 2.2.1 -> 2.2.2
-Date: Thu, 02 Nov 2023 13:42:02 +0000
-Message-ID: <265021.patch.594ab695588b@nixpkgs.nixlore.dev>
-In-Reply-To: <265021@nixpkgs.nixlore.dev>
-References: <265021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coq: fix hompage url
+Date: Thu, 02 Nov 2023 13:44:09 +0000
+Message-ID: <264982.c1790763998@nixpkgs.nixlore.dev>
+In-Reply-To: <264982@nixpkgs.nixlore.dev>
+References: <264982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265021/commits/594ab695588b3509f84d86e769d63141360d3519
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264982#issuecomment-1790763998
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/ydict/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> LGTM. Looks like a lot of other homepages can be upgraded to https as well. Is this worth automating? I imagine finding dead links and monitoring redirects could be useful.
 
-diff --git a/pkgs/applications/misc/ydict/default.nix b/pkgs/applications/misc/ydict/default.nix
-index 93b06323e0f4..1c57456f4a19 100644
---- a/pkgs/applications/misc/ydict/default.nix
-+++ b/pkgs/applications/misc/ydict/default.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "ydict";
--  version = "2.2.1";
-+  version = "2.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "TimothyYe";
-     repo = "ydict";
-     rev = "v${version}";
--    sha256 = "sha256-qrGOrqI+PXsDNCmgcCPDNn6qUYu2emhYSkYsz4sj27M=";
-+    sha256 = "sha256-FcrkfWE1m5OveK4YPgVmUbL/jkh2NEs9bfeCHm2H9P8=";
-   };
- 
-   vendorHash = "sha256-c5nQVQd4n978kFAAKcx5mX2Jz16ZOhS8iL/oxS1o5xs=";
+You can already find broken/outdated likes on repology: https://repology.org/repository/nix_unstable/problems 
+Of course an automated system inside nixpkgs migth be still helpful

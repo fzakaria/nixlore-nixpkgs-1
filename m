@@ -1,41 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/27] nexttrace: 1.2.2.2 -> 1.2.3.1
-Date: Thu, 02 Nov 2023 01:40:33 +0000
-Message-ID: <264922.patch.11484de4c5c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/27] nitter: unstable-2023-08-08 -> unstable-2023-10-31
+Date: Thu, 02 Nov 2023 01:40:34 +0000
+Message-ID: <264922.patch.8102ddf12dc7@nixpkgs.nixlore.dev>
 In-Reply-To: <264922@nixpkgs.nixlore.dev>
 References: <264922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264922/commits/11484de4c5c238af987f622dfd596a1966cb1bed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264922/commits/8102ddf12dc7558dac294721b0b04855f189194a
 X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/nexttrace/default.nix | 6 +++---
+ pkgs/servers/nitter/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/networking/nexttrace/default.nix b/pkgs/tools/networking/nexttrace/default.nix
-index 844d2123b272..c4f033184ebe 100644
---- a/pkgs/tools/networking/nexttrace/default.nix
-+++ b/pkgs/tools/networking/nexttrace/default.nix
-@@ -2,15 +2,15 @@
+diff --git a/pkgs/servers/nitter/default.nix b/pkgs/servers/nitter/default.nix
+index 07fc8b50e6ac..6610f26263c2 100644
+--- a/pkgs/servers/nitter/default.nix
++++ b/pkgs/servers/nitter/default.nix
+@@ -22,13 +22,13 @@
  
- buildGoModule rec {
-   pname = "nexttrace";
--  version = "1.2.2.2";
-+  version = "1.2.3.1";
+ buildNimPackage rec {
+   pname = "nitter";
+-  version = "unstable-2023-08-08";
++  version = "unstable-2023-10-31";
  
    src = fetchFromGitHub {
-     owner = "nxtrace";
-     repo = "NTrace-core";
-     rev = "v${version}";
--    sha256 = "sha256-a9l6nsrbgwmk6cq/rPBwPwZ8yhH35VxKmn9x5PgcqGI=";
-+    sha256 = "sha256-uY3Cjemv+iFOrWm7lXzRprIljqHCLWOF6DyDURrH39g=";
+     owner = "zedeus";
+     repo = "nitter";
+-    rev = "d7ca353a55ea3440a2ec1f09155951210a374cc7";
+-    hash = "sha256-nlpUzbMkDzDk1n4X+9Wk7+qQk+KOfs5ID6euIfHBoa8=";
++    rev = "b62d73dbd373f08af07c7a79efcd790d3bc1a49c";
++    hash = "sha256-yCD7FbqWZMY0fyFf9Q3Ka06nw5Ha7jYLpmPONAhEVIM=";
    };
--  vendorHash = "sha256-YAmGvmHkR1G2MLlDja5aPJqX2F3etogebasqD72YJ3M=";
-+  vendorHash = "sha256-sugEN7sKBwEKsfX1MBwOiyH1aq1995HL+Yv7Q8XaPAo=";
  
-   doCheck = false; # Tests require a network connection.
- 
+   patches = [

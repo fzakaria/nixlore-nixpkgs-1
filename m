@@ -1,15 +1,23 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dolphin-emu: fix build, use bundled zlib-ng
-Date: Thu, 02 Nov 2023 13:41:30 +0000
-Message-ID: <264325.c1790757945@nixpkgs.nixlore.dev>
-In-Reply-To: <264325@nixpkgs.nixlore.dev>
-References: <264325@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/5]_ocamlPackages:_small_fixes_for_OCaml_=E2=89=A5_?= =?utf-8?q?5.0?=
+Date: Thu, 02 Nov 2023 14:01:42 +0000
+Message-ID: <264307.rc1380193102@nixpkgs.nixlore.dev>
+In-Reply-To: <264307.rc1380142682@nixpkgs.nixlore.dev>
+References: <264307@nixpkgs.nixlore.dev> <264307.rc1380142682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264325#issuecomment-1790757945
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264307#discussion_r1380193102
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related to the mess: https://github.com/dolphin-emu/dolphin/pull/12070.
+> diff --git a/pkgs/development/ocaml-modules/dum/default.nix b/pkgs/development/ocaml-modules/dum/default.nix
+> @@ -2,6 +2,10 @@
+>  , easy-format
+>  }:
+>  
+> +
+> +lib.throwIf (lib.versionAtLeast ocaml.version "5.0")
+
+Done. Thanks.

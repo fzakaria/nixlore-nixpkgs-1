@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] govc: 0.32.0 -> 0.33.0
-Date: Thu, 02 Nov 2023 02:44:46 +0000
-Message-ID: <263574.merged.1698893086@nixpkgs.nixlore.dev>
-In-Reply-To: <263574@nixpkgs.nixlore.dev>
-References: <263574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert NetworkManager to 1.42.8
+Date: Thu, 02 Nov 2023 05:20:42 +0000
+Message-ID: <263985.c1790088459@nixpkgs.nixlore.dev>
+In-Reply-To: <263985@nixpkgs.nixlore.dev>
+References: <263985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263574
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263985#issuecomment-1790088459
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e7e1c61f0ae8495b5b03a7710b15f17a2400d94.
+Plasma 6 is pre-alpha, and requires Qt 6. What do you think about just not restarting NM on activation? That would be an easy workaround we can then always remove.

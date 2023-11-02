@@ -1,25 +1,17 @@
-From: "BehradJi" <BehradJi@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Nekoray
-Date: Thu, 02 Nov 2023 06:12:27 +0000
-Message-ID: <264943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lighttpd: 1.4.72 -> 1.4.73
+Date: Thu, 02 Nov 2023 06:13:22 +0000
+Message-ID: <264905.r1709518235@nixpkgs.nixlore.dev>
+In-Reply-To: <264905@nixpkgs.nixlore.dev>
+References: <264905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264943
-X-GitHub-Login: BehradJi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264905#pullrequestreview-1709518235
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-This is a QT GUI for using V2ray or Sing-box backend proxies, and it is very useful for circumventing internet censorship.
-
-**Metadata**
-
-* homepage URL: https://github.com/MatsuriDayo/nekoray
-* source URL: https://github.com/MatsuriDayo/nekoray
-* license: GPL-3.0 
-* platforms: Linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/264943
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

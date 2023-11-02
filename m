@@ -1,42 +1,65 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xulrunner: move to aliases.nix
-Date: Thu, 02 Nov 2023 11:15:08 +0000
-Message-ID: <264995@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xulrunner: move to aliases.nix
+Date: Thu, 02 Nov 2023 11:15:09 +0000
+Message-ID: <264995.patch.d3be93748d81@nixpkgs.nixlore.dev>
+In-Reply-To: <264995@nixpkgs.nixlore.dev>
+References: <264995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264995/commits/d3be93748d81bbf1be364a881dc0284533e420dc
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 XULRunner was removed from Firefox in 2015.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264995
-base-commit: 2bba5a3d6e20ec4a34fb6175be4bc982c92c0276
+ .../compilers/adoptopenjdk-icedtea-web/default.nix            | 4 ++--
+ pkgs/top-level/aliases.nix                                    | 1 +
+ pkgs/top-level/all-packages.nix                               | 2 --
+ 3 files changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/compilers/adoptopenjdk-icedtea-web/default.nix b/pkgs/development/compilers/adoptopenjdk-icedtea-web/default.nix
+index 26f7d9138cc3..f5645f563de3 100644
+--- a/pkgs/development/compilers/adoptopenjdk-icedtea-web/default.nix
++++ b/pkgs/development/compilers/adoptopenjdk-icedtea-web/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, cargo, rustc, autoreconfHook, jdk, glib, xulrunner, zip, pkg-config, npapi_sdk, bash, bc }:
++{ lib, stdenv, fetchFromGitHub, cargo, rustc, autoreconfHook, jdk, glib, firefox-unwrapped, zip, pkg-config, npapi_sdk, bash, bc }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "adoptopenjdk-icedtea-web";
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkg-config bc ];
+-  buildInputs = [ cargo rustc glib xulrunner zip npapi_sdk ];
++  buildInputs = [ cargo rustc glib firefox-unwrapped zip npapi_sdk ];
+ 
+   preConfigure = ''
+     configureFlagsArray+=("BIN_BASH=${bash}/bin/bash")
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 094416b32af1..816bfcb5e93b 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -977,6 +977,7 @@ mapAliases ({
+   xineLib = xine-lib; # Added 2021-04-27
+   xineUI = xine-ui; # Added 2021-04-27
+   xtrt = throw "xtrt has been removed due to being abandoned"; # Added 2023-05-25
++  xulrunner = firefox-unwrapped; # Added 2023-11-03
+   xvfb_run = xvfb-run; # Added 2021-05-07
+ 
+   ### Y ###
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f8e4d22fd626..31c54ffbcbe4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -41670,8 +41670,6 @@ with pkgs;
+ 
+   tora = libsForQt5.callPackage ../development/tools/tora { };
+ 
+-  xulrunner = firefox-unwrapped;
+-
+   xrq = callPackage ../applications/misc/xrq { };
+ 
+   pynitrokey = callPackage ../tools/security/pynitrokey { };

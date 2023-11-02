@@ -1,37 +1,33 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.systems, test.cross.sanity: add test case for #264989
-Date: Thu, 02 Nov 2023 10:46:32 +0000
-Message-ID: <264992.c1790491602@nixpkgs.nixlore.dev>
-In-Reply-To: <264992@nixpkgs.nixlore.dev>
-References: <264992@nixpkgs.nixlore.dev>
+Subject: Re: SteamVR 2.0.x not working
+Date: Thu, 02 Nov 2023 10:50:36 +0000
+Message-ID: <264896.c1790497533@nixpkgs.nixlore.dev>
+In-Reply-To: <264896@nixpkgs.nixlore.dev>
+References: <264896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264992#issuecomment-1790491602
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264896#issuecomment-1790497533
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should fail with
+I usually have to reboot to make SteamVR work at all. Like I booted my PC a few hours ago and did a rebuild and switch without updating nixpkgs (home-manager and nixpkgs-wayland were updated) and I can't start SteamVR. `vrcompositor` fails with this error:
 
 ```
-bash-5.2-p15-x86_64-unknown-linux-gnu> checking for x86_64-unknown-linux-gnu-gcc... x86_64-unknown-linux-gnu-gcc
-bash-5.2-p15-x86_64-unknown-linux-gnu> checking whether the C compiler works... no
-bash-5.2-p15-x86_64-unknown-linux-gnu> configure: error: in `/build/bash-5.2':
-bash-5.2-p15-x86_64-unknown-linux-gnu> configure: error: C compiler cannot create executables
-bash-5.2-p15-x86_64-unknown-linux-gnu> See `config.log' for more details
-error: build of '/nix/store/fxlhkfq8lax6f2jmsh59vl4q8m8ig7az-bash-5.2-p15-x86_64-unknown-linux-gnu.drv' on 'ssh://root@192.168.22.101' failed: builder for '/nix/store/fxlhkfq8lax6f2jmsh59vl4q8m8ig7az-bash-5.2-p15-x86_64-unknown-linux-gnu.drv' failed with exit code 77
-error: builder for '/nix/store/fxlhkfq8lax6f2jmsh59vl4q8m8ig7az-bash-5.2-p15-x86_64-unknown-linux-gnu.drv' failed with exit code 1;
-       last 10 log lines:
-       > checking build system type... x86_64-unknown-linux-gnu
-       > checking host system type... x86_64-unknown-linux-gnu
-       >
-       > Beginning configuration for bash-5.2-release for x86_64-unknown-linux-gnu
-       >
-       > checking for x86_64-unknown-linux-gnu-gcc... x86_64-unknown-linux-gnu-gcc
-       > checking whether the C compiler works... no
-       > configure: error: in `/build/bash-5.2':
-       > configure: error: C compiler cannot create executables
-       > See `config.log' for more details
-       For full logs, run 'nix log /nix/store/fxlhkfq8lax6f2jmsh59vl4q8m8ig7az-bash-5.2-p15-x86_64-unknown-linux-gnu.drv'.
+Thu Nov 02 2023 11:46:56.404337 [Info] - vrcompositor 2.0.10 startup with PID=66805, config=/home/scrumplex/.local/share/Steam/config, runtime=/home/scrumplex/.local/share/Steam/steamapps/common/SteamVR
+Thu Nov 02 2023 11:46:56.404347 [Info] - VR compositor 2.0.10 (v1698775809) Mixed starting up
+...
+Thu Nov 02 2023 11:46:56.422317 [Info] - Events created
+Thu Nov 02 2023 11:46:56.422680 [Info] - Found bad mirror window settings: 
+Thu Nov 02 2023 11:46:56.422695 [Info] - Creating CHmdWindowSDL!
+Thu Nov 02 2023 11:46:56.422737 [Info] - CHmdWindowSDL: Using Wayland
+Thu Nov 02 2023 11:46:56.514413 [Error] - CHmdWindowSDL: Failed to initialize SDL vulkan
+Thu Nov 02 2023 11:46:56.514500 [Error] - Error making window!
+Thu Nov 02 2023 11:46:56.529812 [Info] - Failed to kill gpu-trace
+Thu Nov 02 2023 11:46:56.529871 [Info] - Failed to initialize compositor
+Thu Nov 02 2023 11:46:56.529891 [Info] - Failed to start compositor: VRInitError_Compositor_UnableToCreateDevice
+
 ```
+
+This might be a different issue though

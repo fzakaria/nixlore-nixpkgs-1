@@ -1,31 +1,21 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "materusPL" <materusPL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mouse-actions: init at 0.4.4
-Date: Thu, 02 Nov 2023 19:28:15 +0000
-Message-ID: <265056.rc1380680828@nixpkgs.nixlore.dev>
-In-Reply-To: <265056.patch.28614f6861af@nixpkgs.nixlore.dev>
-References: <265056@nixpkgs.nixlore.dev> <265056.patch.28614f6861af@nixpkgs.nixlore.dev>
+Subject: Re: obs-studio: Temporal AQ not supported
+Date: Thu, 02 Nov 2023 19:33:37 +0000
+Message-ID: <265075.c1791429949@nixpkgs.nixlore.dev>
+In-Reply-To: <265075@nixpkgs.nixlore.dev>
+References: <265075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265056#discussion_r1380680828
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265075#issuecomment-1791429949
+X-GitHub-Login: materusPL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/mouse-actions/package.nix b/pkgs/by-name/mo/mouse-actions/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "Execute commands from mouse events such as clicks/wheel on the side/corners of the screen, or drawing shapes";
-> +    homepage = "https://github.com/jersou/mouse-actions";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ rgri ];
-> +  };
-
-```suggestion
-    mainProgram = "mouse-actions";
-  };
+looking at error 
 ```
-Was going to suggest `platforms = platforms.linux;` as well but upstream [claims](https://github.com/jersou/mouse-actions#platform-compatibility) it works on Mac / Windows
+[h264_nvenc @ 0x4a47100] Temporal AQ not supported
+[h264_nvenc @ 0x4a47100] No capable devices found
+```
+It looks to me it's nvenc / driver related. I don't have access to any legacy card so can't really check that.
+I guess you could check if it's nvenc problem by trying to encode something with ffmpeg. But since obs is using ffmpeg I guess it will give same error.

@@ -1,47 +1,185 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] perlPackages.MouseXGetopt: add patch
-Date: Thu, 02 Nov 2023 15:36:07 +0000
-Message-ID: <265043@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.MouseXGetopt: add patch
+Date: Thu, 02 Nov 2023 15:36:08 +0000
+Message-ID: <265043.patch.79309b35b6de@nixpkgs.nixlore.dev>
+In-Reply-To: <265043@nixpkgs.nixlore.dev>
+References: <265043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265043/commits/79309b35b6ded24c5c8e3f128139bbe5814c3128
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds patch to test suite to make it compatible with Getopt-Long-Descriptive >= 0.106
-
-- https://github.com/NixOS/nixpkgs/pull/263535
-
-From:
-- https://github.com/gfx/mousex-getopt/pull/15
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Adds patch to test suite to make it compatible with
+Getopt-Long-Descriptive >= 0.106
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265043
-base-commit: 677e25fcd22349b0e66f0bceee9080c0ac129bea
+ .../MouseX-Getopt-gld-tests.patch             | 143 ++++++++++++++++++
+ pkgs/top-level/perl-packages.nix              |   3 +
+ 2 files changed, 146 insertions(+)
+ create mode 100644 pkgs/development/perl-modules/MouseX-Getopt-gld-tests.patch
+
+diff --git a/pkgs/development/perl-modules/MouseX-Getopt-gld-tests.patch b/pkgs/development/perl-modules/MouseX-Getopt-gld-tests.patch
+new file mode 100644
+index 000000000000..6ca6e8309462
+--- /dev/null
++++ b/pkgs/development/perl-modules/MouseX-Getopt-gld-tests.patch
+@@ -0,0 +1,143 @@
++From c1d1eed00099af8d858536b659864b7ccea41974 Mon Sep 17 00:00:00 2001
++From: Paul Howarth <paul@city-fan.org>
++Date: Sat, 13 Mar 2021 17:46:57 +0000
++Subject: [PATCH 1/2] Update for Getopt-Long-Descriptive 0.106
++
++GLD is now outputting text with wrapping depending on the terminal
++width. This update is enough to get the tests to pass when running
++within "expect", which provides a PTY. It's almost certainly not
++enough for general use.
++---
++ t/104_override_usage.t           |  8 ++++++++
++ t/107_no_auto_help.t             |  2 +-
++ t/109_help_flag.t                |  2 +-
++ t/110_sort_usage_by_attr_order.t | 12 ++++++++++++
++ 4 files changed, 22 insertions(+), 2 deletions(-)
++
++diff --git a/t/104_override_usage.t b/t/104_override_usage.t
++index bc45029..6641540 100644
++--- a/t/104_override_usage.t
+++++ b/t/104_override_usage.t
++@@ -61,9 +61,17 @@ use Test::Exception;
++ \t--foo INT          A foo
++ }
++         :
+++         $Getopt::Long::Descriptive::VERSION < 0.106 ?
++          qq{usage: 104_override_usage.t [-?] [long options...]
++ \t-? --[no-]usage --[no-]help       Prints this usage information.
++ \t--foo INT                         A foo
+++}
+++        :
+++         qq{usage: 104_override_usage.t [-?] [long options...]
+++\t--[no-]help (or -?)  Prints
+++\t             this usage information.
+++\t             aka --usage
+++\t--foo INT    A foo
++ }
++ 
++      ];
++diff --git a/t/107_no_auto_help.t b/t/107_no_auto_help.t
++index 27f87f5..103df43 100644
++--- a/t/107_no_auto_help.t
+++++ b/t/107_no_auto_help.t
++@@ -60,7 +60,7 @@ END {
++ warning_like {
++     throws_ok { Class->new_with_options }
++            #usage: 107_no_auto_help.t [-?] [long options...]
++-        qr/^usage: [\d\w]+\Q.t [-?] [long options...]\E.\s+\Q-? --\E(\[no-\])?usage --(\[no-\])?\Qhelp\E\s+\QPrints this usage information.\E.\s+--configfile/ms,
+++        qr/^usage: [\d\w]+\Q.t [-?] [long options...]\E.\s+(\Q-? --\E(\[no-\])?usage )?--(\[no-\])?\Qhelp\E(\Q (or -?)\E)?\s+\QPrints this usage information.\E.(\s+\Qaka --usage\E.)?\s+--configfile/ms,
++         'usage information looks good';
++     }
++     qr/^Specified configfile \'this_value_unimportant\' does not exist, is empty, or is not readable$/,
++diff --git a/t/109_help_flag.t b/t/109_help_flag.t
++index 8c658e2..58dbca6 100644
++--- a/t/109_help_flag.t
+++++ b/t/109_help_flag.t
++@@ -40,7 +40,7 @@ foreach my $args ( ['--help'], ['--usage'], ['--?'], ['-?'] )
++     local @ARGV = @$args;
++ 
++     throws_ok { MyClass->new_with_options() }
++-        qr/^usage: (?:[\d\w]+)\Q.t [-?] [long options...]\E.^\t\Q-? --\E(\[no-\])?usage --(\[no-\])?help\s+\QPrints this usage information.\E$/ms,
+++        qr/^usage: (?:[\d\w]+)\Q.t [-?] [long options...]\E.^\s+(\Q-? --\E(\[no-\])?usage )?--(\[no-\])?help(\Q (or -?)\E)?\s+Prints ?(.\s+)?\Qthis usage information.\E.(\s+\Qaka --usage\E.)?$/ms,
++         'Help request detected; usage information properly printed';
++ }
++ 
++diff --git a/t/110_sort_usage_by_attr_order.t b/t/110_sort_usage_by_attr_order.t
++index e7dd177..7ec0c99 100644
++--- a/t/110_sort_usage_by_attr_order.t
+++++ b/t/110_sort_usage_by_attr_order.t
++@@ -64,6 +64,18 @@ usage: 110_sort_usage_by_attr_order.t [-?] [long options...]
++     --baz STR                         Documentation for "baz"
++ USAGE
++ }
+++if ( $Getopt::Long::Descriptive::VERSION >= 0.106 )
+++{
+++$expected = <<'USAGE';
+++usage: 110_sort_usage_by_attr_order.t [-?] [long options...]
+++    --[no-]help (or -?)  Prints
+++                 this usage information.
+++                 aka --usage
+++    --foo STR    Documentation for "foo"
+++    --bar STR    Documentation for "bar"
+++    --baz STR    Documentation for "baz"
+++USAGE
+++}
++ $expected =~ s/^[ ]{4}/\t/xmsg;
++ is($obj->usage->text, $expected, 'Usage text has nicely sorted options');
++ 
++
++From 45ae6aaabc5413e985860fbfcc8da3bdc929a054 Mon Sep 17 00:00:00 2001
++From: Paul Howarth <paul@city-fan.org>
++Date: Mon, 15 Mar 2021 10:43:14 +0000
++Subject: [PATCH 2/2] Update for Getopt-Long-Descriptive 0.107
++
++GLD's use of Term::ReadKey has been reverted, so this update should now
++work reliably. Use with GLD 0.106 is not supported.
++---
++ t/104_override_usage.t           | 6 +++---
++ t/110_sort_usage_by_attr_order.t | 6 +++---
++ 2 files changed, 6 insertions(+), 6 deletions(-)
++
++diff --git a/t/104_override_usage.t b/t/104_override_usage.t
++index 6641540..f7c6a31 100644
++--- a/t/104_override_usage.t
+++++ b/t/104_override_usage.t
++@@ -61,15 +61,15 @@ use Test::Exception;
++ \t--foo INT          A foo
++ }
++         :
++-         $Getopt::Long::Descriptive::VERSION < 0.106 ?
+++         # Note: Getopt::Long::Descriptive 0.106 not supported
+++         $Getopt::Long::Descriptive::VERSION < 0.107 ?
++          qq{usage: 104_override_usage.t [-?] [long options...]
++ \t-? --[no-]usage --[no-]help       Prints this usage information.
++ \t--foo INT                         A foo
++ }
++         :
++          qq{usage: 104_override_usage.t [-?] [long options...]
++-\t--[no-]help (or -?)  Prints
++-\t             this usage information.
+++\t--[no-]help (or -?)  Prints this usage information.
++ \t             aka --usage
++ \t--foo INT    A foo
++ }
++diff --git a/t/110_sort_usage_by_attr_order.t b/t/110_sort_usage_by_attr_order.t
++index 7ec0c99..16cdaa1 100644
++--- a/t/110_sort_usage_by_attr_order.t
+++++ b/t/110_sort_usage_by_attr_order.t
++@@ -64,12 +64,12 @@ usage: 110_sort_usage_by_attr_order.t [-?] [long options...]
++     --baz STR                         Documentation for "baz"
++ USAGE
++ }
++-if ( $Getopt::Long::Descriptive::VERSION >= 0.106 )
+++# Note: Getopt::Long::Descriptive 0.106 not supported
+++if ( $Getopt::Long::Descriptive::VERSION >= 0.107 )
++ {
++ $expected = <<'USAGE';
++ usage: 110_sort_usage_by_attr_order.t [-?] [long options...]
++-    --[no-]help (or -?)  Prints
++-                 this usage information.
+++    --[no-]help (or -?)  Prints this usage information.
++                  aka --usage
++     --foo STR    Documentation for "foo"
++     --bar STR    Documentation for "bar"
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index e5a54018ed8d..047bcf15431a 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -17343,6 +17343,9 @@ with self; {
+       url = "mirror://cpan/authors/id/G/GF/GFUJI/MouseX-Getopt-0.38.tar.gz";
+       hash = "sha256-3j6o70Ut2VAeqMTtqHRLciRgJgKwRpJgft19YrefA48=";
+     };
++    patches = [
++      ../development/perl-modules/MouseX-Getopt-gld-tests.patch
++    ];
+     buildInputs = [ ModuleBuildTiny MouseXConfigFromFile MouseXSimpleConfig TestException TestWarn ];
+     propagatedBuildInputs = [ GetoptLongDescriptive Mouse ];
+     meta = {

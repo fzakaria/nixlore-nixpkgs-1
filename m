@@ -1,213 +1,104 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/ocsinventory-agent: init
-Date: Thu, 02 Nov 2023 00:30:27 +0000
-Message-ID: <264910.patch.efdbdab8b511@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixosTests.ocsinventory-agent: init
+Date: Thu, 02 Nov 2023 00:30:28 +0000
+Message-ID: <264910.patch.c72a44718c5a@nixpkgs.nixlore.dev>
 In-Reply-To: <264910@nixpkgs.nixlore.dev>
 References: <264910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264910/commits/efdbdab8b511f8cf1e361938f36246709acd6d2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264910/commits/c72a44718c5aca8c42763dc61ff1197e7bde7738
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix                 |   1 +
- .../services/monitoring/ocsinventory-agent.md |  33 +++++
- .../monitoring/ocsinventory-agent.nix         | 134 ++++++++++++++++++
- 3 files changed, 168 insertions(+)
- create mode 100644 nixos/modules/services/monitoring/ocsinventory-agent.md
- create mode 100644 nixos/modules/services/monitoring/ocsinventory-agent.nix
+ nixos/tests/all-tests.nix                     |  1 +
+ nixos/tests/ocsinventory-agent.nix            | 33 +++++++++++++++++++
+ .../by-name/oc/ocsinventory-agent/package.nix | 14 +++++---
+ 3 files changed, 43 insertions(+), 5 deletions(-)
+ create mode 100644 nixos/tests/ocsinventory-agent.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 2a6ca202024b..272fb6edae4d 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -797,6 +797,7 @@
-   ./services/monitoring/munin.nix
-   ./services/monitoring/nagios.nix
-   ./services/monitoring/netdata.nix
-+  ./services/monitoring/ocsinventory-agent.nix
-   ./services/monitoring/opentelemetry-collector.nix
-   ./services/monitoring/osquery.nix
-   ./services/monitoring/parsedmarc.nix
-diff --git a/nixos/modules/services/monitoring/ocsinventory-agent.md b/nixos/modules/services/monitoring/ocsinventory-agent.md
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index f7f8ac8fec88..651a794a35bd 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -615,6 +615,7 @@ in {
+   openstack-image-userdata = (handleTestOn ["x86_64-linux"] ./openstack-image.nix {}).userdata or {};
+   opentabletdriver = handleTest ./opentabletdriver.nix {};
+   opentelemetry-collector = handleTest ./opentelemetry-collector.nix {};
++  ocsinventory-agent = handleTestOn [ "x86_64-linux" "aarch64-linux" ] ./ocsinventory-agent.nix {};
+   owncast = handleTest ./owncast.nix {};
+   outline = handleTest ./outline.nix {};
+   image-contents = handleTest ./image-contents.nix {};
+diff --git a/nixos/tests/ocsinventory-agent.nix b/nixos/tests/ocsinventory-agent.nix
 new file mode 100644
-index 000000000000..50e246fb6531
+index 000000000000..67b0c8c91103
 --- /dev/null
-+++ b/nixos/modules/services/monitoring/ocsinventory-agent.md
++++ b/nixos/tests/ocsinventory-agent.nix
 @@ -0,0 +1,33 @@
-+# OCS Inventory Agent {#module-services-ocsinventory-agent}
++import ./make-test-python.nix ({ pkgs, ...} : {
++  name = "ocsinventory-agent";
 +
-+[OCS Inventory NG](https://ocsinventory-ng.org/) or Open Computers and Software inventory
-+is an application designed to help IT administrator to keep track of the hardware and software
-+configurations of computers that are installed on their network.
-+
-+OCS Inventory collects information about the hardware and software of networked machines
-+through the **OCS Inventory Agent** program.
-+
-+This NixOS module enables you to install and configure this agent so that it sends information from your computer to the OCS Inventory server.
-+
-+For more technical information about OCS Inventory Agent, refer to [the Wiki documentation](https://wiki.ocsinventory-ng.org/03.Basic-documentation/Setting-up-the-UNIX-agent-manually-on-client-computers/).
-+
-+
-+## Basic Usage {#module-services-ocsinventory-agent-basic-usage}
-+
-+A minimal configuration looks like this:
-+
-+```nix
-+{
-+  services.ocsinventory-agent = {
-+    enable = true;
-+    settings = {
-+      server = "https://ocsinventory.localhost:8080/ocsinventory";
-+      tag = "01234567890123";
-+    };
-+  };
-+}
-+```
-+
-+This configuration will periodically run the ocsinventory-agent SystemD service.
-+
-+The OCS Inventory Agent will inventory the computer and then sends the results to the specified OCS Inventory Server.
-diff --git a/nixos/modules/services/monitoring/ocsinventory-agent.nix b/nixos/modules/services/monitoring/ocsinventory-agent.nix
-new file mode 100644
-index 000000000000..7585ae863750
---- /dev/null
-+++ b/nixos/modules/services/monitoring/ocsinventory-agent.nix
-@@ -0,0 +1,134 @@
-+{ config, lib, pkgs, ... }:
-+
-+let
-+  cfg = config.services.ocsinventory-agent;
-+
-+  settingsFormat = pkgs.formats.keyValue {
-+    mkKeyValue = lib.generators.mkKeyValueDefault { } "=";
-+  };
-+
-+in
-+{
-+  meta = {
-+    doc = ./ocsinventory-agent.md;
-+    maintainers = with lib.maintainers; [ anthonyroussel ];
-+  };
-+
-+  options = {
++  nodes.machine = { pkgs, ... }: {
 +    services.ocsinventory-agent = {
-+      enable = lib.mkEnableOption (lib.mdDoc "OCS Inventory Agent");
-+
-+      package = lib.mkPackageOptionMD pkgs "ocsinventory-agent" { };
-+
-+      settings = lib.mkOption {
-+        type = lib.types.submodule {
-+          freeformType = settingsFormat.type.nestedTypes.elemType;
-+
-+          options = {
-+            server = lib.mkOption {
-+              type = lib.types.nullOr lib.types.str;
-+              example = "https://ocsinventory.localhost:8080/ocsinventory";
-+              default = null;
-+              description = lib.mdDoc ''
-+                The URI of the OCS Inventory server where to send the inventory file.
-+
-+                This option is ignored if {option}`services.ocsinventory-agent.settings.local` is set.
-+              '';
-+            };
-+
-+            local = lib.mkOption {
-+              type = lib.types.nullOr lib.types.path;
-+              example = "/var/lib/ocsinventory-agent/reports";
-+              default = null;
-+              description = lib.mdDoc ''
-+                If specified, the OCS Inventory Agent will run in offline mode
-+                and the resulting inventory file will be stored in the specified path.
-+              '';
-+            };
-+
-+            ca = lib.mkOption {
-+              type = lib.types.path;
-+              default = "/etc/ssl/certs/ca-certificates.crt";
-+              description = lib.mdDoc ''
-+                Path to CA certificates file in PEM format, for server
-+                SSL certificate validation.
-+              '';
-+            };
-+
-+            tag = lib.mkOption {
-+              type = lib.types.nullOr lib.types.str;
-+              default = null;
-+              example = "01234567890123";
-+              description = lib.mdDoc "Tag for the generated inventory.";
-+            };
-+
-+            debug = lib.mkEnableOption (lib.mdDoc "debug mode");
-+          };
-+        };
-+        default = { };
-+        example = {
-+          ca = "/etc/ssl/certs/ca-certificates.crt";
-+          debug = true;
-+          server = "https://ocsinventory.localhost:8080/ocsinventory";
-+          tag = "01234567890123";
-+        };
-+        description = lib.mdDoc ''
-+          Configuration for /etc/ocsinventory-agent/ocsinventory-agent.cfg.
-+
-+          Refer to
-+          {manpage}`ocsinventory-agent(1)` for available options.
-+        '';
-+      };
-+
-+      interval = lib.mkOption {
-+        type = lib.types.str;
-+        default = "daily";
-+        example = "06:00";
-+        description = lib.mdDoc ''
-+          How often we run the ocsinventory-agent service. Runs by default every daily.
-+
-+          The format is described in
-+          {manpage}`systemd.time(7)`.
-+        '';
++      enable = true;
++      settings = {
++        debug = true;
++        local = "/var/lib/ocsinventory-agent/reports";
++        tag = "MY_INVENTORY_TAG";
 +      };
 +    };
 +  };
 +
-+  config =
-+    let
-+      configFile = settingsFormat.generate "ocsinventory-agent.cfg" cfg.settings;
++  testScript = ''
++    path = "/var/lib/ocsinventory-agent/reports"
 +
-+    in lib.mkIf cfg.enable {
-+      # Path of the configuration file is hard-coded and cannot be changed
-+      # https://github.com/OCSInventory-NG/UnixAgent/blob/v2.10.0/lib/Ocsinventory/Agent/Config.pm#L78
-+      #
-+      environment.etc."ocsinventory-agent/ocsinventory-agent.cfg".source = configFile;
++    # Run the agent to generate the inventory file in offline mode
++    start_all()
++    machine.succeed("mkdir -p {}".format(path))
++    machine.wait_for_unit("ocsinventory-agent.service")
++    machine.wait_until_succeeds("journalctl -u ocsinventory-agent.service | grep 'Inventory saved in'")
 +
-+      systemd.services.ocsinventory-agent = {
-+        description = "OCS Inventory Agent service";
-+        wantedBy = [ "multi-user.target" ];
-+        after = [ "network.target" ];
++    # Fetch the path to the generated inventory file
++    report_file = machine.succeed("find {}/*.ocs -type f | head -n1".format(path))
 +
-+        reloadTriggers = [ configFile ];
-+
-+        serviceConfig = {
-+          ExecStart = lib.getExe cfg.package;
-+          ConfigurationDirectory = "ocsinventory-agent";
-+          StateDirectory = "ocsinventory-agent";
-+        };
++    with subtest("Check the tag value"):
++      tag = machine.succeed(
++        "${pkgs.libxml2}/bin/xmllint --xpath 'string(/REQUEST/CONTENT/ACCOUNTINFO/KEYVALUE)' {}".format(report_file)
++      ).rstrip()
++      assert tag == "MY_INVENTORY_TAG", f"tag is not valid, was '{tag}'"
++  '';
++})
+diff --git a/pkgs/by-name/oc/ocsinventory-agent/package.nix b/pkgs/by-name/oc/ocsinventory-agent/package.nix
+index 0240966e2d86..7e5782cba0f1 100644
+--- a/pkgs/by-name/oc/ocsinventory-agent/package.nix
++++ b/pkgs/by-name/oc/ocsinventory-agent/package.nix
+@@ -15,6 +15,7 @@
+ , pciutils
+ , usbutils
+ , util-linux
++, nixosTests
+ , testers
+ , ocsinventory-agent
+ , nix-update-script
+@@ -75,11 +76,14 @@ perlPackages.buildPerlPackage rec {
+   '';
+ 
+   passthru = {
+-    tests.version = testers.testVersion {
+-      package = ocsinventory-agent;
+-      command = "ocsinventory-agent --version";
+-      # upstream has not updated version in lib/Ocsinventory/Agent/Config.pm
+-      version = "2.10.0";
++    tests = {
++      inherit (nixosTests) ocsinventory-agent;
++      version = testers.testVersion {
++        package = ocsinventory-agent;
++        command = "ocsinventory-agent --version";
++        # upstream has not updated version in lib/Ocsinventory/Agent/Config.pm
++        version = "2.10.0";
 +      };
-+
-+      systemd.timers.ocsinventory-agent = {
-+        description = "Launch OCS Inventory Agent regularly";
-+        wantedBy = [ "timers.target" ];
-+
-+        timerConfig = {
-+          OnCalendar = cfg.interval;
-+          AccuracySec = "1h";
-+          RandomizedDelaySec = 240;
-+          Persistent = true;
-+          Unit = "ocsinventory-agent.service";
-+        };
-+      };
-+    };
-+}
+     };
+     updateScript = nix-update-script { };
+   };

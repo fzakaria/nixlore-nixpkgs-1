@@ -1,75 +1,52 @@
-From: "Valentin Gagarin" <valentin.gagarin@tweag.io>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc: update the kernel config documentation to use `nix-shell`
-Date: Thu, 02 Nov 2023 16:52:51 +0000
-Message-ID: <265057.patch.100feb4b4383@nixpkgs.nixlore.dev>
-In-Reply-To: <265057@nixpkgs.nixlore.dev>
-References: <265057@nixpkgs.nixlore.dev>
+Subject: [Tracking] Documentation: Remove `nix-env` from the Nixpkgs manual
+Date: Thu, 02 Nov 2023 16:59:11 +0000
+Message-ID: <265058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265057/commits/100feb4b43838416a6c2de340272e2c7a78eeddc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265058
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this also slightly improves the instructions after working through them
-to check that they do what one would expect.
+## Problem
 
-Co-authored-by: alex <source@proof.construction>
+Beginners are still nudged to use `nix-env`, although that will not do what they expect or need from their Nix setup soon after.
+Lots of parts in the Nixpkgs manual are quite old, from a time where declarative patterns were not as much evolved yet. Today we have more predictable alternatives, and should at the very least implicitly recommend ephemeral environments wherever possible.
+
+This was discussed with the @nixos/documentation-team
+
+Related: https://github.com/NixOS/nix/issues/7769
+
+## Proposal
+
+Remove all occurrences of `nix-env`. And you can help!
+
+## How to help
+
+- Check for [open PRs related to `nix-env`](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+is%3Aopen+nix-env)
+- Open the [latest Nixpkgs manual](https://nixos.org/manual/nixpkgs/unstable/) and search for instances of `nix-env` not being worked on yet
+- Take any occurrence that seems easy enough to replace with `nix-shell`
+- In a clone of the Nixpkgs repo, start the manual preview that will automatically update on changes:
+
+  ```console
+  $ cd doc
+  $ nix-shell 
+  [nix-shell]$ devmode
+  ```
+- Make the change and **work through the examples** to make sure they actually work
+
+There may be sections that need a complete rewrite to start making sense. Ideally the change should still focus on simply avoiding `nix-env`. If you're interested in a particular topic, consider owning that piece of documentation and reworking it to be up-to-date with current best practices.
+
+## Work done
+
+- https://github.com/NixOS/nixpkgs/pull/258595
+- https://github.com/NixOS/nixpkgs/pull/257276
+- https://github.com/NixOS/nixpkgs/pull/255947
+- https://github.com/NixOS/nixpkgs/pull/255131
+- https://github.com/NixOS/nixpkgs/pull/257861
+- https://github.com/NixOS/nixpkgs/pull/265057
+
 ---
- pkgs/os-specific/linux/kernel/README.md | 36 +++++++++++++++++--------
- 1 file changed, 25 insertions(+), 11 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/README.md b/pkgs/os-specific/linux/kernel/README.md
-index 92d5308e1c05..84fb05fc07a2 100644
---- a/pkgs/os-specific/linux/kernel/README.md
-+++ b/pkgs/os-specific/linux/kernel/README.md
-@@ -4,23 +4,37 @@
- 
- 2.  Add the new kernel to the `kernels` attribute set in [`linux-kernels.nix`](./linux-kernels.nix) (e.g., create an attribute `kernel_2_6_22`).
- 
--3.  Update the kernel configuration. First unpack the kernel. Then for each supported platform (`i686`, `x86_64`, `uml`) do the following:
-+3.  Update the kernel configuration:
- 
--    1.  Make a copy from the old config (e.g., `config-2.6.21-i686-smp`) to the new one (e.g., `config-2.6.22-i686-smp`).
-+    1. While in the Nixpkgs repository, enter the development shell for that kernel:
- 
--    2.  Copy the config file for this platform (e.g., `config-2.6.22-i686-smp`) to `.config` in the kernel source tree.
-+       ```console
-+       $ nix-shell -A linuxKernel.kernels.linux_2_6_22
-+       ```
- 
--    3.  Run `make oldconfig ARCH={i386,x86_64,um}` and answer all questions. (For the uml configuration, also add `SHELL=bash`.) Make sure to keep the configuration consistent between platforms (i.e., don’t enable some feature on `i686` and disable it on `x86_64`).
-+    2. Unpack the kernel:
- 
--    4.  If needed, you can also run `make menuconfig`:
-+       ```console
-+       [nix-shell]$ pushd $(mktemp -d)
-+       [nix-shell]$ unpackPhase
-+       ```
- 
--        ```ShellSession
--        $ nix-env -f "<nixpkgs>" -iA ncurses
--        $ export NIX_CFLAGS_LINK=-lncurses
--        $ make menuconfig ARCH=arch
--        ```
-+    3. For each supported platform (`i686`, `x86_64`, `uml`) do the following:
- 
--    5.  Copy `.config` over the new config file (e.g., `config-2.6.22-i686-smp`).
-+       1. Make a copy from the old config (e.g., `config-2.6.21-i686-smp`) to the new one (e.g., `config-2.6.22-i686-smp`).
-+
-+       2. Copy the config file for this platform (e.g., `config-2.6.22-i686-smp`) to `.config` in the unpacked kernel source tree.
-+
-+       3. Run `make oldconfig ARCH={i386,x86_64,um}` and answer all questions. (For the uml configuration, also add `SHELL=bash`.) Make sure to keep the configuration consistent between platforms (i.e., don’t enable some feature on `i686` and disable it on `x86_64`).
-+
-+       4. If needed, you can also run `make menuconfig`:
-+
-+          ```ShellSession
-+          $ nix-shell -p ncurses pkg-config
-+          $ make menuconfig ARCH=arch
-+          ```
-+
-+       5. Copy `.config` over the new config file (e.g., `config-2.6.22-i686-smp`).
- 
- 4.  Test building the kernel:
- 
+GitHub: https://github.com/NixOS/nixpkgs/issues/265058

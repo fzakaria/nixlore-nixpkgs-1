@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "prehonor" <prehonor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wyoming-piper: 1.3.2 -> 1.4.0
-Date: Thu, 02 Nov 2023 01:07:36 +0000
-Message-ID: <264476.merged.1698887256@nixpkgs.nixlore.dev>
-In-Reply-To: <264476@nixpkgs.nixlore.dev>
-References: <264476@nixpkgs.nixlore.dev>
+Subject: Re: jasp-desktop,please
+Date: Thu, 02 Nov 2023 01:08:08 +0000
+Message-ID: <264279.c1789906072@nixpkgs.nixlore.dev>
+In-Reply-To: <264279@nixpkgs.nixlore.dev>
+References: <264279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264476
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264279#issuecomment-1789906072
+X-GitHub-Login: prehonor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88581918572d10f525689748732fe17aa8e44a4e.
+> PR: #264366
+
+thank you ，but I had a error  when building source：https://pastebin.com/HFyBePg8

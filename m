@@ -1,21 +1,19 @@
-From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
+From: "Compile-Time" <Compile-Time@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/guix: init
-Date: Thu, 02 Nov 2023 10:53:48 +0000
-Message-ID: <264331.c1790502071@nixpkgs.nixlore.dev>
-In-Reply-To: <264331@nixpkgs.nixlore.dev>
-References: <264331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keym: init at unstable-2022-07-10
+Date: Thu, 02 Nov 2023 10:54:50 +0000
+Message-ID: <264430.c1790503535@nixpkgs.nixlore.dev>
+In-Reply-To: <264430@nixpkgs.nixlore.dev>
+References: <264430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264331#issuecomment-1790502071
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264430#issuecomment-1790503535
+X-GitHub-Login: Compile-Time
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * The nix-daemon.nix uses `unitConfig.RequiresMountsFor = "/nix/store";` , should we do the same for `/gnu/store` ?
+> Is this software maintained, or is there a better fork we can use? It seems to not have any activity for ~1.5 years
 
-Good point. Will update the unit with those.
+I'm not aware of any alternatives. However, I also have not looked for any alternatives since I discovered this software. The closest thing that comes to my mind is [warpd](https://github.com/rvaiya/warpd) but that tool functions differently.
 
->  * And more of a general guix usage question, how are channels handled? The package already comes with some channels bundled?
-
-If you meant managing custom Guix channels, this module does not handle Guix channels. You should be able to handle them as [described in the manual](https://guix.gnu.org/en/manual/en/html_node/Channels.html). As for the package, it doesn't bundle any channels.
+I think the lack of activity simply comes from the fact that the tool is complete from a functionality standpoint and it works well.

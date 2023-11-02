@@ -1,37 +1,38 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Endle" <Endle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postfix: 3.8.2 -> 3.8.3
-Date: Thu, 02 Nov 2023 13:47:39 +0000
-Message-ID: <265022.patch.d05601057922@nixpkgs.nixlore.dev>
-In-Reply-To: <265022@nixpkgs.nixlore.dev>
-References: <265022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ArchiSteamFarm: Add darwin as supported platforms
+Date: Thu, 02 Nov 2023 13:50:23 +0000
+Message-ID: <264691.rc1380177014@nixpkgs.nixlore.dev>
+In-Reply-To: <264691.rc1379610081@nixpkgs.nixlore.dev>
+References: <264691@nixpkgs.nixlore.dev> <264691.rc1379610081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265022/commits/d056010579224b84f39d8906ec0ef586f79ee8ae
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264691#discussion_r1380177014
+X-GitHub-Login: Endle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://www.postfix.org/announcements/postfix-3.8.3.html
----
- pkgs/servers/mail/postfix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/ArchiSteamFarm/default.nix b/pkgs/applications/misc/ArchiSteamFarm/default.nix
+> @@ -76,7 +76,7 @@ buildDotnetModule rec {
+>      description = "Application with primary purpose of idling Steam cards from multiple accounts simultaneously";
+>      homepage = "https://github.com/JustArchiNET/ArchiSteamFarm";
+>      license = licenses.asl20;
+> -    platforms = [ "x86_64-linux" "aarch64-linux" ];
+> +    platforms = platforms.unix;
 
-diff --git a/pkgs/servers/mail/postfix/default.nix b/pkgs/servers/mail/postfix/default.nix
-index e9dea5282aa9..002ea06ef905 100644
---- a/pkgs/servers/mail/postfix/default.nix
-+++ b/pkgs/servers/mail/postfix/default.nix
-@@ -25,11 +25,11 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "postfix";
--  version = "3.8.2";
-+  version = "3.8.3";
- 
-   src = fetchurl {
-     url = "http://cdn.postfix.johnriley.me/mirrors/postfix-release/official/${pname}-${version}.tar.gz";
--    hash = "sha256-Z5CQPNu14ORxlmkeuaXyz4BQJi3vlB4Dnm1L9AQ6XjA=";
-+    hash = "sha256-FpRsmHSnhqCfU7F9HIPcH6rjXL+AurNKsBeYtwQglos=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper m4 ];
+> I don't think Unix is correct here, we should take meta.platform from dotnet.
+
+With my understanding, https://github.com/NixOS/nixpkgs/blob/nixos-23.05/pkgs/development/compilers/dotnet/default.nix shows that dotnet supports 
+```
+  runtimeIdentifierMap = {
+    "x86_64-linux" = "linux-x64";
+    "aarch64-linux" = "linux-arm64";
+    "x86_64-darwin" = "osx-x64";
+    "aarch64-darwin" = "osx-arm64";
+    "x86_64-windows" = "win-x64";
+    "i686-windows" = "win-x86";
+  };
+```
+
+
+With my understanding, dotnet supports unix and windows(i686+x86_64). However, I haven't tested it on Windows. I'm not sure if I should add windows to ArchiSteamFarm's supported platforms

@@ -1,15 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "kjeremy" <kjeremy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/woodpecker-server: change type of environmentFile to list of paths
-Date: Thu, 02 Nov 2023 17:11:48 +0000
-Message-ID: <262781.c1791147608@nixpkgs.nixlore.dev>
-In-Reply-To: <262781@nixpkgs.nixlore.dev>
-References: <262781@nixpkgs.nixlore.dev>
+Subject: Re: makeRustPlatform prevents cargo*Hook from being spliced
+Date: Thu, 02 Nov 2023 17:34:04 +0000
+Message-ID: <263019.c1791232366@nixpkgs.nixlore.dev>
+In-Reply-To: <263019@nixpkgs.nixlore.dev>
+References: <263019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262781#issuecomment-1791147608
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263019#issuecomment-1791232366
+X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah fuck I messed up sorry, I read except for example and thought you meant a example for assertions, sorry. gonna open another pr.
+I submitted #265060 for `ncurses` but I think the other ones are beyond me.

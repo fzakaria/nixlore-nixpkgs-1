@@ -1,51 +1,42 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt-6: respect pipewireSupport
-Date: Thu, 02 Nov 2023 07:23:32 +0000
-Message-ID: <264961.patch.db5a12f067c9@nixpkgs.nixlore.dev>
-In-Reply-To: <264961@nixpkgs.nixlore.dev>
-References: <264961@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pyqt6-webengine: remove qtwebengine from nativeBuildInputs
+Date: Thu, 02 Nov 2023 07:24:13 +0000
+Message-ID: <264962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264961/commits/db5a12f067c9f1ef9a30ee77241c2bf9f60daa4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264962
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qt-6/modules/qtwebengine.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtwebengine.nix b/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
-index 8670fba6bb2a..3fdae371ed03 100644
---- a/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
-@@ -47,7 +47,7 @@
- , libcap
- , pciutils
- , systemd
--, pipewire
-+, pipewireSupport ? stdenv.hostPlatform.isLinux, pipewire
- , gn
- , ffmpeg_4
- , lib
-@@ -191,7 +191,7 @@ qtModule {
-     # "-DQT_FEATURE_webengine_native_spellchecker=ON"
-     "-DQT_FEATURE_webengine_sanitizer=ON"
-     "-DQT_FEATURE_webengine_kerberos=ON"
--  ] ++ lib.optionals stdenv.isLinux [
-+  ] ++ lib.optionals pipewireSupport [
-     "-DQT_FEATURE_webengine_webrtc_pipewire=ON"
-   ] ++ lib.optionals enableProprietaryCodecs [
-     "-DQT_FEATURE_webengine_proprietary_codecs=ON"
-@@ -265,8 +265,10 @@ qtModule {
-     libXi
-     xorg.libXext
- 
-+  ] ++ lib.optionals pipewireSupport [
-     # Pipewire
-     pipewire
-+  ] ++ [
- 
-     libkrb5
-     mesa
+The buildPlatform qtwebengine is not needed.  Since qtwebengine also appears in buildInputs the hostPlatform qtwebengine will be depended upon correctly.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/264962
+base-commit: 44a691ec0cdcd229bffdea17455c833f409d274a

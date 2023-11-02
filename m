@@ -1,40 +1,34 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] fastfetch: 2.2.0 -> 2.2.1
-Date: Thu, 02 Nov 2023 14:42:34 +0000
-Message-ID: <265033@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] fastfetch: fix uninitialized error
+Date: Thu, 02 Nov 2023 14:42:35 +0000
+Message-ID: <265033.patch.c7b48c75c8a5@nixpkgs.nixlore.dev>
+In-Reply-To: <265033@nixpkgs.nixlore.dev>
+References: <265033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265033/commits/c7b48c75c8a53b3cbbcf24bb310ed142b9c13198
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265033
-base-commit: 942908f7f565084566819b84f238bbce66051c55
+ pkgs/tools/misc/fastfetch/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/tools/misc/fastfetch/default.nix b/pkgs/tools/misc/fastfetch/default.nix
+index 77eeaeaf6702..4cf37d0a8e5e 100644
+--- a/pkgs/tools/misc/fastfetch/default.nix
++++ b/pkgs/tools/misc/fastfetch/default.nix
+@@ -101,6 +101,11 @@ stdenv.mkDerivation (finalAttrs: {
+     "-DENABLE_SYSTEM_YYJSON=YES"
+   ];
+ 
++  env.NIX_CFLAGS_COMPILE = toString [
++    # Needed with GCC 12
++    "-Wno-error=uninitialized"
++  ];
++
+   postInstall = ''
+     wrapProgram $out/bin/fastfetch \
+       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath finalAttrs.buildInputs}"

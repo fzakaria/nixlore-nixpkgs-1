@@ -1,42 +1,48 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.makeScopeWithSplicing': add comments
-Date: Thu, 02 Nov 2023 15:54:51 +0000
-Message-ID: <265045@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.makeScopeWithSplicing': add comments
+Date: Thu, 02 Nov 2023 15:54:52 +0000
+Message-ID: <265045.patch.dd48cb0b3479@nixpkgs.nixlore.dev>
+In-Reply-To: <265045@nixpkgs.nixlore.dev>
+References: <265045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265045/commits/dd48cb0b3479912a9c6adfaa7279dbadabaeae2b
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 I didn't add these arguments, so these comments are from my understading of the arguments.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265045
-base-commit: 5ecbc93789d9ae973d83c08e537c76a974b0bb36
+ lib/customisation.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/lib/customisation.nix b/lib/customisation.nix
+index 61bb531d2f62..c7d40339d05f 100644
+--- a/lib/customisation.nix
++++ b/lib/customisation.nix
+@@ -343,7 +343,24 @@ rec {
+     , newScope
+     }:
+     { otherSplices
++    # Attrs from `self` which won't be spliced.
++    # Avoid using keep, it's only used for a python hook workaround, added in PR #104201.
++    # ex: `keep = (self: { inherit (self) aAttr; })`
+     , keep ? (_self: {})
++    # Additional attrs to add to the sets `callPackage`.
++    # When the package is from a subset (but not a subset within a package IS #211340)
++    # within `spliced0` it will be spliced.
++    # When using an package outside the set but it's available from `pkgs`, use the package from `pkgs.__splicedPackages`.
++    # If the package is not available within the set or in `pkgs`, such as a package in a let binding, it will not be spliced
++    # ex:
++    # ```
++    # nix-repl> darwin.apple_sdk.frameworks.CoreFoundation
++    #   «derivation ...CoreFoundation-11.0.0.drv»
++    # nix-repl> darwin.CoreFoundation
++    #   error: attribute 'CoreFoundation' missing
++    # nix-repl> darwin.callPackage ({ CoreFoundation }: CoreFoundation) { }
++    #   «derivation ...CoreFoundation-11.0.0.drv»
++    # ```
+     , extra ? (_spliced0: {})
+     , f
+     }:

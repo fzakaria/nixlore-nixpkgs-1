@@ -1,29 +1,28 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt-6: use makeScopeWithSplicing properly
-Date: Thu, 02 Nov 2023 07:37:35 +0000
-Message-ID: <264959.rc1379696774@nixpkgs.nixlore.dev>
-In-Reply-To: <264959.patch.4e7437281b8e@nixpkgs.nixlore.dev>
-References: <264959@nixpkgs.nixlore.dev> <264959.patch.4e7437281b8e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bellepoule: init at 5.5
+Date: Thu, 02 Nov 2023 07:38:20 +0000
+Message-ID: <264799.rc1379697347@nixpkgs.nixlore.dev>
+In-Reply-To: <264799.r1709612018@nixpkgs.nixlore.dev>
+References: <264799@nixpkgs.nixlore.dev> <264799.r1709612018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264959#discussion_r1379696774
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264799#discussion_r1379697347
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-6/default.nix b/pkgs/development/libraries/qt-6/default.nix
-> @@ -174,16 +181,28 @@ let
+> diff --git a/pkgs/applications/misc/bellepoule/default.nix b/pkgs/applications/misc/bellepoule/default.nix
+> @@ -0,0 +1,91 @@
 > [...]
-> -  # simple example of how to do that in 5568a4d25ca406809530420996d57e0876ca1a01
-> -  baseScope = lib.makeScope newScope addPackages;
->  
-> -  bootstrapScope = baseScope.overrideScope'(final: prev: {
-> +  baseScope = lib.makeScopeWithSplicing' {
-> +    inherit splicePackages newScope;
-> +  } {
-> +    otherSplices = {
+> +  # Use system php
+> +  postPatch = ''
+> +    sed -i -e "s#php7.0#${php82}/bin/php#g" ./sources/common/network/web_server.cpp
+> +  '';
+> +
+> +  # Fix homeshelter (MakeFile builds in $HOME)
+> +  # Package resources & sources for release
+> +  buildPhase = ''
 
-Check how qt5 does it and omit the unnecessary args
-
-Also the commit linked in the commit msg seems wrong
+When specifying phases, please keep the phase hooks at start/end
+https://nix.dev/tutorials/learning-journey/packaging-existing-software#phases-and-hooks

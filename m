@@ -1,42 +1,49 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] harePackages: remove myself from maintainers
-Date: Thu, 02 Nov 2023 14:43:05 +0000
-Message-ID: <265034@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] harePackages: remove myself from maintainers
+Date: Thu, 02 Nov 2023 14:43:06 +0000
+Message-ID: <265034.patch.c25793501841@nixpkgs.nixlore.dev>
+In-Reply-To: <265034@nixpkgs.nixlore.dev>
+References: <265034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265034/commits/c2579350184195f36e7a764623c23f8222222784
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 I am not interested on keeping Hare for the foreseeable future.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265034
-base-commit: 3666c314f8c3d9c9ced2d76a82e9c475faf14339
+ pkgs/development/compilers/hare/hare/default.nix  | 2 +-
+ pkgs/development/compilers/hare/harec/default.nix | 3 ++-
+ 2 files changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/hare/hare/default.nix b/pkgs/development/compilers/hare/hare/default.nix
+index 40f17993a0d6..1845a9c062b8 100644
+--- a/pkgs/development/compilers/hare/hare/default.nix
++++ b/pkgs/development/compilers/hare/hare/default.nix
+@@ -92,7 +92,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description =
+       "A systems programming language designed to be simple, stable, and robust";
+     license = lib.licenses.gpl3Only;
+-    maintainers = [ lib.maintainers.AndersonTorres ];
++    maintainers = [ ];
+     inherit (harec.meta) platforms badPlatforms;
+   };
+ })
+diff --git a/pkgs/development/compilers/hare/harec/default.nix b/pkgs/development/compilers/hare/harec/default.nix
+index 15aff4a7d847..0def9fb193ac 100644
+--- a/pkgs/development/compilers/hare/harec/default.nix
++++ b/pkgs/development/compilers/hare/harec/default.nix
+@@ -34,9 +34,10 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "http://harelang.org/";
+     description = "Bootstrapping Hare compiler written in C for POSIX systems";
+     license = lib.licenses.gpl3Only;
+-    maintainers = [ lib.maintainers.AndersonTorres ];
++    maintainers = [ ];
+     # The upstream developers do not like proprietary operating systems; see
+     # https://harelang.org/platforms/
++    # UPDATE: https://github.com/hshq/harelang provides a MacOS port
+     platforms = with lib.platforms;
+       lib.intersectLists (freebsd ++ linux) (aarch64 ++ x86_64 ++ riscv64);
+     badPlatforms = lib.platforms.darwin;

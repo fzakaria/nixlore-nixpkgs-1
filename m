@@ -1,34 +1,39 @@
-From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] ghostscript: pad headers at link time to prevent install_name_tool failure on Darwin (#263833)
-Date: Thu, 02 Nov 2023 17:12:58 +0000
-Message-ID: <265060.patch.87d7169f5ce5@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] python310Packages.django-crispy-forms: 2.0 -> 2.1
+Date: Thu, 02 Nov 2023 17:12:59 +0000
+Message-ID: <265060.patch.74b8e888a66e@nixpkgs.nixlore.dev>
 In-Reply-To: <265060@nixpkgs.nixlore.dev>
 References: <265060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265060/commits/87d7169f5ce581372118a387748a503b740637c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265060/commits/74b8e888a66e29a139e097125cff2d268dc5d9a5
 X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/ghostscript/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ .../python-modules/django-crispy-forms/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/ghostscript/default.nix b/pkgs/misc/ghostscript/default.nix
-index 013a35806267..b85e162efb72 100644
---- a/pkgs/misc/ghostscript/default.nix
-+++ b/pkgs/misc/ghostscript/default.nix
-@@ -122,7 +122,10 @@ stdenv.mkDerivation rec {
-   doCheck = false;
+diff --git a/pkgs/development/python-modules/django-crispy-forms/default.nix b/pkgs/development/python-modules/django-crispy-forms/default.nix
+index c1cc31e8acfb..81aecd208ae8 100644
+--- a/pkgs/development/python-modules/django-crispy-forms/default.nix
++++ b/pkgs/development/python-modules/django-crispy-forms/default.nix
+@@ -9,14 +9,14 @@
  
-   # don't build/install statically linked bin/gs
--  buildFlags = [ "so" ];
-+  buildFlags = [ "so" ]
-+    # without -headerpad, the following error occurs on Darwin when compiling with X11 support (as of 10.02.0)
-+    # error: install_name_tool: changing install names or rpaths can't be redone for: [...]libgs.dylib.10 (the program must be relinked, and you may need to use -headerpad or -headerpad_max_install_names)
-+    ++ lib.optional (x11Support && stdenv.isDarwin) "LDFLAGS=-headerpad_max_install_names";
-   installTargets = [ "soinstall" ];
+ buildPythonPackage rec {
+   pname = "django-crispy-forms";
+-  version = "2.0";
++  version = "2.1";
+   format = "pyproject";
  
-   postInstall = ''
+   src = fetchFromGitHub {
+     owner = "django-crispy-forms";
+     repo = "django-crispy-forms";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-oxOW7gFpjUehWGeqZZjhPwptX0Gpgj5lP0lw0zkYGuE=";
++    hash = "sha256-UQ5m0JWir20TdLgS+DVVLcMBlIEIfmzv8pkMJtaC0LA=";
+   };
+ 
+   propagatedBuildInputs = [

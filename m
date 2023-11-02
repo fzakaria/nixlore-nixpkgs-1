@@ -1,17 +1,17 @@
-From: "ocfox" <ocfox@users.noreply.github.com>
+From: "mrtnvgr" <mrtnvgr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-swift: init at 0.4.0
-Date: Thu, 02 Nov 2023 02:48:29 +0000
-Message-ID: <264725.r1709364927@nixpkgs.nixlore.dev>
-In-Reply-To: <264725@nixpkgs.nixlore.dev>
-References: <264725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] celeste-classic: init at unstable-2020-12-08
+Date: Thu, 02 Nov 2023 02:51:36 +0000
+Message-ID: <264717.c1789979590@nixpkgs.nixlore.dev>
+In-Reply-To: <264717@nixpkgs.nixlore.dev>
+References: <264717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264725#pullrequestreview-1709364927
-X-GitHub-Login: ocfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264717#issuecomment-1789979590
+X-GitHub-Login: mrtnvgr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> congrats! you should get an invite to the nixos github org soon enough, welcome to nixpkgs 🎉
 
-Reviewed-by: ocfox <ocfox@users.noreply.github.com>
+Thank you all! ♥️♥️♥️

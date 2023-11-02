@@ -1,42 +1,82 @@
-From: "kjeremy" <kjeremy@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] ncurses: fix splicing
-Date: Thu, 02 Nov 2023 17:11:28 +0000
-Message-ID: <265060@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python311Packages.debianbts: refactor
+Date: Thu, 02 Nov 2023 17:11:29 +0000
+Message-ID: <265060.patch.f226c9f7ae5c@nixpkgs.nixlore.dev>
+In-Reply-To: <265060@nixpkgs.nixlore.dev>
+References: <265060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265060/commits/f226c9f7ae5c065014d8a20a32fcf5fe1b3ab6c7
 X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes warnings with #263082 applied
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265060
-base-commit: 5a803b4198b59d6bd6f983f77307618e4f25af12
+ .../python-modules/debianbts/default.nix      | 32 ++++++++++++-------
+ 1 file changed, 21 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/debianbts/default.nix b/pkgs/development/python-modules/debianbts/default.nix
+index ee1c888a368a..67b43fdff3fb 100644
+--- a/pkgs/development/python-modules/debianbts/default.nix
++++ b/pkgs/development/python-modules/debianbts/default.nix
+@@ -1,9 +1,8 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, nix-update-script
+ , pysimplesoap
+-, pytest
++, pytestCheckHook
+ , pytest-xdist
+ , pythonOlder
+ , setuptools
+@@ -12,21 +11,32 @@
+ buildPythonPackage rec {
+   pname = "python-debianbts";
+   version = "4.0.2";
+-  format = "pyproject";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+-  passthru.updateScript = nix-update-script { };
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-JbPb0lZND96XLZNU97wMuT9iGNXVN2KTsZC2St6FfuU=";
++    hash = "sha256-JbPb0lZND96XLZNU97wMuT9iGNXVN2KTsZC2St6FfuU=";
+   };
+ 
+-  buildInputs = [ setuptools ];
+-  propagatedBuildInputs = [ pysimplesoap ];
+-  checkInputs = [
+-    pytest
+-    pytest-xdist
++  postPatch = ''
++    sed -i "/--cov/d" pyproject.toml
++  '';
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  propagatedBuildInputs = [
++    pysimplesoap
++  ];
++
++  # Most tests require network access
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "debianbts"
+   ];
+ 
+   meta = with lib; {
+@@ -35,6 +45,6 @@ buildPythonPackage rec {
+     downloadPage = "https://pypi.org/project/python-debianbts/";
+     changelog = "https://github.com/venthur/python-debianbts/blob/${version}/CHANGELOG.md";
+     license = licenses.mit;
+-    maintainers = [ maintainers.nicoo ];
++    maintainers = with maintainers; [ nicoo ];
+   };
+ }

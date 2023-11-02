@@ -1,45 +1,40 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "sk4rd" <sk4rd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gcc.libgcc: compare host and target platforms, rathern than their triples
-Date: Thu, 02 Nov 2023 08:32:09 +0000
-Message-ID: <264976.patch.a37a7d2f1293@nixpkgs.nixlore.dev>
-In-Reply-To: <264976@nixpkgs.nixlore.dev>
-References: <264976@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] buuf-nestort-icon-theme: init at 2023-11-17
+Date: Thu, 02 Nov 2023 08:34:45 +0000
+Message-ID: <264977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264976/commits/a37a7d2f1293ec3845717e388d12b9395b3efbd9
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264977
+X-GitHub-Login: sk4rd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The rest of our gcc expression prepends "${targetPlatform.config}-"
-to paths and binaries if `hostPlatform!=targetPlatform`.  The
-`libgcc.nix` expression was using
-'hostPlatform.config!=targetPlatform.config`, which caused it to
-look in the wrong place when moving files.  This commit corrects that.
----
- pkgs/development/compilers/gcc/common/libgcc.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/compilers/gcc/common/libgcc.nix b/pkgs/development/compilers/gcc/common/libgcc.nix
-index f3bf14e36f7e..c8342ae90054 100644
---- a/pkgs/development/compilers/gcc/common/libgcc.nix
-+++ b/pkgs/development/compilers/gcc/common/libgcc.nix
-@@ -36,7 +36,7 @@ lib.optionals (lib.versionAtLeast version "11.0")
- 
- (let
-   targetPlatformSlash =
--    if hostPlatform.config == targetPlatform.config
-+    if hostPlatform == targetPlatform
-     then ""
-     else "${targetPlatform.config}/";
- 
-@@ -83,7 +83,7 @@ in
-     lib.optionalString (!langC) ''
-       rm -f $out/lib/libgcc_s.so*
-     ''
--    + lib.optionalString (hostPlatform.config != targetPlatform.config) ''
-+    + lib.optionalString (hostPlatform != targetPlatform) ''
-       mkdir -p $lib/lib/
-       ln -s ${targetPlatformSlash}lib $lib/lib
-     ''
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/264977
+base-commit: 0b3cc37850eb76fa5bb816aaa6a3acb3c8db0993

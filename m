@@ -1,38 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] numcpp: 2.12.0 -> 2.12.1
-Date: Thu, 02 Nov 2023 17:11:32 +0000
-Message-ID: <265060.patch.eb25d5a42062@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] python310Packages.derpconf: add pythonImportsCheck
+Date: Thu, 02 Nov 2023 17:11:33 +0000
+Message-ID: <265060.patch.7473be8fbd88@nixpkgs.nixlore.dev>
 In-Reply-To: <265060@nixpkgs.nixlore.dev>
 References: <265060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265060/commits/eb25d5a420620a01d53073a651959880bec429e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265060/commits/7473be8fbd88f16f7fa6f83f01377133de39dccd
 X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/numcpp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/derpconf/default.nix         | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/numcpp/default.nix b/pkgs/development/libraries/numcpp/default.nix
-index 858c1f3c9922..6b0b0304d423 100644
---- a/pkgs/development/libraries/numcpp/default.nix
-+++ b/pkgs/development/libraries/numcpp/default.nix
-@@ -9,13 +9,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "numcpp";
--  version = "2.12.0";
-+  version = "2.12.1";
+diff --git a/pkgs/development/python-modules/derpconf/default.nix b/pkgs/development/python-modules/derpconf/default.nix
+index c74ed8aa8568..bb8441cdc3f7 100644
+--- a/pkgs/development/python-modules/derpconf/default.nix
++++ b/pkgs/development/python-modules/derpconf/default.nix
+@@ -1,4 +1,8 @@
+-{ lib, buildPythonPackage, fetchPypi, six }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, six
++}:
  
-   src = fetchFromGitHub {
-     owner = "dpilger26";
-     repo = "NumCpp";
-     rev = "Version_${finalAttrs.version}";
--    hash = "sha256-HeT2zZbULXZhmgquQTl3qHL0T50IIUf3oAZaEDIcAys=";
-+    hash = "sha256-1LGyDvT+PiGRXn7NorcYUjSPzNuRv/YXhQWIaOa7xdo=";
+ buildPythonPackage rec {
+   pname = "derpconf";
+@@ -9,12 +13,19 @@ buildPythonPackage rec {
+     sha256 = "sha256-66MOqcWIiqJrORJDgAH5iUblHyqJvuf9DIBN56XjKwU=";
    };
  
-   nativeCheckInputs = [gtest python3];
+-  propagatedBuildInputs = [ six ];
++  propagatedBuildInputs = [
++    six
++  ];
++
++  pythonImportsCheck = [
++    "derpconf"
++  ];
+ 
+   meta = with lib; {
+-    description = "derpconf abstracts loading configuration files for your app";
++    description = "Module to abstract loading configuration files for your app";
+     homepage = "https://github.com/globocom/derpconf";
+     changelog = "https://github.com/globocom/derpconf/releases/tag/${version}";
+     license = licenses.mit;
++    maintainers = with maintainers; [ ];
+   };
+ }

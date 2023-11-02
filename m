@@ -1,15 +1,19 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coq: fix hompage url
-Date: Thu, 02 Nov 2023 21:34:21 +0000
-Message-ID: <264982.c1791569483@nixpkgs.nixlore.dev>
-In-Reply-To: <264982@nixpkgs.nixlore.dev>
-References: <264982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] poppler: 23.08.0 -> 23.11.0
+Date: Thu, 02 Nov 2023 21:35:33 +0000
+Message-ID: <264817.c1791570723@nixpkgs.nixlore.dev>
+In-Reply-To: <264817@nixpkgs.nixlore.dev>
+References: <264817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264982#issuecomment-1791569483
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264817#issuecomment-1791570723
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for sharing! Looks like Repology has some false positives like https://www.gnu.org/software/coreutils/ being reported as a dead link. Useful but I think case-by-case PRs work fine for now.
+> Overall I'm tending towards keeping GPGME support opt-in for now - what do you think?
+
+Thanks for the detailled explanation, sounds good.
+
+Could you please include reference to `https://github.com/NixOS/nixpkgs/commit/7bf9a3b2505af37213753b062dd594b91ee513bb` in the commit message? Otherwise looks good.

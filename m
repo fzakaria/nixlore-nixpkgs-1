@@ -1,16 +1,26 @@
-From: "onemoresuza" <onemoresuza@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] tzdata: copy leap-seconds.list to derivation output; hare: patch tzdata's hardcoded paths
-Date: Thu, 02 Nov 2023 17:26:17 +0000
-Message-ID: <264922.c1791195740@nixpkgs.nixlore.dev>
-In-Reply-To: <264922@nixpkgs.nixlore.dev>
-References: <264922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coqPackages.mathcomp: 1.17.0 -> 1.18.0
+Date: Thu, 02 Nov 2023 17:30:28 +0000
+Message-ID: <265046.rc1380556519@nixpkgs.nixlore.dev>
+In-Reply-To: <265046.rc1380445287@nixpkgs.nixlore.dev>
+References: <265046@nixpkgs.nixlore.dev> <265046.rc1380445287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264922#issuecomment-1791195740
-X-GitHub-Login: onemoresuza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265046#discussion_r1380556519
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But are these failed to build dependencies related to the changes introduced by
-this pr or could it be just mere coincidence, @eclairevoyant?
+> diff --git a/pkgs/development/coq-modules/mathcomp/default.nix b/pkgs/development/coq-modules/mathcomp/default.nix
+> @@ -19,9 +19,10 @@ let
+>    owner = "math-comp";
+>    withDoc = single && (args.withDoc or false);
+>    defaultVersion = with versions; lib.switch coq.coq-version [
+> -      { case = isGe "8.15"; out = "1.17.0"; }
+> +      { case = isGe "8.16"; out = "1.18.0"; }
+>        { case = range "8.16" "8.18"; out = "2.1.0"; }
+>        { case = range "8.16" "8.18"; out = "2.0.0"; }
+> +      { case = range "8.15" "8.18"; out = "1.17.0"; }
+
+Hmm. You might be right…

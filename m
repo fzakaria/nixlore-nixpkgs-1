@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kyverno: 1.10.3 -> 1.10.4
-Date: Thu, 02 Nov 2023 18:25:50 +0000
-Message-ID: <265002.merged.1698949550@nixpkgs.nixlore.dev>
-In-Reply-To: <265002@nixpkgs.nixlore.dev>
-References: <265002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-polaris: 8.5.1 -> 8.5.2
+Date: Thu, 02 Nov 2023 18:26:13 +0000
+Message-ID: <265001.r1710998893@nixpkgs.nixlore.dev>
+In-Reply-To: <265001@nixpkgs.nixlore.dev>
+References: <265001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265001#pullrequestreview-1710998893
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43174ad848e12a76673d400773bd7af04a3ce0bb.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

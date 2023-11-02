@@ -1,17 +1,20 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jemalloc: disable tests for pkgsStatic
-Date: Thu, 02 Nov 2023 22:04:30 +0000
-Message-ID: <265093.r1711313762@nixpkgs.nixlore.dev>
-In-Reply-To: <265093@nixpkgs.nixlore.dev>
-References: <265093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] netbird: 0.24.0 -> 0.24.2
+Date: Thu, 02 Nov 2023 22:05:09 +0000
+Message-ID: <265098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265093#pullrequestreview-1711313762
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265098
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-23.05`, triggered by a label in #264968.
 
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265098
+base-commit: 621f51253edffa1d6f08d5fce4f08614c852d17e

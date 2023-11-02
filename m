@@ -1,17 +1,31 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] poppler: 23.08.0 -> 23.11.0
+Subject: [PATCH 13/17] jasper: mark broken if cross
 Date: Thu, 02 Nov 2023 07:40:10 +0000
-Message-ID: <264817.c1790219195@nixpkgs.nixlore.dev>
-In-Reply-To: <264817@nixpkgs.nixlore.dev>
-References: <264817@nixpkgs.nixlore.dev>
+Message-ID: <264965.patch.228288885b9d@nixpkgs.nixlore.dev>
+In-Reply-To: <264965@nixpkgs.nixlore.dev>
+References: <264965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264817#issuecomment-1790219195
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264965/commits/228288885b9dc7e33812ab8feac461259f5752df
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like poppler was removed from texlive in 7bf9a3b2505af37213753b062dd594b91ee513bb.
+---
+ pkgs/by-name/ja/jasper/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Is gpgme an alternative crypto library to nss or does each provide a different feature set thus it makes sense to enable both of them? If the latter, it might be good idea to enable it in `!minimal`  so that the provided features are available out of the box. If it does not bloat the closure too much.
+diff --git a/pkgs/by-name/ja/jasper/package.nix b/pkgs/by-name/ja/jasper/package.nix
+index 4e10eaa80ad8..23171c71fbec 100644
+--- a/pkgs/by-name/ja/jasper/package.nix
++++ b/pkgs/by-name/ja/jasper/package.nix
+@@ -48,5 +48,8 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ AndersonTorres ];
+     platforms = lib.platforms.unix;
++
++    # The value of __STDC_VERSION__ cannot be automatically determined when cross-compiling.
++    broken = stdenv.buildPlatform != stdenv.hostPlatform;
+   };
+ })

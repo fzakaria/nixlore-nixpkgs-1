@@ -1,42 +1,38 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zsnes: amend fortify3 patch and fix initialization
-Date: Thu, 02 Nov 2023 15:17:30 +0000
-Message-ID: <265039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zsnes: amend fortify3 patch and fix initialization
+Date: Thu, 02 Nov 2023 15:17:31 +0000
+Message-ID: <265039.patch.b867bc357aa5@nixpkgs.nixlore.dev>
+In-Reply-To: <265039@nixpkgs.nixlore.dev>
+References: <265039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265039/commits/b867bc357aa5c3825b1effecf485635c963f4863
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was too eager fixing out-of-bounds access and did not notice that loop increment is `+= 4` instead of `+= 1`. The loop condition was fine as is.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+I was too eager fixing out-of-bounds access and did not notice that
+loop increment is `+= 4` instead of `+= 1`. The loop condition was fine
+as is.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265039
-base-commit: dbb68f0b494f4abac5d493ca57b565471aa8af44
+ pkgs/applications/emulators/zsnes/fortify3.patch | 9 ---------
+ 1 file changed, 9 deletions(-)
+
+diff --git a/pkgs/applications/emulators/zsnes/fortify3.patch b/pkgs/applications/emulators/zsnes/fortify3.patch
+index 83a67b8b7e87..cbd55a1c7af1 100644
+--- a/pkgs/applications/emulators/zsnes/fortify3.patch
++++ b/pkgs/applications/emulators/zsnes/fortify3.patch
+@@ -18,12 +18,3 @@ Detected by _FORTIFY_SOURCE=3:
+  extern unsigned char SPCRAM[65472];
+  unsigned char *SPCState = SPCRAM;
+  
+-@@ -1456,7 +1456,7 @@ void clearmem()
+-   memset(pal16b, 0, 1024);
+-   memset(pal16bcl, 0, 1024);
+-   memset(pal16bclha, 0, 1024);
+--  for (i=0 ; i<1024 ; i+=4)
+-+  for (i=0 ; i<1024-4 ; i+=4)
+-   {
+-     memset(pal16bxcl+i, 255, 2);
+-     memset(pal16bxcl+i+2, 0, 2);

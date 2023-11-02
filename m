@@ -1,18 +1,23 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coq: fix hompage url
-Date: Thu, 02 Nov 2023 13:44:09 +0000
-Message-ID: <264982.c1790763998@nixpkgs.nixlore.dev>
-In-Reply-To: <264982@nixpkgs.nixlore.dev>
-References: <264982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ArchiSteamFarm: Add darwin as supported platforms
+Date: Thu, 02 Nov 2023 13:47:02 +0000
+Message-ID: <264691.rc1380172025@nixpkgs.nixlore.dev>
+In-Reply-To: <264691.rc1379610081@nixpkgs.nixlore.dev>
+References: <264691@nixpkgs.nixlore.dev> <264691.rc1379610081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264982#issuecomment-1790763998
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264691#discussion_r1380172025
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LGTM. Looks like a lot of other homepages can be upgraded to https as well. Is this worth automating? I imagine finding dead links and monitoring redirects could be useful.
+> diff --git a/pkgs/applications/misc/ArchiSteamFarm/default.nix b/pkgs/applications/misc/ArchiSteamFarm/default.nix
+> @@ -76,7 +76,7 @@ buildDotnetModule rec {
+>      description = "Application with primary purpose of idling Steam cards from multiple accounts simultaneously";
+>      homepage = "https://github.com/JustArchiNET/ArchiSteamFarm";
+>      license = licenses.asl20;
+> -    platforms = [ "x86_64-linux" "aarch64-linux" ];
+> +    platforms = platforms.unix;
 
-You can already find broken/outdated likes on repology: https://repology.org/repository/nix_unstable/problems 
-Of course an automated system inside nixpkgs migth be still helpful
+Looks like the custom builder automatically defined it, so we can simply drop this line.

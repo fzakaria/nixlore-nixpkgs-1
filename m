@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "traversaro" <traversaro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liblogging: add withSystemd option
-Date: Thu, 02 Nov 2023 09:23:38 +0000
-Message-ID: <262840.merged.1698917018@nixpkgs.nixlore.dev>
-In-Reply-To: <262840@nixpkgs.nixlore.dev>
-References: <262840@nixpkgs.nixlore.dev>
+Subject: Re: Package request: MuJoCo Python bindings
+Date: Thu, 02 Nov 2023 09:25:03 +0000
+Message-ID: <262698.c1790362625@nixpkgs.nixlore.dev>
+In-Reply-To: <262698@nixpkgs.nixlore.dev>
+References: <262698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262840
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262698#issuecomment-1790362625
+X-GitHub-Login: traversaro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d2aa33a17681a30777cb53411bd8243ac765555.
+If you found this modification useful, feel free to comment in https://github.com/google-deepmind/mujoco/pull/937, if we are able to merge the changes upstream the effort required to maintain these patches hopefully should reduce.

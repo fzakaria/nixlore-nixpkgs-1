@@ -1,15 +1,25 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "libewa" <libewa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] triton: 7.15.4 -> 7.16.0
-Date: Thu, 02 Nov 2023 12:46:07 +0000
-Message-ID: <264861.merged.1698929167@nixpkgs.nixlore.dev>
-In-Reply-To: <264861@nixpkgs.nixlore.dev>
-References: <264861@nixpkgs.nixlore.dev>
+Subject: Package request: Arduino IDE 2.0
+Date: Thu, 02 Nov 2023 12:46:10 +0000
+Message-ID: <265011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264861
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265011
+X-GitHub-Login: libewa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as d2288ae0fa6ca56ca3ba777704de6cd3cbb70707.
+**Project description**
+The Arduino IDE available on nixpkgs is the v1 version made in Java.
+There is a new v2 version based on Electron, which is currently not usable on NixOS, as the AppImage and zipfile versions both crash with missing libraries (libsecret for the AppImage and libgobject for the zip file).
+
+**Metadata**
+
+* homepage URL: [arduino.cc](https://arduino.cc/)
+* source URL: [https://github.com/arduino/arduino-ide](https://github.com/arduino/arduino-ide)
+* license: agpl-3.0
+* platforms: linux, windows, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/265011

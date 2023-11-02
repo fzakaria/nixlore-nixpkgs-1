@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nmap-formatter: 2.1.3 -> 2.1.4
-Date: Thu, 02 Nov 2023 18:22:30 +0000
-Message-ID: <265064.r1710993660@nixpkgs.nixlore.dev>
+Date: Thu, 02 Nov 2023 18:22:39 +0000
+Message-ID: <265064.merged.1698949359@nixpkgs.nixlore.dev>
 In-Reply-To: <265064@nixpkgs.nixlore.dev>
 References: <265064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265064#pullrequestreview-1710993660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265064
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as e1370fb21552c4e90691a7c81381912f38f0af5a.

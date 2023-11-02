@@ -1,17 +1,27 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] joycond-cemuhook: init at unstable-2023-08-09
-Date: Thu, 02 Nov 2023 08:03:44 +0000
-Message-ID: <264419.c1790245536@nixpkgs.nixlore.dev>
-In-Reply-To: <264419@nixpkgs.nixlore.dev>
-References: <264419@nixpkgs.nixlore.dev>
+Date: Thu, 02 Nov 2023 08:05:33 +0000
+Message-ID: <264419.rc1379722043@nixpkgs.nixlore.dev>
+In-Reply-To: <264419.rc1379685782@nixpkgs.nixlore.dev>
+References: <264419@nixpkgs.nixlore.dev> <264419.rc1379685782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264419#issuecomment-1790245536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264419#discussion_r1379722043
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I actually have another question about the dependencies. This program doesn't really work without "joycond" running. Should that be added as a dependency as well, or should that be left to the user?
+> diff --git a/pkgs/os-specific/linux/joycond-cemuhook/default.nix b/pkgs/os-specific/linux/joycond-cemuhook/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +    evdev
+> +    pyudev
+> +    termcolor
+> +    setuptools
+> +    setuptools-git-versioning
+> +    setuptools-git
+> +    wheel
+> +  ];
 
-The nixos option [services.joycond.enable](https://search.nixos.org/options?channel=23.05&show=services.joycond.enable&from=0&size=50&sort=relevance&type=packages&query=joycond) already handles this. Therefore that option should be added as an assertion to the new nixos option. See e.g. https://github.com/NixOS/nixpkgs/blob/8d6c37354eabdc098ee9808553e835a888b92ade/nixos/modules/security/ipa.nix#L118-L127
+For some Python projects, the dependencies are listed in pyproject.toml: https://github.com/joaorb64/joycond-cemuhook/blob/master/pyproject.toml

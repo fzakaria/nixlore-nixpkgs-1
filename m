@@ -1,8 +1,8 @@
 From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: hipcc straight up broken
-Date: Thu, 02 Nov 2023 22:29:13 +0000
-Message-ID: <265095.closed.1698964153@nixpkgs.nixlore.dev>
+Date: Thu, 02 Nov 2023 22:29:31 +0000
+Message-ID: <265095.closed.1698964171@nixpkgs.nixlore.dev>
 In-Reply-To: <265095@nixpkgs.nixlore.dev>
 References: <265095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.

@@ -1,45 +1,51 @@
 From: "Sophie Tauchert" <sophie@999eagle.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/matrix-sliding-sync: add dependency on matrix-synapse if running locally and restart
-Date: Thu, 02 Nov 2023 18:43:49 +0000
-Message-ID: <265071.patch.c8b55396268b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/matrix-synapse: add readOnly serviceUnit option
+Date: Thu, 02 Nov 2023 18:43:50 +0000
+Message-ID: <265071.patch.70dc536ae0b3@nixpkgs.nixlore.dev>
 In-Reply-To: <265071@nixpkgs.nixlore.dev>
 References: <265071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265071/commits/c8b55396268b9a6f053b7eca85a88d232684aace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265071/commits/70dc536ae0b3c461651599a0853c0484913fd34d
 X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is useful to configure services dependent on matrix-synapse regardless
+of whether workers are enabled or not.
 ---
- nixos/modules/services/matrix/matrix-sliding-sync.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ nixos/modules/services/matrix/synapse.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/nixos/modules/services/matrix/matrix-sliding-sync.nix b/nixos/modules/services/matrix/matrix-sliding-sync.nix
-index 7e464d6ed589..7caac6038292 100644
---- a/nixos/modules/services/matrix/matrix-sliding-sync.nix
-+++ b/nixos/modules/services/matrix/matrix-sliding-sync.nix
-@@ -80,8 +80,11 @@ in
-       } ];
-     };
+diff --git a/nixos/modules/services/matrix/synapse.nix b/nixos/modules/services/matrix/synapse.nix
+index 12e27ef26ff3..9cc769c2d0db 100644
+--- a/nixos/modules/services/matrix/synapse.nix
++++ b/nixos/modules/services/matrix/synapse.nix
+@@ -296,6 +296,18 @@ in {
+     services.matrix-synapse = {
+       enable = mkEnableOption (lib.mdDoc "matrix.org synapse");
  
--    systemd.services.matrix-sliding-sync = {
--      after = lib.optional cfg.createDatabase "postgresql.service";
-+    systemd.services.matrix-sliding-sync = rec {
-+      after =
-+        lib.optional cfg.createDatabase "postgresql.service"
-+        ++ lib.optional config.services.matrix-synapse.enable "matrix-synapse.service";
-+      wants = after;
-       wantedBy = [ "multi-user.target" ];
-       environment = cfg.settings;
-       serviceConfig = {
-@@ -90,6 +93,8 @@ in
-         ExecStart = lib.getExe cfg.package;
-         StateDirectory = "matrix-sliding-sync";
-         WorkingDirectory = "%S/matrix-sliding-sync";
-+        Restart = "on-failure";
-+        RestartSec = "1s";
-       };
-     };
-   };
++      serviceUnit = lib.mkOption {
++        type = lib.types.str;
++        readOnly = true;
++        description = lib.mdDoc ''
++          The systemd unit (a service or a target) for other services to depend on if they
++          need to be started after matrix-synapse.
++
++          This option is useful as the actual parent unit for all matrix-synapse processes
++          changes when configuring workers.
++        '';
++      };
++
+       configFile = mkOption {
+         type = types.path;
+         readOnly = true;
+@@ -1021,6 +1033,7 @@ in {
+       port = 9093;
+     });
+ 
++    services.matrix-synapse.serviceUnit = if hasWorkers then "matrix-synapse.target" else "matrix-synapse.service";
+     services.matrix-synapse.configFile = configFile;
+     services.matrix-synapse.package = wrapped;
+ 

@@ -1,113 +1,73 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/16] wip
-Date: Thu, 02 Nov 2023 07:59:01 +0000
-Message-ID: <264967.patch.34e8f58cb3da@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/16] nixos/tests/systemd-networkd-dhcpserver-static-leases: fix build
+Date: Thu, 02 Nov 2023 07:59:02 +0000
+Message-ID: <264967.patch.948cfdb56f2c@nixpkgs.nixlore.dev>
 In-Reply-To: <264967@nixpkgs.nixlore.dev>
 References: <264967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264967/commits/34e8f58cb3da823cca992c0f31790cbb75f81290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264967/commits/948cfdb56f2c01d2101e8c447c27c5f493c58ac9
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2411.section.md   | 1 +
- nixos/modules/services/networking/knot.nix          | 2 ++
- nixos/modules/services/networking/pdns-recursor.nix | 2 ++
- nixos/modules/services/networking/tinydns.nix       | 3 +++
- nixos/tests/knot.nix                                | 6 ------
- nixos/tests/ncdns.nix                               | 3 ---
- 6 files changed, 8 insertions(+), 9 deletions(-)
+Before this patch, `192.168.1.1` was assigned to `eth1` of `client` and
+DHCP was turned off (`null` is the default for
+`networking.interfaces.<name>.useDHCP` which means that `DHCP=no` is set
+if an IP is configured statically). Because of that, the static
+10.0.0.10 was never assigned.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index df14c7885933..5327b22c1edf 100644
---- a/nixos/doc/manual/release-notes/rl-2411.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -5,6 +5,7 @@
- ## Highlights {#sec-release-24.11-highlights}
- 
- - NixOS now uses [systemd-networkd](#opt-systemd.network.enable) as its default networking backend. With networkd, many network configurations which previously required use of [](#opt-networking.localCommands) can be expressed declaratively. Networkd's connection management is also significantly more reliable than the scripted networking implementation previously in use by default. If you wish to continue using scripted networking, set [](#opt-networking.useNetworkd) to `false`.
-+- This also means that systemd-resolved is enabled by default. Its stub resolver will bind to port 53 if it is not occupied, which may result in other DNS servers failing to start.
- 
- ## New Services {#sec-release-24.11-new-services}
- 
-diff --git a/nixos/modules/services/networking/knot.nix b/nixos/modules/services/networking/knot.nix
-index 145b4ad1dd3f..4ea627474568 100644
---- a/nixos/modules/services/networking/knot.nix
-+++ b/nixos/modules/services/networking/knot.nix
-@@ -269,6 +269,8 @@ in {
-       wantedBy = [ "multi-user.target" ];
-       wants = [ "network.target" ];
-       after = ["network.target" ];
-+      # Ensure that knot can bind port 53 before systemd-resolved's stub resolver attempts to.
-+      before = [ "systemd-resolved.service" ];
- 
-       serviceConfig = let
-         # https://www.knot-dns.cz/docs/3.3/singlehtml/index.html#pre-requisites
-diff --git a/nixos/modules/services/networking/pdns-recursor.nix b/nixos/modules/services/networking/pdns-recursor.nix
-index a03a20e6bc6d..6a3c269ba068 100644
---- a/nixos/modules/services/networking/pdns-recursor.nix
-+++ b/nixos/modules/services/networking/pdns-recursor.nix
-@@ -187,6 +187,8 @@ in {
- 
-     systemd.services.pdns-recursor = {
-       wantedBy = [ "multi-user.target" ];
-+      # Ensure that pdns-recursor can bind port 53 before systemd-resolved's stub resolver attempts to.
-+      before = [ "systemd-resolved.service" ];
- 
-       serviceConfig = {
-         ExecStart = [ "" "${pkgs.pdns-recursor}/bin/pdns_recursor --config-dir=${configDir}" ];
-diff --git a/nixos/modules/services/networking/tinydns.nix b/nixos/modules/services/networking/tinydns.nix
-index 2c44ad49296d..c29079b21a95 100644
---- a/nixos/modules/services/networking/tinydns.nix
-+++ b/nixos/modules/services/networking/tinydns.nix
-@@ -42,6 +42,9 @@ with lib;
-       description = "djbdns tinydns server";
-       wantedBy = [ "multi-user.target" ];
-       after = [ "network.target" ];
-+      # Ensure that pdns-recursor can bind port 53 before systemd-resolved's stub resolver attempts to.
-+      before = [ "systemd-resolved.service" ];
-+
-       path = with pkgs; [ daemontools djbdns ];
-       preStart = ''
-         rm -rf /var/lib/tinydns
-diff --git a/nixos/tests/knot.nix b/nixos/tests/knot.nix
-index 61bb8b8b2167..296d4e8470d7 100644
---- a/nixos/tests/knot.nix
-+++ b/nixos/tests/knot.nix
-@@ -58,9 +58,6 @@ in {
-         ];
-       };
- 
--      # Occupies port 53 otherwise
--      services.resolved.enable = false;
--
-       services.knot.enable = true;
-       services.knot.extraArgs = [ "-v" ];
-       services.knot.keyFiles = [ tsigFile ];
-@@ -118,9 +115,6 @@ in {
-         ];
-       };
- 
--      # Occupies port 53 otherwise
--      services.resolved.enable = false;
--
-       services.knot.enable = true;
-       services.knot.keyFiles = [ tsigFile ];
-       services.knot.extraArgs = [ "-v" ];
-diff --git a/nixos/tests/ncdns.nix b/nixos/tests/ncdns.nix
-index 243698ead757..3ce39ed3cb55 100644
---- a/nixos/tests/ncdns.nix
-+++ b/nixos/tests/ncdns.nix
-@@ -58,9 +58,6 @@ in
-       identity.address    = "1.0.0.1";
+The VLAN 1 (with `eth1` in it) never gets another IP assigned statically
+now to make sure `systemd-networkd-wait-online` doesn't succeed before
+10.0.0.10 was configured via DHCP.
+
+DHCP is turned off globally (as it was before) because this means that
+`--any` is not set for `systemd-networkd-wait-online` and as a result
+it's explicitly waited for `eth1` to be ready before checking its IPs
+(otherwise that would happen too early because `eth0` reaches
+`routable`/`configured` quicker).
+---
+ ...temd-networkd-dhcpserver-static-leases.nix | 28 +++++++------------
+ 1 file changed, 10 insertions(+), 18 deletions(-)
+
+diff --git a/nixos/tests/systemd-networkd-dhcpserver-static-leases.nix b/nixos/tests/systemd-networkd-dhcpserver-static-leases.nix
+index 1d5322c866d1..13218c6f78cf 100644
+--- a/nixos/tests/systemd-networkd-dhcpserver-static-leases.nix
++++ b/nixos/tests/systemd-networkd-dhcpserver-static-leases.nix
+@@ -38,25 +38,17 @@ import ./make-test-python.nix ({ lib, ... }: {
      };
  
--    # Occupies port 53 otherwise
--    services.resolved.enable = false;
--
-     services.pdns-recursor.enable = true;
-     services.pdns-recursor.resolveNamecoin = true;
- 
+     client = {
+-      virtualisation.vlans = [ 1 ];
+       systemd.services.systemd-networkd.environment.SYSTEMD_LOG_LEVEL = "debug";
+-      systemd.network = {
+-        enable = true;
+-        links."10-eth1" = {
+-          matchConfig.OriginalName = "eth1";
+-          linkConfig.MACAddress = "02:de:ad:be:ef:01";
+-        };
+-        networks."40-eth1" = {
+-          matchConfig.Name = "eth1";
+-          networkConfig = {
+-            DHCP = "ipv4";
+-            IPv6AcceptRA = false;
+-          };
+-          # This setting is important to have the router assign the
+-          # configured lease based on the client's MAC address. Also see:
+-          # https://github.com/systemd/systemd/issues/21368#issuecomment-982193546
+-          dhcpV4Config.ClientIdentifier = "mac";
+-          linkConfig.RequiredForOnline = "routable";
++      virtualisation.interfaces.eth1 = {
++        vlan = 1;
++        assignIP = false;
++      };
++      networking = {
++        useDHCP = false;
++        firewall.enable = false;
++        interfaces.eth1 = {
++          useDHCP = true;
++          macAddress = "02:de:ad:be:ef:01";
+         };
+       };
+       networking = {

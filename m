@@ -1,27 +1,15 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] watchdogd: init at 4.0; add module
-Date: Thu, 02 Nov 2023 18:06:35 +0000
-Message-ID: <264552.rc1380599807@nixpkgs.nixlore.dev>
-In-Reply-To: <264552.rc1378359552@nixpkgs.nixlore.dev>
-References: <264552@nixpkgs.nixlore.dev> <264552.rc1378359552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolphin-emu: fix build, use bundled zlib-ng
+Date: Thu, 02 Nov 2023 19:07:07 +0000
+Message-ID: <264325.c1791391813@nixpkgs.nixlore.dev>
+In-Reply-To: <264325@nixpkgs.nixlore.dev>
+References: <264325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264552#discussion_r1380599807
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264325#issuecomment-1791391813
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/watchdogd.nix b/nixos/modules/services/monitoring/watchdogd.nix
-> @@ -0,0 +1,128 @@
-> [...]
-> +
-> +    filenr = mkPluginOpts "filenr";
-> +    loadavg = mkPluginOpts "loadavg";
-> +    meminfo = mkPluginOpts "meminfo";
-> +  };
-> +
-> +  config = mkIf cfg.enable {
-> +    environment.systemPackages = [ cfg.package ];
-
-It does, `watchdogctl(1)` connects to `/run/watchdogd.sock`.
+@wegank thank you for taking a look at this !

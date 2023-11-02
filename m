@@ -1,54 +1,38 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bitwarden: 2023.9.3 -> 2023.10.0
+Subject: [PATCH 1/1] conky: 1.19.5 -> 1.19.6
 Date: Thu, 02 Nov 2023 06:20:19 +0000
-Message-ID: <264945.patch.9d33fd491742@nixpkgs.nixlore.dev>
-In-Reply-To: <264945@nixpkgs.nixlore.dev>
-References: <264945@nixpkgs.nixlore.dev>
+Message-ID: <264946.patch.cedb1ed6a0c2@nixpkgs.nixlore.dev>
+In-Reply-To: <264946@nixpkgs.nixlore.dev>
+References: <264946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264945/commits/9d33fd49174246812ec362b772205a92082682d3
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264946/commits/cedb1ed6a0c2958fc5d2d55d1d9184dd70393ad1
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bitwarden/clients/compare/desktop-v2023.9.3...desktop-v2023.10.0
-
-Changelog: https://github.com/bitwarden/clients/releases/tag/desktop-v2023.10.0
 ---
- pkgs/tools/security/bitwarden/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/conky/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/bitwarden/default.nix b/pkgs/tools/security/bitwarden/default.nix
-index 84ce6b59d787..e48f5945ca60 100644
---- a/pkgs/tools/security/bitwarden/default.nix
-+++ b/pkgs/tools/security/bitwarden/default.nix
-@@ -29,24 +29,24 @@ let
-   electron = electron_25;
- in buildNpmPackage' rec {
-   pname = "bitwarden";
--  version = "2023.9.3";
-+  version = "2023.10.0";
+diff --git a/pkgs/os-specific/linux/conky/default.nix b/pkgs/os-specific/linux/conky/default.nix
+index 0cd37f262cd3..ab55839c3408 100644
+--- a/pkgs/os-specific/linux/conky/default.nix
++++ b/pkgs/os-specific/linux/conky/default.nix
+@@ -67,13 +67,13 @@ with lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "conky";
+-  version = "1.19.5";
++  version = "1.19.6";
  
    src = fetchFromGitHub {
-     owner = "bitwarden";
-     repo = "clients";
-     rev = "desktop-v${version}";
--    hash = "sha256-NiMJmtCx+yD24BCyMgHLpRApNwoIJRps5qmmlVdB0G0=";
-+    hash = "sha256-egXToXWfb9XV7JuCRBYJO4p/e+WOwMncPKz0oBgeALQ=";
+     owner = "brndnmtthws";
+     repo = "conky";
+     rev = "v${version}";
+-    hash = "sha256-m8tI68PUEkO+tWbcq8CF5TAiKqFU9kcXMbi6NszS7NE=";
++    hash = "sha256-L8YSbdk+qQl17L4IRajFD/AEWRXb2w7xH9sM9qPGrQo=";
    };
  
-   makeCacheWritable = true;
-   npmWorkspace = "apps/desktop";
--  npmDepsHash = "sha256-HQPxmATA9bUc4NTfvYsL6fGuicU9baySCmNHahs8EF4=";
-+  npmDepsHash = "sha256-iO8ZozVl1vOOqowQARnRJWSFUFnau46+dKfcMSkyU3o=";
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     name = "${pname}-${version}";
-     inherit src;
-     sourceRoot = "${src.name}/${cargoRoot}";
--    hash = "sha256-mFxvK9cmSBRVnUwEbzADUa5W5TCL51wcUHxuR5JZwLE=";
-+    hash = "sha256-I7wENo4cCxcllEyT/tgAavHNwYPrQkPXxg/oTsl/ClA=";
-   };
-   cargoRoot = "apps/desktop/desktop_native";
- 
+   postPatch = ''

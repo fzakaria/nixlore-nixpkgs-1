@@ -1,44 +1,23 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dar: fix build on darwin
-Date: Thu, 02 Nov 2023 23:14:42 +0000
-Message-ID: <265110.patch.9cae443aea8b@nixpkgs.nixlore.dev>
-In-Reply-To: <265110@nixpkgs.nixlore.dev>
-References: <265110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] braa: init at 0.82
+Date: Thu, 02 Nov 2023 23:17:57 +0000
+Message-ID: <265083.r1711394317@nixpkgs.nixlore.dev>
+In-Reply-To: <265083@nixpkgs.nixlore.dev>
+References: <265083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265110/commits/9cae443aea8bb4a5205cd546d3006885dd345f56
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265083#pullrequestreview-1711394317
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/backup/dar/default.nix | 9 +--------
- 1 file changed, 1 insertion(+), 8 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/backup/dar/default.nix b/pkgs/tools/backup/dar/default.nix
-index a55dbc96f107..96eeeb39a9cb 100644
---- a/pkgs/tools/backup/dar/default.nix
-+++ b/pkgs/tools/backup/dar/default.nix
-@@ -1,7 +1,6 @@
--args @ {
-+{
-   lib,
-   stdenv,
--  llvmPackages_12, # Anything newer than 11
-   fetchzip,
-   which,
-   attr,
-@@ -22,12 +21,6 @@ args @ {
-   CoreFoundation,
- }:
- 
--let
--  # Fails to build with clang-11 on Darwin:
--  # error: exception specification of overriding function is more lax than base version
--  stdenv = if args.stdenv.isDarwin then llvmPackages_12.stdenv else args.stdenv;
--in
--
- stdenv.mkDerivation rec {
-   version = "2.7.13";
-   pname = "dar";
+approving, but FYI you might get some formatting nits from other reviewers, even though I don't think it's relevant, and should be handled by CI if anything. 
+
+Either way just a heads up that using `nixpkgs-fmt` will _usually_ get you closer to the official style than `alejandra` which I assume you used here.
+
+see https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#syntax for info
+
+Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>

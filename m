@@ -1,42 +1,60 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "Victor Engmark" <victor@engmark.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos: test `programs.npm.npmrc` setting
-Date: Thu, 02 Nov 2023 07:47:16 +0000
-Message-ID: <264966@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos: test programs.npm.npmrc setting
+Date: Thu, 02 Nov 2023 07:47:17 +0000
+Message-ID: <264966.patch.cf8a4723bcc8@nixpkgs.nixlore.dev>
+In-Reply-To: <264966@nixpkgs.nixlore.dev>
+References: <264966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264966/commits/cf8a4723bcc84fefa8a2dd7ced63c180125b2843
 X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Motivation: #264712.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264966
-base-commit: e9bd598f6e7520d28f97b3949d22973ed8d48267
+ nixos/tests/all-tests.nix |  1 +
+ nixos/tests/npmrc.nix     | 22 ++++++++++++++++++++++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 nixos/tests/npmrc.nix
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index f7f8ac8fec88..2b2f1e204059 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -595,6 +595,7 @@ in {
+   noto-fonts = handleTest ./noto-fonts.nix {};
+   noto-fonts-cjk-qt-default-weight = handleTest ./noto-fonts-cjk-qt-default-weight.nix {};
+   novacomd = handleTestOn ["x86_64-linux"] ./novacomd.nix {};
++  npmrc = handleTest ./npmrc.nix {};
+   nscd = handleTest ./nscd.nix {};
+   nsd = handleTest ./nsd.nix {};
+   ntfy-sh = handleTest ./ntfy-sh.nix {};
+diff --git a/nixos/tests/npmrc.nix b/nixos/tests/npmrc.nix
+new file mode 100644
+index 000000000000..dbf24d372feb
+--- /dev/null
++++ b/nixos/tests/npmrc.nix
+@@ -0,0 +1,22 @@
++import ./make-test-python.nix ({ ... }:
++let
++  machineName = "machine";
++  settingName = "prefix";
++  settingValue = "/some/path";
++in
++{
++  name = "npmrc";
++
++  nodes."${machineName}".programs.npm = {
++    enable = true;
++    npmrc = ''
++      ${settingName} = ${settingValue}
++    '';
++  };
++
++  testScript = ''
++    ${machineName}.start()
++
++    assert ${machineName}.succeed("npm config get ${settingName}") == "${settingValue}\n"
++  '';
++})

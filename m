@@ -1,42 +1,94 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: "Luka Blaskovic" <lblasc@tvbeat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lua-rtoml: init 0.2
-Date: Thu, 02 Nov 2023 17:52:21 +0000
-Message-ID: <265067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lua-rtoml: init 0.2
+Date: Thu, 02 Nov 2023 17:52:22 +0000
+Message-ID: <265067.patch.2770b0a9daa0@nixpkgs.nixlore.dev>
+In-Reply-To: <265067@nixpkgs.nixlore.dev>
+References: <265067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265067/commits/2770b0a9daa058a9cd94263ea93cc41407f47083
 X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Lua bindings for the Rust toml crate.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265067
-base-commit: edbe9ad5e0a129424abdde36a0124333213fc667
+ maintainers/scripts/luarocks-packages.csv     |  1 +
+ .../lua-modules/generated-packages.nix        | 29 +++++++++++++++++++
+ pkgs/development/lua-modules/overrides.nix    | 11 +++++++
+ 3 files changed, 41 insertions(+)
+
+diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
+index 5ad2f9431592..a3dac082ddb7 100644
+--- a/maintainers/scripts/luarocks-packages.csv
++++ b/maintainers/scripts/luarocks-packages.csv
+@@ -49,6 +49,7 @@ lua-resty-jwt,,,,,,
+ lua-resty-openidc,,,,,,
+ lua-resty-openssl,,,,,,
+ lua-resty-session,,,,,,
++lua-rtoml,https://github.com/lblasc/lua-rtoml,,,,,lblasc
+ lua-subprocess,https://github.com/0x0ade/lua-subprocess,,,,5.1,scoder12
+ lua-term,,,,,,
+ lua-toml,,,,,,
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index 1f4baeaa6185..f05933bdde38 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -1384,6 +1384,35 @@ buildLuarocksPackage {
+   };
+ }) {};
+ 
++lua-rtoml = callPackage({ luaOlder, luarocks-build-rust-mlua, buildLuarocksPackage, lua, fetchgit }:
++buildLuarocksPackage {
++  pname = "lua-rtoml";
++  version = "0.2-0";
++
++  src = fetchgit ( removeAttrs (builtins.fromJSON ''{
++  "url": "https://github.com/lblasc/lua-rtoml.git",
++  "rev": "e59ad00f5df8426767ddfb355f4ba6093468a168",
++  "date": "2023-11-02T14:17:41+01:00",
++  "path": "/nix/store/ynn6bvnwyqrackvyxzysxy294gh9prg1-lua-rtoml",
++  "sha256": "1y2ncdl3mpwqc1h5xm0rf9g1ns2vswgqffsj9sqrqidmg984jkr4",
++  "fetchLFS": false,
++  "fetchSubmodules": true,
++  "deepClone": false,
++  "leaveDotGit": false
++}
++ '') ["date" "path"]) ;
++
++  disabled = (luaOlder "5.1");
++  propagatedBuildInputs = [ lua luarocks-build-rust-mlua ];
++
++  meta = {
++    homepage = "https://github.com/lblasc/lua-rtoml";
++    description = "Lua bindings for the Rust toml crate.";
++    maintainers = with lib.maintainers; [ lblasc ];
++    license.fullName = "MIT";
++  };
++}) {};
++
+ lua-subprocess = callPackage({ lua, buildLuarocksPackage, fetchgit, luaOlder }:
+ buildLuarocksPackage {
+   pname = "subprocess";
+diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+index 62d4e066e50b..ba36225a13b7 100644
+--- a/pkgs/development/lua-modules/overrides.nix
++++ b/pkgs/development/lua-modules/overrides.nix
+@@ -402,6 +402,17 @@ with prev;
+     meta.broken = luaOlder "5.1" || luaAtLeast "5.4";
+   });
+ 
++  lua-rtoml = prev.lua-rtoml.overrideAttrs (oa: {
++
++    cargoDeps = rustPlatform.fetchCargoTarball {
++      src = oa.src;
++      hash = "sha256-EcP4eYsuOVeEol+kMqzsVHd8F2KoBdLzf6K0KsYToUY=";
++    };
++
++    propagatedBuildInputs = oa.propagatedBuildInputs ++ [ cargo rustPlatform.cargoSetupHook ];
++
++  });
++
+   lush-nvim = prev.lush-nvim.overrideAttrs (drv: {
+     doCheck = false;
+   });

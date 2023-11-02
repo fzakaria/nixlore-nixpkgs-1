@@ -1,15 +1,15 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spidermonkey_91: fix build with python311
-Date: Wed, 01 Nov 2023 22:01:36 +0000
-Message-ID: <264204.c1789751670@nixpkgs.nixlore.dev>
-In-Reply-To: <264204@nixpkgs.nixlore.dev>
-References: <264204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] ocsinventory-agent: init at 2.10.1
+Date: Thu, 02 Nov 2023 00:31:35 +0000
+Message-ID: <264172.c1789876769@nixpkgs.nixlore.dev>
+In-Reply-To: <264172@nixpkgs.nixlore.dev>
+References: <264172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264204#issuecomment-1789751670
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264172#issuecomment-1789876769
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@marius851000 mind marking with an approve if it worked for you?
+PR for the NixOS module of the OCS Inventory agent: https://github.com/NixOS/nixpkgs/pull/264910

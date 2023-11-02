@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hysteria: 2.1.1 -> 2.2.0
-Date: Thu, 02 Nov 2023 22:27:25 +0000
-Message-ID: <264301.r1711346370@nixpkgs.nixlore.dev>
+Date: Thu, 02 Nov 2023 22:27:31 +0000
+Message-ID: <264301.merged.1698964051@nixpkgs.nixlore.dev>
 In-Reply-To: <264301@nixpkgs.nixlore.dev>
 References: <264301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264301#pullrequestreview-1711346370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264301
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 6e2dcd9e767718904e7f8e7018aff1591a624855.

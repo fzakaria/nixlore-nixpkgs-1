@@ -1,39 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "David Knaack" <davidkna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] python310Packages.django-admin-sortable2: 2.1.9 -> 2.1.10
-Date: Thu, 02 Nov 2023 17:11:49 +0000
-Message-ID: <265060.patch.f326bc97bfdd@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] cargo-outdated: add missing `CoreServices` buildinput
+Date: Thu, 02 Nov 2023 17:11:50 +0000
+Message-ID: <265060.patch.147bb4c2b9c8@nixpkgs.nixlore.dev>
 In-Reply-To: <265060@nixpkgs.nixlore.dev>
 References: <265060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265060/commits/f326bc97bfddbb44c9fc7a5ddb2cdd0d5571e069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265060/commits/147bb4c2b9c8a0a8cd9558df9061b6bb099030d4
 X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/django-admin-sortable2/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/rust/cargo-outdated/default.nix | 2 ++
+ pkgs/top-level/all-packages.nix                        | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/django-admin-sortable2/default.nix b/pkgs/development/python-modules/django-admin-sortable2/default.nix
-index 2f1c6e3c32a1..d9987f5b5dec 100644
---- a/pkgs/development/python-modules/django-admin-sortable2/default.nix
-+++ b/pkgs/development/python-modules/django-admin-sortable2/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "django-admin-sortable2";
--  version = "2.1.9";
-+  version = "2.1.10";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit version pname;
--    hash = "sha256-vwNnhcWYaFoAGesINAuI/mynS9F4Az4ikObEG2L6S/E=";
-+    hash = "sha256-N1awLH0JxbN+/mV3GNWq4rdfRv0Bu/4cOdTmBlEBnXk=";
+diff --git a/pkgs/development/tools/rust/cargo-outdated/default.nix b/pkgs/development/tools/rust/cargo-outdated/default.nix
+index d1902e88fb90..2f3c6ae76c79 100644
+--- a/pkgs/development/tools/rust/cargo-outdated/default.nix
++++ b/pkgs/development/tools/rust/cargo-outdated/default.nix
+@@ -6,6 +6,7 @@
+ , stdenv
+ , curl
+ , CoreFoundation
++, CoreServices
+ , Security
+ , SystemConfiguration
+ }:
+@@ -26,6 +27,7 @@ rustPlatform.buildRustPackage rec {
+   buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [
+     curl
+     CoreFoundation
++    CoreServices
+     Security
+     SystemConfiguration
+   ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6ff592e67fdd..0b21f57ae98f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17073,7 +17073,7 @@ with pkgs;
+   cargo-lock = callPackage ../development/tools/rust/cargo-lock { };
+   cargo-machete = callPackage ../development/tools/rust/cargo-machete { };
+   cargo-outdated = callPackage ../development/tools/rust/cargo-outdated {
+-    inherit (darwin.apple_sdk.frameworks) CoreFoundation Security SystemConfiguration;
++    inherit (darwin.apple_sdk.frameworks) CoreFoundation CoreServices Security SystemConfiguration;
    };
- 
-   propagatedBuildInputs = [
+   cargo-pgx_0_6_1 = callPackage ../development/tools/rust/cargo-pgx/0_6_1.nix {
+     inherit (darwin.apple_sdk.frameworks) Security;

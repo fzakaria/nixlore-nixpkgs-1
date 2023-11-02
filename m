@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] typst-lsp: 0.10.1 -> 0.11.0
-Date: Thu, 02 Nov 2023 21:33:13 +0000
-Message-ID: <265019.r1711278570@nixpkgs.nixlore.dev>
-In-Reply-To: <265019@nixpkgs.nixlore.dev>
-References: <265019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coq: fix hompage url
+Date: Thu, 02 Nov 2023 21:34:21 +0000
+Message-ID: <264982.c1791569483@nixpkgs.nixlore.dev>
+In-Reply-To: <264982@nixpkgs.nixlore.dev>
+References: <264982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265019#pullrequestreview-1711278570
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264982#issuecomment-1791569483
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Thanks for sharing! Looks like Repology has some false positives like https://www.gnu.org/software/coreutils/ being reported as a dead link. Useful but I think case-by-case PRs work fine for now.

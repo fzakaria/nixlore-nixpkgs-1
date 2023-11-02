@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jemalloc: disable tests for pkgsStatic
-Date: Thu, 02 Nov 2023 21:50:42 +0000
-Message-ID: <265093.rc1380818976@nixpkgs.nixlore.dev>
-In-Reply-To: <265093.patch.0d3f8871cbfc@nixpkgs.nixlore.dev>
-References: <265093@nixpkgs.nixlore.dev> <265093.patch.0d3f8871cbfc@nixpkgs.nixlore.dev>
+Date: Thu, 02 Nov 2023 21:51:59 +0000
+Message-ID: <265093.rc1380819754@nixpkgs.nixlore.dev>
+In-Reply-To: <265093.rc1380818976@nixpkgs.nixlore.dev>
+References: <265093@nixpkgs.nixlore.dev> <265093.rc1380818976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265093#discussion_r1380818976
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265093#discussion_r1380819754
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  # Tries to link test binaries binaries dynamically and fails
 > +  doCheck = !stdenv.targetPlatform.isStatic;
 
-Are you sure you don't mean hostPlatform?  Target is usually only relevant for compilers.
+You're right

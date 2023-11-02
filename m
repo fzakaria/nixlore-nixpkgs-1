@@ -1,15 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "totoroot" <totoroot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] node-packages: regenerate
-Date: Thu, 02 Nov 2023 07:27:55 +0000
-Message-ID: <264963.merged.1698910075@nixpkgs.nixlore.dev>
-In-Reply-To: <264963@nixpkgs.nixlore.dev>
-References: <264963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/ocsinventory-agent: init
+Date: Thu, 02 Nov 2023 07:30:17 +0000
+Message-ID: <264910.r1709601786@nixpkgs.nixlore.dev>
+In-Reply-To: <264910@nixpkgs.nixlore.dev>
+References: <264910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264963
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264910#pullrequestreview-1709601786
+X-GitHub-Login: totoroot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e9bd598f6e7520d28f97b3949d22973ed8d48267.
+Approved.
+
+Module seems to work great!
+Again, thank you so much for working on this :heart:
+
+Reviewed-by: totoroot <totoroot@users.noreply.github.com>

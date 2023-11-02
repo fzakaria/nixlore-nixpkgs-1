@@ -1,40 +1,74 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qt-6: respect pulseaudioSupport
-Date: Thu, 02 Nov 2023 07:22:43 +0000
-Message-ID: <264960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qt-6: respect pulseaudioSupport
+Date: Thu, 02 Nov 2023 07:22:44 +0000
+Message-ID: <264960.patch.020f314fcc0c@nixpkgs.nixlore.dev>
+In-Reply-To: <264960@nixpkgs.nixlore.dev>
+References: <264960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264960/commits/020f314fcc0cc107378303f62e70f7181c7ccdef
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/264960
-base-commit: 44a691ec0cdcd229bffdea17455c833f409d274a
+ pkgs/development/libraries/qt-6/modules/qtmultimedia.nix | 4 ++--
+ pkgs/development/libraries/qt-6/modules/qtwebengine.nix  | 6 +++++-
+ 2 files changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/qt-6/modules/qtmultimedia.nix b/pkgs/development/libraries/qt-6/modules/qtmultimedia.nix
+index 538687dce58a..9fcbc9d559a3 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtmultimedia.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtmultimedia.nix
+@@ -12,7 +12,7 @@
+ , gst-plugins-good
+ , gst-libav
+ , gst-vaapi
+-, libpulseaudio
++, pulseaudioSupport ? stdenv.hostPlatform.isLinux, libpulseaudio
+ , wayland
+ , elfutils
+ , libunwind
+@@ -24,7 +24,7 @@ qtModule {
+   pname = "qtmultimedia";
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ libunwind orc ]
+-    ++ lib.optionals stdenv.isLinux [ libpulseaudio elfutils alsa-lib wayland ];
++    ++ lib.optionals pulseaudioSupport [ libpulseaudio ] ++ lib.optionals stdenv.isLinux [ elfutils alsa-lib wayland ];
+   propagatedBuildInputs = [ qtbase qtdeclarative qtsvg qtshadertools ]
+     ++ lib.optionals stdenv.isLinux [ gstreamer gst-plugins-base gst-plugins-good gst-libav gst-vaapi ]
+     ++ lib.optionals stdenv.isDarwin [ VideoToolbox ];
+diff --git a/pkgs/development/libraries/qt-6/modules/qtwebengine.nix b/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
+index 8670fba6bb2a..324b3784c180 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
+@@ -43,7 +43,7 @@
+ , libevent
+ , openssl
+ , alsa-lib
+-, pulseaudio
++, pulseaudioSupport ? stdenv.hostPlatform.isLinux, pulseaudio
+ , libcap
+ , pciutils
+ , systemd
+@@ -129,7 +129,9 @@ qtModule {
+     # See https://github.com/NixOS/nixpkgs/issues/226484 for more context.
+     ../patches/qtwebengine-xkb-includes.patch
+ 
++  ] ++ lib.optionals pulseaudioSupport [
+     ../patches/qtwebengine-link-pulseaudio.patch
++  ] ++ [
+ 
+     # Override locales install path so they go to QtWebEngine's $out
+     ../patches/qtwebengine-locales-path.patch
+@@ -241,7 +243,9 @@ qtModule {
+ 
+     # Audio formats
+     alsa-lib
++  ] ++ lib.optionals pulseaudioSupport [
+     pulseaudio
++  ] ++ [
+ 
+     # Text rendering
+     fontconfig

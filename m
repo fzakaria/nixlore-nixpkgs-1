@@ -1,43 +1,110 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.jarowinkler: 1.2.3 -> 2.0.1
-Date: Thu, 02 Nov 2023 21:42:19 +0000
-Message-ID: <265094@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.jarowinkler: 1.2.3 -> 2.0.1
+Date: Thu, 02 Nov 2023 21:42:20 +0000
+Message-ID: <265094.patch.5815fcf9c2a3@nixpkgs.nixlore.dev>
+In-Reply-To: <265094@nixpkgs.nixlore.dev>
+References: <265094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265094/commits/5815fcf9c2a3ed81d15ae6e530c2939ddcba06e5
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 Diff: https://github.com/maxbachmann/JaroWinkler/compare/refs/tags/v1.2.3...v2.0.1
 
 Changelog: https://github.com/maxbachmann/JaroWinkler/blob/refs/tags/v2.0.1/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265094
-base-commit: e850fc4f8fb70fae6fa46373b3dd0bf6cfce2848
+ .../python-modules/jarowinkler/default.nix    | 41 ++++---------------
+ pkgs/top-level/python-packages.nix            |  4 +-
+ 2 files changed, 9 insertions(+), 36 deletions(-)
+
+diff --git a/pkgs/development/python-modules/jarowinkler/default.nix b/pkgs/development/python-modules/jarowinkler/default.nix
+index 7265505fe13b..a0196265b845 100644
+--- a/pkgs/development/python-modules/jarowinkler/default.nix
++++ b/pkgs/development/python-modules/jarowinkler/default.nix
+@@ -2,60 +2,35 @@
+ , buildPythonPackage
+ , pythonOlder
+ , fetchFromGitHub
+-, cmake
+-, ninja
+-, cython
+-, rapidfuzz-capi
+-, scikit-build
+ , setuptools
+-, wheel
+-, jarowinkler-cpp
++, rapidfuzz
+ , hypothesis
+ , pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "jarowinkler";
+-  version = "1.2.3";
+-  format = "pyproject";
++  version = "2.0.1";
+ 
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.8";
++
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "maxbachmann";
+     repo = "JaroWinkler";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-j+ZabVsiVitNkTPhGjDg72XogjvPaL453lTW45ITm90=";
++    hash = "sha256-B3upTBNqMyi+CH7Zx04wceEXjGJnr6S3BIl87AQkfbo=";
+   };
+ 
+-  # We cannot use Cython version 3.0.0 because the code in jarowinkler has not
+-  # been adapted for https://github.com/cython/cython/issues/4280 yet
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace 'scikit-build==' 'scikit-build>=' \
+-      --replace 'Cython==3.0.0a11' 'Cython'
+-  '';
+-
+   nativeBuildInputs = [
+-    cmake
+-    cython
+-    ninja
+-    rapidfuzz-capi
+-    scikit-build
+     setuptools
+-    wheel
+   ];
+ 
+-  buildInputs = [
+-    jarowinkler-cpp
++  propagatedBuildInputs = [
++    rapidfuzz
+   ];
+ 
+-  preBuild = ''
+-    export JAROWINKLER_BUILD_EXTENSION=1
+-  '';
+-
+-  dontUseCmakeConfigure = true;
+-
+   nativeCheckInputs = [
+     hypothesis
+     pytestCheckHook
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2293e7c1643b..882922ce2db3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5568,9 +5568,7 @@ self: super: with self; {
+ 
+   jaraco-text = callPackage ../development/python-modules/jaraco-text { };
+ 
+-  jarowinkler = callPackage ../development/python-modules/jarowinkler {
+-    inherit (pkgs) cmake ninja;
+-  };
++  jarowinkler = callPackage ../development/python-modules/jarowinkler { };
+ 
+   javaobj-py3 = callPackage ../development/python-modules/javaobj-py3 { };
+ 

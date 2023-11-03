@@ -1,17 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qbittorrent: 4.5.5 -> 4.6.0 + other changes
-Date: Fri, 03 Nov 2023 09:06:36 +0000
-Message-ID: <263111.c1792084183@nixpkgs.nixlore.dev>
-In-Reply-To: <263111@nixpkgs.nixlore.dev>
-References: <263111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-23.05] imagemagick: 7.1.1-19 -> 7.1.1-21
+Date: Fri, 03 Nov 2023 09:40:19 +0000
+Message-ID: <263344.c1792129066@nixpkgs.nixlore.dev>
+In-Reply-To: <263344@nixpkgs.nixlore.dev>
+References: <263344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263111#issuecomment-1792084183
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263344#issuecomment-1792129066
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As an example. the “switch to cmake” commit doesn’t make any sense on its own. Nobody is going to say “we need to revert *this* commit but leave everything else in”. So the changes related to qbittorrent should be one commit and then libtorrent another.
-
-The diff will stay just as readable as it is today.
+So, we revert again, at least on 23.05?  I haven't noticed any mention of urgent or security fixes.

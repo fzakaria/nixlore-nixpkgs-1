@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Antiarchitect" <Antiarchitect@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins.tilish: unstable-2020-08-12 -> unstable-2023-09-20
-Date: Fri, 03 Nov 2023 17:08:32 +0000
-Message-ID: <265268.c1792824709@nixpkgs.nixlore.dev>
-In-Reply-To: <265268@nixpkgs.nixlore.dev>
-References: <265268@nixpkgs.nixlore.dev>
+Subject: Re: i915 doesn't work in Linux 6.6.0
+Date: Fri, 03 Nov 2023 17:10:36 +0000
+Message-ID: <265187.c1792827780@nixpkgs.nixlore.dev>
+In-Reply-To: <265187@nixpkgs.nixlore.dev>
+References: <265187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265268#issuecomment-1792824709
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265187#issuecomment-1792827780
+X-GitHub-Login: Antiarchitect
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please squash them, thanks.
+Hi, I've tired to exclude i915 from boot.initrd.kernelModules but still no luck. I cant see the prompt after opening my LUKS filesystem. Just black screen.

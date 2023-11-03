@@ -1,16 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] gitlab: 16.4.1 -> 16.5.1
-Date: Fri, 03 Nov 2023 14:50:12 +0000
-Message-ID: <262923.c1792583586@nixpkgs.nixlore.dev>
-In-Reply-To: <262923@nixpkgs.nixlore.dev>
-References: <262923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dante: fix build with clang 16
+Date: Fri, 03 Nov 2023 15:40:03 +0000
+Message-ID: <262580.r1713025733@nixpkgs.nixlore.dev>
+In-Reply-To: <262580@nixpkgs.nixlore.dev>
+References: <262580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262923#issuecomment-1792583586
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262580#pullrequestreview-1713025733
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #265242
+Approved.
+
+On b9e9e443 I do get a reproducable failure when trying to build `dante.override { inherit (llvmPackages_16) stdenv; }`:
+
+```
+checking for sa_len type... no
+configure: WARNING: unable to obtain sa_len type, exiting
+error: builder for '/nix/store/h9vpcpw4a6pb74hcv1dk5y17z9jy1877-dante-1.4.3.drv' failed with exit code 1;
+```
+
+With this PR it's fixed both with and without stdenv override.
+
+Reviewed-by: toonn <toonn@users.noreply.github.com>

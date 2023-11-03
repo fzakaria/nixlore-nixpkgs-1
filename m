@@ -1,52 +1,40 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vesktop: add pnpmDeps to passthru
-Date: Fri, 03 Nov 2023 11:55:15 +0000
-Message-ID: <265209.patch.38ea93f25b4a@nixpkgs.nixlore.dev>
-In-Reply-To: <265209@nixpkgs.nixlore.dev>
-References: <265209@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wasm-tools: 1.0.48 -> 1.0.51
+Date: Fri, 03 Nov 2023 12:01:26 +0000
+Message-ID: <265210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265209/commits/38ea93f25b4a40f8326ce588ac4448a24aa9e6be
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265210
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- pkgs/by-name/ve/vesktop/package.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/ve/vesktop/package.nix b/pkgs/by-name/ve/vesktop/package.nix
-index 300a4fc4702b..db8691e2099f 100644
---- a/pkgs/by-name/ve/vesktop/package.nix
-+++ b/pkgs/by-name/ve/vesktop/package.nix
-@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-elgoX8z8q0+7uUia9gbcCmpDg+qYRWWUxdRuNV53Puw=";
-   };
- 
--  pnpm-deps = stdenvNoCC.mkDerivation {
-+  pnpmDeps = stdenvNoCC.mkDerivation {
-     pname = "${finalAttrs.pname}-pnpm-deps";
-     inherit (finalAttrs) src version patches ELECTRON_SKIP_BINARY_DOWNLOAD;
- 
-@@ -73,7 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
-     export HOME=$(mktemp -d)
-     export STORE_PATH=$(mktemp -d)
- 
--    cp -r ${finalAttrs.pnpm-deps}/* "$STORE_PATH"
-+    cp -r ${finalAttrs.pnpmDeps}/* "$STORE_PATH"
-     chmod -R +w "$STORE_PATH"
- 
-     pnpm config set store-dir "$STORE_PATH"
-@@ -134,6 +134,10 @@ stdenv.mkDerivation (finalAttrs: {
-     })
-   ];
- 
-+  passthru = {
-+    inherit (finalAttrs) pnpmDeps;
-+  };
-+
-   meta = with lib; {
-     description = "An alternate client for Discord with Vencord built-in";
-     homepage = "https://github.com/Vencord/Vesktop";
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265210
+base-commit: 0d930cd6bbfeda4bef5be62eca5d7f83380c55a6

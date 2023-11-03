@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Lurkki14" <Lurkki14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustypaste: 0.14.0 -> 0.14.1
-Date: Fri, 03 Nov 2023 11:34:45 +0000
-Message-ID: <265207.patch.743688f91d03@nixpkgs.nixlore.dev>
-In-Reply-To: <265207@nixpkgs.nixlore.dev>
-References: <265207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] container-diff: init at 0.17.0
+Date: Fri, 03 Nov 2023 11:37:28 +0000
+Message-ID: <265097.rc1381545461@nixpkgs.nixlore.dev>
+In-Reply-To: <265097.patch.daaa9c403b75@nixpkgs.nixlore.dev>
+References: <265097@nixpkgs.nixlore.dev> <265097.patch.daaa9c403b75@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265207/commits/743688f91d0390ce1d27a3a294c88186f26c3574
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265097#discussion_r1381545461
+X-GitHub-Login: Lurkki14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/rustypaste/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/tools/container-diff/default.nix b/pkgs/development/tools/container-diff/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/GoogleContainerTools/container-diff";
+> +    description = "A tool for analyzing and comparing container images";
+> +    license = licenses.asl20;
+> +  };
 
-diff --git a/pkgs/servers/rustypaste/default.nix b/pkgs/servers/rustypaste/default.nix
-index 76295880d494..0dc72f74bb2d 100644
---- a/pkgs/servers/rustypaste/default.nix
-+++ b/pkgs/servers/rustypaste/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rustypaste";
--  version = "0.14.0";
-+  version = "0.14.1";
- 
-   src = fetchFromGitHub {
-     owner = "orhun";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-bVy3/Ot4cb2Tr+wEDtWD3W2FYlXQVQ6tYC8DDyCiivY=";
-+    sha256 = "sha256-9qP0/PGXRbQzSIsxUoGzbtc2KNg6SKrqGYcg/K6SuKo=";
-   };
- 
--  cargoHash = "sha256-lCpp1VM6G36mFCm3u+4trsdFszd8SbUEgK1iIm/LwQ4=";
-+  cargoHash = "sha256-76s3cWAKS6aeIG1ctHU6uCMWHDKsMcf5HWhUWzEuAkI=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     darwin.apple_sdk.frameworks.CoreServices
+You need to add yourself as a maintainer https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#meta-attributes

@@ -1,15 +1,15 @@
-From: "Wulfsta" <Wulfsta@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfive: add python bindings
-Date: Fri, 03 Nov 2023 01:08:41 +0000
-Message-ID: <261150.c1791765542@nixpkgs.nixlore.dev>
-In-Reply-To: <261150@nixpkgs.nixlore.dev>
-References: <261150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssh-audit: add test of audited configuration
+Date: Fri, 03 Nov 2023 01:16:07 +0000
+Message-ID: <261356.merged.1698974167@nixpkgs.nixlore.dev>
+In-Reply-To: <261356@nixpkgs.nixlore.dev>
+References: <261356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261150#issuecomment-1791765542
-X-GitHub-Login: Wulfsta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261356
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also added myself as a maintainer for this package.
+Merged into master as 891e7b46b9b416c3e7833b06ba18189de9ab9e00.

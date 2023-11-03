@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "dedsm" <dedsm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging-next] Assorted build fixes
-Date: Fri, 03 Nov 2023 11:20:05 +0000
-Message-ID: <265144.merged.1699010405@nixpkgs.nixlore.dev>
-In-Reply-To: <265144@nixpkgs.nixlore.dev>
-References: <265144@nixpkgs.nixlore.dev>
+Subject: Re: i915 doesn't work in Linux 6.6.0
+Date: Fri, 03 Nov 2023 11:21:06 +0000
+Message-ID: <265187.c1792266346@nixpkgs.nixlore.dev>
+In-Reply-To: <265187@nixpkgs.nixlore.dev>
+References: <265187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265144
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265187#issuecomment-1792266346
+X-GitHub-Login: dedsm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as ddefebe702b501473e802f46c6008432b0d85042.
+I'm having a similar issue here, but in my case it _looks_ like it's hanging, but it's only the framebuffer, so after typing my drive encryption password, the ssytem boots and as soon as the display manager starts, everything acts normal

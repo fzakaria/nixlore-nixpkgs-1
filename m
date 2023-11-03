@@ -1,15 +1,25 @@
-From: "dedsm" <dedsm@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: i915 doesn't work in Linux 6.6.0
-Date: Fri, 03 Nov 2023 11:21:06 +0000
-Message-ID: <265187.c1792266346@nixpkgs.nixlore.dev>
-In-Reply-To: <265187@nixpkgs.nixlore.dev>
-References: <265187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/opensearch: link plugins from opensearch package
+Date: Fri, 03 Nov 2023 11:22:13 +0000
+Message-ID: <265193.rc1381528368@nixpkgs.nixlore.dev>
+In-Reply-To: <265193.patch.aca76b750da3@nixpkgs.nixlore.dev>
+References: <265193@nixpkgs.nixlore.dev> <265193.patch.aca76b750da3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265187#issuecomment-1792266346
-X-GitHub-Login: dedsm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265193#discussion_r1381528368
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm having a similar issue here, but in my case it _looks_ like it's hanging, but it's only the framebuffer, so after typing my drive encryption password, the ssytem boots and as soon as the display manager starts, everything acts normal
+> diff --git a/nixos/modules/services/search/opensearch.nix b/nixos/modules/services/search/opensearch.nix
+> @@ -186,6 +198,13 @@ in
+>                shopt -s inherit_errexit
+>  
+>                # Install plugins
+> +
+> +              # remove plugins directory iff it is empty.
+
+```suggestion
+              # remove plugins directory if it is empty.
+```

@@ -1,34 +1,33 @@
 From: "Yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] gitlab: fix Puma low-level error handler location
-Date: Fri, 03 Nov 2023 14:50:13 +0000
-Message-ID: <265242.patch.b8c29e30e4f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] gitaly: exclude from r-ryantm
+Date: Fri, 03 Nov 2023 14:50:14 +0000
+Message-ID: <265242.patch.b920b5e0f4a6@nixpkgs.nixlore.dev>
 In-Reply-To: <265242@nixpkgs.nixlore.dev>
 References: <265242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265242/commits/b8c29e30e4f98dfcca03ac4dd6cc37b8827c2d88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265242/commits/b920b5e0f4a6e33e92930be4336143a0128d1d46
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This replaces the hard-coded location to the Puma error handler class.
+gitaly needs to be updated in sync with the rest of the gitlab packages.
 
-https://gitlab.com/gitlab-org/gitlab/-/commit/80b76a16e06bebba149d4acdbe63cbbe0990a853#3ba20e58c18cc81aa8a5277f3be1d45ab5100691_88_84
-(cherry picked from commit b0fe7bb4d6a87bcfed68fd0e8dd591024c7cc145)
+(cherry picked from commit c551817e404af198827f726a1597e190c8226780)
 ---
- pkgs/applications/version-management/gitlab/default.nix | 1 +
+ pkgs/applications/version-management/gitlab/gitaly/default.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/version-management/gitlab/default.nix b/pkgs/applications/version-management/gitlab/default.nix
-index 222a5734acfe..71d85c25904a 100644
---- a/pkgs/applications/version-management/gitlab/default.nix
-+++ b/pkgs/applications/version-management/gitlab/default.nix
-@@ -160,6 +160,7 @@ stdenv.mkDerivation {
-     ${replace}/bin/replace-literal -f -r -e '../../lib' "$out/share/gitlab/lib" config
-     ${replace}/bin/replace-literal -f -r -e '../lib' "$out/share/gitlab/lib" config
-     ${replace}/bin/replace-literal -f -r -e "require_relative 'application'" "require_relative '$out/share/gitlab/config/application'" config
-+    ${replace}/bin/replace-literal -f -r -e 'require_relative "/home/git/gitlab/lib/gitlab/puma/error_handler"' "require_relative '$out/share/gitlab/lib/gitlab/puma/error_handler'" config
-   '';
+diff --git a/pkgs/applications/version-management/gitlab/gitaly/default.nix b/pkgs/applications/version-management/gitlab/gitaly/default.nix
+index c78e48c0000f..04792fbfdea6 100644
+--- a/pkgs/applications/version-management/gitlab/gitaly/default.nix
++++ b/pkgs/applications/version-management/gitlab/gitaly/default.nix
+@@ -13,6 +13,7 @@ let
+   commonOpts = {
+     inherit version;
  
-   buildPhase = ''
++    # nixpkgs-update: no auto update
+     src = fetchFromGitLab {
+       owner = "gitlab-org";
+       repo = "gitaly";

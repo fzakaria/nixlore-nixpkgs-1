@@ -1,42 +1,44 @@
 From: "giomf" <giomf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] numbat: 1.6.3 -> 1.7.0
-Date: Fri, 03 Nov 2023 22:42:55 +0000
-Message-ID: <265345.patch.e76720c5371f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] numbat: Add version tests
+Date: Fri, 03 Nov 2023 22:42:56 +0000
+Message-ID: <265345.patch.5a39df91c1a6@nixpkgs.nixlore.dev>
 In-Reply-To: <265345@nixpkgs.nixlore.dev>
 References: <265345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265345/commits/e76720c5371fa38d46314d789e3f27689a0c9d78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265345/commits/5a39df91c1a6f72cd75578406eb9d7f7e5f39c8e
 X-GitHub-Login: giomf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/nu/numbat/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/nu/numbat/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/by-name/nu/numbat/package.nix b/pkgs/by-name/nu/numbat/package.nix
-index f3b47f0c581c..919d28bdbe89 100644
+index 919d28bdbe89..3543115eda49 100644
 --- a/pkgs/by-name/nu/numbat/package.nix
 +++ b/pkgs/by-name/nu/numbat/package.nix
-@@ -7,16 +7,16 @@
+@@ -1,8 +1,10 @@
+ { lib
+ , stdenv
++, testers
+ , fetchFromGitHub
+ , rustPlatform
+ , darwin
++, numbat
+ }:
  
  rustPlatform.buildRustPackage rec {
-   pname = "numbat";
--  version = "1.6.3";
-+  version = "1.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "sharkdp";
-     repo = "numbat";
-     rev = "v${version}";
--    hash = "sha256-r6uPe2NL+6r/fKjf0C/5DLdB5YP3SIo8g8EsDxKP/3g=";
-+    hash = "sha256-KX/V1cVZoPtkP/ehnvcTeaQavHlHP6NJ7g+FbOaYKC4=";
-   };
- 
--  cargoHash = "sha256-MPqJjCfIwgK8QigWQYfWAYlg9RNMzF4x+0SprS0raKY=";
-+  cargoHash = "sha256-skCvIMz50GqveyawVHicpEqMknvZuYNvp1u+gW4wG8A=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
+@@ -22,6 +24,10 @@ rustPlatform.buildRustPackage rec {
      darwin.apple_sdk.frameworks.Security
+   ];
+ 
++  passthru.tests.version = testers.testVersion {
++    package = numbat;
++  };
++
+   meta = with lib; {
+     description = "High precision scientific calculator with full support for physical units";
+     longDescription = ''

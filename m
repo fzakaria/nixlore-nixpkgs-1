@@ -1,57 +1,26 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.canals: remove optional dependencies
-Date: Fri, 03 Nov 2023 22:31:29 +0000
-Message-ID: <265342.patch.2a074ffe328b@nixpkgs.nixlore.dev>
-In-Reply-To: <265342@nixpkgs.nixlore.dev>
-References: <265342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.python-roborock: 0.35.3 -> 0.35.4
+Date: Fri, 03 Nov 2023 22:33:26 +0000
+Message-ID: <265321.c1793194537@nixpkgs.nixlore.dev>
+In-Reply-To: <265321@nixpkgs.nixlore.dev>
+References: <265321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265342/commits/2a074ffe328b6de7729a0e6e36c3d9bd280bead9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265321#issuecomment-1793194537
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/canals/default.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+Result of `nixpkgs-review pr 265321` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/canals/default.nix b/pkgs/development/python-modules/canals/default.nix
-index d6a20ccf7d6a..2b3af3e5702d 100644
---- a/pkgs/development/python-modules/canals/default.nix
-+++ b/pkgs/development/python-modules/canals/default.nix
-@@ -6,7 +6,6 @@
- , mkdocs-mermaid2-plugin
- , mkdocstrings
- , networkx
--, pygraphviz
- , pytestCheckHook
- , pythonOlder
- , requests
-@@ -16,7 +15,7 @@
- buildPythonPackage rec {
-   pname = "canals";
-   version = "0.9.0";
--  format = "pyproject";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-@@ -33,16 +32,11 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [
-     networkx
-+    requests
-     typing-extensions
-   ];
- 
-   passthru.optional-dependencies = {
--    graphviz = [
--      pygraphviz
--    ];
--    mermaid = [
--      requests
--    ];
-     docs = [
-       mkdocs-material
-       mkdocs-mermaid2-plugin
+  1 package failed to build:
+
+- home-assistant-component-tests.roborock
+
+  4 packages built:
+
+- python310Packages.python-roborock
+- python310Packages.python-roborock.dist
+- python311Packages.python-roborock
+- python311Packages.python-roborock.dist

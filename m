@@ -1,15 +1,24 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chickenPackages.chickenEggs.{taglib,sdl-base}: fix build
-Date: Fri, 03 Nov 2023 14:01:26 +0000
-Message-ID: <264421.merged.1699020086@nixpkgs.nixlore.dev>
-In-Reply-To: <264421@nixpkgs.nixlore.dev>
-References: <264421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nominatim: fix issues with package
+Date: Fri, 03 Nov 2023 15:03:43 +0000
+Message-ID: <264411.rc1381827324@nixpkgs.nixlore.dev>
+In-Reply-To: <264411.rc1380929456@nixpkgs.nixlore.dev>
+References: <264411@nixpkgs.nixlore.dev> <264411.rc1380929456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264411#discussion_r1381827324
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc5cebbe3c23a27699d6afa017de7f1ccc996c56.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1953,7 +1953,9 @@ with pkgs;
+>  
+>    node-glob = callPackage ../tools/misc/node-glob { };
+>  
+> -  nominatim = callPackage ../servers/nominatim { };
+> +  nominatim = callPackage ../servers/nominatim {
+> +    postgresql = postgresql_12;
+
+That will probably be a breaking change, if the default version is used.

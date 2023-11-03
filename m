@@ -1,42 +1,109 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] wiremock: 2.35.0 -> 3.2.0
-Date: Fri, 03 Nov 2023 10:52:11 +0000
-Message-ID: <265202@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] wiremock: migrate to by-name
+Date: Fri, 03 Nov 2023 10:52:12 +0000
+Message-ID: <265202.patch.5e3003923547@nixpkgs.nixlore.dev>
+In-Reply-To: <265202@nixpkgs.nixlore.dev>
+References: <265202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265202/commits/5e30039235470289bad73826db24f2d43bcfc460
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/wiremock/wiremock/releases/tag/3.2.0
-https://github.com/wiremock/wiremock/compare/2.35.0...3.2.0
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265202
-base-commit: 611d4f4ebe5c0ecbf584e554681d57920e968f50
+ pkgs/by-name/wi/wiremock/package.nix       | 31 ++++++++++++++++++++++
+ pkgs/tools/networking/wiremock/default.nix | 31 ----------------------
+ pkgs/top-level/all-packages.nix            |  2 --
+ 3 files changed, 31 insertions(+), 33 deletions(-)
+ create mode 100644 pkgs/by-name/wi/wiremock/package.nix
+ delete mode 100644 pkgs/tools/networking/wiremock/default.nix
+
+diff --git a/pkgs/by-name/wi/wiremock/package.nix b/pkgs/by-name/wi/wiremock/package.nix
+new file mode 100644
+index 000000000000..bfa0f9adf248
+--- /dev/null
++++ b/pkgs/by-name/wi/wiremock/package.nix
+@@ -0,0 +1,31 @@
++{ lib, stdenv, fetchurl, jre, makeWrapper }:
++
++stdenv.mkDerivation rec {
++  pname = "wiremock";
++  version = "2.35.0";
++  src = fetchurl {
++    url = "mirror://maven/com/github/tomakehurst/wiremock-jre8-standalone/${version}/wiremock-jre8-standalone-${version}.jar";
++    hash = "sha256-rhVq4oEuPPpHDEftBzEA707HeSc3Kk4gPw471THz61c=";
++  };
++
++  dontUnpack = true;
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  installPhase = ''
++    mkdir -p "$out"/{share/wiremock,bin}
++    cp ${src} "$out/share/wiremock/wiremock.jar"
++
++    makeWrapper ${jre}/bin/java $out/bin/${pname} \
++      --add-flags "-jar $out/share/wiremock/wiremock.jar"
++  '';
++
++  meta = {
++    description = "A flexible tool for building mock APIs";
++    homepage = "https://wiremock.org/";
++    maintainers = with lib.maintainers; [ bobvanderlinden ];
++    platforms = jre.meta.platforms;
++    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
++    license = lib.licenses.asl20;
++  };
++}
+diff --git a/pkgs/tools/networking/wiremock/default.nix b/pkgs/tools/networking/wiremock/default.nix
+deleted file mode 100644
+index bfa0f9adf248..000000000000
+--- a/pkgs/tools/networking/wiremock/default.nix
++++ /dev/null
+@@ -1,31 +0,0 @@
+-{ lib, stdenv, fetchurl, jre, makeWrapper }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "wiremock";
+-  version = "2.35.0";
+-  src = fetchurl {
+-    url = "mirror://maven/com/github/tomakehurst/wiremock-jre8-standalone/${version}/wiremock-jre8-standalone-${version}.jar";
+-    hash = "sha256-rhVq4oEuPPpHDEftBzEA707HeSc3Kk4gPw471THz61c=";
+-  };
+-
+-  dontUnpack = true;
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-
+-  installPhase = ''
+-    mkdir -p "$out"/{share/wiremock,bin}
+-    cp ${src} "$out/share/wiremock/wiremock.jar"
+-
+-    makeWrapper ${jre}/bin/java $out/bin/${pname} \
+-      --add-flags "-jar $out/share/wiremock/wiremock.jar"
+-  '';
+-
+-  meta = {
+-    description = "A flexible tool for building mock APIs";
+-    homepage = "https://wiremock.org/";
+-    maintainers = with lib.maintainers; [ bobvanderlinden ];
+-    platforms = jre.meta.platforms;
+-    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
+-    license = lib.licenses.asl20;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b77a2a73ceec..e80636256813 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -41790,8 +41790,6 @@ with pkgs;
+ 
+   wire-desktop = callPackage ../applications/networking/instant-messengers/wire-desktop { };
+ 
+-  wiremock = callPackage ../tools/networking/wiremock { };
+-
+   wireworld = callPackage ../games/wireworld { };
+ 
+ 

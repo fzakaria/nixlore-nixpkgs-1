@@ -1,40 +1,125 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Xosview
-Date: Fri, 03 Nov 2023 21:19:42 +0000
-Message-ID: <265313@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] xosview: migrate to by-name
+Date: Fri, 03 Nov 2023 21:19:43 +0000
+Message-ID: <265313.patch.974e884cf82c@nixpkgs.nixlore.dev>
+In-Reply-To: <265313@nixpkgs.nixlore.dev>
+References: <265313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265313/commits/974e884cf82c4dde85912891643119460105bb4b
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265313
-base-commit: c64e053b6e747f01265762de1fc0c5b21f0ce29e
+ pkgs/by-name/xo/xosview/package.nix | 39 +++++++++++++++++++++++++++++
+ pkgs/tools/X11/xosview/default.nix  | 39 -----------------------------
+ pkgs/top-level/all-packages.nix     |  2 --
+ 3 files changed, 39 insertions(+), 41 deletions(-)
+ create mode 100644 pkgs/by-name/xo/xosview/package.nix
+ delete mode 100644 pkgs/tools/X11/xosview/default.nix
+
+diff --git a/pkgs/by-name/xo/xosview/package.nix b/pkgs/by-name/xo/xosview/package.nix
+new file mode 100644
+index 000000000000..3b09b150a0fc
+--- /dev/null
++++ b/pkgs/by-name/xo/xosview/package.nix
+@@ -0,0 +1,39 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, libX11
++, libXpm
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "xosview";
++  version = "1.24";
++
++  src = fetchFromGitHub {
++    owner = "hills";
++    repo = finalAttrs.pname;
++    rev = finalAttrs.version;
++    hash = "sha256-9Pr7voJiCH7oBziMFRHCWxoyuGdndcdRD2POjiNT7yw=";
++  };
++
++  dontConfigure = true;
++
++  buildInputs = [
++    libX11
++    libXpm
++  ];
++
++  makeFlags = [
++    "PREFIX=${placeholder "out"}"
++    "PLATFORM=linux"
++  ];
++
++  meta = with lib; {
++    homepage = "http://www.pogo.org.uk/~mark/xosview/";
++    description = "A classic system monitoring tool";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ AndersonTorres ];
++    platforms = with platforms; linux;
++  };
++})
++# TODO: generalize to other platforms
+diff --git a/pkgs/tools/X11/xosview/default.nix b/pkgs/tools/X11/xosview/default.nix
+deleted file mode 100644
+index 3b09b150a0fc..000000000000
+--- a/pkgs/tools/X11/xosview/default.nix
++++ /dev/null
+@@ -1,39 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, libX11
+-, libXpm
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "xosview";
+-  version = "1.24";
+-
+-  src = fetchFromGitHub {
+-    owner = "hills";
+-    repo = finalAttrs.pname;
+-    rev = finalAttrs.version;
+-    hash = "sha256-9Pr7voJiCH7oBziMFRHCWxoyuGdndcdRD2POjiNT7yw=";
+-  };
+-
+-  dontConfigure = true;
+-
+-  buildInputs = [
+-    libX11
+-    libXpm
+-  ];
+-
+-  makeFlags = [
+-    "PREFIX=${placeholder "out"}"
+-    "PLATFORM=linux"
+-  ];
+-
+-  meta = with lib; {
+-    homepage = "http://www.pogo.org.uk/~mark/xosview/";
+-    description = "A classic system monitoring tool";
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ AndersonTorres ];
+-    platforms = with platforms; linux;
+-  };
+-})
+-# TODO: generalize to other platforms
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f0a8d38bc769..ff0e43a317c7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -41509,8 +41509,6 @@ with pkgs;
+ 
+   xosd = callPackage ../misc/xosd { };
+ 
+-  xosview = callPackage ../tools/X11/xosview { };
+-
+   xosview2 = callPackage ../tools/X11/xosview2 { };
+ 
+   xow_dongle-firmware = callPackage ../os-specific/linux/firmware/xow_dongle-firmware { };

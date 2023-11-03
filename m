@@ -1,15 +1,24 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/incus: init module and tests
-Date: Fri, 03 Nov 2023 13:42:25 +0000
-Message-ID: <262347.merged.1699018945@nixpkgs.nixlore.dev>
-In-Reply-To: <262347@nixpkgs.nixlore.dev>
-References: <262347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texinfo: 7.0.3 -> 7.1
+Date: Fri, 03 Nov 2023 15:26:22 +0000
+Message-ID: <262276.rc1381878213@nixpkgs.nixlore.dev>
+In-Reply-To: <262276.rc1367546038@nixpkgs.nixlore.dev>
+References: <262276@nixpkgs.nixlore.dev> <262276.rc1367546038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262347
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262276#discussion_r1381878213
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c5d7300674d295f18f52e3c73a8dbfc9886c29b.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -20289,8 +20289,9 @@ with pkgs;
+>    texinfo6_5 = callPackage ../development/tools/misc/texinfo/6.5.nix { }; # needed for allegro
+>    texinfo6_7 = callPackage ../development/tools/misc/texinfo/6.7.nix { }; # needed for gpm, iksemel and fwknop
+>    texinfo6 = callPackage ../development/tools/misc/texinfo/6.8.nix { };
+> -  texinfo7 = callPackage ../development/tools/misc/texinfo/7.0.nix { };
+> -  texinfo = texinfo7;
+> +  texinfo7_0 = callPackage ../development/tools/misc/texinfo/7.0.nix { };
+
+@SuperSandro2000 What are your thoughts around removing `texinfo7_0` in favor of `texinfo7_1` and using the [patch below](https://github.com/NixOS/nixpkgs/pull/262276#issuecomment-1784209023)?

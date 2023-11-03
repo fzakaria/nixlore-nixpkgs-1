@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsForQt5.kquickimageedit: 0.2.0 -> 0.3.0
-Date: Fri, 03 Nov 2023 10:25:22 +0000
-Message-ID: <265196.patch.e00754f71eb0@nixpkgs.nixlore.dev>
-In-Reply-To: <265196@nixpkgs.nixlore.dev>
-References: <265196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] nixos/sudo: fix `security.sudo.package`
+Date: Fri, 03 Nov 2023 10:26:41 +0000
+Message-ID: <265197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265196/commits/e00754f71eb04d6823ebf25a97e46f088bf2f183
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265197
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/kquickimageedit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.05`, triggered by a label in #263475.
 
-diff --git a/pkgs/development/libraries/kquickimageedit/default.nix b/pkgs/development/libraries/kquickimageedit/default.nix
-index 1089c3ddf1f1..7b81d8ca7c63 100644
---- a/pkgs/development/libraries/kquickimageedit/default.nix
-+++ b/pkgs/development/libraries/kquickimageedit/default.nix
-@@ -6,14 +6,14 @@
- 
- mkDerivation rec {
-   pname = "kquickimageeditor";
--  version = "0.2.0";
-+  version = "0.3.0";
- 
-   src = fetchFromGitLab {
-     domain = "invent.kde.org";
-     owner = "libraries";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-g7+BAWjpQBJPbrwnIwSudjBFtwaj4JKemV+BLfPzl4I=";
-+    sha256 = "sha256-+BByt07HMb4u6j9bVZqkUPvyRaElKvJ2MjKlPakL87E=";
-   };
- 
-   nativeBuildInputs = [ extra-cmake-modules ];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265197
+base-commit: 9f963037249d8c4c1ef932b73e24e2ba7b4b876f

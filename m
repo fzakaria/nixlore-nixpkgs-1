@@ -1,15 +1,20 @@
-From: "Lurkki14" <Lurkki14@users.noreply.github.com>
+From: "ku1ik" <ku1ik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cosmic-edit: init at unstable-2023-11-02
-Date: Fri, 03 Nov 2023 11:33:23 +0000
-Message-ID: <265103.c1792281811@nixpkgs.nixlore.dev>
-In-Reply-To: <265103@nixpkgs.nixlore.dev>
-References: <265103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asciinema: 2.3.0 -> 2.4.0
+Date: Fri, 03 Nov 2023 11:34:33 +0000
+Message-ID: <265205.c1792283238@nixpkgs.nixlore.dev>
+In-Reply-To: <265205@nixpkgs.nixlore.dev>
+References: <265205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265103#issuecomment-1792281811
-X-GitHub-Login: Lurkki14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265205#issuecomment-1792283238
+X-GitHub-Login: ku1ik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You need to squash your commits, so one commit for adding yourself to the maintainer list, and one for adding the package.
+Result of `nixpkgs-review` on x86_64-linux:
+
+```
+2 packages built:
+asciinema asciinema.dist
+```

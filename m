@@ -1,44 +1,72 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_ocamlPackages.lablgl:_1.06_=E2=86=92_1.07?=
-Date: Fri, 03 Nov 2023 08:31:52 +0000
-Message-ID: <265180@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocamlPackages.ocamlsdl: remove at 0.9.1
+Date: Fri, 03 Nov 2023 08:31:53 +0000
+Message-ID: <265180.patch.c75877f45f11@nixpkgs.nixlore.dev>
+In-Reply-To: <265180@nixpkgs.nixlore.dev>
+References: <265180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265180/commits/c75877f45f11f6772b2a7d65bbc2a012bdaf692c
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-`ocamlsdl` appears to be broken
-
-https://github.com/garrigue/lablgl/blob/v1.07/CHANGES
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265180
-base-commit: 9ac60d31c0fa0bb2bbd7d166c4eaf19e9ba8db35
+ .../ocaml-modules/ocamlsdl/default.nix        | 33 -------------------
+ pkgs/top-level/ocaml-packages.nix             |  2 --
+ 2 files changed, 35 deletions(-)
+ delete mode 100644 pkgs/development/ocaml-modules/ocamlsdl/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/ocamlsdl/default.nix b/pkgs/development/ocaml-modules/ocamlsdl/default.nix
+deleted file mode 100644
+index 2a33d8b17ccc..000000000000
+--- a/pkgs/development/ocaml-modules/ocamlsdl/default.nix
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{stdenv, lib, fetchurl, ocaml, pkg-config, findlib, SDL, SDL_image, SDL_mixer, SDL_ttf, SDL_gfx, lablgl }:
+-
+-let
+-  pname = "ocamlsdl";
+-in
+-
+-if lib.versionAtLeast ocaml.version "4.06"
+-then throw "${pname} is not available for OCaml ${ocaml.version}"
+-else
+-
+-stdenv.mkDerivation rec {
+-  name = "${pname}-${version}";
+-  version = "0.9.1";
+-
+-  src = fetchurl {
+-    url = "mirror://sourceforge/project/ocamlsdl/OCamlSDL/ocamlsdl-0.9.1/ocamlsdl-0.9.1.tar.gz";
+-    sha256 = "abfb295b263dc11e97fffdd88ea1a28b46df8cc2b196777093e4fe7f509e4f8f";
+-  };
+-
+-  strictDeps = true;
+-
+-  nativeBuildInputs = [ pkg-config ocaml findlib ];
+-  buildInputs = [ SDL SDL_image SDL_mixer SDL_ttf SDL_gfx lablgl ];
+-
+-  propagatedBuildInputs = [ SDL SDL_image SDL_mixer SDL_ttf SDL_gfx pkg-config ];
+-  createFindlibDestdir = true;
+-
+-  meta = {
+-    homepage = "http://ocamlsdl.sourceforge.net/";
+-    description = "OCaml bindings for SDL 1.2";
+-    license = lib.licenses.lgpl21;
+-  };
+-}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 95c2ea7b4185..b73ae32c66ae 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1296,8 +1296,6 @@ let
+ 
+     ocamlscript = callPackage ../development/tools/ocaml/ocamlscript { };
+ 
+-    ocamlsdl = callPackage ../development/ocaml-modules/ocamlsdl { };
+-
+     ocb-stubblr = callPackage ../development/ocaml-modules/ocb-stubblr { };
+ 
+     ocf = callPackage ../development/ocaml-modules/ocf { };

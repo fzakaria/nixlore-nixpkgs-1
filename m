@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.home-assistant-chip-{core,clusters}: 2023.10.1 -> 2023.10.2
-Date: Fri, 03 Nov 2023 00:12:18 +0000
-Message-ID: <264483.merged.1698970338@nixpkgs.nixlore.dev>
-In-Reply-To: <264483@nixpkgs.nixlore.dev>
-References: <264483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mysql80: 8.0.34 -> 8.0.35
+Date: Fri, 03 Nov 2023 00:34:30 +0000
+Message-ID: <264456.r1711471787@nixpkgs.nixlore.dev>
+In-Reply-To: <264456@nixpkgs.nixlore.dev>
+References: <264456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264483
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264456#pullrequestreview-1711471787
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3aece46d66661e5ac346560255f0229a897a5e26.
+Approved.
+
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64. `passthru.tests` pass, nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

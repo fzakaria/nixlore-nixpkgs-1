@@ -1,16 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sudo: fix `security.sudo.package`
-Date: Fri, 03 Nov 2023 10:26:42 +0000
-Message-ID: <263475.c1792191972@nixpkgs.nixlore.dev>
-In-Reply-To: <263475@nixpkgs.nixlore.dev>
-References: <263475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-23.05] imagemagick: 7.1.1-19 -> 7.1.1-21
+Date: Fri, 03 Nov 2023 10:43:19 +0000
+Message-ID: <263344.c1792217341@nixpkgs.nixlore.dev>
+In-Reply-To: <263344@nixpkgs.nixlore.dev>
+References: <263344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263475#issuecomment-1792191972
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263344#issuecomment-1792217341
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #265197
+> So, we revert again, at least on 23.05? I haven't noticed any mention of urgent or security fixes.
+
+I agree, this seems like the best approach for 23.05.
+
+I've not found any CVEs that seem to apply to ImageMagick 7.1.1-19, but would be great if someone could double check.

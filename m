@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuclei: 3.0.2 -> 3.0.3
-Date: Fri, 03 Nov 2023 21:48:41 +0000
-Message-ID: <265316.c1793142595@nixpkgs.nixlore.dev>
-In-Reply-To: <265316@nixpkgs.nixlore.dev>
-References: <265316@nixpkgs.nixlore.dev>
+Subject: Re: PySide2 Compatibility Issues in Python 3.11
+Date: Fri, 03 Nov 2023 21:54:22 +0000
+Message-ID: <265309.c1793146974@nixpkgs.nixlore.dev>
+In-Reply-To: <265309@nixpkgs.nixlore.dev>
+References: <265309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265316#issuecomment-1793142595
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265309#issuecomment-1793146974
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 265316` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- nuclei
+Yes, I agree that the issues are related. In fact, I've already left a comment on that issue 5 days ago. However, what prompted me to create a separate issue was the fact that my problem didn't stem from a specific package, but rather from the source in its entirety.

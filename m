@@ -1,42 +1,190 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.restructuredtext-lint: rename from restructuredtext_lint
-Date: Fri, 03 Nov 2023 16:42:36 +0000
-Message-ID: <265269@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.restructuredtext-lint: rename from restructuredtext_lint
+Date: Fri, 03 Nov 2023 16:42:37 +0000
+Message-ID: <265269.patch.c3b9db387be6@nixpkgs.nixlore.dev>
+In-Reply-To: <265269@nixpkgs.nixlore.dev>
+References: <265269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265269/commits/c3b9db387be6463aec6af669d7268443a0f0c0ba
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-part of #245383
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265269
-base-commit: 43cb6e39b22440ce64d4fc10dfacade5db991210
+ .../python-modules/doc8/default.nix           |  4 +--
+ .../recurring-ical-events/default.nix         |  4 +--
+ .../restructuredtext-lint/default.nix         | 31 +++++++++++++++++++
+ .../restructuredtext_lint/default.nix         | 30 ------------------
+ .../python-modules/x-wr-timezone/default.nix  |  4 +--
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 7 files changed, 39 insertions(+), 37 deletions(-)
+ create mode 100644 pkgs/development/python-modules/restructuredtext-lint/default.nix
+ delete mode 100644 pkgs/development/python-modules/restructuredtext_lint/default.nix
+
+diff --git a/pkgs/development/python-modules/doc8/default.nix b/pkgs/development/python-modules/doc8/default.nix
+index 8c687f583ad6..915918bc54b6 100644
+--- a/pkgs/development/python-modules/doc8/default.nix
++++ b/pkgs/development/python-modules/doc8/default.nix
+@@ -8,7 +8,7 @@
+ , pygments
+ , pytestCheckHook
+ , pythonOlder
+-, restructuredtext_lint
++, restructuredtext-lint
+ , setuptools-scm
+ , stevedore
+ , wheel
+@@ -48,7 +48,7 @@ buildPythonPackage rec {
+     docutils
+     chardet
+     stevedore
+-    restructuredtext_lint
++    restructuredtext-lint
+     pygments
+   ];
+ 
+diff --git a/pkgs/development/python-modules/recurring-ical-events/default.nix b/pkgs/development/python-modules/recurring-ical-events/default.nix
+index 8fcb212c702b..b6c20812d9cc 100644
+--- a/pkgs/development/python-modules/recurring-ical-events/default.nix
++++ b/pkgs/development/python-modules/recurring-ical-events/default.nix
+@@ -6,7 +6,7 @@
+ , python-dateutil
+ , x-wr-timezone
+ , pytestCheckHook
+-, restructuredtext_lint
++, restructuredtext-lint
+ , pygments
+ , tzdata
+ }:
+@@ -33,7 +33,7 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
+-    restructuredtext_lint
++    restructuredtext-lint
+     pygments
+     tzdata
+   ];
+diff --git a/pkgs/development/python-modules/restructuredtext-lint/default.nix b/pkgs/development/python-modules/restructuredtext-lint/default.nix
+new file mode 100644
+index 000000000000..6ee3ae697fa1
+--- /dev/null
++++ b/pkgs/development/python-modules/restructuredtext-lint/default.nix
+@@ -0,0 +1,31 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, docutils
++, nose
++, testtools
++}:
++
++buildPythonPackage rec {
++  pname = "restructuredtext-lint";
++  version = "1.4.0";
++
++  src = fetchPypi {
++    pname = "restructuredtext_lint";
++    inherit version;
++    hash = "sha256-GyNcDJIjQatsUwOQiS656S+QubdQRgY+BHys+w8FDEU=";
++  };
++
++  nativeCheckInputs = [ nose testtools ];
++  propagatedBuildInputs = [ docutils ];
++
++  checkPhase = ''
++    nosetests --nocapture
++  '';
++
++  meta = {
++    description = "reStructuredText linter";
++    homepage = "https://github.com/twolfson/restructuredtext-lint";
++    license = lib.licenses.unlicense;
++  };
++}
+diff --git a/pkgs/development/python-modules/restructuredtext_lint/default.nix b/pkgs/development/python-modules/restructuredtext_lint/default.nix
+deleted file mode 100644
+index ebb682a9c51f..000000000000
+--- a/pkgs/development/python-modules/restructuredtext_lint/default.nix
++++ /dev/null
+@@ -1,30 +0,0 @@
+-{ lib
+-, buildPythonPackage
+-, fetchPypi
+-, docutils
+-, nose
+-, testtools
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "restructuredtext_lint";
+-  version = "1.4.0";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-GyNcDJIjQatsUwOQiS656S+QubdQRgY+BHys+w8FDEU=";
+-  };
+-
+-  nativeCheckInputs = [ nose testtools ];
+-  propagatedBuildInputs = [ docutils ];
+-
+-  checkPhase = ''
+-    nosetests --nocapture
+-  '';
+-
+-  meta = {
+-    description = "reStructuredText linter";
+-    homepage = "https://github.com/twolfson/restructuredtext-lint";
+-    license = lib.licenses.unlicense;
+-  };
+-}
+diff --git a/pkgs/development/python-modules/x-wr-timezone/default.nix b/pkgs/development/python-modules/x-wr-timezone/default.nix
+index 3fe03d993564..3a9c78044fe8 100644
+--- a/pkgs/development/python-modules/x-wr-timezone/default.nix
++++ b/pkgs/development/python-modules/x-wr-timezone/default.nix
+@@ -4,7 +4,7 @@
+ , icalendar
+ , pytz
+ , pytestCheckHook
+-, restructuredtext_lint
++, restructuredtext-lint
+ , pygments
+ }:
+ 
+@@ -28,7 +28,7 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
+-    restructuredtext_lint
++    restructuredtext-lint
+     pygments
+   ];
+ 
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 00f517bc5788..326fb2412343 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -367,6 +367,7 @@ mapAliases ({
+   repeated_test = repeated-test; # added 2022-11-15
+   requests_oauthlib = requests-oauthlib; # added 2022-02-12
+   requests_toolbelt = requests-toolbelt; # added 2017-09-26
++  restructuredtext_lint = restructuredtext-lint; # added 2023-11-04
+   rig = throw "rig has been removed because it was pinned to python 2.7 and 3.5, failed to build and is otherwise unmaintained"; # added 2022-11-28
+   rl-coach = "rl-coach was removed because the project is discontinued and was archived by upstream"; # added 2023-05-03
+   roboschool = throw "roboschool is deprecated in favor of PyBullet and has been removed"; # added 2022-01-15
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 228cabf855d1..16c2d99cea73 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12224,7 +12224,7 @@ self: super: with self; {
+ 
+   restrictedpython = callPackage ../development/python-modules/restrictedpython { };
+ 
+-  restructuredtext_lint = callPackage ../development/python-modules/restructuredtext_lint { };
++  restructuredtext-lint = callPackage ../development/python-modules/restructuredtext-lint { };
+ 
+   restview = callPackage ../development/python-modules/restview { };
+ 

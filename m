@@ -1,15 +1,23 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: talosctl go vendor FOD fails to assemble with go 1.20, worked with 1.19
-Date: Fri, 03 Nov 2023 20:14:03 +0000
-Message-ID: <264127.c1793039273@nixpkgs.nixlore.dev>
-In-Reply-To: <264127@nixpkgs.nixlore.dev>
-References: <264127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] talosctl: pin golang
+Date: Fri, 03 Nov 2023 20:14:56 +0000
+Message-ID: <264136.rc1382159597@nixpkgs.nixlore.dev>
+In-Reply-To: <264136.patch.4396643abec3@nixpkgs.nixlore.dev>
+References: <264136@nixpkgs.nixlore.dev> <264136.patch.4396643abec3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264127#issuecomment-1793039273
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264136#discussion_r1382159597
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've reopened https://github.com/NixOS/nixpkgs/pull/264136
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -35668,7 +35668,7 @@ with pkgs;
+>  
+>    taizen = callPackage ../applications/misc/taizen { };
+>  
+> -  talosctl = callPackage ../applications/networking/cluster/talosctl { };
+> +  talosctl = callPackage ../applications/networking/cluster/talosctl { buildGoModule =  buildGo120Module; };
+
+Can you add this to a separate line?

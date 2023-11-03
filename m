@@ -1,15 +1,33 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PySide2 Compatibility Issues in Python 3.11
-Date: Fri, 03 Nov 2023 21:54:22 +0000
-Message-ID: <265309.c1793146974@nixpkgs.nixlore.dev>
-In-Reply-To: <265309@nixpkgs.nixlore.dev>
-References: <265309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sfml: fix build with clang 16
+Date: Fri, 03 Nov 2023 21:55:01 +0000
+Message-ID: <265293.c1793147438@nixpkgs.nixlore.dev>
+In-Reply-To: <265293@nixpkgs.nixlore.dev>
+References: <265293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265309#issuecomment-1793146974
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265293#issuecomment-1793147438
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I agree that the issues are related. In fact, I've already left a comment on that issue 5 days ago. However, what prompted me to create a separate issue was the fact that my problem didn't stem from a specific package, but rather from the source in its entirety.
+Result of `nixpkgs-review pr 265293` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages marked as broken and skipped:
+
+- dolphin-emu-primehack
+- libretro.dolphin
+- openrw
+- retroarchFull
+
+  8 packages built:
+
+- antsimulator
+- cutecapture
+- dolphin-emu
+- python310Packages.nocturne
+- python310Packages.nocturne.dist
+- python311Packages.nocturne
+- python311Packages.nocturne.dist
+- sfml

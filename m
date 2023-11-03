@@ -1,17 +1,17 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "vgskye" <vgskye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] vesktop: 0.4.2 -> 0.4.3
-Date: Fri, 03 Nov 2023 13:31:07 +0000
-Message-ID: <265104.c1792441751@nixpkgs.nixlore.dev>
+Date: Fri, 03 Nov 2023 13:32:48 +0000
+Message-ID: <265104.r1712687846@nixpkgs.nixlore.dev>
 In-Reply-To: <265104@nixpkgs.nixlore.dev>
 References: <265104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265104#issuecomment-1792441751
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265104#pullrequestreview-1712687846
+X-GitHub-Login: vgskye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git is hard (sorry for any accidental pings)... Anyway, it should be rebased and ready to merge
+Changes requested.
 
-Cc @vgskye @Scrumplex @getchoo
+uhhh, random formatting changes? did you use nixpkgs-fmt or some other thing? I think nixpkgs-fmt was what me and other maintainers used

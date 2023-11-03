@@ -1,17 +1,25 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fdroidserver: 2.2.1 -> unstable-2023-10-23
-Date: Fri, 03 Nov 2023 08:57:22 +0000
-Message-ID: <265167.c1792072874@nixpkgs.nixlore.dev>
-In-Reply-To: <265167@nixpkgs.nixlore.dev>
-References: <265167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osv-scanner: 1.4.1 -> 1.4.3
+Date: Fri, 03 Nov 2023 08:57:27 +0000
+Message-ID: <265137.r1712086040@nixpkgs.nixlore.dev>
+In-Reply-To: <265137@nixpkgs.nixlore.dev>
+References: <265137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265167#issuecomment-1792072874
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265137#pullrequestreview-1712086040
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not aware of the policy, I've seen it happen for packages that haven't been "released" in more than a year.
+Approved.
 
-may I suggest, if there is a need to run version other than what is latest release, file an issue upstream about making a new release.
+Functional testing looks good.
+
+Result of `nixpkgs-review pr 265137` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- osv-scanner
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

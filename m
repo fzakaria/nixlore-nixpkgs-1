@@ -1,36 +1,17 @@
-From: "IogaMaster" <iogamastercode@gmail.com>
+From: "lilyball" <lilyball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnupg: 2.4.1 -> 2.4.3
-Date: Fri, 03 Nov 2023 17:46:39 +0000
-Message-ID: <265286.patch.9ca86ffff183@nixpkgs.nixlore.dev>
-In-Reply-To: <265286@nixpkgs.nixlore.dev>
-References: <265286@nixpkgs.nixlore.dev>
+Subject: Re: GCC stdenv broken when cross-compiling to same system and `depsBuildBuild` contains `buildPackages.stdenv.cc`
+Date: Fri, 03 Nov 2023 17:48:20 +0000
+Message-ID: <265121.c1792880709@nixpkgs.nixlore.dev>
+In-Reply-To: <265121@nixpkgs.nixlore.dev>
+References: <265121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265286/commits/9ca86ffff183d5ae716818a5e7b2a1b31a753b2e
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265121#issuecomment-1792880709
+X-GitHub-Login: lilyball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/gnupg/24.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Actually I think I overcomplicated it. Using `depsBuildBuild = [ stdenv ]` will get `pkgsBuildBuild.stdenv`, which is indeed incorrect as it has the wrong target platform, but these derivations just want the compiler so the platforms attached to the stdenv don't really matter as long as the compiler is correct. `buildPackages.stdenv.cc` == `pkgsBuildBuild.gcc` (absent overrides), and `pkgsBuildBuild.stdenv.cc` should also end up as the same compiler as `pkgsBuildBuild.buildPackages == pkgsBuildBuild`.
 
-diff --git a/pkgs/tools/security/gnupg/24.nix b/pkgs/tools/security/gnupg/24.nix
-index 2f5c6e2ce428..5a175c13d0e2 100644
---- a/pkgs/tools/security/gnupg/24.nix
-+++ b/pkgs/tools/security/gnupg/24.nix
-@@ -13,11 +13,11 @@ assert guiSupport -> enableMinimal == false;
- 
- stdenv.mkDerivation rec {
-   pname = "gnupg";
--  version = "2.4.1";
-+  version = "2.4.3";
- 
-   src = fetchurl {
-     url = "mirror://gnupg/gnupg/${pname}-${version}.tar.bz2";
--    hash = "sha256-drceWutEO/2RDOnLyCgbYXyDQWh6+2e65FWHeXK1neg=";
-+    hash = "sha256-onGubXMvb02AwlitnuiN2clMj9wzw+RTKMTXwSa9IZ0=";
-   };
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
+All that said, changing the dependency from the compiler to all of `stdenv` is a bit surprising as we don't want any of the rest of the standard build tools, just the compiler. Also, does it even *work*? `stdenv` provides the build tools by manipulating `PATH` inside of the `setup` script. Merely depending on `stdenv` shouldn't actually do anything useful.

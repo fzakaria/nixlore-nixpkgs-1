@@ -1,19 +1,16 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renderdoc: fix build failing due to pyside2 requiring python <3.11
-Date: Fri, 03 Nov 2023 18:38:02 +0000
-Message-ID: <263547.c1792951060@nixpkgs.nixlore.dev>
-In-Reply-To: <263547@nixpkgs.nixlore.dev>
-References: <263547@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_nodejs=5F18_18.18.0_=E2=86=92_18.18.2?=
+Date: Fri, 03 Nov 2023 20:54:30 +0000
+Message-ID: <263205.c1793084062@nixpkgs.nixlore.dev>
+In-Reply-To: <263205@nixpkgs.nixlore.dev>
+References: <263205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263547#issuecomment-1792951060
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263205#issuecomment-1793084062
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Upstream doesn't intend to add python 3.11 support to pyside2.
-
-They actually added support in 5.15.11 earlier this month according to the release notes and Qt PySide issue tracker
-
-Does this package work with #263599 which relaxes the Python 3.10 requirement on `python3Packages.pyside2`?
+This has been part of unstable for 3 weeks.
+https://github.com/NixOS/nixpkgs/commit/bf85265bb302cdfe137e06bb207cb63aaaa726e8

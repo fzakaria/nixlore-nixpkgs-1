@@ -1,15 +1,17 @@
-From: "IogaMaster" <IogaMaster@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] logseq: 0.9.19 -> 0.9.20
-Date: Fri, 03 Nov 2023 21:59:17 +0000
-Message-ID: <264884.closed.1699048757@nixpkgs.nixlore.dev>
-In-Reply-To: <264884@nixpkgs.nixlore.dev>
-References: <264884@nixpkgs.nixlore.dev>
+Subject: Re: "Invalid URL" when updating channels on current nixos-unstable
+Date: Fri, 03 Nov 2023 22:52:24 +0000
+Message-ID: <264852.c1793212470@nixpkgs.nixlore.dev>
+In-Reply-To: <264852@nixpkgs.nixlore.dev>
+References: <264852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264884
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264852#issuecomment-1793212470
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/empty-channel-added-automatically-breaks-update/34997/2

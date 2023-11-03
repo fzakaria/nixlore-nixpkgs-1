@@ -1,22 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wireguard peer fails to connect after upgrade from 23.05 ot 23.11 ( unstable )
-Date: Thu, 02 Nov 2023 20:59:40 +0000
-Message-ID: <264076.c1791530216@nixpkgs.nixlore.dev>
-In-Reply-To: <264076@nixpkgs.nixlore.dev>
-References: <264076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] airlift: init at 0.3.0
+Date: Fri, 03 Nov 2023 04:39:43 +0000
+Message-ID: <264166.r1711822987@nixpkgs.nixlore.dev>
+In-Reply-To: <264166@nixpkgs.nixlore.dev>
+References: <264166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264076#issuecomment-1791530216
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264166#pullrequestreview-1711822987
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks, yeah I already have both of those options enabled without success:
-> 
-> ```
-> persistentKeepalive = 25;
-> dynamicEndpointRefreshRestartSeconds = 5;
-> ```
+Approved.
 
-Did you also try dynamicEndpointRefreshSeconds (without the "Restart" part)? (I don't think there will be any loop/retry without that one.)
+LGTM, thanks.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

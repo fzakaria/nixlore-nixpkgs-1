@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Scons: refactor
-Date: Fri, 03 Nov 2023 16:29:35 +0000
-Message-ID: <264057.c1792760966@nixpkgs.nixlore.dev>
+Date: Fri, 03 Nov 2023 16:29:50 +0000
+Message-ID: <264057.c1792762050@nixpkgs.nixlore.dev>
 In-Reply-To: <264057@nixpkgs.nixlore.dev>
 References: <264057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264057#issuecomment-1792760966
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264057#issuecomment-1792762050
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Proposed the removal as https://github.com/NixOS/nixpkgs/pull/265262
+It should be removed, indeed.

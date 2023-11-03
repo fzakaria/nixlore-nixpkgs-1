@@ -1,52 +1,40 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "zzzsyyy" <zzzsyyy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_ocamlPackages.lablgl:_1.06_=E2=86=92_1.07?=
-Date: Fri, 03 Nov 2023 08:31:54 +0000
-Message-ID: <265180.patch.84455783c152@nixpkgs.nixlore.dev>
-In-Reply-To: <265180@nixpkgs.nixlore.dev>
-References: <265180@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2023-11-02
+Date: Fri, 03 Nov 2023 08:38:56 +0000
+Message-ID: <265181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265180/commits/84455783c152be009ed6038fc684bcb27d0a1bee
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265181
+X-GitHub-Login: zzzsyyy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/lablgl/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/ocaml-modules/lablgl/default.nix b/pkgs/development/ocaml-modules/lablgl/default.nix
-index cb885b7b069c..abe1649e0094 100644
---- a/pkgs/development/ocaml-modules/lablgl/default.nix
-+++ b/pkgs/development/ocaml-modules/lablgl/default.nix
-@@ -1,24 +1,24 @@
--{ lib, stdenv, fetchFromGitHub, ocaml, findlib, libGLU, libGL, freeglut, darwin } :
-+{ lib, stdenv, fetchFromGitHub, ocaml, findlib, libGLU, libGL, freeglut, camlp-streams, darwin } :
- 
--if lib.versionOlder ocaml.version "4.03"
-+if lib.versionOlder ocaml.version "4.06"
- then throw "lablgl is not available for OCaml ${ocaml.version}"
- else
- 
- stdenv.mkDerivation rec {
-   pname = "ocaml${ocaml.version}-lablgl";
--  version = "1.06";
-+  version = "1.07";
- 
-   src = fetchFromGitHub {
-     owner = "garrigue";
-     repo = "lablgl";
-     rev = "v${version}";
--    sha256 = "sha256:141kc816iv59z96738i3vn9m9iw9g2zhi45hk4cchpwd99ar5l6k";
-+    hash = "sha256-GiQKHMn5zHyvDrA2ve12X5YTm3/RZp8tukIqifgVaW4=";
-   };
- 
-   strictDeps = true;
- 
-   nativeBuildInputs = [ ocaml findlib ];
--  buildInputs = [ freeglut ];
-+  buildInputs = [ freeglut camlp-streams ];
-   propagatedBuildInputs = [
-     libGLU
-     libGL
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265181
+base-commit: 9ac60d31c0fa0bb2bbd7d166c4eaf19e9ba8db35

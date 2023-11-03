@@ -1,15 +1,25 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] deltachat-desktop: 1.40.4 -> unstable-2023-11-02 (security)
-Date: Fri, 03 Nov 2023 16:31:11 +0000
-Message-ID: <265024.c1792767001@nixpkgs.nixlore.dev>
-In-Reply-To: <265024@nixpkgs.nixlore.dev>
-References: <265024@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.eio:_0.12_=E2=86=92_0.13?=
+Date: Fri, 03 Nov 2023 16:36:48 +0000
+Message-ID: <265029.rc1381960730@nixpkgs.nixlore.dev>
+In-Reply-To: <265029.rc1381193006@nixpkgs.nixlore.dev>
+References: <265029@nixpkgs.nixlore.dev> <265029.rc1381193006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265024#issuecomment-1792767001
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265029#discussion_r1381960730
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's okay to merge the deltachat-desktop bump relatively fast but not with the wrong commit message that I pointed out and not at the same time as plenty of other nontrivial changes. I'll revert now.
+> diff --git a/pkgs/development/ocaml-modules/eio/default.nix b/pkgs/development/ocaml-modules/eio/default.nix
+> @@ -18,14 +18,14 @@
+>  
+>  buildDunePackage rec {
+>    pname = "eio";
+> -  version = "0.12";
+> +  version = "0.13";
+>  
+>    minimalOCamlVersion = "5.0";
+
+ouch

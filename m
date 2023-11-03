@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] netbird: 0.24.0 -> 0.24.2
-Date: Fri, 03 Nov 2023 06:50:07 +0000
-Message-ID: <265098.merged.1698994207@nixpkgs.nixlore.dev>
-In-Reply-To: <265098@nixpkgs.nixlore.dev>
-References: <265098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php81Packages.phpcbf: 3.7.1 -> 3.7.2
+Date: Fri, 03 Nov 2023 06:52:59 +0000
+Message-ID: <265156.merged.1698994379@nixpkgs.nixlore.dev>
+In-Reply-To: <265156@nixpkgs.nixlore.dev>
+References: <265156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265098
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265156
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 9f963037249d8c4c1ef932b73e24e2ba7b4b876f.
+Merged into master as 4bfe98b5d7c8ddd4ca1c137993b52c485ee0307a.

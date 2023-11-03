@@ -1,45 +1,34 @@
 From: "Yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] gitlab-container-registry: 3.84.0 -> 3.85.0
-Date: Fri, 03 Nov 2023 14:50:12 +0000
-Message-ID: <265242.patch.b11fb79a0da2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] gitlab: fix Puma low-level error handler location
+Date: Fri, 03 Nov 2023 14:50:13 +0000
+Message-ID: <265242.patch.b8c29e30e4f9@nixpkgs.nixlore.dev>
 In-Reply-To: <265242@nixpkgs.nixlore.dev>
 References: <265242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265242/commits/b11fb79a0da2d46660eadf8444d7ba99a48438fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265242/commits/b8c29e30e4f98dfcca03ac4dd6cc37b8827c2d88
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/gitlab-org/container-registry/-/blob/v3.85.0-gitlab/CHANGELOG.md
-(cherry picked from commit a94455a9d5eac09c1ddb65e745829e2129febd2a)
----
- .../gitlab/gitlab-container-registry/default.nix            | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This replaces the hard-coded location to the Puma error handler class.
 
-diff --git a/pkgs/applications/version-management/gitlab/gitlab-container-registry/default.nix b/pkgs/applications/version-management/gitlab/gitlab-container-registry/default.nix
-index 0cac9f890e78..6bc09d2e01b6 100644
---- a/pkgs/applications/version-management/gitlab/gitlab-container-registry/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitlab-container-registry/default.nix
-@@ -2,17 +2,17 @@
+https://gitlab.com/gitlab-org/gitlab/-/commit/80b76a16e06bebba149d4acdbe63cbbe0990a853#3ba20e58c18cc81aa8a5277f3be1d45ab5100691_88_84
+(cherry picked from commit b0fe7bb4d6a87bcfed68fd0e8dd591024c7cc145)
+---
+ pkgs/applications/version-management/gitlab/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/version-management/gitlab/default.nix b/pkgs/applications/version-management/gitlab/default.nix
+index 222a5734acfe..71d85c25904a 100644
+--- a/pkgs/applications/version-management/gitlab/default.nix
++++ b/pkgs/applications/version-management/gitlab/default.nix
+@@ -160,6 +160,7 @@ stdenv.mkDerivation {
+     ${replace}/bin/replace-literal -f -r -e '../../lib' "$out/share/gitlab/lib" config
+     ${replace}/bin/replace-literal -f -r -e '../lib' "$out/share/gitlab/lib" config
+     ${replace}/bin/replace-literal -f -r -e "require_relative 'application'" "require_relative '$out/share/gitlab/config/application'" config
++    ${replace}/bin/replace-literal -f -r -e 'require_relative "/home/git/gitlab/lib/gitlab/puma/error_handler"' "require_relative '$out/share/gitlab/lib/gitlab/puma/error_handler'" config
+   '';
  
- buildGoModule rec {
-   pname = "gitlab-container-registry";
--  version = "3.84.0";
-+  version = "3.85.0";
-   rev = "v${version}-gitlab";
- 
-   src = fetchFromGitLab {
-     owner = "gitlab-org";
-     repo = "container-registry";
-     inherit rev;
--    sha256 = "sha256-VdLovX3/y0fME74YlpPxjNPAwFpr1urAHJYO24VJ4AE=";
-+    sha256 = "sha256-F20f1qDsI+moBAL+Tpx5AALgOi0vTH7hZ5RIvRMwY1s=";
-   };
- 
--  vendorHash = "sha256-ZFQixOgcB8GqgZPIbjMJEYOlg9cD+wAMZF7mwWaNSXI=";
-+  vendorHash = "sha256-JWuSJD2Mi0om9vA6+mYbArfr2lmGlRua6IM0DhDzSBk=";
- 
-   patches = [
-     ./Disable-inmemory-storage-driver-test.patch
+   buildPhase = ''

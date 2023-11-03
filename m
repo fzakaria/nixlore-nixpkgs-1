@@ -1,50 +1,56 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python311Packages.xdoctest: init at 1.1.2
-Date: Fri, 03 Nov 2023 16:11:01 +0000
-Message-ID: <265256.patch.bcfad0b5b2a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python311Packages.ubelt: init at 1.3.4
+Date: Fri, 03 Nov 2023 16:11:02 +0000
+Message-ID: <265256.patch.1115e9fcf30b@nixpkgs.nixlore.dev>
 In-Reply-To: <265256@nixpkgs.nixlore.dev>
 References: <265256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265256/commits/bcfad0b5b2a62854d5ed8a8ac80059ded5a7020b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265256/commits/1115e9fcf30be1a843e863b7446020ca31fac15b
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/xdoctest/default.nix       | 48 +++++++++++++++++++
+ .../python-modules/ubelt/default.nix          | 70 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/xdoctest/default.nix
+ 2 files changed, 72 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ubelt/default.nix
 
-diff --git a/pkgs/development/python-modules/xdoctest/default.nix b/pkgs/development/python-modules/xdoctest/default.nix
+diff --git a/pkgs/development/python-modules/ubelt/default.nix b/pkgs/development/python-modules/ubelt/default.nix
 new file mode 100644
-index 000000000000..357e605d8534
+index 000000000000..a85be00ddf79
 --- /dev/null
-+++ b/pkgs/development/python-modules/xdoctest/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/development/python-modules/ubelt/default.nix
+@@ -0,0 +1,70 @@
 +{ lib
++, stdenv
 +, buildPythonPackage
 +, fetchFromGitHub
 +, pythonOlder
 +, setuptools
 +, wheel
++, numpy
++, python-dateutil
++, xxhash
 +, pytestCheckHook
++, requests
++, xdoctest
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "xdoctest";
-+  version = "1.1.2";
++  pname = "ubelt";
++  version = "1.3.4";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.6";
 +
 +  src = fetchFromGitHub {
 +    owner = "Erotemic";
-+    repo = "xdoctest";
++    repo = "ubelt";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-yTu5ldr9TkpYRP8hjgUPpexBVLjaK2gfPvISjMJLY74=";
++    hash = "sha256-pvCmmdPRLupMUCiOvfa+JTX8NPFZ/UcXSPEaaDG3eTk=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -52,36 +58,52 @@ index 000000000000..357e605d8534
 +    wheel
 +  ];
 +
++  passthru.optional-dependencies = {
++    optional = [
++      numpy
++      python-dateutil
++      xxhash
++    ];
++  };
++
 +  nativeCheckInputs = [
 +    pytestCheckHook
++    requests
++    xdoctest
 +  ];
 +
 +  preCheck = ''
 +    export HOME=$TMPDIR
-+    export PATH=$out/bin:$PATH
 +  '';
 +
-+  pythonImportsCheck = [ "xdoctest" ];
++  disabledTests = lib.optionals stdenv.isDarwin [
++    # fail due to sandbox environment
++    "CacheStamp.expired"
++    "userhome"
++  ];
++
++  pythonImportsCheck = [ "ubelt" ];
++
++  __darwinAllowLocalNetworking = true;
 +
 +  meta = with lib; {
-+    description = "A rewrite of Python's builtin doctest module (with pytest plugin integration) with AST instead of REGEX";
-+    homepage = "https://github.com/Erotemic/xdoctest";
-+    changelog = "https://github.com/Erotemic/xdoctest/blob/${src.rev}/CHANGELOG.md";
++    description = "A Python utility library with a stdlib like feel and extra batteries. Paths, Progress, Dicts, Downloads, Caching, Hashing: ubelt makes it easy";
++    homepage = "https://github.com/Erotemic/ubelt";
++    changelog = "https://github.com/Erotemic/ubelt/blob/${src.rev}/CHANGELOG.md";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ natsukium ];
-+    mainProgram = "xdoctest";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 64b2d5c2ead0..648c30e1840a 100644
+index 648c30e1840a..ce6c4e500a42 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -15765,6 +15765,8 @@ self: super: with self; {
+@@ -15135,6 +15135,8 @@ self: super: with self; {
  
-   xdis = callPackage ../development/python-modules/xdis { };
+   uasiren = callPackage ../development/python-modules/uasiren { };
  
-+  xdoctest = callPackage ../development/python-modules/xdoctest { };
++  ubelt = callPackage ../development/python-modules/ubelt { };
 +
-   xdot = callPackage ../development/python-modules/xdot {
-     inherit (pkgs) graphviz;
-   };
+   uc-micro-py = callPackage ../development/python-modules/uc-micro-py { };
+ 
+   ucsmsdk = callPackage ../development/python-modules/ucsmsdk { };

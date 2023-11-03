@@ -1,43 +1,39 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] whitesur-kde: unstable-2023-08-15 -> unstable-2023-10-06
-Date: Fri, 03 Nov 2023 19:14:46 +0000
-Message-ID: <265297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] whitesur-kde: unstable-2023-08-15 -> unstable-2023-10-06
+Date: Fri, 03 Nov 2023 19:14:47 +0000
+Message-ID: <265297.patch.2edb7f2edbe1@nixpkgs.nixlore.dev>
+In-Reply-To: <265297@nixpkgs.nixlore.dev>
+References: <265297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265297/commits/2edb7f2edbe1d843ffc706ed49b9bb9e6a6dad28
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Update version
-- Propagate sddm theme dependencies to user env
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265297
-base-commit: 85b95811a8e7e09f4b541bb25bfd7f68657a9d1a
+ pkgs/data/themes/whitesur-kde/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/data/themes/whitesur-kde/default.nix b/pkgs/data/themes/whitesur-kde/default.nix
+index 2e98b4165c07..e392e4286b66 100644
+--- a/pkgs/data/themes/whitesur-kde/default.nix
++++ b/pkgs/data/themes/whitesur-kde/default.nix
+@@ -6,13 +6,13 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "whitesur-kde";
+-  version = "unstable-2023-08-15";
++  version = "unstable-2023-10-06";
+ 
+   src = fetchFromGitHub {
+     owner = "vinceliuice";
+     repo = finalAttrs.pname;
+-    rev = "d50bc20b2b78705bb9856204066affb763fa8a35";
+-    hash = "sha256-oG6QT4VQpBznM+gvzdiY4CldOwdHcBeHlbvlc52eFuU=";
++    rev = "2b4bcc76168bd8a4a7601188e177fa0ab485cdc8";
++    hash = "sha256-+Iooj8a7zfLhEWnjLEVoe/ebD9Vew5HZdz0wpWVZxA8=";
+   };
+ 
+   postPatch = ''

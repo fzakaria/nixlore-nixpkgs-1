@@ -1,19 +1,15 @@
 From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] talosctl: pin golang
-Date: Fri, 03 Nov 2023 20:13:18 +0000
-Message-ID: <264136.c1793037809@nixpkgs.nixlore.dev>
-In-Reply-To: <264136@nixpkgs.nixlore.dev>
-References: <264136@nixpkgs.nixlore.dev>
+Subject: Re: talosctl go vendor FOD fails to assemble with go 1.20, worked with 1.19
+Date: Fri, 03 Nov 2023 20:14:03 +0000
+Message-ID: <264127.c1793039273@nixpkgs.nixlore.dev>
+In-Reply-To: <264127@nixpkgs.nixlore.dev>
+References: <264127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264136#issuecomment-1793037809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264127#issuecomment-1793039273
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks like what we failed to do last time is check vendored modules
-
-with go 1.21 modules content is not "stable"
-
-nix-build -A talosctl.goModules --check
+I've reopened https://github.com/NixOS/nixpkgs/pull/264136

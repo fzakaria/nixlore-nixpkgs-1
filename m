@@ -1,42 +1,36 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [staging-next] Assorted build fixes
-Date: Fri, 03 Nov 2023 04:22:52 +0000
-Message-ID: <265144@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gnustep.base: 1.28.0 -> 1.29.0
+Date: Fri, 03 Nov 2023 04:22:53 +0000
+Message-ID: <265144.patch.7ad8b0552a9e@nixpkgs.nixlore.dev>
+In-Reply-To: <265144@nixpkgs.nixlore.dev>
+References: <265144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265144/commits/7ad8b0552a9e2330335e4b8cfd51eea1c30aa8ff
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updates to make the big remaining Linux blockers build again.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes build on staging-next.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265144
-base-commit: cbec6b85a3ad3071e1fc2d7057671f73c59e2138
+ pkgs/desktops/gnustep/base/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/gnustep/base/default.nix b/pkgs/desktops/gnustep/base/default.nix
+index faf44e50e0fc..500e31f0d36a 100644
+--- a/pkgs/desktops/gnustep/base/default.nix
++++ b/pkgs/desktops/gnustep/base/default.nix
+@@ -14,10 +14,10 @@
+ }:
+ gsmakeDerivation rec {
+   pname = "gnustep-base";
+-  version = "1.28.0";
++  version = "1.29.0";
+   src = fetchzip {
+     url = "ftp://ftp.gnustep.org/pub/gnustep/core/${pname}-${version}.tar.gz";
+-    sha256 = "05vjz19v1w7yb7hm8qrc41bqh6xd8in7sgg2p0h1vldyyaa5sh90";
++    hash = "sha256-4fjdsLBsYEDxLOFrq17dKii2sLKvOaFCu0cw3qQtM5U=";
+   };
+   outputs = [ "out" "dev" "lib" ];
+   nativeBuildInputs = [ pkg-config ];

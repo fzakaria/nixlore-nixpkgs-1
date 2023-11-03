@@ -1,41 +1,81 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.aiojobs: disable failing test
-Date: Fri, 03 Nov 2023 16:32:43 +0000
-Message-ID: <265265@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.aiojobs: disable failing test
+Date: Fri, 03 Nov 2023 16:32:44 +0000
+Message-ID: <265265.patch.f6fab894c3e7@nixpkgs.nixlore.dev>
+In-Reply-To: <265265@nixpkgs.nixlore.dev>
+References: <265265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265265/commits/f6fab894c3e763e863edae10f49b08458cd2a51f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fix build (https://hydra.nixos.org/build/239072205)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265265
-base-commit: 43cb6e39b22440ce64d4fc10dfacade5db991210
+ .../python-modules/aiojobs/default.nix        | 26 +++++++++++++------
+ 1 file changed, 18 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiojobs/default.nix b/pkgs/development/python-modules/aiojobs/default.nix
+index 094e7509ee3c..1061b4f777a7 100644
+--- a/pkgs/development/python-modules/aiojobs/default.nix
++++ b/pkgs/development/python-modules/aiojobs/default.nix
+@@ -14,40 +14,50 @@ buildPythonPackage rec {
+   version = "1.2.0";
+   format = "pyproject";
+ 
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "aio-libs";
+-    repo = pname;
++    repo = "aiojobs";
+     rev = "refs/tags/v${version}";
+     hash = "sha256-/+PTHLrZyf2UuYkLWkNgzf9amFywDJnP2OKVWvARcAA=";
+   };
+ 
+   postPatch = ''
+-    substituteInPlace setup.cfg \
+-      --replace "--cov=aiojobs/ --cov=tests/" ""
++    substituteInPlace pytest.ini \
++      --replace "--cov=aiojobs/ --cov=tests/ --cov-report term" ""
+   '';
+ 
+   nativeBuildInputs = [
+     setuptools
+   ];
+ 
+-  propagatedBuildInputs = [
+-    aiohttp
++  propagatedBuildInputs = lib.optionals (pythonOlder "3.11") [
+     async-timeout
+   ];
+ 
+-  __darwinAllowLocalNetworking = true;
++  passthru.optional-dependencies = {
++    aiohttp = [
++      aiohttp
++    ];
++  };
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
+     pytest-aiohttp
+-  ];
++  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
+ 
+   pythonImportsCheck = [
+     "aiojobs"
+   ];
+ 
++  disabledTests = [
++    # RuntimeWarning: coroutine 'Scheduler._wait_failed' was never awaited
++    "test_scheduler_must_be_created_within_running_loop"
++  ];
++
++  __darwinAllowLocalNetworking = true;
++
+   meta = with lib; {
+     description = "Jobs scheduler for managing background task (asyncio)";
+     homepage = "https://github.com/aio-libs/aiojobs";

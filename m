@@ -1,30 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mitmproxy: 9.0.1 -> 10.1.1
-Date: Fri, 03 Nov 2023 08:55:07 +0000
-Message-ID: <264207.c1792070380@nixpkgs.nixlore.dev>
-In-Reply-To: <264207@nixpkgs.nixlore.dev>
-References: <264207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/archi: init smoke tests for Archi
+Date: Fri, 03 Nov 2023 10:30:20 +0000
+Message-ID: <264480.rc1381459067@nixpkgs.nixlore.dev>
+In-Reply-To: <264480.patch.00d475e53c98@nixpkgs.nixlore.dev>
+References: <264480@nixpkgs.nixlore.dev> <264480.patch.00d475e53c98@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264207#issuecomment-1792070380
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264480#discussion_r1381459067
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 264207` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/misc/archi/default.nix b/pkgs/tools/misc/archi/default.nix
+> @@ -7,6 +7,8 @@
+>  , libsecret
+>  , webkitgtk
+>  , wrapGAppsHook
+> +, archi
 
-  12 packages built:
-
-- mitmproxy (python311Packages.mitmproxy)
-- mitmproxy.dist (python311Packages.mitmproxy.dist)
-- mitmproxy2swagger
-- mitmproxy2swagger.dist
-- python310Packages.mitmproxy
-- python310Packages.mitmproxy-rs
-- python310Packages.mitmproxy-rs.dist
-- python310Packages.mitmproxy.dist
-- python311Packages.mitmproxy-rs
-- python311Packages.mitmproxy-rs.dist
-- wapiti
-- wapiti.dist
+This isn't necessary and in fact will infrec if actually accessed.

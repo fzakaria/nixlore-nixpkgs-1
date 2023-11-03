@@ -1,42 +1,72 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python311Packages.tinygrad: init at 0.7.0
-Date: Fri, 03 Nov 2023 12:28:48 +0000
-Message-ID: <265216@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python311Packages.tinygrad: init at 0.7.0
+Date: Fri, 03 Nov 2023 12:28:49 +0000
+Message-ID: <265216.patch.8469b9e3ede7@nixpkgs.nixlore.dev>
+In-Reply-To: <265216@nixpkgs.nixlore.dev>
+References: <265216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265216/commits/8469b9e3ede71c764fc44e9f0ba2bfe781f731d4
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Initialises the tinygrad ml framework in nixpkgs
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265216
-base-commit: 5632ccb7f5d6e594d01070096d8742a0f8e78d40
+ .../python-modules/tinygrad/default.nix       | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tinygrad/default.nix
+
+diff --git a/pkgs/development/python-modules/tinygrad/default.nix b/pkgs/development/python-modules/tinygrad/default.nix
+new file mode 100644
+index 000000000000..ebcdedaf8085
+--- /dev/null
++++ b/pkgs/development/python-modules/tinygrad/default.nix
+@@ -0,0 +1,33 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, setuptools
++, wheel
++}:
++
++buildPythonPackage rec {
++  pname = "tinygrad";
++  version = "0.7.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "tinygrad";
++    repo = "tinygrad";
++    rev = "v${version}";
++    hash = "sha256-lXpMqG8yNYkYZ0LZh5ERYCViELTauwiijDRAmQZIfQI=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++    wheel
++  ];
++
++  pythonImportsCheck = [ "tinygrad" ];
++
++  meta = with lib; {
++    description = "You like pytorch? You like micrograd? You love tinygrad";
++    homepage = "https://github.com/tinygrad/tinygrad";
++    license = licenses.mit;
++    maintainers = with maintainers; [ matthewcroughan ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 228cabf855d1..7eba6255cdef 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13985,6 +13985,8 @@ self: super: with self; {
+ 
+   tinydb = callPackage ../development/python-modules/tinydb { };
+ 
++  tinygrad = callPackage ../development/python-modules/tinygrad { };
++
+   tinyobjloader-py = callPackage ../development/python-modules/tinyobjloader-py { };
+ 
+   tinyrecord = callPackage ../development/python-modules/tinyrecord { };

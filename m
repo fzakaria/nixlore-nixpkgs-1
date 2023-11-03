@@ -1,27 +1,40 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "spirv-llvm-translator: move spirv-tools to nativeBuildInputs"
-Date: Fri, 03 Nov 2023 00:06:33 +0000
-Message-ID: <265107.rc1380907668@nixpkgs.nixlore.dev>
-In-Reply-To: <265107.rc1380886480@nixpkgs.nixlore.dev>
-References: <265107@nixpkgs.nixlore.dev> <265107.rc1380886480@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.django_5: 5.0a1 -> 5.0b1
+Date: Fri, 03 Nov 2023 00:22:17 +0000
+Message-ID: <265117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265107#discussion_r1380907668
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265117
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/spirv-llvm-translator/default.nix b/pkgs/development/compilers/spirv-llvm-translator/default.nix
-> @@ -55,10 +55,10 @@ stdenv.mkDerivation {
-> [...]
->    ];
->  
-> -  nativeBuildInputs = [ pkg-config cmake spirv-tools ]
-> +  nativeBuildInputs = [ pkg-config cmake ]
->      ++ (if isROCm then [ llvm ] else [ llvm.dev ]);
->  
-> -  buildInputs = [ spirv-headers ]
-> +  buildInputs = [ spirv-headers spirv-tools ]
+## Description of changes
 
-I don't think that'll actually do anything, because (ugh, CMake) it just uses a single pkg-config invocation to find spirv-tools.  (If we hacked around that to remove it from the pkg-config search path, we could possibly get CMake to find the two different CMake modules in different places, but as I said in the PR body, I don't think there'd be any actual gain from that.)
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265117
+base-commit: e850fc4f8fb70fae6fa46373b3dd0bf6cfce2848

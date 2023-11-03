@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php81Extensions.phalcon: 5.3.1 -> 5.4.0
-Date: Fri, 03 Nov 2023 05:41:41 +0000
-Message-ID: <265152.patch.4b9a9938525c@nixpkgs.nixlore.dev>
-In-Reply-To: <265152@nixpkgs.nixlore.dev>
-References: <265152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua-rtoml: init 0.2
+Date: Fri, 03 Nov 2023 05:45:33 +0000
+Message-ID: <265067.c1791919890@nixpkgs.nixlore.dev>
+In-Reply-To: <265067@nixpkgs.nixlore.dev>
+References: <265067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265152/commits/4b9a9938525ca9e57696d3a15c5b79e979feb75e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265067#issuecomment-1791919890
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/phalcon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+hey @mrcjkb https://github.com/scr1pt0r/lua-rtoml is private or it is deleted, I've fetched the sources from luarocks and created my fork with minor changes, see https://github.com/lblasc/lua-rtoml
 
-diff --git a/pkgs/development/php-packages/phalcon/default.nix b/pkgs/development/php-packages/phalcon/default.nix
-index cbd689b136b9..87ea30233f9a 100644
---- a/pkgs/development/php-packages/phalcon/default.nix
-+++ b/pkgs/development/php-packages/phalcon/default.nix
-@@ -2,13 +2,13 @@
- 
- buildPecl rec {
-   pname = "phalcon";
--  version = "5.3.1";
-+  version = "5.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "phalcon";
-     repo = "cphalcon";
-     rev = "v${version}";
--    hash = "sha256-FxGibpGlbNLqWDplCv4T4yUPg5US020niLfC7tHfkCU=";
-+    hash = "sha256-svw+cYL5ISKk6jEvdFmLcC4hEzrFw3kIbDJsymt2tEs=";
-   };
- 
-   internalDeps = [ php.extensions.session php.extensions.pdo ];
+I'm happy evaluate/switch to toml-edit when this functionality is added :)
+
+Please be aware that this library is only 28 lines of rust code! I believe is worth including in nixpkgs.
+
+All lua toml libraries have some uniqueness, and depending on the project, they can be more or less fitting:
+
+`lua-rtoml` - simple lua rust binding to toml crate
+`lua-toml` - lua implementation of toml encoder/decoder (incomplete)
+`toml` - lua bindings to toml++ 
+`toml-edit` - parse toml while preserving comments, spaces and relative order of items

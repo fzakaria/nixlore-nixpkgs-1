@@ -1,42 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nkeys: 0.4.5 -> 0.4.6
+Subject: [PATCH 1/1] rustypaste: 0.14.0 -> 0.14.1
 Date: Fri, 03 Nov 2023 11:34:45 +0000
-Message-ID: <265206.patch.22c2e77aec3f@nixpkgs.nixlore.dev>
-In-Reply-To: <265206@nixpkgs.nixlore.dev>
-References: <265206@nixpkgs.nixlore.dev>
+Message-ID: <265207.patch.743688f91d03@nixpkgs.nixlore.dev>
+In-Reply-To: <265207@nixpkgs.nixlore.dev>
+References: <265207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265206/commits/22c2e77aec3f607883f990da703827a9b7ccad4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265207/commits/743688f91d0390ce1d27a3a294c88186f26c3574
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/nkeys/default.nix | 6 +++---
+ pkgs/servers/rustypaste/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/system/nkeys/default.nix b/pkgs/tools/system/nkeys/default.nix
-index 9914e6f14243..a9328067463a 100644
---- a/pkgs/tools/system/nkeys/default.nix
-+++ b/pkgs/tools/system/nkeys/default.nix
-@@ -5,16 +5,16 @@
+diff --git a/pkgs/servers/rustypaste/default.nix b/pkgs/servers/rustypaste/default.nix
+index 76295880d494..0dc72f74bb2d 100644
+--- a/pkgs/servers/rustypaste/default.nix
++++ b/pkgs/servers/rustypaste/default.nix
+@@ -2,16 +2,16 @@
  
- buildGoModule rec {
-   pname = "nkeys";
--  version = "0.4.5";
-+  version = "0.4.6";
+ rustPlatform.buildRustPackage rec {
+   pname = "rustypaste";
+-  version = "0.14.0";
++  version = "0.14.1";
  
    src = fetchFromGitHub {
-     owner = "nats-io";
+     owner = "orhun";
      repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-txPd4Q/ApaNutt2Ik5E2478tHAQmpTJQKYnHA9niz3E=";
-+    hash = "sha256-Sgj4+akOs/3fnpP0YDoRY9WwSk4uwtIPyPilutDXOlE=";
+     rev = "v${version}";
+-    sha256 = "sha256-bVy3/Ot4cb2Tr+wEDtWD3W2FYlXQVQ6tYC8DDyCiivY=";
++    sha256 = "sha256-9qP0/PGXRbQzSIsxUoGzbtc2KNg6SKrqGYcg/K6SuKo=";
    };
  
--  vendorHash = "sha256-ozK0vimYs7wGplw1QhSu+q8R+YsIYHU4m08a7K6i78I=";
-+  vendorHash = "sha256-8EfOtCiYCGmhGtZdPiFyNzBj+QsPx67vwFDMZ6ATidc=";
+-  cargoHash = "sha256-lCpp1VM6G36mFCm3u+4trsdFszd8SbUEgK1iIm/LwQ4=";
++  cargoHash = "sha256-76s3cWAKS6aeIG1ctHU6uCMWHDKsMcf5HWhUWzEuAkI=";
  
-   meta = with lib; {
-     description = "Public-key signature system for NATS";
+   buildInputs = lib.optionals stdenv.isDarwin [
+     darwin.apple_sdk.frameworks.CoreServices

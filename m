@@ -1,69 +1,46 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tests: fix eval failures
-Date: Fri, 03 Nov 2023 22:38:07 +0000
-Message-ID: <265343.patch.70902269fdc4@nixpkgs.nixlore.dev>
-In-Reply-To: <265343@nixpkgs.nixlore.dev>
-References: <265343@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] mecab-nodic,mecab,python3Package.uamqp,source-highlight: fix build with clang 16
+Date: Fri, 03 Nov 2023 22:40:37 +0000
+Message-ID: <265344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265343/commits/70902269fdc4cc8e24e6df1fd58e0672c2d930e7
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265344
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/test/cross/default.nix | 8 ++++----
- pkgs/test/default.nix       | 2 ++
- 2 files changed, 6 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/test/cross/default.nix b/pkgs/test/cross/default.nix
-index b13c41a19053..f844fc2b8ec5 100644
---- a/pkgs/test/cross/default.nix
-+++ b/pkgs/test/cross/default.nix
-@@ -13,7 +13,7 @@ let
-   compareTest = { emulator, pkgFun, hostPkgs, crossPkgs, exec, args ? [] }: let
-     pkgName = (pkgFun hostPkgs).name;
-     args' = lib.concatStringsSep " " args;
--  in crossPkgs.runCommand "test-${pkgName}-${crossPkgs.hostPlatform.config}" {
-+  in crossPkgs.runCommand "test-${pkgName}-${crossPkgs.stdenv.hostPlatform.config}" {
-     nativeBuildInputs = [ pkgs.dos2unix ];
-   } ''
-     # Just in case we are using wine, get rid of that annoying extra
-@@ -59,12 +59,12 @@ let
-       crossSystem = crossSystemFun system;
-     };
- 
--    emulator = crossPkgs.hostPlatform.emulator pkgs;
-+    emulator = crossPkgs.stdenv.hostPlatform.emulator pkgs;
- 
-     # Apply some transformation on windows to get dlls in the right
-     # place. Unfortunately mingw doesn’t seem to be able to do linking
-     # properly.
--    platformFun = pkg: if crossPkgs.hostPlatform.isWindows then
-+    platformFun = pkg: if crossPkgs.stdenv.hostPlatform.isWindows then
-       pkgs.buildEnv {
-         name = "${pkg.name}-winlinks";
-         paths = [pkg] ++ pkg.buildInputs;
-@@ -92,7 +92,7 @@ let
-     };
- 
-     pkg-config = {platformFun, crossPkgs, emulator}: crossPkgs.runCommand
--      "test-pkg-config-${crossPkgs.hostPlatform.config}"
-+      "test-pkg-config-${crossPkgs.stdenv.hostPlatform.config}"
-     {
-       depsBuildBuild = [ crossPkgs.pkgsBuildBuild.pkg-config ];
-       nativeBuildInputs = [ crossPkgs.pkgsBuildHost.pkg-config crossPkgs.buildPackages.zlib ];
-diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
-index 595c3413d5e1..06c275edc70c 100644
---- a/pkgs/test/default.nix
-+++ b/pkgs/test/default.nix
-@@ -9,6 +9,8 @@ with pkgs;
-       pkgSets = lib.pipe pkgNames [
-         (filter (lib.hasPrefix "llvmPackages"))
-         (filter (n: n != "rocmPackages.llvm"))
-+        # Is a throw alias.
-+        (filter (n: n != "llvmPackages_rocm"))
-         (filter (n: n != "llvmPackages_latest"))
-         (filter (n: n != "llvmPackages_git"))
-       ];
+Second batch of fixes for staging-next #263535.
+
+* mecab-nodic (dependency of mecab): https://hydra.nixos.org/build/239420366
+* pythonPackages.uamqp: https://hydra.nixos.org/build/239522988
+* source-highlight: https://hydra.nixos.org/build/239488141
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265344
+base-commit: ead4c02affa92335172aa92be158cc0bbf071caa

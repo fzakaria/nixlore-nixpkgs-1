@@ -1,18 +1,22 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] Enable networkd by default
-Date: Fri, 03 Nov 2023 15:06:16 +0000
-Message-ID: <264967.c1792610397@nixpkgs.nixlore.dev>
-In-Reply-To: <264967@nixpkgs.nixlore.dev>
-References: <264967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanidm: 1.1.0-beta.13 -> 1.1.0-rc.15
+Date: Fri, 03 Nov 2023 15:07:54 +0000
+Message-ID: <264658.c1792613032@nixpkgs.nixlore.dev>
+In-Reply-To: <264658@nixpkgs.nixlore.dev>
+References: <264658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264967#issuecomment-1792610397
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264658#issuecomment-1792613032
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That should be solved by this PR: `networking.dhcpcd.enable = mkDefeault false;` is set if `networking.useNetworkd = true;` which will be `true` by default with this PR.
+Both x86_64 and aarch64 tests run successfully me.
 
-I assume you have `systemd.network.enable = true;`, but not `networking.useNetworkd = true;`?
-(If not this is something to look into)
+The errors from the ofborg failures seem to be:
+
+```
+server # [    5.189970] (kanidmd)[846]: kanidm.service: Failed to set up mount namespacing: /run/systemd/mount-rootfs/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/ofborg-evaluator-1/nixos/tests/common/acme/server: No such file or directory
+server # [    5.192497] (kanidmd)[846]: kanidm.service: Failed at step NAMESPACE spawning /nix/store/wqpcn0626p7a6sgpn2bc3aispsqa90v1-kanidm-1.1.0-rc.15/bin/kanidmd: No such file or directory
+```

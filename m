@@ -1,15 +1,21 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mitmproxy: 9.0.1 -> 10.1.1
-Date: Fri, 03 Nov 2023 12:29:06 +0000
-Message-ID: <264207.c1792352599@nixpkgs.nixlore.dev>
-In-Reply-To: <264207@nixpkgs.nixlore.dev>
-References: <264207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tkdiff: trigger redraw when inline recursive diff requested
+Date: Fri, 03 Nov 2023 12:29:38 +0000
+Message-ID: <264533.c1792353330@nixpkgs.nixlore.dev>
+In-Reply-To: <264533@nixpkgs.nixlore.dev>
+References: <264533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264207#issuecomment-1792352599
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264533#issuecomment-1792353330
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pretty sure this is nixpkgs-review messing with the PYTHONPATH. I wonder if we should just make `buildPythonApplication` drop outside PYTHONPATH unconditionally...
+Result of `nixpkgs-review pr 264533` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- tkdiff
+
+Runs fine, LGTM, thanks!

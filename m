@@ -1,22 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/75] haskellPackages: update stackage and hackage
-Date: Fri, 03 Nov 2023 00:42:10 +0000
-Message-ID: <262645.c1791748600@nixpkgs.nixlore.dev>
-In-Reply-To: <262645@nixpkgs.nixlore.dev>
-References: <262645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Init non-bootstrap stage0-posix tools
+Date: Fri, 03 Nov 2023 01:34:32 +0000
+Message-ID: <262744.c1791779636@nixpkgs.nixlore.dev>
+In-Reply-To: <262744@nixpkgs.nixlore.dev>
+References: <262744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262645#issuecomment-1791748600
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262744#issuecomment-1791779636
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @thielema,
-
-There is a build error in coinor-clp
-
-- https://hydra.nixos.org/build/239790474/nixlog/2
-- https://hydra.nixos.org/build/239790474
-
-It looks like it could potentially be a real error?
+@picnoir Thanks for the kudos and review. Appreciate it!

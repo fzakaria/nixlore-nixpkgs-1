@@ -1,25 +1,19 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: GCC stdenv broken when cross-compiling to same system and `depsBuildBuild` contains `buildPackages.stdenv.cc`
-Date: Fri, 03 Nov 2023 06:42:01 +0000
-Message-ID: <265121.c1791952404@nixpkgs.nixlore.dev>
+Date: Fri, 03 Nov 2023 06:45:06 +0000
+Message-ID: <265121.c1791954322@nixpkgs.nixlore.dev>
 In-Reply-To: <265121@nixpkgs.nixlore.dev>
 References: <265121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265121#issuecomment-1791952404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265121#issuecomment-1791954322
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is a duplicate of
+> If I have a package that is configured with `depsBuildBuild = [ buildPackages.stdenv.cc ]`,
 
-- https://github.com/NixOS/nixpkgs/issues/264989
+Don't do that.  `buildPackages.stdenv.cc` is unspliced.  That's the real problem.
 
-There is a test case for that bug in
-
-- https://github.com/NixOS/nixpkgs/pull/264992
-
-and a fix in
-
-- https://github.com/NixOS/nixpkgs/pull/264976
+Once #265121 is merged you'll get a warning when you do stuff like this so it will be less confusing.  The problem is that right now we don't just do the wrong thing, we *silently* do the wrong thing.

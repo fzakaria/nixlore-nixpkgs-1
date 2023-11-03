@@ -1,43 +1,43 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] palemoon-bin: 32.4.1 -> 32.5.0
-Date: Fri, 03 Nov 2023 16:31:46 +0000
-Message-ID: <265264@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] palemoon-bin: 32.4.1 -> 32.5.0
+Date: Fri, 03 Nov 2023 16:31:47 +0000
+Message-ID: <265264.patch.775d998c9a6a@nixpkgs.nixlore.dev>
+In-Reply-To: <265264@nixpkgs.nixlore.dev>
+References: <265264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265264/commits/775d998c9a6a3fd7d1d5482be91e986521babd14
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://www.palemoon.org/releasenotes.shtml
-![image](https://github.com/NixOS/nixpkgs/assets/23431373/03f26ed8-c408-4c65-b79d-0030656b7394)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265264
-base-commit: 43cb6e39b22440ce64d4fc10dfacade5db991210
+ pkgs/applications/networking/browsers/palemoon/bin.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/palemoon/bin.nix b/pkgs/applications/networking/browsers/palemoon/bin.nix
+index 79020e18b9f3..2ea777728f95 100644
+--- a/pkgs/applications/networking/browsers/palemoon/bin.nix
++++ b/pkgs/applications/networking/browsers/palemoon/bin.nix
+@@ -18,7 +18,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "palemoon-bin";
+-  version = "32.4.1";
++  version = "32.5.0";
+ 
+   src = fetchzip {
+     urls = [
+@@ -26,9 +26,9 @@ stdenv.mkDerivation (finalAttrs: {
+       "https://rm-us.palemoon.org/release/palemoon-${finalAttrs.version}.linux-x86_64-gtk${if withGTK3 then "3" else "2"}.tar.xz"
+     ];
+     hash = if withGTK3 then
+-      "sha256-c/rfnMpiLWqlNZppqPRNWXsgAQ1FofAdel5EFnK+mrY="
++      "sha256-1MJ5K9Zc/BHeQwwlq3XyUV8XTFEpPytNyTnsDpE1tBI="
+     else
+-      "sha256-27njFdqq2DUctlz/UOtH5tlOduQNpoapuCYS+48K9dk=";
++      "sha256-xXunZTqoc2A+ilosRUUluxDwewD3xwITF5nb5Lbyv7Y=";
+   };
+ 
+   preferLocalBuild = true;

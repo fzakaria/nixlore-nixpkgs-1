@@ -1,15 +1,22 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] debianutils: 5.13 -> 5.14
-Date: Fri, 03 Nov 2023 09:35:38 +0000
-Message-ID: <264947.merged.1699004138@nixpkgs.nixlore.dev>
-In-Reply-To: <264947@nixpkgs.nixlore.dev>
-References: <264947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.systems, test.cross.sanity: add test case for #264989
+Date: Fri, 03 Nov 2023 09:45:02 +0000
+Message-ID: <264992.rc1381406727@nixpkgs.nixlore.dev>
+In-Reply-To: <264992.patch.78cf4bda4069@nixpkgs.nixlore.dev>
+References: <264992@nixpkgs.nixlore.dev> <264992.patch.78cf4bda4069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264947
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264992#discussion_r1381406727
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2de1b6a9caa9b5841dceb7790b677dd46d4e1c6.
+> diff --git a/pkgs/test/cross/default.nix b/pkgs/test/cross/default.nix
+> @@ -134,6 +134,7 @@ let
+>      pkgs.pkgsMusl.stdenv
+>      pkgs.pkgsLLVM.stdenv
+>      pkgs.pkgsStatic.bash
+> +    #pkgs.pkgsCross.gnu64_simplekernel.bash   # https://github.com/NixOS/nixpkgs/issues/264989
+
+Could we use pkgsLLVM or something instead so we don't need to use a new example?

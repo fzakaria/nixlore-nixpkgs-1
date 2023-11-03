@@ -1,39 +1,44 @@
-From: "Emily Trau" <emily@downunderctf.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minimal-bootstrap-sources: unstable-2023-05-02 -> 1.6.0
-Date: Fri, 03 Nov 2023 06:30:07 +0000
-Message-ID: <265158.patch.b7b6f8433755@nixpkgs.nixlore.dev>
-In-Reply-To: <265158@nixpkgs.nixlore.dev>
-References: <265158@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/yazi: add shell integration options
+Date: Fri, 03 Nov 2023 06:30:44 +0000
+Message-ID: <265159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265158/commits/b7b6f8433755afd81572b65c90cc71d4a544b537
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265159
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../minimal-bootstrap/stage0-posix/bootstrap-sources.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/bootstrap-sources.nix b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/bootstrap-sources.nix
-index 715d261eea4f..7f2e8ab81a39 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/bootstrap-sources.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/bootstrap-sources.nix
-@@ -2,12 +2,11 @@
- }:
- 
- rec {
--  name = "stage0-posix-${version}-${rev}-source";
--  # Pinned from https://github.com/oriansj/stage0-posix/commit/3189b5f325b7ef8b88e3edec7c1cde4fce73c76c
--  version = "unstable-2023-05-02";
--  rev = "3189b5f325b7ef8b88e3edec7c1cde4fce73c76c";
-+  name = "stage0-posix-${version}-source";
-+  version = "1.6.0";
-+  rev = "Release_${version}";
-   outputHashAlgo = "sha256";
--  outputHash = "sha256-7Y9+csTwZIQp0WGbagX+Q4f2zavN7AUk1TSBp/H5Xks=";
-+  outputHash = "sha256-epUaShjKiAd749ICvc6rS6WhUkS8R4heKuPdwUjEtsQ=";
- 
-   /*
-   Since `make-minimal-bootstrap-sources` requires nixpkgs and nix it
+Add options for shell integration that automatically sets CWD on exit.
+
+Functions taken from upstream docs (https://yazi-rs.github.io/docs/quick-start#changing-working-directory-when-exiting-yazi).
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265159
+base-commit: 35aa343cbaad799465b5b13ee3e4f5e78fe79aef

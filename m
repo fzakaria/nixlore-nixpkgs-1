@@ -1,15 +1,44 @@
-From: "Antiarchitect" <Antiarchitect@users.noreply.github.com>
+From: "commandodev" <commandodev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: i915 doesn't work in Linux 6.6.0
-Date: Fri, 03 Nov 2023 17:10:36 +0000
-Message-ID: <265187.c1792827780@nixpkgs.nixlore.dev>
-In-Reply-To: <265187@nixpkgs.nixlore.dev>
-References: <265187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Add stenv.cc.cc.lib to fix loading shared libraries: libstdc++.so.6
+Date: Fri, 03 Nov 2023 17:11:00 +0000
+Message-ID: <265275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265187#issuecomment-1792827780
-X-GitHub-Login: Antiarchitect
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265275
+X-GitHub-Login: commandodev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, I've tired to exclude i915 from boot.initrd.kernelModules but still no luck. I cant see the prompt after opening my LUKS filesystem. Just black screen.
+## Description of changes
+
+Got the windmill executable building so it can execute without `error while loading shared libraries: libstdc++.so.6: cannot open shared object file: No such file or directory`
+
+## Things done
+
+Add `autoPatchelfIgnoreMissingDeps`  and `stdenv.cc.cc.lib` to buildInputs
+
+- Built on platform(s)
+  - [ x ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ x ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ x ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265275
+base-commit: 43cb6e39b22440ce64d4fc10dfacade5db991210

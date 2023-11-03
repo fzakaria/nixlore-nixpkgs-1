@@ -1,44 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ecc: 1.0.11 -> 1.0.12
-Date: Fri, 03 Nov 2023 16:14:39 +0000
-Message-ID: <265258.patch.f3cef779c639@nixpkgs.nixlore.dev>
-In-Reply-To: <265258@nixpkgs.nixlore.dev>
-References: <265258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python311Packages.line-profiler: 4.0.2 -> 4.1.2; rename from line_profiler
+Date: Fri, 03 Nov 2023 16:17:26 +0000
+Message-ID: <265256.c1792736923@nixpkgs.nixlore.dev>
+In-Reply-To: <265256@nixpkgs.nixlore.dev>
+References: <265256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265258/commits/f3cef779c6390b9bce642a0db95ccf07da807057
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265256#issuecomment-1792736923
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ec/ecc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 265256` at 67bb6d90 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/ec/ecc/package.nix b/pkgs/by-name/ec/ecc/package.nix
-index 733e7a1f3cc4..b79fa4bd18c8 100644
---- a/pkgs/by-name/ec/ecc/package.nix
-+++ b/pkgs/by-name/ec/ecc/package.nix
-@@ -53,18 +53,18 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "ecc";
--  version = "1.0.11";
-+  version = "1.0.12";
- 
-   src = fetchFromGitHub {
-     owner = "eunomia-bpf";
-     repo = "eunomia-bpf";
-     rev = "v${version}";
--    hash = "sha256-UiwS+osyC3gtbQH0bWNsx1p3xYr993/FAZ5d5NKnaBM=";
-+    hash = "sha256-EK/SZ9LNAk88JpHJEoxw12NHje6QdCqO/vT2TfkWlb0=";
-   };
- 
-   sourceRoot = "${src.name}/compiler/cmd";
- 
--  cargoHash = "sha256-j2HPSmU/JARfw2mE1IiXFT/dcdxxnp+agC2DN0Kc5nw=";
-+  cargoHash = "sha256-ymBEzFsMTxKSdJRYoDY3AC0QpgtcMlU0fQV03emCxQc=";
- 
-   nativeBuildInputs = [
-     pkg-config
+  6 packages built successfully:
+
+- python310Packages.line-profiler
+- python310Packages.ubelt
+- python310Packages.xdoctest
+- python311Packages.line-profiler
+- python311Packages.ubelt
+- python311Packages.xdoctest

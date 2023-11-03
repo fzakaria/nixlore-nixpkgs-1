@@ -1,42 +1,59 @@
-From: "rski" <rski@users.noreply.github.com>
+From: "Romanos Skiadas" <rom.skiad@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] audacity: 3.3.3 -> 3.4.0
-Date: Fri, 03 Nov 2023 12:49:19 +0000
-Message-ID: <265222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] audacity: 3.3.3 -> 3.4.0
+Date: Fri, 03 Nov 2023 12:49:20 +0000
+Message-ID: <265222.patch.62d3c819450b@nixpkgs.nixlore.dev>
+In-Reply-To: <265222@nixpkgs.nixlore.dev>
+References: <265222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265222/commits/62d3c819450bfe09961e381d0b4b013c2bbabd6b
 X-GitHub-Login: rski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Added two libraries that cmake requested
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265222
-base-commit: 5654dea8a5b5a9769916fbfc75f5449ad8f8d9c1
+ pkgs/applications/audio/audacity/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/audacity/default.nix b/pkgs/applications/audio/audacity/default.nix
+index d3c1d868d21f..f4465e0b3782 100644
+--- a/pkgs/applications/audio/audacity/default.nix
++++ b/pkgs/applications/audio/audacity/default.nix
+@@ -15,6 +15,8 @@
+ , lv2
+ , lilv
+ , mpg123
++, opusfile
++, rapidjson
+ , serd
+ , sord
+ , sqlite
+@@ -61,13 +63,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "audacity";
+-  version = "3.3.3";
++  version = "3.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "Audacity-${version}";
+-    hash = "sha256-m38Awdv2ew+MKqd68x/ZsRBwidM2KJ3BRykIKgnFSx4=";
++    hash = "sha256-GSc2kCdqSlZivn6ZDBjFH5VCwP1rGW5qu3emnLCW0Hk=";
+   };
+ 
+   postPatch = ''
+@@ -109,8 +111,10 @@ stdenv.mkDerivation rec {
+     lilv
+     lv2
+     mpg123
++    opusfile
+     pcre
+     portmidi
++    rapidjson
+     serd
+     sord
+     soundtouch

@@ -1,32 +1,44 @@
-From: =?utf-8?q?Alberto_Merino_Risue=C3=B1o?= <amerinor01@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] station: 1.52.2 -> 2.5.0
-Date: Fri, 03 Nov 2023 22:25:52 +0000
-Message-ID: <265341.patch.b0f259639ced@nixpkgs.nixlore.dev>
-In-Reply-To: <265341@nixpkgs.nixlore.dev>
-References: <265341@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python311Packages.canals: 0.8.1 -> 0.9.0
+Date: Fri, 03 Nov 2023 22:31:27 +0000
+Message-ID: <265342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265341/commits/b0f259639ced8c636ea9fbc6e18ddbba1756ac23
-X-GitHub-Login: amerinor01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265342
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Arne Keller <2012gdwu+github@posteo.de>
----
- pkgs/applications/networking/station/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Diff: https://github.com/deepset-ai/canals/compare/refs/tags/v0.8.1...v0.9.0
 
-diff --git a/pkgs/applications/networking/station/default.nix b/pkgs/applications/networking/station/default.nix
-index fc42c2f0c50f..d051ee6ed7d4 100644
---- a/pkgs/applications/networking/station/default.nix
-+++ b/pkgs/applications/networking/station/default.nix
-@@ -6,7 +6,7 @@ let
-   name = "${pname}-${version}";
- 
-   src = fetchurl {
--    url = "https://github.com/getstation/desktop-app-releases/releases/download/v${version}/Station-x86_64.AppImage";
-+    url = "https://github.com/getstation/desktop-app/releases/download/v${version}/Station-x86_64.AppImage";
-     hash = "sha256-cv25EXFxIHhZb6raKBNdLq1srWN4BZYIXQ9cGzLuTBw=";
-   };
- 
+Changelog: https://github.com/deepset-ai/canals/releases/tag/v0.9.0
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265342
+base-commit: c64e053b6e747f01265762de1fc0c5b21f0ce29e

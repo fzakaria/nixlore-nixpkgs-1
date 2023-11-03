@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.aiortm: 0.6.3 -> 0.6.4
-Date: Fri, 03 Nov 2023 22:15:48 +0000
-Message-ID: <265334@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.aiortm: 0.6.3 -> 0.6.4
+Date: Fri, 03 Nov 2023 22:15:49 +0000
+Message-ID: <265334.patch.1fc5f7033cce@nixpkgs.nixlore.dev>
+In-Reply-To: <265334@nixpkgs.nixlore.dev>
+References: <265334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265334/commits/1fc5f7033cce76ed58bd298bdd38d967c9c2cce4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,32 +15,29 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/MartinHjelmare/aiortm/compare/v0.6.3...v0.6.4
 
 Changelog: https://github.com/MartinHjelmare/aiortm/blob/v0.6.4/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265334
-base-commit: af9c1560a1001d6ca50d76519901765730769328
+ pkgs/development/python-modules/aiortm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiortm/default.nix b/pkgs/development/python-modules/aiortm/default.nix
+index c4e0d9c5aa47..5140a95cfc77 100644
+--- a/pkgs/development/python-modules/aiortm/default.nix
++++ b/pkgs/development/python-modules/aiortm/default.nix
+@@ -13,7 +13,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "aiortm";
+-  version = "0.6.3";
++  version = "0.6.4";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.9";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "MartinHjelmare";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-9Ny1Xby2e1lyrDTZLd6UVASx8/kwjsq4ogMTSKryQqg=";
++    hash = "sha256-PFZ8B2Wtjg3xUFYcnthTW5QXLk//lFH25jwpF7hygxQ=";
+   };
+ 
+   nativeBuildInputs = [

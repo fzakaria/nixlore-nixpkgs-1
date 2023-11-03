@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nkeys: 0.4.5 -> 0.4.6
-Date: Fri, 03 Nov 2023 14:07:27 +0000
-Message-ID: <265206.merged.1699020447@nixpkgs.nixlore.dev>
-In-Reply-To: <265206@nixpkgs.nixlore.dev>
-References: <265206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] darwin.stdenv: use CoreFoundation instead of CF
+Date: Fri, 03 Nov 2023 14:07:47 +0000
+Message-ID: <265102.c1792502685@nixpkgs.nixlore.dev>
+In-Reply-To: <265102@nixpkgs.nixlore.dev>
+References: <265102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265206
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265102#issuecomment-1792502685
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c4a5ff4b5f65e67dae7ad62cdfeb2a57108de6f.
+AFAICT we have 3k regressions on Darwin which can't really be fixed without this, so we basically have to eat the rebuild count.

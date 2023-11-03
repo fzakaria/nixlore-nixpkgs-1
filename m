@@ -1,26 +1,15 @@
-From: "IogaMaster" <IogaMaster@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tracking package regressions with electron 25
-Date: Fri, 03 Nov 2023 01:42:28 +0000
-Message-ID: <265125@nixpkgs.nixlore.dev>
+Subject: Re: rofi plugins and rofi-wayland
+Date: Fri, 03 Nov 2023 01:44:36 +0000
+Message-ID: <265122.c1791788714@nixpkgs.nixlore.dev>
+In-Reply-To: <265122@nixpkgs.nixlore.dev>
+References: <265122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265125
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265122#issuecomment-1791788714
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-A lot of packages do not function with electron 25.
-Please list more packages affected and let me know when electron 25 support is merged upstream for them.
-
-Packages on electron 25:
-- Obsidian #263764
-
-Packages on electron 24 (but are unable to be updated):
-- Logseq (electron 25 upstream)
-- feishin (electron 25 upstream)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/265125
+hm seems like `rofi -show calc` works

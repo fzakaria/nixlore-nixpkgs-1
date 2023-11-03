@@ -1,41 +1,45 @@
-From: "nicoo" <nicoo@mur.at>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/sudo: fix `security.sudo.package`
-Date: Fri, 03 Nov 2023 10:26:42 +0000
-Message-ID: <265197.patch.e4b5050ddb4b@nixpkgs.nixlore.dev>
-In-Reply-To: <265197@nixpkgs.nixlore.dev>
-References: <265197@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] python311Packages.flufl-lock: 7.1.1 -> 8.0.2; python311Packages.flufl-i18n: 4.1.1 -> 5.0.2; rename
+Date: Fri, 03 Nov 2023 10:31:21 +0000
+Message-ID: <265198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265197/commits/e4b5050ddb4b24c93c1d55fb401560d39d8f18a5
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265198
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6e15779fda5c92bc77425abcf3532a86b5f813b1)
----
- nixos/modules/security/sudo.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/nixos/modules/security/sudo.nix b/nixos/modules/security/sudo.nix
-index 296b61fd703b..77171483e80e 100644
---- a/nixos/modules/security/sudo.nix
-+++ b/nixos/modules/security/sudo.nix
-@@ -6,8 +6,6 @@ let
- 
-   cfg = config.security.sudo;
- 
--  inherit (pkgs) sudo;
--
-   toUserString = user: if (isInt user) then "#${toString user}" else "${user}";
-   toGroupString = group: if (isInt group) then "%#${toString group}" else "%${group}";
- 
-@@ -243,7 +241,7 @@ in
-       };
-     };
- 
--    environment.systemPackages = [ sudo ];
-+    environment.systemPackages = [ cfg.package ];
- 
-     security.pam.services.sudo = { sshAgentAuth = true; usshAuth = true; };
- 
+part of #245383
+
+Changelog: https://gitlab.com/warsaw/flufl.lock/-/blob/8.0.2/docs/NEWS.rst
+Changelog: https://gitlab.com/warsaw/flufl.i18n/-/raw/5.0.2/docs/NEWS.rst
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265198
+base-commit: 225d785e7de16e618116d6eaa9df89805d5d35f3

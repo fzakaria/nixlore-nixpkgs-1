@@ -1,17 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "arnarg" <arnarg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enchant: fix build with clang 16
-Date: Fri, 03 Nov 2023 18:47:00 +0000
-Message-ID: <265247.c1792959740@nixpkgs.nixlore.dev>
-In-Reply-To: <265247@nixpkgs.nixlore.dev>
-References: <265247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxPlugins.tilish: unstable-2020-08-12 -> unstable-2023-09-20
+Date: Fri, 03 Nov 2023 18:47:43 +0000
+Message-ID: <265268.r1713378565@nixpkgs.nixlore.dev>
+In-Reply-To: <265268@nixpkgs.nixlore.dev>
+References: <265268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265247#issuecomment-1792959740
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265268#pullrequestreview-1713378565
+X-GitHub-Login: arnarg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream does have `#include <functional>` in the file.
+Approved.
 
-I think the problem is that `std::mem_fun_ref` is deprecated in C++11 and removed in C++17.
+LGTM
+
+Reviewed-by: arnarg <arnarg@users.noreply.github.com>

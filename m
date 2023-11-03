@@ -1,183 +1,42 @@
-From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
+From: "ymstnt" <ymstnt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] sov: move to by-name
-Date: Fri, 03 Nov 2023 18:07:06 +0000
-Message-ID: <265289.patch.97ddf8d9419e@nixpkgs.nixlore.dev>
-In-Reply-To: <265289@nixpkgs.nixlore.dev>
-References: <265289@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lunatask: 1.7.7 -> 1.7.8
+Date: Fri, 03 Nov 2023 18:14:08 +0000
+Message-ID: <265290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265289/commits/97ddf8d9419e2f6d3e0eb86b199ed46aebf493d7
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265290
+X-GitHub-Login: ymstnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/sov/package.nix    | 68 ++++++++++++++++++++++++++++++
- pkgs/tools/wayland/sov/default.nix | 68 ------------------------------
- pkgs/top-level/all-packages.nix    |  2 -
- 3 files changed, 68 insertions(+), 70 deletions(-)
- create mode 100644 pkgs/by-name/so/sov/package.nix
- delete mode 100644 pkgs/tools/wayland/sov/default.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/so/sov/package.nix b/pkgs/by-name/so/sov/package.nix
-new file mode 100644
-index 000000000000..d6d9f4053123
---- /dev/null
-+++ b/pkgs/by-name/so/sov/package.nix
-@@ -0,0 +1,68 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, fetchpatch2
-+, meson
-+, ninja
-+, pkg-config
-+, wayland-scanner
-+, freetype
-+, libglvnd
-+, libxkbcommon
-+, wayland
-+, wayland-protocols
-+, gitUpdater
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "sov";
-+  version = "0.93";
-+
-+  src = fetchFromGitHub {
-+    owner = "milgra";
-+    repo = "sov";
-+    rev = finalAttrs.version;
-+    hash = "sha256-Oc25ixrl0QX0jBBMV34BPAixyBikvevXJ1JNGZymPhg=";
-+  };
-+
-+  patches = [
-+    # mark wayland-scanner as build-time dependency
-+    # https://github.com/milgra/sov/pull/45
-+    (fetchpatch2 {
-+      url = "https://github.com/milgra/sov/commit/8677dcfc47e440157388a8f15bdda9419d84db04.patch";
-+      hash = "sha256-P1k1zosHcVO7hyhD1JWbj07h7pQ7ybgDHfoufBinEys=";
-+    })
-+  ];
-+
-+  strictDeps = true;
-+
-+  depsBuildBuild = [
-+    pkg-config
-+  ];
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    wayland-scanner
-+  ];
-+
-+  buildInputs = [
-+    freetype
-+    libglvnd
-+    libxkbcommon
-+    wayland
-+    wayland-protocols
-+  ];
-+
-+  passthru.updateScript = gitUpdater { };
-+
-+  meta = {
-+    description = "Workspace overview app for sway";
-+    homepage = "https://github.com/milgra/sov";
-+    license = lib.licenses.gpl3Only;
-+    mainProgram = "sov";
-+    maintainers = with lib.maintainers; [ eclairevoyant ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/tools/wayland/sov/default.nix b/pkgs/tools/wayland/sov/default.nix
-deleted file mode 100644
-index d6d9f4053123..000000000000
---- a/pkgs/tools/wayland/sov/default.nix
-+++ /dev/null
-@@ -1,68 +0,0 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, fetchpatch2
--, meson
--, ninja
--, pkg-config
--, wayland-scanner
--, freetype
--, libglvnd
--, libxkbcommon
--, wayland
--, wayland-protocols
--, gitUpdater
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "sov";
--  version = "0.93";
--
--  src = fetchFromGitHub {
--    owner = "milgra";
--    repo = "sov";
--    rev = finalAttrs.version;
--    hash = "sha256-Oc25ixrl0QX0jBBMV34BPAixyBikvevXJ1JNGZymPhg=";
--  };
--
--  patches = [
--    # mark wayland-scanner as build-time dependency
--    # https://github.com/milgra/sov/pull/45
--    (fetchpatch2 {
--      url = "https://github.com/milgra/sov/commit/8677dcfc47e440157388a8f15bdda9419d84db04.patch";
--      hash = "sha256-P1k1zosHcVO7hyhD1JWbj07h7pQ7ybgDHfoufBinEys=";
--    })
--  ];
--
--  strictDeps = true;
--
--  depsBuildBuild = [
--    pkg-config
--  ];
--
--  nativeBuildInputs = [
--    meson
--    ninja
--    pkg-config
--    wayland-scanner
--  ];
--
--  buildInputs = [
--    freetype
--    libglvnd
--    libxkbcommon
--    wayland
--    wayland-protocols
--  ];
--
--  passthru.updateScript = gitUpdater { };
--
--  meta = {
--    description = "Workspace overview app for sway";
--    homepage = "https://github.com/milgra/sov";
--    license = lib.licenses.gpl3Only;
--    mainProgram = "sov";
--    maintainers = with lib.maintainers; [ eclairevoyant ];
--    platforms = lib.platforms.linux;
--  };
--})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b8667f8be2cc..36c8dd54013e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4791,8 +4791,6 @@ with pkgs;
- 
-   slurp = callPackage ../tools/wayland/slurp { };
- 
--  sov = callPackage ../tools/wayland/sov { };
--
-   swaykbdd = callPackage ../tools/wayland/swaykbdd { };
- 
-   swaycwd = callPackage ../tools/wayland/swaycwd { };
+- Updated lunatask to [1.7.8](https://lunatask.app/releases/1.7.8)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265290
+base-commit: 27ead4fec31f241baed776d046b1dcac431a5919

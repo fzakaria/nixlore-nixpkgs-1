@@ -1,32 +1,45 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enchant: fix build with clang 16
-Date: Fri, 03 Nov 2023 18:35:29 +0000
-Message-ID: <265247.c1792948092@nixpkgs.nixlore.dev>
-In-Reply-To: <265247@nixpkgs.nixlore.dev>
-References: <265247@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging] gnupg: 2.4.1 -> 2.4.3
+Date: Fri, 03 Nov 2023 18:36:07 +0000
+Message-ID: <265294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265247#issuecomment-1792948092
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265294
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This one looks like it should be easy to fix upstream
-https://stackoverflow.com/questions/24580416/mem-fun-is-not-a-member-of-std#24580500
+## Description of changes
 
-On Fri, 3 Nov 2023, 17:12 ofborg[bot], ***@***.***> wrote:
+Update gnupg
+Causes 19,000+ packages to rebuild
 
-> @ofborg <https://github.com/ofborg>[bot] requested your review on: #265247
-> <https://github.com/NixOS/nixpkgs/pull/265247> enchant: disable tests
-> with clang.
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/265247#event-10858103160>, or
-> unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AAFMEY4KKRXAS3LQGXRWXSDYCUJVLAVCNFSM6AAAAAA64TQPHOVHI2DSMVQWIX3LMV45UABCJFZXG5LFIV3GK3TUJZXXI2LGNFRWC5DJN5XDWMJQHA2TQMJQGMYTMMA>
-> .
-> You are receiving this because your review was requested.Message ID:
-> ***@***.***>
->
+Closes #265208
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265294
+base-commit: 5e95c9c96cc749b3a00c8067e136e07202f89478

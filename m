@@ -1,15 +1,31 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "quinn-dougherty" <quinn-dougherty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nix run .#jupyter-all` generates errors that make it unusable
-Date: Fri, 03 Nov 2023 15:42:28 +0000
-Message-ID: <264840.c1792673722@nixpkgs.nixlore.dev>
-In-Reply-To: <264840@nixpkgs.nixlore.dev>
-References: <264840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.vcfloat: fix
+Date: Fri, 03 Nov 2023 15:50:22 +0000
+Message-ID: <264881.rc1381909637@nixpkgs.nixlore.dev>
+In-Reply-To: <264881.rc1381721680@nixpkgs.nixlore.dev>
+References: <264881@nixpkgs.nixlore.dev> <264881.rc1381721680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264840#issuecomment-1792673722
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264881#discussion_r1381909637
+X-GitHub-Login: quinn-dougherty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thomasjm  cool ! let me know when you need help merging sthg. I will defer the reviews to@GTrunSec then who is knowledgeable about jupyenv I've added a "jupyter" label to help with the effort, someone knowledgeable could autolabel PRs via https://github.com/NixOS/nixpkgs/blob/master/.github/labeler.yml. There is also a jupyter team here  https://github.com/NixOS/nixpkgs/blob/8f6ee3a6da7025c06936fdfbdfb7ba423c3ce5d5/maintainers/team-list.nix#L439
+> diff --git a/pkgs/development/coq-modules/vcfloat/default.nix b/pkgs/development/coq-modules/vcfloat/default.nix
+> @@ -17,4 +17,9 @@ with lib; mkCoqDerivation {
+> [...]
+>    };
+> -}
+> +}).overrideAttrs (oldAttrs: {
+> +  buildPhase = ''
+> +    export INSTALLDIR=$out/lib/coq/${coq.coq-version}/user-contrib/vcfloat
+> +    cd vcfloat
+> +  '';
+> +})
+
+I tried inserting `oldAttrs.buildPhase` after my additions, and I `oldAttrs` did not have that attribute. 
+
+What I wrote needs to happen before any calls to `make`. 
+
+I'll check if flags can replace the `export` call, and it'd be nice if there was something like a `workdir` call.

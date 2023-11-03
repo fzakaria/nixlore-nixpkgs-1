@@ -1,15 +1,15 @@
-From: "IogaMaster" <IogaMaster@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking package regressions with electron 25
-Date: Fri, 03 Nov 2023 02:03:53 +0000
-Message-ID: <265125.c1791811108@nixpkgs.nixlore.dev>
-In-Reply-To: <265125@nixpkgs.nixlore.dev>
-References: <265125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vesktop: fix aarch64-linux builds
+Date: Fri, 03 Nov 2023 02:09:10 +0000
+Message-ID: <265108.merged.1698977350@nixpkgs.nixlore.dev>
+In-Reply-To: <265108@nixpkgs.nixlore.dev>
+References: <265108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265125#issuecomment-1791811108
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265108
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue is mostly for me, so I can begin work on fixing these packages.
+Merged into master as 4285a2a67daf39e63d9564a47773a1c2081c36a8.

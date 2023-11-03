@@ -1,73 +1,42 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fwupd: 1.9.6 -> 1.9.7
-Date: Fri, 03 Nov 2023 16:35:53 +0000
-Message-ID: <265266.patch.21ef15cc55ec@nixpkgs.nixlore.dev>
-In-Reply-To: <265266@nixpkgs.nixlore.dev>
-References: <265266@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] SDL2: 2.28.4 -> 2.28.5
+Date: Fri, 03 Nov 2023 16:36:01 +0000
+Message-ID: <265267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265266/commits/21ef15cc55ec43c4a5f8d952f58e87d964480b0a
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265267
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/fwupd/fwupd/releases/tag/1.9.7
----
- pkgs/os-specific/linux/firmware/fwupd/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Changes: https://github.com/libsdl-org/SDL/releases/tag/release-2.28.5
 
-diff --git a/pkgs/os-specific/linux/firmware/fwupd/default.nix b/pkgs/os-specific/linux/firmware/fwupd/default.nix
-index d1186e796ee6..f4914d843272 100644
---- a/pkgs/os-specific/linux/firmware/fwupd/default.nix
-+++ b/pkgs/os-specific/linux/firmware/fwupd/default.nix
-@@ -8,6 +8,7 @@
- , gobject-introspection
- , gettext
- , libgudev
-+, libdrm
- , polkit
- , libxmlb
- , glib
-@@ -24,7 +25,6 @@
- , libuuid
- , colord
- , ninja
--, gcab
- , gnutls
- , protobufc
- , python3
-@@ -123,7 +123,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fwupd";
--  version = "1.9.6";
-+  version = "1.9.7";
- 
-   # libfwupd goes to lib
-   # daemon, plug-ins and libfwupdplugin go to out
-@@ -134,7 +134,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "fwupd";
-     repo = "fwupd";
-     rev = finalAttrs.version;
--    hash = "sha256-9mA6gETnOmmkI+cdF0kP1moPV6DDvASq1JXarupM/tU=";
-+    hash = "sha256-NhVCIjkwoTZptctIrkU9HgXzjr+KCUZfEKcjoYgAEdM=";
-   };
- 
-   patches = [
-@@ -168,7 +168,6 @@ stdenv.mkDerivation (finalAttrs: {
-     gettext
-     shared-mime-info
-     valgrind
--    gcab
-     gnutls
-     protobufc # for protoc
-     python
-@@ -182,6 +181,7 @@ stdenv.mkDerivation (finalAttrs: {
-     gusb
-     sqlite
-     libarchive
-+    libdrm
-     curl
-     elfutils
-     libgudev
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265267
+base-commit: c389a3f8776eb3bc6a3abaec9994e54c40897d94

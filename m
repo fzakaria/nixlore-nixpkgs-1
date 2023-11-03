@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/restic: fix static paths when not using dynamic parts
-Date: Fri, 03 Nov 2023 11:19:12 +0000
-Message-ID: <264849.c1792264126@nixpkgs.nixlore.dev>
-In-Reply-To: <264849@nixpkgs.nixlore.dev>
-References: <264849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdf5: 1.14.2 -> 1.14.3
+Date: Fri, 03 Nov 2023 11:22:26 +0000
+Message-ID: <264600.merged.1699010546@nixpkgs.nixlore.dev>
+In-Reply-To: <264600@nixpkgs.nixlore.dev>
+References: <264600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264849#issuecomment-1792264126
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264600
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm leaning towards robryks fix due to the lower complexity in terms of code paths. My domain knowledge may be lacking, but could the added tests from both PRs be merged?
+Merged into staging as c3925ac3c38c2d8c1824132eb8c78f942f6214fd.

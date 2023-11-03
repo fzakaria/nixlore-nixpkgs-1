@@ -1,12 +1,12 @@
 From: "the-furry-hubofeverything" <the-furry-hubofeverything@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] blender: allow functional declaration within withPackages
-Date: Fri, 03 Nov 2023 05:42:32 +0000
-Message-ID: <264292.rc1381179262@nixpkgs.nixlore.dev>
+Date: Fri, 03 Nov 2023 05:53:52 +0000
+Message-ID: <264292.rc1381183640@nixpkgs.nixlore.dev>
 In-Reply-To: <264292.rc1381177902@nixpkgs.nixlore.dev>
 References: <264292@nixpkgs.nixlore.dev> <264292.rc1381177902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264292#discussion_r1381179262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264292#discussion_r1381183640
 X-GitHub-Login: the-furry-hubofeverything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,6 +19,6 @@ Content-Transfer-Encoding: 8bit
 >    bitwig-studio2 = throw "bitwig-studio2 has been removed, you can upgrade to 'bitwig-studio'"; # Added 2023-01-03
 > +  blender-with-packages = args: lib.warn "blender-with-packages is deprecated in favor of blender.withPackages, which behaves similarly to python3.withPackages" (blender.withPackages (_: args.packages)).overrideAttrs (lib.optionalAttrs (args ? name) { pname = "blender-" + args.name; }); # Added 2023-10-30
 
-> Don't worry about it. Also, the message should probably refer people to blender.withPackages.
+Does this work?
 
-told ya. I'll do something about it
+https://github.com/NixOS/nixpkgs/blob/521cd5a7d283a5ef655eacba58dd488d980a03d4/pkgs/top-level/aliases.nix#L95-L97

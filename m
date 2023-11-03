@@ -1,23 +1,27 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octoprint: fix flask compatibility
-Date: Fri, 03 Nov 2023 10:39:20 +0000
-Message-ID: <264650.rc1381470033@nixpkgs.nixlore.dev>
-In-Reply-To: <264650.rc1380924226@nixpkgs.nixlore.dev>
-References: <264650@nixpkgs.nixlore.dev> <264650.rc1380924226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coqPackages.mathcomp: 1.17.0 -> 1.18.0
+Date: Fri, 03 Nov 2023 10:43:45 +0000
+Message-ID: <265046.rc1381474588@nixpkgs.nixlore.dev>
+In-Reply-To: <265046.rc1381177864@nixpkgs.nixlore.dev>
+References: <265046@nixpkgs.nixlore.dev> <265046.rc1381177864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264650#discussion_r1381470033
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265046#discussion_r1381474588
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/octoprint/default.nix b/pkgs/applications/misc/octoprint/default.nix
-> @@ -16,6 +17,30 @@ let
->      self = py;
->      packageOverrides = lib.foldr lib.composeExtensions (self: super: { }) (
->        [
-> +        (
-> +          # Due to flask > 2.3 the login will not work
+> diff --git a/pkgs/development/coq-modules/graph-theory/default.nix b/pkgs/development/coq-modules/graph-theory/default.nix
+> @@ -1,21 +1,25 @@
+> [...]
+> -  defaultVersion = with lib.versions; lib.switch coq.coq-version [
+> -    { case = range "8.14" "8.16"; out = "0.9.1"; }
+> -    { case = range "8.12" "8.12"; out = "0.9"; }
+> +  defaultVersion = with lib.versions; lib.switch [ coq.coq-version mathcomp.version ] [
+> +    { cases = [ (isGe "8.16") (range "2.0.0" "2.1.0") ]; out = "0.9.3"; }
+> +    { cases = [ (range "8.14" "8.18") (range "1.13.0" "1.18.0") ]; out = "0.9.2"; }
+> +    { cases = [ (range "8.14" "8.16") (range "1.13.0" "1.14.0") ]; out = "0.9.1"; }
+> +    { cases = [ (range "8.12" "8.13") "1.12.0" ]; out = "0.9"; }
 
-`octoprint` pins their version of `flask` and `werkzeug`, therefore there is no upstream issue. I still created an heads-up issue upstream so the developers can be aware of the upcoming issue..
+Indeed

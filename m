@@ -1,15 +1,17 @@
-From: "giomf" <giomf@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] waybar: 0.9.23 -> 0.9.24
-Date: Fri, 03 Nov 2023 14:38:14 +0000
-Message-ID: <265240.c1792556500@nixpkgs.nixlore.dev>
-In-Reply-To: <265240@nixpkgs.nixlore.dev>
-References: <265240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vesktop: 0.4.2 -> 0.4.3
+Date: Fri, 03 Nov 2023 14:41:54 +0000
+Message-ID: <265104.r1712868986@nixpkgs.nixlore.dev>
+In-Reply-To: <265104@nixpkgs.nixlore.dev>
+References: <265104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265240#issuecomment-1792556500
-X-GitHub-Login: giomf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265104#pullrequestreview-1712868986
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is already a PR: #265232
+Approved.
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

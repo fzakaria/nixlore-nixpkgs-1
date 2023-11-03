@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "6t8k" <6t8k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] deltachat-desktop: 1.40.4 -> unstable-2023-11-02 (security)
-Date: Fri, 03 Nov 2023 15:55:54 +0000
-Message-ID: <265024.rc1381915946@nixpkgs.nixlore.dev>
-In-Reply-To: <265024.patch.c70594ba755b@nixpkgs.nixlore.dev>
-References: <265024@nixpkgs.nixlore.dev> <265024.patch.c70594ba755b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] poppler: 23.08.0 -> 23.11.0
+Date: Fri, 03 Nov 2023 15:57:34 +0000
+Message-ID: <264817.c1792698964@nixpkgs.nixlore.dev>
+In-Reply-To: <264817@nixpkgs.nixlore.dev>
+References: <264817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265024#discussion_r1381915946
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264817#issuecomment-1792698964
+X-GitHub-Login: 6t8k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/deltachat-cursed/default.nix b/pkgs/applications/networking/instant-messengers/deltachat-cursed/default.nix
-> @@ -5,13 +5,13 @@
->  
->  python3.pkgs.buildPythonApplication rec {
->    pname = "deltachat-cursed";
-> -  version = "0.7.2";
-> +  version = "0.8.0";
-
-```suggestion
-
-pyproject = true;
-
-```
+Good point, done. I also added a note on GPGME.

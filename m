@@ -1,45 +1,116 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] python311Packages.flufl-lock: 7.1.1 -> 8.0.2; python311Packages.flufl-i18n: 4.1.1 -> 5.0.2; rename
-Date: Fri, 03 Nov 2023 10:31:21 +0000
-Message-ID: <265198@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] python311Packages.flufl-lock: rename from flufl_lock
+Date: Fri, 03 Nov 2023 10:31:22 +0000
+Message-ID: <265198.patch.c619922feee0@nixpkgs.nixlore.dev>
+In-Reply-To: <265198@nixpkgs.nixlore.dev>
+References: <265198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265198/commits/c619922feee01a315ebaf5c504fbad5888acf6a7
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-part of #245383
-
-Changelog: https://gitlab.com/warsaw/flufl.lock/-/blob/8.0.2/docs/NEWS.rst
-Changelog: https://gitlab.com/warsaw/flufl.i18n/-/raw/5.0.2/docs/NEWS.rst
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265198
-base-commit: 225d785e7de16e618116d6eaa9df89805d5d35f3
+ pkgs/development/python-modules/dvc/default.nix | 4 ++--
+ pkgs/development/python-modules/flufl/lock.nix  | 5 +++--
+ pkgs/servers/mail/mailman/hyperkitty.nix        | 2 +-
+ pkgs/servers/mail/mailman/package.nix           | 2 +-
+ pkgs/top-level/python-aliases.nix               | 1 +
+ pkgs/top-level/python-packages.nix              | 2 +-
+ 6 files changed, 9 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dvc/default.nix b/pkgs/development/python-modules/dvc/default.nix
+index ccaf67aadd27..ab1ca4a721e7 100644
+--- a/pkgs/development/python-modules/dvc/default.nix
++++ b/pkgs/development/python-modules/dvc/default.nix
+@@ -20,7 +20,7 @@
+ , dvc-studio-client
+ , dvc-task
+ , flatten-dict
+-, flufl_lock
++, flufl-lock
+ , funcy
+ , grandalf
+ , hydra-core
+@@ -93,7 +93,7 @@ buildPythonPackage rec {
+     dvc-studio-client
+     dvc-task
+     flatten-dict
+-    flufl_lock
++    flufl-lock
+     funcy
+     grandalf
+     hydra-core
+diff --git a/pkgs/development/python-modules/flufl/lock.nix b/pkgs/development/python-modules/flufl/lock.nix
+index 1b4a575e760a..b764944757b2 100644
+--- a/pkgs/development/python-modules/flufl/lock.nix
++++ b/pkgs/development/python-modules/flufl/lock.nix
+@@ -4,12 +4,13 @@
+ }:
+ 
+ buildPythonPackage rec {
+-  pname = "flufl.lock";
++  pname = "flufl-lock";
+   version = "7.1.1";
+   format = "pyproject";
+ 
+   src = fetchPypi {
+-    inherit pname version;
++    pname = "flufl.lock";
++    inherit version;
+     hash = "sha256-rxQXKzW7xYaHvQa3DRaT/Y1Iy/D/3n5RphjBSK4kBC0=";
+   };
+ 
+diff --git a/pkgs/servers/mail/mailman/hyperkitty.nix b/pkgs/servers/mail/mailman/hyperkitty.nix
+index 9c335f11820d..7cb684520308 100644
+--- a/pkgs/servers/mail/mailman/hyperkitty.nix
++++ b/pkgs/servers/mail/mailman/hyperkitty.nix
+@@ -41,7 +41,7 @@ buildPythonPackage rec {
+     django-compressor
+     django-extensions
+     djangorestframework
+-    flufl_lock
++    flufl-lock
+     mistune
+     networkx
+     psycopg2
+diff --git a/pkgs/servers/mail/mailman/package.nix b/pkgs/servers/mail/mailman/package.nix
+index 47d09bff6717..8b2a94369f37 100644
+--- a/pkgs/servers/mail/mailman/package.nix
++++ b/pkgs/servers/mail/mailman/package.nix
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+     falcon
+     flufl_bounce
+     flufl_i18n
+-    flufl_lock
++    flufl-lock
+     gunicorn
+     lazr_config
+     passlib
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 00f517bc5788..e7d0cc777bb4 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -153,6 +153,7 @@ mapAliases ({
+   flask_sqlalchemy = flask-sqlalchemy; # added 2022-07-20
+   flask_testing = flask-testing; # added 2022-04-25
+   flask_wtf = flask-wtf; # added 2022-05-24
++  flufl_lock = flufl-lock; # added 2023-11-03
+   FormEncode = formencode; # added 2023-02-19
+   foundationdb51 = throw "foundationdb51 is no longer maintained, use foundationdb71 instead"; # added 2023-06-06
+   foundationdb52 = throw "foundationdb52 is no longer maintained, use foundationdb71 instead"; # added 2023-06-06
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index baf3d17e8991..9b91efb0cce8 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4113,7 +4113,7 @@ self: super: with self; {
+ 
+   flufl_i18n = callPackage ../development/python-modules/flufl/i18n.nix { };
+ 
+-  flufl_lock = callPackage ../development/python-modules/flufl/lock.nix { };
++  flufl-lock = callPackage ../development/python-modules/flufl/lock.nix { };
+ 
+   flux-led = callPackage ../development/python-modules/flux-led { };
+ 

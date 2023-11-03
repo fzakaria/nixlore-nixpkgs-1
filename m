@@ -1,26 +1,15 @@
-From: "giomf" <giomf@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audacity: 3.3.3 -> 3.4.0
-Date: Fri, 03 Nov 2023 13:20:17 +0000
-Message-ID: <265222.c1792425832@nixpkgs.nixlore.dev>
-In-Reply-To: <265222@nixpkgs.nixlore.dev>
-References: <265222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] marwaita-peppermint: 10.3 -> 17.0
+Date: Fri, 03 Nov 2023 13:21:40 +0000
+Message-ID: <265221.merged.1699017700@nixpkgs.nixlore.dev>
+In-Reply-To: <265221@nixpkgs.nixlore.dev>
+References: <265221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265222#issuecomment-1792425832
-X-GitHub-Login: giomf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265221
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 265222` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- audacity
-
-It builds without problems. But I got the same errors as you:
-
-> Unable to load the "mod-opus" module.
-Error: Inappropriate ioctl for device
-
-I only got these error once. After a restart they disappeared.
+Merged into master as e16f22f1008f6a332faf5d342d80171fbb07d24f.

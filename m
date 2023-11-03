@@ -1,15 +1,22 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postfix: 3.8.2 -> 3.8.3
-Date: Fri, 03 Nov 2023 00:52:10 +0000
-Message-ID: <265022.merged.1698972730@nixpkgs.nixlore.dev>
-In-Reply-To: <265022@nixpkgs.nixlore.dev>
-References: <265022@nixpkgs.nixlore.dev>
+Subject: Re: `nix run .#jupyter-all` generates errors that make it unusable
+Date: Fri, 03 Nov 2023 01:04:17 +0000
+Message-ID: <264840.c1791763277@nixpkgs.nixlore.dev>
+In-Reply-To: <264840@nixpkgs.nixlore.dev>
+References: <264840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265022
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264840#issuecomment-1791763277
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f3186b458189cf7095726792e8f183ea96e1a47.
+> I am just curious about your commitment to the jupyter env in nixpkgs ?
+
+I'm very interested in working on it. The only thing holding me back is that I've had a hard time getting my PRs reviewed in a timely manner. For example:
+
+* https://github.com/NixOS/nixpkgs/pull/244777
+* https://github.com/NixOS/nixpkgs/pull/171202
+
+If you could help me merge some stuff @teto then we could do great things :)

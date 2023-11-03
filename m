@@ -1,39 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goaccess: 1.8 -> 1.8.1
-Date: Fri, 03 Nov 2023 08:22:47 +0000
-Message-ID: <265179.patch.b9d1da32525e@nixpkgs.nixlore.dev>
-In-Reply-To: <265179@nixpkgs.nixlore.dev>
-References: <265179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua-rtoml: init 0.2
+Date: Fri, 03 Nov 2023 08:29:42 +0000
+Message-ID: <265067.c1792041082@nixpkgs.nixlore.dev>
+In-Reply-To: <265067@nixpkgs.nixlore.dev>
+References: <265067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265179/commits/b9d1da32525e493c7005178fdd6ac9ac44b8b499
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265067#issuecomment-1792041082
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/goaccess/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I've fetched the sources from luarocks and created my fork with minor changes
 
-diff --git a/pkgs/tools/misc/goaccess/default.nix b/pkgs/tools/misc/goaccess/default.nix
-index b147935c4483..f15f10e7f794 100644
---- a/pkgs/tools/misc/goaccess/default.nix
-+++ b/pkgs/tools/misc/goaccess/default.nix
-@@ -10,14 +10,14 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "1.8";
-+  version = "1.8.1";
-   pname = "goaccess";
- 
-   src = fetchFromGitHub {
-     owner = "allinurl";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-nZqjC6PEpD/md+mWRhuro2hAxVAGiUhETfZMVHlfP5o=";
-+    sha256 = "sha256-GTW7ECSHjFBw8O2NewvMgC+3aheusupDlSBTxZriHHc=";
-   };
- 
-   nativeBuildInputs = [
+I see. In that case, you may want to contact @scr1pt0r to have `lua-rtoml` removed from the luarocks.org root manifest, so you can add your fork. It's not strictly necessary for this PR to be merged, but the package on luarocks.org is be broken without the source repo. So libraries that depend on it will fail to build without Nix.
+An alternative option would be to rename your fork (e.g. to `rtoml-lua`) so that you can publish it to luarocks.org if @scr1pt0r doesn't remove his version.
+
+> I'm happy evaluate/switch to toml-edit when this functionality is added
+> 
+> Please be aware that this library is only 28 lines of rust code! I believe is worth including in nixpkgs.
+
+That's not what "join forces" means 😅. I think we have a misunderstanding.
+We're not trying to dissuade anyone from adding your fork to nixpkgs. We were suggesting you contribute the missing functionality to `toml-edit` or vice versa (`toml-edit` is also a lua binding to the `toml` create that also uses `mlua` and is written in Rust).. Again, that's entirely up to you. I'm happy to see this merged as well.

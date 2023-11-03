@@ -1,41 +1,31 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "Janik H." <janik@aq0.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] eslint_d: fix meta.homepage
-Date: Fri, 03 Nov 2023 17:29:37 +0000
-Message-ID: <265280@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eslint_d: fix meta.homepage
+Date: Fri, 03 Nov 2023 17:29:38 +0000
+Message-ID: <265280.patch.a40dab0e6556@nixpkgs.nixlore.dev>
+In-Reply-To: <265280@nixpkgs.nixlore.dev>
+References: <265280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265280/commits/a40dab0e6556b225dbe03f65f96a02e1062e5f8a
 X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Currently [search.nixos.org](https://search.nixos.org/packages?channel=unstable&show=eslint_d&from=0&size=250&sort=relevance&type=packages&query=eslint) links to [it self](https://search.nixos.org/github.com/mantoni/eslint_d.js) and this pr should fix it.
-
-## Things done
-
-- Built on platform(s)
-  - [X1] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265280
-base-commit: 680d27d59135466c5669fca3ef57e8c3c026b406
+ pkgs/development/tools/eslint_d/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/eslint_d/default.nix b/pkgs/development/tools/eslint_d/default.nix
+index a49dbfdefc7a..e7e01bf8b5ae 100644
+--- a/pkgs/development/tools/eslint_d/default.nix
++++ b/pkgs/development/tools/eslint_d/default.nix
+@@ -17,7 +17,7 @@ buildNpmPackage rec {
+ 
+   meta = with lib; {
+     description = "Makes eslint the fastest linter on the planet";
+-    homepage = "github.com/mantoni/eslint_d.js";
++    homepage = "https://github.com/mantoni/eslint_d.js";
+     license = licenses.mit;
+     maintainers = [ maintainers.ehllie ];
+     mainProgram = "eslint_d";

@@ -1,27 +1,17 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.vcfloat: fix
-Date: Fri, 03 Nov 2023 17:38:29 +0000
-Message-ID: <264881.rc1382021594@nixpkgs.nixlore.dev>
-In-Reply-To: <264881.rc1381721680@nixpkgs.nixlore.dev>
-References: <264881@nixpkgs.nixlore.dev> <264881.rc1381721680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postfix: enable parallel builds
+Date: Fri, 03 Nov 2023 18:00:57 +0000
+Message-ID: <265023.r1713257287@nixpkgs.nixlore.dev>
+In-Reply-To: <265023@nixpkgs.nixlore.dev>
+References: <265023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264881#discussion_r1382021594
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265023#pullrequestreview-1713257287
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/coq-modules/vcfloat/default.nix b/pkgs/development/coq-modules/vcfloat/default.nix
-> @@ -17,4 +17,9 @@ with lib; mkCoqDerivation {
-> [...]
->    };
-> -}
-> +}).overrideAttrs (oldAttrs: {
-> +  buildPhase = ''
-> +    export INSTALLDIR=$out/lib/coq/${coq.coq-version}/user-contrib/vcfloat
-> +    cd vcfloat
-> +  '';
-> +})
+Approved.
 
-If what you are attempting is to run something before the call to `make`, then using `preBuild` should work.
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>

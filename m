@@ -1,24 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "viktornordling" <viktornordling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nominatim: fix issues with package
-Date: Fri, 03 Nov 2023 00:38:04 +0000
-Message-ID: <264411.rc1380929456@nixpkgs.nixlore.dev>
-In-Reply-To: <264411.patch.758e0ef541aa@nixpkgs.nixlore.dev>
-References: <264411@nixpkgs.nixlore.dev> <264411.patch.758e0ef541aa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.prometheus-pandas: init at 0.3.2
+Date: Fri, 03 Nov 2023 00:55:22 +0000
+Message-ID: <264268.c1791758745@nixpkgs.nixlore.dev>
+In-Reply-To: <264268@nixpkgs.nixlore.dev>
+References: <264268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264411#discussion_r1380929456
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264268#issuecomment-1791758745
+X-GitHub-Login: viktornordling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1953,7 +1953,9 @@ with pkgs;
->  
->    node-glob = callPackage ../tools/misc/node-glob { };
->  
-> -  nominatim = callPackage ../servers/nominatim { };
-> +  nominatim = callPackage ../servers/nominatim {
-> +    postgresql = postgresql_12;
+@natsukium, can you give it one more 👀 , please?
 
-but the default postgres version is 15 already. Why do we need to overwrite it?
+Not sure what to do about the `pyproject = true;` thing.

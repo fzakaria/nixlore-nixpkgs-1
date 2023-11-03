@@ -1,29 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] poppler: 23.08.0 -> 23.11.0
-Date: Fri, 03 Nov 2023 18:22:37 +0000
-Message-ID: <264817.c1792930339@nixpkgs.nixlore.dev>
-In-Reply-To: <264817@nixpkgs.nixlore.dev>
-References: <264817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] deltachat-desktop: 1.40.4 -> unstable-2023-11-02 (security)
+Date: Fri, 03 Nov 2023 18:22:48 +0000
+Message-ID: <265024.rc1382081589@nixpkgs.nixlore.dev>
+In-Reply-To: <265024.rc1381921781@nixpkgs.nixlore.dev>
+References: <265024@nixpkgs.nixlore.dev> <265024.rc1381921781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264817#issuecomment-1792930339
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265024#discussion_r1382081589
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/approve perfect, thank you.
+> diff --git a/pkgs/development/python-modules/deltachat/default.nix b/pkgs/development/python-modules/deltachat/default.nix
+> @@ -56,8 +56,11 @@ buildPythonPackage rec {
+> [...]
+> +  meta = {
+>      description = "Python bindings for the Delta Chat Core library";
+>      homepage = "https://github.com/deltachat/deltachat-core-rust/tree/master/python";
+> -  };
+> +    license = lib.licenses.mpl20;
+> +    maintainers = with lib.maintainers; [ dotlambda srapenne ];
+> +    platforms = lib.platforms.unix;
+> +};
 
-On Fri, 3 Nov 2023, 16:57 6t8k, ***@***.***> wrote:
-
-> Good point, done. I also added a note on GPGME.
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/264817#issuecomment-1792698964>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AAFMEY5TLPDP7GVOPDXEZ3TYCUH7TAVCNFSM6AAAAAA6ZJ4ANOVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMYTOOJSGY4TQOJWGQ>
-> .
-> You are receiving this because your review was requested.Message ID:
-> ***@***.***>
->
+It was fixing the evaluation error. Please don't call my changes useless. I spent time convincing upstream to finally upgrade electron so we can have a safe electron again.

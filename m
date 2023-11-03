@@ -1,15 +1,17 @@
-From: "PowerUser64" <PowerUser64@users.noreply.github.com>
+From: "ipetkov" <ipetkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cardinal: 23.09 -> 23.10
-Date: Fri, 03 Nov 2023 20:28:35 +0000
-Message-ID: <264111.c1793056444@nixpkgs.nixlore.dev>
-In-Reply-To: <264111@nixpkgs.nixlore.dev>
-References: <264111@nixpkgs.nixlore.dev>
+Subject: Re: nixos/syncoid: incorrectly detects source dataset as non-existent
+Date: Fri, 03 Nov 2023 20:45:16 +0000
+Message-ID: <264071.c1793074048@nixpkgs.nixlore.dev>
+In-Reply-To: <264071@nixpkgs.nixlore.dev>
+References: <264071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264111#issuecomment-1793056444
-X-GitHub-Login: PowerUser64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264071#issuecomment-1793074048
+X-GitHub-Login: ipetkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oooh I didn't know about `copyDesktopItems`! I'll probably start by adding these to PR's and go from there. Thanks for your response @minijackson!
+Also running into this exact same issue after updating from 5e4c2ada4fcd54b99d56d7bd62f384511a7e2593 to fa804edfb7869c9fb230e174182a8a1a7e512c40
+
+Will try bisecting and see what comes up

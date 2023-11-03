@@ -1,27 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] deltachat-desktop: 1.40.4 -> unstable-2023-11-02 (security)
-Date: Fri, 03 Nov 2023 09:09:20 +0000
-Message-ID: <265024.rc1381334933@nixpkgs.nixlore.dev>
-In-Reply-To: <265024.rc1380373422@nixpkgs.nixlore.dev>
-References: <265024@nixpkgs.nixlore.dev> <265024.rc1380373422@nixpkgs.nixlore.dev>
+Date: Fri, 03 Nov 2023 09:10:08 +0000
+Message-ID: <265024.rc1381338389@nixpkgs.nixlore.dev>
+In-Reply-To: <265024.patch.fcb19bae00e9@nixpkgs.nixlore.dev>
+References: <265024@nixpkgs.nixlore.dev> <265024.patch.fcb19bae00e9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265024#discussion_r1381334933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265024#discussion_r1381338389
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix b/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
-> @@ -33,16 +33,15 @@ let
+> diff --git a/pkgs/development/libraries/libdeltachat/default.nix b/pkgs/development/libraries/libdeltachat/default.nix
+> @@ -35,13 +36,25 @@ stdenv.mkDerivation rec {
 > [...]
-> +  version = "unstable-2023-10-02";
+>        "lettre-0.9.2" = "sha256-+hU1cFacyyeC9UGVBpS14BWlJjHy90i/3ynMkKAzclk=";
+> -      "quinn-proto-0.9.2" = "sha256-N1gD5vMsBEHO4Fz4ZYEKZA8eE/VywXNXssGcK6hjvpg=";
+>      };
+>    };
 >  
->    src = fetchFromGitHub {
->      owner = "deltachat";
->      repo = "deltachat-desktop";
-> -    rev = "v${version}";
-> -    hash = "sha256-cNCM0McWBmHUUutMDa/Cy0qOxhx4NJnhjrW++HRl/nU=";
-> +    rev = "9d55f5a482bed878e300dce43236736ce62595b4";
+> +  outputs = [ "bin" "out" ];
+> +
+> +  preBuild = ''
 
-done
+This one is quite interesting because it allows to automate account setup i.e. in home-manager.

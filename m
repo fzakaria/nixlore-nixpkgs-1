@@ -1,26 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "FavoritoHJS" <FavoritoHJS@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.timm: 0.9.8 -> 0.9.9
-Date: Fri, 03 Nov 2023 23:40:03 +0000
-Message-ID: <265350.c1793243593@nixpkgs.nixlore.dev>
-In-Reply-To: <265350@nixpkgs.nixlore.dev>
-References: <265350@nixpkgs.nixlore.dev>
+Subject: Re: i915 doesn't work in Linux 6.6.0
+Date: Fri, 03 Nov 2023 23:52:32 +0000
+Message-ID: <265187.c1793249119@nixpkgs.nixlore.dev>
+In-Reply-To: <265187@nixpkgs.nixlore.dev>
+References: <265187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265350#issuecomment-1793243593
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265187#issuecomment-1793249119
+X-GitHub-Login: FavoritoHJS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 265350` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+breaking news:
 
-  8 packages built:
+https://nixpk.gs/pr-tracker.html?pr=265015
 
-- python310Packages.effdet
-- python310Packages.effdet.dist
-- python310Packages.timm
-- python310Packages.timm.dist
-- python311Packages.effdet
-- python311Packages.effdet.dist
-- python311Packages.timm
-- python311Packages.timm.dist
+it's in, and i can confirm it indeed works as advertised.
+
+GET IT WHILE IT'S HOT

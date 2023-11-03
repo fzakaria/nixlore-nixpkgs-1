@@ -1,45 +1,55 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "gianmarcogg03" <gianmarcogg03@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gf2x: fix build with clang 16
-Date: Fri, 03 Nov 2023 15:34:17 +0000
-Message-ID: <265250.patch.307afe546ea4@nixpkgs.nixlore.dev>
-In-Reply-To: <265250@nixpkgs.nixlore.dev>
-References: <265250@nixpkgs.nixlore.dev>
+Subject: Prosody extraConfig prints readFile functions wrong
+Date: Fri, 03 Nov 2023 15:34:26 +0000
+Message-ID: <265251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265250/commits/307afe546ea4ffb3493af0bd5e534c7458fd45e6
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265251
+X-GitHub-Login: gianmarcogg03
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gf2x/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+### Describe the bug
+In my Prosody configuration I have set a secret for a module that goes like this:
+```
+turn_external_secret = "secretgoeshere"
+```
+However, if I put a `builtins.readFile` function to read the secret file, since I don't want to hardcode the secret here, the system fails to rebuild with this error:
+```
+Error: /etc/prosody/prosody.cfg.lua:93: unfinished string near '"secretgoeshere'
+```
+When I go and check that lua file, I see that the closing apostrophe (or quotation mark) goes on a new line for some reason:
+```
+turn_external_secret = 'secretgoeshere
+'
+```
+This does not happen when I hardcode the secret in the configuration file and the service runs fine.
 
-diff --git a/pkgs/development/libraries/gf2x/default.nix b/pkgs/development/libraries/gf2x/default.nix
-index 70d06c107fd5..1b45be611281 100644
---- a/pkgs/development/libraries/gf2x/default.nix
-+++ b/pkgs/development/libraries/gf2x/default.nix
-@@ -1,6 +1,7 @@
- { stdenv
- , lib
- , fetchFromGitLab
-+, fetchpatch
- , autoreconfHook
- , buildPackages
- , optimize ? false # impure hardware optimizations
-@@ -17,6 +18,14 @@ stdenv.mkDerivation rec {
-     sha256 = "04g5jg0i4vz46b4w2dvbmahwzi3k6b8g515mfw7im1inc78s14id";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "gf2x-1.3.0-configure-clang16.patch";
-+      url = "https://gitlab.inria.fr/gf2x/gf2x/-/commit/a2f0fd388c12ca0b9f4525c6cfbc515418dcbaf8.diff";
-+      hash = "sha256-Aj2KzWZMR24S04IbPOBPwacCU4rEiB+FFWxtRuF50LA=";
-+    })
-+  ];
-+
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
- 
-   nativeBuildInputs = [
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Set up Prosody with Coturn
+2. Enable the `turn_external` community module
+3. Set in `extraConfig` the turn secret
+
+### Expected behavior
+The secret should be printed in the lua config file without the closing apostrophe/quotation mark going on a new line.
+
+### Notify maintainers
+@globin
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[gianmarco@artemis:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.55, NixOS, 23.05 (Stoat), 23.05.4392.b5f8ec6be261`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.5`
+ - channels(root): `"nixos-23.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/265251

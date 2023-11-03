@@ -1,43 +1,42 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tailscale: 1.52.0 -> 1.52.1
-Date: Fri, 03 Nov 2023 04:09:52 +0000
-Message-ID: <265142@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tailscale: 1.52.0 -> 1.52.1
+Date: Fri, 03 Nov 2023 04:09:53 +0000
+Message-ID: <265142.patch.1dfb3f52638e@nixpkgs.nixlore.dev>
+In-Reply-To: <265142@nixpkgs.nixlore.dev>
+References: <265142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265142/commits/1dfb3f52638ec76706f82acf32e4fecab669e167
 X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
-
-## Description of changes
 Diff: https://github.com/tailscale/tailscale/compare/v1.52.0...v1.52.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265142
-base-commit: f5ff2a71ec011439be3fe901648df2c6d640abb3
+ pkgs/servers/tailscale/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
+index 35335e5e5879..b07a715f6736 100644
+--- a/pkgs/servers/tailscale/default.nix
++++ b/pkgs/servers/tailscale/default.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, buildGoModule, fetchFromGitHub, makeWrapper, iptables, iproute2, procps, shadow, getent }:
+ 
+ let
+-  version = "1.52.0";
++  version = "1.52.1";
+ in
+ buildGoModule {
+   pname = "tailscale";
+@@ -11,7 +11,7 @@ buildGoModule {
+     owner = "tailscale";
+     repo = "tailscale";
+     rev = "v${version}";
+-    hash = "sha256-mvsDM1kOLP/1LbTzmojquEF8HGy6Kb2cqJu7EnxEHPU=";
++    hash = "sha256-hscKV4jhJ+tqgTFuOEThABpu8iqK3+av7+DcuSmZwQ4=";
+   };
+   vendorHash = "sha256-WGZkpffwe4I8FewdBHXGaLbKQP/kHr7UF2lCXBTcNb4=";
+ 

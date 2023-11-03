@@ -1,20 +1,15 @@
-From: "dpk" <dpk@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Guile JIT no longer needs to be disabled on Aarch64 Mac OS
-Date: Fri, 03 Nov 2023 19:24:51 +0000
-Message-ID: <265300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enchant: fix build with clang 16
+Date: Fri, 03 Nov 2023 19:27:06 +0000
+Message-ID: <265247.c1792984950@nixpkgs.nixlore.dev>
+In-Reply-To: <265247@nixpkgs.nixlore.dev>
+References: <265247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265300
-X-GitHub-Login: dpk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265247#issuecomment-1792984950
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/176015fc743583e30581c23bfda2bf848dd4d67d/pkgs/development/interpreters/guile/3.0.nix#L109
-
-The upstream bug was fixed in Guile 3.0.8 or 3.0.9. This line can be removed.
-
-@civodul @lovek323 @vrthra
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/265300
+Opened AbiWord/enchant#344.

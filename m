@@ -1,31 +1,19 @@
-From: "Yaya" <github@uwu.is>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] gitlab-workhorse: exclude from r-ryantm
-Date: Fri, 03 Nov 2023 14:50:18 +0000
-Message-ID: <265242.patch.8697b24f6b27@nixpkgs.nixlore.dev>
-In-Reply-To: <265242@nixpkgs.nixlore.dev>
-References: <265242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustypaste: 0.14.0 -> 0.14.1
+Date: Fri, 03 Nov 2023 14:50:19 +0000
+Message-ID: <265207.c1792583752@nixpkgs.nixlore.dev>
+In-Reply-To: <265207@nixpkgs.nixlore.dev>
+References: <265207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265242/commits/8697b24f6b27f5ef5b43483bef5bb30eafbb4a1b
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265207#issuecomment-1792583752
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b8194b09c70ddf4151e6a57d6adf897872d8a92d)
----
- .../version-management/gitlab/gitlab-workhorse/default.nix       | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 265207` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-index 9f7de2e35353..2d364df975a2 100644
---- a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-@@ -7,6 +7,7 @@ buildGoModule rec {
- 
-   version = "16.5.0";
- 
-+  # nixpkgs-update: no auto update
-   src = fetchFromGitLab {
-     owner = data.owner;
-     repo = data.repo;
+  1 package built:
+
+- rustypaste

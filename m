@@ -1,44 +1,70 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fg-virgil: init at 0.16.1
-Date: Fri, 03 Nov 2023 16:53:25 +0000
-Message-ID: <265271@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fg-virgil: init at 0.16.1
+Date: Fri, 03 Nov 2023 16:53:26 +0000
+Message-ID: <265271.patch.a4c808f542aa@nixpkgs.nixlore.dev>
+In-Reply-To: <265271@nixpkgs.nixlore.dev>
+References: <265271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265271/commits/a4c808f542aa504950394ecb02de532760701934
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the font used in Excalidraw.
-
-See info about the licence: https://github.com/excalidraw/excalidraw/issues/7179
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265271
-base-commit: 27ead4fec31f241baed776d046b1dcac431a5919
+ pkgs/data/fonts/fg-virgil/default.nix | 31 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/data/fonts/fg-virgil/default.nix
+
+diff --git a/pkgs/data/fonts/fg-virgil/default.nix b/pkgs/data/fonts/fg-virgil/default.nix
+new file mode 100644
+index 000000000000..fdf83df42e03
+--- /dev/null
++++ b/pkgs/data/fonts/fg-virgil/default.nix
+@@ -0,0 +1,31 @@
++{ lib, stdenvNoCC, fetchFromGitHub }:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "fg-virgil";
++  version = "0.16.1";
++
++  src = fetchFromGitHub {
++    owner = "excalidraw";
++    repo = "excalidraw";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-iziCCHacaShPqb0f5nI8cCinFFs5fB3TcMJrifNhg4I=";
++  };
++
++  installPhase = ''
++    runHook preInstall
++
++    install -D -m 444 public/Virgil.woff2 -t $out/share/fonts/woff2
++    install -D -m 444 public/FG_Virgil.woff2 -t $out/share/fonts/woff2
++    install -D -m 444 public/FG_Virgil.ttf -t $out/share/fonts/ttf
++
++    runHook postInstall
++  '';
++
++  meta = {
++    homepage = "https://github.com/excalidraw/virgil";
++    description = "The font that powers Excalidraw";
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ drupol ];
++    license = lib.licenses.ofl;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b77a2a73ceec..d1f6c8f157bb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29305,6 +29305,8 @@ with pkgs;
+ 
+   ferrum = callPackage ../data/fonts/ferrum { };
+ 
++  fg-virgil = callPackage ../data/fonts/fg-virgil { };
++
+   fixedsys-excelsior = callPackage ../data/fonts/fixedsys-excelsior { };
+ 
+   graphs = callPackage ../data/misc/graphs { };

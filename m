@@ -1,25 +1,19 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] swayosd: unstable-2023-07-18 -> unstable-2023-09-26
-Date: Fri, 03 Nov 2023 18:27:17 +0000
-Message-ID: <263357.c1792937200@nixpkgs.nixlore.dev>
-In-Reply-To: <263357@nixpkgs.nixlore.dev>
-References: <263357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renderdoc: fix build failing due to pyside2 requiring python <3.11
+Date: Fri, 03 Nov 2023 18:38:02 +0000
+Message-ID: <263547.c1792951060@nixpkgs.nixlore.dev>
+In-Reply-To: <263547@nixpkgs.nixlore.dev>
+References: <263547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263357#issuecomment-1792937200
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263547#issuecomment-1792951060
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Result of nixpr review:
-> 
-> > 1 package built:
-> 
-> > swayosd
-> 
-> 
-> 
-> Sorry, I couldn't understand the incorrect situation here. 
+> Upstream doesn't intend to add python 3.11 support to pyside2.
 
-There is no issue. I just completed one of the checks (:
+They actually added support in 5.15.11 earlier this month according to the release notes and Qt PySide issue tracker
+
+Does this package work with #263599 which relaxes the Python 3.10 requirement on `python3Packages.pyside2`?

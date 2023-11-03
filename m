@@ -1,15 +1,15 @@
-From: "jugendhacker" <jugendhacker@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fdroidserver: 2.2.1 -> unstable-2023-10-23
-Date: Fri, 03 Nov 2023 08:51:30 +0000
-Message-ID: <265167.r1712076352@nixpkgs.nixlore.dev>
-In-Reply-To: <265167@nixpkgs.nixlore.dev>
-References: <265167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] transmission_4: add missing app icon
+Date: Fri, 03 Nov 2023 08:53:26 +0000
+Message-ID: <265173.c1792068529@nixpkgs.nixlore.dev>
+In-Reply-To: <265173@nixpkgs.nixlore.dev>
+References: <265173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265167#pullrequestreview-1712076352
-X-GitHub-Login: jugendhacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265173#issuecomment-1792068529
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me, but I'm not sure what's the general nixpkgs policy about unstable packages, so maybe we could need some help from a more experienced maintainer here?
+@peterhoeg correct attribute name is transmission_4

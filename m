@@ -1,15 +1,26 @@
-From: "onemoresuza" <onemoresuza@users.noreply.github.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tzdata: copy leap-seconds.list to $out/share/zoneinfo
-Date: Fri, 03 Nov 2023 01:42:27 +0000
-Message-ID: <265124.c1791786504@nixpkgs.nixlore.dev>
-In-Reply-To: <265124@nixpkgs.nixlore.dev>
-References: <265124@nixpkgs.nixlore.dev>
+Subject: Tracking package regressions with electron 25
+Date: Fri, 03 Nov 2023 01:42:28 +0000
+Message-ID: <265125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265124#issuecomment-1791786504
-X-GitHub-Login: onemoresuza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265125
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've read the [Contributing.md section](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging) you mentioned, @eclairevoyant. Thanks for closing that PR before a mass ping!
+## Issue description
+
+A lot of packages do not function with electron 25.
+Please list more packages affected and let me know when electron 25 support is merged upstream for them.
+
+Packages on electron 25:
+- Obsidian #263764
+
+Packages on electron 24 (but are unable to be updated):
+- Logseq (electron 25 upstream)
+- feishin (electron 25 upstream)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/265125

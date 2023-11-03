@@ -1,42 +1,42 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] unifont: 15.1.03 -> 15.1.04
-Date: Fri, 03 Nov 2023 19:15:26 +0000
-Message-ID: <265298@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] unifont: 15.1.03 -> 15.1.04
+Date: Fri, 03 Nov 2023 19:15:27 +0000
+Message-ID: <265298.patch.9dae6de11142@nixpkgs.nixlore.dev>
+In-Reply-To: <265298@nixpkgs.nixlore.dev>
+References: <265298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265298/commits/9dae6de1114241221b88ccc98038a6c06712a9e3
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Bump unifont and unifont_upper.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265298
-base-commit: 85b95811a8e7e09f4b541bb25bfd7f68657a9d1a
+ pkgs/data/fonts/unifont/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/data/fonts/unifont/default.nix b/pkgs/data/fonts/unifont/default.nix
+index a8aba0c1fb23..7f2e9a1b158b 100644
+--- a/pkgs/data/fonts/unifont/default.nix
++++ b/pkgs/data/fonts/unifont/default.nix
+@@ -4,16 +4,16 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "unifont";
+-  version = "15.1.03";
++  version = "15.1.04";
+ 
+   otf = fetchurl {
+     url = "mirror://gnu/unifont/${pname}-${version}/${pname}-${version}.otf";
+-    hash = "sha256-DGRIxE0HDX/cx7mQMBmGgRrbbj7fzWDAOMlhZM1/EEw=";
++    hash = "sha256-J8g8ojXDq5nV013zXXi1rEAYQhpCh7G06mV7IpmZbTg=";
+   };
+ 
+   pcf = fetchurl {
+     url = "mirror://gnu/unifont/${pname}-${version}/${pname}-${version}.pcf.gz";
+-    hash = "sha256-/fogZ8mkOz/4YFZVxU3tTZfYwZw7zGizoQ3yQkF+aME=";
++    hash = "sha256-XHKP8xx+GvhFYBW03Sambpd2gclKvQUz1JAjIlb59OI=";
+   };
+ 
+   nativeBuildInputs = [ libfaketime xorg.fonttosfnt xorg.mkfontscale ];

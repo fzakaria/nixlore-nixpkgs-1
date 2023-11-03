@@ -1,21 +1,42 @@
-From: "lilyball" <lilyball@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GCC stdenv broken when cross-compiling to same system and `depsBuildBuild` contains `buildPackages.stdenv.cc`
-Date: Fri, 03 Nov 2023 17:30:07 +0000
-Message-ID: <265121.c1792855836@nixpkgs.nixlore.dev>
-In-Reply-To: <265121@nixpkgs.nixlore.dev>
-References: <265121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ladybird: fix runtime error on darwin
+Date: Fri, 03 Nov 2023 17:31:19 +0000
+Message-ID: <265282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265121#issuecomment-1792855836
-X-GitHub-Login: lilyball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265282
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Don't do that.  `buildPackages.stdenv.cc` is unspliced. That's the real problem.
+## Description of changes
 
-I'm not doing it, packages I'm trying to use are doing it (such as ncurses). Also this approach is [documented in the manual](https://nixos.org/manual/nixpkgs/stable/#cross-qa-build-c-program-in-build-environment).
+Only applicable on staging-next, where LLVM defaults to 16.
 
-Regarding 1c85a4c0272e2c4a63f82813953642abc5cdc37c, won't setting `depsBuildBuild = [ stdenv ];` be equivalent to `depsBuildBuild = [ pkgsBuildBuild.stdenv ]`? The splicing stuff doesn't have any special-case for `stdenv` so it's going to get the offset wrong. As near as I can tell, `depsBuildBuild = [ buildPackages.stdenv.cc ]` is perfectly correct, because `buildPackages.stdenv.cc` is the compiler used to build things in `buildPackages`, and derivations are doing this when they need to build something that they then invoke as part of the build process. If what they're building actually cares about the target config then invoking `pkgsBuildBuild.stdenv.cc` will be wrong as it will use the build platform as its target.
+## Things done
 
-Incidentally, you kept linking this issue instead of the PR you're talking about that adds warnings.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265282
+base-commit: 0dca32340c02f08e629388a5edddbd856a239780

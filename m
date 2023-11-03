@@ -1,23 +1,25 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasm-bindgen-cli: 0.2.87 -> 0.2.88
-Date: Fri, 03 Nov 2023 06:36:38 +0000
-Message-ID: <265062.r1711897557@nixpkgs.nixlore.dev>
-In-Reply-To: <265062@nixpkgs.nixlore.dev>
-References: <265062@nixpkgs.nixlore.dev>
+Subject: Re: GCC stdenv broken when cross-compiling to same system and `depsBuildBuild` contains `buildPackages.stdenv.cc`
+Date: Fri, 03 Nov 2023 06:42:01 +0000
+Message-ID: <265121.c1791952404@nixpkgs.nixlore.dev>
+In-Reply-To: <265121@nixpkgs.nixlore.dev>
+References: <265121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265062#pullrequestreview-1711897557
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265121#issuecomment-1791952404
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I think this is a duplicate of
 
-Result of `nixpkgs-review pr 265062` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- https://github.com/NixOS/nixpkgs/issues/264989
 
-  1 package built:
+There is a test case for that bug in
 
-- wasm-bindgen-cli
+- https://github.com/NixOS/nixpkgs/pull/264992
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+and a fix in
+
+- https://github.com/NixOS/nixpkgs/pull/264976

@@ -1,27 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "quinn-dougherty" <quinn-dougherty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] deltachat-desktop: 1.40.4 -> unstable-2023-11-02 (security)
-Date: Fri, 03 Nov 2023 16:03:10 +0000
-Message-ID: <265024.rc1381924530@nixpkgs.nixlore.dev>
-In-Reply-To: <265024.rc1381921781@nixpkgs.nixlore.dev>
-References: <265024@nixpkgs.nixlore.dev> <265024.rc1381921781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.vcfloat: fix
+Date: Fri, 03 Nov 2023 16:10:39 +0000
+Message-ID: <264881.rc1381932651@nixpkgs.nixlore.dev>
+In-Reply-To: <264881.rc1381721680@nixpkgs.nixlore.dev>
+References: <264881@nixpkgs.nixlore.dev> <264881.rc1381721680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265024#discussion_r1381924530
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264881#discussion_r1381932651
+X-GitHub-Login: quinn-dougherty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/deltachat/default.nix b/pkgs/development/python-modules/deltachat/default.nix
-> @@ -56,8 +56,11 @@ buildPythonPackage rec {
+> diff --git a/pkgs/development/coq-modules/vcfloat/default.nix b/pkgs/development/coq-modules/vcfloat/default.nix
+> @@ -17,4 +17,9 @@ with lib; mkCoqDerivation {
 > [...]
-> +  meta = {
->      description = "Python bindings for the Delta Chat Core library";
->      homepage = "https://github.com/deltachat/deltachat-core-rust/tree/master/python";
-> -  };
-> +    license = lib.licenses.mpl20;
-> +    maintainers = with lib.maintainers; [ dotlambda srapenne ];
-> +    platforms = lib.platforms.unix;
-> +};
+>    };
+> -}
+> +}).overrideAttrs (oldAttrs: {
+> +  buildPhase = ''
+> +    export INSTALLDIR=$out/lib/coq/${coq.coq-version}/user-contrib/vcfloat
+> +    cd vcfloat
+> +  '';
+> +})
 
-Anyway, it's not okay to make this change in a completely unrelated commit.
+update: `COQMF_COQLIB` (the only variable `installFlags` touches) really seems for the target dir, not the source dir. Nevertheless, I tried `-f vcfloat/Makefile` (since the whole question is that `Makefile` is in a subdirectory rather than root) and the build goes through but nothing I need is in `result` dir. 
+
+I tried the first way I did it but commenting out `export INSTALLDIR=...`, and the build failed with an error message telling me to put it back.

@@ -1,44 +1,34 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "Mikael Fangel" <34864484+MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fantomas: 6.2.2 -> 6.2.3
-Date: Fri, 03 Nov 2023 15:10:43 +0000
-Message-ID: <265244@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fantomas: 6.2.2 -> 6.2.3
+Date: Fri, 03 Nov 2023 15:10:44 +0000
+Message-ID: <265244.patch.03305ee23fc8@nixpkgs.nixlore.dev>
+In-Reply-To: <265244@nixpkgs.nixlore.dev>
+References: <265244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265244/commits/03305ee23fc803f511f114a6b76bf1b0b379140f
 X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updates fantomas with a bug fix. See [release](https://github.com/fsprojects/fantomas/releases/tag/v6.2.3)
-
-See [changelog](https://github.com/fsprojects/fantomas/compare/v6.2.2...v6.2.3)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265244
-base-commit: 958e51021a0f8e598f79d6ddb8bb2cb80a6953cd
+ pkgs/by-name/fa/fantomas/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/fa/fantomas/package.nix b/pkgs/by-name/fa/fantomas/package.nix
+index c698e6edef6c..8461ab3c29cf 100644
+--- a/pkgs/by-name/fa/fantomas/package.nix
++++ b/pkgs/by-name/fa/fantomas/package.nix
+@@ -2,9 +2,9 @@
+ 
+ buildDotnetGlobalTool {
+   pname = "fantomas";
+-  version = "6.2.2";
++  version = "6.2.3";
+ 
+-  nugetSha256 = "sha256-r5F44iwAV3QSeh3TyGTVhrN2oL4A68eD5dKiz/VnwdI=";
++  nugetSha256 = "sha256-Aol10o5Q7l8s6SdX0smVdi3ec2IgAx+gMksAMjXhIfU=";
+ 
+   meta = with lib; {
+     description = "F# source code formatter";

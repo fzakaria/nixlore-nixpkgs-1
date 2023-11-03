@@ -1,15 +1,15 @@
-From: "yliceee" <yliceee@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mouse-actions: init at 0.4.4
-Date: Fri, 03 Nov 2023 19:44:39 +0000
-Message-ID: <265056.c1793005916@nixpkgs.nixlore.dev>
-In-Reply-To: <265056@nixpkgs.nixlore.dev>
-References: <265056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmtime: 14.0.2 -> 14.0.4
+Date: Fri, 03 Nov 2023 19:47:27 +0000
+Message-ID: <265190.merged.1699040847@nixpkgs.nixlore.dev>
+In-Reply-To: <265190@nixpkgs.nixlore.dev>
+References: <265190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265056#issuecomment-1793005916
-X-GitHub-Login: yliceee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265190
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still interested in this and have pushed a draft of the module in the latest (to be squashed later) commit, but I don't know how to add the current user to a group.
+Merged into master as 452b6c244d9958cbc4a8170bd45ce9fe9701b454.

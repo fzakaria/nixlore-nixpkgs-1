@@ -1,13 +1,13 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] texinfo: 7.0.3 -> 7.1
-Date: Fri, 03 Nov 2023 15:26:22 +0000
-Message-ID: <262276.rc1381878213@nixpkgs.nixlore.dev>
+Date: Fri, 03 Nov 2023 21:15:58 +0000
+Message-ID: <262276.rc1382209571@nixpkgs.nixlore.dev>
 In-Reply-To: <262276.rc1367546038@nixpkgs.nixlore.dev>
 References: <262276@nixpkgs.nixlore.dev> <262276.rc1367546038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262276#discussion_r1381878213
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262276#discussion_r1382209571
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,6 @@ Content-Transfer-Encoding: 8bit
 > -  texinfo = texinfo7;
 > +  texinfo7_0 = callPackage ../development/tools/misc/texinfo/7.0.nix { };
 
-@SuperSandro2000 What are your thoughts around removing `texinfo7_0` in favor of `texinfo7_1` and using the [patch below](https://github.com/NixOS/nixpkgs/pull/262276#issuecomment-1784209023)?
+Do not remove 7.0 if it is still needed.
+
+Or at least remove it in a separate PR.

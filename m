@@ -1,40 +1,63 @@
-From: "malt3" <malt3@users.noreply.github.com>
+From: "Malte Poll" <1780588+malt3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] athens: init at 0.12.1
-Date: Fri, 03 Nov 2023 23:15:09 +0000
-Message-ID: <265349@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] athens: init at 0.12.1
+Date: Fri, 03 Nov 2023 23:15:10 +0000
+Message-ID: <265349.patch.58cf8505ce73@nixpkgs.nixlore.dev>
+In-Reply-To: <265349@nixpkgs.nixlore.dev>
+References: <265349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265349/commits/58cf8505ce73d10175d4bbe03818eaf318bb7718
 X-GitHub-Login: malt3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265349
-base-commit: b64e2fb76ff60bffcf0ff81ac662d00e4ee8e811
+ pkgs/by-name/at/athens/package.nix | 37 ++++++++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/at/athens/package.nix
+
+diff --git a/pkgs/by-name/at/athens/package.nix b/pkgs/by-name/at/athens/package.nix
+new file mode 100644
+index 000000000000..0dfee342a3c2
+--- /dev/null
++++ b/pkgs/by-name/at/athens/package.nix
+@@ -0,0 +1,37 @@
++{ lib
++, fetchFromGitHub
++, buildGo121Module
++}:
++buildGo121Module rec {
++  pname = "athens";
++  version = "0.12.1";
++
++  src = fetchFromGitHub {
++    owner = "gomods";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-m75Ut1UVwz7uWneBwPxUL7aPOXIpy6YPqIXMwczHOpY=";
++  };
++
++  vendorHash = "sha256-zK4EE242Gbgew33oxAUNxylKdhRdPhqP0Hrpu4sYiFg=";
++
++  CGO_ENABLED = "0";
++  ldflags = [ "-s" "-w" "-buildid=" "-X github.com/gomods/athens/pkg/build.version=${version}" ];
++  flags = [ "-trimpath" ];
++
++  subPackages = [ "cmd/proxy" ];
++
++  postInstall = ''
++    mv $out/bin/proxy $out/bin/athens
++  '';
++
++  meta = with lib; {
++    description = "A Go module datastore and proxy";
++    homepage = "https://github.com/gomods/athens";
++    changelog = "https://github.com/gomods/athens/releases/tag/v${version}";
++    license = licenses.mit;
++    mainProgram = "athens";
++    maintainers = with maintainers; [ katexochen malt3 ];
++    platforms = platforms.unix;
++  };
++}

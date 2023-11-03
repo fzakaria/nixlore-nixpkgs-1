@@ -1,37 +1,89 @@
 From: "Majiir Paktu" <majiir@nabaal.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] networkd-dispatcher: don't patch conf file path
-Date: Fri, 03 Nov 2023 23:03:27 +0000
-Message-ID: <265348.patch.2256f11410db@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/networkd-dispatcher: add extraArgs option
+Date: Fri, 03 Nov 2023 23:03:28 +0000
+Message-ID: <265348.patch.3c7196f05b3c@nixpkgs.nixlore.dev>
 In-Reply-To: <265348@nixpkgs.nixlore.dev>
 References: <265348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265348/commits/2256f11410db8cc57226948b61aaaf542659e0e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265348/commits/3c7196f05b3c9c0388b9fbe09ff4aad7c7a80678
 X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The empty conf file in the store isn't useful since it cannot be
-modified. On NixOS, the /etc/conf.d/network-dispatcher file will be
-missing, which is okay because the service file doesn't require it. On
-non-NixOS systems, this change allows the environment vars to be
-configured more easily.
+The service file in the package adds $networkd_dispatcher_args to
+ExecStart=.
 ---
- pkgs/by-name/ne/networkd-dispatcher/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ .../networking/networkd-dispatcher.nix        | 48 +++++++++++--------
+ 1 file changed, 29 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/by-name/ne/networkd-dispatcher/package.nix b/pkgs/by-name/ne/networkd-dispatcher/package.nix
-index 3caadb67caf3..11b0e3171916 100644
---- a/pkgs/by-name/ne/networkd-dispatcher/package.nix
-+++ b/pkgs/by-name/ne/networkd-dispatcher/package.nix
-@@ -35,8 +35,7 @@ stdenv.mkDerivation rec {
-   postPatch = ''
-     # Fix paths in systemd unit file
-     substituteInPlace networkd-dispatcher.service \
--      --replace "/usr/bin/networkd-dispatcher" "$out/bin/networkd-dispatcher" \
--      --replace "/etc/conf.d" "$out/etc/conf.d"
-+      --replace "/usr/bin/networkd-dispatcher" "$out/bin/networkd-dispatcher"
-     # Remove conditions on existing rules path
-     sed -i '/ConditionPathExistsGlob/g' networkd-dispatcher.service
-   '';
+diff --git a/nixos/modules/services/networking/networkd-dispatcher.nix b/nixos/modules/services/networking/networkd-dispatcher.nix
+index cced406934c1..2cf3fa4cce98 100644
+--- a/nixos/modules/services/networking/networkd-dispatcher.nix
++++ b/nixos/modules/services/networking/networkd-dispatcher.nix
+@@ -62,6 +62,15 @@ in {
+         });
+       };
+ 
++      extraArgs = mkOption {
++        type = types.listOf types.str;
++        default = [ ];
++        description = ''
++          Extra arguments to pass to the networkd-dispatcher command.
++        '';
++        apply = escapeShellArgs;
++      };
++
+     };
+   };
+ 
+@@ -71,28 +80,29 @@ in {
+       packages = [ pkgs.networkd-dispatcher ];
+       services.networkd-dispatcher = {
+         wantedBy = [ "multi-user.target" ];
+-        # Override existing ExecStart definition
+-        serviceConfig.ExecStart = let
+-          scriptDir = pkgs.symlinkJoin {
+-            name = "networkd-dispatcher-script-dir";
+-            paths = lib.mapAttrsToList (name: cfg:
+-              (map(state:
+-                pkgs.writeTextFile {
+-                  inherit name;
+-                  text = cfg.script;
+-                  destination = "/${state}.d/${name}";
+-                  executable = true;
+-                }
+-              ) cfg.onState)
+-            ) cfg.rules;
+-          };
+-        in [
+-          ""
+-          "${pkgs.networkd-dispatcher}/bin/networkd-dispatcher -v --script-dir ${scriptDir} $networkd_dispatcher_args"
+-        ];
++        environment.networkd_dispatcher_args = cfg.extraArgs;
+       };
+     };
+ 
++    services.networkd-dispatcher.extraArgs = let
++      scriptDir = pkgs.symlinkJoin {
++        name = "networkd-dispatcher-script-dir";
++        paths = lib.mapAttrsToList (name: cfg:
++          (map(state:
++            pkgs.writeTextFile {
++              inherit name;
++              text = cfg.script;
++              destination = "/${state}.d/${name}";
++              executable = true;
++            }
++          ) cfg.onState)
++        ) cfg.rules;
++      };
++    in [
++      "--verbose"
++      "--script-dir" "${scriptDir}"
++    ];
++
+   };
+ }
+ 

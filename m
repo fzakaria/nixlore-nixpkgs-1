@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fim: 0.6 -> 0.7
-Date: Fri, 03 Nov 2023 23:56:34 +0000
-Message-ID: <263114.merged.1699055794@nixpkgs.nixlore.dev>
-In-Reply-To: <263114@nixpkgs.nixlore.dev>
-References: <263114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-camo: 2.4.4 -> 2.4.5
+Date: Fri, 03 Nov 2023 23:57:16 +0000
+Message-ID: <263125.merged.1699055836@nixpkgs.nixlore.dev>
+In-Reply-To: <263125@nixpkgs.nixlore.dev>
+References: <263125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263125
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6adedde1442bc39d3e5ac9b1219da3a30c9ecbf.
+Merged into master as d9ed0209755aaee8197299fa9e84d0d331d98e8f.

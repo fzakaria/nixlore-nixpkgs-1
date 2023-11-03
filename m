@@ -1,59 +1,45 @@
-From: "nephalemsec" <nephalem.sec@protonmail.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] feishin: 0.4.1 -> 0.5.1
-Date: Fri, 03 Nov 2023 09:09:56 +0000
-Message-ID: <265186.patch.3fd47fc9770a@nixpkgs.nixlore.dev>
-In-Reply-To: <265186@nixpkgs.nixlore.dev>
-References: <265186@nixpkgs.nixlore.dev>
+Subject: i915 doesn't work in Linux 6.6.0
+Date: Fri, 03 Nov 2023 09:11:54 +0000
+Message-ID: <265187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265186/commits/3fd47fc9770a58caeb34f8d6fef9408b2459bdd4
-X-GitHub-Login: nephalemsec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265187
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/feishin/darwin.nix  | 2 +-
- pkgs/applications/audio/feishin/default.nix | 2 +-
- pkgs/applications/audio/feishin/linux.nix   | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/applications/audio/feishin/darwin.nix b/pkgs/applications/audio/feishin/darwin.nix
-index ee1100f2161f..5da2fa6ee025 100644
---- a/pkgs/applications/audio/feishin/darwin.nix
-+++ b/pkgs/applications/audio/feishin/darwin.nix
-@@ -17,7 +17,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://github.com/jeffvli/feishin/releases/download/v${version}/${appname}-${version}-mac-x64.zip";
--    hash = "sha256-6GYp9uzlR1eVRYhNU3kOmcUOPFY3J9eJPqN+TucNavA=";
-+    hash = "sha256-sJg3hYOiELm+edw2JTFt6cPFdbDj6mLcLngeqEPaPgs=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper unzip ];
-diff --git a/pkgs/applications/audio/feishin/default.nix b/pkgs/applications/audio/feishin/default.nix
-index 3801d31e0a56..c89d5163c2a6 100644
---- a/pkgs/applications/audio/feishin/default.nix
-+++ b/pkgs/applications/audio/feishin/default.nix
-@@ -8,7 +8,7 @@ let
-   extraArgs = removeAttrs args [ "callPackage" ];
- 
-   pname = "feishin";
--  version = "0.4.1";
-+  version = "0.5.1";
-   appname = "Feishin";
- 
-   meta = with lib; {
-diff --git a/pkgs/applications/audio/feishin/linux.nix b/pkgs/applications/audio/feishin/linux.nix
-index 8c5890524c35..d503492adfc9 100644
---- a/pkgs/applications/audio/feishin/linux.nix
-+++ b/pkgs/applications/audio/feishin/linux.nix
-@@ -35,7 +35,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://github.com/jeffvli/feishin/releases/download/v${version}/${appname}-${version}-linux-x64.tar.xz";
--    hash = "sha256-Y8r329rO7z8V2xP/uRsjTFJfvTn+zyeAYzq6fKDxXs4=";
-+    hash = "sha256-uYswGxSXz2YddoFs5F7f+ywqAr7qXqp6WryQ7ENSawQ=";
-   };
- 
- 
+`linuxPackages_latest` on NixOS 23.05 now ships with Linux 6.6.0. This results in a non-booting system for my Tuxedo laptop with Intel GPU, because the system hangs after loading the kernel module.
+
+I'm pretty sure this will be fixed with 6.6.1, so there's probably nothing to be done here except waiting. I'm just leaving this here for people to find it.
+
+My GPU is:
+```
+00:02.0 VGA compatible controller [0300]: Intel Corporation TigerLake-LP GT2 [Iris Xe Graphics] [8086:9a49] (rev 01) (prog-if 00 [VGA controller]
+```
+### Screenshots
+
+![image](https://github.com/NixOS/nixpkgs/assets/37907/d68f5fa3-d3ab-4519-b19a-c89b26d000e4)
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+❯ nix-info -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.5.9, NixOS, 23.05 (Stoat), 23.05.20231027.1a3c95e`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.6`
+ - channels(root): `""`
+ - channels(julian): `""`
+ - nixpkgs: `not found`
+```
+(PS. This is not the version that fails, because that doesn't boot.)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/265187

@@ -1,102 +1,45 @@
-From: "toastal" <561087+toastal@users.noreply.github.com>
+From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_004/100]_ocamlPackages.eio:_0.12_=E2=86=92_0.13_(#265029?= =?utf-8?q?)?=
-Date: Sat, 04 Nov 2023 05:36:24 +0000
-Message-ID: <265392.patch.3b3dca583976@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] wasmtime: 14.0.2 -> 14.0.4
+Date: Sat, 04 Nov 2023 05:36:25 +0000
+Message-ID: <265392.patch.6901f6b7d5bb@nixpkgs.nixlore.dev>
 In-Reply-To: <265392@nixpkgs.nixlore.dev>
 References: <265392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265392/commits/3b3dca5839766233973e07bdf63d0238a0427601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265392/commits/6901f6b7d5bb09411103499bc89a9854e4dfd913
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But hold onto 0.12 for OCaml 5.0
-https://github.com/ocaml-multicore/eio/releases/tag/v0.13
 ---
- .../development/ocaml-modules/eio/default.nix | 22 ++++++++++++++-----
- pkgs/development/ocaml-modules/eio/linux.nix  |  1 -
- pkgs/development/ocaml-modules/eio/main.nix   |  1 -
- pkgs/development/ocaml-modules/eio/posix.nix  |  1 -
- 4 files changed, 17 insertions(+), 8 deletions(-)
+ pkgs/development/interpreters/wasmtime/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/eio/default.nix b/pkgs/development/ocaml-modules/eio/default.nix
-index 1f9e18e887e0..005364039e02 100644
---- a/pkgs/development/ocaml-modules/eio/default.nix
-+++ b/pkgs/development/ocaml-modules/eio/default.nix
-@@ -1,4 +1,6 @@
- { lib
-+, ocaml
-+, version ? if lib.versionAtLeast ocaml.version "5.1" then "0.13" else "0.12"
- , buildDunePackage
- , bigstringaf
- , cstruct
-@@ -16,16 +18,26 @@
- , mdx
- }:
+diff --git a/pkgs/development/interpreters/wasmtime/default.nix b/pkgs/development/interpreters/wasmtime/default.nix
+index f2238eb5fa85..86b1317c2765 100644
+--- a/pkgs/development/interpreters/wasmtime/default.nix
++++ b/pkgs/development/interpreters/wasmtime/default.nix
+@@ -2,19 +2,19 @@
  
-+let
-+  param = {
-+    "0.12" = {
-+      minimalOCamlVersion = "5.0";
-+      hash = "sha256-2EhHzoX/t4ZBSWrSS+PGq1zCxohc7a1q4lfsrFnZJqA=";
-+    };
-+    "0.13" = {
-+      minimalOCamlVersion = "5.1";
-+      hash = "sha256-glN+4cWxgp/eggdhSk459WC9WCMyhBKQ7V73ZpHzr3A=";
-+    };
-+  }."${version}";
-+in
- buildDunePackage rec {
-   pname = "eio";
--  version = "0.12";
--
--  minimalOCamlVersion = "5.0";
--  duneVersion = "3";
-+  inherit version;
-+  inherit (param) minimalOCamlVersion;
+ rustPlatform.buildRustPackage rec {
+   pname = "wasmtime";
+-  version = "14.0.2";
++  version = "14.0.4";
  
-   src = fetchurl {
-     url = "https://github.com/ocaml-multicore/${pname}/releases/download/v${version}/${pname}-${version}.tbz";
--    sha256 = "2EhHzoX/t4ZBSWrSS+PGq1zCxohc7a1q4lfsrFnZJqA=";
-+    inherit (param) hash;
+   src = fetchFromGitHub {
+     owner = "bytecodealliance";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-/YAu2wIeDhMojWfutJSEp7SELOV4G/EfQjypLQI+jo8=";
++    hash = "sha256-VojHQDp6Vnr466coGkrBrrDVYBqpb985nXiQNpKdJ5g=";
+     fetchSubmodules = true;
    };
  
-   propagatedBuildInputs = [
-diff --git a/pkgs/development/ocaml-modules/eio/linux.nix b/pkgs/development/ocaml-modules/eio/linux.nix
-index 62f9800790b5..b376f709794a 100644
---- a/pkgs/development/ocaml-modules/eio/linux.nix
-+++ b/pkgs/development/ocaml-modules/eio/linux.nix
-@@ -10,7 +10,6 @@ buildDunePackage {
-   inherit (eio) meta src version;
+   # Disable cargo-auditable until https://github.com/rust-secure-code/cargo-auditable/issues/124 is solved.
+   auditable = false;
+-  cargoHash = "sha256-4Ca3RlpJQ67zwje0SowqqEcBGLnht5QL/PCrrtFTc4o=";
++  cargoHash = "sha256-iNEtivaruSOKeD3NJ58TXSyvZSZE8A2GjKN63fKA55w=";
+   cargoBuildFlags = [ "--package" "wasmtime-cli" "--package" "wasmtime-c-api" ];
  
-   minimalOCamlVersion = "5.0";
--  duneVersion = "3";
- 
-   dontStrip = true;
- 
-diff --git a/pkgs/development/ocaml-modules/eio/main.nix b/pkgs/development/ocaml-modules/eio/main.nix
-index def30f2a0597..410e53551275 100644
---- a/pkgs/development/ocaml-modules/eio/main.nix
-+++ b/pkgs/development/ocaml-modules/eio/main.nix
-@@ -11,7 +11,6 @@ buildDunePackage {
-   inherit (eio) meta src version;
- 
-   minimalOCamlVersion = "5.0";
--  duneVersion = "3";
- 
-   dontStrip = true;
- 
-diff --git a/pkgs/development/ocaml-modules/eio/posix.nix b/pkgs/development/ocaml-modules/eio/posix.nix
-index 6c3042e65fae..e8dc4072bab1 100644
---- a/pkgs/development/ocaml-modules/eio/posix.nix
-+++ b/pkgs/development/ocaml-modules/eio/posix.nix
-@@ -11,7 +11,6 @@ buildDunePackage {
-   inherit (eio) meta src version;
- 
-   minimalOCamlVersion = "5.0";
--  duneVersion = "3";
- 
-   dontStrip = true;
- 
+   outputs = [ "out" "dev" ];

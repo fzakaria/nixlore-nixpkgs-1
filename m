@@ -1,42 +1,65 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ProminentRetail" <me@jakepark.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] autokey: 0.95.10 -> 0.96.0
-Date: Sat, 04 Nov 2023 11:17:22 +0000
-Message-ID: <265439@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] autokey: 0.95.10 -> 0.96.0
+Date: Sat, 04 Nov 2023 11:17:23 +0000
+Message-ID: <265439.patch.b19deb31c377@nixpkgs.nixlore.dev>
+In-Reply-To: <265439@nixpkgs.nixlore.dev>
+References: <265439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265439/commits/b19deb31c377b9b6e67296bfdf946a439f4019ff
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Zenity, wmctrl, and `packaging` are now required. I've also fixed double-wrapping of the binary.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265439
-base-commit: 302bea89ef9fcc6570b58942baaef42dae86f9c7
+ pkgs/applications/office/autokey/default.nix | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/office/autokey/default.nix b/pkgs/applications/office/autokey/default.nix
+index c490be238112..af8ceeb4b7be 100644
+--- a/pkgs/applications/office/autokey/default.nix
++++ b/pkgs/applications/office/autokey/default.nix
+@@ -6,17 +6,19 @@
+ , gtksourceview3
+ , libappindicator-gtk3
+ , libnotify
++, gnome
++, wmctrl
+ }:
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "autokey";
+-  version = "0.95.10";
++  version = "0.96.0";
+ 
+   src = fetchFromGitHub {
+     owner = "autokey";
+     repo = "autokey";
+     rev = "v${version}";
+-    sha256 = "0f0cqfnb49wwdy7zl2f2ypcnd5pc8r8n7z7ssxkq20d4xfxlgamr";
++    hash = "sha256-d1WJLqkdC7QgzuYdnxYhajD3DtCpgceWCAxGrk0KKew=";
+   };
+ 
+   # Tests appear to be broken with import errors within the project structure
+@@ -35,8 +37,20 @@ python3Packages.buildPythonApplication rec {
+     pyinotify
+     xlib
+     pygobject3
++    packaging
+   ];
+ 
++  runtimeDeps = [
++    gnome.zenity
++    wmctrl
++  ];
++
++  dontWrapGApps = true;
++
++  preFixup = ''
++    makeWrapperArgs+=(''${gappsWrapperArgs[@]} --prefix PATH : ${ lib.makeBinPath runtimeDeps })
++  '';
++
+   postInstall = ''
+     # remove Qt version which we currently do not support
+     rm $out/bin/autokey-qt $out/share/applications/autokey-qt.desktop

@@ -1,81 +1,87 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] home-assistant: 2023.11.0 -> 2023.11.0
-Date: Sat, 04 Nov 2023 19:24:09 +0000
-Message-ID: <265508.patch.4e4178153af6@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] python311Packages.holidays: generate l10n files
+Date: Sat, 04 Nov 2023 19:24:10 +0000
+Message-ID: <265508.patch.5bc5fcbf4b23@nixpkgs.nixlore.dev>
 In-Reply-To: <265508@nixpkgs.nixlore.dev>
 References: <265508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265508/commits/4e4178153af655df540cd76f33c86b1fcc973803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265508/commits/5bc5fcbf4b2338342aa68c39a7e3588ebb1e7f97
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant/core/releases/tag/2023.11.1
+The localization files were previously missing, which led to issues
+in the home-assistant workday component.
 ---
- .../home-assistant/component-packages.nix        |  2 +-
- pkgs/servers/home-assistant/default.nix          | 16 +++-------------
- 2 files changed, 4 insertions(+), 14 deletions(-)
+ .../python-modules/holidays/default.nix       | 41 ++++++++++++++-----
+ 1 file changed, 31 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 60248f80d7b1..271ed97c857a 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -2,7 +2,7 @@
- # Do not edit!
+diff --git a/pkgs/development/python-modules/holidays/default.nix b/pkgs/development/python-modules/holidays/default.nix
+index 9fd25d7e138c..24224b769d7a 100644
+--- a/pkgs/development/python-modules/holidays/default.nix
++++ b/pkgs/development/python-modules/holidays/default.nix
+@@ -1,15 +1,22 @@
+ { lib
+ , buildPythonPackage
+-, convertdate
+ , fetchFromGitHub
+-, hijri-converter
+-, importlib-metadata
+-, korean-lunar-calendar
+-, polib
+-, pytestCheckHook
+-, python-dateutil
+ , pythonOlder
++
++# build-system
+ , setuptools
++
++# l10n
++, polib
++, lingua
++, chameleon
++
++# dependencies
++, python-dateutil
++
++# tests
++, importlib-metadata
++, pytestCheckHook
+ }:
  
- {
--  version = "2023.11.0";
-+  version = "2023.11.1";
-   components = {
-     "3_day_blinds" = ps: with ps; [
-     ];
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index d0ca426a0144..ec3c6abb2158 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -87,16 +87,6 @@ let
-         };
-       });
+ buildPythonPackage rec {
+@@ -28,15 +35,29 @@ buildPythonPackage rec {
  
--      holidays = super.holidays.overridePythonAttrs (oldAttrs: rec {
--        version = "0.28";
--        src = fetchFromGitHub {
--          owner = "dr-prodigy";
--          repo = "python-holidays";
--          rev = "refs/tags/v.${version}";
--          hash = "sha256-JHj7fSE8p3TLViDSegl6gm35u53D9NvN7Oa2TBjN9t4=";
--        };
--      });
--
-       intellifire4py = super.intellifire4py.overridePythonAttrs (oldAttrs: rec {
-         version = "2.2.2";
-         src = fetchFromGitHub {
-@@ -365,7 +355,7 @@ let
-   extraBuildInputs = extraPackages python.pkgs;
+   nativeBuildInputs = [
+     setuptools
++
++    # l10n
++    lingua
++    chameleon
++    polib
+   ];
  
-   # Don't forget to run parse-requirements.py after updating
--  hassVersion = "2023.11.0";
-+  hassVersion = "2023.11.1";
++  postPatch = ''
++    patchShebangs scripts/l10n/*.py
++  '';
++
++  preBuild = ''
++    # make l10n
++    ./scripts/l10n/generate_po_files.py
++    ./scripts/l10n/generate_mo_files.py
++  '';
++
+   propagatedBuildInputs = [
+-    convertdate
+     python-dateutil
+-    hijri-converter
+-    korean-lunar-calendar
+   ];
  
- in python.pkgs.buildPythonApplication rec {
-   pname = "homeassistant";
-@@ -381,7 +371,7 @@ in python.pkgs.buildPythonApplication rec {
-   # Primary source is the pypi sdist, because it contains translations
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-qLs098k/MUvmOl6/tB4SDU55V7KTZ0+T3RUoLH4AQ2Q=";
-+    hash = "sha256-4OIvY6blun++7JDY+B0Cjrr4yNgnjTd8G55SWkhS3Cs=";
-   };
- 
-   # Secondary source is git for tests
-@@ -389,7 +379,7 @@ in python.pkgs.buildPythonApplication rec {
-     owner = "home-assistant";
-     repo = "core";
-     rev = "refs/tags/${version}";
--    hash = "sha256-I5I/OcVE6nGO7LG3s2I1P/VUbPjPkUc7qj43z99tIRM=";
-+    hash = "sha256-Z/CV1sGdJsdc4OxUZulC0boHaMP7WpajbY8Y6R9Q//I=";
-   };
- 
-   nativeBuildInputs = with python.pkgs; [
++  doCheck = false;
++
+   nativeCheckInputs = [
+     importlib-metadata
+     polib

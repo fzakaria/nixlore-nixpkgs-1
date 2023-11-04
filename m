@@ -1,95 +1,42 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/sway: reimplement enableRealtime and disable it by default
-Date: Sat, 04 Nov 2023 12:21:45 +0000
-Message-ID: <265448.patch.07009f0fc616@nixpkgs.nixlore.dev>
-In-Reply-To: <265448@nixpkgs.nixlore.dev>
-References: <265448@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] foot: 1.16.1 -> 1.16.2
+Date: Sat, 04 Nov 2023 12:23:22 +0000
+Message-ID: <265449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265448/commits/07009f0fc616ac47f94d7b2cc4d475d8b1030902
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265449
+X-GitHub-Login: LudovicoPiero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alternative for https://github.com/NixOS/nixpkgs/pull/265358.
+## Description of changes
 
-This will reimplement this option using `security.pam.loginLimits`
-instead of `security.wrappers`. Has the advantage that it doesn't break
-any programs, doesn't need an extra patch and also work in Home-Manager.
+Changelog: https://codeberg.org/dnkl/foot/releases/tag/1.16.2
 
-However this also has the caveat that will allow any program from users
-in `@users` group to have real-time privilegies. This is why this option
-is disabled by default now.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/programs/wayland/sway.nix       | 19 ++++++++++---------
- nixos/tests/sway.nix                          |  5 ++++-
- .../window-managers/sway/default.nix          |  2 --
- 3 files changed, 14 insertions(+), 12 deletions(-)
-
-diff --git a/nixos/modules/programs/wayland/sway.nix b/nixos/modules/programs/wayland/sway.nix
-index de739faabee9..2866b62688e7 100644
---- a/nixos/modules/programs/wayland/sway.nix
-+++ b/nixos/modules/programs/wayland/sway.nix
-@@ -45,7 +45,9 @@ in {
-     enableRealtime = mkEnableOption (lib.mdDoc ''
-       add CAP_SYS_NICE capability on `sway` binary for realtime scheduling
-       privileges. This may improve latency and reduce stuttering, specially in
--      high load scenarios'') // { default = true; };
-+      high load scenarios.
-+      Enabling this option will allow any program run by the "users" group to
-+      request real-time priority'');
- 
-     package = mkOption {
-       type = with types; nullOr package;
-@@ -154,14 +156,13 @@ in {
-             "sway/config".source = mkOptionDefault "${cfg.package}/etc/sway/config";
-           };
-         };
--        security.wrappers = mkIf (cfg.enableRealtime && cfg.package != null) {
--          sway = {
--            owner = "root";
--            group = "root";
--            source = "${cfg.package}/bin/sway";
--            capabilities = "cap_sys_nice+ep";
--          };
--        };
-+
-+        # Enabled without checking for `(cfg.package != null)` here because
-+        # this also works in Home-Manager.
-+        security.pam.loginLimits = mkIf (cfg.enableRealtime) [
-+          { domain = "@users"; item = "rtprio"; type = "-"; value = 1; }
-+        ];
-+
-         # To make a Sway session available if a display manager like SDDM is enabled:
-         services.xserver.displayManager.sessionPackages = optionals (cfg.package != null) [ cfg.package ]; }
-       (import ./wayland-session.nix { inherit lib pkgs; })
-diff --git a/nixos/tests/sway.nix b/nixos/tests/sway.nix
-index 695d4a770810..7874b47f8639 100644
---- a/nixos/tests/sway.nix
-+++ b/nixos/tests/sway.nix
-@@ -66,7 +66,10 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
-       fi
-     '';
- 
--    programs.sway.enable = true;
-+    programs.sway = {
-+      enable = true;
-+      enableRealtime = true;
-+    };
- 
-     # To test pinentry via gpg-agent:
-     programs.gnupg.agent.enable = true;
-diff --git a/pkgs/applications/window-managers/sway/default.nix b/pkgs/applications/window-managers/sway/default.nix
-index a830a6a5752d..6e11d842fe92 100644
---- a/pkgs/applications/window-managers/sway/default.nix
-+++ b/pkgs/applications/window-managers/sway/default.nix
-@@ -44,8 +44,6 @@ stdenv.mkDerivation (finalAttrs: {
-     # Use /run/current-system/sw/share and /etc instead of /nix/store
-     # references:
-     ./sway-config-nixos-paths.patch
--    # Drop ambient capabilities after getting SCHED_RR
--    ./drop_ambient_capabilities.patch
-   ];
- 
-   strictDeps = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/265449
+base-commit: 85f1ba3e51676fa8cc604a3d863d729026a6b8eb

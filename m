@@ -1,58 +1,44 @@
-From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fastly: 10.5.1 -> 10.6.1
-Date: Sat, 04 Nov 2023 10:24:52 +0000
-Message-ID: <265429.patch.0b14a9ee6643@nixpkgs.nixlore.dev>
-In-Reply-To: <265429@nixpkgs.nixlore.dev>
-References: <265429@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.vallox-websocket-api: 3.3.0 -> 4.0.0
+Date: Sat, 04 Nov 2023 10:25:20 +0000
+Message-ID: <265430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265429/commits/0b14a9ee6643fa279975af215b945967f84e9619
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265430
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/fastly/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Diff: https://github.com/yozik04/vallox_websocket_api/compare/refs/tags/3.3.0...4.0.0
 
-diff --git a/pkgs/misc/fastly/default.nix b/pkgs/misc/fastly/default.nix
-index 2d927f872c1f..aa2414df1f84 100644
---- a/pkgs/misc/fastly/default.nix
-+++ b/pkgs/misc/fastly/default.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule rec {
-   pname = "fastly";
--  version = "10.5.1";
-+  version = "10.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "fastly";
-     repo = "cli";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-YNXsO0iuVyITgvYwLUm83BA2Y+hUcQe9pK9ppy8pVRQ=";
-+    hash = "sha256-O71stl9vLbeNOtW9XeUuKSpB2JmnM4sawN+iFoTJHas=";
-     # The git commit is part of the `fastly version` original output;
-     # leave that output the same in nixpkgs. Use the `.git` directory
-     # to retrieve the commit SHA, and remove the directory afterwards,
-@@ -33,7 +33,7 @@ buildGoModule rec {
-     "cmd/fastly"
-   ];
- 
--  vendorHash = "sha256-oB71R7MUBG7EgVhaWx5oNGLHVGQWhkxO7jJD9eFsc3Y=";
-+  vendorHash = "sha256-g4cUjvFH5F/GfABgG2GKS04XlyJuM+xJ3oQAqT3xjis=";
- 
-   nativeBuildInputs = [
-     installShellFiles
-@@ -52,8 +52,8 @@ buildGoModule rec {
-   ];
-   preBuild = let
-     cliConfigToml = fetchurl {
--      url = "https://web.archive.org/web/20230523192914/https://developer.fastly.com/api/internal/cli-config";
--      hash = "sha256-zgZ3m69dRvuc1S7hHeLxzrM/Z/u0PKUn0XbyQOYO3es=";
-+      url = "https://web.archive.org/web/20231104101556/https://developer.fastly.com/api/internal/cli-config";
-+      hash = "sha256-Bi5hbmMyFP4Pv2MklwNdkhGLXbI5qf6Ibvj0vWok2tI=";
-     };
-   in ''
-     cp ${cliConfigToml} ./pkg/config/config.toml
+Changelog: https://github.com/yozik04/vallox_websocket_api/releases/tag/4.0.0
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265430
+base-commit: 47ab3596a7163c69d642235da3d88f9fbe95df03

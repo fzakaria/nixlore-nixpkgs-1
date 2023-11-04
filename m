@@ -1,55 +1,75 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "Thomas Watson" <twatson52@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.editableInstallHook: init
-Date: Sat, 04 Nov 2023 03:20:02 +0000
-Message-ID: <265375@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.setuptoolsBuildHook: delete broken setuptoolsShellHook
+Date: Sat, 04 Nov 2023 03:20:03 +0000
+Message-ID: <265375.patch.2058891c4394@nixpkgs.nixlore.dev>
+In-Reply-To: <265375@nixpkgs.nixlore.dev>
+References: <265375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265375/commits/2058891c4394fa3150515bdef1472eafdca6a4b7
 X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Serves as a replacement for the old and busted `setuptoolsShellHook`. It
-needs to be added manually to reduce the magic factor.
-
-Supports `pyproject.toml`-based projects in addition to `setup.py`.
-Always runs (vs. detecting the existence of these files) to reduce the
-magic factor. If no suitable project is found, then a big red error
-message is displayed by `pip` but shell initialization nonetheless
-continues as normal.
-
-Documentation is updated to describe existence and usage.
-
-The old and busted `setuptoolsShellHook` is also removed.
-
-Fixes https://github.com/NixOS/nixpkgs/issues/259812
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [X] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Broken since the switch to PyPA's build/installer in
+6c85fff302615c62bf4f632bca661bc48298b0a3.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265375
-base-commit: b9aade0bf0aefa3a9e08235bd9c00420235b0194
+ .../interpreters/python/hooks/default.nix     |  2 +-
+ .../python/hooks/setuptools-build-hook.sh     | 29 -------------------
+ 2 files changed, 1 insertion(+), 30 deletions(-)
+
+diff --git a/pkgs/development/interpreters/python/hooks/default.nix b/pkgs/development/interpreters/python/hooks/default.nix
+index 35116b38f810..84943cc73c3b 100644
+--- a/pkgs/development/interpreters/python/hooks/default.nix
++++ b/pkgs/development/interpreters/python/hooks/default.nix
+@@ -177,7 +177,7 @@ in {
+       name = "setuptools-setup-hook";
+       propagatedBuildInputs = [ setuptools wheel ];
+       substitutions = {
+-        inherit pythonInterpreter pythonSitePackages setuppy;
++        inherit pythonInterpreter setuppy;
+       };
+     } ./setuptools-build-hook.sh) {};
+ 
+diff --git a/pkgs/development/interpreters/python/hooks/setuptools-build-hook.sh b/pkgs/development/interpreters/python/hooks/setuptools-build-hook.sh
+index 958a9378ef14..7b5111d7f342 100644
+--- a/pkgs/development/interpreters/python/hooks/setuptools-build-hook.sh
++++ b/pkgs/development/interpreters/python/hooks/setuptools-build-hook.sh
+@@ -23,36 +23,7 @@ setuptoolsBuildPhase() {
+     echo "Finished executing setuptoolsBuildPhase"
+ }
+ 
+-setuptoolsShellHook() {
+-    echo "Executing setuptoolsShellHook"
+-    runHook preShellHook
+-
+-    if test -e setup.py; then
+-        tmp_path=$(mktemp -d)
+-        export PATH="$tmp_path/bin:$PATH"
+-        export PYTHONPATH="$tmp_path/@pythonSitePackages@:$PYTHONPATH"
+-        mkdir -p "$tmp_path/@pythonSitePackages@"
+-        eval "@pythonInterpreter@ -m pip install -e . --prefix $tmp_path \
+-          --no-build-isolation >&2"
+-
+-        # Process pth file installed in tmp path. This allows one to
+-        # actually import the editable installation. Note site.addsitedir
+-        # appends, not prepends, new paths. Hence, it is not possible to override
+-        # an existing installation of the package.
+-        # https://github.com/pypa/setuptools/issues/2612
+-        export NIX_PYTHONPATH="$tmp_path/@pythonSitePackages@:${NIX_PYTHONPATH-}"
+-    fi
+-
+-    runHook postShellHook
+-    echo "Finished executing setuptoolsShellHook"
+-}
+-
+ if [ -z "${dontUseSetuptoolsBuild-}" ] && [ -z "${buildPhase-}" ]; then
+     echo "Using setuptoolsBuildPhase"
+     buildPhase=setuptoolsBuildPhase
+ fi
+-
+-if [ -z "${dontUseSetuptoolsShellHook-}" ] && [ -z "${shellHook-}" ]; then
+-    echo "Using setuptoolsShellHook"
+-    shellHook=setuptoolsShellHook
+-fi

@@ -1,125 +1,96 @@
-From: "MordragT" <MordragT@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Cisco Secure Client
-Date: Sat, 04 Nov 2023 11:30:33 +0000
-Message-ID: <265443@nixpkgs.nixlore.dev>
+Subject: Build failure: corefonts on macOS
+Date: Sat, 04 Nov 2023 11:30:59 +0000
+Message-ID: <265444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265443
-X-GitHub-Login: MordragT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265444
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+### Steps To Reproduce
 
-Allows to connect  to ciscos vpn. My university switched to this and sadly openconnect seems not to work anymore
-I tried to package it myself. But the installer is an shellscript with embeded archive and it uses non nix-compatible commands all over the place.
-This was my attempt at the moment but since cisco isn't distributing the installer as it seems, but only via the entities using such vpn, I needed to use local files. It is very work in progress
+Steps to reproduce the behavior:
+1. On macOS: `nix-build '<nixpkgs>' --arg config '{ allowUnfree = true; }' -A corefonts`
 
-```nix
-{
-  lib,
-  stdenv,
-  # writeScript,
-  # makeDesktopItem,
-  atk,
-  at-spi2-atk,
-  at-spi2-core,
-  boost,
-  cairo,
-  fakeroot,
-  gdk-pixbuf,
-  glib,
-  gtk3,
-  libsoup,
-  libgcc,
-  libxml2,
-  pango,
-  ps,
-  systemd,
-  webkitgtk,
-  zlib,
-}:
-# let
-# desktopItem = makeDesktopItem {
-#   desktopName = "Cisco Secure Client";
-#   name = "cisco-secure-client";
-#   exec = "${installDir}/bin/cisco-secure-client";
-# };
-# in
-stdenv.mkDerivation {
-  name = "cisco-secure-client";
-  version = "5.0";
+### Build log
+```
+(truncated, more of the same above)
 
-  src = /home/tom/Desktop/Mordrag/nixos/pkgs/cisco-secure-client/installer.tar.xz;
+All done, no errors.
+Extracting cabinet: /nix/store/plz8b5y07zvv899fq0rhvs2iknsy586f-verdan32.exe
+  extracting fontinst.exe
+  extracting fontinst.inf
+  extracting verdanab.ttf
+  extracting verdanai.ttf
+  extracting verdanaz.ttf
+  extracting verdana.ttf
 
-  # dontUnpack = true;
+All done, no errors.
+Extracting cabinet: /nix/store/ih1sfaibw7lcqanlds1gzmqk4r4a43wn-wd97vwr32.exe
+  extracting wviewer.inf
+  extracting license.txt
+  extracting setup.exe
+  extracting setup.ini
+  extracting setup.lst
+  extracting viewer1.cab
+  extracting setup.tdf
 
-  buildInputs = [
-    atk
-    at-spi2-atk
-    at-spi2-core
-    boost
-    cairo
-    fakeroot
-    gdk-pixbuf
-    glib
-    gtk3
-    libsoup
-    libxml2
-    libgcc
-    pango
-    ps
-    systemd
-    webkitgtk
-    zlib
-  ];
-  buildPhase = ''
-    # not working due to embeded archive
-    # substituteInPlace cisco-secure-client.sh \
-    #   --replace "AC_INSTPREFIX=/opt/cisco/anyconnect" "AC_INSTPREFIX=$out/opt/cisco/anyconnect" \
-    #   --replace "INSTPREFIX=/opt/cisco/secureclient" "INSTPREFIX=$out/opt/cisco/secureclient" \
-    #   --replace "ROOTCERTSTORE=/opt/.cisco/certificates/ca" "ROOTCERTSTORE=$out/opt/.cisco/certificates/ca" \
-    #   --replace 'SYSTEMD_CONF_DIR="/etc/systemd/system' 'SYSTEMD_CONF_DIR="$out/etc/systemd/system'
+All done, no errors.
+Extracting cabinet: viewer1.cab
+  extracting acmsetup.exe
+  extracting acmsetup.hlp
+  extracting mssetup.dll
+  extracting viewer.dll
+  extracting acmereg.dll
+  extracting wviewer.stf
+  extracting hlink.dll
+  extracting hlinkprx.dll
+  extracting docobj.dll
+  extracting msv7enu.dll
+  extracting mso97v.dll
+  extracting msorfs.dll
+  extracting readme.doc
+  extracting t2embed.dll
+  extracting urlmon.dll
+  extracting riched20.dll
+  extracting wininet.dll
+  extracting wordview.exe
+  extracting wwint32v.dll
+  extracting tahoma.ttf
+  extracting install.txt
+  extracting npdoc.dll
+  extracting oleplug.dll
+  extracting oleplug.ini
+  extracting errormsg.dll
 
-    sed -i '/AC_INSTPREFIX=/c AC_INSTPREFIX=$out/opt/cisco/anyconnect' cisco-secure-client.sh
-    sed -i '/INSTPREFIX=/c INSTPREFIX=$out/opt/cisco/secureclient' cisco-secure-client.sh
-    sed -i '/ROOTCERTSTORE=/c ROOTCERTSTORE=$out/opt/.cisco/certificates/ca' cisco-secure-client.sh
-    sed -i '/SYSTEMD_CONF_DIR=/c SYSTEMD_CONF_DIR=$out/etc/systemd/system' cisco-secure-client.sh
-    sed -i '/OURPROCS=/c OURPROCS=[]' cisco-secure-client.sh
-    sed -i '/INSTALL=/c INSTALL=true' cisco-secure-client.sh
-    sed -i '/ln -s/c echo' cisco-secure-client.sh
-    sed -i '/ln -f -s/c echo' cisco-secure-client.sh
-    sed -i '/\/usr/ $out\/usr"  cisco-secure-client.sh
+All done, no errors.
+mv: 'arial.ttf' and 'Arial.ttf' are the same file
+```
+### Additional context
 
-    head -n300 cisco-secure-client.sh
-    fakeroot sh cisco-secure-client.sh
-  '';
+Since #181874, this fails on macOS due to case-insensitivity (#2415).
+The offending PR had no description, no reviews and no reports of tests on any platform. It was merged by the author four days after it was opened.
 
-  installPhase = ''
-    ls
-    mkdir -p "$out/bin"
-    cp -r opt "$out"
-    ln -s $out/cisco/secureclient/bin/vpnui $out/bin/cisco-secure-client
-    chmod +x $out/bin/cisco-secure-client
-  '';
+### Notify maintainers
 
-  meta = with lib; {
-    license = licenses.unfree;
-    maintainers = with maintainers; [mordrag];
-    description = "VPN and Endpoint Security Client";
-    platforms = platforms.linux;
-  };
-}
+@SuperSandro2000
 
+## Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 23.0.0, macOS 10.16`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.17.1`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
 ```
 
-**Metadata**
-
-* homepage URL: https://www.cisco.com/site/us/en/products/security/secure-client/index.html
-* source URL:
-* license: unfree
-* platforms:  linux
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/265443
+GitHub: https://github.com/NixOS/nixpkgs/issues/265444

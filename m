@@ -1,17 +1,17 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "the-furry-hubofeverything" <the-furry-hubofeverything@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haruna: 0.12.1 -> 0.12.2
-Date: Sat, 04 Nov 2023 04:49:28 +0000
-Message-ID: <265183.r1713706539@nixpkgs.nixlore.dev>
-In-Reply-To: <265183@nixpkgs.nixlore.dev>
-References: <265183@nixpkgs.nixlore.dev>
+Subject: Re: `blender-hip` Cycles doesn't recognize GPU
+Date: Sat, 04 Nov 2023 04:49:34 +0000
+Message-ID: <265371.c1793338944@nixpkgs.nixlore.dev>
+In-Reply-To: <265371@nixpkgs.nixlore.dev>
+References: <265371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265183#pullrequestreview-1713706539
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265371#issuecomment-1793338944
+X-GitHub-Login: the-furry-hubofeverything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Looking briefly now, you said on the Discord that the Blender version wasn't matching with the vesrion on nixpkgs? Can you double check and see which version of Blender you're on?
 
-Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
+Do you know when this first happened?

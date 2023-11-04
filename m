@@ -1,42 +1,127 @@
-From: "YorikSar" <YorikSar@users.noreply.github.com>
+From: "Yuriy Taraday" <yorik.sar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dark-mode-notify: add meta.mainProgram
-Date: Sat, 04 Nov 2023 07:51:35 +0000
-Message-ID: <265403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dark-mode-notify: migrate to pkgs/by-name
+Date: Sat, 04 Nov 2023 07:51:36 +0000
+Message-ID: <265403.patch.908c9e68347c@nixpkgs.nixlore.dev>
+In-Reply-To: <265403@nixpkgs.nixlore.dev>
+References: <265403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265403/commits/908c9e68347c143dd8c79fb1323be2d2aa17f3fe
 X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add `meta.mainProgram` to make `lib.getExe` happy. Also move to `pkgs/by-name`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265403
-base-commit: c423f8f656196f9b955f506ce91199e24b180bfa
+ pkgs/by-name/da/dark-mode-notify/package.nix  | 40 +++++++++++++++++++
+ .../darwin/dark-mode-notify/default.nix       | 40 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 40 insertions(+), 42 deletions(-)
+ create mode 100644 pkgs/by-name/da/dark-mode-notify/package.nix
+ delete mode 100644 pkgs/os-specific/darwin/dark-mode-notify/default.nix
+
+diff --git a/pkgs/by-name/da/dark-mode-notify/package.nix b/pkgs/by-name/da/dark-mode-notify/package.nix
+new file mode 100644
+index 000000000000..31d1a2c8d8b9
+--- /dev/null
++++ b/pkgs/by-name/da/dark-mode-notify/package.nix
+@@ -0,0 +1,40 @@
++{ lib
++, fetchFromGitHub
++, stdenv
++, swift
++, swiftpm
++, darwin
++}:
++
++stdenv.mkDerivation (final: {
++  pname = "dark-mode-notify";
++  version = "unstable-2022-07-18";
++
++  src = fetchFromGitHub {
++    owner = "bouk";
++    repo = "dark-mode-notify";
++    rev = "4d7fe211f81c5b67402fad4bed44995344a260d1";
++    hash = "sha256-LsAQ5v5jgJw7KsJnQ3Mh6+LNj1EMHICMoD5WzF3hRmU=";
++  };
++
++  nativeBuildInputs = [
++    swift
++    swiftpm
++  ];
++
++  buildInputs = with darwin.apple_sdk.frameworks; [
++    Foundation
++    Cocoa
++  ];
++
++  makeFlags = [ "prefix=$(out)" ];
++
++  meta = {
++    description = "Run a script whenever dark mode changes in macOS";
++    homepage = "https://github.com/bouk/dark-mode-notify";
++    # Doesn't build on x86_64 because of some CoreGraphics issue, even with SDK 11.0
++    platforms = [ "aarch64-darwin" ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ YorikSar ];
++  };
++})
+diff --git a/pkgs/os-specific/darwin/dark-mode-notify/default.nix b/pkgs/os-specific/darwin/dark-mode-notify/default.nix
+deleted file mode 100644
+index 31d1a2c8d8b9..000000000000
+--- a/pkgs/os-specific/darwin/dark-mode-notify/default.nix
++++ /dev/null
+@@ -1,40 +0,0 @@
+-{ lib
+-, fetchFromGitHub
+-, stdenv
+-, swift
+-, swiftpm
+-, darwin
+-}:
+-
+-stdenv.mkDerivation (final: {
+-  pname = "dark-mode-notify";
+-  version = "unstable-2022-07-18";
+-
+-  src = fetchFromGitHub {
+-    owner = "bouk";
+-    repo = "dark-mode-notify";
+-    rev = "4d7fe211f81c5b67402fad4bed44995344a260d1";
+-    hash = "sha256-LsAQ5v5jgJw7KsJnQ3Mh6+LNj1EMHICMoD5WzF3hRmU=";
+-  };
+-
+-  nativeBuildInputs = [
+-    swift
+-    swiftpm
+-  ];
+-
+-  buildInputs = with darwin.apple_sdk.frameworks; [
+-    Foundation
+-    Cocoa
+-  ];
+-
+-  makeFlags = [ "prefix=$(out)" ];
+-
+-  meta = {
+-    description = "Run a script whenever dark mode changes in macOS";
+-    homepage = "https://github.com/bouk/dark-mode-notify";
+-    # Doesn't build on x86_64 because of some CoreGraphics issue, even with SDK 11.0
+-    platforms = [ "aarch64-darwin" ];
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ YorikSar ];
+-  };
+-})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index af609d1e8a3a..df79642e14ec 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3715,8 +3715,6 @@ with pkgs;
+ 
+   dcap = callPackage ../tools/networking/dcap { };
+ 
+-  dark-mode-notify = callPackage ../os-specific/darwin/dark-mode-notify { };
+-
+   deltachat-cursed = callPackage ../applications/networking/instant-messengers/deltachat-cursed { };
+ 
+   delayarchitect = callPackage ../applications/audio/delayarchitect { };

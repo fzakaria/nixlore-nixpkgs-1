@@ -1,12 +1,12 @@
 From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] chromium: 118.0.5993.117 -> 119.0.6045.105
-Date: Sat, 04 Nov 2023 21:34:28 +0000
-Message-ID: <265527.patch.ea043b8eacfc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ungoogled-chromium: 118.0.5993.117-1 -> 119.0.6045.105-1
+Date: Sat, 04 Nov 2023 21:34:29 +0000
+Message-ID: <265527.patch.c879d55c6520@nixpkgs.nixlore.dev>
 In-Reply-To: <265527@nixpkgs.nixlore.dev>
 References: <265527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265527/commits/ea043b8eacfc16279b47682a180fd38c6484d7e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265527/commits/c879d55c6520ef04ed6aa7ceda5ba7b13dfbb21b
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,17 +21,17 @@ CVE-2023-5480 CVE-2023-5482 CVE-2023-5849 CVE-2023-5850 CVE-2023-5851
 CVE-2023-5852 CVE-2023-5853 CVE-2023-5854 CVE-2023-5855 CVE-2023-5856
 CVE-2023-5857 CVE-2023-5858 CVE-2023-5859
 
-(cherry picked from commit f43e8afa4406c9684e9ad4e303e0a50b30e400f7)
+(cherry picked from commit 352d725f5a64fc3f448b2b44099fdf75cee0fd93)
 ---
- .../networking/browsers/chromium/upstream-info.nix   | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../browsers/chromium/upstream-info.nix          | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index 37146a86dd97..7b67b5614113 100644
+index 7b67b5614113..ae06cceb8746 100644
 --- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
 +++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -35,15 +35,15 @@
-     };
+@@ -48,18 +48,18 @@
+   ungoogled-chromium = {
      deps = {
        gn = {
 -        rev = "cc56a0f98bb34accd5323316e0292575ff17a5d4";
@@ -42,6 +42,12 @@ index 37146a86dd97..7b67b5614113 100644
 -        version = "2023-08-10";
 +        version = "2023-09-12";
        };
+       ungoogled-patches = {
+-        rev = "118.0.5993.117-1";
+-        sha256 = "1zxpxb49nc680cmrvcn5p5rnc354a74px7vivvhdn5jypdl14jfp";
++        rev = "119.0.6045.105-1";
++        sha256 = "0iy6lw3f8phhvfds56z72sd9ilvqjxsaxf7yz50hhmzy23knfngv";
+       };
      };
 -    sha256 = "13m749d753lcsrjwza96lj5jgkvl7lbs5fwvh52yy5y8n3bwv6pb";
 -    sha256bin64 = "1ixsxs6nmra6kp48xsawmr50xzja0xbikdp2jf8pax8k1lh355s4";
@@ -50,5 +56,4 @@ index 37146a86dd97..7b67b5614113 100644
 +    sha256bin64 = "0frxc3w880bim6d5gjjc5gsnsj7cgsb1c0z8pppi3d1gqlad7d2q";
 +    version = "119.0.6045.105";
    };
-   ungoogled-chromium = {
-     deps = {
+ }

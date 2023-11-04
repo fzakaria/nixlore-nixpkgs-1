@@ -1,42 +1,38 @@
-From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] tailscale: 1.52.0 -> 1.52.1
-Date: Sat, 04 Nov 2023 05:36:27 +0000
-Message-ID: <265392.patch.f0a13f821949@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] ghr: 0.16.1 -> 0.16.2
+Date: Sat, 04 Nov 2023 05:36:28 +0000
+Message-ID: <265392.patch.e1e673731370@nixpkgs.nixlore.dev>
 In-Reply-To: <265392@nixpkgs.nixlore.dev>
 References: <265392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265392/commits/f0a13f821949daa33b407adbe169dd650de03f55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265392/commits/e1e6737313700056bada5733259c9936152548ce
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tailscale/tailscale/compare/v1.52.0...v1.52.1
-Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
 ---
- pkgs/servers/tailscale/default.nix | 4 ++--
+ pkgs/applications/version-management/ghr/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
-index 35335e5e5879..b07a715f6736 100644
---- a/pkgs/servers/tailscale/default.nix
-+++ b/pkgs/servers/tailscale/default.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, buildGoModule, fetchFromGitHub, makeWrapper, iptables, iproute2, procps, shadow, getent }:
+diff --git a/pkgs/applications/version-management/ghr/default.nix b/pkgs/applications/version-management/ghr/default.nix
+index a2abe04fea9a..7c786bb0b6b1 100644
+--- a/pkgs/applications/version-management/ghr/default.nix
++++ b/pkgs/applications/version-management/ghr/default.nix
+@@ -7,13 +7,13 @@
  
- let
--  version = "1.52.0";
-+  version = "1.52.1";
- in
- buildGoModule {
-   pname = "tailscale";
-@@ -11,7 +11,7 @@ buildGoModule {
-     owner = "tailscale";
-     repo = "tailscale";
+ buildGoModule rec {
+   pname = "ghr";
+-  version = "0.16.1";
++  version = "0.16.2";
+ 
+   src = fetchFromGitHub {
+     owner = "tcnksm";
+     repo = "ghr";
      rev = "v${version}";
--    hash = "sha256-mvsDM1kOLP/1LbTzmojquEF8HGy6Kb2cqJu7EnxEHPU=";
-+    hash = "sha256-hscKV4jhJ+tqgTFuOEThABpu8iqK3+av7+DcuSmZwQ4=";
+-    sha256 = "sha256-swu+hj8fL/xIC3KdhGQ2Ezdt7aj9L8sU/7q/AXM2i98=";
++    sha256 = "sha256-xClqqTVCEGghaf63kN40mwo49lkS8KC4k/36NYIngFI=";
    };
-   vendorHash = "sha256-WGZkpffwe4I8FewdBHXGaLbKQP/kHr7UF2lCXBTcNb4=";
  
+   vendorHash = "sha256-Wzzg66yJaHJUCfC2aH3Pk+B0d5l/+L7/bcNhQxo8ro0=";

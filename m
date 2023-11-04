@@ -1,29 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.radio-beam: 0.3.4 -> 0.3.6; rename from radio_beam
-Date: Sat, 04 Nov 2023 09:56:49 +0000
-Message-ID: <265383.c1793399568@nixpkgs.nixlore.dev>
-In-Reply-To: <265383@nixpkgs.nixlore.dev>
-References: <265383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: drop myself from packages that I don't activily maintain
+Date: Sat, 04 Nov 2023 09:59:24 +0000
+Message-ID: <265422.r1713738167@nixpkgs.nixlore.dev>
+In-Reply-To: <265422@nixpkgs.nixlore.dev>
+References: <265422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265383#issuecomment-1793399568
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265422#pullrequestreview-1713738167
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 265383` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages marked as broken and skipped:
-
-- python310Packages.spectral-cube
-- python310Packages.spectral-cube.dist
-- python311Packages.spectral-cube
-- python311Packages.spectral-cube.dist
-
-  4 packages built:
-
-- python310Packages.radio-beam
-- python310Packages.radio-beam.dist
-- python311Packages.radio-beam
-- python311Packages.radio-beam.dist
+Reviewed-by: RaghavSood <RaghavSood@users.noreply.github.com>

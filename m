@@ -1,42 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] weaviate: 1.21.1 -> 1.21.7
-Date: Sat, 04 Nov 2023 05:36:43 +0000
-Message-ID: <265392.patch.b3e0c400709a@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] wallabag: 2.6.6 -> 2.6.7
+Date: Sat, 04 Nov 2023 05:36:44 +0000
+Message-ID: <265392.patch.7165939d17c4@nixpkgs.nixlore.dev>
 In-Reply-To: <265392@nixpkgs.nixlore.dev>
 References: <265392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265392/commits/b3e0c400709a073821618c048ba34f9d273c36a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265392/commits/7165939d17c4144278f141dea5463fbd1e666292
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/search/weaviate/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/web-apps/wallabag/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/search/weaviate/default.nix b/pkgs/servers/search/weaviate/default.nix
-index d195d6511a42..f63805cd36e4 100644
---- a/pkgs/servers/search/weaviate/default.nix
-+++ b/pkgs/servers/search/weaviate/default.nix
-@@ -5,16 +5,16 @@
+diff --git a/pkgs/servers/web-apps/wallabag/default.nix b/pkgs/servers/web-apps/wallabag/default.nix
+index 251735e0f78e..87bde25166c3 100644
+--- a/pkgs/servers/web-apps/wallabag/default.nix
++++ b/pkgs/servers/web-apps/wallabag/default.nix
+@@ -15,7 +15,7 @@
  
- buildGoModule rec {
-   pname = "weaviate";
--  version = "1.21.1";
-+  version = "1.21.7";
- 
-   src = fetchFromGitHub {
-     owner = "weaviate";
-     repo = "weaviate";
-     rev = "v${version}";
--    hash = "sha256-rWoVuWzfRJhhYDwOBcmSIJXh0WwvZFYM2GPOMvP98xM=";
-+    hash = "sha256-fhBjKmWtbivntgBFmxfG4bQNUvCdP5uWtysOvsSqFuw=";
+ let
+   pname = "wallabag";
+-  version = "2.6.6";
++  version = "2.6.7";
+ in
+ stdenv.mkDerivation {
+   inherit pname version;
+@@ -23,7 +23,7 @@ stdenv.mkDerivation {
+   # Release tarball includes vendored files
+   src = fetchurl {
+     url = "https://github.com/wallabag/wallabag/releases/download/${version}/wallabag-${version}.tar.gz";
+-    hash = "sha256-0CkJFSHPnOz333+7uMUqXI3A9dsA9FchZXXmwq7F09o=";
++    hash = "sha256-prk/sF72v5qyBv1Lz/2nY6LPM+on5/gwAMM1u9+X8xA=";
    };
  
--  vendorHash = "sha256-HUfkwmAIwTPDZsgRLte7tu/0QKT82WriTqJ14iiKKOs=";
-+  vendorHash = "sha256-/ylYXwgJKtkAIvYgSsl8MzBxuxp0Nco3ZR4ZBdmmS+w=";
- 
-   subPackages = [ "cmd/weaviate-server" ];
- 
+   patches = [

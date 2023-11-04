@@ -1,16 +1,15 @@
-From: "IogaMaster" <IogaMaster@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picom-allusive: 0.3.2 -> 1.2.3
-Date: Thu, 02 Nov 2023 23:14:11 +0000
-Message-ID: <264565.c1791690033@nixpkgs.nixlore.dev>
-In-Reply-To: <264565@nixpkgs.nixlore.dev>
-References: <264565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/throttled: load required kernel module
+Date: Sat, 04 Nov 2023 11:27:38 +0000
+Message-ID: <264582.merged.1699097258@nixpkgs.nixlore.dev>
+In-Reply-To: <264582@nixpkgs.nixlore.dev>
+References: <264582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264565#issuecomment-1791690033
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264582
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/265109
-@eclairevoyant
+Merged into master as 845cf9943ca0d2dff6713b47f92912dc91520c7c.

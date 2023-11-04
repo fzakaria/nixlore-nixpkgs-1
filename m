@@ -1,40 +1,62 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] devspace: 6.3.3 -> 6.3.4
-Date: Sat, 04 Nov 2023 03:22:00 +0000
-Message-ID: <265376@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] devspace: 6.3.3 -> 6.3.4
+Date: Sat, 04 Nov 2023 03:22:01 +0000
+Message-ID: <265376.patch.af7d0d24d84f@nixpkgs.nixlore.dev>
+In-Reply-To: <265376@nixpkgs.nixlore.dev>
+References: <265376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265376/commits/af7d0d24d84faaa310bb8e9b65a861372b006ca2
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265376
-base-commit: 47ab3596a7163c69d642235da3d88f9fbe95df03
+ pkgs/development/tools/misc/devspace/default.nix | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/devspace/default.nix b/pkgs/development/tools/misc/devspace/default.nix
+index 4f657ff3b6d4..13a689c61cb4 100644
+--- a/pkgs/development/tools/misc/devspace/default.nix
++++ b/pkgs/development/tools/misc/devspace/default.nix
+@@ -1,17 +1,19 @@
+ { lib
+ , buildGoModule
+ , fetchFromGitHub
++, testers
++, devspace
+ }:
+ 
+ buildGoModule rec {
+   pname = "devspace";
+-  version = "6.3.3";
++  version = "6.3.4";
+ 
+   src = fetchFromGitHub {
+-    owner = "loft-sh";
++    owner = "devspace-sh";
+     repo = "devspace";
+     rev = "v${version}";
+-    sha256 = "sha256-xAK06bpl8BGsVUu6O1C2l+tzeiCQoRUMIUtwntUZVvU=";
++    hash = "sha256-AKEa9LDe1bLJxJH5k4axALoWkTh+bkBviCpof7x7+fY=";
+   };
+ 
+   vendorHash = null;
+@@ -26,10 +28,14 @@ buildGoModule rec {
+   # TODO: add a nixosTest to be able to perform the package check
+   doCheck = false;
+ 
++  passthru.tests.version = testers.testVersion {
++    package = devspace;
++  };
++
+   meta = with lib; {
+-    description = "DevSpace is an open-source developer tool for Kubernetes that lets you develop and deploy cloud-native software faster";
++    description = "An open-source developer tool for Kubernetes that lets you develop and deploy cloud-native software faster";
+     homepage = "https://devspace.sh/";
+-    changelog = "https://github.com/loft-sh/devspace/releases/tag/v${version}";
++    changelog = "https://github.com/devspace-sh/devspace/releases/tag/v${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ darkonion0 ];
+   };

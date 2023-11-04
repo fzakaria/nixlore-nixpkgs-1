@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.awscrt: 0.19.7 -> 0.19.8
-Date: Sat, 04 Nov 2023 09:29:55 +0000
-Message-ID: <265397.merged.1699090195@nixpkgs.nixlore.dev>
-In-Reply-To: <265397@nixpkgs.nixlore.dev>
-References: <265397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.beartype: 0.15.0 -> 0.16.4
+Date: Sat, 04 Nov 2023 09:30:21 +0000
+Message-ID: <265399.r1713734701@nixpkgs.nixlore.dev>
+In-Reply-To: <265399@nixpkgs.nixlore.dev>
+References: <265399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265399#pullrequestreview-1713734701
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a6477a91a364c9eaeb1eabb416a07e52e777e3e.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

@@ -1,57 +1,42 @@
-From: "6t8k" <6t8k@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geany: 1.38 -> 2.0
-Date: Sat, 04 Nov 2023 21:32:58 +0000
-Message-ID: <265362.c1793560082@nixpkgs.nixlore.dev>
-In-Reply-To: <265362@nixpkgs.nixlore.dev>
-References: <265362@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-23.05] {,ungoogled-}chromium,chromedriver: 118.0.5993.117/70 -> 119.0.6045.105
+Date: Sat, 04 Nov 2023 21:34:27 +0000
+Message-ID: <265527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265362#issuecomment-1793560082
-X-GitHub-Login: 6t8k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265527
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**geany, geany.passthru.tests on x86_64-darwin — Success**
-```
-../build-aux/test-driver: line 112: 55870 Trace/BPT trap: 5       "$@" >> "$log_file" 2>&1
-XFAIL: test_sidebar
-============================================================================
-Testsuite summary for Geany 2.0
-============================================================================
-# TOTAL: 2
-# PASS:  1
-# SKIP:  0
-# XFAIL: 1
-# FAIL:  0
-# XPASS: 0
-# ERROR: 0
-============================================================================
-<snip>
-checkPhase completed in 1 minutes 28 seconds
-```
-**geany, geany.passthru.tests on x86_64-linux — Success**
-```
-PASS: test_utils
-PASS: test_sidebar
-============================================================================
-Testsuite summary for Geany 2.0
-============================================================================
-# TOTAL: 2
-# PASS:  2
-# SKIP:  0
-# XFAIL: 0
-# FAIL:  0
-# XPASS: 0
-# ERROR: 0
-============================================================================
-```
-Looks like it's[^1] working as intended. :)
+## Description of changes
 
-Local Darwin builds would fail by default and have a confusing test result (`test_sidebar` listed as `XPASS` with the suite failing), but maybe that could be acceptable for the time being. The other option would be to skip the test on Darwin. I couldn't find out so far how to skip tests via Automake facilities, so lacking an alternative the only option I see would be applying a patch. The test would be completely gone from the logs, but the derivation would be locally reproducible in that case.
+Manual backport of #265263
 
-Will squash and mark this PR ready for review once ofborg has finished.
+## Things done
 
-Edit: for clarity, before these 2, there are 351 other tests that ran successfully from the start on both Linux and Darwin.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-[^1]: https://www.gnu.org/software/automake/manual/automake.html#index-XFAIL_005fTESTS
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265527
+base-commit: 78f3a4ae19f0e99d5323dd2e3853916b8ee4afee

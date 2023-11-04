@@ -1,59 +1,39 @@
 From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ungoogled-chromium: 118.0.5993.117-1 -> 119.0.6045.105-1
-Date: Sat, 04 Nov 2023 21:34:29 +0000
-Message-ID: <265527.patch.c879d55c6520@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] chromedriver: 118.0.5993.70 -> 119.0.6045.105
+Date: Sat, 04 Nov 2023 21:34:30 +0000
+Message-ID: <265527.patch.ecbb0fc85625@nixpkgs.nixlore.dev>
 In-Reply-To: <265527@nixpkgs.nixlore.dev>
 References: <265527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265527/commits/c879d55c6520ef04ed6aa7ceda5ba7b13dfbb21b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265527/commits/ecbb0fc8562567209676434faef546ffd4ff9fe1
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2023/10/stable-channel-update-for-desktop_31.html
-
-This update includes 15 security fixes.
-
-CVEs:
-CVE-2023-5480 CVE-2023-5482 CVE-2023-5849 CVE-2023-5850 CVE-2023-5851
-CVE-2023-5852 CVE-2023-5853 CVE-2023-5854 CVE-2023-5855 CVE-2023-5856
-CVE-2023-5857 CVE-2023-5858 CVE-2023-5859
-
-(cherry picked from commit 352d725f5a64fc3f448b2b44099fdf75cee0fd93)
+(cherry picked from commit 8f824c9d1315fb0a3a74277b64d24c632f6a92d2)
 ---
- .../browsers/chromium/upstream-info.nix          | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ .../networking/browsers/chromium/upstream-info.nix        | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index 7b67b5614113..ae06cceb8746 100644
+index ae06cceb8746..c120eb4a68d6 100644
 --- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
 +++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -48,18 +48,18 @@
-   ungoogled-chromium = {
+@@ -27,11 +27,11 @@
+   };
+   stable = {
+     chromedriver = {
+-      sha256_darwin = "0y973bs4dbdrl152bfiq5avsp6h27j3v1kwgcgxk1d0g293322xs";
++      sha256_darwin = "08jlxh2xngd8dn1r88d6ryl1mjmhba36ma7yla93yds02bsi845i";
+       sha256_darwin_aarch64 =
+-        "04qrhr52qc9rhmslgsh2yymsix9cv32g39xbpf8576scihfdngv8";
+-      sha256_linux = "1hy3s6j20h03ria033kfxd3rq259davvpjny4gpvznzklns71vi1";
+-      version = "118.0.5993.70";
++        "137nzad2h2hqpzwqk7jimb23sw2rwz9j2iz7c5cz7v2wzaqw3qsk";
++      sha256_linux = "1xkzqc7cja56b4rdbqv1b2996k9jqicvykzcsnic04m9il18p3ns";
++      version = "119.0.6045.105";
+     };
      deps = {
        gn = {
--        rev = "cc56a0f98bb34accd5323316e0292575ff17a5d4";
--        sha256 = "1ly7z48v147bfdb1kqkbc98myxpgqq3g6vgr8bjx1ikrk17l82ab";
-+        rev = "991530ce394efb58fcd848195469022fa17ae126";
-+        sha256 = "1zpbaspb2mncbsabps8n1iwzc67nhr79ndc9dnqxx1w1qfvaldg2";
-         url = "https://gn.googlesource.com/gn";
--        version = "2023-08-10";
-+        version = "2023-09-12";
-       };
-       ungoogled-patches = {
--        rev = "118.0.5993.117-1";
--        sha256 = "1zxpxb49nc680cmrvcn5p5rnc354a74px7vivvhdn5jypdl14jfp";
-+        rev = "119.0.6045.105-1";
-+        sha256 = "0iy6lw3f8phhvfds56z72sd9ilvqjxsaxf7yz50hhmzy23knfngv";
-       };
-     };
--    sha256 = "13m749d753lcsrjwza96lj5jgkvl7lbs5fwvh52yy5y8n3bwv6pb";
--    sha256bin64 = "1ixsxs6nmra6kp48xsawmr50xzja0xbikdp2jf8pax8k1lh355s4";
--    version = "118.0.5993.117";
-+    sha256 = "0w41yj5zpnwshvdhgklgyj21xksa9kfz15xdym7hs9nsb785jl5i";
-+    sha256bin64 = "0frxc3w880bim6d5gjjc5gsnsj7cgsb1c0z8pppi3d1gqlad7d2q";
-+    version = "119.0.6045.105";
-   };
- }

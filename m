@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btrfs-progs: 6.5.3 -> 6.6
-Date: Sat, 04 Nov 2023 11:26:40 +0000
-Message-ID: <265381.c1793417437@nixpkgs.nixlore.dev>
-In-Reply-To: <265381@nixpkgs.nixlore.dev>
-References: <265381@nixpkgs.nixlore.dev>
+Subject: Re: JACK applications can no longer connect to pipewire with JACK support
+Date: Sat, 04 Nov 2023 11:28:10 +0000
+Message-ID: <265128.c1793417775@nixpkgs.nixlore.dev>
+In-Reply-To: <265128@nixpkgs.nixlore.dev>
+References: <265128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265381#issuecomment-1793417437
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265128#issuecomment-1793417775
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build udiskie
+The sway security wrapper was introduced a month ago in https://github.com/NixOS/nixpkgs/pull/259066, so that would match your timeline if you're using Sway.  There's discussion about whether to revert in that PR.

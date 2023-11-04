@@ -1,27 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rubyPackages.iconv, v8: fix build with clang 16
-Date: Sat, 04 Nov 2023 02:46:51 +0000
-Message-ID: <265307.rc1382322015@nixpkgs.nixlore.dev>
-In-Reply-To: <265307.rc1382317728@nixpkgs.nixlore.dev>
-References: <265307@nixpkgs.nixlore.dev> <265307.rc1382317728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonmail-bridge: 3.5.1 -> 3.6.1
+Date: Sat, 04 Nov 2023 02:47:02 +0000
+Message-ID: <265308.merged.1699066022@nixpkgs.nixlore.dev>
+In-Reply-To: <265308@nixpkgs.nixlore.dev>
+References: <265308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265307#discussion_r1382322015
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265308
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -25465,7 +25465,19 @@ with pkgs;
-> [...]
-> +  v8 = callPackage ../development/libraries/v8 (
-> +    let
-> +      stdenv' = if stdenv.cc.isClang && lib.versionAtLeast (lib.getVersion stdenv.cc.cc) "16"
-> +        then overrideCC stdenv (llvmPackages_15.clang.override {
-> +          inherit (stdenv.cc) libcxx;
-> +          extraPackages = [ stdenv.cc.libcxx.cxxabi ];
-> +        })
-> +        else stdenv;
-
-Sure, I can refactor it into an adapter.
+Merged into master as a61091087fa48da0937a9789badfe8261ee72eb3.

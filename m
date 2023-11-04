@@ -1,42 +1,61 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treewide: change readded `overrideScope'`'s to `overrideScope`
-Date: Sat, 04 Nov 2023 21:29:09 +0000
-Message-ID: <265526@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treewide: change readded `overrideScope'`'s to `overrideScope`
+Date: Sat, 04 Nov 2023 21:29:10 +0000
+Message-ID: <265526.patch.01d9c8d1bce7@nixpkgs.nixlore.dev>
+In-Reply-To: <265526@nixpkgs.nixlore.dev>
+References: <265526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265526/commits/01d9c8d1bce703e7246f7defd13e52bc6f9422a3
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 `overrideScope'` has been renamed to `overrideScope`
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265526
-base-commit: bea389de37abfab60ccb212caaaa6e428be5403b
+ pkgs/development/libraries/qt-6/default.nix | 4 ++--
+ pkgs/top-level/ocaml-packages.nix           | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/qt-6/default.nix b/pkgs/development/libraries/qt-6/default.nix
+index 6629f618a2e6..4a211e5cb915 100644
+--- a/pkgs/development/libraries/qt-6/default.nix
++++ b/pkgs/development/libraries/qt-6/default.nix
+@@ -178,12 +178,12 @@ let
+   # simple example of how to do that in 5568a4d25ca406809530420996d57e0876ca1a01
+   baseScope = lib.makeScope newScope addPackages;
+ 
+-  bootstrapScope = baseScope.overrideScope'(final: prev: {
++  bootstrapScope = baseScope.overrideScope(final: prev: {
+     qtbase = prev.qtbase.override { qttranslations = null; };
+     qtdeclarative = null;
+   });
+ 
+-  finalScope = baseScope.overrideScope'(final: prev: {
++  finalScope = baseScope.overrideScope(final: prev: {
+     qttranslations = bootstrapScope.qttranslations;
+   });
+ in finalScope
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 95c2ea7b4185..ff9aa962be7b 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -832,7 +832,7 @@ let
+       };
+ 
+       ppx_bap = callPackage ../development/ocaml-modules/ppx_bap { };
+-    })).overrideScope' liftJaneStreet;
++    })).overrideScope liftJaneStreet;
+ 
+     janeStreet_0_9_0 = import ../development/ocaml-modules/janestreet/old.nix {
+       self = self.janeStreet_0_9_0;
+@@ -1967,7 +1967,7 @@ in let inherit (pkgs) callPackage; in rec
+   # *and* non-JS OCaml libraries can pull in the same version of JS transitive
+   # dependencies. Remove this once ligo and stanc can be compiled against
+   # janestreet 0.16 libraries.
+-  ocamlPackages_4_14_janeStreet_0_15 = ocamlPackages_4_14.overrideScope' (self: super: super // super.janeStreet_0_15);
++  ocamlPackages_4_14_janeStreet_0_15 = ocamlPackages_4_14.overrideScope (self: super: super // super.janeStreet_0_15);
+ 
+   # We still have packages that rely on unsafe-string, which is deprecated in OCaml 4.06.0.
+   # Below are aliases for porting them to the latest versions of the OCaml 4 series.

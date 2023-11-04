@@ -1,19 +1,15 @@
-From: "Misaka13514" <Misaka13514@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuclei: 3.0.2 -> 3.0.3
-Date: Sat, 04 Nov 2023 00:38:52 +0000
-Message-ID: <265316.r1713669714@nixpkgs.nixlore.dev>
-In-Reply-To: <265316@nixpkgs.nixlore.dev>
-References: <265316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guile: enable jit on aarch64-darwin
+Date: Sat, 04 Nov 2023 00:39:42 +0000
+Message-ID: <265302.merged.1699058382@nixpkgs.nixlore.dev>
+In-Reply-To: <265302@nixpkgs.nixlore.dev>
+References: <265302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265316#pullrequestreview-1713669714
-X-GitHub-Login: Misaka13514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265302
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Changes look good to me.
-
-Reviewed-by: Misaka13514 <Misaka13514@users.noreply.github.com>
+Merged into master as 0c9c53ab679528cf07e8c8c1121a341030146c12.

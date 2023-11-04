@@ -1,74 +1,76 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/18] qt-6: respect pulseaudioSupport
-Date: Sat, 04 Nov 2023 21:36:07 +0000
-Message-ID: <265528.patch.11b825ec3da4@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/18] pyqt6: separate buildInputs from nativeBuildInputs
+Date: Sat, 04 Nov 2023 21:36:08 +0000
+Message-ID: <265528.patch.d75aec055928@nixpkgs.nixlore.dev>
 In-Reply-To: <265528@nixpkgs.nixlore.dev>
 References: <265528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265528/commits/11b825ec3da4602a97e86c32322c86858b38177b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265528/commits/d75aec055928296c6a7f3b61e7a6aa771eda84e6
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qt-6/modules/qtmultimedia.nix | 4 ++--
- pkgs/development/libraries/qt-6/modules/qtwebengine.nix  | 6 +++++-
- 2 files changed, 7 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pyqt/6.x.nix | 25 ++++++++++----------
+ 1 file changed, 12 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtmultimedia.nix b/pkgs/development/libraries/qt-6/modules/qtmultimedia.nix
-index 538687dce58a..9fcbc9d559a3 100644
---- a/pkgs/development/libraries/qt-6/modules/qtmultimedia.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtmultimedia.nix
-@@ -12,7 +12,7 @@
- , gst-plugins-good
- , gst-libav
- , gst-vaapi
--, libpulseaudio
-+, pulseaudioSupport ? stdenv.hostPlatform.isLinux, libpulseaudio
- , wayland
- , elfutils
- , libunwind
-@@ -24,7 +24,7 @@ qtModule {
-   pname = "qtmultimedia";
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ libunwind orc ]
--    ++ lib.optionals stdenv.isLinux [ libpulseaudio elfutils alsa-lib wayland ];
-+    ++ lib.optionals pulseaudioSupport [ libpulseaudio ] ++ lib.optionals stdenv.isLinux [ elfutils alsa-lib wayland ];
-   propagatedBuildInputs = [ qtbase qtdeclarative qtsvg qtshadertools ]
-     ++ lib.optionals stdenv.isLinux [ gstreamer gst-plugins-base gst-plugins-good gst-libav gst-vaapi ]
-     ++ lib.optionals stdenv.isDarwin [ VideoToolbox ];
-diff --git a/pkgs/development/libraries/qt-6/modules/qtwebengine.nix b/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
-index 3fdae371ed03..fcf73cc68d59 100644
---- a/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
-@@ -43,7 +43,7 @@
- , libevent
- , openssl
- , alsa-lib
--, pulseaudio
-+, pulseaudioSupport ? stdenv.hostPlatform.isLinux, pulseaudio
- , libcap
- , pciutils
- , systemd
-@@ -129,7 +129,9 @@ qtModule {
-     # See https://github.com/NixOS/nixpkgs/issues/226484 for more context.
-     ../patches/qtwebengine-xkb-includes.patch
+diff --git a/pkgs/development/python-modules/pyqt/6.x.nix b/pkgs/development/python-modules/pyqt/6.x.nix
+index 51f0341703e1..2632808aab94 100644
+--- a/pkgs/development/python-modules/pyqt/6.x.nix
++++ b/pkgs/development/python-modules/pyqt/6.x.nix
+@@ -19,6 +19,9 @@
+ #, withConnectivity ? true
+ , withPrintSupport ? true
+ , cups
++, buildPackages
++, pkgsBuildTarget
++, pkgsHostTarget
+ }:
  
-+  ] ++ lib.optionals pulseaudioSupport [
-     ../patches/qtwebengine-link-pulseaudio.patch
-+  ] ++ [
+ buildPythonPackage rec {
+@@ -65,34 +68,30 @@ buildPythonPackage rec {
  
-     # Override locales install path so they go to QtWebEngine's $out
-     ../patches/qtwebengine-locales-path.patch
-@@ -241,7 +243,9 @@ qtModule {
+   dontWrapQtApps = true;
  
-     # Audio formats
-     alsa-lib
-+  ] ++ lib.optionals pulseaudioSupport [
-     pulseaudio
-+  ] ++ [
+-  nativeBuildInputs = with qt6Packages; [
++  nativeBuildInputs = [
+     pkg-config
+     lndir
+     sip
+-    qtbase
+-    qtsvg
+-    qtdeclarative
+-    qtwebchannel
++    buildPackages.stdenv.cc.cc
++  ] ++ (with pkgsBuildTarget.targetPackages.qt6Packages; [
+     qmake
+-    qtquick3d
+-    qtquicktimeline
+-  ]
+-  # ++ lib.optional withConnectivity qtconnectivity
+-  ++ lib.optional withMultimedia qtmultimedia
+-  ++ lib.optional withWebSockets qtwebsockets
+-  ++ lib.optional withLocation qtlocation
+-  ;
++    qtbase
++  ]);
  
-     # Text rendering
-     fontconfig
+   buildInputs = with qt6Packages; [
+     dbus
+     qtbase
++    qtbase.dev
+     qtsvg
+     qtdeclarative
+     pyqt-builder
+     qtquick3d
+     qtquicktimeline
++    qtwebchannel
++    qtquicktimeline
+   ]
+   # ++ lib.optional withConnectivity qtconnectivity
++  ++ lib.optional withMultimedia qtmultimedia
+   ++ lib.optional withWebSockets qtwebsockets
+   ++ lib.optional withLocation qtlocation
+   ;

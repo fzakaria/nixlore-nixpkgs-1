@@ -1,25 +1,29 @@
-From: "amerinor01" <amerinor01@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] station: 1.52.2 -> 2.5.0
-Date: Sat, 04 Nov 2023 14:07:57 +0000
-Message-ID: <265341.rc1382401902@nixpkgs.nixlore.dev>
-In-Reply-To: <265341.rc1382324458@nixpkgs.nixlore.dev>
-References: <265341@nixpkgs.nixlore.dev> <265341.rc1382324458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.radio-beam: 0.3.4 -> 0.3.6; rename from radio_beam
+Date: Sat, 04 Nov 2023 14:12:53 +0000
+Message-ID: <265383.c1793454402@nixpkgs.nixlore.dev>
+In-Reply-To: <265383@nixpkgs.nixlore.dev>
+References: <265383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265341#discussion_r1382401902
-X-GitHub-Login: amerinor01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265383#issuecomment-1793454402
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/station/default.nix b/pkgs/applications/networking/station/default.nix
-> @@ -1,13 +1,13 @@
->  { appimageTools, fetchurl, lib }:
-> -
->  let
->    pname = "station";
-> -  version = "1.52.2";
-> +  version = "v2.5.0";
-> +  arch = "x86_64";
+Result of `nixpkgs-review pr 265383` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Do you mean the arch variable?
+  4 packages marked as broken and skipped:
+
+- python310Packages.spectral-cube
+- python310Packages.spectral-cube.dist
+- python311Packages.spectral-cube
+- python311Packages.spectral-cube.dist
+
+  4 packages built:
+
+- python310Packages.radio-beam
+- python310Packages.radio-beam.dist
+- python311Packages.radio-beam
+- python311Packages.radio-beam.dist

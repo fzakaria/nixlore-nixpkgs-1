@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.vallox-websocket-api: 3.3.0 -> 4.0.0
-Date: Sat, 04 Nov 2023 10:25:20 +0000
-Message-ID: <265430@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.vallox-websocket-api: 3.3.0 -> 4.0.0
+Date: Sat, 04 Nov 2023 10:25:21 +0000
+Message-ID: <265430.patch.208247d86dfc@nixpkgs.nixlore.dev>
+In-Reply-To: <265430@nixpkgs.nixlore.dev>
+References: <265430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265430/commits/208247d86dfc7cbcb7072026d772f919b4e19b80
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,32 +15,75 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/yozik04/vallox_websocket_api/compare/refs/tags/3.3.0...4.0.0
 
 Changelog: https://github.com/yozik04/vallox_websocket_api/releases/tag/4.0.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265430
-base-commit: 47ab3596a7163c69d642235da3d88f9fbe95df03
+ .../vallox-websocket-api/default.nix          | 29 +++++++++++--------
+ 1 file changed, 17 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/vallox-websocket-api/default.nix b/pkgs/development/python-modules/vallox-websocket-api/default.nix
+index 48fae161b20c..3fcbb48911bc 100644
+--- a/pkgs/development/python-modules/vallox-websocket-api/default.nix
++++ b/pkgs/development/python-modules/vallox-websocket-api/default.nix
+@@ -1,26 +1,27 @@
+ { lib
++, aiohttp
+ , buildPythonPackage
+-, pythonOlder
+-, fetchFromGitHub
+-, setuptools
+ , construct
+-, websockets
++, fetchFromGitHub
+ , pytest-asyncio
+ , pytestCheckHook
++, pythonOlder
++, setuptools
++, websockets
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "vallox-websocket-api";
+-  version = "3.3.0";
+-  format = "pyproject";
++  version = "4.0.0";
++  pyproject = true;
+ 
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.9";
+ 
+   src = fetchFromGitHub {
+     owner = "yozik04";
+     repo = "vallox_websocket_api";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-wlkb6aa2UtqjrbNA26TUH+ZKvOM64An+lol+MCdQh3U=";
++    hash = "sha256-QLJnULAfYsDxwJENi8i/0wgmtlk7M929fCwTELONX1M=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -28,6 +29,7 @@ buildPythonPackage rec {
+   ];
+ 
+   propagatedBuildInputs = [
++    aiohttp
+     construct
+     websockets
+   ];
+@@ -37,12 +39,15 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  pythonImportsCheck = [ "vallox_websocket_api" ];
++  pythonImportsCheck = [
++    "vallox_websocket_api"
++  ];
+ 
+-  meta = {
++  meta = with lib; {
+     description = "Async API for Vallox ventilation units";
+     homepage = "https://github.com/yozik04/vallox_websocket_api";
+-    license = lib.licenses.lgpl3Only;
+-    maintainers = with lib.maintainers; [ dotlambda ];
++    changelog = "https://github.com/yozik04/vallox_websocket_api/releases/tag/${version}";
++    license = licenses.lgpl3Only;
++    maintainers = with maintainers; [ dotlambda ];
+   };
+ }

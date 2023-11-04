@@ -1,46 +1,37 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "Leah Amelia Chen" <hi@pluie.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/greetd: autostart GNOME Keyring when enabled
-Date: Sat, 04 Nov 2023 22:20:19 +0000
-Message-ID: <265536@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/greetd: autostart GNOME Keyring when enabled
+Date: Sat, 04 Nov 2023 22:20:20 +0000
+Message-ID: <265536.patch.cd87f5d046a3@nixpkgs.nixlore.dev>
+In-Reply-To: <265536@nixpkgs.nixlore.dev>
+References: <265536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265536/commits/cd87f5d046a37ee9cc7028c219d34da8e6b40486
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+The PAM service `greetd` creates now autostarts GNOME Keyring when it is
+enabled via `services.gnome.gnome-keyring.enable`.
 
-The PAM service `greetd` creates now autostarts GNOME Keyring when it is enabled via `services.gnome.gnome-keyring.enable`.
-
-Should cause a lot fewer headaches for people like me who didn't know why GNOME Keyring was complaining that it was never supplied with login details.
+Should cause a lot fewer headaches for people like me who didn't know
+why GNOME Keyring was complaining that it was never supplied with login details.
 
 Fixes #246197
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265536
-base-commit: e50bf86997a645edb0610ca4267442dcdea8a071
+ nixos/modules/services/display-managers/greetd.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/display-managers/greetd.nix b/nixos/modules/services/display-managers/greetd.nix
+index 3a0f59f62afb..89cb81f3a78f 100644
+--- a/nixos/modules/services/display-managers/greetd.nix
++++ b/nixos/modules/services/display-managers/greetd.nix
+@@ -59,6 +59,7 @@ in
+     security.pam.services.greetd = {
+       allowNullPassword = true;
+       startSession = true;
++      enableGnomeKeyring = mkDefault config.services.gnome.gnome-keyring.enable;
+     };
+ 
+     # This prevents nixos-rebuild from killing greetd by activating getty again

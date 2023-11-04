@@ -1,17 +1,23 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] home-assistant: 2023.11.0 -> 2023.11.1
-Date: Sat, 04 Nov 2023 20:32:24 +0000
-Message-ID: <265508.c1793547600@nixpkgs.nixlore.dev>
-In-Reply-To: <265508@nixpkgs.nixlore.dev>
-References: <265508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vlang: 2023.42 -> 2023.44
+Date: Sat, 04 Nov 2023 20:34:01 +0000
+Message-ID: <265516.rc1382455600@nixpkgs.nixlore.dev>
+In-Reply-To: <265516.patch.8133112806ad@nixpkgs.nixlore.dev>
+References: <265516@nixpkgs.nixlore.dev> <265516.patch.8133112806ad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265508#issuecomment-1793547600
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265516#discussion_r1382455600
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `workday` tests fails because of issues with our `holidays` package. I think we are missing some bespoke build steps.
+> diff --git a/pkgs/development/compilers/vlang/default.nix b/pkgs/development/compilers/vlang/default.nix
+> @@ -111,7 +111,7 @@ stdenv.mkDerivation {
+>      homepage = "https://vlang.io/";
+>      description = "Simple, fast, safe, compiled language for developing maintainable software";
+>      license = licenses.mit;
+> -    maintainers = with maintainers; [ Madouura ];
+> +    maintainers = with maintainers; [ Madouura, delta231 ];
 
-Using the PyPi sdist or wheel works, but we're pulling from Git currently.
+please remove `,`

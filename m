@@ -1,49 +1,40 @@
-From: "peret" <peret@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: todoist-electron from unstable points to the staging environment
-Date: Sat, 04 Nov 2023 23:12:44 +0000
-Message-ID: <265538@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] portfolio: 0.65.4 -> 0.65.5
+Date: Sat, 04 Nov 2023 23:17:34 +0000
+Message-ID: <265539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265538
-X-GitHub-Login: peret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265539
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I tried installing the todoist-electron app (through home-manager). When trying to login, the app redirects to a browser window, but the URL used is for the staging environment staging.todoist.com, not app.todoist.com. Since regular accounts don't work for the staging environment, logging into the app is impossible. 
+## Description of changes
+https://github.com/portfolio-performance/portfolio/releases/tag/0.65.5
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install todoist-electron from nixpkgs
-2. Open Todoist app
-3. Click on "Login via your browser"
-4. Notice, that the URL you are being sent to uses the "staging" subdomain
-5. Try to login (I use email and password)
-6. Login fails because the account is unknown
-
-### Expected behavior
-Login through the app should work and redirect you to app.todoist.com
-
-### Additional context
-This seems really weird to me. The only explanation that comes to my mind is that 8.6.0 was never an official release of the app and just happens to be downloadable through their download server? The latest version downloadable on todoist.com/downloads is 8.9.4, btw. Not sure if upgrading again would fix it? Is there a way for me to force the AppImage version using an override/overlay? I'd like to help, but I'm still fairly new to NixOS and wasn't successful so far.
-
-### Notify maintainers
-@i077
-@kylesferrazza 
-@pokon548 
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-- system: `"x86_64-linux"`
- - host os: `Linux 6.1.55, NixOS, 23.05 (Stoat), 23.05.4112.5a237aecb572`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.5`
- - channels(peter): `"home-manager-23.05.tar.gz, nixpkgs-unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+## Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/265538
+GitHub: https://github.com/NixOS/nixpkgs/pull/265539
+base-commit: e50bf86997a645edb0610ca4267442dcdea8a071

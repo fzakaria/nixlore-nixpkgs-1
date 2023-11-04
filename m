@@ -1,46 +1,82 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gato: init at 1.5
-Date: Sat, 04 Nov 2023 20:53:05 +0000
-Message-ID: <265520@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gato: init at 1.5
+Date: Sat, 04 Nov 2023 20:53:06 +0000
+Message-ID: <265520.patch.b43037bc94b9@nixpkgs.nixlore.dev>
+In-Reply-To: <265520@nixpkgs.nixlore.dev>
+References: <265520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265520/commits/b43037bc94b9df18bcd4162375f242148bae9060
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 GitHub Self-Hosted Runner Enumeration and Attack Tool
 
 https://github.com/praetorian-inc/gato
-
-Related to #81418
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265520
-base-commit: 8ebe7fb0ffe981b4418665a61902626f2ba6ba81
+ pkgs/by-name/ga/gato/package.nix | 54 ++++++++++++++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
+ create mode 100644 pkgs/by-name/ga/gato/package.nix
+
+diff --git a/pkgs/by-name/ga/gato/package.nix b/pkgs/by-name/ga/gato/package.nix
+new file mode 100644
+index 000000000000..38297c71dc18
+--- /dev/null
++++ b/pkgs/by-name/ga/gato/package.nix
+@@ -0,0 +1,54 @@
++{ lib
++, python3
++, git
++, fetchFromGitHub
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "gato";
++  version = "1.5";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "praetorian-inc";
++    repo = "gato";
++    rev = "refs/tags/${version}";
++    hash = "sha256-M9ONeLjEKQD5Kys7OriM34dEBWDKW3qrBk9lu2TitGE=";
++  };
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace "--cov=gato" ""
++  '';
++
++  nativeBuildInputs = with python3.pkgs; [
++    setuptools
++    wheel
++  ];
++
++  propagatedBuildInputs = with python3.pkgs; [
++    colorama
++    cryptography
++    packaging
++    pyyaml
++    requests
++  ];
++
++  nativeCheckInputs = with python3.pkgs; [
++    git
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "gato"
++  ];
++
++  meta = with lib; {
++    description = "GitHub Self-Hosted Runner Enumeration and Attack Tool";
++    homepage = "https://github.com/praetorian-inc/gato";
++    changelog = "https://github.com/praetorian-inc/gato/releases/tag/${version}";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ fab ];
++    mainProgram = "gato";
++  };
++}

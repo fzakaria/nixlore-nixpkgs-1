@@ -1,76 +1,47 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-dependency-manager: drop
-Date: Sat, 04 Nov 2023 09:44:54 +0000
-Message-ID: <265420.patch.238fee86957a@nixpkgs.nixlore.dev>
-In-Reply-To: <265420@nixpkgs.nixlore.dev>
-References: <265420@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] symfony-cli: 5.6.0 -> 5.7.0
+Date: Sat, 04 Nov 2023 09:49:02 +0000
+Message-ID: <265421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265420/commits/238fee86957a547840c7a1982334c17c824d4a5e
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265421
+X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/gdm/default.nix | 24 ------------------------
- pkgs/top-level/aliases.nix             |  1 +
- pkgs/top-level/all-packages.nix        |  2 --
- 3 files changed, 1 insertion(+), 26 deletions(-)
- delete mode 100644 pkgs/development/tools/gdm/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/tools/gdm/default.nix b/pkgs/development/tools/gdm/default.nix
-deleted file mode 100644
-index 7ecb7895d2f9..000000000000
---- a/pkgs/development/tools/gdm/default.nix
-+++ /dev/null
-@@ -1,24 +0,0 @@
--{ lib, buildGoPackage, fetchFromGitHub }:
--
--buildGoPackage rec {
--  pname = "gdm";
--  version = "1.4";
--
--  goPackagePath = "github.com/sparrc/gdm";
--
--  src = fetchFromGitHub {
--    owner = "sparrc";
--    repo = "gdm";
--    rev = version;
--    sha256 = "0kpqmbg144qcvd8k88j9yx9lrld85ray2viw161xajafk16plvld";
--  };
--
--  goDeps = ./deps.nix;
--
--  meta = with lib; {
--    description = "Minimalist dependency manager for Go written in Go";
--    homepage = "https://github.com/sparrc/gdm";
--    license = licenses.unlicense;
--    maintainers = [ maintainers.mic92 ];
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index d3c866bc3481..1a7bc5b7c4d9 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -275,6 +275,7 @@ mapAliases ({
-   geekbench4 = throw "'geekbench4' has been renamed to 'geekbench_4'"; # Added 2023-03-10
-   geekbench5 = throw "'geekbench5' has been renamed to 'geekbench_5'"; # Added 2023-03-10
-   ghostwriter = libsForQt5.kdeGear.ghostwriter; # Added 2023-03-18
-+  go-dependency-manager = throw "'go-dependency-manager' is unmaintained and the go community now uses 'go.mod' mostly instead"; # Added 2023-10-04
-   git-subset = throw "'git-subset' has been removed in favor of 'git-filter-repo'"; # Added 2023-01-13
- 
-   gitAndTools = self // {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index af609d1e8a3a..59dee78cc417 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5514,8 +5514,6 @@ with pkgs;
- 
-   go-2fa = callPackage ../tools/security/2fa { };
- 
--  go-dependency-manager = callPackage ../development/tools/gdm { };
--
-   go-neb = callPackage ../applications/networking/instant-messengers/go-neb { };
- 
-   google-cursor = callPackage ../data/icons/google-cursor { };
+This PR updates symfony-cli to its latest release: https://github.com/symfony-cli/symfony-cli/releases/tag/v5.7.0
+
+I also made a few additional changes:
+- disabled the checkPhase
+- test the version within the passthru set
+- added changelog meta key
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265421
+base-commit: 9ebb930528b82dc11f2634a1f9a863820d7c99c5

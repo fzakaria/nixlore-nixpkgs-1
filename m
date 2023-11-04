@@ -1,63 +1,40 @@
 From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/57] texmacs: replace texlive.combined.scheme-small with texliveSmall
-Date: Sat, 04 Nov 2023 20:09:15 +0000
-Message-ID: <265514.patch.cdc9dba2bcc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/57] pandoc-drawio-filter: replace texlive.combined.scheme-tetex with texliveTeTeX
+Date: Sat, 04 Nov 2023 20:09:16 +0000
+Message-ID: <265514.patch.eadb394f32f4@nixpkgs.nixlore.dev>
 In-Reply-To: <265514@nixpkgs.nixlore.dev>
 References: <265514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265514/commits/cdc9dba2bcc1d4a54aa37e3a8b3d37a00cef9777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265514/commits/eadb394f32f4460f9c0494061c0370d4ca4c9725
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/texmacs/default.nix | 7 ++++---
- pkgs/top-level/all-packages.nix               | 1 -
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/misc/pandoc-drawio-filter/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/texmacs/default.nix b/pkgs/applications/editors/texmacs/default.nix
-index 00372c1cab8b..5d6c3687a0be 100644
---- a/pkgs/applications/editors/texmacs/default.nix
-+++ b/pkgs/applications/editors/texmacs/default.nix
-@@ -2,7 +2,7 @@
-   guile_1_8, xmodmap, which, freetype,
-   libjpeg,
-   sqlite,
--  tex ? null,
-+  texliveSmall ? null,
-   aspell ? null,
-   git ? null,
-   python3 ? null,
-@@ -23,7 +23,8 @@ let
-   pname = "texmacs";
-   version = "2.1.2";
-   common = callPackage ./common.nix {
--    inherit tex extraFonts chineseFonts japaneseFonts koreanFonts;
-+    inherit extraFonts chineseFonts japaneseFonts koreanFonts;
-+    tex = texliveSmall;
-   };
- in
- stdenv.mkDerivation {
-@@ -70,7 +71,7 @@ stdenv.mkDerivation {
-       which
-       ghostscriptX
-       aspell
--      tex
-+      texliveSmall
-       git
-       python3
-     ])
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 526479ba49f0..8104528427b2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13830,7 +13830,6 @@ with pkgs;
+diff --git a/pkgs/tools/misc/pandoc-drawio-filter/default.nix b/pkgs/tools/misc/pandoc-drawio-filter/default.nix
+index f868b36a5b25..a5e8c919ce7b 100644
+--- a/pkgs/tools/misc/pandoc-drawio-filter/default.nix
++++ b/pkgs/tools/misc/pandoc-drawio-filter/default.nix
+@@ -5,7 +5,7 @@
+ , pandoc
+ , pandocfilters
+ , runCommand
+-, texlive
++, texliveTeTeX
+ }:
  
-   texmacs = libsForQt5.callPackage ../applications/editors/texmacs {
-     stdenv = if stdenv.isDarwin then darwin.apple_sdk_11_0.stdenv else stdenv;
--    tex = texlive.combined.scheme-small;
-     extraFonts = true;
-   };
- 
+ let
+@@ -34,7 +34,7 @@ let
+           nativeBuildInputs = [
+             pandoc
+             pandoc-drawio-filter
+-            texlive.combined.scheme-tetex
++            texliveTeTeX
+           ];
+         };
+       in

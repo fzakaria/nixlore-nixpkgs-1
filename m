@@ -1,43 +1,18 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "LamprosPitsillos" <LamprosPitsillos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] evcc: 0.121.5 -> 0.122.0
-Date: Sat, 04 Nov 2023 23:04:10 +0000
-Message-ID: <265537.patch.02ba6a40405c@nixpkgs.nixlore.dev>
-In-Reply-To: <265537@nixpkgs.nixlore.dev>
-References: <265537@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: neovim
+Date: Sat, 04 Nov 2023 23:05:34 +0000
+Message-ID: <265510.c1793576008@nixpkgs.nixlore.dev>
+In-Reply-To: <265510@nixpkgs.nixlore.dev>
+References: <265510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265537/commits/02ba6a40405cfd089d1e4705cf3add969ee3bfbf
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265510#issuecomment-1793576008
+X-GitHub-Login: LamprosPitsillos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/evcc-io/evcc/releases/tag/0.122.0
----
- pkgs/servers/home-automation/evcc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Are you sure it's the channel you had problems with ? I just ran a `nix build .#neovim` on master with no issue
 
-diff --git a/pkgs/servers/home-automation/evcc/default.nix b/pkgs/servers/home-automation/evcc/default.nix
-index ac49da29b540..87b60d0682c5 100644
---- a/pkgs/servers/home-automation/evcc/default.nix
-+++ b/pkgs/servers/home-automation/evcc/default.nix
-@@ -16,16 +16,16 @@
- 
- buildGoModule rec {
-   pname = "evcc";
--  version = "0.121.5";
-+  version = "0.122.0";
- 
-   src = fetchFromGitHub {
-     owner = "evcc-io";
-     repo = pname;
-     rev = version;
--    hash = "sha256-KEJh/JhTlSrio4JRQwxz8NbmjzaqW4MUlzAXGvanMmo=";
-+    hash = "sha256-CgLMDztU5FRqYndNMsncJmc7B5pcBhoO58cVoLGERJM=";
-   };
- 
--  vendorHash = "sha256-dBJsPv3tOWxLvVlkTG0npKalH2RWfwR3vJRjqb4TYQE=";
-+  vendorHash = "sha256-rVzogKzURZWQSc8q9VRUKUe/eeo2R1YGbjUDUKm1fOI=";
- 
-   npmDeps = fetchNpmDeps {
-     inherit src;
+Strange ... i use unstable channel. Why is `nix-info -m` showing "nixos-23.05" ...
+https://github.com/LamprosPitsillos/nixos-config/blob/d45b623a4612765f7febf348e8fcab9f6ee8dfc5/flake.nix#L4

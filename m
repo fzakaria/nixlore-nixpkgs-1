@@ -1,31 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudlog: 2.4.11 -> 2.5.0
-Date: Sat, 04 Nov 2023 02:46:12 +0000
-Message-ID: <265355.rc1382321955@nixpkgs.nixlore.dev>
-In-Reply-To: <265355.patch.c216797586dd@nixpkgs.nixlore.dev>
-References: <265355@nixpkgs.nixlore.dev> <265355.patch.c216797586dd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rubyPackages.iconv, v8: fix build with clang 16
+Date: Sat, 04 Nov 2023 02:46:51 +0000
+Message-ID: <265307.rc1382322015@nixpkgs.nixlore.dev>
+In-Reply-To: <265307.rc1382317728@nixpkgs.nixlore.dev>
+References: <265307@nixpkgs.nixlore.dev> <265307.rc1382317728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265355#discussion_r1382321955
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265307#discussion_r1382322015
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/cloudlog/default.nix b/pkgs/applications/radio/cloudlog/default.nix
-> @@ -8,13 +8,13 @@
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -25465,7 +25465,19 @@ with pkgs;
 > [...]
->      owner = "magicbug";
->      repo = "Cloudlog";
->      rev = version;
-> -    hash = "sha256-w1QCEow0K8uzbHlyASCggw2U+1RXjPbmxd5XRSdp6yE=";
-> +    hash = "sha256-4+aP+y7TNCq7zGOK3HCrl1NQOmpOHezfbL9B1vW2AUo=";
->    };
->  
->    postPath = ''
+> +  v8 = callPackage ../development/libraries/v8 (
+> +    let
+> +      stdenv' = if stdenv.cc.isClang && lib.versionAtLeast (lib.getVersion stdenv.cc.cc) "16"
+> +        then overrideCC stdenv (llvmPackages_15.clang.override {
+> +          inherit (stdenv.cc) libcxx;
+> +          extraPackages = [ stdenv.cc.libcxx.cxxabi ];
+> +        })
+> +        else stdenv;
 
-```suggestion
-  postPatch = ''
-```
-
-Or is it still relevant?
+Sure, I can refactor it into an adapter.

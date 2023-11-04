@@ -1,41 +1,60 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] qt6: use makeScopeWithSplicing
-Date: Sat, 04 Nov 2023 21:23:51 +0000
-Message-ID: <265524@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] qt6: use `makeScopeWithSplicing`
+Date: Sat, 04 Nov 2023 21:23:52 +0000
+Message-ID: <265524.patch.1231b72e01bf@nixpkgs.nixlore.dev>
+In-Reply-To: <265524@nixpkgs.nixlore.dev>
+References: <265524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265524/commits/1231b72e01bff56b07c7b0626df6f00df0beaeeb
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265524
-base-commit: 216c141741a5afb1074c1d0ee711e0ed6432f479
+ pkgs/development/libraries/qt-6/default.nix | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/qt-6/default.nix b/pkgs/development/libraries/qt-6/default.nix
+index bef3f7ef62e8..ed0be6738fd6 100644
+--- a/pkgs/development/libraries/qt-6/default.nix
++++ b/pkgs/development/libraries/qt-6/default.nix
+@@ -1,6 +1,8 @@
+ { newScope
+ , lib
+ , stdenv
++, generateSplicesForMkScope
++, makeScopeWithSplicing'
+ , fetchurl
+ , fetchpatch
+ , fetchpatch2
+@@ -12,6 +14,7 @@
+ , overrideSDK
+ , buildPackages
+ , python3
++, config
+ 
+   # options
+ , developerBuild ? false
+@@ -178,11 +181,17 @@ let
+             fix_qmake_libtool = ./hooks/fix-qmake-libtool.sh;
+           };
+         } ./hooks/qmake-hook.sh;
++    } // lib.optionalAttrs config.allowAliases {
++      # Convert to a throw on 03-01-2023 and backport the change.
++      # Warnings show up in various cli tool outputs, throws do not.
++      # Remove completely before 24.05
++      overrideScope' = lib.warnIf (lib.isInOldestRelease 2311) "qt6 now uses makeScopeWithSplicing which does not have \"overrideScope'\", use \"overrideScope\"." self.overrideScope;
+     };
+ 
+-  # TODO(@Artturin): convert to makeScopeWithSplicing'
+-  # simple example of how to do that in 5568a4d25ca406809530420996d57e0876ca1a01
+-  baseScope = lib.makeScope newScope addPackages;
++  baseScope = makeScopeWithSplicing' {
++    otherSplices = generateSplicesForMkScope "qt6";
++    f = addPackages;
++  };
+ 
+   bootstrapScope = baseScope.overrideScope(final: prev: {
+     qtbase = prev.qtbase.override { qttranslations = null; };

@@ -1,72 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.ring-doorbell: 0.7.4 -> 0.7.7
-Date: Sat, 04 Nov 2023 14:56:50 +0000
-Message-ID: <265468.patch.df02f4558c2b@nixpkgs.nixlore.dev>
-In-Reply-To: <265468@nixpkgs.nixlore.dev>
-References: <265468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/sway: disable enableRealtime by default and remove nonworking patch
+Date: Sat, 04 Nov 2023 14:57:15 +0000
+Message-ID: <265358.r1713798736@nixpkgs.nixlore.dev>
+In-Reply-To: <265358@nixpkgs.nixlore.dev>
+References: <265358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265468/commits/df02f4558c2ba1910984ef1c1012ca55fd20212c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265358#pullrequestreview-1713798736
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/tchellomello/python-ring-doorbell/releases/tag/0.7.7
----
- .../python-modules/ring-doorbell/default.nix         | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+If we really must have the RT prio as part of the sway module, the alternative approach (not relying on capabilities) is more predictable.
 
-diff --git a/pkgs/development/python-modules/ring-doorbell/default.nix b/pkgs/development/python-modules/ring-doorbell/default.nix
-index bd37f1c530b7..e7ed8996ba6f 100644
---- a/pkgs/development/python-modules/ring-doorbell/default.nix
-+++ b/pkgs/development/python-modules/ring-doorbell/default.nix
-@@ -1,8 +1,12 @@
- { lib
-+, asyncclick
- , buildPythonPackage
- , fetchPypi
- , oauthlib
- , poetry-core
-+, pytest-asyncio
-+, pytest-mock
-+, pytest-socket
- , pytestCheckHook
- , pythonOlder
- , pytz
-@@ -13,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "ring-doorbell";
--  version = "0.7.4";
-+  version = "0.7.7";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -21,7 +25,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "ring_doorbell";
-     inherit version;
--    hash = "sha256-hto3MwlC6ADjKkcB/4l/uFyw+0CgvLZM0sp3FF62XUA=";
-+    hash = "sha256-chhZj9yr/MCbvh3wo8RTqtyyt1Mj22ku4aRMK2c8Efc=";
-   };
- 
-   nativeBuildInputs = [
-@@ -29,6 +33,7 @@ buildPythonPackage rec {
-   ];
- 
-   propagatedBuildInputs = [
-+    asyncclick
-     oauthlib
-     pytz
-     requests
-@@ -36,6 +41,9 @@ buildPythonPackage rec {
-   ];
- 
-   nativeCheckInputs = [
-+    pytest-asyncio
-+    pytest-mock
-+    pytest-socket
-     pytestCheckHook
-     requests-mock
-   ];
+However, do we really need to have this as part of the sway module? Or is that discussion out of scope? My concern is no matter how this is implemented, this is leaking additional "permissions" (for lack of better term)  to arbitrary programs.

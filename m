@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kics: 1.7.8 -> 1.7.10
-Date: Sat, 04 Nov 2023 00:23:08 +0000
-Message-ID: <264074.merged.1699057388@nixpkgs.nixlore.dev>
-In-Reply-To: <264074@nixpkgs.nixlore.dev>
-References: <264074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubedb-cli: 0.35.1 -> 0.36.0
+Date: Sat, 04 Nov 2023 00:23:34 +0000
+Message-ID: <264088.merged.1699057414@nixpkgs.nixlore.dev>
+In-Reply-To: <264088@nixpkgs.nixlore.dev>
+References: <264088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264088
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2dc03daa160b039b73af7552f7970036f05b4a35.
+Merged into master as 564bc40f2b034ce703e542b3bbe1b46b23251763.

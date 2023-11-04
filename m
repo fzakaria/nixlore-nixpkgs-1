@@ -1,48 +1,40 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.colorzero: disable docs
-Date: Sat, 04 Nov 2023 09:04:32 +0000
-Message-ID: <265415.patch.b598a339af3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] home-assistant: remove websockets override
+Date: Sat, 04 Nov 2023 09:04:33 +0000
+Message-ID: <265415.patch.8b5e31d92caf@nixpkgs.nixlore.dev>
 In-Reply-To: <265415@nixpkgs.nixlore.dev>
 References: <265415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265415/commits/b598a339af3ce5676ae3cf21255057356f6ca02a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265415/commits/8b5e31d92caf5f46abf5c445264af4536af02799
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't build with latest Sphinx, upstream seems very dead, just disable the docs.
+It's a downgrade now.
 ---
- pkgs/development/python-modules/colorzero/default.nix | 9 ---------
- 1 file changed, 9 deletions(-)
+ pkgs/servers/home-assistant/default.nix | 10 ----------
+ 1 file changed, 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/colorzero/default.nix b/pkgs/development/python-modules/colorzero/default.nix
-index 01936cefd2c3..e2383dddf4de 100644
---- a/pkgs/development/python-modules/colorzero/default.nix
-+++ b/pkgs/development/python-modules/colorzero/default.nix
-@@ -2,8 +2,6 @@
- , buildPythonPackage
- , fetchFromGitHub
- , pkginfo
--, sphinxHook
--, sphinx-rtd-theme
- , pytestCheckHook
- }:
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index d070afe5fde3..5dc4dd992534 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -341,16 +341,6 @@ let
+         };
+       });
  
-@@ -25,15 +23,8 @@ buildPythonPackage rec {
-       --replace "--cov" ""
-   '';
- 
--  outputs = [
--    "out"
--    "doc"
--  ];
+-      websockets = super.websockets.overridePythonAttrs (oldAttrs: rec {
+-        version = "11.0.1";
+-        src = fetchFromGitHub {
+-          owner = "aaugustin";
+-          repo = "websockets";
+-          rev = "refs/tags/${version}";
+-          hash = "sha256-cD8pC7n2OGS8AjG0VdjNXi8jXxvN7yKkadNR0GCqc90=";
+-        };
+-      });
 -
-   nativeBuildInputs = [
-     pkginfo
--    sphinx-rtd-theme
--    sphinxHook
-   ];
- 
-   pythonImportsCheck = [
+       # internal python packages only consumed by home-assistant itself
+       home-assistant-frontend = self.callPackage ./frontend.nix { };
+       home-assistant-intents = self.callPackage ./intents.nix { };

@@ -1,15 +1,15 @@
-From: "timlinux" <timlinux@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update request: QGIS 3.32 -> QGIS 3.34
-Date: Sat, 04 Nov 2023 11:43:02 +0000
-Message-ID: <264482.c1793420644@nixpkgs.nixlore.dev>
-In-Reply-To: <264482@nixpkgs.nixlore.dev>
-References: <264482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.peewee: 3.16.3 -> 3.17.0
+Date: Sat, 04 Nov 2023 11:56:10 +0000
+Message-ID: <264302.c1793423384@nixpkgs.nixlore.dev>
+In-Reply-To: <264302@nixpkgs.nixlore.dev>
+References: <264302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264482#issuecomment-1793420644
-X-GitHub-Login: timlinux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264302#issuecomment-1793423384
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@imincik that banner is correct - .0 releases will always have that banner
+`flask-mongoengine` is already broken.

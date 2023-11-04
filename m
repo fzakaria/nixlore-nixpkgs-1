@@ -1,56 +1,56 @@
 From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/57] asciidoc: replace texlive.combine with texliveMinimal.withPackages
-Date: Sat, 04 Nov 2023 20:09:25 +0000
-Message-ID: <265514.patch.5fcdb2831987@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/57] asymptote: replace texlive.combine with texliveSmall.withPackages
+Date: Sat, 04 Nov 2023 20:09:26 +0000
+Message-ID: <265514.patch.25708f8e5a38@nixpkgs.nixlore.dev>
 In-Reply-To: <265514@nixpkgs.nixlore.dev>
 References: <265514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265514/commits/5fcdb283198755f57a67678573cc61e3b11aa4d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265514/commits/25708f8e5a386a0fd0ff2418541bcbf0983296f4
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/typesetting/asciidoc/default.nix | 7 ++++++-
- pkgs/top-level/all-packages.nix             | 1 -
- 2 files changed, 6 insertions(+), 2 deletions(-)
+ pkgs/tools/graphics/asymptote/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix           | 4 +---
+ 2 files changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/typesetting/asciidoc/default.nix b/pkgs/tools/typesetting/asciidoc/default.nix
-index 5e80158d9057..66afb6302593 100644
---- a/pkgs/tools/typesetting/asciidoc/default.nix
-+++ b/pkgs/tools/typesetting/asciidoc/default.nix
-@@ -6,7 +6,7 @@
- , highlight
- , pygments
- , graphviz
--, texlive
-+, texliveMinimal
- , dblatexFull
- , libxslt
- , w3m
-@@ -55,6 +55,11 @@ let
-   _enableDeckjsBackend = enableExtraPlugins || enableDeckjsBackend;
-   _enableOdfBackend = enableExtraPlugins || enableOdfBackend;
+diff --git a/pkgs/tools/graphics/asymptote/default.nix b/pkgs/tools/graphics/asymptote/default.nix
+index a03799b5ed85..a5968425f5d8 100644
+--- a/pkgs/tools/graphics/asymptote/default.nix
++++ b/pkgs/tools/graphics/asymptote/default.nix
+@@ -4,7 +4,7 @@
+ , boehmgc, libGLU, libGL, mesa, ncurses, readline, gsl, libsigsegv
+ , python3, qtbase, qtsvg, boost
+ , zlib, perl, curl
+-, texLive, texinfo
++, texliveSmall, texinfo
+ , darwin
+ }:
  
-+  #
-+  # texlive environment
-+  #
-+  texlive = texliveMinimal.withPackages (ps: [ ps.dvipng ]);
-+
-   #
-   # filters
-   #
+@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
+     ghostscriptX imagemagick fftw
+     boehmgc ncurses readline gsl libsigsegv
+     zlib perl curl qtbase qtsvg boost
+-    texLive
++    (texliveSmall.withPackages (ps: with ps; [ epsf cm-super ps.texinfo media9 ocgx2 collection-latexextra ]))
+     (python3.withPackages (ps: with ps; [ cson numpy pyqt5 ]))
+   ];
+ 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8104528427b2..7430470115b8 100644
+index 7430470115b8..f27f54aa933d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6585,7 +6585,6 @@ with pkgs;
+@@ -3319,9 +3319,7 @@ with pkgs;
  
-   asciidoc = callPackage ../tools/typesetting/asciidoc {
-     inherit (python3.pkgs) pygments matplotlib numpy aafigure recursivePthLoader;
--    texlive = texlive.combine { inherit (texlive) scheme-minimal dvipng; };
-     w3m = w3m-batch;
-     enableStandardFeatures = false;
-   };
+   astc-encoder = callPackage ../tools/graphics/astc-encoder { };
+ 
+-  asymptote = libsForQt5.callPackage ../tools/graphics/asymptote {
+-    texLive = texlive.combine { inherit (texlive) scheme-small epsf cm-super texinfo media9 ocgx2 collection-latexextra; };
+-  };
++  asymptote = libsForQt5.callPackage ../tools/graphics/asymptote { };
+ 
+   async = callPackage ../development/tools/async { };
+ 

@@ -1,38 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] podman: 4.7.0 -> 4.7.2
-Date: Sat, 04 Nov 2023 05:36:37 +0000
-Message-ID: <265392.patch.19b0dd4b6bfb@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] wipefreespace: 2.5 -> 2.6
+Date: Sat, 04 Nov 2023 05:36:38 +0000
+Message-ID: <265392.patch.df147611054a@nixpkgs.nixlore.dev>
 In-Reply-To: <265392@nixpkgs.nixlore.dev>
 References: <265392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265392/commits/19b0dd4b6bfb5f5af4e18d38d5ec55380c586172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265392/commits/df147611054a8fede5ca659d8a5c3ce51842eeb5
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/virtualization/podman/default.nix | 4 ++--
+ pkgs/tools/filesystems/wipefreespace/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/podman/default.nix b/pkgs/applications/virtualization/podman/default.nix
-index c1fdc2977a78..8841abcd3671 100644
---- a/pkgs/applications/virtualization/podman/default.nix
-+++ b/pkgs/applications/virtualization/podman/default.nix
-@@ -62,13 +62,13 @@ let
- in
- buildGoModule rec {
-   pname = "podman";
--  version = "4.7.0";
-+  version = "4.7.2";
+diff --git a/pkgs/tools/filesystems/wipefreespace/default.nix b/pkgs/tools/filesystems/wipefreespace/default.nix
+index 03adc070c0ef..f9d586d91d68 100644
+--- a/pkgs/tools/filesystems/wipefreespace/default.nix
++++ b/pkgs/tools/filesystems/wipefreespace/default.nix
+@@ -13,11 +13,11 @@
  
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = "podman";
-     rev = "v${version}";
--    hash = "sha256-xbU2F/QYtTKeZacTmwKDfIGuUg9VStEO/jkpChK0DyU=";
-+    hash = "sha256-o5FTCuFUbTlENqvh+u6fPEfD816tKWPxHu2yhBi/Mf0=";
+ stdenv.mkDerivation rec {
+   pname = "wipefreespace";
+-  version = "2.5";
++  version = "2.6";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/project/wipefreespace/wipefreespace/${version}/wipefreespace-${version}.tar.gz";
+-    hash = "sha256-wymV6G4Et5TCoIztZfdb3xuzjdBHFyB5OmI4EcsJKwQ=";
++    hash = "sha256-Pt6MDQ9wSJbL4tW/qckTpFsvE9FdXIkp/QmnYSlWR/M=";
    };
  
-   patches = [
+   nativeBuildInputs = [

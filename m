@@ -1,15 +1,26 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ranger: Can't `. ranger` to keep current directory
-Date: Sat, 04 Nov 2023 14:32:31 +0000
-Message-ID: <265438.c1793460698@nixpkgs.nixlore.dev>
-In-Reply-To: <265438@nixpkgs.nixlore.dev>
-References: <265438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meld: avoid -dev paths in runtime closure
+Date: Sat, 04 Nov 2023 14:34:04 +0000
+Message-ID: <265454.rc1382406596@nixpkgs.nixlore.dev>
+In-Reply-To: <265454.patch.51a383c15fe3@nixpkgs.nixlore.dev>
+References: <265454@nixpkgs.nixlore.dev> <265454.patch.51a383c15fe3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265438#issuecomment-1793460698
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265454#discussion_r1382406596
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the easiest way forward here is probably to patch what the wrapper script would do directly into the `ranger` script.
+> diff --git a/pkgs/applications/version-management/meld/default.nix b/pkgs/applications/version-management/meld/default.nix
+> @@ -45,9 +45,12 @@ python3.pkgs.buildPythonApplication rec {
+>      gtksourceview4
+>      gsettings-desktop-schemas
+>      gnome.adwaita-icon-theme
+> -  ];
+> +  ] ++ (with python3.pkgs; [
+> +    pygobject3
+> +    pycairo
+> +  ]);
+
+It appears to work without this?

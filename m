@@ -1,37 +1,30 @@
-From: "Leah Amelia Chen" <hi@pluie.me>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/greetd: autostart GNOME Keyring when enabled
-Date: Sat, 04 Nov 2023 22:20:20 +0000
-Message-ID: <265536.patch.cd87f5d046a3@nixpkgs.nixlore.dev>
-In-Reply-To: <265536@nixpkgs.nixlore.dev>
-References: <265536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gomplate: force build with go 1.20
+Date: Sat, 04 Nov 2023 22:20:27 +0000
+Message-ID: <265445.rc1382473477@nixpkgs.nixlore.dev>
+In-Reply-To: <265445.patch.29b2557347b7@nixpkgs.nixlore.dev>
+References: <265445@nixpkgs.nixlore.dev> <265445.patch.29b2557347b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265536/commits/cd87f5d046a37ee9cc7028c219d34da8e6b40486
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265445#discussion_r1382473477
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PAM service `greetd` creates now autostarts GNOME Keyring when it is
-enabled via `services.gnome.gnome-keyring.enable`.
+> diff --git a/pkgs/development/tools/gomplate/default.nix b/pkgs/development/tools/gomplate/default.nix
+> @@ -1,9 +1,16 @@
+> +# Gomplate 3.x does not build with go > 1.20.
+> +# Version 4 of gomplate (yet unreleased) should not have this issue.
+> +#
+> +# see https://github.com/hairyhenderson/gomplate/issues/1872
+> +
+>  { lib
+> -, buildGoModule
+> +#, buildGoModule
 
-Should cause a lot fewer headaches for people like me who didn't know
-why GNOME Keyring was complaining that it was never supplied with login details.
+```suggestion
+# switch back to buildGoModule once upgraded to gomplate 4: https://github.com/hairyhenderson/gomplate/issues/1872)
+```
 
-Fixes #246197
----
- nixos/modules/services/display-managers/greetd.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/services/display-managers/greetd.nix b/nixos/modules/services/display-managers/greetd.nix
-index 3a0f59f62afb..89cb81f3a78f 100644
---- a/nixos/modules/services/display-managers/greetd.nix
-+++ b/nixos/modules/services/display-managers/greetd.nix
-@@ -59,6 +59,7 @@ in
-     security.pam.services.greetd = {
-       allowNullPassword = true;
-       startSession = true;
-+      enableGnomeKeyring = mkDefault config.services.gnome.gnome-keyring.enable;
-     };
- 
-     # This prevents nixos-rebuild from killing greetd by activating getty again
+I think committing the rest of the comments is a little excessive.

@@ -1,15 +1,20 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "kanashimia" <kanashimia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btrfs-progs: 6.5.3 -> 6.6
-Date: Sat, 04 Nov 2023 11:36:54 +0000
-Message-ID: <265381.merged.1699097814@nixpkgs.nixlore.dev>
-In-Reply-To: <265381@nixpkgs.nixlore.dev>
-References: <265381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/sway: disable enableRealtime by default and remove nonworking patch
+Date: Sat, 04 Nov 2023 11:42:09 +0000
+Message-ID: <265358.r1713749347@nixpkgs.nixlore.dev>
+In-Reply-To: <265358@nixpkgs.nixlore.dev>
+References: <265358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265381
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265358#pullrequestreview-1713749347
+X-GitHub-Login: kanashimia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f126ff2c29d747d6e013690f27baa3ae0814349f.
+Approved.
+
+Good. You can also add to the description something like "it currently relies on the security wrappers infrastructure, which [list caveats here], you could instead configure `rtprio` using `security.pam.loginLimits` without having to worry about those caveats" maybe with an example.
+Well, I don't care much, looks good.
+
+Reviewed-by: kanashimia <kanashimia@users.noreply.github.com>

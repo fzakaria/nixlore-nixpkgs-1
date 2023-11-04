@@ -1,45 +1,44 @@
-From: "kilianar" <mail@kilianar.de>
+From: "yeoldegrove" <yeoldegrove@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zotero: 6.0.27 -> 6.0.30
-Date: Sat, 04 Nov 2023 23:31:03 +0000
-Message-ID: <265541.patch.1817b5bdb0f4@nixpkgs.nixlore.dev>
-In-Reply-To: <265541@nixpkgs.nixlore.dev>
-References: <265541@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] heroic: 2.9.2 -> 2.10.0
+Date: Sat, 04 Nov 2023 23:32:24 +0000
+Message-ID: <265542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265541/commits/1817b5bdb0f429ee8353217f257456059490dac7
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265542
+X-GitHub-Login: yeoldegrove
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/zotero/zotero/releases/tag/6.0.30
----
- pkgs/applications/office/zotero/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/office/zotero/default.nix b/pkgs/applications/office/zotero/default.nix
-index 506b934d77c9..32e42a8b944f 100644
---- a/pkgs/applications/office/zotero/default.nix
-+++ b/pkgs/applications/office/zotero/default.nix
-@@ -41,12 +41,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "zotero";
--  version = "6.0.27";
-+  version = "6.0.30";
- 
-   src = fetchurl {
-     url =
-       "https://download.zotero.org/client/release/${version}/Zotero-${version}_linux-x86_64.tar.bz2";
--    hash = "sha256-+nCPLVVBkEu0g2Kxt/XYAt6sYxYm05nPcmPNS2OejRs=";
-+    hash = "sha256-4XQZ1xw9Qtk3SzHMsEUk+HuIYtHDAOMgpwzbAd5QQpU=";
-   };
- 
-   nativeBuildInputs = [ wrapGAppsHook ];
-@@ -153,6 +153,5 @@ stdenv.mkDerivation rec {
-     license = licenses.agpl3Only;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ i077 ];
--    knownVulnerabilities = [ "CVE-2023-5217" ];
-   };
- }
+* new heroic version 2.10.0 version updated electron_24 -> electron_27
+  * https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases/tag/v2.10.0
+* The non-DRM patch/hack needed some adaptions as the upstream codes has changed.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265542
+base-commit: 231e60ee5c1b1f1fcbec7f867e3f57731ccc661e

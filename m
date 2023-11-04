@@ -1,51 +1,33 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pypitoken: 7.0.0 -> 7.0.1
-Date: Sat, 04 Nov 2023 02:09:13 +0000
-Message-ID: <265330.c1793304000@nixpkgs.nixlore.dev>
-In-Reply-To: <265330@nixpkgs.nixlore.dev>
-References: <265330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rubyPackages.iconv, v8: fix build with clang 16
+Date: Sat, 04 Nov 2023 02:10:24 +0000
+Message-ID: <265307.rc1382317728@nixpkgs.nixlore.dev>
+In-Reply-To: <265307.patch.2c4e2d81b0a8@nixpkgs.nixlore.dev>
+References: <265307@nixpkgs.nixlore.dev> <265307.patch.2c4e2d81b0a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265330#issuecomment-1793304000
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265307#discussion_r1382317728
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 265330` at 410f12cf run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -25465,7 +25465,19 @@ with pkgs;
+> [...]
+> +  v8 = callPackage ../development/libraries/v8 (
+> +    let
+> +      stdenv' = if stdenv.cc.isClang && lib.versionAtLeast (lib.getVersion stdenv.cc.cc) "16"
+> +        then overrideCC stdenv (llvmPackages_15.clang.override {
+> +          inherit (stdenv.cc) libcxx;
+> +          extraPackages = [ stdenv.cc.libcxx.cxxabi ];
+> +        })
+> +        else stdenv;
 
-  3 packages built successfully:
+I'm also needing this expression in places where `llvmPackages_*.stdenv` is used, as in #264830. Can we make something like `overrideLibcxx` in #265284 a stdenv adapter before #264091 is in, so that we can simply write the following?
 
-- devpi-client
-- python310Packages.pypitoken
-- python311Packages.pypitoken
-
---------
-
-Result of `nixpkgs-review pr 265330` at 410f12cf run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- devpi-client
-- python310Packages.pypitoken
-- python311Packages.pypitoken
-
---------
-
-Result of `nixpkgs-review pr 265330` at 410f12cf run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- devpi-client
-- python310Packages.pypitoken
-- python311Packages.pypitoken
-
---------
-
-Result of `nixpkgs-review pr 265330` at 410f12cf run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- devpi-client
-- python310Packages.pypitoken
-- python311Packages.pypitoken
+```suggestion
+      stdenv' = if stdenv.cc.isClang && lib.versionAtLeast (lib.getVersion stdenv.cc.cc) "16"
+        then overrideLibcxx llvmPackages_15.stdenv
+        else stdenv;
+```

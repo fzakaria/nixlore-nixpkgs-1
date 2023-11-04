@@ -1,36 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "IogaMaster" <iogamastercode@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] besu: 23.7.3 -> 23.10.0
-Date: Sat, 04 Nov 2023 05:37:36 +0000
-Message-ID: <265392.patch.e0e1074f6855@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] guile: enable jit on aarch64-darwin
+Date: Sat, 04 Nov 2023 05:37:37 +0000
+Message-ID: <265392.patch.e36a60f50930@nixpkgs.nixlore.dev>
 In-Reply-To: <265392@nixpkgs.nixlore.dev>
 References: <265392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265392/commits/e0e1074f68551d816ca9b879134f7fb230fcb71e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265392/commits/e36a60f50930f220a815de7f1d465a2e8458aa24
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/blockchains/besu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/interpreters/guile/3.0.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/applications/blockchains/besu/default.nix b/pkgs/applications/blockchains/besu/default.nix
-index f9a73abb64c1..549437313bb4 100644
---- a/pkgs/applications/blockchains/besu/default.nix
-+++ b/pkgs/applications/blockchains/besu/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "besu";
--  version = "23.7.3";
-+  version = "23.10.0";
- 
-   src = fetchurl {
-     url = "https://hyperledger.jfrog.io/artifactory/${pname}-binaries/${pname}/${version}/${pname}-${version}.tar.gz";
--    sha256 = "sha256-wSymqYYVV+C/jycHb4yK/M5vFWRofl8Cv9yWwrGIRv8=";
-+    sha256 = "sha256-PHXzeSv9sIknBbN48Li/wU72zs8div5xHY2Gh+1mh88=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+diff --git a/pkgs/development/interpreters/guile/3.0.nix b/pkgs/development/interpreters/guile/3.0.nix
+index 5fe8da175074..a09afadf5271 100644
+--- a/pkgs/development/interpreters/guile/3.0.nix
++++ b/pkgs/development/interpreters/guile/3.0.nix
+@@ -103,9 +103,6 @@ builder rec {
+     # See below.
+     "--without-threads"
+   ]
+-  # Disable JIT on Apple Silicon, as it is not yet supported
+-  # https://debbugs.gnu.org/cgi/bugreport.cgi?bug=44505";
+-  ++ lib.optional (stdenv.isDarwin && stdenv.isAarch64) "--enable-jit=no"
+   # At least on x86_64-darwin '-flto' autodetection is not correct:
+   #  https://github.com/NixOS/nixpkgs/pull/160051#issuecomment-1046193028
+   ++ lib.optional (stdenv.isDarwin) "--disable-lto";

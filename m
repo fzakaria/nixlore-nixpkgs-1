@@ -1,15 +1,23 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update request: QGIS 3.32 -> QGIS 3.34
-Date: Sat, 04 Nov 2023 15:59:09 +0000
-Message-ID: <264482.c1793483084@nixpkgs.nixlore.dev>
-In-Reply-To: <264482@nixpkgs.nixlore.dev>
-References: <264482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook-admonish: 1.13.0 -> 1.13.1
+Date: Sat, 04 Nov 2023 16:01:42 +0000
+Message-ID: <264510.r1713816456@nixpkgs.nixlore.dev>
+In-Reply-To: <264510@nixpkgs.nixlore.dev>
+References: <264510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264482#issuecomment-1793483084
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264510#pullrequestreview-1713816456
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep that sounds more right, and that it goes beyond the x.x.1. Sorry for speaking off the cuff! I remember this now and what you said sounds right — my coworkers would always ask me why it said RC and it went on till the next minor release, but any attempt to get into LTR did not make sense to them so I just learned to say don’t worry about it.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 264510 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- mdbook-admonish
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>

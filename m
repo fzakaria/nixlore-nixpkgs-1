@@ -1,37 +1,39 @@
 From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/57] giac: replace texlive.combined.scheme-small with texliveSmall
-Date: Sat, 04 Nov 2023 20:09:08 +0000
-Message-ID: <265514.patch.37726ded83c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/57] gnuplot: replace texlive.combine with texliveSmall
+Date: Sat, 04 Nov 2023 20:09:09 +0000
+Message-ID: <265514.patch.48e9feabca1d@nixpkgs.nixlore.dev>
 In-Reply-To: <265514@nixpkgs.nixlore.dev>
 References: <265514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265514/commits/37726ded83c3a35fe5ccc195df29ebf52d868917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265514/commits/48e9feabca1d82cf66665d3c865222395a637ffd
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/math/giac/default.nix | 4 ++--
+ pkgs/tools/graphics/gnuplot/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/science/math/giac/default.nix b/pkgs/applications/science/math/giac/default.nix
-index 752b05fe4feb..0dc12b6dcb05 100644
---- a/pkgs/applications/science/math/giac/default.nix
-+++ b/pkgs/applications/science/math/giac/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchurl, fetchpatch, texlive, bison, flex, lapack, blas
-+{ stdenv, lib, fetchurl, fetchpatch, texliveSmall, bison, flex, lapack, blas
- , autoreconfHook, gmp, mpfr, pari, ntl, gsl, mpfi, ecm, glpk, nauty
- , buildPackages, readline, gettext, libpng, libao, gfortran, perl
- , enableGUI ? false, libGL, libGLU, xorg, fltk
-@@ -60,7 +60,7 @@ stdenv.mkDerivation rec {
-   '';
+diff --git a/pkgs/tools/graphics/gnuplot/default.nix b/pkgs/tools/graphics/gnuplot/default.nix
+index f76919b0bc55..f0fa45e59e4d 100644
+--- a/pkgs/tools/graphics/gnuplot/default.nix
++++ b/pkgs/tools/graphics/gnuplot/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, fetchurl, makeWrapper, pkg-config, texinfo
+ , cairo, gd, libcerf, pango, readline, zlib
+-, withTeXLive ? false, texlive
++, withTeXLive ? false, texliveSmall
+ , withLua ? false, lua
+ , withCaca ? false, libcaca
+ , libX11 ? null
+@@ -32,7 +32,7 @@ in
  
-   nativeBuildInputs = [
--    autoreconfHook texlive.combined.scheme-small bison flex
-+    autoreconfHook texliveSmall bison flex
-   ];
- 
-   # perl is only needed for patchShebangs fixup.
+   buildInputs =
+     [ cairo gd libcerf pango readline zlib ]
+-    ++ lib.optional withTeXLive (texlive.combine { inherit (texlive) scheme-small; })
++    ++ lib.optional withTeXLive texliveSmall
+     ++ lib.optional withLua lua
+     ++ lib.optional withCaca libcaca
+     ++ lib.optionals withX [ libX11 libXpm libXt libXaw ]

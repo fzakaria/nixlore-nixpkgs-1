@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5.qutebrowser: reinit at 3.0.2
-Date: Sat, 04 Nov 2023 04:43:12 +0000
-Message-ID: <265364.c1793337667@nixpkgs.nixlore.dev>
-In-Reply-To: <265364@nixpkgs.nixlore.dev>
-References: <265364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haruna: 0.12.1 -> 0.12.2
+Date: Sat, 04 Nov 2023 04:49:28 +0000
+Message-ID: <265183.r1713706539@nixpkgs.nixlore.dev>
+In-Reply-To: <265183@nixpkgs.nixlore.dev>
+References: <265183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265364#issuecomment-1793337667
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265183#pullrequestreview-1713706539
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's wrong with https://github.com/NixOS/nixpkgs/pull/251671? That looks much simpler.
+Approved.
+
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

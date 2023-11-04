@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jql: 7.0.4 -> 7.0.5
-Date: Sat, 04 Nov 2023 14:53:50 +0000
-Message-ID: <265458.merged.1699109630@nixpkgs.nixlore.dev>
-In-Reply-To: <265458@nixpkgs.nixlore.dev>
-References: <265458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.bip-utils: 2.7.1 -> 2.8.0
+Date: Sat, 04 Nov 2023 14:56:20 +0000
+Message-ID: <265402.r1713797364@nixpkgs.nixlore.dev>
+In-Reply-To: <265402@nixpkgs.nixlore.dev>
+References: <265402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265458
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265402#pullrequestreview-1713797364
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5f82f3f66811da4c3716b9a0159341035af3d77.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

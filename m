@@ -1,40 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] trillian: 1.5.2 -> 1.5.3
-Date: Sat, 04 Nov 2023 05:37:48 +0000
-Message-ID: <265392.patch.3a65b27dca53@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] nuclei: 3.0.2 -> 3.0.3
+Date: Sat, 04 Nov 2023 05:37:49 +0000
+Message-ID: <265392.patch.ee72b707ec0c@nixpkgs.nixlore.dev>
 In-Reply-To: <265392@nixpkgs.nixlore.dev>
 References: <265392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265392/commits/3a65b27dca53adfbdd9776d61c959048ddd9648d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265392/commits/ee72b707ec0c054fdc5c25a019a93eee91252492
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/projectdiscovery/nuclei/compare/refs/tags/v3.0.2...v3.0.3
+
+Changelog: https://github.com/projectdiscovery/nuclei/releases/tag/v3.0.3
 ---
- pkgs/tools/misc/trillian/default.nix | 6 +++---
+ pkgs/tools/security/nuclei/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/trillian/default.nix b/pkgs/tools/misc/trillian/default.nix
-index 74cd8e4425e9..92b931fd1d9e 100644
---- a/pkgs/tools/misc/trillian/default.nix
-+++ b/pkgs/tools/misc/trillian/default.nix
-@@ -5,14 +5,14 @@
+diff --git a/pkgs/tools/security/nuclei/default.nix b/pkgs/tools/security/nuclei/default.nix
+index 78b564263c78..8cba4e1e3634 100644
+--- a/pkgs/tools/security/nuclei/default.nix
++++ b/pkgs/tools/security/nuclei/default.nix
+@@ -5,16 +5,16 @@
  
  buildGoModule rec {
-   pname = "trillian";
--  version = "1.5.2";
--  vendorHash = "sha256-DlqezeMZsOaCoqvGMiU+fHMq+p3tZ+XBulB/G3BJESM=";
-+  version = "1.5.3";
-+  vendorHash = "sha256-DsdkTYRQQjTCArD3bo1al8enFzjfT7DVfmjK5KUqPDI=";
+   pname = "nuclei";
+-  version = "3.0.2";
++  version = "3.0.3";
  
    src = fetchFromGitHub {
-     owner = "google";
+     owner = "projectdiscovery";
      repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-m+22UK37IBCo48AgzINxKvudhEwvStz6fLWjE49saIg=";
-+    sha256 = "sha256-fXqoe59JU5efAo5ByJ4027oqHakNCTvAtAq48MJZ9ZE=";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-vttAIkQzZKkqKer/rnX9irNev3i7y8kfTqO4LH1xANo=";
++    hash = "sha256-yqpSkKebhX3kszL4mSbKUd9JR7rJizLdrk7tHlh6zlc=";
    };
  
+-  vendorHash = "sha256-cEp/bMOWoAfpFoi9zVcSoYyPwL9hVnoOzRzCPacrSiM=";
++  vendorHash = "sha256-pekirk3nYXDLzoy4iBJblYvN9fkViyMUsRFC0Dx1r9M=";
+ 
    subPackages = [
+     "cmd/nuclei/"

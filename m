@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uwsgi: 2.0.22 -> 2.0.23
-Date: Sat, 04 Nov 2023 22:05:05 +0000
-Message-ID: <265535.patch.b6b7733e4ac0@nixpkgs.nixlore.dev>
-In-Reply-To: <265535@nixpkgs.nixlore.dev>
-References: <265535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.timm: 0.9.9 -> 0.9.10
+Date: Sat, 04 Nov 2023 22:09:13 +0000
+Message-ID: <265530.c1793566577@nixpkgs.nixlore.dev>
+In-Reply-To: <265530@nixpkgs.nixlore.dev>
+References: <265530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265535/commits/b6b7733e4ac0a4f3b3e0a88a70b41d2442f1e770
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265530#issuecomment-1793566577
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/uwsgi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 265530` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/uwsgi/default.nix b/pkgs/servers/uwsgi/default.nix
-index acf4b0751620..927554fa04ea 100644
---- a/pkgs/servers/uwsgi/default.nix
-+++ b/pkgs/servers/uwsgi/default.nix
-@@ -71,13 +71,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "uwsgi";
--  version = "2.0.22";
-+  version = "2.0.23";
- 
-   src = fetchFromGitHub {
-     owner = "unbit";
-     repo = "uwsgi";
-     rev = finalAttrs.version;
--    hash = "sha256-pfy3EDXq3KVY2mC3BMAp/87IUiP4NhdTWZo+zVBJ+Pc=";
-+    hash = "sha256-gyYsgPF6eGa3D7bjmhhVER+uM0yPLfZiwSUzZ2mGcHg=";
-   };
- 
-   patches = [
+  8 packages built:
+
+- python310Packages.effdet
+- python310Packages.effdet.dist
+- python310Packages.timm
+- python310Packages.timm.dist
+- python311Packages.effdet
+- python311Packages.effdet.dist
+- python311Packages.timm
+- python311Packages.timm.dist

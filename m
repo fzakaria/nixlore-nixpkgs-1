@@ -1,76 +1,41 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyqt6: separate buildInputs from nativeBuildInputs
-Date: Sat, 04 Nov 2023 21:19:29 +0000
-Message-ID: <265523.patch.38ad88cec9f6@nixpkgs.nixlore.dev>
-In-Reply-To: <265523@nixpkgs.nixlore.dev>
-References: <265523@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] qt6: use makeScopeWithSplicing
+Date: Sat, 04 Nov 2023 21:23:51 +0000
+Message-ID: <265524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265523/commits/38ad88cec9f6c7ab037d7384998b5a3bd5574175
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265524
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyqt/6.x.nix | 25 ++++++++++----------
- 1 file changed, 12 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyqt/6.x.nix b/pkgs/development/python-modules/pyqt/6.x.nix
-index 51f0341703e1..2632808aab94 100644
---- a/pkgs/development/python-modules/pyqt/6.x.nix
-+++ b/pkgs/development/python-modules/pyqt/6.x.nix
-@@ -19,6 +19,9 @@
- #, withConnectivity ? true
- , withPrintSupport ? true
- , cups
-+, buildPackages
-+, pkgsBuildTarget
-+, pkgsHostTarget
- }:
- 
- buildPythonPackage rec {
-@@ -65,34 +68,30 @@ buildPythonPackage rec {
- 
-   dontWrapQtApps = true;
- 
--  nativeBuildInputs = with qt6Packages; [
-+  nativeBuildInputs = [
-     pkg-config
-     lndir
-     sip
--    qtbase
--    qtsvg
--    qtdeclarative
--    qtwebchannel
-+    buildPackages.stdenv.cc.cc
-+  ] ++ (with pkgsBuildTarget.targetPackages.qt6Packages; [
-     qmake
--    qtquick3d
--    qtquicktimeline
--  ]
--  # ++ lib.optional withConnectivity qtconnectivity
--  ++ lib.optional withMultimedia qtmultimedia
--  ++ lib.optional withWebSockets qtwebsockets
--  ++ lib.optional withLocation qtlocation
--  ;
-+    qtbase
-+  ]);
- 
-   buildInputs = with qt6Packages; [
-     dbus
-     qtbase
-+    qtbase.dev
-     qtsvg
-     qtdeclarative
-     pyqt-builder
-     qtquick3d
-     qtquicktimeline
-+    qtwebchannel
-+    qtquicktimeline
-   ]
-   # ++ lib.optional withConnectivity qtconnectivity
-+  ++ lib.optional withMultimedia qtmultimedia
-   ++ lib.optional withWebSockets qtwebsockets
-   ++ lib.optional withLocation qtlocation
-   ;
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265524
+base-commit: 216c141741a5afb1074c1d0ee711e0ed6432f479

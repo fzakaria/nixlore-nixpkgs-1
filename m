@@ -1,15 +1,15 @@
-From: "ipetkov" <ipetkov@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/syncoid: incorrectly detects source dataset as non-existent
-Date: Sat, 04 Nov 2023 00:04:54 +0000
-Message-ID: <264071.c1793256254@nixpkgs.nixlore.dev>
-In-Reply-To: <264071@nixpkgs.nixlore.dev>
-References: <264071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jfrog-cli: 2.50.0 -> 2.50.4
+Date: Sat, 04 Nov 2023 00:21:34 +0000
+Message-ID: <264064.merged.1699057294@nixpkgs.nixlore.dev>
+In-Reply-To: <264064@nixpkgs.nixlore.dev>
+References: <264064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264071#issuecomment-1793256254
-X-GitHub-Login: ipetkov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264064
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep you are totally correct that's the commit which breaks! As for what changed with zfs 2.2.0 I have no clue...
+Merged into master as 5e0030edd6ce5a0167907f36a2fa65ee36def6a9.

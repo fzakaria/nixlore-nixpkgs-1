@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.ical: 5.1.0 -> 5.1.1
-Date: Sat, 04 Nov 2023 14:47:58 +0000
-Message-ID: <265426.merged.1699109278@nixpkgs.nixlore.dev>
-In-Reply-To: <265426@nixpkgs.nixlore.dev>
-References: <265426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.publicsuffixlist: 0.10.0.20231030 -> 0.10.0.20231104
+Date: Sat, 04 Nov 2023 14:48:29 +0000
+Message-ID: <265424.r1713796088@nixpkgs.nixlore.dev>
+In-Reply-To: <265424@nixpkgs.nixlore.dev>
+References: <265424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265424#pullrequestreview-1713796088
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1b71453175e297624a8fc11bf7e36cadd7398d0.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

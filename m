@@ -1,102 +1,44 @@
-From: "yeoldegrove" <git@yeoldegrove.de>
+From: "ipetkov" <ipetkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] heroic: 2.9.2 -> 2.10.0 new version updated electron_24 -> electron_27
-Date: Sat, 04 Nov 2023 23:32:25 +0000
-Message-ID: <265542.patch.8c088be68a24@nixpkgs.nixlore.dev>
-In-Reply-To: <265542@nixpkgs.nixlore.dev>
-References: <265542@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] syncoid: disable PrivateUsers in systemd unit
+Date: Sat, 04 Nov 2023 23:42:59 +0000
+Message-ID: <265543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265542/commits/8c088be68a242a4e22a5b6df2d1b4dc8d3e71766
-X-GitHub-Login: yeoldegrove
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265543
+X-GitHub-Login: ipetkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/heroic/default.nix              |  6 ++---
- pkgs/games/heroic/remove-drm-support.patch | 26 +++++++++++++---------
- pkgs/top-level/all-packages.nix            |  2 +-
- 3 files changed, 19 insertions(+), 15 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/games/heroic/default.nix b/pkgs/games/heroic/default.nix
-index eca086020709..f273274e1819 100644
---- a/pkgs/games/heroic/default.nix
-+++ b/pkgs/games/heroic/default.nix
-@@ -17,18 +17,18 @@
- let appName = "heroic";
- in stdenv.mkDerivation rec {
-   pname = "heroic-unwrapped";
--  version = "2.9.2";
-+  version = "2.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "Heroic-Games-Launcher";
-     repo = "HeroicGamesLauncher";
-     rev = "v${version}";
--    hash = "sha256-kCvMUhN1kjGb5rV+lkKm1FFYBJUSQGOKTY1DQdiAWLU=";
-+    hash = "sha256-umPQIxwIahjbO4QbkKEoeSSeYT2UatsTGRPrLgw5KW8=";
-   };
- 
-   offlineCache = fetchYarnDeps {
-     yarnLock = "${src}/yarn.lock";
--    hash = "sha256-kHZL7TENVK58dvr8PBFtWYZ2PSKEYESX4e1xYmMA5+Y=";
-+    hash = "sha256-o5ztk4okH21Op1jqHZfranR12M8B1Y/K95aWb10tf5o=";
-   };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/games/heroic/remove-drm-support.patch b/pkgs/games/heroic/remove-drm-support.patch
-index f3cd80f003f3..1d5f4a5ea74f 100644
---- a/pkgs/games/heroic/remove-drm-support.patch
-+++ b/pkgs/games/heroic/remove-drm-support.patch
-@@ -2,23 +2,27 @@ diff --git a/src/backend/main.ts b/src/backend/main.ts
- index 2cd1a28f..a60e04d0 100644
- --- a/src/backend/main.ts
- +++ b/src/backend/main.ts
--@@ -19,8 +19,7 @@ import {
--   powerSaveBlocker,
-+@@ -19,7 +19,6 @@
-    protocol,
-    screen,
---  clipboard,
---  components
--+  clipboard
-+   clipboard,
-+-  components,
-+   session
-  } from 'electron'
-  import 'backend/updater'
-- import { autoUpdater } from 'electron-updater'
--@@ -286,8 +285,7 @@ if (!gotTheLock) {
--     initImagesCache()
-- 
-+@@ -310,14 +309,7 @@
-+     }
-+
-      if (!process.env.CI) {
---      await components.whenReady()
-+-      await components.whenReady().catch((e) => {
-+-        logError([
-+-          'Failed to download / update DRM components.',
-+-          'Make sure you do not block update.googleapis.com domain if you want to use WideVine in Browser sideloaded apps',
-+-          e
-+-        ])
-+-      })
- -      logInfo(['DRM module staus', components.status()])
- +      logInfo('DRM modules disabled for nixpkgs')
-      }
-- 
-+
-      // try to fix notification app name on windows
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0bda52e084fe..faf7b7500588 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -37365,7 +37365,7 @@ with pkgs;
- 
-   heroic-unwrapped = callPackage ../games/heroic {
-     # Match the version used by the upstream package.
--    electron = electron_24;
-+    electron = electron_27;
-   };
- 
-   heroic = callPackage ../games/heroic/fhsenv.nix { };
+* I don't fully understand why, but leaving PrivateUsers=true appears to break when using zfs-2.2.0
+
+Fixes https://github.com/NixOS/nixpkgs/issues/264071
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265543
+base-commit: 231e60ee5c1b1f1fcbec7f867e3f57731ccc661e

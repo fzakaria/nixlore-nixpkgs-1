@@ -1,42 +1,72 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.ring-doorbell: 0.7.4 -> 0.7.7
-Date: Sat, 04 Nov 2023 14:56:49 +0000
-Message-ID: <265468@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.ring-doorbell: 0.7.4 -> 0.7.7
+Date: Sat, 04 Nov 2023 14:56:50 +0000
+Message-ID: <265468.patch.df02f4558c2b@nixpkgs.nixlore.dev>
+In-Reply-To: <265468@nixpkgs.nixlore.dev>
+References: <265468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265468/commits/df02f4558c2ba1910984ef1c1012ca55fd20212c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/tchellomello/python-ring-doorbell/releases/tag/0.7.7
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265468
-base-commit: ba40f99a9d5f284596ee03a3a0225de4eaf30a55
+ .../python-modules/ring-doorbell/default.nix         | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ring-doorbell/default.nix b/pkgs/development/python-modules/ring-doorbell/default.nix
+index bd37f1c530b7..e7ed8996ba6f 100644
+--- a/pkgs/development/python-modules/ring-doorbell/default.nix
++++ b/pkgs/development/python-modules/ring-doorbell/default.nix
+@@ -1,8 +1,12 @@
+ { lib
++, asyncclick
+ , buildPythonPackage
+ , fetchPypi
+ , oauthlib
+ , poetry-core
++, pytest-asyncio
++, pytest-mock
++, pytest-socket
+ , pytestCheckHook
+ , pythonOlder
+ , pytz
+@@ -13,7 +17,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "ring-doorbell";
+-  version = "0.7.4";
++  version = "0.7.7";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -21,7 +25,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "ring_doorbell";
+     inherit version;
+-    hash = "sha256-hto3MwlC6ADjKkcB/4l/uFyw+0CgvLZM0sp3FF62XUA=";
++    hash = "sha256-chhZj9yr/MCbvh3wo8RTqtyyt1Mj22ku4aRMK2c8Efc=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -29,6 +33,7 @@ buildPythonPackage rec {
+   ];
+ 
+   propagatedBuildInputs = [
++    asyncclick
+     oauthlib
+     pytz
+     requests
+@@ -36,6 +41,9 @@ buildPythonPackage rec {
+   ];
+ 
+   nativeCheckInputs = [
++    pytest-asyncio
++    pytest-mock
++    pytest-socket
+     pytestCheckHook
+     requests-mock
+   ];

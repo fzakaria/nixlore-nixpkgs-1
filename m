@@ -1,31 +1,40 @@
-From: "Yang, Bo" <yang-bo@yang-bo.com>
+From: "6t8k" <6t8k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/doc: release notes for `virtualisation.googleComputeImage.efi`
-Date: Sat, 04 Nov 2023 15:52:50 +0000
-Message-ID: <265481.patch.77fe867bd529@nixpkgs.nixlore.dev>
-In-Reply-To: <265481@nixpkgs.nixlore.dev>
-References: <265481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geany: 1.38 -> 2.0
+Date: Sat, 04 Nov 2023 15:54:59 +0000
+Message-ID: <265362.c1793482304@nixpkgs.nixlore.dev>
+In-Reply-To: <265362@nixpkgs.nixlore.dev>
+References: <265362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265481/commits/77fe867bd52916d3b6f0cb4be4b74958f9c33552
-X-GitHub-Login: Atry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265362#issuecomment-1793482304
+X-GitHub-Login: 6t8k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2311.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+[**id: macstadium-x86-44911507 ╱ system: x86_64-darwin ╱**](https://logs.ofborg.org/?key=nixos/nixpkgs.265362&attempt_id=2ac562f8-6359-4695-b467-d58823b037e5)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-index 22bc4c31618e..2b45bbac8766 100644
---- a/nixos/doc/manual/release-notes/rl-2311.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2311.section.md
-@@ -485,6 +485,8 @@ The module update takes care of the new config syntax and the data itself (user
-   - `keepTerminfo` controls whether `TERMINFO` and `TERMINFO_DIRS` are preserved
-     for `root` and the `wheel` group.
- 
-+- `virtualisation.googleComputeImage` now provides `efi` option to support UEFI booting.
-+
- - CoreDNS can now be built with external plugins by overriding `externalPlugins` and `vendorHash` arguments like this:
- 
-   ```
+```
+../build-aux/test-driver: line 112: 87026 Trace/BPT trap: 5       "$@" >> "$log_file" 2>&1
+FAIL: test_sidebar
+=====================================
+   Geany 2.0: tests/test-suite.log
+=====================================
+# TOTAL: 2
+# PASS:  1
+# SKIP:  0
+# XFAIL: 0
+# FAIL:  1
+# XPASS: 0
+# ERROR: 0
+.. contents:: :depth: 2
+FAIL: test_sidebar
+==================
+TAP version 13
+# random seed: R02S127b69c97c7c357eb940af77b66751c8
+(/private/tmp/nix-build-geany-2.0.drv-0/geany-2.0/tests/.libs/test_sidebar:87026): Gdk-WARNING **: 05:28:47.745: Failed to initialize CVDisplayLink!
+FAIL test_sidebar (exit status: 133)
+```
+https://github.com/geany/geany/blob/2.0.0/tests/test_sidebar.c
+
+I currently don't have a means to test on Darwin, so I'd need help here from somebody who can.

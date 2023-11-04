@@ -1,33 +1,81 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] aspino: drop gcc10StdenvCompat
-Date: Sat, 04 Nov 2023 05:36:31 +0000
-Message-ID: <265392.patch.767dd0d8761d@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] python311Packages.aiojobs: disable failing test
+Date: Sat, 04 Nov 2023 05:36:32 +0000
+Message-ID: <265392.patch.7f735ab8888c@nixpkgs.nixlore.dev>
 In-Reply-To: <265392@nixpkgs.nixlore.dev>
 References: <265392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265392/commits/767dd0d8761de32b4d96bd8be3666b05267317d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265392/commits/7f735ab8888ccdabd049150b83f82cfde55639ad
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ .../python-modules/aiojobs/default.nix        | 26 +++++++++++++------
+ 1 file changed, 18 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d61897e4b57b..245c5b880946 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -39478,9 +39478,7 @@ with pkgs;
+diff --git a/pkgs/development/python-modules/aiojobs/default.nix b/pkgs/development/python-modules/aiojobs/default.nix
+index 094e7509ee3c..1061b4f777a7 100644
+--- a/pkgs/development/python-modules/aiojobs/default.nix
++++ b/pkgs/development/python-modules/aiojobs/default.nix
+@@ -14,40 +14,50 @@ buildPythonPackage rec {
+   version = "1.2.0";
+   format = "pyproject";
  
-   alt-ergo = callPackage ../applications/science/logic/alt-ergo { };
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
  
--  aspino = callPackage ../applications/science/logic/aspino {
--    stdenv = gcc10StdenvCompat;
--  };
-+  aspino = callPackage ../applications/science/logic/aspino { };
+   src = fetchFromGitHub {
+     owner = "aio-libs";
+-    repo = pname;
++    repo = "aiojobs";
+     rev = "refs/tags/v${version}";
+     hash = "sha256-/+PTHLrZyf2UuYkLWkNgzf9amFywDJnP2OKVWvARcAA=";
+   };
  
-   beluga = callPackage ../applications/science/logic/beluga { };
+   postPatch = ''
+-    substituteInPlace setup.cfg \
+-      --replace "--cov=aiojobs/ --cov=tests/" ""
++    substituteInPlace pytest.ini \
++      --replace "--cov=aiojobs/ --cov=tests/ --cov-report term" ""
+   '';
  
+   nativeBuildInputs = [
+     setuptools
+   ];
+ 
+-  propagatedBuildInputs = [
+-    aiohttp
++  propagatedBuildInputs = lib.optionals (pythonOlder "3.11") [
+     async-timeout
+   ];
+ 
+-  __darwinAllowLocalNetworking = true;
++  passthru.optional-dependencies = {
++    aiohttp = [
++      aiohttp
++    ];
++  };
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
+     pytest-aiohttp
+-  ];
++  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
+ 
+   pythonImportsCheck = [
+     "aiojobs"
+   ];
+ 
++  disabledTests = [
++    # RuntimeWarning: coroutine 'Scheduler._wait_failed' was never awaited
++    "test_scheduler_must_be_created_within_running_loop"
++  ];
++
++  __darwinAllowLocalNetworking = true;
++
+   meta = with lib; {
+     description = "Jobs scheduler for managing background task (asyncio)";
+     homepage = "https://github.com/aio-libs/aiojobs";

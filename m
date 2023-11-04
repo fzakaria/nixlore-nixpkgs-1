@@ -1,22 +1,43 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "CyberShadow" <CyberShadow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.reorder-python-imports: 3.11.0 -> 3.12.0
-Date: Sat, 04 Nov 2023 11:12:53 +0000
-Message-ID: <265428.c1793414735@nixpkgs.nixlore.dev>
-In-Reply-To: <265428@nixpkgs.nixlore.dev>
-References: <265428@nixpkgs.nixlore.dev>
+Subject: ranger: Can't `. ranger` to keep current directory
+Date: Sat, 04 Nov 2023 11:14:11 +0000
+Message-ID: <265438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265428#issuecomment-1793414735
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265438
+X-GitHub-Login: CyberShadow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 265428` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
+In most distributions, one is able to e.g. `alias r=". ranger"` in their shell. Sourcing the `ranger` entry point script makes it preserve the current directory to the one that was being browsed in the file manager before quitting it.
 
-  4 packages built:
+However, this does not work in the nixpkgs version, because `ranger` is a `nixpkgs`-generated wrapper which uses `exec`, and thus cannot be sourced with the same effect.
 
-- python310Packages.reorder-python-imports
-- python310Packages.reorder-python-imports.dist
-- python311Packages.reorder-python-imports
-- python311Packages.reorder-python-imports.dist
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Run `. ranger`
+2. Browse to a different directory
+3. Press `q` to quit Ranger
+
+### Expected behavior
+The user should be returned to shell, in the directory browsed to in step 2.
+
+### Additional context
+https://github.com/ranger/ranger/blob/136416c7e2ecc27315fe2354ecadfe09202df7dd/ranger.py#L6-L24
+
+### Notify maintainers
+@toonn @magnetophon
+
+### Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.5.4-arch2-1, Arch Linux, noversion, rolling`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.0`
+ - nixpkgs: `/nix/store/l3bc30i71qshxa3mdj3dy8dj7zwqkh6s-source`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/265438

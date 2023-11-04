@@ -1,76 +1,33 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/18] pyqt6: separate buildInputs from nativeBuildInputs
-Date: Sat, 04 Nov 2023 21:36:08 +0000
-Message-ID: <265528.patch.d75aec055928@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/18] pyqt6-webengine: remove qtwebengine from nativeBuildInputs
+Date: Sat, 04 Nov 2023 21:36:09 +0000
+Message-ID: <265528.patch.5e74720ca83d@nixpkgs.nixlore.dev>
 In-Reply-To: <265528@nixpkgs.nixlore.dev>
 References: <265528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265528/commits/d75aec055928296c6a7f3b61e7a6aa771eda84e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265528/commits/5e74720ca83d0f283dc8d0b15f40bd5aea8f5889
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The buildPlatform qtwebengine is not needed.  Since qtwebengine also
+appears in buildInputs the hostPlatform qtwebengine will be depended
+upon correctly.
 ---
- pkgs/development/python-modules/pyqt/6.x.nix | 25 ++++++++++----------
- 1 file changed, 12 insertions(+), 13 deletions(-)
+ pkgs/development/python-modules/pyqt6-webengine.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pyqt/6.x.nix b/pkgs/development/python-modules/pyqt/6.x.nix
-index 51f0341703e1..2632808aab94 100644
---- a/pkgs/development/python-modules/pyqt/6.x.nix
-+++ b/pkgs/development/python-modules/pyqt/6.x.nix
-@@ -19,6 +19,9 @@
- #, withConnectivity ? true
- , withPrintSupport ? true
- , cups
-+, buildPackages
-+, pkgsBuildTarget
-+, pkgsHostTarget
- }:
- 
- buildPythonPackage rec {
-@@ -65,34 +68,30 @@ buildPythonPackage rec {
- 
-   dontWrapQtApps = true;
- 
--  nativeBuildInputs = with qt6Packages; [
-+  nativeBuildInputs = [
+diff --git a/pkgs/development/python-modules/pyqt6-webengine.nix b/pkgs/development/python-modules/pyqt6-webengine.nix
+index d3b70a02f77d..9ee08a7d5787 100644
+--- a/pkgs/development/python-modules/pyqt6-webengine.nix
++++ b/pkgs/development/python-modules/pyqt6-webengine.nix
+@@ -51,7 +51,6 @@ buildPythonPackage rec {
      pkg-config
      lndir
      sip
--    qtbase
--    qtsvg
--    qtdeclarative
--    qtwebchannel
-+    buildPackages.stdenv.cc.cc
-+  ] ++ (with pkgsBuildTarget.targetPackages.qt6Packages; [
+-    qtwebengine
      qmake
--    qtquick3d
--    qtquicktimeline
--  ]
--  # ++ lib.optional withConnectivity qtconnectivity
--  ++ lib.optional withMultimedia qtmultimedia
--  ++ lib.optional withWebSockets qtwebsockets
--  ++ lib.optional withLocation qtlocation
--  ;
-+    qtbase
-+  ]);
- 
-   buildInputs = with qt6Packages; [
-     dbus
-     qtbase
-+    qtbase.dev
-     qtsvg
-     qtdeclarative
      pyqt-builder
-     qtquick3d
-     qtquicktimeline
-+    qtwebchannel
-+    qtquicktimeline
-   ]
-   # ++ lib.optional withConnectivity qtconnectivity
-+  ++ lib.optional withMultimedia qtmultimedia
-   ++ lib.optional withWebSockets qtwebsockets
-   ++ lib.optional withLocation qtlocation
-   ;
+   ];

@@ -1,42 +1,31 @@
-From: "Deep-Six" <Deep-Six@users.noreply.github.com>
+From: "Jayson Henkel" <jayson.henkel@split-horizon.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Deep six patch 1
-Date: Sat, 04 Nov 2023 06:32:18 +0000
-Message-ID: <265398@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Update vim-plugin-names adding gitlab duo
+Date: Sat, 04 Nov 2023 06:32:19 +0000
+Message-ID: <265398.patch.3f00e75bfbec@nixpkgs.nixlore.dev>
+In-Reply-To: <265398@nixpkgs.nixlore.dev>
+References: <265398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265398/commits/3f00e75bfbecc017b1cd458b0c3e022cc14946e3
 X-GitHub-Login: Deep-Six
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Added Gitlab's Duo AI coding assistant located here: https://gitlab.com/gitlab-org/editor-extensions/gitlab.vim following instructions from Nix Hour #50 located here https://www.youtube.com/watch?v=W5ivK5PhDlY&t=2565s.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Adding gitlab duo as per instructions from Nix Hour #50
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265398
-base-commit: 880c206efc49f624b12270564a2c9f041c0af3c7
+ pkgs/applications/editors/vim/plugins/vim-plugin-names | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 514eda395c4e..af5b56e6fbe0 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -598,6 +598,7 @@ https://github.com/neovimhaskell/nvim-hs.vim/,,
+ https://github.com/mfussenegger/nvim-jdtls/,,
+ https://github.com/gennaro-tedesco/nvim-jqx/,,
+ https://gitlab.com/usmcamp0811/nvim-julia-autotest,HEAD,
++https://gitlab.com/gitlab-org/editor-extensions/gitlab.vim/,,
+ https://github.com/ethanholz/nvim-lastplace/,HEAD,
+ https://github.com/kosayoda/nvim-lightbulb/,,
+ https://github.com/josa42/nvim-lightline-lsp/,,

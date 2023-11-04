@@ -1,42 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jql: 7.0.4 -> 7.0.5
-Date: Sat, 04 Nov 2023 13:51:42 +0000
-Message-ID: <265458.patch.9a6e1ee7f65c@nixpkgs.nixlore.dev>
-In-Reply-To: <265458@nixpkgs.nixlore.dev>
-References: <265458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/matrix-sliding-sync: add dependency on matrix-synapse if running locally
+Date: Sat, 04 Nov 2023 13:52:02 +0000
+Message-ID: <265071.rc1382398762@nixpkgs.nixlore.dev>
+In-Reply-To: <265071.patch.8627e0ef5899@nixpkgs.nixlore.dev>
+References: <265071@nixpkgs.nixlore.dev> <265071.patch.8627e0ef5899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265458/commits/9a6e1ee7f65c9c33a3764cb600740eb18f8e25a7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265071#discussion_r1382398762
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/jql/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/matrix/matrix-sliding-sync.nix b/nixos/modules/services/matrix/matrix-sliding-sync.nix
+> @@ -80,8 +80,11 @@ in
+> [...]
+>  
+> -    systemd.services.matrix-sliding-sync = {
+> -      after = lib.optional cfg.createDatabase "postgresql.service";
+> +    systemd.services.matrix-sliding-sync = rec {
+> +      after =
+> +        lib.optional cfg.createDatabase "postgresql.service"
+> +        ++ lib.optional config.services.matrix-synapse.enable "matrix-synapse.service";
+> +      wants = after;
 
-diff --git a/pkgs/development/tools/jql/default.nix b/pkgs/development/tools/jql/default.nix
-index 4d980d521d62..c5624f2c49b3 100644
---- a/pkgs/development/tools/jql/default.nix
-+++ b/pkgs/development/tools/jql/default.nix
-@@ -5,16 +5,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "jql";
--  version = "7.0.4";
-+  version = "7.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "yamafaktory";
-     repo = pname;
-     rev = "jql-v${version}";
--    hash = "sha256-Qy4ozTRdDF8ENyk4AB2a/4AuMSLJd/3w/q9TjGgrkPE=";
-+    hash = "sha256-D+69R63er4OIMOdyoCuGVvVcUlM2PhLKEyUat1yEmLU=";
-   };
- 
--  cargoHash = "sha256-or69dz+wMhp8CPLzip6c6S7HpilAE2DAVkv/3IJMJWQ=";
-+  cargoHash = "sha256-2/0gUavyrNxhc2j+ECPsvMLKCkZdSClivEcJVE1zFgA=";
- 
-   meta = with lib; {
-     description = "A JSON Query Language CLI tool built with Rust";
+Don't you need `requires` to propagate a restart (that's how I understand your PR describe at least):
+
+> [...] configures matrix-sliding-sync to automatically restart as the service fails if synapse is not reachable yet.
+
+Also, did the service actually break? I cannot reproduce this, here are the logs from `matrix-sliding-sync.service` when doing a `systemctl restart matrix-synapse.target`:
+
+```
+Nov 04 13:44:50 soost syncv3[2172]: 13:44:50 WRN Poller: sync v2 poll returned temporary error error="DoSyncV2: response returned 502 Bad Gateway" code=502 device_id=YDVFFUECYG user_id=@ma27:nicht-so.sexy
+Nov 04 13:44:50 soost syncv3[2172]: 13:44:50 WRN Poller: waiting before next poll device_id=YDVFFUECYG duration=3s fail-count=1 user_id=@ma27:nicht-so.sexy
+```
+
+In other words I'm not sure if this would be desirable.

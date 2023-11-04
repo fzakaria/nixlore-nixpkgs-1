@@ -1,74 +1,35 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.vega-datasets: refactor
-Date: Sat, 04 Nov 2023 05:08:43 +0000
-Message-ID: <265390.patch.9d3c9da4d510@nixpkgs.nixlore.dev>
-In-Reply-To: <265390@nixpkgs.nixlore.dev>
-References: <265390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.anywidget: 0.7.0 -> 0.7.1
+Date: Sat, 04 Nov 2023 05:16:56 +0000
+Message-ID: <265378.c1793344474@nixpkgs.nixlore.dev>
+In-Reply-To: <265378@nixpkgs.nixlore.dev>
+References: <265378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265390/commits/9d3c9da4d5106adb53dee077f046d3b955465ec4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265378#issuecomment-1793344474
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/vega-datasets/default.nix  | 32 +++++++++++++++----
- 1 file changed, 25 insertions(+), 7 deletions(-)
+Result of `nixpkgs-review pr 265378` at 5065a42e run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/vega-datasets/default.nix b/pkgs/development/python-modules/vega-datasets/default.nix
-index f92cde6a6592..e0c9133767fc 100644
---- a/pkgs/development/python-modules/vega-datasets/default.nix
-+++ b/pkgs/development/python-modules/vega-datasets/default.nix
-@@ -1,26 +1,44 @@
--{ lib, buildPythonPackage, fetchPypi, pandas, pytest }:
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, setuptools
-+, pandas
-+, pytestCheckHook
-+}:
- 
- buildPythonPackage rec {
-   pname = "vega-datasets";
-   version = "0.9.0";
-+  pyproject = true;
- 
-   src = fetchPypi {
-     pname = "vega_datasets";
-     inherit version;
--    sha256 = "9dbe9834208e8ec32ab44970df315de9102861e4cda13d8e143aab7a80d93fc0";
-+    hash = "sha256-nb6YNCCOjsMqtElw3zFd6RAoYeTNoT2OFDqreoDZP8A=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [ pandas ];
- 
--  nativeCheckInputs = [ pytest ];
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  pytestFlagsArray = [
-+    "--doctest-modules"
-+  ];
- 
--  checkPhase = ''
--    py.test vega_datasets --doctest-modules -k 'not column_names'
--  '';
-+  pythonImportsCheck = [
-+    "vega_datasets"
-+  ];
- 
--  meta = with lib; {
-+  meta = with lib; let
-+    tag = removeSuffix ".0" "v${version}";
-+  in {
-     description = "A Python package for offline access to vega datasets";
-     homepage = "https://github.com/altair-viz/vega_datasets";
-+    changelog = "https://github.com/altair-viz/vega_datasets/blob/${tag}/CHANGES.md";
-     license = licenses.mit;
-   };
- }
+  4 packages failed to build:
+
+- python310Packages.gradio
+- python310Packages.gradio-client <https://gist.github.com/natsukium/4761d029bcdca5cbab0a044147fb678a>
+- python311Packages.gradio
+- python311Packages.gradio-client <https://gist.github.com/natsukium/9850f5b5c2136e4d9796bbaa764d1166>
+
+  8 packages built successfully:
+
+- python310Packages.altair
+- python310Packages.anywidget
+- python310Packages.streamlit
+- python310Packages.vega
+- python311Packages.altair
+- python311Packages.anywidget
+- streamlit (python311Packages.streamlit)
+- python311Packages.vega
+
+This failure seems to be related to `sandbox = true`.

@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] intel-cmt-cat: 23.08 -> 23.11
-Date: Sat, 04 Nov 2023 13:52:03 +0000
-Message-ID: <265459.patch.772d3f609fe7@nixpkgs.nixlore.dev>
-In-Reply-To: <265459@nixpkgs.nixlore.dev>
-References: <265459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/matrix-sliding-sync: add dependency on matrix-synapse if running locally
+Date: Sat, 04 Nov 2023 13:52:52 +0000
+Message-ID: <265071.rc1382398841@nixpkgs.nixlore.dev>
+In-Reply-To: <265071.patch.8627e0ef5899@nixpkgs.nixlore.dev>
+References: <265071@nixpkgs.nixlore.dev> <265071.patch.8627e0ef5899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265459/commits/772d3f609fe7bcd296c176fce6dc97067201c1ae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265071#discussion_r1382398841
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/intel-cmt-cat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/matrix/matrix-sliding-sync.nix b/nixos/modules/services/matrix/matrix-sliding-sync.nix
+> @@ -80,8 +80,11 @@ in
+> [...]
+>      };
+>  
+> -    systemd.services.matrix-sliding-sync = {
+> -      after = lib.optional cfg.createDatabase "postgresql.service";
+> +    systemd.services.matrix-sliding-sync = rec {
+> +      after =
+> +        lib.optional cfg.createDatabase "postgresql.service"
+> +        ++ lib.optional config.services.matrix-synapse.enable "matrix-synapse.service";
 
-diff --git a/pkgs/os-specific/linux/intel-cmt-cat/default.nix b/pkgs/os-specific/linux/intel-cmt-cat/default.nix
-index 9429bd28306d..62e6149b6f13 100644
---- a/pkgs/os-specific/linux/intel-cmt-cat/default.nix
-+++ b/pkgs/os-specific/linux/intel-cmt-cat/default.nix
-@@ -1,14 +1,14 @@
- { lib, stdenv, fetchFromGitHub }:
- 
- stdenv.mkDerivation rec {
--  version = "23.08";
-+  version = "23.11";
-   pname = "intel-cmt-cat";
- 
-   src = fetchFromGitHub {
-     owner = "intel";
-     repo = "intel-cmt-cat";
-     rev = "v${version}";
--    sha256 = "sha256-T97cTJLGSJgOoQFgL/lI+AldqsCEcHilhTTDZy+pmU8=";
-+    sha256 = "sha256-/OSU/7QR8NAjcAIo+unVQfORvCH5VpjfRn5sIrCxwbE=";
-   };
- 
-   enableParallelBuilding = true;
+Does it fail because synapse itself is unreachable or because of $worker not being there? If the latter is the case, we'd probably want to use `matrix-synapse.target` here.

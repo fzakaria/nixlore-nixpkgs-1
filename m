@@ -1,17 +1,22 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "miangraham" <miangraham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] verilog: fix build on darwin
-Date: Sat, 04 Nov 2023 17:47:24 +0000
-Message-ID: <265253.r1713829013@nixpkgs.nixlore.dev>
-In-Reply-To: <265253@nixpkgs.nixlore.dev>
-References: <265253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geany: 1.38 -> 2.0
+Date: Sat, 04 Nov 2023 17:51:43 +0000
+Message-ID: <265362.c1793507013@nixpkgs.nixlore.dev>
+In-Reply-To: <265362@nixpkgs.nixlore.dev>
+References: <265362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265253#pullrequestreview-1713829013
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265362#issuecomment-1793507013
+X-GitHub-Login: miangraham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 265362` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
+  4 packages built:
+
+- geany
+- geany.dev
+- geany.doc
+- geany.man

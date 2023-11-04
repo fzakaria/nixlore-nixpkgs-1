@@ -1,51 +1,42 @@
-From: "pongo1231" <pongo1999712@gmail.com>
+From: "Delta456" <Delta456@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] extest: init at 1.0.1
-Date: Sat, 04 Nov 2023 20:12:19 +0000
-Message-ID: <265515.patch.d5000301f570@nixpkgs.nixlore.dev>
-In-Reply-To: <265515@nixpkgs.nixlore.dev>
-References: <265515@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] vlang: 2023.42 -> 2023.44
+Date: Sat, 04 Nov 2023 20:15:22 +0000
+Message-ID: <265516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265515/commits/d5000301f57086d7ec3003bbf8c754029cf66a0d
-X-GitHub-Login: pongo1231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265516
+X-GitHub-Login: Delta456
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ex/extest/package.nix | 26 ++++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
- create mode 100644 pkgs/by-name/ex/extest/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/ex/extest/package.nix b/pkgs/by-name/ex/extest/package.nix
-new file mode 100644
-index 000000000000..41cde818f406
---- /dev/null
-+++ b/pkgs/by-name/ex/extest/package.nix
-@@ -0,0 +1,26 @@
-+{ lib
-+, rustPlatform
-+, fetchFromGitHub
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "extest";
-+  version = "1.0.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "Supreeeme";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-N2QCTBZ2tDTq+rD40AcrLH3CG4fPBf7uiCKE25ob0Fc=";
-+  };
-+
-+  cargoSha256 = "sha256-MSC0xZ1CnyFhiz8ETOGkbLzMDSMcgs5GeC8Igt0vvr0=";
-+
-+  meta = with lib; {
-+    description = "X11 XTEST reimplementation primarily for Steam Controller on Wayland";
-+    homepage = "https://github.com/Supreeeme/extest";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ pongo1231 ];
-+    platforms = platforms.linux;
-+  };
-+}
+Updates build of vlang from 2023.42 to 2023.44
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265516
+base-commit: ad38853459b9e62bffe9af2f326dc5a2933a1666

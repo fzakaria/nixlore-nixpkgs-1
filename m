@@ -1,36 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] gthumb: 3.12.3 -> 3.12.4
-Date: Sat, 04 Nov 2023 05:37:26 +0000
-Message-ID: <265392.patch.a7fce5d34a7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] jfrog-cli: 2.50.0 -> 2.50.4
+Date: Sat, 04 Nov 2023 05:37:27 +0000
+Message-ID: <265392.patch.f86fe36d8926@nixpkgs.nixlore.dev>
 In-Reply-To: <265392@nixpkgs.nixlore.dev>
 References: <265392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265392/commits/a7fce5d34a7c603c6f9b9394235180eabb716979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265392/commits/f86fe36d8926723e0bd65d5e62b2faaa901238ad
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/gthumb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/jfrog-cli/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/graphics/gthumb/default.nix b/pkgs/applications/graphics/gthumb/default.nix
-index f0f796ed59f3..c284774bd362 100644
---- a/pkgs/applications/graphics/gthumb/default.nix
-+++ b/pkgs/applications/graphics/gthumb/default.nix
-@@ -35,11 +35,11 @@
+diff --git a/pkgs/tools/misc/jfrog-cli/default.nix b/pkgs/tools/misc/jfrog-cli/default.nix
+index 1a5af43935df..a717e9f54da5 100644
+--- a/pkgs/tools/misc/jfrog-cli/default.nix
++++ b/pkgs/tools/misc/jfrog-cli/default.nix
+@@ -5,16 +5,16 @@
  
- stdenv.mkDerivation rec {
-   pname = "gthumb";
--  version = "3.12.3";
-+  version = "3.12.4";
+ buildGoModule rec {
+   pname = "jfrog-cli";
+-  version = "2.50.0";
++  version = "2.50.4";
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-k9s11xQCxIoILVDPQIW7a4DkvVyLmxYaH3tRhBsQBxE=";
-+    sha256 = "sha256-rdaTrArrmjDYKboDoGIIKJ0/aGjcOwJXNUnogZDHlOg=";
+   src = fetchFromGitHub {
+     owner = "jfrog";
+     repo = "jfrog-cli";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-ZQsc1Far3x4WySbSU5wZXN6acirgVu467BGyjbcT5Ks=";
++    hash = "sha256-q4l0C99CEY3CEw2eXEnz+29z4JGSgqhVKFoaQ7azsZQ=";
    };
  
-   nativeBuildInputs = [
+-  vendorHash = "sha256-KCFLM8qElbPbmLBCzyThUiqv/BLXsG3eauCBjahMMYk=";
++  vendorHash = "sha256-7+kmKqMDrGw/lnOL+JS4MRguQNlLaOb47ptX33BEWkM=";
+ 
+   postInstall = ''
+     # Name the output the same way as the original build script does

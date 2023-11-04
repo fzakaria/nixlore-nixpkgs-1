@@ -1,33 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.vega-datasets: rename from vega_datasets
-Date: Sat, 04 Nov 2023 05:17:58 +0000
-Message-ID: <265390.c1793345716@nixpkgs.nixlore.dev>
-In-Reply-To: <265390@nixpkgs.nixlore.dev>
-References: <265390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neoss: init at 1.1.8
+Date: Sat, 04 Nov 2023 05:24:40 +0000
+Message-ID: <265373.rc1382337022@nixpkgs.nixlore.dev>
+In-Reply-To: <265373.patch.e98a760da585@nixpkgs.nixlore.dev>
+References: <265373@nixpkgs.nixlore.dev> <265373.patch.e98a760da585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265390#issuecomment-1793345716
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265373#discussion_r1382337022
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 265390` at 9d3c9da4 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/ne/neoss/package.nix b/pkgs/by-name/ne/neoss/package.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +
+> +  npmDepsHash = "sha256-jmFhkV80D8SQcC3pRWg2FfQ0v3ur/gChAELpa66KpL8=";
+> +
+> +  meta = with lib; {
+> +    description = "User-friendly and detailed socket statistics with a Terminal UI";
+> +    homepage = "https://github.com/PabloLec/neoss";
+> +    license = licenses.bsd3;
+> +    maintainers = with maintainers; [ snowflake ];
 
-  4 packages failed to build:
-
-- python310Packages.gradio
-- python310Packages.gradio-client <https://gist.github.com/natsukium/af55a41ca8ab12edba4d2d2e2f971b31>
-- python311Packages.gradio
-- python311Packages.gradio-client <https://gist.github.com/natsukium/b066d79938d17eef2dae4d5f04d61a8b>
-
-  8 packages built successfully:
-
-- python310Packages.altair
-- python310Packages.streamlit
-- python310Packages.vega
-- python310Packages.vega-datasets
-- python311Packages.altair
-- streamlit (python311Packages.streamlit)
-- python311Packages.vega
-- python311Packages.vega-datasets
+Please set `meta.mainProgram`

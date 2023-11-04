@@ -1,56 +1,63 @@
 From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/57] skribilo: replace texlive.combined.scheme-small with texliveSmall
-Date: Sat, 04 Nov 2023 20:09:14 +0000
-Message-ID: <265514.patch.5b6a5f89438a@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/57] texmacs: replace texlive.combined.scheme-small with texliveSmall
+Date: Sat, 04 Nov 2023 20:09:15 +0000
+Message-ID: <265514.patch.cdc9dba2bcc1@nixpkgs.nixlore.dev>
 In-Reply-To: <265514@nixpkgs.nixlore.dev>
 References: <265514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265514/commits/5b6a5f89438aab3edf1b9734cb3807f678d16c49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265514/commits/cdc9dba2bcc1d4a54aa37e3a8b3d37a00cef9777
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/typesetting/skribilo/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix             | 4 +---
- 2 files changed, 3 insertions(+), 5 deletions(-)
+ pkgs/applications/editors/texmacs/default.nix | 7 ++++---
+ pkgs/top-level/all-packages.nix               | 1 -
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/typesetting/skribilo/default.nix b/pkgs/tools/typesetting/skribilo/default.nix
-index a834ccdccbf5..548b75621c3b 100644
---- a/pkgs/tools/typesetting/skribilo/default.nix
-+++ b/pkgs/tools/typesetting/skribilo/default.nix
-@@ -13,7 +13,7 @@
- , enableEmacs ? false, emacs
- , enableLout ? stdenv.isLinux, lout
- , enablePloticus ? stdenv.isLinux, ploticus
--, enableTex ? true, tex
-+, enableTex ? true, texliveSmall
- }:
- 
- let
-@@ -44,7 +44,7 @@ in stdenv.mkDerivation (finalAttrs: {
-   ++ optional enableEmacs emacs
-   ++ optional enableLout lout
-   ++ optional enablePloticus ploticus
--  ++ optional enableTex tex;
-+  ++ optional enableTex texliveSmall;
- 
-   postInstall = ''
-     wrapProgram $out/bin/skribilo \
+diff --git a/pkgs/applications/editors/texmacs/default.nix b/pkgs/applications/editors/texmacs/default.nix
+index 00372c1cab8b..5d6c3687a0be 100644
+--- a/pkgs/applications/editors/texmacs/default.nix
++++ b/pkgs/applications/editors/texmacs/default.nix
+@@ -2,7 +2,7 @@
+   guile_1_8, xmodmap, which, freetype,
+   libjpeg,
+   sqlite,
+-  tex ? null,
++  texliveSmall ? null,
+   aspell ? null,
+   git ? null,
+   python3 ? null,
+@@ -23,7 +23,8 @@ let
+   pname = "texmacs";
+   version = "2.1.2";
+   common = callPackage ./common.nix {
+-    inherit tex extraFonts chineseFonts japaneseFonts koreanFonts;
++    inherit extraFonts chineseFonts japaneseFonts koreanFonts;
++    tex = texliveSmall;
+   };
+ in
+ stdenv.mkDerivation {
+@@ -70,7 +71,7 @@ stdenv.mkDerivation {
+       which
+       ghostscriptX
+       aspell
+-      tex
++      texliveSmall
+       git
+       python3
+     ])
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c16cc5d1b077..526479ba49f0 100644
+index 526479ba49f0..8104528427b2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13279,9 +13279,7 @@ with pkgs;
+@@ -13830,7 +13830,6 @@ with pkgs;
  
-   sipcalc = callPackage ../tools/networking/sipcalc { };
- 
--  skribilo = callPackage ../tools/typesetting/skribilo {
+   texmacs = libsForQt5.callPackage ../applications/editors/texmacs {
+     stdenv = if stdenv.isDarwin then darwin.apple_sdk_11_0.stdenv else stdenv;
 -    tex = texlive.combined.scheme-small;
--  };
-+  skribilo = callPackage ../tools/typesetting/skribilo { };
- 
-   skytemple = callPackage ../applications/misc/skytemple { };
+     extraFonts = true;
+   };
  

@@ -1,42 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] argo: 3.4.11 -> 3.5.0
-Date: Sat, 04 Nov 2023 05:37:34 +0000
-Message-ID: <265392.patch.ba9267c5075c@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] ballerina: 2201.8.1 -> 2201.8.2
+Date: Sat, 04 Nov 2023 05:37:35 +0000
+Message-ID: <265392.patch.f4ceea982448@nixpkgs.nixlore.dev>
 In-Reply-To: <265392@nixpkgs.nixlore.dev>
 References: <265392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265392/commits/ba9267c5075c6d1e88be0e093c78bfbeb27bffea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265392/commits/f4ceea9824484dc452d06b6ef704b10b867fda3f
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/argo/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/ballerina/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/argo/default.nix b/pkgs/applications/networking/cluster/argo/default.nix
-index 77fc279e581d..b0b7e8a08eb4 100644
---- a/pkgs/applications/networking/cluster/argo/default.nix
-+++ b/pkgs/applications/networking/cluster/argo/default.nix
-@@ -35,16 +35,16 @@ let
- in
- buildGoModule rec {
-   pname = "argo";
--  version = "3.4.11";
-+  version = "3.5.0";
+diff --git a/pkgs/development/compilers/ballerina/default.nix b/pkgs/development/compilers/ballerina/default.nix
+index 4eaa731ce277..29ca54632478 100644
+--- a/pkgs/development/compilers/ballerina/default.nix
++++ b/pkgs/development/compilers/ballerina/default.nix
+@@ -1,6 +1,6 @@
+ { ballerina, lib, writeText, runCommand, makeWrapper, fetchzip, stdenv, openjdk }:
+ let
+-  version = "2201.8.1";
++  version = "2201.8.2";
+   codeName = "swan-lake";
+ in stdenv.mkDerivation {
+   pname = "ballerina";
+@@ -8,7 +8,7 @@ in stdenv.mkDerivation {
  
-   src = fetchFromGitHub {
-     owner = "argoproj";
-     repo = "argo";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-H14a1JzFvzxoNDv8WGzHgfalLnDZ+nX19BbM5ptrEes=";
-+    hash = "sha256-3MwSiI21j2tMqdDInK7Q+QDMiFCophJyNXMOXMwJeEQ=";
+   src = fetchzip {
+     url = "https://dist.ballerina.io/downloads/${version}/ballerina-${version}-${codeName}.zip";
+-    hash = "sha256-tfsaZnZOsKVm56s3nNI/27wrbVg5fcJ8tW2THSQ8ec0=";
++    hash = "sha256-vTrVcWo7fjcj9oZqIzvVTTynf4dSh5D7PAUYj3Vs8Gg=";
    };
  
--  vendorHash = "sha256-0563OHMNkKZcmLY1nHS70pbtrufY1d1WNXrxcCl6MKY=";
-+  vendorHash = "sha256-Zh/r4/+x67C1yXGW/R+FYKiGFaGPEV//Sg9cWwVIMxI=";
- 
-   doCheck = false;
- 
+   nativeBuildInputs = [ makeWrapper ];

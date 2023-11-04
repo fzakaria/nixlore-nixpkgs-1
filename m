@@ -1,19 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuclei: 3.0.2 -> 3.0.3
-Date: Sat, 04 Nov 2023 02:36:55 +0000
-Message-ID: <265316.c1793311718@nixpkgs.nixlore.dev>
-In-Reply-To: <265316@nixpkgs.nixlore.dev>
-References: <265316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.rpds-py: 0.10.3 -> 0.10.6
+Date: Sat, 04 Nov 2023 02:38:25 +0000
+Message-ID: <265339.r1713692588@nixpkgs.nixlore.dev>
+In-Reply-To: <265339@nixpkgs.nixlore.dev>
+References: <265339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265316#issuecomment-1793311718
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265339#pullrequestreview-1713692588
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 265316` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- nuclei
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

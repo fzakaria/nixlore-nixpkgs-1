@@ -1,42 +1,51 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/18] qt6: fix cross
-Date: Sat, 04 Nov 2023 21:36:05 +0000
-Message-ID: <265528@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/18] qt-6: respect pipewireSupport
+Date: Sat, 04 Nov 2023 21:36:06 +0000
+Message-ID: <265528.patch.8c53185bcb88@nixpkgs.nixlore.dev>
+In-Reply-To: <265528@nixpkgs.nixlore.dev>
+References: <265528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265528/commits/8c53185bcb887b3dbee912e75471167bcd89d5ac
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For after 23.11 branch-off
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265528
-base-commit: bea389de37abfab60ccb212caaaa6e428be5403b
+ pkgs/development/libraries/qt-6/modules/qtwebengine.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/qt-6/modules/qtwebengine.nix b/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
+index 8670fba6bb2a..3fdae371ed03 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
+@@ -47,7 +47,7 @@
+ , libcap
+ , pciutils
+ , systemd
+-, pipewire
++, pipewireSupport ? stdenv.hostPlatform.isLinux, pipewire
+ , gn
+ , ffmpeg_4
+ , lib
+@@ -191,7 +191,7 @@ qtModule {
+     # "-DQT_FEATURE_webengine_native_spellchecker=ON"
+     "-DQT_FEATURE_webengine_sanitizer=ON"
+     "-DQT_FEATURE_webengine_kerberos=ON"
+-  ] ++ lib.optionals stdenv.isLinux [
++  ] ++ lib.optionals pipewireSupport [
+     "-DQT_FEATURE_webengine_webrtc_pipewire=ON"
+   ] ++ lib.optionals enableProprietaryCodecs [
+     "-DQT_FEATURE_webengine_proprietary_codecs=ON"
+@@ -265,8 +265,10 @@ qtModule {
+     libXi
+     xorg.libXext
+ 
++  ] ++ lib.optionals pipewireSupport [
+     # Pipewire
+     pipewire
++  ] ++ [
+ 
+     libkrb5
+     mesa

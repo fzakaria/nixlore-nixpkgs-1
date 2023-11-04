@@ -1,39 +1,22 @@
-From: "joser93" <joser93@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Docker socket location in /run/user?
-Date: Sat, 04 Nov 2023 09:43:19 +0000
-Message-ID: <265419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.bip-utils: 2.7.1 -> 2.8.0
+Date: Sat, 04 Nov 2023 09:44:42 +0000
+Message-ID: <265402.c1793397138@nixpkgs.nixlore.dev>
+In-Reply-To: <265402@nixpkgs.nixlore.dev>
+References: <265402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265419
-X-GitHub-Login: joser93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265402#issuecomment-1793397138
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know exactly how this happen, but it's an interesting thing to look up, maybe I mess up something that I shouldn't do.
+Result of `nixpkgs-review pr 265402` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-For some reason, after trying to allow linger my personal user using `loginctl enable-linger`, the root user gets this message when trying use docker cli
+  4 packages built:
 
-```
-Cannot connect to the Docker daemon at unix:///run/user/0/docker.sock. Is the docker daemon running?
-```
-
-But, the /var/run/docker.sock still available and works just fine
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
- system: `"x86_64-linux"`
- - host os: `Linux 6.1.60, NixOS, 23.05 (Stoat), 23.05.4662.34bdaaf1f0b7`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.6`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Any clue on this and how to fix it? Is it a bug on docker package or loginctl side?
-
-I tried to reproduce it also on a VM, but no sucess.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/265419
+- python310Packages.bip-utils
+- python310Packages.bip-utils.dist
+- python311Packages.bip-utils
+- python311Packages.bip-utils.dist

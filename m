@@ -1,33 +1,53 @@
 From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/57] lilypond: replace texlive.combine with texliveSmall.withPackages
-Date: Sat, 04 Nov 2023 20:09:28 +0000
-Message-ID: <265514.patch.f6a496b3de7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/57] mitscheme: replace texlive.combine with texliveSmall.withPackages
+Date: Sat, 04 Nov 2023 20:09:29 +0000
+Message-ID: <265514.patch.2fa4ebdbc1cc@nixpkgs.nixlore.dev>
 In-Reply-To: <265514@nixpkgs.nixlore.dev>
 References: <265514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265514/commits/f6a496b3de7cb1d33dfd76fd042dee942c15396f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265514/commits/2fa4ebdbc1cc5b792b8fa08b690cb81247fef14e
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/lilypond/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/development/compilers/mit-scheme/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix                   | 1 -
+ 2 files changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/misc/lilypond/default.nix b/pkgs/misc/lilypond/default.nix
-index 17c271793aa5..5663e5dec927 100644
---- a/pkgs/misc/lilypond/default.nix
-+++ b/pkgs/misc/lilypond/default.nix
-@@ -3,9 +3,7 @@
- , fontconfig, freetype, pango, fontforge, help2man, zip, netpbm, groff
- , freefont_ttf, makeFontsConf
- , makeWrapper, t1utils, boehmgc, rsync
--, texlive, tex ? texlive.combine {
--    inherit (texlive) scheme-small lh metafont epsf fontinst;
--  }
-+, texliveSmall, tex ? texliveSmall.withPackages (ps: with ps; [ lh metafont epsf fontinst ])
- }:
+diff --git a/pkgs/development/compilers/mit-scheme/default.nix b/pkgs/development/compilers/mit-scheme/default.nix
+index ea5d15489863..1abbac512aa7 100644
+--- a/pkgs/development/compilers/mit-scheme/default.nix
++++ b/pkgs/development/compilers/mit-scheme/default.nix
+@@ -4,7 +4,7 @@
+ , makeWrapper
+ , gnum4
+ , texinfo
+-, texLive
++, texliveSmall
+ , automake
+ , autoconf
+ , libtool
+@@ -85,7 +85,7 @@ stdenv.mkDerivation {
+       $out/lib/mit-scheme${arch}-${version}
+   '';
  
- stdenv.mkDerivation rec {
+-  nativeBuildInputs = [ makeWrapper gnum4 texinfo texLive automake ghostscript autoconf libtool ];
++  nativeBuildInputs = [ makeWrapper gnum4 texinfo (texliveSmall.withPackages (ps: with ps; [ epsf ps.texinfo ])) automake ghostscript autoconf libtool ];
+ 
+   # XXX: The `check' target doesn't exist.
+   doCheck = false;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f27f54aa933d..e09deddb0f99 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16800,7 +16800,6 @@ with pkgs;
+   mitama-cpp-result = callPackage ../development/libraries/mitama-cpp-result { };
+ 
+   mitscheme = callPackage ../development/compilers/mit-scheme {
+-    texLive = texlive.combine { inherit (texlive) scheme-small epsf texinfo; };
+     texinfo = texinfo6;
+   };
+ 

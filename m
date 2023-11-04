@@ -1,37 +1,40 @@
 From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/57] ne: replace texlive.combined.scheme-medium with texliveMedium
-Date: Sat, 04 Nov 2023 20:09:00 +0000
-Message-ID: <265514.patch.0ef5f56c469f@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/57] ns-3: replace texlive.combined.scheme-medium with texliveMedium
+Date: Sat, 04 Nov 2023 20:09:01 +0000
+Message-ID: <265514.patch.8c19bedab1a5@nixpkgs.nixlore.dev>
 In-Reply-To: <265514@nixpkgs.nixlore.dev>
 References: <265514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265514/commits/0ef5f56c469f23a3b9b5bfcf41d109c9f26d29bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265514/commits/8c19bedab1a592c4f9f9e61462d03ff2df0aebc3
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/ne/default.nix | 4 ++--
+ .../development/libraries/science/networking/ns-3/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/ne/default.nix b/pkgs/applications/editors/ne/default.nix
-index e8cb1a572f70..e246185e2a19 100644
---- a/pkgs/applications/editors/ne/default.nix
-+++ b/pkgs/applications/editors/ne/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, ncurses, texinfo6, texlive, perl, ghostscript }:
-+{ lib, stdenv, fetchFromGitHub, ncurses, texinfo6, texliveMedium, perl, ghostscript }:
+diff --git a/pkgs/development/libraries/science/networking/ns-3/default.nix b/pkgs/development/libraries/science/networking/ns-3/default.nix
+index f515253026b8..dd28553d60e9 100644
+--- a/pkgs/development/libraries/science/networking/ns-3/default.nix
++++ b/pkgs/development/libraries/science/networking/ns-3/default.nix
+@@ -39,7 +39,7 @@
+ , dia
+ , tetex ? null
+ , ghostscript ? null
+-, texlive ? null
++, texliveMedium ? null
  
- stdenv.mkDerivation rec {
-   pname = "ne";
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-     substituteInPlace src/makefile --replace "-lcurses" "-lncurses"
-   '';
- 
--  nativeBuildInputs = [ texlive.combined.scheme-medium texinfo6 perl ghostscript ];
-+  nativeBuildInputs = [ texliveMedium texinfo6 perl ghostscript ];
-   buildInputs = [ ncurses ];
- 
-   makeFlags = [ "PREFIX=${placeholder "out"}" ];
+   # generates python bindings
+ , pythonSupport ? true
+@@ -72,7 +72,7 @@ stdenv.mkDerivation rec {
+   # ncurses is a hidden dependency of waf when checking python
+   buildInputs = lib.optionals pythonSupport [ castxml ncurses ]
+     ++ lib.optionals enableDoxygen [ doxygen graphviz imagemagick ]
+-    ++ lib.optionals withManual [ dia tetex ghostscript imagemagick texlive.combined.scheme-medium ]
++    ++ lib.optionals withManual [ dia tetex ghostscript imagemagick texliveMedium ]
+     ++ [
+     libxml2
+     pythonEnv

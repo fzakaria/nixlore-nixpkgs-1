@@ -1,40 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hadilq" <hadilq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.formulaic: 0.6.4 -> 0.6.6
-Date: Sat, 04 Nov 2023 19:06:11 +0000
-Message-ID: <265503.patch.a2977d6d6a3e@nixpkgs.nixlore.dev>
-In-Reply-To: <265503@nixpkgs.nixlore.dev>
-References: <265503@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] androidenv fix avd directory, and making config options more available
+Date: Sat, 04 Nov 2023 19:11:45 +0000
+Message-ID: <265504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265503/commits/a2977d6d6a3e94c7089656bc79d520c42cc7da2a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265504
+X-GitHub-Login: hadilq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/formulaic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/formulaic/default.nix b/pkgs/development/python-modules/formulaic/default.nix
-index fcb8ddc1b00b..e119eb9f3b4f 100644
---- a/pkgs/development/python-modules/formulaic/default.nix
-+++ b/pkgs/development/python-modules/formulaic/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "formulaic";
--  version = "0.6.4";
-+  version = "0.6.6";
- 
-   format = "pyproject";
- 
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "matthewwardrop";
-     repo = "formulaic";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-lpza5FDO/QOsiLYdxNT1o62lHfFeD6YahFz/zgH3K0I=";
-+    hash = "sha256-82+j3JAkjltXuzRhdvO4hoesSTWlNCY6w2mn6TsZqGM=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+Improvements for pkgs/development/mobile/androidenv/emulate-app.nix
+
+- Fix the problem in https://github.com/NixOS/nixpkgs/issues/265479
+- Add `configOptions`
+- Add `deviceName`
+
+## Things done
+
+- The `configOptions` is a list of configs for AVDs that will be added to the `config.ini` file.
+- The `deviceName` will give us the flexibility to define devices with different names.
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265504
+base-commit: c71de1b26252bbcabd49f736996cdcc64eeb386c

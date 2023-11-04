@@ -1,15 +1,22 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rubyPackages.iconv, v8: fix build with clang 16
-Date: Sat, 04 Nov 2023 16:14:36 +0000
-Message-ID: <265307.merged.1699114476@nixpkgs.nixlore.dev>
-In-Reply-To: <265307@nixpkgs.nixlore.dev>
-References: <265307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/navidrome: add openPort option
+Date: Sat, 04 Nov 2023 16:14:56 +0000
+Message-ID: <265464.rc1382424225@nixpkgs.nixlore.dev>
+In-Reply-To: <265464.rc1382419747@nixpkgs.nixlore.dev>
+References: <265464@nixpkgs.nixlore.dev> <265464.rc1382419747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265307
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265464#discussion_r1382424225
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 023d20ae6442f9f0a4550eea12e4134a2198bb91.
+> diff --git a/nixos/modules/services/audio/navidrome.nix b/nixos/modules/services/audio/navidrome.nix
+> @@ -28,10 +28,17 @@ in {
+>          '';
+>        };
+>  
+> +      openPort = mkOption {
+
+Commit message still says "openPort".

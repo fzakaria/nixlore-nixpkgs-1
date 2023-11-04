@@ -1,53 +1,43 @@
-From: "LamprosPitsillos" <LamprosPitsillos@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: neovim
-Date: Sat, 04 Nov 2023 19:53:48 +0000
-Message-ID: <265510@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.x-wr-timezone: 0.0.5 -> 0.0.6
+Date: Sat, 04 Nov 2023 20:04:01 +0000
+Message-ID: <265511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265510
-X-GitHub-Login: LamprosPitsillos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265511
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
+Diff: https://github.com/niccokunzmann/x-wr-timezone/compare/v0.0.5...v0.0.6
 
-Steps to reproduce the behavior:
-1. build neovim stable with home manager
+Changelog: https://github.com/niccokunzmann/x-wr-timezone/blob/v0.0.6/README.rst#changelog
 
-### Build log
+## Things done
 
-```
-error: builder for '/nix/store/03x0cw2xpkc5gy32hfcz6mg4kbms39n3-neovim-0.9.4.drv' failed with exit code 1;
-       last 1 log lines:
-       > /nix/store/y7kq9vcgrgs5rbngzcfd2y6hawcpzfgw-make-shell-wrapper-hook/nix-support/setup-hook: line 115: /nix/store/8nk23d9y2hzpcpmv3lmvb53f59wxb1gr-neovim-0.9.4/bin/nvim-python3: Permission denied
-       For full logs, run 'nix log /nix/store/03x0cw2xpkc5gy32hfcz6mg4kbms39n3-neovim-0.9.4.drv'.
-error: 1 dependencies of derivation '/nix/store/2l8viixh935n8iaq2giicq8rzcfbcs0k-home-manager-path.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/nnr2zbwjx8zbwjs28krf9davwxsxxqbx-home-manager-generation.drv' failed to build
-```
-
-### Additional context
-
-https://github.com/LamprosPitsillos/nixos-config/blob/main/home-manager/programs/nvim/nvim.nix
-The whole config
-https://github.com/LamprosPitsillos/nixos-config
-### Notify maintainers
-@manveru @rvolosatovs 
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-❯ nix-info -m
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.60, NixOS, 23.11 (Tapir), 23.11.20231102.fa804ed`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.1`
- - channels(root): `"nixos-23.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/265510
+GitHub: https://github.com/NixOS/nixpkgs/pull/265511
+base-commit: 079bc457643b7b2565d7dbcf9e3e9775433a348e

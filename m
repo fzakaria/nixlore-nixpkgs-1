@@ -1,87 +1,115 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] deltachat-cursed: 0.7.2 -> 0.8.0
-Date: Sat, 04 Nov 2023 05:58:15 +0000
-Message-ID: <265396.patch.623b422cfc16@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] deltachat-repl: init at 1.128.0
+Date: Sat, 04 Nov 2023 05:58:16 +0000
+Message-ID: <265396.patch.ca7c2d02b183@nixpkgs.nixlore.dev>
 In-Reply-To: <265396@nixpkgs.nixlore.dev>
 References: <265396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265396/commits/623b422cfc161a78ba1af983f53668dc3b6a0c2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265396/commits/ca7c2d02b1839009070efa800672352d3e3130a1
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/adbenitez/deltachat-cursed/compare/v0.7.2...v0.8.0
-
-Changelog: https://github.com/adbenitez/deltachat-cursed/releases/tag/v0.8.0
-
-Co-authored-by: Robert Schütz <nix@dotlambda.de>
 ---
- .../deltachat-cursed/default.nix              | 25 ++++++++++++++++---
- 1 file changed, 21 insertions(+), 4 deletions(-)
+ pkgs/by-name/de/deltachat-repl/package.nix    | 26 ++++++++++++++++
+ .../libraries/libdeltachat/default.nix        | 31 ++++++++++++-------
+ 2 files changed, 45 insertions(+), 12 deletions(-)
+ create mode 100644 pkgs/by-name/de/deltachat-repl/package.nix
 
-diff --git a/pkgs/applications/networking/instant-messengers/deltachat-cursed/default.nix b/pkgs/applications/networking/instant-messengers/deltachat-cursed/default.nix
-index f1361fea1392..d06ff70fa2b6 100644
---- a/pkgs/applications/networking/instant-messengers/deltachat-cursed/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/deltachat-cursed/default.nix
-@@ -1,38 +1,55 @@
- { lib
- , python3
+diff --git a/pkgs/by-name/de/deltachat-repl/package.nix b/pkgs/by-name/de/deltachat-repl/package.nix
+new file mode 100644
+index 000000000000..3de470c08524
+--- /dev/null
++++ b/pkgs/by-name/de/deltachat-repl/package.nix
+@@ -0,0 +1,26 @@
++{ lib
++, rustPlatform
++, libdeltachat
++, perl
++, pkg-config
++}:
++
++rustPlatform.buildRustPackage {
++  pname = "deltachat-repl";
++
++  inherit (libdeltachat) version src cargoLock buildInputs;
++
++  nativeBuildInputs = [
++    perl
++    pkg-config
++  ];
++
++  cargoBuildFlags = [ "--package" "deltachat-repl" ];
++
++  doCheck = false;
++
++  meta = libdeltachat.meta // {
++    description = "Delta Chat CLI client";
++    mainProgram = "deltachat-repl";
++  };
++}
+diff --git a/pkgs/development/libraries/libdeltachat/default.nix b/pkgs/development/libraries/libdeltachat/default.nix
+index 1eb30822bd8a..092a235d9fd7 100644
+--- a/pkgs/development/libraries/libdeltachat/default.nix
++++ b/pkgs/development/libraries/libdeltachat/default.nix
+@@ -3,6 +3,7 @@
  , fetchFromGitHub
-+, testers
-+, deltachat-cursed
+ , cargo
+ , cmake
++, deltachat-repl
+ , openssl
+ , perl
+ , pkg-config
+@@ -17,7 +18,17 @@
+ , libiconv
  }:
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "deltachat-cursed";
--  version = "0.7.2";
-+  version = "0.8.0";
-+
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "adbenitez";
-     repo = "deltachat-cursed";
-     rev = "v${version}";
--    hash = "sha256-Cv2QT8GsPAcA5TTZGfNvFNwnUITSR0PmQE0QCO1nFNk=";
-+    hash = "sha256-1QNhNPa6ZKn0lGQXs/cmfdSFHscwlYwFC/2DpnMoHvY=";
-   };
- 
--  nativeBuildInputs = [
--    python3.pkgs.setuptools-scm
-+  nativeBuildInputs = with python3.pythonForBuild.pkgs; [
-+    setuptools
-+    setuptools-scm
-   ];
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
- 
-   propagatedBuildInputs = with python3.pkgs; [
-+    appdirs
-     deltachat
-     emoji
-     notify-py
-+    setuptools # for pkg_resources
-     urwid-readline
-   ];
- 
-   doCheck = false; # no tests implemented
- 
-+  passthru.tests = {
-+    version = testers.testVersion rec {
-+      package = deltachat-cursed;
-+      command = ''
-+        HOME="$TEMP" ${lib.getExe package} --version
-+      '';
+-stdenv.mkDerivation rec {
++let
++  cargoLock = {
++    lockFile = ./Cargo.lock;
++    outputHashes = {
++      "email-0.0.21" = "sha256-u4CsK/JqFgq5z3iJGxxGtb7QbSkOAqmOvrmagsqfXIU=";
++      "encoded-words-0.2.0" = "sha256-KK9st0hLFh4dsrnLd6D8lC6pRFFs8W+WpZSGMGJcosk=";
++      "iroh-0.4.1" = "sha256-oLvka1nV2yQPzlcaq5CXqXRRu7GkbMocV6GoIlxQKlo=";
++      "lettre-0.9.2" = "sha256-+hU1cFacyyeC9UGVBpS14BWlJjHy90i/3ynMkKAzclk=";
 +    };
 +  };
-+
-   meta = with lib; {
-     description = "Lightweight Delta Chat client";
-     homepage = "https://github.com/adbenitez/deltachat-cursed";
-     license = licenses.gpl3Plus;
-+    mainProgram = "curseddelta";
-     maintainers = with maintainers; [ dotlambda ];
++in stdenv.mkDerivation rec {
+   pname = "libdeltachat";
+   version = "1.128.0";
+ 
+@@ -32,15 +43,7 @@ stdenv.mkDerivation rec {
+     ./no-static-lib.patch
+   ];
+ 
+-  cargoDeps = rustPlatform.importCargoLock {
+-    lockFile = ./Cargo.lock;
+-    outputHashes = {
+-      "email-0.0.21" = "sha256-u4CsK/JqFgq5z3iJGxxGtb7QbSkOAqmOvrmagsqfXIU=";
+-      "encoded-words-0.2.0" = "sha256-KK9st0hLFh4dsrnLd6D8lC6pRFFs8W+WpZSGMGJcosk=";
+-      "iroh-0.4.1" = "sha256-oLvka1nV2yQPzlcaq5CXqXRRu7GkbMocV6GoIlxQKlo=";
+-      "lettre-0.9.2" = "sha256-+hU1cFacyyeC9UGVBpS14BWlJjHy90i/3ynMkKAzclk=";
+-    };
+-  };
++  cargoDeps = rustPlatform.importCargoLock cargoLock;
+ 
+   nativeBuildInputs = [
+     cmake
+@@ -67,8 +70,12 @@ stdenv.mkDerivation rec {
+     cargoCheckHook
+   ];
+ 
+-  passthru.tests = {
+-    python = python3.pkgs.deltachat;
++  passthru = {
++    inherit cargoLock;
++    tests = {
++      inherit deltachat-repl;
++      python = python3.pkgs.deltachat;
++    };
    };
- }
+ 
+   meta = with lib; {

@@ -1,40 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.botocore-stubs: 1.31.64 -> 1.31.78
-Date: Sat, 04 Nov 2023 08:25:39 +0000
-Message-ID: <265410.patch.474415f2608a@nixpkgs.nixlore.dev>
-In-Reply-To: <265410@nixpkgs.nixlore.dev>
-References: <265410@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] uboot: a whole bunch of build fixes
+Date: Sat, 04 Nov 2023 08:27:10 +0000
+Message-ID: <265411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265410/commits/474415f2608aaed1d183a7be4a20220983b8a03a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265411
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/botocore-stubs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/botocore-stubs/default.nix b/pkgs/development/python-modules/botocore-stubs/default.nix
-index c6472883c5c8..bccc6a2055c1 100644
---- a/pkgs/development/python-modules/botocore-stubs/default.nix
-+++ b/pkgs/development/python-modules/botocore-stubs/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "botocore-stubs";
--  version = "1.31.64";
-+  version = "1.31.78";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "botocore_stubs";
-     inherit version;
--    hash = "sha256-K1sbzvl1nNMgIyJ1PLrNk2s2rtAwFuUjh98y4aojMwo=";
-+    hash = "sha256-zVUOuUqlDXGds8oAt5/7zEgOPe/tBx4SOiQ9+B3UVDA=";
-   };
- 
-   nativeBuildInputs = [
+Fixes the fallout from https://github.com/NixOS/nixpkgs/pull/265009, properly this time. Also fixes all the other build errors I've found while testing.
+
+Expression I've used to test all the uboots:
+```nix
+let
+  pkgs = import ./. {};
+  lib = pkgs.lib;
+
+  uboots = lib.filterAttrs (k: v: lib.hasPrefix "uboot" k) (pkgs.callPackage ./pkgs/misc/uboot {});
+
+  allSystems = lib.unique (lib.flatten (lib.mapAttrsToList (_: v: v.meta.platforms) uboots));
+  pkgsBySystem = lib.genAttrs allSystems (s: import ./. { crossSystem = s; });
+
+  crossUboots = lib.mapAttrs (k: v: pkgsBySystem.${builtins.head v.meta.platforms}.${k}) uboots;
+in crossUboots // { crossUbootToolsExample = pkgsBySystem.aarch64-linux.ubootTools; }
+```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265411
+base-commit: 63817b77d818ae3f7ed321ddb7af5f56a7cbd9ee

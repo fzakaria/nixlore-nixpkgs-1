@@ -1,36 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] python310Packages.eccodes: 2.32.0 -> 2.32.1
-Date: Sat, 04 Nov 2023 05:37:19 +0000
-Message-ID: <265392.patch.8e6720bf6dbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] birdfont: 2.33.1 -> 2.33.3
+Date: Sat, 04 Nov 2023 05:37:20 +0000
+Message-ID: <265392.patch.bfcbdc6105c9@nixpkgs.nixlore.dev>
 In-Reply-To: <265392@nixpkgs.nixlore.dev>
 References: <265392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265392/commits/8e6720bf6dbe2d533774a70602235d4a906c43da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265392/commits/bfcbdc6105c99e1ed208b278b684d0fe1b36533f
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/eccodes/default.nix | 4 ++--
+ pkgs/tools/misc/birdfont/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/eccodes/default.nix b/pkgs/development/libraries/eccodes/default.nix
-index d8cbc6b1a7f5..0258165d4ee3 100644
---- a/pkgs/development/libraries/eccodes/default.nix
-+++ b/pkgs/development/libraries/eccodes/default.nix
-@@ -16,11 +16,11 @@
+diff --git a/pkgs/tools/misc/birdfont/default.nix b/pkgs/tools/misc/birdfont/default.nix
+index 69b5c53bd28e..aa8e9ac6a9e8 100644
+--- a/pkgs/tools/misc/birdfont/default.nix
++++ b/pkgs/tools/misc/birdfont/default.nix
+@@ -4,11 +4,11 @@ gobject-introspection, gsettings-desktop-schemas, wrapGAppsHook, autoPatchelfHoo
  
  stdenv.mkDerivation rec {
-   pname = "eccodes";
--  version = "2.32.0";
-+  version = "2.32.1";
+   pname = "birdfont";
+-  version = "2.33.1";
++  version = "2.33.3";
  
    src = fetchurl {
-     url = "https://confluence.ecmwf.int/download/attachments/45757960/eccodes-${version}-Source.tar.gz";
--    sha256 = "sha256-tX6O6w66DAXWb9pVJ8T/qEtas1xGvLyaIicUKXPMuOY=";
-+    sha256 = "sha256-rSrBvzZXex01xKdxtNF0oG9SKh5e9sH15Tp5X7Ykhj4=";
+     url = "https://birdfont.org/releases/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-vFXpZNvsXpz7saRp6ruhvsP50rmJ2Prr2M78+8oxQ9M=";
++    sha256 = "sha256-NNw7203BtHhNyyQezb3/EP98cTsu7ABDFBnM5Ms2ePY=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [ python3 pkg-config vala gobject-introspection wrapGAppsHook autoPatchelfHook ];

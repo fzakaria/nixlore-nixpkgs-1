@@ -1,37 +1,47 @@
 From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/57] pari: replace texlive.combine with texliveBasic.withPackages
-Date: Sat, 04 Nov 2023 20:09:20 +0000
-Message-ID: <265514.patch.41f4b45604a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/57] rivet: replace texlive.combine with texliveBasic.withPackages
+Date: Sat, 04 Nov 2023 20:09:21 +0000
+Message-ID: <265514.patch.9f4a0a421f13@nixpkgs.nixlore.dev>
 In-Reply-To: <265514@nixpkgs.nixlore.dev>
 References: <265514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265514/commits/41f4b45604a8506e8c518061612cbfcb1210d231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265514/commits/9f4a0a421f130aba0e232fde4f1e3df9be16e457
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/typesetting/tex/auctex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/physics/rivet/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/typesetting/tex/auctex/default.nix b/pkgs/tools/typesetting/tex/auctex/default.nix
-index e928608f9e22..b0fcc3b4d476 100644
---- a/pkgs/tools/typesetting/tex/auctex/default.nix
-+++ b/pkgs/tools/typesetting/tex/auctex/default.nix
+diff --git a/pkgs/development/libraries/physics/rivet/default.nix b/pkgs/development/libraries/physics/rivet/default.nix
+index 8628ca876992..fdfc713d53a3 100644
+--- a/pkgs/development/libraries/physics/rivet/default.nix
++++ b/pkgs/development/libraries/physics/rivet/default.nix
 @@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, emacs, texlive, ghostscript }:
-+{ lib, stdenv, fetchurl, emacs, texliveBasic, ghostscript }:
+-{ lib, stdenv, fetchurl, fetchpatch, fastjet, fastjet-contrib, ghostscript, hepmc, imagemagick, less, python3, rsync, texlive, yoda, which, makeWrapper }:
++{ lib, stdenv, fetchurl, fetchpatch, fastjet, fastjet-contrib, ghostscript, hepmc, imagemagick, less, python3, rsync, texliveBasic, yoda, which, makeWrapper }:
  
- let auctex = stdenv.mkDerivation ( rec {
-   # Make this a valid tex(live-new) package;
-@@ -17,7 +17,7 @@ let auctex = stdenv.mkDerivation ( rec {
-   buildInputs = [
-     emacs
-     ghostscript
--    (texlive.combine { inherit (texlive) scheme-basic hypdoc;  })
-+    (texliveBasic.withPackages (ps: [ ps.hypdoc ]))
-   ];
+ stdenv.mkDerivation rec {
+   pname = "rivet";
+@@ -9,8 +9,7 @@ stdenv.mkDerivation rec {
+     hash = "sha256-dbPz1BnKY4jR/S7A7afh+Q8yS5lszwWR9IpdLijczBM=";
+   };
  
-   preConfigure = ''
+-  latex = texlive.combine { inherit (texlive)
+-    scheme-basic
++  latex = texliveBasic.withPackages (ps: with ps; [
+     collection-pstricks
+     collection-fontsrecommended
+     l3kernel
+@@ -24,7 +23,7 @@ stdenv.mkDerivation rec {
+     xcolor
+     xkeyval
+     xstring
+-    ;};
++  ]);
+ 
+   nativeBuildInputs = [ rsync makeWrapper ];
+   buildInputs = [ hepmc imagemagick python3 latex python3.pkgs.yoda ];

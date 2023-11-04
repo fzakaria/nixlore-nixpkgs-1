@@ -1,256 +1,44 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.prettytable: 3.8.0 -> 3.9.0
-Date: Sat, 04 Nov 2023 11:55:10 +0000
-Message-ID: <265431.c1793423197@nixpkgs.nixlore.dev>
-In-Reply-To: <265431@nixpkgs.nixlore.dev>
-References: <265431@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.pyelftools: 0.29 -> 0.30
+Date: Sat, 04 Nov 2023 11:55:22 +0000
+Message-ID: <265446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265431#issuecomment-1793423197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265446
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 265431` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Diff: https://github.com/eliben/pyelftools/compare/v0.29...v0.30
 
-  12 packages marked as broken and skipped:
+Changelog: https://github.com/eliben/pyelftools/blob/v0.30/CHANGES
 
-- python310Packages.insightface
-- python310Packages.insightface.dist
-- python310Packages.oslo-db
-- python310Packages.oslo-db.dist
-- python310Packages.subunit2sql
-- python310Packages.subunit2sql.dist
-- python311Packages.insightface
-- python311Packages.insightface.dist
-- python311Packages.oslo-db
-- python311Packages.oslo-db.dist
-- python311Packages.subunit2sql
-- python311Packages.subunit2sql.dist
+## Description of changes
 
-  9 packages failed to build:
+## Things done
 
-- dduper
-- glanceclient (python311Packages.python-glanceclient)
-- glanceclient.dist (python311Packages.python-glanceclient.dist)
-- python310Packages.ibis-framework
-- python310Packages.ibis-framework.dist
-- python310Packages.python-glanceclient
-- python310Packages.python-glanceclient.dist
-- python311Packages.ibis-framework
-- python311Packages.ibis-framework.dist
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  211 packages built:
-
-- ceph
-- ceph-client
-- ceph-csi
-- ceph.dev
-- ceph.doc
-- libceph (ceph.lib ,libceph.dev ,libceph.doc ,libceph.lib ,libceph.man)
-- ceph.man
-- certbot-full
-- checkov
-- checkov.dist
-- creds
-- creds.dist
-- echidna
-- glusterfs
-- heatclient (python311Packages.python-heatclient)
-- heatclient.dist (python311Packages.python-heatclient.dist)
-- home-assistant-component-tests.honeywell
-- home-assistant-component-tests.nx584
-- hstsparser
-- hstsparser.dist
-- html5validator
-- html5validator.dist
-- imdshift
-- imdshift.dist
-- ironicclient (python311Packages.python-ironicclient)
-- ironicclient.dist (python311Packages.python-ironicclient.dist)
-- jenkins-job-builder (python311Packages.jenkins-job-builder)
-- jenkins-job-builder.dist (python311Packages.jenkins-job-builder.dist)
-- kmymoney
-- kube-hunter
-- kube-hunter.dist
-- lexicon (python311Packages.dns-lexicon)
-- lexicon.dist (python311Packages.dns-lexicon.dist)
-- manilaclient (python311Packages.python-manilaclient)
-- manilaclient.dist (python311Packages.python-manilaclient.dist)
-- nitrokey-app2
-- nitrokey-app2.dist
-- nixops_unstable
-- nixops_unstable.dist
-- openstackclient (python311Packages.python-openstackclient)
-- openstackclient.dist (python311Packages.python-openstackclient.dist)
-- patroni
-- patroni.dist
-- polygon-cli
-- polygon-cli.dist
-- pynitrokey
-- pynitrokey.dist
-- pyocd (python311Packages.pyocd)
-- pyocd.dist (python311Packages.pyocd.dist)
-- python310Packages.aigpy
-- python310Packages.aigpy.dist
-- python310Packages.aiosomecomfort
-- python310Packages.aiosomecomfort.dist
-- python310Packages.certbot-dns-ovh
-- python310Packages.certbot-dns-ovh.dist
-- python310Packages.cliff
-- python310Packages.cliff.dist
-- python310Packages.dns-lexicon
-- python310Packages.dns-lexicon.dist
-- python310Packages.duckdb-engine
-- python310Packages.duckdb-engine.dist
-- python310Packages.fiblary3-fork
-- python310Packages.fiblary3-fork.dist
-- python310Packages.hacking
-- python310Packages.hacking.dist
-- python310Packages.ipython-sql
-- python310Packages.ipython-sql.dist
-- python310Packages.jenkins-job-builder
-- python310Packages.jenkins-job-builder.dist
-- python310Packages.keystoneauth1
-- python310Packages.keystoneauth1.dist
-- python310Packages.ldappool
-- python310Packages.ldappool.dist
-- python310Packages.openstacksdk
-- python310Packages.openstacksdk.dist
-- python310Packages.osc-lib
-- python310Packages.osc-lib.dist
-- python310Packages.oslo-concurrency
-- python310Packages.oslo-concurrency.dist
-- python310Packages.oslo-config
-- python310Packages.oslo-config.dist
-- python310Packages.oslo-context
-- python310Packages.oslo-context.dist
-- python310Packages.oslo-i18n
-- python310Packages.oslo-i18n.dist
-- python310Packages.oslo-log
-- python310Packages.oslo-log.dist
-- python310Packages.oslo-serialization
-- python310Packages.oslo-serialization.dist
-- python310Packages.oslo-utils
-- python310Packages.oslo-utils.dist
-- python310Packages.prettytable
-- python310Packages.prettytable.dist
-- python310Packages.pynx584
-- python310Packages.pynx584.dist
-- python310Packages.pyocd
-- python310Packages.pyocd.dist
-- python310Packages.python-cinderclient
-- python310Packages.python-cinderclient.dist
-- python310Packages.python-heatclient
-- python310Packages.python-heatclient.dist
-- python310Packages.python-ironicclient
-- python310Packages.python-ironicclient.dist
-- python310Packages.python-jenkins
-- python310Packages.python-jenkins.dist
-- python310Packages.python-keystoneclient
-- python310Packages.python-keystoneclient.dist
-- python310Packages.python-manilaclient
-- python310Packages.python-manilaclient.dist
-- python310Packages.python-novaclient
-- python310Packages.python-novaclient.dist
-- python310Packages.python-openstackclient
-- python310Packages.python-openstackclient.dist
-- python310Packages.python-swiftclient
-- python310Packages.python-swiftclient.dist
-- python310Packages.slither-analyzer
-- python310Packages.slither-analyzer.dist
-- python310Packages.softlayer
-- python310Packages.softlayer.dist
-- python310Packages.spsdk
-- python310Packages.spsdk.dist
-- python310Packages.stestr
-- python310Packages.stestr.dist
-- python310Packages.tempest
-- python310Packages.tempest.dist
-- python310Packages.tern
-- python310Packages.tern.dist
-- python310Packages.weboob
-- python310Packages.weboob.dist
-- python310Packages.woob
-- python310Packages.woob.dist
-- python311Packages.aigpy
-- python311Packages.aigpy.dist
-- python311Packages.aiosomecomfort
-- python311Packages.aiosomecomfort.dist
-- python311Packages.certbot-dns-ovh
-- python311Packages.certbot-dns-ovh.dist
-- python311Packages.cliff
-- python311Packages.cliff.dist
-- python311Packages.duckdb-engine
-- python311Packages.duckdb-engine.dist
-- python311Packages.fiblary3-fork
-- python311Packages.fiblary3-fork.dist
-- python311Packages.hacking
-- python311Packages.hacking.dist
-- python311Packages.ipython-sql
-- python311Packages.ipython-sql.dist
-- python311Packages.keystoneauth1
-- python311Packages.keystoneauth1.dist
-- python311Packages.ldappool
-- python311Packages.ldappool.dist
-- python311Packages.openstacksdk
-- python311Packages.openstacksdk.dist
-- python311Packages.osc-lib
-- python311Packages.osc-lib.dist
-- python311Packages.oslo-concurrency
-- python311Packages.oslo-concurrency.dist
-- python311Packages.oslo-config
-- python311Packages.oslo-config.dist
-- python311Packages.oslo-context
-- python311Packages.oslo-context.dist
-- python311Packages.oslo-i18n
-- python311Packages.oslo-i18n.dist
-- python311Packages.oslo-log
-- python311Packages.oslo-log.dist
-- python311Packages.oslo-serialization
-- python311Packages.oslo-serialization.dist
-- python311Packages.oslo-utils
-- python311Packages.oslo-utils.dist
-- python311Packages.prettytable
-- python311Packages.prettytable.dist
-- python311Packages.pynx584
-- python311Packages.pynx584.dist
-- python311Packages.python-cinderclient
-- python311Packages.python-cinderclient.dist
-- python311Packages.python-jenkins
-- python311Packages.python-jenkins.dist
-- python311Packages.python-keystoneclient
-- python311Packages.python-keystoneclient.dist
-- python311Packages.python-novaclient
-- python311Packages.python-novaclient.dist
-- swiftclient (python311Packages.python-swiftclient)
-- swiftclient.dist (python311Packages.python-swiftclient.dist)
-- slither-analyzer (python311Packages.slither-analyzer)
-- slither-analyzer.dist (python311Packages.slither-analyzer.dist)
-- python311Packages.softlayer
-- python311Packages.softlayer.dist
-- python311Packages.spsdk
-- python311Packages.spsdk.dist
-- python311Packages.stestr
-- python311Packages.stestr.dist
-- python311Packages.tempest
-- python311Packages.tempest.dist
-- python311Packages.tern
-- python311Packages.tern.dist
-- python311Packages.weboob
-- python311Packages.weboob.dist
-- python311Packages.woob
-- python311Packages.woob.dist
-- qemu_full
-- qemu_full.debug
-- qemu_full.ga
-- quark-engine
-- quark-engine.dist
-- samba4Full
-- samba4Full.dev
-- samba4Full.man
-- sigma-cli
-- sigma-cli.dist
-- tidal-dl
-- tidal-dl.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265446
+base-commit: f126ff2c29d747d6e013690f27baa3ae0814349f

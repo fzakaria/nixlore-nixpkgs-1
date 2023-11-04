@@ -1,21 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "6t8k" <6t8k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: delete opentracing
-Date: Sat, 04 Nov 2023 15:06:46 +0000
-Message-ID: <265032.c1793470434@nixpkgs.nixlore.dev>
-In-Reply-To: <265032@nixpkgs.nixlore.dev>
-References: <265032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] poppler: 23.08.0 -> 23.11.0
+Date: Sat, 04 Nov 2023 15:23:53 +0000
+Message-ID: <264817.c1793474051@nixpkgs.nixlore.dev>
+In-Reply-To: <264817@nixpkgs.nixlore.dev>
+References: <264817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265032#issuecomment-1793470434
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264817#issuecomment-1793474051
+X-GitHub-Login: 6t8k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LGTM as long as `python3Packages.ariadne` still builds successfully
-
-Unfortunately no. I will draft this.
-
-Maybe it can be fixed:
-
-https://github.com/mirumee/ariadne/issues/649
+Good catch, thank you both!

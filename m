@@ -1,17 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gcc.libgcc: compare host and target platforms, rather than their triples
-Date: Sat, 04 Nov 2023 01:45:20 +0000
-Message-ID: <264976.c1793292117@nixpkgs.nixlore.dev>
-In-Reply-To: <264976@nixpkgs.nixlore.dev>
-References: <264976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ubootTools: fix cross
+Date: Sat, 04 Nov 2023 02:10:50 +0000
+Message-ID: <265009.c1793304451@nixpkgs.nixlore.dev>
+In-Reply-To: <265009@nixpkgs.nixlore.dev>
+References: <265009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264976#issuecomment-1793292117
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265009#issuecomment-1793304451
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It looks like this should fix #263040, except you missed a comparison, `libgcc.nix` does another config check in `preFixupLibGccPhase` that needs to be updated.
+All U-Boots need to be built before merging a U-Boot PR.
 
-Thank you @lilyball!  Verifying this now.
+Most likely openssl needs to be in both.

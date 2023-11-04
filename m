@@ -1,25 +1,26 @@
-From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devspace: 6.3.3 -> 6.3.4
-Date: Sat, 04 Nov 2023 10:16:10 +0000
-Message-ID: <265376.r1713739906@nixpkgs.nixlore.dev>
-In-Reply-To: <265376@nixpkgs.nixlore.dev>
-References: <265376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.stdlibs: 2022.10.9 -> 2023.11.2
+Date: Sat, 04 Nov 2023 10:18:35 +0000
+Message-ID: <265325.rc1382368359@nixpkgs.nixlore.dev>
+In-Reply-To: <265325.rc1382319601@nixpkgs.nixlore.dev>
+References: <265325@nixpkgs.nixlore.dev> <265325.rc1382319601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265376#pullrequestreview-1713739906
-X-GitHub-Login: DarkOnion0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265325#discussion_r1382368359
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/stdlibs/default.nix b/pkgs/development/python-modules/stdlibs/default.nix
+> @@ -7,7 +7,7 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "stdlibs";
+> -  version = "2022.10.9";
+> +  version = "2023.11.2";
+>    format = "pyproject";
+>  
+>    disabled = pythonOlder "3.7";
 
-Thanks for the fast update, the app builds and runs fine  !
-
-Result of `nixpkgs-review pr 265376` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- devspace
-
-Reviewed-by: DarkOnion0 <DarkOnion0@users.noreply.github.com>
+Thanks for checking.

@@ -1,17 +1,23 @@
-From: "allusive-dev" <allusive-dev@users.noreply.github.com>
+From: "Delta456" <Delta456@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picom-allusive: 1.2.5 -> 1.3.3
-Date: Sat, 04 Nov 2023 20:41:04 +0000
-Message-ID: <265500.c1793549342@nixpkgs.nixlore.dev>
-In-Reply-To: <265500@nixpkgs.nixlore.dev>
-References: <265500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vlang: 2023.42 -> 2023.44
+Date: Sat, 04 Nov 2023 20:44:50 +0000
+Message-ID: <265516.rc1382456697@nixpkgs.nixlore.dev>
+In-Reply-To: <265516.rc1382455600@nixpkgs.nixlore.dev>
+References: <265516@nixpkgs.nixlore.dev> <265516.rc1382455600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265500#issuecomment-1793549342
-X-GitHub-Login: allusive-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265516#discussion_r1382456697
+X-GitHub-Login: Delta456
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@IogaMaster 
-Please update this to `1.3.2`
-https://github.com/allusive-dev/picom-allusive/releases/tag/1.3.2
+> diff --git a/pkgs/development/compilers/vlang/default.nix b/pkgs/development/compilers/vlang/default.nix
+> @@ -111,7 +111,7 @@ stdenv.mkDerivation {
+>      homepage = "https://vlang.io/";
+>      description = "Simple, fast, safe, compiled language for developing maintainable software";
+>      license = licenses.mit;
+> -    maintainers = with maintainers; [ Madouura ];
+> +    maintainers = with maintainers; [ Madouura, delta231 ];
+
+Oh, my bad!

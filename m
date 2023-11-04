@@ -1,40 +1,45 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] codeql: 2.14.6 -> 2.15.1
-Date: Sat, 04 Nov 2023 05:37:03 +0000
-Message-ID: <265392.patch.1ce95d9de873@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] coreth: 0.12.5 -> 0.12.6
+Date: Sat, 04 Nov 2023 05:37:04 +0000
+Message-ID: <265392.patch.66e253f73930@nixpkgs.nixlore.dev>
 In-Reply-To: <265392@nixpkgs.nixlore.dev>
 References: <265392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265392/commits/1ce95d9de87323a4462a0e72ac5ba56a1d046817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265392/commits/66e253f739308138bfdd387d7d4987d58efc4fc5
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/analysis/codeql/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/coreth/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/analysis/codeql/default.nix b/pkgs/development/tools/analysis/codeql/default.nix
-index 1a01d162406c..c23c933e48e0 100644
---- a/pkgs/development/tools/analysis/codeql/default.nix
-+++ b/pkgs/development/tools/analysis/codeql/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/applications/networking/coreth/default.nix b/pkgs/applications/networking/coreth/default.nix
+index 681be48cb9bb..92319f173493 100644
+--- a/pkgs/applications/networking/coreth/default.nix
++++ b/pkgs/applications/networking/coreth/default.nix
+@@ -6,19 +6,19 @@
  
- stdenv.mkDerivation rec {
-   pname = "codeql";
--  version = "2.14.6";
-+  version = "2.15.1";
+ buildGoModule rec {
+   pname = "coreth";
+-  version = "0.12.5";
++  version = "0.12.6";
  
-   dontConfigure = true;
-   dontBuild = true;
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchzip {
-     url = "https://github.com/github/codeql-cli-binaries/releases/download/v${version}/codeql.zip";
--    hash = "sha256-MmVH5rB6yg5w8RsrRkiV7bfCxHgp0jw27IOmUS3fcHA=";
-+    hash = "sha256-ksWf5z0PM5osMxnR5XeEyZw4g7UbHUCqnpw2FB5M6kU=";
+   src = fetchFromGitHub {
+     owner = "ava-labs";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-jHJubqNmU0OkKmWNCkucmv+IM19x3nfyDkfBpRihh7Y=";
++    hash = "sha256-AmlDOtV6uQtrscvIgK5kz6PldA7a1XrVuwO4DCFZeno=";
    };
  
-   nativeBuildInputs = [
+   # go mod vendor has a bug, see: golang/go#57529
+   proxyVendor = true;
+ 
+-  vendorHash = "sha256-GKAGBEHP09NJ/GLq349K9VwFGt8rCvoHu8BB8TzN4CU=";
++  vendorHash = "sha256-v1DoRZuv6k6UIgPirXMbvunttn1aBLbTc+GdtdKquDk=";
+ 
+   ldflags = [
+     "-s"

@@ -1,27 +1,24 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "traxys" <traxys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] portmaster: init at 1.6.18; nixos/portmaster: init module
-Date: Sat, 04 Nov 2023 07:08:03 +0000
-Message-ID: <264454.rc1382346819@nixpkgs.nixlore.dev>
-In-Reply-To: <264454.patch.614c4028226b@nixpkgs.nixlore.dev>
-References: <264454@nixpkgs.nixlore.dev> <264454.patch.614c4028226b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nominatim: fix issues with package
+Date: Sat, 04 Nov 2023 10:06:03 +0000
+Message-ID: <264411.rc1382366990@nixpkgs.nixlore.dev>
+In-Reply-To: <264411.rc1380929456@nixpkgs.nixlore.dev>
+References: <264411@nixpkgs.nixlore.dev> <264411.rc1380929456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264454#discussion_r1382346819
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264411#discussion_r1382366990
+X-GitHub-Login: traxys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/portmaster/package.nix b/pkgs/by-name/po/portmaster/package.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +    let
-> +      BUILD_PATH = "github.com/safing/portbase/info";
-> +      BUILD_COMMIT = "v${version}";
-> +      BUILD_USER = "nixpkgs";
-> +      BUILD_HOST = "hydra";
-> +      BUILD_DATE = "31.10.2023";
-> +      BUILD_SOURCE = src.gitRepoUrl;
-> +      BUILD_BUILDOPTIONS = "";
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1953,7 +1953,9 @@ with pkgs;
+>  
+>    node-glob = callPackage ../tools/misc/node-glob { };
+>  
+> -  nominatim = callPackage ../servers/nominatim { };
+> +  nominatim = callPackage ../servers/nominatim {
+> +    postgresql = postgresql_12;
 
-This `let ... in` is not really needed - you can simply write the `ldflags` as is.
+I agree that if we change the postgresql version we should do it in another PR. There has been upstream updates since, and I think we should do that change in a version update instead

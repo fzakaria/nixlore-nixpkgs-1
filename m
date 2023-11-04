@@ -1,44 +1,25 @@
-From: "Maxine Aubrey" <maxeaubrey@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slack: 4.34.120 -> 4.32.121
-Date: Sat, 04 Nov 2023 13:58:40 +0000
-Message-ID: <265460.patch.bee6a766c276@nixpkgs.nixlore.dev>
-In-Reply-To: <265460@nixpkgs.nixlore.dev>
-References: <265460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/matrix-sliding-sync: add dependency on matrix-synapse if running locally
+Date: Sat, 04 Nov 2023 13:58:49 +0000
+Message-ID: <265071.rc1382399815@nixpkgs.nixlore.dev>
+In-Reply-To: <265071.patch.8627e0ef5899@nixpkgs.nixlore.dev>
+References: <265071@nixpkgs.nixlore.dev> <265071.patch.8627e0ef5899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265460/commits/bee6a766c2767526ea4d3951b80c6d8e49db27b6
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265071#discussion_r1382399815
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8bf85a1a8528c43a71bed607d5523d5d1cc7cbd0)
----
- .../networking/instant-messengers/slack/default.nix  | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+> diff --git a/nixos/modules/services/matrix/matrix-sliding-sync.nix b/nixos/modules/services/matrix/matrix-sliding-sync.nix
+> @@ -90,6 +93,8 @@ in
+>          ExecStart = lib.getExe cfg.package;
+>          StateDirectory = "matrix-sliding-sync";
+>          WorkingDirectory = "%S/matrix-sliding-sync";
+> +        Restart = "on-failure";
+> +        RestartSec = "5s";
 
-diff --git a/pkgs/applications/networking/instant-messengers/slack/default.nix b/pkgs/applications/networking/instant-messengers/slack/default.nix
-index 4dc171741d86..b0ca7dd5d37c 100644
---- a/pkgs/applications/networking/instant-messengers/slack/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/slack/default.nix
-@@ -45,14 +45,14 @@ let
- 
-   pname = "slack";
- 
--  x86_64-darwin-version = "4.34.119";
--  x86_64-darwin-sha256 = "17ssha6a8iyvan3k7mbg2cdyy1y7gmlwrh4dlkgcc63bqqxsavy1";
-+  x86_64-darwin-version = "4.34.121";
-+  x86_64-darwin-sha256 = "0j04rj8v6aq4kjlkkc6yf466zq821jg3qy6qppmvyg5z0f08cyar";
- 
--  x86_64-linux-version = "4.34.120";
--  x86_64-linux-sha256 = "0wldnj6hyzqxyc9p365gb46pyqq0im1ayl12mrc8xkrikx9phb7y";
-+  x86_64-linux-version = "4.34.121";
-+  x86_64-linux-sha256 = "11199dsp7phmz0bxlk5al61xp2g6yzgj17nwz0zrx1g7ak0qdvz5";
- 
--  aarch64-darwin-version = "4.34.119";
--  aarch64-darwin-sha256 = "0xa39l4ynjmzq6811vprxxz8znwckmxcss9aa7v68cja8vj033vj";
-+  aarch64-darwin-version = "4.34.121";
-+  aarch64-darwin-sha256 = "0pvlf9h8433fi31398g4rkii14gk77a684sln8n95xg5p3lxkydy";
- 
-   version = {
-     x86_64-darwin = x86_64-darwin-version;
+With the default burst (5) and the default start limit interval (10s) this will never reach a failing state (see `systemd-system.conf(5)` for the global defaults and `systemd.unit(5)` for an explanantion), but will retry infinitely. I don't think that this is desirable since this effectively means that you need dedicated monitoring for this service (otherwise, checking if a unit reached the failing state was sufficient, but this won't be happening here AFAIU).
+
+I don't have a strong opinion on whether to increase the StartLimitTimeoutSec or to decrease the restart sec here, but I'd prefer to have it implemented that way rather than having infinite retries. If somebody has an outstandingly slow Matrix setup which would regularly run into that timeout, I'd expect them to update the service's configuration anyways.

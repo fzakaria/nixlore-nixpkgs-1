@@ -1,17 +1,15 @@
-From: "graham33" <graham33@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.ring-doorbell: 0.7.4 -> 0.7.7
-Date: Sat, 04 Nov 2023 21:38:00 +0000
-Message-ID: <265468.r1713872384@nixpkgs.nixlore.dev>
-In-Reply-To: <265468@nixpkgs.nixlore.dev>
-References: <265468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libb64: fix build with clang 16
+Date: Sat, 04 Nov 2023 21:40:40 +0000
+Message-ID: <265495.merged.1699134040@nixpkgs.nixlore.dev>
+In-Reply-To: <265495@nixpkgs.nixlore.dev>
+References: <265495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265468#pullrequestreview-1713872384
-X-GitHub-Login: graham33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265495
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: graham33 <graham33@users.noreply.github.com>
+Merged into staging-next as ead4c02affa92335172aa92be158cc0bbf071caa.

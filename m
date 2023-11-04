@@ -1,36 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] birdfont: 2.33.1 -> 2.33.3
-Date: Sat, 04 Nov 2023 05:37:20 +0000
-Message-ID: <265392.patch.bfcbdc6105c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] goeland: 0.15.0 -> 0.16.0
+Date: Sat, 04 Nov 2023 05:37:21 +0000
+Message-ID: <265392.patch.170884305d16@nixpkgs.nixlore.dev>
 In-Reply-To: <265392@nixpkgs.nixlore.dev>
 References: <265392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265392/commits/bfcbdc6105c99e1ed208b278b684d0fe1b36533f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265392/commits/170884305d16e0ec8bec45dc80ca749839d54979
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/birdfont/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../applications/networking/feedreaders/goeland/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/birdfont/default.nix b/pkgs/tools/misc/birdfont/default.nix
-index 69b5c53bd28e..aa8e9ac6a9e8 100644
---- a/pkgs/tools/misc/birdfont/default.nix
-+++ b/pkgs/tools/misc/birdfont/default.nix
-@@ -4,11 +4,11 @@ gobject-introspection, gsettings-desktop-schemas, wrapGAppsHook, autoPatchelfHoo
+diff --git a/pkgs/applications/networking/feedreaders/goeland/default.nix b/pkgs/applications/networking/feedreaders/goeland/default.nix
+index 70da2b8796a4..0c97ad68b824 100644
+--- a/pkgs/applications/networking/feedreaders/goeland/default.nix
++++ b/pkgs/applications/networking/feedreaders/goeland/default.nix
+@@ -5,16 +5,16 @@
  
- stdenv.mkDerivation rec {
-   pname = "birdfont";
--  version = "2.33.1";
-+  version = "2.33.3";
+ buildGoModule rec {
+   pname = "goeland";
+-  version = "0.15.0";
++  version = "0.16.0";
  
-   src = fetchurl {
-     url = "https://birdfont.org/releases/${pname}-${version}.tar.xz";
--    sha256 = "sha256-vFXpZNvsXpz7saRp6ruhvsP50rmJ2Prr2M78+8oxQ9M=";
-+    sha256 = "sha256-NNw7203BtHhNyyQezb3/EP98cTsu7ABDFBnM5Ms2ePY=";
+   src = fetchFromGitHub {
+     owner = "slurdge";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-b/A76f9/pFDdG1ZiHQnJrxYmlvFIjhZZhTIGl09cMcg=";
++    sha256 = "sha256-bjPmhNJFkN0N0Mx3Q4RJuNfeqFy9v8KphiAU1WyKCo4=";
    };
  
-   nativeBuildInputs = [ python3 pkg-config vala gobject-introspection wrapGAppsHook autoPatchelfHook ];
+-  vendorHash = "sha256-jOtIA7+rM/2qObhR61utvmXD+Rxi/+dEvzgYkGR76I8=";
++  vendorHash = "sha256-jYrPsVagGgvpQ9Zj3o2kB82xgw/yaJS9BXxuqMkNjEA=";
+ 
+   ldflags = [
+     "-s"

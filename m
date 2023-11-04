@@ -1,15 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.rich-click: 1.7.0 -> 1.7.1
-Date: Sat, 04 Nov 2023 09:49:53 +0000
-Message-ID: <265326.merged.1699091393@nixpkgs.nixlore.dev>
-In-Reply-To: <265326@nixpkgs.nixlore.dev>
-References: <265326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: drop myself from packages that I don't activily maintain
+Date: Sat, 04 Nov 2023 09:50:32 +0000
+Message-ID: <265422.rc1382365398@nixpkgs.nixlore.dev>
+In-Reply-To: <265422.patch.e1967eb6ccbf@nixpkgs.nixlore.dev>
+References: <265422@nixpkgs.nixlore.dev> <265422.patch.e1967eb6ccbf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265326
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265422#discussion_r1382365398
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 095865bde9670315b123a908d1795d84f412c069.
+> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+> @@ -773,6 +773,6 @@ stdenv.mkDerivation (finalAttrs: {
+>      # https://github.com/systemd/systemd/issues/20600#issuecomment-912338965
+>      broken = stdenv.hostPlatform.isStatic;
+>      priority = 10;
+> -    maintainers = with maintainers; [ flokli kloenk mic92 ];
+
+Probably I will still do some upstream work in a once in a while, but I am getting more pings from maintainer team than I can handle w.r.t. to my other projects.

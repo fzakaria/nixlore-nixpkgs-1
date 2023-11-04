@@ -1,46 +1,39 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/57] treewide: switch to texlive.withPackages
-Date: Sat, 04 Nov 2023 20:08:42 +0000
-Message-ID: <265514@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/57] texlive.combined.scheme-bookpub: init
+Date: Sat, 04 Nov 2023 20:08:43 +0000
+Message-ID: <265514.patch.388c14edc589@nixpkgs.nixlore.dev>
+In-Reply-To: <265514@nixpkgs.nixlore.dev>
+References: <265514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265514/commits/388c14edc589b5d7152a2ceedcd26d6a8977baf4
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Remove almost all calls to `texlive.combine` or `texlive.combined.scheme-*` with equivalent `texliveSmall.withPackages` calls – including new `texliveFull`, etc. at the top level. Rationale:
-- a drop in evaluation time (I hope!)
-- better ergonomics: `.withPackages` is composable, so dependencies can now live in the package definition instead of all-packages.nix, and users can easily override `texliveSmall` to pass a different TeX Live environment
-
-There may bugs caused by TeX Live packages having the same name as a Nixpkgs package in scope, e.g. `with ps; [ texinfo ]` can accidentally refer to `pkgs.texinfo` instead of `ps.texinfo`. Hopefully I spotted all of them but please verify.
-
-Not sure if we can fit this in time with 23.11 – it may cause a large rebuild. Let's see what ofborg says.
-
-## Things done
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265514
-base-commit: a707831d980aa428d049f8bf298a7c4f0a054d49
+ pkgs/tools/typesetting/tex/texlive/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
+index 82327d297097..11eeec0d5dd3 100644
+--- a/pkgs/tools/typesetting/tex/texlive/default.nix
++++ b/pkgs/tools/typesetting/tex/texlive/default.nix
+@@ -148,6 +148,7 @@ let
+   # The correctness of this collation is tested by tests.texlive.licenses
+   licenses = with lib.licenses; {
+     scheme-basic = [ free gfl gpl1Only gpl2 gpl2Plus knuth lgpl21 lppl1 lppl13c mit ofl publicDomain ];
++    scheme-bookpub = [ artistic2 asl20 fdl13Only free gfl gpl1Only gpl2 gpl2Plus knuth lgpl21 lppl1 lppl12 lppl13a lppl13c mit ofl publicDomain ];
+     scheme-context = [ bsd2 bsd3 cc-by-sa-40 free gfl gfsl gpl1Only gpl2 gpl2Plus gpl3 gpl3Plus knuth lgpl2 lgpl21
+       lppl1 lppl13c mit ofl publicDomain x11 ];
+     scheme-full = [ artistic1-cl8 artistic2 asl20 bsd2 bsd3 bsdOriginal cc-by-10 cc-by-40 cc-by-sa-10 cc-by-sa-20
+@@ -175,7 +176,7 @@ let
+   };
+ 
+   combined = recurseIntoAttrs (
+-    lib.genAttrs [ "scheme-basic" "scheme-context" "scheme-full" "scheme-gust" "scheme-infraonly"
++    lib.genAttrs [ "scheme-basic" "scheme-bookpub" "scheme-context" "scheme-full" "scheme-gust" "scheme-infraonly"
+       "scheme-medium" "scheme-minimal" "scheme-small" "scheme-tetex" ]
+       (pname:
+         (buildTeXEnv {

@@ -1,15 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.rns: 0.6.3 -> 0.6.5, python311Packages.lxmf: 0.3.7 -> 0.3.8, python311Packages.nomadnet: 0.4.1 -> 0.4.2
-Date: Sat, 04 Nov 2023 02:33:39 +0000
-Message-ID: <265320.merged.1699065219@nixpkgs.nixlore.dev>
-In-Reply-To: <265320@nixpkgs.nixlore.dev>
-References: <265320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuclei: 3.0.2 -> 3.0.3
+Date: Sat, 04 Nov 2023 02:36:55 +0000
+Message-ID: <265316.c1793311718@nixpkgs.nixlore.dev>
+In-Reply-To: <265316@nixpkgs.nixlore.dev>
+References: <265316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265320
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265316#issuecomment-1793311718
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32addd578b32b7d414cc603aeead8c09debcb53b.
+Result of `nixpkgs-review pr 265316` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- nuclei

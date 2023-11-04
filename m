@@ -1,27 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aehlig" <aehlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gita: 0.11.9 -> 0.16.6.1
-Date: Sat, 04 Nov 2023 14:42:38 +0000
-Message-ID: <264155.rc1382408798@nixpkgs.nixlore.dev>
-In-Reply-To: <264155.patch.b3932a831207@nixpkgs.nixlore.dev>
-References: <264155@nixpkgs.nixlore.dev> <264155.patch.b3932a831207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] justbuild: 1.2.1 -> 1.2.2
+Date: Sat, 04 Nov 2023 17:42:43 +0000
+Message-ID: <264198.c1793505263@nixpkgs.nixlore.dev>
+In-Reply-To: <264198@nixpkgs.nixlore.dev>
+References: <264198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264155#discussion_r1382408798
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264198#issuecomment-1793505263
+X-GitHub-Login: aehlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/gita/default.nix b/pkgs/applications/version-management/gita/default.nix
-> @@ -26,22 +26,8 @@ buildPythonApplication rec {
-> [...]
-> -    pytest
-> -  ];
-> -
-> -  checkPhase = ''
-> -    git init
-> -    pytest tests
-> -  '';
-> +  # 3 of the tests are failing
 
-Some more details would have been great. Without those no one ca n assess if those are common failure or not.
+> Perhaps the tag was force-pushed?
+
+No, the tag was not modified; it still points to https://github.com/just-buildsystem/justbuild/commit/e1ee04684c34ae30ac3c91b6753e99a81a9dc51c as it always has.
+
+Moreover, the source archive ...
+```
+/tmp>rm v1.2.2.tar.gz 
+/tmp>curl -L --output v1.2.2.tar.gz https://github.com/just-buildsystem/justbuild/archive/refs/tags/v1.2.2.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100  731k    0  731k    0     0   854k      0 --:--:-- --:--:-- --:--:--  854k
+/tmp>sha256sum v1.2.2.tar.gz 
+6a9c8c9793e9f1ad9f57ac81856c8263929a41a7346d01a4a57df2bb1b33db4e  v1.2.2.tar.gz
+/tmp>
+```
+... still has the same checksum as witnessed by [other](https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=justbuild&id=48d34966bd35ffef3d4fc5e09e7ae8b1050d13d4#n15) [distros](https://github.com/void-linux/void-packages/blob/9bffb355062302cd17ca4cc297681d3b6b5c300a/srcpkgs/justbuild/template#L16) shortly after the release.

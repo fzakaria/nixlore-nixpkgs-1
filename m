@@ -1,44 +1,55 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flyctl: 0.1.104 -> 0.1.117
-Date: Sat, 04 Nov 2023 11:12:20 +0000
-Message-ID: <265437@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flyctl: 0.1.104 -> 0.1.117
+Date: Sat, 04 Nov 2023 11:12:21 +0000
+Message-ID: <265437.patch.6a551a4a86ac@nixpkgs.nixlore.dev>
+In-Reply-To: <265437@nixpkgs.nixlore.dev>
+References: <265437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265437/commits/6a551a4a86ac72416588a363a073fd0ae93b7c74
 X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Update tags and build info handling
-
-Replaces PR #263595
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265437
-base-commit: 9d5d25bbfe8c0297ebe85324addcb5020ed1a454
+ pkgs/development/web/flyctl/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
+index 249be524add5..4ced81546ca9 100644
+--- a/pkgs/development/web/flyctl/default.nix
++++ b/pkgs/development/web/flyctl/default.nix
+@@ -2,26 +2,25 @@
+ 
+ buildGoModule rec {
+   pname = "flyctl";
+-  version = "0.1.104";
++  version = "0.1.117";
+ 
+   src = fetchFromGitHub {
+     owner = "superfly";
+     repo = "flyctl";
+     rev = "v${version}";
+-    hash = "sha256-iTizgA3MtcG6YN7aHaZF4UXT6jBKodsMxXG61UgDNaQ=";
++    hash = "sha256-cB1t7TKAqHuzbvrXkOMJPXtNXTqNB/TBDS3OHYX96ko=";
+   };
+ 
+-  vendorHash = "sha256-5Nu9XpYjlZHGazWTK7LmfnEGgewKa017PLHtV9HycD0=";
++  vendorHash = "sha256-+mCOSgRmvfAXHwtLup3vYhLY0zTtXIJeOtYD69B4/7o=";
+ 
+   subPackages = [ "." ];
+ 
+   ldflags = [
+     "-s" "-w"
+-    "-X github.com/superfly/flyctl/internal/buildinfo.commit=${src.rev}"
+     "-X github.com/superfly/flyctl/internal/buildinfo.buildDate=1970-01-01T00:00:00Z"
+-    "-X github.com/superfly/flyctl/internal/buildinfo.environment=production"
+-    "-X github.com/superfly/flyctl/internal/buildinfo.version=${version}"
++    "-X github.com/superfly/flyctl/internal/buildinfo.buildVersion=${version}"
+   ];
++  tags = ["production"];
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 

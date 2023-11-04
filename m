@@ -1,10 +1,10 @@
 From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vanilla cryptsetup doesn't have access to systemd-cryptsetup plugins (FIDO2, pkcs11, tpm2))
-Date: Sat, 04 Nov 2023 01:51:38 +0000
-Message-ID: <265366@nixpkgs.nixlore.dev>
+Subject: systemd-cryptsetup + FIDO2 + `--fido2-with-client-pin=false`: fails to prompt for unlock at boot
+Date: Sat, 04 Nov 2023 01:52:09 +0000
+Message-ID: <265367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265367
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,56 +12,27 @@ Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
 
-We can't currently use `cryptsetup` to unlock volumes via token plugins (aka, FIDO2, pkcs11, tpm2)
+This is with stage-1 systemd initrd.
 
-Context:
-* `cryptsetup` doesn't ship with support for FIDO2, etc
-* it relies on "plugins" to do this
-* we patch the `cryptsetup` so it will load from `LD_LIBRARY_PATH`
-* we wrap `systemd-crypt{setup,enroll}` to set `LD_LIBRARY_PATH` to systemd's cryptsetup plugin dir, which is why enrollment/boot-unlocking works.
+I cannot use my FIDO2 token to unlock my LUKS volume at boot, when these conditions are met:
+* the token is plugged in, and remains plugged in during boot
+* I have used `--fido2-with-client-pin=false` when I initialized the token/keyslot in LUKS
 
-Problem:
-* we don't do this wrapping for `cryptsetup`
-* I'm not sure how we would without a circular dependency
+After 30 seconds, it falls back to password.
 
-Evidence:
-* if I `sudo -s`, set `LD_LIBRARY_PATH` to include `${pkgs.systemd}/lib/cryptsetup`, I'm able to use `cryptsetup` to unlock with my token.
-* looking at the `pkgs/os-specific/linux/systemd/default.nix` where we `wrapProgram` those the two binaries noted above
+That is, it works if I do either:
+* unplug/replug during the 30 second window, it starts flashing, I tap, it unlocks and boots
+* don't add the above flag disabling user verification (aka, with client pin), at boot, I'm immediately prompted for my PIN, I enter, it flashes, I tap, it unlocks and boots.
 
 ### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Add a fido2 token to a luks volume
-1. Try to test unlocking, and add `--debug` because by default it just exits `exitcode=1` with no useful error message.
+1. Enroll a FIDO2 token without client-pin (`systemd-cryptenroll --fido2-device auto /dev/nvme0n1p7`)
+2. Try to boot and unlock with that FIDO2 token
 
-And you'll see this:
+NOTE: similar to #265366,  if I `sudo -s`, set `LD_LIBRARY_PATH` to include `${pkgs.systemd}/lib/cryptsetup`, I'm able to use `cryptsetup` to unlock with my token with just a tap (no PIN, as expected).
 
-```
-# add a token
-sudo systemd-cryptsetup --fido2-device auto /dev/nvme0n1p7
+I'm not sure, this could be an upstream issue. It's interesting that it works so quickly when using PIN verification, especially since it works with the PIN enabled, and cryptsetup is able to open it either way.
 
-# test opening the token
-sudo cryptsetup luksOpen --token-only --test-passphrase --debug /dev/nvme0n1p7
-
-# [snip]
-# Checking volume passphrase [keyslot 1] using token.
-# Trying to load libcryptsetup-token-systemd-fido2.so.
-# libcryptsetup-token-systemd-fido2.so: cannot open shared object file: No such file or directory
-No usable token is available.
-```
-
-### Expected behavior
-I'm able to use `cryptsetup` to unlock a LUKS volume with my FIDO2 key, or to test unlocking, as I'm originally trying to do.
-
-### Notify maintainers
-cc: @ElvishJerricco 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
+cc: @ElvishJerricco
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/265366
+GitHub: https://github.com/NixOS/nixpkgs/issues/265367

@@ -1,39 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] vulkan-utility-libraries: 1.3.261 -> 1.3.269
-Date: Sat, 04 Nov 2023 05:36:45 +0000
-Message-ID: <265392.patch.2d52ef4a66b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] vitess: 17.0.2 -> 17.0.3
+Date: Sat, 04 Nov 2023 05:36:46 +0000
+Message-ID: <265392.patch.f535ae5bd372@nixpkgs.nixlore.dev>
 In-Reply-To: <265392@nixpkgs.nixlore.dev>
 References: <265392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265392/commits/2d52ef4a66b73f716e979b9a9b4a3b10818e6719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265392/commits/f535ae5bd372c4434e9a4bebc5b3c1e01dbaa851
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/vulkan-utility-libraries/default.nix          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/database/vitess/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/vulkan-utility-libraries/default.nix b/pkgs/development/libraries/vulkan-utility-libraries/default.nix
-index fe967ef1a2a5..f82fad836273 100644
---- a/pkgs/development/libraries/vulkan-utility-libraries/default.nix
-+++ b/pkgs/development/libraries/vulkan-utility-libraries/default.nix
+diff --git a/pkgs/development/tools/database/vitess/default.nix b/pkgs/development/tools/database/vitess/default.nix
+index da9740740615..ad7837800600 100644
+--- a/pkgs/development/tools/database/vitess/default.nix
++++ b/pkgs/development/tools/database/vitess/default.nix
 @@ -2,13 +2,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vulkan-utility-libraries";
--  version = "1.3.268.0";
-+  version = "1.3.269";
+ buildGoModule rec {
+   pname = "vitess";
+-  version = "17.0.2";
++  version = "17.0.3";
  
    src = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "Vulkan-Utility-Libraries";
--    rev = "vulkan-sdk-${finalAttrs.version}";
--    hash = "sha256-O1agpzZpXiQZFYx1jPosIhxJovZtfZSLBNFj1LVB1VI=";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-7BN+U97dqpSyCYhHuFTPqokRnABH7Gt91njZPxItpzg=";
+     owner = "vitessio";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-uST+FtYhGIn/Tieyofbh2r8xonw8qsS6ODrpd/A27r4=";
++    hash = "sha256-/nj//8mCP6ytsdJAj/rJ0/vDEyyvOyUWNaLELBe/yts=";
    };
  
-   nativeBuildInputs = [ cmake python3 ];
+   vendorHash = "sha256-0OrPbMG7ElOD+9/kWx1HtvGUBiFpIsNs5Vu7QofzE6Q=";

@@ -1,50 +1,47 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] arrow-cpp: fix crash in tests on x86_64-darwin
-Date: Sat, 04 Nov 2023 05:55:07 +0000
-Message-ID: <265395@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] stdenvAdapters.overrideSDK: special case the 10.12 Libsystem
+Date: Sat, 04 Nov 2023 05:55:08 +0000
+Message-ID: <265395.patch.98b8d3474bff@nixpkgs.nixlore.dev>
+In-Reply-To: <265395@nixpkgs.nixlore.dev>
+References: <265395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265395/commits/98b8d3474bffdf42b178fad2bc4f804f1227f118
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-arrow-cpp crash fixes on x86_64-darwin for staging-next #263535.
-
-* arrow-cpp: https://hydra.nixos.org/build/239718549
-
-The crash was happening GRPC due apparently the differing deployment targets. I cherry-picked #264503 as part of the troubleshooting and have opted to leave it included in the PR to avoid having to wait for another arrow-cpp rebuild.
-
-I tested that arrow-cpp built on x86_64-darwin, but arrow-s3fs-test failed for me due to #265102. It is expected arrow-cpp should build successfully on Hydra.
-
-Closes #264503.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The 10.12 Libsystem is not located as a sub-attribute of
+`darwin.apple_sdk_10_12`. This will be fixed as part of the SDK changes
+planned for post-23.11. In the meantime, special case it so the adapter
+can be used to change the deployment target.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265395
-base-commit: 98c4f38cf50024a82adaaeece8f282b4044db3eb
+ pkgs/stdenv/adapters.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
+index 977ef2eef9c7..a6a2736fec11 100644
+--- a/pkgs/stdenv/adapters.nix
++++ b/pkgs/stdenv/adapters.nix
+@@ -262,6 +262,9 @@ rec {
+       ) darwinMinVersion darwinSdkVersion;
+ 
+       sdk = pkgs.darwin."apple_sdk_${lib.replaceStrings [ "." ] [ "_" ] darwinSdkVersion}";
++      # TODO: Make this unconditional after #229210 has been merged,
++      # and the 10.12 SDK is updated to follow the new structure.
++      Libsystem = if darwinSdkVersion == "10.12" then pkgs.darwin.Libsystem else sdk.Libsystem;
+ 
+       replacePropagatedFrameworks = pkg:
+         let
+@@ -349,8 +352,8 @@ rec {
+         // lib.genAttrs atBuildInputs (input: map mapRuntimeToSDK (args."${input}" or [ ]));
+ 
+       mkCC = cc: cc.override {
+-        bintools = cc.bintools.override { libc = sdk.Libsystem; };
+-        libc = sdk.Libsystem;
++        bintools = cc.bintools.override { libc = Libsystem; };
++        libc = Libsystem;
+       };
+     in
+     # TODO: make this work across all input types and not just propagatedBuildInputs

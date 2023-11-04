@@ -1,78 +1,52 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python311Packages.jaxlib: 0.4.19 -> 0.4.20
-Date: Sat, 04 Nov 2023 09:18:52 +0000
-Message-ID: <265417.patch.33de75c3670d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python311Packages.jax: 0.4.19 -> 0.4.20
+Date: Sat, 04 Nov 2023 09:18:53 +0000
+Message-ID: <265417.patch.97f6797b8316@nixpkgs.nixlore.dev>
 In-Reply-To: <265417@nixpkgs.nixlore.dev>
 References: <265417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265417/commits/33de75c3670db00b1314e3e069f8fbdb3019eef9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265417/commits/97f6797b8316d8a16b09b77f341b233c22c205b1
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://jax.readthedocs.io/en/latest/changelog.html#jaxlib-0-4-20-nov-2-2023
+Changelog: https://jax.readthedocs.io/en/latest/changelog.html#jax-0-4-20-nov-2-2023
 ---
- .../python-modules/jaxlib/default.nix         | 19 ++++++-------------
- 1 file changed, 6 insertions(+), 13 deletions(-)
+ pkgs/development/python-modules/jax/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
-index f1cda9c58eae..ae479120ed1a 100644
---- a/pkgs/development/python-modules/jaxlib/default.nix
-+++ b/pkgs/development/python-modules/jaxlib/default.nix
-@@ -54,7 +54,7 @@ let
-   inherit (cudaPackages) backendStdenv cudatoolkit cudaFlags cudnn nccl;
- 
-   pname = "jaxlib";
+diff --git a/pkgs/development/python-modules/jax/default.nix b/pkgs/development/python-modules/jax/default.nix
+index d9293e073480..203aa49db8fb 100644
+--- a/pkgs/development/python-modules/jax/default.nix
++++ b/pkgs/development/python-modules/jax/default.nix
+@@ -27,7 +27,7 @@ let
+ in
+ buildPythonPackage rec {
+   pname = "jax";
 -  version = "0.4.19";
 +  version = "0.4.20";
+   pyproject = true;
  
-   meta = with lib; {
-     description = "JAX is Autograd and XLA, brought together for high-performance machine learning research.";
-@@ -95,7 +95,6 @@ let
-     "absl_py"
-     "astor_archive"
-     "astunparse_archive"
--    "boringssl"
-     # Not packaged in nixpkgs
-     # "com_github_googleapis_googleapis"
-     # "com_github_googlecloudplatform_google_cloud_cpp"
-@@ -151,7 +150,7 @@ let
-       repo = "jax";
-       # google/jax contains tags for jax and jaxlib. Only use jaxlib tags!
-       rev = "refs/tags/${pname}-v${version}";
--      hash = "sha256-l5uLPqhg/hqtO9oJSaioow5cH/0jKHDVziGezkfnVcc=";
-+      hash = "sha256-WLYXUtchOaA6SGnKuVhN9CmV06xMCLQTEuEtL13ttZU=";
-     };
+   disabled = pythonOlder "3.9";
+@@ -37,7 +37,7 @@ buildPythonPackage rec {
+     repo = "jax";
+     # google/jax contains tags for jax and jaxlib. Only use jax tags!
+     rev = "refs/tags/${pname}-v${version}";
+-    hash = "sha256-l5uLPqhg/hqtO9oJSaioow5cH/0jKHDVziGezkfnVcc=";
++    hash = "sha256-WLYXUtchOaA6SGnKuVhN9CmV06xMCLQTEuEtL13ttZU=";
+   };
  
-     nativeBuildInputs = [
-@@ -264,10 +263,10 @@ let
-       ];
+   nativeBuildInputs = [
+@@ -108,6 +108,10 @@ buildPythonPackage rec {
+     "test_device_put"
+     "test_make_array_from_callback"
+     "test_make_array_from_single_device_arrays"
++
++    # Fails on some hardware due to some numerical error
++    # See https://github.com/google/jax/issues/18535
++    "testQdwhWithOnRankDeficientInput5"
+   ];
  
-       sha256 = (if cudaSupport then {
--        x86_64-linux = "sha256-Hw4uFvltH7nlNN3qAEcQ+IR2FAOjRkvwyWA3rCPi7Vo=";
-+        x86_64-linux = "sha256-QczClHxHElLZCqIZlHc3z3DXJ7rZQJaMs2XIb+lxarI=";
-       } else {
--        x86_64-linux = "sha256-LEugnFwTV3EyeTZWgMvXzHbgeDPdmuT3daXCXJRMYVY=";
--        aarch64-linux = "sha256-59rv/3RjD8pnveBDZ33xZoNQxLmnhMocsKMgVfYoO70=";
-+        x86_64-linux = "sha256-mqiJe4u0NYh1PKCbQfbo0U2e9/kYiBqj98d+BPHFSxQ=";
-+        aarch64-linux = "sha256-EuLqamVBJ+qoVMCFIYUT846AghltZolfLGdtO9UeXSM=";
-       }).${stdenv.system} or (throw "jaxlib: unsupported system: ${stdenv.system}");
-     };
- 
-@@ -293,13 +292,7 @@ let
-           --replace "/usr/bin/install_name_tool" "${cctools}/bin/install_name_tool"
-         substituteInPlace ../output/external/rules_cc/cc/private/toolchain/unix_cc_configure.bzl \
-           --replace "/usr/bin/libtool" "${cctools}/bin/libtool"
--      '' + (if stdenv.cc.isGNU then ''
--        sed -i 's@-lprotobuf@-l:libprotobuf.a@' ../output/external/xla/third_party/systemlibs/protobuf.BUILD
--        sed -i 's@-lprotoc@-l:libprotoc.a@' ../output/external/xla/third_party/systemlibs/protobuf.BUILD
--      '' else if stdenv.cc.isClang then ''
--        sed -i 's@-lprotobuf@${pkgs.protobuf}/lib/libprotobuf.a@' ../output/external/xla/third_party/systemlibs/protobuf.BUILD
--        sed -i 's@-lprotoc@${pkgs.protobuf}/lib/libprotoc.a@' ../output/external/xla/third_party/systemlibs/protobuf.BUILD
--      '' else throw "Unsupported stdenv.cc: ${stdenv.cc}");
-+      '';
-     };
- 
-     inherit meta;
+   disabledTestPaths = lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [

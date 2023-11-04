@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "timlinux" <timlinux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_prometheus-systemd-exporter:_0.5.0_=E2=86=92_0.?= =?utf-8?q?6.0?=
-Date: Sat, 04 Nov 2023 13:41:23 +0000
-Message-ID: <264403.merged.1699105283@nixpkgs.nixlore.dev>
-In-Reply-To: <264403@nixpkgs.nixlore.dev>
-References: <264403@nixpkgs.nixlore.dev>
+Subject: Re: Update request: QGIS 3.32 -> QGIS 3.34
+Date: Sat, 04 Nov 2023 14:08:49 +0000
+Message-ID: <264482.c1793453535@nixpkgs.nixlore.dev>
+In-Reply-To: <264482@nixpkgs.nixlore.dev>
+References: <264482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264403
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264482#issuecomment-1793453535
+X-GitHub-Login: timlinux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01d41876d34f6b1028f40efdbc6885122da783ad.
+@willcohen there is a logic to it. The 3.34.x series is special as it is the 'feeder' release series till the next LTR. I am checking with our PSC that my statement above is correct, I think that badge should be carried through until the actual ltr too...
+
+![image](https://github.com/NixOS/nixpkgs/assets/178003/98883386-89d7-4a07-9d4d-b42ca8a5135d)

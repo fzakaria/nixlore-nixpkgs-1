@@ -1,145 +1,42 @@
-From: "hadilq" <hadilq@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: run-test-emulator create an AVD in a wrong directory
-Date: Sat, 04 Nov 2023 15:50:35 +0000
-Message-ID: <265479@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tradingview: 2.6.1 -> 2.6.3
+Date: Sat, 04 Nov 2023 15:51:14 +0000
+Message-ID: <265480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265479
-X-GitHub-Login: hadilq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265480
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-When you run
-```
-run-test-emulator& 
-```
-it creates an AVD named `device` if it doesn't exist. The problem is that it creates is in a wrong directory!
+Also fixed `update.sh`.
 
-### Steps To Reproduce
-Assume
-```nix
-{
-  description = "Android Development";
-  inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/23.05";
-    flake-utils.url = "github:numtide/flake-utils";
-  };
-  outputs = { self, nixpkgs, flake-utils }:
-    flake-utils.lib.eachDefaultSystem (system:
-      let
-        pkgs = import nixpkgs {
-          inherit system;
-          config = {
-            android_sdk.accept_license = true;
-            allowUnfree = true;
-          };
-        };
-        android = {
-          versions = {
-            platformTools = "33.0.3";
-            buildTools = [
-              "33.0.0"
-            ];
-            cmdLine = "9.0";
-            emulator = "32.1.12";
-          };
+## Things done
 
-          platforms = [ "33" ];
-          abis = [ "x86" "x86_64" ]; # "armeabi-v7a" "arm64-v8a"
-          extras = [ "extras;google;gcm" ];
-        };
-
-        sdkArgs = {
-          platformToolsVersion = android.versions.platformTools;
-          buildToolsVersions = android.versions.buildTools;
-          includeEmulator = true;
-          emulatorVersion = android.versions.emulator;
-          platformVersions = android.platforms;
-          includeSources = true;
-          includeSystemImages = true;
-          systemImageTypes = [ "google_apis_playstore" ];
-          abiVersions = android.abis;
-          cmdLineToolsVersion = android.versions.cmdLine;
-          useGoogleAPIs = false;
-          extraLicenses = [
-            "android-sdk-preview-license"
-            "android-googletv-license"
-            "android-sdk-arm-dbt-license"
-            "google-gdk-license"
-            "intel-android-extra-license"
-            "intel-android-sysimage-license"
-            "mips-android-sysimage-license"
-          ];
-        };
-
-        androidComposition = pkgs.androidenv.composeAndroidPackages sdkArgs;
-        androidSdk = androidComposition.androidsdk;
-        # For example if you want to keep the AVD instances
-        androidUserHome = "/home/hadi/.android";
-
-        androidEmulator = pkgs.androidenv.emulateApp {
-          name = "emulate-android-nix";
-          platformVersion = "33";
-          abiVersion = "x86_64";
-          systemImageType = "google_apis_playstore";
-          androidUserHome = androidUserHome;
-          sdkExtraArgs = sdkArgs;
-
-        };
-      in
-      {
-        devShell =
-          with pkgs; mkShell rec {
-            ANDROID_SDK_ROOT = "${androidSdk}/libexec/android-sdk";
-            LD_LIBRARY_PATH = "${pkgs.libglvnd}/lib";
-            buildInputs = [
-              androidSdk
-              androidEmulator
-              jdk17
-              android-studio
-            ];
-          };
-      });
-}
-```
-then run
-```bash
-nix develop
-```
-and then
-```bash
-run-test-emulator &
-```
-close the created and launched emulator, and now open the Android Studio to see the problem
-```bash
-android-studio &
-```
-then open the "Device Manager" to see
-![Screenshot from 2023-11-04 11-41-48](https://github.com/NixOS/nixpkgs/assets/5190539/5ec8c0e8-e5ba-4cb8-81f7-a2573cd13648)
-
-
-### Expected behavior
-No corrupted file in Android Studio!
-
-### Additional context
-I'll create a PR soon.
-
-### Metadata
-
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.5.7, NixOS, 23.05 (Stoat), 23.05.4407.80c1aab72515`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.5`
- - channels(root): `"nixos-23.05, nixos-hardware"`
- - channels(hadi): `"home-manager-23.05.tar.gz"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/265479
+GitHub: https://github.com/NixOS/nixpkgs/pull/265480
+base-commit: dd3db149c3143105a6d1127bacb9234182e09ed5

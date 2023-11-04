@@ -1,33 +1,17 @@
-From: "Andreas Fuchs" <asf@boinkor.net>
+From: "kanashimia" <kanashimia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc: Add lib.meta to the library functions ToC
-Date: Sat, 04 Nov 2023 15:49:08 +0000
-Message-ID: <265478.patch.0cdbf88f83ae@nixpkgs.nixlore.dev>
-In-Reply-To: <265478@nixpkgs.nixlore.dev>
-References: <265478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/sway: disable enableRealtime by default and remove nonworking patch
+Date: Sat, 04 Nov 2023 15:49:58 +0000
+Message-ID: <265358.c1793481023@nixpkgs.nixlore.dev>
+In-Reply-To: <265358@nixpkgs.nixlore.dev>
+References: <265358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265478/commits/0cdbf88f83ae3efd218e6b081a283a02111e7e03
-X-GitHub-Login: antifuchs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265358#issuecomment-1793481023
+X-GitHub-Login: kanashimia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems like a pretty easy-to-fix oversight, and it documents the
-getExe function, which I never knew about until one day I saw a PR
-using it. Let's include it in the manual.
----
- doc/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> You make a good point that the PAM approach is actually not specific to Sway at all, so probably shouldn't live in the Sway module. Since it's one line of config, maybe it's not necessary to have an option at all, and instead it could just be documented somewhere (wiki?) (with clear explanations of the security implications, of course!).
 
-diff --git a/doc/default.nix b/doc/default.nix
-index 61bbd2ba8dc8..8f5def70a6e7 100644
---- a/doc/default.nix
-+++ b/doc/default.nix
-@@ -24,6 +24,7 @@ let
-       { name = "cli"; description = "command-line serialization functions"; }
-       { name = "gvariant"; description = "GVariant formatted string serialization functions"; }
-       { name = "customisation"; description = "Functions to customise (derivation-related) functions, derivatons, or attribute sets"; }
-+      { name = "meta"; description = "functions for derivation metadata"; }
-     ];
-   };
- 
+Was my point in the https://github.com/NixOS/nixpkgs/pull/263206#issuecomment-1777894022

@@ -1,42 +1,81 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] python311Packages.reolink-aio: 0.7.12 -> 0.7.14
-Date: Sat, 04 Nov 2023 19:24:08 +0000
-Message-ID: <265508.patch.1d0a131b67d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] home-assistant: 2023.11.0 -> 2023.11.0
+Date: Sat, 04 Nov 2023 19:24:09 +0000
+Message-ID: <265508.patch.4e4178153af6@nixpkgs.nixlore.dev>
 In-Reply-To: <265508@nixpkgs.nixlore.dev>
 References: <265508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265508/commits/1d0a131b67d1a4c7fde0c3a29834d68df1c0dfbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265508/commits/4e4178153af655df540cd76f33c86b1fcc973803
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/starkillerOG/reolink_aio/releases/tag/0.7.13
-https://github.com/starkillerOG/reolink_aio/releases/tag/0.7.14
+https://github.com/home-assistant/core/releases/tag/2023.11.1
 ---
- pkgs/development/python-modules/reolink-aio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../home-assistant/component-packages.nix        |  2 +-
+ pkgs/servers/home-assistant/default.nix          | 16 +++-------------
+ 2 files changed, 4 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/reolink-aio/default.nix b/pkgs/development/python-modules/reolink-aio/default.nix
-index f773c33307ae..5b4e8eb6bd3e 100644
---- a/pkgs/development/python-modules/reolink-aio/default.nix
-+++ b/pkgs/development/python-modules/reolink-aio/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 60248f80d7b1..271ed97c857a 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2,7 +2,7 @@
+ # Do not edit!
  
- buildPythonPackage rec {
-   pname = "reolink-aio";
--  version = "0.7.12";
-+  version = "0.7.14";
-   format = "setuptools";
+ {
+-  version = "2023.11.0";
++  version = "2023.11.1";
+   components = {
+     "3_day_blinds" = ps: with ps; [
+     ];
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index d0ca426a0144..ec3c6abb2158 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -87,16 +87,6 @@ let
+         };
+       });
  
-   disabled = pythonOlder "3.9";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "starkillerOG";
-     repo = "reolink_aio";
-     rev = "refs/tags/${version}";
--    hash = "sha256-molHdZ51irWEE3OHywP5n0bCClK8z67JGiYRwvHAOxs=";
-+    hash = "sha256-fF/IwhHCTqi5eSRgfcUARWAqQ7jJ4nRpcWWOMx7IxLY=";
+-      holidays = super.holidays.overridePythonAttrs (oldAttrs: rec {
+-        version = "0.28";
+-        src = fetchFromGitHub {
+-          owner = "dr-prodigy";
+-          repo = "python-holidays";
+-          rev = "refs/tags/v.${version}";
+-          hash = "sha256-JHj7fSE8p3TLViDSegl6gm35u53D9NvN7Oa2TBjN9t4=";
+-        };
+-      });
+-
+       intellifire4py = super.intellifire4py.overridePythonAttrs (oldAttrs: rec {
+         version = "2.2.2";
+         src = fetchFromGitHub {
+@@ -365,7 +355,7 @@ let
+   extraBuildInputs = extraPackages python.pkgs;
+ 
+   # Don't forget to run parse-requirements.py after updating
+-  hassVersion = "2023.11.0";
++  hassVersion = "2023.11.1";
+ 
+ in python.pkgs.buildPythonApplication rec {
+   pname = "homeassistant";
+@@ -381,7 +371,7 @@ in python.pkgs.buildPythonApplication rec {
+   # Primary source is the pypi sdist, because it contains translations
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-qLs098k/MUvmOl6/tB4SDU55V7KTZ0+T3RUoLH4AQ2Q=";
++    hash = "sha256-4OIvY6blun++7JDY+B0Cjrr4yNgnjTd8G55SWkhS3Cs=";
    };
  
-   propagatedBuildInputs = [
+   # Secondary source is git for tests
+@@ -389,7 +379,7 @@ in python.pkgs.buildPythonApplication rec {
+     owner = "home-assistant";
+     repo = "core";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-I5I/OcVE6nGO7LG3s2I1P/VUbPjPkUc7qj43z99tIRM=";
++    hash = "sha256-Z/CV1sGdJsdc4OxUZulC0boHaMP7WpajbY8Y6R9Q//I=";
+   };
+ 
+   nativeBuildInputs = with python.pkgs; [

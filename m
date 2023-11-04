@@ -1,16 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add stenv.cc.cc.lib to fix loading shared libraries: libstdc++.so.6
-Date: Sat, 04 Nov 2023 18:02:09 +0000
-Message-ID: <265275.c1793509267@nixpkgs.nixlore.dev>
-In-Reply-To: <265275@nixpkgs.nixlore.dev>
-References: <265275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] poppler: remove unused pcre
+Date: Sat, 04 Nov 2023 18:02:48 +0000
+Message-ID: <265463.merged.1699120968@nixpkgs.nixlore.dev>
+In-Reply-To: <265463@nixpkgs.nixlore.dev>
+References: <265463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265275#issuecomment-1793509267
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265463
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since the repo is moving quite fast, that makes sense.
-You can take whatever you find useful in the module i made. Im not done testing though as i still run into the postgres error
+Merged into master as a58bdbec1c2e5dd001c20fde6a1fe2a0a52db0cf.

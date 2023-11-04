@@ -1,67 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python311Packages.python-docs-theme: equalize content
-Date: Sat, 04 Nov 2023 03:44:02 +0000
-Message-ID: <265377.patch.5dfa3bc7003f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python311Packages.python-docs-theme: disable on unsupported Python releases
+Date: Sat, 04 Nov 2023 03:44:03 +0000
+Message-ID: <265377.patch.99102ce18531@nixpkgs.nixlore.dev>
 In-Reply-To: <265377@nixpkgs.nixlore.dev>
 References: <265377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265377/commits/5dfa3bc7003fbedb6ac2c3a262242d995c0f8296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265377/commits/99102ce18531832aa54223be7a09023c09c8cf95
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-docs-theme/default.nix             | 25 +++++++++++++------
- 1 file changed, 18 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/python-docs-theme/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/development/python-modules/python-docs-theme/default.nix b/pkgs/development/python-modules/python-docs-theme/default.nix
-index 8eb32ed32557..86b858ecd30a 100644
+index 86b858ecd30a..464697c35bfa 100644
 --- a/pkgs/development/python-modules/python-docs-theme/default.nix
 +++ b/pkgs/development/python-modules/python-docs-theme/default.nix
-@@ -1,26 +1,37 @@
--{ lib, buildPythonPackage, fetchFromGitHub, flit-core, sphinx }:
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, flit-core
-+, sphinx
-+}:
+@@ -2,6 +2,7 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , flit-core
++, pythonOlder
+ , sphinx
+ }:
  
- buildPythonPackage rec {
-   pname = "python-docs-theme";
+@@ -10,6 +11,8 @@ buildPythonPackage rec {
    version = "2023.9";
--  format = "pyproject";
-+  pyproject = true;
+   pyproject = true;
  
++  disabled = pythonOlder "3.8";
++
    src = fetchFromGitHub {
      owner = "python";
      repo = "python-docs-theme";
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-XVwMEfprTNdNnaW38HMCAu4CswdVjBXYtNWBgqXfbno=";
-+    hash = "sha256-XVwMEfprTNdNnaW38HMCAu4CswdVjBXYtNWBgqXfbno=";
-   };
- 
--  nativeBuildInputs = [ flit-core ];
-+  nativeBuildInputs = [
-+    flit-core
-+  ];
- 
--  propagatedBuildInputs = [ sphinx ];
-+  propagatedBuildInputs = [
-+   sphinx
-+  ];
- 
--  pythonImportsCheck = [ "python_docs_theme" ];
-+  pythonImportsCheck = [
-+    "python_docs_theme"
-+  ];
- 
-   meta = with lib; {
--    homepage = "https://github.com/python/python-docs-theme";
-     description = "Sphinx theme for CPython project";
-+    homepage = "https://github.com/python/python-docs-theme";
-     changelog = "https://github.com/python/python-docs-theme/blob/${version}/CHANGELOG.rst";
-     license = licenses.psfl;
-     maintainers = with maintainers; [ kaction ];

@@ -1,15 +1,21 @@
-From: "mightyiam" <mightyiam@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devmode: migrate into pkgs/by-name
-Date: Sat, 04 Nov 2023 12:50:28 +0000
-Message-ID: <265259.c1793434764@nixpkgs.nixlore.dev>
-In-Reply-To: <265259@nixpkgs.nixlore.dev>
-References: <265259@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: corefonts on macOS
+Date: Sat, 04 Nov 2023 12:50:53 +0000
+Message-ID: <265444.c1793434846@nixpkgs.nixlore.dev>
+In-Reply-To: <265444@nixpkgs.nixlore.dev>
+References: <265444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265259#issuecomment-1793434764
-X-GitHub-Login: mightyiam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265444#issuecomment-1793434846
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For one, I never intended it to be public. I didn't want to lock the API.
+Can you try mv'ing the file first to another name like?
+
+```
+# MacOS and their stupid case insensitive file system...
+mv arial.ttf arial.ttf.other
+mv arial.ttf.other Arial.ttf
+```

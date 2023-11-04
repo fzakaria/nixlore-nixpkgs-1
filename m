@@ -1,36 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] ergo: 5.0.14 -> 5.0.15
-Date: Sat, 04 Nov 2023 05:37:10 +0000
-Message-ID: <265392.patch.604ca9dd590d@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] bruno: 0.27.0 -> 0.27.2
+Date: Sat, 04 Nov 2023 05:37:11 +0000
+Message-ID: <265392.patch.9f7a139f10e9@nixpkgs.nixlore.dev>
 In-Reply-To: <265392@nixpkgs.nixlore.dev>
 References: <265392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265392/commits/604ca9dd590d6f309a4176a405ea1404525fe5b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265392/commits/9f7a139f10e9b8e5bed0ac7bf9ab78b07619bcfb
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/blockchains/ergo/default.nix | 4 ++--
+ pkgs/by-name/br/bruno/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/blockchains/ergo/default.nix b/pkgs/applications/blockchains/ergo/default.nix
-index 1945ae3eed67..7ff9b9563d90 100644
---- a/pkgs/applications/blockchains/ergo/default.nix
-+++ b/pkgs/applications/blockchains/ergo/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/by-name/br/bruno/package.nix b/pkgs/by-name/br/bruno/package.nix
+index b058449ea224..e8667bc468ab 100644
+--- a/pkgs/by-name/br/bruno/package.nix
++++ b/pkgs/by-name/br/bruno/package.nix
+@@ -15,11 +15,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "ergo";
--  version = "5.0.14";
-+  version = "5.0.15";
+   pname = "bruno";
+-  version = "0.27.0";
++  version = "0.27.2";
  
    src = fetchurl {
-     url = "https://github.com/ergoplatform/ergo/releases/download/v${version}/ergo-${version}.jar";
--    sha256 = "sha256-YcFjnDs1hAmkYmJlq3yvY/IP6P9SPVGknbzapl5C2B4=";
-+    sha256 = "sha256-/VMuye6uCQghjwotjmWEe55RADVwHCpH6PelZXVXSzM=";
+     url = "https://github.com/usebruno/bruno/releases/download/v${version}/bruno_${version}_amd64_linux.deb";
+-    hash = "sha256-57Cbp/+3rNq/bhUItPuN6ZIjSd8IzmJsn9FNm89khiE=";
++    hash = "sha256-FhlwwdX845Say6I/g9HYRTexh94DXhc/K9jmqFiHwVY=";
    };
  
-   nativeBuildInputs = [ makeWrapper ];
+   nativeBuildInputs = [ autoPatchelfHook dpkg wrapGAppsHook ];

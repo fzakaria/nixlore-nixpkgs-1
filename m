@@ -1,167 +1,42 @@
-From: "xqyz" <pingo-power@hotmail.fr>
+From: "antifuchs" <antifuchs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Adding SAE option/mechanism to wpa_supplicant.nix
-Date: Sat, 04 Nov 2023 15:42:00 +0000
-Message-ID: <265477.patch.7400920538b5@nixpkgs.nixlore.dev>
-In-Reply-To: <265477@nixpkgs.nixlore.dev>
-References: <265477@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: Add lib.meta to the library functions ToC
+Date: Sat, 04 Nov 2023 15:49:07 +0000
+Message-ID: <265478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265477/commits/7400920538b5abebdda5d0fc4a8a6720eb7d44bc
-X-GitHub-Login: bphd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265478
+X-GitHub-Login: antifuchs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/networking/wpa_supplicant.nix    | 60 +++++++++++++++++--
- 1 file changed, 54 insertions(+), 6 deletions(-)
+## Description of changes
 
-diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
-index 90d9c68433cf..fb9c08acdcdf 100644
---- a/nixos/modules/services/networking/wpa_supplicant.nix
-+++ b/nixos/modules/services/networking/wpa_supplicant.nix
-@@ -72,14 +72,21 @@ let
-     pskString = if opts.psk != null
-       then quote opts.psk
-       else opts.pskRaw;
-+    saeString = if opts.sae != null
-+      then quote opts.sae
-+      else opts.saeRaw;
- 
-     options = [
-       "ssid=${quote opts.ssid}"
-       (if pskString != null || opts.auth != null
-         then "key_mgmt=${concatStringsSep " " opts.authProtocols}"
-         else "key_mgmt=NONE")
-+      (if saeString != null || opts.auth != null
-+        then "key_mgmt=${concatStringsSep " " opts.authProtocols}"
-+        else "key_mgmt=NONE")
-     ] ++ optional opts.hidden "scan_ssid=1"
-       ++ optional (pskString != null) "psk=${pskString}"
-+      ++ optional (saeString != null) "sae=${saeString}"
-       ++ optionals (opts.auth != null) (filter (x: x != "") (splitString "\n" opts.auth))
-       ++ optional (opts.priority != null) "priority=${toString opts.priority}"
-       ++ optional (opts.extraConfig != "") opts.extraConfig;
-@@ -232,7 +239,7 @@ in {
- 
-           See section "EnvironmentFile=" in {manpage}`systemd.exec(5)` for a syntax reference.
- 
--          Secrets (PSKs, passwords, etc.) can be provided without adding them to
-+          Secrets (PSKs, SAEs, passwords, etc.) can be provided without adding them to
-           the world-readable Nix store by defining them in the environment file and
-           referring to them in option {option}`networking.wireless.networks`
-           with the syntax `@varname@`. Example:
-@@ -240,6 +247,7 @@ in {
-           ```
-           # content of /run/secrets/wireless.env
-           PSK_HOME=mypassword
-+          SAE_HOME=mypassword
-           PASS_WORK=myworkpassword
-           ```
- 
-@@ -248,6 +256,7 @@ in {
-           networking.wireless.environmentFile = "/run/secrets/wireless.env";
-           networking.wireless.networks = {
-             home.psk = "@PSK_HOME@";
-+            home.sae = "@SAE_HOME@";
-             work.auth = '''
-               eap=PEAP
-               identity="my-user@example.com"
-@@ -278,6 +287,23 @@ in {
-                 :::
-               '';
-             };
-+            sae = mkOption {
-+              type = types.nullOr types.str;
-+              default = null;
-+              description = lib.mdDoc ''
-+                The network's pre-shared key in plaintext defaulting
-+                to being a network without any authentication.
-+
-+                ::: {.warning}
-+                Be aware that this will be written to the nix store
-+                in plaintext! Use an environment variable instead.
-+                :::
-+
-+                ::: {.note}
-+                Mutually exclusive with {var}`saeRaw`.
-+                :::
-+              '';
-+            };
- 
-             pskRaw = mkOption {
-               type = types.nullOr types.str;
-@@ -297,6 +323,24 @@ in {
-               '';
-             };
- 
-+            saeRaw = mkOption {
-+              type = types.nullOr types.str;
-+              default = null;
-+              description = lib.mdDoc ''
-+                The network's pre-shared key in hex defaulting
-+                to being a network without any authentication.
-+
-+                ::: {.warning}
-+                Be aware that this will be written to the nix store
-+                in plaintext! Use an environment variable instead.
-+                :::
-+
-+                ::: {.note}
-+                Mutually exclusive with {var}`sae`.
-+                :::
-+              '';
-+            };
-+
-             authProtocols = mkOption {
-               default = [
-                 # WPA2 and WPA3
-@@ -359,8 +403,8 @@ in {
-                 :::
- 
-                 ::: {.note}
--                Mutually exclusive with {var}`psk` and
--                {var}`pskRaw`.
-+                Mutually exclusive with {var}`psk`/`sae` and
-+                {var}`pskRaw`/`saeRaw`.
-                 :::
-               '';
-             };
-@@ -375,6 +419,7 @@ in {
-                 { echelon = {
-                     hidden = true;
-                     psk = "abcdefgh";
-+                    sae = "abcdefgh";
-                   };
-                 }
-               '';
-@@ -420,14 +465,17 @@ in {
-         example = literalExpression ''
-           { echelon = {                   # SSID with no spaces or special characters
-               psk = "abcdefgh";           # (password will be written to /nix/store!)
-+              sae = "abcdefgh";           # (password will be written to /nix/store!)
-             };
- 
--            echelon = {                   # safe version of the above: read PSK from the
-+            echelon = {                   # safe version of the above: read PSK or SAE from the
-               psk = "@PSK_ECHELON@";      # variable PSK_ECHELON, defined in environmentFile,
-+              sae = "@SAE_ECHELON@";      # variable SAE_ECHELON, defined in environmentFile,
-             };                            # this won't leak into /nix/store
- 
-             "echelon's AP" = {            # SSID with spaces and/or special characters
-                psk = "ijklmnop";          # (password will be written to /nix/store!)
-+               sae = "ijklmnop";          # (password will be written to /nix/store!)
-             };
- 
-             "free.wifi" = {};             # Public wireless network
-@@ -486,8 +534,8 @@ in {
- 
-   config = mkIf cfg.enable {
-     assertions = flip mapAttrsToList cfg.networks (name: cfg: {
--      assertion = with cfg; count (x: x != null) [ psk pskRaw auth ] <= 1;
--      message = ''options networking.wireless."${name}".{psk,pskRaw,auth} are mutually exclusive'';
-+      assertion = with cfg; count (x: x != null) [ psk pskRaw sae saeRaw auth ] <= 1;
-+      message = ''options networking.wireless."${name}".{psk,pskRaw,sae,saeRaw,auth} are mutually exclusive'';
-     }) ++ [
-       {
-         assertion = length cfg.interfaces > 1 -> !cfg.dbusControlled;
+This PR adds the `lib.meta` attrset of functions to the library functions ToC in the manual. It seems like an oversight that this section isn't included, and gets us such helpful functions as `getExe` into docs.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265478
+base-commit: ab57b2cc64e2caa5e1aa4375a6058d4549c62aa5

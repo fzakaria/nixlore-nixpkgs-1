@@ -1,42 +1,58 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] routedns: 0.1.20 -> 0.1.51
-Date: Sat, 04 Nov 2023 19:12:13 +0000
-Message-ID: <265505@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] routedns: 0.1.20 -> 0.1.51
+Date: Sat, 04 Nov 2023 19:12:14 +0000
+Message-ID: <265505.patch.e999c6d9dd35@nixpkgs.nixlore.dev>
+In-Reply-To: <265505@nixpkgs.nixlore.dev>
+References: <265505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265505/commits/e999c6d9dd35d8022ed36c8a953573a562f69436
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/folbricht/routedns/compare/v0.1.20...v0.1.51
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265505
-base-commit: 079bc457643b7b2565d7dbcf9e3e9775433a348e
+ pkgs/tools/networking/routedns/default.nix | 6 +++---
+ pkgs/top-level/all-packages.nix            | 4 +---
+ 2 files changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/networking/routedns/default.nix b/pkgs/tools/networking/routedns/default.nix
+index 722063147e08..22a0a8266713 100644
+--- a/pkgs/tools/networking/routedns/default.nix
++++ b/pkgs/tools/networking/routedns/default.nix
+@@ -5,16 +5,16 @@
+ 
+ buildGoModule rec {
+   pname = "routedns";
+-  version = "0.1.20";
++  version = "0.1.51";
+ 
+   src = fetchFromGitHub {
+     owner = "folbricht";
+     repo = "routedns";
+     rev = "v${version}";
+-    hash = "sha256-whMSqGsZTr6tj9jbUzkNanR69xfmvXC257DsHooqlkE=";
++    hash = "sha256-9H/l6EAbrNwD2DnweBqjmcoaJEnTH9BdGn2x/ZC3us4=";
+   };
+ 
+-  vendorHash = "sha256-XqrV/eBpKzFgNSG9yoP8iqzIEifXEMOCCfPbHo3YKZw=";
++  vendorHash = "sha256-yOYeMYAXa1jok8QwGtYsvuUGgIXEjZGo6+FiDQkZwUU=";
+ 
+   subPackages = [ "./cmd/routedns" ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a6e9ae80df63..159a773e4d58 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -35480,9 +35480,7 @@ with pkgs;
+ 
+   robustirc-bridge = callPackage ../servers/irc/robustirc-bridge { };
+ 
+-  routedns = callPackage ../tools/networking/routedns {
+-    buildGoModule = buildGo119Module; # build fails with 1.20
+-  };
++  routedns = callPackage ../tools/networking/routedns { };
+ 
+   skrooge = libsForQt5.callPackage ../applications/office/skrooge { };
+ 

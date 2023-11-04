@@ -1,47 +1,130 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] stdenvAdapters.overrideSDK: special case the 10.12 Libsystem
-Date: Sat, 04 Nov 2023 05:55:08 +0000
-Message-ID: <265395.patch.98b8d3474bff@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/4]_abseil-cpp:_don=E2=80=99t_propagate_CoreFoundation?=
+Date: Sat, 04 Nov 2023 05:55:09 +0000
+Message-ID: <265395.patch.020240dc47ae@nixpkgs.nixlore.dev>
 In-Reply-To: <265395@nixpkgs.nixlore.dev>
 References: <265395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265395/commits/98b8d3474bffdf42b178fad2bc4f804f1227f118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265395/commits/020240dc47ae198b126b48fce07d9fe36ee5efcd
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The 10.12 Libsystem is not located as a sub-attribute of
-`darwin.apple_sdk_10_12`. This will be fixed as part of the SDK changes
-planned for post-23.11. In the meantime, special case it so the adapter
-can be used to change the deployment target.
+abseil-cpp builds with the default SDK, which can break dependent
+packages that require a different SDK version to build. Don’t propagate
+the CoreFoundation framework path and rely on nixpkgs to provide it
+instead. The line can’t be dropped because otherwise abseil-cpp will
+fail to build (due to missing symbols).
 ---
- pkgs/stdenv/adapters.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/abseil-cpp/202103.nix     |  4 ++++
+ pkgs/development/libraries/abseil-cpp/202111.nix     |  6 ++++++
+ pkgs/development/libraries/abseil-cpp/202206.nix     |  6 ++++++
+ pkgs/development/libraries/abseil-cpp/202301.nix     |  6 ++++++
+ pkgs/development/libraries/abseil-cpp/202308.nix     |  6 ++++++
+ .../libraries/abseil-cpp/cmake-core-foundation.patch | 12 ++++++++++++
+ 6 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/libraries/abseil-cpp/cmake-core-foundation.patch
 
-diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
-index 977ef2eef9c7..a6a2736fec11 100644
---- a/pkgs/stdenv/adapters.nix
-+++ b/pkgs/stdenv/adapters.nix
-@@ -262,6 +262,9 @@ rec {
-       ) darwinMinVersion darwinSdkVersion;
+diff --git a/pkgs/development/libraries/abseil-cpp/202103.nix b/pkgs/development/libraries/abseil-cpp/202103.nix
+index 712f89e383ff..59294496f80a 100644
+--- a/pkgs/development/libraries/abseil-cpp/202103.nix
++++ b/pkgs/development/libraries/abseil-cpp/202103.nix
+@@ -39,6 +39,10 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/abseil/abseil-cpp/commit/808bc202fc13e85a7948db0d7fb58f0f051200b1.patch";
+       sha256 = "sha256-ayY/aV/xWOdEyFSDqV7B5WDGvZ0ASr/aeBeYwP5RZVc=";
+     })
++  ] ++ lib.optionals stdenv.isDarwin [
++    # Don’t propagate the path to CoreFoundation. Otherwise, it’s impossible to build packages
++    # that require a different SDK other than the default one.
++    ./cmake-core-foundation.patch
+   ];
  
-       sdk = pkgs.darwin."apple_sdk_${lib.replaceStrings [ "." ] [ "_" ] darwinSdkVersion}";
-+      # TODO: Make this unconditional after #229210 has been merged,
-+      # and the 10.12 SDK is updated to follow the new structure.
-+      Libsystem = if darwinSdkVersion == "10.12" then pkgs.darwin.Libsystem else sdk.Libsystem;
+   cmakeFlags = [
+diff --git a/pkgs/development/libraries/abseil-cpp/202111.nix b/pkgs/development/libraries/abseil-cpp/202111.nix
+index d40ca0bd4ab2..0c1a173eca44 100644
+--- a/pkgs/development/libraries/abseil-cpp/202111.nix
++++ b/pkgs/development/libraries/abseil-cpp/202111.nix
+@@ -18,6 +18,12 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-sSXT6D4JSrk3dA7kVaxfKkzOMBpqXQb0WbMYWG+nGwk=";
+   };
  
-       replacePropagatedFrameworks = pkg:
-         let
-@@ -349,8 +352,8 @@ rec {
-         // lib.genAttrs atBuildInputs (input: map mapRuntimeToSDK (args."${input}" or [ ]));
++  patches = lib.optionals stdenv.isDarwin [
++    # Don’t propagate the path to CoreFoundation. Otherwise, it’s impossible to build packages
++    # that require a different SDK other than the default one.
++    ./cmake-core-foundation.patch
++  ];
++
+   cmakeFlags = [
+     "-DBUILD_SHARED_LIBS=${if static then "OFF" else "ON"}"
+   ] ++ lib.optionals (cxxStandard != null) [
+diff --git a/pkgs/development/libraries/abseil-cpp/202206.nix b/pkgs/development/libraries/abseil-cpp/202206.nix
+index 7ca25f414040..a605be3c05ed 100644
+--- a/pkgs/development/libraries/abseil-cpp/202206.nix
++++ b/pkgs/development/libraries/abseil-cpp/202206.nix
+@@ -18,6 +18,12 @@ stdenv.mkDerivation rec {
+     hash = "sha256-Od1FZOOWEXVQsnZBwGjDIExi6LdYtomyL0STR44SsG8=";
+   };
  
-       mkCC = cc: cc.override {
--        bintools = cc.bintools.override { libc = sdk.Libsystem; };
--        libc = sdk.Libsystem;
-+        bintools = cc.bintools.override { libc = Libsystem; };
-+        libc = Libsystem;
-       };
-     in
-     # TODO: make this work across all input types and not just propagatedBuildInputs
++  patches = lib.optionals stdenv.isDarwin [
++    # Don’t propagate the path to CoreFoundation. Otherwise, it’s impossible to build packages
++    # that require a different SDK other than the default one.
++    ./cmake-core-foundation.patch
++  ];
++
+   cmakeFlags = [
+     "-DBUILD_SHARED_LIBS=${if static then "OFF" else "ON"}"
+   ] ++ lib.optionals (cxxStandard != null) [
+diff --git a/pkgs/development/libraries/abseil-cpp/202301.nix b/pkgs/development/libraries/abseil-cpp/202301.nix
+index da5f1fc029e1..4676264c26d7 100644
+--- a/pkgs/development/libraries/abseil-cpp/202301.nix
++++ b/pkgs/development/libraries/abseil-cpp/202301.nix
+@@ -18,6 +18,12 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-PLoI7ix+reUqkZ947kWzls8lujYqWXk9A9a55UcfahI=";
+   };
+ 
++  patches = lib.optionals stdenv.isDarwin [
++    # Don’t propagate the path to CoreFoundation. Otherwise, it’s impossible to build packages
++    # that require a different SDK other than the default one.
++    ./cmake-core-foundation.patch
++  ];
++
+   cmakeFlags = [
+     "-DABSL_BUILD_TEST_HELPERS=ON"
+     "-DABSL_USE_EXTERNAL_GOOGLETEST=ON"
+diff --git a/pkgs/development/libraries/abseil-cpp/202308.nix b/pkgs/development/libraries/abseil-cpp/202308.nix
+index 7ec0ac8a775f..78651024ab5d 100644
+--- a/pkgs/development/libraries/abseil-cpp/202308.nix
++++ b/pkgs/development/libraries/abseil-cpp/202308.nix
+@@ -18,6 +18,12 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-uNGrTNg5G5xFGtc+BSWE389x0tQ/KxJQLHfebNWas/k=";
+   };
+ 
++  patches = lib.optionals stdenv.isDarwin [
++    # Don’t propagate the path to CoreFoundation. Otherwise, it’s impossible to build packages
++    # that require a different SDK other than the default one.
++    ./cmake-core-foundation.patch
++  ];
++
+   cmakeFlags = [
+     "-DABSL_BUILD_TEST_HELPERS=ON"
+     "-DABSL_USE_EXTERNAL_GOOGLETEST=ON"
+diff --git a/pkgs/development/libraries/abseil-cpp/cmake-core-foundation.patch b/pkgs/development/libraries/abseil-cpp/cmake-core-foundation.patch
+new file mode 100644
+index 000000000000..61b57456b3fc
+--- /dev/null
++++ b/pkgs/development/libraries/abseil-cpp/cmake-core-foundation.patch
+@@ -0,0 +1,12 @@
++diff -ur a/absl/time/CMakeLists.txt b/absl/time/CMakeLists.txt
++--- a/absl/time/CMakeLists.txt	1969-12-31 19:00:01.000000000 -0500
+++++ b/absl/time/CMakeLists.txt	2023-10-30 21:50:32.639061785 -0400
++@@ -55,7 +55,7 @@
++ )
++ 
++ if(APPLE)
++-  find_library(CoreFoundation CoreFoundation)
+++  set(CoreFoundation "-framework CoreFoundation")
++ endif()
++ 
++ absl_cc_library(

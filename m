@@ -1,38 +1,41 @@
-From: "Markus Lohmayer" <markus.lohmayer@gmail.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] tmuxPlugins.tilish: unstable-2020-08-12 -> unstable-2023-09-20
-Date: Sat, 04 Nov 2023 05:37:40 +0000
-Message-ID: <265392.patch.8fa769d8fcf6@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] python311Packages.timm: 0.9.8 -> 0.9.9
+Date: Sat, 04 Nov 2023 05:37:41 +0000
+Message-ID: <265392.patch.9b5fafd3171a@nixpkgs.nixlore.dev>
 In-Reply-To: <265392@nixpkgs.nixlore.dev>
 References: <265392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265392/commits/8fa769d8fcf65ac0603dde686b1398b8008d9244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265392/commits/9b5fafd3171aa49c1746ff491e39a14029589e09
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/huggingface/pytorch-image-models/releases/tag/v0.9.9
 ---
- pkgs/misc/tmux-plugins/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/timm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-index bab1b1335d17..d17cbe7c33e5 100644
---- a/pkgs/misc/tmux-plugins/default.nix
-+++ b/pkgs/misc/tmux-plugins/default.nix
-@@ -580,12 +580,12 @@ in rec {
+diff --git a/pkgs/development/python-modules/timm/default.nix b/pkgs/development/python-modules/timm/default.nix
+index 615d2a76d058..ada6db7af867 100644
+--- a/pkgs/development/python-modules/timm/default.nix
++++ b/pkgs/development/python-modules/timm/default.nix
+@@ -14,7 +14,7 @@
  
-   tilish = mkTmuxPlugin {
-     pluginName = "tilish";
--    version = "2020-08-12";
-+    version = "unstable-2023-09-20";
-     src = fetchFromGitHub {
-       owner = "jabirali";
-       repo = "tmux-tilish";
--      rev = "73d2404cdc0ef6bd7fbc8982edae0b0e2a4dd860";
--      sha256 = "1x58h3bg9d69j40fh8rcjpxvg0i6j04pj8p3jk57l3cghxis5j05";
-+      rev = "22f7920837d827dc6cb31143ea916afa677c24c1";
-+      sha256 = "wP3c+p/DM6ve7GUhi0QEzggct7NS4XUa78sVQFSKrfo=";
-     };
+ buildPythonPackage rec {
+   pname = "timm";
+-  version = "0.9.8";
++  version = "0.9.9";
+   format = "setuptools";
  
-     meta = with lib; {
+   disabled = pythonOlder "3.7";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "huggingface";
+     repo = "pytorch-image-models";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-NB4uj9gB6QGxhnQMoYXN16T8v/o8IZuRMnN7pDXmaj4=";
++    hash = "sha256-mJzKDRc7husSpunlu12gnx9WErI6oEcEyCtrpkKbPBs=";
+   };
+ 
+   propagatedBuildInputs = [

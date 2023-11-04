@@ -1,56 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "YorikSar" <YorikSar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python311Packages.bip-utils: remove postPatch section
-Date: Sat, 04 Nov 2023 07:46:46 +0000
-Message-ID: <265402.patch.81c1fea9d556@nixpkgs.nixlore.dev>
-In-Reply-To: <265402@nixpkgs.nixlore.dev>
-References: <265402@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dark-mode-notify: add meta.mainProgram
+Date: Sat, 04 Nov 2023 07:51:35 +0000
+Message-ID: <265403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265402/commits/81c1fea9d556684d62a61a8b585e7468cd29e7d0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265403
+X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/bip-utils/default.nix          | 15 +++++----------
- 1 file changed, 5 insertions(+), 10 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/bip-utils/default.nix b/pkgs/development/python-modules/bip-utils/default.nix
-index 829bb082784d..1608ecdf89f1 100644
---- a/pkgs/development/python-modules/bip-utils/default.nix
-+++ b/pkgs/development/python-modules/bip-utils/default.nix
-@@ -1,16 +1,16 @@
- { lib
- , buildPythonPackage
--, fetchFromGitHub
--, pythonOlder
--, ecdsa
-+, cbor2
- , coincurve
--, pynacl
- , crcmod
-+, ecdsa
- , ed25519-blake2b
-+, fetchFromGitHub
- , py-sr25519-bindings
--, cbor2
- , pycryptodome
-+, pynacl
- , pytestCheckHook
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-@@ -27,11 +27,6 @@ buildPythonPackage rec {
-     hash = "sha256-FW3ni7kPB0VeVK/uWjDEeWgilP9dNiuvSaboUpG5DLo=";
-   };
- 
--  postPatch = ''
--    substituteInPlace requirements.txt \
--      --replace "coincurve>=15.0.1,<18.0.0" "coincurve"
--  '';
--
-   propagatedBuildInputs = [
-     ecdsa
-     cbor2
+Add `meta.mainProgram` to make `lib.getExe` happy. Also move to `pkgs/by-name`.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265403
+base-commit: c423f8f656196f9b955f506ce91199e24b180bfa

@@ -1,37 +1,53 @@
 From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/57] blahtexml: replace texlive.combined.scheme-full with texliveFull
-Date: Sat, 04 Nov 2023 20:08:53 +0000
-Message-ID: <265514.patch.9ae3cdf7e770@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/57] bluespec: replace texlive.combined.scheme-full with texliveFull
+Date: Sat, 04 Nov 2023 20:08:54 +0000
+Message-ID: <265514.patch.1429e5b57ee0@nixpkgs.nixlore.dev>
 In-Reply-To: <265514@nixpkgs.nixlore.dev>
 References: <265514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265514/commits/9ae3cdf7e77088c25f9ecaf59a22e90695bb703d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265514/commits/1429e5b57ee023b5e62463932c12c9c3e70f9873
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/typesetting/tex/blahtexml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/bluespec/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix                 | 1 -
+ 2 files changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/typesetting/tex/blahtexml/default.nix b/pkgs/tools/typesetting/tex/blahtexml/default.nix
-index c71e983c5633..ce071c7006f2 100644
---- a/pkgs/tools/typesetting/tex/blahtexml/default.nix
-+++ b/pkgs/tools/typesetting/tex/blahtexml/default.nix
-@@ -1,4 +1,4 @@
--{ fetchFromGitHub, lib, stdenv, libiconv, texlive, xercesc }:
-+{ fetchFromGitHub, lib, stdenv, libiconv, texliveFull, xercesc }:
+diff --git a/pkgs/development/compilers/bluespec/default.nix b/pkgs/development/compilers/bluespec/default.nix
+index 6637b769dd65..6776ad1ee673 100644
+--- a/pkgs/development/compilers/bluespec/default.nix
++++ b/pkgs/development/compilers/bluespec/default.nix
+@@ -19,7 +19,7 @@
+ , gmp-static
+ , verilog
+ , asciidoctor
+-, tex
++, texliveFull
+ , which
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "blahtexml";
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+@@ -88,7 +88,7 @@ in stdenv.mkDerivation rec {
+     ghcWithPackages
+     perl
+     pkg-config
+-    tex
++    texliveFull
+   ];
  
-   outputs = [ "out" "doc" ];
+   makeFlags = [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3cd4dd70a74e..861351634f36 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15594,7 +15594,6 @@ with pkgs;
  
--  nativeBuildInputs = [ texlive.combined.scheme-full ]; # scheme-full needed for ucs package
-+  nativeBuildInputs = [ texliveFull ]; # scheme-full needed for ucs package
-   buildInputs = [ xercesc ] ++ lib.optionals stdenv.isDarwin [ libiconv ];
+   bluespec = callPackage ../development/compilers/bluespec {
+     gmp-static = gmp.override { withStatic = true; };
+-    tex = texlive.combined.scheme-full;
+   };
  
-   buildFlags =
+   bun = callPackage ../development/web/bun { };

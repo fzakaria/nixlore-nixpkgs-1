@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gato: init at 1.5
-Date: Sat, 04 Nov 2023 21:11:18 +0000
-Message-ID: <265520.c1793555919@nixpkgs.nixlore.dev>
-In-Reply-To: <265520@nixpkgs.nixlore.dev>
-References: <265520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {,ungoogled-}chromium,chromedriver: 118.0.5993.117/70 -> 119.0.6045.105
+Date: Sat, 04 Nov 2023 21:11:21 +0000
+Message-ID: <265263.merged.1699132281@nixpkgs.nixlore.dev>
+In-Reply-To: <265263@nixpkgs.nixlore.dev>
+References: <265263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265520#issuecomment-1793555919
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265263
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 265520` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- gato
-- gato.dist
+Merged into master as bea389de37abfab60ccb212caaaa6e428be5403b.

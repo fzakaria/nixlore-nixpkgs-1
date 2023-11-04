@@ -1,21 +1,25 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] closureInfo: handle empty path set explicitly
-Date: Sat, 04 Nov 2023 12:26:38 +0000
-Message-ID: <265414.r1713754438@nixpkgs.nixlore.dev>
-In-Reply-To: <265414@nixpkgs.nixlore.dev>
-References: <265414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mecab-nodic,mecab,python3Package.uamqp,source-highlight: fix build with clang 16
+Date: Sat, 04 Nov 2023 12:26:46 +0000
+Message-ID: <265344.rc1382382999@nixpkgs.nixlore.dev>
+In-Reply-To: <265344.rc1382368815@nixpkgs.nixlore.dev>
+References: <265344@nixpkgs.nixlore.dev> <265344.rc1382368815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265414#pullrequestreview-1713754438
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265344#discussion_r1382382999
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/text/mecab/default.nix b/pkgs/tools/text/mecab/default.nix
+> @@ -6,6 +6,10 @@ in
+>  stdenv.mkDerivation (finalAttrs: ((mecab-base finalAttrs) // {
+>    pname = "mecab";
+>  
+> +  # mecab uses several features that have been removed in C++17.
+> +  # Force the language mode to C++14, so that it can compile with clang 16.
+> +  makeFlags = [ "CXXFLAGS=-std=c++14" ];
+> +
 
-After chatting in private with Linus we identified the issue: my patch dropped the builder instead of a `buildCommand` where stdenv is sourced. This also means that there's a `set -o pipefail` (the problematic command is the one for `$out/registration`) that makes the `jq|head` fail loud there.
-
-That means the the solution in here is correct. THere's one comment (and the explanation in the commit should also be updated) then this is good to go.
-
-That said, I think the Nix behavior is correct here: `closure: []` exists in `.attrs.json` which seems correct to me.
+I’ve moved `makeFlags` to `base.nix` and pushed an updated PR.

@@ -1,15 +1,18 @@
-From: "Deep-Six" <Deep-Six@users.noreply.github.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'NixOS:master' into Deep-Six-patch-1
-Date: Sat, 04 Nov 2023 06:32:20 +0000
-Message-ID: <265398.patch.2e8547b43f43@nixpkgs.nixlore.dev>
-In-Reply-To: <265398@nixpkgs.nixlore.dev>
-References: <265398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hwdata: 0.375 -> 0.376
+Date: Sat, 04 Nov 2023 06:46:25 +0000
+Message-ID: <265382.r1713716801@nixpkgs.nixlore.dev>
+In-Reply-To: <265382@nixpkgs.nixlore.dev>
+References: <265382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265398/commits/2e8547b43f432c858231c11e0d62c45c5c2a8804
-X-GitHub-Login: Deep-Six
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265382#pullrequestreview-1713716801
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 2e8547b43f432c858231c11e0d62c45c5c2a8804 is a merge and has no patch of its own.]
+Changes requested.
+
+This package doesn't put any thing into `$out`, meaning this package isnt usable.
+You should write the phases to properly build this package

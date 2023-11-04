@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kernel: correct kernelPatches.extraConfig documentation
-Date: Sat, 04 Nov 2023 02:50:28 +0000
-Message-ID: <262595.c1793314438@nixpkgs.nixlore.dev>
-In-Reply-To: <262595@nixpkgs.nixlore.dev>
-References: <262595@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: `gcc` fails to compile on linux when nixpkgs is configured to cross-compile back to the same system and `libcCross` does not contain `passthru.libgcc`
+Date: Sat, 04 Nov 2023 05:58:24 +0000
+Message-ID: <263040.closed.1699077504@nixpkgs.nixlore.dev>
+In-Reply-To: <263040@nixpkgs.nixlore.dev>
+References: <263040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262595#issuecomment-1793314438
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263040
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2869
+Closed.

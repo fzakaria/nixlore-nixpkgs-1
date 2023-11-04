@@ -1,44 +1,36 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pinegrow: 7.05.2 -> 7.8
-Date: Sat, 04 Nov 2023 10:23:14 +0000
-Message-ID: <265427@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pinegrow: 7.05.2 -> 7.8
+Date: Sat, 04 Nov 2023 10:23:15 +0000
+Message-ID: <265427.patch.a434c9f37e65@nixpkgs.nixlore.dev>
+In-Reply-To: <265427@nixpkgs.nixlore.dev>
+References: <265427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265427/commits/a434c9f37e6517791ff21cd2716d87ad78c7204c
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update to current version. [Release Notes](https://pinegrow.com/release_notes/pinegrow-web-editor-7-8/)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Please note: I don't have a pinegrow7 license and therefore can only check, if the app starts.
-
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265427
-base-commit: 47ab3596a7163c69d642235da3d88f9fbe95df03
+ pkgs/applications/editors/pinegrow/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/pinegrow/default.nix b/pkgs/applications/editors/pinegrow/default.nix
+index 446b73dc50c8..b4555bc89878 100644
+--- a/pkgs/applications/editors/pinegrow/default.nix
++++ b/pkgs/applications/editors/pinegrow/default.nix
+@@ -24,10 +24,10 @@ let
+       };
+     };
+     "7" = {
+-      version = "7.05.2";
++      version = "7.8";
+       src = fetchurl {
+         url = "https://github.com/Pinegrow/PinegrowReleases/releases/download/pg${builtins.substring 0 4 (versions."7".version)}/PinegrowLinux64.${versions."7".version}.zip";
+-        hash = "sha256-Cvy4JwnQHMp7K0mKtIH8lk1bZ9hwa8nvtmimBK0UAf8=";
++        hash = "sha256-tYQfPfzKRwClNwgSoJfMwG3LHhi3O/iFuuwIVHS8OXk=";
+       };
+     };
+   };

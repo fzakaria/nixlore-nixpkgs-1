@@ -1,21 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.05] python310Packages.urllib3: 1.26.14 -> 1.26.18
-Date: Sat, 04 Nov 2023 18:06:06 +0000
-Message-ID: <264914.r1713832306@nixpkgs.nixlore.dev>
-In-Reply-To: <264914@nixpkgs.nixlore.dev>
-References: <264914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aiounifi: 63 -> 64
+Date: Sat, 04 Nov 2023 18:59:17 +0000
+Message-ID: <264853.c1793525481@nixpkgs.nixlore.dev>
+In-Reply-To: <264853@nixpkgs.nixlore.dev>
+References: <264853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264914#pullrequestreview-1713832306
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264853#issuecomment-1793525481
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Needed 65 for 2023.11.1. Did the bump myself.
 
-Cherry-picked to release-23.05 for testing, Tests from #234410 reveal no new failures on nixos x86_64. 
-
-On macos 10.15 they get as far as building `curio` which has never built successfully on my system anyway :shrug:
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Edit: msater already was on 64.

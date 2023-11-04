@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdal: 3.7.2 -> 3.7.3
-Date: Sat, 04 Nov 2023 23:08:16 +0000
-Message-ID: <265498.r1713881062@nixpkgs.nixlore.dev>
-In-Reply-To: <265498@nixpkgs.nixlore.dev>
-References: <265498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] [DONTMERGE] PR to demonstrate qutebrowser cross compile
+Date: Sat, 04 Nov 2023 23:09:50 +0000
+Message-ID: <265401.c1793576821@nixpkgs.nixlore.dev>
+In-Reply-To: <265401@nixpkgs.nixlore.dev>
+References: <265401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265498#pullrequestreview-1713881062
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265401#issuecomment-1793576821
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This works at d201256
 
-Fix commit message.
+- pkgsCross.aarch64-multiplatform.qt5.qutebrowser on x86_64-linux — [**Success**](https://github.com/NixOS/nixpkgs/pull/265401/checks?check_run_id=18368468301)

@@ -1,59 +1,42 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt6.qtbase: ignore hook propagated from buildPlatform
-Date: Sat, 04 Nov 2023 21:28:34 +0000
-Message-ID: <265525.patch.643ef9e38eeb@nixpkgs.nixlore.dev>
-In-Reply-To: <265525@nixpkgs.nixlore.dev>
-References: <265525@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: change readded `overrideScope'`'s to `overrideScope`
+Date: Sat, 04 Nov 2023 21:29:09 +0000
+Message-ID: <265526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265525/commits/643ef9e38eeb58c6d1da80c8a435cf5eec8fc64a
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265526
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the same change as
+`overrideScope'` has been renamed to `overrideScope`
 
-- https://github.com/NixOS/nixpkgs/pull/264964
+## Description of changes
 
-but for qt6 instead of qt5.
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../libraries/qt-6/hooks/qtbase-setup-hook.sh          | 10 ++++++++++
- pkgs/development/libraries/qt-6/modules/qtbase.nix     |  6 ++++++
- 2 files changed, 16 insertions(+)
-
-diff --git a/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh b/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh
-index 9bc68e6cd3d6..9f1bba4e63d2 100644
---- a/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh
-+++ b/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh
-@@ -1,3 +1,13 @@
-+if [[ "x$stdenv" != "x@qtbase_stdenv@" ]]; then
-+  echo "skipping qtbase-setup-hook.sh because of mismatch:"
-+  echo "  stdenv of current derivation: $stdenv"
-+  echo "  stdenv of qtbase.dev dependency: @qtbase_stdenv@"
-+  echo "    qtbase = @dev@"
-+  return
-+fi
-+
-+echo "running qtbase-setup-hook.sh with hostOffset=$hostOffset targetOffset=$targetOffset: @out@"
-+
- if [[ -n "${__nix_qtbase-}" ]]; then
-     # Throw an error if a different version of Qt was already set up.
-     if [[ "$__nix_qtbase" != "@out@" ]]; then
-diff --git a/pkgs/development/libraries/qt-6/modules/qtbase.nix b/pkgs/development/libraries/qt-6/modules/qtbase.nix
-index c0a20503e64c..912d8ff53116 100644
---- a/pkgs/development/libraries/qt-6/modules/qtbase.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtbase.nix
-@@ -201,6 +201,12 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
-+  env = lib.optionalAttrs (stdenv.buildPlatform != stdenv.hostPlatform) {
-+    QT_HOST_PATH = "${pkgsBuildHost.qt6Packages.qtbase}";
-+  } // {
-+    qtbase_stdenv = stdenv.outPath;
-+  };
-+
-   inherit patches;
- 
-   # https://bugreports.qt.io/browse/QTBUG-97568
+GitHub: https://github.com/NixOS/nixpkgs/pull/265526
+base-commit: bea389de37abfab60ccb212caaaa6e428be5403b

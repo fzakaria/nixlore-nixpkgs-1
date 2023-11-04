@@ -1,36 +1,44 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] bruno: 0.27.0 -> 0.27.2
-Date: Sat, 04 Nov 2023 05:37:11 +0000
-Message-ID: <265392.patch.9f7a139f10e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] frugal: 3.17.2 -> 3.17.5
+Date: Sat, 04 Nov 2023 05:37:12 +0000
+Message-ID: <265392.patch.bb47d624e01d@nixpkgs.nixlore.dev>
 In-Reply-To: <265392@nixpkgs.nixlore.dev>
 References: <265392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265392/commits/9f7a139f10e9b8e5bed0ac7bf9ab78b07619bcfb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265392/commits/bb47d624e01d90db20b163140e2bf1d8fcd16ea8
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/br/bruno/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/frugal/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/br/bruno/package.nix b/pkgs/by-name/br/bruno/package.nix
-index b058449ea224..e8667bc468ab 100644
---- a/pkgs/by-name/br/bruno/package.nix
-+++ b/pkgs/by-name/br/bruno/package.nix
-@@ -15,11 +15,11 @@
+diff --git a/pkgs/development/tools/frugal/default.nix b/pkgs/development/tools/frugal/default.nix
+index 4ce0ab171898..e1836b92051c 100644
+--- a/pkgs/development/tools/frugal/default.nix
++++ b/pkgs/development/tools/frugal/default.nix
+@@ -2,18 +2,18 @@
  
- stdenv.mkDerivation rec {
-   pname = "bruno";
--  version = "0.27.0";
-+  version = "0.27.2";
+ buildGoModule rec {
+   pname = "frugal";
+-  version = "3.17.2";
++  version = "3.17.5";
  
-   src = fetchurl {
-     url = "https://github.com/usebruno/bruno/releases/download/v${version}/bruno_${version}_amd64_linux.deb";
--    hash = "sha256-57Cbp/+3rNq/bhUItPuN6ZIjSd8IzmJsn9FNm89khiE=";
-+    hash = "sha256-FhlwwdX845Say6I/g9HYRTexh94DXhc/K9jmqFiHwVY=";
+   src = fetchFromGitHub {
+     owner = "Workiva";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-7+8wjWxePU3OrIf9SLYzu6jAaaeB3MUzZ/H6tdFn3ts=";
++    sha256 = "sha256-NkzlhxlQISqFmYeO7LttwMWhvL7YblrWREkvnKrpTuA=";
    };
  
-   nativeBuildInputs = [ autoPatchelfHook dpkg wrapGAppsHook ];
+   subPackages = [ "." ];
+ 
+-  vendorHash = "sha256-vES8WGaurEW5X9PX+ILN4XUGoSEtayq7UAes+1URKzg=";
++  vendorHash = "sha256-iZl5DWZYecXCirJumnidgEWrqfaz+fvM3udOWOC6Upk=";
+ 
+   meta = with lib; {
+     description = "Thrift improved";

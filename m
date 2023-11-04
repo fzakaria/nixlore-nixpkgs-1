@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.boto3-stubs: 1.28.64 -> 1.28.78
-Date: Sat, 04 Nov 2023 09:14:57 +0000
-Message-ID: <265408.merged.1699089297@nixpkgs.nixlore.dev>
-In-Reply-To: <265408@nixpkgs.nixlore.dev>
-References: <265408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnspec: 9.5.0 -> 9.5.1
+Date: Sat, 04 Nov 2023 09:16:43 +0000
+Message-ID: <265322.merged.1699089403@nixpkgs.nixlore.dev>
+In-Reply-To: <265322@nixpkgs.nixlore.dev>
+References: <265322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265322
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af9c1560a1001d6ca50d76519901765730769328.
+Merged into master as 920cb984a29985ca165a1e93f3e821fea2422d1a.

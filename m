@@ -1,54 +1,42 @@
-From: "EdenEast" <edenofest@gmail.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] tuxmux: 0.1.0 -> 0.1.1
-Date: Sat, 04 Nov 2023 05:37:55 +0000
-Message-ID: <265392.patch.189cee64c99f@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] numbat: 1.6.3 -> 1.7.0
+Date: Sat, 04 Nov 2023 05:37:56 +0000
+Message-ID: <265392.patch.472037c2bbe3@nixpkgs.nixlore.dev>
 In-Reply-To: <265392@nixpkgs.nixlore.dev>
 References: <265392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265392/commits/189cee64c99ff979faea6d52771a6524b4eb879b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265392/commits/472037c2bbe34e67710964a3fb13c678fc90c484
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tu/tuxmux/package.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ pkgs/by-name/nu/numbat/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/tu/tuxmux/package.nix b/pkgs/by-name/tu/tuxmux/package.nix
-index 9714c63696ab..b5c7eaf0c7b4 100644
---- a/pkgs/by-name/tu/tuxmux/package.nix
-+++ b/pkgs/by-name/tu/tuxmux/package.nix
-@@ -2,26 +2,25 @@
- , stdenv
- , fetchFromGitHub
- , rustPlatform
--, openssl
-+, libiconv
- , pkg-config
- , installShellFiles
--, darwin
- }:
+diff --git a/pkgs/by-name/nu/numbat/package.nix b/pkgs/by-name/nu/numbat/package.nix
+index f3b47f0c581c..919d28bdbe89 100644
+--- a/pkgs/by-name/nu/numbat/package.nix
++++ b/pkgs/by-name/nu/numbat/package.nix
+@@ -7,16 +7,16 @@
  
  rustPlatform.buildRustPackage rec {
-   pname = "tuxmux";
--  version = "0.1.0";
-+  version = "0.1.1";
+   pname = "numbat";
+-  version = "1.6.3";
++  version = "1.7.0";
  
    src = fetchFromGitHub {
-     owner = "edeneast";
-     repo = pname;
+     owner = "sharkdp";
+     repo = "numbat";
      rev = "v${version}";
--    hash = "sha256-QySDC/aEU9Fo0UbRUNvgBQLfESYzENGfS8Tl/ycn1YY=";
-+    hash = "sha256-BZ1Vo1NIpzUBGyvd/UbxLaFbrLzoaP8kn/8GoAYBmlo=";
+-    hash = "sha256-r6uPe2NL+6r/fKjf0C/5DLdB5YP3SIo8g8EsDxKP/3g=";
++    hash = "sha256-KX/V1cVZoPtkP/ehnvcTeaQavHlHP6NJ7g+FbOaYKC4=";
    };
  
--  cargoHash = "sha256-MlLTaN+KMeF0A1hh0oujLYWqjwrbmoNzoRoXjeCUf7I=";
-+  cargoHash = "sha256-HIYQPHLMhQtpCIkl5EzjJGHXzBtw7mY85l5bqapw3rg=";
+-  cargoHash = "sha256-MPqJjCfIwgK8QigWQYfWAYlg9RNMzF4x+0SprS0raKY=";
++  cargoHash = "sha256-skCvIMz50GqveyawVHicpEqMknvZuYNvp1u+gW4wG8A=";
  
--  buildInputs = [ openssl ] ++ (lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Security ]);
-+  buildInputs = [ libiconv ];
-   nativeBuildInputs = [ pkg-config installShellFiles ];
- 
-   postInstall = ''
+   buildInputs = lib.optionals stdenv.isDarwin [
+     darwin.apple_sdk.frameworks.Security

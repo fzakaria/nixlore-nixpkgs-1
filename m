@@ -1,26 +1,210 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.stdlibs: 2022.10.9 -> 2023.11.2
-Date: Sat, 04 Nov 2023 10:18:35 +0000
-Message-ID: <265325.rc1382368359@nixpkgs.nixlore.dev>
-In-Reply-To: <265325.rc1382319601@nixpkgs.nixlore.dev>
-References: <265325@nixpkgs.nixlore.dev> <265325.rc1382319601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.molten-nvim: init at 2023-10-21
+Date: Sat, 04 Nov 2023 10:19:09 +0000
+Message-ID: <265423.c1793404278@nixpkgs.nixlore.dev>
+In-Reply-To: <265423@nixpkgs.nixlore.dev>
+References: <265423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265325#discussion_r1382368359
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265423#issuecomment-1793404278
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/stdlibs/default.nix b/pkgs/development/python-modules/stdlibs/default.nix
-> @@ -7,7 +7,7 @@
->  
->  buildPythonPackage rec {
->    pname = "stdlibs";
-> -  version = "2022.10.9";
-> +  version = "2023.11.2";
->    format = "pyproject";
->  
->    disabled = pythonOlder "3.7";
+Result of `nixpkgs-review pr 265423` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks for checking.
+  192 packages built:
+
+- vimPlugins.Coqtail
+- vimPlugins.LazyVim
+- vimPlugins.LeaderF
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.aerial-nvim
+- vimPlugins.alpha-nvim
+- vimPlugins.ansible-vim
+- vimPlugins.aurora
+- vimPlugins.barbecue-nvim
+- vimPlugins.base46
+- vimPlugins.bufferline-nvim
+- vimPlugins.catppuccin-nvim
+- vimPlugins.cmp-clippy
+- vimPlugins.cmp-copilot
+- vimPlugins.cmp-dap
+- vimPlugins.cmp-dictionary
+- vimPlugins.cmp-digraphs
+- vimPlugins.cmp-fish
+- vimPlugins.cmp-fuzzy-buffer
+- vimPlugins.cmp-fuzzy-path
+- vimPlugins.cmp-git
+- vimPlugins.cmp-greek
+- vimPlugins.cmp-look
+- vimPlugins.cmp-neosnippet
+- vimPlugins.cmp-npm
+- vimPlugins.cmp-nvim-lsp-signature-help
+- vimPlugins.cmp-nvim-tags
+- vimPlugins.cmp-pandoc-nvim
+- vimPlugins.cmp-rg
+- vimPlugins.cmp-snippy
+- vimPlugins.cmp-tmux
+- vimPlugins.cmp-vim-lsp
+- vimPlugins.cmp-vimwiki-tags
+- vimPlugins.cmp-zsh
+- vimPlugins.codeium-vim
+- vimPlugins.completion-treesitter
+- vimPlugins.conform-nvim
+- vimPlugins.copilot-lua
+- vimPlugins.copilot-vim
+- vimPlugins.coq-thirdparty
+- vimPlugins.dracula-nvim
+- vimPlugins.dracula-vim
+- vimPlugins.dropbar-nvim
+- vimPlugins.edge
+- vimPlugins.efmls-configs-nvim
+- vimPlugins.everforest
+- vimPlugins.feline-nvim
+- vimPlugins.fzf-hoogle-vim
+- vimPlugins.fzf-lua
+- vimPlugins.fzf-vim
+- vimPlugins.gentoo-syntax
+- vimPlugins.gitsigns-nvim
+- vimPlugins.go-nvim
+- vimPlugins.gruvbox-material
+- vimPlugins.gv-vim
+- vimPlugins.hardtime-nvim
+- vimPlugins.hare-vim
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.hop-nvim
+- vimPlugins.hover-nvim
+- vimPlugins.image-nvim
+- vimPlugins.indent-blankline-nvim
+- vimPlugins.lazy-lsp-nvim
+- vimPlugins.lazy-nvim
+- vimPlugins.lean-nvim
+- vimPlugins.leap-ast-nvim
+- vimPlugins.lightline-bufferline
+- vimPlugins.lsp_lines-nvim
+- vimPlugins.lspsaga-nvim
+- vimPlugins.luasnip
+- vimPlugins.mason-lspconfig-nvim
+- vimPlugins.mason-nvim
+- vimPlugins.mason-tool-installer-nvim
+- vimPlugins.material-nvim
+- vimPlugins.mini-nvim
+- vimPlugins.mkdnflow-nvim
+- vimPlugins.modicator-nvim
+- vimPlugins.molten-nvim
+- vimPlugins.monokai-pro-nvim
+- vimPlugins.multicursors-nvim
+- vimPlugins.neo-tree-nvim
+- vimPlugins.neoconf-nvim
+- vimPlugins.neodev-nvim
+- vimPlugins.neoformat
+- vimPlugins.neogit
+- vimPlugins.neorg
+- vimPlugins.neorg-telescope
+- vimPlugins.neotest-dotnet
+- vimPlugins.neotest-haskell
+- vimPlugins.neotest-rspec
+- vimPlugins.nerdcommenter
+- vimPlugins.nerdtree
+- vimPlugins.nightfly
+- vimPlugins.no-neck-pain-nvim
+- vimPlugins.noice-nvim
+- vimPlugins.none-ls-nvim
+- vimPlugins.nvchad
+- vimPlugins.nvchad-ui
+- vimPlugins.nvim-base16
+- vimPlugins.nvim-cmp
+- vimPlugins.nvim-coverage
+- vimPlugins.nvim-dap
+- vimPlugins.nvim-dap-python
+- vimPlugins.nvim-jdtls
+- vimPlugins.nvim-lilypond-suite
+- vimPlugins.nvim-lint
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-metals
+- vimPlugins.nvim-navbuddy
+- vimPlugins.nvim-navic
+- vimPlugins.nvim-pqf
+- vimPlugins.nvim-spectre
+- vimPlugins.nvim-spider
+- vimPlugins.nvim-tree-lua
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-context
+- vimPlugins.nvim-treesitter-parsers.dart
+- vimPlugins.nvim-treesitter-parsers.forth
+- vimPlugins.nvim-treesitter-parsers.gitattributes
+- vimPlugins.nvim-treesitter-parsers.gleam
+- vimPlugins.nvim-treesitter-parsers.glsl
+- vimPlugins.nvim-treesitter-parsers.htmldjango
+- vimPlugins.nvim-treesitter-parsers.janet_simple
+- vimPlugins.nvim-treesitter-parsers.kotlin
+- vimPlugins.nvim-treesitter-parsers.liquidsoap
+- vimPlugins.nvim-treesitter-parsers.nim
+- vimPlugins.nvim-treesitter-parsers.nim_format_string
+- vimPlugins.nvim-treesitter-parsers.odin
+- vimPlugins.nvim-treesitter-parsers.perl
+- vimPlugins.nvim-treesitter-parsers.php
+- vimPlugins.nvim-treesitter-parsers.rego
+- vimPlugins.nvim-treesitter-parsers.sql
+- vimPlugins.nvim-treesitter-parsers.ssh_config
+- vimPlugins.nvim-treesitter-parsers.strace
+- vimPlugins.nvim-treesitter-parsers.t32
+- vimPlugins.nvim-treesitter-parsers.twig
+- vimPlugins.nvim-treesitter-parsers.typoscript
+- vimPlugins.nvim-treesitter-parsers.unison
+- vimPlugins.nvim-treesitter-parsers.wing
+- vimPlugins.nvim-treesitter-textobjects
+- vimPlugins.nvim-treesitter-textsubjects
+- vimPlugins.nvim-web-devicons
+- vimPlugins.octo-nvim
+- vimPlugins.oil-nvim
+- vimPlugins.onedarkpro-nvim
+- vimPlugins.onenord-nvim
+- vimPlugins.openingh-nvim
+- vimPlugins.orgmode
+- vimPlugins.otter-nvim
+- vimPlugins.overseer-nvim
+- vimPlugins.playground
+- vimPlugins.rainbow-delimiters-nvim
+- vimPlugins.refactoring-nvim
+- vimPlugins.rest-nvim
+- vimPlugins.rose-pine
+- vimPlugins.rustaceanvim
+- vimPlugins.scope-nvim
+- vimPlugins.sonokai
+- vimPlugins.ssr
+- vimPlugins.ssr-nvim
+- vimPlugins.telescope-manix
+- vimPlugins.tmux-nvim
+- vimPlugins.todo-comments-nvim
+- vimPlugins.tokyonight-nvim
+- vimPlugins.typescript-tools-nvim
+- vimPlugins.typst-vim
+- vimPlugins.undotree
+- vimPlugins.unison
+- vimPlugins.urlview-nvim
+- vimPlugins.vifm-vim
+- vimPlugins.vim-addon-manager
+- vimPlugins.vim-dadbod
+- vimPlugins.vim-dadbod-ui
+- vimPlugins.vim-fugitive
+- vimPlugins.vim-fzf-coauthorship
+- vimPlugins.vim-just
+- vimPlugins.vim-markdown
+- vimPlugins.vim-monokai-tasty
+- vimPlugins.vim-prosession
+- vimPlugins.vim-ruby
+- vimPlugins.vim-snippets
+- vimPlugins.vim-table-mode
+- vimPlugins.vim-test
+- vimPlugins.vim-themis
+- vimPlugins.vim-visual-multi
+- vimPlugins.vim-wakatime
+- vimPlugins.vim-zettel
+- vimPlugins.vim2nix
+- vimPlugins.vimtex
+- vimPlugins.vimwiki
+- vimPlugins.zenbones-nvim
+- vimPlugins.zk-nvim

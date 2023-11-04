@@ -1,15 +1,15 @@
-From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etcher: 1.18.12 -> 1.18.13
-Date: Sat, 04 Nov 2023 08:30:17 +0000
-Message-ID: <263729.c1793382319@nixpkgs.nixlore.dev>
-In-Reply-To: <263729@nixpkgs.nixlore.dev>
-References: <263729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix FreeCAD with Python 3.11
+Date: Sat, 04 Nov 2023 10:40:35 +0000
+Message-ID: <263599.merged.1699094435@nixpkgs.nixlore.dev>
+In-Reply-To: <263599@nixpkgs.nixlore.dev>
+References: <263599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263729#issuecomment-1793382319
-X-GitHub-Login: JesusMtnez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263599
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No luck on my side either, I even tried the appimage and it did fail too.
+Merged into master as 9d5d25bbfe8c0297ebe85324addcb5020ed1a454.

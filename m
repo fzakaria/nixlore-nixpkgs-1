@@ -1,27 +1,22 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] closureInfo: handle empty path set explicitly
-Date: Sat, 04 Nov 2023 16:18:11 +0000
-Message-ID: <265414.rc1382424692@nixpkgs.nixlore.dev>
-In-Reply-To: <265414.rc1382382726@nixpkgs.nixlore.dev>
-References: <265414@nixpkgs.nixlore.dev> <265414.rc1382382726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.spectral-cube: upgrade to the latest upstream and fix tests
+Date: Sat, 04 Nov 2023 16:25:18 +0000
+Message-ID: <265474.c1793488569@nixpkgs.nixlore.dev>
+In-Reply-To: <265474@nixpkgs.nixlore.dev>
+References: <265474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265414#discussion_r1382424692
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265474#issuecomment-1793488569
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/closure-info.nix b/pkgs/build-support/closure-info.nix
-> @@ -21,14 +21,22 @@ stdenv.mkDerivation {
-> [...]
-> 
->        mkdir $out
-> 
-> -      jq -r ".closure | map(.narSize) | add" < "$NIX_ATTRS_JSON_FILE" > $out/total-nar-size
-> -      jq -r '.closure | map([.path, .narHash, .narSize, "", (.references | length)] + .references) | add | map("\(.)\n") | add' < "$NIX_ATTRS_JSON_FILE" | head -n -1 > $out/registration
-> -      jq -r '.closure[].path' < "$NIX_ATTRS_JSON_FILE" > $out/store-paths
-> +      if [[ -n "$empty" ]]; then
-> +        echo 0 > $out/total-nar-size
+Result of `nixpkgs-review pr 265474` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I don't like this and we should ignore that particular behaviour imho. :D
+  4 packages built:
+
+- python310Packages.spectral-cube
+- python310Packages.spectral-cube.dist
+- python311Packages.spectral-cube
+- python311Packages.spectral-cube.dist

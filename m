@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-slim: 1.40.4 -> 1.40.5
-Date: Sun, 05 Nov 2023 11:58:22 +0000
-Message-ID: <264925.merged.1699185502@nixpkgs.nixlore.dev>
-In-Reply-To: <264925@nixpkgs.nixlore.dev>
-References: <264925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11: 530.41.03 -> 545.29.02
+Date: Sun, 05 Nov 2023 12:00:51 +0000
+Message-ID: <264614.c1793716798@nixpkgs.nixlore.dev>
+In-Reply-To: <264614@nixpkgs.nixlore.dev>
+References: <264614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264925
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264614#issuecomment-1793716798
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71b988df8c9bdc6c60a9c195924591424bc17491.
+There are reports on other distributions as well: https://forum.endeavouros.com/t/unable-to-change-brightness/47490
+
+@ICE-GB Could you check what `/dev/nvidia*` exist on your machine, since those other reports seem to use the broken udev rules.

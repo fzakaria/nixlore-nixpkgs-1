@@ -1,29 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] qt5: fix cross
-Date: Sun, 05 Nov 2023 05:53:38 +0000
-Message-ID: <264965.rc1382512308@nixpkgs.nixlore.dev>
-In-Reply-To: <264965.rc1382497028@nixpkgs.nixlore.dev>
-References: <264965@nixpkgs.nixlore.dev> <264965.rc1382497028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.django_3: 3.2.22 -> 3.2.23
+Date: Sun, 05 Nov 2023 07:18:15 +0000
+Message-ID: <264907.merged.1699168695@nixpkgs.nixlore.dev>
+In-Reply-To: <264907@nixpkgs.nixlore.dev>
+References: <264907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264965#discussion_r1382512308
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264907
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/modules/qtdeclarative.nix b/pkgs/development/libraries/qt-5/modules/qtdeclarative.nix
-> @@ -21,4 +23,10 @@ qtModule {
-> [...]
->      "bin/qmltestrunner"
->    ];
-> +  postFixup = lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
-> +    mv $dev/bin/qmlformat $bin/bin/qmlformat
-> +    mv $dev/bin/qmltyperegistrar $bin/bin/qmltyperegistrar
-> +    ln -s $bin/bin/qmlformat $dev/bin/qmlformat
-> +    ln -s $bin/bin/qmltyperegistrar $dev/bin/qmltyperegistrar
-> +  '';
-
-I was mistaken; it is not necessary anymore.  At one point in my development process it was, but it no longer is.
-
-- https://github.com/NixOS/nixpkgs/pull/265583
+Merged into staging-next as 330c1dba880c35c85c3fcae0f8e43ace8caf06fd.

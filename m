@@ -1,40 +1,36 @@
 From: "Adrian Pistol" <vifino@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3.pkgs.fx2: unstable-2023-09-20 -> 0.13
-Date: Sun, 05 Nov 2023 13:21:47 +0000
-Message-ID: <265651.patch.7929cc1089f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sdcc: 4.2.0 -> 4.4.0
+Date: Sun, 05 Nov 2023 13:21:48 +0000
+Message-ID: <265651.patch.62aca06db2d7@nixpkgs.nixlore.dev>
 In-Reply-To: <265651@nixpkgs.nixlore.dev>
 References: <265651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265651/commits/7929cc1089f70a04470510d2b6bc0b5a9b85c691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265651/commits/62aca06db2d7887022c7bc6c4ebe36aa0ab2faf6
 X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/fx2/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/sd/sdcc/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fx2/default.nix b/pkgs/development/python-modules/fx2/default.nix
-index f89334f8f60e..6991c3f4ab1b 100644
---- a/pkgs/development/python-modules/fx2/default.nix
-+++ b/pkgs/development/python-modules/fx2/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/by-name/sd/sdcc/package.nix b/pkgs/by-name/sd/sdcc/package.nix
+index eaac606fbdb7..e8c20ac045c3 100644
+--- a/pkgs/by-name/sd/sdcc/package.nix
++++ b/pkgs/by-name/sd/sdcc/package.nix
+@@ -18,11 +18,11 @@ assert lib.subtractLists [
+ ] excludePorts == [];
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sdcc";
+-  version = "4.2.0";
++  version = "4.4.0";
  
- buildPythonPackage rec {
-   pname = "fx2";
--  version = "unstable-2023-09-20";
-+  version = "0.13";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "whitequark";
-     repo = "libfx2";
--    rev = "73fa811818d56a86b82c12e07327946aeddd2b3e";
--    hash = "sha256-AGQPOVTdaUCUeVVNQTBmoNvz5CGxcBOK7+oL+X8AcIw=";
-+    rev = "v${version}";
-+    hash = "sha256-PtWxjT+97+EeNMN36zOT1+ost/w3lRRkaON3Cl3dpp4=";
+   src = fetchurl {
+     url = "mirror://sourceforge/sdcc/sdcc-src-${finalAttrs.version}.tar.bz2";
+-    hash = "sha256-tJuuHSO81gV6gsT/5WE/nNDLz9HpQOnYTEv+nfCowFM=";
++    hash = "sha256-rowSFl6xdoDf9EsyjYh5mWMGtyQe+jqDsuOy0veQanU=";
    };
  
-   nativeBuildInputs = [ sdcc ];
+   outputs = [ "out" "doc" "man" ];

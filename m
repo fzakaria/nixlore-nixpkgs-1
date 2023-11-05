@@ -1,36 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pylsqpack: 0.3.17 -> 0.3.18
-Date: Sun, 05 Nov 2023 14:32:18 +0000
-Message-ID: <265667.patch.5cd270ca59eb@nixpkgs.nixlore.dev>
-In-Reply-To: <265667@nixpkgs.nixlore.dev>
-References: <265667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.django-redis: ignore DeprecationWarning
+Date: Sun, 05 Nov 2023 14:37:33 +0000
+Message-ID: <265655.c1793755517@nixpkgs.nixlore.dev>
+In-Reply-To: <265655@nixpkgs.nixlore.dev>
+References: <265655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265667/commits/5cd270ca59eba198c49cf689e5f3ef68fb8b6de3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265655#issuecomment-1793755517
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pylsqpack/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 265655` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/pylsqpack/default.nix b/pkgs/development/python-modules/pylsqpack/default.nix
-index 3c2eba13d2b9..a59e88e4ebc2 100644
---- a/pkgs/development/python-modules/pylsqpack/default.nix
-+++ b/pkgs/development/python-modules/pylsqpack/default.nix
-@@ -6,11 +6,11 @@
- 
- buildPythonPackage rec {
-   pname = "pylsqpack";
--  version = "0.3.17";
-+  version = "0.3.18";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-LyB3jblW3H5LGop5ci1XpGUMRZl/tlwTUsv4XreqPOI=";
-+    hash = "sha256-Ra5V5yGHdQX01czUlZHWk1PypUioZz36+yUdOFs8CX8=";
-   };
- 
-   nativeCheckInputs = [ pytestCheckHook ];
+  6 packages marked as broken and skipped:
+
+- mailman-web
+- mailman-web.dist
+- python310Packages.django-q
+- python310Packages.django-q.dist
+- python311Packages.django-q
+- python311Packages.django-q.dist
+
+  8 packages built:
+
+- baserow
+- baserow.dist
+- netbox (netbox_3_6)
+- peering-manager
+- python310Packages.django-redis
+- python310Packages.django-redis.dist
+- python311Packages.django-redis
+- python311Packages.django-redis.dist

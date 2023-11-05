@@ -1,12 +1,12 @@
 From: "rollf" <rollf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] corretto{11,17,19}: init at 11.0.20.9.1/17.0.8.8.1/19.0.2.7.1
-Date: Sun, 05 Nov 2023 06:49:23 +0000
-Message-ID: <263736.rc1382517376@nixpkgs.nixlore.dev>
+Date: Sun, 05 Nov 2023 06:50:46 +0000
+Message-ID: <263736.rc1382517512@nixpkgs.nixlore.dev>
 In-Reply-To: <263736.patch.3cd0e6f2d380@nixpkgs.nixlore.dev>
 References: <263736@nixpkgs.nixlore.dev> <263736.patch.3cd0e6f2d380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263736#discussion_r1382517376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263736#discussion_r1382517512
 X-GitHub-Login: rollf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/compilers/corretto/11.nix b/pkgs/development/compilers/corretto/11.nix
 > @@ -0,0 +1,39 @@
 > [...]
-> +    correttoVersion = "11.0.20.9.1";
-> +    src = fetchFromGitHub {
-> +      owner = "corretto";
-> +      repo = "corretto-11";
-> +      rev = "b880bdc8397ec3dd6b7cd4b837ce846c9e902783";
-> +      sha256 = "sha256-IomJHQn0ZgqsBZ5BrRqVrEOhTq7wjLiIKMQlz53JxsU=";
-> +    };
-> +    self = corretto11;
+> +, fetchFromGitHub
+> +, gradle_7
+> +, jdk11
+> +, lib
+> +, stdenv
+> +, rsync
+> +, runCommand
+> +, testers
 
-Is `self` a good name here? I need it for `passthru.tests`. Mabye rename to `package`?
+I opted for a dedicated file for each major version. The actual implementation is in `./mk-corretto.nix`. This is is similar to OpenJDK. However, I feel like there is a lot of copy & paste, esp. for the list of arguments (that are mostly forwarded only).

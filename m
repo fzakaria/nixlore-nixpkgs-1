@@ -1,43 +1,15 @@
-From: "lunik1" <ch.gpg@themaw.xyz>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iosevka: 27.3.2 -> 27.3.4
-Date: Sun, 05 Nov 2023 19:14:05 +0000
-Message-ID: <265715.patch.d53d90401d3d@nixpkgs.nixlore.dev>
-In-Reply-To: <265715@nixpkgs.nixlore.dev>
-References: <265715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/prometheus-exporters: fix knot & pgbounce tests
+Date: Sun, 05 Nov 2023 19:16:30 +0000
+Message-ID: <265708.c1793821344@nixpkgs.nixlore.dev>
+In-Reply-To: <265708@nixpkgs.nixlore.dev>
+References: <265708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265715/commits/d53d90401d3d0497bba7def7e9d975d7438433cf
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265708#issuecomment-1793821344
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/be5invis/iosevka/compare/v27.3.2...v27.3.4
----
- pkgs/data/fonts/iosevka/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/data/fonts/iosevka/default.nix b/pkgs/data/fonts/iosevka/default.nix
-index fdd9ff2de15b..1d7ed6640979 100644
---- a/pkgs/data/fonts/iosevka/default.nix
-+++ b/pkgs/data/fonts/iosevka/default.nix
-@@ -55,16 +55,16 @@ assert (extraParameters != null) -> set != null;
- 
- buildNpmPackage rec {
-   pname = if set != null then "iosevka-${set}" else "iosevka";
--  version = "27.3.2";
-+  version = "27.3.4";
- 
-   src = fetchFromGitHub {
-     owner = "be5invis";
-     repo = "iosevka";
-     rev = "v${version}";
--    hash = "sha256-an2/Aqb+5t61CkiBhwL9lA0WPxhIC+tDDjhn8alcqJQ=";
-+    hash = "sha256-JsK2jzXyAACh9e3P2y0YLky2XQuR/dKyEbRpFUSnJdM=";
-   };
- 
--  npmDepsHash = "sha256-BQTM/ea/X2iqRkX510fAzouPNcV7cUmtY7J/CSUMH7o=";
-+  npmDepsHash = "sha256-uchJ+1NWbo4FpNOjOO3luhIdZyQZLToZ1UCMLdGzjkY=";
- 
-   nativeBuildInputs = [
-     remarshal
+What does `fix` mean in this context? Especially `fix settingsFile` doesn't really say much IMHO. Please elaborate (also in the commit messages).

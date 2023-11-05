@@ -1,38 +1,15 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nwchem: 7.2.1 -> 7.2.2
-Date: Sun, 05 Nov 2023 13:09:42 +0000
-Message-ID: <265649.patch.3d4c83167120@nixpkgs.nixlore.dev>
-In-Reply-To: <265649@nixpkgs.nixlore.dev>
-References: <265649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.debianbts: 4.0.1 -> 4.0.2
+Date: Sun, 05 Nov 2023 13:12:30 +0000
+Message-ID: <265626.merged.1699189950@nixpkgs.nixlore.dev>
+In-Reply-To: <265626@nixpkgs.nixlore.dev>
+References: <265626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265649/commits/3d4c83167120de357efac7c69a36d0d02e430ede
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265626
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/chemistry/nwchem/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/science/chemistry/nwchem/default.nix b/pkgs/applications/science/chemistry/nwchem/default.nix
-index 062c61fa5c9e..a7d9462a7fbd 100644
---- a/pkgs/applications/science/chemistry/nwchem/default.nix
-+++ b/pkgs/applications/science/chemistry/nwchem/default.nix
-@@ -54,13 +54,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "nwchem";
--  version = "7.2.1";
-+  version = "7.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "nwchemgit";
-     repo = "nwchem";
-     rev = "v${version}-release";
--    hash = "sha256-nnNTZ+c7VVGAqwOBMkBlW3rImNjs08Ne35XRkI3ssGo=";
-+    hash = "sha256-BcYRqPaPR24OTRY0MJgBxi46HvUG4uFaY0unZmu5b9k=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 395c5585daa247828d16761bc54ea898d520aee8.

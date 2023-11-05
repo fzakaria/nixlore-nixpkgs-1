@@ -1,80 +1,50 @@
-From: "iivvaannxx" <iivvaannxx@users.noreply.github.com>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: wrangler
-Date: Sun, 05 Nov 2023 13:26:37 +0000
-Message-ID: <265653@nixpkgs.nixlore.dev>
+Subject: glibc bump causes reproducible buffer overflow in privoxy with minimal socks4 config
+Date: Sun, 05 Nov 2023 13:29:32 +0000
+Message-ID: <265654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265653
-X-GitHub-Login: iivvaannxx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265654
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+### Describe the bug
+
+Even with a minimal one-line config, privoxy runs into a buffer overflow on trying to serve a request. This only happens when privoxy is instructed to use a socks4 or socks4a upstream proxy, not with socks5 or socks5t. This is on current nixpkgs-unstable.
+
+I confirmed that this bug does not occur with the old commit 2f4ea5fab6dda0199cb5e65d85b5af2eed4de14d of nixpkgs, the last time our privoxy build was touched (version-bumped). So the version bump of privoxy it not at fault.
+```
+$ nix-shell -p privoxy --run "privoxy --no-daemon <(echo 'forward-socks4 / 127.0.0.1:9050 .')"
+2023-11-05 14:05:09.531 7fef77483740 Info: Privoxy version 3.0.34
+2023-11-05 14:05:09.531 7fef77483740 Info: Program name: privoxy
+*** buffer overflow detected ***: terminated
+/tmp/nix-shell-320481-0/rc: line 3: 321835 Aborted                 (core dumped) privoxy --no-daemon <(echo 'forward-socks4 / 127.0.0.1:9050 .')
+```
 ### Steps To Reproduce
-
 Steps to reproduce the behavior:
-1. Try to install any of the `wrangler` packages. Either be `wrangler` or `nodePackages.wrangler`. In my case I tried `nix shell nixpkgs#wrangler`
-2. The build fails while trying to install the package "@cloudflare/workerd-linux-64".
+1. Run `nix-shell -p privoxy --run "privoxy --no-daemon <(echo 'forward-socks4 / 127.0.0.1:9050 .')"` in the background (even if you don't have a socks proxy listening on `127.0.0.1:9050`)
+2. Run `http_proxy=http://localhost:8118 curl http://google.com/`
+3. Observe that the privoxy process aborts
 
-### Build log
-I am attaching the last 10 log lines of the build error, but I also created a [gist](https://gist.github.com/iivvaannxx/a26c17047dc35c40de373832d89e8f43) with the full logs of the derivation.
-```
-error: builder for '/nix/store/lxk2q4j1wkry2sr4p1ap98x2k9bdwlbz-wrangler-3.15.0.drv' failed with exit code 1;
-       last 10 log lines:
-       > npm ERR!               ^
-       > npm ERR!
-       > npm ERR! Error: Failed to install package "@cloudflare/workerd-linux-64"
-       > npm ERR!     at checkAndPreparePackage (/nix/store/6prn9amlmw1455jyy6k9z031ixn33xcp-wrangler-3.15.0/lib/node_modules/wrangler/node_modules/workerd/install.js:242:15)
-       > npm ERR!     at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
-       > npm ERR!
-       > npm ERR! Node.js v18.18.2
-       > 
-       > npm ERR! A complete log of this run can be found in: /build/.npm/_logs/2023-11-05T12_36_49_991Z-debug-0.log
-```
-### Additional context
+### Expected behavior
+Privoxy should not segfault, instead it should properly serve the request (or display an error in case upstream proxy servers were not reachable).
 
-If you try to install it globally using any package manager like `npm` or `pnpm` it works. But when I went to try it on a simple fresh worker template it fails to start on `wrangler dev` with the following error:
-```
-Error: spawn /home/iivvaannxx/.../node_modules/@cloudflare/workerd-linux-64/bin/workerd ENOENT
-    at ChildProcess._handle.onexit (node:internal/child_process:283:19)
-    at onErrorNT (node:internal/child_process:476:16)
-    at process.processTicksAndRejections (node:internal/process/task_queues:82:21)
-Emitted 'error' event on ChildProcess instance at:
-    at ChildProcess._handle.onexit (node:internal/child_process:289:12)
-    at onErrorNT (node:internal/child_process:476:16)
-    at process.processTicksAndRejections (node:internal/process/task_queues:82:21) {
-  errno: -2,
-  code: 'ENOENT',
-  syscall: 'spawn /home/iivvaannxx/.../node_modules/@cloudflare/workerd-linux-64/bin/workerd',
-  path: '/home/iivvaannxx/.../node_modules/@cloudflare/workerd-linux-64/bin/workerd',
-  spawnargs: [
-    'serve',
-    '--binary',
-    '--experimental',
-    '--socket-addr=entry=127.0.0.1:3001',
-    '--external-addr=loopback=localhost:36063',
-    '--control-fd=3',
-    '-',
-    '--inspector-addr=localhost:43659'
-  ]
-}
-```
 ### Notify maintainers
-
-I am not sure if `nodePackages` have maintainers at all (at least they aren't listed in [the search results](https://search.nixos.org/packages?channel=23.05&from=0&size=50&sort=relevance&type=packages&query=wrangler)), but I found @Br1ght0ne to be a maintainer of the older `wrangler_1` CLI so not sure if he will be able to help.
+No maintainers listed.
 
 ### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
 ```console
 [user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-- system: `"x86_64-linux"`
-- host os: `Linux 6.1.59, NixOS, 23.05 (Stoat), 23.05.20231021.5550a85`
-- multi-user?: `yes`
-- sandbox: `yes`
-- version: `nix-env (Nix) 2.13.6`
-- nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.5.9, NixOS, 23.11 (Tapir), 23.11pre544052.85f1ba3e5167`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.1`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/265653
+GitHub: https://github.com/NixOS/nixpkgs/issues/265654

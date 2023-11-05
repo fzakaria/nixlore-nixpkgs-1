@@ -1,42 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nerdctl: 1.6.2 -> 1.7.0
-Date: Sun, 05 Nov 2023 03:56:12 +0000
-Message-ID: <265567.patch.f39711b3206d@nixpkgs.nixlore.dev>
-In-Reply-To: <265567@nixpkgs.nixlore.dev>
-References: <265567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.accelerate: fix build when torch.distributed is disabled
+Date: Sun, 05 Nov 2023 03:59:17 +0000
+Message-ID: <265566.c1793628406@nixpkgs.nixlore.dev>
+In-Reply-To: <265566@nixpkgs.nixlore.dev>
+References: <265566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265567/commits/f39711b3206d70145d86f4b53447f3640e762ad5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265566#issuecomment-1793628406
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/nerdctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 265566` at 42baf8f1 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/cluster/nerdctl/default.nix b/pkgs/applications/networking/cluster/nerdctl/default.nix
-index 32e738a8e24a..0d2a26478e7c 100644
---- a/pkgs/applications/networking/cluster/nerdctl/default.nix
-+++ b/pkgs/applications/networking/cluster/nerdctl/default.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "nerdctl";
--  version = "1.6.2";
-+  version = "1.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "containerd";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-izFDqaJFJrgeb3YPP/7rIf/IjvrtlwjbktNy702zVTU=";
-+    hash = "sha256-PR3vhNfY84vKQaAMKmPPmY7kK3BRxELAC34NfMYXQPk=";
-   };
- 
--  vendorHash = "sha256-4I+qCh/A/Yj5kUZLFvXTUV85l/2LVGPUCivTdDlA1ao=";
-+  vendorHash = "sha256-qLxUAICm/SGy2iHAbg+12xmId+P335dFyjltYlB45iw=";
- 
-   nativeBuildInputs = [ makeWrapper installShellFiles ];
- 
+  3 packages failed to build:
+
+- pentestgpt
+- python310Packages.langchain <https://gist.github.com/natsukium/dafe1eee011b6603f5970135a6981b89>
+- python311Packages.langchain <https://gist.github.com/natsukium/a820a7acb3f85a90b750848bac5b4448>
+
+  9 packages built successfully:
+
+- python310Packages.accelerate
+- python310Packages.k-diffusion
+- python310Packages.manifest-ml
+- python310Packages.minichain
+- python310Packages.peft
+- python311Packages.accelerate
+- python311Packages.k-diffusion
+- python311Packages.manifest-ml
+- python311Packages.peft

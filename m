@@ -1,44 +1,85 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.latexify-py: 0.2.0 -> 0.3.1
-Date: Sun, 05 Nov 2023 20:18:16 +0000
-Message-ID: <265721@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.latexify-py: 0.2.0 -> 0.3.1
+Date: Sun, 05 Nov 2023 20:18:17 +0000
+Message-ID: <265721.patch.a6a80ca903f6@nixpkgs.nixlore.dev>
+In-Reply-To: <265721@nixpkgs.nixlore.dev>
+References: <265721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265721/commits/a6a80ca903f6470876395496c80ed6c39b0f0bd3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/google/latexify_py/compare/refs/tags/v0.2.0...v0.3.1
+Diff: google/latexify_py@refs/tags/v0.2.0...v0.3.1
 
 Changelog: https://github.com/google/latexify_py/releases/tag/v0.3.1
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265721
-base-commit: a3c637e0abe5e459370fe5cde53496ed2ec301ed
+ .../python-modules/latexify-py/default.nix    | 30 +++++++++++++------
+ 1 file changed, 21 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/latexify-py/default.nix b/pkgs/development/python-modules/latexify-py/default.nix
+index f0da746107b0..cecba90e33ea 100644
+--- a/pkgs/development/python-modules/latexify-py/default.nix
++++ b/pkgs/development/python-modules/latexify-py/default.nix
+@@ -1,38 +1,50 @@
+ { lib
+ , buildPythonPackage
++, dill
+ , fetchFromGitHub
+ , hatchling
+-, dill
+ , pytestCheckHook
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "latexify-py";
+-  version = "0.2.0";
++  version = "0.3.1";
+   format = "pyproject";
+ 
++  disabled = pythonOlder "3.7";
++
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "latexify_py";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-b0/cKMfIONVd6A5AYRyLx/qsFVpUjeAsadQyu/mPYxo=";
++    hash = "sha256-uWSLs7Dem+cj93RWIincCXzPkjZUwQskpDac/L+fgjQ=";
+   };
+ 
+-  nativeBuildInputs = [ hatchling ];
++  nativeBuildInputs = [
++    hatchling
++  ];
++
++  propagatedBuildInputs = [
++    dill
++  ];
+ 
+-  propagatedBuildInputs = [ dill ];
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "latexify"
++  ];
+ 
+   preCheck = ''
+     cd src
+   '';
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
+-
+-  pythonImportsCheck = [ "latexify" ];
+-
+   meta = with lib; {
+     description = "Generates LaTeX math description from Python functions";
+     homepage = "https://github.com/google/latexify_py";
++    changelog = "https://github.com/google/latexify_py/releases/tag/v${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ prusnak ];
+   };

@@ -1,15 +1,27 @@
-From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
+From: "rollf" <rollf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etcher: 1.18.12 -> 1.18.13
-Date: Sun, 05 Nov 2023 06:19:41 +0000
-Message-ID: <263729.closed.1699165181@nixpkgs.nixlore.dev>
-In-Reply-To: <263729@nixpkgs.nixlore.dev>
-References: <263729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] corretto{11,17,19}: init at 11.0.20.9.1/17.0.8.8.1/19.0.2.7.1
+Date: Sun, 05 Nov 2023 06:49:23 +0000
+Message-ID: <263736.rc1382517376@nixpkgs.nixlore.dev>
+In-Reply-To: <263736.patch.3cd0e6f2d380@nixpkgs.nixlore.dev>
+References: <263736@nixpkgs.nixlore.dev> <263736.patch.3cd0e6f2d380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263729
-X-GitHub-Login: JesusMtnez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263736#discussion_r1382517376
+X-GitHub-Login: rollf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/compilers/corretto/11.nix b/pkgs/development/compilers/corretto/11.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    correttoVersion = "11.0.20.9.1";
+> +    src = fetchFromGitHub {
+> +      owner = "corretto";
+> +      repo = "corretto-11";
+> +      rev = "b880bdc8397ec3dd6b7cd4b837ce846c9e902783";
+> +      sha256 = "sha256-IomJHQn0ZgqsBZ5BrRqVrEOhTq7wjLiIKMQlz53JxsU=";
+> +    };
+> +    self = corretto11;
+
+Is `self` a good name here? I need it for `passthru.tests`. Mabye rename to `package`?

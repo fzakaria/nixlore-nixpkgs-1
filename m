@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ovftool: 4.5.0 -> 4.6.2 (4.6.0 on i686-linux)
-Date: Sun, 05 Nov 2023 01:15:30 +0000
-Message-ID: <265547.c1793599304@nixpkgs.nixlore.dev>
-In-Reply-To: <265547@nixpkgs.nixlore.dev>
-References: <265547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidenv: updates for Android API 34
+Date: Sun, 05 Nov 2023 01:15:32 +0000
+Message-ID: <265551.c1793599311@nixpkgs.nixlore.dev>
+In-Reply-To: <265551@nixpkgs.nixlore.dev>
+References: <265551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265547#issuecomment-1793599304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265551#issuecomment-1793599311
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

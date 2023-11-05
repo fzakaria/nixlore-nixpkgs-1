@@ -1,15 +1,17 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] felix-fm: 2.9.0 -> 2.10.1
-Date: Sun, 05 Nov 2023 16:02:53 +0000
-Message-ID: <265026.merged.1699200173@nixpkgs.nixlore.dev>
-In-Reply-To: <265026@nixpkgs.nixlore.dev>
-References: <265026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-compute-runtime: 23.30.26918.20 -> 23.35.27191.9
+Date: Sun, 05 Nov 2023 16:03:20 +0000
+Message-ID: <264749.r1714012401@nixpkgs.nixlore.dev>
+In-Reply-To: <264749@nixpkgs.nixlore.dev>
+References: <264749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265026
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264749#pullrequestreview-1714012401
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 968712dca9d5d7dcf6b33de6e318356e0e5f838d.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

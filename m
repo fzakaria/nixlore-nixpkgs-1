@@ -1,42 +1,46 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "Ingo Blechschmidt" <iblech@speicherleck.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] privoxy: fix socks4 and socks4a support under glibc's source fortification
-Date: Sun, 05 Nov 2023 22:54:03 +0000
-Message-ID: <265743@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] privoxy: fix socks4 and socks4a support under glibc's source fortification
+Date: Sun, 05 Nov 2023 22:54:04 +0000
+Message-ID: <265743.patch.fdf23b92ec4e@nixpkgs.nixlore.dev>
+In-Reply-To: <265743@nixpkgs.nixlore.dev>
+References: <265743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265743/commits/fdf23b92ec4ed3a0b39ba8f0ec251e3cca66ed11
 X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes #265654. A test case detecting this regression has already been submitted as #265687.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Closes #265654.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265743
-base-commit: e56611fdc43367fdd3f82bb0087a9020b119f71e
+ pkgs/tools/networking/privoxy/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/tools/networking/privoxy/default.nix b/pkgs/tools/networking/privoxy/default.nix
+index 276bc133dfb1..048ee085a6f2 100644
+--- a/pkgs/tools/networking/privoxy/default.nix
++++ b/pkgs/tools/networking/privoxy/default.nix
+@@ -1,5 +1,6 @@
+ { lib, stdenv
+ , nixosTests
++, fetchpatch
+ , fetchurl, autoreconfHook
+ , zlib, pcre, w3m, man
+ , openssl, brotli
+@@ -15,6 +16,15 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-5sy8oWVvTmFrRlf4UU4zpw9ml+nXKUNWV3g5Mio8XSw=";
+   };
+ 
++  # Patch to fix socks4 and socks4a support under glibc's source fortification
++  # (enabled by default since glibc 2.38-0)
++  patches = [
++    (fetchpatch {
++      url = "https://www.privoxy.org/gitweb/?p=privoxy.git;a=commitdiff_plain;h=19d7684ca10f6c1279568aa19e9a9da2276851f1";
++      sha256 = "sha256-bCb0RUVrWeGfqZYFHXDEEx+76xiNyVqehtLvk9C1j+4=";
++    })
++  ];
++
+   hardeningEnable = [ "pie" ];
+ 
+   nativeBuildInputs = [ autoreconfHook w3m man ];

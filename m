@@ -1,20 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Sebastian Hyberts" <sebastian.hyberts@subaio.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.05] lastpass-cli: 1.3.4 -> 1.3.6
-Date: Sun, 05 Nov 2023 13:46:26 +0000
-Message-ID: <265657@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lastpass-cli: 1.3.4 -> 1.3.6
+Date: Sun, 05 Nov 2023 13:46:27 +0000
+Message-ID: <265657.patch.d4ab0dd6979c@nixpkgs.nixlore.dev>
+In-Reply-To: <265657@nixpkgs.nixlore.dev>
+References: <265657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265657/commits/d4ab0dd6979cfaa63e73c9e03e2492a3f586cd46
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #253838.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit aeed58aa1dcb179484b2815db26ec0a289e24f9a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265657
-base-commit: 9b73e49eb3965eba8b4ffcd9b9a0e8d63bb6f7e2
+ pkgs/tools/security/lastpass-cli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/lastpass-cli/default.nix b/pkgs/tools/security/lastpass-cli/default.nix
+index 9cc02e33d9bd..45333391de04 100644
+--- a/pkgs/tools/security/lastpass-cli/default.nix
++++ b/pkgs/tools/security/lastpass-cli/default.nix
+@@ -15,13 +15,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "lastpass-cli";
+-  version = "1.3.4";
++  version = "1.3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "lastpass";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-bPAENorvj48cyRpnMLmyENXlipSGhTLW+XVoyrPogTE=";
++    sha256 = "sha256-ntUBwZ0bVkkpvWK/jQBkLNpCYEDI14/ki0cLwYpEWXk=";
+   };
+ 
+   patches = [

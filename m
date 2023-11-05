@@ -1,41 +1,42 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <elodef42@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uiua: 0.0.25 -> 0.1.0
-Date: Sun, 05 Nov 2023 17:42:31 +0000
-Message-ID: <265698@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uiua: 0.0.25 -> 0.1.0
+Date: Sun, 05 Nov 2023 17:42:32 +0000
+Message-ID: <265698.patch.10f86523a222@nixpkgs.nixlore.dev>
+In-Reply-To: <265698@nixpkgs.nixlore.dev>
+References: <265698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265698/commits/10f86523a2223e0f7c9fc71b95d0a7b00e69b663
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Changelog: https://github.com/uiua-lang/uiua/releases/tag/0.1.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265698
-base-commit: 32ea236e59f3af1b96812d3365ae6f58437a898e
+ pkgs/by-name/ui/uiua/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ui/uiua/package.nix b/pkgs/by-name/ui/uiua/package.nix
+index da21371ff9cd..ae4c6bcd4942 100644
+--- a/pkgs/by-name/ui/uiua/package.nix
++++ b/pkgs/by-name/ui/uiua/package.nix
+@@ -14,16 +14,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "uiua";
+-  version = "0.0.25";
++  version = "0.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "uiua-lang";
+     repo = "uiua";
+     rev = version;
+-    hash = "sha256-3ALtWcHLkwu+ddZfYMTtAPM9fQI4ceF0KG1jxozi3EQ=";
++    hash = "sha256-ZoiT7Yf8Mdwh2vBkRCDxhkbvTkekhTopFNWjUnyoPUQ=";
+   };
+ 
+-  cargoHash = "sha256-2qlvAZCKBZlkM7EYceITx1Py1/9F0dS2xorpCtKGi9I=";
++  cargoHash = "sha256-My/15zNfEqt+a0jganS6LfFiEXENUaPTcyz6SBL0oKo=";
+ 
+   nativeBuildInputs = lib.optionals stdenv.isDarwin [
+     rustPlatform.bindgenHook

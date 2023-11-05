@@ -1,17 +1,17 @@
-From: "iFreilicht" <iFreilicht@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] lastpass-cli: 1.3.4 -> 1.3.6
-Date: Sun, 05 Nov 2023 14:02:40 +0000
-Message-ID: <265657.c1793746738@nixpkgs.nixlore.dev>
-In-Reply-To: <265657@nixpkgs.nixlore.dev>
-References: <265657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailspin: 1.6.0 -> 2.0.0
+Date: Sun, 05 Nov 2023 14:03:00 +0000
+Message-ID: <265617.r1713992268@nixpkgs.nixlore.dev>
+In-Reply-To: <265617@nixpkgs.nixlore.dev>
+References: <265617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265657#issuecomment-1793746738
-X-GitHub-Login: iFreilicht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265617#pullrequestreview-1713992268
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotrosedotnet Please check if this PR fixes the SSL problems you're experiencing and if so, approve this PR with a comment explaining how you tested. If you need assistance with testing, just mention me in your thread on Discourse again.
+Approved.
 
-After that, either mention the person that merged the original PR to unstable, or post a link to this PR in [this thread](https://discourse.nixos.org/t/prs-already-reviewed/2617/last) so it can be seen by people with merge rights.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

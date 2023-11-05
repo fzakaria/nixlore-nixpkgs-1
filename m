@@ -1,15 +1,24 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rPackages: CRAN and BioC update
-Date: Sun, 05 Nov 2023 21:50:13 +0000
-Message-ID: <263039.c1793855979@nixpkgs.nixlore.dev>
-In-Reply-To: <263039@nixpkgs.nixlore.dev>
-References: <263039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kernel: correct kernelPatches.extraConfig documentation
+Date: Sun, 05 Nov 2023 22:00:45 +0000
+Message-ID: <262595.rc1382657733@nixpkgs.nixlore.dev>
+In-Reply-To: <262595.rc1382564600@nixpkgs.nixlore.dev>
+References: <262595@nixpkgs.nixlore.dev> <262595.rc1382564600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263039#issuecomment-1793855979
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262595#discussion_r1382657733
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`hdf5` is broken, causing some of the builds in the `rPackages` tree to break. Otherwise looks fine, so I suggest we merge this, fix hdf5 in a different PR, and then work on bumping R to the latest release which came out last week.
+> diff --git a/nixos/modules/system/boot/kernel.nix b/nixos/modules/system/boot/kernel.nix
+> @@ -105,7 +105,8 @@ in
+>              foo = true;                 # (may be checked by other NixOS modules, optional)
+>            };
+>  
+> -          extraConfig = "CONFIG_FOO y"; # extra configuration options in string form
+> +          extraConfig = "FOO y";        # extra configuration options in string form
+> +                                        # (without the CONFIG_ prefix, optional)
+
+Fixed.

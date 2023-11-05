@@ -1,17 +1,22 @@
-From: "mrtnvgr" <mrtnvgr@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wine can't load OpenGL if its called from /nix/store
-Date: Sun, 05 Nov 2023 05:22:03 +0000
-Message-ID: <265560.c1793641059@nixpkgs.nixlore.dev>
-In-Reply-To: <265560@nixpkgs.nixlore.dev>
-References: <265560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.zxing-cpp: rename from zxing_cpp
+Date: Sun, 05 Nov 2023 05:23:46 +0000
+Message-ID: <265575.c1793641446@nixpkgs.nixlore.dev>
+In-Reply-To: <265575@nixpkgs.nixlore.dev>
+References: <265575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265560#issuecomment-1793641059
-X-GitHub-Login: mrtnvgr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265575#issuecomment-1793641446
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed that I'm using a stable channel to build this package. How can I use nixpkgs from my flake inputs?
+Result of `nixpkgs-review pr 265575` at 60404c1e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Looks like `{ nix.registry.nixpkgs.flake = inputs.nixpkgs; }` doesn't work for me.
+  4 packages built successfully:
+
+- paperless-ngx
+- python310Packages.zxing-cpp
+- python311Packages.zxing-cpp
+- yubioath-flutter

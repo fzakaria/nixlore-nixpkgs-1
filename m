@@ -1,24 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.aiosql: adjust inputs
-Date: Sun, 05 Nov 2023 14:05:43 +0000
-Message-ID: <265662.c1793747552@nixpkgs.nixlore.dev>
-In-Reply-To: <265662@nixpkgs.nixlore.dev>
-References: <265662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.crate: 0.33.0 -> 0.34.0
+Date: Sun, 05 Nov 2023 14:07:37 +0000
+Message-ID: <265591.r1713993055@nixpkgs.nixlore.dev>
+In-Reply-To: <265591@nixpkgs.nixlore.dev>
+References: <265591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265662#issuecomment-1793747552
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265591#pullrequestreview-1713993055
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 265662` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  6 packages built:
-
-- python310Packages.aiosql
-- python310Packages.aiosql.dist
-- python310Packages.aiosql.doc
-- python311Packages.aiosql
-- python311Packages.aiosql.dist
-- python311Packages.aiosql.doc
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

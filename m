@@ -1,41 +1,84 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.aiosql: adjust inputs
-Date: Sun, 05 Nov 2023 14:00:06 +0000
-Message-ID: <265662@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.aiosql: adjust inputs
+Date: Sun, 05 Nov 2023 14:00:07 +0000
+Message-ID: <265662.patch.38266e872f14@nixpkgs.nixlore.dev>
+In-Reply-To: <265662@nixpkgs.nixlore.dev>
+References: <265662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265662/commits/38266e872f1473df5f62a84dc569d33dd97262fb
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fix build (https://hydra.nixos.org/build/239008769)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265662
-base-commit: 2a70bdff35e1cd4355885963be06fd952d4db6c0
+ .../python-modules/aiosql/default.nix         | 34 ++++++++++++++-----
+ 1 file changed, 26 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiosql/default.nix b/pkgs/development/python-modules/aiosql/default.nix
+index d7d87003e1a7..7160eccace60 100644
+--- a/pkgs/development/python-modules/aiosql/default.nix
++++ b/pkgs/development/python-modules/aiosql/default.nix
+@@ -1,17 +1,27 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
+-, poetry-core
++, pg8000
++, pytest-asyncio
+ , pytestCheckHook
+-, sphinxHook
++, pythonOlder
++, setuptools
++, setuptools-scm
+ , sphinx-rtd-theme
++, sphinxHook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "aiosql";
+   version = "9.0";
+-  outputs = [ "out" "doc" ];
+-  format = "pyproject";
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
++
++  outputs = [
++    "doc"
++    "out"
++  ];
+ 
+   src = fetchFromGitHub {
+     owner = "nackjicholson";
+@@ -23,17 +33,25 @@ buildPythonPackage rec {
+   sphinxRoot = "docs/source";
+ 
+   nativeBuildInputs = [
+-    pytestCheckHook
+-    sphinxHook
+-    poetry-core
++    setuptools
++    setuptools-scm
+     sphinx-rtd-theme
++    sphinxHook
++  ];
++
++  propagatedBuildInputs = [
++    pg8000
+   ];
+ 
+-  pythonImportsCheck = [ "aiosql" ];
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytestCheckHook
++  ];
+ 
+   meta = with lib; {
+     description = "Simple SQL in Python";
+     homepage = "https://nackjicholson.github.io/aiosql/";
++    changelog = "https://github.com/nackjicholson/aiosql/releases/tag/${version}";
+     license = with licenses; [ bsd2 ];
+     maintainers = with maintainers; [ kaction ];
+   };

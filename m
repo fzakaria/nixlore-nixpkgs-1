@@ -1,20 +1,34 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "zzzsyyy" <me@zzzsy.top>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-23.05] linux_xanmod, linux_xanmod_latest: 2023-11-02
-Date: Sun, 05 Nov 2023 21:03:10 +0000
-Message-ID: <265732@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linux_xanmod: 6.1.60 -> 6.1.61
+Date: Sun, 05 Nov 2023 21:03:11 +0000
+Message-ID: <265732.patch.a72812e7db82@nixpkgs.nixlore.dev>
+In-Reply-To: <265732@nixpkgs.nixlore.dev>
+References: <265732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265732/commits/a72812e7db82b58606a1b850e2139f2577a2163a
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.05`, triggered by a label in #265181.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 036123b43f521e4d22a5d0d45aeb5b397a74d8ef)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265732
-base-commit: eac23aa072f531e309dc4198cb979432a931ddf7
+ pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+index 68c735115379..919430321406 100644
+--- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+@@ -3,8 +3,8 @@
+ let
+   # These names are how they are designated in https://xanmod.org.
+   ltsVariant = {
+-    version = "6.1.60";
+-    hash = "sha256-KYCeONJxyFPee4pvBLRw/MBTzPU7D2oZCrAVr3t/yPM=";
++    version = "6.1.61";
++    hash = "sha256-15dAzCcFUekBlkBfcHWiZ3gourimLp6GlUKeWAddDqo=";
+     variant = "lts";
+   };
+ 

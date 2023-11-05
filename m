@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kernel: correct kernelPatches.extraConfig documentation
-Date: Sun, 05 Nov 2023 12:17:55 +0000
-Message-ID: <262595.c1793720858@nixpkgs.nixlore.dev>
-In-Reply-To: <262595@nixpkgs.nixlore.dev>
-References: <262595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/sudo: bring in line with release notes
+Date: Sun, 05 Nov 2023 17:26:49 +0000
+Message-ID: <262790.c1793797418@nixpkgs.nixlore.dev>
+In-Reply-To: <262790@nixpkgs.nixlore.dev>
+References: <262790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262595#issuecomment-1793720858
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262790#issuecomment-1793797418
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if you are interested in kernel config, kernelPatches should use extraStructuredSettings instead, it would allow to detect more conflicts/and have fewer rebuilds too.
+Rebased to deal with the merge conflict vs. #263475

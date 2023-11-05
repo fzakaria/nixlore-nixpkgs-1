@@ -1,42 +1,57 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python311Packages.onnx: fix build on darwin
-Date: Sun, 05 Nov 2023 15:20:27 +0000
-Message-ID: <265671@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python311Packages.onnx: fix build on darwin
+Date: Sun, 05 Nov 2023 15:20:28 +0000
+Message-ID: <265671.patch.d8fe893a0b0b@nixpkgs.nixlore.dev>
+In-Reply-To: <265671@nixpkgs.nixlore.dev>
+References: <265671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265671/commits/d8fe893a0b0b05a6e17c3380da292e9da4a572a3
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Clang is not on an old version any more.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265671
-base-commit: e3f73c585a247aa975cb8d214208bc062ec6deaa
+ pkgs/development/python-modules/onnx/default.nix | 6 +-----
+ pkgs/top-level/python-packages.nix               | 7 +------
+ 2 files changed, 2 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/onnx/default.nix b/pkgs/development/python-modules/onnx/default.nix
+index df15ebe77e44..d0866f6c0a83 100644
+--- a/pkgs/development/python-modules/onnx/default.nix
++++ b/pkgs/development/python-modules/onnx/default.nix
+@@ -66,14 +66,10 @@ in buildPythonPackage rec {
+       --replace 'include(googletest)' ""
+     substituteInPlace cmake/unittest.cmake \
+       --replace 'googletest)' ')'
+-  '' + lib.optionalString stdenv.isLinux ''
++  '' + ''
+       # remove this override in 1.15 that will enable to set the CMAKE_CXX_STANDARD with cmakeFlags
+       substituteInPlace CMakeLists.txt \
+         --replace 'CMAKE_CXX_STANDARD 11' 'CMAKE_CXX_STANDARD 17'
+-  '' + lib.optionalString stdenv.isDarwin ''
+-      # remove this override in 1.15 that will enable to set the CMAKE_CXX_STANDARD with cmakeFlags
+-      substituteInPlace CMakeLists.txt \
+-        --replace 'CMAKE_CXX_STANDARD 11' 'CMAKE_CXX_STANDARD 14'
+   '';
+ 
+   preConfigure = ''
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 56be7ca8965e..411ef6b35491 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8384,12 +8384,7 @@ self: super: with self; {
+   onlykey-solo-python = callPackage ../development/python-modules/onlykey-solo-python { };
+ 
+   onnx = callPackage ../development/python-modules/onnx {
+-    # in linux c++ defaults to 17
+-    # on darwin clang is on an old version so c++ defaults to 11
+-    abseil-cpp = if stdenv.isLinux then
+-        pkgs.abseil-cpp_202301
+-      else
+-        pkgs.abseil-cpp_202301.override { cxxStandard = "14"; };
++    abseil-cpp = pkgs.abseil-cpp_202301;
+   };
+ 
+   onnxconverter-common = callPackage ../development/python-modules/onnxconverter-common {

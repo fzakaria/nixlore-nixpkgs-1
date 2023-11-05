@@ -1,15 +1,17 @@
-From: "hadilq" <hadilq@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidenv update packages 23.11
-Date: Sun, 05 Nov 2023 15:43:52 +0000
-Message-ID: <265507.closed.1699199032@nixpkgs.nixlore.dev>
-In-Reply-To: <265507@nixpkgs.nixlore.dev>
-References: <265507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidenv fix avd directory, and making config options more available
+Date: Sun, 05 Nov 2023 15:51:01 +0000
+Message-ID: <265504.c1793774009@nixpkgs.nixlore.dev>
+In-Reply-To: <265504@nixpkgs.nixlore.dev>
+References: <265504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265507
-X-GitHub-Login: hadilq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265504#issuecomment-1793774009
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2875

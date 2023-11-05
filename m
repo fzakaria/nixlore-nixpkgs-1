@@ -1,54 +1,44 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python310Packages.derpconf: add pythonImportsCheck
-Date: Sun, 05 Nov 2023 10:21:57 +0000
-Message-ID: <265629.patch.7473be8fbd88@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python310Packages.derpconf: add format
+Date: Sun, 05 Nov 2023 10:21:58 +0000
+Message-ID: <265629.patch.5bc96d1b9d32@nixpkgs.nixlore.dev>
 In-Reply-To: <265629@nixpkgs.nixlore.dev>
 References: <265629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265629/commits/7473be8fbd88f16f7fa6f83f01377133de39dccd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265629/commits/5bc96d1b9d3234222001c78c114a54620d4bfab5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- disable on unsupported Python releases
 ---
- .../python-modules/derpconf/default.nix         | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/derpconf/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/derpconf/default.nix b/pkgs/development/python-modules/derpconf/default.nix
-index c74ed8aa8568..bb8441cdc3f7 100644
+index bb8441cdc3f7..b3a4dd9d35d8 100644
 --- a/pkgs/development/python-modules/derpconf/default.nix
 +++ b/pkgs/development/python-modules/derpconf/default.nix
-@@ -1,4 +1,8 @@
--{ lib, buildPythonPackage, fetchPypi, six }:
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, six
-+}:
+@@ -2,15 +2,19 @@
+ , buildPythonPackage
+ , fetchPypi
+ , six
++, pythonOlder
+ }:
  
  buildPythonPackage rec {
    pname = "derpconf";
-@@ -9,12 +13,19 @@ buildPythonPackage rec {
-     sha256 = "sha256-66MOqcWIiqJrORJDgAH5iUblHyqJvuf9DIBN56XjKwU=";
-   };
- 
--  propagatedBuildInputs = [ six ];
-+  propagatedBuildInputs = [
-+    six
-+  ];
+   version = "0.8.4";
++  format = "setuptools";
 +
-+  pythonImportsCheck = [
-+    "derpconf"
-+  ];
++  disabled = pythonOlder "3.9";
  
-   meta = with lib; {
--    description = "derpconf abstracts loading configuration files for your app";
-+    description = "Module to abstract loading configuration files for your app";
-     homepage = "https://github.com/globocom/derpconf";
-     changelog = "https://github.com/globocom/derpconf/releases/tag/${version}";
-     license = licenses.mit;
-+    maintainers = with maintainers; [ ];
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-66MOqcWIiqJrORJDgAH5iUblHyqJvuf9DIBN56XjKwU=";
++    hash = "sha256-66MOqcWIiqJrORJDgAH5iUblHyqJvuf9DIBN56XjKwU=";
    };
- }
+ 
+   propagatedBuildInputs = [

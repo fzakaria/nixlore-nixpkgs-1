@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nextcloud26: 26.0.7 -> 26.0.8, nextcloud27: 27.1.2 -> 27.1.3
-Date: Sun, 05 Nov 2023 16:08:09 +0000
-Message-ID: <263979.c1793778389@nixpkgs.nixlore.dev>
-In-Reply-To: <263979@nixpkgs.nixlore.dev>
-References: <263979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python310Packages.imapclient: 2.3.1 -> 3.0.0
+Date: Sun, 05 Nov 2023 17:16:32 +0000
+Message-ID: <263967.merged.1699204592@nixpkgs.nixlore.dev>
+In-Reply-To: <263967@nixpkgs.nixlore.dev>
+References: <263967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263979#issuecomment-1793778389
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263967
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be cool if someone could fix those tests....
+Merged into master as a8e6f0a81a99c613512082be3588c62f0aa614c0.

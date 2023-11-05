@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-codereview: 1.7.0 -> 1.8.0
-Date: Sun, 05 Nov 2023 18:10:18 +0000
-Message-ID: <265703.patch.41c429a5609b@nixpkgs.nixlore.dev>
-In-Reply-To: <265703@nixpkgs.nixlore.dev>
-References: <265703@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/42] staging-next-23.05 iteration 10 - 2023-11-05
+Date: Sun, 05 Nov 2023 18:10:33 +0000
+Message-ID: <265704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265703/commits/41c429a5609bbaf643107925774e79359435a565
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265704
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-codereview/default.nix             | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important job: https://hydra.nixos.org/job/nixpkgs/staging-next-23.05/unstable#tabs-constituents
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next-23.05
+  https://hydra.nixos.org/jobset/nixos/staging-next-23.05-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next-23.05 PR: https://github.com/NixOS/nixpkgs/pull/260159
+- - - 
+##### Significant breakages
+(will be edited based on progress)
 
-diff --git a/pkgs/applications/version-management/git-codereview/default.nix b/pkgs/applications/version-management/git-codereview/default.nix
-index 07813b849f71..4cd4c68673a7 100644
---- a/pkgs/applications/version-management/git-codereview/default.nix
-+++ b/pkgs/applications/version-management/git-codereview/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "git-codereview";
--  version = "1.7.0";
-+  version = "1.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "golang";
-     repo = "review";
-     rev = "v${version}";
--    hash = "sha256-vq/rrDOZUn/apHgk6YPnfG7hmKRSapuw49ZyFVMWNqs=";
-+    hash = "sha256-E6KgFSlWa/MKG6R2P+K4T+P/JOqaIfxdWpsSFGHbihg=";
-   };
- 
-   vendorHash = null;
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265704
+base-commit: c41b26e688ff139e009e756a9b88c2760dfa8350

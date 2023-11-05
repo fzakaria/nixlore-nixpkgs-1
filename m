@@ -1,12 +1,12 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] SDL2_gfx: record provided pkg-config modules in meta
-Date: Sun, 05 Nov 2023 15:59:18 +0000
-Message-ID: <265678.patch.e3235021ec09@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] SDL2_ttf: record provided pkg-config modules in meta
+Date: Sun, 05 Nov 2023 15:59:19 +0000
+Message-ID: <265678.patch.4c56be2a7e10@nixpkgs.nixlore.dev>
 In-Reply-To: <265678@nixpkgs.nixlore.dev>
 References: <265678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265678/commits/e3235021ec0999f11112d86084a15ca7df4bf29e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265678/commits/4c56be2a7e100a5afe2c4b859740be96f5d5ea62
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,44 +15,42 @@ Content-Transfer-Encoding: 8bit
 This is verified using testers.hasPkgConfigModules which leads to a
 slight refactor of the expression.
 ---
- pkgs/development/libraries/SDL2_gfx/default.nix | 13 +++++++++----
+ pkgs/development/libraries/SDL2_ttf/default.nix | 13 +++++++++----
  1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/SDL2_gfx/default.nix b/pkgs/development/libraries/SDL2_gfx/default.nix
-index 3d599c39c05b..83b57b42c7cd 100644
---- a/pkgs/development/libraries/SDL2_gfx/default.nix
-+++ b/pkgs/development/libraries/SDL2_gfx/default.nix
+diff --git a/pkgs/development/libraries/SDL2_ttf/default.nix b/pkgs/development/libraries/SDL2_ttf/default.nix
+index d2dd8d53929e..e46b9d9c537a 100644
+--- a/pkgs/development/libraries/SDL2_ttf/default.nix
++++ b/pkgs/development/libraries/SDL2_ttf/default.nix
 @@ -1,11 +1,11 @@
--{ lib, stdenv, darwin, fetchurl, pkg-config, SDL2 }:
-+{ lib, stdenv, darwin, fetchurl, pkg-config, SDL2, testers }:
+-{ lib, stdenv, pkg-config, darwin, fetchurl, SDL2, freetype, harfbuzz, libGL }:
++{ lib, stdenv, pkg-config, darwin, fetchurl, SDL2, freetype, harfbuzz, libGL, testers }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "SDL2_gfx";
-   version = "1.0.4";
+   pname = "SDL2_ttf";
+   version = "2.20.2";
  
    src = fetchurl {
--    url = "http://www.ferzkopp.net/Software/${pname}/${pname}-${version}.tar.gz";
-+    url = "http://www.ferzkopp.net/Software/${finalAttrs.pname}/${finalAttrs.pname}-${finalAttrs.version}.tar.gz";
-     sha256 = "0qk2ax7f7grlxb13ba0ll3zlm8780s7j8fmrhlpxzjgdvldf1q33";
+-    url = "https://www.libsdl.org/projects/SDL_ttf/release/${pname}-${version}.tar.gz";
++    url = "https://www.libsdl.org/projects/SDL_ttf/release/${finalAttrs.pname}-${finalAttrs.version}.tar.gz";
+     sha256 = "sha256-ncce2TSHUhsQeixKnKa/Q/ti9r3dXCawVea5FBiiIFM=";
    };
  
-@@ -17,6 +17,10 @@ stdenv.mkDerivation rec {
-   configureFlags = [(if stdenv.hostPlatform.isx86 then "--enable-mmx" else "--disable-mmx")]
-      ++ lib.optional stdenv.isDarwin "--disable-sdltest";
+@@ -18,10 +18,15 @@ stdenv.mkDerivation rec {
+     ++ lib.optional (!stdenv.isDarwin) libGL
+     ++ lib.optional stdenv.isDarwin darwin.libobjc;
  
 +  passthru.tests.pkg-config = testers.hasPkgConfigModules {
 +    package = finalAttrs.finalPackage;
 +  };
 +
    meta = with lib; {
-     description = "SDL graphics drawing primitives and support functions";
- 
-@@ -42,5 +46,6 @@ stdenv.mkDerivation rec {
-     license = licenses.zlib;
-     maintainers = with maintainers; [ cpages ];
+     description = "Support for TrueType (.ttf) font files with Simple Directmedia Layer";
      platforms = platforms.unix;
-+    pkgConfigModules = [ "SDL2_gfx" ];
+     license = licenses.zlib;
+     homepage = "https://github.com/libsdl-org/SDL_ttf";
++    pkgConfigModules = [ "SDL2_ttf" ];
    };
 -}
 +})

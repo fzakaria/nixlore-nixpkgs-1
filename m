@@ -1,15 +1,29 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.cleo: 2.0.1 -> 2.1.0
-Date: Sun, 05 Nov 2023 02:16:12 +0000
-Message-ID: <265447.merged.1699150572@nixpkgs.nixlore.dev>
-In-Reply-To: <265447@nixpkgs.nixlore.dev>
-References: <265447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.spectral-cube: upgrade to the latest upstream and fix tests
+Date: Sun, 05 Nov 2023 02:18:01 +0000
+Message-ID: <265474.c1793610872@nixpkgs.nixlore.dev>
+In-Reply-To: <265474@nixpkgs.nixlore.dev>
+References: <265474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265474#issuecomment-1793610872
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c13ea41c59540e30d07162af789588942d5a8f9.
+Result of `nixpkgs-review pr 265474` at ab7601ac run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python310Packages.spectral-cube
+- python311Packages.spectral-cube
+
+--------
+
+Result of `nixpkgs-review pr 265474` at ab7601ac run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python310Packages.spectral-cube
+- python311Packages.spectral-cube

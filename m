@@ -1,17 +1,29 @@
-From: "akshatagarwl" <akshatagarwl@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: package pritunl client as a service
-Date: Sun, 05 Nov 2023 20:36:38 +0000
-Message-ID: <265724@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/google-compute-config: Support sudo-rs
+Date: Sun, 05 Nov 2023 20:39:06 +0000
+Message-ID: <265725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265724
-X-GitHub-Login: akshatagarwl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265725
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently to use pritunl client I have to start the `pritunl-client-service` with root privileges and then use the `pritunl-client-electron` to connect to my relevant OpenVPN profile.
-It would make it much easier to use package this as a singular systemd service
+## Description of changes
+
+Updated the `google-compute-config` module, following #256491 splitting sudo-rs support into a separate module.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+- No (applicable) NixOS test found
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/265724
+GitHub: https://github.com/NixOS/nixpkgs/pull/265725
+base-commit: 6e9240e25b81f0f2e8587030c303757150172893

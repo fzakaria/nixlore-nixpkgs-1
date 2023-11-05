@@ -1,73 +1,43 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tracking issue: Boot security in NixOS
-Date: Sun, 05 Nov 2023 11:45:50 +0000
-Message-ID: <265640@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opensmtpd: 6.8.0p2 -> 7.4.0p0
+Date: Sun, 05 Nov 2023 11:58:32 +0000
+Message-ID: <265641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265640
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265641
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a tracking issue for work around Boot security in NixOS incorporating elements of https://github.com/nix-community/projects/blob/main/proposals/nixpkgs-security.md.
+## Description of changes
 
-### Upstream features
+Version change is big, but as far as I can tell they have taken care not to break stuff.
+The tests pass.
 
-- https://github.com/m4b/goblin/pull/361
-- https://github.com/m4b/goblin/pull/381
-- https://github.com/RaitoBezarius/goblin-signing/pull/2
-- https://github.com/RaitoBezarius/goblin-signing/pull/3
-- https://github.com/systemd/systemd/pull/28057
-- https://github.com/systemd/systemd/pull/28070
-- https://github.com/m4b/goblin/pull/389
-- not done yet: load a kernel addon.
+## Things done
 
-Work driven by @RaitoBezarius
-
-### UEFI Secure Boot by default for NixOS installer images
-
-- https://github.com/RaitoBezarius/nixos-shim
-- https://github.com/lheckemann/shim-review
-- https://github.com/NixOS/nixpkgs/pull/273567
-
-Work driven by @lheckemann, with the help of @mschwaig.
-
-### Bootspec v2
-
-- https://github.com/NixOS/rfcs/pull/165
-
-### TPM2 in lanzaboote
-
-- https://github.com/nix-community/lanzaboote/pull/168
-- https://github.com/nix-community/lanzaboote/pull/169
-
-Work driven by @RaitoBezarius
-
-### A/B schema in NixOS
-
-- https://github.com/NixOS/nixpkgs/pull/84204
-- https://github.com/NixOS/nixpkgs/pull/273062
-
-Work driven by @JulienMalka 
-
-### Integrity checks for the store
-
-- https://github.com/NixOS/nixpkgs/pull/273593
-
-Work driven by @ElvishJerricco
-
-### Interpreter-less NixOS
-
-Tracking issue: https://github.com/NixOS/nixpkgs/issues/267982
-Design document: https://pad.lassul.us/nixos-perlless-activation#
-
-- https://github.com/NixOS/nixpkgs/pull/263203
-- https://github.com/NixOS/nixpkgs/pull/264879
-- https://github.com/NixOS/nixpkgs/pull/263462
-- https://github.com/NixOS/nixpkgs/pull/267983
-
-Work driven by @nikstur, with the help of @blitz @lheckemann.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/265640
+GitHub: https://github.com/NixOS/nixpkgs/pull/265641
+base-commit: 71b988df8c9bdc6c60a9c195924591424bc17491

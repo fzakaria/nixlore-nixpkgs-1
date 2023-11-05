@@ -1,33 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "pokon548" <pokon548@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.anytree: 2.10.0 -> 2.12.0
-Date: Sun, 05 Nov 2023 02:53:41 +0000
-Message-ID: <265380.c1793616651@nixpkgs.nixlore.dev>
-In-Reply-To: <265380@nixpkgs.nixlore.dev>
-References: <265380@nixpkgs.nixlore.dev>
+Subject: Re: todoist-electron from unstable points to the staging environment
+Date: Sun, 05 Nov 2023 03:01:53 +0000
+Message-ID: <265538.c1793617913@nixpkgs.nixlore.dev>
+In-Reply-To: <265538@nixpkgs.nixlore.dev>
+References: <265538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265380#issuecomment-1793616651
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265538#issuecomment-1793617913
+X-GitHub-Login: pokon548
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 265380` at 12bfe05a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages failed to build:
-
-- python310Packages.stytra <https://gist.github.com/natsukium/5e0063db41b469ea4cd3afdb1dc33e66>
-- python311Packages.stytra <https://gist.github.com/natsukium/58dd1d5eff245e2c8a583172ce29d5b5>
-
-  10 packages built successfully:
-
-- caerbannog
-- catcli
-- dpt-rp1-py
-- oelint-adv
-- python310Packages.anytree
-- python310Packages.devito
-- python310Packages.pyebus
-- python311Packages.anytree
-- python311Packages.devito
-- python311Packages.pyebus
+Already fixed on https://github.com/NixOS/nixpkgs/pull/264333. Feel free to build and test it for yourself.

@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] Enable networkd by default
-Date: Sun, 05 Nov 2023 16:01:20 +0000
-Message-ID: <264967.rc1382601426@nixpkgs.nixlore.dev>
-In-Reply-To: <264967.patch.34e8f58cb3da@nixpkgs.nixlore.dev>
-References: <264967@nixpkgs.nixlore.dev> <264967.patch.34e8f58cb3da@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] felix-fm: 2.9.0 -> 2.10.1
+Date: Sun, 05 Nov 2023 16:02:53 +0000
+Message-ID: <265026.merged.1699200173@nixpkgs.nixlore.dev>
+In-Reply-To: <265026@nixpkgs.nixlore.dev>
+References: <265026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264967#discussion_r1382601426
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265026
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/knot.nix b/nixos/tests/knot.nix
-> @@ -57,6 +57,7 @@ in {
->            { address = "fd00::1"; prefixLength = 64; }
->          ];
->        };
-> +
-
-If we only touch whitespace we might as well drop those to keep the PR smaller.
+Merged into master as 968712dca9d5d7dcf6b33de6e318356e0e5f838d.

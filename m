@@ -1,17 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "NeverBehave" <NeverBehave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunarvim: init at 1.3.0
-Date: Sun, 05 Nov 2023 23:36:35 +0000
-Message-ID: <261103.c1793883326@nixpkgs.nixlore.dev>
-In-Reply-To: <261103@nixpkgs.nixlore.dev>
-References: <261103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] passmark-performancetest: init at 11.0.1002
+Date: Sun, 05 Nov 2023 23:51:29 +0000
+Message-ID: <261158.rc1382675756@nixpkgs.nixlore.dev>
+In-Reply-To: <261158.rc1382371310@nixpkgs.nixlore.dev>
+References: <261158@nixpkgs.nixlore.dev> <261158.rc1382371310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261103#issuecomment-1793883326
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261158#discussion_r1382675756
+X-GitHub-Login: NeverBehave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> not sure if is needed, but I had to add gnumake to my pkgs bc is a dependency of nvim-telescope/telescope-fzf-native.nvim, which I believe to be a core package for lunarvim features, maybe worth to add it. Thanks again 💚
+> diff --git a/pkgs/tools/misc/passmark-performancetest/default.nix b/pkgs/tools/misc/passmark-performancetest/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +, curl
+> +, unzip
+> +, ncurses5
+> +, autoPatchelfHook
+> +}:
+> +let
+> +  version = "10.2.1003";
+> +  versionUri = builtins.replaceStrings ["."] ["_"] version;
 
-Instead of adding gnumake, would it make sense to include the nix plugin telescope-fzf-native.nvim in the neovim wrapper instead ? depend on if lunarvim wants to control the version of the plugin.
+After some discussion, we would keep the current version as is since unversioned links is hard to track

@@ -1,40 +1,26 @@
-From: "K900" <me@0upti.me>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] legendary-gl: 0.20.33 -> unstable-2023-10-14
-Date: Sun, 05 Nov 2023 01:42:03 +0000
-Message-ID: <265555.patch.127a01401bcb@nixpkgs.nixlore.dev>
-In-Reply-To: <265555@nixpkgs.nixlore.dev>
-References: <265555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.timm: 0.9.9 -> 0.9.10
+Date: Sun, 05 Nov 2023 01:43:06 +0000
+Message-ID: <265530.c1793603606@nixpkgs.nixlore.dev>
+In-Reply-To: <265530@nixpkgs.nixlore.dev>
+References: <265530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265555/commits/127a01401bcb39b4a906feedb186116d71e7b1d9
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265530#issuecomment-1793603606
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Required for latest Heroic to work properly.
----
- pkgs/games/legendary-gl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 265530` at 89e0b325 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/games/legendary-gl/default.nix b/pkgs/games/legendary-gl/default.nix
-index 569148f2cf50..5fce31eaa837 100644
---- a/pkgs/games/legendary-gl/default.nix
-+++ b/pkgs/games/legendary-gl/default.nix
-@@ -9,13 +9,13 @@
- 
- buildPythonApplication rec {
-   pname = "legendary-gl"; # Name in pypi
--  version = "0.20.33";
-+  version = "unstable-2023-10-14";
- 
-   src = fetchFromGitHub {
-     owner = "derrod";
-     repo = "legendary";
--    rev = "refs/tags/${version}";
--    sha256 = "sha256-fEQUChkxrKV2IkFGORUolZE2qTzA10Xxogjl5Va4TcE=";
-+    rev = "450784283dd49152dda6322db2fb2ef33e7c382e";
-+    sha256 = "sha256-iwIaxD35tkOX6NX1SVNmN2OQACwaX/C4xnfgT5YcUvg=";
-   };
- 
-   propagatedBuildInputs = [
+  1 package marked as broken and skipped:
+
+- python310Packages.unstructured-inference
+
+  4 packages built successfully:
+
+- python310Packages.effdet
+- python310Packages.timm
+- python311Packages.effdet
+- python311Packages.timm

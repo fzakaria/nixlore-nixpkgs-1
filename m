@@ -1,45 +1,50 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "Adrian Pistol" <vifino@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libressl: 3.7.3 -> 3.8.2
-Date: Sun, 05 Nov 2023 10:33:04 +0000
-Message-ID: <265633@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libressl: 3.7.3 -> 3.8.2
+Date: Sun, 05 Nov 2023 10:33:05 +0000
+Message-ID: <265633.patch.7cc9c6086cd4@nixpkgs.nixlore.dev>
+In-Reply-To: <265633@nixpkgs.nixlore.dev>
+References: <265633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265633/commits/7cc9c6086cd43cbfb12848ff141ccef4bc6ee76c
 X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Relevant changelogs:
-https://ftp.openbsd.org/pub/OpenBSD/LibreSSL/libressl-3.8.0-relnotes.txt
-https://ftp.openbsd.org/pub/OpenBSD/LibreSSL/libressl-3.8.1-relnotes.txt
-https://ftp.openbsd.org/pub/OpenBSD/LibreSSL/libressl-3.8.2-relnotes.txt
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265633
-base-commit: 81baa4d39b7cc7c790269ccccbb7e08bd6f52e7a
+ pkgs/development/libraries/libressl/default.nix | 5 +++++
+ pkgs/top-level/all-packages.nix                 | 5 +++--
+ 2 files changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libressl/default.nix b/pkgs/development/libraries/libressl/default.nix
+index a9dc9f349fff..613f7d3a2b34 100644
+--- a/pkgs/development/libraries/libressl/default.nix
++++ b/pkgs/development/libraries/libressl/default.nix
+@@ -100,4 +100,9 @@ in {
+     version = "3.7.3";
+     hash = "sha256-eUjIVqkMglvXJotvhWdKjc0lS65C4iF4GyTj+NwzXbM=";
+   };
++
++  libressl_3_8 = generic {
++    version = "3.8.2";
++    hash = "sha256-bUuNW7slofgzZjnlbsUIgFLUOpUlZpeoXEzpEyPCWVQ=";
++  };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0ae04e17e699..bed17730ce65 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24429,9 +24429,10 @@ with pkgs;
+ 
+   inherit (callPackages ../development/libraries/libressl { })
+     libressl_3_6
+-    libressl_3_7;
++    libressl_3_7
++    libressl_3_8;
+ 
+-  libressl = libressl_3_7;
++  libressl = libressl_3_8;
+ 
+   boringssl = callPackage ../development/libraries/boringssl { };
+ 

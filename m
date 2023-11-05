@@ -1,40 +1,60 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] haskellPackages: work around sdl2 pkg-config issues
-Date: Sun, 05 Nov 2023 15:59:14 +0000
-Message-ID: <265678@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] haskellPackages.sdl2-gfx: work around sdl2 pkg-config issue
+Date: Sun, 05 Nov 2023 15:59:15 +0000
+Message-ID: <265678.patch.0ee702c43936@nixpkgs.nixlore.dev>
+In-Reply-To: <265678@nixpkgs.nixlore.dev>
+References: <265678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265678/commits/0ee702c43936f4fb169b53916b3f3251ffcc5441
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Ref https://github.com/NixOS/nixpkgs/issues/260863.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265678
-base-commit: 85f6f759598316052872e46c1cf1ccd4a6976ae3
+ pkgs/development/haskell-modules/configuration-common.nix     | 4 ++++
+ .../haskell-modules/configuration-hackage2nix/broken.yaml     | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix         | 2 --
+ 3 files changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index ce0ff69bdf75..8044cc265679 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2676,4 +2676,8 @@ self: super: {
+ 
+   # Too strict bounds on base
+   kewar = doJailbreak super.kewar;
++
++  # Workaround for Cabal failing to find nonexistent SDL2 library?!
++  # https://github.com/NixOS/nixpkgs/issues/260863
++  sdl2-gfx = overrideCabal { __propagatePkgConfigDepends = false; } super.sdl2-gfx;
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index d2ad1b3d80cb..9c56ae663e42 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -4800,7 +4800,6 @@ broken-packages:
+   - sdl2-cairo-image # failure in job https://hydra.nixos.org/build/233210135 at 2023-09-02
+   - sdl2-compositor # failure in job https://hydra.nixos.org/build/233198910 at 2023-09-02
+   - sdl2-fps # failure in job https://hydra.nixos.org/build/233195346 at 2023-09-02
+-  - sdl2-gfx # failure in job https://hydra.nixos.org/build/233236795 at 2023-09-02
+   - sdl2-image # failure in job https://hydra.nixos.org/build/233216837 at 2023-09-02
+   - sdl2-mixer # failure in job https://hydra.nixos.org/build/233228951 at 2023-09-02
+   - sdl2-ttf # failure in job https://hydra.nixos.org/build/233238600 at 2023-09-02
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 0bdcbbee9393..58d8683c9dde 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -263572,9 +263572,7 @@ self: {
+        executablePkgconfigDepends = [ SDL2 SDL2_gfx ];
+        description = "Haskell bindings to SDL2_gfx";
+        license = lib.licenses.mit;
+-       hydraPlatforms = lib.platforms.none;
+        mainProgram = "sdl2-gfx-example";
+-       broken = true;
+      }) {inherit (pkgs) SDL2; inherit (pkgs) SDL2_gfx;};
+ 
+   "sdl2-image" = callPackage

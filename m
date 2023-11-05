@@ -1,15 +1,15 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "duckinator" <duckinator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] brave: 1.59.120 -> 1.59.124
-Date: Sun, 05 Nov 2023 19:55:35 +0000
-Message-ID: <264459.c1793830152@nixpkgs.nixlore.dev>
-In-Reply-To: <264459@nixpkgs.nixlore.dev>
-References: <264459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bork: init at 7.0.0
+Date: Sun, 05 Nov 2023 21:45:16 +0000
+Message-ID: <264473.c1793854870@nixpkgs.nixlore.dev>
+In-Reply-To: <264473@nixpkgs.nixlore.dev>
+References: <264473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264459#issuecomment-1793830152
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264473#issuecomment-1793854870
+X-GitHub-Login: duckinator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This appears to be working fine for me. Tested browsing to several sites and youtube playback
+FYI @nbraud, Bork no longer uses Click as of v7.0.0.

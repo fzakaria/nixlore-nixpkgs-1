@@ -1,42 +1,60 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] texlab: 5.10.1 -> 5.11.0
-Date: Sun, 05 Nov 2023 19:59:44 +0000
-Message-ID: <265719@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] texlab: 5.10.1 -> 5.11.0
+Date: Sun, 05 Nov 2023 19:59:45 +0000
+Message-ID: <265719.patch.dc6c5010cb3c@nixpkgs.nixlore.dev>
+In-Reply-To: <265719@nixpkgs.nixlore.dev>
+References: <265719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265719/commits/dc6c5010cb3ca54c141288c637ebd89dd8aabd49
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 https://github.com/latex-lsp/texlab/blob/v5.11.0/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265719
-base-commit: 87d7169f5ce581372118a387748a503b740637c8
+ pkgs/development/tools/misc/texlab/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/texlab/default.nix b/pkgs/development/tools/misc/texlab/default.nix
+index 9bc36338ff2e..1948b6f8768a 100644
+--- a/pkgs/development/tools/misc/texlab/default.nix
++++ b/pkgs/development/tools/misc/texlab/default.nix
+@@ -15,16 +15,16 @@ let
+ in
+ rustPlatform.buildRustPackage rec {
+   pname = "texlab";
+-  version = "5.10.1";
++  version = "5.11.0";
+ 
+   src = fetchFromGitHub {
+     owner = "latex-lsp";
+     repo = "texlab";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-ACdiFkV138jDIrRe+baYo+r9vCO4cyRyO2ck7OKakFY=";
++    hash = "sha256-bN2LvuB/BD21SL5fG9QNPpR9hUk52U2BJJ6TFMhwDBk=";
+   };
+ 
+-  cargoHash = "sha256-bEeQOOucXd4HNTR6SmidAfDkZ1tT7ORmUxrNx+3FNRw=";
++  cargoHash = "sha256-V4hANIkReF7EEtFsBv1hA/Ftre6YQPs69LpG/GR0Egc=";
+ 
+   outputs = [ "out" ] ++ lib.optional (!isCross) "man";
+ 
+@@ -41,7 +41,7 @@ rustPlatform.buildRustPackage rec {
+   # generate the man page
+   postInstall = lib.optionalString (!isCross) ''
+     # TexLab builds man page separately in CI:
+-    # https://github.com/latex-lsp/texlab/blob/v5.10.1/.github/workflows/publish.yml#L117-L121
++    # https://github.com/latex-lsp/texlab/blob/v5.11.0/.github/workflows/publish.yml#L117-L121
+     help2man --no-info "$out/bin/texlab" > texlab.1
+     installManPage texlab.1
+   '';
+@@ -51,6 +51,7 @@ rustPlatform.buildRustPackage rec {
+   meta = with lib; {
+     description = "An implementation of the Language Server Protocol for LaTeX";
+     homepage = "https://github.com/latex-lsp/texlab";
++    changelog = "https://github.com/latex-lsp/texlab/blob/v${version}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ doronbehar kira-bruneau ];
+     platforms = platforms.all;

@@ -1,48 +1,66 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/18] qt5: remove most cross conditionals
-Date: Sun, 05 Nov 2023 04:50:24 +0000
-Message-ID: <265573@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/18] qutebrowser: repair vandalism
+Date: Sun, 05 Nov 2023 04:50:25 +0000
+Message-ID: <265573.patch.65b2953d1754@nixpkgs.nixlore.dev>
+In-Reply-To: <265573@nixpkgs.nixlore.dev>
+References: <265573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265573/commits/65b2953d175479ca28ff988acbdb8b0efc2927cd
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: this PR includes https://github.com/NixOS/nixpkgs/pull/264965 because master has not merged to staging since then.  I will rebase this down to just the last commit once that happens.
+Our qutebrowser package has been vandalized by various commits, such
+as c9cc3a2e3eb4661b49176e0c62afd097793c9626 and
+ad0bbaf1d21f3b5da9c9cf68f0583d487c295782, which made erroneous
+assertions such as "since qutebrowser 3.0.0 the derivation is only
+building for qt6."
 
-## Description of changes
-
-This commit removes most of the cross-compile conditionals introduced by
-
-- https://github.com/NixOS/nixpkgs/pull/264965
-
-Since this removal causes rebuilds for the native packages, it must go to staging
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This commit repairs the vandalism.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265573
-base-commit: b0cd63ea041313c0e2a20520a6dfa34e844c17db
+ .../networking/browsers/qutebrowser/default.nix          | 9 +++++++--
+ pkgs/development/libraries/qt-5/5.15/default.nix         | 1 +
+ 2 files changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
+index 03b03724aeef..200f8e48c7e0 100644
+--- a/pkgs/applications/networking/browsers/qutebrowser/default.nix
++++ b/pkgs/applications/networking/browsers/qutebrowser/default.nix
+@@ -15,6 +15,7 @@
+ }:
+ 
+ let
++  isQt6 = lib.versions.major qtbase.version == "6";
+   pdfjs = let
+     version = "3.9.179";
+   in
+@@ -50,10 +51,14 @@ python3.pkgs.buildPythonApplication {
+   ];
+ 
+   propagatedBuildInputs = with python3.pkgs; ([
+-    pyyaml pyqt6-webengine jinja2 pygments
++    pyyaml (if isQt6 then pyqt6-webengine else pyqtwebengine) jinja2 pygments
+     # scripts and userscripts libs
+     tldextract beautifulsoup4
+-    readability-lxml pykeepass stem
++    readability-lxml pykeepass
++  ] ++ lib.optionals ((builtins.tryEval stem.outPath).success) [
++    # error: stem-1.8.2 not supported for interpreter python3.11
++    stem
++  ] ++ [
+     pynacl
+     # extensive ad blocking
+     adblock
+diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
+index 8469dd70793d..ef6e37dadf60 100644
+--- a/pkgs/development/libraries/qt-5/5.15/default.nix
++++ b/pkgs/development/libraries/qt-5/5.15/default.nix
+@@ -355,5 +355,6 @@ let
+ 
+   finalScope = baseScope.overrideScope(final: prev: {
+     qttranslations = bootstrapScope.qttranslations;
++    qutebrowser = final.callPackage ../../../../applications/networking/browsers/qutebrowser { };
+   });
+ in finalScope

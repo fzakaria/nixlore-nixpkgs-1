@@ -1,15 +1,39 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.vega-datasets: rename from vega_datasets
-Date: Sun, 05 Nov 2023 01:02:19 +0000
-Message-ID: <265390.merged.1699146139@nixpkgs.nixlore.dev>
-In-Reply-To: <265390@nixpkgs.nixlore.dev>
-References: <265390@nixpkgs.nixlore.dev>
+Subject: Module system option internal does not propagate type submodule
+Date: Sun, 05 Nov 2023 01:02:27 +0000
+Message-ID: <265550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265390
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265550
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1a2239a146c9d2cf65e2ae75fa5903b7c692f62.
+### Describe the bug
+When an option is marked as internal than this does not propagate into types submodule leading to unexpected results on search.nixos.org
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. open https://search.nixos.org/options?query=boot.specialFileSystems
+2. wonder why ``boot.specialFileSystems`` is missing
+3. discover that it is marked internal https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/tasks/filesystems.nix#L258 but not it's type submodule https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/tasks/filesystems.nix#L30
+
+### Expected behavior
+internal should propagate into submodules.
+
+### Screenshots
+-
+
+### Additional context
+-
+
+### Notify maintainers
+
+@roberth 
+
+### Metadata
+-
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/265550

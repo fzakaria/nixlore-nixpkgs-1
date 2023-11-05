@@ -1,47 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.urllib3: 2.0.6 -> 2.0.7
-Date: Sun, 05 Nov 2023 00:10:53 +0000
-Message-ID: <264917.c1793587540@nixpkgs.nixlore.dev>
-In-Reply-To: <264917@nixpkgs.nixlore.dev>
-References: <264917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] qt5: fix cross
+Date: Sun, 05 Nov 2023 00:11:59 +0000
+Message-ID: <264965.c1793587788@nixpkgs.nixlore.dev>
+In-Reply-To: <264965@nixpkgs.nixlore.dev>
+References: <264965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264917#issuecomment-1793587540
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264965#issuecomment-1793587788
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm tests fail for me on nixos x86_64:
-
-```
-FAILED test/test_poolmanager.py::TestPoolManager::test_deprecated_no_scheme - urllib3.exceptions.MaxRetryError: HTTPConnectionPool(host='evil.com', port=...
-FAILED test/with_dummyserver/test_socketlevel.py::TestSocketClosing::test_connection_cleanup_on_read_timeout - urllib3.exceptions.MaxRetryError: HTTPConnectionPool(host='localhost', port...
-FAILED test/with_dummyserver/test_socketlevel.py::TestSSL::test_ssl_custom_validation_failure_terminates - pytest.PytestUnhandledThreadExceptionWarning: Exception in thread Thread-137
-FAILED test/with_dummyserver/test_socketlevel.py::TestHeaders::test_headers_sent_with_add[GET-None] - AssertionError: assert b'A: 1\r\nA: 4\r\nC: 3, 5\r\nC: 6\r\nB: 2\r\nB: 3' i...
-FAILED test/with_dummyserver/test_socketlevel.py::TestStream::test_large_compressed_stream - urllib3.exceptions.ReadTimeoutError: HTTPConnectionPool(host='localhost', p...
-FAILED test/with_dummyserver/test_socketlevel.py::TestContentFraming::test_chunked_specified[file-POST-False] - urllib3.exceptions.ReadTimeoutError: HTTPConnectionPool(host='localhost', p...
-FAILED test/with_dummyserver/test_socketlevel.py::TestContentFraming::test_chunked_specified[file-PUT-True] - AssertionError: assert 0 == 5
-FAILED test/with_dummyserver/test_socketlevel.py::TestContentFraming::test_chunked_specified[file-PATCH-True] - AssertionError: assert 0 == 5
-FAILED test/with_dummyserver/test_socketlevel.py::TestContentFraming::test_chunked_specified[file-PATCH-False] - urllib3.exceptions.ReadTimeoutError: HTTPConnectionPool(host='localhost', p...
-FAILED test/with_dummyserver/test_socketlevel.py::TestContentFraming::test_chunked_specified[generator-POST-True] - urllib3.exceptions.ReadTimeoutError: HTTPConnectionPool(host='localhost', p...
-FAILED test/with_dummyserver/test_socketlevel.py::TestContentFraming::test_chunked_specified[generator-PUT-False] - AssertionError: assert 0 == 5
-FAILED test/with_dummyserver/test_socketlevel.py::TestContentFraming::test_chunked_specified[generator-PATCH-True] - AssertionError: assert b'\r\n\r\na\r\nxxxxxxxxxx\r\n0\r\n\r\n' in b'PATCH /...
-FAILED test/with_dummyserver/test_socketlevel.py::TestContentFraming::test_chunked_specified[generator-PATCH-False] - AssertionError: assert 0 == 5
-FAILED test/with_dummyserver/test_socketlevel.py::TestContentFraming::test_chunked_specified[bytes-PUT-True] - urllib3.exceptions.ProtocolError: ('Connection aborted.', ConnectionResetEr...
-FAILED test/with_dummyserver/test_socketlevel.py::TestContentFraming::test_chunked_specified[bytes-PATCH-True] - AssertionError: assert 0 == 5
-FAILED test/with_dummyserver/test_socketlevel.py::TestContentFraming::test_chunked_not_specified[file-PUT] - urllib3.exceptions.ProtocolError: ('Connection aborted.', ConnectionResetEr...
-FAILED test/with_dummyserver/test_socketlevel.py::TestContentFraming::test_chunked_not_specified[file-PATCH] - urllib3.exceptions.ProtocolError: ('Connection aborted.', ConnectionResetEr...
-FAILED test/with_dummyserver/test_socketlevel.py::TestContentFraming::test_chunked_not_specified[generator-POST] - AssertionError: assert b'\r\n\r\na\r\nxxxxxxxxxx\r\n0\r\n\r\n' in b'POST / ...
-FAILED test/with_dummyserver/test_socketlevel.py::TestContentFraming::test_chunked_not_specified[generator-PUT] - urllib3.exceptions.ReadTimeoutError: HTTPConnectionPool(host='localhost', p...
-FAILED test/with_dummyserver/test_socketlevel.py::TestContentFraming::test_chunked_not_specified[generator-PATCH] - AssertionError: assert 0 == 5
-FAILED test/with_dummyserver/test_socketlevel.py::TestContentFraming::test_chunked_not_specified[bytes-POST] - urllib3.exceptions.ReadTimeoutError: HTTPConnectionPool(host='localhost', p...
-FAILED test/with_dummyserver/test_socketlevel.py::TestContentFraming::test_chunked_not_specified[bytes-PUT] - AssertionError: assert 0 == 5
-FAILED test/with_dummyserver/test_socketlevel.py::TestContentFraming::test_chunked_not_specified[bytearray-POST] - AssertionError: assert 0 == 5
-FAILED test/with_dummyserver/test_socketlevel.py::TestContentFraming::test_chunked_not_specified[file_text-POST] - AssertionError: assert 0 == 5
-FAILED test/with_dummyserver/test_socketlevel.py::TestContentFraming::test_chunked_not_specified[file_text-PUT] - AssertionError: assert b'\r\n\r\na\r\nxxxxxxxxxx\r\n0\r\n\r\n' in b'PUT / H...
-FAILED test/with_dummyserver/test_socketlevel.py::TestContentFraming::test_framing_set_via_headers[content-length-10-: 10\r\n\r\nxxxxxxxx-lower] - urllib3.exceptions.ReadTimeoutError: HTTPConnectionPool(host='localhost', p...
-FAILED test/with_dummyserver/test_socketlevel.py::TestContentFraming::test_framing_set_via_headers[transfer-encoding-chunked-: chunked\r\n\r\n8\r\nxxxxxxxx\r\n0\r\n\r\n-lower] - AssertionError: assert False
-FAILED test/with_dummyserver/test_socketlevel.py::TestContentFraming::test_framing_set_via_headers[transfer-encoding-chunked-: chunked\r\n\r\n8\r\nxxxxxxxx\r\n0\r\n\r\n-title] - urllib3.exceptions.ProtocolError: ('Connection aborted.', ConnectionResetEr...
-
-```
+@ofborg eval

@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cvs: fix build with clang 16
-Date: Sun, 05 Nov 2023 14:17:29 +0000
-Message-ID: <265489.merged.1699193849@nixpkgs.nixlore.dev>
-In-Reply-To: <265489@nixpkgs.nixlore.dev>
-References: <265489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wvkbd: 0.14.1 -> 0.14.3
+Date: Sun, 05 Nov 2023 14:17:30 +0000
+Message-ID: <265499.r1713994573@nixpkgs.nixlore.dev>
+In-Reply-To: <265499@nixpkgs.nixlore.dev>
+References: <265499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265489
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265499#pullrequestreview-1713994573
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 9446aa65ea94f960912232ae3dcafedafa056991.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.msal: 1.24.0 -> 1.24.1
-Date: Sun, 05 Nov 2023 15:43:01 +0000
-Message-ID: <264185.c1793772168@nixpkgs.nixlore.dev>
+Date: Sun, 05 Nov 2023 17:23:22 +0000
+Message-ID: <264185.c1793796676@nixpkgs.nixlore.dev>
 In-Reply-To: <264185@nixpkgs.nixlore.dev>
 References: <264185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264185#issuecomment-1793772168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264185#issuecomment-1793796676
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,37 +14,25 @@ Content-Transfer-Encoding: 8bit
 
 Result of `nixpkgs-review pr 264185` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  24 packages failed to build:
+  10 packages failed to build:
 
-- baserow
-- baserow.dist
 - browsr
 - browsr.dist
 - python310Packages.dalle-mini
 - python310Packages.dalle-mini.dist
-- python310Packages.qcodes
-- python310Packages.qcodes-contrib-drivers
-- python310Packages.qcodes-contrib-drivers.dist
-- python310Packages.qcodes-loop
-- python310Packages.qcodes-loop.dist
-- python310Packages.qcodes.dist
 - python310Packages.skrl
 - python310Packages.skrl.dist
 - python311Packages.dalle-mini
 - python311Packages.dalle-mini.dist
-- python311Packages.qcodes
-- python311Packages.qcodes-contrib-drivers
-- python311Packages.qcodes-contrib-drivers.dist
-- python311Packages.qcodes-loop
-- python311Packages.qcodes-loop.dist
-- python311Packages.qcodes.dist
 - python311Packages.skrl
 - python311Packages.skrl.dist
 
-  171 packages built:
+  185 packages built:
 
 - barman
 - barman.dist
+- baserow
+- baserow.dist
 - dvc (python311Packages.dvc)
 - dvc-with-remotes
 - dvc-with-remotes.dist
@@ -114,6 +102,12 @@ Result of `nixpkgs-review pr 264185` run on x86_64-linux [1](https://github.com/
 - python310Packages.opencensus-ext-azure.dist
 - python310Packages.parsedmarc
 - python310Packages.parsedmarc.dist
+- python310Packages.qcodes
+- python310Packages.qcodes-contrib-drivers
+- python310Packages.qcodes-contrib-drivers.dist
+- python310Packages.qcodes-loop
+- python310Packages.qcodes-loop.dist
+- python310Packages.qcodes.dist
 - python310Packages.spacy
 - python310Packages.spacy-loggers
 - python310Packages.spacy-loggers.dist
@@ -178,6 +172,12 @@ Result of `nixpkgs-review pr 264185` run on x86_64-linux [1](https://github.com/
 - python311Packages.msal.dist
 - python311Packages.opencensus-ext-azure
 - python311Packages.opencensus-ext-azure.dist
+- python311Packages.qcodes
+- python311Packages.qcodes-contrib-drivers
+- python311Packages.qcodes-contrib-drivers.dist
+- python311Packages.qcodes-loop
+- python311Packages.qcodes-loop.dist
+- python311Packages.qcodes.dist
 - python311Packages.spacy
 - python311Packages.spacy-loggers
 - python311Packages.spacy-loggers.dist

@@ -1,54 +1,42 @@
-From: "dotemup" <fireworkskid08@gmail.com>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gridtracker: update version, add maintainer
-Date: Sun, 05 Nov 2023 22:48:24 +0000
-Message-ID: <265742.patch.82547fe7d4fc@nixpkgs.nixlore.dev>
-In-Reply-To: <265742@nixpkgs.nixlore.dev>
-References: <265742@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] privoxy: fix socks4 and socks4a support under glibc's source fortification
+Date: Sun, 05 Nov 2023 22:54:03 +0000
+Message-ID: <265743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265742/commits/82547fe7d4fccb462975d7b577e00079d70894f9
-X-GitHub-Login: dotemup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265743
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/gridtracker/default.nix | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/radio/gridtracker/default.nix b/pkgs/applications/radio/gridtracker/default.nix
-index d909751969c7..a3ac6b25a540 100644
---- a/pkgs/applications/radio/gridtracker/default.nix
-+++ b/pkgs/applications/radio/gridtracker/default.nix
-@@ -1,14 +1,20 @@
--{ lib, stdenv, fetchFromGitLab, nix-update-script, nwjs, wrapGAppsHook }:
-+{ lib,
-+  stdenv,
-+  fetchFromGitLab,
-+  nix-update-script,
-+  nwjs,
-+  wrapGAppsHook
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "gridtracker";
--  version = "1.23.0402";
-+  version = "1.23.1019";
- 
-   src = fetchFromGitLab {
-     owner = "gridtracker.org";
-     repo = "gridtracker";
-     rev = "v${version}";
--    sha256 = "sha256-6SQuFN8Fi0fbWCYrQIIeSaXR2haI7uux4txCPKEoJvo=";
-+    sha256 = "sha256-rihusdMt5MElsMh+Q3gbmiwBmWe/9NVjlfE1uMvl5ss=";
-   };
- 
-   nativeBuildInputs = [ wrapGAppsHook ];
-@@ -38,6 +44,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://gridtracker.org";
-     license = licenses.bsd3;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ melling ];
-+    maintainers = with maintainers; [ melling dotemup ];
-   };
- }
+Closes #265654. A test case detecting this regression has already been submitted as #265687.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265743
+base-commit: e56611fdc43367fdd3f82bb0087a9020b119f71e

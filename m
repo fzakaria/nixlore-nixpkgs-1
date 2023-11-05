@@ -1,43 +1,92 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "Adrian Pistol" <vifino@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opensmtpd: 6.8.0p2 -> 7.4.0p0
-Date: Sun, 05 Nov 2023 11:58:32 +0000
-Message-ID: <265641@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opensmtpd: 6.8.0p2 -> 7.4.0p0
+Date: Sun, 05 Nov 2023 11:58:33 +0000
+Message-ID: <265641.patch.c47c50fd8c75@nixpkgs.nixlore.dev>
+In-Reply-To: <265641@nixpkgs.nixlore.dev>
+References: <265641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265641/commits/c47c50fd8c75f930ad3c52e144cffe91855caa0a
 X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Version change is big, but as far as I can tell they have taken care not to break stuff.
-The tests pass.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265641
-base-commit: 71b988df8c9bdc6c60a9c195924591424bc17491
+ pkgs/servers/mail/opensmtpd/default.nix | 35 +++++++++++++++----------
+ 1 file changed, 21 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/servers/mail/opensmtpd/default.nix b/pkgs/servers/mail/opensmtpd/default.nix
+index 3bac9e0c6ef6..f93bc857116f 100644
+--- a/pkgs/servers/mail/opensmtpd/default.nix
++++ b/pkgs/servers/mail/opensmtpd/default.nix
+@@ -1,30 +1,40 @@
+-{ lib, stdenv, fetchurl, autoconf, automake, libtool, bison
+-, libasr, libevent, zlib, libressl, db, pam, libxcrypt, nixosTests
++{ lib
++, stdenv
++, fetchurl
++, autoreconfHook
++, autoconf-archive
++, pkgconf
++, libtool
++, bison
++, libasr
++, libevent
++, zlib
++, libressl
++, db
++, pam
++, libxcrypt
++, nixosTests
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "opensmtpd";
+-  version = "6.8.0p2";
++  version = "7.4.0p0";
+ 
+-  nativeBuildInputs = [ autoconf automake libtool bison ];
+-  buildInputs = [ libasr libevent zlib libressl db pam libxcrypt ];
++  nativeBuildInputs = [ autoreconfHook autoconf-archive pkgconf libtool bison ];
++  buildInputs = [ libevent zlib libressl db pam libxcrypt ];
+ 
+   src = fetchurl {
+     url = "https://www.opensmtpd.org/archives/${pname}-${version}.tar.gz";
+-    sha256 = "05sd7bmq29ibnqbl2z53hiyprfxzf0qydfdaixs68rz55wqhbgsi";
++    hash = "sha256-wYHMw0NKEeWDYZ4AAoUg1Ff+Bi403AO+6jWAeCIM43Q=";
+   };
+ 
+   patches = [
+     ./proc_path.diff # TODO: upstream to OpenSMTPD, see https://github.com/NixOS/nixpkgs/issues/54045
+-    ./cross_fix.diff # TODO: remove when https://github.com/OpenSMTPD/OpenSMTPD/pull/1177 will have made it into a release
+   ];
+ 
+-  # See https://github.com/OpenSMTPD/OpenSMTPD/issues/885 for the `sh bootstrap`
+-  # requirement
+   postPatch = ''
+     substituteInPlace mk/smtpctl/Makefile.am --replace "chgrp" "true"
+     substituteInPlace mk/smtpctl/Makefile.am --replace "chmod 2555" "chmod 0555"
+-    sh bootstrap
+   '';
+ 
+   configureFlags = [
+@@ -43,9 +53,6 @@ stdenv.mkDerivation rec {
+     "--with-table-db"
+   ];
+ 
+-  # See https://github.com/OpenSMTPD/OpenSMTPD/pull/884
+-  makeFlags = [ "CFLAGS=-ffunction-sections" "LDFLAGS=-Wl,--gc-sections" ];
+-
+   installFlags = [
+     "sysconfdir=\${out}/etc"
+     "localstatedir=\${TMPDIR}"
+@@ -59,7 +66,7 @@ stdenv.mkDerivation rec {
+     '';
+     license = licenses.isc;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ obadz ekleog ];
++    maintainers = with maintainers; [ obadz ekleog vifino ];
+   };
+   passthru.tests = {
+     basic-functionality-and-dovecot-interaction = nixosTests.opensmtpd;

@@ -1,31 +1,40 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibc bump causes reproducible buffer overflow in privoxy with minimal socks4 config
-Date: Sun, 05 Nov 2023 17:28:55 +0000
-Message-ID: <265654.c1793798023@nixpkgs.nixlore.dev>
-In-Reply-To: <265654@nixpkgs.nixlore.dev>
-References: <265654@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_iterm2:_3.4.21_=E2=86=92_3.4.22?=
+Date: Sun, 05 Nov 2023 17:28:57 +0000
+Message-ID: <265697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265654#issuecomment-1793798023
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265697
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you, that makes sense! I'm currently believing that the issue is caused by [this](https://www.privoxy.org/gitweb/?p=privoxy.git;a=blob;f=gateway.c;h=a842c07dec2e61205f24451178e1d31025ca9c26;hb=HEAD#l840) call to strlcpy() in the Privoxy source. But I didn't verify this hypothesis yet and need to run now.
+## Description of changes
+[Changelog](https://iterm2.com/downloads.html)
 
-**Update:** That's confirmed. Removing this call gets rid of the fortify-caused abort. The compiler warning is also interesting:
+## Things done
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-```
-gateway.c: In function 'socks4_connect':
-gateway.c:840:4: warning: 'strlcpy' writing 4988 bytes into a region of size 1 overflows the destination [8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wstringop-overflow=-Wstringop-overflow=8;;]
-  840 |    strlcpy(&(c->userid), socks_userid, sizeof(buf) - sizeof(struct socks_op));
-      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-gateway.c:112:9: note: destination object 'userid' of size 1
-  112 |    char userid;               /* first byte of userid */
-      |         ^~~~~~
-```
-
-On inspection, the buffer is actually large enough, but this fact is not properly detected.
-
-**Update:** I intend to change `&(c->userid)` into `buf + offsetof(struct socks_op, userid)` (in [line 840 of the linked gateway.c](https://www.privoxy.org/gitweb/?p=privoxy.git;a=blob;f=gateway.c;h=a842c07dec2e61205f24451178e1d31025ca9c26;hb=HEAD#l840)). This convinces gcc that there is enough space for the strlcpy() operation. It should semantically be the same (note that `c` and `buf` point to the same location, they just differ in their types). I welcome comments regarding this proposed fix, will then take care of upstream reporting and submitting an interim pull request.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265697
+base-commit: eab6b65fcab002afa468444f22a52e84b391a3ba

@@ -1,50 +1,44 @@
-From: "Daniel S. Lee" <dan@danslee.com>
+From: "dan-smetana" <dan-smetana@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] jetbrains: add libraries needed for patchelf
-Date: Sun, 05 Nov 2023 02:26:16 +0000
-Message-ID: <265558.patch.96104948188d@nixpkgs.nixlore.dev>
-In-Reply-To: <265558@nixpkgs.nixlore.dev>
-References: <265558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] JetBrains Runtime Update
+Date: Sun, 05 Nov 2023 02:38:02 +0000
+Message-ID: <265559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265558/commits/96104948188dc79a7d0c0870bb3802af96ab69c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265559
 X-GitHub-Login: dan-smetana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/jetbrains/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index fc73117ec82b..d47c9019fbfe 100644
---- a/pkgs/applications/editors/jetbrains/default.nix
-+++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -21,6 +21,8 @@
- , libgcc
- , lttng-ust_2_12
- , xz
-+, xorg
-+, libGL
- 
- , vmopts ? null
- }:
-@@ -149,7 +151,7 @@ rec {
-       # fortify source breaks build since delve compiles with -O0
-       ''--prefix CGO_CPPFLAGS " " "-U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0"''
-     ];
--    extraBuildInputs = [ libgcc ];
-+    extraBuildInputs = [ libgcc stdenv.cc.cc ];
-   }).overrideAttrs
-     (attrs: {
-       postFixup = (attrs.postFixup or "") + lib.optionalString stdenv.isLinux ''
-@@ -215,6 +217,9 @@ rec {
-       python3
-       openssl
-       libxcrypt-legacy
-+      fontconfig
-+      xorg.libX11
-+      libGL
-     ] ++ lib.optionals (stdenv.isLinux && stdenv.isAarch64) [
-       expat
-       libxml2
+This updates the JetBrains runtime, enabling client-side decorations for JetBrains IDEs among other things.
+
+## Things done
+
+Updates the JetBrains runtime. A small change had to be made when building JCEF to include its version information as that is now required by the runtime.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265559
+base-commit: 38506b33d6150a9e96d9b1b1e9e28cac08ae4dbf

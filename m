@@ -1,84 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "iFreilicht" <iFreilicht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.aiosql: adjust inputs
-Date: Sun, 05 Nov 2023 14:00:07 +0000
-Message-ID: <265662.patch.38266e872f14@nixpkgs.nixlore.dev>
-In-Reply-To: <265662@nixpkgs.nixlore.dev>
-References: <265662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] lastpass-cli: 1.3.4 -> 1.3.6
+Date: Sun, 05 Nov 2023 14:02:40 +0000
+Message-ID: <265657.c1793746738@nixpkgs.nixlore.dev>
+In-Reply-To: <265657@nixpkgs.nixlore.dev>
+References: <265657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265662/commits/38266e872f1473df5f62a84dc569d33dd97262fb
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265657#issuecomment-1793746738
+X-GitHub-Login: iFreilicht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/aiosql/default.nix         | 34 ++++++++++++++-----
- 1 file changed, 26 insertions(+), 8 deletions(-)
+@dotrosedotnet Please check if this PR fixes the SSL problems you're experiencing and if so, approve this PR with a comment explaining how you tested. If you need assistance with testing, just mention me in your thread on Discourse again.
 
-diff --git a/pkgs/development/python-modules/aiosql/default.nix b/pkgs/development/python-modules/aiosql/default.nix
-index d7d87003e1a7..7160eccace60 100644
---- a/pkgs/development/python-modules/aiosql/default.nix
-+++ b/pkgs/development/python-modules/aiosql/default.nix
-@@ -1,17 +1,27 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
--, poetry-core
-+, pg8000
-+, pytest-asyncio
- , pytestCheckHook
--, sphinxHook
-+, pythonOlder
-+, setuptools
-+, setuptools-scm
- , sphinx-rtd-theme
-+, sphinxHook
- }:
- 
- buildPythonPackage rec {
-   pname = "aiosql";
-   version = "9.0";
--  outputs = [ "out" "doc" ];
--  format = "pyproject";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.8";
-+
-+  outputs = [
-+    "doc"
-+    "out"
-+  ];
- 
-   src = fetchFromGitHub {
-     owner = "nackjicholson";
-@@ -23,17 +33,25 @@ buildPythonPackage rec {
-   sphinxRoot = "docs/source";
- 
-   nativeBuildInputs = [
--    pytestCheckHook
--    sphinxHook
--    poetry-core
-+    setuptools
-+    setuptools-scm
-     sphinx-rtd-theme
-+    sphinxHook
-+  ];
-+
-+  propagatedBuildInputs = [
-+    pg8000
-   ];
- 
--  pythonImportsCheck = [ "aiosql" ];
-+  nativeCheckInputs = [
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
- 
-   meta = with lib; {
-     description = "Simple SQL in Python";
-     homepage = "https://nackjicholson.github.io/aiosql/";
-+    changelog = "https://github.com/nackjicholson/aiosql/releases/tag/${version}";
-     license = with licenses; [ bsd2 ];
-     maintainers = with maintainers; [ kaction ];
-   };
+After that, either mention the person that merged the original PR to unstable, or post a link to this PR in [this thread](https://discourse.nixos.org/t/prs-already-reviewed/2617/last) so it can be seen by people with merge rights.

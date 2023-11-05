@@ -1,20 +1,44 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-23.05] python311Packages.django_3: 3.2.22 -> 3.2.23
-Date: Sun, 05 Nov 2023 07:18:52 +0000
-Message-ID: <265596@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.django_3: 3.2.22 -> 3.2.23
+Date: Sun, 05 Nov 2023 07:18:53 +0000
+Message-ID: <265596.patch.469536c290e5@nixpkgs.nixlore.dev>
+In-Reply-To: <265596@nixpkgs.nixlore.dev>
+References: <265596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265596/commits/469536c290e5adbdebc8cac4bd8f2db3c20e0d74
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-23.05`, triggered by a label in #264907.
+https://docs.djangoproject.com/en/3.2/releases/3.2.23/
+https://www.djangoproject.com/weblog/2023/nov/01/security-releases/
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+Fixes: CVE-2023-46695 (on Windows only)
+(cherry picked from commit 2a7f0dd7f0a55c44ac2233c6fb6076a8c8e74df9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265596
-base-commit: e4e481149854a9c6f61757f92c3ba291233a32d6
+ pkgs/development/python-modules/django/3.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django/3.nix b/pkgs/development/python-modules/django/3.nix
+index 7796c31ebd0e..077ea73bd8b9 100644
+--- a/pkgs/development/python-modules/django/3.nix
++++ b/pkgs/development/python-modules/django/3.nix
+@@ -15,14 +15,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "django";
+-  version = "3.2.22";
++  version = "3.2.23";
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     pname = "Django";
+     inherit version;
+-    hash = "sha256-g7bWawbkhIB9d4Jj/cf5GG1NwYYvz6ZQeDBEasawYLo=";
++    hash = "sha256-gpaPNkDinvSnc68sKESPX3oI0AHGrAWzLQKu7mUJUIs=";
+   };
+ 
+   patches = [

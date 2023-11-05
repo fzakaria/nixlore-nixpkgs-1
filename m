@@ -1,17 +1,19 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/57] treewide: switch to texlive.withPackages
-Date: Sun, 05 Nov 2023 12:15:28 +0000
-Message-ID: <265514.c1793720272@nixpkgs.nixlore.dev>
-In-Reply-To: <265514@nixpkgs.nixlore.dev>
-References: <265514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: enable the NIST SP800-90A DRBG
+Date: Sun, 05 Nov 2023 12:26:05 +0000
+Message-ID: <265388.r1713975627@nixpkgs.nixlore.dev>
+In-Reply-To: <265388@nixpkgs.nixlore.dev>
+References: <265388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265514#issuecomment-1793720272
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265388#pullrequestreview-1713975627
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build tests.texlive
+Approved.
 
-(I can't do a proper review on my machine because `ghostscriptX` is still broken on darwin - it requires #263833.)
+LGTM, going to add to the board to merge with the next kernel update round
+
+Reviewed-by: K900 <K900@users.noreply.github.com>

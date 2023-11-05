@@ -1,39 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.django-crispy-forms: 2.0 -> 2.1
-Date: Sun, 05 Nov 2023 20:12:33 +0000
-Message-ID: <265720.patch.74b8e888a66e@nixpkgs.nixlore.dev>
-In-Reply-To: <265720@nixpkgs.nixlore.dev>
-References: <265720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.django-configurations: 2.4.1 -> 2.5
+Date: Sun, 05 Nov 2023 20:16:18 +0000
+Message-ID: <265711.r1714049029@nixpkgs.nixlore.dev>
+In-Reply-To: <265711@nixpkgs.nixlore.dev>
+References: <265711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265720/commits/74b8e888a66e29a139e097125cff2d268dc5d9a5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265711#pullrequestreview-1714049029
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/django-crispy-forms/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/django-crispy-forms/default.nix b/pkgs/development/python-modules/django-crispy-forms/default.nix
-index c1cc31e8acfb..81aecd208ae8 100644
---- a/pkgs/development/python-modules/django-crispy-forms/default.nix
-+++ b/pkgs/development/python-modules/django-crispy-forms/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "django-crispy-forms";
--  version = "2.0";
-+  version = "2.1";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "django-crispy-forms";
-     repo = "django-crispy-forms";
-     rev = "refs/tags/${version}";
--    hash = "sha256-oxOW7gFpjUehWGeqZZjhPwptX0Gpgj5lP0lw0zkYGuE=";
-+    hash = "sha256-UQ5m0JWir20TdLgS+DVVLcMBlIEIfmzv8pkMJtaC0LA=";
-   };
- 
-   propagatedBuildInputs = [
+LGTM
+
+Result of nixpkgs-review pr 265711 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
+
+- python310Packages.django-configurations
+- python310Packages.django-configurations.dist
+- python311Packages.django-configurations
+- python311Packages.django-configurations.dist
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>

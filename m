@@ -1,15 +1,17 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flyctl: 0.1.104 -> 0.1.112
-Date: Sun, 05 Nov 2023 01:30:49 +0000
-Message-ID: <263595.closed.1699147849@nixpkgs.nixlore.dev>
-In-Reply-To: <263595@nixpkgs.nixlore.dev>
-References: <263595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] armagetronad: 0.2.9.1.0 -> 0.2.9.1.1 + refactor
+Date: Sun, 05 Nov 2023 02:31:52 +0000
+Message-ID: <263675.c1793613193@nixpkgs.nixlore.dev>
+In-Reply-To: <263675@nixpkgs.nixlore.dev>
+References: <263675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263595
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263675#issuecomment-1793613193
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2872

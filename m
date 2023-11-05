@@ -1,17 +1,31 @@
-From: "babariviere" <babariviere@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iosevka: 27.3.2 -> 27.3.4
-Date: Sun, 05 Nov 2023 20:42:41 +0000
-Message-ID: <265715.r1714053262@nixpkgs.nixlore.dev>
-In-Reply-To: <265715@nixpkgs.nixlore.dev>
-References: <265715@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/google_oslogin: Support sudo-rs
+Date: Sun, 05 Nov 2023 20:46:51 +0000
+Message-ID: <265727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265715#pullrequestreview-1714053262
-X-GitHub-Login: babariviere
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265727
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Description of changes
 
-Reviewed-by: babariviere <babariviere@users.noreply.github.com>
+Update the `google_oslogin` module, following #256491 splitting sudo-rs support into a separate module.
+
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) `google-oslogin`
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265727
+base-commit: 6e9240e25b81f0f2e8587030c303757150172893

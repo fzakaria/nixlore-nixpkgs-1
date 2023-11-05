@@ -1,89 +1,15 @@
-From: "Tomas Krupka" <6817216+krupkat@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xpano: 0.16.1 -> 0.17.0
-Date: Sun, 05 Nov 2023 19:09:38 +0000
-Message-ID: <265713.patch.c6e6e31ed69d@nixpkgs.nixlore.dev>
-In-Reply-To: <265713@nixpkgs.nixlore.dev>
-References: <265713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vesktop: use a single store for all supported platforms
+Date: Sun, 05 Nov 2023 19:10:48 +0000
+Message-ID: <265659.c1793820085@nixpkgs.nixlore.dev>
+In-Reply-To: <265659@nixpkgs.nixlore.dev>
+References: <265659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265713/commits/c6e6e31ed69dd15228d9417fe8bb9921b885ffdd
-X-GitHub-Login: krupkat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265659#issuecomment-1793820085
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/xpano/default.nix   | 12 ++++--------
- .../graphics/xpano/skip_prefix_check.patch     | 18 ------------------
- 2 files changed, 4 insertions(+), 26 deletions(-)
- delete mode 100644 pkgs/applications/graphics/xpano/skip_prefix_check.patch
-
-diff --git a/pkgs/applications/graphics/xpano/default.nix b/pkgs/applications/graphics/xpano/default.nix
-index a2ecaec7c37a..c52d729f9b51 100644
---- a/pkgs/applications/graphics/xpano/default.nix
-+++ b/pkgs/applications/graphics/xpano/default.nix
-@@ -15,21 +15,16 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xpano";
--  version = "0.16.1";
-+  version = "0.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "krupkat";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1f95spf7bbbdvbr4gqfyrs161049jj1wnkvf5wgsd0ga3vb15mcj";
-+    sha256 = "aKO9NYHFjb69QopseNOJvUvvVT1povP9tyGSOHJFWVo=";
-     fetchSubmodules = true;
-   };
- 
--  patches = [
--    # force install desktop + icon files
--    ./skip_prefix_check.patch
--  ];
--
-   nativeBuildInputs = [
-     cmake
-     ninja
-@@ -42,7 +37,7 @@ stdenv.mkDerivation rec {
-     SDL2
-     gtk3
-     spdlog
--    # exiv2 # TODO: enable when 0.28.0 is available
-+    exiv2
-   ];
- 
-   checkInputs = [
-@@ -53,6 +48,7 @@ stdenv.mkDerivation rec {
- 
-   cmakeFlags = [
-     "-DBUILD_TESTING=ON"
-+    "-DXPANO_INSTALL_DESKTOP_FILES=ON"
-   ];
- 
-   meta = with lib; {
-diff --git a/pkgs/applications/graphics/xpano/skip_prefix_check.patch b/pkgs/applications/graphics/xpano/skip_prefix_check.patch
-deleted file mode 100644
-index 496cbc718bef..000000000000
---- a/pkgs/applications/graphics/xpano/skip_prefix_check.patch
-+++ /dev/null
-@@ -1,18 +0,0 @@
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -167,7 +167,6 @@ install(FILES
--   TYPE BIN
-- )
-- 
---if(CMAKE_INSTALL_PREFIX MATCHES "^/usr.*|^/app.*")
--   install(FILES
--     "misc/build/linux/xpano.desktop"
--     DESTINATION "${CMAKE_INSTALL_PREFIX}/share/applications"
--@@ -184,7 +183,6 @@ if(CMAKE_INSTALL_PREFIX MATCHES "^/usr.*|^/app.*")
--     "misc/build/linux/cz.krupkat.Xpano.metainfo.xml"
--     DESTINATION "${CMAKE_INSTALL_PREFIX}/share/metainfo"
--   )
---endif()
-- 
-- install(DIRECTORY
--   "${CMAKE_SOURCE_DIR}/misc/assets"
+I chose to add my changes from #265209 in here for easier testing.

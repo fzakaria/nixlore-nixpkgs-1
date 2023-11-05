@@ -1,42 +1,54 @@
-From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
+From: "Florian Franzen" <Florian.Franzen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cemu: 2.0-47 -> 2.0-59
-Date: Sun, 05 Nov 2023 22:46:17 +0000
-Message-ID: <265741@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cemu: 2.0-47 -> 2.0-59
+Date: Sun, 05 Nov 2023 22:46:18 +0000
+Message-ID: <265741.patch.27bc4c66e297@nixpkgs.nixlore.dev>
+In-Reply-To: <265741@nixpkgs.nixlore.dev>
+References: <265741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265741/commits/27bc4c66e297b5a7bf2f010ffdddd9810dac30e9
 X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This updates cemu to the latest release.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265741
-base-commit: 0cd6f66fb7b23346550564255439d4d8a2156be2
+ pkgs/applications/emulators/cemu/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/emulators/cemu/default.nix b/pkgs/applications/emulators/cemu/default.nix
+index 3858ddf55b0d..98ac7c66dfe6 100644
+--- a/pkgs/applications/emulators/cemu/default.nix
++++ b/pkgs/applications/emulators/cemu/default.nix
+@@ -16,6 +16,7 @@
+ , hidapi
+ , imgui
+ , libpng
++, libusb1
+ , libzip
+ , libXrender
+ , pugixml
+@@ -32,13 +33,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "cemu";
+-  version = "2.0-47";
++  version = "2.0-59";
+ 
+   src = fetchFromGitHub {
+     owner = "cemu-project";
+     repo = "Cemu";
+     rev = "v${version}";
+-    hash = "sha256-0N/bJJHWMHF+ZlVxNHV8t/1jFr3ER3GNF8CPAHVSsak=";
++    hash = "sha256-dw77UkhyJ+XJLYWT6adUuTd+spqNr3/ZOMLaAVWgzmc=";
+   };
+ 
+   patches = [
+@@ -68,6 +69,7 @@ stdenv.mkDerivation rec {
+     hidapi
+     imgui
+     libpng
++    libusb1
+     libzip
+     libXrender
+     pugixml

@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] passt: init at 2023_11_10
-Date: Sun, 05 Nov 2023 09:10:39 +0000
-Message-ID: <265409.c1793668928@nixpkgs.nixlore.dev>
-In-Reply-To: <265409@nixpkgs.nixlore.dev>
-References: <265409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] heroic: 2.9.2 -> 2.10.0
+Date: Sun, 05 Nov 2023 09:17:37 +0000
+Message-ID: <265555.c1793670186@nixpkgs.nixlore.dev>
+In-Reply-To: <265555@nixpkgs.nixlore.dev>
+References: <265555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265409#issuecomment-1793668928
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265555#issuecomment-1793670186
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please make sure your commit messages follow the guidelines in CONTRIBUTING.md.
+I got an odd error about my Epic session when I first launched 2.10, and I had to log out of and log back in to my Epic account, dismissing error popups along the way.  This is not the first time I've had session breakages when upgrading.

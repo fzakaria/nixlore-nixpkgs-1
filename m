@@ -1,15 +1,25 @@
-From: "peret" <peret@users.noreply.github.com>
+From: "8aed" <8aed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: todoist-electron from unstable points to the staging environment
-Date: Sun, 05 Nov 2023 11:01:31 +0000
-Message-ID: <265538.closed.1699182091@nixpkgs.nixlore.dev>
-In-Reply-To: <265538@nixpkgs.nixlore.dev>
-References: <265538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: enable the NIST SP800-90A DRBG
+Date: Sun, 05 Nov 2023 11:07:04 +0000
+Message-ID: <265388.rc1382553873@nixpkgs.nixlore.dev>
+In-Reply-To: <265388.rc1382527195@nixpkgs.nixlore.dev>
+References: <265388@nixpkgs.nixlore.dev> <265388.rc1382527195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265538
-X-GitHub-Login: peret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265388#discussion_r1382553873
+X-GitHub-Login: 8aed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+> @@ -562,6 +562,11 @@ let
+>        KEYS_REQUEST_CACHE               = whenAtLeast "5.3" yes;
+>        # randomized slab caches
+>        RANDOM_KMALLOC_CACHES            = whenAtLeast "6.6" yes;
+> +
+> +      # NIST SP800-90A DRBG
+> +      CRYPTO_DRBG_HASH                 = whenAtLeast "3.10" yes;
+> +      CRYPTO_DRBG_CTR                  = whenAtLeast "3.10" yes;
+
+Done for both

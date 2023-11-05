@@ -1,32 +1,32 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] mpvScripts: Add `buildLua` helper
-Date: Sun, 05 Nov 2023 15:47:31 +0000
-Message-ID: <265676@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/4]_top-level/mpvScripts:_import_=E2=86=92_callPackage?=
+Date: Sun, 05 Nov 2023 15:47:32 +0000
+Message-ID: <265676.patch.3a2389bf79bc@nixpkgs.nixlore.dev>
+In-Reply-To: <265676@nixpkgs.nixlore.dev>
+References: <265676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265676/commits/3a2389bf79bceb4ae17c07381e0c73474d9f9c88
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Added `buildLua` helper in `mpv/scripts/`
-- Refactored `mpvScripts.{acompressor, blacklistExtensions, chapterskip, seekTo}` using it
-  Those are all drvs I maintain
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This avoids needing to enumerate all the parameters.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265676
-base-commit: 4f66b50eb3f3671f0113205147535bb36a816fc8
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ef75780bb15c..07dcf550fb2b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33964,7 +33964,7 @@ with pkgs;
+     wlroots = wlroots_0_15;
+   };
+ 
+-  mpvScripts = import ../applications/video/mpv/scripts { inherit lib callPackage config; };
++  mpvScripts = callPackage ../applications/video/mpv/scripts { };
+ 
+   open-in-mpv = callPackage ../applications/video/open-in-mpv { };
+ 

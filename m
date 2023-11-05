@@ -1,29 +1,30 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.spectral-cube: upgrade to the latest upstream and fix tests
-Date: Sun, 05 Nov 2023 02:18:01 +0000
-Message-ID: <265474.c1793610872@nixpkgs.nixlore.dev>
-In-Reply-To: <265474@nixpkgs.nixlore.dev>
-References: <265474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jxrlib: fix build with clang 16
+Date: Sun, 05 Nov 2023 02:22:19 +0000
+Message-ID: <265493.c1793611614@nixpkgs.nixlore.dev>
+In-Reply-To: <265493@nixpkgs.nixlore.dev>
+References: <265493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265474#issuecomment-1793610872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265493#issuecomment-1793611614
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 265474` at ab7601ac run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 265493` at ccb9b5d3 run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built successfully:
+  1 package marked as broken and skipped:
 
-- python310Packages.spectral-cube
-- python311Packages.spectral-cube
+- arrayfire
 
---------
+  8 packages built successfully:
 
-Result of `nixpkgs-review pr 265474` at ab7601ac run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python310Packages.spectral-cube
-- python311Packages.spectral-cube
+- cegui
+- freeimage
+- jxrlib
+- ogre (ogre_14)
+- ogre_13
+- perceptualdiff
+- python310Packages.mahotas
+- python311Packages.mahotas

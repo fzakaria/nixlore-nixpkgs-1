@@ -1,24 +1,47 @@
-From: "mrtnvgr" <mrtnvgr@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wine can't load OpenGL if its called from /nix/store
-Date: Sun, 05 Nov 2023 04:30:32 +0000
-Message-ID: <265560.c1793633148@nixpkgs.nixlore.dev>
-In-Reply-To: <265560@nixpkgs.nixlore.dev>
-References: <265560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pyqtwebengine: use python.pythonOnBuildForHost
+Date: Sun, 05 Nov 2023 04:32:23 +0000
+Message-ID: <265570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265560#issuecomment-1793633148
-X-GitHub-Login: mrtnvgr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265570
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What's the result of `whereis wine`?
+## Description of changes
 
-```console
-$ whereis wine
-wine: /nix/store/mfzx380brvpi0zmkd8iyc1q3bjyn2pal-user-environment/bin/wine
-$ ls -l /nix/store/mfzx380brvpi0zmkd8iyc1q3bjyn2pal-user-environment/bin/wine
-lrwxrwxrwx 2 root root 70 Jan  1  1970 /nix/store/mfzx380brvpi0zmkd8iyc1q3bjyn2pal-user-environment/bin/wine -> /nix/store/1n7xw1sw000d95bqrchqx8cpmqjzsvbk-home-manager-path/bin/wine
-$ ls -l /nix/store/1n7xw1sw000d95bqrchqx8cpmqjzsvbk-home-manager-path/bin/wine
-lrwxrwxrwx 5 root root 74 Jan  1  1970 /nix/store/1n7xw1sw000d95bqrchqx8cpmqjzsvbk-home-manager-path/bin/wine -> /nix/store/kvrn6d5q93fkngc2f30jc10z5rldnfh2-wine-wow-8.17-staging/bin/wine
-```
+When cross compiling, this commit causes `pyqtwebengine` to use
+`pythonOnBuildForHost` rather than `buildPackages.python3Packages`,
+so it will do the right thing when used with a non-default python
+version.
+
+As requested: https://github.com/NixOS/nixpkgs/pull/264965#discussion_r1382497157
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265570
+base-commit: dd62c08abee55d86daacb42112d985b6f3defe80

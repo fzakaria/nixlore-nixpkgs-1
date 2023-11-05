@@ -1,25 +1,17 @@
 From: "8aed" <8aed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: enable the NIST SP800-90A DRBG
-Date: Sun, 05 Nov 2023 11:07:04 +0000
-Message-ID: <265388.rc1382553873@nixpkgs.nixlore.dev>
-In-Reply-To: <265388.rc1382527195@nixpkgs.nixlore.dev>
-References: <265388@nixpkgs.nixlore.dev> <265388.rc1382527195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] passt: init at 2023_11_10
+Date: Sun, 05 Nov 2023 11:13:17 +0000
+Message-ID: <265409.c1793706786@nixpkgs.nixlore.dev>
+In-Reply-To: <265409@nixpkgs.nixlore.dev>
+References: <265409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265388#discussion_r1382553873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265409#issuecomment-1793706786
 X-GitHub-Login: 8aed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-> @@ -562,6 +562,11 @@ let
->        KEYS_REQUEST_CACHE               = whenAtLeast "5.3" yes;
->        # randomized slab caches
->        RANDOM_KMALLOC_CACHES            = whenAtLeast "6.6" yes;
-> +
-> +      # NIST SP800-90A DRBG
-> +      CRYPTO_DRBG_HASH                 = whenAtLeast "3.10" yes;
-> +      CRYPTO_DRBG_CTR                  = whenAtLeast "3.10" yes;
+oh sorry, I left out the extended commit message when rebasing for some reason.
 
-Done for both
+i'll fix that and the failing checks, and rebase

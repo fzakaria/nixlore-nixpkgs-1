@@ -1,43 +1,39 @@
-From: "notalltim" <notalltim@users.noreply.github.com>
+From: "zeuner" <github@quidecco.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] backport #256057
-Date: Sun, 05 Nov 2023 15:34:33 +0000
-Message-ID: <265674@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grpc: add missing whitespace in aarch64-darwin NIX_CFLAGS_COMPILE (#256057)
+Date: Sun, 05 Nov 2023 15:34:34 +0000
+Message-ID: <265674.patch.298479f1cd40@nixpkgs.nixlore.dev>
+In-Reply-To: <265674@nixpkgs.nixlore.dev>
+References: <265674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265674/commits/298479f1cd4098c76fece3d76c686062d0e7f443
 X-GitHub-Login: notalltim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…56057)
-
-## Description of changes
-Backport of  #256057  to 23.05 fixes spacing for NIX_CFLAGS_COMPILE on grpc
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Isidor Zeuner <nix@quidecco.pl>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265674
-base-commit: 9b73e49eb3965eba8b4ffcd9b9a0e8d63bb6f7e2
+ pkgs/development/libraries/grpc/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/grpc/default.nix b/pkgs/development/libraries/grpc/default.nix
+index 7ba6ec214cd0..3aeabcd18991 100644
+--- a/pkgs/development/libraries/grpc/default.nix
++++ b/pkgs/development/libraries/grpc/default.nix
+@@ -76,8 +76,13 @@ stdenv.mkDerivation rec {
+     export LD_LIBRARY_PATH=$(pwd)''${LD_LIBRARY_PATH:+:}$LD_LIBRARY_PATH
+   '';
+ 
+-  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=unknown-warning-option"
+-    + lib.optionalString stdenv.isAarch64 "-Wno-error=format-security";
++  env.NIX_CFLAGS_COMPILE = lib.concatStringsSep " " (
++    lib.optionals stdenv.cc.isClang [
++      "-Wno-error=unknown-warning-option"
++    ] ++ lib.optionals stdenv.isAarch64 [
++      "-Wno-error=format-security"
++    ]
++  );
+ 
+   enableParallelBuilds = true;
+ 

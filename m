@@ -1,15 +1,18 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "ICE-GB" <ICE-GB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hcxtools: 6.3.1 -> 6.3.2
-Date: Sun, 05 Nov 2023 09:53:25 +0000
-Message-ID: <264993.merged.1699178005@nixpkgs.nixlore.dev>
-In-Reply-To: <264993@nixpkgs.nixlore.dev>
-References: <264993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11: 530.41.03 -> 545.29.02
+Date: Sun, 05 Nov 2023 09:56:05 +0000
+Message-ID: <264614.c1793689634@nixpkgs.nixlore.dev>
+In-Reply-To: <264614@nixpkgs.nixlore.dev>
+References: <264614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264993
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264614#issuecomment-1793689634
+X-GitHub-Login: ICE-GB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e78547e357956c53ef1cbdf511aa673a04d30b5.
+I encountered an error after the upgrade. It is normal to fall back to the production version.
+```
+systemd-backlight: nvidia_0: Failed to write system 'brightness' attribute: Invalid argument
+```

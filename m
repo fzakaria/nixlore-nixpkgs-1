@@ -1,40 +1,49 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] jasper: 4.0.0 -> 4.0.1
-Date: Sun, 05 Nov 2023 23:10:12 +0000
-Message-ID: <265748@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] jasper: 4.0.0 -> 4.0.1
+Date: Sun, 05 Nov 2023 23:10:13 +0000
+Message-ID: <265748.patch.1b9197805458@nixpkgs.nixlore.dev>
+In-Reply-To: <265748@nixpkgs.nixlore.dev>
+References: <265748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265748/commits/1b9197805458745dfd5f29c0374717ed84f80b87
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265748
-base-commit: d9cc44b51e9b333fd67e2c77eda010cc6c9552cc
+ pkgs/by-name/ja/jasper/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ja/jasper/package.nix b/pkgs/by-name/ja/jasper/package.nix
+index 23171c71fbec..ab2b5844ae4f 100644
+--- a/pkgs/by-name/ja/jasper/package.nix
++++ b/pkgs/by-name/ja/jasper/package.nix
+@@ -7,20 +7,24 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "jasper";
+-  version = "4.0.0";
++  version = "4.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "jasper-software";
+     repo = "jasper";
+     rev = "version-${finalAttrs.version}";
+-    hash = "sha256-v/AFx40JWdbTCa008tDz/n9cXgpAkKv4rSiGJ8yx1YQ=";
++    hash = "sha256-IQBszOKou5Q1lgDy2LICHFmOKYJ3/djmuHGNalVHeBQ=";
+   };
+ 
++  outputs = [ "out" "dev" "doc" "lib" "man" ];
++
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+   ];
+ 
++  # Since "build" already exists and is populated, cmake tries to use it,
++  # throwing uncomprehensible error messages...
+   cmakeBuildDir = "build-directory";
+ 
+   strictDeps = true;

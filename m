@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/matrix-sliding-sync: add dependency on matrix-synapse if running locally
-Date: Sun, 05 Nov 2023 22:24:08 +0000
-Message-ID: <265071.c1793864931@nixpkgs.nixlore.dev>
-In-Reply-To: <265071@nixpkgs.nixlore.dev>
-References: <265071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentelemetry-collector: 0.87.0 -> 0.88.0
+Date: Sun, 05 Nov 2023 22:47:53 +0000
+Message-ID: <265130.merged.1699224473@nixpkgs.nixlore.dev>
+In-Reply-To: <265130@nixpkgs.nixlore.dev>
+References: <265130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265071#issuecomment-1793864931
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265130
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Merged into master as 57a323f304a11221914bf51be98eef700ae339ac.

@@ -1,17 +1,19 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "iFreilicht" <iFreilicht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hcloud: 1.38.3 -> 1.40.0
-Date: Sun, 05 Nov 2023 13:04:24 +0000
-Message-ID: <265295.r1713981815@nixpkgs.nixlore.dev>
-In-Reply-To: <265295@nixpkgs.nixlore.dev>
-References: <265295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode, vscode-server: 1.83.1 -> 1.84.0
+Date: Sun, 05 Nov 2023 13:11:20 +0000
+Message-ID: <265487.r1713982958@nixpkgs.nixlore.dev>
+In-Reply-To: <265487@nixpkgs.nixlore.dev>
+References: <265487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265295#pullrequestreview-1713981815
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265487#pullrequestreview-1713982958
+X-GitHub-Login: iFreilicht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: yu-re-ka <yu-re-ka@users.noreply.github.com>
+Tested on aarch64-darwin, got the same results with nixpkgs-review, ran code directly from the store and all extensions are loading correctly and work as expected, same for my user's and workspace's `configuration.json` files.
+
+Reviewed-by: iFreilicht <iFreilicht@users.noreply.github.com>

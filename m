@@ -1,42 +1,115 @@
 From: "Aidan Gauland" <aidalgol@fastmail.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] nile: 1.0.0 -> unstable-2023-10-03
-Date: Sun, 05 Nov 2023 01:42:00 +0000
-Message-ID: <265555.patch.029da501017e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] heroic: 2.9.2 -> 2.10.0
+Date: Sun, 05 Nov 2023 01:42:01 +0000
+Message-ID: <265555.patch.e9a9a60690c1@nixpkgs.nixlore.dev>
 In-Reply-To: <265555@nixpkgs.nixlore.dev>
 References: <265555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265555/commits/029da501017ebd0c3902ec8fc8758b20e81788a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265555/commits/e9a9a60690c116e71b8df68dcda27f3043a9cd47
 X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream isn't putting out releases, so we need to track the main
-branch.
+Fixes #264156.
 ---
- pkgs/games/nile/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/games/heroic/default.nix              | 13 +++++++++---
+ pkgs/games/heroic/remove-drm-support.patch | 24 +++++++++++++---------
+ pkgs/top-level/all-packages.nix            |  2 +-
+ 3 files changed, 25 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/games/nile/default.nix b/pkgs/games/nile/default.nix
-index beb444ae11ec..e3bf056fc3cf 100644
---- a/pkgs/games/nile/default.nix
-+++ b/pkgs/games/nile/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonApplication rec {
-   pname = "nile";
--  version = "1.0.0";
-+  version = "unstable-2023-10-03";
-   format = "pyproject";
+diff --git a/pkgs/games/heroic/default.nix b/pkgs/games/heroic/default.nix
+index eca086020709..079ec4976604 100644
+--- a/pkgs/games/heroic/default.nix
++++ b/pkgs/games/heroic/default.nix
+@@ -17,18 +17,18 @@
+ let appName = "heroic";
+ in stdenv.mkDerivation rec {
+   pname = "heroic-unwrapped";
+-  version = "2.9.2";
++  version = "2.10.0";
  
    src = fetchFromGitHub {
-     owner = "imLinguin";
-     repo = "nile";
--    rev = "f5f3b96f6483c59cfc646afbda6e97cb0bd94778";
--    hash = "sha256-HibY3U9/MibEDwHY+YiErW/pz6qwtps8wwjhznTISgA=";
-+    rev = "8f7ab2650fc730efc8960b5fcd71421d724a4108";
-+    hash = "sha256-Vhjp9JX8VX0PWsvEh5eOhz7vsIEaiCyPNPOjibE8GXo=";
+     owner = "Heroic-Games-Launcher";
+     repo = "HeroicGamesLauncher";
+     rev = "v${version}";
+-    hash = "sha256-kCvMUhN1kjGb5rV+lkKm1FFYBJUSQGOKTY1DQdiAWLU=";
++    hash = "sha256-umPQIxwIahjbO4QbkKEoeSSeYT2UatsTGRPrLgw5KW8=";
    };
  
-   disabled = pythonOlder "3.8";
+   offlineCache = fetchYarnDeps {
+     yarnLock = "${src}/yarn.lock";
+-    hash = "sha256-kHZL7TENVK58dvr8PBFtWYZ2PSKEYESX4e1xYmMA5+Y=";
++    hash = "sha256-o5ztk4okH21Op1jqHZfranR12M8B1Y/K95aWb10tf5o=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -47,6 +47,13 @@ in stdenv.mkDerivation rec {
+     ./fix-non-steam-shortcuts.patch
+   ];
+ 
++  postPatch = ''
++    # We are not packaging this as an Electron application bundle, so Electron
++    # reports to the application that is is not "packaged", which causes Heroic
++    # to take some incorrect codepaths meant for development environments.
++    substituteInPlace src/**/*.ts --replace 'app.isPackaged' 'true'
++  '';
++
+   configurePhase = ''
+     runHook preConfigure
+ 
+diff --git a/pkgs/games/heroic/remove-drm-support.patch b/pkgs/games/heroic/remove-drm-support.patch
+index f3cd80f003f3..44045bef2bf6 100644
+--- a/pkgs/games/heroic/remove-drm-support.patch
++++ b/pkgs/games/heroic/remove-drm-support.patch
+@@ -1,22 +1,26 @@
+ diff --git a/src/backend/main.ts b/src/backend/main.ts
+-index 2cd1a28f..a60e04d0 100644
++index 83b58bb2..f61656fa 100644
+ --- a/src/backend/main.ts
+ +++ b/src/backend/main.ts
+-@@ -19,8 +19,7 @@ import {
+-   powerSaveBlocker,
++@@ -19,7 +19,6 @@ import {
+    protocol,
+    screen,
+--  clipboard,
+--  components
+-+  clipboard
++   clipboard,
++-  components,
++   session
+  } from 'electron'
+  import 'backend/updater'
+- import { autoUpdater } from 'electron-updater'
+-@@ -286,8 +285,7 @@ if (!gotTheLock) {
+-     initImagesCache()
++@@ -310,14 +309,7 @@ if (!gotTheLock) {
++     }
+  
+      if (!process.env.CI) {
+--      await components.whenReady()
++-      await components.whenReady().catch((e) => {
++-        logError([
++-          'Failed to download / update DRM components.',
++-          'Make sure you do not block update.googleapis.com domain if you want to use WideVine in Browser sideloaded apps',
++-          e
++-        ])
++-      })
+ -      logInfo(['DRM module staus', components.status()])
+ +      logInfo('DRM modules disabled for nixpkgs')
+      }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 53d021424469..c47e39c68d72 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -37341,7 +37341,7 @@ with pkgs;
+ 
+   heroic-unwrapped = callPackage ../games/heroic {
+     # Match the version used by the upstream package.
+-    electron = electron_24;
++    electron = electron_27;
+   };
+ 
+   heroic = callPackage ../games/heroic/fhsenv.nix { };

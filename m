@@ -1,42 +1,26 @@
-From: "Defelo" <elodef42@gmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uiua: 0.0.25 -> 0.1.0
-Date: Sun, 05 Nov 2023 17:42:32 +0000
-Message-ID: <265698.patch.10f86523a222@nixpkgs.nixlore.dev>
-In-Reply-To: <265698@nixpkgs.nixlore.dev>
-References: <265698@nixpkgs.nixlore.dev>
+Subject: Re: stage-1: no longer able to mount multi-device btrfs
+Date: Sun, 05 Nov 2023 17:44:12 +0000
+Message-ID: <265668.c1793801360@nixpkgs.nixlore.dev>
+In-Reply-To: <265668@nixpkgs.nixlore.dev>
+References: <265668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265698/commits/10f86523a2223e0f7c9fc71b95d0a7b00e69b663
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265668#issuecomment-1793801360
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ui/uiua/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Yeah, the boot fails to format devices as they are not ready yet:
 
-diff --git a/pkgs/by-name/ui/uiua/package.nix b/pkgs/by-name/ui/uiua/package.nix
-index da21371ff9cd..ae4c6bcd4942 100644
---- a/pkgs/by-name/ui/uiua/package.nix
-+++ b/pkgs/by-name/ui/uiua/package.nix
-@@ -14,16 +14,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "uiua";
--  version = "0.0.25";
-+  version = "0.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "uiua-lang";
-     repo = "uiua";
-     rev = version;
--    hash = "sha256-3ALtWcHLkwu+ddZfYMTtAPM9fQI4ceF0KG1jxozi3EQ=";
-+    hash = "sha256-ZoiT7Yf8Mdwh2vBkRCDxhkbvTkekhTopFNWjUnyoPUQ=";
-   };
- 
--  cargoHash = "sha256-2qlvAZCKBZlkM7EYceITx1Py1/9F0dS2xorpCtKGi9I=";
-+  cargoHash = "sha256-My/15zNfEqt+a0jganS6LfFiEXENUaPTcyz6SBL0oKo=";
- 
-   nativeBuildInputs = lib.optionals stdenv.isDarwin [
-     rustPlatform.bindgenHook
+```
+machine # [    4.095032] Btrfs loaded, crc32c=crc32c-intel, zoned=no, fsverity=no
+machine # ERROR: device scan failed on '/dev/vdb': No such file or directory
+machine # ERROR: device scan failed on '/dev/vdc': No such file or directory
+(finished: must succeed: mkfs.btrfs -d raid0 /dev/vdb /dev/vdc, in 10.31 seconds)
+```
+
+Upstream added an interesting `btrfs device ready` call to the CI as that also started failing for unavailable devices: https://github.com/kdave/btrfs-progs/commit/1faaa874a1263a4beb7d14b8ac2378526ac727eb
+
+I'll try to bisect `btrfs-progs` itself.

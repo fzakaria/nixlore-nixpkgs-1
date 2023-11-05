@@ -1,26 +1,15 @@
-From: "mattmelling" <mattmelling@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gridtracker: update version, add maintainer
-Date: Sun, 05 Nov 2023 22:56:55 +0000
-Message-ID: <265742.rc1382666630@nixpkgs.nixlore.dev>
-In-Reply-To: <265742.patch.82547fe7d4fc@nixpkgs.nixlore.dev>
-References: <265742@nixpkgs.nixlore.dev> <265742.patch.82547fe7d4fc@nixpkgs.nixlore.dev>
+Subject: Re: stage-1: no longer able to mount multi-device btrfs
+Date: Sun, 05 Nov 2023 22:57:17 +0000
+Message-ID: <265668.c1793873098@nixpkgs.nixlore.dev>
+In-Reply-To: <265668@nixpkgs.nixlore.dev>
+References: <265668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265742#discussion_r1382666630
-X-GitHub-Login: mattmelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265668#issuecomment-1793873098
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/gridtracker/default.nix b/pkgs/applications/radio/gridtracker/default.nix
-> @@ -1,14 +1,20 @@
-> -{ lib, stdenv, fetchFromGitLab, nix-update-script, nwjs, wrapGAppsHook }:
-> +{ lib,
-> +  stdenv,
-> +  fetchFromGitLab,
-> +  nix-update-script,
-> +  nwjs,
-> +  wrapGAppsHook
-> +}:
-
-see https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#syntax
+The upstream fix was released as `6.6.1`. Trying the update again: https://github.com/NixOS/nixpkgs/pull/265745. Please give it a try.

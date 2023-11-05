@@ -1,19 +1,23 @@
-From: "benwis" <benwis@users.noreply.github.com>
+From: "8aed" <8aed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-leptos: 0.2.0 -> 0.2.1
-Date: Sun, 05 Nov 2023 16:15:26 +0000
-Message-ID: <265473.r1714014374@nixpkgs.nixlore.dev>
-In-Reply-To: <265473@nixpkgs.nixlore.dev>
-References: <265473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: enable the NIST SP800-90A DRBG
+Date: Sun, 05 Nov 2023 16:16:18 +0000
+Message-ID: <265388.rc1382603765@nixpkgs.nixlore.dev>
+In-Reply-To: <265388.rc1382585559@nixpkgs.nixlore.dev>
+References: <265388@nixpkgs.nixlore.dev> <265388.rc1382585559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265473#pullrequestreview-1714014374
-X-GitHub-Login: benwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265388#discussion_r1382603765
+X-GitHub-Login: 8aed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+> @@ -562,6 +562,12 @@ let
+>        KEYS_REQUEST_CACHE               = whenAtLeast "5.3" yes;
+>        # randomized slab caches
+>        RANDOM_KMALLOC_CACHES            = whenAtLeast "6.6" yes;
+> +
+> +      # NIST SP800-90A DRBG modes - enabled by most distributions, required by some kernel modules (ShuffleCake)
 
-LGTM
-
-Reviewed-by: benwis <benwis@users.noreply.github.com>
+oops my mistake - forgot to save the file.

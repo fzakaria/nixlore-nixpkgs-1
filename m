@@ -1,24 +1,17 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ovftool: 4.5.0 -> 4.6.2 (4.6.0 on i686-linux)
-Date: Sun, 05 Nov 2023 01:44:06 +0000
-Message-ID: <265547.rc1382491091@nixpkgs.nixlore.dev>
-In-Reply-To: <265547.patch.58d3a7b87081@nixpkgs.nixlore.dev>
-References: <265547@nixpkgs.nixlore.dev> <265547.patch.58d3a7b87081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.timm: 0.9.9 -> 0.9.10
+Date: Sun, 05 Nov 2023 01:44:10 +0000
+Message-ID: <265530.r1713896996@nixpkgs.nixlore.dev>
+In-Reply-To: <265530@nixpkgs.nixlore.dev>
+References: <265530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265547#discussion_r1382491091
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265530#pullrequestreview-1713896996
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/virtualization/ovftool/default.nix b/pkgs/tools/virtualization/ovftool/default.nix
-> @@ -55,9 +54,6 @@ stdenv.mkDerivation rec {
->  
->    src = ovftoolSource;
->  
-> -  # Maintainers: try downloading a NixOS OVA and run the following to test:
-> -  # `./result/bin/ovftool https://channels.nixos.org/nixos-unstable/latest-nixos-x86_64-linux.ova nixos.ovf`
-> -  # Some dependencies are not loaded until operations actually occur!
+Approved.
 
-Is this advice no longer valid?
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

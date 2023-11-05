@@ -1,15 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] heroic: 2.9.2 -> 2.10.0
-Date: Sun, 05 Nov 2023 07:35:34 +0000
-Message-ID: <265555.c1793662422@nixpkgs.nixlore.dev>
-In-Reply-To: <265555@nixpkgs.nixlore.dev>
-References: <265555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mold: 2.3.1 -> 2.3.2
+Date: Sun, 05 Nov 2023 09:01:05 +0000
+Message-ID: <265494.c1793678078@nixpkgs.nixlore.dev>
+In-Reply-To: <265494@nixpkgs.nixlore.dev>
+References: <265494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265555#issuecomment-1793662422
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265494#issuecomment-1793678078
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't log in to Epic with this version - it just doesn't seem to recognize the account exists, even though Legendary seems to be aware of it (via the CLI)
+Result of `nixpkgs-review pr 265494` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- mold
+- mold-wrapped

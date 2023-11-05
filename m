@@ -1,36 +1,21 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_iterm2:_3.4.21_=E2=86=92_3.4.22?=
-Date: Sun, 05 Nov 2023 17:28:58 +0000
-Message-ID: <265697.patch.96ef6f252f62@nixpkgs.nixlore.dev>
-In-Reply-To: <265697@nixpkgs.nixlore.dev>
-References: <265697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lib/make-btrfs-fs: Use fakeroot and faketime
+Date: Sun, 05 Nov 2023 17:38:25 +0000
+Message-ID: <265686.c1793800010@nixpkgs.nixlore.dev>
+In-Reply-To: <265686@nixpkgs.nixlore.dev>
+References: <265686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265697/commits/96ef6f252f6236a6cb0a814a417dea762c923c74
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265686#issuecomment-1793800010
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/terminal-emulators/iterm2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Oh, good catch, thank you! And welcome :-)
 
-diff --git a/pkgs/applications/terminal-emulators/iterm2/default.nix b/pkgs/applications/terminal-emulators/iterm2/default.nix
-index 4431784db2b3..230a08dd70f4 100644
---- a/pkgs/applications/terminal-emulators/iterm2/default.nix
-+++ b/pkgs/applications/terminal-emulators/iterm2/default.nix
-@@ -11,11 +11,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "iterm2";
--  version = "3.4.21";
-+  version = "3.4.22";
- 
-   src = fetchzip {
-     url = "https://iterm2.com/downloads/stable/iTerm2-${lib.replaceStrings ["."] ["_"] version}.zip";
--    hash = "sha256-hx2d08U4AeRCLtSV3QBcnRu1QS0RblLx/LUH6HHdQvw=";
-+    hash = "sha256-bHHAA9H6oUS0cXkGEaY/A0TLWrshgno3UN5xJA6+8lU=";
-   };
- 
-   dontFixup = true;
+Just to confirm, the faketime addition is unrelated to the original issue you wanted to fix, yes? You just added faketime in order to copy what make-ext4-fs.nix had been doing, namely to improve reproducibility.
+
+Could you perhaps include, here in the comments, a short paste of the error you encountered before you fixed the issue, for future reference?
+
+If you have the time and energy to go the extra mile and a test (in`nixos/tests`) to ensure we will not regress on this issue, that would be extra awesome. But from my point of view (not being experienced in these parts of nixpkgs myself), this pull request is already fine to be merged as it is.

@@ -1,25 +1,15 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] todoist-electron: 8.6.0 -> 8.9.3
-Date: Sun, 05 Nov 2023 01:54:40 +0000
-Message-ID: <264333.r1713897677@nixpkgs.nixlore.dev>
-In-Reply-To: <264333@nixpkgs.nixlore.dev>
-References: <264333@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_abseil-cpp:_don=E2=80=99t_propagate_CoreFoundat?= =?utf-8?q?ion?=
+Date: Sun, 05 Nov 2023 01:56:45 +0000
+Message-ID: <264503.c1793607230@nixpkgs.nixlore.dev>
+In-Reply-To: <264503@nixpkgs.nixlore.dev>
+References: <264503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264333#pullrequestreview-1713897677
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264503#issuecomment-1793607230
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-seems fine to me; clear improvement over the status quo in unstable of "todoist-electron is entirely broken and doesn't let you log in"
-
-Result of `nixpkgs-review pr 264333` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- todoist-electron
-
-Reviewed-by: keysmashes <keysmashes@users.noreply.github.com>
+Closing this since the commit was cherry-picked into #265395.

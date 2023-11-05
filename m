@@ -1,17 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-compute-runtime: 23.30.26918.20 -> 23.35.27191.9
-Date: Sun, 05 Nov 2023 16:03:20 +0000
-Message-ID: <264749.r1714012401@nixpkgs.nixlore.dev>
-In-Reply-To: <264749@nixpkgs.nixlore.dev>
-References: <264749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gut: 0.2.10 -> 0.3.0
+Date: Sun, 05 Nov 2023 16:06:32 +0000
+Message-ID: <264985.rc1382602281@nixpkgs.nixlore.dev>
+In-Reply-To: <264985.patch.b840084e5889@nixpkgs.nixlore.dev>
+References: <264985@nixpkgs.nixlore.dev> <264985.patch.b840084e5889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264749#pullrequestreview-1714012401
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264985#discussion_r1382602281
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/version-management/gut/default.nix b/pkgs/applications/version-management/gut/default.nix
+> @@ -24,10 +24,10 @@ buildGoModule rec {
+>  
+>    passthru.updateScript = nix-update-script { };
+>  
+> -  meta = {
+> +  meta = with lib; {
+>      description = "An easy-to-use git client for Windows, macOS, and Linux";
+>      homepage = "https://github.com/slackhq/go-audit";
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+the homepage does not seem correct

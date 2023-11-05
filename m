@@ -1,15 +1,17 @@
-From: "rollschild" <rollschild@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "Invalid URL" when updating channels on current nixos-unstable
-Date: Sun, 05 Nov 2023 20:51:15 +0000
-Message-ID: <264852.c1793842203@nixpkgs.nixlore.dev>
-In-Reply-To: <264852@nixpkgs.nixlore.dev>
-References: <264852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gut: 0.2.10 -> 0.3.0
+Date: Sun, 05 Nov 2023 21:11:36 +0000
+Message-ID: <264985.r1714057195@nixpkgs.nixlore.dev>
+In-Reply-To: <264985@nixpkgs.nixlore.dev>
+References: <264985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264852#issuecomment-1793842203
-X-GitHub-Login: rollschild
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264985#pullrequestreview-1714057195
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fix worked for unstable channel. Thanks.
+Approved.
+
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>

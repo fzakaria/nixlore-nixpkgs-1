@@ -1,88 +1,92 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python311Packages.sudachidict-core: init at 20230927
-Date: Sun, 05 Nov 2023 16:57:42 +0000
-Message-ID: <265689.patch.4fcc2ea1c061@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python311Packages.sudachipy: init at 0.6.7
+Date: Sun, 05 Nov 2023 16:57:43 +0000
+Message-ID: <265689.patch.7d2e1543a3f8@nixpkgs.nixlore.dev>
 In-Reply-To: <265689@nixpkgs.nixlore.dev>
 References: <265689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265689/commits/4fcc2ea1c061a013a6ca360e962189cf188df833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265689/commits/7d2e1543a3f89a46c7b10e279035c5c90c14d283
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sudachidict/default.nix    | 42 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 10 +++++
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/sudachidict/default.nix
+ .../python-modules/sudachipy/default.nix      | 54 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sudachipy/default.nix
 
-diff --git a/pkgs/development/python-modules/sudachidict/default.nix b/pkgs/development/python-modules/sudachidict/default.nix
+diff --git a/pkgs/development/python-modules/sudachipy/default.nix b/pkgs/development/python-modules/sudachipy/default.nix
 new file mode 100644
-index 000000000000..72826908612c
+index 000000000000..bfaf9be85846
 --- /dev/null
-+++ b/pkgs/development/python-modules/sudachidict/default.nix
-@@ -0,0 +1,42 @@
-+{ buildPythonPackage
-+, fetchFromGitHub
-+, sudachidict
-+, setuptools
++++ b/pkgs/development/python-modules/sudachipy/default.nix
+@@ -0,0 +1,54 @@
++{ lib
++, stdenv
++, buildPythonPackage
++, cargo
++, libiconv
++, rustPlatform
++, rustc
++, sudachi-rs
++, setuptools-rust
++, pytestCheckHook
++, sudachidict-core
++, tokenizers
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "sudachidict-${sudachidict.dict-type}";
-+  inherit (sudachidict) version meta;
-+  pyproject = true;
++  pname = "sudachipy";
++  inherit (sudachi-rs) src version;
 +
-+  src = fetchFromGitHub {
-+    owner = "WorksApplications";
-+    repo = "SudachiDict";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-xJ/iPywOZA2kzHaVU43Bc8TUboj3OpDg1kLFMIc/T90=";
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit src;
++    name = "${pname}-${version}";
++    hash = "sha256-Am+ae2lgnndSDzf0GF8R1i6OPLdIlm2dLThqYqXbscA=";
 +  };
-+
-+  sourceRoot = "source/python";
-+
-+  # setup script tries to get data from the network but we use the nixpkgs' one
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace 'ZIP_NAME = urlparse(ZIP_URL).path.split("/")[-1]' "" \
-+      --replace "not os.path.exists(RESOURCE_DIR)" "False"
-+    substituteInPlace INFO.json \
-+      --replace "%%VERSION%%" ${version} \
-+      --replace "%%DICT_VERSION%%" ${version} \
-+      --replace "%%DICT_TYPE%%" ${sudachidict.dict-type}
-+  '';
 +
 +  nativeBuildInputs = [
-+    setuptools
++    cargo
++    rustPlatform.cargoSetupHook
++    rustc
++    setuptools-rust
 +  ];
 +
-+  # we need to prepare some files before the build
-+  # https://github.com/WorksApplications/SudachiDict/blob/develop/package_python.sh
++  buildInputs = lib.optionals stdenv.isDarwin [
++    libiconv
++  ];
++
 +  preBuild = ''
-+    install -Dm644 ${sudachidict}/share/system.dic -t sudachidict_${sudachidict.dict-type}/resources
-+    touch sudachidict_${sudachidict.dict-type}/__init__.py
++    cd python
 +  '';
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    sudachidict-core
++    tokenizers
++  ];
++
++  pythonImportsCheck = [
++    "sudachipy"
++  ];
++
++  meta = sudachi-rs.meta // {
++    homepage = "https://github.com/WorksApplications/sudachi.rs/tree/develop/python";
++    mainProgram = "sudachipy";
++  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a4ecbcba3c28..4d0f199c5a86 100644
+index 4d0f199c5a86..ae8e2d5984eb 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13516,6 +13516,16 @@ self: super: with self; {
+@@ -13526,6 +13526,8 @@ self: super: with self; {
+     sudachidict = pkgs.sudachidict.override { dict-type = "small"; };
+   };
  
-   succulent = callPackage ../development/python-modules/succulent { };
- 
-+  sudachidict-core = callPackage ../development/python-modules/sudachidict { };
-+
-+  sudachidict-full = callPackage ../development/python-modules/sudachidict {
-+    sudachidict = pkgs.sudachidict.override { dict-type = "full"; };
-+  };
-+
-+  sudachidict-small = callPackage ../development/python-modules/sudachidict {
-+    sudachidict = pkgs.sudachidict.override { dict-type = "small"; };
-+  };
++  sudachipy = callPackage ../development/python-modules/sudachipy { };
 +
    sumo = callPackage ../development/python-modules/sumo { };
  

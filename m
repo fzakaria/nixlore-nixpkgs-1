@@ -1,17 +1,27 @@
-From: "IogaMaster" <IogaMaster@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] braa: init at 0.82
-Date: Sun, 05 Nov 2023 19:42:09 +0000
-Message-ID: <265083.r1714044024@nixpkgs.nixlore.dev>
-In-Reply-To: <265083@nixpkgs.nixlore.dev>
-References: <265083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] crossplane-cli: init at 1.14.3
+Date: Sun, 05 Nov 2023 19:43:10 +0000
+Message-ID: <265354.rc1382634970@nixpkgs.nixlore.dev>
+In-Reply-To: <265354.rc1382633431@nixpkgs.nixlore.dev>
+References: <265354@nixpkgs.nixlore.dev> <265354.rc1382633431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265083#pullrequestreview-1714044024
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265354#discussion_r1382634970
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/cr/crossplane-cli/package.nix b/pkgs/by-name/cr/crossplane-cli/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +buildGoModule rec {
+> +  pname = "crossplane-cli";
+> +  version = "1.14.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "crossplane";
+> +    repo = "crossplane";
+> +    rev = "refs/tags/v${version}";
 
-Reviewed-by: IogaMaster <IogaMaster@users.noreply.github.com>
+why?

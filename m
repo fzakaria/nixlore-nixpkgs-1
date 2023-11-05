@@ -1,23 +1,15 @@
-From: "8aed" <8aed@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: enable the NIST SP800-90A DRBG
-Date: Sun, 05 Nov 2023 15:52:38 +0000
-Message-ID: <265388.rc1382600101@nixpkgs.nixlore.dev>
-In-Reply-To: <265388.rc1382585559@nixpkgs.nixlore.dev>
-References: <265388@nixpkgs.nixlore.dev> <265388.rc1382585559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aba: 0.7.0 -> 0.7.1
+Date: Sun, 05 Nov 2023 15:55:50 +0000
+Message-ID: <265131.merged.1699199750@nixpkgs.nixlore.dev>
+In-Reply-To: <265131@nixpkgs.nixlore.dev>
+References: <265131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265388#discussion_r1382600101
-X-GitHub-Login: 8aed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265131
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-> @@ -562,6 +562,12 @@ let
->        KEYS_REQUEST_CACHE               = whenAtLeast "5.3" yes;
->        # randomized slab caches
->        RANDOM_KMALLOC_CACHES            = whenAtLeast "6.6" yes;
-> +
-> +      # NIST SP800-90A DRBG modes - enabled by most distributions, required by some kernel modules (ShuffleCake)
-
-done
+Merged into master as a2c96b4b52f94bb4c3c447de9a46f1b9c5acbcbe.

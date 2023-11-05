@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] deltachat-desktop: 1.40.4 -> unstable-2023-11-03
-Date: Sun, 05 Nov 2023 04:49:34 +0000
-Message-ID: <265396.rc1382506335@nixpkgs.nixlore.dev>
-In-Reply-To: <265396.patch.ca7c2d02b183@nixpkgs.nixlore.dev>
-References: <265396@nixpkgs.nixlore.dev> <265396.patch.ca7c2d02b183@nixpkgs.nixlore.dev>
+Date: Sun, 05 Nov 2023 04:51:27 +0000
+Message-ID: <265396.rc1382506447@nixpkgs.nixlore.dev>
+In-Reply-To: <265396.rc1382506335@nixpkgs.nixlore.dev>
+References: <265396@nixpkgs.nixlore.dev> <265396.rc1382506335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265396#discussion_r1382506335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265396#discussion_r1382506447
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  };
 > +  cargoDeps = rustPlatform.importCargoLock cargoLock;
 
-If this doesn't need any hashes, we usually drop the lock file from the repository (as it blows up nixpkgs in size among other things)
+ok. spotted the above.

@@ -1,44 +1,89 @@
-From: "krupkat" <krupkat@users.noreply.github.com>
+From: "Tomas Krupka" <6817216+krupkat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xpano: 0.16.1 -> 0.17.0
-Date: Sun, 05 Nov 2023 19:09:37 +0000
-Message-ID: <265713@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xpano: 0.16.1 -> 0.17.0
+Date: Sun, 05 Nov 2023 19:09:38 +0000
+Message-ID: <265713.patch.c6e6e31ed69d@nixpkgs.nixlore.dev>
+In-Reply-To: <265713@nixpkgs.nixlore.dev>
+References: <265713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265713/commits/c6e6e31ed69dd15228d9417fe8bb9921b885ffdd
 X-GitHub-Login: krupkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- One new feature for filtering out image stacks: [changelog](https://github.com/krupkat/xpano/blob/092acbefaa9ce4d2b5eafea654454dc72e4320a8/CHANGELOG.md)
-- Removed patch, switched to using -DXPANO_INSTALL_DESKTOP_FILES=ON instead
-- Enabled build with exiv2, since its 0.28.0 version is now available. App is now able to handle image metadata.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265713
-base-commit: 754ada3a56a6df53a1c7a2941dbba0bc63df040f
+ pkgs/applications/graphics/xpano/default.nix   | 12 ++++--------
+ .../graphics/xpano/skip_prefix_check.patch     | 18 ------------------
+ 2 files changed, 4 insertions(+), 26 deletions(-)
+ delete mode 100644 pkgs/applications/graphics/xpano/skip_prefix_check.patch
+
+diff --git a/pkgs/applications/graphics/xpano/default.nix b/pkgs/applications/graphics/xpano/default.nix
+index a2ecaec7c37a..c52d729f9b51 100644
+--- a/pkgs/applications/graphics/xpano/default.nix
++++ b/pkgs/applications/graphics/xpano/default.nix
+@@ -15,21 +15,16 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "xpano";
+-  version = "0.16.1";
++  version = "0.17.0";
+ 
+   src = fetchFromGitHub {
+     owner = "krupkat";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1f95spf7bbbdvbr4gqfyrs161049jj1wnkvf5wgsd0ga3vb15mcj";
++    sha256 = "aKO9NYHFjb69QopseNOJvUvvVT1povP9tyGSOHJFWVo=";
+     fetchSubmodules = true;
+   };
+ 
+-  patches = [
+-    # force install desktop + icon files
+-    ./skip_prefix_check.patch
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+     ninja
+@@ -42,7 +37,7 @@ stdenv.mkDerivation rec {
+     SDL2
+     gtk3
+     spdlog
+-    # exiv2 # TODO: enable when 0.28.0 is available
++    exiv2
+   ];
+ 
+   checkInputs = [
+@@ -53,6 +48,7 @@ stdenv.mkDerivation rec {
+ 
+   cmakeFlags = [
+     "-DBUILD_TESTING=ON"
++    "-DXPANO_INSTALL_DESKTOP_FILES=ON"
+   ];
+ 
+   meta = with lib; {
+diff --git a/pkgs/applications/graphics/xpano/skip_prefix_check.patch b/pkgs/applications/graphics/xpano/skip_prefix_check.patch
+deleted file mode 100644
+index 496cbc718bef..000000000000
+--- a/pkgs/applications/graphics/xpano/skip_prefix_check.patch
++++ /dev/null
+@@ -1,18 +0,0 @@
+---- a/CMakeLists.txt
+-+++ b/CMakeLists.txt
+-@@ -167,7 +167,6 @@ install(FILES
+-   TYPE BIN
+- )
+- 
+--if(CMAKE_INSTALL_PREFIX MATCHES "^/usr.*|^/app.*")
+-   install(FILES
+-     "misc/build/linux/xpano.desktop"
+-     DESTINATION "${CMAKE_INSTALL_PREFIX}/share/applications"
+-@@ -184,7 +183,6 @@ if(CMAKE_INSTALL_PREFIX MATCHES "^/usr.*|^/app.*")
+-     "misc/build/linux/cz.krupkat.Xpano.metainfo.xml"
+-     DESTINATION "${CMAKE_INSTALL_PREFIX}/share/metainfo"
+-   )
+--endif()
+- 
+- install(DIRECTORY
+-   "${CMAKE_SOURCE_DIR}/misc/assets"

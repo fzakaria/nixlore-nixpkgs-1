@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.zigpy: 0.58.1 -> 0.59.0
-Date: Sun, 05 Nov 2023 09:55:17 +0000
-Message-ID: <265610@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.zigpy: 0.58.1 -> 0.59.0
+Date: Sun, 05 Nov 2023 09:55:18 +0000
+Message-ID: <265610.patch.99d737f94401@nixpkgs.nixlore.dev>
+In-Reply-To: <265610@nixpkgs.nixlore.dev>
+References: <265610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265610/commits/99d737f94401cba600a85398594dfafbb6bce2d8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,32 +15,29 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/zigpy/zigpy/compare/refs/tags/0.58.1...0.59.0
 
 Changelog: https://github.com/zigpy/zigpy/releases/tag/0.59.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265610
-base-commit: 7e78547e357956c53ef1cbdf511aa673a04d30b5
+ pkgs/development/python-modules/zigpy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/zigpy/default.nix b/pkgs/development/python-modules/zigpy/default.nix
+index 1f6560377ea7..9ee35c42b370 100644
+--- a/pkgs/development/python-modules/zigpy/default.nix
++++ b/pkgs/development/python-modules/zigpy/default.nix
+@@ -19,7 +19,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "zigpy";
+-  version = "0.58.1";
++  version = "0.59.0";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.8";
+@@ -28,7 +28,7 @@ buildPythonPackage rec {
+     owner = "zigpy";
+     repo = "zigpy";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-i2P9QyhT/UQ8Xu0IfQ2OzAxIiMF4H04Jkz3/6e2FCpY=";
++    hash = "sha256-w2Y/3p2mIXfqDOeuxhlaxR7roxklHs325KTH39Nc6W0=";
+   };
+ 
+   postPatch = ''

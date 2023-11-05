@@ -1,17 +1,17 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.python-on-whales: 0.65.0 -> 0.66.0
-Date: Sun, 05 Nov 2023 15:50:11 +0000
-Message-ID: <265670.r1714010463@nixpkgs.nixlore.dev>
-In-Reply-To: <265670@nixpkgs.nixlore.dev>
-References: <265670@nixpkgs.nixlore.dev>
+Subject: Re: stage-1: no longer able to mount multi-device btrfs
+Date: Sun, 05 Nov 2023 15:51:34 +0000
+Message-ID: <265668.c1793774143@nixpkgs.nixlore.dev>
+In-Reply-To: <265668@nixpkgs.nixlore.dev>
+References: <265668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265670#pullrequestreview-1714010463
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265668#issuecomment-1793774143
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Still, I think we should probably revert the btrfs-progs bump until the actual cause is known.
 
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+It probably is also a good idea to add a regression test for this specific issue.

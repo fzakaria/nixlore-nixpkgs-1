@@ -1,48 +1,37 @@
-From: "YorikSar" <YorikSar@users.noreply.github.com>
+From: "Yuriy Taraday" <yorik.sar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] age: skip flaky plugin test
-Date: Sun, 05 Nov 2023 23:45:56 +0000
-Message-ID: <265753@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] age: skip flaky plugin test
+Date: Sun, 05 Nov 2023 23:45:57 +0000
+Message-ID: <265753.patch.2e5986a5e5c8@nixpkgs.nixlore.dev>
+In-Reply-To: <265753@nixpkgs.nixlore.dev>
+References: <265753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265753/commits/2e5986a5e5c897b778b29c5dbe73529d66ca7501
 X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 See issue in upstream https://github.com/FiloSottile/age/issues/517.
-age fails this test on both `x86_64` and `aarch64`, but sometimes it doesn't.
+age sometimes fails this test, but sometimes it doesn't.
 Disable this test until the upstream issue is resolved.
-
-CC @someplaceguy and @ctheune who've been active in the upstream issue
-
-ZHF: #265948
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265753
-base-commit: ef0fa8ffdc5df9cc797e7d0e45810b7f02635114
+ pkgs/tools/security/age/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/tools/security/age/default.nix b/pkgs/tools/security/age/default.nix
+index 8ad4ff9c904c..ea8108fde301 100644
+--- a/pkgs/tools/security/age/default.nix
++++ b/pkgs/tools/security/age/default.nix
+@@ -53,6 +53,11 @@ buildGoModule rec {
+     fi
+   '';
+ 
++  # plugin test is flaky, see https://github.com/FiloSottile/age/issues/517
++  checkFlags = [
++    "-skip" "TestScript/plugin"
++  ];
++
+   meta = with lib; {
+     homepage = "https://age-encryption.org/";
+     description = "Modern encryption tool with small explicit keys";

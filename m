@@ -1,27 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lunarvim: init at 1.3.0
-Date: Sun, 05 Nov 2023 14:10:48 +0000
-Message-ID: <261103.rc1382583785@nixpkgs.nixlore.dev>
-In-Reply-To: <261103.rc1382574704@nixpkgs.nixlore.dev>
-References: <261103@nixpkgs.nixlore.dev> <261103.rc1382574704@nixpkgs.nixlore.dev>
+Date: Sun, 05 Nov 2023 14:11:42 +0000
+Message-ID: <261103.c1793749112@nixpkgs.nixlore.dev>
+In-Reply-To: <261103@nixpkgs.nixlore.dev>
+References: <261103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261103#discussion_r1382583785
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261103#issuecomment-1793749112
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lu/lunarvim/package.nix b/pkgs/by-name/lu/lunarvim/package.nix
-> @@ -0,0 +1,131 @@
-> [...]
-> +    for iconDir in utils/desktop/*/; do
-> +      install -Dm444 $iconDir/lvim.svg -t $out/share/icons/hicolor/$(basename $iconDir)/apps
-> +    done
-> +
-> +    install -Dm444 utils/desktop/lvim.desktop -t $out/share/applications
-> +
-> +    wrapProgram $out/bin/lvim --prefix PATH : ${ lib.makeBinPath finalAttrs.buildInputs }
-> +  '' + lib.optionalString nvimAlias ''
+Let me go on a siderant: I am not a fan of those vim distribs because IMO they sidestep the issue, a (GUI) tool that can help generate a proper neovim config aka sthg like https://github.com/teto/vim-config . Nevertheless they are a good way for newbies to show what is possible. 
 
-I'll take your word for it.
+> Lvim downloads and builds some of its tools at runtime. Some of these are rust. So not all the language integration will work without cargo.
+
+These distribs make even less sense on nixpkgs IMO because one of their major business is to install software but nix makes it even more reliable. I expect people to run lvim because they want something convenient they dont have to fiddle too much with. In that context, I think it makes sense to lean on providing more software rather than less. I would provide cargo for instance (not in the global PATH, just visible from neovim by wrapping neovim with cargo in its PATH like home-manager does in `programs.neovim.extraPackages`)

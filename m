@@ -1,44 +1,53 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "Matt McHenry" <github@matt.mchenryfamily.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] avidemux: fix missing libraries at startup
-Date: Sun, 05 Nov 2023 00:28:21 +0000
-Message-ID: <265545@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] avidemux: fix missing libraries at startup
+Date: Sun, 05 Nov 2023 00:28:22 +0000
+Message-ID: <265545.patch.fa1e6b8f4570@nixpkgs.nixlore.dev>
+In-Reply-To: <265545@nixpkgs.nixlore.dev>
+References: <265545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265545/commits/fa1e6b8f457021652df67d7c823f19fe0d11ff9f
 X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-by adding $out/lib to LD_LIBRARY_PATH, as suggested by @revuwa and @mgurlitz in #239424
+by adding $out/lib to LD_LIBRARY_PATH, as suggested by @revuwa and
+@mgurlitz in #239424
 
 fixes #239424
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265545
-base-commit: 3763c9f08f7838b80bf9726782ec84a8e9f27d33
+ pkgs/applications/video/avidemux/default.nix | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/video/avidemux/default.nix b/pkgs/applications/video/avidemux/default.nix
+index 856bc95a477d..a445a9832a11 100644
+--- a/pkgs/applications/video/avidemux/default.nix
++++ b/pkgs/applications/video/avidemux/default.nix
+@@ -57,7 +57,11 @@ stdenv.mkDerivation rec {
+ 
+   buildCommand = let
+     wrapWith = makeWrapper: filename:
+-      "${makeWrapper} ${filename} --set ADM_ROOT_DIR $out --prefix LD_LIBRARY_PATH : ${libXext}/lib";
++      ''
++        ${makeWrapper} ${filename} \
++          --set ADM_ROOT_DIR $out \
++          --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libXext (placeholder "out") ]}
++      '';
+     wrapQtApp = wrapWith "wrapQtApp";
+     wrapProgram = wrapWith "wrapProgram";
+   in ''
+@@ -93,13 +97,5 @@ stdenv.mkDerivation rec {
+     # "CPU not supported" errors on AArch64
+     platforms = [ "i686-linux" "x86_64-linux" ];
+     license = licenses.gpl2;
+-    # Downstream we experience:
+-    #
+-    # https://github.com/NixOS/nixpkgs/issues/239424
+-    #
+-    # Upstream doesn't have a contact page / Bug tracker, so it's not easy to
+-    # notify them about it. Using firejail might help, as some commented
+-    # downstream.
+-    broken = true;
+   };
+ }

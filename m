@@ -1,38 +1,51 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/33] lxqt.lxqt-archiver: 0.8.0 -> 0.9.0
-Date: Sun, 05 Nov 2023 20:40:06 +0000
-Message-ID: <265726.patch.4c175d550991@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/33] lxqt.lxqt-config: 1.3.0 -> 1.4.0
+Date: Sun, 05 Nov 2023 20:40:07 +0000
+Message-ID: <265726.patch.1e418e442bc5@nixpkgs.nixlore.dev>
 In-Reply-To: <265726@nixpkgs.nixlore.dev>
 References: <265726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265726/commits/4c175d5509914f92c394b73a1d72833d6644d3e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265726/commits/1e418e442bc568feed5958d2d188c8dad73414d3
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lxqt/lxqt-archiver/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/desktops/lxqt/lxqt-config/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/lxqt-archiver/default.nix b/pkgs/desktops/lxqt/lxqt-archiver/default.nix
-index b8e31a378c25..40cad3cb6082 100644
---- a/pkgs/desktops/lxqt/lxqt-archiver/default.nix
-+++ b/pkgs/desktops/lxqt/lxqt-archiver/default.nix
-@@ -16,19 +16,20 @@
+diff --git a/pkgs/desktops/lxqt/lxqt-config/default.nix b/pkgs/desktops/lxqt/lxqt-config/default.nix
+index 2c8c5d9b4a67..64b54b3e6bc3 100644
+--- a/pkgs/desktops/lxqt/lxqt-config/default.nix
++++ b/pkgs/desktops/lxqt/lxqt-config/default.nix
+@@ -1,11 +1,11 @@
+ { lib
+ , mkDerivation
+ , fetchFromGitHub
+-, fetchpatch
+ , cmake
+ , pkg-config
+ , glib
+ , lxqt-build-tools
++, lxqt-menu-data
+ , qtbase
+ , qtx11extras
+ , qttools
+@@ -21,31 +21,32 @@
  
  mkDerivation rec {
-   pname = "lxqt-archiver";
--  version = "0.8.0";
-+  version = "0.9.0";
+   pname = "lxqt-config";
+-  version = "1.3.0";
++  version = "1.4.0";
  
    src = fetchFromGitHub {
      owner = "lxqt";
-     repo = "lxqt-archiver";
+     repo = pname;
      rev = version;
--    sha256 = "C38c/jCyRur7jQSgU2ByasCQnollHgy3/mUoNv61OCU=";
-+    hash = "sha256-8pfUpyjn01D8CL+2PjGkZqyHu+lpHZIXlXn67rZoxMY=";
+-    sha256 = "Gm/Y/5i7Abob9eRdLZHpRma2+Mdh2LBZUGKM4mMZMFk=";
++    hash = "sha256-ypHjUYRtrWx1Cp9KGSqsWpRHg7zoV0YDW6P4amJKapI=";
    };
  
    nativeBuildInputs = [
@@ -43,11 +56,16 @@ index b8e31a378c25..40cad3cb6082 100644
    ];
  
    buildInputs = [
-@@ -37,7 +38,6 @@ mkDerivation rec {
-     libfm-qt
-     menu-cache
+     glib.bin
      qtbase
--    qttools
      qtx11extras
-   ];
- 
+-    qttools
+     qtsvg
+     kwindowsystem
+     libkscreen
+     liblxqt
+     libqtxdg
++    lxqt-menu-data
+     xorg.libpthreadstubs
+     xorg.libXdmcp
+     xorg.libXScrnSaver

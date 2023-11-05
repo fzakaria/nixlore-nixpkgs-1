@@ -1,71 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.tailscale: 0.3.0 -> 0.6.0
-Date: Sun, 05 Nov 2023 10:14:57 +0000
-Message-ID: <265627.patch.4804ae2d6daa@nixpkgs.nixlore.dev>
-In-Reply-To: <265627@nixpkgs.nixlore.dev>
-References: <265627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jetbrains.writerside: init at 232.10165
+Date: Sun, 05 Nov 2023 10:18:15 +0000
+Message-ID: <265628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265627/commits/4804ae2d6daac4fcc0e60ae288da4348b2ec27be
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265628
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: frenck/python-tailscale@refs/tags/v0.3.0...v0.6.0
+## Description of changes
 
-Changelog: https://github.com/frenck/python-tailscale/releases/tag/v0.6.0
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../development/python-modules/tailscale/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/development/python-modules/tailscale/default.nix b/pkgs/development/python-modules/tailscale/default.nix
-index 806da0dc3e41..d40e9adafbc5 100644
---- a/pkgs/development/python-modules/tailscale/default.nix
-+++ b/pkgs/development/python-modules/tailscale/default.nix
-@@ -3,8 +3,9 @@
- , aresponses
- , buildPythonPackage
- , fetchFromGitHub
-+, mashumaro
-+, orjson
- , poetry-core
--, pydantic
- , pytest-asyncio
- , pytestCheckHook
- , pythonOlder
-@@ -13,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "tailscale";
--  version = "0.3.0";
-+  version = "0.6.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -22,13 +23,13 @@ buildPythonPackage rec {
-     owner = "frenck";
-     repo = "python-tailscale";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-gGDsVGsCBZi/pxD0cyH3+xrvHVBC+wJCcl/NGqsTqiE=";
-+    hash = "sha256-wO6yMMU5fxk8GQ0e4ZCse2atlR4wrzulZOFXkVKAsmU=";
-   };
- 
-   postPatch = ''
-     # Upstream doesn't set a version for the pyproject.toml
-     substituteInPlace pyproject.toml \
--      --replace "0.0.0" "${version}" \
-+      --replace 'version = "0.0.0"' 'version = "${version}"' \
-       --replace "--cov" ""
-   '';
- 
-@@ -38,7 +39,8 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [
-     aiohttp
--    pydantic
-+    mashumaro
-+    orjson
-     yarl
-   ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/265628
+base-commit: 81baa4d39b7cc7c790269ccccbb7e08bd6f52e7a

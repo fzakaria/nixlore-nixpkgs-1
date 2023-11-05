@@ -1,30 +1,15 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cdrtools: build with clang 14 on darwin
-Date: Sun, 05 Nov 2023 17:49:24 +0000
-Message-ID: <265699.patch.6ba3c9fa72c1@nixpkgs.nixlore.dev>
-In-Reply-To: <265699@nixpkgs.nixlore.dev>
-References: <265699@nixpkgs.nixlore.dev>
+Subject: Re: nixosConfigurations with `environment.noXlibs` can't be built with `nixos-rebuild build-vm`
+Date: Sun, 05 Nov 2023 17:49:30 +0000
+Message-ID: <265675.c1793802429@nixpkgs.nixlore.dev>
+In-Reply-To: <265675@nixpkgs.nixlore.dev>
+References: <265675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265699/commits/6ba3c9fa72c15ecf1bfdc7430ca24f915ec2af96
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265675#issuecomment-1793802429
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b621e9eed520..d35ba219c582 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6793,6 +6793,7 @@ with pkgs;
-   cdrkit = callPackage ../tools/cd-dvd/cdrkit { };
- 
-   cdrtools = callPackage ../tools/cd-dvd/cdrtools {
-+    stdenv = if stdenv.isDarwin then overrideLibcxx llvmPackages_14.stdenv else stdenv;
-     inherit (darwin.apple_sdk.frameworks) Carbon IOKit;
-   };
- 
+Hm… Alas, `environment.noXlibs` break a lot of times in general, I guess there's some bad interaction with the test framework evaluation of the system and noXlibs but it's hard to untangle this and is usually busywork. I know that people have been discussing to remove noXlibs (cc @K900).

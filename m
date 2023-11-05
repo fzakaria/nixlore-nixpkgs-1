@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl-klock: 0.4.0 -> 0.5.0
-Date: Sun, 05 Nov 2023 19:25:42 +0000
-Message-ID: <265637.merged.1699212342@nixpkgs.nixlore.dev>
-In-Reply-To: <265637@nixpkgs.nixlore.dev>
-References: <265637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omniorb: 4.3.0 -> 4.3.1
+Date: Sun, 05 Nov 2023 19:26:20 +0000
+Message-ID: <265557.r1714042004@nixpkgs.nixlore.dev>
+In-Reply-To: <265557@nixpkgs.nixlore.dev>
+References: <265557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265637
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265557#pullrequestreview-1714042004
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ad39723aeae5354754c38c980696e533c31be86.
+Approved.
+
+Reviewed-by: IogaMaster <IogaMaster@users.noreply.github.com>

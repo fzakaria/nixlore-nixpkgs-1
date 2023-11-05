@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gallery-dl: 1.26.1 -> 1.26.2
-Date: Sun, 05 Nov 2023 11:59:46 +0000
-Message-ID: <265586.merged.1699185586@nixpkgs.nixlore.dev>
-In-Reply-To: <265586@nixpkgs.nixlore.dev>
-References: <265586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerdctl: 1.6.2 -> 1.7.0
+Date: Sun, 05 Nov 2023 12:00:33 +0000
+Message-ID: <265567.merged.1699185633@nixpkgs.nixlore.dev>
+In-Reply-To: <265567@nixpkgs.nixlore.dev>
+References: <265567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265567
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb8ec7cbd9b19b0336010952c505ba6fbe9f95ad.
+Merged into master as fa6f493ef0b3f6b6cbeb6948c30a8c3732bef03c.

@@ -1,19 +1,17 @@
-From: "ICE-GB" <ICE-GB@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11: 530.41.03 -> 545.29.02
-Date: Sun, 05 Nov 2023 12:49:46 +0000
-Message-ID: <264614.c1793728253@nixpkgs.nixlore.dev>
-In-Reply-To: <264614@nixpkgs.nixlore.dev>
-References: <264614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloud-hypervisor: 35.0 -> 36.0
+Date: Sun, 05 Nov 2023 13:06:14 +0000
+Message-ID: <265051.c1793732284@nixpkgs.nixlore.dev>
+In-Reply-To: <265051@nixpkgs.nixlore.dev>
+References: <265051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264614#issuecomment-1793728253
-X-GitHub-Login: ICE-GB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265051#issuecomment-1793732284
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks like its a known bug: https://forums.developer.nvidia.com/t/nvidia-beta-driver-545-23-06-brightness-not-working-changing/270139/13
-> 
-> As you said, the production driver remains on the `535` branch for now and should be unaffected.
+> Ah, this is a breaking change (because of the CLI changes), so we can't merge until 2023-11-20, and it won't make it into 23.11.
 
-Okey, it seems like I'll have to use the production version for a while. Thanks.
+Converting to draft to not accidentally merge it before the branchoff

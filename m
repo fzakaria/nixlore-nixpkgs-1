@@ -1,59 +1,44 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.multi-key-dict: refactor
-Date: Sun, 05 Nov 2023 05:52:45 +0000
-Message-ID: <265582.patch.0bd996ce96a2@nixpkgs.nixlore.dev>
-In-Reply-To: <265582@nixpkgs.nixlore.dev>
-References: <265582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qtdeclarative: remove unnecessary postFixup
+Date: Sun, 05 Nov 2023 05:53:03 +0000
+Message-ID: <265583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265582/commits/0bd996ce96a2696da9f8c4c9da7690bacad8031e
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265583
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/multi-key-dict/default.nix    | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/multi-key-dict/default.nix b/pkgs/development/python-modules/multi-key-dict/default.nix
-index 0a53aad3c653..c959f2e8f2ec 100644
---- a/pkgs/development/python-modules/multi-key-dict/default.nix
-+++ b/pkgs/development/python-modules/multi-key-dict/default.nix
-@@ -1,22 +1,34 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, setuptools
- }:
- 
- buildPythonPackage rec {
-   pname = "multi-key-dict";
-   version = "2.0.3";
-+  pyproject = true;
- 
-   src = fetchPypi {
-     pname = "multi_key_dict";
-     inherit version;
--    sha256 = "17lkx4rf4waglwbhc31aak0f28c63zl3gx5k5i1iq2m3gb0xxsyy";
-+    hash = "sha256-3uvewXqjChxDLLP0N+gfhiHhwFQqDAYXp09x4jLpk54=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-+  # upstream has no tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "multi_key_dict"
-+  ];
-+
-   meta = with lib; {
-     description = "multi_key_dict";
-     homepage = "https://github.com/formiaczek/multi_key_dict";
-     license = licenses.mit;
-   };
--
- }
+I was mistaken; this `postFixup` is not necessary.
+
+https://github.com/NixOS/nixpkgs/pull/264965#discussion_r1382497028
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265583
+base-commit: b425c7dbf9a4a2406c9dadc2e8946f3bf4cc70a4

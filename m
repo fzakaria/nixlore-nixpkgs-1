@@ -1,39 +1,30 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.vine: 5.0.0 -> 5.1.0
-Date: Sun, 05 Nov 2023 10:25:38 +0000
-Message-ID: <265631.patch.ae67f2781171@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python311Packages.vine: add changelog to meta
+Date: Sun, 05 Nov 2023 10:25:39 +0000
+Message-ID: <265631.patch.24a466cdaeaf@nixpkgs.nixlore.dev>
 In-Reply-To: <265631@nixpkgs.nixlore.dev>
 References: <265631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265631/commits/ae67f278117165035fc2195d9e6f56405b1ba044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265631/commits/24a466cdaeafdebd0bb2fb0b41eb75a924a69079
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/vine/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/vine/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/vine/default.nix b/pkgs/development/python-modules/vine/default.nix
-index 200f4f68ebef..87ac89a77a76 100644
+index 87ac89a77a76..fd7d55e801a2 100644
 --- a/pkgs/development/python-modules/vine/default.nix
 +++ b/pkgs/development/python-modules/vine/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "vine";
--  version = "5.0.0";
-+  version = "5.1.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-fTsWJKlT2oLvY0YgE7vScdPrdXUUifmAdZjo80C9Y34=";
-+    hash = "sha256-i2LpgdNcQQSSEc9ioKEkLYwe6b0Vuxls44rv1nmeYeA=";
+@@ -30,6 +30,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python promises";
+     homepage = "https://github.com/celery/vine";
++    changelog = "https://github.com/celery/vine/releases/tag/v${version}";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ fab ];
    };
- 
-   nativeCheckInputs = [

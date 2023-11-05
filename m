@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ls-lint: 2.1.0 -> 2.2.2
-Date: Sun, 05 Nov 2023 07:18:04 +0000
-Message-ID: <265595.patch.5e530fab239a@nixpkgs.nixlore.dev>
-In-Reply-To: <265595@nixpkgs.nixlore.dev>
-References: <265595@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-23.05] python311Packages.django_3: 3.2.22 -> 3.2.23
+Date: Sun, 05 Nov 2023 07:18:52 +0000
+Message-ID: <265596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265595/commits/5e530fab239a33dc04da4e713813d5018dca118a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265596
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ls-lint/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `staging-23.05`, triggered by a label in #264907.
 
-diff --git a/pkgs/development/tools/ls-lint/default.nix b/pkgs/development/tools/ls-lint/default.nix
-index 9bbf37d57909..7a6ae03aea78 100644
---- a/pkgs/development/tools/ls-lint/default.nix
-+++ b/pkgs/development/tools/ls-lint/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "ls-lint";
--  version = "2.1.0";
-+  version = "2.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "loeffel-io";
-     repo = "ls-lint";
-     rev = "v${version}";
--    sha256 = "sha256-AlIXZ2tf1pFj6LVz8kyCFq0dUEPBm+0ejQH7VXm4H+M=";
-+    sha256 = "sha256-twXaiPccc6DZdzKdvB+BzHbRuwgDy05C3jNg7Ur8yrA=";
-   };
- 
--  vendorHash = "sha256-/6Y20AvhUShaE1sNTccB62x8YkVLLjhl6fg5oY4gL4I=";
-+  vendorHash = "sha256-uyNOcIjrICr76Q8izXGRMhofDcjQrzbB/ISHTqRY5fI=";
- 
-   meta = with lib; {
-     description = "An extremely fast file and directory name linter";
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265596
+base-commit: e4e481149854a9c6f61757f92c3ba291233a32d6

@@ -1,15 +1,15 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentelemetry-collector: 0.87.0 -> 0.88.0
-Date: Sun, 05 Nov 2023 22:47:53 +0000
-Message-ID: <265130.merged.1699224473@nixpkgs.nixlore.dev>
-In-Reply-To: <265130@nixpkgs.nixlore.dev>
-References: <265130@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: neovim
+Date: Sun, 05 Nov 2023 23:59:12 +0000
+Message-ID: <265510.c1793888904@nixpkgs.nixlore.dev>
+In-Reply-To: <265510@nixpkgs.nixlore.dev>
+References: <265510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265130
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265510#issuecomment-1793888904
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57a323f304a11221914bf51be98eef700ae339ac.
+fixed over discord, issue was `programs.neovim.package = pkgs.neovim;` instead of `programs.neovim.package = pkgs.neovim-unwrapped;`

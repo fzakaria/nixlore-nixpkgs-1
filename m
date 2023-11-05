@@ -1,29 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] open-english-wordnet: init at 2022
-Date: Sun, 05 Nov 2023 17:03:44 +0000
-Message-ID: <265692.rc1382610740@nixpkgs.nixlore.dev>
-In-Reply-To: <265692.patch.c29182bbb1c8@nixpkgs.nixlore.dev>
-References: <265692@nixpkgs.nixlore.dev> <265692.patch.c29182bbb1c8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tbox: 1.7.4 -> 1.7.5
+Date: Sun, 05 Nov 2023 17:05:13 +0000
+Message-ID: <265682.r1714021366@nixpkgs.nixlore.dev>
+In-Reply-To: <265682@nixpkgs.nixlore.dev>
+References: <265682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265692#discussion_r1382610740
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265682#pullrequestreview-1714021366
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/open-english-wordnet/package.nix b/pkgs/by-name/op/open-english-wordnet/package.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +  installPhase = ''
-> +    runHook preInstall
-> +    install -Dt $out/share/wordnet wn.xml.gz
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "The Open English WordNet";
+Approved.
 
-```suggestion
-    description = "Lexical network of the English language";
-```
+Reviewed-by: wineee <wineee@users.noreply.github.com>

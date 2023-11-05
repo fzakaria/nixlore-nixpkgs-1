@@ -1,87 +1,48 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] open-english-wordnet: init at 2022
-Date: Sun, 05 Nov 2023 16:58:52 +0000
-Message-ID: <265692.patch.3b65f33cb465@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] open-english-wordnet: Fix merge.py
+Date: Sun, 05 Nov 2023 16:58:53 +0000
+Message-ID: <265692.patch.281f03a6db70@nixpkgs.nixlore.dev>
 In-Reply-To: <265692@nixpkgs.nixlore.dev>
 References: <265692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265692/commits/3b65f33cb465124700f27e6fc4e34df42ea5634e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265692/commits/281f03a6db70779c86b5de0550b1a56577b47011
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- Upstream left the wrong version number in the script as tagged for the release
+- The output depends on file iteration order.
 ---
- .../op/open-english-wordnet/package.nix       | 62 +++++++++++++++++++
- 1 file changed, 62 insertions(+)
- create mode 100644 pkgs/by-name/op/open-english-wordnet/package.nix
+ pkgs/by-name/op/open-english-wordnet/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
 diff --git a/pkgs/by-name/op/open-english-wordnet/package.nix b/pkgs/by-name/op/open-english-wordnet/package.nix
-new file mode 100644
-index 000000000000..4220548f6a92
---- /dev/null
+index 4220548f6a92..bcc3e33a57c7 100644
+--- a/pkgs/by-name/op/open-english-wordnet/package.nix
 +++ b/pkgs/by-name/op/open-english-wordnet/package.nix
-@@ -0,0 +1,62 @@
-+{ lib
-+, fetchFromGitHub
-+, gzip
-+, python3
-+, stdenvNoCC
-+}:
-+
-+stdenvNoCC.mkDerivation (self: {
-+  pname = "open-english-wordnet";
-+  version = "2022";
-+
-+  src = fetchFromGitHub {
-+    owner = "globalwordnet";
-+    repo = "english-wordnet";
-+    rev = "${self.version}-edition";
-+    hash = "sha256-a1fWIp39uuJZL1aFX/r+ttLB1+kwh/XPHwphgENTQ5M=";
+@@ -1,5 +1,6 @@
+ { lib
+ , fetchFromGitHub
++, fetchpatch
+ , gzip
+ , python3
+ , stdenvNoCC
+@@ -16,6 +17,16 @@ stdenvNoCC.mkDerivation (self: {
+     hash = "sha256-a1fWIp39uuJZL1aFX/r+ttLB1+kwh/XPHwphgENTQ5M=";
+   };
+ 
++  patches = lib.mapAttrsToList (rev: hash: fetchpatch {
++    url = "https://github.com/globalwordnet/english-wordnet/commit/${rev}.patch";
++    inherit hash;
++  }) {
++    # Upstream commit bumping the version number, accidentally ommited from the tagged release
++    "bc07902f8995b62c70f01a282b23f40f30630540" = "sha256-1e4MG/k86g3OFUhiShCCbNXnvDKrYFr1KlGVsGl++KI=";
++    # PR #982, “merge.py: Make result independent of filesystem order”
++    "6da46a48dd76a48ad9ff563e6c807b8271fc83cd" = "sha256-QkkJH7NVGy/IbeSWkotU80IGF4esz0b8mIL9soHdQtQ=";
 +  };
 +
-+  # TODO(nicoo): make compression optional?
-+  nativeBuildInputs = [
-+    gzip
-+    (python3.withPackages (p: with p; [ pyyaml ]))
-+  ];
-+
-+  # TODO(nicoo): generate LMF and WNDB versions with separate outputs
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    echo Generating wn.xml
-+    python scripts/from-yaml.py
-+    python scripts/merge.py
-+
-+    echo Compressing
-+    gzip --best --no-name ./wn.xml
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dt $out/share/wordnet wn.xml.gz
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Lexical network of the English language";
-+    longDescription = ''
-+      Open English WordNet is a lexical network of the English language grouping
-+      words into synsets and linking them according to relationships such as
-+      hypernymy, antonymy and meronymy. It is intended to be used in natural
-+      language processing applications and provides deep lexical information
-+      about the English language as a graph.
-+
-+      Open English WordNet is a fork of the Princeton Wordnet developed under an
-+      open source methodology.
-+    '';
-+    homepage = "https://en-word.net/";
-+    license = licenses.cc-by-40;
-+    maintainers = with maintainers; [ nicoo ];
-+    platforms = platforms.all;
-+  };
-+})
+   # TODO(nicoo): make compression optional?
+   nativeBuildInputs = [
+     gzip

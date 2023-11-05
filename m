@@ -1,32 +1,27 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/applications/editors/vscode/extensions/default.nix
-Date: Sun, 05 Nov 2023 10:37:33 +0000
-Message-ID: <265634.patch.1c0608175ffc@nixpkgs.nixlore.dev>
-In-Reply-To: <265634@nixpkgs.nixlore.dev>
-References: <265634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] electrs: 0.9.13 -> 0.10.1
+Date: Sun, 05 Nov 2023 10:38:04 +0000
+Message-ID: <265635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265634/commits/1c0608175ffc968ffa83f28acb837c78e9b6829f
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265635
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: superherointj <5861043+superherointj@users.noreply.github.com>
----
- pkgs/applications/editors/vscode/extensions/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This pkg now uses rocksdb 7.10.2, the latest 7.x release.
+The [electrs dev docs](https://github.com/romanz/electrs/blob/master/doc/install.md) recommend using version 7.8.3, probably because this was the latest version of the rocksdb Debian package at the time of writing.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 1c6b14485f55..2ae3d7333ae4 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1752,7 +1752,7 @@ let
-           sha256 = "sha256-zAy8o5d2pK5ra/dbwoLgPAQAYfRQtUYQjisWYgIhsXA=";
-         };
-         meta = {
--          description = "Visual Studio Code extension providing syntax support for VHS .tape files.";
-+          description = "Visual Studio Code extension providing syntax support for VHS .tape files";
-           downloadPage = "https://marketplace.visualstudio.com/items?itemName=griimick.vhs";
-           homepage = "https://github.com/griimick/vscode-vhs";
-           license = lib.licenses.mit;
+But rocksdb 7.10.2 works fine:
+- All electrs unit tests succeed
+- Per the release notes, 7.10.2 contains no breaking changes
+- I've updated the electrs instance on https://nixbitcoin.org to this pkg, with no issues
+
+## Things done
+- [x] built on `x86_64-linux`
+- [x] manually tested on `x86_64-linux`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265635
+base-commit: 81baa4d39b7cc7c790269ccccbb7e08bd6f52e7a

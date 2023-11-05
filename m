@@ -1,17 +1,16 @@
-From: "hadilq" <hadilq@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidenv: updates for Android API 34
-Date: Sun, 05 Nov 2023 20:09:37 +0000
-Message-ID: <265551.c1793833179@nixpkgs.nixlore.dev>
-In-Reply-To: <265551@nixpkgs.nixlore.dev>
-References: <265551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.wand: 0.6.11 -> 0.6.13
+Date: Sun, 05 Nov 2023 20:12:43 +0000
+Message-ID: <265501.c1793833839@nixpkgs.nixlore.dev>
+In-Reply-To: <265501@nixpkgs.nixlore.dev>
+References: <265501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265551#issuecomment-1793833179
-X-GitHub-Login: hadilq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265501#issuecomment-1793833839
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @hadilq For some reason you weren't showing up in the list of reviewers. Thank you!
-
-@numinit no worries. Thank you for taking care of it :)
+wagtail-localize also fails on master
+cc @sephii

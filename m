@@ -1,43 +1,58 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "marius david" <marius@mariusdavid.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.tweepy: Disable failing streaming tests
-Date: Sun, 05 Nov 2023 09:35:24 +0000
-Message-ID: <265618@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.tweepy: Disable failing streaming tests
+Date: Sun, 05 Nov 2023 09:35:25 +0000
+Message-ID: <265618.patch.d7fced4ad3e1@nixpkgs.nixlore.dev>
+In-Reply-To: <265618@nixpkgs.nixlore.dev>
+References: <265618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265618/commits/d7fced4ad3e16d27017c27306df393e6cb478861
 X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The same issue happened on mastodon-py, which was fixed upstream by just disabling those tests. I did the same thing.
-(I don’t have a twitter account to test it. It’s just a dependancy of a software I use, but do not use it as it is not configured)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265618
-base-commit: 81baa4d39b7cc7c790269ccccbb7e08bd6f52e7a
+ .../python-modules/tweepy/default.nix         | 25 ++++++++++++++++++-
+ 1 file changed, 24 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/tweepy/default.nix b/pkgs/development/python-modules/tweepy/default.nix
+index acbc2f28b081..4b8312257592 100644
+--- a/pkgs/development/python-modules/tweepy/default.nix
++++ b/pkgs/development/python-modules/tweepy/default.nix
+@@ -44,11 +44,34 @@ buildPythonPackage rec {
+     "tweepy"
+   ];
+ 
++  # The checks with streaming fail due to (seemingly) not decoding (or unexpectedly sending response in) GZIP
++  # Same issue impacted mastodon-py, see https://github.com/halcy/Mastodon.py/commit/cd86887d88bbc07de462d1e00a8fbc3d956c0151 (who just disabled these)
++  disabledTestPaths = [
++    "tests/test_client.py"
++  ];
++
++  disabledTests = [
++    "test_indicate_direct_message_typing"
++    "testcachedifferentqueryparameters"
++    "testcachedresult"
++    "testcreatedestroyblock"
++    "testcreatedestroyfriendship"
++    "testcreateupdatedestroylist"
++    "testgetfollowerids"
++    "testgetfollowers"
++    "testgetfriendids"
++    "testgetfriends"
++    "testgetuser"
++    "testcursorcursoritems"
++    "testcursorcursorpages"
++    "testcursornext"
++  ];
++
+   meta = with lib; {
+     description = "Twitter library for Python";
+     homepage = "https://github.com/tweepy/tweepy";
+     changelog = "https://github.com/tweepy/tweepy/releases/tag/v${version}";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ marius851000 ];
+   };
+ }

@@ -1,41 +1,82 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python311Packages.debianbts: update disabled
-Date: Sun, 05 Nov 2023 10:03:06 +0000
-Message-ID: <265626.patch.8eee5785cf91@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python311Packages.debianbts: refactor
+Date: Sun, 05 Nov 2023 10:03:07 +0000
+Message-ID: <265626.patch.f226c9f7ae5c@nixpkgs.nixlore.dev>
 In-Reply-To: <265626@nixpkgs.nixlore.dev>
 References: <265626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265626/commits/8eee5785cf91e84867b71cf1b005b3d2ef3c9fb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265626/commits/f226c9f7ae5c065014d8a20a32fcf5fe1b3ab6c7
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/debianbts/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../python-modules/debianbts/default.nix      | 32 ++++++++++++-------
+ 1 file changed, 21 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/development/python-modules/debianbts/default.nix b/pkgs/development/python-modules/debianbts/default.nix
-index d29dbea5a924..ee1c888a368a 100644
+index ee1c888a368a..67b43fdff3fb 100644
 --- a/pkgs/development/python-modules/debianbts/default.nix
 +++ b/pkgs/development/python-modules/debianbts/default.nix
-@@ -3,7 +3,8 @@
+@@ -1,9 +1,8 @@
+ { lib
+ , buildPythonPackage
  , fetchPypi
- , nix-update-script
+-, nix-update-script
  , pysimplesoap
--, pytest , pytest-xdist
-+, pytest
-+, pytest-xdist
+-, pytest
++, pytestCheckHook
+ , pytest-xdist
  , pythonOlder
  , setuptools
- }:
-@@ -13,7 +14,7 @@ buildPythonPackage rec {
+@@ -12,21 +11,32 @@
+ buildPythonPackage rec {
+   pname = "python-debianbts";
    version = "4.0.2";
-   format = "pyproject";
+-  format = "pyproject";
++  pyproject = true;
  
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
-   passthru.updateScript = nix-update-script { };
+   disabled = pythonOlder "3.8";
+-  passthru.updateScript = nix-update-script { };
  
    src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-JbPb0lZND96XLZNU97wMuT9iGNXVN2KTsZC2St6FfuU=";
++    hash = "sha256-JbPb0lZND96XLZNU97wMuT9iGNXVN2KTsZC2St6FfuU=";
+   };
+ 
+-  buildInputs = [ setuptools ];
+-  propagatedBuildInputs = [ pysimplesoap ];
+-  checkInputs = [
+-    pytest
+-    pytest-xdist
++  postPatch = ''
++    sed -i "/--cov/d" pyproject.toml
++  '';
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  propagatedBuildInputs = [
++    pysimplesoap
++  ];
++
++  # Most tests require network access
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "debianbts"
+   ];
+ 
+   meta = with lib; {
+@@ -35,6 +45,6 @@ buildPythonPackage rec {
+     downloadPage = "https://pypi.org/project/python-debianbts/";
+     changelog = "https://github.com/venthur/python-debianbts/blob/${version}/CHANGELOG.md";
+     license = licenses.mit;
+-    maintainers = [ maintainers.nicoo ];
++    maintainers = with maintainers; [ nicoo ];
+   };
+ }

@@ -1,57 +1,40 @@
-From: "dotemup" <dotemup@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: js8call: hamlib issues
-Date: Sun, 05 Nov 2023 23:09:47 +0000
-Message-ID: <265747@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] jasper: 4.0.0 -> 4.0.1
+Date: Sun, 05 Nov 2023 23:10:12 +0000
+Message-ID: <265748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265747
-X-GitHub-Login: dotemup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265748
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-js8call unable to talk to FLRig built with different hamlib verisons due to patch applied for hamlib3 in build
-"unknown mode requested: DIG"
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Set radio in JS8Call to FLRig and configure to point to flrig server.
-2. In JS8Call using CAT, Data/Pkt (radio has specific user-digital settings), Rig split mode.
-3. When JS8Call tries to communicate with rig, errors produced unable to TX.
-4. Instead of using DIG setting, will default to PKT instead, which will not work.
-5. IF set to USB mode in JS8Call no output on TX  (settings on radio most likely for mic gain etc. as configured differently for digital modes vs traditional SSB)
+## Things done
 
-### Expected behavior
-JS8 Should be able to communicate with latest hamlib4x versions to resolve issue. Built from source on raspi and also in vanilla debian without issue to communicate with other apps using latest hamlib version.
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-![Screenshot_20231105_181723](https://github.com/NixOS/nixpkgs/assets/11077277/8e326734-707c-4ca4-b6b7-8764ae6ffb27)
-![Screenshot_20231105_181633](https://github.com/NixOS/nixpkgs/assets/11077277/6afbcecd-ed9e-4556-b8da-3d6920863690)
-![Screenshot_20231105_181545](https://github.com/NixOS/nixpkgs/assets/11077277/d0f4cdb4-fe4d-498b-88ac-36bed85c78f7)
-![Screenshot_20231105_181355](https://github.com/NixOS/nixpkgs/assets/11077277/5a60057c-7079-4701-a9f1-9dfa428cacab)
-
-### Additional context
-Same settings as WSJTX, same settings used on other installs of JS8Call. I know there's weird issues with hamlib and the wsjtx-data folder on other distros installed through apt or scripts like Jason's Build-a-pi, usually build from source on other installs because of those reasons.
-
-### Notify maintainers
-
-@mattmelling
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.56, NixOS, 23.05 (Stoat), 23.05.4172.bd1cde45c778`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.5`
- - channels(root): `"nixos-23.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/265747
+GitHub: https://github.com/NixOS/nixpkgs/pull/265748
+base-commit: d9cc44b51e9b333fd67e2c77eda010cc6c9552cc

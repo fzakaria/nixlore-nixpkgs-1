@@ -1,27 +1,17 @@
-From: "rafaelrc7" <rafaelrc7@users.noreply.github.com>
+From: "ivandimitrov8080" <ivandimitrov8080@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sway-audio-idle-inhibit: init at unstable-2023-08-09
-Date: Mon, 06 Nov 2023 18:54:07 +0000
-Message-ID: <265755.rc1383816529@nixpkgs.nixlore.dev>
-In-Reply-To: <265755.rc1383688179@nixpkgs.nixlore.dev>
-References: <265755@nixpkgs.nixlore.dev> <265755.rc1383688179@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glaxnimate: 0.5.1 -> 0.5.2
+Date: Mon, 06 Nov 2023 18:56:41 +0000
+Message-ID: <265898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265755#discussion_r1383816529
-X-GitHub-Login: rafaelrc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265898
+X-GitHub-Login: ivandimitrov8080
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sw/sway-audio-idle-inhibit/package.nix b/pkgs/by-name/sw/sway-audio-idle-inhibit/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +  buildInputs = [
-> +    libpulseaudio wayland wayland-protocols
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "Prevents swayidle from sleeping while any application is outputting or receiving audio";
-> +    homepage = "https://github.com/ErikReider/SwayAudioIdleInhibit";
-> +    license = licenses.gpl3;
+This updates the version of glaxnimate to a later version that builds. 0.5.4 is latest, but there's a build error. 0.5.3 is the same. 0.5.2 builds fine.
 
-I see, the linked post clears everything up! I force pushed both revisions. Thanks for the corrections!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265898
+base-commit: 0d930cd6bbfeda4bef5be62eca5d7f83380c55a6

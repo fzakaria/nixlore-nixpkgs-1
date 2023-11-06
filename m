@@ -1,43 +1,22 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.blinkpy: 0.22.2 -> 0.22.3
-Date: Mon, 06 Nov 2023 07:46:29 +0000
-Message-ID: <265798.patch.df984012e146@nixpkgs.nixlore.dev>
-In-Reply-To: <265798@nixpkgs.nixlore.dev>
-References: <265798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.dvclive: 3.1.0 -> 3.2.0
+Date: Mon, 06 Nov 2023 07:47:26 +0000
+Message-ID: <265795.c1794245400@nixpkgs.nixlore.dev>
+In-Reply-To: <265795@nixpkgs.nixlore.dev>
+References: <265795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265798/commits/df984012e14689b41a758d1e6d4ed46618005ae3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265795#issuecomment-1794245400
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fronzbot/blinkpy/compare/refs/tags/v0.22.2...v0.22.3
+Result of `nixpkgs-review pr 265795` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/fronzbot/blinkpy/blob/refs/tags/v0.22.3/CHANGES.rst
----
- pkgs/development/python-modules/blinkpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  4 packages built:
 
-diff --git a/pkgs/development/python-modules/blinkpy/default.nix b/pkgs/development/python-modules/blinkpy/default.nix
-index 951acb313d15..9c9a1f99acff 100644
---- a/pkgs/development/python-modules/blinkpy/default.nix
-+++ b/pkgs/development/python-modules/blinkpy/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "blinkpy";
--  version = "0.22.2";
-+  version = "0.22.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "fronzbot";
-     repo = "blinkpy";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-T6ryiWVpraaXzwHYBXjuIO8PUqUcQBcLi1+O+iNBaoc=";
-+    hash = "sha256-J9eBZv/uizkZz53IX1ZfF7IeMOnBonyMD2c5DphW8BQ=";
-   };
- 
-   postPatch = ''
+- python310Packages.dvclive
+- python310Packages.dvclive.dist
+- python311Packages.dvclive
+- python311Packages.dvclive.dist

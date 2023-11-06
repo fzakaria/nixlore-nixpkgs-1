@@ -1,28 +1,40 @@
-From: "matt-savvy" <matt-savvy@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update gleam, use v0.32.2
-Date: Mon, 06 Nov 2023 16:29:38 +0000
-Message-ID: <265867.c1795354182@nixpkgs.nixlore.dev>
-In-Reply-To: <265867@nixpkgs.nixlore.dev>
-References: <265867@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vikunja: 0.20.x -> 0.21.0
+Date: Mon, 06 Nov 2023 16:29:49 +0000
+Message-ID: <265875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265867#issuecomment-1795354182
-X-GitHub-Login: matt-savvy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265875
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hey thanks a lot for this, this looks good to me, but per the contributing guidelines could you format the commit message differently ?
-> 
-> It should be
-> 
-> ```
-> Gleam: 0.31.0 -> 0.32.0
-> https://github.com/gleam-lang/gleam/blob/v0.32.0/CHANGELOG.md
-> ```
-> 
-> Otherwise the commit content looks good, thanks again !
+## Description of changes
 
-Sure, I've amended the commit and force-pushed: fa66ec62933
+## Things done
 
-Let me know if that looks correct, thanks.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265875
+base-commit: 46468d801d2eaadbfabf7be04e59acdde61efb22

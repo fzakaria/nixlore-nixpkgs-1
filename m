@@ -1,165 +1,19 @@
-From: "Dominic Shelton" <frogamic@protonmail.com>
+From: "sudosubin" <sudosubin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pynitrokey: 0.4.40 -> 0.4.42
-Date: Mon, 06 Nov 2023 07:06:36 +0000
-Message-ID: <265789.patch.a3c12b75e543@nixpkgs.nixlore.dev>
-In-Reply-To: <265789@nixpkgs.nixlore.dev>
-References: <265789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pretendard: 1.3.8 -> 1.3.9
+Date: Mon, 06 Nov 2023 07:09:52 +0000
+Message-ID: <265786.r1714388249@nixpkgs.nixlore.dev>
+In-Reply-To: <265786@nixpkgs.nixlore.dev>
+References: <265786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265789/commits/a3c12b75e5437e0537714e309c2f29dee3bcaa12
-X-GitHub-Login: frogamic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265786#pullrequestreview-1714388249
+X-GitHub-Login: sudosubin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/pynitrokey/default.nix | 77 ++++++++++++++--------
- pkgs/top-level/all-packages.nix            |  2 +-
- 2 files changed, 52 insertions(+), 27 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/security/pynitrokey/default.nix b/pkgs/tools/security/pynitrokey/default.nix
-index 690d566c476d..f6171b35c701 100644
---- a/pkgs/tools/security/pynitrokey/default.nix
-+++ b/pkgs/tools/security/pynitrokey/default.nix
-@@ -1,63 +1,82 @@
- { lib
--, python3Packages
-+, buildPythonApplication
- , fetchPypi
--, nrfutil
-+, pythonRelaxDepsHook
-+, installShellFiles
- , libnitrokey
--, nix-update-script
-+, flit-core
-+, certifi
-+, cffi
-+, click
-+, cryptography
-+, ecdsa
-+, fido2
-+, intelhex
-+, nkdfu
-+, python-dateutil
-+, pyusb
-+, requests
-+, spsdk
-+, tqdm
-+, tlv8
-+, typing-extensions
-+, pyserial
-+, protobuf
-+, click-aliases
-+, semver
-+, nethsm
-+, importlib-metadata
- }:
- 
--with python3Packages;
--
--buildPythonApplication rec {
-+let
-   pname = "pynitrokey";
--  version = "0.4.40";
--  format = "pyproject";
-+  version = "0.4.42";
-+  mainProgram = "nitropy";
-+in
-+
-+buildPythonApplication {
-+  inherit pname version;
-+  pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Hu+8UooDzv4GhkWt0sCckQQyHjWn4V/zt2ADlVCoHmk=";
-+    hash = "sha256-KLUuMTGiPqm2C3+TWS7nBNZAq+rGxAL/mMaT94SkYWY=";
-   };
- 
-   propagatedBuildInputs = [
-     certifi
-     cffi
-     click
--    click-aliases
-     cryptography
-     ecdsa
--    frozendict
-     fido2
-     intelhex
-     nkdfu
--    nrfutil
-     python-dateutil
-     pyusb
-     requests
--    semver
-     spsdk
-     tqdm
--    urllib3
-     tlv8
-     typing-extensions
-+    pyserial
-+    protobuf
-+    click-aliases
-+    semver
-+    nethsm
-     importlib-metadata
-   ];
- 
-   nativeBuildInputs = [
-     flit-core
-+    installShellFiles
-     pythonRelaxDepsHook
-   ];
- 
--  # FIXME: does pythonRelaxDepsHook not work for pypaBuildHook + flit-core?
--  pypaBuildFlags = [ "--skip-dependency-check" ];
-+  pythonRelaxDeps = true;
- 
--  pythonRelaxDeps = [
--    "click"
--    "cryptography"
--    "protobuf"
--    "python-dateutil"
--    "spsdk"
--    "typing_extensions"
--  ];
-+  # pythonRelaxDepsHook runs in postBuild so cannot be used
-+  pypaBuildFlags = [ "--skip-dependency-check" ];
- 
-   # libnitrokey is not propagated to users of the pynitrokey Python package.
-   # It is only usable from the wrapped bin/nitropy
-@@ -70,13 +89,19 @@ buildPythonApplication rec {
- 
-   pythonImportsCheck = [ "pynitrokey" ];
- 
--  passthru.updateScript = nix-update-script { };
-+  postInstall = ''
-+    installShellCompletion --cmd ${mainProgram} \
-+      --bash <(_NITROPY_COMPLETE=bash_source $out/bin/${mainProgram}) \
-+      --zsh <(_NITROPY_COMPLETE=zsh_source $out/bin/${mainProgram}) \
-+      --fish <(_NITROPY_COMPLETE=fish_source $out/bin/${mainProgram})
-+  '';
- 
-   meta = with lib; {
-     description = "Python client for Nitrokey devices";
-     homepage = "https://github.com/Nitrokey/pynitrokey";
-+    changelog = "https://github.com/Nitrokey/pynitrokey/releases/tag/v${version}";
-     license = with licenses; [ asl20 mit ];
-     maintainers = with maintainers; [ frogamic ];
--    mainProgram = "nitropy";
-+    inherit mainProgram;
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d00c6eec6ddc..19cf8026ead3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -41726,7 +41726,7 @@ with pkgs;
- 
-   xrq = callPackage ../applications/misc/xrq { };
- 
--  pynitrokey = callPackage ../tools/security/pynitrokey { };
-+  pynitrokey = python3Packages.callPackage ../tools/security/pynitrokey { };
- 
-   nitrokey-app = libsForQt5.callPackage ../tools/security/nitrokey-app { };
- 
+Thanks :)
+
+Reviewed-by: sudosubin <sudosubin@users.noreply.github.com>

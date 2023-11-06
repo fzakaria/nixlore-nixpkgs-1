@@ -1,40 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.flask-paginate: 2023.10.8 -> 2023.10.24
-Date: Mon, 06 Nov 2023 05:09:56 +0000
-Message-ID: <265778.patch.be7a9def1014@nixpkgs.nixlore.dev>
-In-Reply-To: <265778@nixpkgs.nixlore.dev>
-References: <265778@nixpkgs.nixlore.dev>
+Subject: `extraPolicies` doesn't work on firefox-devedition-bin
+Date: Mon, 06 Nov 2023 05:13:30 +0000
+Message-ID: <265779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265778/commits/be7a9def101478a029a41bd9ec89fe11b4210855
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265779
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/flask-paginate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/flask-paginate/default.nix b/pkgs/development/python-modules/flask-paginate/default.nix
-index 1c4e021e1b2d..f28579e04a46 100644
---- a/pkgs/development/python-modules/flask-paginate/default.nix
-+++ b/pkgs/development/python-modules/flask-paginate/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "flask-paginate";
--  version = "2023.10.8";
-+  version = "2023.10.24";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "lixxu";
-     repo = "flask-paginate";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-QXXuXwMY3CwSv1P5zDK6q/LZfh96/BL3fbdbg53BJ6o=";
-+    hash = "sha256-9633YLHMF9S1DLK7ZS4qmCOzslXdHLSgpKoJFNvkXlA=";
-   };
- 
-   propagatedBuildInputs = [
+`firefox-devedition-bin` doesn't read the generated `policy.json` file that `firefox-devedition` and `firefox-bin` both successfully read.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix-build --expr 'with import <nixpkgs> {}; firefox-devedition.override { extraPolicies.DisableTelemetry = true; }'`
+2. run `result/bin/firefox`
+3. go to `about:policies` and notice that DisableTelemetry is set
+4. `nix-build --expr 'with import <nixpkgs> {}; firefox-bin.override { extraPolicies.DisableTelemetry = true; }'`
+5. run `result/bin/firefox`
+6. go to `about:policies` and notice that DisableTelemetry is set
+7. `nix-build --expr 'with import <nixpkgs> {}; firefox-devedition-bin.override { extraPolicies.DisableTelemetry = true; }'`
+8. run `result/bin/firefox-developer-edition`
+9. go to `about:policies`... uh oh
+
+### Expected behavior
+
+`extraPolicies` should work consistently across Firefox packages.
+
+### Notify maintainers
+
+@taku0 @lovesegfault
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.4.15-xanmod1, NixOS, 23.05 (Stoat), 23.05.4335.898cb2064b6e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.5`
+ - channels(root): `"nixos-23.05"`
+ - channels(ryan): `"home-manager-23.05.tar.gz, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/265779

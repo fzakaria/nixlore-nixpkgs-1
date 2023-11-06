@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module system option internal does not propagate type submodule
-Date: Mon, 06 Nov 2023 12:06:28 +0000
-Message-ID: <265550.c1794678305@nixpkgs.nixlore.dev>
-In-Reply-To: <265550@nixpkgs.nixlore.dev>
-References: <265550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anyk: init at 3.26.0
+Date: Mon, 06 Nov 2023 12:13:22 +0000
+Message-ID: <265301.r1715020078@nixpkgs.nixlore.dev>
+In-Reply-To: <265301@nixpkgs.nixlore.dev>
+References: <265301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265550#issuecomment-1794678305
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265301#pullrequestreview-1715020078
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I could just set visible shallow or did I understand the table wrong?
+Result of `nixpkgs-review pr 265301` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- anyk
+
+Applications launches. Note to other reviewers: it creates `~/abevjava` and `~/.abevjava`

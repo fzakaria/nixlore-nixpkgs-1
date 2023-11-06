@@ -1,17 +1,19 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pyatmo: 7.5.0 -> 7.6.0
-Date: Mon, 06 Nov 2023 14:08:58 +0000
-Message-ID: <265614.c1794904613@nixpkgs.nixlore.dev>
-In-Reply-To: <265614@nixpkgs.nixlore.dev>
-References: <265614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.jaxopt: 0.8.1 -> 0.8.2
+Date: Mon, 06 Nov 2023 14:09:43 +0000
+Message-ID: <265835.r1715267084@nixpkgs.nixlore.dev>
+In-Reply-To: <265835@nixpkgs.nixlore.dev>
+References: <265835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265614#issuecomment-1794904613
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265835#pullrequestreview-1715267084
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have you looked at the home assistant test failure? If not I'll check it out later today when I come back home.
+Approved.
 
-(Does this need to be batched up with other home assistant updates as we've sometimes done?)
+LGTM, thanks.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

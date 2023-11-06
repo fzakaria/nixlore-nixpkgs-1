@@ -1,20 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.skodaconnect: 1.3.7 -> 1.3.8
-Date: Mon, 06 Nov 2023 09:48:30 +0000
-Message-ID: <265815.c1794442024@nixpkgs.nixlore.dev>
-In-Reply-To: <265815@nixpkgs.nixlore.dev>
-References: <265815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feather: init at 2.5.2
+Date: Mon, 06 Nov 2023 09:55:14 +0000
+Message-ID: <265694.rc1383038558@nixpkgs.nixlore.dev>
+In-Reply-To: <265694.rc1382664876@nixpkgs.nixlore.dev>
+References: <265694@nixpkgs.nixlore.dev> <265694.rc1382664876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265815#issuecomment-1794442024
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265694#discussion_r1383038558
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 265815` at c07a5b34 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/fe/feather/package.nix b/pkgs/by-name/fe/feather/package.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +    "-DTOR_DIR=${tor}/bin"
+> +    "-DTOR_VERSION=${tor.version}"
+> +  ];
+> +
+> +  qtWrapperArgs = with qt6; [
+> +    "--set QT_PLUGIN_PATH ${qtwayland}/${qtbase.qtPluginPrefix}"
+> +    "--set QT_QPA_PLATFORM_PLUGIN_PATH ${qtwayland}/${qtbase.qtPluginPrefix}/platforms"
+> +  ];
 
-  2 packages built successfully:
-
-- python310Packages.skodaconnect
-- python311Packages.skodaconnect
+Build is now done. Adding `qtwayland` to `buildInputs` and removing these seems to work well enough under Miriway. Can you confirm this under whatever setup you're using?

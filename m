@@ -1,15 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl-cnpg: 1.20.2 -> 1.21.0
-Date: Mon, 06 Nov 2023 09:02:23 +0000
-Message-ID: <265296.merged.1699261343@nixpkgs.nixlore.dev>
-In-Reply-To: <265296@nixpkgs.nixlore.dev>
-References: <265296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autokey: 0.95.10 -> 0.96.0
+Date: Mon, 06 Nov 2023 09:03:50 +0000
+Message-ID: <265439.rc1382968825@nixpkgs.nixlore.dev>
+In-Reply-To: <265439.rc1382899835@nixpkgs.nixlore.dev>
+References: <265439@nixpkgs.nixlore.dev> <265439.rc1382899835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265296
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265439#discussion_r1382968825
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 302bea89ef9fcc6570b58942baaef42dae86f9c7.
+> diff --git a/pkgs/applications/office/autokey/default.nix b/pkgs/applications/office/autokey/default.nix
+> @@ -28,15 +30,24 @@ python3Packages.buildPythonApplication rec {
+> [...]
+>      pygobject3
+> +    packaging
+>    ];
+>  
+> +  dontWrapGApps = true;
+> +
+> +  preFixup = ''
+> +    makeWrapperArgs+=(''${gappsWrapperArgs[@]} --prefix PATH : ${ lib.makeBinPath buildInputs })
+
+Gotcha. Thanks for the review!

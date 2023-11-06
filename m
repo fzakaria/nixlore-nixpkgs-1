@@ -1,33 +1,23 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] ncurses: fix splicing
-Date: Mon, 06 Nov 2023 10:44:48 +0000
-Message-ID: <265060.rc1383099942@nixpkgs.nixlore.dev>
-In-Reply-To: <265060@nixpkgs.nixlore.dev>
-References: <265060@nixpkgs.nixlore.dev>
+Subject: Re: Module system option internal does not propagate type submodule
+Date: Mon, 06 Nov 2023 11:03:24 +0000
+Message-ID: <265550.c1794569633@nixpkgs.nixlore.dev>
+In-Reply-To: <265550@nixpkgs.nixlore.dev>
+References: <265550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265060#discussion_r1383099942
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265550#issuecomment-1794569633
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
-> @@ -48,20 +48,18 @@ stdenv.mkDerivation (finalAttrs: {
->          "/usr/share/terminfo" # upstream default, probably all FHS-based distros
->          "/run/current-system/sw/share/terminfo" # NixOS
->        ]}"
-> -  ];
-> +  ] ++ lib.optional (stdenv.buildPlatform != stdenv.hostPlatform) "--with-build-cc=${stdenv.cc.targetPrefix}cc";
+For what it's worth, `visible` does propagate, and we have all the combinations this way.
+Arguably the syntax should be simplified, but this is not something I wish to change. We should at least document this table:
 
-I tried building `pkgsCross.aarch64-multiplatform.ncurses` with this PR and it didn't work.
-
-But with the following change it did:
-
-```suggestion
-  ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
-    "--with-build-cc=${buildPackages.stdenv.cc}/bin/${buildPackages.stdenv.cc.targetPrefix}cc"
-  ];
-```
-
-Note that it's okay to use `buildPackages` here because this is isn't `depsFooBar`, `buildInputs`, or `nativeBuildInputs`.  Those are the only places where you can't use unspliced inputs.
+| syntax \ visibility | self  | descendants  |
+|---------------------|--------------|---------------------|
+| `visible = false;`     | -           | -                  |
+| `internal = true;`     | -           | :heavy_check_mark:                  |
+| `visible = "shallow";` | :heavy_check_mark:            | -                  |
+| _(none)_              | :heavy_check_mark:            | :heavy_check_mark:                   |

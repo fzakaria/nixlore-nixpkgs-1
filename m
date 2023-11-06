@@ -1,27 +1,44 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Bitwarden directory connector: init
-Date: Mon, 06 Nov 2023 19:44:08 +0000
-Message-ID: <265783.rc1383880074@nixpkgs.nixlore.dev>
-In-Reply-To: <265783.rc1383763988@nixpkgs.nixlore.dev>
-References: <265783@nixpkgs.nixlore.dev> <265783.rc1383763988@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-mit: 5.12.169 -> 5.12.171
+Date: Mon, 06 Nov 2023 19:47:05 +0000
+Message-ID: <265907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265783#discussion_r1383880074
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265907
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bitwarden-directory-connector/package.nix b/pkgs/by-name/bi/bitwarden-directory-connector/package.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +  buildNpmPackage' rec {
-> +    pname = "bitwarden-directory-connector";
-> +    version = "2023.10.0";
-> +
-> +    src = fetchFromGitHub {
-> +      owner = "bitwarden";
-> +      repo = "directory-connector";
-> +      rev = "b2bc45137013b258bffda2c2703715cb9f6e687f";
+Diff: https://github.com/PurpleBooth/git-mit/compare/v5.12.169...v5.12.171
 
-I didn't realize a hash was preferred, but I suppose it helps when upstream changes which commit the tag points to. Using a hash does make it slightly harder to review though.
+Changelog: https://github.com/PurpleBooth/git-mit/releases/tag/v5.12.171
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265907
+base-commit: a3708ce91cb36b05a57bb900f567ea6d567949bf

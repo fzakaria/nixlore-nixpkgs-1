@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] portfolio: 0.65.4 -> 0.65.5
-Date: Mon, 06 Nov 2023 04:25:52 +0000
-Message-ID: <265539.merged.1699244752@nixpkgs.nixlore.dev>
-In-Reply-To: <265539@nixpkgs.nixlore.dev>
-References: <265539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] uboot: a whole bunch of build fixes
+Date: Mon, 06 Nov 2023 05:33:45 +0000
+Message-ID: <265411.c1794116705@nixpkgs.nixlore.dev>
+In-Reply-To: <265411@nixpkgs.nixlore.dev>
+References: <265411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265539
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265411#issuecomment-1794116705
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 38e41a1bc915dfb7be659c782482939f80b813c8.
+Thanks! Didn't really have time to test this and the previous one I approved without testing, so was a bit more wary with this one. The diff looks fine.

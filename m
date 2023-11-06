@@ -1,37 +1,42 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "firefly-cpp" <firefly-cpp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tftui: init at v0.8
-Date: Mon, 06 Nov 2023 20:17:10 +0000
-Message-ID: <265844.rc1383932849@nixpkgs.nixlore.dev>
-In-Reply-To: <265844.patch.88fe28623d43@nixpkgs.nixlore.dev>
-References: <265844@nixpkgs.nixlore.dev> <265844.patch.88fe28623d43@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.niaarm: 0.3.3 -> 0.3.5
+Date: Mon, 06 Nov 2023 20:18:57 +0000
+Message-ID: <265920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265844#discussion_r1383932849
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265920
+X-GitHub-Login: firefly-cpp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/tftui/default.nix b/pkgs/applications/networking/cluster/tftui/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  inherit version;
-> +  pname = "tftui";
-> +  pyproject = true;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "idoavrah";
-> +    repo = "terraform-tui";
-> +    rev = "refs/tags/${tag}";
+## Description of changes
 
-```suggestion
-python3.pkgs.buildPythonApplication rec {
-  pname = "tftui";
-  version = "0.8";
-  pyproject = true;
+[Changes](https://github.com/firefly-cpp/NiaARM/compare/0.3.3...0.3.5)
 
-  src = fetchFromGitHub {
-    owner = "idoavrah";
-    repo = "terraform-tui";
-    rev = "v${version}";
-```
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265920
+base-commit: a3708ce91cb36b05a57bb900f567ea6d567949bf

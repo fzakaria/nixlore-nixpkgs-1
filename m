@@ -1,33 +1,17 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib2geom: fix build with clang
-Date: Mon, 06 Nov 2023 13:41:13 +0000
-Message-ID: <265852.patch.5c473fb0be77@nixpkgs.nixlore.dev>
-In-Reply-To: <265852@nixpkgs.nixlore.dev>
-References: <265852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.blinkpy: 0.22.2 -> 0.22.3
+Date: Mon, 06 Nov 2023 13:42:13 +0000
+Message-ID: <265798.r1715202705@nixpkgs.nixlore.dev>
+In-Reply-To: <265798@nixpkgs.nixlore.dev>
+References: <265798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265852/commits/5c473fb0be77f55fd81f26fea8e472a875ab207f
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265798#pullrequestreview-1715202705
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ee74bfbc2a7d..7aaa60040321 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22428,7 +22428,9 @@ with pkgs;
- 
-   lerc = callPackage ../development/libraries/lerc { };
- 
--  lib2geom = callPackage ../development/libraries/lib2geom { };
-+  lib2geom = callPackage ../development/libraries/lib2geom {
-+    stdenv = if stdenv.cc.isClang then overrideLibcxx llvmPackages_13.stdenv else stdenv;
-+  };
- 
-   lib3ds = callPackage ../development/libraries/lib3ds { };
- 
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

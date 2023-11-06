@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.licenses.parity70: mark non-free
-Date: Mon, 06 Nov 2023 23:41:36 +0000
-Message-ID: <265873.closed.1699314096@nixpkgs.nixlore.dev>
-In-Reply-To: <265873@nixpkgs.nixlore.dev>
-References: <265873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-vaapi-driver: 0.0.10 -> 0.0.11
+Date: Mon, 06 Nov 2023 23:45:07 +0000
+Message-ID: <265859.merged.1699314307@nixpkgs.nixlore.dev>
+In-Reply-To: <265859@nixpkgs.nixlore.dev>
+References: <265859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265873
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265859
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as fe3d292f2ce29cbc121d4aa6242545d56a5034bf.

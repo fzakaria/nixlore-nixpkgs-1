@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.tldextract: 5.0.1 -> 5.1.0
-Date: Mon, 06 Nov 2023 13:43:53 +0000
-Message-ID: <265809.merged.1699278233@nixpkgs.nixlore.dev>
-In-Reply-To: <265809@nixpkgs.nixlore.dev>
-References: <265809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/akkoma: Do not warn under sudo-rs
+Date: Mon, 06 Nov 2023 13:44:07 +0000
+Message-ID: <265712.c1794858245@nixpkgs.nixlore.dev>
+In-Reply-To: <265712@nixpkgs.nixlore.dev>
+References: <265712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265809
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265712#issuecomment-1794858245
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb39de91193f8bcdae43d4e00781faacf67ea2d9.
+> I am not sure if it makes sense to add another test variant – the `pleroma_ctl` wrapper does not rely on any `sudo` features not implemented by `sudo-rs` –, but I don’t have a strong opinion on it.
+
+I thought the same, hence why I didn't submit an extra test at first.  ^^

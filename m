@@ -1,22 +1,15 @@
-From: "olus2000" <olus2000@users.noreply.github.com>
+From: "tu-maurice" <tu-maurice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] factor-lang: 0.98 -> 0.99
-Date: Mon, 06 Nov 2023 08:13:01 +0000
-Message-ID: <264231.rc1382909118@nixpkgs.nixlore.dev>
-In-Reply-To: <264231.rc1381655216@nixpkgs.nixlore.dev>
-References: <264231@nixpkgs.nixlore.dev> <264231.rc1381655216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cutter: pin to python310
+Date: Mon, 06 Nov 2023 09:56:04 +0000
+Message-ID: <264363.c1794458446@nixpkgs.nixlore.dev>
+In-Reply-To: <264363@nixpkgs.nixlore.dev>
+References: <264363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264231#discussion_r1382909118
-X-GitHub-Login: olus2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264363#issuecomment-1794458446
+X-GitHub-Login: tu-maurice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/factor-lang/factor99.nix b/pkgs/development/compilers/factor-lang/factor99.nix
-> @@ -219,6 +214,5 @@ stdenv.mkDerivation {
->      license = licenses.bsd2;
->      maintainers = with maintainers; [ vrthra spacefrogg ];
->      platforms = lib.intersectLists platforms.x86_64 platforms.linux;
-> -    mainProgram = "factor";
-
-I must have somehow cloned a nixpkgs state that didn't include your commit. Of course these snippets should not be removed.
+Oops. Didn't see that. Thanks for notifying.

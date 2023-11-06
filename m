@@ -1,42 +1,38 @@
-From: "acuteenvy" <acuteenvy@users.noreply.github.com>
+From: "Lena" <126529524+acuteenvy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tlrc: init at 1.7.1
-Date: Mon, 06 Nov 2023 19:48:54 +0000
-Message-ID: <265908@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add acuteenvy
+Date: Mon, 06 Nov 2023 19:48:55 +0000
+Message-ID: <265908.patch.d1768cf54fd4@nixpkgs.nixlore.dev>
+In-Reply-To: <265908@nixpkgs.nixlore.dev>
+References: <265908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265908/commits/d1768cf54fd48e0abbbbf1b50d0ecec8b82e0243
 X-GitHub-Login: acuteenvy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Added [tlrc](https://github.com/tldr-pages/tlrc)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265908
-base-commit: bcc70105efa411cfc125949b57ff60c4ff05c589
+ maintainers/maintainer-list.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 40c1c894f955..bc64cb7c30b4 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -371,6 +371,15 @@
+     githubId = 124545;
+     name = "Anthony Cowley";
+   };
++  acuteenvy = {
++    matrix = "@acuteenvy:matrix.org";
++    github = "acuteenvy";
++    githubId = 126529524;
++    name = "Lena";
++    keys = [{
++      fingerprint = "CE85 54F7 B9BC AC0D D648  5661 AB5F C04C 3C94 443F";
++    }];
++  };
+   adamcstephens = {
+     email = "happy.plan4249@valkor.net";
+     matrix = "@adam:valkor.net";

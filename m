@@ -1,46 +1,42 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] fcitx5: 5.1.1 -> 5.1.5
-Date: Mon, 06 Nov 2023 01:02:22 +0000
-Message-ID: <265589.r1714121159@nixpkgs.nixlore.dev>
-In-Reply-To: <265589@nixpkgs.nixlore.dev>
-References: <265589@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go2rtc: 1.8.1 -> 1.8.2
+Date: Mon, 06 Nov 2023 01:03:23 +0000
+Message-ID: <265760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265589#pullrequestreview-1714121159
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265760
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://github.com/AlexxIT/go2rtc/releases/tag/v1.8.2
 
-Result of `nixpkgs-review pr 265589` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  22 packages built:
+## Things done
 
-- fcitx5
-- fcitx5-anthy
-- fcitx5-chewing
-- fcitx5-chinese-addons
-- fcitx5-configtool
-- fcitx5-gtk
-- fcitx5-hangul
-- fcitx5-lua
-- fcitx5-m17n
-- fcitx5-mozc
-- fcitx5-openbangla-keyboard
-- fcitx5-rime
-- fcitx5-skk
-- fcitx5-skk-qt
-- fcitx5-table-extra
-- fcitx5-table-other
-- fcitx5-unikey
-- fcitx5-with-addons
-- libime
-- libsForQt5.fcitx5-qt (plasma5Packages.fcitx5-qt)
-- mlterm
-- mlterm-wayland
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Tested `chineseaddon` as well as setting `GTK_IM_MODULE=wayland`.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265760
+base-commit: eecc84500f0dc82f3b8b852a55dff494578766a2

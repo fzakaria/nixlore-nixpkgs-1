@@ -1,15 +1,15 @@
-From: "Silverdev2482" <Silverdev2482@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Merge branch 'NixOS:master' into hugepages-factorio
-Date: Mon, 06 Nov 2023 18:03:32 +0000
-Message-ID: <265887.patch.ddf8a0408e89@nixpkgs.nixlore.dev>
-In-Reply-To: <265887@nixpkgs.nixlore.dev>
-References: <265887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] piper-tts, piper-phonemize: 2023.11.6-1
+Date: Mon, 06 Nov 2023 18:10:39 +0000
+Message-ID: <265881.merged.1699294239@nixpkgs.nixlore.dev>
+In-Reply-To: <265881@nixpkgs.nixlore.dev>
+References: <265881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265887/commits/ddf8a0408e898ff0f8563d7ab19b46c18eb388b3
-X-GitHub-Login: Silverdev2482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265881
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit ddf8a0408e898ff0f8563d7ab19b46c18eb388b3 is a merge and has no patch of its own.]
+Merged into master as 18894fb2de123bcd11a523ee2bb38b38cd4929aa.

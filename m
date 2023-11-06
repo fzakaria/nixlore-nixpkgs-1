@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotemup" <dotemup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.einops: 0.6.1 -> 0.7.0
-Date: Mon, 06 Nov 2023 02:59:27 +0000
-Message-ID: <265768.patch.d41a5acab479@nixpkgs.nixlore.dev>
-In-Reply-To: <265768@nixpkgs.nixlore.dev>
-References: <265768@nixpkgs.nixlore.dev>
+Subject: Re: js8call: hamlib issues
+Date: Mon, 06 Nov 2023 03:00:54 +0000
+Message-ID: <265747.c1794011464@nixpkgs.nixlore.dev>
+In-Reply-To: <265747@nixpkgs.nixlore.dev>
+References: <265747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265768/commits/d41a5acab479352f6d85a099b72b64b404297f02
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265747#issuecomment-1794011464
+X-GitHub-Login: dotemup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/einops/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+So doing a little hacking, swapping to use hamlib_4 in the libs/buildInputs the build fails but not for hamlib releated issues.
+The build failed on a qt related item. Added a patch to fix that:
 
-diff --git a/pkgs/development/python-modules/einops/default.nix b/pkgs/development/python-modules/einops/default.nix
-index a1e0b65aec20..9cc5de24e0a5 100644
---- a/pkgs/development/python-modules/einops/default.nix
-+++ b/pkgs/development/python-modules/einops/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "einops";
--  version = "0.6.1";
-+  version = "0.7.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "arogozhnikov";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-+TaxaxOc5jAm79tIK0NHZ58HgcgdCANrSo/602YaF8E=";
-+    hash = "sha256-wCs3rMnYCk07kJ3iPItxwCQATflKBYHk6tfBCjiF+bc=";
-   };
- 
-   nativeBuildInputs = [ hatchling ];
+![image](https://github.com/NixOS/nixpkgs/assets/11077277/a495c1a6-c09b-4606-ae82-0aaa764ab875)
+
+Then ran into a "hamlib" related issue but only because the cmake.patch had defined to use hamlib3 caused errors for multiple definitions from this file.
+https://bitbucket.org/widefido/js8call/src/24677a00343c2f3cc53f6762466a4b11893094f8/HamlibTransceiver.hpp#lines-21
+
+So I removed the definition from the patch:
+`add_definitions (-DJS8_USE_HAMLIB_THREE)`
+
+Updating that patch with those changes seems to build... something. Haven't had a chance to test it on my ham radio pc only a VM that fails with more QT issues which I hope are just because it's a virtualbox vm.
+
+I think we can probably use hamlib_4 with the right patches to fix the issues from the qt libs and remove the definition that tries to build against hamlib 3.
+
+![image](https://github.com/NixOS/nixpkgs/assets/11077277/dd16f396-1835-43f5-9454-06b5ff18291a)

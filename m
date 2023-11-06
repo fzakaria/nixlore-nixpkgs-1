@@ -1,42 +1,133 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Init haystack
-Date: Mon, 06 Nov 2023 12:34:36 +0000
-Message-ID: <265845@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.rank_bm25: rename to rank-bm25
+Date: Mon, 06 Nov 2023 12:34:37 +0000
+Message-ID: <265845.patch.93ed8114908d@nixpkgs.nixlore.dev>
+In-Reply-To: <265845@nixpkgs.nixlore.dev>
+References: <265845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265845/commits/93ed8114908d950faa0ffe52818243e1eaa16b4b
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This is still a little rough, I'm opening this early for feedback/ help.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265845
-base-commit: 2962158b12ccfaec9fc37562f66a1c7f95e1c82e
+ .../python-modules/rank-bm25/default.nix      | 43 +++++++++++++++++++
+ .../python-modules/rank_bm25/default.nix      | 43 -------------------
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 3 files changed, 44 insertions(+), 44 deletions(-)
+ create mode 100644 pkgs/development/python-modules/rank-bm25/default.nix
+ delete mode 100644 pkgs/development/python-modules/rank_bm25/default.nix
+
+diff --git a/pkgs/development/python-modules/rank-bm25/default.nix b/pkgs/development/python-modules/rank-bm25/default.nix
+new file mode 100644
+index 000000000000..9b0c5080449d
+--- /dev/null
++++ b/pkgs/development/python-modules/rank-bm25/default.nix
+@@ -0,0 +1,43 @@
++{ lib
++, buildPythonPackage
++, pythonOlder
++, fetchFromGitHub
++, numpy
++}:
++let
++  pname = "rank-bm25";
++  version = "0.2.2";
++in
++buildPythonPackage {
++  inherit version pname;
++  format = "setuptools";
++
++  # Pypi source package doesn't contain tests
++  src = fetchFromGitHub {
++    owner = "dorianbrown";
++    repo = pname;
++    rev = version;
++    hash = "sha256-+BxQBflMm2AvCLAFFj52Jpkqn+KErwYXU1wztintgOg=";
++  };
++
++  disabled = pythonOlder "3.7";
++
++  postPatch = ''
++    # Upstream doesn't provide a PKG-INFO file
++    substituteInPlace setup.py --replace "get_version()" "'${version}'"
++  '';
++
++  propagatedBuildInputs = [
++    numpy
++  ];
++
++  pythonImportsCheck = [ "rank_bm25" ];
++
++  meta = with lib; {
++    description = "A Collection of BM25 Algorithms in Python";
++    homepage = "https://github.com/dorianbrown/rank_bm25";
++    changelog = "https://github.com/dorianbrown/rank_bm25/releases/tag/${version}";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ happysalada ];
++  };
++}
+diff --git a/pkgs/development/python-modules/rank_bm25/default.nix b/pkgs/development/python-modules/rank_bm25/default.nix
+deleted file mode 100644
+index 4019864f27d6..000000000000
+--- a/pkgs/development/python-modules/rank_bm25/default.nix
++++ /dev/null
+@@ -1,43 +0,0 @@
+-{ lib
+-, buildPythonPackage
+-, pythonOlder
+-, fetchFromGitHub
+-, numpy
+-}:
+-let
+-  pname = "rank_bm25";
+-  version = "0.2.2";
+-in
+-buildPythonPackage {
+-  inherit version pname;
+-  format = "setuptools";
+-
+-  # Pypi source package doesn't contain tests
+-  src = fetchFromGitHub {
+-    owner = "dorianbrown";
+-    repo = pname;
+-    rev = version;
+-    hash = "sha256-+BxQBflMm2AvCLAFFj52Jpkqn+KErwYXU1wztintgOg=";
+-  };
+-
+-  disabled = pythonOlder "3.7";
+-
+-  postPatch = ''
+-    # Upstream doesn't provide a PKG-INFO file
+-    substituteInPlace setup.py --replace "get_version()" "'${version}'"
+-  '';
+-
+-  propagatedBuildInputs = [
+-    numpy
+-  ];
+-
+-  pythonImportsCheck = [ "rank_bm25" ];
+-
+-  meta = with lib; {
+-    description = "A Collection of BM25 Algorithms in Python";
+-    homepage = "https://github.com/dorianbrown/rank_bm25";
+-    changelog = "https://github.com/dorianbrown/rank_bm25/releases/tag/${version}";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ happysalada ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a4ecbcba3c28..7f85a048fcb4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12015,7 +12015,7 @@ self: super: with self; {
+ 
+   rangehttpserver = callPackage ../development/python-modules/rangehttpserver { };
+ 
+-  rank_bm25 = callPackage ../development/python-modules/rank_bm25 { };
++  rank-bm25 = callPackage ../development/python-modules/rank-bm25 { };
+ 
+   rapidfuzz = callPackage ../development/python-modules/rapidfuzz { };
+ 

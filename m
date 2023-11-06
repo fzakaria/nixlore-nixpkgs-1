@@ -1,40 +1,32 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.insightface: unbreak
-Date: Mon, 06 Nov 2023 07:48:30 +0000
-Message-ID: <265800@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.insightface: unbreak
+Date: Mon, 06 Nov 2023 07:48:31 +0000
+Message-ID: <265800.patch.b0e00953ca75@nixpkgs.nixlore.dev>
+In-Reply-To: <265800@nixpkgs.nixlore.dev>
+References: <265800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265800/commits/b0e00953ca75034a1527d97d77a411b09559d479
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265800
-base-commit: 8517efc485fd45ccaa18d5dd5eae4ec66cc4aaa9
+ pkgs/development/python-modules/insightface/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/insightface/default.nix b/pkgs/development/python-modules/insightface/default.nix
+index e06b86f91802..6d5c4a66239c 100644
+--- a/pkgs/development/python-modules/insightface/default.nix
++++ b/pkgs/development/python-modules/insightface/default.nix
+@@ -69,9 +69,6 @@ buildPythonPackage rec {
+   doCheck = false; # Upstream has no tests
+ 
+   meta = with lib; {
+-    # Both protobuf3 and protobuf4 in the build closure.
+-    # related: https://github.com/onnx/onnx/issues/5563
+-    broken = true;
+     description = "State-of-the-art 2D and 3D Face Analysis Project";
+     homepage = "https://github.com/deepinsight/insightface";
+     license = licenses.mit;

@@ -1,27 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gerrit-queue: init at 0.0.1
-Date: Mon, 06 Nov 2023 20:27:38 +0000
-Message-ID: <265922.rc1383943906@nixpkgs.nixlore.dev>
-In-Reply-To: <265922.rc1383941579@nixpkgs.nixlore.dev>
-References: <265922@nixpkgs.nixlore.dev> <265922.rc1383941579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vesktop: use a single store for all supported platforms
+Date: Mon, 06 Nov 2023 20:30:17 +0000
+Message-ID: <265659.r1716189623@nixpkgs.nixlore.dev>
+In-Reply-To: <265659@nixpkgs.nixlore.dev>
+References: <265659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265922#discussion_r1383943906
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265659#pullrequestreview-1716189623
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ge/gerrit-queue/package.nix b/pkgs/by-name/ge/gerrit-queue/package.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +    owner = "flokli";
-> +    repo = "gerrit-queue";
-> +    rev = "0186dbde15c9b11dc17b422feb74c842f6fa605a";
-> +    hash = "sha256-zXB5vre/Vr7UOyeMnf2RCtMKm+v5RENH7kGPr/2o7mI=";
-> +  };
-> +  vendorHash = "sha256-+Ig4D46NphzpWKXO23Haea9EqVtpda8v9zLPJkbe3bQ=";
-> +
-> +  meta = with lib; {
+Approved.
 
-fixed.
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

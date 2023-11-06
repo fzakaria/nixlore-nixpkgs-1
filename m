@@ -1,33 +1,50 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] qutebrowser: add meta attributes
-Date: Mon, 06 Nov 2023 00:43:05 +0000
-Message-ID: <265757.patch.4e5e1578fe2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] qutebrowser: cleanup
+Date: Mon, 06 Nov 2023 00:43:06 +0000
+Message-ID: <265757.patch.2c6991d11948@nixpkgs.nixlore.dev>
 In-Reply-To: <265757@nixpkgs.nixlore.dev>
 References: <265757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265757/commits/4e5e1578fe2f3fbfae45cea85782ef25db14df43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265757/commits/2c6991d11948fccf536d56cfd915899e53808d37
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/browsers/qutebrowser/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../networking/browsers/qutebrowser/default.nix             | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-index 62bed5a34f0e..14d6edcda4f1 100644
+index 14d6edcda4f1..9c56894a2f97 100644
 --- a/pkgs/applications/networking/browsers/qutebrowser/default.nix
 +++ b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-@@ -125,8 +125,10 @@ python3.pkgs.buildPythonApplication {
+@@ -12,7 +12,6 @@
+ , widevine-cdm
+ , enableVulkan ? stdenv.isLinux
+ , vulkan-loader
+-, buildPackages
+ }:
  
-   meta = with lib; {
-     homepage    = "https://github.com/qutebrowser/qutebrowser";
-+    changelog   = "https://github.com/qutebrowser/qutebrowser/blob/v${version}/doc/changelog.asciidoc";
-     description = "Keyboard-focused browser with a minimal GUI";
-     license     = licenses.gpl3Plus;
-+    mainProgram = "qutebrowser";
-     platforms   = if enableWideVine then [ "x86_64-linux" ] else qtwebengine.meta.platforms;
-     maintainers = with maintainers; [ jagajaga rnhmjoj ebzzry dotlambda nrdxp ];
-   };
+ let
+@@ -56,10 +55,7 @@ python3.pkgs.buildPythonApplication {
+     # scripts and userscripts libs
+     tldextract beautifulsoup4
+     readability-lxml pykeepass
+-  ] ++ lib.optionals ((builtins.tryEval stem.outPath).success) [
+-    # error: stem-1.8.2 not supported for interpreter python3.11
+     stem
+-  ] ++ [
+     pynacl
+     # extensive ad blocking
+     adblock
+@@ -86,7 +82,7 @@ python3.pkgs.buildPythonApplication {
+     runHook preInstall
+ 
+     make -f misc/Makefile \
+-      PYTHON=${buildPackages.python3}/bin/python3 \
++      PYTHON=${python3.pythonOnBuildForHost.interpreter} \
+       PREFIX=. \
+       DESTDIR="$out" \
+       DATAROOTDIR=/share \

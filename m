@@ -1,32 +1,17 @@
-From: "Yuriy Taraday" <yorik.sar@gmail.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker-machine-hyperkit: disable on aarch64-darwin
-Date: Mon, 06 Nov 2023 11:10:38 +0000
-Message-ID: <265834.patch.6e1795e145f7@nixpkgs.nixlore.dev>
-In-Reply-To: <265834@nixpkgs.nixlore.dev>
-References: <265834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/akkoma: Do not warn under sudo-rs
+Date: Mon, 06 Nov 2023 11:17:48 +0000
+Message-ID: <265712.c1794596236@nixpkgs.nixlore.dev>
+In-Reply-To: <265712@nixpkgs.nixlore.dev>
+References: <265712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265834/commits/6e1795e145f785337ef01d99941fa32d6d40adff
-X-GitHub-Login: YorikSar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265712#issuecomment-1794596236
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not supported in upstream, see
-https://github.com/kubernetes/minikube/blob/master/pkg/minikube/driver/driver_darwin.go#L27-L35
----
- .../applications/networking/cluster/docker-machine/hyperkit.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This looks good to me.
 
-diff --git a/pkgs/applications/networking/cluster/docker-machine/hyperkit.nix b/pkgs/applications/networking/cluster/docker-machine/hyperkit.nix
-index 381cd1d456b5..d9af5c360d4c 100644
---- a/pkgs/applications/networking/cluster/docker-machine/hyperkit.nix
-+++ b/pkgs/applications/networking/cluster/docker-machine/hyperkit.nix
-@@ -18,6 +18,6 @@ buildGoModule rec {
-     description = "HyperKit driver for docker-machine";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ atkinschang ];
--    platforms = platforms.darwin;
-+    platforms = [ "x86_64-darwin" ];
-   };
- }
+I am not sure if it makes sense to add another test variant – the `pleroma_ctl` wrapper does not rely on any `sudo` features not implemented by `sudo-rs` –, but I don’t have a strong opinion on it.

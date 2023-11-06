@@ -1,46 +1,55 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.django-q: fix for Hyperkitty
-Date: Mon, 06 Nov 2023 16:03:37 +0000
-Message-ID: <265870@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.django-q: fix for Hyperkitty
+Date: Mon, 06 Nov 2023 16:03:38 +0000
+Message-ID: <265870.patch.ec10e4e9961d@nixpkgs.nixlore.dev>
+In-Reply-To: <265870@nixpkgs.nixlore.dev>
+References: <265870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265870/commits/ec10e4e9961d9895c4f73468fbf39f99a5038646
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+mailmanPackages.hyperkitty was marked transiently broken, since it
+depends on django-q, even though its Python package set overrides
+redis to a verison compatible with django-q.
 
-mailmanPackages.hyperkitty was marked transiently broken, since it depends on django-q, even though its Python package set overrides redis to a verison compatible with django-q.
+At the same time, hiredis was moved to being an optional dependency of
+django-redis.  It's required by django-q, so use it here.
 
-At the same time, hiredis was moved to being an optional dependency of django-redis.  It's required by django-q, so use it here.
-
-(Fix for changes introduced in https://github.com/NixOS/nixpkgs/pull/265655)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes: 5cebbd4be4a8 ("python311Packages.django-q: mark as broken")
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265870
-base-commit: ad38853459b9e62bffe9af2f326dc5a2933a1666
+ pkgs/development/python-modules/django-q/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django-q/default.nix b/pkgs/development/python-modules/django-q/default.nix
+index a22443a11a61..c6f9ec3bb53c 100644
+--- a/pkgs/development/python-modules/django-q/default.nix
++++ b/pkgs/development/python-modules/django-q/default.nix
+@@ -15,6 +15,7 @@
+ , pytest-mock
+ , pytestCheckHook
+ , pythonOlder
++, redis
+ }:
+ 
+ buildPythonPackage rec {
+@@ -55,7 +56,7 @@ buildPythonPackage rec {
+     pytest-django
+     pytest-mock
+     pytestCheckHook
+-  ];
++  ] ++ django-redis.optional-dependencies.hiredis;
+ 
+   pythonImportsCheck = [
+     "django_q"
+@@ -86,6 +87,6 @@ buildPythonPackage rec {
+     maintainers = with maintainers; [ gador ];
+     # django-q is unmaintained at the moment
+     # https://github.com/Koed00/django-q/issues/733
+-    broken = true;
++    broken = lib.versionAtLeast redis.version "5";
+   };
+ }

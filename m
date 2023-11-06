@@ -1,19 +1,19 @@
-From: "McSinyx" <McSinyx@users.noreply.github.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mediawiki: fix nginx rewrites and pin php to 8.1
-Date: Mon, 06 Nov 2023 17:41:49 +0000
-Message-ID: <265506.c1795643498@nixpkgs.nixlore.dev>
-In-Reply-To: <265506@nixpkgs.nixlore.dev>
-References: <265506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-hangul: 5.1.0 -> 5.1.1
+Date: Mon, 06 Nov 2023 17:56:15 +0000
+Message-ID: <265170.r1715843966@nixpkgs.nixlore.dev>
+In-Reply-To: <265170@nixpkgs.nixlore.dev>
+References: <265170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265506#issuecomment-1795643498
-X-GitHub-Login: McSinyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265170#pullrequestreview-1715843966
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assets and API are working for me, although I override the config instead of using your branch.
+Approved.
 
-> this only happens to us (I would expect that other people also should see these errors)
+LGTM and tested working
 
-Where these errors are supposed to show up, and are they related to the PHP version pinning?
+Reviewed-by: nevivurn <nevivurn@users.noreply.github.com>

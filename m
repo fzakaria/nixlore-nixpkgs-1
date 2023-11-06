@@ -1,45 +1,43 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mitmproxy: 10.1.1 -> 10.1.3
-Date: Mon, 06 Nov 2023 03:02:19 +0000
-Message-ID: <265769@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mitmproxy: 10.1.1 -> 10.1.3
+Date: Mon, 06 Nov 2023 03:02:20 +0000
+Message-ID: <265769.patch.4063c2a862b4@nixpkgs.nixlore.dev>
+In-Reply-To: <265769@nixpkgs.nixlore.dev>
+References: <265769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265769/commits/4063c2a862b4e87eb2131df2cb9ccc7392cc33cb
 X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
-
-## Description of changes
 Changelog: https://github.com/mitmproxy/mitmproxy/blob/main/CHANGELOG.md
 Diff: https://github.com/mitmproxy/mitmproxy/compare/10.1.1...10.1.3
-
-## Things done
-WIP: 3 tests fail
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265769
-base-commit: 0d93ec62e06faec6c52331a8a87bd5721b38ce14
+ pkgs/development/python-modules/mitmproxy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mitmproxy/default.nix b/pkgs/development/python-modules/mitmproxy/default.nix
+index 1c57361a6406..2dc2d48060ec 100644
+--- a/pkgs/development/python-modules/mitmproxy/default.nix
++++ b/pkgs/development/python-modules/mitmproxy/default.nix
+@@ -42,7 +42,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "mitmproxy";
+-  version = "10.1.1";
++  version = "10.1.3";
+   disabled = pythonOlder "3.9";
+   pyproject = true;
+ 
+@@ -50,7 +50,7 @@ buildPythonPackage rec {
+     owner = "mitmproxy";
+     repo = "mitmproxy";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-/ouMj7UVowvzwjOuusgVfXjvjNPKpuJUuoJf6Sl9P44=";
++    hash = "sha256-f3uO4ATZMvN4dTQXA7lgT4uCEOlaMnkzcjsCyUmGEPo=";
+   };
+ 
+   propagatedBuildInputs = [

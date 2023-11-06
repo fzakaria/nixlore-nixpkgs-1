@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Revert "rsync: fix regression with _FORTIFY_SOURCE=2"
-Date: Mon, 06 Nov 2023 16:37:03 +0000
-Message-ID: <265876.c1795410363@nixpkgs.nixlore.dev>
+Date: Mon, 06 Nov 2023 16:37:36 +0000
+Message-ID: <265876.c1795412391@nixpkgs.nixlore.dev>
 In-Reply-To: <265876@nixpkgs.nixlore.dev>
 References: <265876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265876#issuecomment-1795410363
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265876#issuecomment-1795412391
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI @ehmry.
+Commit messages for reverts should always explain the reason for the revert.  You can do this when you merge, using the "Squash and merge" option.

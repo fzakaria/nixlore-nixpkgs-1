@@ -1,10 +1,12 @@
-From: "kjeremy" <kjeremy@users.noreply.github.com>
+From: "Jeremy Kolb" <kjeremy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ncurses: fix splicing
-Date: Mon, 06 Nov 2023 18:26:24 +0000
-Message-ID: <265891@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ncurses: fix splicing
+Date: Mon, 06 Nov 2023 18:26:25 +0000
+Message-ID: <265891.patch.85dc823b2ffc@nixpkgs.nixlore.dev>
+In-Reply-To: <265891@nixpkgs.nixlore.dev>
+References: <265891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265891/commits/85dc823b2ffc9a0a49c3265b71ed959f023b10f6
 X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,33 +14,51 @@ Content-Transfer-Encoding: 8bit
 
 Fixes warnings with #263082 applied
 
-## Description of changes
+Update pkgs/development/libraries/ncurses/default.nix
 
-It's #265060 but not messed up.
+Co-authored-by: Artturi <Artturin@artturin.com>
 
-## Things done
+ncurses: Explicitly use buildPackages for --with-build-cc
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+stdenv.cc worked for me because my nixos was configured to use boot.binfmt.emulatedSystems.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265891
-base-commit: 5a803b4198b59d6bd6f983f77307618e4f25af12
+ pkgs/development/libraries/ncurses/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
+index cb8333704ff1..9c1c8b422a98 100644
+--- a/pkgs/development/libraries/ncurses/default.nix
++++ b/pkgs/development/libraries/ncurses/default.nix
+@@ -2,6 +2,7 @@
+ , stdenv
+ , fetchurl
+ , buildPackages
++, ncurses
+ , pkg-config
+ , abiVersion ? "6"
+ , enableStatic ? stdenv.hostPlatform.isStatic
+@@ -48,20 +49,20 @@ stdenv.mkDerivation (finalAttrs: {
+         "/usr/share/terminfo" # upstream default, probably all FHS-based distros
+         "/run/current-system/sw/share/terminfo" # NixOS
+       ]}"
++  ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
++    "--with-build-cc=${buildPackages.stdenv.cc}/bin/${buildPackages.stdenv.cc.targetPrefix}cc"
+   ];
+ 
+   # Only the C compiler, and explicitly not C++ compiler needs this flag on solaris:
+   CFLAGS = lib.optionalString stdenv.isSunOS "-D_XOPEN_SOURCE_EXTENDED";
+ 
+   strictDeps = true;
+-  depsBuildBuild = [
+-    buildPackages.stdenv.cc
+-  ];
+ 
+   nativeBuildInputs = [
+     pkg-config
+   ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
+-    buildPackages.ncurses
++   # for `tic`, build already depends on for build `cc` so it's weird the build doesn't just build `tic`.
++    ncurses
+   ];
+ 
+   buildInputs = lib.optional (mouseSupport && stdenv.isLinux) gpm;

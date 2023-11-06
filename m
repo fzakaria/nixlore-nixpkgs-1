@@ -1,15 +1,15 @@
-From: "Qubasa" <Qubasa@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.deal: Fixing typeguard version mismatch.
-Date: Mon, 06 Nov 2023 17:08:17 +0000
-Message-ID: <265872.closed.1699290497@nixpkgs.nixlore.dev>
-In-Reply-To: <265872@nixpkgs.nixlore.dev>
-References: <265872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Vaultwarden 1.30.0
+Date: Mon, 06 Nov 2023 17:10:26 +0000
+Message-ID: <265818.c1795520471@nixpkgs.nixlore.dev>
+In-Reply-To: <265818@nixpkgs.nixlore.dev>
+References: <265818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265872
-X-GitHub-Login: Qubasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265818#issuecomment-1795520471
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Fixed the update script properly.

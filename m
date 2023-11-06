@@ -1,30 +1,59 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.botocore-stubs: 1.31.78 -> 1.31.79
-Date: Mon, 06 Nov 2023 23:02:15 +0000
-Message-ID: <265941.c1797000269@nixpkgs.nixlore.dev>
-In-Reply-To: <265941@nixpkgs.nixlore.dev>
-References: <265941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.openai: 0.28.1 -> 1.3.4
+Date: Mon, 06 Nov 2023 23:03:38 +0000
+Message-ID: <265946.c1797001665@nixpkgs.nixlore.dev>
+In-Reply-To: <265946@nixpkgs.nixlore.dev>
+References: <265946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265941#issuecomment-1797000269
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265946#issuecomment-1797001665
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 265941` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 265946` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  12 packages built:
+  4 packages marked as broken and skipped:
 
-- python310Packages.boto3-stubs
-- python310Packages.boto3-stubs.dist
-- python310Packages.botocore-stubs
-- python310Packages.botocore-stubs.dist
-- python310Packages.types-aiobotocore
-- python310Packages.types-aiobotocore.dist
-- python311Packages.boto3-stubs
-- python311Packages.boto3-stubs.dist
-- python311Packages.botocore-stubs
-- python311Packages.botocore-stubs.dist
-- python311Packages.types-aiobotocore
-- python311Packages.types-aiobotocore.dist
+- chatgpt-retrieval-plugin
+- chatgpt-retrieval-plugin.dist
+- khoj
+- khoj.dist
+
+  10 packages failed to build:
+
+- openai-full
+- openai-full.dist
+- pentestgpt
+- pentestgpt.dist
+- python310Packages.langchain
+- python310Packages.langchain.dist
+- python310Packages.minichain
+- python310Packages.minichain.dist
+- python311Packages.langchain
+- python311Packages.langchain.dist
+
+  21 packages built:
+
+- chatblade
+- chatblade.dist
+- checkov
+- checkov.dist
+- imaginer
+- open-interpreter
+- open-interpreter.dist
+- openai (python311Packages.openai)
+- openai.dist (python311Packages.openai.dist)
+- python310Packages.guidance
+- python310Packages.guidance.dist
+- python310Packages.litellm
+- python310Packages.litellm.dist
+- python310Packages.openai
+- python310Packages.openai.dist
+- python311Packages.guidance
+- python311Packages.guidance.dist
+- python311Packages.litellm
+- python311Packages.litellm.dist
+- shell-genie
+- shell-genie.dist

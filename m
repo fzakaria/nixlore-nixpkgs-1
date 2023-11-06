@@ -1,27 +1,23 @@
-From: "LennyLizowzskiy" <LennyLizowzskiy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_apx_1.8.2_=E2=86=92_2.0.0?=
-Date: Mon, 06 Nov 2023 22:28:07 +0000
-Message-ID: <265938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.nextdns: 2.0.0 -> 2.0.1
+Date: Mon, 06 Nov 2023 22:31:14 +0000
+Message-ID: <265901.c1796935831@nixpkgs.nixlore.dev>
+In-Reply-To: <265901@nixpkgs.nixlore.dev>
+References: <265901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265938
-X-GitHub-Login: LennyLizowzskiy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265901#issuecomment-1796935831
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: apx
-- Latest released version: 2.0.0
-- Current version on the unstable channel: 1.8.2
-- Current version on the stable/release channel: 1.7.0-1
-- [+] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+Result of `nixpkgs-review pr 265901` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-**Notify maintainers**
-@dit7ya 
+  5 packages built:
 
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/265938
+- home-assistant-component-tests.nextdns
+- python310Packages.nextdns
+- python310Packages.nextdns.dist
+- python311Packages.nextdns
+- python311Packages.nextdns.dist

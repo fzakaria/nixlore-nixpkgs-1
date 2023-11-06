@@ -1,24 +1,26 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "olus2000" <olus2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/stage-1: create initramfs /lib at build time
-Date: Mon, 06 Nov 2023 02:11:51 +0000
-Message-ID: <264310.rc1382720891@nixpkgs.nixlore.dev>
-In-Reply-To: <264310.patch.b978c325c0a5@nixpkgs.nixlore.dev>
-References: <264310@nixpkgs.nixlore.dev> <264310.patch.b978c325c0a5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] factor-lang: 0.98 -> 0.99
+Date: Mon, 06 Nov 2023 08:12:53 +0000
+Message-ID: <264231.rc1382909015@nixpkgs.nixlore.dev>
+In-Reply-To: <264231.rc1381654045@nixpkgs.nixlore.dev>
+References: <264231@nixpkgs.nixlore.dev> <264231.rc1381654045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264310#discussion_r1382720891
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264231#discussion_r1382909015
+X-GitHub-Login: olus2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
-> @@ -349,6 +349,9 @@ let
->        [ { object = bootStage1;
->            symlink = "/init";
->          }
-> +        { object = "${modulesClosure}/lib";
-> +          symlink = "/lib";
-> +        }
+> diff --git a/pkgs/development/compilers/factor-lang/factor99.nix b/pkgs/development/compilers/factor-lang/factor99.nix
+> @@ -150,11 +150,6 @@ stdenv.mkDerivation {
+>        done)> $out/lib/factor/ld.so.cache
+>  
+>      make -j$NIX_BUILD_CORES linux-x86-64
+> -    printf "First build from upstream boot image\n" >&2
+> -    ./build.sh bootstrap
+> -    printf "Rebuild boot image\n" >&2
+> -    ./factor -script -e='"unix-x86.64" USING: system bootstrap.image memory ; make-image save 0 exit'
+> -    printf "Second build from local boot image\n" >&2
 
-Do we need to link `/lib/modules` and `/lib/firmware` separately? Since there can be other things in `/lib`.
+I must have somehow cloned a nixpkgs state that didn't include your commit. Of course these snippets should not be removed.

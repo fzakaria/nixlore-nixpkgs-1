@@ -1,19 +1,27 @@
 From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qutebrowser is broken on some systems if vulkan support is enabled
-Date: Mon, 06 Nov 2023 02:14:36 +0000
-Message-ID: <264668.c1793974989@nixpkgs.nixlore.dev>
-In-Reply-To: <264668@nixpkgs.nixlore.dev>
-References: <264668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qutebrowser: disable vulkan by default
+Date: Mon, 06 Nov 2023 02:25:43 +0000
+Message-ID: <264839.rc1382726090@nixpkgs.nixlore.dev>
+In-Reply-To: <264839.rc1379071474@nixpkgs.nixlore.dev>
+References: <264839@nixpkgs.nixlore.dev> <264839.rc1379071474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264668#issuecomment-1793974989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264839#discussion_r1382726090
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd say `enableVulkan` should default to `false`? Otherwise lots of people will have broken setups (as I did).
+> diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
+> @@ -10,7 +10,7 @@
+>  , qtwebengine
+>  , enableWideVine ? false
+>  , widevine-cdm
+> -, enableVulkan ? stdenv.isLinux
+> +, enableVulkan ? false
 
-I wouldn't say mine is broken exactly, but it definitely has problems for me on i915 on Sway when Vulkan is enabled (copy/pasting freezes both qutebrowser and the app I was pasting to, right click takes a long time to register, I couldn't scroll some web pages with mouse any longer, etc)
+I'm also experiencing problems on i915 on Alder Lake (Framework 12th Gen Intel)
 
-If enough other people are encountering issues, it should maybe default to false for now, but I may just be an outlier here, idk
+Maybe a comment could just say "Crashes or has responsiveness issues on multiple graphics vendors (2023-11-05)"?
+
+There may be an upstream Qt bug about it that could be referenced as well

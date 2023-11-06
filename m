@@ -1,33 +1,46 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skawarePackages.buildPackage: make sha256 optional
-Date: Mon, 06 Nov 2023 15:01:36 +0000
-Message-ID: <265862.patch.889c2585fc64@nixpkgs.nixlore.dev>
-In-Reply-To: <265862@nixpkgs.nixlore.dev>
-References: <265862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] govulncheck: fix version information
+Date: Mon, 06 Nov 2023 15:01:46 +0000
+Message-ID: <265863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265862/commits/889c2585fc64d26701f0a20a73ecd5014bcc836f
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265863
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fall back to fakeSha256 if unspecified, like many other fetcher
-functions now do, to streamline packages / new updates.
----
- pkgs/development/skaware-packages/build-skaware-package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/development/skaware-packages/build-skaware-package.nix b/pkgs/development/skaware-packages/build-skaware-package.nix
-index 3ae9b7ce8aac..24a1465e690a 100644
---- a/pkgs/development/skaware-packages/build-skaware-package.nix
-+++ b/pkgs/development/skaware-packages/build-skaware-package.nix
-@@ -5,7 +5,7 @@
-   # : string
- , version
-   # : string
--, sha256
-+, sha256 ? lib.fakeSha256
-   # : string
- , description
-   # : list Platform
+now it looks like:
+```
+Using go1.21.3 and govulncheck@1.0.1 with vulnerability data from https://vuln.go.dev (last modified 2023-11-02 22:04:24 +0000 UTC).
+```
+instead of displaying ``govulncheck@0.0.0``
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265863
+base-commit: a19e84717c3ea0a0d8c646e5ee351aea3bedd609

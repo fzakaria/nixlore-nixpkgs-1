@@ -1,18 +1,21 @@
-From: "gfsd3v" <gfsd3v@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lunarvim: init at 1.3.0
-Date: Mon, 06 Nov 2023 05:26:44 +0000
-Message-ID: <261103.c1794110935@nixpkgs.nixlore.dev>
+Date: Mon, 06 Nov 2023 09:03:02 +0000
+Message-ID: <261103.c1794359268@nixpkgs.nixlore.dev>
 In-Reply-To: <261103@nixpkgs.nixlore.dev>
 References: <261103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261103#issuecomment-1794110935
-X-GitHub-Login: gfsd3v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261103#issuecomment-1794359268
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> everything worked perfectly, even when I copied my custom config into the lunarvim directory, truly amazing, great job 👏
 
-> Instead of adding gnumake, would it make sense to include the nix plugin telescope-fzf-native.nvim in the neovim wrapper instead ? depend on if lunarvim wants to control the version of the plugin.
+Great to hear!
 
-afaik lunarvim doesn't have any type of version lock system for plugins, u are free to manage plugins version using Lazy, it has the risk of braking some lunarvim features depending on the update, but I believe that is expected
+> not sure if is needed, but I had to add `gnumake` to my pkgs bc is a dependency of `nvim-telescope/telescope-fzf-native.nvim`, which I believe to be a core package for lunarvim features, maybe worth to add it. Thanks again 💚
+
+Is `gnumake` not already being pulled?

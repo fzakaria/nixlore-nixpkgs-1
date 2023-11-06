@@ -1,15 +1,15 @@
-From: "Fryuni" <Fryuni@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turso-cli: 0.86.3 -> 0.87.1
-Date: Mon, 06 Nov 2023 23:56:15 +0000
-Message-ID: <265960.c1797051020@nixpkgs.nixlore.dev>
-In-Reply-To: <265960@nixpkgs.nixlore.dev>
-References: <265960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] telegram-desktop: make libXcursor hack optional
+Date: Mon, 06 Nov 2023 23:56:52 +0000
+Message-ID: <265894.c1797051539@nixpkgs.nixlore.dev>
+In-Reply-To: <265894@nixpkgs.nixlore.dev>
+References: <265894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265960#issuecomment-1797051020
-X-GitHub-Login: Fryuni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265894#issuecomment-1797051539
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't run `nixpkgs-review` this time because it hogged 16GB of memory almost instantly and got OOM Killed. I don't know what changed recently that made it consume so much, previously it used about 7GB to run on this package
+Another option would be to backport the telegram-desktop updates to stable, AFAIK mixing (graphical) software from different channels creates a lot of issues (from input methods, to opengl drivers) and what you've experiences is just an example from them.

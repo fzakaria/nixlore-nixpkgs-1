@@ -1,23 +1,30 @@
-From: "kjeremy" <kjeremy@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] ncurses: fix splicing
-Date: Mon, 06 Nov 2023 18:10:11 +0000
-Message-ID: <265060.rc1383761509@nixpkgs.nixlore.dev>
-In-Reply-To: <265060.rc1383099942@nixpkgs.nixlore.dev>
-References: <265060@nixpkgs.nixlore.dev> <265060.rc1383099942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/caddy: Set systemd unit to restart on-failure
+Date: Mon, 06 Nov 2023 18:10:20 +0000
+Message-ID: <265465.rc1383761750@nixpkgs.nixlore.dev>
+In-Reply-To: <265465.rc1383743640@nixpkgs.nixlore.dev>
+References: <265465@nixpkgs.nixlore.dev> <265465.rc1383743640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265060#discussion_r1383761509
-X-GitHub-Login: kjeremy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265465#discussion_r1383761750
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
-> @@ -48,20 +48,18 @@ stdenv.mkDerivation (finalAttrs: {
->          "/usr/share/terminfo" # upstream default, probably all FHS-based distros
->          "/run/current-system/sw/share/terminfo" # NixOS
->        ]}"
-> -  ];
-> +  ] ++ lib.optional (stdenv.buildPlatform != stdenv.hostPlatform) "--with-build-cc=${stdenv.cc.targetPrefix}cc";
+> diff --git a/nixos/modules/services/web-servers/caddy/default.nix b/nixos/modules/services/web-servers/caddy/default.nix
+> @@ -376,7 +376,7 @@ in
+>          ReadWriteDirectories = cfg.dataDir;
+>          StateDirectory = mkIf (cfg.dataDir == "/var/lib/caddy") [ "caddy" ];
+>          LogsDirectory = mkIf (cfg.logDir == "/var/log/caddy") [ "caddy" ];
+> -        Restart = "on-abnormal";
+> +        Restart = "on-failure";
 
-Ah, it succeeded for me previously because I had `boot.binfmt.emulatedSyatems = [ "armv7l-linux" "aarch64-linux" ];` in my `configuration.nix`. It failed once I removed that.
+A quick `grep` of the web-servers directory shows that every other one does this. And the linked PR in that comment also states:
+
+> If systemd cannot conditionally employ restart logic, then restarting very calmly with some good pauses between restarts, and not retrying more than a few times in a given period, is an acceptable second place.
+
+
+> For example, if there's a rogue/buggy plugin that causes the main goroutine to panic on some unlikely condition 17 days after starting, then the process should be restarted to keep sites online.
+
+Which is precisely what systemd does with this setting.

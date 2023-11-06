@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.globus-sdk: 3.29.0 -> 3.31.0
-Date: Mon, 06 Nov 2023 06:54:27 +0000
-Message-ID: <265787.patch.b3f341285692@nixpkgs.nixlore.dev>
-In-Reply-To: <265787@nixpkgs.nixlore.dev>
-References: <265787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snmpwn: init at 0.97b
+Date: Mon, 06 Nov 2023 07:00:24 +0000
+Message-ID: <265630.rc1382851217@nixpkgs.nixlore.dev>
+In-Reply-To: <265630.rc1382606756@nixpkgs.nixlore.dev>
+References: <265630@nixpkgs.nixlore.dev> <265630.rc1382606756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265787/commits/b3f341285692fa0dbd8e6566204ab31c8e2300a8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265630#discussion_r1382851217
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/globus-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/sn/snmpwn/package.nix b/pkgs/by-name/sn/snmpwn/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    mv $out/bin/snmpwn.rb $out/bin/snmpwn
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "SNMPv3 user enumerator and attack tool";
+> +    homepage = "https://github.com/hatlord/snmpwn";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ bycEEE ];
 
-diff --git a/pkgs/development/python-modules/globus-sdk/default.nix b/pkgs/development/python-modules/globus-sdk/default.nix
-index 4e4f964c7430..47289fff5966 100644
---- a/pkgs/development/python-modules/globus-sdk/default.nix
-+++ b/pkgs/development/python-modules/globus-sdk/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "globus-sdk";
--  version = "3.29.0";
-+  version = "3.31.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "globus";
-     repo = "globus-sdk-python";
-     rev = "refs/tags/${version}";
--    hash = "sha256-s5o7vp7D/b73QQyIebrFT2zlhpJKYQDDXpgmDgN0+Nk=";
-+    hash = "sha256-MJW0B3AXDYSVgNkv8iBA2+pOKrlI7pZeJfunMMxABx8=";
-   };
- 
-   propagatedBuildInputs = [
+That PR has two approvals, it should get merged soon. If it doesn't get merged in a few days, you can post it in https://discourse.nixos.org/t/prs-already-reviewed/2617

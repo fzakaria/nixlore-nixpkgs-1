@@ -1,23 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.blinkpy: 0.22.2 -> 0.22.3
-Date: Mon, 06 Nov 2023 09:41:27 +0000
-Message-ID: <265798.c1794427877@nixpkgs.nixlore.dev>
-In-Reply-To: <265798@nixpkgs.nixlore.dev>
-References: <265798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.skodaconnect: 1.3.7 -> 1.3.8
+Date: Mon, 06 Nov 2023 09:48:30 +0000
+Message-ID: <265815.c1794442024@nixpkgs.nixlore.dev>
+In-Reply-To: <265815@nixpkgs.nixlore.dev>
+References: <265815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265798#issuecomment-1794427877
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265815#issuecomment-1794442024
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 265798` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 265815` at c07a5b34 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  5 packages built:
+  2 packages built successfully:
 
-- home-assistant-component-tests.blink
-- python310Packages.blinkpy
-- python310Packages.blinkpy.dist
-- python311Packages.blinkpy
-- python311Packages.blinkpy.dist
+- python310Packages.skodaconnect
+- python311Packages.skodaconnect

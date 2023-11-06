@@ -1,22 +1,15 @@
-From: "dotemup" <dotemup@users.noreply.github.com>
+From: "someplaceguy" <someplaceguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: js8call: hamlib issues
-Date: Mon, 06 Nov 2023 00:01:45 +0000
-Message-ID: <265747.c1793889961@nixpkgs.nixlore.dev>
-In-Reply-To: <265747@nixpkgs.nixlore.dev>
-References: <265747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] age: skip flaky plugin test
+Date: Mon, 06 Nov 2023 00:05:53 +0000
+Message-ID: <265753.c1793891675@nixpkgs.nixlore.dev>
+In-Reply-To: <265753@nixpkgs.nixlore.dev>
+References: <265753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265747#issuecomment-1793889961
-X-GitHub-Login: dotemup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265753#issuecomment-1793891675
+X-GitHub-Login: someplaceguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also, js8call does not build with hamlib 4. That would need to be resolved upstream. However, I have not personally experienced issues using Hamlib NET rigctl from js8call to talk to hamlib 4.
-
-I'm not sure that's entirely accurate... doesn't the source fetch the latest source from git for hamlib?
-
-https://bitbucket.org/widefido/js8call/src/24677a00343c2f3cc53f6762466a4b11893094f8/INSTALL#lines-11
-
-The odd wsjtx installer fetches the fork for hamlib 3 with the patches for wsjtx hamlib patches.
-https://bitbucket.org/widefido/js8call/src/24677a00343c2f3cc53f6762466a4b11893094f8/INSTALL-WSJTX?at=js8call#lines-68
+Unfortunately this test also fails on Linux sometimes, not just Darwin...

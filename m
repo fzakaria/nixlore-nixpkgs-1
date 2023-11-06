@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_23.11_=E2=80=94_Zero_Hydra_Failures?=
-Date: Mon, 06 Nov 2023 22:50:09 +0000
-Message-ID: <265948.c1796984050@nixpkgs.nixlore.dev>
-In-Reply-To: <265948@nixpkgs.nixlore.dev>
-References: <265948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] try: fix homepage
+Date: Mon, 06 Nov 2023 22:50:28 +0000
+Message-ID: <265944.r1716476714@nixpkgs.nixlore.dev>
+In-Reply-To: <265944@nixpkgs.nixlore.dev>
+References: <265944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265948#issuecomment-1796984050
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265944#pullrequestreview-1716476714
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/zero-hydra-failure-23-11-edition/35103/1
+Reviewed-by: antonmosich <antonmosich@users.noreply.github.com>

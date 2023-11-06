@@ -1,12 +1,12 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] ncurses: fix splicing
-Date: Mon, 06 Nov 2023 02:15:32 +0000
-Message-ID: <265060.rc1382722348@nixpkgs.nixlore.dev>
-In-Reply-To: <265060@nixpkgs.nixlore.dev>
-References: <265060@nixpkgs.nixlore.dev>
+Date: Mon, 06 Nov 2023 02:16:10 +0000
+Message-ID: <265060.rc1382722565@nixpkgs.nixlore.dev>
+In-Reply-To: <265060.rc1382722348@nixpkgs.nixlore.dev>
+References: <265060@nixpkgs.nixlore.dev> <265060.rc1382722348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265060#discussion_r1382722348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265060#discussion_r1382722565
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  ];
 > +  ] ++ lib.optional (stdenv.buildPlatform != stdenv.hostPlatform) "--with-build-cc=${stdenv.cc.targetPrefix}cc";
 
-```suggestion
-
-  depsBuildBuild = [ stdenv ];
-```
+`stdenv` is spliced so it works here.  Unfortunately `stdenv.cc` isn't spliced :frowning:

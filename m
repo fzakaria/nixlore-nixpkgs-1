@@ -1,23 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pyoverkiz: 1.12.1 -> 1.12.2
-Date: Mon, 06 Nov 2023 07:59:27 +0000
-Message-ID: <265807.c1794260248@nixpkgs.nixlore.dev>
-In-Reply-To: <265807@nixpkgs.nixlore.dev>
-References: <265807@nixpkgs.nixlore.dev>
+Subject: Package request: wl-clipboard-rs
+Date: Mon, 06 Nov 2023 08:00:31 +0000
+Message-ID: <265812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265807#issuecomment-1794260248
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265812
+X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 265807` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  5 packages built:
+A rust implementation of wayland-clipboard.
 
-- home-assistant-component-tests.overkiz
-- python310Packages.pyoverkiz
-- python310Packages.pyoverkiz.dist
-- python311Packages.pyoverkiz
-- python311Packages.pyoverkiz.dist
+**Metadata**
+
+* homepage URL: https://github.com/YaLTeR/wl-clipboard-rs
+* source URL: https://github.com/YaLTeR/wl-clipboard-rs
+* license: mit
+* platforms: unix, linux, darwin, ...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/265812

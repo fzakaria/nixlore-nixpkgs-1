@@ -1,69 +1,67 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] gcc11: fix build on aarch64-darwin
-Date: Mon, 06 Nov 2023 22:08:16 +0000
-Message-ID: <265935.patch.c6ab64adbfd0@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/6]_gcc{48,49,6}:_don=E2=80=99t_use_-pipe_with_clang_as?= =?utf-8?q?sembler?=
+Date: Mon, 06 Nov 2023 22:08:17 +0000
+Message-ID: <265935.patch.a251f0d11ff1@nixpkgs.nixlore.dev>
 In-Reply-To: <265935@nixpkgs.nixlore.dev>
 References: <265935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265935/commits/c6ab64adbfd051383fcd60ac661af7a3aa85b9f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265935/commits/a251f0d11ff1d66c06eba5392effe18dfb59d2a0
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The libgcc configure script was middetecting aarch64-darwin and trying
-to use a deployment target of 10.5, which is not valid for that
-platform. The build was failing because the linker was looking for stubs
-that don’t exist (neither as part of the source releases nor as part of
-the official SDK from Apple).
+Older versions of GCC use `-pipe` on Darwin due to compatibility
+problems with older cctools assemblers. Darwin now uses the clang
+integrated assembler. While it is possible to pipe input into it, the
+wrapper used in nixpkgs is not set up for it.
 
-Backporting the `config.host` check and `t-darwin-rpath` from GCC 12
-allows GCC 11 to build again on aarch64-darwin.
+Fixing the wrapper would cause all of Darwin to rebuild, which is not
+desirable, so just disable `-pipe` in the bootstrap configuration. The
+clang integrated assembler doesn’t have the bug anyway.
 ---
- .../11/libgcc-aarch64-darwin-detection.patch  | 21 +++++++++++++++++++
- .../compilers/gcc/patches/default.nix         |  3 +++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/compilers/gcc/patches/11/libgcc-aarch64-darwin-detection.patch
+ .../gcc/patches/4.9/darwin-clang-as.patch        | 16 ++++++++++++++++
+ .../compilers/gcc/patches/default.nix            |  6 ++++++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/development/compilers/gcc/patches/4.9/darwin-clang-as.patch
 
-diff --git a/pkgs/development/compilers/gcc/patches/11/libgcc-aarch64-darwin-detection.patch b/pkgs/development/compilers/gcc/patches/11/libgcc-aarch64-darwin-detection.patch
+diff --git a/pkgs/development/compilers/gcc/patches/4.9/darwin-clang-as.patch b/pkgs/development/compilers/gcc/patches/4.9/darwin-clang-as.patch
 new file mode 100644
-index 000000000000..08dbfec6b249
+index 000000000000..095713eb6c8c
 --- /dev/null
-+++ b/pkgs/development/compilers/gcc/patches/11/libgcc-aarch64-darwin-detection.patch
-@@ -0,0 +1,21 @@
-+diff -u a/libgcc/config.host b/libgcc/config.host
-+--- a/libgcc/config.host	2023-11-05 11:01:55.778638446 -0500
-++++ b/libgcc/config.host	2023-11-05 11:07:29.405103979 -0500
-+@@ -227,7 +227,7 @@
-+   tmake_file="$tmake_file t-slibgcc-darwin"
-+   # newer toolsets produce warnings when building for unsupported versions.
-+   case ${host} in
-+-    *-*-darwin1[89]* | *-*-darwin2* )
-++    *-*-darwin1[89]* | *-*-darwin2* | aarch64*-*-darwin*)
-+       tmake_file="t-darwin-min-8 $tmake_file"
-+       ;;
-+     *-*-darwin9* | *-*-darwin1[0-7]*)
-+diff -ur a/libgcc/config/t-darwin-rpath b/libgcc/config/t-darwin-rpath
-+--- a/libgcc/config/t-darwin-rpath	2023-11-05 11:34:18.691150009 -0500
-++++ b/libgcc/config/t-darwin-rpath	2023-11-05 11:50:36.968920904 -0500
-+@@ -2,4 +2,4 @@
-+ SHLIB_RPATH = @rpath
-+
-+ # Which does not work for Darwin < 9
-+-HOST_LIBGCC2_CFLAGS += -mmacosx-version-min=10.5
-++SHLIB_LOADER_PATH = -Wl,-rpath,@loader_path
++++ b/pkgs/development/compilers/gcc/patches/4.9/darwin-clang-as.patch
+@@ -0,0 +1,16 @@
++diff -ur a/libgcc/config/t-darwin b/libgcc/config/t-darwin
++--- a/libgcc/config/t-darwin	2012-07-14 09:50:59.000000000 -0400
+++++ b/libgcc/config/t-darwin	2023-11-05 21:26:11.696825584 -0500
++@@ -7,12 +7,6 @@
++ crttme.o: $(srcdir)/config/darwin-crt-tm.c
++ 	$(crt_compile) $(DARWIN_EXTRA_CRT_BUILD_CFLAGS) -DEND -c $<
++ 
++-# -pipe because there's an assembler bug, 4077127, which causes
++-# it to not properly process the first # directive, causing temporary
++-# file names to appear in stabs, causing the bootstrap to fail.  Using -pipe
++-# works around this by not having any temporary file names.
++-HOST_LIBGCC2_CFLAGS += -pipe
++-
++ # Use unwind-dw2-fde-darwin
++ LIB2ADDEH = $(srcdir)/unwind-dw2.c $(srcdir)/config/unwind-dw2-fde-darwin.c \
++   $(srcdir)/unwind-sjlj.c $(srcdir)/unwind-c.c
 diff --git a/pkgs/development/compilers/gcc/patches/default.nix b/pkgs/development/compilers/gcc/patches/default.nix
-index 0afc6586511a..2052d0f674f2 100644
+index 2052d0f674f2..8e295e161869 100644
 --- a/pkgs/development/compilers/gcc/patches/default.nix
 +++ b/pkgs/development/compilers/gcc/patches/default.nix
-@@ -178,6 +178,9 @@ in
- # https://github.com/osx-cross/homebrew-avr/issues/280#issuecomment-1272381808
- ++ optional (is11 && stdenv.isDarwin && targetPlatform.isAvr) ./avr-gcc-11.3-darwin.patch
+@@ -243,6 +243,12 @@ in
+   ./6/gnat-glibc234.patch
+ ]
  
-+# libgcc’s `configure` script misdetects aarch64-darwin, resulting in an invalid deployment target.
-+++ optional (is11 && stdenv.isDarwin && stdenv.isAarch64) ./11/libgcc-aarch64-darwin-detection.patch
++# The clang-based assembler used in darwin.cctools-llvm (LLVM >11) does not support piping input.
++# Fortunately, it does not exhibit the problem GCC has with the cctools assembler.
++# This patch can be dropped should darwin.cctools-llvm ever implement support.
++++ optional (!atLeast7 && hostPlatform.isDarwin && lib.versionAtLeast (lib.getVersion stdenv.cc) "12") ./4.9/darwin-clang-as.patch
 +
- # openjdk build fails without this on -march=opteron; is upstream in gcc12
- ++ optionals (is11) [ ./11/gcc-issue-103910.patch ]
++
+ ## gcc 4.9 and older ##############################################################################
  
+ ++ optional (!atLeast6) ./parallel-bconfig.patch

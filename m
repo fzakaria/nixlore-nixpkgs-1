@@ -1,15 +1,17 @@
-From: "Lurkki14" <Lurkki14@users.noreply.github.com>
+From: "GiggleSquid" <GiggleSquid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sway-audio-idle-inhibit: init at unstable-2023-08-09
-Date: Mon, 06 Nov 2023 08:50:22 +0000
-Message-ID: <265755.r1714541859@nixpkgs.nixlore.dev>
-In-Reply-To: <265755@nixpkgs.nixlore.dev>
-References: <265755@nixpkgs.nixlore.dev>
+Subject: Re: Vintage story fails to capture mouse on wayland
+Date: Mon, 06 Nov 2023 08:52:59 +0000
+Message-ID: <265817.c1794340302@nixpkgs.nixlore.dev>
+In-Reply-To: <265817@nixpkgs.nixlore.dev>
+References: <265817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265755#pullrequestreview-1714541859
-X-GitHub-Login: Lurkki14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265817#issuecomment-1794340302
+X-GitHub-Login: GiggleSquid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I can confirm this issue on Hyprland. I had completely overlooked this in testing.
+
+I'll have a look into this as soon as I have the time, thanks for making us aware!

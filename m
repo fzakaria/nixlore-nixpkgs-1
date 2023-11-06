@@ -1,15 +1,17 @@
-From: "patryk4815" <patryk4815@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lkrg: 0.9.5 -> 0.9.7, switch to finalAttrs
-Date: Mon, 06 Nov 2023 18:22:06 +0000
-Message-ID: <263950.c1795830922@nixpkgs.nixlore.dev>
-In-Reply-To: <263950@nixpkgs.nixlore.dev>
-References: <263950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] plasma-workspace: 5.27.9 -> 5.27.9.1
+Date: Mon, 06 Nov 2023 18:27:17 +0000
+Message-ID: <263840.c1795850903@nixpkgs.nixlore.dev>
+In-Reply-To: <263840@nixpkgs.nixlore.dev>
+References: <263840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263950#issuecomment-1795830922
-X-GitHub-Login: patryk4815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263840#issuecomment-1795850903
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-btw: https://github.com/NixOS/nixpkgs/pull/232099 <- there was open PR for bump, but nobody merge it :(
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1203

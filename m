@@ -1,13 +1,13 @@
-From: "chivay" <chivay@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lkrg: 0.9.5 -> 0.9.7, switch to finalAttrs
-Date: Mon, 06 Nov 2023 20:02:07 +0000
-Message-ID: <263950.rc1383909294@nixpkgs.nixlore.dev>
-In-Reply-To: <263950.patch.bb0a384b6d39@nixpkgs.nixlore.dev>
-References: <263950@nixpkgs.nixlore.dev> <263950.patch.bb0a384b6d39@nixpkgs.nixlore.dev>
+Date: Mon, 06 Nov 2023 20:30:29 +0000
+Message-ID: <263950.rc1383946479@nixpkgs.nixlore.dev>
+In-Reply-To: <263950.rc1383909294@nixpkgs.nixlore.dev>
+References: <263950@nixpkgs.nixlore.dev> <263950.rc1383909294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263950#discussion_r1383909294
-X-GitHub-Login: chivay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263950#discussion_r1383946479
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +-unsigned int umh_enforce = 1;
 > ++unsigned int umh_enforce = 0;
 
-To be honest, I'm not a fan of this approach. 
-
-IMO, it should be handled either by setting appropriate kernel parameters during boot or sysctl config.
-Patching the module seems like a last resort when nothing else would work.
+hmmm, I have tried turning it off by cmdline and as far as I remember it didn't work(?) I'll tinker with it further tomorrow, but yeah, I can drop this

@@ -1,23 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flannel: 0.22.3 -> 0.23.0
-Date: Sat, 04 Nov 2023 16:01:50 +0000
-Message-ID: <264576.r1713816470@nixpkgs.nixlore.dev>
-In-Reply-To: <264576@nixpkgs.nixlore.dev>
-References: <264576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-cloud-sdk: 446.0.1 -> 452.0.1
+Date: Mon, 06 Nov 2023 07:29:05 +0000
+Message-ID: <264589.c1794223886@nixpkgs.nixlore.dev>
+In-Reply-To: <264589@nixpkgs.nixlore.dev>
+References: <264589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264576#pullrequestreview-1713816470
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264589#issuecomment-1794223886
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-LGTM
-
-Result of nixpkgs-review pr 264576 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- flannel
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2878

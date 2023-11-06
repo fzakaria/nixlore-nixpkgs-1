@@ -1,15 +1,23 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.fschat: 0.2.30 -> 0.2.32
-Date: Mon, 06 Nov 2023 08:09:09 +0000
-Message-ID: <265782.merged.1699258149@nixpkgs.nixlore.dev>
-In-Reply-To: <265782@nixpkgs.nixlore.dev>
-References: <265782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.tplink-omada-client: 1.3.5 -> 1.3.6
+Date: Mon, 06 Nov 2023 08:11:38 +0000
+Message-ID: <265810.c1794279134@nixpkgs.nixlore.dev>
+In-Reply-To: <265810@nixpkgs.nixlore.dev>
+References: <265810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265782
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265810#issuecomment-1794279134
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as daeffe3a43a4803adf3989d8b5fe8f5366d53c7b.
+Result of `nixpkgs-review pr 265810` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- home-assistant-component-tests.tplink_omada
+- python310Packages.tplink-omada-client
+- python310Packages.tplink-omada-client.dist
+- python311Packages.tplink-omada-client
+- python311Packages.tplink-omada-client.dist

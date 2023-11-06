@@ -1,25 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] glaxnimate: 0.5.1 -> 0.5.4 + fix #263731
-Date: Mon, 06 Nov 2023 18:04:03 +0000
-Message-ID: <264387.r1715860157@nixpkgs.nixlore.dev>
-In-Reply-To: <264387@nixpkgs.nixlore.dev>
-References: <264387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hylafaxplus: fix with new `libtiff_4_5`
+Date: Mon, 06 Nov 2023 18:26:37 +0000
+Message-ID: <264226.c1795849822@nixpkgs.nixlore.dev>
+In-Reply-To: <264226@nixpkgs.nixlore.dev>
+References: <264226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264387#pullrequestreview-1715860157
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264226#issuecomment-1795849822
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-LGTM for a squash + merge.
-
-Result of `nixpkgs-review pr 264387` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- glaxnimate
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2883

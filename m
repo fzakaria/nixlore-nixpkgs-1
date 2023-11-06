@@ -1,15 +1,22 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gomplate: force build with go 1.20
-Date: Mon, 06 Nov 2023 21:28:28 +0000
-Message-ID: <265445.merged.1699306108@nixpkgs.nixlore.dev>
-In-Reply-To: <265445@nixpkgs.nixlore.dev>
-References: <265445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ovftool: 4.5.0 -> 4.6.2 (4.6.0 on i686-linux)
+Date: Mon, 06 Nov 2023 21:42:35 +0000
+Message-ID: <265547.c1796572530@nixpkgs.nixlore.dev>
+In-Reply-To: <265547@nixpkgs.nixlore.dev>
+References: <265547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265445
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265547#issuecomment-1796572530
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dab64c1e298990fe2b78be1fa3907839c7b17f8e.
+Result of `nixpkgs-review pr 265547` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- ovftool
+- pkgsi686Linux.ovftool
+
+LGTM

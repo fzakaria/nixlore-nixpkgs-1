@@ -1,23 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.dsmr-parser: 1.3.0 -> 1.3.1
-Date: Mon, 06 Nov 2023 22:39:34 +0000
-Message-ID: <265939.c1796967399@nixpkgs.nixlore.dev>
-In-Reply-To: <265939@nixpkgs.nixlore.dev>
-References: <265939@nixpkgs.nixlore.dev>
+Subject: Re: TeXLive commands make4ht, tex4ebook fail to process images
+Date: Mon, 06 Nov 2023 22:41:03 +0000
+Message-ID: <265880.c1796969818@nixpkgs.nixlore.dev>
+In-Reply-To: <265880@nixpkgs.nixlore.dev>
+References: <265880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265939#issuecomment-1796967399
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265880#issuecomment-1796969818
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 265939` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> cc @xworld21, this must have been fixed by the recent changes to scripts packaging? Is this is a wontfix for 23.05?
 
-  5 packages built:
+The `rungs` script should work now on unstable, I see listed among the binaries on https://search.nixos.org/packages?channel=unstable&show=texlive.combined.scheme-medium
 
-- home-assistant-component-tests.dsmr
-- python310Packages.dsmr-parser
-- python310Packages.dsmr-parser.dist
-- python311Packages.dsmr-parser
-- python311Packages.dsmr-parser.dist
+However `tidy` is most likely an external dependency that must be added to the path via `postFixup`.

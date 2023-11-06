@@ -1,27 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] slimserver: fix broken package
-Date: Mon, 06 Nov 2023 23:25:25 +0000
-Message-ID: <265556.rc1384166482@nixpkgs.nixlore.dev>
-In-Reply-To: <265556.rc1383347865@nixpkgs.nixlore.dev>
-References: <265556@nixpkgs.nixlore.dev> <265556.rc1383347865@nixpkgs.nixlore.dev>
+Subject: Re: zsh-fzf-tab fails at startup
+Date: Mon, 06 Nov 2023 23:27:06 +0000
+Message-ID: <265955.c1797024215@nixpkgs.nixlore.dev>
+In-Reply-To: <265955@nixpkgs.nixlore.dev>
+References: <265955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265556#discussion_r1384166482
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265955#issuecomment-1797024215
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/slimserver/default.nix b/pkgs/servers/slimserver/default.nix
-> @@ -38,18 +58,26 @@ perlPackages.buildPerlPackage rec {
-> [...]
->      homepage = "https://github.com/Logitech/slimserver";
->      description = "Server for Logitech Squeezebox players. This server is also called Logitech Media Server";
-> -    # the firmware is not under a free license!
-> +    # the firmware is not under a free license, but not included in the default package
->      # https://github.com/Logitech/slimserver/blob/public/8.3/License.txt
-> -    license = licenses.unfree;
-> +    license = if enableUnfreeFirmware then licenses.unfree else licenses.gpl2Only;
-> +    mainProgram = "slimserver";
+Your zsh or something eles uses glibc 2.37, but fzf-tab is built with glibc 2.38.  On nixos-unstable `23.11.20231029.0cbe9f6`, it is fine. 
 
-Done.
+Do you use overlay or something else to mix unstable and stable application togather? In that case, you should override fzf-tab with your old stdenv.mkDerivation instead to ensure kernel and other applications use the same version of glibc.

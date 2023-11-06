@@ -1,23 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] ncurses: fix splicing
-Date: Mon, 06 Nov 2023 02:16:10 +0000
-Message-ID: <265060.rc1382722565@nixpkgs.nixlore.dev>
-In-Reply-To: <265060.rc1382722348@nixpkgs.nixlore.dev>
-References: <265060@nixpkgs.nixlore.dev> <265060.rc1382722348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-cnpg: 1.20.2 -> 1.21.0
+Date: Mon, 06 Nov 2023 02:16:22 +0000
+Message-ID: <265296.c1793976105@nixpkgs.nixlore.dev>
+In-Reply-To: <265296@nixpkgs.nixlore.dev>
+References: <265296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265060#discussion_r1382722565
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265296#issuecomment-1793976105
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
-> @@ -48,20 +48,18 @@ stdenv.mkDerivation (finalAttrs: {
->          "/usr/share/terminfo" # upstream default, probably all FHS-based distros
->          "/run/current-system/sw/share/terminfo" # NixOS
->        ]}"
-> -  ];
-> +  ] ++ lib.optional (stdenv.buildPlatform != stdenv.hostPlatform) "--with-build-cc=${stdenv.cc.targetPrefix}cc";
+Result of `nixpkgs-review pr 265296` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-`stdenv` is spliced so it works here.  Unfortunately `stdenv.cc` isn't spliced :frowning:
+  1 package built:
+
+- kubectl-cnpg

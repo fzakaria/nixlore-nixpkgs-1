@@ -1,46 +1,75 @@
-From: "pacien" <pacien.trangirard@pacien.net>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mercurial: 6.5.2 -> 6.5.3
-Date: Mon, 06 Nov 2023 16:58:48 +0000
-Message-ID: <265879.patch.98deabcea4e5@nixpkgs.nixlore.dev>
-In-Reply-To: <265879@nixpkgs.nixlore.dev>
-References: <265879@nixpkgs.nixlore.dev>
+Subject: TeXLive commands make4ht, tex4ebook fail to process images
+Date: Mon, 06 Nov 2023 17:01:05 +0000
+Message-ID: <265880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265879/commits/98deabcea4e5d215dc82a8878b6f95d890857fe2
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265880
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://wiki.mercurial-scm.org/Release6.5
----
- pkgs/applications/version-management/mercurial/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+I'm trying to produce html and epub files from a LaTeX document with the *ht* tools and it looks like they don't work properly.
 
-diff --git a/pkgs/applications/version-management/mercurial/default.nix b/pkgs/applications/version-management/mercurial/default.nix
-index 01dc3efcd6e0..f76761b6e10a 100644
---- a/pkgs/applications/version-management/mercurial/default.nix
-+++ b/pkgs/applications/version-management/mercurial/default.nix
-@@ -21,11 +21,11 @@ let
- 
-   self = python3Packages.buildPythonApplication rec {
-     pname = "mercurial${lib.optionalString fullBuild "-full"}";
--    version = "6.5.2";
-+    version = "6.5.3";
- 
-     src = fetchurl {
-       url = "https://mercurial-scm.org/release/mercurial-${version}.tar.gz";
--      sha256 = "sha256-r8OdcGeXZZPIMyuOl6Eq/Tk7VQN8X7nDyrGkLHVg9go=";
-+      sha256 = "sha256-LNyB+t4SnPVrEoQXUn8ZC6cv13ZWc5TOVO7XZOZn59U=";
-     };
- 
-     format = "other";
-@@ -35,7 +35,7 @@ let
-     cargoDeps = if rustSupport then rustPlatform.fetchCargoTarball {
-       inherit src;
-       name = "mercurial-${version}";
--      sha256 = "sha256-dcyHmLkRadNK30Vv0XsCEaZGTIcF/L29lLe58ggB3Lg=";
-+      sha256 = "sha256-ob81zMUY4AVNIbkFKyImnj7QhHTh7LVOCcGeZDtTAXc=";
-       sourceRoot = "mercurial-${version}/rust";
-     } else null;
-     cargoRoot = if rustSupport then "rust" else null;
+Given the following simple input, with a PDF file pic.pdf,
+```latex
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage{graphicx}
+\begin{document}
+
+\section{Introduction}
+
+Look at this Figure~\ref{fig:pic}
+
+\begin{figure}
+  \centering
+  \includegraphics{pic}
+  \caption{Pic.}
+  \label{fig:pic}
+\end{figure}
+\end{document}
+```
+the commands `make4ht`and `tex4ebook` give the following errors
+```bash
+$ make4ht test.tex "mathjax"
+[STATUS]  make4ht: Conversion started
+[STATUS]  make4ht: Input file: test.tex
+sh: line 1: rungs: command not found
+[STATUS]  make4ht: Conversion finished
+```
+```bash
+$ tex4ebook test.tex mathml
+[STATUS]  tex4ebook: Conversion started
+[STATUS]  tex4ebook: Input file: test.tex
+sh: line 1: rungs: command not found
+[ERROR]   mkutils: File pic-.png doesn't exist
+cp: cannot stat 'pic-.png': No such file or directory
+sh: line 1: tidy: command not found
+[WARNING] exec_epub: tidy command seems missing, you should install it in order
+  to make valid epub file
+[STATUS]  tex4ebook: Conversion finished
+```
+In both cases the output is produced, but the image is missing.
+
+### Notify maintainers
+
+@veprbl @vcunat
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.60, NixOS, 23.05 (Stoat), 23.05.4662.34bdaaf1f0b7`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.6`
+ - channels(beffa): `""`
+ - channels(root): `"nixos-23.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/265880

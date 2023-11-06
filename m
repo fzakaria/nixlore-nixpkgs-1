@@ -1,48 +1,19 @@
-From: "Malo Bourgon" <mbourgon@gmail.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] inshellisense: init at 0.0.1-rc.4
-Date: Mon, 06 Nov 2023 23:32:25 +0000
-Message-ID: <265958.patch.b4f1587b2759@nixpkgs.nixlore.dev>
-In-Reply-To: <265958@nixpkgs.nixlore.dev>
-References: <265958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] slimserver: fix broken package
+Date: Mon, 06 Nov 2023 23:33:56 +0000
+Message-ID: <265556.c1797032511@nixpkgs.nixlore.dev>
+In-Reply-To: <265556@nixpkgs.nixlore.dev>
+References: <265556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265958/commits/b4f1587b2759c7c6e83f8a2e2bfce7f10fb3c9d2
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265556#issuecomment-1797032511
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/inshellisense/package.nix | 23 +++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
- create mode 100644 pkgs/by-name/in/inshellisense/package.nix
+@jecaro I know this rolls back some of the changes on the 8.3 upgrade, but I think this puts us in a better place to support different Perl versions than upstream. We will have to use upstreams vendoring for a few packages, but for the most part slimserver runs fine in the tests using perlPackages. I'm open to your feedback, so if you have serious reservations let me know.
 
-diff --git a/pkgs/by-name/in/inshellisense/package.nix b/pkgs/by-name/in/inshellisense/package.nix
-new file mode 100644
-index 000000000000..2361c0e69ad2
---- /dev/null
-+++ b/pkgs/by-name/in/inshellisense/package.nix
-@@ -0,0 +1,23 @@
-+{ lib, buildNpmPackage, fetchFromGitHub }:
-+
-+buildNpmPackage rec {
-+  pname = "inshellisense";
-+  version = "0.0.1-rc.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "microsoft";
-+    repo = pname;
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-PYSonVyclGSH3ArbqJuKrBNGbJaQEp6XemwnHboVwPk=";
-+  };
-+
-+  npmDepsHash = "sha256-sjr4Hy1/zWPAlVGsMkyQIQcBT86KLaN2/UAaAd7Mn6Q=";
-+
-+  meta = with lib; {
-+    description = "IDE style command line auto complete";
-+    homepage = "https://github.com/microsoft/inshellisense";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.malo ];
-+  };
-+}
-+
+I've also improved the test further by wiring up squeezelite for an end to end test. 
+
+@stigtsp I'd also appreciate your review if you have time. Thanks for your help.

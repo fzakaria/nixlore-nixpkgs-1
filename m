@@ -1,43 +1,19 @@
-From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mitmproxy: 10.1.1 -> 10.1.3
-Date: Mon, 06 Nov 2023 03:02:20 +0000
-Message-ID: <265769.patch.4063c2a862b4@nixpkgs.nixlore.dev>
-In-Reply-To: <265769@nixpkgs.nixlore.dev>
-References: <265769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terragrunt: 0.53.0 -> 0.53.2
+Date: Mon, 06 Nov 2023 03:09:02 +0000
+Message-ID: <265767.c1794016604@nixpkgs.nixlore.dev>
+In-Reply-To: <265767@nixpkgs.nixlore.dev>
+References: <265767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265769/commits/4063c2a862b4e87eb2131df2cb9ccc7392cc33cb
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265767#issuecomment-1794016604
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/mitmproxy/mitmproxy/blob/main/CHANGELOG.md
-Diff: https://github.com/mitmproxy/mitmproxy/compare/10.1.1...10.1.3
-Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
----
- pkgs/development/python-modules/mitmproxy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 265767` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/mitmproxy/default.nix b/pkgs/development/python-modules/mitmproxy/default.nix
-index 1c57361a6406..2dc2d48060ec 100644
---- a/pkgs/development/python-modules/mitmproxy/default.nix
-+++ b/pkgs/development/python-modules/mitmproxy/default.nix
-@@ -42,7 +42,7 @@
- 
- buildPythonPackage rec {
-   pname = "mitmproxy";
--  version = "10.1.1";
-+  version = "10.1.3";
-   disabled = pythonOlder "3.9";
-   pyproject = true;
- 
-@@ -50,7 +50,7 @@ buildPythonPackage rec {
-     owner = "mitmproxy";
-     repo = "mitmproxy";
-     rev = "refs/tags/${version}";
--    hash = "sha256-/ouMj7UVowvzwjOuusgVfXjvjNPKpuJUuoJf6Sl9P44=";
-+    hash = "sha256-f3uO4ATZMvN4dTQXA7lgT4uCEOlaMnkzcjsCyUmGEPo=";
-   };
- 
-   propagatedBuildInputs = [
+  1 package built:
+
+- terragrunt

@@ -1,91 +1,89 @@
 From: "Matt Melling" <mattmelling@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] js8call: upgrade from hamlib 3 to wsjtx hamlib 4 fork
-Date: Mon, 06 Nov 2023 18:53:54 +0000
-Message-ID: <265897.patch.404f9ea3ac2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] wsjtx: build from git instead of super tarball
+Date: Mon, 06 Nov 2023 18:53:55 +0000
+Message-ID: <265897.patch.ef024e27849a@nixpkgs.nixlore.dev>
 In-Reply-To: <265897@nixpkgs.nixlore.dev>
 References: <265897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265897/commits/404f9ea3ac2d824c5cde780c6b6e6fe87c48b547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265897/commits/ef024e27849a38860d640a71699b4b6a4368483f
 X-GitHub-Login: mattmelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/radio/js8call/cmake.patch    |  6 ------
- pkgs/applications/radio/js8call/default.nix    |  9 ++++++---
- pkgs/applications/radio/js8call/qt-fixes.patch | 13 +++++++++++++
- 3 files changed, 19 insertions(+), 9 deletions(-)
- create mode 100644 pkgs/applications/radio/js8call/qt-fixes.patch
+ pkgs/applications/radio/wsjtx/default.nix | 26 +++++++++--------------
+ pkgs/applications/radio/wsjtx/super.patch | 12 -----------
+ 2 files changed, 10 insertions(+), 28 deletions(-)
+ delete mode 100644 pkgs/applications/radio/wsjtx/super.patch
 
-diff --git a/pkgs/applications/radio/js8call/cmake.patch b/pkgs/applications/radio/js8call/cmake.patch
-index 04552eac40ec..40173a3473fd 100644
---- a/pkgs/applications/radio/js8call/cmake.patch
-+++ b/pkgs/applications/radio/js8call/cmake.patch
-@@ -48,12 +48,6 @@ index 75b80b3..7c04265 100644
-  
-  # if (UNIX)
-  #   if (NOT WSJT_SKIP_MANPAGES)
--@@ -1292,3 +1292,5 @@ configure_file ("${PROJECT_SOURCE_DIR}/CMakeCPackOptions.cmake.in"
-- set (CPACK_PROJECT_CONFIG_FILE "${PROJECT_BINARY_DIR}/CMakeCPackOptions.cmake")
-- 
-- include (CPack)
--+
--+add_definitions (-DJS8_USE_HAMLIB_THREE)
- diff --git a/Configuration.cpp b/Configuration.cpp
- index 8258f97..63a29bb 100644
- --- a/Configuration.cpp
-diff --git a/pkgs/applications/radio/js8call/default.nix b/pkgs/applications/radio/js8call/default.nix
-index e89d3445697f..a13617c66dd2 100644
---- a/pkgs/applications/radio/js8call/default.nix
-+++ b/pkgs/applications/radio/js8call/default.nix
-@@ -3,7 +3,7 @@
- , fetchFromBitbucket
- , wrapQtAppsHook
- , pkg-config
--, hamlib
-+, hamlib_4-wsjtx
- , libusb1
- , cmake
- , gfortran
-@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/radio/wsjtx/default.nix b/pkgs/applications/radio/wsjtx/default.nix
+index 00cc0eaca129..7b8c7f0fdd14 100644
+--- a/pkgs/applications/radio/wsjtx/default.nix
++++ b/pkgs/applications/radio/wsjtx/default.nix
+@@ -1,27 +1,22 @@
+-{ lib, stdenv, fetchurl, asciidoc, asciidoctor, autoconf, automake, cmake,
+-  docbook_xsl, fftw, fftwFloat, gfortran, libtool, libusb1, qtbase,
++{ lib, stdenv, fetchgit, asciidoc, asciidoctor, cmake, pkg-config,
++  fftw, fftwFloat, gfortran, hamlib_4-wsjtx, libtool, libusb1, qtbase,
+   qtmultimedia, qtserialport, qttools, boost, texinfo, wrapQtAppsHook }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "wsjtx";
+   version = "2.6.1";
+ 
+-  # This is a "superbuild" tarball containing both wsjtx and a hamlib fork
+-  src = fetchurl {
+-    url = "https://sourceforge.net/projects/wsjt/files/wsjtx-${version}/wsjtx-${version}.tgz";
+-    sha256 = "sha256-YNDiy0WkmmrVhbCQiCGp/yw6wlZNYQQmIP82wt3Mdl8=";
++  src = fetchgit {
++    url = "http://git.code.sf.net/p/wsjt/wsjtx";
++    rev = "wsjtx-${version}";
++    hash = "sha256-fELx3B9JqCCL5vaIHab3of5ah9qdu5lemqjUnvY5DdM=";
+   };
+ 
+-  # Hamlib builds with autotools, wsjtx builds with cmake
+-  # Omitting pkg-config because it causes issues locating the built hamlib
+   nativeBuildInputs = [
+-    asciidoc asciidoctor autoconf automake cmake docbook_xsl gfortran libtool
+-    qttools texinfo wrapQtAppsHook
++    asciidoc asciidoctor cmake gfortran libtool
++    pkg-config qttools texinfo wrapQtAppsHook
    ];
- 
-   buildInputs = [
--    hamlib
-+    hamlib_4-wsjtx
-     libusb1
-     fftw
-     fftwFloat
-@@ -49,7 +49,10 @@ stdenv.mkDerivation rec {
-         --replace "/usr/bin/" "$out/bin"
-   '';
- 
--  patches = [ ./cmake.patch ];
-+  patches = [
-+    ./cmake.patch
-+    ./qt-fixes.patch
-+  ];
+-  buildInputs = [ fftw fftwFloat libusb1 qtbase qtmultimedia qtserialport boost ];
+-
+-  # Remove Git dependency from superbuild since sources are included
+-  patches = [ ./super.patch ];
++  buildInputs = [ fftw fftwFloat hamlib_4-wsjtx libusb1 qtbase qtmultimedia qtserialport boost ];
  
    meta = with lib; {
-     description = "Weak-signal keyboard messaging for amateur radio";
-diff --git a/pkgs/applications/radio/js8call/qt-fixes.patch b/pkgs/applications/radio/js8call/qt-fixes.patch
-new file mode 100644
-index 000000000000..bb8ba7776f09
---- /dev/null
-+++ b/pkgs/applications/radio/js8call/qt-fixes.patch
-@@ -0,0 +1,13 @@
-+diff --git a/qt_helpers.hpp b/qt_helpers.hpp
-+index bc3ce74..31927e4 100644
-+--- a/qt_helpers.hpp
-++++ b/qt_helpers.hpp
-+@@ -99,7 +99,7 @@ public:
-+ 
-+   static QVariant asQVariant(T * ptr)
-+   {
-+-    return qVariantFromValue (reinterpret_cast<void *> (ptr));
-++    return QVariant::fromValue (reinterpret_cast<void *> (ptr));
-+   }
-+ };
-+ 
+     description = "Weak-signal digital communication modes for amateur radio";
+@@ -33,8 +28,7 @@ stdenv.mkDerivation rec {
+       contacts under extreme weak-signal conditions.
+     '';
+     homepage = "https://physics.princeton.edu/pulsar/k1jt/wsjtx.html";
+-    # Older licenses are for the statically-linked hamlib
+-    license = with licenses; [ gpl3Plus gpl2Plus lgpl21Plus ];
++    license = with licenses; [ gpl3Plus ];
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ lasandell numinit ];
+   };
+diff --git a/pkgs/applications/radio/wsjtx/super.patch b/pkgs/applications/radio/wsjtx/super.patch
+deleted file mode 100644
+index 2d72fcddf0dc..000000000000
+--- a/pkgs/applications/radio/wsjtx/super.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+-diff --git a/CMakeLists.txt b/CMakeLists.txt
+-index 84fa38a..87e31bb 100644
+---- a/CMakeLists.txt
+-+++ b/CMakeLists.txt
+-@@ -24,7 +24,6 @@ source tarball." )
+- #
+- # Find_library (USB_LIBRARY NAMES libusb.a usb)
+- Find_program (PATCH_EXECUTABLE patch REQUIRED)
+--Find_package (Git REQUIRED)
+- 
+- #
+- # extra C flags to minimize hamlib excutable sizes

@@ -1,39 +1,34 @@
-From: "Malo Bourgon" <mbourgon@gmail.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signalbackup-tools: 20231030-1 -> 20231106-1
-Date: Mon, 06 Nov 2023 18:45:49 +0000
-Message-ID: <265895.patch.2b248ddb1283@nixpkgs.nixlore.dev>
-In-Reply-To: <265895@nixpkgs.nixlore.dev>
-References: <265895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] telegram-desktop: make libXcursor hack optional
+Date: Mon, 06 Nov 2023 18:46:11 +0000
+Message-ID: <265894.rc1383807314@nixpkgs.nixlore.dev>
+In-Reply-To: <265894.patch.185d51620bde@nixpkgs.nixlore.dev>
+References: <265894@nixpkgs.nixlore.dev> <265894.patch.185d51620bde@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265895/commits/2b248ddb1283ffe64b1278ce3ce7f298d4199783
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265894#discussion_r1383807314
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bepaald/signalbackup-tools/compare/20231030-1...20231106-1
----
- .../instant-messengers/signalbackup-tools/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/wrapper.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/wrapper.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +      "''${qtWrapperArgs[@]}"
+> +      --suffix PATH : ${lib.makeBinPath [ xdg-utils ]}
+> +    )
+> +    if ${lib.boolToString xcursorHack}; then
+> +      # Hack to load libXcursor on some setups
+> +      # https://github.com/NixOS/nixpkgs/issues/181176
+> +      wrapperArgs+=(--prefix LD_LIBRARY_PATH : "${xorg.libXcursor}/lib")
+> +    fi
 
-diff --git a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
-index fd837eaea8a8..23afcc13e414 100644
---- a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
-@@ -2,13 +2,13 @@
- 
- (if stdenv.isDarwin then darwin.apple_sdk_11_0.llvmPackages_14.stdenv else stdenv).mkDerivation rec {
-   pname = "signalbackup-tools";
--  version = "20231030-1";
-+  version = "20231106-1";
- 
-   src = fetchFromGitHub {
-     owner = "bepaald";
-     repo = pname;
-     rev = version;
--    hash = "sha256-xY5UpM1vYAL2hZUkh5O4Z6zJ5HVxXTtvDlXedlsU820=";
-+    hash = "sha256-alQOYh1I4t1OppHbjsbDK6wc599Z0uDAyQjCtKM72ak=";
-   };
- 
-   postPatch = ''
+```suggestion
+      ${lib.optionalString xcursorHack ''    
+        # Hack to load libXcursor on some setups
+        # https://github.com/NixOS/nixpkgs/issues/181176
+        --prefix LD_LIBRARY_PATH : "${xorg.libXcursor}/lib"
+      ''}
+    )
+```

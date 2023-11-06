@@ -1,23 +1,26 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "giorgiga" <giorgiga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] ncurses: fix splicing
-Date: Mon, 06 Nov 2023 02:16:51 +0000
-Message-ID: <265060.rc1382722799@nixpkgs.nixlore.dev>
-In-Reply-To: <265060.rc1382722348@nixpkgs.nixlore.dev>
-References: <265060@nixpkgs.nixlore.dev> <265060.rc1382722348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gomplate: force build with go 1.20
+Date: Mon, 06 Nov 2023 03:02:38 +0000
+Message-ID: <265445.rc1382740250@nixpkgs.nixlore.dev>
+In-Reply-To: <265445.rc1382473477@nixpkgs.nixlore.dev>
+References: <265445@nixpkgs.nixlore.dev> <265445.rc1382473477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265060#discussion_r1382722799
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265445#discussion_r1382740250
+X-GitHub-Login: giorgiga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
-> @@ -48,20 +48,18 @@ stdenv.mkDerivation (finalAttrs: {
->          "/usr/share/terminfo" # upstream default, probably all FHS-based distros
->          "/run/current-system/sw/share/terminfo" # NixOS
->        ]}"
-> -  ];
-> +  ] ++ lib.optional (stdenv.buildPlatform != stdenv.hostPlatform) "--with-build-cc=${stdenv.cc.targetPrefix}cc";
+> diff --git a/pkgs/development/tools/gomplate/default.nix b/pkgs/development/tools/gomplate/default.nix
+> @@ -1,9 +1,16 @@
+> +# Gomplate 3.x does not build with go > 1.20.
+> +# Version 4 of gomplate (yet unreleased) should not have this issue.
+> +#
+> +# see https://github.com/hairyhenderson/gomplate/issues/1872
+> +
+>  { lib
+> -, buildGoModule
+> +#, buildGoModule
 
-If you make this change I will close https://github.com/NixOS/nixpkgs/pull/265759 and merge this instead (after the 23.11 branch-off for `staging`, which happens in about a week)
+Thanks @risicle, could you clarify what's the harm in leaving those comments in? (I added them because I thought they could help future me updating the package)

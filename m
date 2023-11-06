@@ -1,23 +1,23 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "kjeremy" <kjeremy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/caddy: Set systemd unit to restart on-failure
-Date: Mon, 06 Nov 2023 17:58:33 +0000
-Message-ID: <265465.rc1383743640@nixpkgs.nixlore.dev>
-In-Reply-To: <265465.patch.79e7841ff70d@nixpkgs.nixlore.dev>
-References: <265465@nixpkgs.nixlore.dev> <265465.patch.79e7841ff70d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] ncurses: fix splicing
+Date: Mon, 06 Nov 2023 18:09:00 +0000
+Message-ID: <265060.rc1383759921@nixpkgs.nixlore.dev>
+In-Reply-To: <265060.rc1380780012@nixpkgs.nixlore.dev>
+References: <265060@nixpkgs.nixlore.dev> <265060.rc1380780012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265465#discussion_r1383743640
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265060#discussion_r1383759921
+X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/caddy/default.nix b/nixos/modules/services/web-servers/caddy/default.nix
-> @@ -376,7 +376,7 @@ in
->          ReadWriteDirectories = cfg.dataDir;
->          StateDirectory = mkIf (cfg.dataDir == "/var/lib/caddy") [ "caddy" ];
->          LogsDirectory = mkIf (cfg.logDir == "/var/log/caddy") [ "caddy" ];
-> -        Restart = "on-abnormal";
-> +        Restart = "on-failure";
+> diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
+> @@ -48,20 +48,17 @@ stdenv.mkDerivation (finalAttrs: {
+>          "/usr/share/terminfo" # upstream default, probably all FHS-based distros
+>          "/run/current-system/sw/share/terminfo" # NixOS
+>        ]}"
+> -  ];
+> +  ] ++ lib.optional (stdenv.buildPlatform != stdenv.hostPlatform) "--with-build-cc=${stdenv.cc.targetPrefix}cc";
 
-Should `Restart` be set in Nixpkgs?  The upstream [intentionally](https://github.com/caddyserver/dist/pull/77#issuecomment-947837243) do not add it.
+Oh! My nixos install had binfmt enabled and that's why it succeeded for me.

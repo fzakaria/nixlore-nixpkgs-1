@@ -1,35 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.connexion: 2.14.2 -> 3.0.1
-Date: Mon, 06 Nov 2023 00:19:50 +0000
-Message-ID: <262544.c1793898490@nixpkgs.nixlore.dev>
-In-Reply-To: <262544@nixpkgs.nixlore.dev>
-References: <262544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghcHEAD: 9.7.20230527 -> 9.9.20231014
+Date: Mon, 06 Nov 2023 14:26:59 +0000
+Message-ID: <262509.merged.1699280819@nixpkgs.nixlore.dev>
+In-Reply-To: <262509@nixpkgs.nixlore.dev>
+References: <262509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262544#issuecomment-1793898490
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262509
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> apache-airflow> ModuleNotFoundError: No module named 'connexion.decorators.validation'
-
-What is needed is a flask pin on airflow.
-
-Result of `nixpkgs-review pr 262544` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages failed to build:
-
-- apache-airflow
-- apache-airflow.dist
-
-  8 packages built:
-
-- python310Packages.connexion
-- python310Packages.connexion.dist
-- python310Packages.py-swagger-ui
-- python310Packages.py-swagger-ui.dist
-- python311Packages.connexion
-- python311Packages.connexion.dist
-- python311Packages.py-swagger-ui
-- python311Packages.py-swagger-ui.dist
+Merged into haskell-updates as 2ec6f635344b634beb6b58137a78df83ab18f95e.

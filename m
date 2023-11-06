@@ -1,25 +1,43 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.licenses.parity70: mark non-free
-Date: Mon, 06 Nov 2023 23:08:05 +0000
-Message-ID: <265873.c1797006176@nixpkgs.nixlore.dev>
-In-Reply-To: <265873@nixpkgs.nixlore.dev>
-References: <265873@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.pyml:_20220905_=E2=86=92_20231101?=
+Date: Mon, 06 Nov 2023 23:08:27 +0000
+Message-ID: <265954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265873#issuecomment-1797006176
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265954
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Gut feels: free, as in it doesn't restrict who can use it. It does require contribution back under certain circumstances such as AGPL. Worth dinging some other folks and getting their opinions as well. @ghuntley
-> 
-> > Well, it's a "free for open source or personal use" license as it seems to me. If you share your work, you can do anything. If GPL is free with conditions (provide source code if you distribute or build upon), then this should probably be a free license too. @vikanezrimaya
+## Description of changes
 
-It's not like the AGPL or GPL, for Debian's reasons.
+https://github.com/thierry-martinez/pyml/releases/tag/20231101
+Diff: https://github.com/thierry-martinez/pyml/compare/20220905...20231101
 
-> On a more practical side of this PR, afaik the free marking was mainly introduced as a way to identified things that could be built by hydra and distributed by NixOS. AFAIK, not a lawyer, everything built by hydra would, by virtue of being part of nixpkgs repo, already satisfy the contribution requirement. Marking this as false would stop hydra from building those packages which is something I would prefer to avoid.
+## Things done
 
-We have two different markings, `unfree` and `redistributable`.  IIRC, Hydra currently doesn't build anything unfree, but there's been talk for a long time of having it build unfree but redistributable software.  There are other licenses in Nixpkgs that are unfree but redistributable, even though that means they're currently not build by Hydra but probably could be.  There's no reason to treat this one differently.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Also, there are no packages in Nixpkgs using this license.  It will make zero difference to packages built on Hydra.  There's a good chance Hydra will be building unfree but redistributable packages anyway before the first package using this license even shows up.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265954
+base-commit: 3367c3b552e7641d8759005f88a8a71cb65c11fa

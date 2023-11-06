@@ -1,24 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pycfdns: 2.0.1 -> 3.0.0
-Date: Mon, 06 Nov 2023 22:57:17 +0000
-Message-ID: <265797.c1796995001@nixpkgs.nixlore.dev>
-In-Reply-To: <265797@nixpkgs.nixlore.dev>
-References: <265797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.licenses.parity70: mark non-free
+Date: Mon, 06 Nov 2023 22:57:27 +0000
+Message-ID: <265873.c1796995194@nixpkgs.nixlore.dev>
+In-Reply-To: <265873@nixpkgs.nixlore.dev>
+References: <265873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265797#issuecomment-1796995001
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265873#issuecomment-1796995194
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 265797` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> I am searching for NixOS policy regarding non-free markings.
 
-  1 package failed to build:
-
-- home-assistant-component-tests.cloudflare
-
-  2 packages built:
-
-- python311Packages.pycfdns
-- python311Packages.pycfdns.dist
+There's no policy written down, but in the years that I've been watching, we've generally deferred to what other trusted sources say, with a mild preference for sources that are about "free software" as opposed to "open source".

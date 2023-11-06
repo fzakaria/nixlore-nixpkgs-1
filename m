@@ -1,10 +1,12 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nvidia-vaapi-driver: 0.0.10 -> 0.0.11
-Date: Mon, 06 Nov 2023 14:36:15 +0000
-Message-ID: <265859@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nvidia-vaapi-driver: 0.0.10 -> 0.0.11
+Date: Mon, 06 Nov 2023 14:36:16 +0000
+Message-ID: <265859.patch.24541d3ab37e@nixpkgs.nixlore.dev>
+In-Reply-To: <265859@nixpkgs.nixlore.dev>
+References: <265859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265859/commits/24541d3ab37ee8346de9d8e3f5931e7d1aa74dd0
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,32 +15,75 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/elFarto/nvidia-vaapi-driver/compare/v0.0.10...v0.0.11
 
 Changelog: https://github.com/elFarto/nvidia-vaapi-driver/releases/tag/v0.0.11
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265859
-base-commit: f879f6a492a92a29e5e173d74d803dce471e84cc
+ .../0001-hardcode-install_dir.patch           | 34 +++++++++++++++++++
+ .../libraries/nvidia-vaapi-driver/default.nix |  8 +++--
+ 2 files changed, 40 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/libraries/nvidia-vaapi-driver/0001-hardcode-install_dir.patch
+
+diff --git a/pkgs/development/libraries/nvidia-vaapi-driver/0001-hardcode-install_dir.patch b/pkgs/development/libraries/nvidia-vaapi-driver/0001-hardcode-install_dir.patch
+new file mode 100644
+index 000000000000..05de63806fb0
+--- /dev/null
++++ b/pkgs/development/libraries/nvidia-vaapi-driver/0001-hardcode-install_dir.patch
+@@ -0,0 +1,34 @@
++From 4e8bd61c216969615a492043092bd8298dcd1410 Mon Sep 17 00:00:00 2001
++From: Nick Cao <nickcao@nichi.co>
++Date: Mon, 6 Nov 2023 09:33:45 -0500
++Subject: [PATCH] hardcode install_dir
++
++partially revert https://github.com/elFarto/nvidia-vaapi-driver/commit/60ab79608ae35bd929d3e1387d226547d18e6bed
++---
++ meson.build | 3 +--
++ 1 file changed, 1 insertion(+), 2 deletions(-)
++
++diff --git a/meson.build b/meson.build
++index 990c2b2..f5e63d7 100644
++--- a/meson.build
+++++ b/meson.build
++@@ -71,7 +71,6 @@ if gst_codecs_deps.found()
++ endif
++ 
++ nvidia_incdir = include_directories('nvidia-include')
++-nvidia_install_dir = libva_deps.get_variable(pkgconfig: 'driverdir')
++ 
++ shared_library(
++     'nvidia_drv_video',
++@@ -80,7 +79,7 @@ shared_library(
++     dependencies: deps,
++     include_directories: nvidia_incdir,
++     install: true,
++-    install_dir: nvidia_install_dir,
+++    install_dir: get_option('libdir') / 'dri',
++     gnu_symbol_visibility: 'hidden',
++ )
++ 
++-- 
++2.42.0
++
+diff --git a/pkgs/development/libraries/nvidia-vaapi-driver/default.nix b/pkgs/development/libraries/nvidia-vaapi-driver/default.nix
+index 4a1976be2915..60ef649ec5ad 100644
+--- a/pkgs/development/libraries/nvidia-vaapi-driver/default.nix
++++ b/pkgs/development/libraries/nvidia-vaapi-driver/default.nix
+@@ -14,15 +14,19 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "nvidia-vaapi-driver";
+-  version = "0.0.10";
++  version = "0.0.11";
+ 
+   src = fetchFromGitHub {
+     owner = "elFarto";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-j6AIleVZCgV7CD7nP/dKz5we3sUW9pldy0QKi8xwXB0=";
++    sha256 = "sha256-mVVRpCyT374P1Vql0yPY0e5tNktHNJ8XHoixvxp3b20=";
+   };
+ 
++  patches = [
++    ./0001-hardcode-install_dir.patch
++  ];
++
+   nativeBuildInputs = [
+     meson
+     ninja

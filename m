@@ -1,44 +1,23 @@
-From: "Anton Mosich" <anton@mosich.at>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncthing: 1.25.0 -> 1.26.0
-Date: Mon, 06 Nov 2023 22:55:24 +0000
-Message-ID: <265952.patch.c7cf3c8371a0@nixpkgs.nixlore.dev>
-In-Reply-To: <265952@nixpkgs.nixlore.dev>
-References: <265952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aioairzone-cloud: 0.3.4 -> 0.3.6
+Date: Mon, 06 Nov 2023 22:55:40 +0000
+Message-ID: <265942.c1796993259@nixpkgs.nixlore.dev>
+In-Reply-To: <265942@nixpkgs.nixlore.dev>
+References: <265942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265952/commits/c7cf3c8371a0ba9f4f8cec7ad6c9a054057f366f
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265942#issuecomment-1796993259
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/syncthing/syncthing/releases/tag/v1.26.0 for
-changelog.
----
- pkgs/applications/networking/syncthing/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 265942` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
-index daa54ae05a3a..042f623366db 100644
---- a/pkgs/applications/networking/syncthing/default.nix
-+++ b/pkgs/applications/networking/syncthing/default.nix
-@@ -13,16 +13,16 @@ let
-   common = { stname, target, postInstall ? "" }:
-     buildGoModule rec {
-       pname = stname;
--      version = "1.25.0";
-+      version = "1.26.0";
- 
-       src = fetchFromGitHub {
-         owner = "syncthing";
-         repo = "syncthing";
-         rev = "v${version}";
--        hash = "sha256-HDzAqnWRfBlRHVf3V7+Y1IPH4QmZiRpxpEzOUgOYgUk=";
-+        hash = "sha256-JsjZzOYBQ5DD7BsBq/lO2AZvC3Rx4mGr5cUJEU6ufNc=";
-       };
- 
--      vendorHash = "sha256-I/ul8ocHPlvtgbTR+/1FyqF0IbHZZSoAFe/0RFJtOYk=";
-+      vendorHash = "sha256-XYXIj+7xe33hCYM6Z9tqGSgr/P0LVlaPNf3T0PrxU7I=";
- 
-       nativeBuildInputs = lib.optionals stdenv.isDarwin [
-         # Recent versions of macOS seem to require binaries to be signed when
+  5 packages built:
+
+- home-assistant-component-tests.airzone_cloud
+- python310Packages.aioairzone-cloud
+- python310Packages.aioairzone-cloud.dist
+- python311Packages.aioairzone-cloud
+- python311Packages.aioairzone-cloud.dist

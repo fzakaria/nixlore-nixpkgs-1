@@ -1,31 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.mirrorFunctionArgs: init
-Date: Mon, 06 Nov 2023 23:13:47 +0000
-Message-ID: <265710.rc1384159876@nixpkgs.nixlore.dev>
-In-Reply-To: <265710.patch.a16319908e7b@nixpkgs.nixlore.dev>
-References: <265710@nixpkgs.nixlore.dev> <265710.patch.a16319908e7b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.licenses.parity70: mark non-free
+Date: Mon, 06 Nov 2023 23:13:48 +0000
+Message-ID: <265873.c1797011813@nixpkgs.nixlore.dev>
+In-Reply-To: <265873@nixpkgs.nixlore.dev>
+References: <265873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265710#discussion_r1384159876
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265873#issuecomment-1797011813
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/trivial.nix b/lib/trivial.nix
-> @@ -448,6 +448,39 @@ rec {
->    isFunction = f: builtins.isFunction f ||
->      (f ? __functor && isFunction (f.__functor f));
->  
-> +  /* Copy the function arguments (__functionArgs) of the first function
-> +     onto the second function.
+I've updated the PR to explicitly mark it as redistributable.
 
-```suggestion
-  /*
-    `copyFunctionArgs f g` creates a new function `g'` with the same behavior as `g` (`g' x == g x`)
-    but its function arguments mirroring `f` (`lib.functionArgs g' == lib.functionArgs f`).
-```
-
-Since:
-- We aren't changing the passed in function, we're creating a new one
-- We shouldn't talk about internals (`__functionArgs`)
+I've never known us to intentionally mark a license as free that violates the DFSG before, and I really think we should avoid setting that precedent.  Debian gives a lot of time and attention to their license reviews, and we generally don't.  Do we really want to take on that task for ourselves, rather than deferring it to the experts?

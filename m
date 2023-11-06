@@ -1,42 +1,23 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pb: 0.1.0 -> 0.2.0
-Date: Mon, 06 Nov 2023 08:05:11 +0000
-Message-ID: <265813.patch.ffe3a8533b37@nixpkgs.nixlore.dev>
-In-Reply-To: <265813@nixpkgs.nixlore.dev>
-References: <265813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pysml: 0.1.0 -> 0.1.1
+Date: Mon, 06 Nov 2023 08:05:28 +0000
+Message-ID: <265811.c1794268026@nixpkgs.nixlore.dev>
+In-Reply-To: <265811@nixpkgs.nixlore.dev>
+References: <265811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265813/commits/ffe3a8533b377af3dc58dad84557919c277d66c7
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265811#issuecomment-1794268026
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/pb/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 265811` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/pb/default.nix b/pkgs/tools/misc/pb/default.nix
-index 84e92b79088b..dfe4d7e291af 100644
---- a/pkgs/tools/misc/pb/default.nix
-+++ b/pkgs/tools/misc/pb/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "pb";
--  version = "0.1.0";
-+  version = "0.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "parseablehq";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-MCWDCFW37OTy6Hd9pVem+gwKGdZ7htIXFbdUciqAjU8=";
-+    hash = "sha256-jnMGBwwsQJnbvTTLxhpwORQ5m8xZxLA0PQVhW/MjMto=";
-   };
- 
--  vendorHash = "sha256-WDBjAAaeKeMJOwX8w9PLq9Y8IX2o5yzH2o+MNFSgYc4=";
-+  vendorHash = "sha256-jC3P0b8fLZbL1hyWTnA/w3Uk4uqWSxpWDs6nQv55/0c=";
- 
-   ldflags = [
-     "-s"
+  5 packages built:
+
+- home-assistant-component-tests.edl21
+- python310Packages.pysml
+- python310Packages.pysml.dist
+- python311Packages.pysml
+- python311Packages.pysml.dist

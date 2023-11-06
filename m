@@ -1,40 +1,68 @@
-From: "pacien" <pacien.trangirard@pacien.net>
+From: "JonBoyleCoding" <JonBoyleCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fishPlugins.fzf-fish: 10.0 -> 10.1
-Date: Mon, 06 Nov 2023 17:04:07 +0000
-Message-ID: <265882.patch.3f8dbecdd0f2@nixpkgs.nixlore.dev>
-In-Reply-To: <265882@nixpkgs.nixlore.dev>
-References: <265882@nixpkgs.nixlore.dev>
+Subject: pdm 2.10.0 nixpkgs-unstable: permission denied error on `pdm init`
+Date: Mon, 06 Nov 2023 17:07:30 +0000
+Message-ID: <265883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265882/commits/3f8dbecdd0f2627e0fd1a04ed16efc2e5cc981c7
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265883
+X-GitHub-Login: JonBoyleCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/PatrickF1/fzf.fish/compare/v10.0...v10.1
-Changelog: https://github.com/PatrickF1/fzf.fish/releases/tag/v10.1
----
- pkgs/shells/fish/plugins/fzf-fish.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+When running `pdm init` from `pdm 2.10.0` for creating a new package, the following `permission denied` error occurs. This does not happen with `pdm 2.6.1` currently in `nixpkgs-23.05`.
 
-diff --git a/pkgs/shells/fish/plugins/fzf-fish.nix b/pkgs/shells/fish/plugins/fzf-fish.nix
-index 073ae04952ec..52c4725114fa 100644
---- a/pkgs/shells/fish/plugins/fzf-fish.nix
-+++ b/pkgs/shells/fish/plugins/fzf-fish.nix
-@@ -5,13 +5,13 @@ let
- in
- buildFishPlugin rec {
-   pname = "fzf.fish";
--  version = "10.0";
-+  version = "10.1";
- 
-   src = fetchFromGitHub {
-     owner = "PatrickF1";
-     repo = "fzf.fish";
-     rev = "v${version}";
--    hash = "sha256-CqRSkwNqI/vdxPKrShBykh+eHQq9QIiItD6jWdZ/DSM=";
-+    hash = "sha256-ivXa1S/HrXFzESsV0d9zIwQiuCOYNpa1tUrvA/b15yY=";
-   };
- 
-   nativeCheckInputs = [ fzf fd unixtools.script procps ];
+![image](https://github.com/NixOS/nixpkgs/assets/630329/7e032753-bd66-4569-96cb-21c7d0727e05)
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Use the following flake to get current unstable branch of `pdm 2.10.0` with `python311`
+```
+{
+	inputs = {
+		nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+		flake-utils.url = "github:numtide/flake-utils";
+	};
+
+	outputs = {nixpkgs, flake-utils, ...} :
+		flake-utils.lib.eachSystem [ "x86_64-linux" "aarch64-darwin" ] (system:
+			let
+				pkgs = import nixpkgs { config.allowUnfree = true; inherit system; };
+			in {
+			devShells.default = pkgs.mkShell {
+				inherit system;
+				buildInputs = with pkgs; [ python311 pdm ];
+			};
+		});
+}
+```
+2. Run `nix develop` to create the shell
+3. Run `pdm init` and use defaults - other than specifying that the library is installable.
+
+
+
+### Expected behavior
+Process should complete without error.
+
+
+### Notify maintainers
+
+@cpcloud @natsukium 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.57, NixOS, 23.05 (Stoat), 23.05.4335.898cb2064b6e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.5`
+ - channels(root): `"nixos-23.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/265883

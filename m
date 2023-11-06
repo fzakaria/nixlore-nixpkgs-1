@@ -1,46 +1,65 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] gns3-gui,gns3-server: 2.2.43 -> 2.2.44.1
-Date: Mon, 06 Nov 2023 21:34:39 +0000
-Message-ID: <265931@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] gns3-server: 2.2.43 -> 2.2.441
+Date: Mon, 06 Nov 2023 21:34:40 +0000
+Message-ID: <265931.patch.6b1d5cdde1b9@nixpkgs.nixlore.dev>
+In-Reply-To: <265931@nixpkgs.nixlore.dev>
+References: <265931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265931/commits/6b1d5cdde1b98a4c3409f1529d6d55b33540d7f2
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- gns3-server: 2.2.43 -> 2.2.44
-- gns3-server: add meta.mainProgram
-- gns3-server: add passthru.tests.version
-- gns3-gui: 2.2.43 -> 2.2.44
-- gns3-gui: add passthru.tests.version
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/GNS3/gns3-server/releases/v2.2.44
+https://github.com/GNS3/gns3-server/releases/v2.2.44.1
+https://github.com/GNS3/gns3-server/compare/v2.2.43...v2.2.44.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265931
-base-commit: 023b99e916150bf68483d97be72ec03bdc8a9ac7
+ pkgs/applications/networking/gns3/default.nix | 8 ++++----
+ pkgs/applications/networking/gns3/server.nix  | 3 ++-
+ 2 files changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/gns3/default.nix b/pkgs/applications/networking/gns3/default.nix
+index bd1b74fe4a74..e01f090df343 100644
+--- a/pkgs/applications/networking/gns3/default.nix
++++ b/pkgs/applications/networking/gns3/default.nix
+@@ -24,13 +24,13 @@ in {
+ 
+   serverStable = mkServer {
+     channel = "stable";
+-    version = "2.2.43";
+-    hash = "sha256-xWt2qzeqBtt86Wv3dYl4GXkfjr+7WAKn5HdDeUzOQd8=";
++    version = "2.2.44.1";
++    hash = "sha256-YtYXTEZj5009L8OU7jdhegYu5Xll3jZAW6NJFWOvxHQ=";
+   };
+ 
+   serverPreview = mkServer {
+     channel = "stable";
+-    version = "2.2.43";
+-    hash = "sha256-xWt2qzeqBtt86Wv3dYl4GXkfjr+7WAKn5HdDeUzOQd8=";
++    version = "2.2.44.1";
++    hash = "sha256-YtYXTEZj5009L8OU7jdhegYu5Xll3jZAW6NJFWOvxHQ=";
+   };
+ }
+diff --git a/pkgs/applications/networking/gns3/server.nix b/pkgs/applications/networking/gns3/server.nix
+index 48d48de83b2a..8075402c095b 100644
+--- a/pkgs/applications/networking/gns3/server.nix
++++ b/pkgs/applications/networking/gns3/server.nix
+@@ -32,7 +32,6 @@ python3.pkgs.buildPythonApplication {
+     aiohttp-cors
+     async-generator
+     distro
+-    importlib-resources
+     jinja2
+     jsonschema
+     multidict
+@@ -45,6 +44,8 @@ python3.pkgs.buildPythonApplication {
+     truststore
+     yarl
+     zipstream
++  ] ++ lib.optionals (pythonOlder "3.9") [
++    importlib-resources
+   ];
+ 
+   postInstall = lib.optionalString (!stdenv.hostPlatform.isWindows) ''

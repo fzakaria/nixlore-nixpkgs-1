@@ -1,65 +1,40 @@
-From: "Rob" <86313040+robert-manchester@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.gphoto2: fix setuptools.__version__ build breakage
-Date: Mon, 06 Nov 2023 07:50:34 +0000
-Message-ID: <265801.patch.7ce9c2203d55@nixpkgs.nixlore.dev>
-In-Reply-To: <265801@nixpkgs.nixlore.dev>
-References: <265801@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.publicsuffixlist: 0.10.0.20231104 -> 0.10.0.20231105
+Date: Mon, 06 Nov 2023 07:51:33 +0000
+Message-ID: <265802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265801/commits/7ce9c2203d5552b1aa7d56930eb85af06447e3d4
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265802
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-setuptools.__version__ = '68.2.2.post0'
-setup.py fails with a parse error when trying to convert 'post0' to an
-int. patch the code so it only will convert the first to values returned
-by split('.')
----
- .../python-modules/gphoto2/default.nix        | 19 ++++++++++++++++---
- 1 file changed, 16 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/gphoto2/default.nix b/pkgs/development/python-modules/gphoto2/default.nix
-index a9c49b57063d..9d5f406429f4 100644
---- a/pkgs/development/python-modules/gphoto2/default.nix
-+++ b/pkgs/development/python-modules/gphoto2/default.nix
-@@ -1,22 +1,35 @@
--{ lib, fetchPypi, buildPythonPackage
-+{ lib, fetchPypi, fetchpatch, buildPythonPackage
- , pkg-config
--, libgphoto2 }:
-+, libgphoto2
-+, setuptools
-+, toml
-+}:
- 
- buildPythonPackage rec {
-   pname = "gphoto2";
-   version = "2.5.0";
-+  pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-l9B6PEIGf8rkUlYApOytW2s9OhgcxMHVlDgfQR5ZnoA=";
-   };
- 
--  nativeBuildInputs = [ pkg-config ];
-+  # only convert first 2 values from setuptools_version to ints to avoid
-+  # parse errors if last value is a string.
-+  patches = fetchpatch {
-+    url = "https://github.com/jim-easterbrook/python-gphoto2/commit/d388971b63fea831eb986d2212d4828c6c553235.patch";
-+    hash = "sha256-EXtXlhBx2jCKtMl7HmN87liqiHVAFSeXr11y830AlpY=";
-+  };
-+
-+  nativeBuildInputs = [ pkg-config setuptools toml ];
- 
-   buildInputs = [ libgphoto2 ];
- 
-   doCheck = false; # No tests available
- 
-+  pythonImportsCheck = [ "gphoto2" ];
-+
-   meta = with lib; {
-     description = "Python interface to libgphoto2";
-     homepage = "https://github.com/jim-easterbrook/python-gphoto2";
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265802
+base-commit: 301a784da0f4c06b60d9319cd7c3ada608d17149

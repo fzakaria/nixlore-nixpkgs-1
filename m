@@ -1,13 +1,13 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] treewide: deprecate pythonForBuild, replace with pythonOnBuildForHost
-Date: Mon, 06 Nov 2023 02:32:29 +0000
-Message-ID: <265764.rc1382728390@nixpkgs.nixlore.dev>
+Date: Mon, 06 Nov 2023 02:33:36 +0000
+Message-ID: <265764.rc1382728928@nixpkgs.nixlore.dev>
 In-Reply-To: <265764.rc1382727673@nixpkgs.nixlore.dev>
 References: <265764@nixpkgs.nixlore.dev> <265764.rc1382727673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265764#discussion_r1382728390
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265764#discussion_r1382728928
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,6 @@ Content-Transfer-Encoding: 8bit
 > -    pythonForBuild = pythonOnBuildForHost_overridden;
 > +    pythonForBuild =
 
-Only used in ~66 places https://github.com/search?q=%2Fpython3.pythonForBuild%2F%20lang%3Anix%20NOT%20is%3Afork&type=code
+> Only used in ~66 places https://github.com/search?q=%2Fpython3.pythonForBuild%2F%20lang%3Anix%20NOT%20is%3Afork&type=code
+
+There are a few more uses that aren't caught by that search string (like `inherit (python3) pythonForBuild`).  This PR should fix all of them.

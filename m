@@ -1,42 +1,84 @@
-From: "srounce" <srounce@users.noreply.github.com>
+From: "Samuel Rounce" <me@samuelrounce.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tftui: init at v0.8
-Date: Mon, 06 Nov 2023 12:33:52 +0000
-Message-ID: <265844@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tftui: init at v0.8
+Date: Mon, 06 Nov 2023 12:33:53 +0000
+Message-ID: <265844.patch.88fe28623d43@nixpkgs.nixlore.dev>
+In-Reply-To: <265844@nixpkgs.nixlore.dev>
+References: <265844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265844/commits/88fe28623d43f5ee28fe6e5542e4ae3833966bdb
 X-GitHub-Login: srounce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Added `tftui` package.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265844
-base-commit: 8ab2f09522d5aefabf1100b3f59a3bde628cb2b4
+ .../networking/cluster/tftui/default.nix      | 47 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/applications/networking/cluster/tftui/default.nix
+
+diff --git a/pkgs/applications/networking/cluster/tftui/default.nix b/pkgs/applications/networking/cluster/tftui/default.nix
+new file mode 100644
+index 000000000000..59481bf513d2
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/tftui/default.nix
+@@ -0,0 +1,47 @@
++{ lib
++, python3
++, fetchFromGitHub
++}:
++
++let
++  version = "0.8";
++  tag = "v${version}";
++in
++python3.pkgs.buildPythonApplication rec {
++  inherit version;
++  pname = "tftui";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "idoavrah";
++    repo = "terraform-tui";
++    rev = "refs/tags/${tag}";
++    hash = "sha256-C4P4pmsavktAUnS4tqAnJHF8hz5AoUk/TDPt27eoagw=";
++  };
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace "version = \"x.x.x\"" "version = \"${version}\""
++  '';
++
++  nativeBuildInputs = with python3.pkgs; [
++    setuptools
++    wheel
++  ];
++
++  propagatedBuildInputs = with python3.pkgs; [
++    posthog
++    requests
++    textual
++  ];
++
++  meta = with lib; {
++    description = "TFTUI is a powerful textual GUI that empowers users to effortlessly view and interact with their Terraform state.";
++    homepage = "https://github.com/idoavrah/terraform-tui";
++    changelog = "https://github.com/idoavrah/terraform-tui/releases/tag/${tag}";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ srounce ];
++    mainProgram = "tftui";
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d0ee6eccca40..b725dacaebdb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -42105,4 +42105,6 @@ with pkgs;
+   code-maat = callPackage ../development/tools/code-maat {};
+ 
+   mdhtml = callPackage ../tools/text/mdhtml { };
++
++  tftui = callPackage ../applications/networking/cluster/tftui { };
+ }

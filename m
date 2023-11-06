@@ -1,43 +1,29 @@
-From: "figsoda" <figsoda@pm.me>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kbt: 1.2.3 -> 2.0.6
-Date: Mon, 06 Nov 2023 19:56:56 +0000
-Message-ID: <265912.patch.bf61ad02150a@nixpkgs.nixlore.dev>
-In-Reply-To: <265912@nixpkgs.nixlore.dev>
-References: <265912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Bitwarden directory connector: init
+Date: Mon, 06 Nov 2023 19:57:26 +0000
+Message-ID: <265783.rc1383903213@nixpkgs.nixlore.dev>
+In-Reply-To: <265783.r1716125323@nixpkgs.nixlore.dev>
+References: <265783@nixpkgs.nixlore.dev> <265783.r1716125323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265912/commits/bf61ad02150aa5d27fc9794da03b7b1494463ea9
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265783#discussion_r1383903213
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bloznelis/kbt/compare/1.2.3...2.0.6
----
- pkgs/applications/misc/kbt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/security/bitwarden-directory-connector.nix b/nixos/modules/services/security/bitwarden-directory-connector.nix
+> @@ -0,0 +1,339 @@
+> [...]
+> +        default = false;
+> +        description =
+> +          lib.mdDoc "Remove and re-add users/groups, See https://bitwarden.com/help/user-group-filters/#overwriting-syncs for more details.";
+> +      };
+> +      largeImport = mkOption {
+> +        type = types.bool;
+> +        default = false;
+> +        description = lib.mdDoc "Enable if you ar syncing more than 2000 users/groups.";
 
-diff --git a/pkgs/applications/misc/kbt/default.nix b/pkgs/applications/misc/kbt/default.nix
-index 7e28366b94cc..0876bf6c15ef 100644
---- a/pkgs/applications/misc/kbt/default.nix
-+++ b/pkgs/applications/misc/kbt/default.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "kbt";
--  version = "1.2.3";
-+  version = "2.0.6";
- 
-   src = fetchFromGitHub {
-     owner = "bloznelis";
-     repo = "kbt";
-     rev = version;
--    hash = "sha256-AhMl8UuSVKLiIj+EnnmJX8iURjytLByDRLqDkgHGBr0=";
-+    hash = "sha256-G5/Sb/suTUkpR6OGlOawLVGLTthcrp78Y+5mxlndfA4=";
-   };
- 
--  cargoHash = "sha256-pgdI+BoYrdSdQpVN0pH4QMcNAKbjbnrUbAmMpmtfd2s=";
-+  cargoHash = "sha256-7P93mttZ9W76lpGPKN33cgr4nEaHRlDQWov+TUbDHkM=";
- 
-   nativeBuildInputs = lib.optionals stdenv.isLinux [
-     pkg-config
+```suggestion
+        description = lib.mdDoc "Enable if you are syncing more than 2000 users/groups.";
+```

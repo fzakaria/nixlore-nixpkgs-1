@@ -1,41 +1,60 @@
-From: "honnip" <honnip@users.noreply.github.com>
+From: "honnip" <me@honnip.page>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pretendard: 1.3.8 -> 1.3.9
-Date: Mon, 06 Nov 2023 06:47:02 +0000
-Message-ID: <265786@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pretendard: 1.3.8 -> 1.3.9
+Date: Mon, 06 Nov 2023 06:47:03 +0000
+Message-ID: <265786.patch.f6489b77dbc9@nixpkgs.nixlore.dev>
+In-Reply-To: <265786@nixpkgs.nixlore.dev>
+References: <265786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265786/commits/f6489b77dbc9160926c73875570990b83a7ed880
 X-GitHub-Login: honnip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-bump to [1.3.9](https://github.com/orioncactus/pretendard/releases/tag/v1.3.9)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265786
-base-commit: ef0fa8ffdc5df9cc797e7d0e45810b7f02635114
+ pkgs/data/fonts/pretendard/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/data/fonts/pretendard/default.nix b/pkgs/data/fonts/pretendard/default.nix
+index 8c4cbd103735..9f62ad8dd4e5 100644
+--- a/pkgs/data/fonts/pretendard/default.nix
++++ b/pkgs/data/fonts/pretendard/default.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenvNoCC, fetchzip }:
+ 
+ let
+-  version = "1.3.8";
++  version = "1.3.9";
+ 
+   mkPretendard = { pname, typeface, hash }:
+     stdenvNoCC.mkDerivation {
+@@ -35,24 +35,24 @@ in
+   pretendard = mkPretendard {
+     pname = "pretendard";
+     typeface = "Pretendard";
+-    hash = "sha256-Re4Td9uA8Qn/xv39Bo9i3gShYWQ1mRX44Vyx7/i4xwI=";
++    hash = "sha256-n7RQApffpL/8ojHcZbdxyanl9Tlc8HP8kxLFBdArUfY=";
+   };
+ 
+   pretendard-gov = mkPretendard {
+     pname = "pretendard-gov";
+     typeface = "PretendardGOV";
+-    hash = "sha256-GQv/Ia91QgXZwFX+WdE7aRFUJFWhCMLFY86gu4Ii2w8=";
++    hash = "sha256-qoDUBOmrk6WPKQgnapThfKC01xWup+HN82hcoIjEe0M=";
+   };
+ 
+   pretendard-jp = mkPretendard {
+     pname = "pretendard-jp";
+     typeface = "PretendardJP";
+-    hash = "sha256-7OLInF1XUQxyHyb9a0zyfCLZrdcxMTM2QeBe3lwLJ0A=";
++    hash = "sha256-1nTk1LPoRSfSDgDuGWkcs6RRIY4ZOqDBPMsxezMos6Q=";
+   };
+ 
+   pretendard-std = mkPretendard {
+     pname = "pretendard-std";
+     typeface = "PretendardStd";
+-    hash = "sha256-DCR6KUAblVjhapqMn2p0nzndEJm4OCawGV3nAWZvSBs=";
++    hash = "sha256-gkYqqxSICmSIrBuPRzBaOlGGM/rJU1z7FiFvu9RhK5s=";
+   };
+ }

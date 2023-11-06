@@ -1,21 +1,25 @@
-From: "mattmelling" <mattmelling@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: js8call: hamlib issues
-Date: Mon, 06 Nov 2023 00:31:39 +0000
-Message-ID: <265747.c1793904432@nixpkgs.nixlore.dev>
-In-Reply-To: <265747@nixpkgs.nixlore.dev>
-References: <265747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pygls: 1.1.1 -> 1.1.2
+Date: Mon, 06 Nov 2023 00:33:15 +0000
+Message-ID: <265717.rc1382685568@nixpkgs.nixlore.dev>
+In-Reply-To: <265717.rc1382685075@nixpkgs.nixlore.dev>
+References: <265717@nixpkgs.nixlore.dev> <265717.rc1382685075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265747#issuecomment-1793904432
-X-GitHub-Login: mattmelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265717#discussion_r1382685568
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not sure that's entirely accurate... doesn't the source fetch the latest source from git for hamlib, and the hamlib-wsjtx patches they apply as well?
+> diff --git a/pkgs/development/python-modules/pygls/default.nix b/pkgs/development/python-modules/pygls/default.nix
+> @@ -49,9 +49,9 @@ buildPythonPackage rec {
+>    pythonImportsCheck = [ "pygls" ];
+>  
+>    meta = with lib; {
+> -    changelog = "https://github.com/openlawlibrary/pygls/blob/${src.rev}/CHANGELOG.md";
+>      description = "Pythonic generic implementation of the Language Server Protocol";
+>      homepage = "https://github.com/openlawlibrary/pygls";
+> +    changelog = "https://github.com/openlawlibrary/pygls/blob/v${src.rev}/CHANGELOG.md";
 
-You are correct, I was thinking in terms of swapping `hamlib` for `hamlib_4` in the `buildInputs` which does not work.
-
-The WSJT-X uses a super tarball which contains the hamlib fork source. It might be worth extracting the hamlib fork to another package that could be shared between WSJT-X and js8call.
-
-Any thoughts @lasandell, @numinit ?
+oops, thanks for catching that!!

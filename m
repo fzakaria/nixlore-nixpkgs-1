@@ -1,19 +1,19 @@
-From: "olebedev" <olebedev@users.noreply.github.com>
+From: "C0D3-M4513R" <C0D3-M4513R@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: use bash with fallback $PATH consisting of basic shell utils
-Date: Mon, 06 Nov 2023 04:08:20 +0000
-Message-ID: <265041.r1714233653@nixpkgs.nixlore.dev>
-In-Reply-To: <265041@nixpkgs.nixlore.dev>
-References: <265041@nixpkgs.nixlore.dev>
+Subject: Re: Wierd flake behaviour
+Date: Mon, 06 Nov 2023 09:14:19 +0000
+Message-ID: <264854.c1794378028@nixpkgs.nixlore.dev>
+In-Reply-To: <264854@nixpkgs.nixlore.dev>
+References: <264854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265041#pullrequestreview-1714233653
-X-GitHub-Login: olebedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264854#issuecomment-1794378028
+X-GitHub-Login: C0D3-M4513R
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I fixed the first thing.
+It works when removing lanzaboote or removing all previous system generations.
+After that it just continued to work.
 
-LGTM 👍
-
-Reviewed-by: olebedev <olebedev@users.noreply.github.com>
+I still think the behavior should be fixed though.

@@ -1,43 +1,37 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pyoverkiz: 1.12.1 -> 1.12.2
-Date: Mon, 06 Nov 2023 07:53:37 +0000
-Message-ID: <265807.patch.c14537f6b34e@nixpkgs.nixlore.dev>
-In-Reply-To: <265807@nixpkgs.nixlore.dev>
-References: <265807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.ical: 5.1.1 -> 6.1.0
+Date: Mon, 06 Nov 2023 07:53:45 +0000
+Message-ID: <265796.c1794252991@nixpkgs.nixlore.dev>
+In-Reply-To: <265796@nixpkgs.nixlore.dev>
+References: <265796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265807/commits/c14537f6b34e67eeef6c707ed4fa4740ceb140c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265796#issuecomment-1794252991
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/iMicknl/python-overkiz-api/compare/refs/tags/v1.12.1...v1.12.2
+Result of `nixpkgs-review pr 265796` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/iMicknl/python-overkiz-api/releases/tag/v1.12.2
----
- pkgs/development/python-modules/pyoverkiz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  5 packages failed to build:
 
-diff --git a/pkgs/development/python-modules/pyoverkiz/default.nix b/pkgs/development/python-modules/pyoverkiz/default.nix
-index c9d4922501e3..facbdbc1bb83 100644
---- a/pkgs/development/python-modules/pyoverkiz/default.nix
-+++ b/pkgs/development/python-modules/pyoverkiz/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyoverkiz";
--  version = "1.12.1";
-+  version = "1.12.2";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "iMicknl";
-     repo = "python-overkiz-api";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-PmdCFeKk2Lz9sKDKcRqNkItpASIaFs9hvGvA1gE1c0E=";
-+    hash = "sha256-TmdiUca87ViuBHB3ZvD3kv1VjKSmYx1G78Uowf3/w5Q=";
-   };
- 
-   postPatch = ''
+- home-assistant-component-tests.google
+- python310Packages.gcal-sync
+- python310Packages.gcal-sync.dist
+- python311Packages.gcal-sync
+- python311Packages.gcal-sync.dist
+
+  11 packages built:
+
+- home-assistant-component-tests.local_calendar
+- home-assistant-component-tests.local_todo
+- home-assistant-component-tests.rainbird
+- python310Packages.ical
+- python310Packages.ical.dist
+- python310Packages.pyrainbird
+- python310Packages.pyrainbird.dist
+- python311Packages.ical
+- python311Packages.ical.dist
+- python311Packages.pyrainbird
+- python311Packages.pyrainbird.dist

@@ -1,44 +1,33 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python311Packages.mhcflurry: drop hack for vestigial np-utils dependency
-Date: Mon, 06 Nov 2023 20:04:14 +0000
-Message-ID: <265915.patch.a4e9c701427f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python311Packages.mhcflurry: re-enable fixed tests
+Date: Mon, 06 Nov 2023 20:04:15 +0000
+Message-ID: <265915.patch.9e3a70c69537@nixpkgs.nixlore.dev>
 In-Reply-To: <265915@nixpkgs.nixlore.dev>
 References: <265915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265915/commits/a4e9c701427f5de76c103b78a6c464028a0f988d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265915/commits/9e3a70c695378873e9defaa744526cd2a9383cb5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mhcflurry/default.nix | 8 --------
- 1 file changed, 8 deletions(-)
+ pkgs/development/python-modules/mhcflurry/default.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mhcflurry/default.nix b/pkgs/development/python-modules/mhcflurry/default.nix
-index a83195d51686..9c2892719418 100644
+index 9c2892719418..2b2a7c9fcabb 100644
 --- a/pkgs/development/python-modules/mhcflurry/default.nix
 +++ b/pkgs/development/python-modules/mhcflurry/default.nix
-@@ -7,7 +7,6 @@
- , nose
- , pandas
- , pytestCheckHook
--, pythonRelaxDepsHook
- , pyyaml
- , scikit-learn
- , tensorflow
-@@ -26,13 +25,6 @@ buildPythonPackage rec {
-     hash = "sha256-VyPHcNlZYgNJZb2UBFX55x+nE0GnHixkcsiTNjDCju0=";
-   };
+@@ -67,10 +67,6 @@ buildPythonPackage rec {
+     "test_run_serial"
+     "test_speed_allele_specific"
+     "test_speed_pan_allele"
+-
+-    # See https://github.com/openvax/mhcflurry/issues/217
+-    "test_more"
+-    "test_small"
+   ];
  
--  nativeBuildInputs = [ pythonRelaxDepsHook ];
--
--  pythonRemoveDeps = [
--    # See https://github.com/openvax/mhcflurry/issues/216.
--    "np-utils"
--  ];
--
-   # keras and tensorflow are not in the official setup.py requirements but are required for the CLI utilities to run.
-   propagatedBuildInputs = [
-     appdirs
+   disabledTestPaths = [

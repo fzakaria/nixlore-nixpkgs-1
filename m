@@ -1,46 +1,68 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] govulncheck: fix version information
-Date: Mon, 06 Nov 2023 15:01:46 +0000
-Message-ID: <265863@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] govulncheck: fix version information
+Date: Mon, 06 Nov 2023 15:01:47 +0000
+Message-ID: <265863.patch.b66dea4711ab@nixpkgs.nixlore.dev>
+In-Reply-To: <265863@nixpkgs.nixlore.dev>
+References: <265863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265863/commits/b66dea4711ab7dcb6352aae09e292bfa993015de
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-now it looks like:
-```
-Using go1.21.3 and govulncheck@1.0.1 with vulnerability data from https://vuln.go.dev (last modified 2023-11-02 22:04:24 +0000 UTC).
-```
-instead of displaying ``govulncheck@0.0.0``
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265863
-base-commit: a19e84717c3ea0a0d8c646e5ee351aea3bedd609
+ pkgs/tools/security/govulncheck/default.nix   |  9 +++++++++
+ pkgs/tools/security/govulncheck/version.patch | 15 +++++++++++++++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/tools/security/govulncheck/version.patch
+
+diff --git a/pkgs/tools/security/govulncheck/default.nix b/pkgs/tools/security/govulncheck/default.nix
+index 61249d354df1..1b7ee6cf015d 100644
+--- a/pkgs/tools/security/govulncheck/default.nix
++++ b/pkgs/tools/security/govulncheck/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildGoModule
+ , fetchFromGitHub
++, substituteAll
+ }:
+ 
+ buildGoModule rec {
+@@ -14,6 +15,14 @@ buildGoModule rec {
+     hash = "sha256-cewQ03dK/k3mXevE09M01Yox/3ZWP6IrG0H4QsZMzy8=";
+   };
+ 
++  patches = [
++    # patch in version information
++    (substituteAll {
++      src = ./version.patch;
++      inherit version;
++    })
++  ];
++
+   vendorHash = "sha256-r9XshbgVA5rppJF46SFYPad344ZHMLWTHTnL6vbIFH8=";
+ 
+   subPackages = [
+diff --git a/pkgs/tools/security/govulncheck/version.patch b/pkgs/tools/security/govulncheck/version.patch
+new file mode 100644
+index 000000000000..2a79276fa15a
+--- /dev/null
++++ b/pkgs/tools/security/govulncheck/version.patch
+@@ -0,0 +1,15 @@
++diff --git a/internal/scan/run.go b/internal/scan/run.go
++index fa7fe37..216ca43 100644
++--- a/internal/scan/run.go
+++++ b/internal/scan/run.go
++@@ -99,8 +99,8 @@ func scannerVersion(cfg *config, bi *debug.BuildInfo) {
++ 	if bi.Path != "" {
++ 		cfg.ScannerName = path.Base(bi.Path)
++ 	}
++-	if bi.Main.Version != "" && bi.Main.Version != "(devel)" {
++-		cfg.ScannerVersion = bi.Main.Version
+++	if true {
+++		cfg.ScannerVersion = "@version@"
++ 		return
++ 	}
++ 

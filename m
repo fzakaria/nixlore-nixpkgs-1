@@ -1,62 +1,103 @@
-From: "Anthony Roussel" <anthony@roussel.dev>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] awscli2: use installShellFiles & build ac.index only once
-Date: Mon, 06 Nov 2023 22:48:23 +0000
-Message-ID: <265949.patch.9f668dc7c693@nixpkgs.nixlore.dev>
-In-Reply-To: <265949@nixpkgs.nixlore.dev>
-References: <265949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.kombu: 5.3.2 -> 5.3.3
+Date: Mon, 06 Nov 2023 22:49:25 +0000
+Message-ID: <265945.c1796982332@nixpkgs.nixlore.dev>
+In-Reply-To: <265945@nixpkgs.nixlore.dev>
+References: <265945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265949/commits/9f668dc7c693cbb3d298859cbed760c8466a456d
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265945#issuecomment-1796982332
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ac.index is now automatically built by backends/pep517.py
----
- pkgs/tools/admin/awscli2/default.nix | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+Result of `nixpkgs-review pr 265945` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/admin/awscli2/default.nix b/pkgs/tools/admin/awscli2/default.nix
-index 3cbf59cedd5a..b59f702701f7 100644
---- a/pkgs/tools/admin/awscli2/default.nix
-+++ b/pkgs/tools/admin/awscli2/default.nix
-@@ -1,8 +1,10 @@
- { lib
-+, stdenv
- , python3
- , groff
- , less
- , fetchFromGitHub
-+, installShellFiles
- , nix-update-script
- , testers
- , awscli2
-@@ -59,6 +61,7 @@ with py.pkgs; buildPythonApplication rec {
-   '';
- 
-   nativeBuildInputs = [
-+    installShellFiles
-     flit-core
-   ];
- 
-@@ -87,15 +90,10 @@ with py.pkgs; buildPythonApplication rec {
-   ];
- 
-   postInstall = ''
--    mkdir -p $out/${python3.sitePackages}/awscli/data
--    ${python3.interpreter} scripts/gen-ac-index --index-location $out/${python3.sitePackages}/awscli/data/ac.index
--
--    mkdir -p $out/share/bash-completion/completions
--    echo "complete -C $out/bin/aws_completer aws" > $out/share/bash-completion/completions/aws
--
--    mkdir -p $out/share/zsh/site-functions
--    mv $out/bin/aws_zsh_completer.sh $out/share/zsh/site-functions
--
-+    installShellCompletion --cmd aws \
-+      --bash <(echo "complete -C $out/bin/aws_completer aws") \
-+      --zsh $out/bin/aws_zsh_completer.sh
-+  '' + lib.optionalString (!stdenv.hostPlatform.isWindows) ''
-     rm $out/bin/aws.cmd
-   '';
- 
+  85 packages built:
+
+- baserow
+- baserow.dist
+- dvc (python311Packages.dvc)
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist (python311Packages.dvc.dist)
+- paperless-ngx
+- python310Packages.celery
+- python310Packages.celery-redbeat
+- python310Packages.celery-redbeat.dist
+- python310Packages.celery-singleton
+- python310Packages.celery-singleton.dist
+- python310Packages.celery.dist
+- python310Packages.django-celery-beat
+- python310Packages.django-celery-beat.dist
+- python310Packages.django-celery-email
+- python310Packages.django-celery-email.dist
+- python310Packages.django-celery-results
+- python310Packages.django-celery-results.dist
+- python310Packages.django-google-analytics-app
+- python310Packages.django-google-analytics-app.dist
+- python310Packages.django-health-check
+- python310Packages.django-health-check.dist
+- python310Packages.django-raster
+- python310Packages.django-raster.dist
+- python310Packages.djmail
+- python310Packages.djmail.dist
+- python310Packages.dvc
+- python310Packages.dvc-task
+- python310Packages.dvc-task.dist
+- python310Packages.dvc.dist
+- python310Packages.dvclive
+- python310Packages.dvclive.dist
+- python310Packages.flower
+- python310Packages.flower.dist
+- python310Packages.kombu
+- python310Packages.kombu.dist
+- python311Packages.celery
+- python311Packages.celery-redbeat
+- python311Packages.celery-redbeat.dist
+- python311Packages.celery-singleton
+- python311Packages.celery-singleton.dist
+- python311Packages.celery.dist
+- python311Packages.django-celery-beat
+- python311Packages.django-celery-beat.dist
+- python311Packages.django-celery-email
+- python311Packages.django-celery-email.dist
+- python311Packages.django-celery-results
+- python311Packages.django-celery-results.dist
+- python311Packages.django-google-analytics-app
+- python311Packages.django-google-analytics-app.dist
+- python311Packages.django-health-check
+- python311Packages.django-health-check.dist
+- python311Packages.django-raster
+- python311Packages.django-raster.dist
+- python311Packages.djmail
+- python311Packages.djmail.dist
+- python311Packages.dvc-task
+- python311Packages.dvc-task.dist
+- python311Packages.dvclive
+- python311Packages.dvclive.dist
+- python311Packages.flower
+- python311Packages.flower.dist
+- python311Packages.kombu
+- python311Packages.kombu.dist
+- sourcehut.buildsrht
+- sourcehut.buildsrht.dist
+- sourcehut.coresrht
+- sourcehut.coresrht.dist
+- sourcehut.gitsrht
+- sourcehut.gitsrht.dist
+- sourcehut.hgsrht
+- sourcehut.hgsrht.dist
+- sourcehut.hubsrht
+- sourcehut.hubsrht.dist
+- sourcehut.listssrht
+- sourcehut.listssrht.dist
+- sourcehut.mansrht
+- sourcehut.mansrht.dist
+- sourcehut.metasrht
+- sourcehut.metasrht.dist
+- sourcehut.pastesrht
+- sourcehut.pastesrht.dist
+- sourcehut.todosrht
+- sourcehut.todosrht.dist

@@ -1,25 +1,41 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.licenses.parity70: mark non-free
-Date: Mon, 06 Nov 2023 23:28:37 +0000
-Message-ID: <265873.c1797025572@nixpkgs.nixlore.dev>
-In-Reply-To: <265873@nixpkgs.nixlore.dev>
-References: <265873@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] impression: 2.1 -> 3.0.1
+Date: Mon, 06 Nov 2023 23:29:17 +0000
+Message-ID: <265957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265873#issuecomment-1797025572
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265957
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do we really want to take on that task for ourselves, rather than deferring it to the experts?
+## Description of changes
+Diff: https://gitlab.com/adhami3310/Impression/-/compare/v2.1...v3.0.1
 
-I agree that is better to stick to widely-accepted standards, however that same standard also states:
+## Things done
 
-> These tests are not the final word either: some other tricky bit of nonfreeness might be invented which is not covered by any of our current tests, or something might fail a test as it is currently worded but still be determined to be free software.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-So, we are currently in an indeterminate state on whether this would be either free or non-free software since Debian hasn't made that determination anyways. :/
-
-Going more directly to the 4 software freedoms as per FSF (if prefered over OSI) I believe Parity does provide the 4 software freedoms both in spirit and as written.
-
-Also disclosure I forgot about: I have developed parity licensed code. (none of which is currently packaged in nixpkgs afaik) but should make that known regardless.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265957
+base-commit: c1681fe35cdd912d2de0dfd6e78886554538e434

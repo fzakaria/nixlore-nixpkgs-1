@@ -1,30 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.mirrorFunctionArgs: init
-Date: Mon, 06 Nov 2023 23:14:54 +0000
-Message-ID: <265710.rc1384160469@nixpkgs.nixlore.dev>
-In-Reply-To: <265710.patch.a16319908e7b@nixpkgs.nixlore.dev>
-References: <265710@nixpkgs.nixlore.dev> <265710.patch.a16319908e7b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] systemd: 254.6 -> 255.2
+Date: Mon, 06 Nov 2023 23:15:44 +0000
+Message-ID: <265951.c1797013649@nixpkgs.nixlore.dev>
+In-Reply-To: <265951@nixpkgs.nixlore.dev>
+References: <265951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265710#discussion_r1384160469
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265951#issuecomment-1797013649
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/trivial.nix b/lib/trivial.nix
-> @@ -448,6 +448,39 @@ rec {
->    isFunction = f: builtins.isFunction f ||
->      (f ? __functor && isFunction (f.__functor f));
-> 
-> +  /* Copy the function arguments (__functionArgs) of the first function
-> +     onto the second function.
-> +
-> +     Type:
-> +       copyFunctionArgs :: ({ <a_i> } -> b) -> (a -> c) -> (({ <a_i> } -> c) & AttrSet)
+My belief is that we have 4-5 systems maintainers around here, it's not the same as chromium.
 
-```suggestion
-       copyFunctionArgs :: (a -> b) -> (a -> c) -> (a -> c)
-```
+systemd is also on the critical path.
 
-The `__functionArgs` and `__functor` stuff is fairly internal, we shouldn't try to document it.
+Also, we have the option to not make this built by Hydra either case.

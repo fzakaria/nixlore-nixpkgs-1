@@ -1,30 +1,45 @@
-From: "dotemup" <dotemup@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: js8call: hamlib issues
-Date: Mon, 06 Nov 2023 03:00:54 +0000
-Message-ID: <265747.c1794011464@nixpkgs.nixlore.dev>
-In-Reply-To: <265747@nixpkgs.nixlore.dev>
-References: <265747@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mitmproxy: 10.1.1 -> 10.1.3
+Date: Mon, 06 Nov 2023 03:02:19 +0000
+Message-ID: <265769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265747#issuecomment-1794011464
-X-GitHub-Login: dotemup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265769
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So doing a little hacking, swapping to use hamlib_4 in the libs/buildInputs the build fails but not for hamlib releated issues.
-The build failed on a qt related item. Added a patch to fix that:
+Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
 
-![image](https://github.com/NixOS/nixpkgs/assets/11077277/a495c1a6-c09b-4606-ae82-0aaa764ab875)
+## Description of changes
+Changelog: https://github.com/mitmproxy/mitmproxy/blob/main/CHANGELOG.md
+Diff: https://github.com/mitmproxy/mitmproxy/compare/10.1.1...10.1.3
 
-Then ran into a "hamlib" related issue but only because the cmake.patch had defined to use hamlib3 caused errors for multiple definitions from this file.
-https://bitbucket.org/widefido/js8call/src/24677a00343c2f3cc53f6762466a4b11893094f8/HamlibTransceiver.hpp#lines-21
+## Things done
+WIP: 3 tests fail
 
-So I removed the definition from the patch:
-`add_definitions (-DJS8_USE_HAMLIB_THREE)`
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Updating that patch with those changes seems to build... something. Haven't had a chance to test it on my ham radio pc only a VM that fails with more QT issues which I hope are just because it's a virtualbox vm.
-
-I think we can probably use hamlib_4 with the right patches to fix the issues from the qt libs and remove the definition that tries to build against hamlib 3.
-
-![image](https://github.com/NixOS/nixpkgs/assets/11077277/dd16f396-1835-43f5-9454-06b5ff18291a)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265769
+base-commit: 0d93ec62e06faec6c52331a8a87bd5721b38ce14

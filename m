@@ -1,47 +1,52 @@
-From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: TeXLive commands make4ht, tex4ebook fail to process images
-Date: Mon, 06 Nov 2023 19:50:35 +0000
-Message-ID: <265880.c1796228408@nixpkgs.nixlore.dev>
-In-Reply-To: <265880@nixpkgs.nixlore.dev>
-References: <265880@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] osu-lazer: 2023.815.0 -> 2023.1026.0
+Date: Mon, 06 Nov 2023 19:50:44 +0000
+Message-ID: <265909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265880#issuecomment-1796228408
-X-GitHub-Login: fedeinthemix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265909
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed I'm on the 20.05 channel. I installed with the following in my NixOS `configuration.nix`
+## Description of changes
+Catch up to osu-lazer-bin's version.
+Changelogs:
+- [2023.908.0](https://github.com/ppy/osu/releases/tag/2023.908.0)
+- [2023.908.1](https://github.com/ppy/osu/releases/tag/2023.908.1)
+- [2023.908.2](https://github.com/ppy/osu/releases/tag/2023.908.2)
+- [2023.913.0](https://github.com/ppy/osu/releases/tag/2023.913.0)
+- [2023.914.0](https://github.com/ppy/osu/releases/tag/2023.914.0)
+- [2023.924.0](https://github.com/ppy/osu/releases/tag/2023.924.0)
+- [2023.924.1](https://github.com/ppy/osu/releases/tag/2023.924.1)
+- [2023.1008.0](https://github.com/ppy/osu/releases/tag/2023.1008.0)
+- [2023.1008.1](https://github.com/ppy/osu/releases/tag/2023.1008.1)
+- [2023.1026.0](https://github.com/ppy/osu/releases/tag/2023.1026.0)
 
-```nix
-...
-environment.systemPackages = with pkgs; [
-...
-    ((texlive.combine {
-      inherit (texlive)  # space separated list of pkgs
-        scheme-medium
-        a4wide
-        comment
-        enumitem
-        fontaxes  # required by svmono
-        footmisc  # required by svmono
-        framed    # required by svmono
-        multirow
-        newtx     # required by svmono
-        ntheorem  # required by svmono
-        pagecolor
-        pdfcolmk
-        pgfplots
-        standalone
-        thmtools
-        type1cm   # required by svmono
-        xstring;  # required by svmono
-      pkgFilter = pkg: lib.elem pkg.tlType [ "run" "bin" "doc" ];
-    }).override (args: { ignoreCollisions = true; }))
-...
-];
-...
-```
+## Things done
 
-`tidy`is not a problem, as you mentioned. It's just `rungs` that causes the problem.  The TeXLive version is `2022-final` (in nixpkgs). I see the following in the store `/nix/store/0nqcf9njvgrw2px60ixj7kld11rb1c09-texlive-20220321-source.tar.xz.drv`.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/265909
+base-commit: a3708ce91cb36b05a57bb900f567ea6d567949bf

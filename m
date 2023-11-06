@@ -1,31 +1,28 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] age: skip flaky plugin test
-Date: Mon, 06 Nov 2023 00:23:24 +0000
-Message-ID: <265753.rc1382683499@nixpkgs.nixlore.dev>
-In-Reply-To: <265753.patch.2e5986a5e5c8@nixpkgs.nixlore.dev>
-References: <265753@nixpkgs.nixlore.dev> <265753.patch.2e5986a5e5c8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pygls: 1.1.1 -> 1.1.2
+Date: Mon, 06 Nov 2023 00:31:02 +0000
+Message-ID: <265717.rc1382685075@nixpkgs.nixlore.dev>
+In-Reply-To: <265717.patch.c53a7c6c0422@nixpkgs.nixlore.dev>
+References: <265717@nixpkgs.nixlore.dev> <265717.patch.c53a7c6c0422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265753#discussion_r1382683499
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265717#discussion_r1382685075
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/age/default.nix b/pkgs/tools/security/age/default.nix
-> @@ -53,6 +53,11 @@ buildGoModule rec {
->      fi
->    '';
+> diff --git a/pkgs/development/python-modules/pygls/default.nix b/pkgs/development/python-modules/pygls/default.nix
+> @@ -49,9 +49,9 @@ buildPythonPackage rec {
+>    pythonImportsCheck = [ "pygls" ];
 >  
-> +  # plugin test is flaky on darwin, see https://github.com/FiloSottile/age/issues/517
-> +  preCheck = lib.optionalString stdenv.isDarwin ''
-> +    buildFlagsArray+=("-skip" "TestScript/plugin")
-> +  '';
+>    meta = with lib; {
+> -    changelog = "https://github.com/openlawlibrary/pygls/blob/${src.rev}/CHANGELOG.md";
+>      description = "Pythonic generic implementation of the Language Server Protocol";
+>      homepage = "https://github.com/openlawlibrary/pygls";
+> +    changelog = "https://github.com/openlawlibrary/pygls/blob/v${src.rev}/CHANGELOG.md";
 
 ```suggestion
-  checkFlags = lib.optionals stdenv.isDarwin [
-    "-skip" "TestScript/plugin"
-  ];
+    changelog = "https://github.com/openlawlibrary/pygls/blob/${src.rev}/CHANGELOG.md";
 ```
-
-i think using [checkFlags](https://github.com/NixOS/nixpkgs/blob/ae52f963b8f098befb9914cc9220c29c93eb845f/pkgs/build-support/go/module.nix#L208) here works.
+`src.rev` already includes the prefix `v`.

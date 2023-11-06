@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Silver-Golden" <Silver-Golden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.manimpango: 0.4.4 -> 0.5.0
-Date: Mon, 06 Nov 2023 18:18:22 +0000
-Message-ID: <265889.patch.31e5f67e1271@nixpkgs.nixlore.dev>
-In-Reply-To: <265889@nixpkgs.nixlore.dev>
-References: <265889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Bitwarden directory connector: init
+Date: Mon, 06 Nov 2023 18:19:08 +0000
+Message-ID: <265783.rc1383772523@nixpkgs.nixlore.dev>
+In-Reply-To: <265783.rc1383763988@nixpkgs.nixlore.dev>
+References: <265783@nixpkgs.nixlore.dev> <265783.rc1383763988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265889/commits/31e5f67e12712811cf15eb98ee810fc6c6bd17d5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265783#discussion_r1383772523
+X-GitHub-Login: Silver-Golden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/manimpango/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/bi/bitwarden-directory-connector/package.nix b/pkgs/by-name/bi/bitwarden-directory-connector/package.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +  buildNpmPackage' rec {
+> +    pname = "bitwarden-directory-connector";
+> +    version = "2023.10.0";
+> +
+> +    src = fetchFromGitHub {
+> +      owner = "bitwarden";
+> +      repo = "directory-connector";
+> +      rev = "b2bc45137013b258bffda2c2703715cb9f6e687f";
 
-diff --git a/pkgs/development/python-modules/manimpango/default.nix b/pkgs/development/python-modules/manimpango/default.nix
-index 4219e9a59431..f07170037fce 100644
---- a/pkgs/development/python-modules/manimpango/default.nix
-+++ b/pkgs/development/python-modules/manimpango/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "manimpango";
--  version = "0.4.4";
-+  version = "0.5.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "ManimCommunity";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-M7Wd4s9q+oNioi4JlcQcKSyLRliGgoMzkiXcIznpR5o=";
-+    hash = "sha256-EBSbvjQyQIXOzvQMbuTwOoV8xSAOYDlCBZ56NLneuQI=";
-   };
- 
-   nativeBuildInputs = [
+This is actually what I had originally, before reading that a hash was preferred, I can switch it back no problem

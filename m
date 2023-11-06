@@ -1,10 +1,12 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scip: 0.3.1 -> 0.3.2
-Date: Mon, 06 Nov 2023 20:10:58 +0000
-Message-ID: <265919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scip: 0.3.1 -> 0.3.2
+Date: Mon, 06 Nov 2023 20:10:59 +0000
+Message-ID: <265919.patch.8b603ef9f973@nixpkgs.nixlore.dev>
+In-Reply-To: <265919@nixpkgs.nixlore.dev>
+References: <265919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265919/commits/8b603ef9f9739c51750721946b99ebed6986ba72
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,32 +15,27 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/sourcegraph/scip/compare/v0.3.1...v0.3.2
 
 Changelog: https://github.com/sourcegraph/scip/blob/v0.3.2/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265919
-base-commit: a3708ce91cb36b05a57bb900f567ea6d567949bf
+ pkgs/development/tools/misc/scip/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/scip/default.nix b/pkgs/development/tools/misc/scip/default.nix
+index 0438e65aede3..d960292641fe 100644
+--- a/pkgs/development/tools/misc/scip/default.nix
++++ b/pkgs/development/tools/misc/scip/default.nix
+@@ -7,13 +7,13 @@
+ 
+ buildGoModule rec {
+   pname = "scip";
+-  version = "0.3.1";
++  version = "0.3.2";
+ 
+   src = fetchFromGitHub {
+     owner = "sourcegraph";
+     repo = "scip";
+     rev = "v${version}";
+-    hash = "sha256-8CH5rIWvCXZGspAyF6c8Qs/gntpfdpPrxrvxW3bZ/ww=";
++    hash = "sha256-lZ3W2Z69P5QQN+PgF9+Apj/uEXWaTS+5QOg17m1mGPU=";
+   };
+ 
+   vendorHash = "sha256-3Tq2cexcxHjaH6WIz2hneE1QeBSGoMINBncKbqxODxQ=";

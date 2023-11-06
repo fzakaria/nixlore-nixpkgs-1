@@ -1,23 +1,29 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dan-smetana" <dan-smetana@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5.qtwebengine: pin clang version to clang 15
-Date: Mon, 06 Nov 2023 00:58:00 +0000
-Message-ID: <265562.rc1382691993@nixpkgs.nixlore.dev>
-In-Reply-To: <265562.rc1382691591@nixpkgs.nixlore.dev>
-References: <265562@nixpkgs.nixlore.dev> <265562.rc1382691591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] JetBrains Runtime Update
+Date: Mon, 06 Nov 2023 01:01:02 +0000
+Message-ID: <265559.rc1382692692@nixpkgs.nixlore.dev>
+In-Reply-To: <265559.rc1382562920@nixpkgs.nixlore.dev>
+References: <265559@nixpkgs.nixlore.dev> <265559.rc1382562920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265562#discussion_r1382691993
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265559#discussion_r1382692692
+X-GitHub-Login: dan-smetana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
-> @@ -288,6 +289,12 @@ let
->        qtwayland = callPackage ../modules/qtwayland.nix {};
->        qtwebchannel = callPackage ../modules/qtwebchannel.nix {};
->        qtwebengine = callPackage ../modules/qtwebengine.nix {
-> +        # The version of Chromium used by Qt WebEngine 5.15.x does not build with clang 16 due to
-> +        # -Wenum-constexpr-conversion errors in v8 and incompatible function pointer conversion
+> diff --git a/pkgs/development/compilers/jetbrains-jdk/default.nix b/pkgs/development/compilers/jetbrains-jdk/default.nix
+> @@ -64,8 +64,8 @@ openjdk17.overrideAttrs (oldAttrs: rec {
+>    buildPhase = ''
+>      runHook preBuild
+>  
+> -    mkdir -p jcef_linux_${arch}/jmods
+> -    cp ${jetbrains.jcef}/* jcef_linux_${arch}/jmods
+> +    mkdir -p jcef_linux_${arch}/
+> +    cp -r ${jetbrains.jcef}/* jcef_linux_${arch}/
 
-Ah, forget it, I saw your comment.
+Isn't reflink auto the default now? 
+
+>   cp and install now default to copy-on-write (COW) if available.
+
+https://lists.gnu.org/archive/html/coreutils/2021-09/msg00113.html

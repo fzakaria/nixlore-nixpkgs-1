@@ -1,75 +1,48 @@
-From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: TeXLive commands make4ht, tex4ebook fail to process images
-Date: Mon, 06 Nov 2023 17:01:05 +0000
-Message-ID: <265880@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] piper-tts, piper-phonemize: 2023.11.6-1
+Date: Mon, 06 Nov 2023 17:02:33 +0000
+Message-ID: <265881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265880
-X-GitHub-Login: fedeinthemix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265881
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I'm trying to produce html and epub files from a LaTeX document with the *ht* tools and it looks like they don't work properly.
-
-Given the following simple input, with a PDF file pic.pdf,
-```latex
-\documentclass[11pt,a4paper,twoside]{article}
-\usepackage{graphicx}
-\begin{document}
-
-\section{Introduction}
-
-Look at this Figure~\ref{fig:pic}
-
-\begin{figure}
-  \centering
-  \includegraphics{pic}
-  \caption{Pic.}
-  \label{fig:pic}
-\end{figure}
-\end{document}
+## Description of changes
 ```
-the commands `make4ht`and `tex4ebook` give the following errors
-```bash
-$ make4ht test.tex "mathjax"
-[STATUS]  make4ht: Conversion started
-[STATUS]  make4ht: Input file: test.tex
-sh: line 1: rungs: command not found
-[STATUS]  make4ht: Conversion finished
+❯ echo 'Welcome to the world of speech synthesis!' | ./result/bin/piper --model ./en_US-ryan-high.onnx --output-raw | aplay -r 22050 -f S16_LE -t raw -
+Playing raw data 'stdin' : Signed 16 bit Little Endian, Rate 22050 Hz, Mono
+[2023-11-06 18:01:27.483] [piper] [info] Loaded voice in 0.241638236 second(s)
+[2023-11-06 18:01:27.483] [piper] [info] Initialized piper
+[2023-11-06 18:01:27.933] [piper] [info] Waiting for audio to finish playing...
+[2023-11-06 18:01:28.059] [piper] [info] Real-time factor: 0.22932896704101563 (infer=0.44730069 sec, audio=1.9504761904761905 sec)
+[2023-11-06 18:01:28.059] [piper] [info] Terminated piper
 ```
-```bash
-$ tex4ebook test.tex mathml
-[STATUS]  tex4ebook: Conversion started
-[STATUS]  tex4ebook: Input file: test.tex
-sh: line 1: rungs: command not found
-[ERROR]   mkutils: File pic-.png doesn't exist
-cp: cannot stat 'pic-.png': No such file or directory
-sh: line 1: tidy: command not found
-[WARNING] exec_epub: tidy command seems missing, you should install it in order
-  to make valid epub file
-[STATUS]  tex4ebook: Conversion finished
-```
-In both cases the output is produced, but the image is missing.
+## Things done
 
-### Notify maintainers
-
-@veprbl @vcunat
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.60, NixOS, 23.05 (Stoat), 23.05.4662.34bdaaf1f0b7`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.6`
- - channels(beffa): `""`
- - channels(root): `"nixos-23.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/265880
+GitHub: https://github.com/NixOS/nixpkgs/pull/265881
+base-commit: 46468d801d2eaadbfabf7be04e59acdde61efb22

@@ -1,19 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] slimserver: fix broken package
-Date: Mon, 06 Nov 2023 23:33:56 +0000
-Message-ID: <265556.c1797032511@nixpkgs.nixlore.dev>
-In-Reply-To: <265556@nixpkgs.nixlore.dev>
-References: <265556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.licenses.parity70: mark non-free
+Date: Mon, 06 Nov 2023 23:34:37 +0000
+Message-ID: <265873.c1797033098@nixpkgs.nixlore.dev>
+In-Reply-To: <265873@nixpkgs.nixlore.dev>
+References: <265873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265556#issuecomment-1797032511
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265873#issuecomment-1797033098
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jecaro I know this rolls back some of the changes on the 8.3 upgrade, but I think this puts us in a better place to support different Perl versions than upstream. We will have to use upstreams vendoring for a few packages, but for the most part slimserver runs fine in the tests using perlPackages. I'm open to your feedback, so if you have serious reservations let me know.
+Another thing we could do would be to remove the license for now.  Nothing in Nixpkgs uses it, and Nixpkgs doesn't have to be an exhaustive list of every license ever invented.
 
-I've also improved the test further by wiring up squeezelite for an end to end test. 
-
-@stigtsp I'd also appreciate your review if you have time. Thanks for your help.
+By the time a package using it actually exists, we might have more clarity from license reviewers.

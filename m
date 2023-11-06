@@ -1,31 +1,22 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sshx: init at unstable-2023-11-04
-Date: Mon, 06 Nov 2023 09:36:44 +0000
-Message-ID: <265822.rc1383011405@nixpkgs.nixlore.dev>
-In-Reply-To: <265822@nixpkgs.nixlore.dev>
-References: <265822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.meshtastic: 2.2.11 -> 2.2.12
+Date: Mon, 06 Nov 2023 09:39:19 +0000
+Message-ID: <265804.c1794423309@nixpkgs.nixlore.dev>
+In-Reply-To: <265804@nixpkgs.nixlore.dev>
+References: <265804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265822#discussion_r1383011405
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265804#issuecomment-1794423309
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/sshx/default.nix b/pkgs/tools/misc/sshx/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +
-> +  env = {
-> +    ZSTD_SYS_USE_PKG_CONFIG = true;
-> +  };
-> +
-> +  meta = with lib; {
-> +    description = "Fast, collaborative live terminal sharing over the web";
-> +    homepage = "git@github.com:ekzhang/sshx.git";
+Result of `nixpkgs-review pr 265804` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Copy and paste error?
+  4 packages built:
 
-```suggestion
-    homepage = "https://github.com/ekzhang/sshx";
-```
+- python310Packages.meshtastic
+- python310Packages.meshtastic.dist
+- python311Packages.meshtastic
+- python311Packages.meshtastic.dist

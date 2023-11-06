@@ -1,42 +1,53 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/5]_ocamlPackages:_small_fixes_for_OCaml_=E2=89=A5_5.0?=
-Date: Mon, 06 Nov 2023 05:20:45 +0000
-Message-ID: <265780@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/5]_ocamlPackages.fontconfig:_fix_build_with_OCaml_?= =?utf-8?q?=E2=89=A5_5.0?=
+Date: Mon, 06 Nov 2023 05:20:46 +0000
+Message-ID: <265780.patch.3423fa7bf4c4@nixpkgs.nixlore.dev>
+In-Reply-To: <265780@nixpkgs.nixlore.dev>
+References: <265780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265780/commits/3423fa7bf4c4a0b5b14920c999e3061c501dec1a
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Disable or fix a few legacy packages.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265780
-base-commit: 4cf9f0f864a05407c78a85027c12b22e484411a6
+ pkgs/development/ocaml-modules/fontconfig/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/fontconfig/default.nix b/pkgs/development/ocaml-modules/fontconfig/default.nix
+index 2eca9a4644b5..5d7e5f59b8bd 100644
+--- a/pkgs/development/ocaml-modules/fontconfig/default.nix
++++ b/pkgs/development/ocaml-modules/fontconfig/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, lib, fetchFromGitHub, pkg-config, fontconfig, ocaml }:
+ 
+ stdenv.mkDerivation {
+-  pname = "ocaml-fontconfig";
++  pname = "ocaml${ocaml.version}-fontconfig";
+   version = "unstable-2013-11-03";
+ 
+   src = fetchFromGitHub {
+@@ -11,6 +11,12 @@ stdenv.mkDerivation {
+     sha256 = "1fw6bzydmnyh2g4x35mcbg0hypnxqhynivk4nakcsx7prr8zr3yh";
+   };
+ 
++  postPatch = lib.optionalString (lib.versionAtLeast ocaml.version "4.03") ''
++    substituteInPlace extract_consts.ml \
++      --replace String.lowercase String.lowercase_ascii \
++      --replace String.capitalize String.capitalize_ascii
++  '';
++
+   nativeBuildInputs = [ pkg-config ocaml ];
+   buildInputs = [ fontconfig ];
+ 
+@@ -24,7 +30,7 @@ stdenv.mkDerivation {
+   meta = {
+     description = "Fontconfig bindings for OCaml";
+     license = lib.licenses.gpl2Plus;
+-    platforms = ocaml.meta.platforms or [ ];
++    platforms = ocaml.meta.platforms;
+     maintainers = with lib.maintainers; [ vbgl ];
+   };
+ }

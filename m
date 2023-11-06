@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tbox: 1.7.4 -> 1.7.5
-Date: Mon, 06 Nov 2023 00:10:46 +0000
-Message-ID: <265682.merged.1699229446@nixpkgs.nixlore.dev>
-In-Reply-To: <265682@nixpkgs.nixlore.dev>
-References: <265682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite-utils: 3.35.1 -> 3.35.2
+Date: Mon, 06 Nov 2023 00:11:31 +0000
+Message-ID: <265681.r1714101219@nixpkgs.nixlore.dev>
+In-Reply-To: <265681@nixpkgs.nixlore.dev>
+References: <265681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265681#pullrequestreview-1714101219
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 625aa713de720630428768fc6881af27fcd716ab.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

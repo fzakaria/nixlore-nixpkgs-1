@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: gomplate
-Date: Mon, 06 Nov 2023 21:28:29 +0000
-Message-ID: <264441.closed.1699306109@nixpkgs.nixlore.dev>
-In-Reply-To: <264441@nixpkgs.nixlore.dev>
-References: <264441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flycast: 2.1 -> 2.2
+Date: Mon, 06 Nov 2023 22:36:04 +0000
+Message-ID: <264329.c1796961854@nixpkgs.nixlore.dev>
+In-Reply-To: <264329@nixpkgs.nixlore.dev>
+References: <264329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264441
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264329#issuecomment-1796961854
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Works and LGTM. Would you be interested in adopting the package?

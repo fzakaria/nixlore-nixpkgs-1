@@ -1,42 +1,61 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sudo: 1.9.14p3 -> 1.9.15
-Date: Mon, 06 Nov 2023 21:30:40 +0000
-Message-ID: <265930@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sudo: 1.9.14p3 -> 1.9.15
+Date: Mon, 06 Nov 2023 21:30:41 +0000
+Message-ID: <265930.patch.d1edcdf8fc4f@nixpkgs.nixlore.dev>
+In-Reply-To: <265930@nixpkgs.nixlore.dev>
+References: <265930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265930/commits/d1edcdf8fc4f5d20335ae6c01b71bb5a1cc4c963
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Changelog: https://www.sudo.ws/releases/stable/#1.9.15
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265930
-base-commit: dab64c1e298990fe2b78be1fa3907839c7b17f8e
+ pkgs/tools/security/sudo/default.nix | 20 ++------------------
+ 1 file changed, 2 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/tools/security/sudo/default.nix b/pkgs/tools/security/sudo/default.nix
+index 24c1212d607c..ff67c711004c 100644
+--- a/pkgs/tools/security/sudo/default.nix
++++ b/pkgs/tools/security/sudo/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchurl
+-, fetchpatch
+ , buildPackages
+ , coreutils
+ , pam
+@@ -15,28 +14,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "sudo";
+-  version = "1.9.14p3";
++  version = "1.9.15";
+ 
+   src = fetchurl {
+     url = "https://www.sudo.ws/dist/${pname}-${version}.tar.gz";
+-    hash = "sha256-oIMYscS8hYLABNTNmuKQOrxUnn5GuoFeQf6B0cB4K2I=";
++    hash = "sha256-/Q4lSHDpLoc7UIuhY4L1rDr4Glo40eqc+XNgbbQmJYk=";
+   };
+ 
+-  patches = [
+-    # Extra bugfix not included in 1.9.14p3 to address a bug that impacts the
+-    # NixOS test suite for sudo.
+-    (fetchpatch {
+-      url = "https://github.com/sudo-project/sudo/commit/760c9c11074cb921ecc0da9fbb5f0a12afd46233.patch";
+-      hash = "sha256-smwyoYEkaqfQYz9C4VVz59YMtKabOPpwhS+RBwXbWuE=";
+-    })
+-    # Fix for the patch above:
+-    #   https://bugzilla.sudo.ws/show_bug.cgi?id=1057
+-    (fetchpatch {
+-      url = "https://github.com/sudo-project/sudo/commit/d148e7d8f9a98726dd4fde6f187c7d614e1258c7.patch";
+-      hash = "sha256-3I3PnuAHlBs3JOn0Ul900aFxuUkDGV4sM3S5DNtW7bE=";
+-    })
+-  ];
+-
+   prePatch = ''
+     # do not set sticky bit in nix store
+     substituteInPlace src/Makefile.in --replace 04755 0755

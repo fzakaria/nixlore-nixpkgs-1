@@ -1,42 +1,78 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "Pablo Ovelleiro Corral" <mail@pablo.tools>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sshx: init at unstable-2023-11-04
-Date: Mon, 06 Nov 2023 09:21:07 +0000
-Message-ID: <265822@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sshx: init at unstable-2023-11-04
+Date: Mon, 06 Nov 2023 09:21:08 +0000
+Message-ID: <265822.patch.c28ef1202d77@nixpkgs.nixlore.dev>
+In-Reply-To: <265822@nixpkgs.nixlore.dev>
+References: <265822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265822/commits/c28ef1202d77c4e13685b1d917d665fe9cbea864
 X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Init sshx, A secure web-based, collaborative terminal
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265822
-base-commit: a2b6873f0b7f1468fa4a3e759c426b28dae8908d
+ pkgs/by-name/ss/sshx/package.nix | 53 ++++++++++++++++++++++++++++++++
+ 1 file changed, 53 insertions(+)
+ create mode 100644 pkgs/by-name/ss/sshx/package.nix
+
+diff --git a/pkgs/by-name/ss/sshx/package.nix b/pkgs/by-name/ss/sshx/package.nix
+new file mode 100644
+index 000000000000..ff3de6705453
+--- /dev/null
++++ b/pkgs/by-name/ss/sshx/package.nix
+@@ -0,0 +1,53 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, pkg-config
++, protobuf
++, zstd
++, stdenv
++, darwin
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "sshx";
++  version = "unstable-2023-11-04";
++
++  src = fetchFromGitHub {
++    owner = "ekzhang";
++    repo = "sshx";
++    rev = "91c82d46cde4d1ffa0ae34e2a9a49911e2e53baa";
++    hash = "sha256-X9c7ZKIpWI5EsbkgB8FJWlwQQXHAcPjLKp2Bvo0fo/w=";
++  };
++
++  cargoHash = "sha256-mOK5gpPuUKzN5xnJs5nFyslxr9IIHtiCylMP53ObDqg=";
++
++  nativeBuildInputs = [
++    pkg-config
++    protobuf
++  ];
++
++  buildInputs = [
++    zstd
++  ] ++ lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.Security
++  ];
++
++  env = {
++    ZSTD_SYS_USE_PKG_CONFIG = true;
++  };
++
++  outputs = [ "out" "server" ];
++
++  postInstall = ''
++    moveToOutput 'bin/sshx' "$out"
++    moveToOutput 'bin/sshx-server' "$server"
++  '';
++
++  meta = with lib; {
++    description = "Fast, collaborative live terminal sharing over the web";
++    homepage = "https://github.com/ekzhang/sshx";
++    license = licenses.mit;
++    maintainers = with maintainers; [ pinpox ];
++    mainProgram = "sshx";
++  };
++}

@@ -1,26 +1,27 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gerrit-queue: init at 0.0.1
-Date: Tue, 07 Nov 2023 11:26:24 +0000
-Message-ID: <265922.rc1384772097@nixpkgs.nixlore.dev>
-In-Reply-To: <265922.rc1384610347@nixpkgs.nixlore.dev>
-References: <265922@nixpkgs.nixlore.dev> <265922.rc1384610347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixVersions.2_3: 2.3.16 -> 2.3.17
+Date: Tue, 07 Nov 2023 11:27:49 +0000
+Message-ID: <265924.rc1384773622@nixpkgs.nixlore.dev>
+In-Reply-To: <265924.patch.94a5cfaae6ef@nixpkgs.nixlore.dev>
+References: <265924@nixpkgs.nixlore.dev> <265924.patch.94a5cfaae6ef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265922#discussion_r1384772097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265924#discussion_r1384773622
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ge/gerrit-queue/package.nix b/pkgs/by-name/ge/gerrit-queue/package.nix
-> @@ -0,0 +1,25 @@
-> +{ buildGoModule
-> +, lib
-> +, fetchFromGitHub
-> +}:
-> +
-> +buildGoModule {
-> +  pname = "gerrit-queue";
-> +  version = "unstable-2023-10-20";
+> diff --git a/pkgs/tools/package-management/nix/common.nix b/pkgs/tools/package-management/nix/common.nix
+> @@ -133,12 +131,12 @@ self = stdenv.mkDerivation {
+> [...]
+>  
+> -  NIX_LDFLAGS = lib.optionals (!atLeast24) [
+> -    # https://github.com/NixOS/nix/commit/3e85c57a6cbf46d5f0fe8a89b368a43abd26daba
+> -    (lib.optionalString enableStatic "-lssl -lbrotlicommon -lssh2 -lz -lnghttp2 -lcrypto")
+> -    # https://github.com/NixOS/nix/commits/74b4737d8f0e1922ef5314a158271acf81cd79f8
+> -    (lib.optionalString (stdenv.hostPlatform.system == "armv5tel-linux" || stdenv.hostPlatform.system == "armv6l-linux") "-latomic")
+> -  ];
+> +#  NIX_LDFLAGS = lib.optionals (!atLeast24) [
 
-There's some more things I'd like to address before cutting a release, like cleaning up the whole log/web interface story. I'd put it not in the critical path for the package recipe.
+should be removed?

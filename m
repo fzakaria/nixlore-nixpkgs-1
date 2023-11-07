@@ -1,42 +1,54 @@
-From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
+From: "Florian Franzen" <Florian.Franzen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] solaar: 1.1.9 -> 1.1.10
-Date: Tue, 07 Nov 2023 16:10:33 +0000
-Message-ID: <266085@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] solaar: 1.1.9 -> 1.1.10
+Date: Tue, 07 Nov 2023 16:10:34 +0000
+Message-ID: <266085.patch.e5d7e27ca63d@nixpkgs.nixlore.dev>
+In-Reply-To: <266085@nixpkgs.nixlore.dev>
+References: <266085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266085/commits/e5d7e27ca63dbe00c0e6f1ec78c799a26211d23c
 X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update solaar to the latest release.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266085
-base-commit: 8ad872b2f923793abc8822cce462fbad03dec237
+ pkgs/applications/misc/solaar/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/solaar/default.nix b/pkgs/applications/misc/solaar/default.nix
+index be0d29ee507d..93a6c069f669 100644
+--- a/pkgs/applications/misc/solaar/default.nix
++++ b/pkgs/applications/misc/solaar/default.nix
+@@ -14,13 +14,13 @@
+ # instead of adding this to `services.udev.packages` on NixOS,
+ python3Packages.buildPythonApplication rec {
+   pname = "solaar";
+-  version = "1.1.9";
++  version = "1.1.10";
+ 
+   src = fetchFromGitHub {
+     owner = "pwr-Solaar";
+     repo = "Solaar";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-MdPZ9uLQYwgZ6xXWinzFg5A2gJ3ihTS9CbEmXnaNEkI=";
++    hash = "sha256-cs1kj/spZtMUL9aUtBHINAH7uyjMSn9jRDF/hRPzIbo=";
+   };
+ 
+   outputs = [ "out" "udev" ];
+@@ -38,13 +38,14 @@ python3Packages.buildPythonApplication rec {
+ 
+   propagatedBuildInputs = with python3Packages; [
+     evdev
++    dbus-python
+     gtk3
++    hid-parser
+     psutil
+     pygobject3
+     pyudev
+     pyyaml
+     xlib
+-    hid-parser
+   ];
+ 
+   # the -cli symlink is just to maintain compabilility with older versions where

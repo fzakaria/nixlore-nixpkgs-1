@@ -1,61 +1,44 @@
-From: "Viktor Sonesten" <v@tmplt.dev>
+From: "suvash" <suvash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mujoco: 3.0.0 -> 3.0.1
-Date: Tue, 07 Nov 2023 17:21:47 +0000
-Message-ID: <266099.patch.dd6fa9c2e691@nixpkgs.nixlore.dev>
-In-Reply-To: <266099@nixpkgs.nixlore.dev>
-References: <266099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] vimPlugin : Update vim plugin lsp-zero-nvim to use the repository default branch `v3.x`
+Date: Tue, 07 Nov 2023 17:22:38 +0000
+Message-ID: <266100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266099/commits/dd6fa9c2e691ead3b729a064d816c375be2a0c1f
-X-GitHub-Login: tmplt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266100
+X-GitHub-Login: suvash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/robotics/mujoco/default.nix | 4 ++--
- pkgs/development/python-modules/mujoco/default.nix    | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+…(not main)
 
-diff --git a/pkgs/applications/science/robotics/mujoco/default.nix b/pkgs/applications/science/robotics/mujoco/default.nix
-index 94524672789d..139e1140e7c9 100644
---- a/pkgs/applications/science/robotics/mujoco/default.nix
-+++ b/pkgs/applications/science/robotics/mujoco/default.nix
-@@ -129,13 +129,13 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "mujoco";
--  version = "3.0.0";
-+  version = "3.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "google-deepmind";
-     repo = pname;
-     rev = version;
--    hash = "sha256-zHK1uYtWkKFWBMqkw/NwuBlLoXyiZJeNC/sSXwSfgW4=";
-+    hash = "sha256-UXE+7KDti8RarpoJoo9Ei3TgW/Qdnj3ASRo8uTWhGrU=";
-   };
- 
-   patches = [ ./mujoco-system-deps-dont-fetch.patch ];
-diff --git a/pkgs/development/python-modules/mujoco/default.nix b/pkgs/development/python-modules/mujoco/default.nix
-index ac24200332ab..2392de3847bd 100644
---- a/pkgs/development/python-modules/mujoco/default.nix
-+++ b/pkgs/development/python-modules/mujoco/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "mujoco";
--  version = "3.0.0";
-+  version = "3.0.1";
- 
-   pyproject = true;
- 
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-   # in the project's CI.
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-2ImKDfm9hCORaH7iou/Lp979VSCugCM/Gqnb/CkTeOw=";
-+    hash = "sha256-pftecOk4q19qKBHs9hBBVenI+SgJg9VT7vc6NKuiY0s=";
-   };
- 
-   nativeBuildInputs = [ cmake setuptools ];
+The vim plugin lsp-zero-nvim, has a branch assigned for each release, instead of `main`, the current release branch being `v3.x`. The repository also uses this as the current default branch.
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266100
+base-commit: 0cd6f66fb7b23346550564255439d4d8a2156be2

@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv: sign darwin bundle executable
-Date: Tue, 07 Nov 2023 18:48:50 +0000
-Message-ID: <265529.c1799535478@nixpkgs.nixlore.dev>
-In-Reply-To: <265529@nixpkgs.nixlore.dev>
-References: <265529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] google-compute-image: support NVMe and UEFI
+Date: Tue, 07 Nov 2023 18:49:51 +0000
+Message-ID: <265481.r1718477859@nixpkgs.nixlore.dev>
+In-Reply-To: <265481@nixpkgs.nixlore.dev>
+References: <265481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265529#issuecomment-1799535478
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265481#pullrequestreview-1718477859
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can any Darwin user verify this?
+Changes requested.
+
+Please read [`CONTRIBUTING.md`](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions) for how to write the commit messages.

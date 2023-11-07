@@ -1,47 +1,31 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Connor Baker" <connor.baker@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] cudaPackages.nccl-tests: 2.13.6 -> 2.13.8
-Date: Tue, 07 Nov 2023 15:31:56 +0000
-Message-ID: <266078@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] cudaPackages.nccl-tests: enable builds on platforms.linux
+Date: Tue, 07 Nov 2023 15:31:57 +0000
+Message-ID: <266078.patch.a06f6c29272c@nixpkgs.nixlore.dev>
+In-Reply-To: <266078@nixpkgs.nixlore.dev>
+References: <266078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266078/commits/a06f6c29272c515e8ced560c7c70df4756ec6c54
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Version bump: 2.13.6 -> 2.13.8
-- Add `updateScript`
-- Add CUDA team as maintainers
-- Enable building on all linux platforms
-- Fixes a possible error by which `nccl-tests` is provided `cudaPackages` from the top-level `pkgs` definition, and not from the `cudaPackages` of the enclosing scope.
-  - As an example, if `cudaPackages` is the default version of CUDA packages in Nixpkgs and you tried to build `cudaPackages_12_2.nccl-tests`, `nccl-tests` wouldn't receive `cudaPackages_12_2` -- no, instead it would get `cudaPackages` from the top level scope!
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266078
-base-commit: 0b1e66e485e67e5bc06c2ba4411d82f208e02007
+ pkgs/development/libraries/science/math/nccl/tests.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/science/math/nccl/tests.nix b/pkgs/development/libraries/science/math/nccl/tests.nix
+index 69e45a6aee09..407c7eb0aa65 100644
+--- a/pkgs/development/libraries/science/math/nccl/tests.nix
++++ b/pkgs/development/libraries/science/math/nccl/tests.nix
+@@ -49,7 +49,7 @@ cudaPackages.backendStdenv.mkDerivation (finalAttrs: {
+   meta = with lib; {
+     description = "Tests to check both the performance and the correctness of NVIDIA NCCL operations";
+     homepage = "https://github.com/NVIDIA/nccl-tests";
+-    platforms = [ "x86_64-linux" ];
++    platforms = platforms.linux;
+     license = licenses.bsd3;
+     broken = !config.cudaSupport || (mpiSupport && mpi == null);
+     maintainers = with maintainers; [ jmillerpdt ];

@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-sso-cli: 1.14.0 -> 1.14.2
-Date: Tue, 07 Nov 2023 15:35:44 +0000
-Message-ID: <261946.c1798901970@nixpkgs.nixlore.dev>
-In-Reply-To: <261946@nixpkgs.nixlore.dev>
-References: <261946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chiaki4deck: 1.4.0 -> 1.4.1
+Date: Tue, 07 Nov 2023 15:35:45 +0000
+Message-ID: <261945.c1798902216@nixpkgs.nixlore.dev>
+In-Reply-To: <261945@nixpkgs.nixlore.dev>
+References: <261945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261946#issuecomment-1798901970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261945#issuecomment-1798902216
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

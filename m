@@ -1,32 +1,32 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] buildGoModule: symlink vendor instead of copying
-Date: Tue, 07 Nov 2023 15:10:33 +0000
-Message-ID: <266075.patch.eefb5df82c40@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] coredns: fix build after making vendor immutable
+Date: Tue, 07 Nov 2023 15:10:34 +0000
+Message-ID: <266075.patch.60599baafeb0@nixpkgs.nixlore.dev>
 In-Reply-To: <266075@nixpkgs.nixlore.dev>
 References: <266075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266075/commits/eefb5df82c4046e9a1c89ac97e3ab48f59795fd0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266075/commits/60599baafeb0bb00c040a7fd8c33a061ec85062a
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Go doesn't need to modify this and not having to copy it, increase build time quite a bit
 ---
- pkgs/build-support/go/module.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/dns/coredns/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
-index 09b43063fb96..e925e11387fe 100644
---- a/pkgs/build-support/go/module.nix
-+++ b/pkgs/build-support/go/module.nix
-@@ -167,7 +167,7 @@ let
-         export GOPROXY=file://${goModules}
-       '' else ''
-         rm -rf vendor
--        cp -r --reflink=auto ${goModules} vendor
-+        ln -s ${goModules} vendor
-       ''}
-     '' + ''
+diff --git a/pkgs/servers/dns/coredns/default.nix b/pkgs/servers/dns/coredns/default.nix
+index c5e3a9445557..834aa7808fa6 100644
+--- a/pkgs/servers/dns/coredns/default.nix
++++ b/pkgs/servers/dns/coredns/default.nix
+@@ -43,8 +43,7 @@ in buildGoModule rec {
+   '';
  
+   preBuild = ''
+-    chmod -R u+w vendor
+-    mv -t . vendor/go.{mod,sum} vendor/plugin.cfg
++    cp -t . vendor/go.{mod,sum} vendor/plugin.cfg
+ 
+     GOOS= GOARCH= go generate
+   '';

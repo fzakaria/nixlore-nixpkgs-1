@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sudo: 1.9.14p3 -> 1.9.15
-Date: Tue, 07 Nov 2023 18:31:00 +0000
-Message-ID: <265930.r1718443825@nixpkgs.nixlore.dev>
-In-Reply-To: <265930@nixpkgs.nixlore.dev>
-References: <265930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flightgear: 2020.3.18 -> 2020.3.19 + clean up
+Date: Tue, 07 Nov 2023 19:03:37 +0000
+Message-ID: <266003.c1799590152@nixpkgs.nixlore.dev>
+In-Reply-To: <266003@nixpkgs.nixlore.dev>
+References: <266003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265930#pullrequestreview-1718443825
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266003#issuecomment-1799590152
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+@GrahamcOfBorg build flightgear

@@ -1,113 +1,42 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uhk-agent: use electron from nixpkgs
-Date: Tue, 07 Nov 2023 15:53:06 +0000
-Message-ID: <266084.patch.ae1e3d4601ea@nixpkgs.nixlore.dev>
-In-Reply-To: <266084@nixpkgs.nixlore.dev>
-References: <266084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] solaar: 1.1.9 -> 1.1.10
+Date: Tue, 07 Nov 2023 16:10:33 +0000
+Message-ID: <266085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266084/commits/ae1e3d4601eaca91cdd10230ed210e817a236148
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266085
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/uhk-agent/default.nix  | 58 +++++++++++++++----
- .../linux/uhk-udev-rules/default.nix          |  2 +-
- 2 files changed, 47 insertions(+), 13 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/os-specific/linux/uhk-agent/default.nix b/pkgs/os-specific/linux/uhk-agent/default.nix
-index dfc43cba01c2..9ce8c102c25a 100644
---- a/pkgs/os-specific/linux/uhk-agent/default.nix
-+++ b/pkgs/os-specific/linux/uhk-agent/default.nix
-@@ -1,7 +1,18 @@
--{ appimageTools, lib, fetchurl }:
-+{ lib
-+, stdenvNoCC
-+, fetchurl
-+, appimageTools
-+, electron
-+, makeWrapper
-+, asar
-+, autoPatchelfHook
-+, libusb1
-+}:
-+
- let
-   pname = "uhk-agent";
-   version = "3.1.0";
-+
-   src = fetchurl {
-     url = "https://github.com/UltimateHackingKeyboard/agent/releases/download/v${version}/UHK.Agent-${version}-linux-x86_64.AppImage";
-     name = "${pname}-${version}.AppImage";
-@@ -12,22 +23,45 @@ let
-     name = "${pname}-${version}";
-     inherit src;
-   };
--in appimageTools.wrapType2 {
-+in
-+stdenvNoCC.mkDerivation {
-   inherit pname version src;
- 
--  extraPkgs = pkgs: with pkgs; [ polkit udev ];
-+  dontUnpack = true;
-+
-+  nativeBuildInputs = [
-+    asar
-+    makeWrapper
-+    autoPatchelfHook
-+  ];
-+
-+  buildInputs = [
-+    libusb1
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p "$out"/{opt,share/applications}
-+
-+    cp -r --no-preserve=mode "${appimageContents}/resources"        "$out/opt/${pname}"
-+    cp -r --no-preserve=mode "${appimageContents}/usr/share/icons"  "$out/share/icons"
-+    cp -r --no-preserve=mode "${appimageContents}/${pname}.desktop" "$out/share/applications/${pname}.desktop"
-+
-+    substituteInPlace "$out/share/applications/${pname}.desktop" \
-+      --replace "Exec=AppRun" "Exec=${pname}"
-+
-+    asar extract "$out/opt/${pname}/app.asar" "$out/opt/${pname}/app.asar.unpacked"
-+    rm           "$out/opt/${pname}/app.asar"
- 
--  extraInstallCommands = ''
--    mv $out/bin/${pname}-${version} $out/bin/${pname}
-+    makeWrapper "${electron}/bin/electron" "$out/bin/${pname}" \
-+      --add-flags "$out/opt/${pname}/app.asar.unpacked" \
-+      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
-+      --set-default ELECTRON_IS_DEV 0 \
-+      --inherit-argv0
- 
--    install -m 444 -D ${appimageContents}/${pname}.desktop -t $out/share/applications
--    install -m 644 -D ${appimageContents}/resources/rules/50-uhk60.rules $out/rules/50-uhk60.rules
--    substituteInPlace $out/share/applications/${pname}.desktop \
--      --replace 'Exec=AppRun' 'Exec=${pname}'
--    cp -r ${appimageContents}/usr/share/icons $out/share
-+    runHook postInstall
-   '';
--  # wrapType2 does not passthru pname+version
--  passthru.version = version;
- 
-   meta = with lib; {
-     description = "Agent is the configuration application of the Ultimate Hacking Keyboard";
-diff --git a/pkgs/os-specific/linux/uhk-udev-rules/default.nix b/pkgs/os-specific/linux/uhk-udev-rules/default.nix
-index bcb7799731f6..1b68c46b6571 100644
---- a/pkgs/os-specific/linux/uhk-udev-rules/default.nix
-+++ b/pkgs/os-specific/linux/uhk-udev-rules/default.nix
-@@ -8,7 +8,7 @@ stdenv.mkDerivation {
-   dontBuild = true;
-   installPhase = ''
-     runHook preInstall
--    install -D -m 644 ${uhk-agent.out}/rules/50-uhk60.rules $out/lib/udev/rules.d/50-uhk60.rules
-+    install -D -m 644 ${uhk-agent.out}/opt/uhk-agent/rules/50-uhk60.rules $out/lib/udev/rules.d/50-uhk60.rules
-     runHook postInstall
-   '';
- 
+Update solaar to the latest release.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266085
+base-commit: 8ad872b2f923793abc8822cce462fbad03dec237

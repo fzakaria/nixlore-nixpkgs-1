@@ -1,44 +1,47 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] (WIP) gcc: clean up cross compilation toplevel attributes
-Date: Tue, 07 Nov 2023 00:12:02 +0000
-Message-ID: <265965@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cc-wrapper: revert speculative commentary
+Date: Tue, 07 Nov 2023 00:12:03 +0000
+Message-ID: <265965.patch.b66666cd1df1@nixpkgs.nixlore.dev>
+In-Reply-To: <265965@nixpkgs.nixlore.dev>
+References: <265965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265965/commits/b66666cd1df1e1cae69c3ed7edb526f0e3886482
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+This commit deletes speculative comments which were self-merged with
+no approvals in PR #275947.
 
-Builds on (and includes):
+If you think that "The above 'fix' may be incorrect" the correct
+response is to submit a PR which removes the 'fix' and get it reviewed.
 
-- https://github.com/NixOS/nixpkgs/pull/265934
+Likewise, if you think that "For clang it's not necessary" you
+should submit a PR which wraps it in `if !isClang`.
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+`cc-wrapper` is full of too much junk as it is, let's not make
+things worse.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265965
-base-commit: 764dabbac1f527772535970baf5151e60ca8083f
+ pkgs/build-support/cc-wrapper/default.nix | 7 -------
+ 1 file changed, 7 deletions(-)
+
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index 0b25d70b14a2..10b9e0518f84 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -462,13 +462,6 @@ stdenv.mkDerivation {
+       echo "-L${gccForLibs}/lib/gcc/${targetPlatform.config}/${gccForLibs.version}" >> $out/nix-support/cc-ldflags
+       echo "-L${gccForLibs_solib}/lib" >> $out/nix-support/cc-ldflags
+     ''
+-    # The above "fix" may be incorrect; gcc.cc.lib doesn't contain a
+-    # `target-triple` dir but the correct fix may be to just remove the above?
+-    #
+-    # For clang it's not necessary (see `--gcc-toolchain` below) and for other
+-    # situations adding in the above will bring in lots of other gcc libraries
+-    # (i.e. sanitizer libraries, `libatomic`, `libquadmath`) besides just
+-    # `libstdc++`; this may actually break clang.
+ 
+     # TODO We would like to connect this to `useGccForLibs`, but we cannot yet
+     # because `libcxxStdenv` on linux still needs this. Maybe someday we'll

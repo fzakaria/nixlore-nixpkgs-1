@@ -1,29 +1,19 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.mirrorFunctionArgs: init
-Date: Tue, 07 Nov 2023 01:29:31 +0000
-Message-ID: <265710.rc1384234755@nixpkgs.nixlore.dev>
-In-Reply-To: <265710.rc1384156036@nixpkgs.nixlore.dev>
-References: <265710@nixpkgs.nixlore.dev> <265710.rc1384156036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] felix-fm: fix build on darwin
+Date: Tue, 07 Nov 2023 01:38:53 +0000
+Message-ID: <265956.c1797133620@nixpkgs.nixlore.dev>
+In-Reply-To: <265956@nixpkgs.nixlore.dev>
+References: <265956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265710#discussion_r1384234755
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265956#issuecomment-1797133620
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/trivial.nix b/lib/trivial.nix
-> @@ -448,6 +448,39 @@ rec {
-> [...]
-> +   */
-> +  copyFunctionArgs =
-> +    # Function to provide the argument metadata
-> +    f:
-> +    let
-> +      fArgs = functionArgs f;
-> +    in
-> +    # Function to set the argument metadata to
+Result of `nixpkgs-review pr 265956` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I noticed that, too. It would be fine as long as the function description doesn't depend on the argument name used here.
+  1 package built:
 
-Nevertheless, I do hope that the second one could get rendered in the future.
+- felix-fm

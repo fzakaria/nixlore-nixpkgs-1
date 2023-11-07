@@ -1,27 +1,33 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gcc: fix build Darwin builds on staging-next
-Date: Tue, 07 Nov 2023 16:44:06 +0000
-Message-ID: <265935.rc1385233145@nixpkgs.nixlore.dev>
-In-Reply-To: <265935.rc1385071196@nixpkgs.nixlore.dev>
-References: <265935@nixpkgs.nixlore.dev> <265935.rc1385071196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] `lib.fileset.maybeMissing`: init
+Date: Tue, 07 Nov 2023 16:51:18 +0000
+Message-ID: <265964.c1799189314@nixpkgs.nixlore.dev>
+In-Reply-To: <265964@nixpkgs.nixlore.dev>
+References: <265964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265935#discussion_r1385233145
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265964#issuecomment-1799189314
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/default.nix b/pkgs/development/compilers/gcc/default.nix
-> @@ -408,10 +409,24 @@ lib.pipe ((callFile ./common/builder.nix {}) ({
-> [...]
->    } // lib.optionalAttrs (!atLeast11) {
-> -    badPlatforms = if !is49 then [ "aarch64-darwin" ] else lib.platforms.darwin;
-> +    badPlatforms = if !(is48 || is49) then [ "aarch64-darwin" ] else lib.platforms.darwin;
->    };
-> -} // optionalAttrs is7 {
-> -  env.NIX_CFLAGS_COMPILE = lib.optionalString (stdenv.cc.isClang && langFortran) "-Wno-unused-command-line-argument";
-> +} // optionalAttrs (!atLeast11 && stdenv.cc.isClang) {
-> +  NIX_CFLAGS_COMPILE = toString (
+> The name suggests a parallel with `lib.optional : Bool -> a -> List a`, but there isn't one.
+> How about `unchecked` instead?
 
-Would it help to add a comment explaining that it doesn’t work using `env.NIX_CFLAGS_COMPILE`?
+Hmm good point, not a fan of `unchecked` though, makes me ask the question what property is not being checked, and whether this is an unsafe operation.
+
+Some other ideas:
+- `lib.fileset.optionalIfExists ./generated.o` -> Meh, it's not optional if it does exist, then it's definitely included
+- `lib.fileset.ifExists ./generated.o` -> If it exists then what? Does this return a bool?
+- `lib.fileset.try ./generated.o` -> Doesn't say what is being tried
+- `lib.fileset.tryCoerce ./generated.o` -> Does make sense, but maybe a bit too odd of a word
+- `lib.fileset.tryFrom ./generated.o` -> Not bad imo, nicer word than coerce
+- `lib.fileset.maybe ./generated.o` -> Not bad imo, though it doesn't match Haskell's `maybe`
+- `lib.fileset.maybeMissing ./generated.o` -> A bit more explicit, but a bit long
+
+I think I like `lib.fileset.tryFrom` the most, which could also lead to a `lib.fileset.from` that does coercion but fails for missing files in case that's ever needed.
+
+> OT: I would quite like to have `fileset.optional : Bool -> FileSet -> FileSet` such that `optional false x == fileset.empty`.
+
+Oh that sounds nice, should be fairly easy to add too.

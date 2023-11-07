@@ -1,50 +1,44 @@
-From: "Yongun Seong" <nevivurn@nevi.dev>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apt-cacher-ng: fix build for glibc >= 2.38
-Date: Tue, 07 Nov 2023 10:00:11 +0000
-Message-ID: <266030.patch.dda958b63805@nixpkgs.nixlore.dev>
-In-Reply-To: <266030@nixpkgs.nixlore.dev>
-References: <266030@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tqsl: unpin OpenSSL
+Date: Tue, 07 Nov 2023 10:04:40 +0000
+Message-ID: <266031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266030/commits/dda958b638051cbc91941a761f341a7eb83e0bd2
-X-GitHub-Login: nevivurn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266031
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/apt-cacher-ng/default.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/servers/http/apt-cacher-ng/default.nix b/pkgs/servers/http/apt-cacher-ng/default.nix
-index 9cdc0c58ee44..dd3648961439 100644
---- a/pkgs/servers/http/apt-cacher-ng/default.nix
-+++ b/pkgs/servers/http/apt-cacher-ng/default.nix
-@@ -1,8 +1,10 @@
--{ lib, stdenv
-+{ lib
-+, stdenv
- , bzip2
- , cmake
- , doxygen
- , fetchurl
-+, fetchpatch
- , fuse
- , libevent
- , xz
-@@ -23,6 +25,15 @@ stdenv.mkDerivation rec {
-     sha256 = "0pwsj9rf6a6q7cnfbpcrfq2gjcy7sylqzqqr49g2zi39lrrh8533";
-   };
- 
-+  patches = [
-+    # this patch fixes the build for glibc >= 2.38
-+    (fetchpatch {
-+      name = "strlcpy-glibc238.patch";
-+      url = "https://bugs.debian.org/cgi-bin/bugreport.cgi?att=0;bug=1052360;msg=10";
-+      hash = "sha256-uhQj+ZcHCV36Tm0pF/+JG59bSaRdTZCrMcKL3YhZTk8=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ cmake doxygen pkg-config ];
-   buildInputs = [ bzip2 fuse libevent xz openssl systemd tcp_wrappers zlib c-ares ];
- 
+revert cc120206d830998a1bcb8ad7aa9f1b2e8c213b31 as TQSL can now be built against OpenSSL 3.x
+
+ZHF: #265948
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266031
+base-commit: 855695d8b5f47a412c5cfc5ccd759a98b4a2ce7c

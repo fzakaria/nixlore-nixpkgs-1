@@ -1,30 +1,22 @@
-From: "commandodev" <commandodev@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Add stenv.cc.cc.lib to fix loading shared libraries: libstdc++.so.6
-Date: Tue, 07 Nov 2023 11:55:56 +0000
-Message-ID: <265275.c1798359713@nixpkgs.nixlore.dev>
+Date: Tue, 07 Nov 2023 11:57:09 +0000
+Message-ID: <265275.c1798361353@nixpkgs.nixlore.dev>
 In-Reply-To: <265275@nixpkgs.nixlore.dev>
 References: <265275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265275#issuecomment-1798359713
-X-GitHub-Login: commandodev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265275#issuecomment-1798361353
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Comments all noted, I'll make those changes this afternoon 👌
+Oh i missed that.
+That would mean most likely one commit that would be like
+```
+windmill: 0.188.1 -> 0.200.0; fix build
+Add necessary dynamic library 
+```
 
-On Tue, 7 Nov 2023, 11:14 j-k, ***@***.***> wrote:
-
-> Additionally can the commit and PR title please be updated to match
-> CONTRIBUTING.md, thanks
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/265275#issuecomment-1798300978>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AAAVNVFZQXRCJYYTE3QOCI3YDIJYFAVCNFSM6AAAAAA64XXRPSVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMYTOOJYGMYDAOJXHA>
-> .
-> You are receiving this because you were mentioned.Message ID:
-> ***@***.***>
->
+Youll have to forgive me if the versions are not correct, im on my phone.

@@ -1,42 +1,31 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "ash" <ash@sorrel.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xivlauncher: correct meta.homepage
-Date: Tue, 07 Nov 2023 22:31:50 +0000
-Message-ID: <266154@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xivlauncher: correct meta.homepage
+Date: Tue, 07 Nov 2023 22:31:51 +0000
+Message-ID: <266154.patch.1ab5bec1f59c@nixpkgs.nixlore.dev>
+In-Reply-To: <266154@nixpkgs.nixlore.dev>
+References: <266154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266154/commits/1ab5bec1f59cc5ab04160118a967d1334fcc5967
 X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-xivlauncher was linking to the wrong homepage (which, since https://github.com/repology/repology-rules/commit/1049d5d883b2b0c163e896d6caf4ac333e5fff87, was causing repology to incorrectly understand what the `xivlauncher` nixpkgs package actually is).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266154
-base-commit: 5cd7971391a9f26bdfcfc6d3dd68ff7c8909bf30
+ pkgs/games/xivlauncher/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/games/xivlauncher/default.nix b/pkgs/games/xivlauncher/default.nix
+index b88c3ac9477f..0a621f625e88 100644
+--- a/pkgs/games/xivlauncher/default.nix
++++ b/pkgs/games/xivlauncher/default.nix
+@@ -71,7 +71,7 @@ in
+ 
+     meta = with lib; {
+       description = "Custom launcher for FFXIV";
+-      homepage = "https://github.com/goatcorp/FFXIVQuickLauncher";
++      homepage = "https://github.com/goatcorp/XIVLauncher.Core";
+       license = licenses.gpl3;
+       maintainers = with maintainers; [ sersorrel witchof0x20 ];
+       platforms = [ "x86_64-linux" ];

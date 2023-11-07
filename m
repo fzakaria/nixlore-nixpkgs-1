@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "rowanG077" <rowanG077@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.jaxlib: fix hash
-Date: Tue, 07 Nov 2023 10:18:16 +0000
-Message-ID: <266021.merged.1699352296@nixpkgs.nixlore.dev>
-In-Reply-To: <266021@nixpkgs.nixlore.dev>
-References: <266021@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: linuxPackages_6_6.evdi
+Date: Tue, 07 Nov 2023 10:19:11 +0000
+Message-ID: <265868.c1798214428@nixpkgs.nixlore.dev>
+In-Reply-To: <265868@nixpkgs.nixlore.dev>
+References: <265868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266021
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265868#issuecomment-1798214428
+X-GitHub-Login: rowanG077
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b55480483fdd723b848422ef3fa1932a426e41e.
+This is an upstream issue which is known https://github.com/DisplayLink/evdi/issues/433. The linux kernel API changed and evdi doesn't have support yet.

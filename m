@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] zsh-vi-mode: 0.10.0 -> 0.11.0
-Date: Tue, 07 Nov 2023 13:29:16 +0000
-Message-ID: <266061.patch.d3fe33726698@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] zsh-vi-mode: set platforms
+Date: Tue, 07 Nov 2023 13:29:17 +0000
+Message-ID: <266061.patch.bbf875773f5e@nixpkgs.nixlore.dev>
 In-Reply-To: <266061@nixpkgs.nixlore.dev>
 References: <266061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266061/commits/d3fe3372669808cb49b53925657fe759480e4655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266061/commits/bbf875773f5e84913154cf3555dfc5b9e621a294
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/shells/zsh/zsh-vi-mode/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/shells/zsh/zsh-vi-mode/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/shells/zsh/zsh-vi-mode/default.nix b/pkgs/shells/zsh/zsh-vi-mode/default.nix
-index 372dedcf5d87..709c3da6f4cb 100644
+index 709c3da6f4cb..42472625f13e 100644
 --- a/pkgs/shells/zsh/zsh-vi-mode/default.nix
 +++ b/pkgs/shells/zsh/zsh-vi-mode/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "zsh-vi-mode";
--  version = "0.10.0";
-+  version = "0.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "jeffreytse";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-QE6ZwwM2X0aPqNnbVrj0y7w9hmuRf0H1j8nXYwyoLo4=";
-+    sha256 = "sha256-xbchXJTFWeABTwq6h4KWLh+EvydDrDzcY9AQVK65RS8=";
+@@ -24,5 +24,6 @@ stdenv.mkDerivation rec {
+     license = licenses.mit;
+     description = "A better and friendly vi(vim) mode plugin for ZSH.";
+     maintainers = with maintainers; [ kyleondy ];
++    platforms = platforms.all;
    };
- 
-   strictDeps = true;
+ }

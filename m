@@ -1,49 +1,42 @@
-From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
+From: "Demine0" <Demine0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tqsl: unpin OpenSSL
-Date: Tue, 07 Nov 2023 10:04:41 +0000
-Message-ID: <266031.patch.c7159bf25e48@nixpkgs.nixlore.dev>
-In-Reply-To: <266031@nixpkgs.nixlore.dev>
-References: <266031@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tplay: init at 0.45
+Date: Tue, 07 Nov 2023 10:05:35 +0000
+Message-ID: <266032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266031/commits/c7159bf25e48d23529b55eabf9a318fc33dfb8b8
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266032
+X-GitHub-Login: Demine0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-revert cc120206d830998a1bcb8ad7aa9f1b2e8c213b31 as TQSL can
-now be built against OpenSSL 3.x
----
- pkgs/applications/radio/tqsl/default.nix | 2 +-
- pkgs/top-level/all-packages.nix          | 4 +---
- 2 files changed, 2 insertions(+), 4 deletions(-)
+## tplay: init at 0.45
+Terminal Media Player
+homepage: https://github.com/maxcurzi/tplay#terminal-media-player
 
-diff --git a/pkgs/applications/radio/tqsl/default.nix b/pkgs/applications/radio/tqsl/default.nix
-index 085706658aff..a207ba2f1468 100644
---- a/pkgs/applications/radio/tqsl/default.nix
-+++ b/pkgs/applications/radio/tqsl/default.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-     openssl
-     zlib
-     lmdb
--    (curl.override { inherit openssl; })
-+    curl
-     wxGTK32
-   ];
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1b316c559463..489ee4664267 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -35932,9 +35932,7 @@ with pkgs;
- 
-   toxiproxy = callPackage ../development/tools/toxiproxy { };
- 
--  tqsl = callPackage ../applications/radio/tqsl {
--    openssl = openssl_1_1;
--  };
-+  tqsl = callPackage ../applications/radio/tqsl { };
-   trustedqsl = tqsl; # Alias added 2019-02-10
- 
-   transcode = callPackage ../applications/audio/transcode { };
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266032
+base-commit: e6a024b572fb705f6dc1817a5ec276eecca7be69

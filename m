@@ -1,43 +1,33 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cogl: fix build with clang 16
-Date: Tue, 07 Nov 2023 00:31:00 +0000
-Message-ID: <265971.patch.cba493538ec4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] clutter: fix build with clang 16
+Date: Tue, 07 Nov 2023 00:31:01 +0000
+Message-ID: <265971.patch.1f8573a0bfce@nixpkgs.nixlore.dev>
 In-Reply-To: <265971@nixpkgs.nixlore.dev>
 References: <265971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265971/commits/cba493538ec41cd2c7f4234c3efbaafc6da3f63b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265971/commits/1f8573a0bfce362f7a83ef907fa3940b6465bc81
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/cogl/default.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/clutter/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/libraries/cogl/default.nix b/pkgs/development/libraries/cogl/default.nix
-index c07c8b7c1501..987d90e26995 100644
---- a/pkgs/development/libraries/cogl/default.nix
-+++ b/pkgs/development/libraries/cogl/default.nix
-@@ -85,11 +85,15 @@ stdenv.mkDerivation rec {
-   buildInputs = lib.optionals pangoSupport [ pango cairo harfbuzz ]
-     ++ lib.optionals stdenv.isDarwin [ OpenGL ];
+diff --git a/pkgs/development/libraries/clutter/default.nix b/pkgs/development/libraries/clutter/default.nix
+index 80c4187c951c..804aa13ed91a 100644
+--- a/pkgs/development/libraries/clutter/default.nix
++++ b/pkgs/development/libraries/clutter/default.nix
+@@ -68,6 +68,10 @@ stdenv.mkDerivation rec {
+     "--enable-quartz-backend=yes"
+   ];
  
--  COGL_PANGO_DEP_CFLAGS = toString (lib.optionals (stdenv.isDarwin && pangoSupport) [
--    "-I${pango.dev}/include/pango-1.0"
--    "-I${cairo.dev}/include/cairo"
--    "-I${harfbuzz.dev}/include/harfbuzz"
--  ]);
-+  env = {
-+    COGL_PANGO_DEP_CFLAGS = toString (lib.optionals (stdenv.isDarwin && pangoSupport) [
-+      "-I${pango.dev}/include/pango-1.0"
-+      "-I${cairo.dev}/include/cairo"
-+      "-I${harfbuzz.dev}/include/harfbuzz"
-+    ]);
-+  } // lib.optionalAttrs stdenv.cc.isClang {
++  env = lib.optionalAttrs stdenv.cc.isClang {
 +    NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration";
 +  };
++
+   #doCheck = true; # no tests possible without a display
  
-   #doCheck = true; # all tests fail (no idea why)
- 
+   passthru = {

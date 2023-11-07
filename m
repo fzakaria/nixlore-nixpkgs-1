@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.nunavut: 2.3.0 -> 2.3.1
-Date: Tue, 07 Nov 2023 13:54:55 +0000
-Message-ID: <266002.merged.1699365295@nixpkgs.nixlore.dev>
-In-Reply-To: <266002@nixpkgs.nixlore.dev>
-References: <266002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.einops: 0.6.1 -> 0.7.0
+Date: Tue, 07 Nov 2023 14:00:50 +0000
+Message-ID: <265768.merged.1699365650@nixpkgs.nixlore.dev>
+In-Reply-To: <265768@nixpkgs.nixlore.dev>
+References: <265768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266002
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265768
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28311533b9e5049fd1faeaebdcb4df827b48cc50.
+Merged into master as 010ebc31509dc9c37cc7d299408028797d7e0262.

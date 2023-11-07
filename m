@@ -1,29 +1,43 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.edk2-pytool-library: set meta.platforms
-Date: Tue, 07 Nov 2023 14:07:28 +0000
-Message-ID: <266065.patch.1fc40a9b807e@nixpkgs.nixlore.dev>
-In-Reply-To: <266065@nixpkgs.nixlore.dev>
-References: <266065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hare: add onemoresuza as the maintainer
+Date: Tue, 07 Nov 2023 14:07:48 +0000
+Message-ID: <266066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266065/commits/1fc40a9b807efd983d9163901fbb61b0a57a101f
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266066
+X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/edk2-pytool-library/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/edk2-pytool-library/default.nix b/pkgs/development/python-modules/edk2-pytool-library/default.nix
-index 61d802ba5c15..73d377e78b15 100644
---- a/pkgs/development/python-modules/edk2-pytool-library/default.nix
-+++ b/pkgs/development/python-modules/edk2-pytool-library/default.nix
-@@ -65,5 +65,6 @@ buildPythonPackage rec {
-     changelog = "https://github.com/tianocore/edk2-pytool-library/releases/tag/v${version}";
-     license = licenses.bsd2Patent;
-     maintainers = with maintainers; [ nickcao ];
-+    platforms = platforms.linux;
-   };
- }
+Besides adopting hare, since harec is part of its bootstrapping and it's also
+orphaned, also adopt it.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266066
+base-commit: 9ecc83b3b781347e6e150e60c8bb0579a06b22a4

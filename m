@@ -1,15 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bcachefs-tools: unstable-2023-06-28 -> 1.3.1
-Date: Tue, 07 Nov 2023 11:28:29 +0000
-Message-ID: <265820.c1798321565@nixpkgs.nixlore.dev>
-In-Reply-To: <265820@nixpkgs.nixlore.dev>
-References: <265820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixVersions.2_3: 2.3.16 -> 2.3.17
+Date: Tue, 07 Nov 2023 11:28:55 +0000
+Message-ID: <265924.rc1384774860@nixpkgs.nixlore.dev>
+In-Reply-To: <265924.rc1384773622@nixpkgs.nixlore.dev>
+References: <265924@nixpkgs.nixlore.dev> <265924.rc1384773622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265820#issuecomment-1798321565
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265924#discussion_r1384774860
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should probably consider updating our `linux_testing_bcachefs` at some point soon... I had some [really bad experiences](https://github.com/koverstreet/bcachefs/issues/608) with our patches-on-linux-6.4-based bcachefs.  Using the upstream nightly (6.7 prerelease) fixed them.
+> diff --git a/pkgs/tools/package-management/nix/common.nix b/pkgs/tools/package-management/nix/common.nix
+> @@ -133,12 +131,12 @@ self = stdenv.mkDerivation {
+> [...]
+>  
+> -  NIX_LDFLAGS = lib.optionals (!atLeast24) [
+> -    # https://github.com/NixOS/nix/commit/3e85c57a6cbf46d5f0fe8a89b368a43abd26daba
+> -    (lib.optionalString enableStatic "-lssl -lbrotlicommon -lssh2 -lz -lnghttp2 -lcrypto")
+> -    # https://github.com/NixOS/nix/commits/74b4737d8f0e1922ef5314a158271acf81cd79f8
+> -    (lib.optionalString (stdenv.hostPlatform.system == "armv5tel-linux" || stdenv.hostPlatform.system == "armv6l-linux") "-latomic")
+> -  ];
+> +#  NIX_LDFLAGS = lib.optionals (!atLeast24) [
+
+I feel like so yes but unsure yet.

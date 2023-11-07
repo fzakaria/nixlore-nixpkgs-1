@@ -1,19 +1,27 @@
 From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gcc: move version iteration out of all-packages.nix
-Date: Tue, 07 Nov 2023 05:46:43 +0000
-Message-ID: <265934.r1716867367@nixpkgs.nixlore.dev>
-In-Reply-To: <265934@nixpkgs.nixlore.dev>
-References: <265934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] itk: unvendor some of the dependencies
+Date: Tue, 07 Nov 2023 05:49:20 +0000
+Message-ID: <265927.rc1384412700@nixpkgs.nixlore.dev>
+In-Reply-To: <265927.patch.0e169cf0cc76@nixpkgs.nixlore.dev>
+References: <265927@nixpkgs.nixlore.dev> <265927.patch.0e169cf0cc76@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265934#pullrequestreview-1716867367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265927#discussion_r1384412700
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/itk/generic.nix b/pkgs/development/libraries/itk/generic.nix
+> @@ -63,20 +71,31 @@ stdenv.mkDerivation {
+> [...]
+>    # This admittedly is a hack and seems like an issue with VTK 9's CMake configuration.
+> -  propagatedBuildInputs = vtk.propagatedBuildInputs;
+> -
+> -  postInstall = ''
+> -    wrapProgram "$out/bin/h5c++" --prefix PATH ":" "${pkg-config}/bin"
+> -  '';
+> +  propagatedBuildInputs = [
+> +    # Unvendored dependencies such as GDCM must be propagated:
 
-I like this conceptually. Less things in all-packages is good
-
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+Why is that?

@@ -1,51 +1,31 @@
-From: "arosl" <arosl@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Stellarium 23.3 reports its version as 80.3
-Date: Tue, 07 Nov 2023 18:12:32 +0000
-Message-ID: <266112@nixpkgs.nixlore.dev>
+Subject: Package request: Keymapp
+Date: Tue, 07 Nov 2023 18:19:54 +0000
+Message-ID: <266113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266112
-X-GitHub-Login: arosl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266113
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Stellarium 23.3 will report its version as 80.3 and its copyright as 2000-1980 and not 2000-2023
+**Project description**
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-➜  ~ nix run nixpkgs#stellarium -- -v
-Stellarium 80.3
+ZSA released a new graphical tool to configure their ergonomic keyboards.
 
-### Expected behavior
-A clear and concise description of what you expected to happen.
+It is provided as binary, so very easy to package. We can also see if we can build it from source.
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
+I can look into it, but feel free to grab the task.
 
-### Additional context
-Add any other context about the problem here.
+https://github.com/zsa/wally/wiki/Linux-install
 
-### Notify maintainers
-@kilianar 
-@wegank
-@AndersonTorres
+**Metadata**
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-➜  ~ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.0, NixOS, 23.11 (Tapir), 23.11.20231104.85f1ba3`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.1`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-➜  ~
-```
+* homepage URL: https://www.zsa.io/flash/
+* source URL: seem not to be open source (yet?). i will ask them
+* license: 
+* platforms: linux, mac, windows
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/266112
+GitHub: https://github.com/NixOS/nixpkgs/issues/266113

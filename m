@@ -1,40 +1,45 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zotero: 6.0.27 -> 6.0.30.
-Date: Tue, 07 Nov 2023 10:28:57 +0000
-Message-ID: <266033@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zotero: 6.0.27 -> 6.0.30.
+Date: Tue, 07 Nov 2023 10:28:58 +0000
+Message-ID: <266033.patch.f7a5e5452d75@nixpkgs.nixlore.dev>
+In-Reply-To: <266033@nixpkgs.nixlore.dev>
+References: <266033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266033/commits/f7a5e5452d75b85f9d8fbad48a665d0b84789f80
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This release includes a fix for CVE-2023-5217, see https://groups.google.com/g/zotero-dev/c/VWlqSLYyUEc/m/gIla3ZR7BwAJ
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266033
-base-commit: 8b55480483fdd723b848422ef3fa1932a426e41e
+ pkgs/applications/office/zotero/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/office/zotero/default.nix b/pkgs/applications/office/zotero/default.nix
+index 506b934d77c9..32e42a8b944f 100644
+--- a/pkgs/applications/office/zotero/default.nix
++++ b/pkgs/applications/office/zotero/default.nix
+@@ -41,12 +41,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "zotero";
+-  version = "6.0.27";
++  version = "6.0.30";
+ 
+   src = fetchurl {
+     url =
+       "https://download.zotero.org/client/release/${version}/Zotero-${version}_linux-x86_64.tar.bz2";
+-    hash = "sha256-+nCPLVVBkEu0g2Kxt/XYAt6sYxYm05nPcmPNS2OejRs=";
++    hash = "sha256-4XQZ1xw9Qtk3SzHMsEUk+HuIYtHDAOMgpwzbAd5QQpU=";
+   };
+ 
+   nativeBuildInputs = [ wrapGAppsHook ];
+@@ -153,6 +153,5 @@ stdenv.mkDerivation rec {
+     license = licenses.agpl3Only;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ i077 ];
+-    knownVulnerabilities = [ "CVE-2023-5217" ];
+   };
+ }

@@ -1,15 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pytest: 7.4.2 -> 7.4.3
-Date: Tue, 07 Nov 2023 16:27:16 +0000
-Message-ID: <266056.merged.1699374436@nixpkgs.nixlore.dev>
-In-Reply-To: <266056@nixpkgs.nixlore.dev>
-References: <266056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.modus-themes-nvim: init at 2023-11-07
+Date: Tue, 07 Nov 2023 16:30:26 +0000
+Message-ID: <266089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266056
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266089
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c8731973ad3c928d3242e03902ed010b2ab099b4.
+## Description of changes
+
+Adds https://github.com/miikanissi/modus-themes.nvim.
+
+## Things done
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266089
+base-commit: 4f96d02f78b2b7bf9e24d796386ecb351d8ebfcd

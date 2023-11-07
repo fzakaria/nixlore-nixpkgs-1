@@ -1,17 +1,20 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "giomf" <giomf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goreleaser: 1.21.2 -> 1.22.0
-Date: Tue, 07 Nov 2023 08:34:44 +0000
-Message-ID: <266012.r1717099506@nixpkgs.nixlore.dev>
-In-Reply-To: <266012@nixpkgs.nixlore.dev>
-References: <266012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pdm: 2.10.0 -> 2.10.1; fix #265883
+Date: Tue, 07 Nov 2023 08:38:48 +0000
+Message-ID: <266016.c1798042450@nixpkgs.nixlore.dev>
+In-Reply-To: <266016@nixpkgs.nixlore.dev>
+References: <266016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266012#pullrequestreview-1717099506
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266016#issuecomment-1798042450
+X-GitHub-Login: giomf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 266016` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
+  2 packages built:
+
+- pdm
+- pdm.dist

@@ -1,29 +1,29 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zsh-vi-mode: set platforms
-Date: Tue, 07 Nov 2023 13:29:17 +0000
-Message-ID: <266061.patch.bbf875773f5e@nixpkgs.nixlore.dev>
-In-Reply-To: <266061@nixpkgs.nixlore.dev>
-References: <266061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.evdi: mark broken on linux 6.6
+Date: Tue, 07 Nov 2023 13:42:42 +0000
+Message-ID: <266060.rc1384935143@nixpkgs.nixlore.dev>
+In-Reply-To: <266060.patch.44964d292099@nixpkgs.nixlore.dev>
+References: <266060@nixpkgs.nixlore.dev> <266060.patch.44964d292099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266061/commits/bbf875773f5e84913154cf3555dfc5b9e621a294
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266060#discussion_r1384935143
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/zsh/zsh-vi-mode/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/os-specific/linux/evdi/default.nix b/pkgs/os-specific/linux/evdi/default.nix
+> @@ -16,7 +16,11 @@ stdenv.mkDerivation rec {
+> [...]
+>    };
+>  
+> -  env.NIX_CFLAGS_COMPILE = "-Wno-error -Wno-error=sign-compare";
+> +  env.NIX_CFLAGS_COMPILE = toString [
+> +    "-Wno-error"
+> +    "-Wno-error=discarded-qualifiers" # for Linux 4.19 compatibility
+> +    "-Wno-error=sign-compare"
+> +  ];
 
-diff --git a/pkgs/shells/zsh/zsh-vi-mode/default.nix b/pkgs/shells/zsh/zsh-vi-mode/default.nix
-index 709c3da6f4cb..42472625f13e 100644
---- a/pkgs/shells/zsh/zsh-vi-mode/default.nix
-+++ b/pkgs/shells/zsh/zsh-vi-mode/default.nix
-@@ -24,5 +24,6 @@ stdenv.mkDerivation rec {
-     license = licenses.mit;
-     description = "A better and friendly vi(vim) mode plugin for ZSH.";
-     maintainers = with maintainers; [ kyleondy ];
-+    platforms = platforms.all;
-   };
- }
+This seems like an unrelated change?
+
+Could you split it into another PR, or at least another commit, and describe it in the commit message?

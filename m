@@ -1,15 +1,26 @@
-From: "Atry" <Atry@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] google-compute-image: support NVMe and UEFI
-Date: Tue, 07 Nov 2023 19:15:34 +0000
-Message-ID: <265481.c1799657746@nixpkgs.nixlore.dev>
-In-Reply-To: <265481@nixpkgs.nixlore.dev>
-References: <265481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gomplate: force build with go 1.20
+Date: Tue, 07 Nov 2023 20:07:25 +0000
+Message-ID: <265445.rc1385495712@nixpkgs.nixlore.dev>
+In-Reply-To: <265445.rc1382473477@nixpkgs.nixlore.dev>
+References: <265445@nixpkgs.nixlore.dev> <265445.rc1382473477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265481#issuecomment-1799657746
-X-GitHub-Login: Atry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265445#discussion_r1385495712
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR is low risky because it is not enabled by default. I have tested the image created with UEFI support and it worked for me. However, I am not sure if any committer is willing to run and test it.
+> diff --git a/pkgs/development/tools/gomplate/default.nix b/pkgs/development/tools/gomplate/default.nix
+> @@ -1,9 +1,16 @@
+> +# Gomplate 3.x does not build with go > 1.20.
+> +# Version 4 of gomplate (yet unreleased) should not have this issue.
+> +#
+> +# see https://github.com/hairyhenderson/gomplate/issues/1872
+> +
+>  { lib
+> -, buildGoModule
+> +#, buildGoModule
+
+If you look at the average package's commit history it's very uncommon for the maintainer and the maintainer alone to (er..) maintain it.

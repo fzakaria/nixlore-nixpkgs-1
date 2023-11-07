@@ -1,44 +1,53 @@
-From: "tmplt" <tmplt@users.noreply.github.com>
+From: "Viktor Sonesten" <v@tmplt.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mujoco: 2.3.7 -> 3.0.1, add Python bindings
-Date: Tue, 07 Nov 2023 17:21:44 +0000
-Message-ID: <266099@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] glfw: fix build for Python bindings
+Date: Tue, 07 Nov 2023 17:21:45 +0000
+Message-ID: <266099.patch.e4346914e19f@nixpkgs.nixlore.dev>
+In-Reply-To: <266099@nixpkgs.nixlore.dev>
+References: <266099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266099/commits/e4346914e19f1ffc1b26a8eac09b245f92a513e0
 X-GitHub-Login: tmplt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-- Bumps `mujoco` to [3.0.1](https://mujoco.readthedocs.io/en/stable/changelog.html)
-- Introduces the native Python bindings, [available on PyPi](https://pypi.org/project/mujoco/3.0.1/).
-
-## Things done
-
-So far I've tested `bin/simulate` and importing mujoco in Python. I'm gonna play around with it a bit before I sign off on it.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266099
-base-commit: 1536404b817fdd174e8764ccd67038d766309396
+ pkgs/development/python-modules/glfw/default.nix      |  4 +---
+ .../development/python-modules/glfw/search-path.patch | 11 -----------
+ 2 files changed, 1 insertion(+), 14 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/glfw/search-path.patch
+
+diff --git a/pkgs/development/python-modules/glfw/default.nix b/pkgs/development/python-modules/glfw/default.nix
+index db9f369a3497..d39daf9e9dc2 100644
+--- a/pkgs/development/python-modules/glfw/default.nix
++++ b/pkgs/development/python-modules/glfw/default.nix
+@@ -20,10 +20,8 @@ buildPythonPackage rec {
+   };
+ 
+   # Patch path to GLFW shared object
+-  patches = [ ./search-path.patch ];
+-
+   postPatch = ''
+-    substituteInPlace glfw/library.py --replace "@GLFW@" '${glfw3}/lib'
++    substituteInPlace glfw/library.py --replace "_get_library_search_paths()," "[ '${glfw3}/lib' ],"
+   '';
+ 
+   propagatedBuildInputs = [
+diff --git a/pkgs/development/python-modules/glfw/search-path.patch b/pkgs/development/python-modules/glfw/search-path.patch
+deleted file mode 100644
+index 0c4a42ceb362..000000000000
+--- a/pkgs/development/python-modules/glfw/search-path.patch
++++ /dev/null
+@@ -1,11 +0,0 @@
+-diff --git a/glfw/library.py b/glfw/library.py
+-index 20387e1..9bdd62a 100644
+---- a/glfw/library.py
+-+++ b/glfw/library.py
+-@@ -189,5 +189,4 @@ elif sys.platform == 'win32':
+-         except OSError:
+-             pass
+- else:
+--    glfw = _load_library(['glfw', 'glfw3'], ['.so', '.dylib'],
+--                          _get_library_search_paths(), _glfw_get_version)
+-+    glfw = _load_library(['glfw', 'glfw3'], ['.so', '.dylib'], ['@GLFW@'], _glfw_get_version)

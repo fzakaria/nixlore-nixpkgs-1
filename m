@@ -1,55 +1,123 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nc4nix: unstable-2023-06-06 -> unstable-2023-11-06
-Date: Tue, 07 Nov 2023 09:37:45 +0000
-Message-ID: <266026.patch.e29a4a9bc6dc@nixpkgs.nixlore.dev>
-In-Reply-To: <266026@nixpkgs.nixlore.dev>
-References: <266026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.seaborn: 0.13.0rc0 -> 0.13.0
+Date: Tue, 07 Nov 2023 09:40:51 +0000
+Message-ID: <266024.c1798141855@nixpkgs.nixlore.dev>
+In-Reply-To: <266024@nixpkgs.nixlore.dev>
+References: <266024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266026/commits/e29a4a9bc6dca3ba5d51bc8638a65971333a07be
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266024#issuecomment-1798141855
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/nc4nix/default.nix | 15 +++------------
- 1 file changed, 3 insertions(+), 12 deletions(-)
+Result of `nixpkgs-review pr 266024` at f7c2f4f9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/nc4nix/default.nix b/pkgs/development/tools/nc4nix/default.nix
-index 821453314a82..f8fd1bb2830f 100644
---- a/pkgs/development/tools/nc4nix/default.nix
-+++ b/pkgs/development/tools/nc4nix/default.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule {
-   pname = "nc4nix";
--  version = "unstable-2023-06-06";
-+  version = "unstable-2023-11-06";
- 
-   src = fetchFromGitHub {
-     owner = "helsinki-systems";
-     repo = "nc4nix";
--    rev = "3e015450726533770fd00e2771530cbe90f40517";
--    sha256 = "sha256-i3lx5Q+EswtimdRMZ0OPMWh01kBK9q+UI1pY6j/ZhuY=";
-+    rev = "47666b418a71c609f8d2b2c2679956c2ac9818e5";
-+    hash = "sha256-cXg0emFFAYI1Jtiz+Xilmct3JNiO9cSWUbghyIRQBnY=";
-   };
- 
-   patches = [
-@@ -25,15 +25,6 @@ buildGoModule {
-       sha256 = "sha256-0JxyhSQLtlgLtsMv82wMjQHGdmOoQ2dcPPNAw2cFByE=";
-       name = "switch_hash_calculation_method.patch";
-     })
--
--    # Fix invalid entries (pre-releases of apps are not to be taken into account,
--    # but if only pre-releases are compatible with a given Nextcloud version,
--    # invalid entries are generated)
--    (fetchpatch {
--      url = "https://github.com/helsinki-systems/nc4nix/commit/c48131b5ca382585fd3294d51d59acc1e92fadb1.patch";
--      sha256 = "sha256-/zc3Smjd6CksC5wUvoB6uAyTzPcIgqimb+zASIuTft0=";
--      excludes = [ "25.json" "26.json" "27.json" ];
--    })
-   ];
- 
-   vendorHash = "sha256-uhINWxFny/OY7M2vV3ehFzP90J6Z8cn5IZHWOuEg91M=";
+  20 packages marked as broken and skipped:
+
+- python310Packages.graspologic
+- python310Packages.qiskit
+- python310Packages.qiskit-aer
+- python310Packages.qiskit-finance
+- python310Packages.qiskit-ibmq-provider
+- python310Packages.qiskit-ignis
+- python310Packages.qiskit-machine-learning
+- python310Packages.qiskit-nature
+- python310Packages.qiskit-optimization
+- python310Packages.qiskit-terra
+- python311Packages.graspologic
+- python311Packages.qiskit
+- python311Packages.qiskit-aer
+- python311Packages.qiskit-finance
+- python311Packages.qiskit-ibmq-provider
+- python311Packages.qiskit-ignis
+- python311Packages.qiskit-machine-learning
+- python311Packages.qiskit-nature
+- python311Packages.qiskit-optimization
+- python311Packages.qiskit-terra
+
+  8 packages failed to build:
+
+- python310Packages.fuzzytm
+- python310Packages.hyppo <https://gist.github.com/natsukium/a2c22c682b3ba58ce1c601068402a026>
+- python310Packages.pyfume
+- python310Packages.simpful <https://gist.github.com/natsukium/1af74ef6a7c59658ba3eadc73be252bf>
+- python311Packages.fuzzytm
+- python311Packages.hyppo <https://gist.github.com/natsukium/2d6964300a7b9b6a01b0cf878cc35a66>
+- python311Packages.pyfume
+- python311Packages.simpful <https://gist.github.com/natsukium/4149de7ecda8f0aff69d905532a6cf99>
+
+  16 packages built successfully:
+
+- python310Packages.boxx
+- python310Packages.bpycv
+- python310Packages.n3fit
+- python310Packages.pycm
+- python310Packages.scikit-posthocs
+- python310Packages.seaborn
+- python310Packages.tsfresh
+- python310Packages.validphys2
+- python310Packages.zcs
+- python311Packages.n3fit
+- python311Packages.pycm
+- python311Packages.scikit-posthocs
+- python311Packages.seaborn
+- python311Packages.tsfresh
+- validphys2 (python311Packages.validphys2)
+- visidata
+
+--------
+
+Result of `nixpkgs-review pr 266024` at f7c2f4f9 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  25 packages marked as broken and skipped:
+
+- python310Packages.graspologic
+- python310Packages.n3fit
+- python310Packages.qiskit
+- python310Packages.qiskit-aer
+- python310Packages.qiskit-finance
+- python310Packages.qiskit-ibmq-provider
+- python310Packages.qiskit-ignis
+- python310Packages.qiskit-machine-learning
+- python310Packages.qiskit-nature
+- python310Packages.qiskit-optimization
+- python310Packages.qiskit-terra
+- python310Packages.validphys2
+- python311Packages.graspologic
+- python311Packages.n3fit
+- python311Packages.qiskit
+- python311Packages.qiskit-aer
+- python311Packages.qiskit-finance
+- python311Packages.qiskit-ibmq-provider
+- python311Packages.qiskit-ignis
+- python311Packages.qiskit-machine-learning
+- python311Packages.qiskit-nature
+- python311Packages.qiskit-optimization
+- python311Packages.qiskit-terra
+- python311Packages.validphys2
+- validphys2
+
+  13 packages failed to build:
+
+- python310Packages.fuzzytm
+- python310Packages.hyppo <https://gist.github.com/natsukium/61a4419b82f2406022684e23c099a822>
+- python310Packages.pycm <https://gist.github.com/natsukium/29ca0427aac488182eb74693471f4184>
+- python310Packages.pyfume
+- python310Packages.simpful <https://gist.github.com/natsukium/8f09d5718b09b95fb18f81d2ec83aaa7>
+- python310Packages.tsfresh <https://gist.github.com/natsukium/83ec49f7055b65bb3419e3831fe671fe>
+- python311Packages.fuzzytm
+- python311Packages.hyppo <https://gist.github.com/natsukium/fda0f2a5d374736ceef81f66b6183abf>
+- python311Packages.pycm <https://gist.github.com/natsukium/33e86be5266f2258118c0aa4fcc10501>
+- python311Packages.pyfume
+- python311Packages.simpful <https://gist.github.com/natsukium/3eff89b02d0d38a3f7b919f45b244d1d>
+- python311Packages.tsfresh <https://gist.github.com/natsukium/eb4b5c707f37da887fd3a4eb3ceddbb5>
+- visidata <https://gist.github.com/natsukium/3d71c6fb27e8beabaf826ae9f98e055f>
+
+  4 packages built successfully:
+
+- python310Packages.scikit-posthocs
+- python310Packages.seaborn
+- python311Packages.scikit-posthocs
+- python311Packages.seaborn

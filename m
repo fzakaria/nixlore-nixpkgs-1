@@ -1,27 +1,22 @@
-From: "onemoresuza" <onemoresuza@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scarab: 2.1.0.0 -> 2.5.0.0
-Date: Tue, 07 Nov 2023 10:32:14 +0000
-Message-ID: <264512.c1798235855@nixpkgs.nixlore.dev>
-In-Reply-To: <264512@nixpkgs.nixlore.dev>
-References: <264512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] powerdns-admin: fix build
+Date: Tue, 07 Nov 2023 10:33:41 +0000
+Message-ID: <264232.rc1384710873@nixpkgs.nixlore.dev>
+In-Reply-To: <264232.patch.06feb44c1ab1@nixpkgs.nixlore.dev>
+References: <264232@nixpkgs.nixlore.dev> <264232.patch.06feb44c1ab1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264512#issuecomment-1798235855
-X-GitHub-Login: onemoresuza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264232#discussion_r1384710873
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# Reviewed points
+> diff --git a/pkgs/applications/networking/powerdns-admin/default.nix b/pkgs/applications/networking/powerdns-admin/default.nix
+> @@ -37,6 +42,7 @@ let
+>      nativeBuildInputs = pythonDeps;
+>      patchPhase = ''
 
-Result of `nixpkgs-review pr 264512` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- scarab
-
-- [X] package name fits guidelines
-- [X] package version fits guidelines
-- [X] package build on x86_64-linux
-- [X] executables tested on x86_64-linux
-- [X] all depending packages build
+```suggestion
+    postPatch = ''
+```

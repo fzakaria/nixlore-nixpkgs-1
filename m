@@ -1,17 +1,20 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libAfterImage: fix build with clang 16
-Date: Tue, 07 Nov 2023 16:02:19 +0000
-Message-ID: <265985.r1718092131@nixpkgs.nixlore.dev>
-In-Reply-To: <265985@nixpkgs.nixlore.dev>
-References: <265985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.insightface: unbreak
+Date: Tue, 07 Nov 2023 16:02:52 +0000
+Message-ID: <265800.c1799031367@nixpkgs.nixlore.dev>
+In-Reply-To: <265800@nixpkgs.nixlore.dev>
+References: <265800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265985#pullrequestreview-1718092131
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265800#issuecomment-1799031367
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 265800` at b0e00953 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: veprbl <veprbl@users.noreply.github.com>
+
+--------
+
+Result of `nixpkgs-review pr 265800` at b0e00953 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)

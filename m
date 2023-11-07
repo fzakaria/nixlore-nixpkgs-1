@@ -1,15 +1,24 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/sudo: bring in line with release notes
-Date: Tue, 07 Nov 2023 18:54:29 +0000
-Message-ID: <262790.r1718450855@nixpkgs.nixlore.dev>
-In-Reply-To: <262790@nixpkgs.nixlore.dev>
-References: <262790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trust-dns: 0.23.0 -> 0.24.0
+Date: Tue, 07 Nov 2023 20:03:02 +0000
+Message-ID: <263054.c1799810060@nixpkgs.nixlore.dev>
+In-Reply-To: <263054@nixpkgs.nixlore.dev>
+References: <263054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262790#pullrequestreview-1718450855
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263054#issuecomment-1799810060
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Overall LGTM, with one comment (which I don't feel super strongly about, but still looks odd).
+Result of `nixpkgs-review pr 263054` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  1 package built:
+
+- trust-dns

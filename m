@@ -1,43 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.aioesphomeapi: 18.2.1 -> 18.2.4
-Date: Tue, 07 Nov 2023 19:27:36 +0000
-Message-ID: <266121.patch.7f9a272fe2e7@nixpkgs.nixlore.dev>
-In-Reply-To: <266121@nixpkgs.nixlore.dev>
-References: <266121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mujoco: 2.3.7 -> 3.0.1, add Python bindings
+Date: Tue, 07 Nov 2023 19:27:47 +0000
+Message-ID: <266099.rc1385452730@nixpkgs.nixlore.dev>
+In-Reply-To: <266099.patch.dd6fa9c2e691@nixpkgs.nixlore.dev>
+References: <266099@nixpkgs.nixlore.dev> <266099.patch.dd6fa9c2e691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266121/commits/7f9a272fe2e77980a956008497e2868a9e3c9b7c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266099#discussion_r1385452730
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/esphome/aioesphomeapi/compare/refs/tags/v18.2.1...v18.2.4
+> diff --git a/pkgs/applications/science/robotics/mujoco/default.nix b/pkgs/applications/science/robotics/mujoco/default.nix
+> @@ -1,122 +1,236 @@
+> [...]
+> +      license = licenses.asl20;
+> +      maintainers = with maintainers; [ samuela tmplt ];
+> +    };
+> +  };
+> +
+> +  python-bindings = python3Packages.buildPythonPackage rec {
+> +    inherit pname version;
+> +    format = "pyproject";
 
-Changelog: https://github.com/esphome/aioesphomeapi/releases/tag/v18.2.4
----
- pkgs/development/python-modules/aioesphomeapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/aioesphomeapi/default.nix b/pkgs/development/python-modules/aioesphomeapi/default.nix
-index ca577acc2834..cf9a5140dea6 100644
---- a/pkgs/development/python-modules/aioesphomeapi/default.nix
-+++ b/pkgs/development/python-modules/aioesphomeapi/default.nix
-@@ -22,7 +22,7 @@
- 
- buildPythonPackage rec {
-   pname = "aioesphomeapi";
--  version = "18.2.1";
-+  version = "18.2.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-     owner = "esphome";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-PW3/V4PTm+UxTsfSSvOEX+FGcuF4m+mDOz6Z/AzB2qk=";
-+    hash = "sha256-m82UfhcmAFBDfSVmia6nhBB2qyQjSZJbXtzD/sGeqk4=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+    pyproject = true;
+```

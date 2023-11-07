@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] buildGoModule: symlink vendor instead of copying
-Date: Tue, 07 Nov 2023 15:10:44 +0000
-Message-ID: <266075.c1798829303@nixpkgs.nixlore.dev>
+Date: Tue, 07 Nov 2023 15:14:43 +0000
+Message-ID: <266075.c1798840787@nixpkgs.nixlore.dev>
 In-Reply-To: <266075@nixpkgs.nixlore.dev>
 References: <266075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266075#issuecomment-1798829303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266075#issuecomment-1798840787
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-still testing this on some packages.
+@ofborg build telegraf

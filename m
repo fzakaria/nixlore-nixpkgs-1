@@ -1,18 +1,62 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vimPlugin : Update vim plugin lsp-zero-nvim to use the repository default branch `v3.x`
-Date: Tue, 07 Nov 2023 19:42:37 +0000
-Message-ID: <266100.c1799780723@nixpkgs.nixlore.dev>
-In-Reply-To: <266100@nixpkgs.nixlore.dev>
-References: <266100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aioesphomeapi: 18.2.1 -> 18.2.4
+Date: Tue, 07 Nov 2023 19:43:38 +0000
+Message-ID: <266121.c1799782473@nixpkgs.nixlore.dev>
+In-Reply-To: <266121@nixpkgs.nixlore.dev>
+References: <266121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266100#issuecomment-1799780723
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266121#issuecomment-1799782473
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed, you now need to run `GITHUB_API_TOKEN=<your_token> nix run -f . vimPluginsUpdater`.
-This will make sure that all the vim plugins (and the treesitter parsers) are up to date.
+Result of `nixpkgs-review pr 266121` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-As you see, you will need to [create a GitHub token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) with at least the `public_repo` access.
+  1 package failed to build:
+
+- home-assistant-component-tests.esphome
+
+  40 packages built:
+
+- esphome
+- esphome.dist
+- home-assistant-component-tests.airthings_ble
+- home-assistant-component-tests.aranet
+- home-assistant-component-tests.bluemaestro
+- home-assistant-component-tests.bluetooth_adapters
+- home-assistant-component-tests.bluetooth_le_tracker
+- home-assistant-component-tests.bthome
+- home-assistant-component-tests.dormakaba_dkey
+- home-assistant-component-tests.eufylife_ble
+- home-assistant-component-tests.fjaraskupan
+- home-assistant-component-tests.govee_ble
+- home-assistant-component-tests.homekit_controller
+- home-assistant-component-tests.ibeacon
+- home-assistant-component-tests.inkbird
+- home-assistant-component-tests.kegtron
+- home-assistant-component-tests.keymitt_ble
+- home-assistant-component-tests.ld2410_ble
+- home-assistant-component-tests.led_ble
+- home-assistant-component-tests.moat
+- home-assistant-component-tests.mopeka
+- home-assistant-component-tests.oralb
+- home-assistant-component-tests.private_ble_device
+- home-assistant-component-tests.qingping
+- home-assistant-component-tests.rapt_ble
+- home-assistant-component-tests.ruuvitag_ble
+- home-assistant-component-tests.sensirion_ble
+- home-assistant-component-tests.sensorpro
+- home-assistant-component-tests.sensorpush
+- home-assistant-component-tests.snooz
+- home-assistant-component-tests.switchbot
+- home-assistant-component-tests.thermobeacon
+- home-assistant-component-tests.thermopro
+- home-assistant-component-tests.tilt_ble
+- home-assistant-component-tests.xiaomi_ble
+- home-assistant-component-tests.yalexs_ble
+- python310Packages.aioesphomeapi
+- python310Packages.aioesphomeapi.dist
+- python311Packages.aioesphomeapi
+- python311Packages.aioesphomeapi.dist

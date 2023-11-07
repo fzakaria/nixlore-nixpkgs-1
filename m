@@ -1,16 +1,19 @@
-From: "paul-jewell" <paul-jewell@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_23.11_=E2=80=94_Zero_Hydra_Failures?=
-Date: Tue, 07 Nov 2023 09:01:42 +0000
-Message-ID: <265948.c1798077517@nixpkgs.nixlore.dev>
-In-Reply-To: <265948@nixpkgs.nixlore.dev>
-References: <265948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sshx: init at unstable-2023-11-04
+Date: Tue, 07 Nov 2023 09:11:06 +0000
+Message-ID: <265822.c1798092941@nixpkgs.nixlore.dev>
+In-Reply-To: <265822@nixpkgs.nixlore.dev>
+References: <265822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265948#issuecomment-1798077517
-X-GitHub-Login: paul-jewell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265822#issuecomment-1798092941
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@figsoda  - You have a typo in line 3 - you mention release at end of "may" instead of "November". I  guess the end of November release is also 23.11 a few lines later. (oh the joy of cut and paste - I feel for you!!)
-I'm not sure I know enough to support this, but I won't know without trying, so I will follow the instructions later and get started.
+> This package should be added under the `pkgs/by-name/so/some-example/package.nix` if possible as it's the new preferred way to add packages (:
+
+Where can I find details on that? Searching [the nixpkgs manual](https://nixos.org/manual/nixpkgs/stable/) for `by-name` yields no results. Is the format the same? Do I have to still add them to `all-packages.nix` aswell? 
+
+EDIT: I moved it, inferring from other packages. Let me hear if this is the correct way, I still think this should be documented somewhere that can easily be found.

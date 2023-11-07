@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qutebrowser: disable vulkan by default
-Date: Tue, 07 Nov 2023 19:32:05 +0000
-Message-ID: <264839.r1718565164@nixpkgs.nixlore.dev>
-In-Reply-To: <264839@nixpkgs.nixlore.dev>
-References: <264839@nixpkgs.nixlore.dev>
+Subject: Re: Package request: mouse-actions
+Date: Tue, 07 Nov 2023 20:58:19 +0000
+Message-ID: <264904.c1800106724@nixpkgs.nixlore.dev>
+In-Reply-To: <264904@nixpkgs.nixlore.dev>
+References: <264904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264839#pullrequestreview-1718565164
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264904#issuecomment-1800106724
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+can anyone comment about mouse-action and waylant compatibility ? the readme says it works in degraded mode but not sure how what that means

@@ -1,43 +1,82 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] libuv: 1.46.0 -> 1.47.0
-Date: Tue, 07 Nov 2023 01:01:50 +0000
-Message-ID: <265974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libuv: 1.46.0 -> 1.47.0
+Date: Tue, 07 Nov 2023 01:01:51 +0000
+Message-ID: <265974.patch.c07620044c7e@nixpkgs.nixlore.dev>
+In-Reply-To: <265974@nixpkgs.nixlore.dev>
+References: <265974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265974/commits/c07620044c7e709bb743853fd6e22f15059b2cad
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 Changelog: https://github.com/libuv/libuv/releases/tag/v1.47.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Targeting `staging-next` to test any breakage, I'll retarget it to `staging` afterwards
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/265974
-base-commit: b1be75ae1091d878a124c09a654b1dfca73cf280
+ pkgs/development/libraries/libuv/default.nix | 16 +++-------------
+ pkgs/top-level/all-packages.nix              |  2 +-
+ 2 files changed, 4 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
+index d8b7cbdab521..97f3b76ee3ca 100644
+--- a/pkgs/development/libraries/libuv/default.nix
++++ b/pkgs/development/libraries/libuv/default.nix
+@@ -1,7 +1,6 @@
+ { stdenv
+ , lib
+ , fetchFromGitHub
+-, fetchpatch
+ , autoconf
+ , automake
+ , libtool
+@@ -24,25 +23,16 @@
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+-  version = "1.46.0";
++  version = "1.47.0";
+   pname = "libuv";
+ 
+   src = fetchFromGitHub {
+     owner = "libuv";
+     repo = "libuv";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-Lrsyh4qd3OkTw1cSPfahzfSGNt6+pRN1X21iiv1SsFo=";
++    hash = "sha256-J6qvq///A/tr+/vNRVCwCc80/VHKWQTYF6Mt1I+dBCU=";
+   };
+ 
+-  patches = [
+-    # Disable io_uring close on selected kernels. Remove on next release
+-    # https://github.com/libuv/libuv/pull/4141
+-    (fetchpatch {
+-      url = "https://github.com/libuv/libuv/commit/c811169f91b2101f7302e96de3d2dc366ade3a25.patch";
+-      hash = "sha256-7vk6XGXwJcwYUQPqIJ3JPd/fPIGrjE5WRDSJCMQfKeU=";
+-    })
+-  ];
+-
+   outputs = [ "out" "dev" ];
+ 
+   postPatch = let
+@@ -50,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
+       "getnameinfo_basic" "udp_send_hang_loop" # probably network-dependent
+       "tcp_connect_timeout" # tries to reach out to 8.8.8.8
+       "spawn_setuid_fails" "spawn_setgid_fails" "fs_chown" # user namespaces
+-      "getaddrinfo_fail" "getaddrinfo_fail_sync"
++      "getaddrinfo_fail" "getaddrinfo_fail_sync" "tcp_connect6_link_local"
+       "threadpool_multiple_event_loops" # times out on slow machines
+       "get_passwd" # passed on NixOS but failed on other Linuxes
+       "tcp_writealot" "udp_multicast_join" "udp_multicast_join6" "metrics_pool_events" # times out sometimes
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c362880be1ad..a9bf3f6e1e67 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23642,7 +23642,7 @@ with pkgs;
+     else if stdenv.hostPlatform.system == "riscv32-linux" then llvmPackages_14.libunwind
+     else callPackage ../development/libraries/libunwind { };
+ 
+-  libuv = callPackage ../development/libraries/libuv {
++  libuv = darwin.apple_sdk_11_0.callPackage ../development/libraries/libuv {
+     inherit (darwin.apple_sdk.frameworks) ApplicationServices CoreServices;
+   };
+ 

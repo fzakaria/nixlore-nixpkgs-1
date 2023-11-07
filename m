@@ -1,20 +1,15 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tqsl: unpin OpenSSL
-Date: Tue, 07 Nov 2023 10:41:37 +0000
-Message-ID: <266031.c1798250810@nixpkgs.nixlore.dev>
-In-Reply-To: <266031@nixpkgs.nixlore.dev>
-References: <266031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mercurial: 6.5.2 -> 6.5.3
+Date: Tue, 07 Nov 2023 10:41:40 +0000
+Message-ID: <265879.c1798250891@nixpkgs.nixlore.dev>
+In-Reply-To: <265879@nixpkgs.nixlore.dev>
+References: <265879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266031#issuecomment-1798250810
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265879#issuecomment-1798250891
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 266031` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- cqrlog
-- tqsl
+Rebased on staging: https://github.com/NixOS/nixpkgs/pull/266038

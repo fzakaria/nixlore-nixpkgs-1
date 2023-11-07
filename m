@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Vaultwarden 1.30.0
-Date: Tue, 07 Nov 2023 15:31:02 +0000
-Message-ID: <265818.c1798878850@nixpkgs.nixlore.dev>
-In-Reply-To: <265818@nixpkgs.nixlore.dev>
-References: <265818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.scikit-survival: 0.21.0 -> 0.22.1; fix build
+Date: Tue, 07 Nov 2023 15:32:23 +0000
+Message-ID: <266019.r1718007327@nixpkgs.nixlore.dev>
+In-Reply-To: <266019@nixpkgs.nixlore.dev>
+References: <266019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265818#issuecomment-1798878850
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266019#pullrequestreview-1718007327
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed the permission error in the test, Selenium is broken and should be fixed on staging-next.
+Approved.
+
+Reviewed-by: wamserma <wamserma@users.noreply.github.com>

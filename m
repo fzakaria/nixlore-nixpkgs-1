@@ -1,46 +1,149 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ProminentRetail" <me@jakepark.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] event-calendar: init at unstable-2023-04-20
-Date: Tue, 07 Nov 2023 12:39:41 +0000
-Message-ID: <266052@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] event-calendar: init at unstable-2023-04-20
+Date: Tue, 07 Nov 2023 12:39:42 +0000
+Message-ID: <266052.patch.21b479b0e8eb@nixpkgs.nixlore.dev>
+In-Reply-To: <266052@nixpkgs.nixlore.dev>
+References: <266052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266052/commits/21b479b0e8eba8d733c56a1c74bdc1d362d6a55e
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This is an installer/uninstaller script for the [Event Calendar](https://store.kde.org/p/998901/) plasmoid. `install-event-calendar` either locally installs or updates the plasmoid as necessary, and `uninstall-event-calendar` removes it. Because of Zren/plasma-applet-eventcalendar#352, I'm currently pulling in [gaganpreet's Google Calendar fix](https://github.com/gaganpreet/plasma-applet-eventcalendar/tree/google-calendar-fix) until it gets resolved in the main repo.
-
-I'm requesting comments as to how to proceed: I'm not sure about the standard way to do this, or whether we could generalise this for other plasmoids. My idea is that this could be supplemented with a [Plasma Manager](https://github.com/pjones/plasma-manager) or Home Manager module that automatically runs the installation script. Upon removal, the module would manually call `kpackagetool -t Plasma/Applet -r org.kde.plasma.eventcalendar`, as `uninstall-event-calendar` would no longer exist.
-
-The install and uninstall scripts are not plasmoid-specific; if this is an acceptable way to do things, we could also allow these scripts to be more generally available. I'm currently sitting on a [virtually identical derivation](https://github.com/ProminentRetail/nixpkgs/commit/200ed5d9042a2f1b2fbb17c216a87224c1ce04d6) for [Weather Widget](https://github.com/blackadderkate/weather-widget-2) that uses the exact same install/uninstall scripts.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266052
-base-commit: b65c02d28fd7a83af259b8f0db8ebddfdebbf275
+ .../ev/event-calendar/install-event-calendar  | 25 ++++++
+ pkgs/by-name/ev/event-calendar/package.nix    | 80 +++++++++++++++++++
+ .../event-calendar/uninstall-event-calendar   |  3 +
+ 3 files changed, 108 insertions(+)
+ create mode 100644 pkgs/by-name/ev/event-calendar/install-event-calendar
+ create mode 100644 pkgs/by-name/ev/event-calendar/package.nix
+ create mode 100644 pkgs/by-name/ev/event-calendar/uninstall-event-calendar
+
+diff --git a/pkgs/by-name/ev/event-calendar/install-event-calendar b/pkgs/by-name/ev/event-calendar/install-event-calendar
+new file mode 100644
+index 000000000000..596baeab29cc
+--- /dev/null
++++ b/pkgs/by-name/ev/event-calendar/install-event-calendar
+@@ -0,0 +1,25 @@
++#!/usr/bin/env bash
++
++namespace=`kreadconfig5 --file PACKAGE_DIR/metadata.desktop --group "Desktop Entry" --key X-KDE-PluginInfo-Name`
++version_file=$HOME/.local/share/plasma/plasmoids/$namespace/nix-version
++
++kpackagetool5 -t Plasma/Applet -s $namespace &> /dev/null
++
++# Update and relaunch if already installed but nix-version does not match; otherwise, install.
++if [ $? == 0 ] ; then
++	version="_"
++
++	if [ -f $version_file ] ; then
++		version=`cat $version_file`
++	fi
++
++	if [ $version != VERSION ]; then
++		kpackagetool5 -t Plasma/Applet -u PACKAGE_DIR
++		echo VERSION > $version_file
++		kquitapp5 plasmashell
++		nohup kstart5 plasmashell &>/dev/null &
++	fi
++else
++	kpackagetool5 -t Plasma/Applet -i PACKAGE_DIR
++	echo VERSION > $version_file
++fi
+diff --git a/pkgs/by-name/ev/event-calendar/package.nix b/pkgs/by-name/ev/event-calendar/package.nix
+new file mode 100644
+index 000000000000..c0d5e0a7c39c
+--- /dev/null
++++ b/pkgs/by-name/ev/event-calendar/package.nix
+@@ -0,0 +1,80 @@
++{ lib
++, stdenvNoCC
++, fetchFromGitHub
++, gnused
++, makeWrapper
++, libsForQt5
++, python3
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "event-calendar";
++  version = "unstable-2023-04-20";
++
++  # Pulling from fork with Google Calendar fix until it gets fixed in main repo
++  # https://github.com/Zren/plasma-applet-eventcalendar/issues/352
++  src = fetchFromGitHub {
++    owner = "gaganpreet";
++    repo = "plasma-applet-eventcalendar";
++    rev = "bdad0b77657550759e76553f79b837aac8edc5a7";
++    hash = "sha256-kAMsG/22KailV1r++h9lTIF9F+eixho42AyxmPfWVGc=";
++  };
++
++  nativeBuildInputs = [
++    gnused
++    makeWrapper
++  ];
++
++  installerDeps = with libsForQt5; [
++    kde-cli-tools
++    kconfig
++    kpackage
++  ];
++
++  uninstallerDeps = with libsForQt5; [ kpackage ];
++
++  buildPhase = ''
++    runHook preBuild
++
++    echo ${ lib.strings.escapeShellArg ( builtins.readFile ./install-event-calendar ) } > install-event-calendar
++    substituteInPlace install-event-calendar \
++      --replace PACKAGE_DIR $out/share/event-calendar \
++      --replace VERSION ${finalAttrs.version}
++    chmod +x install-event-calendar
++
++    echo ${ lib.strings.escapeShellArg ( builtins.readFile ./uninstall-event-calendar ) } > uninstall-event-calendar
++    substituteInPlace uninstall-event-calendar --replace PACKAGE_DIR $out/share/event-calendar
++    chmod +x uninstall-event-calendar
++
++    substituteInPlace package/contents/scripts/notification.py \
++      --replace /usr/bin/python3 ${python3}/bin/python3
++    substituteInPlace package/contents/scripts/konsolekalendar.py \
++      --replace /bin/python3 ${python3}/bin/python3
++    find package/contents/ui -type f -exec sed -i 's#python3#${python3}/bin/python3#g' {} +
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share
++    cp -r package $out/share/event-calendar
++    mkdir $out/bin
++    cp install-event-calendar uninstall-event-calendar $out/bin
++    wrapProgram $out/bin/install-event-calendar --prefix PATH : ${ lib.makeBinPath finalAttrs.installerDeps }
++    wrapProgram $out/bin/uninstall-event-calendar --prefix PATH : ${ lib.makeBinPath finalAttrs.uninstallerDeps }
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Plasmoid for a calendar and agenda with weather that syncs to Google Calendar";
++    homepage = "https://store.kde.org/p/998901/";
++    sourceProvenance = with sourceTypes; [ fromSource ];
++    license = licenses.gpl2;
++    maintainers = with maintainers; [ prominentretail ];
++    platforms = platforms.linux;
++    mainProgram = "install-event-calendar";
++  };
++})
+diff --git a/pkgs/by-name/ev/event-calendar/uninstall-event-calendar b/pkgs/by-name/ev/event-calendar/uninstall-event-calendar
+new file mode 100644
+index 000000000000..e9c12c99de4f
+--- /dev/null
++++ b/pkgs/by-name/ev/event-calendar/uninstall-event-calendar
+@@ -0,0 +1,3 @@
++#!/usr/bin/env bash
++
++kpackagetool5 -t Plasma/Applet -r PACKAGE_DIR

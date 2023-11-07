@@ -1,44 +1,91 @@
-From: "dmytrokyrychuk" <dmytrokyrychuk@users.noreply.github.com>
+From: "Dmytro Kyrychuk" <dmytro@kyrych.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/spice-vdagent: init
-Date: Tue, 07 Nov 2023 15:37:55 +0000
-Message-ID: <266080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/spice-vdagent: init
+Date: Tue, 07 Nov 2023 15:37:56 +0000
+Message-ID: <266080.patch.3fe181cd9532@nixpkgs.nixlore.dev>
+In-Reply-To: <266080@nixpkgs.nixlore.dev>
+References: <266080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266080/commits/3fe181cd95323bcf9c8f7b83c78579da82b280d2
 X-GitHub-Login: dmytrokyrychuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This service can be used in place of the autostart .desktop file that comes with spice-vdagent package. Upstream package ships a similar systemd service since 0.22.0.
-
-## Description of changes
-
-Added a spice-vdagent service similar to this: https://gitlab.freedesktop.org/spice/linux/vd_agent/-/blob/aa08162f036840d3e33502dc0a836b03b9cec97c/data/spice-vdagent.service
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This service can be used in place of the autostart .desktop file
+that comes with spice-vdagent package. Upstream package ships
+a similar systemd service since 0.22.0.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266080
-base-commit: 8f44ef090d3cd8b37c3cab082c840d9504361d3d
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/services/misc/spice-vdagent.nix | 27 +++++++++++++++++++
+ .../modules/services/misc/spice-vdagentd.nix  |  4 +--
+ 3 files changed, 30 insertions(+), 2 deletions(-)
+ create mode 100644 nixos/modules/services/misc/spice-vdagent.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 81b7b981a446..9ad92cb2bcba 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -739,6 +739,7 @@
+   ./services/misc/sonarr.nix
+   ./services/misc/sourcehut
+   ./services/misc/spice-autorandr.nix
++  ./services/misc/spice-vdagent.nix
+   ./services/misc/spice-vdagentd.nix
+   ./services/misc/spice-webdavd.nix
+   ./services/misc/ssm-agent.nix
+diff --git a/nixos/modules/services/misc/spice-vdagent.nix b/nixos/modules/services/misc/spice-vdagent.nix
+new file mode 100644
+index 000000000000..e21a56b7c830
+--- /dev/null
++++ b/nixos/modules/services/misc/spice-vdagent.nix
+@@ -0,0 +1,27 @@
++{ config, pkgs, lib, ... }:
++
++with lib;
++let
++  cfg = config.services.spice-vdagent;
++in
++{
++  options = {
++    services.spice-vdagent = {
++      enable = mkEnableOption (lib.mdDoc "Spice guest vdagent user daemon");
++    };
++  };
++
++  config = mkIf cfg.enable {
++
++    environment.systemPackages = [ pkgs.spice-vdagent ];
++
++    systemd.user.services.spice-vdagent = {
++      description = "spice-vdagent user daemon";
++      wantedBy = [ "spice-vdagentd.target" ];
++      after = [ "spice-vdagentd.service" ];
++      serviceConfig = {
++        ExecStart = "${pkgs.spice-vdagent}/bin/spice-vdagent --foreground";
++      };
++    };
++  };
++}
+diff --git a/nixos/modules/services/misc/spice-vdagentd.nix b/nixos/modules/services/misc/spice-vdagentd.nix
+index bde64847d89e..174aa15948fb 100644
+--- a/nixos/modules/services/misc/spice-vdagentd.nix
++++ b/nixos/modules/services/misc/spice-vdagentd.nix
+@@ -7,7 +7,7 @@ in
+ {
+   options = {
+     services.spice-vdagentd = {
+-      enable = mkEnableOption (lib.mdDoc "Spice guest vdagent daemon");
++      enable = mkEnableOption (lib.mdDoc "Spice guest vdagent system daemon");
+     };
+   };
+ 
+@@ -16,7 +16,7 @@ in
+     environment.systemPackages = [ pkgs.spice-vdagent ];
+ 
+     systemd.services.spice-vdagentd = {
+-      description = "spice-vdagent daemon";
++      description = "spice-vdagent system daemon";
+       wantedBy = [ "graphical.target" ];
+       preStart = ''
+         mkdir -p "/run/spice-vdagentd/"

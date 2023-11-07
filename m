@@ -1,45 +1,35 @@
-From: "volfyd" <volfyd@users.noreply.github.com>
+From: "Leif Huhn" <lb.github@lisbethmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dvb-apps: init at 1.1.1-unstable-2014-03-21
-Date: Tue, 07 Nov 2023 17:46:19 +0000
-Message-ID: <266108@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add volfyd
+Date: Tue, 07 Nov 2023 17:46:20 +0000
+Message-ID: <266108.patch.cd61cdb64842@nixpkgs.nixlore.dev>
+In-Reply-To: <266108@nixpkgs.nixlore.dev>
+References: <266108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266108/commits/cd61cdb64842e0f0f39ab3d2347f726930453735
 X-GitHub-Login: volfyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
-The wiki describing dvb_apps is https://www.linuxtv.org/wiki/index.php/LinuxTV_dvb-apps
-
-dvb_apps was marked broken in 2018 and removed in 2020. Re-add dvb_apps with the same version and patches used in this working AUR package: https://aur.archlinux.org/packages/linuxtv-dvb-apps
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266108
-base-commit: 64b6e49275f6388284379624eff747b369469355
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 302620a5b369..05b896826353 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -18845,6 +18845,12 @@
+     githubId = 7038383;
+     name = "Vojta Káně";
+   };
++  volfyd = {
++    email = "lb.nix@lisbethmail.com";
++    github = "volfyd";
++    githubId = 3578382;
++    name = "Leif Huhn";
++  };
+   volhovm = {
+     email = "volhovm.cs@gmail.com";
+     github = "volhovm";

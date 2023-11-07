@@ -1,44 +1,59 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.pytest: 7.4.2 -> 7.4.3
-Date: Tue, 07 Nov 2023 13:02:56 +0000
-Message-ID: <266056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.pytest: 7.4.2 -> 7.4.3
+Date: Tue, 07 Nov 2023 13:02:57 +0000
+Message-ID: <266056.patch.0fa2e59644ba@nixpkgs.nixlore.dev>
+In-Reply-To: <266056@nixpkgs.nixlore.dev>
+References: <266056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266056/commits/0fa2e59644ba2874e873e6b7bd33a9c5ee0cbf71
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/pytest-dev/pytest/releases/tag/7.4.3
-
-Bug-fix release.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux (3.10/3.11)
-  - [x] aarch64-linux (3.10/3.11)
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin (3.10/3.11)
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266056
-base-commit: 5490442319a1b4a2cc95a60a1be223ed86501beb
+ pkgs/development/python-modules/pytest/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytest/default.nix b/pkgs/development/python-modules/pytest/default.nix
+index d557bcf15e93..a00b59c425b7 100644
+--- a/pkgs/development/python-modules/pytest/default.nix
++++ b/pkgs/development/python-modules/pytest/default.nix
+@@ -3,10 +3,10 @@
+ , callPackage
+ , pythonOlder
+ , fetchPypi
+-, isPyPy
+ , writeText
+ 
+ # build
++, setuptools
+ , setuptools-scm
+ 
+ # propagates
+@@ -21,12 +21,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "pytest";
+-  version = "7.4.2";
+-  format = "pyproject";
++  version = "7.4.3";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-p2YlnPq1ZKKtUssarhuIGnXD6340yjd5aXwj7UfEcGk=";
++    hash = "sha256-2YnRNpgt5OOynavMg4rVgcZOjtUsEfvobd69naCBjNU=";
+   };
+ 
+   outputs = [
+@@ -35,6 +35,7 @@ buildPythonPackage rec {
+   ];
+ 
+   nativeBuildInputs = [
++    setuptools
+     setuptools-scm
+   ];
+ 

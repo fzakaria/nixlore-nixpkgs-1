@@ -1,53 +1,42 @@
-From: "Bruno BELANYI" <bruno@belanyi.fr>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] drone-scp: init at 1.6.11
-Date: Tue, 07 Nov 2023 17:13:48 +0000
-Message-ID: <266097.patch.cdb254678379@nixpkgs.nixlore.dev>
-In-Reply-To: <266097@nixpkgs.nixlore.dev>
-References: <266097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ff2mpv-go: init at 1.0.1
+Date: Tue, 07 Nov 2023 17:18:08 +0000
+Message-ID: <266098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266097/commits/cdb2546783793fb1b47ac66ce4405906a9672610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266098
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dr/drone-scp/package.nix | 28 +++++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
- create mode 100644 pkgs/by-name/dr/drone-scp/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/dr/drone-scp/package.nix b/pkgs/by-name/dr/drone-scp/package.nix
-new file mode 100644
-index 000000000000..3a0f0fc74f78
---- /dev/null
-+++ b/pkgs/by-name/dr/drone-scp/package.nix
-@@ -0,0 +1,28 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+}:
-+buildGoModule rec {
-+  pname = "drone-scp";
-+  version = "1.6.11";
-+
-+  src = fetchFromGitHub {
-+    owner = "appleboy";
-+    repo = "drone-scp";
-+    rev = "v${version}";
-+    hash = "sha256-JCqiYPhuPKDcbg8eo4DFuUVazu+0e0YTnG87NZRARMU=";
-+  };
-+
-+  vendorHash = "sha256-zPpwvU/shSK1bfm0Qc2VjifSzDTpFnsUiogQfQcdY7I=";
-+
-+  # Needs a specific user...
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "Copy files and artifacts via SSH using a binary, docker or Drone CI";
-+    homepage = "https://github.com/appleboy/drone-scp";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ ambroisie ];
-+    mainProgram = "drone-scp";
-+  };
-+}
+I had this packaged in an overlay for much too long, finally adding it upstream.
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266098
+base-commit: 776664d0cf3903a79e379985e86e65620c781a6d

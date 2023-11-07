@@ -1,20 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.scikit-survival: 0.21.0 -> 0.22.1; fix build
-Date: Tue, 07 Nov 2023 15:55:57 +0000
-Message-ID: <266019.c1799015899@nixpkgs.nixlore.dev>
-In-Reply-To: <266019@nixpkgs.nixlore.dev>
-References: <266019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 1.0.7 -> 1.0.10
+Date: Tue, 07 Nov 2023 16:01:09 +0000
+Message-ID: <266007.r1718089529@nixpkgs.nixlore.dev>
+In-Reply-To: <266007@nixpkgs.nixlore.dev>
+References: <266007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266019#issuecomment-1799015899
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266007#pullrequestreview-1718089529
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 266019` at 20e41e0a run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built successfully:
+Changelog: https://github.com/oven-sh/bun/compare/bun-v1.0.7...bun-v1.0.10
 
-- python310Packages.scikit-survival
-- python311Packages.scikit-survival
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

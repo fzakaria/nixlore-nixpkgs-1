@@ -1,42 +1,33 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stellarium: fix version
-Date: Tue, 07 Nov 2023 20:23:57 +0000
-Message-ID: <266136@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stellarium: fix version
+Date: Tue, 07 Nov 2023 20:23:58 +0000
+Message-ID: <266136.patch.73698c7c066e@nixpkgs.nixlore.dev>
+In-Reply-To: <266136@nixpkgs.nixlore.dev>
+References: <266136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266136/commits/73698c7c066e84c6165a9112a8d4858338357ac6
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes #266112.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266136
-base-commit: a1c5519675d02c077a5a6eda0dcabe70adc018ad
+ pkgs/applications/science/astronomy/stellarium/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/science/astronomy/stellarium/default.nix b/pkgs/applications/science/astronomy/stellarium/default.nix
+index d656c39d0bc0..3b61c8dac2b8 100644
+--- a/pkgs/applications/science/astronomy/stellarium/default.nix
++++ b/pkgs/applications/science/astronomy/stellarium/default.nix
+@@ -70,7 +70,9 @@ stdenv.mkDerivation rec {
+     qtwayland
+   ];
+ 
+-  preConfigure = lib.optionalString stdenv.isDarwin ''
++  preConfigure = ''
++    export SOURCE_DATE_EPOCH=$(date -d 20${lib.versions.major version}0101 +%s)
++  '' + lib.optionalString stdenv.isDarwin ''
+     export LC_ALL=en_US.UTF-8
+   '';
+ 

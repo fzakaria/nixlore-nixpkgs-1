@@ -1,46 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "tmplt" <tmplt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Don't expose all functions in the top-level `lib`, prefer sub-libraries
-Date: Tue, 07 Nov 2023 17:27:54 +0000
-Message-ID: <266103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mujoco: 2.3.7 -> 3.0.1, add Python bindings
+Date: Tue, 07 Nov 2023 17:28:31 +0000
+Message-ID: <266099.rc1385292911@nixpkgs.nixlore.dev>
+In-Reply-To: <266099.patch.dd6fa9c2e691@nixpkgs.nixlore.dev>
+References: <266099@nixpkgs.nixlore.dev> <266099.patch.dd6fa9c2e691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266103
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266099#discussion_r1385292911
+X-GitHub-Login: tmplt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`lib` is a bit messy right now, where some functions are available in `lib.*`, but some need to be accessed as `lib.<sublibrary>.*`.
+> diff --git a/pkgs/applications/science/robotics/mujoco/default.nix b/pkgs/applications/science/robotics/mujoco/default.nix
+> @@ -1,122 +1,230 @@
+> [...]
+>  
+> -  src = fetchFromGitHub {
+> -    owner = "deepmind";
+> -    repo = pname;
+> -    rev = version;
+> -    hash = "sha256-LgpA+iPGqciHuWBSD6/7yvZ7p+vo48ZYKjjrDZSnAwE=";
+> +      nativeBuildInputs = [ cmake ];
+> +      buildInputs = [ glm spdlog cereal_1_3_2 pin.tmd ];
 
-Traditionally all functions were available under `lib.*`, but in recent years we've seen that it doesn't work that well. An example is how `lib.hasPrefix` works on strings, it's aliased to `lib.strings.hasPrefix`. But it also makes sense to have such functionality for lists and paths, we should be able to re-use the same name. This is now done:
-- https://github.com/NixOS/nixpkgs/pull/243511
-- https://github.com/NixOS/nixpkgs/pull/237610
-
-But `lib.hasPrefix` still needs to point to `lib.strings.hasPrefix` for backwards compat, and this previously caused problems when accidentally using `lib.hasPrefix` for paths:
-- https://github.com/NixOS/nixpkgs/pull/221204
-
-Furthermore, `lib` is tending towards the style more emphasised since
-- https://github.com/NixOS/nixpkgs/pull/101139
-```nix
-{ lib }:
-let
-  inherit (lib.lists)
-    length;
-
-  inherit (lib.strings)
-    hasPrefix;
-in
-...
-```
-which makes sublibraries not much harder to use (no need to always use `lists.length`).
-
-We should establish a standard for sublibraries and make sure it's consistent.
-
-Related issues/comments:
-- https://github.com/NixOS/nixpkgs/pull/263969
-- https://github.com/NixOS/nixpkgs/pull/261676#discussion_r1378009124
-
-Ping @roberth @h7x4
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/266103
+`glm` is not pinned here because the 2018 release that sdflib uses does not build due to missing files and test failures.

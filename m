@@ -1,24 +1,27 @@
-From: "dbaynard" <dbaynard@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/caddy: optional formatting of Caddyfile
-Date: Tue, 07 Nov 2023 21:15:09 +0000
-Message-ID: <266145.rc1385594506@nixpkgs.nixlore.dev>
-In-Reply-To: <266145.patch.d3bfa162ca93@nixpkgs.nixlore.dev>
-References: <266145@nixpkgs.nixlore.dev> <266145.patch.d3bfa162ca93@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] skkDictionaries: split up skk-dicts
+Date: Tue, 07 Nov 2023 21:15:14 +0000
+Message-ID: <266144.rc1385594588@nixpkgs.nixlore.dev>
+In-Reply-To: <266144.patch.7720f1a3f39e@nixpkgs.nixlore.dev>
+References: <266144@nixpkgs.nixlore.dev> <266144.patch.7720f1a3f39e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266145#discussion_r1385594506
-X-GitHub-Login: dbaynard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266144#discussion_r1385594588
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/caddy/default.nix b/nixos/modules/services/web-servers/caddy/default.nix
-> @@ -45,7 +45,8 @@ let
->            caddy fmt --overwrite $out/Caddyfile
->          '';
->        in
-> -      "${if pkgs.stdenv.buildPlatform == pkgs.stdenv.hostPlatform then Caddyfile-formatted else Caddyfile}/Caddyfile";
-> +      "${if cfg.formatCaddyfile && pkgs.stdenv.buildPlatform == pkgs.stdenv.hostPlatform
-> +         then Caddyfile-formatted else Caddyfile}/Caddyfile";
+> diff --git a/pkgs/tools/inputmethods/skk/skk-dicts/default.nix b/pkgs/tools/inputmethods/skk/skk-dicts/default.nix
+> @@ -1,77 +1,192 @@
+> [...]
+> -    done
+> +        installPhase = ''
+> +          runHook preInstall
+> +        '' + lib.concatMapStrings
+> +          (file: ''
+> +            install -Dm644 \
+> +              ${lib.escapeShellArg file} \
+> +              $out/share/skk/${lib.escapeShellArg (baseNameOf file)}
 
-I'm not 💯 on the style guide for `if` expressions.
+Since this change increases the number of packaged dictionaries, I have moved the install path from `$out/share` to `$out/share/skk` for better organization. This path is also  adopted by Debian and RedHat.

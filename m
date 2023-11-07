@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.pyparted: fix build after update to 3.13.0
-Date: Mon, 06 Nov 2023 22:53:24 +0000
-Message-ID: <264228.c1796990863@nixpkgs.nixlore.dev>
-In-Reply-To: <264228@nixpkgs.nixlore.dev>
-References: <264228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nominatim: fix issues with package
+Date: Tue, 07 Nov 2023 00:36:28 +0000
+Message-ID: <264411.merged.1699317388@nixpkgs.nixlore.dev>
+In-Reply-To: <264411@nixpkgs.nixlore.dev>
+References: <264411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264228#issuecomment-1796990863
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264411
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python3Packages.pyparted python3Packages.pyparted.passthru.tests
+Merged into master as ecb5ae02a06616f98b650a48a7dc772689429802.

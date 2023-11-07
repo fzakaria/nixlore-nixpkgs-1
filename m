@@ -1,15 +1,26 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hubble: 0.12.1 -> 0.12.2
-Date: Tue, 07 Nov 2023 13:46:58 +0000
-Message-ID: <265088.merged.1699364818@nixpkgs.nixlore.dev>
-In-Reply-To: <265088@nixpkgs.nixlore.dev>
-References: <265088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] athens: init at 0.12.1
+Date: Tue, 07 Nov 2023 13:56:28 +0000
+Message-ID: <265349.r1717750498@nixpkgs.nixlore.dev>
+In-Reply-To: <265349@nixpkgs.nixlore.dev>
+References: <265349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265088
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265349#pullrequestreview-1717750498
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b65c02d28fd7a83af259b8f0db8ebddfdebbf275.
+Approved.
+
+lgtm. With the last changes, the module seems to have good default, I've tested
+
+```nix
+services.athens.enable = true;
+environment.variables = {
+    GOPROXY = "http://localhost:3000";
+};
+```
+
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>

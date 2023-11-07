@@ -1,13 +1,13 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "patryk4815" <patryk4815@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lkrg: 0.9.5 -> 0.9.7, switch to finalAttrs
-Date: Tue, 07 Nov 2023 01:17:03 +0000
-Message-ID: <263950.rc1384228699@nixpkgs.nixlore.dev>
+Date: Tue, 07 Nov 2023 01:37:18 +0000
+Message-ID: <263950.rc1384238508@nixpkgs.nixlore.dev>
 In-Reply-To: <263950.rc1383909294@nixpkgs.nixlore.dev>
 References: <263950@nixpkgs.nixlore.dev> <263950.rc1383909294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263950#discussion_r1384228699
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263950#discussion_r1384238508
+X-GitHub-Login: patryk4815
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +-unsigned int umh_enforce = 1;
 > ++unsigned int umh_enforce = 0;
 
-Got an idea and I'll try generating a patch for p_umh_global on every nix evaluation so umh actually works correctly 😎
+@surfaceflinger 🤔 not sure. Then everytime somebody need recompile module 🤔  
+Maybe we can write nixosModule for it and use sysctl 🤔

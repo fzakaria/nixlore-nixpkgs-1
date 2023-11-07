@@ -1,44 +1,48 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chickenPackages_4.chicken: fix build on x86_64-darwin
-Date: Tue, 07 Nov 2023 23:58:49 +0000
-Message-ID: <266162@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chickenPackages_4.chicken: fix build on x86_64-darwin
+Date: Tue, 07 Nov 2023 23:58:50 +0000
+Message-ID: <266162.patch.c9575b19aa82@nixpkgs.nixlore.dev>
+In-Reply-To: <266162@nixpkgs.nixlore.dev>
+References: <266162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266162/commits/c9575b19aa82ea3f970b807703605f273a94ed08
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Use the `@executable_path` because the full path to the store is too long.
 
-Fixes the build of chicken 4 on staging-next #263535.
-
-* https://hydra.nixos.org/build/239484360
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also add the target prefix to `install_name_tool`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266162
-base-commit: 4c234ceeb61f6d111bb1db30376cdb4019e56142
+ pkgs/development/compilers/chicken/4/chicken.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/chicken/4/chicken.nix b/pkgs/development/compilers/chicken/4/chicken.nix
+index f33e594b7e25..29cf5b115b30 100644
+--- a/pkgs/development/compilers/chicken/4/chicken.nix
++++ b/pkgs/development/compilers/chicken/4/chicken.nix
+@@ -20,6 +20,13 @@ stdenv.mkDerivation {
+     sha256 = "0hvckhi5gfny3mlva6d7y9pmx7cbwvq0r7mk11k3sdiik9hlkmdd";
+   };
+ 
++  postPatch = lib.optionalString stdenv.isDarwin ''
++    # There is not enough space in the load command to accomodate a full path to the store,
++    # so use `@executable_path` to specify a relative path to chicken’s lib folder.
++    sed -e '/POSTINSTALL_PROGRAM_FLAGS = /{s|$(LIBDIR)|@executable_path/../lib|}' \
++      -i Makefile.macosx
++  '';
++
+   setupHook = lib.optional (bootstrap-chicken != null) ./setup-hook.sh;
+ 
+   # -fno-strict-overflow is not a supported argument in clang on darwin
+@@ -31,7 +38,7 @@ stdenv.mkDerivation {
+   ] ++ (lib.optionals stdenv.isDarwin [
+     "XCODE_TOOL_PATH=${darwin.binutils.bintools}/bin"
+     "C_COMPILER=$(CC)"
+-    "POSTINSTALL_PROGRAM=install_name_tool"
++    "POSTINSTALL_PROGRAM=${stdenv.cc.targetPrefix}install_name_tool"
+   ]);
+ 
+   # We need a bootstrap-chicken to regenerate the c-files after

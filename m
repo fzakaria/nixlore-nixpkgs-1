@@ -1,10 +1,12 @@
-From: "robryk" <robryk@users.noreply.github.com>
+From: "Robert Obryk" <robryk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/restic: test that `initialize = false` works correctly
-Date: Tue, 07 Nov 2023 20:12:50 +0000
-Message-ID: <266132@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/restic: test that `initialize = false` works correctly
+Date: Tue, 07 Nov 2023 20:12:51 +0000
+Message-ID: <266132.patch.b1595ae6d33b@nixpkgs.nixlore.dev>
+In-Reply-To: <266132@nixpkgs.nixlore.dev>
+References: <266132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266132/commits/b1595ae6d33b938cb856e34a9e941b77e7b1ad17
 X-GitHub-Login: robryk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,36 +15,38 @@ Content-Transfer-Encoding: 8bit
 This is a test that was proposed in #264849, which was not merged in favour of #264882.
 
 Based-on-patch-by: "Patrick Steinhardt" <ps@pks.im>
-
-## Description of changes
-
-One more testcase.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-@pks-t
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266132
-base-commit: 2962158b12ccfaec9fc37562f66a1c7f95e1c82e
+ nixos/tests/restic.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/tests/restic.nix b/nixos/tests/restic.nix
+index 868ccb7efd74..6cf5ca93d144 100644
+--- a/nixos/tests/restic.nix
++++ b/nixos/tests/restic.nix
+@@ -120,8 +120,15 @@ import ./make-test-python.nix (
+           "cp -rT ${testDir} /opt",
+           "touch /opt/excluded_file_1 /opt/excluded_file_2",
+           "mkdir -p /root/restic-rclone-backup",
+-          "restic-remote-noinit-backup init",
++      )
++
++      server.fail(
++          # test that noinit backup in fact does not initialize the repository
++          # and thus fails without a pre-initialized repository
++          "systemctl start restic-backups-remote-noinit-backup.service",
++      )
+ 
++      server.succeed(
+           # test that remotebackup runs custom commands and produces a snapshot
+           "timedatectl set-time '2016-12-13 13:45'",
+           "systemctl start restic-backups-remotebackup.service",
+@@ -137,7 +144,8 @@ import ./make-test-python.nix (
+           "systemctl start restic-backups-remote-from-file-backup.service",
+           'restic-remote-from-file-backup snapshots --json | ${pkgs.jq}/bin/jq "length | . == 1"',
+ 
+-          # test that remote-noinit-backup produces a snapshot
++          # test that remote-noinit-backup produces a snapshot once initialized
++          "restic-remote-noinit-backup init",
+           "systemctl start restic-backups-remote-noinit-backup.service",
+           'restic-remote-noinit-backup snapshots --json | ${pkgs.jq}/bin/jq "length | . == 1"',
+ 

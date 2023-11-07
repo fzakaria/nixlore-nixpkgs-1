@@ -1,45 +1,25 @@
-From: "Shea Levy" <shea@shealevy.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zotero: 6.0.27 -> 6.0.30.
-Date: Tue, 07 Nov 2023 10:28:58 +0000
-Message-ID: <266033.patch.f7a5e5452d75@nixpkgs.nixlore.dev>
-In-Reply-To: <266033@nixpkgs.nixlore.dev>
-References: <266033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/invidious: cleanup, allow for easy scaling and load balancing, add http3-ytproxy
+Date: Tue, 07 Nov 2023 10:29:13 +0000
+Message-ID: <265857.rc1384705298@nixpkgs.nixlore.dev>
+In-Reply-To: <265857.patch.24e561fabca1@nixpkgs.nixlore.dev>
+References: <265857@nixpkgs.nixlore.dev> <265857.patch.24e561fabca1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266033/commits/f7a5e5452d75b85f9d8fbad48a665d0b84789f80
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265857#discussion_r1384705298
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This release includes a fix for CVE-2023-5217, see https://groups.google.com/g/zotero-dev/c/VWlqSLYyUEc/m/gIla3ZR7BwAJ
----
- pkgs/applications/office/zotero/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/web-apps/invidious.nix b/nixos/modules/services/web-apps/invidious.nix
+> @@ -235,6 +304,16 @@ in
+>        '';
+>      };
+>  
+> +    address = lib.mkOption {
+> +      type = types.str;
+> +      # default from https://github.com/iv-org/invidious/blob/master/config/config.example.yml
+> +      default = if cfg.nginx.enable then "127.0.0.1" else "0.0.0.0";
 
-diff --git a/pkgs/applications/office/zotero/default.nix b/pkgs/applications/office/zotero/default.nix
-index 506b934d77c9..32e42a8b944f 100644
---- a/pkgs/applications/office/zotero/default.nix
-+++ b/pkgs/applications/office/zotero/default.nix
-@@ -41,12 +41,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "zotero";
--  version = "6.0.27";
-+  version = "6.0.30";
- 
-   src = fetchurl {
-     url =
-       "https://download.zotero.org/client/release/${version}/Zotero-${version}_linux-x86_64.tar.bz2";
--    hash = "sha256-+nCPLVVBkEu0g2Kxt/XYAt6sYxYm05nPcmPNS2OejRs=";
-+    hash = "sha256-4XQZ1xw9Qtk3SzHMsEUk+HuIYtHDAOMgpwzbAd5QQpU=";
-   };
- 
-   nativeBuildInputs = [ wrapGAppsHook ];
-@@ -153,6 +153,5 @@ stdenv.mkDerivation rec {
-     license = licenses.agpl3Only;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ i077 ];
--    knownVulnerabilities = [ "CVE-2023-5217" ];
-   };
- }
+Either we do not open the firewall automatically, do we? Then this should be fine, I guess.

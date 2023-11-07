@@ -1,33 +1,23 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torch: patch cpp_extension.py for Jetson support
-Date: Tue, 07 Nov 2023 22:22:25 +0000
-Message-ID: <266081.rc1385663400@nixpkgs.nixlore.dev>
-In-Reply-To: <266081.patch.2a42503192f2@nixpkgs.nixlore.dev>
-References: <266081@nixpkgs.nixlore.dev> <266081.patch.2a42503192f2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.reolink-aio: 0.7.14 -> 0.7.15
+Date: Tue, 07 Nov 2023 22:23:40 +0000
+Message-ID: <266127.c1800286529@nixpkgs.nixlore.dev>
+In-Reply-To: <266127@nixpkgs.nixlore.dev>
+References: <266127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266081#discussion_r1385663400
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266127#issuecomment-1800286529
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
-> @@ -178,6 +181,10 @@ in buildPythonPackage rec {
->          'message(FATAL_ERROR "Found NCCL header version and library version' \
->          'message(WARNING "Found NCCL header version and library version'
->    ''
-> +  # TODO(@connorbaker): Remove this patch after 2.1.0 lands.
-> +  + lib.optionalString cudaSupport ''
-> +    substituteInPlace torch/utils/cpp_extension.py --replace "'8.6', '8.9'" "'8.6', '8.7', '8.9'"
+Result of `nixpkgs-review pr 266127` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-RE: readability
+  5 packages built:
 
-Maybe we could do with a `.patch` or
-
-```bash
-substituteInPlace torch/utils/cpp_extension.py \
-  --replace \
-    "'8.6', '8.9'" \
-    "'8.6', '8.7', '8.9'"
-```
+- home-assistant-component-tests.reolink
+- python310Packages.reolink-aio
+- python310Packages.reolink-aio.dist
+- python311Packages.reolink-aio
+- python311Packages.reolink-aio.dist

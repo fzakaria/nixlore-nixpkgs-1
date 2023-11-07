@@ -1,48 +1,42 @@
-From: "carloaromando" <carloaromando@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: coder
-Date: Tue, 07 Nov 2023 10:40:22 +0000
-Message-ID: <266037@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mercurial: 6.5.2 -> 6.5.3
+Date: Tue, 07 Nov 2023 10:41:24 +0000
+Message-ID: <266038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266037
-X-GitHub-Login: carloaromando
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266038
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. build *coder* (Tested on https://github.com/NixOS/nixpkgs/commit/a0b3b06b7a82c965ae0bb1d59f6e386fe755001d)
-`NIXPKGS_ALLOW_UNFREE=1 nix build --impure nixpkgs#coder`
+Changelog: https://wiki.mercurial-scm.org/Release6.5
 
-### Build log
+## Things done
 
-[Gist](https://gist.github.com/carloaromando/8bd014e46e520b8eb7edd02ca3b1a483)
-
-### Additional context
-
-- Fails on `x86_64-darwin` with `nixpkgs-unstable` on https://github.com/NixOS/nixpkgs/commit/a0b3b06b7a82c965ae0bb1d59f6e386fe755001d
-- Builds correctly if pointing to https://github.com/NixOS/nixpkgs/commit/835736de35faba3e57a7a4becc6b7e472ae72317
-
-### Notify maintainers
-
-@ghuntley @urandom2
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-darwin"`
- - host os: `Darwin 21.6.0, macOS 10.16`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.18.1`
- - channels(carlo): `"home-manager, nixpkgs"`
- - channels(root): `""`
- - nixpkgs: `/Users/carlo/.nix-defexpr/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/266037
+GitHub: https://github.com/NixOS/nixpkgs/pull/266038
+base-commit: 4695995f616b8d53671c946558a39356f45dd755

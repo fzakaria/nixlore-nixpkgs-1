@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poethepoet: 0.24.1 -> 0.24.2
-Date: Tue, 07 Nov 2023 14:15:28 +0000
-Message-ID: <265918.merged.1699366528@nixpkgs.nixlore.dev>
-In-Reply-To: <265918@nixpkgs.nixlore.dev>
-References: <265918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtree: 1.9.12 -> 1.10.2
+Date: Tue, 07 Nov 2023 14:20:45 +0000
+Message-ID: <265913.r1717815645@nixpkgs.nixlore.dev>
+In-Reply-To: <265913@nixpkgs.nixlore.dev>
+References: <265913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265913#pullrequestreview-1717815645
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d33ddd39d1381cc20884ba7e78acbdae86469157.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

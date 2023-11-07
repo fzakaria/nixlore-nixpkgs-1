@@ -1,15 +1,15 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.manimpango: 0.4.4 -> 0.5.0
-Date: Tue, 07 Nov 2023 16:32:37 +0000
-Message-ID: <265889.merged.1699374757@nixpkgs.nixlore.dev>
-In-Reply-To: <265889@nixpkgs.nixlore.dev>
-References: <265889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libAfterImage: fix build with clang 16
+Date: Tue, 07 Nov 2023 16:33:40 +0000
+Message-ID: <265985.merged.1699374820@nixpkgs.nixlore.dev>
+In-Reply-To: <265985@nixpkgs.nixlore.dev>
+References: <265985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265889
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265985
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b92dad3804b543a8b5db878aabf7132d601fa91.
+Merged into staging-next as bda501a08bea136ced52e6604e37b5139cd1bf24.

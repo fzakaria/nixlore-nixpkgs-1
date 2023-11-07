@@ -1,366 +1,131 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.dask-awkward: 2023.10.1 -> 2023.10.2, python311Packages.awkward: 2.4.6 -> 2.4.8, python311Packages.dask: 2023.10.0 -> 2023.10.1
-Date: Tue, 07 Nov 2023 02:10:00 +0000
-Message-ID: <263709.c1797166405@nixpkgs.nixlore.dev>
-In-Reply-To: <263709@nixpkgs.nixlore.dev>
-References: <263709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cutter: use python 3.10
+Date: Tue, 07 Nov 2023 02:32:23 +0000
+Message-ID: <263951.c1797306203@nixpkgs.nixlore.dev>
+In-Reply-To: <263951@nixpkgs.nixlore.dev>
+References: <263951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263709#issuecomment-1797166405
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263951#issuecomment-1797306203
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 263709` at 65fec0f3 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> Works for me. Though I think we should eventually use Qt6 and pyside6 for cutter. Upstream seems to support it, but personally I haven't had the time to try building it that way yet.
 
-  44 packages marked as broken and skipped:
+It looks like it works with a pyside6 bump and this patch to cutter (since rizinorg/cutter#2943 seems to have been an incomplete fix that worked by accident with shiboken2):
 
-- intensity-normalization
-- napari
-- ome_zarr
-- python310Packages.boxx
-- python310Packages.bsuite
-- python310Packages.caffe
-- python310Packages.caffe.bin
-- python310Packages.caffeWithCuda
-- python310Packages.caffeWithCuda.bin
-- python310Packages.dask-jobqueue
-- python310Packages.dask-yarn
-- python310Packages.insightface
-- python310Packages.intensity-normalization
-- python310Packages.napari
-- python310Packages.napari-svg
-- python310Packages.ome-zarr
-- python310Packages.paddleocr
-- python310Packages.pyrender
-- python310Packages.qcodes-loop
-- python310Packages.qiskit
-- python310Packages.qiskit-machine-learning
-- python310Packages.streamz
-- python310Packages.stytra
-- python310Packages.unstructured-inference
-- python310Packages.zcs
-- python311Packages.bsuite
-- python311Packages.caffe
-- python311Packages.caffe.bin
-- python311Packages.caffeWithCuda
-- python311Packages.caffeWithCuda.bin
-- python311Packages.dask-jobqueue
-- python311Packages.dask-yarn
-- python311Packages.insightface
-- python311Packages.intensity-normalization
-- python311Packages.napari
-- python311Packages.napari-svg
-- python311Packages.ome-zarr
-- python311Packages.pyrender
-- python311Packages.qcodes-loop
-- python311Packages.qiskit
-- python311Packages.qiskit-machine-learning
-- python311Packages.streamz
-- python311Packages.stytra
-- tts
+cutter-rz-header-fix.patch
+```diff
+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+index 1a753548..918ed82d 100644
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -449,7 +449,11 @@ if(CUTTER_ENABLE_PYTHON_BINDINGS)
+             $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/cutter/${_dir}>
+         )
+     endforeach()
+-    list(APPEND SHIBOKEN_INCLUDE_DIRS ${Rizin_INCLUDE_DIRS})
++    if(NOT CUTTER_USE_BUNDLED_RIZIN)
++        list(APPEND SHIBOKEN_INCLUDE_DIRS ${rz_core_INCLUDE_DIRS})
++    else()
++        list(APPEND SHIBOKEN_INCLUDE_DIRS ${Rizin_INCLUDE_DIRS})
++    endif()
+     if (NOT WIN32)
+         string(REPLACE ";" ":" SHIBOKEN_INCLUDE_DIRS "${SHIBOKEN_INCLUDE_DIRS}")
+     endif()
+@@ -545,10 +549,6 @@ if(CUTTER_ENABLE_PYTHON)
+         endif()
+ 
+         get_target_property(RAW_BINDINGS_INCLUDE_DIRS Cutter INCLUDE_DIRECTORIES)
+-        if(NOT CUTTER_USE_BUNDLED_RIZIN)
+-            get_target_property(RAW_RIZIN_INCLUDE_DIRS ${RIZIN_TARGET} INTERFACE_INCLUDE_DIRECTORIES)
+-            list(APPEND RAW_BINDINGS_INCLUDE_DIRS "${RAW_RIZIN_INCLUDE_DIRS}")
+-        endif()
+         set(BINDINGS_INCLUDE_DIRS "")
+         foreach(_dir ${RAW_BINDINGS_INCLUDE_DIRS})
+             string(REGEX REPLACE "\\$<BUILD_INTERFACE:(.*)>" "\\1" _dir ${_dir})
+@@ -569,7 +569,11 @@ if(CUTTER_ENABLE_PYTHON)
+         else()
+             list(APPEND BINDINGS_INCLUDE_DIRS ${Qt5Core_INCLUDE_DIRS} ${Qt5Widgets_INCLUDE_DIRS} ${Qt5Gui_INCLUDE_DIRS})
+         endif()
+-        list(APPEND BINDINGS_INCLUDE_DIRS ${Rizin_INCLUDE_DIRS})
++        if(NOT CUTTER_USE_BUNDLED_RIZIN)
++            list(APPEND BINDINGS_INCLUDE_DIRS ${rz_core_INCLUDE_DIRS})
++        else()
++            list(APPEND BINDINGS_INCLUDE_DIRS ${Rizin_INCLUDE_DIRS})
++        endif()
+         list(APPEND BINDINGS_INCLUDE_DIRS "${CMAKE_CURRENT_SOURCE_DIR}")
+         if (NOT WIN32)
+             string(REPLACE ";" ":" BINDINGS_INCLUDE_DIRS "${BINDINGS_INCLUDE_DIRS}")
+```
+This patch should almost certainly be sent upstream (since I doubt we're the only ones to run into this issue), but I really am not feeling up to dealing with upstream right now... Someone else is more than welcome to send this patch with or without attribution though
 
-  108 packages failed to build:
+Edit: Here's the diff I used to build cutter with Qt6 after the pyside6 bump (#265987) too:
 
-- csvkit
-- deface
-- easyocr (python311Packages.easyocr)
-- hydrus
-- hydrus.doc
-- python310Packages.agate-sql
-- python310Packages.albumentations
-- python310Packages.aplpy
-- python310Packages.batchgenerators
-- python310Packages.casa-formats-io
-- python310Packages.cf-xarray
-- python310Packages.clifford
-- python310Packages.crate
-- python310Packages.dask <https://gist.github.com/natsukium/23c1824ee658441ee4aae31ffd5fbce0>
-- python310Packages.dask-gateway
-- python310Packages.dask-glm
-- python310Packages.dask-histogram
-- python310Packages.dask-image
-- python310Packages.dask-ml
-- python310Packages.dask-mpi
-- python310Packages.datashader
-- python310Packages.devito
-- python310Packages.distributed
-- python310Packages.dremel3dpy
-- python310Packages.easyocr
-- python310Packages.env-canada
-- python310Packages.glymur
-- python310Packages.gradio
-- python310Packages.handout
-- python310Packages.imagecorruptions
-- python310Packages.imageio
-- python310Packages.intake
-- python310Packages.intake-parquet
-- python310Packages.k-diffusion
-- python310Packages.lime
-- python310Packages.mmcv
-- python310Packages.moviepy
-- python310Packages.mung
-- python310Packages.muscima
-- python310Packages.napari-console
-- python310Packages.omrdatasettools
-- python310Packages.pims
-- python310Packages.psd-tools
-- python310Packages.pyfftw
-- python310Packages.pyvista
-- python310Packages.qcodes
-- python310Packages.qcodes-contrib-drivers
-- python310Packages.reproject
-- python310Packages.scikit-image
-- python310Packages.sfepy
-- python310Packages.slicedimage
-- python310Packages.sparse
-- python310Packages.spectral-cube
-- python310Packages.stumpy
-- python310Packages.test-tube
-- python310Packages.tifffile
-- python310Packages.tsfresh
-- python311Packages.agate-sql
-- python311Packages.albumentations
-- python311Packages.aplpy
-- python311Packages.batchgenerators
-- python311Packages.casa-formats-io
-- python311Packages.cf-xarray
-- python311Packages.clifford
-- python311Packages.crate
-- python311Packages.dask <https://gist.github.com/natsukium/518890e34ec5b2237961793e1cd18253>
-- python311Packages.dask-gateway
-- python311Packages.dask-glm
-- python311Packages.dask-histogram
-- python311Packages.dask-image
-- python311Packages.dask-ml
-- python311Packages.dask-mpi
-- python311Packages.datashader
-- python311Packages.devito
-- python311Packages.distributed
-- python311Packages.dremel3dpy
-- python311Packages.env-canada
-- python311Packages.glymur
-- python311Packages.gradio
-- python311Packages.handout
-- python311Packages.imagecorruptions
-- python311Packages.imageio
-- python311Packages.intake
-- python311Packages.intake-parquet
-- python311Packages.k-diffusion
-- python311Packages.lime
-- python311Packages.mmcv
-- python311Packages.moviepy
-- python311Packages.mung
-- python311Packages.muscima
-- python311Packages.napari-console
-- python311Packages.omrdatasettools
-- python311Packages.pims
-- python311Packages.psd-tools
-- python311Packages.pyfftw
-- python311Packages.pyvista
-- python311Packages.qcodes
-- python311Packages.qcodes-contrib-drivers
-- python311Packages.reproject
-- python311Packages.scikit-image
-- python311Packages.sfepy
-- python311Packages.slicedimage
-- python311Packages.sparse
-- python311Packages.spectral-cube
-- python311Packages.stumpy
-- python311Packages.test-tube
-- python311Packages.tifffile
-- python311Packages.tsfresh
-
---------
-
-Result of `nixpkgs-review pr 263709` at 65fec0f3 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  24 packages marked as broken and skipped:
-
-- python310Packages.caffe
-- python310Packages.caffe.bin
-- python310Packages.caffeWithCuda
-- python310Packages.caffeWithCuda.bin
-- python310Packages.dm-sonnet
-- python310Packages.insightface
-- python310Packages.paddleocr
-- python310Packages.qiskit
-- python310Packages.qiskit-machine-learning
-- python310Packages.rlax
-- python310Packages.stytra
-- python310Packages.sunpy
-- python310Packages.tensorflow-datasets
-- python310Packages.unstructured-inference
-- python311Packages.caffeWithCuda
-- python311Packages.caffeWithCuda.bin
-- python311Packages.dm-sonnet
-- python311Packages.insightface
-- python311Packages.qiskit
-- python311Packages.qiskit-machine-learning
-- python311Packages.rlax
-- python311Packages.stytra
-- python311Packages.sunpy
-- python311Packages.tensorflow-datasets
-
-  6 packages failed to build:
-
-- python310Packages.bsuite
-- python310Packages.dask-yarn
-- python310Packages.skrl <https://gist.github.com/natsukium/35809003ac7f310e16849a6b275f4ea9>
-- python311Packages.bsuite
-- python311Packages.dask-yarn
-- python311Packages.skrl <https://gist.github.com/natsukium/1b7b762d55cb5075c76e544b425086e3>
-
-  150 packages built successfully:
-
-- csvkit
-- deface
-- easyocr (python311Packages.easyocr)
-- home-assistant-component-tests.dremel_3d_printer
-- home-assistant-component-tests.environment_canada
-- hydrus
-- hydrus.doc
-- intensity-normalization (python311Packages.intensity-normalization)
-- napari (python311Packages.napari)
-- ome_zarr (python311Packages.ome-zarr)
-- python310Packages.agate-sql
-- python310Packages.albumentations
-- python310Packages.aplpy
-- python310Packages.awkward
-- python310Packages.batchgenerators
-- python310Packages.boxx
-- python310Packages.bpycv
-- python310Packages.casa-formats-io
-- python310Packages.cf-xarray
-- python310Packages.clifford
-- python310Packages.coffea
-- python310Packages.correctionlib
-- python310Packages.crate
-- python310Packages.dask
-- python310Packages.dask-awkward
-- python310Packages.dask-gateway
-- python310Packages.dask-glm
-- python310Packages.dask-histogram
-- python310Packages.dask-image
-- python310Packages.dask-jobqueue
-- python310Packages.dask-ml
-- python310Packages.dask-mpi
-- python310Packages.datashader
-- python310Packages.devito
-- python310Packages.distributed
-- python310Packages.dremel3dpy
-- python310Packages.easyocr
-- python310Packages.env-canada
-- python310Packages.glymur
-- python310Packages.gradio
-- python310Packages.gymnasium
-- python310Packages.handout
-- python310Packages.imagecorruptions
-- python310Packages.imageio
-- python310Packages.intake
-- python310Packages.intake-parquet
-- python310Packages.intensity-normalization
-- python310Packages.k-diffusion
-- python310Packages.lime
-- python310Packages.mmcv
-- python310Packages.moviepy
-- python310Packages.mplhep
-- python310Packages.mung
-- python310Packages.muscima
-- python310Packages.napari
-- python310Packages.napari-console
-- python310Packages.napari-svg
-- python310Packages.ome-zarr
-- python310Packages.omrdatasettools
-- python310Packages.pims
-- python310Packages.psd-tools
-- python310Packages.pyfftw
-- python310Packages.pyrender
-- python310Packages.pyvista
-- python310Packages.qcodes
-- python310Packages.qcodes-contrib-drivers
-- python310Packages.qcodes-loop
-- python310Packages.reproject
-- python310Packages.scikit-image
-- python310Packages.sfepy
-- python310Packages.slicedimage
-- python310Packages.sparse
-- python310Packages.spectral-cube
-- python310Packages.streamz
-- python310Packages.stumpy
-- python310Packages.test-tube
-- python310Packages.tifffile
-- python310Packages.tsfresh
-- python310Packages.uproot
-- python310Packages.vector
-- python310Packages.zcs
-- python311Packages.agate-sql
-- python311Packages.albumentations
-- python311Packages.aplpy
-- python311Packages.awkward
-- python311Packages.batchgenerators
-- python311Packages.caffe
-- python311Packages.caffe.bin
-- python311Packages.casa-formats-io
-- python311Packages.cf-xarray
-- python311Packages.clifford
-- python311Packages.coffea
-- python311Packages.correctionlib
-- python311Packages.crate
-- python311Packages.dask
-- python311Packages.dask-awkward
-- python311Packages.dask-gateway
-- python311Packages.dask-glm
-- python311Packages.dask-histogram
-- python311Packages.dask-image
-- python311Packages.dask-jobqueue
-- python311Packages.dask-ml
-- python311Packages.dask-mpi
-- python311Packages.datashader
-- python311Packages.devito
-- python311Packages.distributed
-- python311Packages.dremel3dpy
-- python311Packages.env-canada
-- python311Packages.glymur
-- python311Packages.gradio
-- python311Packages.gymnasium
-- python311Packages.handout
-- python311Packages.imagecorruptions
-- python311Packages.imageio
-- python311Packages.intake
-- python311Packages.intake-parquet
-- python311Packages.k-diffusion
-- python311Packages.lime
-- python311Packages.mmcv
-- python311Packages.moviepy
-- python311Packages.mplhep
-- python311Packages.mung
-- python311Packages.muscima
-- python311Packages.napari-console
-- python311Packages.napari-svg
-- python311Packages.omrdatasettools
-- python311Packages.pims
-- python311Packages.psd-tools
-- python311Packages.pyfftw
-- python311Packages.pyrender
-- python311Packages.pyvista
-- python311Packages.qcodes
-- python311Packages.qcodes-contrib-drivers
-- python311Packages.qcodes-loop
-- python311Packages.reproject
-- python311Packages.scikit-image
-- python311Packages.sfepy
-- python311Packages.slicedimage
-- python311Packages.sparse
-- python311Packages.spectral-cube
-- python311Packages.streamz
-- python311Packages.stumpy
-- python311Packages.test-tube
-- python311Packages.tifffile
-- python311Packages.tsfresh
-- python311Packages.uproot
-- python311Packages.vector
-- tartube
-- tartube-yt-dlp
-- tts
+cutter qt6 diff
+```diff
+diff --git a/pkgs/development/tools/analysis/rizin/cutter.nix b/pkgs/development/tools/analysis/rizin/cutter.nix
+index f274bff6cca7..eddd3824d0bd 100644
+--- a/pkgs/development/tools/analysis/rizin/cutter.nix
++++ b/pkgs/development/tools/analysis/rizin/cutter.nix
+@@ -1,10 +1,10 @@
+-{ fetchFromGitHub, lib, mkDerivation
++{ fetchFromGitHub, lib, stdenv
+ # for passthru.plugins
+ , pkgs
+ # nativeBuildInputs
+-, qmake, pkg-config, cmake
++, pkg-config, cmake
+ # Qt
+-, qtbase, qtsvg, qtwebengine, qttools
++, qtbase, qtsvg, qtwebengine, qt5compat, qttools
+ # buildInputs
+ , graphviz
+ , rizin
+@@ -12,7 +12,7 @@
+ , wrapQtAppsHook
+ }:
+ 
+-let cutter = mkDerivation rec {
++let cutter = stdenv.mkDerivation rec {
+   pname = "cutter";
+   version = "2.3.2";
+ 
+@@ -24,15 +24,18 @@ let cutter = mkDerivation rec {
+     fetchSubmodules = true;
+   };
+ 
+-  nativeBuildInputs = [ cmake qmake pkg-config python3 wrapQtAppsHook ];
+-  propagatedBuildInputs = [ python3.pkgs.pyside2 ];
+-  buildInputs = [ graphviz qtbase qttools qtsvg qtwebengine rizin python3 ];
++  patches = [ ./cutter-rz-header-fix.patch ];
++
++  nativeBuildInputs = [ cmake pkg-config python3 wrapQtAppsHook ];
++  propagatedBuildInputs = [ python3.pkgs.pyside6 ];
++  buildInputs = [ graphviz qtbase qtsvg qtwebengine qt5compat qttools rizin python3 ];
+ 
+   cmakeFlags = [
+     "-DCUTTER_USE_BUNDLED_RIZIN=OFF"
+     "-DCUTTER_ENABLE_PYTHON=ON"
+     "-DCUTTER_ENABLE_PYTHON_BINDINGS=ON"
+     "-DCUTTER_ENABLE_GRAPHVIZ=ON"
++    "-DCUTTER_QT6=ON"
+   ];
+ 
+   preBuild = ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7944d3273207..4ea7882622eb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19933,7 +19933,7 @@ with pkgs;
+ 
+   rizinPlugins = recurseIntoAttrs rizin.plugins;
+ 
+-  cutter = libsForQt5.callPackage ../development/tools/analysis/rizin/cutter.nix { };
++  cutter = qt6.callPackage ../development/tools/analysis/rizin/cutter.nix { };
+ 
+   cutterPlugins = recurseIntoAttrs cutter.plugins;
+ 
+```

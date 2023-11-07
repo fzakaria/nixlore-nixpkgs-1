@@ -1,42 +1,53 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "ckie" <git-525ff67@ckie.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mommy: 1.2.3 -> 1.2.4; migrate to by-name
-Date: Tue, 07 Nov 2023 16:35:47 +0000
-Message-ID: <266090@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mommy: 1.2.3 -> 1.2.4
+Date: Tue, 07 Nov 2023 16:35:48 +0000
+Message-ID: <266090.patch.d2d48931f17d@nixpkgs.nixlore.dev>
+In-Reply-To: <266090@nixpkgs.nixlore.dev>
+References: <266090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266090/commits/d2d48931f17dc2fdd3f43001b2875ada5b893b2d
 X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-patches have been upstreamed: https://github.com/FWDekker/mommy/releases/tag/v1.2.4
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266090
-base-commit: 9b92dad3804b543a8b5db878aabf7132d601fa91
+ pkgs/tools/misc/mommy/default.nix | 17 ++---------------
+ 1 file changed, 2 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/tools/misc/mommy/default.nix b/pkgs/tools/misc/mommy/default.nix
+index ae04e92c630b..24e83eef6d09 100644
+--- a/pkgs/tools/misc/mommy/default.nix
++++ b/pkgs/tools/misc/mommy/default.nix
+@@ -23,28 +23,15 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "mommy";
+-  version = "1.2.3";
++  version = "1.2.4";
+ 
+   src = fetchFromGitHub {
+     owner = "FWDekker";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-LT21MJg2rF84o2rWKguEP4UUOOu27nNGls95sBYgICw=";
++    hash = "sha256-SqWhbhQeRUO0cD9Fv/nwKjTI3F0Sg2VhFZtrbyA9Wb4=";
+   };
+ 
+-  patches = [
+-    # 🫣 mommy finds your config with an environment variable now~
+-    (fetchpatch {
+-      url = "https://github.com/FWDekker/mommy/commit/d5785521fe2ce9ec832dbfe20abc483545b1df97.patch";
+-      hash = "sha256-GacUjQyvvwRRYKIHHTTAL0mQSPMZbbxacqilBaw807Y=";
+-    })
+-    # 💜 mommy follows the XDG base directory specification now~
+-    (fetchpatch {
+-      url = "https://github.com/FWDekker/mommy/commit/71806bc0ace2822ac32dc8dd5bb0b0881d849982.patch";
+-      hash = "sha256-Znq3VOgYI7a13Fqyz9nevtrvn7S5Jb2uBc78D0BG8rY=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ makeWrapper ];
+   nativeCheckInputs = [ shellspec ];
+   installFlags = [ "prefix=$(out)" ];

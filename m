@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "camillemndn" <camillemndn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gammastep/redshift: fix systemd unit dir; set meta.mainProgram
-Date: Tue, 07 Nov 2023 04:22:30 +0000
-Message-ID: <262862.merged.1699330950@nixpkgs.nixlore.dev>
-In-Reply-To: <262862@nixpkgs.nixlore.dev>
-References: <262862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zotero: mark as insecure (CVE-2023-5217)
+Date: Tue, 07 Nov 2023 10:18:56 +0000
+Message-ID: <262808.c1798213949@nixpkgs.nixlore.dev>
+In-Reply-To: <262808@nixpkgs.nixlore.dev>
+References: <262808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262862
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262808#issuecomment-1798213949
+X-GitHub-Login: camillemndn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa65ad7e14c1c3996579d7f0e96092883c77db73.
+Hi, for those interested, I managed to package Zotero 7 built from source in https://github.com/camillemndn/nixos-config/tree/main/pkgs/applications/office/zotero, but I could not upstream it since it is based on Firefox 102 which is already deprecated...

@@ -1,55 +1,42 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] darwin.text_cmds,inetutils: fix build with clang 16
-Date: Tue, 07 Nov 2023 16:47:32 +0000
-Message-ID: <266068.c1799182771@nixpkgs.nixlore.dev>
-In-Reply-To: <266068@nixpkgs.nixlore.dev>
-References: <266068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] warzone2100: 4.3.5 -> 4.4.0
+Date: Tue, 07 Nov 2023 16:49:27 +0000
+Message-ID: <266092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266068#issuecomment-1799182771
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266092
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 266068` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  6 packages marked as broken and skipped:
+https://github.com/Warzone2100/warzone2100/releases/tag/4.4.0
 
-- python311Packages.homeassistant-stubs
-- python311Packages.homeassistant-stubs.dist
-- qemu_xen
-- qemu_xen-light
-- qemu_xen_4_15
-- qemu_xen_4_15-light
+## Things done
 
-  4 packages failed to build:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- python310Packages.gpaw
-- python310Packages.gpaw.dist
-- python311Packages.gpaw
-- python311Packages.gpaw.dist
-
-  21 packages built:
-
-- bozohttpd
-- bozohttpd-minimal
-- calc
-- darwin.text_cmds
-- dnstwist
-- dnstwist.dist
-- git-extras
-- hub
-- inetutils
-- inetutils.apparmor
-- jimtcl
-- msfpc
-- ocsinventory-agent
-- ocsinventory-agent.devdoc
-- openocd
-- python310Packages.whois
-- python310Packages.whois.dist
-- python311Packages.whois
-- python311Packages.whois.dist
-- quilt
-- tinygo
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266092
+base-commit: 9b92dad3804b543a8b5db878aabf7132d601fa91

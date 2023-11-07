@@ -1,42 +1,55 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux.kernel: parse and fetch next-MMMMYYYDD kernels
-Date: Tue, 07 Nov 2023 09:41:10 +0000
-Message-ID: <266027@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux.kernel: parse and fetch next-MMMMYYYDD kernels
+Date: Tue, 07 Nov 2023 09:41:11 +0000
+Message-ID: <266027.patch.794832935291@nixpkgs.nixlore.dev>
+In-Reply-To: <266027@nixpkgs.nixlore.dev>
+References: <266027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266027/commits/794832935291572ba7ce28efb86fb8253aac8750
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+This commit adds support for Linux "nightly" tarballs, which are
+available from https://git.kernel.org using the next-MMMMYYYDD
+naming convention.
 
-This commit adds support for Linux "nightly" tarballs, which are available from https://git.kernel.org using the next-MMMMYYYDD naming convention.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: chayleaf <chayleaf@pavluk.org>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266027
-base-commit: a66c1d8c1e8257562b3ee4fd96bfd72b218786a8
+ pkgs/os-specific/linux/kernel/mainline.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/mainline.nix b/pkgs/os-specific/linux/kernel/mainline.nix
+index 4e1d5b8a9e87..fec4c639607f 100644
+--- a/pkgs/os-specific/linux/kernel/mainline.nix
++++ b/pkgs/os-specific/linux/kernel/mainline.nix
+@@ -6,8 +6,13 @@ let
+   inherit (thisKernel) version;
+ 
+   src =
+-    # testing kernels are a special case because they don't have tarballs on the CDN
+-    if branch == "testing"
++    # -next and testing kernels are a special case because they don't have tarballs on the CDN
++    if lib.hasPrefix "next-" branch
++      then fetchzip {
++        url = "https://git.kernel.org/next/linux-next/t/linux-next-${branch}.tar.gz";
++        inherit (thisKernel) hash;
++      }
++    else if branch == "testing"
+       then fetchzip {
+         url = "https://git.kernel.org/torvalds/t/linux-${version}.tar.gz";
+         inherit (thisKernel) hash;
+@@ -20,7 +25,10 @@ let
+   args' = (builtins.removeAttrs args ["branch"]) // {
+     inherit src version;
+ 
+-    modDirVersion = lib.versions.pad 3 version;
++    modDirVersion =
++      lib.versions.pad 3 version
++      + lib.optionalString (lib.hasPrefix "next-" branch)
++        "-${branch}";
+     extraMeta.branch = branch;
+   } // (args.argsOverride or {});
+ in

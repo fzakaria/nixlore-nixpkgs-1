@@ -1,27 +1,23 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "waldman" <waldman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] qt5: fix cross
-Date: Tue, 07 Nov 2023 15:40:04 +0000
-Message-ID: <264965.rc1385126441@nixpkgs.nixlore.dev>
-In-Reply-To: <264965.patch.930a63167bf4@nixpkgs.nixlore.dev>
-References: <264965@nixpkgs.nixlore.dev> <264965.patch.930a63167bf4@nixpkgs.nixlore.dev>
+Subject: Re: Package request: mouse-actions
+Date: Tue, 07 Nov 2023 16:06:07 +0000
+Message-ID: <264904.c1799038455@nixpkgs.nixlore.dev>
+In-Reply-To: <264904@nixpkgs.nixlore.dev>
+References: <264904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264965#discussion_r1385126441
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264904#issuecomment-1799038455
+X-GitHub-Login: waldman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
-> @@ -338,6 +340,12 @@ let
-> [...]
-> -    qttranslations = bootstrapScope.qttranslations;
-> +    # qttranslations causes eval-time infinite recursion when
-> +    # cross-compiling; disabled for now.
-> +    qttranslations =
-> +      if stdenv.buildPlatform == stdenv.hostPlatform
-> +      then bootstrapScope.qttranslations
-> +      else null;
-> +    qutebrowser = final.callPackage ../../../../applications/networking/browsers/qutebrowser { };
+I use the "Mouse Gestures" functionality A LOT for tab management on my browsers:
+- Press 2 Button+Drag to the right => Next Tab (Ctrl+Tab)
+- Press 2 Button+Drag to the left => Previous Tab (Shift+Ctrl+Tab)
+- Press 2 Button+Drag down => Close Tab (Ctrl+w)
+- Press 2 Button+Drag up => Reload Tab (Ctrl+r)
 
-Applications don't belong here so I suggest #251671.
+Problem is that I believe on this app is almost impossible to craft the settings above on the configuration file without the GUI.
+
+I used `easystroke` - https://github.com/thjaeger/easystroke - for this for almost 10 years but now it's deprecated in favor of `mouse-actions`, so I don't have a working config... =(

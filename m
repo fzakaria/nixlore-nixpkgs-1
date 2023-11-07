@@ -1,42 +1,67 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.django-hijack: 3.4.1 -> 3.4.2, fix npmDeps hash
-Date: Tue, 07 Nov 2023 22:51:38 +0000
-Message-ID: <266158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.django-hijack: 3.4.1 -> 3.4.2, fix npmDeps hash
+Date: Tue, 07 Nov 2023 22:51:39 +0000
+Message-ID: <266158.patch.6af2dd04e441@nixpkgs.nixlore.dev>
+In-Reply-To: <266158@nixpkgs.nixlore.dev>
+References: <266158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266158/commits/6af2dd04e4412ab3f5bb715026d90b745fa98289
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Previous auto-updater wasn't smart enough to know about `npmDeps`, but `nix-update` is, so use that for `passthru.updateScript`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+also add updateScript
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266158
-base-commit: c5d8e9ef01b53255286f1721e8eac08c0476bc28
+ .../python-modules/django-hijack/default.nix           | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django-hijack/default.nix b/pkgs/development/python-modules/django-hijack/default.nix
+index 01e1593a82ce..5832d9a06933 100644
+--- a/pkgs/development/python-modules/django-hijack/default.nix
++++ b/pkgs/development/python-modules/django-hijack/default.nix
+@@ -2,6 +2,7 @@
+ , fetchFromGitHub
+ , fetchNpmDeps
+ , buildPythonPackage
++, nix-update-script
+ 
+ # build-system
+ , gettext
+@@ -19,14 +20,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "django-hijack";
+-  version = "3.4.1";
++  version = "3.4.2";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "django-hijack";
+     repo = "django-hijack";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-y8KT/Fbk2eQDbGzcJtLdwS6jPCNoTWXousvqY+GlFnQ=";
++    hash = "sha256-E5gM/5MIB65gdyv/I+Kuw8rbjPvtUnbCPXpasaIDzyo=";
+   };
+ 
+   postPatch = ''
+@@ -39,7 +40,7 @@ buildPythonPackage rec {
+ 
+   npmDeps = fetchNpmDeps {
+     inherit src;
+-    hash = "sha256-FLfMCn2jsLlTTsC+LRMX0dmVCCbNAr2pQUsSQRKgo6E=";
++    hash = "sha256-4ZVb+V/oYfflIZdme6hbpoSBFVV7lk5wLfEzzBqZv/Y=";
+   };
+ 
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+@@ -67,6 +68,9 @@ buildPythonPackage rec {
+     "-W" "ignore::DeprecationWarning"
+   ];
+ 
++  # needed for npmDeps update
++  passthru.updateScript = nix-update-script { };
++
+   meta = with lib; {
+     description = "Allows superusers to hijack (=login as) and work on behalf of another user";
+     homepage = "https://github.com/arteria/django-hijack";

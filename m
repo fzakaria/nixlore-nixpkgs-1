@@ -1,42 +1,148 @@
-From: "Qubasa" <Qubasa@users.noreply.github.com>
+From: "Luis-Hebendanz" <consulting@qube.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.deal: Fix checkPhase error
-Date: Tue, 07 Nov 2023 11:50:10 +0000
-Message-ID: <266047@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.deal: Fix checkPhase error
+Date: Tue, 07 Nov 2023 11:50:11 +0000
+Message-ID: <266047.patch.169926184b8a@nixpkgs.nixlore.dev>
+In-Reply-To: <266047@nixpkgs.nixlore.dev>
+References: <266047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266047/commits/169926184b8a465a6a4ecc1ea7f1987a59f3ddd9
 X-GitHub-Login: Qubasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Package didn't successfully build the check-phase, because typeguard was bumped to version 4, but deal only supports version 3. I added the typeguard3 package which fixes the error. I also moved some packages from checkInputs to buildInputs because they are needed when actually using the package.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266047
-base-commit: 11e04c904399271e608ecc68c0405ad70ce622a7
+ .../python-modules/deal/default.nix           | 12 ++--
+ .../python-modules/typeguard3/default.nix     | 67 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 76 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/development/python-modules/typeguard3/default.nix
+
+diff --git a/pkgs/development/python-modules/deal/default.nix b/pkgs/development/python-modules/deal/default.nix
+index 0333bb37ce3b..a36ab435810b 100644
+--- a/pkgs/development/python-modules/deal/default.nix
++++ b/pkgs/development/python-modules/deal/default.nix
+@@ -12,7 +12,7 @@
+ , vaa
+ , deal-solver
+ , pygments
+-, typeguard
++, typeguard3
+ , urllib3
+ , flake8
+ }:
+@@ -43,21 +43,23 @@ buildPythonPackage rec {
+     flit-core
+   ];
+ 
++
++  # Check this file for new additions under 'all'
++  # https://github.com/life4/deal/blob/master/pyproject.toml
+   propagatedBuildInputs = [
+     astroid
+     deal-solver
++    hypothesis
+     pygments
+-    typeguard
++    typeguard3
++    vaa
+   ];
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
+-
+     docstring-parser
+     marshmallow
+     sphinx
+-    hypothesis
+-    vaa
+     urllib3
+     flake8
+   ];
+diff --git a/pkgs/development/python-modules/typeguard3/default.nix b/pkgs/development/python-modules/typeguard3/default.nix
+new file mode 100644
+index 000000000000..1f09a64b6e38
+--- /dev/null
++++ b/pkgs/development/python-modules/typeguard3/default.nix
+@@ -0,0 +1,67 @@
++{ buildPythonPackage
++, fetchPypi
++, pythonOlder
++, lib
++, setuptools
++, setuptools-scm
++, pytestCheckHook
++, typing-extensions
++, sphinxHook
++, sphinx-autodoc-typehints
++, sphinx-rtd-theme
++, glibcLocales
++}:
++
++buildPythonPackage rec {
++  pname = "typeguard";
++  version = "3.0.2";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.5";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-/uUpf9so+Onvy4FCte4hngI3VQnNd+qdJwta+CY1jVo=";
++  };
++
++  outputs = [
++    "out"
++    "doc"
++  ];
++
++  nativeBuildInputs = [
++    glibcLocales
++    setuptools
++    setuptools-scm
++    sphinxHook
++    sphinx-autodoc-typehints
++    sphinx-rtd-theme
++  ];
++
++  propagatedBuildInputs = [
++    typing-extensions
++  ];
++
++  env.LC_ALL = "en_US.utf-8";
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  disabledTestPaths = [
++    # mypy tests aren't passing with latest mypy
++    "tests/mypy"
++  ];
++
++  disabledTests = [
++    # not compatible with python3.10
++    "test_typed_dict"
++  ];
++
++  meta = with lib; {
++    description = "This library provides run-time type checking for functions defined with argument type annotations";
++    homepage = "https://github.com/agronholm/typeguard";
++    license = licenses.mit;
++    maintainers = with maintainers; [ ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c76f4ea814d6..81f259ca8258 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -14320,6 +14320,8 @@ self: super: with self; {
+ 
+   typeguard = callPackage ../development/python-modules/typeguard { };
+ 
++  typeguard3 = callPackage ../development/python-modules/typeguard3 { };
++
+   typepy = callPackage ../development/python-modules/typepy { };
+ 
+   typer = callPackage ../development/python-modules/typer { };

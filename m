@@ -1,78 +1,30 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.flax: 0.7.4 -> 0.7.5
-Date: Tue, 07 Nov 2023 14:23:51 +0000
-Message-ID: <266069.patch.f031c160d692@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.dalle-mini: mark as broken
+Date: Tue, 07 Nov 2023 14:23:52 +0000
+Message-ID: <266069.patch.ec24f13c269d@nixpkgs.nixlore.dev>
 In-Reply-To: <266069@nixpkgs.nixlore.dev>
 References: <266069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266069/commits/f031c160d692f4773439c7b8b7e1586645ca9295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266069/commits/ec24f13c269d9b00f1758094888f8fe19f362ff1
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/google/flax/releases/tag/v0.7.5
 ---
- .../python-modules/flax/default.nix           | 29 ++++++++++++-------
- 1 file changed, 18 insertions(+), 11 deletions(-)
+ pkgs/development/python-modules/dalle-mini/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/flax/default.nix b/pkgs/development/python-modules/flax/default.nix
-index 0a6b086fe516..b68f56a11f41 100644
---- a/pkgs/development/python-modules/flax/default.nix
-+++ b/pkgs/development/python-modules/flax/default.nix
-@@ -1,36 +1,43 @@
--{ buildPythonPackage
-+{ lib
-+, buildPythonPackage
- , fetchFromGitHub
- , jaxlib
-+, pythonRelaxDepsHook
-+, setuptools-scm
-+, cloudpickle
- , jax
--, keras
--, lib
- , matplotlib
- , msgpack
- , numpy
- , optax
-+, rich
-+, tensorstore
-+, keras
- , pytest-xdist
- , pytestCheckHook
--, pythonRelaxDepsHook
- , tensorflow
--, tensorstore
--, fetchpatch
--, rich
- }:
- 
- buildPythonPackage rec {
-   pname = "flax";
--  version = "0.7.4";
-+  version = "0.7.5";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "google";
--    repo = pname;
-+    repo = "flax";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-i48omag/1Si3mCCGfsUD9qeejyeCLWzvvwKJqH8vm8k=";
-+    hash = "sha256-NDah0ayQbiO1/sTU1DDf/crPq5oLTnSuosV7cFHlTM8=";
+diff --git a/pkgs/development/python-modules/dalle-mini/default.nix b/pkgs/development/python-modules/dalle-mini/default.nix
+index f20b693d3870..e50249dc7dd9 100644
+--- a/pkgs/development/python-modules/dalle-mini/default.nix
++++ b/pkgs/development/python-modules/dalle-mini/default.nix
+@@ -49,5 +49,7 @@ buildPythonPackage rec {
+     homepage = "https://github.com/borisdayma/dalle-mini";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ r-burns ];
++    # incompatible with recent versions of JAX
++    broken = true;
    };
- 
--  nativeBuildInputs = [ jaxlib pythonRelaxDepsHook ];
-+  nativeBuildInputs = [
-+    jaxlib
-+    pythonRelaxDepsHook
-+    setuptools-scm
-+  ];
- 
-   propagatedBuildInputs = [
-+    cloudpickle
-     jax
-     matplotlib
-     msgpack
+ }

@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "duckinator" <duckinator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nominatim: fix issues with package
-Date: Tue, 07 Nov 2023 00:36:28 +0000
-Message-ID: <264411.merged.1699317388@nixpkgs.nixlore.dev>
-In-Reply-To: <264411@nixpkgs.nixlore.dev>
-References: <264411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bork: init at 7.0.0
+Date: Tue, 07 Nov 2023 00:50:49 +0000
+Message-ID: <264473.c1797097947@nixpkgs.nixlore.dev>
+In-Reply-To: <264473@nixpkgs.nixlore.dev>
+References: <264473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264411
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264473#issuecomment-1797097947
+X-GitHub-Login: duckinator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ecb5ae02a06616f98b650a48a7dc772689429802.
+> Thanks!  That's what I seemed to recall... but it's still listed in [`pyproject.toml`](https://github.com/duckinator/bork/blob/main/pyproject.toml#L33)
+
+Oh wow, I really dropped the ball wrt deps. Sorry about that. I'll look into pushing a v7.0.1 soon that doesn't pull in Click for no reason, documents or removes the dependency on pip, and documents or removes the indirect dependency on Rust.

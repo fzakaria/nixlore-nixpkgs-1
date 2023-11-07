@@ -1,46 +1,83 @@
-From: "evenbrenden" <evenbrenden@users.noreply.github.com>
+From: "Even Brenden" <evenbrenden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unleash-client-haskell: Unbreak and add maintainer
-Date: Tue, 07 Nov 2023 16:39:17 +0000
-Message-ID: <266091@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unleash-client-haskell: Unbreak and add maintainer
+Date: Tue, 07 Nov 2023 16:39:18 +0000
+Message-ID: <266091.patch.11547fea6eb4@nixpkgs.nixlore.dev>
+In-Reply-To: <266091@nixpkgs.nixlore.dev>
+References: <266091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266091/commits/11547fea6eb4d81a3cece34d613e530e145b9402
 X-GitHub-Login: evenbrenden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Disable tests for `unleash-client-haskell-core` and unmark as broken
-- Unmark `unleash-client-haskell` as broken
-- Add maintainer to `unleash-client-haskell` and `unleash-client-haskell-core`
-
-The `unleash-client-haskell-core` tests are broken because they depend on a submodule, but I can't see a way to fetch submodules without having to manually update the derivation. If there is, please let me know :)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266091
-base-commit: 8541e5ab09d6d8928a362427e63aa41f2564b6d4
+ pkgs/development/haskell-modules/configuration-common.nix    | 3 +++
+ .../haskell-modules/configuration-hackage2nix/broken.yaml    | 1 -
+ .../haskell-modules/configuration-hackage2nix/main.yaml      | 3 +++
+ pkgs/development/haskell-modules/hackage-packages.nix        | 5 ++---
+ 4 files changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index ce0ff69bdf75..18295db42600 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2676,4 +2676,7 @@ self: super: {
+ 
+   # Too strict bounds on base
+   kewar = doJailbreak super.kewar;
++
++  # Tests rely on (missing) submodule
++  unleash-client-haskell-core = dontCheck super.unleash-client-haskell-core;
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index d2ad1b3d80cb..1f6e01bf0f26 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -5740,7 +5740,6 @@ broken-packages:
+   - unix-handle # failure in job https://hydra.nixos.org/build/233233273 at 2023-09-02
+   - unix-process-conduit # failure in job https://hydra.nixos.org/build/233191509 at 2023-09-02
+   - unix-recursive # failure in job https://hydra.nixos.org/build/233194742 at 2023-09-02
+-  - unleash-client-haskell-core # failure in job https://hydra.nixos.org/build/237229757 at 2023-10-21
+   - unlifted-list # failure in job https://hydra.nixos.org/build/233205239 at 2023-09-02
+   - unlift # failure in job https://hydra.nixos.org/build/233217875 at 2023-09-02
+   - unliftio-messagebox # failure in job https://hydra.nixos.org/build/233200633 at 2023-09-02
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index a6c79d6a0f53..703497e16407 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -214,6 +214,9 @@ package-maintainers:
+     - vulkan-utils
+   erictapen:
+     - hakyll
++  evenbrenden:
++    - unleash-client-haskell
++    - unleash-client-haskell-core
+   Gabriella439:
+     - annah
+     - bench
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index d984bef47f55..f3492e9811c1 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -311607,8 +311607,8 @@ self: {
+        ];
+        description = "Unleash feature toggle client";
+        license = lib.licenses.mit;
+-       hydraPlatforms = lib.platforms.none;
+        mainProgram = "example";
++       maintainers = [ lib.maintainers.evenbrenden ];
+      }) {};
+ 
+   "unleash-client-haskell-core" = callPackage
+@@ -311628,8 +311628,7 @@ self: {
+        ];
+        description = "Unleash feature toggle client core";
+        license = lib.licenses.mit;
+-       hydraPlatforms = lib.platforms.none;
+-       broken = true;
++       maintainers = [ lib.maintainers.evenbrenden ];
+      }) {};
+ 
+   "unlift" = callPackage

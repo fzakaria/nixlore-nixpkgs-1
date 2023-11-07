@@ -1,48 +1,42 @@
-From: "DaveBuckingham" <DaveBuckingham@users.noreply.github.com>
+From: "io12" <io12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: xfce: wallpaper not set to ~/.background-image
-Date: Tue, 07 Nov 2023 03:18:41 +0000
-Message-ID: <265990@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mmj2: init at 2.5.2-unstable-2023-06-27
+Date: Tue, 07 Nov 2023 03:20:15 +0000
+Message-ID: <265991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265990
-X-GitHub-Login: DaveBuckingham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265991
+X-GitHub-Login: io12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The desktop wallpaper is not set to ~/.background-image in xfce4
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install nixos with xfce
-2. Create file ~/.background-image
-3. sudo nixos-rebuild switch
+Add [mmj2](https://github.com/digama0/mmj2/) package. This can be run with `./result/bin/mmj2 -d set.mm`, where `set.mm` is the file https://github.com/metamath/set.mm/blob/develop/set.mm.
 
-### Expected behavior
-I expect the desktop wallpaper to be set.
+## Things done
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-It seems that feh no longer works to set the background in xfce?
-It is possible to set the wallpaper with xfconf-query:
-https://unix.stackexchange.com/questions/596070/how-to-change-wallpaper-on-xfce-from-terminal
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.60, NixOS, 23.05 (Stoat), 23.05.4527.60b9db998f71`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.6`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/265990
+GitHub: https://github.com/NixOS/nixpkgs/pull/265991
+base-commit: fda2bd1711ecad56d024f48ecba9d6fe58759318

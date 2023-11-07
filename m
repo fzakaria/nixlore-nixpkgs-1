@@ -1,13 +1,13 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] gcc: fix build Darwin builds on staging-next
-Date: Tue, 07 Nov 2023 17:20:57 +0000
-Message-ID: <265935.rc1385283347@nixpkgs.nixlore.dev>
+Date: Tue, 07 Nov 2023 17:21:32 +0000
+Message-ID: <265935.rc1385284021@nixpkgs.nixlore.dev>
 In-Reply-To: <265935.rc1385071196@nixpkgs.nixlore.dev>
 References: <265935@nixpkgs.nixlore.dev> <265935.rc1385071196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265935#discussion_r1385283347
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265935#discussion_r1385284021
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,15 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +} // optionalAttrs (!atLeast11 && stdenv.cc.isClang) {
 > +  NIX_CFLAGS_COMPILE = toString (
 
-If it matters, I’m using Nix 2.17.1. nixpkgs is staging-next.
-
-```console
-$ nix-info -m
- - system: `"aarch64-darwin"`
- - host os: `Darwin 23.1.0, macOS 14.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.17.1`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/etc/nix/inputs/nixpkgs`
-```
+By adding `echo $NIX_CFLAGS_COMPILE && exit 1` in certain phases, for example `preConfigure`.

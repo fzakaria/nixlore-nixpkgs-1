@@ -1,37 +1,27 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "jecaro" <jecaro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/printing: Fix openFirewall option
-Date: Tue, 07 Nov 2023 09:24:47 +0000
-Message-ID: <266025.patch.31f01ff1794c@nixpkgs.nixlore.dev>
-In-Reply-To: <266025@nixpkgs.nixlore.dev>
-References: <266025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] slimserver: fix broken package
+Date: Tue, 07 Nov 2023 09:27:30 +0000
+Message-ID: <265556.rc1384616616@nixpkgs.nixlore.dev>
+In-Reply-To: <265556.patch.ecbaf12b43f3@nixpkgs.nixlore.dev>
+References: <265556@nixpkgs.nixlore.dev> <265556.patch.ecbaf12b43f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266025/commits/31f01ff1794cc2e4369d5f43c3f26ee44d70e316
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265556#discussion_r1384616616
+X-GitHub-Login: jecaro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/printing/cupsd.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/servers/slimserver/default.nix b/pkgs/servers/slimserver/default.nix
+> @@ -25,10 +30,99 @@ perlPackages.buildPerlPackage rec {
+> [...]
+> +    URI
+> +    URIFind
+> +    UUIDTiny
+> +    XMLParser
+> +    XMLSimple
+> +    YAMLLibYAML
+> +  ]
+> +  # ++ (lib.optional stdenv.isDarwin perlPackages.MacFSEvents)
 
-diff --git a/nixos/modules/services/printing/cupsd.nix b/nixos/modules/services/printing/cupsd.nix
-index 25367f8e61d4..3a2744303474 100644
---- a/nixos/modules/services/printing/cupsd.nix
-+++ b/nixos/modules/services/printing/cupsd.nix
-@@ -109,11 +109,10 @@ let
-   getGutenprint = pkgs: head (filterGutenprint pkgs);
- 
-   parsePorts = addresses: let
--    splitAddress = addr: lib.strings.splitString ":" addr;
--    extractPort = addr: builtins.elemAt (builtins.tail (splitAddress addr)) 0;
--    toInt = str: lib.strings.toInt str;
-+    splitAddress = addr: strings.splitString ":" addr;
-+    extractPort = addr: builtins.foldl' (a: b: b) "" (splitAddress addr);
-   in
--    builtins.map (address: toInt (extractPort address)) addresses;
-+    builtins.map (address: strings.toInt (extractPort address)) addresses;
- 
- in
- 
+Is this a leftover comment? If not I understand this might be needed if we want to fix the Darwin version. As I don't think this is going to happen soon, I would just remove it. Commented code just adds confusion in my experience.

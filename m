@@ -1,42 +1,127 @@
-From: "blackheaven" <blackheaven@users.noreply.github.com>
+From: "Gautier DI FOLCO" <gautier.difolco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos.programs.neovim: add vimdiffAlias option
-Date: Tue, 07 Nov 2023 18:39:54 +0000
-Message-ID: <266117@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos.programs.neovim: add vimdiffAlias option
+Date: Tue, 07 Nov 2023 18:39:55 +0000
+Message-ID: <266117.patch.873a77775907@nixpkgs.nixlore.dev>
+In-Reply-To: <266117@nixpkgs.nixlore.dev>
+References: <266117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266117/commits/873a77775907a5939401b9d6f662ab21c7f45ea7
 X-GitHub-Login: blackheaven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I have added an option to have `vimdiff` alias to NeoViM
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266117
-base-commit: 6f2583545f1bbebfbdc0deca26c59113c762b2a5
+ nixos/modules/programs/neovim.nix                  | 10 +++++++++-
+ pkgs/applications/editors/neovim/tests/default.nix |  2 ++
+ pkgs/applications/editors/neovim/utils.nix         |  3 ++-
+ pkgs/applications/editors/neovim/wrapper.nix       |  7 +++++++
+ 4 files changed, 20 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/programs/neovim.nix b/nixos/modules/programs/neovim.nix
+index 1b53b9b5d919..161d6383801d 100644
+--- a/nixos/modules/programs/neovim.nix
++++ b/nixos/modules/programs/neovim.nix
+@@ -46,6 +46,14 @@ in
+       '';
+     };
+ 
++    vimdiffAlias = mkOption {
++      type = types.bool;
++      default = false;
++      description = lib.mdDoc ''
++        Create a proxy {command}`vimdiff` to {command}`nvim -d` binary.
++      '';
++    };
++
+     withRuby = mkOption {
+       type = types.bool;
+       default = true;
+@@ -170,7 +178,7 @@ in
+       cfg.runtime));
+ 
+     programs.neovim.finalPackage = pkgs.wrapNeovim cfg.package {
+-      inherit (cfg) viAlias vimAlias withPython3 withNodeJs withRuby configure;
++      inherit (cfg) viAlias vimAlias vimdiffAlias withPython3 withNodeJs withRuby configure;
+     };
+   };
+ }
+diff --git a/pkgs/applications/editors/neovim/tests/default.nix b/pkgs/applications/editors/neovim/tests/default.nix
+index f1c38d2915dc..870e1062355b 100644
+--- a/pkgs/applications/editors/neovim/tests/default.nix
++++ b/pkgs/applications/editors/neovim/tests/default.nix
+@@ -107,6 +107,7 @@ rec {
+   nvim_with_aliases = neovim.override {
+     extraName = "-with-aliases";
+     vimAlias = true;
++    vimdiffAlias = true;
+     viAlias = true;
+   };
+ 
+@@ -208,6 +209,7 @@ rec {
+       folder=${nvim_with_aliases}/bin
+       assertFileExists "$folder/vi"
+       assertFileExists "$folder/vim"
++      assertFileExists "$folder/vimdiff"
+   '';
+ 
+   # having no RC generated should autodisable init.vim wrapping
+diff --git a/pkgs/applications/editors/neovim/utils.nix b/pkgs/applications/editors/neovim/utils.nix
+index 865c52193281..4d9742a07e8f 100644
+--- a/pkgs/applications/editors/neovim/utils.nix
++++ b/pkgs/applications/editors/neovim/utils.nix
+@@ -135,6 +135,7 @@ let
+     , withNodeJs ? false
+     , withRuby ? true
+     , vimAlias ? false
++    , vimdiffAlias ? false
+     , viAlias ? false
+     , configure ? {}
+     , extraName ? ""
+@@ -153,7 +154,7 @@ let
+         inherit withPython3;
+         inherit extraPython3Packages;
+         inherit extraLuaPackages;
+-        inherit withNodeJs withRuby viAlias vimAlias;
++        inherit withNodeJs withRuby viAlias vimAlias vimdiffAlias;
+         customRC = configure.customRC or "";
+         inherit plugins;
+         inherit extraName;
+diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
+index 0fbb54df01ac..da1453fc0dec 100644
+--- a/pkgs/applications/editors/neovim/wrapper.nix
++++ b/pkgs/applications/editors/neovim/wrapper.nix
+@@ -1,4 +1,5 @@
+ { stdenv, symlinkJoin, lib, makeWrapper
++, writeShellScript
+ , writeText
+ , nodePackages
+ , python3
+@@ -23,6 +24,7 @@ let
+     , withPerl ? false
+     , rubyEnv ? null
+     , vimAlias ? false
++    , vimdiffAlias ? false
+     , viAlias ? false
+ 
+     # additional argument not generated by makeNeovimConfig
+@@ -69,6 +71,8 @@ let
+       ;
+ 
+     perlEnv = perl.withPackages (p: [ p.NeovimExt p.Appcpanminus ]);
++
++    vimdiffPath = writeShellScript "vimdiff" "${neovim}/bin/nvim -d $@";
+   in
+   assert withPython2 -> throw "Python2 support has been removed from the neovim wrapper, please remove withPython2 and python2Env.";
+ 
+@@ -96,6 +100,9 @@ let
+       + lib.optionalString vimAlias ''
+         ln -s $out/bin/nvim $out/bin/vim
+       ''
++      + lib.optionalString vimdiffAlias ''
++        ln -s ${vimdiffPath} $out/bin/vimdiff
++      ''
+       + lib.optionalString viAlias ''
+         ln -s $out/bin/nvim $out/bin/vi
+       ''

@@ -1,65 +1,42 @@
-From: "Connor Baker" <connor.baker@tweag.io>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.torch: patch `cpp_extension.py` for Jetson support
-Date: Tue, 07 Nov 2023 15:46:17 +0000
-Message-ID: <266081.patch.2a42503192f2@nixpkgs.nixlore.dev>
-In-Reply-To: <266081@nixpkgs.nixlore.dev>
-References: <266081@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_coqPackages.interval:_4.8.0_=E2=86=92_4.9.0?=
+Date: Tue, 07 Nov 2023 15:47:01 +0000
+Message-ID: <266082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266081/commits/2a42503192f2fcf77009915424a60a016a8364ff
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266082
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/torch/default.nix | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
-index 59396d421ed9..993f49c41f9a 100644
---- a/pkgs/development/python-modules/torch/default.nix
-+++ b/pkgs/development/python-modules/torch/default.nix
-@@ -48,7 +48,10 @@
- 
- let
-   inherit (lib) attrsets lists strings trivial;
--  inherit (cudaPackages) cudaFlags cudnn nccl;
-+  inherit (cudaPackages) cudaFlags cudnn;
-+
-+  # Some packages are not available on all platforms
-+  nccl = cudaPackages.nccl or null;
- 
-   setBool = v: if v then "1" else "0";
- 
-@@ -178,6 +181,13 @@ in buildPythonPackage rec {
-         'message(FATAL_ERROR "Found NCCL header version and library version' \
-         'message(WARNING "Found NCCL header version and library version'
-   ''
-+  # TODO(@connorbaker): Remove this patch after 2.1.0 lands.
-+  + lib.optionalString cudaSupport ''
-+    substituteInPlace torch/utils/cpp_extension.py \
-+      --replace \
-+        "'8.6', '8.9'" \
-+        "'8.6', '8.7', '8.9'"
-+  ''
-   # error: no member named 'aligned_alloc' in the global namespace; did you mean simply 'aligned_alloc'
-   # This lib overrided aligned_alloc hence the error message. Tltr: his function is linkable but not in header.
-   + lib.optionalString (stdenv.isDarwin && lib.versionOlder stdenv.targetPlatform.darwinSdkVersion "11.0") ''
-@@ -253,6 +263,7 @@ in buildPythonPackage rec {
-   PYTORCH_BUILD_VERSION = version;
-   PYTORCH_BUILD_NUMBER = 0;
- 
-+  USE_NCCL = setBool (nccl != null);
-   USE_SYSTEM_NCCL = setBool useSystemNccl;                  # don't build pytorch's third_party NCCL
-   USE_STATIC_NCCL = setBool useSystemNccl;
- 
-@@ -316,6 +327,8 @@ in buildPythonPackage rec {
-       libcusolver.lib
-       libcusparse.dev
-       libcusparse.lib
-+    ] ++ lists.optionals (nccl != null) [
-+      # Some platforms do not support NCCL (i.e., Jetson)
-       nccl.dev # Provides nccl.h AND a static copy of NCCL!
-     ] ++ lists.optionals (strings.versionOlder cudaVersion "11.8") [
-       cuda_nvprof.dev # <cuda_profiler_api.h>
+https://gitlab.inria.fr/coqinterval/interval/-/blob/interval-4.9.0/NEWS.md
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266082
+base-commit: c1c67eb0a035e95e9b0b958f8e146b1feb178206

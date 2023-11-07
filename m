@@ -1,25 +1,42 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] cudaPackages.cuda-samples: misc bumps and fixups
-Date: Tue, 07 Nov 2023 20:55:17 +0000
-Message-ID: <266115.c1800100207@nixpkgs.nixlore.dev>
-In-Reply-To: <266115@nixpkgs.nixlore.dev>
-References: <266115@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_nixos/portunus:_make_sure_the_cookies_are_only_send?= =?utf-8?q?_over_https_if_it_=E2=80=A6?=
+Date: Tue, 07 Nov 2023 20:56:52 +0000
+Message-ID: <266140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266115#issuecomment-1800100207
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266140
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Better to have it absent than to throw and break evaluation in a way that can't easily be overridden.
+…is enabled
 
-Is it?
+## Description of changes
 
-I think you may be right, but I'll try to argue to the opposite.
+## Things done
 
-Hydra handles `broken = true` and gracefully (?) skips the broken derivation. It's kind of similar for `nixpkgs-review`. I did some ugly hacks to mimic that behaviour in https://github.com/SomeoneSerge/nixpkgs-cuda-ci. The convenient thing about it is that `broken = true` is relatively explicit and unambiguous: some human had a look at the code and decided to mark it as "don't bother trying to build this". I say "relatively", because attributes get also classified as "broken" when it's just their transitive dependencies that are explicitly marked.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Interpreting an absent attribute in the CI to me seems more tricky. Say you want to assert that a valid package set should at least attributes from a certain list, and that they should be buildable. E.g. it should have `python3Packages.torchWithCuda`, `python3Packages.jax`, and, well, `cudaPackages.cuda-samples`. Dropping the `cuda-samples` attribute  depending on the release means we need to implement extra logic in the CI that would judge whether the missing attribute is an error or not based on the cuda/nixpkgs version.
-
-The argument maybe doesn't hold for `cuda-samples` specifically because I think it is missing for some releases anyway, but in general I'd say having a more static set of attribute paths is a good thing?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266140
+base-commit: 59e6ccce3ef1dff677840fa5bb71b79ea686ee12

@@ -1,19 +1,22 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wiremock: 3.2.0 -> 3.3.1
-Date: Tue, 07 Nov 2023 13:17:28 +0000
-Message-ID: <266055.r1717658351@nixpkgs.nixlore.dev>
-In-Reply-To: <266055@nixpkgs.nixlore.dev>
-References: <266055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mobilizon: use Elixir 1.15
+Date: Tue, 07 Nov 2023 13:17:39 +0000
+Message-ID: <266035.rc1384897711@nixpkgs.nixlore.dev>
+In-Reply-To: <266035.rc1384726518@nixpkgs.nixlore.dev>
+References: <266035@nixpkgs.nixlore.dev> <266035.rc1384726518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266055#pullrequestreview-1717658351
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266035#discussion_r1384897711
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -6030,8 +6030,6 @@ with pkgs;
+>    moar = callPackage ../tools/misc/moar { };
+>  
+>    mobilizon = callPackage ../servers/mobilizon {
+> -    elixir = elixir_1_14;
 
-Builds and runs fine locally :+1:
-
-Reviewed-by: bobvanderlinden <bobvanderlinden@users.noreply.github.com>
+Thank you for being flexible on this !

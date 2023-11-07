@@ -1,56 +1,17 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zellij: 0.38.2 -> 0.39.0
-Date: Tue, 07 Nov 2023 09:56:24 +0000
-Message-ID: <266029.patch.a5fb471c577e@nixpkgs.nixlore.dev>
-In-Reply-To: <266029@nixpkgs.nixlore.dev>
-References: <266029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gcc: move version iteration out of all-packages.nix
+Date: Tue, 07 Nov 2023 09:57:51 +0000
+Message-ID: <265934.c1798176998@nixpkgs.nixlore.dev>
+In-Reply-To: <265934@nixpkgs.nixlore.dev>
+References: <265934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266029/commits/a5fb471c577eaf82ca1f10289df5f62d3bb05a12
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265934#issuecomment-1798176998
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/zellij-org/zellij/releases/tag/v0.39.0
----
- pkgs/tools/misc/zellij/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Normally I would not merge changes to gcc at this point in the release cycle, but this one has no effect on eval.
 
-diff --git a/pkgs/tools/misc/zellij/default.nix b/pkgs/tools/misc/zellij/default.nix
-index 670ad866dff8..6274dae69489 100644
---- a/pkgs/tools/misc/zellij/default.nix
-+++ b/pkgs/tools/misc/zellij/default.nix
-@@ -3,6 +3,7 @@
- , rustPlatform
- , stdenv
- , installShellFiles
-+, perl
- , pkg-config
- , libiconv
- , openssl
-@@ -15,20 +16,21 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "zellij";
--  version = "0.38.2";
-+  version = "0.39.0";
- 
-   src = fetchFromGitHub {
-     owner = "zellij-org";
-     repo = "zellij";
-     rev = "v${version}";
--    hash = "sha256-rq7M4g+s44j9jh5GzOjOCBr7VK3m/EQej/Qcnp67NhY=";
-+    hash = "sha256-ZKtYXUNuBwQtEHTaPlptiRncFWattkkcAGGzbKalJZE=";
-   };
- 
--  cargoHash = "sha256-xK7lLgjVFUISo4stF6MgfgI4mT5qHuph70cyYaLYZ30=";
-+  cargoHash = "sha256-4XRCXQYJaYvnIfEK2b0VuLy/HIFrafLrK9BvZMnCKpY=";
- 
-   nativeBuildInputs = [
-     mandown
-     installShellFiles
-+    perl
-     pkg-config
-   ];
- 
+It will also make it easier to backport any changes that happen after branch-off if necessary.

@@ -1,29 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.hvac: 1.2.1 -> 2.0.0
-Date: Tue, 07 Nov 2023 15:36:35 +0000
-Message-ID: <265843.rc1385121566@nixpkgs.nixlore.dev>
-In-Reply-To: <265843.patch.dbff1f0b64f9@nixpkgs.nixlore.dev>
-References: <265843@nixpkgs.nixlore.dev> <265843.patch.dbff1f0b64f9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.scikit-survival: 0.21.0 -> 0.22.1; fix build
+Date: Tue, 07 Nov 2023 15:38:13 +0000
+Message-ID: <266019.c1798919506@nixpkgs.nixlore.dev>
+In-Reply-To: <266019@nixpkgs.nixlore.dev>
+References: <266019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265843#discussion_r1385121566
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266019#issuecomment-1798919506
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hvac/default.nix b/pkgs/development/python-modules/hvac/default.nix
-> @@ -9,14 +9,14 @@
->  
->  buildPythonPackage rec {
->    pname = "hvac";
-> -  version = "1.2.1";
-> +  version = "2.0.0";
->    format = "pyproject";
->  
->    disabled = pythonOlder "3.6";
+> I don't think this is a significant error. We just need to add this test to disabledTests as a flaky one.
 
-```suggestion
-  disabled = pythonOlder "3.8";
-```
-https://github.com/hvac/hvac/blob/91610440581bbb543f1eff02650f1a996f263e4c/pyproject.toml#L37
+ok. i disabled it for darwin && aarch64 -- assuming it is deterministic and platform dependent as it passes aarch64 linux. waiting to see results from x64 darwin though after 7 hours build was still in the queue before last update.

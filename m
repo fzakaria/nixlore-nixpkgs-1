@@ -1,26 +1,17 @@
-From: "equirosa" <equirosa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] heroic: 2.9.2 -> 2.10.0
-Date: Tue, 07 Nov 2023 22:47:54 +0000
-Message-ID: <265555.c1800321280@nixpkgs.nixlore.dev>
-In-Reply-To: <265555@nixpkgs.nixlore.dev>
-References: <265555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mouse-actions: init at 0.4.4
+Date: Tue, 07 Nov 2023 22:51:55 +0000
+Message-ID: <265056.c1800326607@nixpkgs.nixlore.dev>
+In-Reply-To: <265056@nixpkgs.nixlore.dev>
+References: <265056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265555#issuecomment-1800321280
-X-GitHub-Login: equirosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265056#issuecomment-1800326607
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 265555` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  8 packages built:
-
-- heroic
-- heroic-unwrapped
-- legendary-gl
-- legendary-gl.dist
-- nile
-- nile.dist
-- rare
-- rare.dist
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1209

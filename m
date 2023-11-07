@@ -1,27 +1,15 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Silverdev2482" <Silverdev2482@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ut: init at 2.0.0
-Date: Tue, 07 Nov 2023 21:00:22 +0000
-Message-ID: <265978.rc1385580737@nixpkgs.nixlore.dev>
-In-Reply-To: <265978.rc1385543157@nixpkgs.nixlore.dev>
-References: <265978@nixpkgs.nixlore.dev> <265978.rc1385543157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Factorio: Add Hugepages support
+Date: Tue, 07 Nov 2023 21:06:55 +0000
+Message-ID: <265887.c1800120473@nixpkgs.nixlore.dev>
+In-Reply-To: <265887@nixpkgs.nixlore.dev>
+References: <265887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265978#discussion_r1385580737
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265887#issuecomment-1800120473
+X-GitHub-Login: Silverdev2482
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ut/ut/package.nix b/pkgs/by-name/ut/ut/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "UT: C++20 μ(micro)/Unit Testing Framework";
-> +    homepage = "https://github.com/boost-ext/ut";
-> +    license = licenses.boost;
-> +    maintainers = with maintainers; [ matthewcroughan ];
-> +    platforms = platforms.all;
-
-I do believe this is just a library.
+No, that was not the intention. I'm busy this week and not that knowledgeable with nix so I'll hop on a discord vc and get help with that and 3rd todo.

@@ -1,19 +1,26 @@
-From: "allusive-dev" <allusive-dev@users.noreply.github.com>
+From: "equirosa" <equirosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picom-allusive: 1.2.5 -> 1.3.3
-Date: Tue, 07 Nov 2023 21:54:18 +0000
-Message-ID: <265500.r1718850277@nixpkgs.nixlore.dev>
-In-Reply-To: <265500@nixpkgs.nixlore.dev>
-References: <265500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] heroic: 2.9.2 -> 2.10.0
+Date: Tue, 07 Nov 2023 22:47:54 +0000
+Message-ID: <265555.c1800321280@nixpkgs.nixlore.dev>
+In-Reply-To: <265555@nixpkgs.nixlore.dev>
+References: <265555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265500#pullrequestreview-1718850277
-X-GitHub-Login: allusive-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265555#issuecomment-1800321280
+X-GitHub-Login: equirosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 265555` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  8 packages built:
 
-Reviewed-by: allusive-dev <allusive-dev@users.noreply.github.com>
+- heroic
+- heroic-unwrapped
+- legendary-gl
+- legendary-gl.dist
+- nile
+- nile.dist
+- rare
+- rare.dist

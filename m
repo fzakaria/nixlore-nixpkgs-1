@@ -1,17 +1,46 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vimPlugin : Update vim plugin lsp-zero-nvim to use the repository default branch `v3.x`
-Date: Tue, 07 Nov 2023 17:27:25 +0000
-Message-ID: <266100.r1718295053@nixpkgs.nixlore.dev>
-In-Reply-To: <266100@nixpkgs.nixlore.dev>
-References: <266100@nixpkgs.nixlore.dev>
+Subject: Don't expose all functions in the top-level `lib`, prefer sub-libraries
+Date: Tue, 07 Nov 2023 17:27:54 +0000
+Message-ID: <266103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266100#pullrequestreview-1718295053
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266103
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This does not include the `generated.nix` modification.
+`lib` is a bit messy right now, where some functions are available in `lib.*`, but some need to be accessed as `lib.<sublibrary>.*`.
 
-(NOTE: Is there even a way to run the `update` for a single package? That would be very useful)
+Traditionally all functions were available under `lib.*`, but in recent years we've seen that it doesn't work that well. An example is how `lib.hasPrefix` works on strings, it's aliased to `lib.strings.hasPrefix`. But it also makes sense to have such functionality for lists and paths, we should be able to re-use the same name. This is now done:
+- https://github.com/NixOS/nixpkgs/pull/243511
+- https://github.com/NixOS/nixpkgs/pull/237610
+
+But `lib.hasPrefix` still needs to point to `lib.strings.hasPrefix` for backwards compat, and this previously caused problems when accidentally using `lib.hasPrefix` for paths:
+- https://github.com/NixOS/nixpkgs/pull/221204
+
+Furthermore, `lib` is tending towards the style more emphasised since
+- https://github.com/NixOS/nixpkgs/pull/101139
+```nix
+{ lib }:
+let
+  inherit (lib.lists)
+    length;
+
+  inherit (lib.strings)
+    hasPrefix;
+in
+...
+```
+which makes sublibraries not much harder to use (no need to always use `lists.length`).
+
+We should establish a standard for sublibraries and make sure it's consistent.
+
+Related issues/comments:
+- https://github.com/NixOS/nixpkgs/pull/263969
+- https://github.com/NixOS/nixpkgs/pull/261676#discussion_r1378009124
+
+Ping @roberth @h7x4
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/266103

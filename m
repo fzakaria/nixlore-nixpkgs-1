@@ -1,42 +1,38 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_coqPackages.interval:_4.8.0_=E2=86=92_4.9.0?=
-Date: Tue, 07 Nov 2023 15:47:01 +0000
-Message-ID: <266082@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_coqPackages.interval:_4.8.0_=E2=86=92_4.8.1?=
+Date: Tue, 07 Nov 2023 15:47:02 +0000
+Message-ID: <266082.patch.a2a5d30a0b67@nixpkgs.nixlore.dev>
+In-Reply-To: <266082@nixpkgs.nixlore.dev>
+References: <266082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266082/commits/a2a5d30a0b67be59fee88fbeb127058561e34c15
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://gitlab.inria.fr/coqinterval/interval/-/blob/interval-4.9.0/NEWS.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266082
-base-commit: c1c67eb0a035e95e9b0b958f8e146b1feb178206
+ pkgs/development/coq-modules/interval/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/coq-modules/interval/default.nix b/pkgs/development/coq-modules/interval/default.nix
+index 1e31323f2e36..064ae9a1c933 100644
+--- a/pkgs/development/coq-modules/interval/default.nix
++++ b/pkgs/development/coq-modules/interval/default.nix
+@@ -7,6 +7,7 @@ mkCoqDerivation rec {
+   domain = "gitlab.inria.fr";
+   inherit version;
+   defaultVersion = with lib.versions; lib.switch coq.coq-version [
++    { case = range "8.12" "8.18"; out = "4.8.1"; }
+     { case = range "8.12" "8.17"; out = "4.8.0"; }
+     { case = range "8.12" "8.16"; out = "4.6.0"; }
+     { case = range "8.8" "8.16"; out = "4.5.2"; }
+@@ -14,6 +15,7 @@ mkCoqDerivation rec {
+     { case = range "8.7" "8.11"; out = "3.4.2"; }
+     { case = range "8.5" "8.6";  out = "3.3.0"; }
+   ] null;
++  release."4.8.1".sha256 = "sha256-gknZ3bA90YY2AvwfFsP5iMhohwkQ8G96mH+4st2RPDc=";
+   release."4.8.0".sha256 = "sha256-YPQ1tuUgGixAVdQUJ9a3lZUNVgm2pKK3RKvl3m+/8rY=";
+   release."4.7.0".sha256 = "sha256-Cel25w4BeaNqu9KAW3N2KYO2IGY0EOAK5FQ6VHBPmFQ=";
+   release."4.6.1".sha256 = "sha256-ZZSxt8ksz0g6dl/LEido5qJXgsaxHrVLqkGUHu90+e0=";

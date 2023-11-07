@@ -1,42 +1,54 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] summoning-pixel-dungeon: 1.2.5 -> 1.2.5a
-Date: Tue, 07 Nov 2023 08:52:38 +0000
-Message-ID: <266022@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] summoning-pixel-dungeon: 1.2.5 -> 1.2.5a
+Date: Tue, 07 Nov 2023 08:52:39 +0000
+Message-ID: <266022.patch.2c9c8b8475e5@nixpkgs.nixlore.dev>
+In-Reply-To: <266022@nixpkgs.nixlore.dev>
+References: <266022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266022/commits/2c9c8b8475e5449c705f14aed0c5553adffa2f86
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/TrashboxBobylev/Summoning-Pixel-Dungeon/releases/tag/latest_
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266022
-base-commit: 22aa256c6ceab1845b190cbac072bcca3a20daf0
+ .../games/shattered-pixel-dungeon/disable-git-version.patch | 2 +-
+ .../shattered-pixel-dungeon/summoning-pixel-dungeon.nix     | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/games/shattered-pixel-dungeon/disable-git-version.patch b/pkgs/games/shattered-pixel-dungeon/disable-git-version.patch
+index b7d051541d17..fb905939f66d 100644
+--- a/pkgs/games/shattered-pixel-dungeon/disable-git-version.patch
++++ b/pkgs/games/shattered-pixel-dungeon/disable-git-version.patch
+@@ -21,7 +21,7 @@ diff --git a/build.gradle b/build.gradle
+          appName = 'Summoning Pixel Dungeon'
+          appPackageName = 'com.trashboxbobylev.summoningpixeldungeon'
+  
+-         appVersionCode = 430
++         appVersionCode = 432
+ -        appVersionName = '@version@-' + details.gitHash.substring(0, 7)
+ +        appVersionName = '@version@'
+  
+diff --git a/pkgs/games/shattered-pixel-dungeon/summoning-pixel-dungeon.nix b/pkgs/games/shattered-pixel-dungeon/summoning-pixel-dungeon.nix
+index beec48b746cc..488110684c09 100644
+--- a/pkgs/games/shattered-pixel-dungeon/summoning-pixel-dungeon.nix
++++ b/pkgs/games/shattered-pixel-dungeon/summoning-pixel-dungeon.nix
+@@ -6,14 +6,14 @@
+ 
+ callPackage ./generic.nix rec {
+   pname = "summoning-pixel-dungeon";
+-  version = "1.2.5";
++  version = "1.2.5a";
+ 
+   src = fetchFromGitHub {
+     owner = "TrashboxBobylev";
+     repo = "Summoning-Pixel-Dungeon";
+     # The GH release is named "$version-$hash", but it's actually a mutable "_latest" tag
+-    rev = "fc63a89a0f9bdf9cb86a750dfec65bc56d9fddcb";
+-    hash = "sha256-n1YR7jYJ8TQFe654aERgmOHRgaPZ82eXxu0K12/5MGw=";
++    rev = "89ff59e7f42abcc88b7a1f24391f95ddc30f9d29";
++    hash = "sha256-VQcWkbGe/0qyt3M5WWgTxczwC5mE3lRHbYidOwRoukI=";
+   };
+ 
+   patches = [(substitute {

@@ -1,48 +1,76 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sqlite3: remove now useless enableDeserialize
-Date: Tue, 07 Nov 2023 15:52:59 +0000
-Message-ID: <266083@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sqlite3: remove now useless enableDeserialize
+Date: Tue, 07 Nov 2023 15:53:00 +0000
+Message-ID: <266083.patch.fa9c880878af@nixpkgs.nixlore.dev>
+In-Reply-To: <266083@nixpkgs.nixlore.dev>
+References: <266083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266083/commits/fa9c880878af33fccfbc146cacfe2bf2cabc59d9
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 and use finalAttrs scheme
-
-@np
-
-## Description of changes
-
-I was looking at the derivation to debug something and noticed the comment about `enableDeserialize`.
-
-Removing the arg may break builds for people who set it, I wonder what's the best scenario here.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266083
-base-commit: 44018d1c4f16c094396a14497870679ab72f244d
+ pkgs/development/libraries/sqlite/default.nix | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
+index f51ce3a50005..940e8c784afd 100644
+--- a/pkgs/development/libraries/sqlite/default.nix
++++ b/pkgs/development/libraries/sqlite/default.nix
+@@ -5,8 +5,6 @@
+ 
+ # uses readline & ncurses for a better interactive experience if set to true
+ , interactive ? false
+-# TODO: can be removed since 3.36 since it is the default now.
+-, enableDeserialize ? false
+ 
+ , gitUpdater
+ }:
+@@ -15,14 +13,14 @@ let
+   archiveVersion = import ./archive-version.nix lib;
+ in
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "sqlite${lib.optionalString interactive "-interactive"}";
+   version = "3.43.1";
+ 
+   # nixpkgs-update: no auto update
+   # NB! Make sure to update ./tools.nix src (in the same directory).
+   src = fetchurl {
+-    url = "https://sqlite.org/2023/sqlite-autoconf-${archiveVersion version}.tar.gz";
++    url = "https://sqlite.org/2023/sqlite-autoconf-${archiveVersion finalAttrs.version}.tar.gz";
+     hash = "sha256-ORFslOdmMPItVM2Cw86jCFZfFxX3FtGyUn8cnJabpNk=";
+   };
+ 
+@@ -36,7 +34,9 @@ stdenv.mkDerivation rec {
+     patchShebangs configure
+   '';
+ 
+-  configureFlags = [ "--enable-threadsafe" ] ++ lib.optional interactive "--enable-readline";
++  configureFlags = [ "--enable-threadsafe" ]
++    # "--enable-cross-thread-connections"
++    ++ lib.optional interactive "--enable-readline";
+ 
+   env.NIX_CFLAGS_COMPILE = toString ([
+     "-DSQLITE_ENABLE_COLUMN_METADATA"
+@@ -54,9 +54,6 @@ stdenv.mkDerivation rec {
+     "-DSQLITE_SECURE_DELETE"
+     "-DSQLITE_MAX_VARIABLE_NUMBER=250000"
+     "-DSQLITE_MAX_EXPR_DEPTH=10000"
+-  ] ++ lib.optionals enableDeserialize [
+-    # Can be removed in v3.36+, as this will become the default
+-    "-DSQLITE_ENABLE_DESERIALIZE"
+   ]);
+ 
+   # Test for features which may not be available at compile time
+@@ -114,4 +111,4 @@ stdenv.mkDerivation rec {
+     platforms = platforms.unix ++ platforms.windows;
+     pkgConfigModules = [ "sqlite3" ];
+   };
+-}
++})

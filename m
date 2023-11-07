@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.mhcflurry: 2.0.6 -> 2.1.0
-Date: Tue, 07 Nov 2023 22:08:29 +0000
-Message-ID: <265915.merged.1699394909@nixpkgs.nixlore.dev>
-In-Reply-To: <265915@nixpkgs.nixlore.dev>
-References: <265915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: deprecate pythonForBuild, replace with pythonOnBuildForHost
+Date: Tue, 07 Nov 2023 22:13:25 +0000
+Message-ID: <265764.merged.1699395205@nixpkgs.nixlore.dev>
+In-Reply-To: <265764@nixpkgs.nixlore.dev>
+References: <265764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265915
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265764
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ec2618fb42a789061ef33342fcab95eaab6cf32.
+Merged into master as d24da528443dabfdbda63153e8b33fe8b2fbb15f.

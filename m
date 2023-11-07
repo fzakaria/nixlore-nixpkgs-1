@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fazo96" <fazo96@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gcc: move version iteration out of all-packages.nix
-Date: Tue, 07 Nov 2023 09:57:55 +0000
-Message-ID: <265934.merged.1699351075@nixpkgs.nixlore.dev>
-In-Reply-To: <265934@nixpkgs.nixlore.dev>
-References: <265934@nixpkgs.nixlore.dev>
+Subject: Re: Vintage story fails to capture mouse on wayland
+Date: Tue, 07 Nov 2023 09:58:25 +0000
+Message-ID: <265817.c1798178035@nixpkgs.nixlore.dev>
+In-Reply-To: <265817@nixpkgs.nixlore.dev>
+References: <265817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265934
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265817#issuecomment-1798178035
+X-GitHub-Login: fazo96
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 855695d8b5f47a412c5cfc5ccd759a98b4a2ce7c.
+thanks @GiggleSquid unfortunately that didn't work for me, with direct mouse mode the camera just spins endlessly. Last night I experimented a bit and got it to work using gamescope, specifically the option to force grab the mouse cursor
+
+Using that and non-direct mouse mode, the game is fully playable, the mouse behaves normally however the cursor stays visible during gameplay while moving the camera.

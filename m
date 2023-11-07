@@ -1,49 +1,20 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] readstat: fix build with clang 16
-Date: Tue, 07 Nov 2023 01:07:29 +0000
-Message-ID: <265975.patch.7cf44d8b0a7e@nixpkgs.nixlore.dev>
-In-Reply-To: <265975@nixpkgs.nixlore.dev>
-References: <265975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.objax: 1.7.0 -> 1.8.0
+Date: Tue, 07 Nov 2023 01:09:35 +0000
+Message-ID: <265936.c1797111887@nixpkgs.nixlore.dev>
+In-Reply-To: <265936@nixpkgs.nixlore.dev>
+References: <265936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265975/commits/7cf44d8b0a7e6febe6a0cd70b7acfd32065b9aff
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265936#issuecomment-1797111887
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/readstat/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 265936` at f1baf275 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/science/math/readstat/default.nix b/pkgs/applications/science/math/readstat/default.nix
-index efbf80ba16ed..08555d12640f 100644
---- a/pkgs/applications/science/math/readstat/default.nix
-+++ b/pkgs/applications/science/math/readstat/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config, libiconv }:
-+{ lib, stdenv, fetchFromGitHub, fetchpatch, autoreconfHook, pkg-config, libiconv }:
- 
- stdenv.mkDerivation rec {
-   pname = "readstat";
-@@ -11,6 +11,13 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-4lRJgZPB2gfaQ9fQKvDDpGhy1eDNT/nT1QmeZlCmCis=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/WizardMac/ReadStat/commit/211c342a1cfe46fb7fb984730dd7a29ff4752f35.patch";
-+      hash = "sha256-nkaEgusylVu7NtzSzBklBuOnqO9qJPovf0qn9tTE6ls=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ pkg-config autoreconfHook ];
- 
-   buildInputs = [ libiconv ];
-@@ -22,5 +29,6 @@ stdenv.mkDerivation rec {
-     description = "Command-line tool (+ C library) for converting SAS, Stata, and SPSS files";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ swflint ];
-+    platforms = lib.platforms.all;
-   };
- }
+  2 packages built successfully:
+
+- python310Packages.objax
+- python311Packages.objax

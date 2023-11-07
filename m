@@ -1,44 +1,73 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Connor Baker" <connor.baker@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cudaPackages.nccl: 2.18.5-1 -> 2.19.3-1; build on platforms.linux
-Date: Tue, 07 Nov 2023 15:23:45 +0000
-Message-ID: <266077@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cudaPackages.nccl: 2.18.5-1 -> 2.19.3-1
+Date: Tue, 07 Nov 2023 15:23:46 +0000
+Message-ID: <266077.patch.b0052190817c@nixpkgs.nixlore.dev>
+In-Reply-To: <266077@nixpkgs.nixlore.dev>
+References: <266077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266077/commits/b0052190817c05c7bd5a41e4844d24402b4886bf
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Version bump: 2.18.5-1 -> 2.19.3-1
-- Added CUDA team as maintainers
-- Build on `platforms.linux` and not just `x86_64-linux`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266077
-base-commit: 223c8a6ed4c41e1449fa83d0e1feb45d5dd5910e
+ .../libraries/science/math/nccl/default.nix          | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/science/math/nccl/default.nix b/pkgs/development/libraries/science/math/nccl/default.nix
+index c5c7b7e6427d..d1df26456447 100644
+--- a/pkgs/development/libraries/science/math/nccl/default.nix
++++ b/pkgs/development/libraries/science/math/nccl/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , backendStdenv
+ , fetchFromGitHub
++, python3
+ , which
+ , autoAddOpenGLRunpathHook
+ , cuda_cccl
+@@ -17,13 +18,13 @@ let
+ in
+ backendStdenv.mkDerivation (finalAttrs: {
+   pname = "nccl";
+-  version = "2.18.5-1";
++  version = "2.19.3-1";
+ 
+   src = fetchFromGitHub {
+     owner = "NVIDIA";
+     repo = finalAttrs.pname;
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-vp2WitKateEt1AzSeeEvY/wM4NnUmV7XgL/gfPRUObY=";
++    hash = "sha256-59FlOKM5EB5Vkm4dZBRCkn+IgIcdQehE+FyZAdTCT/A=";
+   };
+ 
+   outputs = [ "out" "dev" ];
+@@ -32,6 +33,7 @@ backendStdenv.mkDerivation (finalAttrs: {
+     which
+     autoAddOpenGLRunpathHook
+     cuda_nvcc
++    python3
+   ];
+ 
+   buildInputs = [
+@@ -46,7 +48,7 @@ backendStdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   preConfigure = ''
+-    patchShebangs src/collectives/device/gen_rules.sh
++    patchShebangs ./src/device/generate.py
+     makeFlagsArray+=(
+       "NVCC_GENCODE=${gencode}"
+     )
+@@ -77,7 +79,7 @@ backendStdenv.mkDerivation (finalAttrs: {
+     description = "Multi-GPU and multi-node collective communication primitives for NVIDIA GPUs";
+     homepage = "https://developer.nvidia.com/nccl";
+     license = licenses.bsd3;
+-    platforms = [ "x86_64-linux" ];
+-    maintainers = with maintainers; [ mdaiter orivej ];
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ mdaiter orivej ] ++ teams.cuda.members;
+   };
+ })

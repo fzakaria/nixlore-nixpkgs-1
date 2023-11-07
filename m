@@ -1,46 +1,78 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.flax: 0.7.4 -> 0.7.5
-Date: Tue, 07 Nov 2023 14:23:50 +0000
-Message-ID: <266069@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.flax: 0.7.4 -> 0.7.5
+Date: Tue, 07 Nov 2023 14:23:51 +0000
+Message-ID: <266069.patch.f031c160d692@nixpkgs.nixlore.dev>
+In-Reply-To: <266069@nixpkgs.nixlore.dev>
+References: <266069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266069/commits/f031c160d692f4773439c7b8b7e1586645ca9295
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Changelog: https://github.com/google/flax/releases/tag/v0.7.5
-
-Also, I noticed that `dalle-mini` is broken since it has not been adapted to the latest JAX breaking changes.
-
-cc @ndl @r-burns
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266069
-base-commit: b3ba49f85443cb2b6cd38353c1a66a2cd0ec5990
+ .../python-modules/flax/default.nix           | 29 ++++++++++++-------
+ 1 file changed, 18 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/flax/default.nix b/pkgs/development/python-modules/flax/default.nix
+index 0a6b086fe516..b68f56a11f41 100644
+--- a/pkgs/development/python-modules/flax/default.nix
++++ b/pkgs/development/python-modules/flax/default.nix
+@@ -1,36 +1,43 @@
+-{ buildPythonPackage
++{ lib
++, buildPythonPackage
+ , fetchFromGitHub
+ , jaxlib
++, pythonRelaxDepsHook
++, setuptools-scm
++, cloudpickle
+ , jax
+-, keras
+-, lib
+ , matplotlib
+ , msgpack
+ , numpy
+ , optax
++, rich
++, tensorstore
++, keras
+ , pytest-xdist
+ , pytestCheckHook
+-, pythonRelaxDepsHook
+ , tensorflow
+-, tensorstore
+-, fetchpatch
+-, rich
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "flax";
+-  version = "0.7.4";
++  version = "0.7.5";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+-    repo = pname;
++    repo = "flax";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-i48omag/1Si3mCCGfsUD9qeejyeCLWzvvwKJqH8vm8k=";
++    hash = "sha256-NDah0ayQbiO1/sTU1DDf/crPq5oLTnSuosV7cFHlTM8=";
+   };
+ 
+-  nativeBuildInputs = [ jaxlib pythonRelaxDepsHook ];
++  nativeBuildInputs = [
++    jaxlib
++    pythonRelaxDepsHook
++    setuptools-scm
++  ];
+ 
+   propagatedBuildInputs = [
++    cloudpickle
+     jax
+     matplotlib
+     msgpack

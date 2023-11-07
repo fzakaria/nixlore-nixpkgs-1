@@ -1,28 +1,366 @@
-From: "patryk4815" <patryk4815@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lkrg: 0.9.5 -> 0.9.7, switch to finalAttrs
-Date: Tue, 07 Nov 2023 01:37:18 +0000
-Message-ID: <263950.rc1384238508@nixpkgs.nixlore.dev>
-In-Reply-To: <263950.rc1383909294@nixpkgs.nixlore.dev>
-References: <263950@nixpkgs.nixlore.dev> <263950.rc1383909294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.dask-awkward: 2023.10.1 -> 2023.10.2, python311Packages.awkward: 2.4.6 -> 2.4.8, python311Packages.dask: 2023.10.0 -> 2023.10.1
+Date: Tue, 07 Nov 2023 02:10:00 +0000
+Message-ID: <263709.c1797166405@nixpkgs.nixlore.dev>
+In-Reply-To: <263709@nixpkgs.nixlore.dev>
+References: <263709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263950#discussion_r1384238508
-X-GitHub-Login: patryk4815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263709#issuecomment-1797166405
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/lkrg/umh-enforce-0-by-default.patch b/pkgs/os-specific/linux/lkrg/umh-enforce-0-by-default.patch
-> @@ -0,0 +1,13 @@
-> [...]
-> +--- a/src/p_lkrg_main.c
-> ++++ b/src/p_lkrg_main.c
-> +@@ -29,7 +29,7 @@ unsigned int pint_enforce = 1;
-> + unsigned int pcfi_validate = 2;
-> + unsigned int pcfi_enforce = 1;
-> + unsigned int umh_validate = 1;
-> +-unsigned int umh_enforce = 1;
-> ++unsigned int umh_enforce = 0;
+Result of `nixpkgs-review pr 263709` at 65fec0f3 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-@surfaceflinger 🤔 not sure. Then everytime somebody need recompile module 🤔  
-Maybe we can write nixosModule for it and use sysctl 🤔
+  44 packages marked as broken and skipped:
+
+- intensity-normalization
+- napari
+- ome_zarr
+- python310Packages.boxx
+- python310Packages.bsuite
+- python310Packages.caffe
+- python310Packages.caffe.bin
+- python310Packages.caffeWithCuda
+- python310Packages.caffeWithCuda.bin
+- python310Packages.dask-jobqueue
+- python310Packages.dask-yarn
+- python310Packages.insightface
+- python310Packages.intensity-normalization
+- python310Packages.napari
+- python310Packages.napari-svg
+- python310Packages.ome-zarr
+- python310Packages.paddleocr
+- python310Packages.pyrender
+- python310Packages.qcodes-loop
+- python310Packages.qiskit
+- python310Packages.qiskit-machine-learning
+- python310Packages.streamz
+- python310Packages.stytra
+- python310Packages.unstructured-inference
+- python310Packages.zcs
+- python311Packages.bsuite
+- python311Packages.caffe
+- python311Packages.caffe.bin
+- python311Packages.caffeWithCuda
+- python311Packages.caffeWithCuda.bin
+- python311Packages.dask-jobqueue
+- python311Packages.dask-yarn
+- python311Packages.insightface
+- python311Packages.intensity-normalization
+- python311Packages.napari
+- python311Packages.napari-svg
+- python311Packages.ome-zarr
+- python311Packages.pyrender
+- python311Packages.qcodes-loop
+- python311Packages.qiskit
+- python311Packages.qiskit-machine-learning
+- python311Packages.streamz
+- python311Packages.stytra
+- tts
+
+  108 packages failed to build:
+
+- csvkit
+- deface
+- easyocr (python311Packages.easyocr)
+- hydrus
+- hydrus.doc
+- python310Packages.agate-sql
+- python310Packages.albumentations
+- python310Packages.aplpy
+- python310Packages.batchgenerators
+- python310Packages.casa-formats-io
+- python310Packages.cf-xarray
+- python310Packages.clifford
+- python310Packages.crate
+- python310Packages.dask <https://gist.github.com/natsukium/23c1824ee658441ee4aae31ffd5fbce0>
+- python310Packages.dask-gateway
+- python310Packages.dask-glm
+- python310Packages.dask-histogram
+- python310Packages.dask-image
+- python310Packages.dask-ml
+- python310Packages.dask-mpi
+- python310Packages.datashader
+- python310Packages.devito
+- python310Packages.distributed
+- python310Packages.dremel3dpy
+- python310Packages.easyocr
+- python310Packages.env-canada
+- python310Packages.glymur
+- python310Packages.gradio
+- python310Packages.handout
+- python310Packages.imagecorruptions
+- python310Packages.imageio
+- python310Packages.intake
+- python310Packages.intake-parquet
+- python310Packages.k-diffusion
+- python310Packages.lime
+- python310Packages.mmcv
+- python310Packages.moviepy
+- python310Packages.mung
+- python310Packages.muscima
+- python310Packages.napari-console
+- python310Packages.omrdatasettools
+- python310Packages.pims
+- python310Packages.psd-tools
+- python310Packages.pyfftw
+- python310Packages.pyvista
+- python310Packages.qcodes
+- python310Packages.qcodes-contrib-drivers
+- python310Packages.reproject
+- python310Packages.scikit-image
+- python310Packages.sfepy
+- python310Packages.slicedimage
+- python310Packages.sparse
+- python310Packages.spectral-cube
+- python310Packages.stumpy
+- python310Packages.test-tube
+- python310Packages.tifffile
+- python310Packages.tsfresh
+- python311Packages.agate-sql
+- python311Packages.albumentations
+- python311Packages.aplpy
+- python311Packages.batchgenerators
+- python311Packages.casa-formats-io
+- python311Packages.cf-xarray
+- python311Packages.clifford
+- python311Packages.crate
+- python311Packages.dask <https://gist.github.com/natsukium/518890e34ec5b2237961793e1cd18253>
+- python311Packages.dask-gateway
+- python311Packages.dask-glm
+- python311Packages.dask-histogram
+- python311Packages.dask-image
+- python311Packages.dask-ml
+- python311Packages.dask-mpi
+- python311Packages.datashader
+- python311Packages.devito
+- python311Packages.distributed
+- python311Packages.dremel3dpy
+- python311Packages.env-canada
+- python311Packages.glymur
+- python311Packages.gradio
+- python311Packages.handout
+- python311Packages.imagecorruptions
+- python311Packages.imageio
+- python311Packages.intake
+- python311Packages.intake-parquet
+- python311Packages.k-diffusion
+- python311Packages.lime
+- python311Packages.mmcv
+- python311Packages.moviepy
+- python311Packages.mung
+- python311Packages.muscima
+- python311Packages.napari-console
+- python311Packages.omrdatasettools
+- python311Packages.pims
+- python311Packages.psd-tools
+- python311Packages.pyfftw
+- python311Packages.pyvista
+- python311Packages.qcodes
+- python311Packages.qcodes-contrib-drivers
+- python311Packages.reproject
+- python311Packages.scikit-image
+- python311Packages.sfepy
+- python311Packages.slicedimage
+- python311Packages.sparse
+- python311Packages.spectral-cube
+- python311Packages.stumpy
+- python311Packages.test-tube
+- python311Packages.tifffile
+- python311Packages.tsfresh
+
+--------
+
+Result of `nixpkgs-review pr 263709` at 65fec0f3 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  24 packages marked as broken and skipped:
+
+- python310Packages.caffe
+- python310Packages.caffe.bin
+- python310Packages.caffeWithCuda
+- python310Packages.caffeWithCuda.bin
+- python310Packages.dm-sonnet
+- python310Packages.insightface
+- python310Packages.paddleocr
+- python310Packages.qiskit
+- python310Packages.qiskit-machine-learning
+- python310Packages.rlax
+- python310Packages.stytra
+- python310Packages.sunpy
+- python310Packages.tensorflow-datasets
+- python310Packages.unstructured-inference
+- python311Packages.caffeWithCuda
+- python311Packages.caffeWithCuda.bin
+- python311Packages.dm-sonnet
+- python311Packages.insightface
+- python311Packages.qiskit
+- python311Packages.qiskit-machine-learning
+- python311Packages.rlax
+- python311Packages.stytra
+- python311Packages.sunpy
+- python311Packages.tensorflow-datasets
+
+  6 packages failed to build:
+
+- python310Packages.bsuite
+- python310Packages.dask-yarn
+- python310Packages.skrl <https://gist.github.com/natsukium/35809003ac7f310e16849a6b275f4ea9>
+- python311Packages.bsuite
+- python311Packages.dask-yarn
+- python311Packages.skrl <https://gist.github.com/natsukium/1b7b762d55cb5075c76e544b425086e3>
+
+  150 packages built successfully:
+
+- csvkit
+- deface
+- easyocr (python311Packages.easyocr)
+- home-assistant-component-tests.dremel_3d_printer
+- home-assistant-component-tests.environment_canada
+- hydrus
+- hydrus.doc
+- intensity-normalization (python311Packages.intensity-normalization)
+- napari (python311Packages.napari)
+- ome_zarr (python311Packages.ome-zarr)
+- python310Packages.agate-sql
+- python310Packages.albumentations
+- python310Packages.aplpy
+- python310Packages.awkward
+- python310Packages.batchgenerators
+- python310Packages.boxx
+- python310Packages.bpycv
+- python310Packages.casa-formats-io
+- python310Packages.cf-xarray
+- python310Packages.clifford
+- python310Packages.coffea
+- python310Packages.correctionlib
+- python310Packages.crate
+- python310Packages.dask
+- python310Packages.dask-awkward
+- python310Packages.dask-gateway
+- python310Packages.dask-glm
+- python310Packages.dask-histogram
+- python310Packages.dask-image
+- python310Packages.dask-jobqueue
+- python310Packages.dask-ml
+- python310Packages.dask-mpi
+- python310Packages.datashader
+- python310Packages.devito
+- python310Packages.distributed
+- python310Packages.dremel3dpy
+- python310Packages.easyocr
+- python310Packages.env-canada
+- python310Packages.glymur
+- python310Packages.gradio
+- python310Packages.gymnasium
+- python310Packages.handout
+- python310Packages.imagecorruptions
+- python310Packages.imageio
+- python310Packages.intake
+- python310Packages.intake-parquet
+- python310Packages.intensity-normalization
+- python310Packages.k-diffusion
+- python310Packages.lime
+- python310Packages.mmcv
+- python310Packages.moviepy
+- python310Packages.mplhep
+- python310Packages.mung
+- python310Packages.muscima
+- python310Packages.napari
+- python310Packages.napari-console
+- python310Packages.napari-svg
+- python310Packages.ome-zarr
+- python310Packages.omrdatasettools
+- python310Packages.pims
+- python310Packages.psd-tools
+- python310Packages.pyfftw
+- python310Packages.pyrender
+- python310Packages.pyvista
+- python310Packages.qcodes
+- python310Packages.qcodes-contrib-drivers
+- python310Packages.qcodes-loop
+- python310Packages.reproject
+- python310Packages.scikit-image
+- python310Packages.sfepy
+- python310Packages.slicedimage
+- python310Packages.sparse
+- python310Packages.spectral-cube
+- python310Packages.streamz
+- python310Packages.stumpy
+- python310Packages.test-tube
+- python310Packages.tifffile
+- python310Packages.tsfresh
+- python310Packages.uproot
+- python310Packages.vector
+- python310Packages.zcs
+- python311Packages.agate-sql
+- python311Packages.albumentations
+- python311Packages.aplpy
+- python311Packages.awkward
+- python311Packages.batchgenerators
+- python311Packages.caffe
+- python311Packages.caffe.bin
+- python311Packages.casa-formats-io
+- python311Packages.cf-xarray
+- python311Packages.clifford
+- python311Packages.coffea
+- python311Packages.correctionlib
+- python311Packages.crate
+- python311Packages.dask
+- python311Packages.dask-awkward
+- python311Packages.dask-gateway
+- python311Packages.dask-glm
+- python311Packages.dask-histogram
+- python311Packages.dask-image
+- python311Packages.dask-jobqueue
+- python311Packages.dask-ml
+- python311Packages.dask-mpi
+- python311Packages.datashader
+- python311Packages.devito
+- python311Packages.distributed
+- python311Packages.dremel3dpy
+- python311Packages.env-canada
+- python311Packages.glymur
+- python311Packages.gradio
+- python311Packages.gymnasium
+- python311Packages.handout
+- python311Packages.imagecorruptions
+- python311Packages.imageio
+- python311Packages.intake
+- python311Packages.intake-parquet
+- python311Packages.k-diffusion
+- python311Packages.lime
+- python311Packages.mmcv
+- python311Packages.moviepy
+- python311Packages.mplhep
+- python311Packages.mung
+- python311Packages.muscima
+- python311Packages.napari-console
+- python311Packages.napari-svg
+- python311Packages.omrdatasettools
+- python311Packages.pims
+- python311Packages.psd-tools
+- python311Packages.pyfftw
+- python311Packages.pyrender
+- python311Packages.pyvista
+- python311Packages.qcodes
+- python311Packages.qcodes-contrib-drivers
+- python311Packages.qcodes-loop
+- python311Packages.reproject
+- python311Packages.scikit-image
+- python311Packages.sfepy
+- python311Packages.slicedimage
+- python311Packages.sparse
+- python311Packages.spectral-cube
+- python311Packages.streamz
+- python311Packages.stumpy
+- python311Packages.test-tube
+- python311Packages.tifffile
+- python311Packages.tsfresh
+- python311Packages.uproot
+- python311Packages.vector
+- tartube
+- tartube-yt-dlp
+- tts

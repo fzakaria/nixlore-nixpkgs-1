@@ -1,24 +1,42 @@
-From: "filipdutescu" <filipdutescu@users.noreply.github.com>
+From: "Qubasa" <Qubasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zellij: 0.38.2 -> 0.39.0
-Date: Tue, 07 Nov 2023 11:48:03 +0000
-Message-ID: <266029.rc1384795041@nixpkgs.nixlore.dev>
-In-Reply-To: <266029.patch.a5fb471c577e@nixpkgs.nixlore.dev>
-References: <266029@nixpkgs.nixlore.dev> <266029.patch.a5fb471c577e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.deal: Fix checkPhase error
+Date: Tue, 07 Nov 2023 11:50:10 +0000
+Message-ID: <266047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266029#discussion_r1384795041
-X-GitHub-Login: filipdutescu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266047
+X-GitHub-Login: Qubasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/zellij/default.nix b/pkgs/tools/misc/zellij/default.nix
-> @@ -3,6 +3,7 @@
->  , rustPlatform
->  , stdenv
->  , installShellFiles
-> +, perl
+## Description of changes
 
-hey, hope you don't mind the comment, was checking if anyone made an upgrade PR and saw yours and was a bit confused and curious as to why Perl was added as a dependency? could not find anything about it in the Zellij repo and hoped you might help me understand how you can figure such things out!
+Package didn't successfully build the check-phase, because typeguard was bumped to version 4, but deal only supports version 3. I added the typeguard3 package which fixes the error. I also moved some packages from checkInputs to buildInputs because they are needed when actually using the package.
 
-thanks for taking the time to upgrade the package, really looking forward to enjoying the update!
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266047
+base-commit: 11e04c904399271e608ecc68c0405ad70ce622a7

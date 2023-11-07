@@ -1,37 +1,95 @@
-From: "dotemup" <dotemup@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wsjtx, js8call: unvendor hamlib
-Date: Tue, 07 Nov 2023 00:16:20 +0000
-Message-ID: <265897.c1797068827@nixpkgs.nixlore.dev>
-In-Reply-To: <265897@nixpkgs.nixlore.dev>
-References: <265897@nixpkgs.nixlore.dev>
+Subject: gmic: No display available.
+Date: Tue, 07 Nov 2023 00:17:28 +0000
+Message-ID: <265966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265897#issuecomment-1797068827
-X-GitHub-Login: dotemup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265966
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested building wsjtx and js8call with these changes. Both work!
+### Describe the bug
 
-The one thing that is odd is in the hamlib-wsjtx the 4.3.1 version is called for from the SF repo, the superbuild tarball for 2.6.1 seems to have 4.5.4 if I'm not mistaken. 
-![image](https://github.com/NixOS/nixpkgs/assets/11077277/11a089e8-1998-496e-af0e-fbd8d6aeea41)
+I'm using gmic and get errors like "No display available". For some things it would be nice if it would works.
 
-Either way definitely better than before with the js8call issue when built with hamlib3. 
+```
+[nix-shell:~/tmp/stacking/ALIGNED]$ gmic median_files \*.tif output gmic_blend_median.tif
 
-The one odd thing is there is still a small delay which I don't remember my time with js8 on debian. I have a similar issue in wsjtx but I've had hundreds of successful contacts on FT8 regardless at the QTH and out in POTA's. It just seems to be more noticeable in js8. Could just be a timesync/chrony issue as I believe in wsjtx at least I've seen it correct itself. 
+[CImg] *** CImgDisplayException *** CImgDisplay(): No display available.
+[gmic]-0./ Start G'MIC interpreter.
+[gmic]-0./ Compute median of input image files '*.tif', with first frame 0, last frame -1, frame step 1, frame rows 20%, using precise algorithm.
+- Iteration #1/5: Load rows 0-1604/8023.
+    > Compute median blending of 6 frames.
+- Iteration #2/5: Load rows 1605-3209/8023.
+    > Compute median blending of 6 frames.
+- Iteration #3/5: Load rows 3210-4814/8023.
+    > Compute median blending of 6 frames.
+- Iteration #4/5: Load rows 4815-6419/8023.
+    > Compute median blending of 6 frames.
+- Iteration #5/5: Load rows 6420-8024/8023.
+    > Compute median blending of 6 frames.
+- Done!
+[gmic]-1./ Output image [0] as tif file 'gmic_blend_median.tif', with pixel type 'auto', no compression and bigtiff support (1 image 12032x8024x1x4).
+[gmic]-1./ End G'MIC interpreter.
+```
 
-Adding screenshots in an edit to show timesync issue, just using a signalstick inside for testing so no traffic displayed. But the double green lines show the delay I mention.
+It seem to be an issue before: https://github.com/NixOS/nixpkgs/issues/218568
 
-Current WSJTX "superbuild" (hamlib 4.5.4 ?)
-![Screenshot_20231106_190518](https://github.com/NixOS/nixpkgs/assets/11077277/84aea0ea-510b-48bb-a17b-d57c52dbf108)
+Does our build have support for X11 enabled?
 
-WSJTX Unvendored (hamlib 4.3.1)
-![Screenshot_20231106_190744](https://github.com/NixOS/nixpkgs/assets/11077277/b2d5ae52-a762-4714-a71e-89edf87017c3)
+### Steps To Reproduce
+Steps to reproduce the behavior:
 
-JS8Call Unvendored (hamlib 4.3.1)
-![Screenshot_20231106_190951](https://github.com/NixOS/nixpkgs/assets/11077277/10bc150e-8ecd-477e-b21b-44201597710b)
+I don't know which commands should work, but here are some simple ones i get the error with:
 
-**Update:**
+```
+[nix-shell:~/tmp/stacking/ALIGNED]$ gmic demos
+[gmic]./ Start G'MIC interpreter (v.3.3.1).
+[gmic] *** Error in ./demos/ *** Command 'demos': No display available.
+```
 
-After a proper reboot, it all fails again. My nix-build -A wsjtx and js8call worked, and then after nixos-rebuild switch against the git nixpkgs with these changes it also worked but now a full reboot I can no longer preform actions in either wsjtx or js8call. My guess is build vs. runtime... somehow?
+```
+[nix-shell:~/tmp/stacking/ALIGNED]$ gmic sample duck display2d
+[gmic]./ Start G'MIC interpreter (v.3.3.1).
+[gmic]./ Input sample image 'duck' (1 image 640x480x1x3).
+[gmic]./ Start interactive display of 2D image [0].
+[gmic] *** Error in ./display2d/_display2d/ *** Unknown command or filename 'p'; did you mean '%'?
+```
+
+```
+[nix-shell:~/tmp/stacking/ALIGNED]$ gmic repeat 3 { sp } d
+[gmic]./ Start G'MIC interpreter (v.3.3.1).
+[gmic]./*repeat/ Input sample image 'barbara' (1 image 512x512x1x1).
+[gmic]./*repeat/ Input sample image 'greece' (1 image 750x500x1x3).
+[gmic]./*repeat/ Input sample image 'fruits' (1 image 600x400x1x3).
+[gmic] *** Error in ./d/_display/ *** Command 'display': No display available.
+```
+
+### Expected behavior
+
+The feature for displaying images work.
+
+### Additional context
+
+Got latest gmic with:
+
+`nix-shell -I nixpkgs=channel:nixos-unstable -p gmic`
+
+### Notify maintainers
+
+@AndersonTorres @lilyinstarlight
+
+### Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.3.8, NixOS, 22.11 (Raccoon), 22.11.4588.93fddcf640c`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(root): `"home-manager-22.11.tar.gz, nixos-22.11, nixos-hardware, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/265966

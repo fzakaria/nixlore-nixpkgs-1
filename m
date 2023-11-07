@@ -1,18 +1,16 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildNpmPackage: make nodejs overridable
-Date: Tue, 07 Nov 2023 09:51:41 +0000
-Message-ID: <265171.c1798161893@nixpkgs.nixlore.dev>
-In-Reply-To: <265171@nixpkgs.nixlore.dev>
-References: <265171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add stenv.cc.cc.lib to fix loading shared libraries: libstdc++.so.6
+Date: Tue, 07 Nov 2023 10:33:29 +0000
+Message-ID: <265275.c1798237894@nixpkgs.nixlore.dev>
+In-Reply-To: <265275@nixpkgs.nixlore.dev>
+References: <265275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265171#issuecomment-1798161893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265275#issuecomment-1798237894
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lilyinstarlight @winterqt @dotlambda 
-This triggers 0 rebuilds and most likely only adds functionality.
-let me know if I've missed anything, this should be a quick review.
-(no worries if you're busy of course).
+@commandodev did you see my comments ?
+If you are busy, I'm happy to take care of this in a separate PR, no worries, just let me know.

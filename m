@@ -1,53 +1,53 @@
 From: "Connor Baker" <connor.baker@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] cudaPackages.cuda-samples: switch to autoAddOpenGLRunpathHook from manual addOpenGLRunpath
-Date: Tue, 07 Nov 2023 18:25:50 +0000
-Message-ID: <266115.patch.4eae7523f08d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] cudaPackages.cuda-samples: use packages from cudaPackages scope; not top-level
+Date: Tue, 07 Nov 2023 18:25:51 +0000
+Message-ID: <266115.patch.3543eaf4ff58@nixpkgs.nixlore.dev>
 In-Reply-To: <266115@nixpkgs.nixlore.dev>
 References: <266115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266115/commits/4eae7523f08dfe967bf9bf319dba97f21f62c3b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266115/commits/3543eaf4ff58a879fffa7c273ca502964f7c4733
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/test/cuda/cuda-samples/generic.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ pkgs/test/cuda/cuda-samples/generic.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/test/cuda/cuda-samples/generic.nix b/pkgs/test/cuda/cuda-samples/generic.nix
-index ed839da54da3..e57be1723436 100644
+index e57be1723436..94d96fc4f1aa 100644
 --- a/pkgs/test/cuda/cuda-samples/generic.nix
 +++ b/pkgs/test/cuda/cuda-samples/generic.nix
-@@ -2,7 +2,7 @@
- , cudaPackages
+@@ -1,17 +1,18 @@
+ { lib
+-, cudaPackages
++, backendStdenv
  , fetchFromGitHub
  , fetchpatch
--, addOpenGLRunpath
-+, autoAddOpenGLRunpathHook
+ , autoAddOpenGLRunpathHook
  , cudatoolkit
++, cudaVersion
  , pkg-config
  , sha256
-@@ -20,7 +20,7 @@ cudaPackages.backendStdenv.mkDerivation (finalAttrs: {
-     inherit sha256;
-   };
+ , glfw3
+ , freeimage
+ }:
+-cudaPackages.backendStdenv.mkDerivation (finalAttrs: {
++backendStdenv.mkDerivation (finalAttrs: {
+   pname = "cuda-samples";
+-  version = lib.versions.majorMinor cudatoolkit.version;
++  version = cudaVersion;
  
--  nativeBuildInputs = [ pkg-config addOpenGLRunpath glfw3 freeimage ];
-+  nativeBuildInputs = [ pkg-config autoAddOpenGLRunpathHook glfw3 freeimage ];
+   src = fetchFromGitHub {
+     owner = "NVIDIA";
+@@ -41,7 +42,7 @@ cudaPackages.backendStdenv.mkDerivation (finalAttrs: {
+   installPhase = ''
+     runHook preInstall
  
-   buildInputs = [ cudatoolkit ];
+-    install -Dm755 -t $out/bin bin/${cudaPackages.backendStdenv.hostPlatform.parsed.cpu.name}/${cudaPackages.backendStdenv.hostPlatform.parsed.kernel.name}/release/*
++    install -Dm755 -t $out/bin bin/${backendStdenv.hostPlatform.parsed.cpu.name}/${backendStdenv.hostPlatform.parsed.kernel.name}/release/*
  
-@@ -46,12 +46,6 @@ cudaPackages.backendStdenv.mkDerivation (finalAttrs: {
      runHook postInstall
    '';
- 
--  postFixup = ''
--    for exe in $out/bin/*; do
--      addOpenGLRunpath $exe
--    done
--  '';
--
-   meta = {
-     description = "Samples for CUDA Developers which demonstrates features in CUDA Toolkit";
-     # CUDA itself is proprietary, but these sample apps are not.

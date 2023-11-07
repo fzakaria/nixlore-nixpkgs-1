@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scarab: 2.1.0.0 -> 2.5.0.0
-Date: Tue, 07 Nov 2023 01:38:10 +0000
-Message-ID: <264512.c1797133096@nixpkgs.nixlore.dev>
-In-Reply-To: <264512@nixpkgs.nixlore.dev>
-References: <264512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocaml-top: cleaning
+Date: Tue, 07 Nov 2023 03:50:31 +0000
+Message-ID: <264524.merged.1699329031@nixpkgs.nixlore.dev>
+In-Reply-To: <264524@nixpkgs.nixlore.dev>
+References: <264524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264512#issuecomment-1797133096
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264524
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2885
+Merged into master as e1ccd228a129330ed3a4b7e2d2e3eb17247af7cc.

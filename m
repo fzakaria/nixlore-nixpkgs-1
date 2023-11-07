@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libmysqlconnectorcpp: 8.1.0 -> 8.2.0
-Date: Tue, 07 Nov 2023 08:13:17 +0000
-Message-ID: <266017.patch.c2df7ce3f7ee@nixpkgs.nixlore.dev>
-In-Reply-To: <266017@nixpkgs.nixlore.dev>
-References: <266017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cogl, clutter: fix build with clang 16
+Date: Tue, 07 Nov 2023 08:13:26 +0000
+Message-ID: <265971.merged.1699344806@nixpkgs.nixlore.dev>
+In-Reply-To: <265971@nixpkgs.nixlore.dev>
+References: <265971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266017/commits/c2df7ce3f7eedbabfe6e57cf4ad04658e4532819
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265971
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libmysqlconnectorcpp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libmysqlconnectorcpp/default.nix b/pkgs/development/libraries/libmysqlconnectorcpp/default.nix
-index 8c4e32b232c9..9707435dcd29 100644
---- a/pkgs/development/libraries/libmysqlconnectorcpp/default.nix
-+++ b/pkgs/development/libraries/libmysqlconnectorcpp/default.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libmysqlconnectorcpp";
--  version = "8.1.0";
-+  version = "8.2.0";
- 
-   src = fetchurl {
-     url = "https://cdn.mysql.com/Downloads/Connector-C++/mysql-connector-c++-${version}-src.tar.gz";
--    hash = "sha256-LuPH0NAxzlgd7u10fZVh0UAXI3NZK+1dBjCnkOYFPcE=";
-+    hash = "sha256-lCRmgiXFpz97eAXNNtddhQLJqOIMoRyVJlMVXvbpCdo=";
-   };
- 
-   nativeBuildInputs = [
+Merged into staging-next as f29194bf3ef6ab1c8115fff7585db1a2e1dcb35d.

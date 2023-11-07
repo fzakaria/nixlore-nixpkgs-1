@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netcdfcxx4: fix build, add patch for cmake
-Date: Tue, 07 Nov 2023 15:18:46 +0000
-Message-ID: <266076.c1798850142@nixpkgs.nixlore.dev>
-In-Reply-To: <266076@nixpkgs.nixlore.dev>
-References: <266076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildGoModule: symlink vendor instead of copying
+Date: Tue, 07 Nov 2023 15:18:48 +0000
+Message-ID: <266075.c1798850258@nixpkgs.nixlore.dev>
+In-Reply-To: <266075@nixpkgs.nixlore.dev>
+References: <266075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266076#issuecomment-1798850142
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266075#issuecomment-1798850258
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build cdo
+Telegraf is meaningless because it uses proxyVendor

@@ -1,19 +1,27 @@
-From: "Fresheyeball" <Fresheyeball@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make `setBuildTargets` work in more cases
-Date: Tue, 07 Nov 2023 16:40:01 +0000
-Message-ID: <265925.c1799144724@nixpkgs.nixlore.dev>
-In-Reply-To: <265925@nixpkgs.nixlore.dev>
-References: <265925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gcc: fix build Darwin builds on staging-next
+Date: Tue, 07 Nov 2023 16:44:06 +0000
+Message-ID: <265935.rc1385233145@nixpkgs.nixlore.dev>
+In-Reply-To: <265935.rc1385071196@nixpkgs.nixlore.dev>
+References: <265935@nixpkgs.nixlore.dev> <265935.rc1385071196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265925#issuecomment-1799144724
-X-GitHub-Login: Fresheyeball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265935#discussion_r1385233145
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sternenseemann OK, so if you think this through, it _can't_ work with `setBuildTarget,` we have no way of knowing what tests are relevant to run, and given the way cabal does this, the build will fail unless `all` are compiled. There is only one instance where it would make sense to leave checks on with `setBuildTargets,` and it is when the target list happens to include all test suites.
+> diff --git a/pkgs/development/compilers/gcc/default.nix b/pkgs/development/compilers/gcc/default.nix
+> @@ -408,10 +409,24 @@ lib.pipe ((callFile ./common/builder.nix {}) ({
+> [...]
+>    } // lib.optionalAttrs (!atLeast11) {
+> -    badPlatforms = if !is49 then [ "aarch64-darwin" ] else lib.platforms.darwin;
+> +    badPlatforms = if !(is48 || is49) then [ "aarch64-darwin" ] else lib.platforms.darwin;
+>    };
+> -} // optionalAttrs is7 {
+> -  env.NIX_CFLAGS_COMPILE = lib.optionalString (stdenv.cc.isClang && langFortran) "-Wno-unused-command-line-argument";
+> +} // optionalAttrs (!atLeast11 && stdenv.cc.isClang) {
+> +  NIX_CFLAGS_COMPILE = toString (
 
-The reason I wrote `setBuildTarget` is because there isn't a way without it to get a fast static binary for `nix build` in my flake, and I want/need tests to be `checks` in the flake (some tests require an integration environment).
-
-Given that in most use cases, `dontCheck` is what we want, I am comfortable with users explicitly calling `doCheck` for that rare instance.
+Would it help to add a comment explaining that it doesn’t work using `env.NIX_CFLAGS_COMPILE`?

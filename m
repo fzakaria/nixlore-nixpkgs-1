@@ -1,25 +1,15 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] `lib.fileset.maybeMissing`: init
-Date: Tue, 07 Nov 2023 23:52:43 +0000
-Message-ID: <265964.c1800439561@nixpkgs.nixlore.dev>
-In-Reply-To: <265964@nixpkgs.nixlore.dev>
-References: <265964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/testing/nodes: Do allow aliases
+Date: Tue, 07 Nov 2023 23:55:32 +0000
+Message-ID: <265836.merged.1699401332@nixpkgs.nixlore.dev>
+In-Reply-To: <265836@nixpkgs.nixlore.dev>
+References: <265836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265964#issuecomment-1800439561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265836
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > What about `whenExists`?
-> 
-> Also doesn't indicate what happens when it exists.
-
-I'm used to Haskell's `when` which "does" nothing when false. It could be read as "only when exists", with the implied alternative of nothing (empty).
-
-
-
-> `mayBeMissing`
-
-Correct, but I predict 50% will mistype.
+Merged into master as 87391b681fa00ad82efe9d1aae432b33d5599e3c.

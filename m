@@ -1,38 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zam-plugins: 4.1 -> 4.2
+Subject: [PATCH 1/1] zotero: 6.0.27 -> 6.0.30
 Date: Tue, 07 Nov 2023 13:19:58 +0000
-Message-ID: <266058.patch.3d67954fe3df@nixpkgs.nixlore.dev>
-In-Reply-To: <266058@nixpkgs.nixlore.dev>
-References: <266058@nixpkgs.nixlore.dev>
+Message-ID: <266059.patch.e77bf56a79e5@nixpkgs.nixlore.dev>
+In-Reply-To: <266059@nixpkgs.nixlore.dev>
+References: <266059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266058/commits/3d67954fe3df01f3f1089ce532159d2917aa8c0c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266059/commits/e77bf56a79e5416526f9cd68327405b485c23982
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/zotero/zotero/releases/tag/6.0.30
+(cherry picked from commit 1817b5bdb0f429ee8353217f257456059490dac7)
 ---
- pkgs/applications/audio/zam-plugins/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/office/zotero/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/audio/zam-plugins/default.nix b/pkgs/applications/audio/zam-plugins/default.nix
-index c676e6a774b5..7d499ff1664e 100644
---- a/pkgs/applications/audio/zam-plugins/default.nix
-+++ b/pkgs/applications/audio/zam-plugins/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/applications/office/zotero/default.nix b/pkgs/applications/office/zotero/default.nix
+index 11b6355b4334..32e42a8b944f 100644
+--- a/pkgs/applications/office/zotero/default.nix
++++ b/pkgs/applications/office/zotero/default.nix
+@@ -41,12 +41,12 @@
  
  stdenv.mkDerivation rec {
-   pname = "zam-plugins";
--  version = "4.1";
-+  version = "4.2";
+   pname = "zotero";
+-  version = "6.0.26";
++  version = "6.0.30";
  
-   src = fetchFromGitHub {
-     owner = "zamaudio";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-NKa6lOP3fpAFMYwzZAMFgW0tBSM/F89oB/nDbEUeflw=";
-+    sha256 = "sha256-6TPZMDhGHqXjY8UYEqlr4hweF+W19IpIfSa9Bo9Ta1A=";
-     fetchSubmodules = true;
+   src = fetchurl {
+     url =
+       "https://download.zotero.org/client/release/${version}/Zotero-${version}_linux-x86_64.tar.bz2";
+-    hash = "sha256-Btrzv9trUFjCrQ+OEc7MUOzq7x3XW7jtgUJMitmPK0A=";
++    hash = "sha256-4XQZ1xw9Qtk3SzHMsEUk+HuIYtHDAOMgpwzbAd5QQpU=";
    };
  
+   nativeBuildInputs = [ wrapGAppsHook ];
+@@ -153,6 +153,5 @@ stdenv.mkDerivation rec {
+     license = licenses.agpl3Only;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ i077 ];
+-    knownVulnerabilities = [ "CVE-2023-5217" ];
+   };
+ }

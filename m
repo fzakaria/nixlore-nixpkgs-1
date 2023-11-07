@@ -1,21 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/testing/nodes: Do allow aliases
-Date: Tue, 07 Nov 2023 12:36:17 +0000
-Message-ID: <265836.r1717577273@nixpkgs.nixlore.dev>
-In-Reply-To: <265836@nixpkgs.nixlore.dev>
-References: <265836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pdm: 2.10.0 -> 2.10.1; fix #265883
+Date: Tue, 07 Nov 2023 12:38:24 +0000
+Message-ID: <266016.rc1384848855@nixpkgs.nixlore.dev>
+In-Reply-To: <266016.rc1384826273@nixpkgs.nixlore.dev>
+References: <266016@nixpkgs.nixlore.dev> <266016.rc1384826273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265836#pullrequestreview-1717577273
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266016#discussion_r1384848855
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/package-management/pdm/default.nix b/pkgs/tools/package-management/pdm/default.nix
+> @@ -98,13 +108,23 @@ buildPythonApplication rec {
+> [...]
+> +        install -Dm644 pyproject.toml -t $out
+> +      '';
+> +    };
+> +  };
+>  
+>    meta = with lib; {
+> -    homepage = "https://pdm.fming.dev";
+> +    homepage = "https://pdm-project.dev";
 
-Nice.
-
-I was having issues with this last week, when I was testing the upgrade from release-23.05 to unstable in my nixos-config.git and missed all the alias / throw messages.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Good catch! Thanks.

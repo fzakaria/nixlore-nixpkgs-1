@@ -1,24 +1,24 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghidra: 10.3.3 -> 10.4
-Date: Mon, 06 Nov 2023 22:48:07 +0000
-Message-ID: <261924.c1796980051@nixpkgs.nixlore.dev>
-In-Reply-To: <261924@nixpkgs.nixlore.dev>
-References: <261924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] `lib.fileset.fromSource`: init
+Date: Tue, 07 Nov 2023 00:07:38 +0000
+Message-ID: <261732.c1797060995@nixpkgs.nixlore.dev>
+In-Reply-To: <261732@nixpkgs.nixlore.dev>
+References: <261732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261924#issuecomment-1796980051
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261732#issuecomment-1797060995
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't look like a breaking change, meaning it could be merged before the branch of. These files however are marked executable, and i don't think they are supposed to:
+It is possible to do this already with
 
-```
-results/ghidra/lib/ghidra/docs/GhidraClass/Advanced/improvingDisassemblyAndDecompilation.tex: LaTeX 2e document, ASCII text
-results/ghidra/lib/ghidra/docs/GhidraClass/Advanced/GHIDRA_1.png: PNG image data, 1497 x 1015, 8-bit/color RGBA, non-interlaced
-results/ghidra/lib/ghidra/docs/GhidraClass/Advanced/Examples/animals.cpp: C++ source, ASCII text
-results/ghidra/lib/ghidra/Ghidra/Processors/MIPS/data/languages/mips.sinc: ASCII text
+```nix
+difference ./.
+  (unions
+    (lib.optional (builtins.pathExists ./generated.o) ./generated.o)
+  )
 ```
 
-Could you `chmod -x` them?
+But I think a convenient shorthand for this would be appropriate, I also had that in https://github.com/NixOS/nixpkgs/pull/222981, so I just created https://github.com/NixOS/nixpkgs/pull/265964 which adds a `lib.fileset.optional`!

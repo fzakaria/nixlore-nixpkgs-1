@@ -1,16 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Init haystack
-Date: Tue, 07 Nov 2023 20:10:01 +0000
-Message-ID: <265845.c1799862623@nixpkgs.nixlore.dev>
-In-Reply-To: <265845@nixpkgs.nixlore.dev>
-References: <265845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] tplay: init at 0.45
+Date: Tue, 07 Nov 2023 20:35:02 +0000
+Message-ID: <266041.rc1385531709@nixpkgs.nixlore.dev>
+In-Reply-To: <266041.r1718682913@nixpkgs.nixlore.dev>
+References: <266041@nixpkgs.nixlore.dev> <266041.r1718682913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265845#issuecomment-1799862623
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266041#discussion_r1385531709
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@natsukium thank you for the review, I've made the changes.
-What I found weird was mostly around the optional dependencies containing the package itself, the rest should hopefully be fine.
+> diff --git a/pkgs/by-name/tp/tplay/package.nix b/pkgs/by-name/tp/tplay/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  env.LIBCLANG_PATH = "${libclang.lib}/lib";
+> +
+> +  meta = {
+> +    description = "Terminal Media Player";
+> +    homepage = "https://github.com/maxcurzi/tplay";
+> +    platforms = lib.platforms.linux;
+> +    license = with lib.licenses; [ mit ];
+> +    maintainers = with lib.maintainers; [  ];
+
+Who should maintain this package? (:

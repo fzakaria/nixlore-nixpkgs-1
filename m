@@ -1,17 +1,15 @@
-From: "allusive-dev" <allusive-dev@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picom-allusive: 1.2.5 -> 1.3.3
-Date: Tue, 07 Nov 2023 21:26:13 +0000
-Message-ID: <265500.c1800174018@nixpkgs.nixlore.dev>
-In-Reply-To: <265500@nixpkgs.nixlore.dev>
-References: <265500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cosmic-edit: init at unstable-2023-11-02
+Date: Tue, 07 Nov 2023 21:38:27 +0000
+Message-ID: <265103.merged.1699393107@nixpkgs.nixlore.dev>
+In-Reply-To: <265103@nixpkgs.nixlore.dev>
+References: <265103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265500#issuecomment-1800174018
-X-GitHub-Login: allusive-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265103
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @allusive-dev done!
-
-The commit title is incorrect, also please change the PR title.
+Merged into master as 261607891548b52bceae083ca4af5d7a13860d09.

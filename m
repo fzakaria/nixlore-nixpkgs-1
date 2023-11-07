@@ -1,23 +1,27 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] slimserver: fix broken package
-Date: Tue, 07 Nov 2023 10:20:04 +0000
-Message-ID: <265556.c1798215912@nixpkgs.nixlore.dev>
-In-Reply-To: <265556@nixpkgs.nixlore.dev>
-References: <265556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/invidious: cleanup, allow for easy scaling and load balancing, add http3-ytproxy
+Date: Tue, 07 Nov 2023 10:26:41 +0000
+Message-ID: <265857.rc1384702002@nixpkgs.nixlore.dev>
+In-Reply-To: <265857.patch.5e320dba222b@nixpkgs.nixlore.dev>
+References: <265857@nixpkgs.nixlore.dev> <265857.patch.5e320dba222b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265556#issuecomment-1798215912
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265857#discussion_r1384702002
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I just have a small reservation that we might run into issues not encountered upstream.
+> diff --git a/pkgs/by-name/ht/http3-ytproxy/package.nix b/pkgs/by-name/ht/http3-ytproxy/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +      substituteInPlace go.mod \
+> +        --replace 'go 1.16' 'go 1.20'
+> +      go mod tidy
+> +    '';
+> +    postInstall = ''
+> +      cp go.mod "$out/go.mod"
+> +    '';
+> +  };
 
-I have this worry as well, which is why I was hesitant to go this route. I even wrote a parser to create overrides of all the packages in slimserver-vendor with their tarballs, but quickly ran into a different set of issues as those overrides didn't apply cleanly. Also, even with the downgrade to perl 5.36, upstream's pre-compiled modules aren't working on aarch64. I'm not sure there is any great solution here, outside upstream putting in the effort to migrate to CPAN modules.
-
-I'm always happy to rethink this if we have problems, but did learn about the nixpkgs perl subsystem in the process here. :)
-
-> I love the tests that you have added 👍
-
-Using the JSON RPC we could in theory add more, and I'd love to if we can figure out what to add.
+Why do we need to bump the go version in go.mod? Normally this shouldn't be required. Also I think it would be easier if do this in postPatch which should also avoid the preBuild phase.

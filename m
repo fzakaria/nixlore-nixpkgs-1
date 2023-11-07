@@ -1,40 +1,37 @@
-From: "beisenherz" <beisenherz@users.noreply.github.com>
+From: "Beisenherz, Steffen [CBC]" <steffen.beisenherz@rtl.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kdoctor: 1.0.1 -> 1.1.0
-Date: Tue, 07 Nov 2023 08:13:56 +0000
-Message-ID: <266018@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kdoctor: 1.0.1 -> 1.1.0
+Date: Tue, 07 Nov 2023 08:13:57 +0000
+Message-ID: <266018.patch.c96253843b89@nixpkgs.nixlore.dev>
+In-Reply-To: <266018@nixpkgs.nixlore.dev>
+References: <266018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266018/commits/c96253843b89e6c14317c9234071d704a9c23c00
 X-GitHub-Login: beisenherz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266018
-base-commit: ec750fd01963ab6b20ee1f0cb488754e8036d89d
+ pkgs/development/tools/kdoctor/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/kdoctor/default.nix b/pkgs/development/tools/kdoctor/default.nix
+index 9ef755afbcaf..6c6969482609 100644
+--- a/pkgs/development/tools/kdoctor/default.nix
++++ b/pkgs/development/tools/kdoctor/default.nix
+@@ -6,11 +6,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "kdoctor";
+-  version = "1.0.1";
++  version = "1.1.0";
+ 
+   src = fetchurl {
+-    url = "https://github.com/Kotlin/${finalAttrs.pname}/releases/download/v${finalAttrs.version}/kdoctor_${finalAttrs.version}+92.zip";
+-    hash = "sha256-rGK5U1JeXID9OcT8uzO3oO6f9MZgrW69LUHbEtj0SSQ=";
++    url = "https://github.com/Kotlin/${finalAttrs.pname}/releases/download/v${finalAttrs.version}/kdoctor_${finalAttrs.version}+97.zip";
++    hash = "sha256-H4lpdMf1AIU8BC+6DlvcwM1wLuEl+Hd9xBli/TGFMV4=";
+   };
+ 
+   nativeBuildInputs = [ unzip ];

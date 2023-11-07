@@ -1,36 +1,47 @@
-From: "tmplt" <tmplt@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mujoco: 2.3.7 -> 3.0.1, add Python bindings
-Date: Tue, 07 Nov 2023 17:31:00 +0000
-Message-ID: <266099.rc1385296377@nixpkgs.nixlore.dev>
-In-Reply-To: <266099.patch.dd6fa9c2e691@nixpkgs.nixlore.dev>
-References: <266099@nixpkgs.nixlore.dev> <266099.patch.dd6fa9c2e691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib.types.anything: Add functionArgs
+Date: Tue, 07 Nov 2023 17:32:17 +0000
+Message-ID: <266105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266099#discussion_r1385296377
-X-GitHub-Login: tmplt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266105
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/robotics/mujoco/default.nix b/pkgs/applications/science/robotics/mujoco/default.nix
-> @@ -1,122 +1,230 @@
-> [...]
-> +      (let
-> +        # E.g. 3.11.2 -> "311"
-> +        pythonVersionMajorMinor = with lib.strings;
-> +          with lib.lists;
-> +          concatStrings (reverseList
-> +            (drop 1 (reverseList (splitString "." python3.version))));
-> +      in ''
-> +        sed -i '140d;141d;142d;143d;173d;174d;175d;176d' mujoco/CMakeLists.txt # abseil, eigen
 
-This removes
-```
-  GIT_REPO
-  https://github.com/abseil/abseil-cpp
-  GIT_TAG
-  fb3621f4f897824c0dbe0615fa94543df6192f30 # LTS 20230802.1
-```
-and similar for abseil and eigen.
+## Description of changes
 
-There is probably a cleaner call.
+Make function reflection work even when `types.anything` mediates the value.
+
+I'm not a big fan of function reflection, or types.anything, because both are broken concepts, but this at least fixes the use case where a function is expected and passed to, say, `callPackage` or `evalModules`, etc.
+
+I have chosen not to apply this change to `functionTo`, because this solution has a performance cost, and perhaps usages of `functionTo` are better - by not using reflection.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266105
+base-commit: f20b220e17f0b15ec65c1e2002b75235eb21f30f

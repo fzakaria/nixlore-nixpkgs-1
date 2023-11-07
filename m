@@ -1,15 +1,23 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "proglottis" <proglottis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] last: 1471 -> 1499
-Date: Tue, 07 Nov 2023 22:21:48 +0000
-Message-ID: <264872.merged.1699395708@nixpkgs.nixlore.dev>
-In-Reply-To: <264872@nixpkgs.nixlore.dev>
-References: <264872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] par2cmdline-turbo: init at 1.1.1
+Date: Tue, 07 Nov 2023 23:43:12 +0000
+Message-ID: <264706.rc1385745395@nixpkgs.nixlore.dev>
+In-Reply-To: <264706.rc1384809368@nixpkgs.nixlore.dev>
+References: <264706@nixpkgs.nixlore.dev> <264706.rc1384809368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264872
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264706#discussion_r1385745395
+X-GitHub-Login: proglottis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5cd7971391a9f26bdfcfc6d3dd68ff7c8909bf30.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -11859,6 +11859,8 @@ with pkgs;
+>  
+>    par2cmdline = callPackage ../tools/networking/par2cmdline { };
+>  
+> +  par2cmdline-turbo = callPackage ../tools/networking/par2cmdline-turbo { };
+> +
+
+Moved. Thanks

@@ -1,28 +1,15 @@
-From: "Demine0" <Demine0@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] tplay: init at 0.45
-Date: Tue, 07 Nov 2023 21:13:12 +0000
-Message-ID: <266041.rc1385592850@nixpkgs.nixlore.dev>
-In-Reply-To: <266041.rc1385531709@nixpkgs.nixlore.dev>
-References: <266041@nixpkgs.nixlore.dev> <266041.rc1385531709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gimp: 2.10.34 -> 2.10.36
+Date: Tue, 07 Nov 2023 21:15:12 +0000
+Message-ID: <266010.c1800142318@nixpkgs.nixlore.dev>
+In-Reply-To: <266010@nixpkgs.nixlore.dev>
+References: <266010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266041#discussion_r1385592850
-X-GitHub-Login: Demine0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266010#issuecomment-1800142318
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tp/tplay/package.nix b/pkgs/by-name/tp/tplay/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  env.LIBCLANG_PATH = "${libclang.lib}/lib";
-> +
-> +  meta = {
-> +    description = "Terminal Media Player";
-> +    homepage = "https://github.com/maxcurzi/tplay";
-> +    platforms = lib.platforms.linux;
-> +    license = with lib.licenses; [ mit ];
-> +    maintainers = with lib.maintainers; [  ];
-
-I could do it, but I don't understand much about nix yet, much less nixpkgs.
-I want to apply to become a maintainer in the near future.
+NEWS look okay https://gitlab.gnome.org/GNOME/gimp/-/blob/GIMP_2_10_36/NEWS?ref_type=tags, we should wait for an official release.

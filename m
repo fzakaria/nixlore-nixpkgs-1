@@ -1,12 +1,12 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] linux_5_4: 5.4.259 -> 5.4.260
-Date: Wed, 08 Nov 2023 12:05:27 +0000
-Message-ID: <266255.patch.966c4def3d24@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] linux_4_19: 4.19.297 -> 4.19.298
+Date: Wed, 08 Nov 2023 12:05:28 +0000
+Message-ID: <266255.patch.592d7bde9abc@nixpkgs.nixlore.dev>
 In-Reply-To: <266255@nixpkgs.nixlore.dev>
 References: <266255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266255/commits/966c4def3d249df68cd425b1d236bdda735996fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266255/commits/592d7bde9abcf900474c7c205c3b6a0830e8d2cf
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 777db14820bd..4392439f7af3 100644
+index 4392439f7af3..df641b103593 100644
 --- a/pkgs/os-specific/linux/kernel/kernels-org.json
 +++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -24,8 +24,8 @@
-         "hash": "sha256:1h944syk7n6c4j1djlx19n77alzwbxcdza77c9ykicgfynhpgsm0"
-     },
-     "5.4": {
--        "version": "5.4.259",
--        "hash": "sha256:195v4fidavzm637glj6580006mrcaygnbj4za874imb62bxf9rpz"
-+        "version": "5.4.260",
-+        "hash": "sha256:1zpbaipd2j3idj8h9iznlj0ywcq5nkhwj707a1f9ixf82h3q4c4q"
+@@ -28,8 +28,8 @@
+         "hash": "sha256:1zpbaipd2j3idj8h9iznlj0ywcq5nkhwj707a1f9ixf82h3q4c4q"
      },
      "4.19": {
-         "version": "4.19.297",
+-        "version": "4.19.297",
+-        "hash": "sha256:0c9xxqgv2i36hrr06dwz7f3idc04xpv0a5pxg08xdh03cnyf12cx"
++        "version": "4.19.298",
++        "hash": "sha256:0mhgq6hdcls1af7nj999x1mds5b37s7vwin8nsb4q0lnx2y1da4x"
+     },
+     "4.14": {
+         "version": "4.14.328",

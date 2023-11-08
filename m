@@ -1,31 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nest-cli: 10.1.17 -> 10.2.1
-Date: Wed, 08 Nov 2023 11:45:51 +0000
-Message-ID: <266227.c1801725890@nixpkgs.nixlore.dev>
-In-Reply-To: <266227@nixpkgs.nixlore.dev>
-References: <266227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polkadot: 1.2.0 -> 1.3.0
+Date: Wed, 08 Nov 2023 11:47:32 +0000
+Message-ID: <266153.r1720137364@nixpkgs.nixlore.dev>
+In-Reply-To: <266153@nixpkgs.nixlore.dev>
+References: <266153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266227#issuecomment-1801725890
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266153#pullrequestreview-1720137364
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 266227` at 754e2c80 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built successfully:
-
-- nest-cli
-
---------
-
-Result of `nixpkgs-review pr 266227` at 754e2c80 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- redisinsight
-
-  1 package built successfully:
-
-- nest-cli
+Reviewed-by: asymmetric <asymmetric@users.noreply.github.com>

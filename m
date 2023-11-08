@@ -1,100 +1,44 @@
-From: "mrtnvgr" <root@unixis.fun>
+From: "sephii" <sephii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ufetch: init at 0.3
-Date: Wed, 08 Nov 2023 13:48:54 +0000
-Message-ID: <266274.patch.5177bf330e11@nixpkgs.nixlore.dev>
-In-Reply-To: <266274@nixpkgs.nixlore.dev>
-References: <266274@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.wagtail: 5.1.1 -> 5.1.3
+Date: Wed, 08 Nov 2023 13:50:34 +0000
+Message-ID: <266275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266274/commits/5177bf330e110dec1ade989ea39b0f3b7eeaf626
-X-GitHub-Login: mrtnvgr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266275
+X-GitHub-Login: sephii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../0001-optimize-packages-command.patch      | 20 ++++++++
- pkgs/by-name/uf/ufetch/package.nix            | 47 +++++++++++++++++++
- 2 files changed, 67 insertions(+)
- create mode 100644 pkgs/by-name/uf/ufetch/0001-optimize-packages-command.patch
- create mode 100644 pkgs/by-name/uf/ufetch/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/uf/ufetch/0001-optimize-packages-command.patch b/pkgs/by-name/uf/ufetch/0001-optimize-packages-command.patch
-new file mode 100644
-index 000000000000..e303db4968a8
---- /dev/null
-+++ b/pkgs/by-name/uf/ufetch/0001-optimize-packages-command.patch
-@@ -0,0 +1,20 @@
-+diff --git a/ufetch-nixos b/ufetch-nixos
-+index 2ca8f9d..5102cd7 100755
-+--- a/ufetch-nixos
-++++ b/ufetch-nixos
-+@@ -9,9 +9,14 @@ host="$(hostname)"
-+ os="$(nixos-version)"
-+ kernel="$(uname -sr)"
-+ uptime="$(uptime | awk -F, '{sub(".*up ",x,$1);print $1}' | sed -e 's/^[ \t]*//')"
-+-packages="$(ls -d -1 /nix/store/*/ | wc -l)"
-+ shell="$(basename "${SHELL}")"
-+
-++for profile in $NIX_PROFILES; do
-++	if [ -d "$profile" ]; then
-++		packages="$((packages + $( (nix-store -q --requisites "$profile" 2>/dev/null || true) | wc -l)))"
-++	fi
-++done
-++
-+ ## UI DETECTION
-+
-+ parse_rcs() {
-diff --git a/pkgs/by-name/uf/ufetch/package.nix b/pkgs/by-name/uf/ufetch/package.nix
-new file mode 100644
-index 000000000000..4e8e3311467a
---- /dev/null
-+++ b/pkgs/by-name/uf/ufetch/package.nix
-@@ -0,0 +1,47 @@
-+{
-+  stdenvNoCC,
-+  fetchFromGitLab,
-+  lib,
-+  full ? true,
-+  # see https://gitlab.com/jschx/ufetch for a list
-+  osName ? "nixos",
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "ufetch";
-+  version = "0.3";
-+
-+  src = fetchFromGitLab {
-+    owner = "jschx";
-+    repo = "ufetch";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-1LtVCJrkdI2AUdF5d/OBCoSqjlbZI810cxtcuOs/YWs=";
-+  };
-+
-+  patches = [ ./0001-optimize-packages-command.patch ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/bin $out/share/licenses/${finalAttrs.pname}
-+    ${
-+      if !full then
-+        "install -Dm755 ufetch-${osName} $out/bin/ufetch"
-+      else
-+        ''
-+          install -Dm755 ufetch-* $out/bin
-+          ln -s $out/bin/ufetch-${osName} $out/bin/ufetch
-+        ''
-+    }
-+    install -Dm644 LICENSE $out/share/licenses/${finalAttrs.pname}/LICENSE
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Tiny system info for Unix-like operating systems";
-+    homepage = "https://gitlab.com/jschx/ufetch";
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.linux;
-+    mainProgram = "ufetch";
-+    maintainers = with lib.maintainers; [ mrtnvgr ];
-+  };
-+})
+The `python3Packages.wagtail` package has been broken by the upgrade of `python3Packages.draftjs_exporter` to version 5.0.0 in 942a15a274de315bc293b24666e87db6e23b9205. For some reason building the `python3Packages.wagtail` directly still worked, but building it as a dependency (eg. by building `python3Packages.wagtail-localize`) failed (see https://gist.github.com/natsukium/fefc90d425bf7fac183b6af18350647d).
+
+The dependency to draftjs_exporter can be safely relaxed. I have [submitted a patch to relax it upstream](https://github.com/wagtail/wagtail/pull/11204), which has been merged.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266275
+base-commit: c2592b674cd26edb66d83862c826c1337f49edbc

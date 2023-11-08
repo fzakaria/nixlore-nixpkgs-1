@@ -1,57 +1,70 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] libcircle: init at 0.3
-Date: Wed, 08 Nov 2023 13:05:16 +0000
-Message-ID: <266266.patch.e068478ba207@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] mpifileutils: 0.11.1
+Date: Wed, 08 Nov 2023 13:05:17 +0000
+Message-ID: <266266.patch.514518e74b3e@nixpkgs.nixlore.dev>
 In-Reply-To: <266266@nixpkgs.nixlore.dev>
 References: <266266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266266/commits/e068478ba207bfcbdb3ef82789092bc49b68b353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266266/commits/514518e74b3ee8310d3b2c71ce9a6589224c28f3
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libcircle/package.nix | 34 +++++++++++++++++++++++++++
- 1 file changed, 34 insertions(+)
- create mode 100644 pkgs/by-name/li/libcircle/package.nix
+ pkgs/by-name/mp/mpifileutils/package.nix | 47 ++++++++++++++++++++++++
+ 1 file changed, 47 insertions(+)
+ create mode 100644 pkgs/by-name/mp/mpifileutils/package.nix
 
-diff --git a/pkgs/by-name/li/libcircle/package.nix b/pkgs/by-name/li/libcircle/package.nix
+diff --git a/pkgs/by-name/mp/mpifileutils/package.nix b/pkgs/by-name/mp/mpifileutils/package.nix
 new file mode 100644
-index 000000000000..d176bbacc89f
+index 000000000000..92300592c2fa
 --- /dev/null
-+++ b/pkgs/by-name/li/libcircle/package.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/by-name/mp/mpifileutils/package.nix
+@@ -0,0 +1,47 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
-+, autoreconfHook
++, cmake
 +, pkg-config
 +, mpi
-+, lwgrp
++, attr
++, dtcmp
++, libarchive
++, libcircle
++, bzip2
++, openssl
 +}:
 +
 +stdenv.mkDerivation rec {
-+  pname = "libcircle";
-+  version = "0.3";
++  pname = "mpifileutils";
++  version = "0.11.1";
 +
 +  src = fetchFromGitHub {
 +    owner = "hpc";
-+    repo = "libcircle";
++    repo = "mpifileutils";
 +    rev = "v${version}";
-+    hash = "sha256-EfnoNL6wo6qQES6XzMtpTpYcsJ8V2gy32i26wiTldH0=";
++    hash = "sha256-3nls82awMMCwlfafsOy3AY8OvT9sE+BvvsDOY14YvQc=";
 +  };
 +
-+  outputs = [ "out" "dev" ];
++  outputs = [ "out" "dev" "man" ];
 +
-+  nativeBuildInputs = [ autoreconfHook pkg-config ];
++  nativeBuildInputs = [ cmake pkg-config ];
++  buildInputs = [
++    attr
++    dtcmp
++    libarchive
++    libcircle
++    bzip2
++    openssl
++  ];
 +
 +  propagatedBuildInputs = [ mpi ];
 +
 +  meta = with lib; {
-+    description = "API for distributing embarrassingly parallel workloads using self-stabilization";
-+    homepage = "http://hpc.github.io/libcircle/";
++    description = "Suite of MPI-based tools to manage large datasets";
++    homepage = "https://hpc.github.io/mpifileutils";
 +    platforms = platforms.linux;
 +    license = licenses.bsd3;
 +    maintainers = [ maintainers.markuskowa ];

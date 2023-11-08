@@ -1,51 +1,42 @@
-From: "ajs124" <git@ajs124.de>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] targetcli: 2.1.56 -> 2.1.57
-Date: Wed, 08 Nov 2023 17:39:25 +0000
-Message-ID: <266308.patch.b377df37ca1a@nixpkgs.nixlore.dev>
-In-Reply-To: <266308@nixpkgs.nixlore.dev>
-References: <266308@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unifi-protect-backup: 0.9.4 -> 0.10.1
+Date: Wed, 08 Nov 2023 17:40:14 +0000
+Message-ID: <266309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266308/commits/b377df37ca1abf0dfedf0f1f2a38c73bfd58b6f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266309
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/targetcli/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+## Description of changes
+https://github.com/ep1cman/unifi-protect-backup/releases/tag/v0.9.5
+https://github.com/ep1cman/unifi-protect-backup/releases/tag/v0.10.0
+https://github.com/ep1cman/unifi-protect-backup/releases/tag/v0.10.1
 
-diff --git a/pkgs/os-specific/linux/targetcli/default.nix b/pkgs/os-specific/linux/targetcli/default.nix
-index 381a15006627..f6bb705258f1 100644
---- a/pkgs/os-specific/linux/targetcli/default.nix
-+++ b/pkgs/os-specific/linux/targetcli/default.nix
-@@ -1,14 +1,14 @@
--{ lib, python3, fetchFromGitHub }:
-+{ lib, python3, fetchFromGitHub, nixosTests }:
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "targetcli";
--  version = "2.1.56";
-+  version = "2.1.57";
- 
-   src = fetchFromGitHub {
-     owner = "open-iscsi";
-     repo = "${pname}-fb";
-     rev = "v${version}";
--    hash = "sha256-sWLwjfuy9WPnrGK0BxUGnNrhtGDoQyRFMY1OSlyxqs4=";
-+    hash = "sha256-7JRNHKku9zTeSafL327hkM/E5EWTKqwPudCfmngvWuo=";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [ configshell rtslib ];
-@@ -18,6 +18,10 @@ python3.pkgs.buildPythonApplication rec {
-     install -D targetclid.8 -t $out/share/man/man8/
-   '';
- 
-+  passthru.tests = {
-+    inherit (nixosTests) iscsi-root;
-+  };
-+
-   meta = with lib; {
-     description = "A command shell for managing the Linux LIO kernel target";
-     homepage = "https://github.com/open-iscsi/targetcli-fb";
+## Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266309
+base-commit: 52b5787c228769c62687fd5240068ce1333e8d35

@@ -1,27 +1,20 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pdm: 2.10.0 -> 2.10.1; fix #265883
-Date: Wed, 08 Nov 2023 14:40:38 +0000
-Message-ID: <266016.rc1386728122@nixpkgs.nixlore.dev>
-In-Reply-To: <266016.rc1385605891@nixpkgs.nixlore.dev>
-References: <266016@nixpkgs.nixlore.dev> <266016.rc1385605891@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_23.11_=E2=80=94_Zero_Hydra_Failures?=
+Date: Wed, 08 Nov 2023 14:57:24 +0000
+Message-ID: <265948.c1802057448@nixpkgs.nixlore.dev>
+In-Reply-To: <265948@nixpkgs.nixlore.dev>
+References: <265948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266016#discussion_r1386728122
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265948#issuecomment-1802057448
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/pdm/default.nix b/pkgs/tools/package-management/pdm/default.nix
-> @@ -31,15 +33,23 @@ in
-> [...]
->  
-> +  # if we use `copy2` to copy files with permission,
-> +  # we will not be able to write to them because of the read-only nix store
-> +  # https://github.com/NixOS/nixpkgs/issues/265883
-> +  postPatch = ''
-> +    substituteInPlace src/pdm/cli/templates/__init__.py \
-> +      --replace "shutil.copy2" "shutil.copyfile"
-> +  '';
+> > I can't seem to find a way to add the ZHF Fixes label to my PRs. Can someone give me a hint?
+> 
+> You have to have commit privileges. But you can mention this issue in your PR and it will appear in the log here and somebody will add it for you.
 
-reported in https://github.com/pdm-project/pdm/issues/2385
+Just being in the NixOS/nixpkgs-maintainers org group is enough to add labels.
+@tu-maurice To join it add yourself as a maintainer to at least one package and you'll get a invite.

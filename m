@@ -1,46 +1,56 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.tensorflow-probability: 0.19.0 -> 0.21.0
-Date: Wed, 08 Nov 2023 08:52:02 +0000
-Message-ID: <266225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.tensorflow-probability: 0.19.0 -> 0.21.0
+Date: Wed, 08 Nov 2023 08:52:03 +0000
+Message-ID: <266225.patch.20f2614e6e05@nixpkgs.nixlore.dev>
+In-Reply-To: <266225@nixpkgs.nixlore.dev>
+References: <266225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266225/commits/20f2614e6e05e65396b40b2bf1095b4bcbefddb4
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Changelog: https://github.com/tensorflow/probability/releases/tag/v0.21.0
-We don't update to the latest version (0.22.1) because 0.21.0 is the latest one that is compatible with tensorflow 2.13.
-Updating to 0.22.1 will be possible once tensorflow will be updated.
-
-Also, add myself as a maintainer because there were none for this package.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266225
-base-commit: 923abd6420e9eb12caaafc701f98d4ad4a6aecc9
+ .../tensorflow-probability/default.nix              | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tensorflow-probability/default.nix b/pkgs/development/python-modules/tensorflow-probability/default.nix
+index 8e017cc55b0f..9d0e2971412a 100644
+--- a/pkgs/development/python-modules/tensorflow-probability/default.nix
++++ b/pkgs/development/python-modules/tensorflow-probability/default.nix
+@@ -27,17 +27,17 @@
+ }:
+ 
+ let
+-  version = "0.19.0";
+-  pname = "tensorflow_probability";
++  version = "0.21.0";
++  pname = "tensorflow-probability";
+ 
+   # first build all binaries and generate setup.py using bazel
+   bazel-wheel = buildBazelPackage {
+-    name = "${pname}-${version}-py2.py3-none-any.whl";
++    name = "tensorflow_probability-${version}-py2.py3-none-any.whl";
+     src = fetchFromGitHub {
+       owner = "tensorflow";
+       repo = "probability";
+-      rev = "v" + version;
+-      hash = "sha256-ZkQ20Qt/RF/leVP6Kc38tGgPz+C6lEuHvoL+s97oksE=";
++      rev = "refs/tags/v${version}";
++      hash = "sha256-DsJd1E5n86xNS7Ci0DXxoUxQ9jH8OwTZq2UuLlQtMUU=";
+     };
+     nativeBuildInputs = [
+       # needed to create the output wheel in installPhase
+@@ -54,8 +54,7 @@ let
+     LIBTOOL = lib.optionalString stdenv.isDarwin "${cctools}/bin/libtool";
+ 
+     fetchAttrs = {
+-      # FIXME: tensorflow is currently marked as broken, update the hash once it's fixed
+-      sha256 = "sha256-0ChXujA2XpnkybrraN3FIJA/QkxLCfX97id2jMFzFJk=";
++      sha256 = "sha256-1iO/eXz1wvSIRTmGuGZDF9VeDVTiWYnjw0Cby4n/6HM=";
+     };
+ 
+     buildAttrs = {

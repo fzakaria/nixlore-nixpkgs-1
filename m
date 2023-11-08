@@ -1,27 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.geoalchemy2: 0.14.1 -> 0.14.2
-Date: Wed, 08 Nov 2023 12:00:59 +0000
-Message-ID: <266114.c1801748660@nixpkgs.nixlore.dev>
-In-Reply-To: <266114@nixpkgs.nixlore.dev>
-References: <266114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skalibs: fix cross
+Date: Wed, 08 Nov 2023 12:03:18 +0000
+Message-ID: <266253.rc1386511489@nixpkgs.nixlore.dev>
+In-Reply-To: <266253.patch.ad91b28cd92b@nixpkgs.nixlore.dev>
+References: <266253@nixpkgs.nixlore.dev> <266253.patch.ad91b28cd92b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266114#issuecomment-1801748660
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266253#discussion_r1386511489
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 266114` at fd42e1df run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/skaware-packages/skalibs/default.nix b/pkgs/development/skaware-packages/skalibs/default.nix
+> @@ -21,6 +25,17 @@ buildPackage {
+>      # Empty the default path, which would be "/usr/bin:bin".
+>      # It would be set when PATH is empty. This hurts hermeticity.
+>      "--with-default-path="
+> +
+> +  ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
 
-  2 packages failed to build:
+skalibs only considers it to be cross compilation if the triples differ.  It'll happily run the tests if they match, even if the cross configure flags are set.
 
-- python310Packages.flask-admin
-- python311Packages.flask-admin
-
-  2 packages built successfully:
-
-- python310Packages.geoalchemy2
-- python311Packages.geoalchemy2
-
-The failure of flask-admin doesn't seem to be related to this update.
+```suggestion
+  ] ++ lib.optionals (stdenv.buildPlatform.config != stdenv.hostPlatform.config) [
+```

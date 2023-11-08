@@ -1,46 +1,107 @@
-From: "kilianar" <mail@kilianar.de>
+From: "Aos Dabbagh" <25783780+aos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/51] calibre: 7.24.0 -> 7.26.0
-Date: Wed, 08 Nov 2023 10:31:25 +0000
-Message-ID: <266241.patch.68e78b27a0e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/51] python3Packages.llm-anthropic: init at 0.12
+Date: Wed, 08 Nov 2023 10:31:26 +0000
+Message-ID: <266241.patch.3f8e227f543b@nixpkgs.nixlore.dev>
 In-Reply-To: <266241@nixpkgs.nixlore.dev>
 References: <266241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266241/commits/68e78b27a0e8639e3ad1066173bac71cd68ebdf2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266241/commits/3f8e227f543b31a20dd35e35bd9396530f7deebe
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/kovidgoyal/calibre/releases/tag/v7.26.0
----
- pkgs/by-name/ca/calibre/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Closes #327800
+Closes #372713
 
-diff --git a/pkgs/by-name/ca/calibre/package.nix b/pkgs/by-name/ca/calibre/package.nix
-index 2d1ca03a1177..69a5e3b7d0c9 100644
---- a/pkgs/by-name/ca/calibre/package.nix
-+++ b/pkgs/by-name/ca/calibre/package.nix
-@@ -35,11 +35,11 @@
+(Note: This is just #373495 upgraded to `0.12`. Seems like something
+happened with git/Github and my PR was automatically closed.)
+
+This is a plugin for the already packaged `llm` software. There exists 2 PRs related to this:
+- #327800: the original
+- #372713: forks the original and updates as it had no activity for multiple months
+
+As helpfully pointed out by @ShaddyDC (https://github.com/NixOS/nixpkgs/pull/372713#issuecomment-2586795561) this is now superseded by `llm-anthropic`, of which this is meant to package.
+
+(We also have other PRs that have been commited that add similr plugins at #359379 and #344746.)
+---
+ .../python-modules/llm-anthropic/default.nix  | 55 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/llm-anthropic/default.nix
+
+diff --git a/pkgs/development/python-modules/llm-anthropic/default.nix b/pkgs/development/python-modules/llm-anthropic/default.nix
+new file mode 100644
+index 000000000000..d3788ffa7642
+--- /dev/null
++++ b/pkgs/development/python-modules/llm-anthropic/default.nix
+@@ -0,0 +1,55 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  llm,
++  anthropic,
++  pytestCheckHook,
++  pytest-asyncio,
++  pytest-recording,
++  nix-update-script,
++}:
++
++buildPythonPackage rec {
++  pname = "llm-anthropic";
++  version = "0.12";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "simonw";
++    repo = "llm-anthropic";
++    tag = version;
++    hash = "sha256-7+5j5jZBFfaaqnfjvLTI+mz1PUuG8sB5nD59UCpJuR4=";
++  };
++
++  build-system = [
++    setuptools
++    llm
++  ];
++  dependencies = [ anthropic ];
++
++  # Otherwise tests will fail to create directory
++  # Permission denied: '/homeless-shelter'
++  preCheck = ''
++    export HOME=$(mktemp -d)
++  '';
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-asyncio
++    pytest-recording
++  ];
++
++  pythonImportsCheck = [ "llm_anthropic" ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "LLM access to models by Anthropic, including the Claude series";
++    homepage = "https://github.com/simonw/llm-anthropic";
++    changelog = "https://github.com/simonw/llm-anthropic/releases/tag/${version}/CHANGELOG.md";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ aos ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 782cf2c469a9..7a2a51d130e0 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7697,6 +7697,8 @@ self: super: with self; {
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "calibre";
--  version = "7.24.0";
-+  version = "7.26.0";
+   llm = callPackage ../development/python-modules/llm { };
  
-   src = fetchurl {
-     url = "https://download.calibre-ebook.com/${finalAttrs.version}/calibre-${finalAttrs.version}.tar.xz";
--    hash = "sha256-ftqi6ANY/w4CdcMUAzRn9GOpNbSz36mnNcGHv8ffKbQ=";
-+    hash = "sha256-Cps2x3ZV68jaZ+cIJgQEeh++GG81Y9yX7mC7WKvFcCc=";
-   };
++  llm-anthropic = callPackage ../development/python-modules/llm-anthropic { };
++
+   llm-cmd = callPackage ../development/python-modules/llm-cmd { };
  
-   patches = [
-@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (fetchpatch {
-       name = "0007-Hardening-Qt-code.patch";
-       url = "https://raw.githubusercontent.com/debian-calibre/calibre/debian/${finalAttrs.version}+ds-1/debian/patches/hardening/0007-Hardening-Qt-code.patch";
--      hash = "sha256-9hi4T9LB7aklWASMR8hIuKBgZm2arDvORfmk9S8wgCA=";
-+      hash = "sha256-V/ZUTH0l4QSfM0dHrgLGdJjF/CCQ0S/fnCP/ZKD563U=";
-     })
-   ] ++ lib.optional (!unrarSupport) ./dont_build_unrar_plugin.patch;
- 
+   llm-gguf = callPackage ../development/python-modules/llm-gguf { };

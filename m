@@ -1,107 +1,150 @@
-From: "Aos Dabbagh" <25783780+aos@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/51] python3Packages.llm-anthropic: init at 0.12
-Date: Wed, 08 Nov 2023 10:31:26 +0000
-Message-ID: <266241.patch.3f8e227f543b@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/51] gromacs: 2024.5 -> 2025.0
+Date: Wed, 08 Nov 2023 10:31:27 +0000
+Message-ID: <266241.patch.d2239872cc54@nixpkgs.nixlore.dev>
 In-Reply-To: <266241@nixpkgs.nixlore.dev>
 References: <266241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266241/commits/3f8e227f543b31a20dd35e35bd9396530f7deebe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266241/commits/d2239872cc54353a0ff1669f62c2b6c21e7c6fc4
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #327800
-Closes #372713
-
-(Note: This is just #373495 upgraded to `0.12`. Seems like something
-happened with git/Github and my PR was automatically closed.)
-
-This is a plugin for the already packaged `llm` software. There exists 2 PRs related to this:
-- #327800: the original
-- #372713: forks the original and updates as it had no activity for multiple months
-
-As helpfully pointed out by @ShaddyDC (https://github.com/NixOS/nixpkgs/pull/372713#issuecomment-2586795561) this is now superseded by `llm-anthropic`, of which this is meant to package.
-
-(We also have other PRs that have been commited that add similr plugins at #359379 and #344746.)
 ---
- .../python-modules/llm-anthropic/default.nix  | 55 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/llm-anthropic/default.nix
+ .../molecular-dynamics/gromacs/default.nix    |  6 ++--
+ .../gromacs/pkgconfig-2024.patch              | 24 +++++++++++++
+ .../gromacs/pkgconfig-2025.patch              | 36 +++++++++++++++++++
+ .../gromacs/pkgconfig.patch                   | 24 -------------
+ 4 files changed, 63 insertions(+), 27 deletions(-)
+ create mode 100644 pkgs/applications/science/molecular-dynamics/gromacs/pkgconfig-2024.patch
+ create mode 100644 pkgs/applications/science/molecular-dynamics/gromacs/pkgconfig-2025.patch
+ delete mode 100644 pkgs/applications/science/molecular-dynamics/gromacs/pkgconfig.patch
 
-diff --git a/pkgs/development/python-modules/llm-anthropic/default.nix b/pkgs/development/python-modules/llm-anthropic/default.nix
+diff --git a/pkgs/applications/science/molecular-dynamics/gromacs/default.nix b/pkgs/applications/science/molecular-dynamics/gromacs/default.nix
+index 5867656b2cbc..a62e716248e0 100644
+--- a/pkgs/applications/science/molecular-dynamics/gromacs/default.nix
++++ b/pkgs/applications/science/molecular-dynamics/gromacs/default.nix
+@@ -45,8 +45,8 @@ let
+       }
+     else
+       {
+-        version = "2024.5";
+-        hash = "sha256-/s8GsYbN25Qs+0LujaXz6yuZk+aswKLxjRSsCwFEJPM=";
++        version = "2025.0";
++        hash = "sha256-onrTWmRilbvsEpq+aE2dA9Hi4L12sNYl6QVXRqrvroI=";
+       };
+ 
+ in stdenv.mkDerivation rec {
+@@ -58,7 +58,7 @@ in stdenv.mkDerivation rec {
+     inherit (source) hash;
+   };
+ 
+-  patches = [ ./pkgconfig.patch ];
++  patches = [ (if enablePlumed then ./pkgconfig-2024.patch else ./pkgconfig-2025.patch) ];
+ 
+   postPatch = lib.optionalString enablePlumed ''
+     plumed patch -p -e gromacs-${source.version}
+diff --git a/pkgs/applications/science/molecular-dynamics/gromacs/pkgconfig-2024.patch b/pkgs/applications/science/molecular-dynamics/gromacs/pkgconfig-2024.patch
 new file mode 100644
-index 000000000000..d3788ffa7642
+index 000000000000..6740d2312369
 --- /dev/null
-+++ b/pkgs/development/python-modules/llm-anthropic/default.nix
-@@ -0,0 +1,55 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  llm,
-+  anthropic,
-+  pytestCheckHook,
-+  pytest-asyncio,
-+  pytest-recording,
-+  nix-update-script,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "llm-anthropic";
-+  version = "0.12";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "simonw";
-+    repo = "llm-anthropic";
-+    tag = version;
-+    hash = "sha256-7+5j5jZBFfaaqnfjvLTI+mz1PUuG8sB5nD59UCpJuR4=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+    llm
-+  ];
-+  dependencies = [ anthropic ];
-+
-+  # Otherwise tests will fail to create directory
-+  # Permission denied: '/homeless-shelter'
-+  preCheck = ''
-+    export HOME=$(mktemp -d)
-+  '';
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-asyncio
-+    pytest-recording
-+  ];
-+
-+  pythonImportsCheck = [ "llm_anthropic" ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "LLM access to models by Anthropic, including the Claude series";
-+    homepage = "https://github.com/simonw/llm-anthropic";
-+    changelog = "https://github.com/simonw/llm-anthropic/releases/tag/${version}/CHANGELOG.md";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ aos ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 782cf2c469a9..7a2a51d130e0 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7697,6 +7697,8 @@ self: super: with self; {
- 
-   llm = callPackage ../development/python-modules/llm { };
- 
-+  llm-anthropic = callPackage ../development/python-modules/llm-anthropic { };
-+
-   llm-cmd = callPackage ../development/python-modules/llm-cmd { };
- 
-   llm-gguf = callPackage ../development/python-modules/llm-gguf { };
++++ b/pkgs/applications/science/molecular-dynamics/gromacs/pkgconfig-2024.patch
+@@ -0,0 +1,24 @@
++diff --git a/src/external/muparser/muparser.pc.in b/src/external/muparser/muparser.pc.in
++index 646787cb53..9b97ad57f7 100644
++--- a/src/external/muparser/muparser.pc.in
+++++ b/src/external/muparser/muparser.pc.in
++@@ -1,7 +1,5 @@
++-prefix=@CMAKE_INSTALL_PREFIX@
++-exec_prefix=${prefix}
++-libdir=${prefix}/@CMAKE_INSTALL_LIBDIR@
++-includedir=${prefix}/@CMAKE_INSTALL_INCLUDEDIR@
+++libdir=@CMAKE_INSTALL_FULL_LIBDIR@
+++includedir=@CMAKE_INSTALL_FULL_INCLUDEDIR@
++ 
++ Name: @PACKAGE_NAME@
++ Description: Mathematical expressions parser library
++diff --git a/src/gromacs/libgromacs.pc.cmakein b/src/gromacs/libgromacs.pc.cmakein
++index ec1ed6684e..ca1105474a 100644
++--- a/src/gromacs/libgromacs.pc.cmakein
+++++ b/src/gromacs/libgromacs.pc.cmakein
++@@ -1,4 +1,4 @@
++-libdir=@CMAKE_INSTALL_PREFIX@/@CMAKE_INSTALL_LIBDIR@
+++libdir=@CMAKE_INSTALL_FULL_LIBDIR@
++ 
++ Name: libgromacs@GMX_LIBS_SUFFIX@
++ Description: Gromacs library
+diff --git a/pkgs/applications/science/molecular-dynamics/gromacs/pkgconfig-2025.patch b/pkgs/applications/science/molecular-dynamics/gromacs/pkgconfig-2025.patch
+new file mode 100644
+index 000000000000..f5f5e117ed24
+--- /dev/null
++++ b/pkgs/applications/science/molecular-dynamics/gromacs/pkgconfig-2025.patch
+@@ -0,0 +1,36 @@
++diff --git a/src/external/muparser/muparser.pc.in b/src/external/muparser/muparser.pc.in
++index 646787cb53..d26e84de8f 100644
++--- a/src/external/muparser/muparser.pc.in
+++++ b/src/external/muparser/muparser.pc.in
++@@ -1,11 +1,9 @@
++-prefix=@CMAKE_INSTALL_PREFIX@
++-exec_prefix=${prefix}
++-libdir=${prefix}/@CMAKE_INSTALL_LIBDIR@
++-includedir=${prefix}/@CMAKE_INSTALL_INCLUDEDIR@
++-
++-Name: @PACKAGE_NAME@
++-Description: Mathematical expressions parser library
++-Version: @MUPARSER_VERSION@
++-Requires:
++-Libs: -L${libdir} -lmuparser
++-Cflags: -I${includedir} @PKG_CONFIG_FLAGS@
+++libdir=@CMAKE_INSTALL_FULL_LIBDIR@
+++includedir=@CMAKE_INSTALL_FULL_INCLUDEDIR@
+++
+++Name: @PACKAGE_NAME@
+++Description: Mathematical expressions parser library
+++Version: @MUPARSER_VERSION@
+++Requires:
+++Libs: -L${libdir} -lmuparser
+++Cflags: -I${includedir} @PKG_CONFIG_FLAGS@
++diff --git a/src/gromacs/libgromacs.pc.cmakein b/src/gromacs/libgromacs.pc.cmakein
++index af9b5a6dc0..5f58d549bf 100644
++--- a/src/gromacs/libgromacs.pc.cmakein
+++++ b/src/gromacs/libgromacs.pc.cmakein
++@@ -1,5 +1,4 @@
++-prefix=@CMAKE_INSTALL_PREFIX@
++-libdir=${prefix}/@CMAKE_INSTALL_LIBDIR@
+++libdir=@CMAKE_INSTALL_FULL_LIBDIR
++ 
++ Name: libgromacs@GMX_LIBS_SUFFIX@
++ Description: Gromacs library
+diff --git a/pkgs/applications/science/molecular-dynamics/gromacs/pkgconfig.patch b/pkgs/applications/science/molecular-dynamics/gromacs/pkgconfig.patch
+deleted file mode 100644
+index 6740d2312369..000000000000
+--- a/pkgs/applications/science/molecular-dynamics/gromacs/pkgconfig.patch
++++ /dev/null
+@@ -1,24 +0,0 @@
+-diff --git a/src/external/muparser/muparser.pc.in b/src/external/muparser/muparser.pc.in
+-index 646787cb53..9b97ad57f7 100644
+---- a/src/external/muparser/muparser.pc.in
+-+++ b/src/external/muparser/muparser.pc.in
+-@@ -1,7 +1,5 @@
+--prefix=@CMAKE_INSTALL_PREFIX@
+--exec_prefix=${prefix}
+--libdir=${prefix}/@CMAKE_INSTALL_LIBDIR@
+--includedir=${prefix}/@CMAKE_INSTALL_INCLUDEDIR@
+-+libdir=@CMAKE_INSTALL_FULL_LIBDIR@
+-+includedir=@CMAKE_INSTALL_FULL_INCLUDEDIR@
+- 
+- Name: @PACKAGE_NAME@
+- Description: Mathematical expressions parser library
+-diff --git a/src/gromacs/libgromacs.pc.cmakein b/src/gromacs/libgromacs.pc.cmakein
+-index ec1ed6684e..ca1105474a 100644
+---- a/src/gromacs/libgromacs.pc.cmakein
+-+++ b/src/gromacs/libgromacs.pc.cmakein
+-@@ -1,4 +1,4 @@
+--libdir=@CMAKE_INSTALL_PREFIX@/@CMAKE_INSTALL_LIBDIR@
+-+libdir=@CMAKE_INSTALL_FULL_LIBDIR@
+- 
+- Name: libgromacs@GMX_LIBS_SUFFIX@
+- Description: Gromacs library

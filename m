@@ -1,27 +1,24 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mmj2: init at 2.5.2-unstable-2023-06-27
-Date: Wed, 08 Nov 2023 05:48:13 +0000
-Message-ID: <265991.rc1386025150@nixpkgs.nixlore.dev>
-In-Reply-To: <265991.rc1385541366@nixpkgs.nixlore.dev>
-References: <265991@nixpkgs.nixlore.dev> <265991.rc1385541366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gcc: fix build Darwin builds on staging-next
+Date: Wed, 08 Nov 2023 05:50:21 +0000
+Message-ID: <265935.rc1386026274@nixpkgs.nixlore.dev>
+In-Reply-To: <265935.rc1386005763@nixpkgs.nixlore.dev>
+References: <265935@nixpkgs.nixlore.dev> <265935.rc1386005763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265991#discussion_r1386025150
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265935#discussion_r1386026274
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/mmj2/default.nix b/pkgs/applications/editors/mmj2/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  pname = "mmj2";
-> +  version = "2.5.2";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "digama0";
-> +    repo = "mmj2";
-> +    fetchSubmodules = true;
-> +    rev = "1cd95c1fe4435899c8575644fccb412dd77d79e4";
+> diff --git a/pkgs/development/compilers/gcc/all.nix b/pkgs/development/compilers/gcc/all.nix
+> @@ -34,9 +34,6 @@ let
+>                else            /* "4.8" */   isl_0_14;
+>        } // lib.optionalAttrs (majorMinorVersion == "4.8") {
+>          texinfo = texinfo5; # doesn't validate since 6.1 -> 6.3 bump
+> -      } // lib.optionalAttrs (majorMinorVersion == "4.9") {
+> -        # Build fails on Darwin with clang
+> -        stdenv = if stdenv.isDarwin then gccStdenv else stdenv;
 
-Maybe my explanation was unclear but you append `-unstable-yyyy-my-dd` to you version maybe with a comment why you package unstable and not the stable version. (:
+Moved to https://github.com/NixOS/nixpkgs/pull/266194.

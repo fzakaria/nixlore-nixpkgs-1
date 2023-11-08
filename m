@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "atalii" <atalii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.oci: 2.113.0 -> 2.117.0
-Date: Wed, 08 Nov 2023 00:32:19 +0000
-Message-ID: <266165.patch.bab591bb0b39@nixpkgs.nixlore.dev>
-In-Reply-To: <266165@nixpkgs.nixlore.dev>
-References: <266165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qrtool: init at 0.8.4
+Date: Wed, 08 Nov 2023 00:32:38 +0000
+Message-ID: <266163.rc1385796136@nixpkgs.nixlore.dev>
+In-Reply-To: <266163.patch.9a863b804489@nixpkgs.nixlore.dev>
+References: <266163@nixpkgs.nixlore.dev> <266163.patch.9a863b804489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266165/commits/bab591bb0b39cd2b4138d8b8b00d99b3f5f4f5ff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266163#discussion_r1385796136
+X-GitHub-Login: atalii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oci/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/qr/qrtool/package.nix b/pkgs/by-name/qr/qrtool/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    repo = "qrtool";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-FoWUGhNfVILpYxmsnSzRIM1+R9/xFxCF7W1sdiHaAiA=";
+> +  };
+> +
+> +  cargoSha256 = "sha256-mtejnHCkN2krgFAneyyBpvbv5PZO3GigM2DJqrbHim4=";
+> +
+> +  meta = with lib; {
 
-diff --git a/pkgs/development/python-modules/oci/default.nix b/pkgs/development/python-modules/oci/default.nix
-index 5101460704fd..3f3f0fd186ef 100644
---- a/pkgs/development/python-modules/oci/default.nix
-+++ b/pkgs/development/python-modules/oci/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "oci";
--  version = "2.113.0";
-+  version = "2.117.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "oracle";
-     repo = "oci-python-sdk";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Ui7/rD307fSdAPexZF9VU4NC9udjEGcFpjg/Ob6GVvo=";
-+    hash = "sha256-D9LstmP4/ysRTe2tvyl84z23cskHfy1O7FT/a/qg2As=";
-   };
- 
-   pythonRelaxDeps = [
+Could you add the changelog here? It looks like it's at `changelog = "https://github.com/sorairolake/qrtool/blob/v{version}/CHANGELOG.adoc";` but do double-check that. thanks!

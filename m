@@ -1,23 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildGoModule: symlink vendor instead of copying
-Date: Wed, 08 Nov 2023 02:24:06 +0000
-Message-ID: <266075.rc1385880242@nixpkgs.nixlore.dev>
-In-Reply-To: <266075.rc1385610616@nixpkgs.nixlore.dev>
-References: <266075@nixpkgs.nixlore.dev> <266075.rc1385610616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/initrd-ssh: Only warn about shell when using systemd initrd
+Date: Wed, 08 Nov 2023 02:25:21 +0000
+Message-ID: <266116.merged.1699410321@nixpkgs.nixlore.dev>
+In-Reply-To: <266116@nixpkgs.nixlore.dev>
+References: <266116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266075#discussion_r1385880242
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266116
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
-> @@ -167,7 +167,7 @@ let
->          export GOPROXY=file://${goModules}
->        '' else ''
->          rm -rf vendor
-> -        cp -r --reflink=auto ${goModules} vendor
-> +        ln -s ${goModules} vendor
-
-`buildGoModule` does not need more options, it has enough footguns.
+Merged into master as eaad9ece24133ec52ac19de315aa26e4acff6766.

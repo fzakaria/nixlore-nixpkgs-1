@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telegram-desktop: 4.11.3 -> 4.11.5
-Date: Wed, 08 Nov 2023 13:55:29 +0000
-Message-ID: <266073.merged.1699451729@nixpkgs.nixlore.dev>
-In-Reply-To: <266073@nixpkgs.nixlore.dev>
-References: <266073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Linux kernels 2023-11-08
+Date: Wed, 08 Nov 2023 13:57:11 +0000
+Message-ID: <266255.c1801942335@nixpkgs.nixlore.dev>
+In-Reply-To: <266255@nixpkgs.nixlore.dev>
+References: <266255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266073
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266255#issuecomment-1801942335
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 838a57d20b31dbc91bf876913c103e44b2c5ee47.
+They released more kernels.

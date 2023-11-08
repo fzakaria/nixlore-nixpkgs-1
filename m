@@ -1,40 +1,38 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "Bruno Bigras" <bigras.bruno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bat-extras: 2023.06.15 -> 2023.09.19
-Date: Wed, 08 Nov 2023 22:10:46 +0000
-Message-ID: <266340@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bat-extras: 2023.06.15 -> 2023.09.19
+Date: Wed, 08 Nov 2023 22:10:47 +0000
+Message-ID: <266340.patch.e79bdbe98282@nixpkgs.nixlore.dev>
+In-Reply-To: <266340@nixpkgs.nixlore.dev>
+References: <266340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266340/commits/e79bdbe98282f5bff2b3cd6fb76aab8594c708d1
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266340
-base-commit: 4e4bbb01ebfa4a1ce322f036007ec4d653071523
+ pkgs/tools/misc/bat-extras/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/bat-extras/default.nix b/pkgs/tools/misc/bat-extras/default.nix
+index 0863ebde2afa..8fd63bc14bac 100644
+--- a/pkgs/tools/misc/bat-extras/default.nix
++++ b/pkgs/tools/misc/bat-extras/default.nix
+@@ -28,13 +28,13 @@ let
+   # This includes the complete source so the per-script derivations can run the tests.
+   core = stdenv.mkDerivation rec {
+     pname   = "bat-extras";
+-    version = "2023.06.15";
++    version = "2023.09.19";
+ 
+     src = fetchFromGitHub {
+       owner  = "eth-p";
+       repo   = pname;
+       rev    = "v${version}";
+-      sha256 = "sha256-dBrnUIG3EuEgDZBbzrspP5UReiUKjrMSYIe5QtZ0/tU=";
++      sha256 = "sha256-mooFDJmOHVJe98yuDGCrSzuOE6O6eOoAnGumRXILJPs=";
+       fetchSubmodules = true;
+     };
+ 

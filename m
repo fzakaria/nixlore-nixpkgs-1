@@ -1,15 +1,15 @@
-From: "3JlOy-PYCCKUi" <3JlOy-PYCCKUi@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] tplay: init at 0.45
-Date: Wed, 08 Nov 2023 00:54:49 +0000
-Message-ID: <266041.r1719100783@nixpkgs.nixlore.dev>
-In-Reply-To: <266041@nixpkgs.nixlore.dev>
-References: <266041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 23.1.7 -> 23.3.0, bump patches
+Date: Wed, 08 Nov 2023 02:46:55 +0000
+Message-ID: <265740.c1800923989@nixpkgs.nixlore.dev>
+In-Reply-To: <265740@nixpkgs.nixlore.dev>
+References: <265740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266041#pullrequestreview-1719100783
-X-GitHub-Login: 3JlOy-PYCCKUi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265740#issuecomment-1800923989
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+it also fixes this https://gitlab.freedesktop.org/mesa/mesa/-/issues/8853

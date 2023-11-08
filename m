@@ -1,56 +1,36 @@
-From: "Ivan Mincik" <ivan.mincik@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/51] python3Packages.owslib: 3.32.0 -> 3.32.1
-Date: Wed, 08 Nov 2023 10:31:29 +0000
-Message-ID: <266241.patch.220ccaf34801@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/51] qownnotes: 25.2.1 -> 25.2.7
+Date: Wed, 08 Nov 2023 10:31:30 +0000
+Message-ID: <266241.patch.dd3a29696846@nixpkgs.nixlore.dev>
 In-Reply-To: <266241@nixpkgs.nixlore.dev>
 References: <266241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266241/commits/220ccaf34801a29626352abd7fd370f36700240d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266241/commits/dd3a29696846795609d422e1709187fc66c91312
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/owslib/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/by-name/qo/qownnotes/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/owslib/default.nix b/pkgs/development/python-modules/owslib/default.nix
-index 0f0ea8c546e1..f0009dc378f7 100644
---- a/pkgs/development/python-modules/owslib/default.nix
-+++ b/pkgs/development/python-modules/owslib/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/by-name/qo/qownnotes/package.nix b/pkgs/by-name/qo/qownnotes/package.nix
+index 94f49a28fd18..77480abffdc8 100644
+--- a/pkgs/by-name/qo/qownnotes/package.nix
++++ b/pkgs/by-name/qo/qownnotes/package.nix
+@@ -17,11 +17,11 @@
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "qownnotes";
+   appname = "QOwnNotes";
+-  version = "25.2.1";
++  version = "25.2.7";
  
- buildPythonPackage rec {
-   pname = "owslib";
--  version = "0.32.0";
-+  version = "0.32.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -23,12 +23,13 @@ buildPythonPackage rec {
-     owner = "geopython";
-     repo = "OWSLib";
-     tag = version;
--    hash = "sha256-q2O9FNBszNWfL1ekcohSd1RbdLFu8c+zxi+UFeQ7/mk=";
-+    hash = "sha256-yQ/QDTTZLgBoTpa+ssvVPvDotBo6HXMvM2ZgTtbzOcA=";
+   src = fetchurl {
+     url = "https://github.com/pbek/QOwnNotes/releases/download/v${finalAttrs.version}/qownnotes-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-hP2Q0VZfA6+jmUUqW0L/ufmw2vE9gFj5GSm2G8xRda0=";
++    hash = "sha256-OGXyyPlHop1xbFNVmq9s+qrC48GFNZkC77FdDdaLcVY=";
    };
  
-   postPatch = ''
-     substituteInPlace tox.ini \
--      --replace-fail " --doctest-modules --doctest-glob 'tests/**/*.txt'" ""
-+      --replace-fail "--doctest-modules" "" \
-+      --replace-fail "--doctest-glob='tests/**/*.txt'" ""
-   '';
- 
-   build-system = [ setuptools ];
-@@ -65,7 +66,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Client for Open Geospatial Consortium web service interface standards";
-     homepage = "https://www.osgeo.org/projects/owslib/";
--    changelog = "https://github.com/geopython/OWSLib/releases/tag/${version}";
-+    changelog = "https://github.com/geopython/OWSLib/releases/tag/${src.tag}";
-     license = licenses.bsd3;
-     maintainers = teams.geospatial.members;
-   };
+   nativeBuildInputs =

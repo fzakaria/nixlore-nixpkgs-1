@@ -1,19 +1,20 @@
-From: "iynaix" <iynaix@users.noreply.github.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gruvbox-plus-icon-pack: init at unstable-2023-11-07
-Date: Wed, 08 Nov 2023 05:53:50 +0000
-Message-ID: <266188.c1801137934@nixpkgs.nixlore.dev>
+Date: Wed, 08 Nov 2023 05:56:45 +0000
+Message-ID: <266188.r1719423430@nixpkgs.nixlore.dev>
 In-Reply-To: <266188@nixpkgs.nixlore.dev>
 References: <266188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266188#issuecomment-1801137934
-X-GitHub-Login: iynaix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266188#pullrequestreview-1719423430
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 266188` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Looks great!
+Thanks for contributing to nixpkgs! Keep up the good work!
 
-- gruvbox-plus-icon-pack
+Reviewed-by: IogaMaster <IogaMaster@users.noreply.github.com>

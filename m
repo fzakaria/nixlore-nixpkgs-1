@@ -1,15 +1,27 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastfetch: 2.2.2 -> 2.2.3
-Date: Wed, 08 Nov 2023 17:04:35 +0000
-Message-ID: <266278.c1802304256@nixpkgs.nixlore.dev>
-In-Reply-To: <266278@nixpkgs.nixlore.dev>
-References: <266278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qrtool: init at 0.8.4
+Date: Wed, 08 Nov 2023 17:06:24 +0000
+Message-ID: <266163.rc1386948306@nixpkgs.nixlore.dev>
+In-Reply-To: <266163.rc1385796136@nixpkgs.nixlore.dev>
+References: <266163@nixpkgs.nixlore.dev> <266163.rc1385796136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266278#issuecomment-1802304256
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266163#discussion_r1386948306
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Time for the daily Fastfetch update
+> diff --git a/pkgs/by-name/qr/qrtool/package.nix b/pkgs/by-name/qr/qrtool/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    repo = "qrtool";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-FoWUGhNfVILpYxmsnSzRIM1+R9/xFxCF7W1sdiHaAiA=";
+> +  };
+> +
+> +  cargoSha256 = "sha256-mtejnHCkN2krgFAneyyBpvbv5PZO3GigM2DJqrbHim4=";
+> +
+> +  meta = with lib; {
+
+Done, thanks.

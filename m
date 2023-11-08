@@ -1,44 +1,78 @@
-From: "nicomem" <nicomem@users.noreply.github.com>
+From: =?utf-8?q?Nicolas_M=C3=A9meint?= <nicomem@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cryptomator: 1.10.1 -> 1.11.0
-Date: Wed, 08 Nov 2023 17:27:34 +0000
-Message-ID: <266307@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cryptomator: 1.10.1 -> 1.11.0
+Date: Wed, 08 Nov 2023 17:27:35 +0000
+Message-ID: <266307.patch.8039ea7aae15@nixpkgs.nixlore.dev>
+In-Reply-To: <266307@nixpkgs.nixlore.dev>
+References: <266307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266307/commits/8039ea7aae155cfe2aa613deabee419c06beba74
 X-GitHub-Login: nicomem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update the version, use Jdk21, and update the install flags based on the appimage build script
-
-Fix #256886
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Update the version, use Jdk21, and update the install flags based on the
+appimage build script
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266307
-base-commit: e52b59f96b04a7c87a68596ea36577460574c654
+ pkgs/tools/security/cryptomator/default.nix | 18 ++++++++++--------
+ pkgs/top-level/all-packages.nix             |  2 +-
+ 2 files changed, 11 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/tools/security/cryptomator/default.nix b/pkgs/tools/security/cryptomator/default.nix
+index e235ec5f746f..f910cf8467ed 100644
+--- a/pkgs/tools/security/cryptomator/default.nix
++++ b/pkgs/tools/security/cryptomator/default.nix
+@@ -13,17 +13,17 @@ in
+ assert stdenv.isLinux; # better than `called with unexpected argument 'enableJavaFX'`
+ mavenJdk.buildMavenPackage rec {
+   pname = "cryptomator";
+-  version = "1.10.1";
++  version = "1.11.0";
+ 
+   src = fetchFromGitHub {
+     owner = "cryptomator";
+     repo = "cryptomator";
+     rev = version;
+-    hash = "sha256-xhj7RUurBRq9ZIDAlcq7KyYGnLqc+vTjaf2VMNStpVQ";
++    hash = "sha256-NMNlDEUpwKUywzhXhxlNX7NiE+6wOov2Yt8nTfbKTNI=";
+   };
+ 
+   mvnParameters = "-Dmaven.test.skip=true";
+-  mvnHash = "sha256-XAIwKn8wMqILMQbg9wM4kHAaRSGWQaBx9AXQyJuUO5k=";
++  mvnHash = "sha256-jIHMUj7ZQFu4XAvWUywj4f0PbmLHGtU5VRG0ZuKm3mA=";
+ 
+   preBuild = ''
+     VERSION=${version}
+@@ -42,11 +42,13 @@ mavenJdk.buildMavenPackage rec {
+       --add-flags "--enable-preview" \
+       --add-flags "--class-path '$out/share/cryptomator/libs/*'" \
+       --add-flags "--module-path '$out/share/cryptomator/mods'" \
+-      --add-flags "-Dcryptomator.logDir='~/.local/share/Cryptomator/logs'" \
+-      --add-flags "-Dcryptomator.pluginDir='~/.local/share/Cryptomator/plugins'" \
+-      --add-flags "-Dcryptomator.settingsPath='~/.config/Cryptomator/settings.json'" \
+-      --add-flags "-Dcryptomator.ipcSocketPath='~/.config/Cryptomator/ipc.socket'" \
+-      --add-flags "-Dcryptomator.mountPointsDir='~/.local/share/Cryptomator/mnt'" \
++      --add-flags "-Dfile.encoding='utf-8'" \
++      --add-flags "-Dcryptomator.logDir='@{userhome}/.local/share/Cryptomator/logs'" \
++      --add-flags "-Dcryptomator.pluginDir='@{userhome}/.local/share/Cryptomator/plugins'" \
++      --add-flags "-Dcryptomator.settingsPath='@{userhome}/.config/Cryptomator/settings.json'" \
++      --add-flags "-Dcryptomator.p12Path='@{userhome}/.config/Cryptomator/key.p12'" \
++      --add-flags "-Dcryptomator.ipcSocketPath='@{userhome}/.config/Cryptomator/ipc.socket'" \
++      --add-flags "-Dcryptomator.mountPointsDir='@{userhome}/.local/share/Cryptomator/mnt'" \
+       --add-flags "-Dcryptomator.showTrayIcon=false" \
+       --add-flags "-Dcryptomator.buildNumber='nix'" \
+       --add-flags "-Dcryptomator.appVersion='${version}'" \
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2a33d360cdb2..7deeabc736e5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27710,7 +27710,7 @@ with pkgs;
+   criu = callPackage ../os-specific/linux/criu { };
+ 
+   cryptomator = callPackage ../tools/security/cryptomator {
+-    jdk = jdk20.override { enableJavaFX = true; };
++    jdk = jdk21.override { enableJavaFX = true; };
+   };
+ 
+   cryptsetup = callPackage ../os-specific/linux/cryptsetup { };

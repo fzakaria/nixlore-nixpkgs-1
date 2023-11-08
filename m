@@ -1,15 +1,23 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "hexchen" <hexchen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: update xfix's name and email
-Date: Wed, 08 Nov 2023 16:34:43 +0000
-Message-ID: <266282.merged.1699461283@nixpkgs.nixlore.dev>
-In-Reply-To: <266282@nixpkgs.nixlore.dev>
-References: <266282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.htmllistparse: init at 0.6.1
+Date: Wed, 08 Nov 2023 16:36:49 +0000
+Message-ID: <266267.rc1386909425@nixpkgs.nixlore.dev>
+In-Reply-To: <266267.rc1386770273@nixpkgs.nixlore.dev>
+References: <266267@nixpkgs.nixlore.dev> <266267.rc1386770273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266282
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266267#discussion_r1386909425
+X-GitHub-Login: hexchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4be63ece4c3a585f03c6f581a3316394a676528.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -5092,6 +5092,8 @@ self: super: with self; {
+>  
+>    htmllaundry = callPackage ../development/python-modules/htmllaundry { };
+>  
+> +  htmllistparse = callPackage ../development/python-modules/htmllistparse { };
+> +
+
+Ah, yes, makes sense. I was thinking of a python application like e.g. `bundlewrap`, which is both a library and an application.

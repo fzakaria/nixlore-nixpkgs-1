@@ -1,27 +1,17 @@
-From: "Silver-Golden" <Silver-Golden@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Bitwarden directory connector: init
-Date: Wed, 08 Nov 2023 08:20:51 +0000
-Message-ID: <265783.rc1386178213@nixpkgs.nixlore.dev>
-In-Reply-To: <265783.rc1386143297@nixpkgs.nixlore.dev>
-References: <265783@nixpkgs.nixlore.dev> <265783.rc1386143297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.scikit-survival: 0.21.0 -> 0.22.1; fix build
+Date: Wed, 08 Nov 2023 08:21:34 +0000
+Message-ID: <266019.r1719649762@nixpkgs.nixlore.dev>
+In-Reply-To: <266019@nixpkgs.nixlore.dev>
+References: <266019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265783#discussion_r1386178213
-X-GitHub-Login: Silver-Golden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266019#pullrequestreview-1719649762
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/bitwarden-directory-connector.nix b/nixos/modules/services/security/bitwarden-directory-connector.nix
-> @@ -0,0 +1,336 @@
-> [...]
-> +
-> +    systemd = {
-> +      timers.bitwarden_directory_connector = {
-> +        description = "Timer for ${cfg.user}";
-> +        wantedBy = ["timers.target"];
-> +        partOf = ["${cfg.user}.service"];
-> +        timerConfig = {
-> +          OnCalendar = cfg.sync.interval;
+Approved.
 
-Yes, kindof, as I said in my other comment the other value hsa no use in the cli version, this option is how the user sets how often/when to sync.
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

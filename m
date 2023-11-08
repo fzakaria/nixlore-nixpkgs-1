@@ -1,22 +1,15 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.htmllistparse: init at 0.6.1
-Date: Wed, 08 Nov 2023 16:23:33 +0000
-Message-ID: <266267.rc1386891366@nixpkgs.nixlore.dev>
-In-Reply-To: <266267.patch.d0ca316cd522@nixpkgs.nixlore.dev>
-References: <266267@nixpkgs.nixlore.dev> <266267.patch.d0ca316cd522@nixpkgs.nixlore.dev>
+Date: Wed, 08 Nov 2023 16:23:36 +0000
+Message-ID: <266267.r1720765364@nixpkgs.nixlore.dev>
+In-Reply-To: <266267@nixpkgs.nixlore.dev>
+References: <266267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266267#discussion_r1386891366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266267#pullrequestreview-1720765364
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/htmllistparse/default.nix b/pkgs/development/python-modules/htmllistparse/default.nix
-> @@ -0,0 +1,28 @@
-> +{ lib
-> +, stdenv
-
-```suggestion
-```
-Please remove an unused input.
+Changes requested.

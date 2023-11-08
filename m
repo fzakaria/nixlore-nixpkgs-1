@@ -1,17 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2023-10-26
-Date: Wed, 08 Nov 2023 07:53:07 +0000
-Message-ID: <263535.c1801261566@nixpkgs.nixlore.dev>
-In-Reply-To: <263535@nixpkgs.nixlore.dev>
-References: <263535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] axis2: 1.7.9 -> 1.8.2, tomcat10: 10.0.27 -> 10.1.15, tomcat9: 9.0.75 -> 9.0.82
+Date: Wed, 08 Nov 2023 10:29:10 +0000
+Message-ID: <263550.c1801567106@nixpkgs.nixlore.dev>
+In-Reply-To: <263550@nixpkgs.nixlore.dev>
+References: <263550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263535#issuecomment-1801261566
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263550#issuecomment-1801567106
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi @amjoseph-nixpkgs, that is ok though seems like the conflict resolution wasn't succesful since that doesn't eval either :C
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Dammit, I hate github's web-based merge-conflict resolver thing.  I should know better than to use it.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2893

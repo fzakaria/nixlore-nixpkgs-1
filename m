@@ -1,70 +1,42 @@
-From: "nicoo" <nicoo@mur.at>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.ssh-agent-auth: Test both `sudo` and `sudo-rs`
-Date: Wed, 08 Nov 2023 20:54:14 +0000
-Message-ID: <266332.patch.9b8812794b8c@nixpkgs.nixlore.dev>
-In-Reply-To: <266332@nixpkgs.nixlore.dev>
-References: <266332@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python311Packages.unicode-rbnf: init at 1.0.0, python311Packages.hassil: 1.2.5 -> 1.4.0
+Date: Wed, 08 Nov 2023 20:54:57 +0000
+Message-ID: <266333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266332/commits/9b8812794b8c489ddb7756a7993affcef7fdd36f
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266333
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/ssh-agent-auth.nix | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
+## Description of changes
 
-diff --git a/nixos/tests/ssh-agent-auth.nix b/nixos/tests/ssh-agent-auth.nix
-index 2233ce0b3279..2274e463ce95 100644
---- a/nixos/tests/ssh-agent-auth.nix
-+++ b/nixos/tests/ssh-agent-auth.nix
-@@ -5,7 +5,7 @@ import ./make-test-python.nix ({ lib, pkgs, ... }:
-     name = "ssh-agent-auth";
-     meta.maintainers = with lib.maintainers; [ nicoo ];
- 
--    nodes.sudoVM = { lib, ... }: {
-+    nodes = let nodeConfig = n: { ... }: {
-       users.users = {
-         admin = {
-           isNormalUser = true;
-@@ -16,7 +16,7 @@ import ./make-test-python.nix ({ lib, pkgs, ... }:
-       };
- 
-       security.pam.enableSSHAgentAuth = true;
--      security.sudo = {
-+      security.${lib.replaceStrings [ "_" ] [ "-" ] n} = {
-         enable = true;
-         wheelNeedsPassword = true;  # We are checking `pam_ssh_agent_auth(8)` works for a sudoer
-       };
-@@ -24,6 +24,7 @@ import ./make-test-python.nix ({ lib, pkgs, ... }:
-       # Necessary for pam_ssh_agent_auth  >_>'
-       services.openssh.enable = true;
-     };
-+    in lib.genAttrs [ "sudo" "sudo_rs" ] nodeConfig;
- 
-     testScript = let
-       privateKeyPath = "/home/admin/.ssh/id_ecdsa";
-@@ -36,13 +37,15 @@ import ./make-test-python.nix ({ lib, pkgs, ... }:
-         ${lib.getExe pkgs.faketty} sudo -u foo -- id -un
-       '';
-     in ''
--      sudoVM.copy_from_host("${snakeOilPrivateKey}", "${privateKeyPath}")
--      sudoVM.succeed("chmod -R 0700 /home/admin")
--      sudoVM.succeed("chown -R admin:users /home/admin")
-+      for vm in (sudo, sudo_rs):
-+        sudo_impl = vm.name.replace("_", "-")
-+        with subtest(f"wheel user can auth with ssh-agent for {sudo_impl}"):
-+            vm.copy_from_host("${snakeOilPrivateKey}", "${privateKeyPath}")
-+            vm.succeed("chmod -R 0700 /home/admin")
-+            vm.succeed("chown -R admin:users /home/admin")
- 
--      with subtest("sudoer can auth through pam_ssh_agent_auth(8)"):
--          # Run `userScript` in an environment with an SSH-agent available
--          assert sudoVM.succeed("sudo -u admin -- ssh-agent ${userScript} 2>&1").strip() == "foo"
-+            # Run `userScript` in an environment with an SSH-agent available
-+            assert vm.succeed("sudo -u admin -- ssh-agent ${userScript} 2>&1").strip() == "foo"
-     '';
-   }
- )
+https://github.com/home-assistant/hassil/releases/tag/v1.4.0
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266333
+base-commit: 8f29ce4f1d068d1e47af9c2850525e16dbeef64e

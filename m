@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hexchen" <hexchen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_intel-media-driver_23.1.6_=E2=86=92_23.3.5?=
-Date: Wed, 08 Nov 2023 16:29:16 +0000
-Message-ID: <266160.c1802243911@nixpkgs.nixlore.dev>
-In-Reply-To: <266160@nixpkgs.nixlore.dev>
-References: <266160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.htmllistparse: init at 0.6.1
+Date: Wed, 08 Nov 2023 16:29:27 +0000
+Message-ID: <266267.rc1386899290@nixpkgs.nixlore.dev>
+In-Reply-To: <266267.rc1386889869@nixpkgs.nixlore.dev>
+References: <266267@nixpkgs.nixlore.dev> <266267.rc1386889869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266160#issuecomment-1802243911
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266267#discussion_r1386899290
+X-GitHub-Login: hexchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI #266294
+> diff --git a/pkgs/development/python-modules/htmllistparse/default.nix b/pkgs/development/python-modules/htmllistparse/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "sha256-bcimvwPIQ7nTJYQ6JqI1GnlbVzzZKiybgnFiEBnGQII=";
+> +  };
+> +
+> +  propagatedBuildInputs = [ beautifulsoup4 html5lib requests fusepy ];
+> +
+
+wouldn't `doCheck = false` prevent the pythonImportsCheck from doing anything?

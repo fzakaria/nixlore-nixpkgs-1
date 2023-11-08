@@ -1,37 +1,15 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] roundcube: 1.6.4 -> 1.6.5
-Date: Wed, 08 Nov 2023 20:39:02 +0000
-Message-ID: <266331.patch.bb09ba5e566c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roundcube: 1.6.4 -> 1.6.5
+Date: Wed, 08 Nov 2023 20:39:12 +0000
+Message-ID: <266331.c1802640974@nixpkgs.nixlore.dev>
 In-Reply-To: <266331@nixpkgs.nixlore.dev>
 References: <266331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266331/commits/bb09ba5e566c83a34467f63bc8e5e6a7cf135587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266331#issuecomment-1802640974
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/roundcube/roundcubemail/releases/tag/1.6.5
----
- pkgs/servers/roundcube/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/roundcube/default.nix b/pkgs/servers/roundcube/default.nix
-index a7e71c722fb5..959c9bf4633e 100644
---- a/pkgs/servers/roundcube/default.nix
-+++ b/pkgs/servers/roundcube/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "roundcube";
--  version = "1.6.4";
-+  version = "1.6.5";
- 
-   src = fetchurl {
-     url = "https://github.com/roundcube/roundcubemail/releases/download/${version}/roundcubemail-${version}-complete.tar.gz";
--    sha256 = "sha256-peq8fggo4CYYea7JCp1KbcAgPpiOFN4vk9bAYeZIkcg=";
-+    sha256 = "sha256-Fktyy3jeidEEdB7pCQ9AJOY7+tpDlJA0hENl8/pwtf0=";
-   };
- 
-   patches = [ ./0001-Don-t-resolve-symlinks-when-trying-to-find-INSTALL_P.patch ];
+@ofborg test roundcube

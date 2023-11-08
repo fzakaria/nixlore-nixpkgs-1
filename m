@@ -1,27 +1,25 @@
 From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] `lib.fileset.fromSource`: init
-Date: Wed, 08 Nov 2023 00:42:42 +0000
-Message-ID: <261732.rc1385803710@nixpkgs.nixlore.dev>
-In-Reply-To: <261732.patch.e07e80e8419f@nixpkgs.nixlore.dev>
-References: <261732@nixpkgs.nixlore.dev> <261732.patch.e07e80e8419f@nixpkgs.nixlore.dev>
+Date: Wed, 08 Nov 2023 00:49:30 +0000
+Message-ID: <261732.r1719098650@nixpkgs.nixlore.dev>
+In-Reply-To: <261732@nixpkgs.nixlore.dev>
+References: <261732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261732#discussion_r1385803710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261732#pullrequestreview-1719098650
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/fileset/default.nix b/lib/fileset/default.nix
-> @@ -187,6 +188,24 @@ If a directory does not recursively contain any file, it is omitted from the sto
-> [...]
-> +  Example:
-> +    fromSource (lib.sources.cleanSource ./.)
-> +  */
-> +  fromSource = source:
-> +    if ! source._isLibCleanSourceWith or false || ! source ? origSrc || ! source ? filter then
-> +      throw "lib.fileset.fromSource: Expected the argument to be a value produced from `lib.sources`, but got a ${typeOf source} instead."
-> +    else if ! isPath source.origSrc then
-> +      throw "lib.fileset.fromSource: Expected the argument to be source-like value of a local path."
+Approved.
 
-What's a source-like value? What's a source?
+That's a really valuable addition to the library, as you said because it would ease migration a lot. We may want to note that in the docstring, along the lines of
+
+> use this to gradually migrate builds relying on `lib.sources` to `lib.fileset`
+
+but that's no reason to block this PR.
+
+PS: Not sure why it's still in draft mode, looks ready to me.
+
+Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>

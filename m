@@ -1,50 +1,53 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] lwgrp: init at 1.0.5
-Date: Wed, 08 Nov 2023 13:05:14 +0000
-Message-ID: <266266.patch.ab2e448dc4a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] dtcmp: init at 1.1.5
+Date: Wed, 08 Nov 2023 13:05:15 +0000
+Message-ID: <266266.patch.55a71be46077@nixpkgs.nixlore.dev>
 In-Reply-To: <266266@nixpkgs.nixlore.dev>
 References: <266266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266266/commits/ab2e448dc4a39900c8fe405de5a0fbf45e6ce183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266266/commits/55a71be4607748bb8dbf0306683f8f6559a27c72
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/lw/lwgrp/package.nix | 27 +++++++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
- create mode 100644 pkgs/by-name/lw/lwgrp/package.nix
+ pkgs/by-name/dt/dtcmp/package.nix | 30 ++++++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+ create mode 100644 pkgs/by-name/dt/dtcmp/package.nix
 
-diff --git a/pkgs/by-name/lw/lwgrp/package.nix b/pkgs/by-name/lw/lwgrp/package.nix
+diff --git a/pkgs/by-name/dt/dtcmp/package.nix b/pkgs/by-name/dt/dtcmp/package.nix
 new file mode 100644
-index 000000000000..c9c657bee32a
+index 000000000000..cd8f54e25d31
 --- /dev/null
-+++ b/pkgs/by-name/lw/lwgrp/package.nix
-@@ -0,0 +1,27 @@
-+{ lib, stdenv, fetchFromGitHub, mpi, autoreconfHook }:
++++ b/pkgs/by-name/dt/dtcmp/package.nix
+@@ -0,0 +1,30 @@
++{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config, mpi, lwgrp }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "lwgrp";
-+  version = "1.0.5";
++  pname = "dtcmp";
++  version = "1.1.5";
 +
 +  src = fetchFromGitHub {
 +    owner = "LLNL";
-+    repo = "lwgrp";
++    repo = "dtcmp";
 +    rev = "v${version}";
-+    hash = "sha256-f0tYn9FbrOz8iMoG8Is8vYDNfYHTfxLKNnyxJA+Msdk=";
++    hash = "sha256-Dc+c8JCc5D23CtpwiWkHCqngywEZXw7cYsRiSYiQdWk=";
 +  };
 +
 +  outputs = [ "out" "dev" ];
 +
-+  nativeBuildInputs = [ autoreconfHook ];
++  nativeBuildInputs = [ autoreconfHook pkg-config ];
++  buildInputs = [ lwgrp ];
++
++  configureFlags = [ "--with-lwgrp=${lib.getDev lwgrp}" ];
 +
 +  propagatedBuildInputs = [ mpi ];
 +
 +  meta = with lib; {
-+    description = "Data structures and operations to group MPI processes as an ordered set";
-+    homepage = "https://github.com/LLNL/lwgrp";
++    description = "MPI datatype comparison library";
++    homepage = "https://github.com/LLNL/dtcmp";
 +    platforms = platforms.linux;
 +    license = licenses.bsd3;
 +    maintainers = [ maintainers.markuskowa ];

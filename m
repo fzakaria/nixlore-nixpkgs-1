@@ -1,19 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "3JlOy-PYCCKUi" <3JlOy-PYCCKUi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: nixos/luks: Allow for many key files
-Date: Wed, 08 Nov 2023 17:09:39 +0000
-Message-ID: <266169.c1802312908@nixpkgs.nixlore.dev>
-In-Reply-To: <266169@nixpkgs.nixlore.dev>
-References: <266169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tplay: init at 0.4.5
+Date: Wed, 08 Nov 2023 17:11:00 +0000
+Message-ID: <266300.c1802315237@nixpkgs.nixlore.dev>
+In-Reply-To: <266300@nixpkgs.nixlore.dev>
+References: <266300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266169#issuecomment-1802312908
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266300#issuecomment-1802315237
+X-GitHub-Login: 3JlOy-PYCCKUi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> jon ringer, back in nixpkgs???
+Result of `nixpkgs-review pr 266300` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Aye, took a break. Been reviewing some PRs too.
+  1 package built:
 
-Should be of use for ZHF as well.
+- tplay

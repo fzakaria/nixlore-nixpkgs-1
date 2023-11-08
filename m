@@ -1,70 +1,67 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] nixos/mobilizon: do not use `ensureDBOwnership`
-Date: Wed, 08 Nov 2023 13:29:40 +0000
-Message-ID: <266270.patch.f653734c4dab@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] nixos/invidious: do not use `ensureDBOwnership`
+Date: Wed, 08 Nov 2023 13:29:41 +0000
+Message-ID: <266270.patch.10baca493565@nixpkgs.nixlore.dev>
 In-Reply-To: <266270@nixpkgs.nixlore.dev>
 References: <266270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266270/commits/f653734c4dabbc041e7fcc72149f93567b10137c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266270/commits/10baca4935656089dabca0f07e3ef89f1f954375
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mobilizon can have a custom database username and it is not trivial to sort out how to remove this.
+Invidious uses a strange setup where the database name is different from the system username
+for non-explicit reasons.
 
-In the meantime, for the upcoming 23.11 release, I apply the classical workaround
-and defer to Mobilizon's maintainers.
+Because of that, it makes it hard to migrate it to use `ensureDBOwnership`, we leave it to Invidious' maintainers
+to pick up the pieces.
 ---
- nixos/modules/services/web-apps/mobilizon.nix | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+ nixos/modules/services/web-apps/invidious.nix | 9 +++++++++
+ nixos/tests/invidious.nix                     | 3 +--
+ 2 files changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/mobilizon.nix b/nixos/modules/services/web-apps/mobilizon.nix
-index 601c2830e0e2..bb4319b51a2f 100644
---- a/nixos/modules/services/web-apps/mobilizon.nix
-+++ b/nixos/modules/services/web-apps/mobilizon.nix
-@@ -212,12 +212,6 @@ in
-         assertion = cfg.nginx.enable -> (cfg.settings.":mobilizon"."Mobilizon.Web.Endpoint".http.ip == settingsFormat.lib.mkTuple [ 0 0 0 0 0 0 0 1 ]);
-         message = "Setting the IP mobilizon listens on is only possible when the nginx config is not used, as it is hardcoded there.";
-       }
--      {
--        assertion = isLocalPostgres -> repoSettings.database == repoSettings.username;
--        message = ''
--          When creating a database via NixOS, the db user and db name must be equal!
--        '';
--      }
-     ];
+diff --git a/nixos/modules/services/web-apps/invidious.nix b/nixos/modules/services/web-apps/invidious.nix
+index fc9c1ec06f65..e4fbc6fd9368 100644
+--- a/nixos/modules/services/web-apps/invidious.nix
++++ b/nixos/modules/services/web-apps/invidious.nix
+@@ -109,8 +109,16 @@ let
+     # Default to using the local database if we create it
+     services.invidious.database.host = lib.mkDefault null;
  
-     services.mobilizon.settings = {
-@@ -353,12 +347,18 @@ in
- 
-       # Taken from here:
-       # https://framagit.org/framasoft/mobilizon/-/blob/1.1.0/priv/templates/setup_db.eex
-+      # TODO(to maintainers of mobilizon): the owner database alteration is necessary
-+      # as PostgreSQL 15 changed their behaviors w.r.t. to privileges.
-+      # See https://github.com/NixOS/nixpkgs/issues/216989 to get rid
-+      # of that workaround.
-       script =
-         ''
-           psql "${repoSettings.database}" -c "\
-             CREATE EXTENSION IF NOT EXISTS postgis; \
-             CREATE EXTENSION IF NOT EXISTS pg_trgm; \
-             CREATE EXTENSION IF NOT EXISTS unaccent;"
-+          psql -tAc 'ALTER DATABASE "${repoSettings.database}" OWNER TO "${dbUser}";'
 +
-         '';
- 
-       serviceConfig = {
-@@ -378,7 +378,10 @@ in
-       ensureUsers = [
-         {
-           name = dbUser;
--          ensureDBOwnership = true;
-+          # Given that `dbUser` is potentially arbitrarily custom, we will perform
-+          # manual fixups in mobilizon-postgres.
-+          # TODO(to maintainers of mobilizon): Feel free to simplify your setup by using `ensureDBOwnership`.
-+          ensureDBOwnership = false;
-         }
-       ];
-       extraPlugins = with postgresql.pkgs; [ postgis ];
++    # TODO(raitobezarius to maintainers of invidious): I strongly advise to clean up the kemal specific
++    # thing for 24.05 and use `ensureDBOwnership`.
++    # See https://github.com/NixOS/nixpkgs/issues/216989
++    systemd.services.postgresql.postStart = lib.mkAfter ''
++      $PSQL -tAc 'ALTER DATABASE "${cfg.settings.db.dbname}" OWNER TO "${cfg.settings.db.user}";'
++    '';
+     services.postgresql = {
+       enable = true;
++      ensureUsers = lib.singleton { name = cfg.settings.db.user; ensureDBOwnership = false; };
+       ensureDatabases = lib.singleton cfg.settings.db.dbname;
+       # This is only needed because the unix user invidious isn't the same as
+       # the database user. This tells postgres to map one to the other.
+@@ -130,6 +138,7 @@ let
+       documentation = [ "https://docs.invidious.io/Database-Information-and-Maintenance.md" ];
+       startAt = lib.mkDefault "weekly";
+       path = [ config.services.postgresql.package ];
++      after = [ "postgresql.service" ];
+       script = ''
+         psql ${cfg.settings.db.dbname} ${cfg.settings.db.user} -c "DELETE FROM nonces * WHERE expire < current_timestamp"
+         psql ${cfg.settings.db.dbname} ${cfg.settings.db.user} -c "TRUNCATE TABLE videos"
+diff --git a/nixos/tests/invidious.nix b/nixos/tests/invidious.nix
+index 582d1550fff1..701e8e5e7a3f 100644
+--- a/nixos/tests/invidious.nix
++++ b/nixos/tests/invidious.nix
+@@ -44,8 +44,7 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+             enable = true;
+             initialScript = pkgs.writeText "init-postgres-with-password" ''
+               CREATE USER kemal WITH PASSWORD 'correct horse battery staple';
+-              CREATE DATABASE invidious;
+-              GRANT ALL PRIVILEGES ON DATABASE invidious TO kemal;
++              CREATE DATABASE invidious OWNER kemal;
+             '';
+           };
+       };

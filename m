@@ -1,15 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_vector:_0.33.1_=E2=86=92_0.34.0?=
-Date: Wed, 08 Nov 2023 00:09:18 +0000
-Message-ID: <266111.merged.1699402158@nixpkgs.nixlore.dev>
-In-Reply-To: <266111@nixpkgs.nixlore.dev>
-References: <266111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20231106-1 -> 20231107-1
+Date: Wed, 08 Nov 2023 00:09:20 +0000
+Message-ID: <266161.c1800627843@nixpkgs.nixlore.dev>
+In-Reply-To: <266161@nixpkgs.nixlore.dev>
+References: <266161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266111
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266161#issuecomment-1800627843
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fadcbfcc6867e3f94a3abb2120c700f037372d6b.
+Result of `nixpkgs-review pr 266161` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- signalbackup-tools

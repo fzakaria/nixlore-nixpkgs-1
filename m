@@ -1,63 +1,42 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] gnome2.ORBit2: fix cross
-Date: Wed, 08 Nov 2023 16:43:18 +0000
-Message-ID: <266297.patch.38a32f41de89@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] gnome2.GConf: enable strictDeps
+Date: Wed, 08 Nov 2023 16:43:19 +0000
+Message-ID: <266297.patch.139b44eed3b4@nixpkgs.nixlore.dev>
 In-Reply-To: <266297@nixpkgs.nixlore.dev>
 References: <266297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266297/commits/38a32f41de8945dba1f4b32ec0ddf2c94c322e88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266297/commits/139b44eed3b490d370a6a594a74071fb1fea5fad
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+doesn't fix cross, there's issues related to ORBit2 idl compiler
 ---
- .../gnome-2/platform/ORBit2/default.nix       | 25 ++++++++++++++++++-
- 1 file changed, 24 insertions(+), 1 deletion(-)
+ pkgs/desktops/gnome-2/platform/GConf/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-2/platform/ORBit2/default.nix b/pkgs/desktops/gnome-2/platform/ORBit2/default.nix
-index a45095ba4978..28bc04697b87 100644
---- a/pkgs/desktops/gnome-2/platform/ORBit2/default.nix
-+++ b/pkgs/desktops/gnome-2/platform/ORBit2/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, pkg-config, glib, libIDL, libintl }:
-+{ lib, stdenv, fetchurl, pkg-config, glib, libIDL, libintl, buildPackages }:
+diff --git a/pkgs/desktops/gnome-2/platform/GConf/default.nix b/pkgs/desktops/gnome-2/platform/GConf/default.nix
+index 8419c1a7d730..33430f453ab5 100644
+--- a/pkgs/desktops/gnome-2/platform/GConf/default.nix
++++ b/pkgs/desktops/gnome-2/platform/GConf/default.nix
+@@ -11,14 +11,16 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   pname = "ORBit2";
-@@ -9,11 +9,34 @@ stdenv.mkDerivation rec {
-     sha256 = "0l3mhpyym9m5iz09fz0rgiqxl2ym6kpkwpsp1xrr4aa80nlh1jam";
-   };
+   outputs = [ "out" "dev" "man" ];
  
+-  buildInputs = [ ORBit2 libxml2 python3 ]
 +  strictDeps = true;
 +
-+  # Processing file orbit-interface.idl
-+  # sh: gcc: not found
-+  # output does not contain binaries for build
-+  depsBuildBuild = [ buildPackages.stdenv.cc ];
-   nativeBuildInputs = [ pkg-config libintl ];
-   propagatedBuildInputs = [ glib libIDL ];
++  buildInputs = [ ORBit2 libxml2 ]
+     # polkit requires pam, which requires shadow.h, which is not available on
+     # darwin
+     ++ lib.optional (!stdenv.isDarwin) polkit;
  
-   outputs = [ "out" "dev" ];
+   propagatedBuildInputs = [ glib dbus-glib ];
  
-+  configureFlags = lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
-+    "--with-idl-compiler=${lib.getExe' buildPackages.gnome2.ORBit2 "orbit-idl-2"}"
-+    # https://github.com/void-linux/void-packages/blob/e5856e02aa6ef7e4f2725afbff2915f89d39024b/srcpkgs/ORBit2/template#L17-L35
-+    "ac_cv_alignof_CORBA_boolean=1"
-+    "ac_cv_alignof_CORBA_char=1"
-+    "ac_cv_alignof_CORBA_double=8"
-+    "ac_cv_alignof_CORBA_float=4"
-+    "ac_cv_alignof_CORBA_long=4"
-+    "ac_cv_alignof_CORBA_long_double=8"
-+    "ac_cv_alignof_CORBA_long_long=8"
-+    "ac_cv_alignof_CORBA_octet=1"
-+    "ac_cv_alignof_CORBA_short=2"
-+    "ac_cv_alignof_CORBA_struct=1"
-+    "ac_cv_alignof_CORBA_wchar=2"
-+    "ac_cv_alignof_CORBA_pointer=${if stdenv.hostPlatform.is64bit then "8" else "4"}"
-+  ];
-+
-   preBuild = ''
-     sed 's/-DG_DISABLE_DEPRECATED//' -i linc2/src/Makefile
-   '';
+-  nativeBuildInputs = [ pkg-config intltool ];
++  nativeBuildInputs = [ pkg-config intltool python3 glib ];
+ 
+   configureFlags =
+     # fixes the "libgconfbackend-oldxml.so is not portable" error on darwin

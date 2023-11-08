@@ -1,64 +1,44 @@
-From: "mrtnvgr" <root@unixis.fun>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fna3d: init at 24.11
-Date: Wed, 08 Nov 2023 07:00:18 +0000
-Message-ID: <266200.patch.412bca2b38a4@nixpkgs.nixlore.dev>
-In-Reply-To: <266200@nixpkgs.nixlore.dev>
-References: <266200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.vehicle: 2.0.0 -> 2.2.0
+Date: Wed, 08 Nov 2023 07:01:42 +0000
+Message-ID: <266201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266200/commits/412bca2b38a4018501d352f2d71d984ff0097352
-X-GitHub-Login: mrtnvgr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266201
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fn/fna3d/package.nix | 39 +++++++++++++++++++++++++++++++
- 1 file changed, 39 insertions(+)
- create mode 100644 pkgs/by-name/fn/fna3d/package.nix
+Diff: https://github.com/frenck/python-vehicle/compare/refs/tags/v2.0.0...v2.2.0
 
-diff --git a/pkgs/by-name/fn/fna3d/package.nix b/pkgs/by-name/fn/fna3d/package.nix
-new file mode 100644
-index 000000000000..84e7920a0bd1
---- /dev/null
-+++ b/pkgs/by-name/fn/fna3d/package.nix
-@@ -0,0 +1,39 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  SDL2,
-+}:
-+stdenv.mkDerivation rec {
-+  pname = "fna3d";
-+  version = "24.11";
-+
-+  src = fetchFromGitHub {
-+    owner = "FNA-XNA";
-+    repo = "FNA3D";
-+    rev = version;
-+    fetchSubmodules = true;
-+    hash = "sha256-NTVaPY39acSRibGQjLuh5ZBGC1Zep/rybVcOU0WrNIw=";
-+  };
-+
-+  buildInputs = [ SDL2 ];
-+  nativeBuildInputs = [ cmake ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm755 libFNA3D.so $out/lib/libFNA3D.so
-+    ln -s libFNA3D.so $out/lib/libFNA3D.so.0
-+    ln -s libFNA3D.so $out/lib/libFNA3D.so.0.${version}
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Accuracy-focused XNA4 reimplementation for open platforms";
-+    homepage = "https://fna-xna.github.io/";
-+    license = lib.licenses.mspl;
-+    platforms = lib.platforms.linux;
-+    mainProgram = pname;
-+    maintainers = with lib.maintainers; [ mrtnvgr ];
-+  };
-+}
+Changelog: https://github.com/frenck/python-vehicle/releases/tag/v2.2.0
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266201
+base-commit: 4a5b222dfb9000d6b64dc9f24bf10bab4fd81cda

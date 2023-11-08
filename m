@@ -1,27 +1,27 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mpvScripts: Add `buildLua` helper
-Date: Wed, 08 Nov 2023 14:28:59 +0000
-Message-ID: <265676.rc1386709179@nixpkgs.nixlore.dev>
-In-Reply-To: <265676.patch.54d250735ad3@nixpkgs.nixlore.dev>
-References: <265676@nixpkgs.nixlore.dev> <265676.patch.54d250735ad3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pdm: 2.10.0 -> 2.10.1; fix #265883
+Date: Wed, 08 Nov 2023 14:40:38 +0000
+Message-ID: <266016.rc1386728122@nixpkgs.nixlore.dev>
+In-Reply-To: <266016.rc1385605891@nixpkgs.nixlore.dev>
+References: <266016@nixpkgs.nixlore.dev> <266016.rc1385605891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265676#discussion_r1386709179
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266016#discussion_r1386728122
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mpv/scripts/occivink.nix b/pkgs/applications/video/mpv/scripts/occivink.nix
-> @@ -1,14 +1,17 @@
+> diff --git a/pkgs/tools/package-management/pdm/default.nix b/pkgs/tools/package-management/pdm/default.nix
+> @@ -31,15 +33,23 @@ in
 > [...]
 >  
->  let
-> -  script = { n, ... }@p:
-> -    stdenvNoCC.mkDerivation (lib.attrsets.recursiveUpdate {
-> -      pname = "mpv_${n}";
-> -      passthru.scriptName = "${n}.lua";
-> -
-> +  camelToKebab = let
+> +  # if we use `copy2` to copy files with permission,
+> +  # we will not be able to write to them because of the read-only nix store
+> +  # https://github.com/NixOS/nixpkgs/issues/265883
+> +  postPatch = ''
+> +    substituteInPlace src/pdm/cli/templates/__init__.py \
+> +      --replace "shutil.copy2" "shutil.copyfile"
+> +  '';
 
-i find it slight overkill to have this function for single-use here. but maybe it could be moved to lib/strings.nix
+reported in https://github.com/pdm-project/pdm/issues/2385

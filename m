@@ -1,43 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/51] snpguest: 0.8.0 -> 0.8.3
-Date: Wed, 08 Nov 2023 10:31:31 +0000
-Message-ID: <266241.patch.c81bea025a33@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/51] vencord: 1.11.4 -> 1.11.5
+Date: Wed, 08 Nov 2023 10:31:32 +0000
+Message-ID: <266241.patch.5692c291e1ab@nixpkgs.nixlore.dev>
 In-Reply-To: <266241@nixpkgs.nixlore.dev>
 References: <266241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266241/commits/c81bea025a337f6dc51f404bba426b3c859ae369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266241/commits/5692c291e1ab6304c6b02f7fd27e15e62c7d4795
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sn/snpguest/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ve/vencord/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/sn/snpguest/package.nix b/pkgs/by-name/sn/snpguest/package.nix
-index f454bd7c516a..05402129249b 100644
---- a/pkgs/by-name/sn/snpguest/package.nix
-+++ b/pkgs/by-name/sn/snpguest/package.nix
-@@ -9,17 +9,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "snpguest";
--  version = "0.8.0";
-+  version = "0.8.3";
+diff --git a/pkgs/by-name/ve/vencord/package.nix b/pkgs/by-name/ve/vencord/package.nix
+index 2b06481bb7d2..628247ff043b 100644
+--- a/pkgs/by-name/ve/vencord/package.nix
++++ b/pkgs/by-name/ve/vencord/package.nix
+@@ -14,19 +14,19 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "vencord";
+-  version = "1.11.4";
++  version = "1.11.5";
  
    src = fetchFromGitHub {
-     owner = "virtee";
-     repo = "snpguest";
-     tag = "v${version}";
--    hash = "sha256-NqessN2yo7H17zWsnnI1oNIRG5Z1Wxi8oTWETP9DHpk=";
-+    hash = "sha256-Fu8A3n1vzA8y5ccyo785udOTTqumLQWCOy0RL/mQ/us=";
+     owner = "Vendicated";
+     repo = "Vencord";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-7bFn3+mpiXC4+PGhoJ10QN1oBjj7zS5U2MJf8cJm114=";
++    hash = "sha256-hdlFL95DFVeUs08/wg6EA5CfV6KeUGaS9kcLGRMyNgY=";
    };
  
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-r0F/nTT0YTrkknI2wATvBnRxVyXT1mTM8Qt0rOgg8VM=";
-+  cargoHash = "sha256-6AXpdm4Ge8j8w74YGEQYpj6r8gKp+Bim/6xA2WLjSC0=";
+   pnpmDeps = pnpm_9.fetchDeps {
+     inherit (finalAttrs) pname src;
  
-   nativeBuildInputs = [ pkg-config ];
+-    hash = "sha256-ZUwtNtOmxjhOBpYB7vuytunGBRSuVxdlQsceRmeyhhI=";
++    hash = "sha256-0afgeJkK0OQWoqF0b8pHPMsiTKox84YmwBhtNWGyVAg=";
+   };
  
+   nativeBuildInputs = [
+@@ -39,12 +39,12 @@ stdenv.mkDerivation (finalAttrs: {
+     ESBUILD_BINARY_PATH = lib.getExe (
+       esbuild.overrideAttrs (
+         final: _: {
+-          version = "0.15.18";
++          version = "0.25.0";
+           src = fetchFromGitHub {
+             owner = "evanw";
+             repo = "esbuild";
+             rev = "v${final.version}";
+-            hash = "sha256-b9R1ML+pgRg9j2yrkQmBulPuLHYLUQvW+WTyR/Cq6zE=";
++            hash = "sha256-L9jm94Epb22hYsU3hoq1lZXb5aFVD4FC4x2qNt0DljA=";
+           };
+           vendorHash = "sha256-+BfxCyg0KkDQpHt/wycy/8CTG6YBA/VJvJFhhzUnSiQ=";
+         }

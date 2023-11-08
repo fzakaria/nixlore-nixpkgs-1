@@ -1,26 +1,44 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "aldoborrero" <aldoborrero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wyoming-faster-whisper fix CUDA devices not being detected.
-Date: Wed, 08 Nov 2023 11:39:25 +0000
-Message-ID: <266167.rc1386485220@nixpkgs.nixlore.dev>
-In-Reply-To: <266167.rc1385882966@nixpkgs.nixlore.dev>
-References: <266167@nixpkgs.nixlore.dev> <266167.rc1385882966@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fix: solve changed commit tag in upstream for version 0.4.1
+Date: Wed, 08 Nov 2023 11:39:39 +0000
+Message-ID: <266248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266167#discussion_r1386485220
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266248
+X-GitHub-Login: aldoborrero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/wyoming/faster-whisper.nix b/nixos/modules/services/audio/wyoming/faster-whisper.nix
-> @@ -160,7 +161,6 @@ in
->            DevicePolicy = "closed";
->            LockPersonality = true;
->            MemoryDenyWriteExecute = true;
-> -          PrivateDevices = true;
+## Description of changes
 
-The `PrivateDevices` option populates `/dev` with only dummy devices.
+Closes #266166
 
-Then `DeviceAllow` comes in, and I think it mounts the mentioned devices through into that private `/dev` environment.
+Also, [notified him of the following issue](https://github.com/fuyufjh/heygpt/issues/14) to avoid future similar situations :)
 
-Ideally no sandboxing would be removed, expect that which is required for CUDA, and then conditionally on CUDA usage.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266248
+base-commit: 65b0fd2beec78a192e0dc79ddbfb903165cb8d99

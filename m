@@ -1,42 +1,79 @@
-From: "hexchen" <hexchen@users.noreply.github.com>
+From: "hexchen" <hexchen@lilwit.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.ionoscloud: init at 6.1.8
-Date: Wed, 08 Nov 2023 12:55:21 +0000
-Message-ID: <266263@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.ionoscloud: init at 6.1.8
+Date: Wed, 08 Nov 2023 12:55:22 +0000
+Message-ID: <266263.patch.0590b13a4de1@nixpkgs.nixlore.dev>
+In-Reply-To: <266263@nixpkgs.nixlore.dev>
+References: <266263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266263/commits/0590b13a4de18d0c951c62faca365db47b7247db
 X-GitHub-Login: hexchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Added the ionoscloud python SDK.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266263
-base-commit: edbaace5a0a4c585f358c195b7fea420cd4aeb0d
+ .../python-modules/ionoscloud/default.nix     | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ionoscloud/default.nix
+
+diff --git a/pkgs/development/python-modules/ionoscloud/default.nix b/pkgs/development/python-modules/ionoscloud/default.nix
+new file mode 100644
+index 000000000000..2d98144e90a8
+--- /dev/null
++++ b/pkgs/development/python-modules/ionoscloud/default.nix
+@@ -0,0 +1,40 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, setuptools
++, urllib3
++, six
++, certifi
++, python-dateutil
++, asn1crypto
++}:
++
++buildPythonPackage rec {
++  pname = "ionoscloud";
++  version = "6.1.8";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash= "sha256-QQNDqKZ+X+w5vHFXr793QqRjShNBZ182DyD3fUUxqkc=";
++  };
++
++  nativeBuildInputs = [ setuptools ];
++
++  propagatedBuildInputs = [ urllib3 six certifi python-dateutil asn1crypto ];
++
++  # upstream only has codecoverage tests, but no actual tests to go with them
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "ionoscloud"
++  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/ionos-cloud/sdk-python";
++    description = "Python API client for ionoscloud";
++    changelog = "https://github.com/ionos-cloud/sdk-python/blob/v${version}/docs/CHANGELOG.md";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ hexchen ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ad4748773e0a..6ae2b291f422 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5428,6 +5428,8 @@ self: super: with self; {
+ 
+   ionhash = callPackage ../development/python-modules/ionhash { };
+ 
++  ionoscloud = callPackage ../development/python-modules/ionoscloud { };
++
+   iopath = callPackage ../development/python-modules/iopath { };
+ 
+   iotawattpy = callPackage ../development/python-modules/iotawattpy { };

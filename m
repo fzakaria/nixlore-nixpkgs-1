@@ -1,48 +1,69 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Rob" <86313040+robert-manchester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.amazon-ion: 0.10.0 -> 0.11.1; fix build
-Date: Wed, 08 Nov 2023 11:58:32 +0000
-Message-ID: <266252@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.amazon-ion: 0.10.0 -> 0.11.1; fix build
+Date: Wed, 08 Nov 2023 11:58:33 +0000
+Message-ID: <266252.patch.8647cd550b86@nixpkgs.nixlore.dev>
+In-Reply-To: <266252@nixpkgs.nixlore.dev>
+References: <266252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266252/commits/8647cd550b86ea655f7d7b8f13d82d6a94ceffa0
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://hydra.nixos.org/build/239032520
-
-https://github.com/amazon-ion/ion-python/releases/tag/v0.11.1
-
 add dependencies needed for check and install
-
-verified modules needed in `$out/lib/**/*.py` and not just in checkPhase
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266252
-base-commit: eb2f8aa686fe22faf939f3ef158f9062f908e6e2
+ .../python-modules/amazon-ion/default.nix       | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/amazon-ion/default.nix b/pkgs/development/python-modules/amazon-ion/default.nix
+index 0a2479dd38f4..fadd9a2976c1 100644
+--- a/pkgs/development/python-modules/amazon-ion/default.nix
++++ b/pkgs/development/python-modules/amazon-ion/default.nix
+@@ -1,15 +1,14 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
+-, jsonconversion
+-, six
+ , pytestCheckHook
+ , pythonOlder
++, python3Packages
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "amazon-ion";
+-  version = "0.10.0";
++  version = "0.11.1";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+@@ -20,7 +19,7 @@ buildPythonPackage rec {
+     repo = "ion-python";
+     rev = "refs/tags/v${version}";
+     fetchSubmodules = true;
+-    hash = "sha256-pCm3jd/dVqO/uIvT5N/w5yoUWU6ni62Pl2A862e+qSk=";
++    hash = "sha256-YUShPcD0KSayhn52jn2qUzjyAH2M1glFKCrd/faztGY=";
+   };
+ 
+   postPatch = ''
+@@ -28,9 +27,17 @@ buildPythonPackage rec {
+       --replace "'pytest-runner'," ""
+   '';
+ 
+-  propagatedBuildInputs = [
++  propagatedBuildInputs = with python3Packages; [
++    cbor
++    cbor2
++    docopt
+     jsonconversion
++    protobuf
++    python-rapidjson
++    simplejson
+     six
++    tabulate
++    ujson
+   ];
+ 
+   nativeCheckInputs = [

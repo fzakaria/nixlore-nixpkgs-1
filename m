@@ -1,17 +1,25 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] gcc: fix build Darwin builds on staging-next
-Date: Wed, 08 Nov 2023 06:21:48 +0000
-Message-ID: <265935.c1801163639@nixpkgs.nixlore.dev>
-In-Reply-To: <265935@nixpkgs.nixlore.dev>
-References: <265935@nixpkgs.nixlore.dev>
+Date: Wed, 08 Nov 2023 06:24:54 +0000
+Message-ID: <265935.rc1386051089@nixpkgs.nixlore.dev>
+In-Reply-To: <265935.rc1386028550@nixpkgs.nixlore.dev>
+References: <265935@nixpkgs.nixlore.dev> <265935.rc1386028550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265935#issuecomment-1801163639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265935#discussion_r1386051089
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I still don't understand why that was deleted if this emergency PR is just trying to fix Darwin.
+> diff --git a/pkgs/development/compilers/gcc/patches/default.nix b/pkgs/development/compilers/gcc/patches/default.nix
+> @@ -284,6 +298,11 @@ in
+>    })
+>  ]
+>  
+> +# The clang-based assembler used in darwin.cctools-llvm (LLVM >11) does not support piping input.
+> +# Fortunately, it does not exhibit the problem GCC has with the cctools assembler.
+> +# This patch can be dropped should darwin.cctools-llvm ever implement support.
+> +++ optional (!atLeast7 && hostPlatform.isDarwin && lib.versionAtLeast (lib.getVersion stdenv.cc) "12") ./4.9/darwin-clang-as.patch
 
-It wasn’t deleted. It was moved. If I added the condition for clang 16 after the existing one, `NIX_CFLAGS_COMPILE` wouldn’t have `-Wno-unused-command-line-argument` when building gfortran7 on a clang 16 platform like Darwin.
+It should apply to GCC 6, so I’ll move it to the correct section.

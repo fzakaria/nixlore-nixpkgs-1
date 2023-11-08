@@ -1,30 +1,17 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "Avimitin" <Avimitin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_spectmorph_0.5.2_=E2=86=92_0.6.1?=
-Date: Wed, 08 Nov 2023 18:34:45 +0000
-Message-ID: <266316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wal-lang: init at rev 06498c3f5341ce687a37ad52647f300b72dff52a
+Date: Wed, 08 Nov 2023 18:37:17 +0000
+Message-ID: <266305.c1802442475@nixpkgs.nixlore.dev>
+In-Reply-To: <266305@nixpkgs.nixlore.dev>
+References: <266305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266316
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266305#issuecomment-1802442475
+X-GitHub-Login: Avimitin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: spectmorph
-- Latest released version: 0.6.1
-- Current version on the unstable channel: 0.5.2
-- Current version on the stable/release channel: 0.5.2
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+> would it be possible to use a stable release with the dependency updates backported?
 
-**Notify maintainers**
-
-@magnetophon
-
-https://github.com/swesterfeld/spectmorph/releases/tag/0.6.1
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/266316
+Umm that means we have to maintain a patch for this. Using latest commit will be more convenient. But actually it is stable enough, maybe I should go to upstream and ask them to release a new version.

@@ -1,37 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "rwaweber" <rwaweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] gpgme: 1.22.0 -> 1.23.0
-Date: Wed, 08 Nov 2023 03:10:31 +0000
-Message-ID: <266176.patch.224b3bd05de8@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] Merge staging-next into staging
+Date: Wed, 08 Nov 2023 03:10:32 +0000
+Message-ID: <266176.patch.9bd06023ba64@nixpkgs.nixlore.dev>
 In-Reply-To: <266176@nixpkgs.nixlore.dev>
 References: <266176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266176/commits/224b3bd05de82a4f270e2c0e3c3dc2f51d9449db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266176/commits/9bd06023ba64103b4c9332b75c8d8fa1b8dd3c7d
 X-GitHub-Login: rwaweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://dev.gnupg.org/T6774
----
- pkgs/development/libraries/gpgme/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/gpgme/default.nix b/pkgs/development/libraries/gpgme/default.nix
-index b223f249f83c..0a473c95bed8 100644
---- a/pkgs/development/libraries/gpgme/default.nix
-+++ b/pkgs/development/libraries/gpgme/default.nix
-@@ -26,11 +26,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "gpgme";
--  version = "1.22.0";
-+  version = "1.23.0";
- 
-   src = fetchurl {
-     url = "mirror://gnupg/gpgme/${pname}-${version}.tar.bz2";
--    hash = "sha256-lVHjcIGtO96BAYoNJPJFw/ggaZBUlZj7Mal6aDgKe3E=";
-+    hash = "sha256-BD4u/hi0rSK5bUNN3nY/vtMs+NbCINxp3w0P+53Gb8Y=";
-   };
- 
-   patches = [
+[nixlore: commit 9bd06023ba64103b4c9332b75c8d8fa1b8dd3c7d is a merge and has no patch of its own.]

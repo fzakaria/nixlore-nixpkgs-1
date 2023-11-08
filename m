@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "Avimitin" <Avimitin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.{crypton,SHA}: disable tests on aarch32
-Date: Wed, 08 Nov 2023 19:00:31 +0000
-Message-ID: <266213.closed.1699470031@nixpkgs.nixlore.dev>
-In-Reply-To: <266213@nixpkgs.nixlore.dev>
-References: <266213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wal-lang: init at rev 06498c3f5341ce687a37ad52647f300b72dff52a
+Date: Wed, 08 Nov 2023 19:01:24 +0000
+Message-ID: <266305.c1802480323@nixpkgs.nixlore.dev>
+In-Reply-To: <266305@nixpkgs.nixlore.dev>
+References: <266305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266213
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266305#issuecomment-1802480323
+X-GitHub-Login: Avimitin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed the PR for now. I will try to argue with upstream to get new release. And thanks for your review and suggestions! :)

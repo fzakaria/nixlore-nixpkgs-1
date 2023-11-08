@@ -1,15 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: heygpt 0.4.1
-Date: Wed, 08 Nov 2023 10:21:38 +0000
-Message-ID: <266166.c1801547190@nixpkgs.nixlore.dev>
-In-Reply-To: <266166@nixpkgs.nixlore.dev>
-References: <266166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openbrf: fix build
+Date: Wed, 08 Nov 2023 10:24:58 +0000
+Message-ID: <266190.c1801555687@nixpkgs.nixlore.dev>
+In-Reply-To: <266190@nixpkgs.nixlore.dev>
+References: <266190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266166#issuecomment-1801547190
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266190#issuecomment-1801555687
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-before switching to the more obscure commit ids, I would ask upstream not to do this anymore
+Result of `nixpkgs-review pr 266190` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- openbrf

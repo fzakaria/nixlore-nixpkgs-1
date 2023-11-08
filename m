@@ -1,44 +1,89 @@
-From: "mattmelling" <mattmelling@users.noreply.github.com>
+From: "Matt Melling" <mattmelling@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wsjtx: unvendor hamlib
-Date: Wed, 08 Nov 2023 23:55:18 +0000
-Message-ID: <266355@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wsjtx: unvendor hamlib
+Date: Wed, 08 Nov 2023 23:55:19 +0000
+Message-ID: <266355.patch.d6d417833184@nixpkgs.nixlore.dev>
+In-Reply-To: <266355@nixpkgs.nixlore.dev>
+References: <266355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266355/commits/d6d4178331847e67f740566b75748bd00b1936b9
 X-GitHub-Login: mattmelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Switch to building from upstream repo rather than "super" tarball containing a hamlib distribution.
-
-During investigation of #265747, #265897, learned from wstjx-devel mailing list that there is no longer a need to build wsjtx using the vendored hamlib, and a number of other distributions are building against their native hamlib packages. This change simplifies the build for wsjtx.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266355
-base-commit: 2824b718a13926bdf0205d39d3f69eef078ec4eb
+ pkgs/applications/radio/wsjtx/default.nix | 26 +++++++++--------------
+ pkgs/applications/radio/wsjtx/super.patch | 12 -----------
+ 2 files changed, 10 insertions(+), 28 deletions(-)
+ delete mode 100644 pkgs/applications/radio/wsjtx/super.patch
+
+diff --git a/pkgs/applications/radio/wsjtx/default.nix b/pkgs/applications/radio/wsjtx/default.nix
+index 00cc0eaca129..2de64faf2f4f 100644
+--- a/pkgs/applications/radio/wsjtx/default.nix
++++ b/pkgs/applications/radio/wsjtx/default.nix
+@@ -1,27 +1,22 @@
+-{ lib, stdenv, fetchurl, asciidoc, asciidoctor, autoconf, automake, cmake,
+-  docbook_xsl, fftw, fftwFloat, gfortran, libtool, libusb1, qtbase,
++{ lib, stdenv, fetchgit, asciidoc, asciidoctor, cmake, pkg-config,
++  fftw, fftwFloat, gfortran, hamlib_4, libtool, libusb1, qtbase,
+   qtmultimedia, qtserialport, qttools, boost, texinfo, wrapQtAppsHook }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "wsjtx";
+   version = "2.6.1";
+ 
+-  # This is a "superbuild" tarball containing both wsjtx and a hamlib fork
+-  src = fetchurl {
+-    url = "https://sourceforge.net/projects/wsjt/files/wsjtx-${version}/wsjtx-${version}.tgz";
+-    sha256 = "sha256-YNDiy0WkmmrVhbCQiCGp/yw6wlZNYQQmIP82wt3Mdl8=";
++  src = fetchgit {
++    url = "http://git.code.sf.net/p/wsjt/wsjtx";
++    rev = "wsjtx-${version}";
++    hash = "sha256-fELx3B9JqCCL5vaIHab3of5ah9qdu5lemqjUnvY5DdM=";
+   };
+ 
+-  # Hamlib builds with autotools, wsjtx builds with cmake
+-  # Omitting pkg-config because it causes issues locating the built hamlib
+   nativeBuildInputs = [
+-    asciidoc asciidoctor autoconf automake cmake docbook_xsl gfortran libtool
+-    qttools texinfo wrapQtAppsHook
++    asciidoc asciidoctor cmake gfortran libtool
++    pkg-config qttools texinfo wrapQtAppsHook
+   ];
+-  buildInputs = [ fftw fftwFloat libusb1 qtbase qtmultimedia qtserialport boost ];
+-
+-  # Remove Git dependency from superbuild since sources are included
+-  patches = [ ./super.patch ];
++  buildInputs = [ fftw fftwFloat hamlib_4 libusb1 qtbase qtmultimedia qtserialport boost ];
+ 
+   meta = with lib; {
+     description = "Weak-signal digital communication modes for amateur radio";
+@@ -33,8 +28,7 @@ stdenv.mkDerivation rec {
+       contacts under extreme weak-signal conditions.
+     '';
+     homepage = "https://physics.princeton.edu/pulsar/k1jt/wsjtx.html";
+-    # Older licenses are for the statically-linked hamlib
+-    license = with licenses; [ gpl3Plus gpl2Plus lgpl21Plus ];
++    license = with licenses; [ gpl3Plus ];
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ lasandell numinit ];
+   };
+diff --git a/pkgs/applications/radio/wsjtx/super.patch b/pkgs/applications/radio/wsjtx/super.patch
+deleted file mode 100644
+index 2d72fcddf0dc..000000000000
+--- a/pkgs/applications/radio/wsjtx/super.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+-diff --git a/CMakeLists.txt b/CMakeLists.txt
+-index 84fa38a..87e31bb 100644
+---- a/CMakeLists.txt
+-+++ b/CMakeLists.txt
+-@@ -24,7 +24,6 @@ source tarball." )
+- #
+- # Find_library (USB_LIBRARY NAMES libusb.a usb)
+- Find_program (PATCH_EXECUTABLE patch REQUIRED)
+--Find_package (Git REQUIRED)
+- 
+- #
+- # extra C flags to minimize hamlib excutable sizes

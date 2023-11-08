@@ -1,17 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_20: 1.20.10 -> 1.20.11
-Date: Wed, 08 Nov 2023 19:55:43 +0000
-Message-ID: <266181.r1721165011@nixpkgs.nixlore.dev>
-In-Reply-To: <266181@nixpkgs.nixlore.dev>
-References: <266181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.flax: dependencies and tests check up
+Date: Wed, 08 Nov 2023 19:58:12 +0000
+Message-ID: <266239.rc1387136965@nixpkgs.nixlore.dev>
+In-Reply-To: <266239.rc1387029714@nixpkgs.nixlore.dev>
+References: <266239@nixpkgs.nixlore.dev> <266239.rc1387029714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266181#pullrequestreview-1721165011
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266239#discussion_r1387136965
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/flax/default.nix b/pkgs/development/python-modules/flax/default.nix
+> @@ -37,24 +40,27 @@ buildPythonPackage rec {
+> [...]
+> -    matplotlib
+>      msgpack
+>      numpy
+>      optax
+> +    pyyaml
+>      rich
+>      tensorstore
+> +    typing-extensions
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+I added them because they were mentioned in the `pryproject.toml`.
+They might not be necessary for the test suite to complete without error but they might be required for certain usage of `flax`.
+
+Actually, I don't know what is the recommended approach for packaging python libraries in nixpkgs:
+- Trusting the upstream dependency list and including as many of the said-to-be required packages to the derivation;
+- or having the `propagatedBuildInputs` be as limited as possible (so that the package builds fine and the tests succeed).
+
+@K900 @dotlambda @SuperSandro2000 what do you think about that ?

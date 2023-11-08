@@ -1,19 +1,32 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skalibs: fix cross
-Date: Wed, 08 Nov 2023 15:02:53 +0000
-Message-ID: <266253.r1720581140@nixpkgs.nixlore.dev>
-In-Reply-To: <266253@nixpkgs.nixlore.dev>
-References: <266253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.htmllistparse: init at 0.6.1
+Date: Wed, 08 Nov 2023 15:03:00 +0000
+Message-ID: <266267.rc1386766789@nixpkgs.nixlore.dev>
+In-Reply-To: <266267.patch.d0ca316cd522@nixpkgs.nixlore.dev>
+References: <266267@nixpkgs.nixlore.dev> <266267.patch.d0ca316cd522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266253#pullrequestreview-1720581140
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266267#discussion_r1386766789
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/htmllistparse/default.nix b/pkgs/development/python-modules/htmllistparse/default.nix
+> @@ -0,0 +1,20 @@
+> [...]
+> +
+> +  propagatedBuildInputs = [ beautifulsoup4 html5lib requests fusepy ];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/gumblex/htmllisting-parser";
+> +    description = "Python parser for Apache/nginx-style HTML directory listing";
+> +    license = [ licenses.mit ] ;
+> +    maintainers = with maintainers; [ hexchen ];
 
-LGTM with a squash as long as OfBorg ends up being happy.
+```suggestion
+    maintainers = with maintainers; [ hexchen ];
+    mainProgram = "htmllistparse";
+```
 
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+The package should list the main program because the old behaviour of assuming the pname and mainProgram is the same is deprecated.

@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlandPlugins.hy3: init at 0.32.0
-Date: Wed, 08 Nov 2023 10:27:44 +0000
-Message-ID: <265288.c1801563096@nixpkgs.nixlore.dev>
-In-Reply-To: <265288@nixpkgs.nixlore.dev>
-References: <265288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] google-compute-image: support NVMe and UEFI
+Date: Wed, 08 Nov 2023 11:00:50 +0000
+Message-ID: <265481.rc1386443518@nixpkgs.nixlore.dev>
+In-Reply-To: <265481.patch.329a9ccef6f5@nixpkgs.nixlore.dev>
+References: <265481@nixpkgs.nixlore.dev> <265481.patch.329a9ccef6f5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265288#issuecomment-1801563096
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265481#discussion_r1386443518
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/virtualisation/google-compute-image.nix b/nixos/modules/virtualisation/google-compute-image.nix
+> @@ -44,10 +44,24 @@ in
+> [...]
+> +
+> +    virtualisation.googleComputeImage.efi = mkOption {
+> +      type = types.bool;
+> +      default = false;
+> +      description = lib.mdDoc ''
+> +        Whether to use EFI booting.
+> +      '';
+> +    };
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2892
+Can be replaced with `mkEnableOption` instead.

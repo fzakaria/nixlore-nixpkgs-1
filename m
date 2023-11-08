@@ -1,36 +1,25 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mmv: fix build with clang 16
-Date: Wed, 08 Nov 2023 08:40:05 +0000
-Message-ID: <266222.patch.4a11f504dcf4@nixpkgs.nixlore.dev>
-In-Reply-To: <266222@nixpkgs.nixlore.dev>
-References: <266222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-modules/generic-builder.nix: work around libc++abi issue
+Date: Wed, 08 Nov 2023 08:42:28 +0000
+Message-ID: <266172.c1801332492@nixpkgs.nixlore.dev>
+In-Reply-To: <266172@nixpkgs.nixlore.dev>
+References: <266172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266222/commits/4a11f504dcf4c025f828d15513362c98c39b4e0c
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266172#issuecomment-1801332492
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/mmv/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+> I tried an approach that modified haskell-modules/generic-builder.nix, but that’s not really the right place, and it resulted in tons of rebuilds
 
-diff --git a/pkgs/tools/misc/mmv/default.nix b/pkgs/tools/misc/mmv/default.nix
-index b396de5002d9..c8ce33207787 100644
---- a/pkgs/tools/misc/mmv/default.nix
-+++ b/pkgs/tools/misc/mmv/default.nix
-@@ -20,6 +20,13 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ gengetopt m4 git gnupg perl autoconf automake help2man pkg-config ];
-   buildInputs = [ boehmgc ];
- 
-+  env = lib.optionalAttrs stdenv.cc.isClang {
-+    NIX_CFLAGS_COMPILE = toString [
-+      "-Wno-error=implicit-function-declaration"
-+      "-Wno-error=implicit-int"
-+    ];
-+  };
-+
-   meta = {
-     homepage = "https://github.com/rrthomas/mmv";
-     description = "Utility for wildcard renaming, copying, etc";
+I haven't been following these clang changes.  Could you be more specific about where would be the right place to make these fixes?
+
+For instance, if you don't fix `haskell-modules/generic-builder.nix`, will there be lots of downstream breakages in end-user's Haskell projects?
+
+> Once cc-wrapper is fixed so clang includes libc++abi automatically even when it’s invoked as just clang, these commits can be reverted.
+
+Is there an issue/PR  you could link to in the code that made it easier to track when this happens?  (Maybe it is https://github.com/NixOS/nixpkgs/issues/166205?)
+
+Also, if these commits are meant to just all be reverted soon, it might make it easier for us if all of the changes in this PR were included in a single commit.

@@ -1,21 +1,29 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teller: fix build
-Date: Wed, 08 Nov 2023 09:26:15 +0000
-Message-ID: <266224.c1801400734@nixpkgs.nixlore.dev>
-In-Reply-To: <266224@nixpkgs.nixlore.dev>
-References: <266224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zam-plugins: 4.1 -> 4.2
+Date: Wed, 08 Nov 2023 09:35:09 +0000
+Message-ID: <266058.r1719810148@nixpkgs.nixlore.dev>
+In-Reply-To: <266058@nixpkgs.nixlore.dev>
+References: <266058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266224#issuecomment-1801400734
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266058#pullrequestreview-1719810148
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > never saw that failure -- just fixed the one listed in the hydra log, which was reproducible on my machine (x64 linux) https://hydra.nixos.org/log/zbm3v2yyvdkzl9gyaqdb6hcggzwsh6a7-teller-1.5.6.drv
-> 
-> my is also x86_64-linux, let me try using your commit instead of a merge
+Approved.
 
-@robert-manchester you commit indeed builds ,but merge fails ( i tried two times with same error )
+Result of `nixpkgs-review pr 266058` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-rebase on master, you should get same error
+  5 packages built:
+
+- easyeffects
+- easyeffects.debug
+- gnomeExtensions.easyeffects-preset-selector
+- pulseeffects-legacy
+- zam-plugins
+
+Builds and runs.
+
+Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>

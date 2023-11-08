@@ -1,27 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Bitwarden directory connector: init
-Date: Wed, 08 Nov 2023 09:19:02 +0000
-Message-ID: <265783.rc1386254334@nixpkgs.nixlore.dev>
-In-Reply-To: <265783.rc1386147639@nixpkgs.nixlore.dev>
-References: <265783@nixpkgs.nixlore.dev> <265783.rc1386147639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sshx: init at unstable-2023-11-04
+Date: Wed, 08 Nov 2023 09:24:37 +0000
+Message-ID: <265822.c1801398203@nixpkgs.nixlore.dev>
+In-Reply-To: <265822@nixpkgs.nixlore.dev>
+References: <265822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265783#discussion_r1386254334
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265822#issuecomment-1801398203
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bitwarden-directory-connector/package.nix b/pkgs/by-name/bi/bitwarden-directory-connector/package.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +    makeCacheWritable = true;
-> +    npmBuildScript = "build:cli:prod";
-> +
-> +    installPhase = ''
-> +      runHook preInstall
-> +      mkdir -p $out
-> +      cp -R {build-cli,node_modules} $out
-> +      runHook postInstall
+> And regarding the pr in general you should rebase it so it only contains one commit:
 
-Yeah I can send an example later. You can also grep nixpkgs for `wrapProgram.+node` to find some examples.
+Squashed now. Thanks for the info!

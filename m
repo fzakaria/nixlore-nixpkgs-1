@@ -1,31 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "znaniye" <znaniye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] worker: adopt and refactor
-Date: Wed, 08 Nov 2023 15:25:41 +0000
-Message-ID: <266279.rc1386799831@nixpkgs.nixlore.dev>
-In-Reply-To: <266279.rc1386770271@nixpkgs.nixlore.dev>
-References: <266279@nixpkgs.nixlore.dev> <266279.rc1386770271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] odin: dev-2023-08 -> dev-2023-11
+Date: Wed, 08 Nov 2023 15:26:53 +0000
+Message-ID: <266265.c1802119022@nixpkgs.nixlore.dev>
+In-Reply-To: <266265@nixpkgs.nixlore.dev>
+References: <266265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266279#discussion_r1386799831
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266265#issuecomment-1802119022
+X-GitHub-Login: znaniye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wo/worker/package.nix b/pkgs/by-name/wo/worker/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +      files easy with full keyboard control, also assisting in finding files and
-> +      directories by using history of accessed directories, live filtering, and
-> +      access to commands by using the keyboard.
-> +    '';
-> +    license = with lib.licenses; [ gpl2Plus ];
-> +    mainProgram = "worker";
-> +    maintainers = with lib.maintainers; [ AndersonTorres ];
-> +    inherit (libX11.meta) platforms;
+> Please fix your commits.
+> 
+> Each package bump should go to a different commit. Also, the commit messages of each commit should follow our [commit conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions).
 
-According to the docs, meta.platforms is read by Hydra:
-
->  The list of Nix platform types on which the package is supported. Hydra builds packages according to the platform specified. If no platform is specified, the package does not have prebuilt binaries.
-
-And I prefer to "copy" the meta.platforms of an important dependency instead of a "hardcoded" value.
+ols should be updated simultaneously as it is updated in tandem with the odin compiler, that's why i put the two files changes in the same commit, in the last version of Odin Sandro accepted a PR like mine (https://github.com/NixOS/nixpkgs/pull/242632), but do you want me to change it anyway? no problem too

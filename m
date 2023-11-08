@@ -1,24 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "tu-maurice" <tu-maurice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] `lib.fileset.maybeMissing`: init
-Date: Wed, 08 Nov 2023 21:08:08 +0000
-Message-ID: <265964.c1802676935@nixpkgs.nixlore.dev>
-In-Reply-To: <265964@nixpkgs.nixlore.dev>
-References: <265964@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_23.11_=E2=80=94_Zero_Hydra_Failures?=
+Date: Wed, 08 Nov 2023 21:18:32 +0000
+Message-ID: <265948.c1802695765@nixpkgs.nixlore.dev>
+In-Reply-To: <265948@nixpkgs.nixlore.dev>
+References: <265948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265964#issuecomment-1802676935
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265948#issuecomment-1802695765
+X-GitHub-Login: tu-maurice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This particular use case I also encountered while working on the original WIP, and @alyssais being one of the first users and immediately running into it too gives me the feeling we should support this. The alternative without this function is too verbose:
+@Artturin I'm in the list of maintainers in like 6 packages. I don't remember getting an invite. :shrug: 
 
-```nix
-unions (lib.optional (builtins.pathExists ./generated.o) ./generated.o))
-
-# With this PR:
-maybeMissing ./generated.o
-```
-
-Even just the fact that the path needs to be repeated will make anybody needing this want to write a function for it! I think `lib.fileset` should be a batteries-included library that just lets you do what you need to do, without having to create extra functions or write boilerplate.
+@amjoseph-nixpkgs That works for me :+1:

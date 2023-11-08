@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skalibs: fix cross
-Date: Wed, 08 Nov 2023 12:59:03 +0000
-Message-ID: <266253.c1801845669@nixpkgs.nixlore.dev>
-In-Reply-To: <266253@nixpkgs.nixlore.dev>
-References: <266253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vaultwarden: add missing dependency
+Date: Wed, 08 Nov 2023 13:05:11 +0000
+Message-ID: <266243.merged.1699448711@nixpkgs.nixlore.dev>
+In-Reply-To: <266243@nixpkgs.nixlore.dev>
+References: <266243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266253#issuecomment-1801845669
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266243
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@OfBorg build pkgsCross.riscv64.skalibs
+Merged into master as 5ec71b646aa68bb0a0568ddd4599f4722b839664.

@@ -1,67 +1,44 @@
-From: "Christian Theune" <ct@flyingcircus.io>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rocksdb: try building the db_bench utility
-Date: Wed, 08 Nov 2023 07:44:44 +0000
-Message-ID: <266211.patch.a5633bf26c5c@nixpkgs.nixlore.dev>
-In-Reply-To: <266211@nixpkgs.nixlore.dev>
-References: <266211@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] squawk: 0.24.1 -> 0.24.2
+Date: Wed, 08 Nov 2023 07:44:54 +0000
+Message-ID: <266212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266211/commits/a5633bf26c5c0a7153cdf7bda119867d219ecc0e
-X-GitHub-Login: ctheune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266212
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This isn't finished:
+Diff: https://github.com/sbdchd/squawk/compare/v0.24.1...v0.24.2
 
-1. make it optional
-2. fix the patchelf call properly
-3. get it working (it currently still misses the gflags library at
-   runtime)
+Changelog: https://github.com/sbdchd/squawk/blob/v0.24.2/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/rocksdb/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/libraries/rocksdb/default.nix b/pkgs/development/libraries/rocksdb/default.nix
-index e48c812b3912..cb29fb570da3 100644
---- a/pkgs/development/libraries/rocksdb/default.nix
-+++ b/pkgs/development/libraries/rocksdb/default.nix
-@@ -7,6 +7,7 @@
- , bzip2
- , lz4
- , snappy
-+, gflags
- , zlib
- , zstd
- , windows
-@@ -29,7 +30,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake ninja ];
- 
--  propagatedBuildInputs = [ bzip2 lz4 snappy zlib zstd ];
-+  propagatedBuildInputs = [ bzip2 lz4 snappy zlib zstd gflags ];
- 
-   buildInputs = lib.optional enableJemalloc jemalloc
-     ++ lib.optional stdenv.hostPlatform.isMinGW windows.mingw_w64_pthreads;
-@@ -54,7 +55,7 @@ stdenv.mkDerivation rec {
-     "-DPORTABLE=1"
-     "-DWITH_JEMALLOC=${if enableJemalloc then "1" else "0"}"
-     "-DWITH_JNI=0"
--    "-DWITH_BENCHMARK_TOOLS=0"
-+    "-DWITH_BENCHMARK_TOOLS=1"
-     "-DWITH_TESTS=1"
-     "-DWITH_TOOLS=0"
-     "-DWITH_CORE_TOOLS=1"
-@@ -76,10 +77,11 @@ stdenv.mkDerivation rec {
-   preInstall = ''
-     mkdir -p $tools/bin
-     cp tools/{ldb,sst_dump}${stdenv.hostPlatform.extensions.executable} $tools/bin/
-+    cp db_bench${stdenv.hostPlatform.extensions.executable} $tools/bin/
-   '' + lib.optionalString stdenv.isDarwin ''
-     ls -1 $tools/bin/* | xargs -I{} install_name_tool -change "@rpath/librocksdb.${lib.versions.major version}.dylib" $out/lib/librocksdb.dylib {}
-   '' + lib.optionalString (stdenv.isLinux && enableShared) ''
--    ls -1 $tools/bin/* | xargs -I{} patchelf --set-rpath $out/lib:${stdenv.cc.cc.lib}/lib {}
-+    ls -1 $tools/bin/* | xargs -I{} patchelf --set-rpath $out/lib:${stdenv.cc.cc.lib}/lib:${lib.makeLibraryPath [bzip2 lz4 snappy zlib zstd]} {}
-   '';
- 
-   # Old version doesn't ship the .pc file, new version puts wrong paths in there.
+GitHub: https://github.com/NixOS/nixpkgs/pull/266212
+base-commit: b09f87fb0d809cb02605900280a8e8ea3d666369

@@ -1,40 +1,69 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rl_json: init at 0.14
-Date: Wed, 08 Nov 2023 09:41:36 +0000
-Message-ID: <266231@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rl_json: init at 0.14
+Date: Wed, 08 Nov 2023 09:41:37 +0000
+Message-ID: <266231.patch.a748f5ceee4c@nixpkgs.nixlore.dev>
+In-Reply-To: <266231@nixpkgs.nixlore.dev>
+References: <266231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266231/commits/a748f5ceee4ca962712144cb58b0eaef2703c461
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266231
-base-commit: 7a1f927eea31dcc5f224557641a70724d3908c06
+ pkgs/by-name/rl/rl_json/package.nix | 44 +++++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/by-name/rl/rl_json/package.nix
+
+diff --git a/pkgs/by-name/rl/rl_json/package.nix b/pkgs/by-name/rl/rl_json/package.nix
+new file mode 100644
+index 000000000000..3a19df59d93a
+--- /dev/null
++++ b/pkgs/by-name/rl/rl_json/package.nix
+@@ -0,0 +1,44 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, autoreconfHook
++, tcl
++}:
++
++stdenv.mkDerivation rec {
++  pname = "rl_json";
++  version = "0.14";
++
++  src = fetchFromGitHub {
++    owner = "RubyLane";
++    repo = "rl_json";
++    rev = version;
++    hash = "sha256-7xjZQ8F8czrkr7p2Xg1xAZRCsDpiWXHXVxPhG0f9PNg=";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [
++    autoreconfHook
++    tcl.tclPackageHook
++  ];
++
++  configureFlags = [
++    "--with-tcl=${tcl}/lib"
++    "--libdir=${placeholder "out"}/lib"
++    "--includedir=${placeholder "out"}/include"
++    "--datarootdir=${placeholder "out"}/share"
++  ];
++
++  meta = {
++    homepage = "https://github.com/RubyLane/rl_json";
++    description = "Tcl extension for fast json manipulation";
++    license = lib.licenses.tcltk;
++    longDescription = ''
++      Extends Tcl with a json value type and a command to manipulate json values
++      directly. Similar in spirit to how the dict command manipulates dictionary
++      values, and comparable in speed.
++    '';
++    maintainers = with lib.maintainers; [ fgaz ];
++    platforms = lib.platforms.all;
++  };
++}

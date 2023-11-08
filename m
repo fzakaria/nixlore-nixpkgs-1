@@ -1,42 +1,29 @@
-From: "atalii" <atalii@users.noreply.github.com>
+From: "tali auster" <taliauster@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alire: add meta.mainProgram
-Date: Wed, 08 Nov 2023 19:52:15 +0000
-Message-ID: <266326@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alire: add meta.mainProgram
+Date: Wed, 08 Nov 2023 19:52:16 +0000
+Message-ID: <266326.patch.0fdec24519d9@nixpkgs.nixlore.dev>
+In-Reply-To: <266326@nixpkgs.nixlore.dev>
+References: <266326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266326/commits/0fdec24519d9915db40c6df7fcf0f7b04ac7197f
 X-GitHub-Login: atalii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds the appropriate meta attribute for `nix run` and the like. As the binary name is different than the package name, this is probably fairly useful..
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266326
-base-commit: e52b59f96b04a7c87a68596ea36577460574c654
+ pkgs/development/tools/build-managers/alire/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/tools/build-managers/alire/default.nix b/pkgs/development/tools/build-managers/alire/default.nix
+index 39124514d042..eaa87d573f8c 100644
+--- a/pkgs/development/tools/build-managers/alire/default.nix
++++ b/pkgs/development/tools/build-managers/alire/default.nix
+@@ -46,5 +46,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ atalii ];
+     platforms = lib.platforms.unix;
++    mainProgram = "alr";
+   };
+ })

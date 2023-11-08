@@ -1,122 +1,131 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] meson.setupHook: shellcheck
-Date: Wed, 08 Nov 2023 03:11:14 +0000
-Message-ID: <266176.patch.efac6d130203@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] doc: update meson.section.md
+Date: Wed, 08 Nov 2023 03:11:15 +0000
+Message-ID: <266176.patch.54f864f5c5ec@nixpkgs.nixlore.dev>
 In-Reply-To: <266176@nixpkgs.nixlore.dev>
 References: <266176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266176/commits/efac6d130203b56423ba5aca77fe04c60040a222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266176/commits/54f864f5c5ecad477eda45232bfa0383b4d2c122
 X-GitHub-Login: rwaweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/me/meson/setup-hook.sh | 62 ++++++++++++++++++-----------
- 1 file changed, 39 insertions(+), 23 deletions(-)
+ doc/hooks/meson.section.md | 83 ++++++++++++++++++++++++++------------
+ 1 file changed, 58 insertions(+), 25 deletions(-)
 
-diff --git a/pkgs/by-name/me/meson/setup-hook.sh b/pkgs/by-name/me/meson/setup-hook.sh
-index dc7780b2fd3d..85849fbec734 100644
---- a/pkgs/by-name/me/meson/setup-hook.sh
-+++ b/pkgs/by-name/me/meson/setup-hook.sh
-@@ -1,31 +1,43 @@
-+# shellcheck shell=bash disable=SC2206
+diff --git a/doc/hooks/meson.section.md b/doc/hooks/meson.section.md
+index a4b8da1d46c4..3a7fb5032082 100644
+--- a/doc/hooks/meson.section.md
++++ b/doc/hooks/meson.section.md
+@@ -1,50 +1,83 @@
+ # Meson {#meson}
+ 
+-Overrides the configure, check, and install phases to run `meson setup`, `meson test`, and `meson install`.
++[Meson](https://mesonbuild.com/) is an open source meta build system meant to be
++fast and user-friendly.
+ 
+-Meson is a meta-build system so you will need a secondary build system to run the generated build files in build phase. In Nixpkgs context, you will want to accompany Meson with ninja, which provides a [setup hook](#ninja) registering a ninja-based build phase.
++In Nixpkgs, meson comes with a setup hook that overrides the configure, check,
++and install phases.
+ 
+-By default, `enableParallelBuilding` is enabled as Meson supports parallel building almost everywhere.
++Being a meta build system, meson needs an accompanying backend. In the context
++of Nixpkgs, the typical companion backend is [Ninja](#ninja), that provides a
++setup hook registering ninja-based build and install phases.
+ 
+-## Variables controlling Meson {#variables-controlling-meson}
++## Variables controlling Meson {#meson-variables-controlling}
+ 
+-### `mesonFlags` {#mesonflags}
++### Meson Exclusive Variables {#meson-exclusive-variables}
+ 
+-Controls the flags passed to `meson setup`.
++#### `mesonFlags` {#meson-flags}
+ 
+-### `mesonCheckFlags` {#mesoncheckflags}
++Controls the flags passed to `meson setup` during configure phase.
+ 
+-Controls the flags passed to `meson test`.
++#### `mesonWrapMode` {#meson-wrap-mode}
+ 
+-### `mesonInstallFlags` {#mesoninstallflags}
++Which value is passed as
++[`-Dwrap_mode=`](https://mesonbuild.com/Builtin-options.html#core-options)
++to. In Nixpkgs the default value is `nodownload`, so that no subproject will be
++downloaded (since network access is already disabled during deployment in
++Nixpkgs).
+ 
+-Controls the flags passed to `meson install`.
++Note: Meson allows pre-population of subprojects that would otherwise be
++downloaded.
+ 
+-### `mesonInstallTags` {#mesoninstalltags}
++#### `mesonBuildType` {#meson-build-type}
+ 
+-Tags specified here will be passed to Meson as via `--tags` during
+-installation and controls which components will be installed.
++Which value is passed as
++[`--buildtype`](https://mesonbuild.com/Builtin-options.html#core-options) to
++`meson setup` during configure phase. In Nixpkgs the default value is `plain`.
+ 
+-### `mesonBuildType` {#mesonbuildtype}
++#### `mesonAutoFeatures` {#meson-auto-features}
+ 
+-Which [`--buildtype`](https://mesonbuild.com/Builtin-options.html#core-options) to pass to `meson setup`. We default to `plain`.
++Which value is passed as
++[`-Dauto_features=`](https://mesonbuild.com/Builtin-options.html#core-options)
++to `meson setup` during configure phase. In Nixpkgs the default value is
++`enabled`, meaning that every feature declared as "auto" by the meson scripts
++will be enabled.
+ 
+-### `mesonAutoFeatures` {#mesonautofeatures}
++#### `mesonCheckFlags` {#meson-check-flags}
+ 
+-What value to set [`-Dauto_features=`](https://mesonbuild.com/Builtin-options.html#core-options) to. We default to `enabled`.
++Controls the flags passed to `meson test` during check phase.
+ 
+-### `mesonWrapMode` {#mesonwrapmode}
++#### `mesonInstallFlags` {#meson-install-flags}
+ 
+-What value to set [`-Dwrap_mode=`](https://mesonbuild.com/Builtin-options.html#core-options) to. We default to `nodownload` as we disallow network access.
++Controls the flags passed to `meson install` during install phase.
+ 
+-### `dontUseMesonConfigure` {#dontusemesonconfigure}
++#### `mesonInstallTags` {#meson-install-tags}
+ 
+-Disables using Meson’s `configurePhase`.
++A list of installation tags passed to Meson's commandline option
++[`--tags`](https://mesonbuild.com/Installing.html#installation-tags) during
++install phase.
+ 
+-### `dontUseMesonCheck` {#dontusemesoncheck}
++Note: `mesonInstallTags` should be a list of strings, that will be converted to
++a comma-separated string that is recognized to `--tags`.
++Example: `mesonInstallTags = [ "emulator" "assembler" ];` will be converted to
++`--tags emulator,assembler`.
+ 
+-Disables using Meson’s `checkPhase`.
++#### `dontUseMesonConfigure` {#dont-use-meson-configure}
+ 
+-### `dontUseMesonInstall` {#dontusemesoninstall}
++When set to true, don't use the predefined `mesonConfigurePhase`.
+ 
+-Disables using Meson’s `installPhase`.
++#### `dontUseMesonCheck` {#dont-use-meson-check}
 +
- mesonConfigurePhase() {
-     runHook preConfigure
- 
-+    local flagsArray=()
++When set to true, don't use the predefined `mesonCheckPhase`.
 +
-     if [ -z "${dontAddPrefix-}" ]; then
--        mesonFlags="--prefix=$prefix $mesonFlags"
-+        flagsArray+=("--prefix=$prefix")
-     fi
- 
-     # See multiple-outputs.sh and meson’s coredata.py
--    mesonFlags="\
--        --libdir=${!outputLib}/lib --libexecdir=${!outputLib}/libexec \
--        --bindir=${!outputBin}/bin --sbindir=${!outputBin}/sbin \
--        --includedir=${!outputInclude}/include \
--        --mandir=${!outputMan}/share/man --infodir=${!outputInfo}/share/info \
--        --localedir=${!outputLib}/share/locale \
--        -Dauto_features=${mesonAutoFeatures:-enabled} \
--        -Dwrap_mode=${mesonWrapMode:-nodownload} \
--        $mesonFlags"
--
--    mesonFlags="${crossMesonFlags+$crossMesonFlags }--buildtype=${mesonBuildType:-plain} $mesonFlags"
--
--    echo "meson flags: $mesonFlags ${mesonFlagsArray[@]}"
--
--    meson setup build $mesonFlags "${mesonFlagsArray[@]}"
--    cd build
-+    flagsArray+=(
-+        "--libdir=${!outputLib}/lib"
-+        "--libexecdir=${!outputLib}/libexec"
-+        "--bindir=${!outputBin}/bin"
-+        "--sbindir=${!outputBin}/sbin"
-+        "--includedir=${!outputInclude}/include"
-+        "--mandir=${!outputMan}/share/man"
-+        "--infodir=${!outputInfo}/share/info"
-+        "--localedir=${!outputLib}/share/locale"
-+        "-Dauto_features=${mesonAutoFeatures:-enabled}"
-+        "-Dwrap_mode=${mesonWrapMode:-nodownload}"
-+        ${crossMesonFlags}
-+        "--buildtype=${mesonBuildType:-plain}"
-+    )
++#### `dontUseMesonInstall` {#dont-use-meson-install}
 +
-+    flagsArray+=(
-+        $mesonFlags
-+        "${mesonFlagsArray[@]}"
-+    )
++When set to true, don't use the predefined `mesonInstallPhase`.
 +
-+    echoCmd 'mesonConfigurePhase flags' "${flagsArray[@]}"
++### Honored variables {#meson-honored-variables}
 +
-+    meson setup build "${flagsArray[@]}"
-+    cd build || { echoCmd 'mesonConfigurePhase' "could not cd to build"; exit 1; }
- 
-     if ! [[ -v enableParallelBuilding ]]; then
-         enableParallelBuilding=1
--        echo "meson: enabled parallel building"
-+        echoCmd 'mesonConfigurePhase' "enabled parallel building"
-     fi
- 
-     if [[ ${checkPhase-ninjaCheckPhase} = ninjaCheckPhase && -z $dontUseMesonCheck ]]; then
-@@ -43,7 +55,7 @@ mesonCheckPhase() {
- 
-     local flagsArray=($mesonCheckFlags "${mesonCheckFlagsArray[@]}")
- 
--    echoCmd 'check flags' "${flagsArray[@]}"
-+    echoCmd 'mesonCheckPhase flags' "${flagsArray[@]}"
-     meson test --no-rebuild "${flagsArray[@]}"
- 
-     runHook postCheck
-@@ -52,20 +64,24 @@ mesonCheckPhase() {
- mesonInstallPhase() {
-     runHook preInstall
- 
--    # shellcheck disable=SC2086
--    local flagsArray=($mesonInstallFlags "${mesonInstallFlagsArray[@]}")
-+    local flagsArray=()
- 
-     if [[ -n "$mesonInstallTags" ]]; then
-         flagsArray+=("--tags" "${mesonInstallTags// /,}")
-     fi
-+    flagsArray+=(
-+        $mesonInstallFlags
-+        "${mesonInstallFlagsArray[@]}"
-+    )
- 
--    echoCmd 'install flags' "${flagsArray[@]}"
-+    echoCmd 'mesonInstallPhase flags' "${flagsArray[@]}"
-     meson install --no-rebuild "${flagsArray[@]}"
- 
-     runHook postInstall
- }
- 
--if [ -z "${dontUseMesonConfigure-}" -a -z "${configurePhase-}" ]; then
-+if [ -z "${dontUseMesonConfigure-}" ] && [ -z "${configurePhase-}" ]; then
-+    # shellcheck disable=SC2034
-     setOutputFlags=
-     configurePhase=mesonConfigurePhase
- fi
++The following variables commonly used by `stdenv.mkDerivation` are honored by
++Meson setup hook.
++
++- `prefixKey`
++- `enableParallelBuilding`

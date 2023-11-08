@@ -1,15 +1,15 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bork: init at 7.0.0
-Date: Wed, 08 Nov 2023 18:39:10 +0000
-Message-ID: <264473.merged.1699468750@nixpkgs.nixlore.dev>
-In-Reply-To: <264473@nixpkgs.nixlore.dev>
-References: <264473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb_6-0: 6.0.10 -> 6.0.11
+Date: Wed, 08 Nov 2023 18:40:32 +0000
+Message-ID: <264265.merged.1699468832@nixpkgs.nixlore.dev>
+In-Reply-To: <264265@nixpkgs.nixlore.dev>
+References: <264265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264473
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264265
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1327b614b45a26592389646d6506f66e1e26bc9.
+Merged into master as 60f4759d8cdb7c8feb272734024ed3f9f473cb3c.

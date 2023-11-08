@@ -1,27 +1,30 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mujoco: 2.3.7 -> 3.0.1, add Python bindings
-Date: Wed, 08 Nov 2023 18:32:44 +0000
-Message-ID: <266099.rc1387046281@nixpkgs.nixlore.dev>
-In-Reply-To: <266099.patch.dd6fa9c2e691@nixpkgs.nixlore.dev>
-References: <266099@nixpkgs.nixlore.dev> <266099.patch.dd6fa9c2e691@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_spectmorph_0.5.2_=E2=86=92_0.6.1?=
+Date: Wed, 08 Nov 2023 18:34:45 +0000
+Message-ID: <266316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266099#discussion_r1387046281
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266316
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mujoco/default.nix b/pkgs/development/python-modules/mujoco/default.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +let mujoco = pkgs.mujoco;
-> +in python3Packages.buildPythonPackage rec {
-> +  pname = "mujoco";
-> +  version = "3.0.0";
-> +
-> +  pyproject = true;
-> +
-> +  src = fetchPypi {
+- Package name: spectmorph
+- Latest released version: 0.6.1
+- Current version on the unstable channel: 0.5.2
+- Current version on the stable/release channel: 0.5.2
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-let's add a comment explaining why we're using `fetchPypi` here instead of `fetchFromGitHub`
+**Notify maintainers**
+
+@magnetophon
+
+https://github.com/swesterfeld/spectmorph/releases/tag/0.6.1
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/266316

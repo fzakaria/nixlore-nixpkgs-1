@@ -1,97 +1,45 @@
-From: "Demine0" <demine0@icloud.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tplay: init at 0.4.5
-Date: Wed, 08 Nov 2023 16:48:26 +0000
-Message-ID: <266300.patch.ad43388e7016@nixpkgs.nixlore.dev>
-In-Reply-To: <266300@nixpkgs.nixlore.dev>
-References: <266300@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3.pkgs.pytest-regressions: align dependencies with upstream
+Date: Wed, 08 Nov 2023 16:48:52 +0000
+Message-ID: <266301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266300/commits/ad43388e70163ecafe4edd1aaf9456d4ec3f402f
-X-GitHub-Login: Demine0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266301
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tp/tplay/cargo.diff  | 13 ++++++++
- pkgs/by-name/tp/tplay/package.nix | 51 +++++++++++++++++++++++++++++++
- 2 files changed, 64 insertions(+)
- create mode 100644 pkgs/by-name/tp/tplay/cargo.diff
- create mode 100644 pkgs/by-name/tp/tplay/package.nix
+this also reduces runtime dependencies from 55 to 25
 
-diff --git a/pkgs/by-name/tp/tplay/cargo.diff b/pkgs/by-name/tp/tplay/cargo.diff
-new file mode 100644
-index 000000000000..8248bdb8bd36
---- /dev/null
-+++ b/pkgs/by-name/tp/tplay/cargo.diff
-@@ -0,0 +1,13 @@
-+diff --git a/Cargo.lock b/Cargo.lock
-+index 0eb70e4..8d81ba0 100644
-+--- a/Cargo.lock
-++++ b/Cargo.lock
-+@@ -2069,7 +2069,7 @@ checksum = "b6bc1c9ce2b5135ac7f93c72918fc37feb872bdc6a5533a8b85eb4b86bfdae52"
-+ 
-+ [[package]]
-+ name = "tplay"
-+-version = "0.4.4"
-++version = "0.4.5"
-+ dependencies = [
-+  "clap",
-+  "crossbeam-channel",
-diff --git a/pkgs/by-name/tp/tplay/package.nix b/pkgs/by-name/tp/tplay/package.nix
-new file mode 100644
-index 000000000000..619192ddf50a
---- /dev/null
-+++ b/pkgs/by-name/tp/tplay/package.nix
-@@ -0,0 +1,51 @@
-+{ lib
-+, rustPlatform
-+, fetchFromGitHub
-+, pkg-config
-+, clang
-+, ffmpeg
-+, openssl
-+, alsa-lib
-+, libclang
-+, opencv
-+}:
-+rustPlatform.buildRustPackage rec {
-+  pname = "tplay";
-+  version = "0.4.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "maxcurzi";
-+    repo = "tplay";
-+    rev =  "v${version}";
-+    hash = "sha256-qt5I5rel88NWJZ6dYLCp063PfVmGTzkUUKgF3JkhLQk=";
-+  };
-+
-+  cargoHash = "sha256-0kHh7Wb9Dp+t2G9/Kz/3K43bQdFCl+q2Vc3W32koc2I=";
-+  cargoPatches = [ ./cargo.diff ];
-+  checkFlags = [
-+        # requires network access
-+    "--skip=pipeline::image_pipeline::tests::test_process"
-+    "--skip=pipeline::image_pipeline::tests::test_to_ascii"
-+    "--skip=pipeline::image_pipeline::tests::test_to_ascii_ext"
-+    "--skip=pipeline::runner::tests::test_time_to_send_next_frame"
-+  ];
-+
-+  nativeBuildInputs = [ pkg-config clang ffmpeg ];
-+  buildInputs = [
-+    openssl.dev
-+    alsa-lib.dev
-+    libclang.lib
-+    ffmpeg.dev
-+    opencv
-+  ];
-+
-+  env.LIBCLANG_PATH = "${libclang.lib}/lib";
-+
-+  meta = {
-+    description = "Terminal Media Player";
-+    homepage = "https://github.com/maxcurzi/tplay";
-+    platforms = lib.platforms.linux;
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ demine ];
-+  };
-+}
+## Description of changes
+see https://github.com/ESSS/pytest-regressions/blob/2.5.0/setup.py
+
+Tested by building python3.pkgs.{markdown-it-py,myst-parser,mdit-py-plugins} and commitizen.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266301
+base-commit: 4cbaf96a93a4f5274e6323c43c85aa2f90fd928f

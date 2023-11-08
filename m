@@ -1,32 +1,17 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bk: init at 0.6.0
-Date: Wed, 08 Nov 2023 20:00:06 +0000
-Message-ID: <266324.rc1387138789@nixpkgs.nixlore.dev>
-In-Reply-To: <266324@nixpkgs.nixlore.dev>
-References: <266324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicetify-cli: 2.26.0 -> 2.27.0
+Date: Wed, 08 Nov 2023 20:01:36 +0000
+Message-ID: <266317.r1721174295@nixpkgs.nixlore.dev>
+In-Reply-To: <266317@nixpkgs.nixlore.dev>
+References: <266317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266324#discussion_r1387138789
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266317#pullrequestreview-1721174295
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/bk/default.nix b/pkgs/applications/misc/bk/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  nativeBuildInputs = [ installShellFiles pkg-config ];
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/aeosynth/bk";
-> +    description = "a terminal epud reader written in rust";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ VuiMuich ];
-> +    platforms = lib.platforms.linux;
+Approved.
 
-Meta mainProgram should be explicitly set (:
-
-```suggestion
-    platforms = platforms.linux;
-    mainProgram = "bk";
-```
+Reviewed-by: mdarocha <mdarocha@users.noreply.github.com>

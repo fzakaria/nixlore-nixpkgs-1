@@ -1,28 +1,25 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Bitwarden directory connector: init
-Date: Wed, 08 Nov 2023 16:53:58 +0000
-Message-ID: <265783.rc1386932590@nixpkgs.nixlore.dev>
-In-Reply-To: <265783.r1720839052@nixpkgs.nixlore.dev>
-References: <265783@nixpkgs.nixlore.dev> <265783.r1720839052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmt32emu: 2.7.0 -> 2.7.1
+Date: Wed, 08 Nov 2023 16:56:06 +0000
+Message-ID: <265574.r1720843470@nixpkgs.nixlore.dev>
+In-Reply-To: <265574@nixpkgs.nixlore.dev>
+References: <265574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265783#discussion_r1386932590
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265574#pullrequestreview-1720843470
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/bitwarden-directory-connector.nix b/nixos/modules/services/security/bitwarden-directory-connector.nix
-> @@ -0,0 +1,334 @@
-> +{
-> +  pkgs,
-> +  config,
-> +  lib,
-> +  ...
-> +}:
-> +with lib; let
-> +  connector = pkgs.bitwarden-directory-connector;
+Approved.
 
-```suggestion
-  connector = lib.getExe pkgs.bitwarden-directory-connector;
-```
+Untested, but only has one change: https://github.com/munt/munt/commit/6d68fbb84b018df495fafa3e154e4ba1ffbfd0df
+
+> Fixed initialisation of ROMInfo objects which caused crashes of client
+> applications when accessing the static ROM data. Currently, only builds
+> with clang-17.0 are affected which is used in MSYS2 environment.
+
+Change looks fine. 23.05 doesn't have llvm17 so no need to backport.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>

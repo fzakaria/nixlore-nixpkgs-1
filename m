@@ -1,15 +1,20 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] netdata: 1.43.0 -> 1.43.2 and add systemd-journal plugin
-Date: Wed, 08 Nov 2023 12:30:43 +0000
-Message-ID: <264234.merged.1699446643@nixpkgs.nixlore.dev>
-In-Reply-To: <264234@nixpkgs.nixlore.dev>
-References: <264234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] memtree: init at unstable-2023-11-04
+Date: Wed, 08 Nov 2023 13:56:10 +0000
+Message-ID: <264471.rc1386659380@nixpkgs.nixlore.dev>
+In-Reply-To: <264471.patch.70fe9c165ee6@nixpkgs.nixlore.dev>
+References: <264471@nixpkgs.nixlore.dev> <264471.patch.70fe9c165ee6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264234
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264471#discussion_r1386659380
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc2b72df73a639f57438c6c98121ddd737f87786.
+> diff --git a/pkgs/by-name/me/memtree/package.nix b/pkgs/by-name/me/memtree/package.nix
+> @@ -0,0 +1,51 @@
+> +{ lib
+> +, callPackage
+
+this seems unused

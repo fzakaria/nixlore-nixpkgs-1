@@ -1,43 +1,43 @@
-From: "ZHAO Jin-Xiang" <xiaoxiangmoe@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/51] ast-grep: 0.34.4 -> 0.35.0
-Date: Wed, 08 Nov 2023 10:31:34 +0000
-Message-ID: <266241.patch.787763a6796b@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/51] typos: 1.29.4 -> 1.29.7
+Date: Wed, 08 Nov 2023 10:31:35 +0000
+Message-ID: <266241.patch.2563d8e2f72d@nixpkgs.nixlore.dev>
 In-Reply-To: <266241@nixpkgs.nixlore.dev>
 References: <266241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266241/commits/787763a6796b08330d18d112ad674abb61894299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266241/commits/2563d8e2f72da38781074ffb1275f850d087414b
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/as/ast-grep/package.nix | 6 +++---
+ pkgs/by-name/ty/typos/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/as/ast-grep/package.nix b/pkgs/by-name/as/ast-grep/package.nix
-index 85fe7124311d..c309a816fc27 100644
---- a/pkgs/by-name/as/ast-grep/package.nix
-+++ b/pkgs/by-name/as/ast-grep/package.nix
-@@ -12,17 +12,17 @@
+diff --git a/pkgs/by-name/ty/typos/package.nix b/pkgs/by-name/ty/typos/package.nix
+index d745d3b687ad..2a16ecd754e1 100644
+--- a/pkgs/by-name/ty/typos/package.nix
++++ b/pkgs/by-name/ty/typos/package.nix
+@@ -8,17 +8,17 @@
  
  rustPlatform.buildRustPackage rec {
-   pname = "ast-grep";
--  version = "0.34.4";
-+  version = "0.35.0";
+   pname = "typos";
+-  version = "1.29.4";
++  version = "1.29.7";
  
    src = fetchFromGitHub {
-     owner = "ast-grep";
-     repo = "ast-grep";
-     tag = version;
--    hash = "sha256-fS2zuL0j/4Z24wvRIu2M47CafC/f0Ta3rMmQomB3P1Q=";
-+    hash = "sha256-uiQYqVcSSQT32Vu8iE5ATIHFGDiyuxaQvg8hkBtB4DU=";
+     owner = "crate-ci";
+     repo = "typos";
+     tag = "v${version}";
+-    hash = "sha256-4cCXh6fysunsc6MNb7YNx+1I1tnYJkBgpA30P6IzTcM=";
++    hash = "sha256-YCOSe0EsPQMvIF6wm1oqisAm7t7GUzL56D/TZcNMTIk=";
    };
  
    useFetchCargoVendor = true;
--  cargoHash = "sha256-b0t5t7qla4/xZiR3YqhLUDRCj+V2jEUjY4sGGA7L+hE=";
-+  cargoHash = "sha256-B/egtLMBrlLobB1m04L1NlNmZ6+DdQIV9Ae0LVPmO2Y=";
+-  cargoHash = "sha256-ISz65YPKgQ7W4pC6KM87xPr6Xt1g+Ve0L5nqShS3Ujc=";
++  cargoHash = "sha256-d5s+reeZjLrRLPJOpWbe0grFsng74o4CmWgI6ln+614=";
  
-   nativeBuildInputs = [ installShellFiles ];
+   passthru.updateScript = nix-update-script { };
  

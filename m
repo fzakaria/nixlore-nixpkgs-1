@@ -1,76 +1,99 @@
 From: "hexchen" <hexchen@lilwit.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.bundlewrap-teamvault: init at 3.1.3
-Date: Wed, 08 Nov 2023 12:39:37 +0000
-Message-ID: <266261.patch.dd18f84edae3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] automatix: init at 1.12.1
+Date: Wed, 08 Nov 2023 12:39:38 +0000
+Message-ID: <266261.patch.c83e4a338650@nixpkgs.nixlore.dev>
 In-Reply-To: <266261@nixpkgs.nixlore.dev>
 References: <266261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266261/commits/dd18f84edae3893a9fc3afde359d257c26f403ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266261/commits/c83e4a33865016020e03f708aeaffe604ad2dd76
 X-GitHub-Login: hexchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../bundlewrap-teamvault/default.nix          | 37 +++++++++++++++++++
+ .../python-modules/automatix/default.nix      | 46 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/bundlewrap-teamvault/default.nix
+ 3 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/automatix/default.nix
 
-diff --git a/pkgs/development/python-modules/bundlewrap-teamvault/default.nix b/pkgs/development/python-modules/bundlewrap-teamvault/default.nix
+diff --git a/pkgs/development/python-modules/automatix/default.nix b/pkgs/development/python-modules/automatix/default.nix
 new file mode 100644
-index 000000000000..8190b1436a5b
+index 000000000000..c730207245a5
 --- /dev/null
-+++ b/pkgs/development/python-modules/bundlewrap-teamvault/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/automatix/default.nix
+@@ -0,0 +1,46 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
 +, setuptools
-+, bundlewrap
-+, passlib
-+, requests
++, pyyaml
++, importlib-metadata
++, withBundlewrap ? true, bundlewrap
++, withBundlewrapTeamvault ? withBundlewrap, bundlewrap-teamvault
++, pytest
 +}:
 +
++assert withBundlewrapTeamvault -> withBundlewrap;
++
 +buildPythonPackage rec {
-+  pname = "bundlewrap-teamvault";
-+  version = "3.1.3";
++  pname = "automatix";
++  version = "1.12.1";
 +  pyproject = true;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-ePGt+XbhTcTrh0bkZHrfM4Uur3oNL7uW78kQHkjXhQ8=";
++    hash = "sha256-Lgft8lUUu8kKpoSutw7VxRz6Ktws2HG+0H7KfSoSFrA=";
 +  };
 +
 +  nativeBuildInputs = [ setuptools ];
 +
-+  propagatedBuildInputs = [ bundlewrap passlib requests ];
++  propagatedBuildInputs = [ pyyaml importlib-metadata ]
++    ++ lib.optional withBundlewrap bundlewrap
++    ++ lib.optional withBundlewrapTeamvault bundlewrap-teamvault;
 +
-+  # upstream has no checks
++  buildInputs = [ pytest ];
++
++  # Tests are currently broken
++  # Also, there's only integration tests requiring a docker setup
 +  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "bwtv"
++    "automatix"
 +  ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/trehn/bundlewrap-teamvault";
-+    description = "Pull secrets from TeamVault into your BundleWrap repo";
-+    license = [ licenses.gpl3 ] ;
++    homepage = "https://github.com/seibert-media/automatix";
++    description = "Automation wrapper for bash and python commands";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ hexchen ];
 +  };
 +}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c03327c9de0a..4cccf4ff9b0a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18301,6 +18301,8 @@ with pkgs;
+ 
+   autoadb = callPackage ../misc/autoadb { };
+ 
++  automatix = python3Packages.toPythonApplication python3Packages.automatix;
++
+   ansible = ansible_2_15;
+   ansible_2_15 = python3Packages.toPythonApplication python3Packages.ansible-core;
+   ansible_2_14 = python3Packages.toPythonApplication (python3Packages.ansible-core.overridePythonAttrs (oldAttrs: rec {
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ad4748773e0a..d22a4b638426 100644
+index d22a4b638426..e3ace97efe3f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1699,6 +1699,8 @@ self: super: with self; {
+@@ -922,6 +922,8 @@ self: super: with self; {
  
-   bundlewrap = callPackage ../development/python-modules/bundlewrap { };
+   automate-home = callPackage ../development/python-modules/automate-home { };
  
-+  bundlewrap-teamvault = callPackage ../development/python-modules/bundlewrap-teamvault { };
++  automatix = callPackage ../development/python-modules/automatix { };
 +
-   busypie = callPackage ../development/python-modules/busypie { };
+   automx2 = callPackage ../development/python-modules/automx2 { };
  
-   bx-py-utils = callPackage ../development/python-modules/bx-py-utils { };
+   autopage = callPackage ../development/python-modules/autopage { };

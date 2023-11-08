@@ -1,23 +1,17 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] gcc: fix build Darwin builds on staging-next
-Date: Wed, 08 Nov 2023 13:39:32 +0000
-Message-ID: <265935.rc1386636065@nixpkgs.nixlore.dev>
-In-Reply-To: <265935.rc1386026410@nixpkgs.nixlore.dev>
-References: <265935@nixpkgs.nixlore.dev> <265935.rc1386026410@nixpkgs.nixlore.dev>
+Date: Wed, 08 Nov 2023 13:43:50 +0000
+Message-ID: <265935.c1801919365@nixpkgs.nixlore.dev>
+In-Reply-To: <265935@nixpkgs.nixlore.dev>
+References: <265935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265935#discussion_r1386636065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265935#issuecomment-1801919365
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/patches/default.nix b/pkgs/development/compilers/gcc/patches/default.nix
-> @@ -191,19 +194,30 @@ in
->    sha256 = "sha256-XtykrPd5h/tsnjY1wGjzSOJ+AyyNLsfnjuOZ5Ryq9vA=";
->  })
->  
-> +# Fix undefined symbol errors when building older versions with clang
-> +++ optional (!atLeast11 && stdenv.cc.isClang) ./clang-genconditions.patch
+> It should be merged back to `staging-next` by the time you wake up.
 
-Sure, I can open a PR after branch-off to open it back up to include clang on Linux.
+It was. Thank you for the feedback and help getting this merged.

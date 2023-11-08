@@ -1,15 +1,27 @@
-From: "rski" <rski@users.noreply.github.com>
+From: "Atry" <Atry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audacity: 3.3.3 -> 3.4.0
-Date: Wed, 08 Nov 2023 17:47:29 +0000
-Message-ID: <265222.closed.1699465649@nixpkgs.nixlore.dev>
-In-Reply-To: <265222@nixpkgs.nixlore.dev>
-References: <265222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] google-compute-image: support NVMe and UEFI
+Date: Wed, 08 Nov 2023 18:07:01 +0000
+Message-ID: <265481.rc1387019037@nixpkgs.nixlore.dev>
+In-Reply-To: <265481.rc1386443518@nixpkgs.nixlore.dev>
+References: <265481@nixpkgs.nixlore.dev> <265481.rc1386443518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265222
-X-GitHub-Login: rski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265481#discussion_r1387019037
+X-GitHub-Login: Atry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/modules/virtualisation/google-compute-image.nix b/nixos/modules/virtualisation/google-compute-image.nix
+> @@ -44,10 +44,24 @@ in
+> [...]
+> +
+> +    virtualisation.googleComputeImage.efi = mkOption {
+> +      type = types.bool;
+> +      default = false;
+> +      description = lib.mdDoc ''
+> +        Whether to use EFI booting.
+> +      '';
+> +    };
+
+Updated

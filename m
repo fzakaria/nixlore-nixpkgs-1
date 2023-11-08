@@ -1,42 +1,75 @@
-From: "hexchen" <hexchen@users.noreply.github.com>
+From: "hexchen" <hexchen@lilwit.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] blackmagic-desktop-video,decklink: 12.5a15 -> 12.7.1a1
-Date: Wed, 08 Nov 2023 15:39:46 +0000
-Message-ID: <266285@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] blackmagic-desktop-video,decklink: 12.5a15 -> 12.7.1a1
+Date: Wed, 08 Nov 2023 15:39:47 +0000
+Message-ID: <266285.patch.32b10d49f6ec@nixpkgs.nixlore.dev>
+In-Reply-To: <266285@nixpkgs.nixlore.dev>
+References: <266285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266285/commits/32b10d49f6ec15b7afa63cae654164efab368502
 X-GitHub-Login: hexchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update of the decklink driver to the latest version. Driver compiles on the latest kernel as found in `linuxPackages_latest`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266285
-base-commit: a2b6873f0b7f1468fa4a3e759c426b28dae8908d
+ pkgs/os-specific/linux/decklink/default.nix           |  2 +-
+ pkgs/tools/video/blackmagic-desktop-video/default.nix | 10 +++++-----
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/decklink/default.nix b/pkgs/os-specific/linux/decklink/default.nix
+index 63bfe4a63af2..64679ace96c0 100644
+--- a/pkgs/os-specific/linux/decklink/default.nix
++++ b/pkgs/os-specific/linux/decklink/default.nix
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs =  kernel.moduleBuildDependencies;
+ 
+   postUnpack = ''
+-    tar xf Blackmagic_Desktop_Video_Linux_${lib.versions.majorMinor version}/other/${stdenv.hostPlatform.uname.processor}/desktopvideo-${version}-${stdenv.hostPlatform.uname.processor}.tar.gz
++    tar xf Blackmagic_Desktop_Video_Linux_${lib.head (lib.splitString "a" version)}/other/${stdenv.hostPlatform.uname.processor}/desktopvideo-${version}-${stdenv.hostPlatform.uname.processor}.tar.gz
+     moduleRoot=$NIX_BUILD_TOP/desktopvideo-${version}-${stdenv.hostPlatform.uname.processor}/usr/src
+   '';
+ 
+diff --git a/pkgs/tools/video/blackmagic-desktop-video/default.nix b/pkgs/tools/video/blackmagic-desktop-video/default.nix
+index dc6f2eff7873..7f311f18e195 100644
+--- a/pkgs/tools/video/blackmagic-desktop-video/default.nix
++++ b/pkgs/tools/video/blackmagic-desktop-video/default.nix
+@@ -12,7 +12,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "blackmagic-desktop-video";
+-  version = "12.5a15";
++  version = "12.7.1a1";
+ 
+   buildInputs = [
+     autoPatchelfHook
+@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
+     rec {
+       outputHashMode = "recursive";
+       outputHashAlgo = "sha256";
+-      outputHash = "sha256-ss7Ab5dy7cmXp9LBirFXMeGY4ZbYHvWnXmYvNeBq0RY=";
++      outputHash = "sha256-R/YLb8nVFo9nvpRQ7cZ6S/yI7mDCc3qZM0E/4ygIeQI";
+ 
+       impureEnvVars = lib.fetchers.proxyImpureEnvVars;
+ 
+@@ -38,9 +38,9 @@ stdenv.mkDerivation rec {
+       SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+ 
+       # from the URL that the POST happens to, see browser console
+-      DOWNLOADID = "fecacc0f9b2f4c2e8bf2863e9e26c8e1";
++      DOWNLOADID = "873e0f71e6bb4f9992ee372b1aaac8dc";
+       # from the URL the download page where you click the "only download" button is at
+-      REFERID = "052d944af6744608b27da496dfc4396d";
++      REFERID = "f3991269fb49440d9049fd5c41f44679";
+       SITEURL = "https://www.blackmagicdesign.com/api/register/us/download/${DOWNLOADID}";
+ 
+       USERAGENT = builtins.concatStringsSep " " [
+@@ -75,7 +75,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   postUnpack = ''
+-    tar xf Blackmagic_Desktop_Video_Linux_${lib.versions.majorMinor version}/other/${stdenv.hostPlatform.uname.processor}/desktopvideo-${version}-${stdenv.hostPlatform.uname.processor}.tar.gz
++    tar xf Blackmagic_Desktop_Video_Linux_${lib.head (lib.splitString "a" version)}/other/${stdenv.hostPlatform.uname.processor}/desktopvideo-${version}-${stdenv.hostPlatform.uname.processor}.tar.gz
+     unpacked=$NIX_BUILD_TOP/desktopvideo-${version}-${stdenv.hostPlatform.uname.processor}
+   '';
+ 

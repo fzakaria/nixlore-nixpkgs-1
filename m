@@ -1,27 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Silver-Golden" <Silver-Golden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pdm: 2.10.0 -> 2.10.1; fix #265883
-Date: Wed, 08 Nov 2023 16:07:40 +0000
-Message-ID: <266016.rc1386869543@nixpkgs.nixlore.dev>
-In-Reply-To: <266016.rc1386857004@nixpkgs.nixlore.dev>
-References: <266016@nixpkgs.nixlore.dev> <266016.rc1386857004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Bitwarden directory connector: init
+Date: Wed, 08 Nov 2023 16:09:40 +0000
+Message-ID: <265783.rc1386872280@nixpkgs.nixlore.dev>
+In-Reply-To: <265783.rc1386147639@nixpkgs.nixlore.dev>
+References: <265783@nixpkgs.nixlore.dev> <265783.rc1386147639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266016#discussion_r1386869543
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265783#discussion_r1386872280
+X-GitHub-Login: Silver-Golden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/pdm/default.nix b/pkgs/tools/package-management/pdm/default.nix
-> @@ -31,15 +32,25 @@ in
+> diff --git a/pkgs/by-name/bi/bitwarden-directory-connector/package.nix b/pkgs/by-name/bi/bitwarden-directory-connector/package.nix
+> @@ -0,0 +1,57 @@
 > [...]
->  
-> +  patches = [
-> +    # https://github.com/NixOS/nixpkgs/issues/265883
-> +    # https://github.com/pdm-project/pdm/pull/2379
-> +    (fetchpatch {
-> +      name = "fix-template-permission.patch";
-> +      url = "https://github.com/pdm-project/pdm/commit/f0efdcefe589bc58c28ccf6ce2d23cad9a81dccc.patch";
-> +      hash = "";
+> +    makeCacheWritable = true;
+> +    npmBuildScript = "build:cli:prod";
+> +
+> +    installPhase = ''
+> +      runHook preInstall
+> +      mkdir -p $out
+> +      cp -R {build-cli,node_modules} $out
+> +      runHook postInstall
 
-I seem to be a little tired. Thanks.
+got it to work, thanks for pointing me to it.

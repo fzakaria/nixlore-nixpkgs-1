@@ -1,25 +1,15 @@
-From: "onemoresuza" <onemoresuza@users.noreply.github.com>
+From: "WillPower3309" <WillPower3309@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openrussian-cli: fix build & misc cleanups
-Date: Wed, 08 Nov 2023 23:49:15 +0000
-Message-ID: <263916.rc1387320173@nixpkgs.nixlore.dev>
-In-Reply-To: <263916.patch.7c9a659c8540@nixpkgs.nixlore.dev>
-References: <263916@nixpkgs.nixlore.dev> <263916.patch.7c9a659c8540@nixpkgs.nixlore.dev>
+Subject: Re: Add syncthing options to separate database and config
+Date: Wed, 08 Nov 2023 23:51:36 +0000
+Message-ID: <264029.c1802927489@nixpkgs.nixlore.dev>
+In-Reply-To: <264029@nixpkgs.nixlore.dev>
+References: <264029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263916#discussion_r1387320173
-X-GitHub-Login: onemoresuza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264029#issuecomment-1802927489
+X-GitHub-Login: WillPower3309
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/openrussian-cli/default.nix b/pkgs/misc/openrussian-cli/default.nix
-> @@ -6,13 +6,13 @@ let
->  in
->  stdenv.mkDerivation rec {
->    pname   = "openrussian-cli";
-> -  version = "1.0.0";
-> +  version = "unstable-2023-10-06";
-
-```suggestion
-  version = "1.0.0-unstable-2023-10-06";
-```
+#264753

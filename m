@@ -1,15 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive.withPackages: respect .outputSpecified even for old style packages
-Date: Wed, 08 Nov 2023 21:20:03 +0000
-Message-ID: <265645.merged.1699478403@nixpkgs.nixlore.dev>
-In-Reply-To: <265645@nixpkgs.nixlore.dev>
-References: <265645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pdm: 2.10.0 -> 2.10.1; fix #265883
+Date: Wed, 08 Nov 2023 21:21:10 +0000
+Message-ID: <266016.rc1387212764@nixpkgs.nixlore.dev>
+In-Reply-To: <266016.rc1385605891@nixpkgs.nixlore.dev>
+References: <266016@nixpkgs.nixlore.dev> <266016.rc1385605891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265645
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266016#discussion_r1387212764
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 04277cddb78dc44f33b6056b868312ad9ee01da1.
+> diff --git a/pkgs/tools/package-management/pdm/default.nix b/pkgs/tools/package-management/pdm/default.nix
+> @@ -31,15 +33,23 @@ in
+> [...]
+>  
+> +  # if we use `copy2` to copy files with permission,
+> +  # we will not be able to write to them because of the read-only nix store
+> +  # https://github.com/NixOS/nixpkgs/issues/265883
+> +  postPatch = ''
+> +    substituteInPlace src/pdm/cli/templates/__init__.py \
+> +      --replace "shutil.copy2" "shutil.copyfile"
+> +  '';
+
+No worries =)

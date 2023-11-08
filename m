@@ -1,15 +1,27 @@
-From: "dawidd6" <dawidd6@users.noreply.github.com>
+From: "hexchen" <hexchen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] multipass: 1.12.1 -> 1.12.2
-Date: Wed, 08 Nov 2023 15:08:58 +0000
-Message-ID: <266214.c1802080923@nixpkgs.nixlore.dev>
-In-Reply-To: <266214@nixpkgs.nixlore.dev>
-References: <266214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.htmllistparse: init at 0.6.1
+Date: Wed, 08 Nov 2023 15:13:15 +0000
+Message-ID: <266267.rc1386781579@nixpkgs.nixlore.dev>
+In-Reply-To: <266267.rc1386767377@nixpkgs.nixlore.dev>
+References: <266267@nixpkgs.nixlore.dev> <266267.rc1386767377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266214#issuecomment-1802080923
-X-GitHub-Login: dawidd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266267#discussion_r1386781579
+X-GitHub-Login: hexchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Found some workaround in the meantime, builds just fine now with latest commit.
+> diff --git a/pkgs/development/python-modules/htmllistparse/default.nix b/pkgs/development/python-modules/htmllistparse/default.nix
+> @@ -0,0 +1,20 @@
+> [...]
+> +  };
+> +
+> +  propagatedBuildInputs = [ beautifulsoup4 html5lib requests fusepy ];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/gumblex/htmllisting-parser";
+> +    description = "Python parser for Apache/nginx-style HTML directory listing";
+> +    license = [ licenses.mit ] ;
+
+done.

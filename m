@@ -1,42 +1,29 @@
-From: "onemoresuza" <onemoresuza@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qrtool: init at 0.8.4
-Date: Wed, 08 Nov 2023 11:42:17 +0000
-Message-ID: <266163.r1720128712@nixpkgs.nixlore.dev>
-In-Reply-To: <266163@nixpkgs.nixlore.dev>
-References: <266163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wikitextparser: 0.54.0 -> 0.55.5
+Date: Wed, 08 Nov 2023 11:43:13 +0000
+Message-ID: <266242.c1801722242@nixpkgs.nixlore.dev>
+In-Reply-To: <266242@nixpkgs.nixlore.dev>
+References: <266242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266163#pullrequestreview-1720128712
-X-GitHub-Login: onemoresuza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266242#issuecomment-1801722242
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 266242` at 4f64c5c8 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-# Reviewed points
+  2 packages built successfully:
 
-Result of `nixpkgs-review pr 266163` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- python310Packages.wikitextparser
+- python311Packages.wikitextparser
 
-  1 package built:
+--------
 
-- qrtool
+Result of `nixpkgs-review pr 266242` at 4f64c5c8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- [X] package path fits guidelines
-- [X] package name fits guidelines
-- [X] package version fits guidelines
-- [X] package build on x86_64-linux
-- [X] executables tested on x86_64-linux
-- [X] `meta.description` is set and fits guidelines
-- [X] `meta.license` fits upstream license
-- [ ] `meta.platforms` is set\*1
-- [X] `meta.maintainers` is set
-- [X] build time only dependencies are declared in `nativeBuildInputs`
-- [X] source is fetched using the appropriate function
-- [X] the list of `phases` is not overridden
+  2 packages built successfully:
 
-# Possible Improvements
-
-1. When using `rustPlatform.buildRustPackage`, the `meta.platforms` attribute is already set --- see [here][build-rust-package-platforms]. Unless explicitly needed by the program --- *e. g.*, it does not build on some of those platforms --- there's no need to set it.
-
-[build-rust-package-platforms]: <https://github.com/NixOS/nixpkgs/blob/3e99c3cd90572e0bb66078d59a0bda4fe05501a6/pkgs/build-support/rust/build-rust-package/default.nix#L155>
+- python310Packages.wikitextparser
+- python311Packages.wikitextparser

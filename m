@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Vaultwarden 1.30.0
-Date: Wed, 08 Nov 2023 10:38:42 +0000
-Message-ID: <265818.c1801593241@nixpkgs.nixlore.dev>
+Date: Wed, 08 Nov 2023 10:41:23 +0000
+Message-ID: <265818.c1801599906@nixpkgs.nixlore.dev>
 In-Reply-To: <265818@nixpkgs.nixlore.dev>
 References: <265818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265818#issuecomment-1801593241
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265818#issuecomment-1801599906
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like we need `SystemConfiguration on darwin now.
-
-https://hydra.nixos.org/build/240147348
+https://github.com/NixOS/nixpkgs/pull/266243

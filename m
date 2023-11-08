@@ -1,42 +1,63 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.getopt:_20120615_=E2=86=92_20230213?=
-Date: Wed, 08 Nov 2023 06:52:15 +0000
-Message-ID: <266198@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.getopt:_20120615_=E2=86=92_20230213?=
+Date: Wed, 08 Nov 2023 06:52:16 +0000
+Message-ID: <266198.patch.fdacdf30cf73@nixpkgs.nixlore.dev>
+In-Reply-To: <266198@nixpkgs.nixlore.dev>
+References: <266198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266198/commits/fdacdf30cf735a62760a4e6fe7ea3c682950716b
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Support for recent versions of OCaml.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266198
-base-commit: 4a5b222dfb9000d6b64dc9f24bf10bab4fd81cda
+ .../ocaml-modules/getopt/default.nix          | 30 ++++++++-----------
+ 1 file changed, 12 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/getopt/default.nix b/pkgs/development/ocaml-modules/getopt/default.nix
+index e3bf2fb5d641..db03f7b07939 100644
+--- a/pkgs/development/ocaml-modules/getopt/default.nix
++++ b/pkgs/development/ocaml-modules/getopt/default.nix
+@@ -1,28 +1,22 @@
+-{ lib, fetchzip, stdenv, ocaml, findlib, ocamlbuild }:
++{ lib, fetchFromGitHub, buildDunePackage }:
+ 
+-stdenv.mkDerivation rec {
+-  pname = "ocaml${ocaml.version}-getopt";
+-  version = "20120615";
++buildDunePackage rec {
++  pname = "getopt";
++  version = "20230213";
+ 
+-  src = fetchzip {
+-    url = "https://download.ocamlcore.org/ocaml-getopt/ocaml-getopt/${version}/ocaml-getopt-${version}.tar.gz";
+-    sha256 = "0bng2mmdixpmj23xn8krlnaq66k22iclwz46r8zjrsrq3wcn1xgn";
+-  };
+-
+-  nativeBuildInputs = [
+-    ocaml
+-    findlib
+-    ocamlbuild
+-  ];
++  minimalOCamlVersion = "4.07";
+ 
+-  strictDeps = true;
++  src = fetchFromGitHub {
++    owner = "scemama";
++    repo = "ocaml-getopt";
++    rev = version;
++    hash = "sha256-oYDm945LgjIW+8x7UrO4FlbHywnu8480aiEVvnjBxc8=";
++  };
+ 
+   doCheck = true;
+-  createFindlibDestdir = true;
+ 
+   meta = {
+-    inherit (ocaml.meta) platforms;
+-    homepage = "https://github.com/gildor478/ocaml-getopt";
++    homepage = "https://github.com/scemama/ocaml-getopt";
+     description = "Parsing of command line arguments (similar to GNU GetOpt) for OCaml";
+     license = lib.licenses.mit;
+     maintainers = [ lib.maintainers.ulrikstrid ];

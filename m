@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OTABI Tomoya" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.spyder-kernels: 2.4.4 -> 2.5.0
-Date: Wed, 08 Nov 2023 18:43:04 +0000
-Message-ID: <266318.patch.0d8297f52140@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.spyder-kernels: fix the changelog url
+Date: Wed, 08 Nov 2023 18:43:05 +0000
+Message-ID: <266318.patch.5ec3f0d5adf6@nixpkgs.nixlore.dev>
 In-Reply-To: <266318@nixpkgs.nixlore.dev>
 References: <266318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266318/commits/0d8297f52140b7ef9f982631e8963e73e2705de4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266318/commits/5ec3f0d5adf617a826d03cf8693e19de6cbccac9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/spyder-kernels/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/spyder-kernels/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/spyder-kernels/default.nix b/pkgs/development/python-modules/spyder-kernels/default.nix
-index e68f9db10193..14b935d544f1 100644
+index 14b935d544f1..f62c4d7c9ede 100644
 --- a/pkgs/development/python-modules/spyder-kernels/default.nix
 +++ b/pkgs/development/python-modules/spyder-kernels/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "spyder-kernels";
--  version = "2.4.4";
-+  version = "2.5.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-NjuwoOFZTLaRY3RkGS9PGZaQlUaSUiQrQ8CSvzBaJd0=";
-+    hash = "sha256-M2hCbARFfgIRiE6SdPpH61ViUrpMBz3ydeg8Zd97oqE=";
+@@ -52,7 +52,7 @@ buildPythonPackage rec {
+     description = "Jupyter kernels for Spyder's console";
+     homepage = "https://docs.spyder-ide.org/current/ipythonconsole.html";
+     downloadPage = "https://github.com/spyder-ide/spyder-kernels/releases";
+-    changelog = "https://github.com/spyder-ide/spyder-kernels/blob/master/CHANGELOG.md";
++    changelog = "https://github.com/spyder-ide/spyder-kernels/blob/v${version}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ gebner ];
    };
- 
-   propagatedBuildInputs = [

@@ -1,104 +1,32 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] scons: cleanup
-Date: Wed, 08 Nov 2023 03:11:54 +0000
-Message-ID: <266176.patch.df5b3a397d52@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] pkgs/top-level/packages-config.nix: remove `sconsPackages`
+Date: Wed, 08 Nov 2023 03:11:55 +0000
+Message-ID: <266176.patch.2a92e8492de0@nixpkgs.nixlore.dev>
 In-Reply-To: <266176@nixpkgs.nixlore.dev>
 References: <266176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266176/commits/df5b3a397d52916fe0bb353a6b6e563cee57574a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266176/commits/2a92e8492de0b70bc4c09efab8a5664e63430472
 X-GitHub-Login: rwaweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The generator files are now useless.
+Follow 4411614 "all-packages.nix: remove whitespaces" and remove now
+removed package set.
 ---
- .../tools/build-managers/scons/default.nix    |  8 ---
- .../tools/build-managers/scons/make-scons.nix | 62 -------------------
- 2 files changed, 70 deletions(-)
- delete mode 100644 pkgs/development/tools/build-managers/scons/default.nix
- delete mode 100644 pkgs/development/tools/build-managers/scons/make-scons.nix
+ pkgs/top-level/packages-config.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/tools/build-managers/scons/default.nix b/pkgs/development/tools/build-managers/scons/default.nix
-deleted file mode 100644
-index 4829b97d6682..000000000000
---- a/pkgs/development/tools/build-managers/scons/default.nix
-+++ /dev/null
-@@ -1,8 +0,0 @@
--{ callPackage, python2, python3 }:
--
--let
--  mkScons = args: callPackage (import ./make-scons.nix args) {
--    python = python3;
--  };
--in {
--}
-diff --git a/pkgs/development/tools/build-managers/scons/make-scons.nix b/pkgs/development/tools/build-managers/scons/make-scons.nix
-deleted file mode 100644
-index 64890d12cea9..000000000000
---- a/pkgs/development/tools/build-managers/scons/make-scons.nix
-+++ /dev/null
-@@ -1,62 +0,0 @@
--{ version, sha256 }:
--
--{ fetchurl, python, lib }:
--
--python.pkgs.buildPythonApplication rec {
--  pname = "scons";
--  inherit version;
--
--  src = fetchurl {
--    url =
--      if lib.versionAtLeast version "4.3.0" then
--        "mirror://sourceforge/project/scons/scons/${version}/SCons-${version}.tar.gz"
--      else
--        "mirror://sourceforge/scons/scons-${version}.tar.gz";
--    inherit sha256;
--  };
--
--  setupHook = ./setup-hook.sh;
--
--  patches = lib.optionals (lib.versionAtLeast version "4.3.0") [
--    ./env.patch
--  ];
--
--  postPatch = lib.optionalString (lib.versionAtLeast version "4.0.0") ''
--    substituteInPlace setup.cfg \
--      --replace "build/dist" "dist"
--  '' + lib.optionalString (lib.versionAtLeast version "4.1.0") ''
--    substituteInPlace setup.cfg \
--      --replace "build/doc/man/" ""
--  '';
--
--  # The release tarballs don't contain any tests (runtest.py and test/*):
--  doCheck = lib.versionOlder version "4.0.0";
--
--  postInstall = lib.optionalString (lib.versionAtLeast version "4.1.0") ''
--    mkdir -p "$out/share/man/man1"
--    mv "$out/"*.1 "$out/share/man/man1/"
--  '';
--
--  passthru = {
--    # expose the used python version so tools using this (and extensing scos with other python modules)
--    # can use the exact same python version.
--    inherit python;
--  };
--
--  meta = with lib; {
--    description = "An improved, cross-platform substitute for Make";
--    longDescription = ''
--      SCons is an Open Source software construction tool. Think of
--      SCons as an improved, cross-platform substitute for the classic
--      Make utility with integrated functionality similar to
--      autoconf/automake and compiler caches such as ccache. In short,
--      SCons is an easier, more reliable and faster way to build
--      software.
--    '';
--    homepage = "https://scons.org/";
--    changelog = "https://raw.githubusercontent.com/SConsProject/scons/rel_${version}/src/CHANGES.txt";
--    license = licenses.mit;
--    platforms = platforms.all;
--    maintainers = with lib.maintainers; [ AndersonTorres ];
--  };
--}
+diff --git a/pkgs/top-level/packages-config.nix b/pkgs/top-level/packages-config.nix
+index 79be645162ea..b1c436d1ccf2 100644
+--- a/pkgs/top-level/packages-config.nix
++++ b/pkgs/top-level/packages-config.nix
+@@ -20,7 +20,6 @@
+       quicklispPackagesSBCL
+       rPackages
+       roundcubePlugins
+-      sconsPackages
+       sourceHanPackages
+       steamPackages
+       ut2004Packages

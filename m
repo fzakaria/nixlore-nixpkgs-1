@@ -1,97 +1,44 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.flax: dependencies and tests check up
-Date: Wed, 08 Nov 2023 10:28:40 +0000
-Message-ID: <266239.patch.15cd73f56925@nixpkgs.nixlore.dev>
-In-Reply-To: <266239@nixpkgs.nixlore.dev>
-References: <266239@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] albert: 0.22.14 -> 0.22.16
+Date: Wed, 08 Nov 2023 10:29:26 +0000
+Message-ID: <266240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266239/commits/15cd73f569258bf5787ea1936533adad72bc50c6
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266240
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/flax/default.nix           | 34 +++++++------------
- 1 file changed, 12 insertions(+), 22 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/flax/default.nix b/pkgs/development/python-modules/flax/default.nix
-index b68f56a11f41..fa0f053f86de 100644
---- a/pkgs/development/python-modules/flax/default.nix
-+++ b/pkgs/development/python-modules/flax/default.nix
-@@ -4,14 +4,17 @@
- , jaxlib
- , pythonRelaxDepsHook
- , setuptools-scm
--, cloudpickle
- , jax
--, matplotlib
- , msgpack
- , numpy
- , optax
-+, pyyaml
- , rich
- , tensorstore
-+, typing-extensions
-+, matplotlib
-+, cloudpickle
-+, einops
- , keras
- , pytest-xdist
- , pytestCheckHook
-@@ -37,24 +40,27 @@ buildPythonPackage rec {
-   ];
- 
-   propagatedBuildInputs = [
--    cloudpickle
-     jax
--    matplotlib
-     msgpack
-     numpy
-     optax
-+    pyyaml
-     rich
-     tensorstore
-+    typing-extensions
-   ];
- 
--  # See https://github.com/google/flax/pull/2882.
--  pythonRemoveDeps = [ "orbax" ];
-+  passthru.optional-dependencies = {
-+    all = [ matplotlib ];
-+  };
- 
-   pythonImportsCheck = [
-     "flax"
-   ];
- 
-   nativeCheckInputs = [
-+    cloudpickle
-+    einops
-     keras
-     pytest-xdist
-     pytestCheckHook
-@@ -85,22 +91,6 @@ buildPythonPackage rec {
-     "tests/checkpoints_test.py"
-   ];
- 
--  disabledTests = [
--    # See https://github.com/google/flax/issues/2554.
--    "test_async_save_checkpoints"
--    "test_jax_array0"
--    "test_jax_array1"
--    "test_keep0"
--    "test_keep1"
--    "test_optimized_lstm_cell_matches_regular"
--    "test_overwrite_checkpoints"
--    "test_save_restore_checkpoints_target_empty"
--    "test_save_restore_checkpoints_target_none"
--    "test_save_restore_checkpoints_target_singular"
--    "test_save_restore_checkpoints_w_float_steps"
--    "test_save_restore_checkpoints"
--  ];
--
-   meta = with lib; {
-     description = "Neural network library for JAX";
-     homepage = "https://github.com/google/flax";
+Updates as several bug fixes to albert, but I have some issues testing the package under Hyprland, though.
+
+See [changelog](https://github.com/albertlauncher/albert/blob/ac54a8e1ddd85c78d6f6b30ac6ed83ad3c8c4f13/CHANGELOG.md)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266240
+base-commit: 828eedd2c61ef2732b41362f7a68f1fffba0c949

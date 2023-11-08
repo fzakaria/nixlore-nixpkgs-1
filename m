@@ -1,133 +1,58 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.transformers: 4.34.1 -> 4.35.0
-Date: Wed, 08 Nov 2023 10:30:05 +0000
-Message-ID: <266235.c1801570279@nixpkgs.nixlore.dev>
-In-Reply-To: <266235@nixpkgs.nixlore.dev>
-References: <266235@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/51] libuv: expose 'toDisable' from nix
+Date: Wed, 08 Nov 2023 10:31:10 +0000
+Message-ID: <266241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266235#issuecomment-1801570279
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266241
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 266235` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I wanted to test libuv 1.47 but this broke one of the test. Instead of copy/pasting the full list of tests to disable, this exposes it so that one can write instead:
+```
+          libuv_147 = prev.libuv.overrideAttrs(oa: rec {
+            version =  "1.47.0";
+            src = prev.fetchFromGitHub {
+              owner = "libuv";
+              repo = "libuv";
+              rev = "v${version}";
+              sha256 = "sha256-J6qvq///A/tr+/vNRVCwCc80/VHKWQTYF6Mt1I+dBCU=";
+            };
+            doCheck = false;
 
-  4 packages marked as broken and skipped:
+            toDisable = oa.toDisable ++ [ "tcp_connect6_link_local" ];
+          });
 
-- python310Packages.dalle-mini
-- python310Packages.dalle-mini.dist
-- python311Packages.dalle-mini
-- python311Packages.dalle-mini.dist
+```
+## Description of changes
 
-  108 packages built:
+Apparently triggers ~60k rebuilds across platforms so staging it is
 
-- khoj
-- khoj.dist
-- libretranslate (python311Packages.libretranslate)
-- libretranslate.dist (python311Packages.libretranslate.dist)
-- openai-whisper (python311Packages.openai-whisper)
-- openai-whisper.dist (python311Packages.openai-whisper.dist)
-- pentestgpt
-- pentestgpt.dist
-- python310Packages.accelerate
-- python310Packages.accelerate.dist
-- python310Packages.argos-translate-files
-- python310Packages.argos-translate-files.dist
-- python310Packages.argostranslate
-- python310Packages.argostranslate.dist
-- python310Packages.ctranslate2
-- python310Packages.ctranslate2.dist
-- python310Packages.farm-haystack
-- python310Packages.farm-haystack.dist
-- python310Packages.faster-whisper
-- python310Packages.faster-whisper.dist
-- python310Packages.gradio
-- python310Packages.gradio.dist
-- python310Packages.k-diffusion
-- python310Packages.k-diffusion.dist
-- python310Packages.langchain
-- python310Packages.langchain.dist
-- python310Packages.libretranslate
-- python310Packages.libretranslate.dist
-- python310Packages.manifest-ml
-- python310Packages.manifest-ml.dist
-- python310Packages.minichain
-- python310Packages.minichain.dist
-- python310Packages.openai-whisper
-- python310Packages.openai-whisper.dist
-- python310Packages.openllm
-- python310Packages.openllm.dist
-- python310Packages.optimum
-- python310Packages.optimum.dist
-- python310Packages.peft
-- python310Packages.peft.dist
-- python310Packages.sentence-transformers
-- python310Packages.sentence-transformers.dist
-- python310Packages.shap
-- python310Packages.shap.dist
-- python310Packages.spacy-transformers
-- python310Packages.spacy-transformers.dist
-- python310Packages.stanza
-- python310Packages.stanza.dist
-- python310Packages.torchinfo
-- python310Packages.torchinfo.dist
-- python310Packages.transformers
-- python310Packages.transformers.dist
-- python310Packages.translatehtml
-- python310Packages.translatehtml.dist
-- python310Packages.txtai
-- python310Packages.txtai.dist
-- python310Packages.vqgan-jax
-- python310Packages.vqgan-jax.dist
-- python311Packages.accelerate
-- python311Packages.accelerate.dist
-- python311Packages.argos-translate-files
-- python311Packages.argos-translate-files.dist
-- python311Packages.argostranslate
-- python311Packages.argostranslate.dist
-- python311Packages.ctranslate2
-- python311Packages.ctranslate2.dist
-- python311Packages.farm-haystack
-- python311Packages.farm-haystack.dist
-- python311Packages.faster-whisper
-- python311Packages.faster-whisper.dist
-- python311Packages.gradio
-- python311Packages.gradio.dist
-- python311Packages.k-diffusion
-- python311Packages.k-diffusion.dist
-- python311Packages.langchain
-- python311Packages.langchain.dist
-- python311Packages.manifest-ml
-- python311Packages.manifest-ml.dist
-- python311Packages.openllm
-- python311Packages.openllm.dist
-- python311Packages.optimum
-- python311Packages.optimum.dist
-- python311Packages.peft
-- python311Packages.peft.dist
-- python311Packages.sentence-transformers
-- python311Packages.sentence-transformers.dist
-- python311Packages.shap
-- python311Packages.shap.dist
-- python311Packages.spacy-transformers
-- python311Packages.spacy-transformers.dist
-- python311Packages.stanza
-- python311Packages.stanza.dist
-- python311Packages.torchinfo
-- python311Packages.torchinfo.dist
-- python311Packages.transformers
-- python311Packages.transformers.dist
-- python311Packages.translatehtml
-- python311Packages.translatehtml.dist
-- python311Packages.txtai
-- python311Packages.txtai.dist
-- python311Packages.vqgan-jax
-- python311Packages.vqgan-jax.dist
-- tts
-- tts.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
-- wyoming-faster-whisper
-- wyoming-faster-whisper.dist
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266241
+base-commit: f669d808ea85c29d18ce4f060c79be4a8f7e466a

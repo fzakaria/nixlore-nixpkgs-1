@@ -1,42 +1,38 @@
-From: "de11n" <de11n@users.noreply.github.com>
+From: "Elliot Cameron" <nixpkgs-commits@deshaw.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dia: use wrapGAppsHook to make open dialog not segfault
-Date: Wed, 08 Nov 2023 20:38:37 +0000
-Message-ID: <266330@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dia: use wrapGAppsHook to make open dialog not segfault
+Date: Wed, 08 Nov 2023 20:38:38 +0000
+Message-ID: <266330.patch.31c56920a8ac@nixpkgs.nixlore.dev>
+In-Reply-To: <266330@nixpkgs.nixlore.dev>
+References: <266330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266330/commits/31c56920a8ac7ef1c6fd7f75c5154d6e1123b420
 X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-`dia` would segfault when choosing the File->Open option without this change.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266330
-base-commit: afa94a5a94aa5ee5ab1d12002eff04a9e3339522
+ pkgs/applications/graphics/dia/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/graphics/dia/default.nix b/pkgs/applications/graphics/dia/default.nix
+index 093a53978a06..eb9d54d5cfc1 100644
+--- a/pkgs/applications/graphics/dia/default.nix
++++ b/pkgs/applications/graphics/dia/default.nix
+@@ -15,6 +15,7 @@
+ , pkg-config
+ , poppler
+ , python3
++, wrapGAppsHook
+   # Building with docs are still failing in unstable-2023-09-28
+ , withDocs ? false
+ }:
+@@ -59,6 +60,7 @@ stdenv.mkDerivation {
+     meson
+     ninja
+     pkg-config
++    wrapGAppsHook
+   ] ++
+   lib.optionals withDocs [
+     dblatex

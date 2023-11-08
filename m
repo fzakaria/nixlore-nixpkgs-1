@@ -1,17 +1,19 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zellij: 0.38.2 -> 0.39.0
-Date: Wed, 08 Nov 2023 00:12:06 +0000
-Message-ID: <266029.r1719069263@nixpkgs.nixlore.dev>
-In-Reply-To: <266029@nixpkgs.nixlore.dev>
-References: <266029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] python311Packages.django_4: 4.2.6 -> 4.2.7
+Date: Wed, 08 Nov 2023 00:24:24 +0000
+Message-ID: <265597.r1719080391@nixpkgs.nixlore.dev>
+In-Reply-To: <265597@nixpkgs.nixlore.dev>
+References: <265597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266029#pullrequestreview-1719069263
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265597#pullrequestreview-1719080391
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: wahjava <wahjava@users.noreply.github.com>
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "allusive-dev" <allusive-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] heroic: 2.9.2 -> 2.10.0
-Date: Wed, 08 Nov 2023 03:30:02 +0000
-Message-ID: <265555.merged.1699414202@nixpkgs.nixlore.dev>
-In-Reply-To: <265555@nixpkgs.nixlore.dev>
-References: <265555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picom-allusive: 1.2.5 -> 1.3.3
+Date: Wed, 08 Nov 2023 05:22:28 +0000
+Message-ID: <265500.r1719386251@nixpkgs.nixlore.dev>
+In-Reply-To: <265500@nixpkgs.nixlore.dev>
+References: <265500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265555
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265500#pullrequestreview-1719386251
+X-GitHub-Login: allusive-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40e5c0270fab19a0201e9a03791112b90fe09ed9.
+Approved.
+
+LGTM
+
+Reviewed-by: allusive-dev <allusive-dev@users.noreply.github.com>

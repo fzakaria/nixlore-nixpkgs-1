@@ -1,12 +1,12 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] gcc: fix build Darwin builds on staging-next
-Date: Wed, 08 Nov 2023 07:39:33 +0000
-Message-ID: <265935.rc1386131715@nixpkgs.nixlore.dev>
+Date: Wed, 08 Nov 2023 07:46:49 +0000
+Message-ID: <265935.rc1386138540@nixpkgs.nixlore.dev>
 In-Reply-To: <265935.rc1386026410@nixpkgs.nixlore.dev>
 References: <265935@nixpkgs.nixlore.dev> <265935.rc1386026410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265935#discussion_r1386131715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265935#discussion_r1386138540
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,8 +20,10 @@ Content-Transfer-Encoding: 8bit
 > +# Fix undefined symbol errors when building older versions with clang
 > +++ optional (!atLeast11 && stdenv.cc.isClang) ./clang-genconditions.patch
 
-> This technically isn’t a Darwin-specific problem even if it’s primarily affecting x86_64-darwin.
+> It’s almost 2:30 AM here, so I need to get some sleep. 
 
-Okay but only Darwin needs this super-urgently.
+In light of this, I'm going to commit my minor suggestion above and merge the result (you've addressed all of my concerns and this is now based on `master`).
 
-Please consider committing my suggestion, and sending another PR to undo it after the branch-off.
+It should be merged back to `staging-next` by the time you wake up.
+
+Please don't hesitate to open a PR which undoes my suggested change; as long as somebody who knows using-clang-on-linux (I don't, @qyliss or @Ericson2314 probably do) signs off on it it's fine with me.

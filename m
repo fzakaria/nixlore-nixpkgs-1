@@ -1,27 +1,17 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bk: init at 0.6.0
-Date: Wed, 08 Nov 2023 20:11:12 +0000
-Message-ID: <266324.rc1387149289@nixpkgs.nixlore.dev>
-In-Reply-To: <266324.rc1387138789@nixpkgs.nixlore.dev>
-References: <266324@nixpkgs.nixlore.dev> <266324.rc1387138789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_20: 1.20.10 -> 1.20.11
+Date: Wed, 08 Nov 2023 20:16:01 +0000
+Message-ID: <266181.r1721197684@nixpkgs.nixlore.dev>
+In-Reply-To: <266181@nixpkgs.nixlore.dev>
+References: <266181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266324#discussion_r1387149289
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266181#pullrequestreview-1721197684
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/bk/default.nix b/pkgs/applications/misc/bk/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  nativeBuildInputs = [ installShellFiles pkg-config ];
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/aeosynth/bk";
-> +    description = "a terminal epud reader written in rust";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ VuiMuich ];
-> +    platforms = lib.platforms.linux;
+Approved.
 
-Out of curiosity, is this a recent requirement? In previous reviews of my PRs this was never requested so far.
+Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>

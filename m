@@ -1,43 +1,38 @@
-From: "znaniye" <znaniye@users.noreply.github.com>
+From: "znaniye" <zn4niye@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] odin: dev-2023-08 -> dev-2023-11
-Date: Wed, 08 Nov 2023 18:19:29 +0000
-Message-ID: <266314@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] odin: dev-2023-08 -> dev-2023-11
+Date: Wed, 08 Nov 2023 18:19:30 +0000
+Message-ID: <266314.patch.378de6ae1cff@nixpkgs.nixlore.dev>
+In-Reply-To: <266314@nixpkgs.nixlore.dev>
+References: <266314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266314/commits/378de6ae1cffadf45cc81a7f66ee218d9c9c6349
 X-GitHub-Login: znaniye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-odin: dev-2023-08 -> dev-2023-11
-ols: nightly-2023-07-09 -> nightly-2023-11-04
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266314
-base-commit: 64b6e49275f6388284379624eff747b369469355
+ pkgs/development/compilers/odin/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/odin/default.nix b/pkgs/development/compilers/odin/default.nix
+index 81a7faf73905..58f5fba4c81d 100644
+--- a/pkgs/development/compilers/odin/default.nix
++++ b/pkgs/development/compilers/odin/default.nix
+@@ -12,13 +12,13 @@ let
+   inherit (llvmPackages) stdenv;
+ in stdenv.mkDerivation rec {
+   pname = "odin";
+-  version = "dev-2023-08";
++  version = "dev-2023-11";
+ 
+   src = fetchFromGitHub {
+     owner = "odin-lang";
+     repo = "Odin";
+     rev = version;
+-    hash = "sha256-pmgrauhB5/JWBkwrAm7tCml9IYQhXyGXsNVDKTntA0M=";
++    hash = "sha256-5plcr+j9aFSaLfLQXbG4WD1GH6rE7D3uhlUbPaDEYf8=";
+   };
+ 
+   nativeBuildInputs = [

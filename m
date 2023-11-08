@@ -1,42 +1,44 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] gnome2.libgnomecanvas: fix cross
-Date: Wed, 08 Nov 2023 16:43:22 +0000
-Message-ID: <266297.patch.946178a15194@nixpkgs.nixlore.dev>
-In-Reply-To: <266297@nixpkgs.nixlore.dev>
-References: <266297@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] writeShellApplication: disable shellcheck on 32-bit ARM
+Date: Wed, 08 Nov 2023 16:44:26 +0000
+Message-ID: <266298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266297/commits/946178a15194bb711441fbf31df385b918f56fca
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266298
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`libgnomecanvas-aarch64-unknown-linux-gnu> bash: line 1: gnome-canvas-marshal.list: command not found`
+## Description of changes
+shellcheck is broken on armv7l
+Tested by using `virtualisation.oci-containers` module on armv7l-linux
+Related https://github.com/NixOS/nixpkgs/pull/266213
 
-enable strictDeps, checked with diffing
+## Things done
+
+- Built on platform(s)
+  - [X] armv7l-linux (native)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/desktops/gnome-2/platform/libgnomecanvas/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/desktops/gnome-2/platform/libgnomecanvas/default.nix b/pkgs/desktops/gnome-2/platform/libgnomecanvas/default.nix
-index b856442290a4..529e73b87478 100644
---- a/pkgs/desktops/gnome-2/platform/libgnomecanvas/default.nix
-+++ b/pkgs/desktops/gnome-2/platform/libgnomecanvas/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, pkg-config, gtk2, intltool, libart_lgpl, libglade }:
-+{ lib, stdenv, fetchurl, pkg-config, gtk2, intltool, libart_lgpl, libglade, glib }:
- 
- stdenv.mkDerivation rec {
-   pname = "libgnomecanvas";
-@@ -11,7 +11,9 @@ stdenv.mkDerivation rec {
- 
-   outputs = [ "out" "dev" ];
- 
-+  strictDeps = true;
-+
-   buildInputs = [ libglade ];
--  nativeBuildInputs = [ pkg-config intltool ];
-+  nativeBuildInputs = [ pkg-config intltool glib ];
-   propagatedBuildInputs = [ libart_lgpl gtk2 ];
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/266298
+base-commit: c4be63ece4c3a585f03c6f581a3316394a676528

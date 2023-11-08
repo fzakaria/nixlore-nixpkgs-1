@@ -1,51 +1,23 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liburing: 2.4 -> 2.5
-Date: Wed, 08 Nov 2023 14:03:57 +0000
-Message-ID: <266276.patch.8a557dc1a93d@nixpkgs.nixlore.dev>
-In-Reply-To: <266276@nixpkgs.nixlore.dev>
-References: <266276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] odin: dev-2023-08 -> dev-2023-11
+Date: Wed, 08 Nov 2023 14:04:23 +0000
+Message-ID: <266265.rc1386671356@nixpkgs.nixlore.dev>
+In-Reply-To: <266265.patch.0448410430cc@nixpkgs.nixlore.dev>
+References: <266265@nixpkgs.nixlore.dev> <266265.patch.0448410430cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266276/commits/8a557dc1a93d9d292fd374ddd34dd7872055b838
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266265#discussion_r1386671356
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/liburing/default.nix | 16 +++-------------
- 1 file changed, 3 insertions(+), 13 deletions(-)
+> diff --git a/pkgs/development/tools/ols/default.nix b/pkgs/development/tools/ols/default.nix
+> @@ -2,13 +2,13 @@
+>  
+>  stdenv.mkDerivation {
+>    pname = "ols";
+> -  version = "nightly-2023-07-09";
+> +  version = "nightly-unstable-2023-11-04";
 
-diff --git a/pkgs/development/libraries/liburing/default.nix b/pkgs/development/libraries/liburing/default.nix
-index 5779389dda1b..a42aab3d59e8 100644
---- a/pkgs/development/libraries/liburing/default.nix
-+++ b/pkgs/development/libraries/liburing/default.nix
-@@ -1,25 +1,15 @@
--{ lib, stdenv, fetchgit, fetchpatch }:
-+{ lib, stdenv, fetchgit }:
- 
- stdenv.mkDerivation rec {
-   pname = "liburing";
--  version = "2.4";
-+  version = "2.5";
- 
-   src = fetchgit {
-     url    = "http://git.kernel.dk/${pname}";
-     rev    = "liburing-${version}";
--    sha256 = "sha256-vbe9uh9AqXyPkzwD6zHoHH3JMeAJEl2FSGzny1T7diM=";
-+    sha256 = "sha256-hPyEZ0P1rfos53OCNd2OYFiqmv6TgpWaj5/xPLccCvM=";
-   };
- 
--  patches = [
--    # Pull upstream fix for parallel build failures:
--    #   https://github.com/axboe/liburing/pull/891
--    (fetchpatch {
--      name = "parallel.patch";
--      url = "https://github.com/axboe/liburing/commit/c34dca74854cb6e7f2b09affa2a4ab0145e62371.patch";
--      hash = "sha256-RZSgHdQy5d7mXtMvkMyr+/kMhp1w+S5v9cqk5NSii5o=";
--    })
--  ];
--
-   separateDebugInfo = true;
-   enableParallelBuilding = true;
-   # Upstream's configure script is not autoconf generated, but a hand written one.
+You can keep the version string the same, without the added `unstable-`

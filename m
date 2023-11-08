@@ -1,29 +1,28 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wikitextparser: 0.54.0 -> 0.55.5
-Date: Wed, 08 Nov 2023 11:43:13 +0000
-Message-ID: <266242.c1801722242@nixpkgs.nixlore.dev>
-In-Reply-To: <266242@nixpkgs.nixlore.dev>
-References: <266242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qrtool: init at 0.8.4
+Date: Wed, 08 Nov 2023 11:43:50 +0000
+Message-ID: <266163.rc1386489723@nixpkgs.nixlore.dev>
+In-Reply-To: <266163.patch.9a863b804489@nixpkgs.nixlore.dev>
+References: <266163@nixpkgs.nixlore.dev> <266163.patch.9a863b804489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266242#issuecomment-1801722242
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266163#discussion_r1386489723
+X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 266242` at 4f64c5c8 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/qr/qrtool/package.nix b/pkgs/by-name/qr/qrtool/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    rev = "v${version}";
+> +    sha256 = "sha256-FoWUGhNfVILpYxmsnSzRIM1+R9/xFxCF7W1sdiHaAiA=";
+> +  };
+> +
+> +  cargoSha256 = "sha256-mtejnHCkN2krgFAneyyBpvbv5PZO3GigM2DJqrbHim4=";
+> +
+> +  meta = with lib; {
+> +    platforms = platforms.unix;
 
-  2 packages built successfully:
-
-- python310Packages.wikitextparser
-- python311Packages.wikitextparser
-
---------
-
-Result of `nixpkgs-review pr 266242` at 4f64c5c8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python310Packages.wikitextparser
-- python311Packages.wikitextparser
+```suggestion
+```

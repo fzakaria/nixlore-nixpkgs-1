@@ -1,44 +1,52 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcc48: disable on x86_64-darwin
-Date: Wed, 08 Nov 2023 05:49:04 +0000
-Message-ID: <266194@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcc48: disable on x86_64-darwin
+Date: Wed, 08 Nov 2023 05:49:05 +0000
+Message-ID: <266194.patch.4f68bff4357f@nixpkgs.nixlore.dev>
+In-Reply-To: <266194@nixpkgs.nixlore.dev>
+References: <266194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266194/commits/4f68bff4357fe59ee88c673b5dfaf1cb332dd6b6
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-According to Hydra, the last time GCC 4.8 successfully built on Darwin was October 2014. It is possible to make the first stage build successfully with clang, but the resulting GCC is not capable of reading the Darwin SDK headers due to their use of `__can_include`.
+According to Hydra, the last time GCC 4.8 successfully built on Darwin
+was October 2014. It is possible to make the first stage build
+successfully with clang, but the resulting GCC is not capable of reading
+the Darwin SDK headers due to their use of `__can_include`.
 
 It’s been broken for almost a decade, so just disable it.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266194
-base-commit: 3db5de3ba9909bc8631fe6808638099a5cad0a49
+ pkgs/development/compilers/gcc/all.nix     | 3 ---
+ pkgs/development/compilers/gcc/default.nix | 2 +-
+ 2 files changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/pkgs/development/compilers/gcc/all.nix b/pkgs/development/compilers/gcc/all.nix
+index 82a64f48c37e..70b4b75369a7 100644
+--- a/pkgs/development/compilers/gcc/all.nix
++++ b/pkgs/development/compilers/gcc/all.nix
+@@ -34,9 +34,6 @@ let
+               else            /* "4.8" */   isl_0_14;
+       } // lib.optionalAttrs (majorMinorVersion == "4.8") {
+         texinfo = texinfo5; # doesn't validate since 6.1 -> 6.3 bump
+-      } // lib.optionalAttrs (majorMinorVersion == "4.9") {
+-        # Build fails on Darwin with clang
+-        stdenv = if stdenv.isDarwin then gccStdenv else stdenv;
+       } // lib.optionalAttrs (!(atLeast "6")) {
+         cloog = if stdenv.isDarwin
+                 then null
+diff --git a/pkgs/development/compilers/gcc/default.nix b/pkgs/development/compilers/gcc/default.nix
+index 0980944dfc29..895aed5461c1 100644
+--- a/pkgs/development/compilers/gcc/default.nix
++++ b/pkgs/development/compilers/gcc/default.nix
+@@ -408,7 +408,7 @@ lib.pipe ((callFile ./common/builder.nix {}) ({
+       maintainers
+     ;
+   } // lib.optionalAttrs (!atLeast11) {
+-    badPlatforms = if !is49 then [ "aarch64-darwin" ] else lib.platforms.darwin;
++    badPlatforms = if !(is48 || is49) then [ "aarch64-darwin" ] else lib.platforms.darwin;
+   };
+ } // optionalAttrs is7 {
+   env.NIX_CFLAGS_COMPILE = lib.optionalString (stdenv.cc.isClang && langFortran) "-Wno-unused-command-line-argument";

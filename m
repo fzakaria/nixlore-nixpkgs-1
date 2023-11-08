@@ -1,35 +1,104 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] all-packages.nix: remove whitespaces
-Date: Wed, 08 Nov 2023 03:11:53 +0000
-Message-ID: <266176.patch.4411614dfde1@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] scons: cleanup
+Date: Wed, 08 Nov 2023 03:11:54 +0000
+Message-ID: <266176.patch.df5b3a397d52@nixpkgs.nixlore.dev>
 In-Reply-To: <266176@nixpkgs.nixlore.dev>
 References: <266176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266176/commits/4411614dfde17dadbeee71ae2db3393a1d87e636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266176/commits/df5b3a397d52916fe0bb353a6b6e563cee57574a
 X-GitHub-Login: rwaweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The generator files are now useless.
 ---
- pkgs/top-level/all-packages.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ .../tools/build-managers/scons/default.nix    |  8 ---
+ .../tools/build-managers/scons/make-scons.nix | 62 -------------------
+ 2 files changed, 70 deletions(-)
+ delete mode 100644 pkgs/development/tools/build-managers/scons/default.nix
+ delete mode 100644 pkgs/development/tools/build-managers/scons/make-scons.nix
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7a27c5b833e7..390524ab937c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20066,12 +20066,9 @@ with pkgs;
- 
-   scons = scons_4_5_2;
-   scons_3_1_2 = callPackage ../development/tools/build-managers/scons/3.1.2.nix { };
+diff --git a/pkgs/development/tools/build-managers/scons/default.nix b/pkgs/development/tools/build-managers/scons/default.nix
+deleted file mode 100644
+index 4829b97d6682..000000000000
+--- a/pkgs/development/tools/build-managers/scons/default.nix
++++ /dev/null
+@@ -1,8 +0,0 @@
+-{ callPackage, python2, python3 }:
 -
-   scons_4_1_0 = callPackage ../development/tools/build-managers/scons/4.1.0.nix { };
+-let
+-  mkScons = args: callPackage (import ./make-scons.nix args) {
+-    python = python3;
+-  };
+-in {
+-}
+diff --git a/pkgs/development/tools/build-managers/scons/make-scons.nix b/pkgs/development/tools/build-managers/scons/make-scons.nix
+deleted file mode 100644
+index 64890d12cea9..000000000000
+--- a/pkgs/development/tools/build-managers/scons/make-scons.nix
++++ /dev/null
+@@ -1,62 +0,0 @@
+-{ version, sha256 }:
 -
-   scons_4_5_2 = callPackage ../development/tools/build-managers/scons/4.5.2.nix { };
- 
--  sconsPackages = dontRecurseIntoAttrs (callPackage ../development/tools/build-managers/scons { });
-   mill = callPackage ../development/tools/build-managers/mill { };
- 
-   sbt = callPackage ../development/tools/build-managers/sbt { };
+-{ fetchurl, python, lib }:
+-
+-python.pkgs.buildPythonApplication rec {
+-  pname = "scons";
+-  inherit version;
+-
+-  src = fetchurl {
+-    url =
+-      if lib.versionAtLeast version "4.3.0" then
+-        "mirror://sourceforge/project/scons/scons/${version}/SCons-${version}.tar.gz"
+-      else
+-        "mirror://sourceforge/scons/scons-${version}.tar.gz";
+-    inherit sha256;
+-  };
+-
+-  setupHook = ./setup-hook.sh;
+-
+-  patches = lib.optionals (lib.versionAtLeast version "4.3.0") [
+-    ./env.patch
+-  ];
+-
+-  postPatch = lib.optionalString (lib.versionAtLeast version "4.0.0") ''
+-    substituteInPlace setup.cfg \
+-      --replace "build/dist" "dist"
+-  '' + lib.optionalString (lib.versionAtLeast version "4.1.0") ''
+-    substituteInPlace setup.cfg \
+-      --replace "build/doc/man/" ""
+-  '';
+-
+-  # The release tarballs don't contain any tests (runtest.py and test/*):
+-  doCheck = lib.versionOlder version "4.0.0";
+-
+-  postInstall = lib.optionalString (lib.versionAtLeast version "4.1.0") ''
+-    mkdir -p "$out/share/man/man1"
+-    mv "$out/"*.1 "$out/share/man/man1/"
+-  '';
+-
+-  passthru = {
+-    # expose the used python version so tools using this (and extensing scos with other python modules)
+-    # can use the exact same python version.
+-    inherit python;
+-  };
+-
+-  meta = with lib; {
+-    description = "An improved, cross-platform substitute for Make";
+-    longDescription = ''
+-      SCons is an Open Source software construction tool. Think of
+-      SCons as an improved, cross-platform substitute for the classic
+-      Make utility with integrated functionality similar to
+-      autoconf/automake and compiler caches such as ccache. In short,
+-      SCons is an easier, more reliable and faster way to build
+-      software.
+-    '';
+-    homepage = "https://scons.org/";
+-    changelog = "https://raw.githubusercontent.com/SConsProject/scons/rel_${version}/src/CHANGES.txt";
+-    license = licenses.mit;
+-    platforms = platforms.all;
+-    maintainers = with lib.maintainers; [ AndersonTorres ];
+-  };
+-}

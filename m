@@ -1,17 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_23.11_=E2=80=94_Zero_Hydra_Failures?=
-Date: Wed, 08 Nov 2023 12:14:36 +0000
-Message-ID: <265948.c1801772118@nixpkgs.nixlore.dev>
-In-Reply-To: <265948@nixpkgs.nixlore.dev>
-References: <265948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ut: init at 2.0.0
+Date: Wed, 08 Nov 2023 12:48:07 +0000
+Message-ID: <265978.rc1386567494@nixpkgs.nixlore.dev>
+In-Reply-To: <265978.rc1385542670@nixpkgs.nixlore.dev>
+References: <265978@nixpkgs.nixlore.dev> <265978.rc1385542670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265948#issuecomment-1801772118
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265978#discussion_r1386567494
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I can't seem to find a way to add the ZHF Fixes label to my PRs. Can someone give me a hint?
+> diff --git a/pkgs/by-name/ut/ut/package.nix b/pkgs/by-name/ut/ut/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +
+> +  nativeBuildInputs = [
+> +    cmake
+> +    ninja
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "UT: C++20 μ(micro)/Unit Testing Framework";
 
-You have to have commit privileges.  But you can mention this issue in your PR and it will appear in the log here and somebody will add it for you.
+Done

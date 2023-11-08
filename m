@@ -1,27 +1,45 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Schweber" <Schweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hikounomizu: 1.0 -> 1.0.1
-Date: Wed, 08 Nov 2023 11:49:17 +0000
-Message-ID: <266236.c1801730739@nixpkgs.nixlore.dev>
-In-Reply-To: <266236@nixpkgs.nixlore.dev>
-References: <266236@nixpkgs.nixlore.dev>
+Subject: Tor: [warn] Failed to open GEOIP file /nix/store/ikmb0w7z22iw7w1ra9dszr6aip1yq390-tor-0.4.8.7/share/tor/geoip.
+Date: Wed, 08 Nov 2023 11:49:48 +0000
+Message-ID: <266250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266236#issuecomment-1801730739
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266250
+X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 266236` at 79d87349 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
+Running Tor with a torrc that mandates Nodes in a certain country fails because Tor can't access its `geoip` file.
 
-  1 package marked as broken and skipped:
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. run `tor` with a torrc like 
+```
+StrictNodes 1
+ExitNodes {ch}
+```
+2. see error output `[warn] Failed to open GEOIP file /nix/store/ikmb0w7z22iw7w1ra9dszr6aip1yq390-tor-0.4.8.7/share/tor/geoip.` and failure of Tor to connect
 
-- hikounomizu
+### Expected behavior
+Tor uses its [own](https://raw.githubusercontent.com/torproject/tor/main/src/config/geoip) `geoip` file without custom configuration.
 
---------
+### Notify maintainers
 
-Result of `nixpkgs-review pr 266236` at 79d87349 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+@thoughtpolice @joachifm @prusnak 
 
-  1 package built successfully:
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.0, NixOS, 23.11 (Tapir), 23.11pre544052.85f1ba3e5167`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.1`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
 
-- hikounomizu
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/266250

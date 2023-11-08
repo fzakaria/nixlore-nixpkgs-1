@@ -1,20 +1,23 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wolfssl: fix condition for ASM SP Math support
-Date: Wed, 08 Nov 2023 22:26:11 +0000
-Message-ID: <265972.r1721381729@nixpkgs.nixlore.dev>
-In-Reply-To: <265972@nixpkgs.nixlore.dev>
-References: <265972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flightgear: 2020.3.18 -> 2020.3.19 + clean up
+Date: Wed, 08 Nov 2023 22:41:23 +0000
+Message-ID: <266003.rc1387277510@nixpkgs.nixlore.dev>
+In-Reply-To: <266003.patch.16b939a31b52@nixpkgs.nixlore.dev>
+References: <266003@nixpkgs.nixlore.dev> <266003.patch.16b939a31b52@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265972#pullrequestreview-1721381729
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266003#discussion_r1387277510
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/games/flightgear/default.nix b/pkgs/games/flightgear/default.nix
+> @@ -73,7 +73,8 @@ stdenv.mkDerivation rec {
+>      description = "Flight simulator";
+>      maintainers = with maintainers; [ raskin ];
+>      platforms = platforms.linux;
+> -    hydraPlatforms = []; # disabled from hydra because it's so big
+> +    hydraPlatforms = [ ]; # disabled from hydra because it's so big
 
-Hey!
-Thanks, that is definitely an oversight worth fixing.
-
-Reviewed-by: vifino <vifino@users.noreply.github.com>
+Why are you adding a space above? That's not related to the upgrade. Please remove.

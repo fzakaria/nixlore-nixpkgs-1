@@ -1,15 +1,27 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] AusweisApp2: 1.26.7 -> 2.0.1
-Date: Wed, 08 Nov 2023 11:54:14 +0000
-Message-ID: <266228.c1801738133@nixpkgs.nixlore.dev>
-In-Reply-To: <266228@nixpkgs.nixlore.dev>
-References: <266228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.angr: 9.2.75 -> 9.2.76
+Date: Wed, 08 Nov 2023 11:55:11 +0000
+Message-ID: <266207.c1801739721@nixpkgs.nixlore.dev>
+In-Reply-To: <266207@nixpkgs.nixlore.dev>
+References: <266207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266228#issuecomment-1801738133
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266207#issuecomment-1801739721
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since the pull request already introduces a substantial number of changes to the package, this presents a great opportunity to align with best practices. Consider replacing `rec` with the `finalAttrs` pattern and eliminating the need for `with lib;` by utilizing `lib.*` directly.
+Result of `nixpkgs-review pr 266207` at 4ae0d0de run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  9 packages built successfully:
+
+- python310Packages.archinfo
+- python311Packages.ailment
+- python311Packages.angr
+- python311Packages.angrcli
+- python311Packages.angrop
+- python311Packages.archinfo
+- python311Packages.claripy
+- python311Packages.cle
+- python311Packages.pyvex

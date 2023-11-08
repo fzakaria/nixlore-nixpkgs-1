@@ -1,46 +1,81 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] `nix`: check fallback paths
-Date: Wed, 08 Nov 2023 22:46:41 +0000
-Message-ID: <266347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nix: Add fallback paths check to tests
+Date: Wed, 08 Nov 2023 22:46:42 +0000
+Message-ID: <266347.patch.c8b8ab81552a@nixpkgs.nixlore.dev>
+In-Reply-To: <266347@nixpkgs.nixlore.dev>
+References: <266347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266347/commits/c8b8ab81552ad9a12cb574f74daec6d1444b85e6
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add a test for ofborg to run. Detects out of date fallback paths by comparing versions.
-
-https://github.com/NixOS/nixpkgs/pull/266264#issuecomment-1801931321
-
-Free @lovesegfault to do cool things instead of nagging about fallback paths.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266347
-base-commit: 558d433d960339002f4538fa61645cb954005a25
+ pkgs/tools/package-management/nix/default.nix | 38 ++++++++++++++++++-
+ 1 file changed, 37 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index 0b80cd531d43..08318d6f488d 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -7,6 +7,7 @@
+ , fetchurl
+ , fetchpatch
+ , fetchpatch2
++, runCommand
+ , Security
+ 
+ , storeDir ? "/nix/store"
+@@ -112,6 +113,41 @@ let
+     hash = "sha256-s1ybRFCjQaSGj7LKu0Z5g7UiHqdJGeD+iPoQL0vaiS0=";
+   };
+ 
++  # Intentionally does not support overrideAttrs etc
++  # Use only for tests that are about the package relation to `pkgs` and/or NixOS.
++  addTestsShallowly = tests: pkg: pkg // {
++    tests = pkg.tests // tests;
++    # In case someone reads the wrong attribute
++    passthru.tests = pkg.tests // tests;
++  };
++
++  addFallbackPathsCheck = pkg: addTestsShallowly
++    { nix-fallback-paths =
++        runCommand "test-nix-fallback-paths-version-equals-nix-stable" {
++          paths = lib.concatStringsSep "\n" (builtins.attrValues (import ../../../../nixos/modules/installer/tools/nix-fallback-paths.nix));
++        } ''
++          # From nix test suite
++          grepQuietInverse() {
++            ! grep "$@" > /dev/null
++          }
++          if [[ "" != $(grep -v 'nix-${pkg.version}$' <<< "$paths") ]]; then
++            echo "nix-fallback-paths not up to date with nixVersions.stable (nix-${pkg.version})"
++            echo "The following paths are not up to date:"
++            grep -v 'nix-${pkg.version}$' <<< "$paths"
++            echo
++            echo "Fix it by running in nixpkgs:"
++            echo
++            echo "curl https://releases.nixos.org/nix/nix-${pkg.version}/fallback-paths.nix >nixos/modules/installer/tools/nix-fallback-paths.nix"
++            echo
++            exit 1
++          else
++            echo "nix-fallback-paths versions up to date"
++            touch $out
++          fi
++        '';
++    }
++    pkg;
++
+ in lib.makeExtensible (self: ({
+   nix_2_3 = (common rec {
+     version = "2.3.16";
+@@ -203,7 +239,7 @@ in lib.makeExtensible (self: ({
+     else
+       nix;
+ 
+-  stable = self.nix_2_18;
++  stable = addFallbackPathsCheck self.nix_2_18;
+ 
+   unstable = self.nix_2_18;
+ } // lib.optionalAttrs config.allowAliases {

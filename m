@@ -1,19 +1,29 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "3JlOy-PYCCKUi" <3JlOy-PYCCKUi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] `lib.fileset.maybeMissing`: init
-Date: Wed, 08 Nov 2023 00:40:45 +0000
-Message-ID: <265964.c1800763578@nixpkgs.nixlore.dev>
-In-Reply-To: <265964@nixpkgs.nixlore.dev>
-References: <265964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] tplay: init at 0.45
+Date: Wed, 08 Nov 2023 00:45:33 +0000
+Message-ID: <266041.rc1385805224@nixpkgs.nixlore.dev>
+In-Reply-To: <266041.r1719100783@nixpkgs.nixlore.dev>
+References: <266041@nixpkgs.nixlore.dev> <266041.r1719100783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265964#issuecomment-1800763578
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266041#discussion_r1385805224
+X-GitHub-Login: 3JlOy-PYCCKUi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm worried the interface is growing faster than adoption of the library warrants. This issue could be stop-gapped with an example in the documentation, because the use case can be implemented with what's already there.
+> diff --git a/pkgs/by-name/tp/tplay/package.nix b/pkgs/by-name/tp/tplay/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  ffmpeg,
+> +  alsa-lib,
+> +  fetchFromGitHub,
+> +  rustPlatform
+> +}:
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "tplay";
+> +  version = "0.45";
 
-If it turns out to be a heavily used pattern one can still add a convenience layer.
-
-Right now I'd prefer efforts being directed to making good use of existing facilities, evolving some usage patterns, and adding more practical examples to the docs.
+```suggestion
+  version = "0.4.5";
+```

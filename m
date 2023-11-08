@@ -1,17 +1,15 @@
-From: "tu-maurice" <tu-maurice@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_23.11_=E2=80=94_Zero_Hydra_Failures?=
-Date: Wed, 08 Nov 2023 21:18:32 +0000
-Message-ID: <265948.c1802695765@nixpkgs.nixlore.dev>
-In-Reply-To: <265948@nixpkgs.nixlore.dev>
-References: <265948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive.withPackages: respect .outputSpecified even for old style packages
+Date: Wed, 08 Nov 2023 21:20:03 +0000
+Message-ID: <265645.merged.1699478403@nixpkgs.nixlore.dev>
+In-Reply-To: <265645@nixpkgs.nixlore.dev>
+References: <265645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265948#issuecomment-1802695765
-X-GitHub-Login: tu-maurice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265645
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Artturin I'm in the list of maintainers in like 6 packages. I don't remember getting an invite. :shrug: 
-
-@amjoseph-nixpkgs That works for me :+1:
+Merged into master as 04277cddb78dc44f33b6056b868312ad9ee01da1.

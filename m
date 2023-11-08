@@ -1,24 +1,17 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torch: patch cpp_extension.py for Jetson support
-Date: Wed, 08 Nov 2023 00:23:17 +0000
-Message-ID: <266081.rc1385790292@nixpkgs.nixlore.dev>
-In-Reply-To: <266081.rc1385663400@nixpkgs.nixlore.dev>
-References: <266081@nixpkgs.nixlore.dev> <266081.rc1385663400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] cudaPackages.cuda-samples: misc bumps and fixups
+Date: Wed, 08 Nov 2023 00:29:04 +0000
+Message-ID: <266115.c1800730353@nixpkgs.nixlore.dev>
+In-Reply-To: <266115@nixpkgs.nixlore.dev>
+References: <266115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266081#discussion_r1385790292
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266115#issuecomment-1800730353
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
-> @@ -178,6 +181,10 @@ in buildPythonPackage rec {
->          'message(FATAL_ERROR "Found NCCL header version and library version' \
->          'message(WARNING "Found NCCL header version and library version'
->    ''
-> +  # TODO(@connorbaker): Remove this patch after 2.1.0 lands.
-> +  + lib.optionalString cudaSupport ''
-> +    substituteInPlace torch/utils/cpp_extension.py --replace "'8.6', '8.9'" "'8.6', '8.7', '8.9'"
+> To clarify, it's not "break" in the sense that the derivation has broken = true -- I'm replacing builtins.throw which would "break" evaluation entirely.
 
-Fixed in latest -- I went with the latter instead of introducing a new patch file (mostly because I feel it sticks out visually and I don't want to have to generate a patch file).
+Right, we definitely do not want to `throw`. But `broken = true` is still an alternative to `optionalAttrs`, what do you think about those?

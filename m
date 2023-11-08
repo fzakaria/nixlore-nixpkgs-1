@@ -1,40 +1,51 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] liburing: 2.4 -> 2.5
-Date: Wed, 08 Nov 2023 14:03:56 +0000
-Message-ID: <266276@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] liburing: 2.4 -> 2.5
+Date: Wed, 08 Nov 2023 14:03:57 +0000
+Message-ID: <266276.patch.8a557dc1a93d@nixpkgs.nixlore.dev>
+In-Reply-To: <266276@nixpkgs.nixlore.dev>
+References: <266276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266276/commits/8a557dc1a93d9d292fd374ddd34dd7872055b838
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266276
-base-commit: d49b3ff9e3ddbd7b06918e69bd759c9c3ce18db5
+ pkgs/development/libraries/liburing/default.nix | 16 +++-------------
+ 1 file changed, 3 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/libraries/liburing/default.nix b/pkgs/development/libraries/liburing/default.nix
+index 5779389dda1b..a42aab3d59e8 100644
+--- a/pkgs/development/libraries/liburing/default.nix
++++ b/pkgs/development/libraries/liburing/default.nix
+@@ -1,25 +1,15 @@
+-{ lib, stdenv, fetchgit, fetchpatch }:
++{ lib, stdenv, fetchgit }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "liburing";
+-  version = "2.4";
++  version = "2.5";
+ 
+   src = fetchgit {
+     url    = "http://git.kernel.dk/${pname}";
+     rev    = "liburing-${version}";
+-    sha256 = "sha256-vbe9uh9AqXyPkzwD6zHoHH3JMeAJEl2FSGzny1T7diM=";
++    sha256 = "sha256-hPyEZ0P1rfos53OCNd2OYFiqmv6TgpWaj5/xPLccCvM=";
+   };
+ 
+-  patches = [
+-    # Pull upstream fix for parallel build failures:
+-    #   https://github.com/axboe/liburing/pull/891
+-    (fetchpatch {
+-      name = "parallel.patch";
+-      url = "https://github.com/axboe/liburing/commit/c34dca74854cb6e7f2b09affa2a4ab0145e62371.patch";
+-      hash = "sha256-RZSgHdQy5d7mXtMvkMyr+/kMhp1w+S5v9cqk5NSii5o=";
+-    })
+-  ];
+-
+   separateDebugInfo = true;
+   enableParallelBuilding = true;
+   # Upstream's configure script is not autoconf generated, but a hand written one.

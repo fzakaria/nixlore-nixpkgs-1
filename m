@@ -1,42 +1,76 @@
-From: "hexchen" <hexchen@users.noreply.github.com>
+From: "hexchen" <hexchen@lilwit.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] bundlewrap-{keepass,pass,teamvault}: init at latest releases
-Date: Wed, 08 Nov 2023 12:23:08 +0000
-Message-ID: <266258@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python311Packages.bundlewrap-teamvault: init at 3.1.5
+Date: Wed, 08 Nov 2023 12:23:09 +0000
+Message-ID: <266258.patch.4175642bd13d@nixpkgs.nixlore.dev>
+In-Reply-To: <266258@nixpkgs.nixlore.dev>
+References: <266258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266258/commits/4175642bd13d386a80801530562f3bdc83ed76df
 X-GitHub-Login: hexchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I introduced three new python packages. We use some of these to manage c3voc infrastructure, they're plugins for the already packaged bundlewrap.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266258
-base-commit: 9e2d15d2c7172409f780e010d70de41fb371b625
+ .../bundlewrap-teamvault/default.nix          | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bundlewrap-teamvault/default.nix
+
+diff --git a/pkgs/development/python-modules/bundlewrap-teamvault/default.nix b/pkgs/development/python-modules/bundlewrap-teamvault/default.nix
+new file mode 100644
+index 000000000000..ca6dd419de48
+--- /dev/null
++++ b/pkgs/development/python-modules/bundlewrap-teamvault/default.nix
+@@ -0,0 +1,37 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, setuptools
++, bundlewrap
++, passlib
++, requests
++}:
++
++buildPythonPackage rec {
++  pname = "bundlewrap-teamvault";
++  version = "3.1.5";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-kwJnfPMIhQsahIZFVtFb/YFgMUrnDt8t8+eJrig/ZTU=";
++  };
++
++  nativeBuildInputs = [ setuptools ];
++
++  propagatedBuildInputs = [ bundlewrap passlib requests ];
++
++  # upstream has no checks
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "bwtv"
++  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/trehn/bundlewrap-teamvault";
++    description = "Pull secrets from TeamVault into your BundleWrap repo";
++    license = [ licenses.gpl3 ] ;
++    maintainers = with maintainers; [ hexchen ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4731c7459fcd..6745be677d11 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1804,6 +1804,8 @@ self: super: with self; {
+ 
+   bundlewrap = callPackage ../development/python-modules/bundlewrap { };
+ 
++  bundlewrap-teamvault = callPackage ../development/python-modules/bundlewrap-teamvault { };
++
+   busypie = callPackage ../development/python-modules/busypie { };
+ 
+   bx-py-utils = callPackage ../development/python-modules/bx-py-utils { };

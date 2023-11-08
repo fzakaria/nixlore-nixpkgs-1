@@ -1,15 +1,15 @@
-From: "znaniye" <znaniye@users.noreply.github.com>
+From: "Avimitin" <Avimitin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] odin: dev-2023-08 -> dev-2023-11
-Date: Wed, 08 Nov 2023 17:43:51 +0000
-Message-ID: <266265.closed.1699465431@nixpkgs.nixlore.dev>
-In-Reply-To: <266265@nixpkgs.nixlore.dev>
-References: <266265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wal-lang: init at rev 06498c3f5341ce687a37ad52647f300b72dff52a
+Date: Wed, 08 Nov 2023 17:45:15 +0000
+Message-ID: <266305.c1802367320@nixpkgs.nixlore.dev>
+In-Reply-To: <266305@nixpkgs.nixlore.dev>
+References: <266305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266265
-X-GitHub-Login: znaniye
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266305#issuecomment-1802367320
+X-GitHub-Login: Avimitin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Changes are all applied. Please make a new review.

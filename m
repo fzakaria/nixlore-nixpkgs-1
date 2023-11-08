@@ -1,47 +1,27 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tokyo-night-gtk: unstable-2023-01-17 -> unstable-2023-05-30
-Date: Tue, 07 Nov 2023 23:45:39 +0000
-Message-ID: <262049.c1800433349@nixpkgs.nixlore.dev>
-In-Reply-To: <262049@nixpkgs.nixlore.dev>
-References: <262049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] `lib.fileset.fromSource`: init
+Date: Wed, 08 Nov 2023 00:42:42 +0000
+Message-ID: <261732.rc1385803710@nixpkgs.nixlore.dev>
+In-Reply-To: <261732.patch.e07e80e8419f@nixpkgs.nixlore.dev>
+References: <261732@nixpkgs.nixlore.dev> <261732.patch.e07e80e8419f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262049#issuecomment-1800433349
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261732#discussion_r1385803710
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done.
+> diff --git a/lib/fileset/default.nix b/lib/fileset/default.nix
+> @@ -187,6 +188,24 @@ If a directory does not recursively contain any file, it is omitted from the sto
+> [...]
+> +  Example:
+> +    fromSource (lib.sources.cleanSource ./.)
+> +  */
+> +  fromSource = source:
+> +    if ! source._isLibCleanSourceWith or false || ! source ? origSrc || ! source ? filter then
+> +      throw "lib.fileset.fromSource: Expected the argument to be a value produced from `lib.sources`, but got a ${typeOf source} instead."
+> +    else if ! isPath source.origSrc then
+> +      throw "lib.fileset.fromSource: Expected the argument to be source-like value of a local path."
 
-```diff                
-diff --git a/pkgs/data/themes/tokyo-night-gtk/default.nix b/pkgs/data/themes/tokyo-night-gtk/default.nix
-index ac6368e3c157..dc3273e695b1 100644
---- a/pkgs/data/themes/tokyo-night-gtk/default.nix
-+++ b/pkgs/data/themes/tokyo-night-gtk/default.nix
-@@ -1,6 +1,8 @@
- { lib
- , callPackage
- , runCommand
-+, gtk-engine-murrine
-+, gnome-themes-extra
- }:
- 
- let
-@@ -16,7 +18,14 @@ let
-   }) (lib.importJSON ./variants.json);
- in packages // {
-   # Not using `symlinkJoin` because it's massively inefficient in this case
--  full = runCommand "${prefix}_full" { preferLocalBuild = true; } ''
-+  full = runCommand "${prefix}_full" {
-+    preferLocalBuild = true;
-+
-+    propagatedUserEnvPkgs = [
-+      gtk-engine-murrine
-+      gnome-themes-extra
-+    ];
-+  } ''
-     mkdir -p $out/share/{icons,themes,${prefix}}
- 
-     ${lib.concatStrings (lib.forEach (lib.attrValues (lib.attrsets.mergeAttrsList (lib.attrValues packages))) (variant:
-```
+What's a source-like value? What's a source?

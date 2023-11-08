@@ -1,42 +1,66 @@
-From: "dawidd6" <dawidd6@users.noreply.github.com>
+From: "Dawid Dziurla" <dawidd0811@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] multipass: 1.12.1 -> 1.12.2
-Date: Wed, 08 Nov 2023 08:04:45 +0000
-Message-ID: <266214@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] multipass: 1.12.1 -> 1.12.2
+Date: Wed, 08 Nov 2023 08:04:46 +0000
+Message-ID: <266214.patch.70cd0d9edde4@nixpkgs.nixlore.dev>
+In-Reply-To: <266214@nixpkgs.nixlore.dev>
+References: <266214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266214/commits/70cd0d9edde434f20b039867347c0cdf358035c7
 X-GitHub-Login: dawidd6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/canonical/multipass/compare/refs/tags/v1.12.1...v1.12.2
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266214
-base-commit: 7a1f927eea31dcc5f224557641a70724d3908c06
+ pkgs/tools/virtualization/multipass/cmake_no_fetch.patch | 2 +-
+ pkgs/tools/virtualization/multipass/default.nix          | 8 ++++----
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/virtualization/multipass/cmake_no_fetch.patch b/pkgs/tools/virtualization/multipass/cmake_no_fetch.patch
+index fc1c472ef3a6..bde1792d4002 100644
+--- a/pkgs/tools/virtualization/multipass/cmake_no_fetch.patch
++++ b/pkgs/tools/virtualization/multipass/cmake_no_fetch.patch
+@@ -7,7 +7,7 @@ index 188ebfc6..4a34a922 100644
+  
+  FetchContent_Declare(gRPC
+ -  GIT_REPOSITORY https://github.com/CanonicalLtd/grpc.git
+--  GIT_TAG ba8e7f72
++-  GIT_TAG e3acf245
+ -  GIT_SHALLOW TRUE
+ -  GIT_SUBMODULES "third_party/abseil-cpp third_party/cares/cares third_party/protobuf third_party/re2 third_party/zlib"
+ -  GIT_SUBMODULES_RECURSE false
+diff --git a/pkgs/tools/virtualization/multipass/default.nix b/pkgs/tools/virtualization/multipass/default.nix
+index bf03b8636799..8f69b4008ca3 100644
+--- a/pkgs/tools/virtualization/multipass/default.nix
++++ b/pkgs/tools/virtualization/multipass/default.nix
+@@ -25,7 +25,7 @@
+ 
+ let
+   pname = "multipass";
+-  version = "1.12.1";
++  version = "1.12.2";
+ 
+   # This is done here because a CMakeLists.txt from one of it's submodules tries
+   # to modify a file, so we grab the source for the submodule here, copy it into
+@@ -33,8 +33,8 @@ let
+   grpc_src = fetchFromGitHub {
+     owner = "CanonicalLtd";
+     repo = "grpc";
+-    rev = "ba8e7f72a57b9e0b25783a4d3cea58c79379f194";
+-    hash = "sha256-DS1UNLCUdbipn5w4p2aVa8LgHHhdJiAfzfEdIXNO69o=";
++    rev = "e3acf245";
++    hash = "sha256-tDc2iGxIV68Yi4RL8ES4yglJNlu8yH6FlpVvZoWjoXk=";
+     fetchSubmodules = true;
+   };
+ in
+@@ -46,7 +46,7 @@ stdenv.mkDerivation
+     owner = "canonical";
+     repo = "multipass";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-8wRho/ECWxiE6rNqjBzaqFaIdhXzOzFuCcQ4zzfSmb4=";
++    hash = "sha256-OWZiVw3ztx1g1slq/5a7/JcLdDNB5RqYT5U3w1UXUpg=";
+     fetchSubmodules = true;
+   };
+ 

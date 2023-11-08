@@ -1,27 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "rupurt" <rupurt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pdm: 2.10.0 -> 2.10.1; fix #265883
-Date: Wed, 08 Nov 2023 21:21:10 +0000
-Message-ID: <266016.rc1387212764@nixpkgs.nixlore.dev>
-In-Reply-To: <266016.rc1385605891@nixpkgs.nixlore.dev>
-References: <266016@nixpkgs.nixlore.dev> <266016.rc1385605891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 1.0.7 -> 1.0.10
+Date: Wed, 08 Nov 2023 22:18:50 +0000
+Message-ID: <266007.c1802770075@nixpkgs.nixlore.dev>
+In-Reply-To: <266007@nixpkgs.nixlore.dev>
+References: <266007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266016#discussion_r1387212764
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266007#issuecomment-1802770075
+X-GitHub-Login: rupurt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/pdm/default.nix b/pkgs/tools/package-management/pdm/default.nix
-> @@ -31,15 +33,23 @@ in
-> [...]
->  
-> +  # if we use `copy2` to copy files with permission,
-> +  # we will not be able to write to them because of the read-only nix store
-> +  # https://github.com/NixOS/nixpkgs/issues/265883
-> +  postPatch = ''
-> +    substituteInPlace src/pdm/cli/templates/__init__.py \
-> +      --replace "shutil.copy2" "shutil.copyfile"
-> +  '';
-
-No worries =)
+Bun v1.0.11 was just released

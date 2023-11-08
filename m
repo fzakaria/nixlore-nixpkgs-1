@@ -1,32 +1,36 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Wed, 08 Nov 2023 07:36:59 +0000
-Message-ID: <266210.patch.74971b137da9@nixpkgs.nixlore.dev>
-In-Reply-To: <266210@nixpkgs.nixlore.dev>
-References: <266210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.angr: 9.2.75 -> 9.2.76
+Date: Wed, 08 Nov 2023 07:37:02 +0000
+Message-ID: <266207.c1801243667@nixpkgs.nixlore.dev>
+In-Reply-To: <266207@nixpkgs.nixlore.dev>
+References: <266207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266210/commits/74971b137da907366cfb20f51b279c5bb6b5247d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266207#issuecomment-1801243667
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 266207` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 271ed97c857a..3ddddad0d44c 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -4144,7 +4144,8 @@
-       subarulink
-     ];
-     "suez_water" = ps: with ps; [
--    ]; # missing inputs: pysuez
-+      pysuez
-+    ];
-     "sun" = ps: with ps; [
-     ];
-     "supervisord" = ps: with ps; [
+  18 packages built:
+
+- python310Packages.archinfo
+- python310Packages.archinfo.dist
+- python311Packages.ailment
+- python311Packages.ailment.dist
+- python311Packages.angr
+- python311Packages.angr.dist
+- python311Packages.angrcli
+- python311Packages.angrcli.dist
+- python311Packages.angrop
+- python311Packages.angrop.dist
+- python311Packages.archinfo
+- python311Packages.archinfo.dist
+- python311Packages.claripy
+- python311Packages.claripy.dist
+- python311Packages.cle
+- python311Packages.cle.dist
+- python311Packages.pyvex
+- python311Packages.pyvex.dist

@@ -1,15 +1,28 @@
-From: "Demine0" <Demine0@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] tplay: init at 0.45
-Date: Wed, 08 Nov 2023 16:50:46 +0000
-Message-ID: <266041.c1802281081@nixpkgs.nixlore.dev>
-In-Reply-To: <266041@nixpkgs.nixlore.dev>
-References: <266041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Bitwarden directory connector: init
+Date: Wed, 08 Nov 2023 16:53:58 +0000
+Message-ID: <265783.rc1386932590@nixpkgs.nixlore.dev>
+In-Reply-To: <265783.r1720839052@nixpkgs.nixlore.dev>
+References: <265783@nixpkgs.nixlore.dev> <265783.r1720839052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266041#issuecomment-1802281081
-X-GitHub-Login: Demine0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265783#discussion_r1386932590
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New pr* https://github.com/NixOS/nixpkgs/pull/266300
+> diff --git a/nixos/modules/services/security/bitwarden-directory-connector.nix b/nixos/modules/services/security/bitwarden-directory-connector.nix
+> @@ -0,0 +1,334 @@
+> +{
+> +  pkgs,
+> +  config,
+> +  lib,
+> +  ...
+> +}:
+> +with lib; let
+> +  connector = pkgs.bitwarden-directory-connector;
+
+```suggestion
+  connector = lib.getExe pkgs.bitwarden-directory-connector;
+```

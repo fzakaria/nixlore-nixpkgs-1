@@ -1,33 +1,36 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gengetopt: fix build with clang 16
-Date: Wed, 08 Nov 2023 08:40:04 +0000
-Message-ID: <266222.patch.e5f3d587b92f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mmv: fix build with clang 16
+Date: Wed, 08 Nov 2023 08:40:05 +0000
+Message-ID: <266222.patch.4a11f504dcf4@nixpkgs.nixlore.dev>
 In-Reply-To: <266222@nixpkgs.nixlore.dev>
 References: <266222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266222/commits/e5f3d587b92fc7e5be5a20413ed5b486acfbdf48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266222/commits/4a11f504dcf4c025f828d15513362c98c39b4e0c
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/gengetopt/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/tools/misc/mmv/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/tools/misc/gengetopt/default.nix b/pkgs/development/tools/misc/gengetopt/default.nix
-index d24d4b66d66c..6420d56bba2f 100644
---- a/pkgs/development/tools/misc/gengetopt/default.nix
-+++ b/pkgs/development/tools/misc/gengetopt/default.nix
-@@ -27,6 +27,10 @@ stdenv.mkDerivation rec {
-       'set +o posix'
-   '';
+diff --git a/pkgs/tools/misc/mmv/default.nix b/pkgs/tools/misc/mmv/default.nix
+index b396de5002d9..c8ce33207787 100644
+--- a/pkgs/tools/misc/mmv/default.nix
++++ b/pkgs/tools/misc/mmv/default.nix
+@@ -20,6 +20,13 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ gengetopt m4 git gnupg perl autoconf automake help2man pkg-config ];
+   buildInputs = [ boehmgc ];
  
 +  env = lib.optionalAttrs stdenv.cc.isClang {
-+    CXXFLAGS = "-std=c++14";
++    NIX_CFLAGS_COMPILE = toString [
++      "-Wno-error=implicit-function-declaration"
++      "-Wno-error=implicit-int"
++    ];
 +  };
 +
    meta = {
-     description = "Command-line option parser generator";
- 
+     homepage = "https://github.com/rrthomas/mmv";
+     description = "Utility for wildcard renaming, copying, etc";

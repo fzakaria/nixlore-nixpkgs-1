@@ -1,27 +1,32 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.flax: dependencies and tests check up
-Date: Wed, 08 Nov 2023 19:59:12 +0000
-Message-ID: <266239.rc1387137838@nixpkgs.nixlore.dev>
-In-Reply-To: <266239.rc1387029714@nixpkgs.nixlore.dev>
-References: <266239@nixpkgs.nixlore.dev> <266239.rc1387029714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bk: init at 0.6.0
+Date: Wed, 08 Nov 2023 20:00:06 +0000
+Message-ID: <266324.rc1387138789@nixpkgs.nixlore.dev>
+In-Reply-To: <266324@nixpkgs.nixlore.dev>
+References: <266324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266239#discussion_r1387137838
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266324#discussion_r1387138789
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/flax/default.nix b/pkgs/development/python-modules/flax/default.nix
-> @@ -37,24 +40,27 @@ buildPythonPackage rec {
+> diff --git a/pkgs/applications/misc/bk/default.nix b/pkgs/applications/misc/bk/default.nix
+> @@ -0,0 +1,28 @@
 > [...]
-> -    matplotlib
->      msgpack
->      numpy
->      optax
-> +    pyyaml
->      rich
->      tensorstore
-> +    typing-extensions
+> +  nativeBuildInputs = [ installShellFiles pkg-config ];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/aeosynth/bk";
+> +    description = "a terminal epud reader written in rust";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ VuiMuich ];
+> +    platforms = lib.platforms.linux;
 
-IMO: we should include all dependencies instead of relying on the indirectly brought in ones. And following upstream codes instead of trying to be smart would cut the maintenance cost down.
+Meta mainProgram should be explicitly set (:
+
+```suggestion
+    platforms = platforms.linux;
+    mainProgram = "bk";
+```

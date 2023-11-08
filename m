@@ -1,36 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.omrdatasettools: 1.3.1 -> 1.4.0
-Date: Wed, 08 Nov 2023 02:02:08 +0000
-Message-ID: <266168.patch.3b4313758ea9@nixpkgs.nixlore.dev>
-In-Reply-To: <266168@nixpkgs.nixlore.dev>
-References: <266168@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: heygpt 0.4.1
+Date: Wed, 08 Nov 2023 02:05:18 +0000
+Message-ID: <266166.c1800889261@nixpkgs.nixlore.dev>
+In-Reply-To: <266166@nixpkgs.nixlore.dev>
+References: <266166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266168/commits/3b4313758ea9e05fb1bec9e49f595607e47a193f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266166#issuecomment-1800889261
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/omrdatasettools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```console
+$ nix-prefetch-github fuyufjh heygpt
+{
+    "owner": "fuyufjh",
+    "repo": "heygpt",
+    "rev": "3be31cb78971380de02f8f370658be931f1c645c",
+    "sha256": "oP0yIdYytXSsbZ2pNaZ8Rrak1qJsudTe/oP6dGncGUM="
+}
+$ nix-prefetch-github fuyufjh heygpt --rev 5e1692eb7e8c6db22ae439f0e5564538c861de57
+{
+    "owner": "fuyufjh",
+    "repo": "heygpt",
+    "rev": "5e1692eb7e8c6db22ae439f0e5564538c861de57",
+    "sha256": "gTyjj7NND5IYtnXhc454cWSzhAE+DwfPRGEWrHH+GNM="
+}
+```
 
-diff --git a/pkgs/development/python-modules/omrdatasettools/default.nix b/pkgs/development/python-modules/omrdatasettools/default.nix
-index 4448a686e1a9..45c6ee0a90e5 100644
---- a/pkgs/development/python-modules/omrdatasettools/default.nix
-+++ b/pkgs/development/python-modules/omrdatasettools/default.nix
-@@ -20,11 +20,11 @@
- 
- buildPythonPackage rec {
-   pname = "omrdatasettools";
--  version = "1.3.1";
-+  version = "1.4.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0cdq02jp8vh78yjq9bncjjl0pb554idrcxkd62rzwk4l6ss2fkw5";
-+    sha256 = "sha256-kUUcbti29uDnSEvCubMAUnptlaZGpEsW2IBGSAGnGyQ=";
-   };
- 
-   propagatedBuildInputs = [
+sneaky tag-switch theory pretty much confirmed. Can we switch this package to always use commit ids in the future? If they've done it once...

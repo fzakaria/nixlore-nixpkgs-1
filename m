@@ -1,15 +1,35 @@
-From: "JerrySM64" <JerrySM64@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_zen: 6.6-zen1 -> 6.6.1-zen1 ; linuxKernel.kernels.linux_lqx: 6.5.10-lqx1 -> 6.5.11-lqx1
-Date: Wed, 08 Nov 2023 19:21:47 +0000
-Message-ID: <266319.c1802508086@nixpkgs.nixlore.dev>
-In-Reply-To: <266319@nixpkgs.nixlore.dev>
-References: <266319@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_arrow-cpp_13.0.0_=E2=86=92_14.0.1_(CVE-2023-472?= =?utf-8?q?48)?=
+Date: Wed, 08 Nov 2023 19:23:37 +0000
+Message-ID: <266320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266319#issuecomment-1802508086
-X-GitHub-Login: JerrySM64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266320
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @thiagokokada if you want to review this one.
+https://www.openwall.com/lists/oss-security/2023/11/08/7
+Arbitrary code execution in PyArrow (CVE-2023-47248)
+
+- Package name: python311Packages.pyarrow (src comes from arrow-cpp)
+- Latest released version: 14.0.1
+
+- Current version on the unstable channel: 13.0.0
+- Current version on the stable/release channel: 12.0.0
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@tobim
+@veprbl
+@cpcloud
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/266320

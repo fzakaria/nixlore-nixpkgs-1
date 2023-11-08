@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Ryzzen" <Ryzzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wikitextparser: 0.54.0 -> 0.55.5
+Subject: Re: OneGadget still broken ?
 Date: Wed, 08 Nov 2023 16:12:32 +0000
-Message-ID: <266242.merged.1699459952@nixpkgs.nixlore.dev>
-In-Reply-To: <266242@nixpkgs.nixlore.dev>
-References: <266242@nixpkgs.nixlore.dev>
+Message-ID: <266289.c1802212171@nixpkgs.nixlore.dev>
+In-Reply-To: <266289@nixpkgs.nixlore.dev>
+References: <266289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266242
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266289#issuecomment-1802212171
+X-GitHub-Login: Ryzzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5426d70ea121c2094b63e272fb03d4fd1dcdeadb.
+Nevermind my home manager version was the issue, I switch to github:nix-community/home-manager/master instead of 23.05 and it works much better, sorry for the ping!

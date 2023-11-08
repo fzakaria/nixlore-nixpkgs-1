@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.dask-awkward: 2023.10.1 -> 2023.10.2, python311Packages.awkward: 2.4.6 -> 2.4.8, python311Packages.dask: 2023.10.0 -> 2023.10.1
-Date: Wed, 08 Nov 2023 08:48:01 +0000
-Message-ID: <263709.merged.1699433281@nixpkgs.nixlore.dev>
-In-Reply-To: <263709@nixpkgs.nixlore.dev>
-References: <263709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb-connector-java: init at 3.2.0
+Date: Wed, 08 Nov 2023 10:29:09 +0000
+Message-ID: <263606.c1801567038@nixpkgs.nixlore.dev>
+In-Reply-To: <263606@nixpkgs.nixlore.dev>
+References: <263606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263709
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263606#issuecomment-1801567038
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14d240cf96839e1f39d5ffa9311df56ad7effbe7.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2893

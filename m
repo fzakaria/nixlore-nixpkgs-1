@@ -1,45 +1,56 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3.pkgs.pytest-regressions: align dependencies with upstream
-Date: Wed, 08 Nov 2023 16:48:52 +0000
-Message-ID: <266301@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3.pkgs.pytest-regressions: align dependencies with upstream
+Date: Wed, 08 Nov 2023 16:48:53 +0000
+Message-ID: <266301.patch.2ab7a11dd8bd@nixpkgs.nixlore.dev>
+In-Reply-To: <266301@nixpkgs.nixlore.dev>
+References: <266301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266301/commits/2ab7a11dd8bd91c6325a46c45a57851ed9d1b260
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 this also reduces runtime dependencies from 55 to 25
-
-## Description of changes
-see https://github.com/ESSS/pytest-regressions/blob/2.5.0/setup.py
-
-Tested by building python3.pkgs.{markdown-it-py,myst-parser,mdit-py-plugins} and commitizen.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266301
-base-commit: 4cbaf96a93a4f5274e6323c43c85aa2f90fd928f
+ .../python-modules/pytest-regressions/default.nix    | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytest-regressions/default.nix b/pkgs/development/python-modules/pytest-regressions/default.nix
+index e804a0482dc1..c306f8ef8f6d 100644
+--- a/pkgs/development/python-modules/pytest-regressions/default.nix
++++ b/pkgs/development/python-modules/pytest-regressions/default.nix
+@@ -36,17 +36,15 @@ buildPythonPackage rec {
+   ];
+ 
+   propagatedBuildInputs = [
+-    numpy
+-    pandas
+-    pillow
+     pytest-datadir
+     pyyaml
+   ];
+ 
+ 
+   nativeCheckInputs = [
+-    pytestCheckHook
+     matplotlib
++    pandas
++    pytestCheckHook
+   ];
+ 
+   pythonImportsCheck = [
+@@ -54,6 +52,12 @@ buildPythonPackage rec {
+     "pytest_regressions.plugin"
+   ];
+ 
++  passthru.optional-dependencies = {
++    dataframe = [ pandas numpy ];
++    image = [ numpy pillow ];
++    num = [ numpy pandas ];
++  };
++
+   meta = with lib; {
+     description = "Pytest fixtures to write regression tests";
+     longDescription = ''

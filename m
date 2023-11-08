@@ -1,19 +1,17 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [24.05] nixos/release: drop i686-linux support
-Date: Wed, 08 Nov 2023 05:58:52 +0000
-Message-ID: <266164.c1801142214@nixpkgs.nixlore.dev>
-In-Reply-To: <266164@nixpkgs.nixlore.dev>
-References: <266164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [staging-next] go_1_21: 1.21.3 -> 1.21.4
+Date: Wed, 08 Nov 2023 06:05:40 +0000
+Message-ID: <266176.c1801149474@nixpkgs.nixlore.dev>
+In-Reply-To: <266176@nixpkgs.nixlore.dev>
+References: <266176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266164#issuecomment-1801142214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266176#issuecomment-1801149474
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: dropping the i686 ISO would need also changes elsewhere &ndash; at least 
-- [x] https://github.com/NixOS/nixos-channel-scripts/blob/master/mirror-nixos-branch.pl
-  https://github.com/NixOS/nixos-channel-scripts/pull/66
+That's security issues only for parsing Windows paths?  I.e. I assume only relevant for executables running on Windows?
 
-I think it's a good direction to at least reduce the amount of i686 NixOS tests, but I'm not sure how far to go.  We surely want to keep building (and caching) some i686 packages.
+If so, maybe nixpkgs go can be used that way, but surely that's not a major use case.  Therefore I'd rather target just `staging`, as I wouldn't see that as urgent.

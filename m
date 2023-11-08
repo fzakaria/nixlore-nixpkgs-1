@@ -1,39 +1,69 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] s2n-tls: 1.3.55 -> 1.3.56
-Date: Wed, 08 Nov 2023 03:12:02 +0000
-Message-ID: <266176.patch.e0721d88e814@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] python311Packages.pytest-datadir: 1.4.1 -> 1.5.0
+Date: Wed, 08 Nov 2023 03:12:03 +0000
+Message-ID: <266176.patch.373b8ec642e0@nixpkgs.nixlore.dev>
 In-Reply-To: <266176@nixpkgs.nixlore.dev>
 References: <266176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266176/commits/e0721d88e8143120ee1e41743fba39fc962d569c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266176/commits/373b8ec642e09fe42209a1635e001872b4db6bd5
 X-GitHub-Login: rwaweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/aws/s2n-tls/releases/tag/v1.3.56
+https://github.com/gabrielcnr/pytest-datadir/blob/v1.5.0/CHANGELOG.rst#150-2023-10-02
 ---
- pkgs/development/libraries/s2n-tls/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pytest-datadir/default.nix | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/s2n-tls/default.nix b/pkgs/development/libraries/s2n-tls/default.nix
-index 9c826aa4ddea..73092a803d66 100644
---- a/pkgs/development/libraries/s2n-tls/default.nix
-+++ b/pkgs/development/libraries/s2n-tls/default.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/development/python-modules/pytest-datadir/default.nix b/pkgs/development/python-modules/pytest-datadir/default.nix
+index bca05a0010a5..90b7e6f55e2b 100644
+--- a/pkgs/development/python-modules/pytest-datadir/default.nix
++++ b/pkgs/development/python-modules/pytest-datadir/default.nix
+@@ -1,30 +1,41 @@
+ { lib
+ , buildPythonPackage
++, pythonOlder
+ , fetchFromGitHub
++, setuptools
+ , setuptools-scm
+ , pytestCheckHook
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "s2n-tls";
--  version = "1.3.55";
-+  version = "1.3.56";
+ buildPythonPackage rec {
+   pname = "pytest-datadir";
+-  version = "1.4.1";
++  version = "1.5.0";
+   format = "pyproject";
  
++  disabled = pythonOlder "3.8";
++
    src = fetchFromGitHub {
-     owner = "aws";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-d/h6vBqef4pE/6cb1bQboIXAAMRxdAALKHUVW07jOlE=";
-+    hash = "sha256-VS/85qu0Dc3HSeD0DYm2f4ur+ZRPhb1Srf7BeK7Pdfk=";
+     owner = "gabrielcnr";
+     repo = "pytest-datadir";
+-    rev = "refs/tags/${version}";
+-    hash = "sha256-HyJ0rU1nHqRv8SHFS8m3GZ5409+JZIkoDgIVjy4ol54=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-sRLqL+8Jf5Kz+qscuG3hClUuPA+33PQa+ob1ht/7CJE=";
    };
  
-   nativeBuildInputs = [ cmake ];
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+-  nativeBuildInputs = [ setuptools-scm ];
++
++  nativeBuildInputs = [
++    setuptools
++    setuptools-scm
++  ];
++
+   nativeCheckInputs = [ pytestCheckHook ];
++
+   pythonImportsCheck = [ "pytest_datadir" ];
+ 
+   meta = with lib; {
+     description = "Pytest plugin for manipulating test data directories and files";
+     homepage = "https://github.com/gabrielcnr/pytest-datadir";
++    changelog = "https://github.com/gabrielcnr/pytest-datadir/blob/v${version}/CHANGELOG.rst";
+     license = licenses.mit;
+     maintainers = with maintainers; [ kira-bruneau ];
+   };

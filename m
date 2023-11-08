@@ -1,34 +1,22 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "volfyd" <volfyd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] linux_6_1: 6.1.61 -> 6.1.62
-Date: Wed, 08 Nov 2023 15:44:46 +0000
-Message-ID: <266287.patch.b82d80799ade@nixpkgs.nixlore.dev>
-In-Reply-To: <266287@nixpkgs.nixlore.dev>
-References: <266287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dvb-apps: init at 1.1.1-unstable-2014-03-21
+Date: Wed, 08 Nov 2023 15:45:29 +0000
+Message-ID: <266108.rc1386835054@nixpkgs.nixlore.dev>
+In-Reply-To: <266108.rc1385322763@nixpkgs.nixlore.dev>
+References: <266108@nixpkgs.nixlore.dev> <266108.rc1385322763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266287/commits/b82d80799ade8dfd22ab6fe3a8ddcb57b6847724
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266108#discussion_r1386835054
+X-GitHub-Login: volfyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fa72c8b2bbef3eab880546b4228bf0052ea3c273)
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -31196,6 +31196,8 @@ with pkgs;
+>      inherit (darwin.apple_sdk_11_0.libs) simd;
+>    };
+>  
+> +  dvb_apps  = callPackage ../applications/video/dvb-apps { };
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 4f8a0f81d1d7..967489745f5e 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -12,8 +12,8 @@
-         "hash": "sha256:0zgj1z97jyx7wf12zrnlcp0mj4cl43ais9qsy6dh1jwylf2fq9ln"
-     },
-     "6.1": {
--        "version": "6.1.61",
--        "hash": "sha256:1kk4d7ph6pvgdrdmaklg15wf58nw9n7yqgkag7jdvqinzh99sb5d"
-+        "version": "6.1.62",
-+        "hash": "sha256:1v453q4sf0j8708ivs1zmdf645hgimqvxfc8xz7czgnnmipn3zdr"
-     },
-     "5.15": {
-         "version": "5.15.137",
+Sounds good. Note that the previous version of the package was named dvb_apps with an underscore. Probably no one will be affected by changing this to a dash since the package has been gone for three years.

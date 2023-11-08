@@ -1,17 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] odin: dev-2023-08 -> dev-2023-11
-Date: Wed, 08 Nov 2023 18:26:18 +0000
-Message-ID: <266314.r1721016002@nixpkgs.nixlore.dev>
-In-Reply-To: <266314@nixpkgs.nixlore.dev>
-References: <266314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastfetch: 2.2.2 -> 2.2.3
+Date: Wed, 08 Nov 2023 18:27:39 +0000
+Message-ID: <266278.c1802429190@nixpkgs.nixlore.dev>
+In-Reply-To: <266278@nixpkgs.nixlore.dev>
+References: <266278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266314#pullrequestreview-1721016002
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266278#issuecomment-1802429190
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 266278` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+  1 package built:
+
+- fastfetch

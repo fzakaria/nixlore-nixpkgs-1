@@ -1,42 +1,46 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] gnome2.GConf: enable strictDeps
-Date: Wed, 08 Nov 2023 16:43:19 +0000
-Message-ID: <266297.patch.139b44eed3b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] gnome2.libglade: fix cross
+Date: Wed, 08 Nov 2023 16:43:20 +0000
+Message-ID: <266297.patch.9165c8adad90@nixpkgs.nixlore.dev>
 In-Reply-To: <266297@nixpkgs.nixlore.dev>
 References: <266297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266297/commits/139b44eed3b490d370a6a594a74071fb1fea5fad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266297/commits/9165c8adad90eaef5db49f2f6766a64e76dfce0d
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-doesn't fix cross, there's issues related to ORBit2 idl compiler
+enable strictDeps, checked with diffing
 ---
- pkgs/desktops/gnome-2/platform/GConf/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../gnome-2/platform/libglade/default.nix        | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-2/platform/GConf/default.nix b/pkgs/desktops/gnome-2/platform/GConf/default.nix
-index 8419c1a7d730..33430f453ab5 100644
---- a/pkgs/desktops/gnome-2/platform/GConf/default.nix
-+++ b/pkgs/desktops/gnome-2/platform/GConf/default.nix
-@@ -11,14 +11,16 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/desktops/gnome-2/platform/libglade/default.nix b/pkgs/desktops/gnome-2/platform/libglade/default.nix
+index 2f2641a9a5c8..dc6e192ed161 100644
+--- a/pkgs/desktops/gnome-2/platform/libglade/default.nix
++++ b/pkgs/desktops/gnome-2/platform/libglade/default.nix
+@@ -11,10 +11,18 @@ stdenv.mkDerivation rec {
  
-   outputs = [ "out" "dev" "man" ];
+   outputs = [ "out" "dev" ];
  
--  buildInputs = [ ORBit2 libxml2 python3 ]
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ gtk2 gettext ];
+-
+-  NIX_LDFLAGS = "-lgmodule-2.0";
 +  strictDeps = true;
+ 
++  nativeBuildInputs = [ pkg-config gettext ];
++  buildInputs = [ gtk2 ];
+   propagatedBuildInputs = [ libxml2 ];
 +
-+  buildInputs = [ ORBit2 libxml2 ]
-     # polkit requires pam, which requires shadow.h, which is not available on
-     # darwin
-     ++ lib.optional (!stdenv.isDarwin) polkit;
- 
-   propagatedBuildInputs = [ glib dbus-glib ];
- 
--  nativeBuildInputs = [ pkg-config intltool ];
-+  nativeBuildInputs = [ pkg-config intltool python3 glib ];
- 
-   configureFlags =
-     # fixes the "libgconfbackend-oldxml.so is not portable" error on darwin
++  postPatch = ''
++    # uses pkg-config in some places and uses the correct $PKG_CONFIG in some
++    # it's an ancient library so it has very old configure scripts and m4
++    substituteInPlace ./configure \
++      --replace "pkg-config" "$PKG_CONFIG"
++  '';
++
++  NIX_LDFLAGS = "-lgmodule-2.0";
+ }

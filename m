@@ -1,41 +1,63 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] gnome2.libIDL: fix cross
-Date: Wed, 08 Nov 2023 16:43:17 +0000
-Message-ID: <266297.patch.4c1f02326840@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] gnome2.ORBit2: fix cross
+Date: Wed, 08 Nov 2023 16:43:18 +0000
+Message-ID: <266297.patch.38a32f41de89@nixpkgs.nixlore.dev>
 In-Reply-To: <266297@nixpkgs.nixlore.dev>
 References: <266297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266297/commits/4c1f02326840aa91ac8d44b5f5b6d1818ad0fe92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266297/commits/38a32f41de8945dba1f4b32ec0ddf2c94c322e88
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-enable strictDeps
-
-checked with diffing
 ---
- pkgs/desktops/gnome-2/platform/libIDL/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ .../gnome-2/platform/ORBit2/default.nix       | 25 ++++++++++++++++++-
+ 1 file changed, 24 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/desktops/gnome-2/platform/libIDL/default.nix b/pkgs/desktops/gnome-2/platform/libIDL/default.nix
-index 61b21ba88c01..c8c40de9d44c 100644
---- a/pkgs/desktops/gnome-2/platform/libIDL/default.nix
-+++ b/pkgs/desktops/gnome-2/platform/libIDL/default.nix
-@@ -9,7 +9,15 @@ stdenv.mkDerivation rec {
-     sha256 = "08129my8s9fbrk0vqvnmx6ph4nid744g5vbwphzkaik51664vln5";
+diff --git a/pkgs/desktops/gnome-2/platform/ORBit2/default.nix b/pkgs/desktops/gnome-2/platform/ORBit2/default.nix
+index a45095ba4978..28bc04697b87 100644
+--- a/pkgs/desktops/gnome-2/platform/ORBit2/default.nix
++++ b/pkgs/desktops/gnome-2/platform/ORBit2/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, pkg-config, glib, libIDL, libintl }:
++{ lib, stdenv, fetchurl, pkg-config, glib, libIDL, libintl, buildPackages }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "ORBit2";
+@@ -9,11 +9,34 @@ stdenv.mkDerivation rec {
+     sha256 = "0l3mhpyym9m5iz09fz0rgiqxl2ym6kpkwpsp1xrr4aa80nlh1jam";
    };
  
 +  strictDeps = true;
 +
-   buildInputs = [ glib gettext ];
++  # Processing file orbit-interface.idl
++  # sh: gcc: not found
++  # output does not contain binaries for build
++  depsBuildBuild = [ buildPackages.stdenv.cc ];
+   nativeBuildInputs = [ pkg-config libintl ];
+   propagatedBuildInputs = [ glib libIDL ];
  
-   nativeBuildInputs = [ flex bison pkg-config ];
-+
+   outputs = [ "out" "dev" ];
+ 
 +  configureFlags = lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
-+    # before openembedded removed libIDL
-+    # the result was always ll https://lists.openembedded.org/g/openembedded-core/topic/85775262?p=%2C%2C%2C20%2C0%2C0%2C0%3A%3A%2C%2C%2C0%2C0%2C0%2C85775262
-+    "libIDL_cv_long_long_format=ll"
++    "--with-idl-compiler=${lib.getExe' buildPackages.gnome2.ORBit2 "orbit-idl-2"}"
++    # https://github.com/void-linux/void-packages/blob/e5856e02aa6ef7e4f2725afbff2915f89d39024b/srcpkgs/ORBit2/template#L17-L35
++    "ac_cv_alignof_CORBA_boolean=1"
++    "ac_cv_alignof_CORBA_char=1"
++    "ac_cv_alignof_CORBA_double=8"
++    "ac_cv_alignof_CORBA_float=4"
++    "ac_cv_alignof_CORBA_long=4"
++    "ac_cv_alignof_CORBA_long_double=8"
++    "ac_cv_alignof_CORBA_long_long=8"
++    "ac_cv_alignof_CORBA_octet=1"
++    "ac_cv_alignof_CORBA_short=2"
++    "ac_cv_alignof_CORBA_struct=1"
++    "ac_cv_alignof_CORBA_wchar=2"
++    "ac_cv_alignof_CORBA_pointer=${if stdenv.hostPlatform.is64bit then "8" else "4"}"
 +  ];
- }
++
+   preBuild = ''
+     sed 's/-DG_DISABLE_DEPRECATED//' -i linc2/src/Makefile
+   '';

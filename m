@@ -1,19 +1,17 @@
-From: "cdmistman" <cdmistman@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 1.0.7 -> 1.0.10
-Date: Wed, 08 Nov 2023 19:23:06 +0000
-Message-ID: <266007.r1721108897@nixpkgs.nixlore.dev>
-In-Reply-To: <266007@nixpkgs.nixlore.dev>
-References: <266007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flightgear: 2020.3.18 -> 2020.3.19 + clean up
+Date: Wed, 08 Nov 2023 19:26:38 +0000
+Message-ID: <266003.c1802514224@nixpkgs.nixlore.dev>
+In-Reply-To: <266003@nixpkgs.nixlore.dev>
+References: <266003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266007#pullrequestreview-1721108897
-X-GitHub-Login: cdmistman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266003#issuecomment-1802514224
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+>flightgear: remove unnecessary desktop item 
 
-works for me on aarch64-darwin
-
-Reviewed-by: cdmistman <cdmistman@users.noreply.github.com>
+After that commit title, please add a blank line and new sentence like `Upstream already provides a (better) desktop file.`.

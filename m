@@ -1,53 +1,35 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] lib.fileset: Remove nixdoc workaround
-Date: Wed, 08 Nov 2023 23:05:44 +0000
-Message-ID: <266349.patch.2d28e0cd109d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] lib.fileset: Remove "somewhat limited" from the docs
+Date: Wed, 08 Nov 2023 23:05:45 +0000
+Message-ID: <266349.patch.2556605a356c@nixpkgs.nixlore.dev>
 In-Reply-To: <266349@nixpkgs.nixlore.dev>
 References: <266349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266349/commits/2d28e0cd109dc9f04d2ab0d8ac90395feb2acb3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266349/commits/2556605a356c59a7269f601f56e9271ed3f487d1
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This problem was fixed in https://github.com/nix-community/nixdoc/pull/81 which is included in version 2.5.1, which is now used in Nixpkgs
+It's not very limited anymore :)
 ---
- lib/fileset/default.nix | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+ doc/functions/fileset.section.md | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/lib/fileset/default.nix b/lib/fileset/default.nix
-index 4a97633b4a89..547809cf0634 100644
---- a/lib/fileset/default.nix
-+++ b/lib/fileset/default.nix
-@@ -122,11 +122,10 @@ in {
-       Paths in [strings](https://nixos.org/manual/nix/stable/language/values.html#type-string), including Nix store paths, cannot be passed as `root`.
-       `root` has to be a directory.
+diff --git a/doc/functions/fileset.section.md b/doc/functions/fileset.section.md
+index 08b9ba9eaedc..c42337feaba4 100644
+--- a/doc/functions/fileset.section.md
++++ b/doc/functions/fileset.section.md
+@@ -6,11 +6,8 @@ The [`lib.fileset`](#sec-functions-library-fileset) library allows you to work w
+ A file set is a mathematical set of local files that can be added to the Nix store for use in Nix derivations.
+ File sets are easy and safe to use, providing obvious and composable semantics with good error messages to prevent mistakes.
  
--<!-- Ignore the indentation here, this is a nixdoc rendering bug that needs to be fixed: https://github.com/nix-community/nixdoc/issues/75 -->
--:::{.note}
--Changing `root` only affects the directory structure of the resulting store path, it does not change which files are added to the store.
--The only way to change which files get added to the store is by changing the `fileset` attribute.
--:::
-+      :::{.note}
-+      Changing `root` only affects the directory structure of the resulting store path, it does not change which files are added to the store.
-+      The only way to change which files get added to the store is by changing the `fileset` attribute.
-+      :::
-     */
-     root,
-     /*
-@@ -135,10 +134,9 @@ The only way to change which files get added to the store is by changing the `fi
-       This argument can also be a path,
-       which gets [implicitly coerced to a file set](#sec-fileset-path-coercion).
+-These sections apply to the entire library.
+ See the [function reference](#sec-functions-library-fileset) for function-specific documentation.
  
--<!-- Ignore the indentation here, this is a nixdoc rendering bug that needs to be fixed: https://github.com/nix-community/nixdoc/issues/75 -->
--:::{.note}
--If a directory does not recursively contain any file, it is omitted from the store path contents.
--:::
-+      :::{.note}
-+      If a directory does not recursively contain any file, it is omitted from the store path contents.
-+      :::
+-The file set library is currently somewhat limited but is being expanded to include more functions over time.
+-
+ ## Implicit coercion from paths to file sets {#sec-fileset-path-coercion}
  
-     */
-     fileset,
+ All functions accepting file sets as arguments can also accept [paths](https://nixos.org/manual/nix/stable/language/values.html#type-path) as arguments.

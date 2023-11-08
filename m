@@ -1,15 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gcc: fix build Darwin builds on staging-next
-Date: Wed, 08 Nov 2023 07:06:11 +0000
-Message-ID: <265935.c1801210094@nixpkgs.nixlore.dev>
-In-Reply-To: <265935@nixpkgs.nixlore.dev>
-References: <265935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btrfs-progs: 6.5.3 -> 6.6.1
+Date: Wed, 08 Nov 2023 07:22:18 +0000
+Message-ID: <265745.c1801227915@nixpkgs.nixlore.dev>
+In-Reply-To: <265745@nixpkgs.nixlore.dev>
+References: <265745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265935#issuecomment-1801210094
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265745#issuecomment-1801227915
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’ve updated my branch based on the feedback I’ve received and force pushed it. I also retargeted master since this shouldn’t cause significant rebuilds. (It was targeting staging-next because it’s caused by the clang 16 update.)
+@Atemu I am not completely sure if your reaction to «please try» is pre- or post- testing (feel free to merge if/when the latter)

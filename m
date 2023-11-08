@@ -1,30 +1,22 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] `lib.fileset.gitTracked`: init
-Date: Wed, 08 Nov 2023 01:19:08 +0000
-Message-ID: <264891.c1800849247@nixpkgs.nixlore.dev>
-In-Reply-To: <264891@nixpkgs.nixlore.dev>
-References: <264891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heygpt: 0.4.0 -> 0.4.1
+Date: Wed, 08 Nov 2023 01:35:48 +0000
+Message-ID: <264805.c1800862738@nixpkgs.nixlore.dev>
+In-Reply-To: <264805@nixpkgs.nixlore.dev>
+References: <264805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264891#issuecomment-1800849247
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264805#issuecomment-1800862738
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fricklerhandwerk Pretty much every Git-based project using stable Nix can benefit from this function, since it provides a good base set of files to further customise. Even manually it's not practically possible to do this without this function, because you'd have to list each file tracked in Git individually in a `unions`, there's no nice way to get the list of git-tracked files.
-
-Comparatively, this is already possible with `lib.sources`, because you can just do `lib.cleanSourceWith { src = builtins.fetchGit ./.; filter = ...; }` or so.
-
-There is a possibility of having a `lib.git.lsTrackedFiles :: Path -> [ Path ]`, then one could do
-
-```nix
-# Equivalent to the proposed lib.fileset.gitTracked ./.
-lib.fileset.unions (lib.git.lsTrackedFiles ./.)
+Me and at least 1 other person are getting this:
+```console
+$ nix build nixpkgs-unstable\#heygpt
+error: hash mismatch in fixed-output derivation '/nix/store/q7fj9z13pcj9fij6mazyfkccmd6hlc83-source.drv':
+         specified: sha256-gTyjj7NND5IYtnXhc454cWSzhAE+DwfPRGEWrHH+GNM=
+            got:    sha256-oP0yIdYytXSsbZ2pNaZ8Rrak1qJsudTe/oP6dGncGUM=
+error: 1 dependencies of derivation '/nix/store/skbzjy97lwcbpzkr677ivl1j29bswsm4-heygpt-0.4.1.drv' failed to build
 ```
-
-But:
-- It's less lazy and less efficient, since everything file has to go through the length-strict list
-- It would be less discoverable and be more annoying to type
-
-I'd prefer just having `lib.fileset.gitTracked` for convenience (whose importance we shouldn't underestimate).

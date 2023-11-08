@@ -1,25 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gcc: fix build Darwin builds on staging-next
-Date: Wed, 08 Nov 2023 06:07:06 +0000
-Message-ID: <265935.rc1386038319@nixpkgs.nixlore.dev>
-In-Reply-To: <265935.rc1386028550@nixpkgs.nixlore.dev>
-References: <265935@nixpkgs.nixlore.dev> <265935.rc1386028550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] tplay: init at 0.45
+Date: Wed, 08 Nov 2023 06:11:17 +0000
+Message-ID: <266041.rc1386041215@nixpkgs.nixlore.dev>
+In-Reply-To: <266041.rc1385532867@nixpkgs.nixlore.dev>
+References: <266041@nixpkgs.nixlore.dev> <266041.rc1385532867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265935#discussion_r1386038319
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266041#discussion_r1386041215
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/patches/default.nix b/pkgs/development/compilers/gcc/patches/default.nix
-> @@ -284,6 +298,11 @@ in
->    })
->  ]
->  
-> +# The clang-based assembler used in darwin.cctools-llvm (LLVM >11) does not support piping input.
-> +# Fortunately, it does not exhibit the problem GCC has with the cctools assembler.
-> +# This patch can be dropped should darwin.cctools-llvm ever implement support.
-> +++ optional (!atLeast7 && hostPlatform.isDarwin && lib.versionAtLeast (lib.getVersion stdenv.cc) "12") ./4.9/darwin-clang-as.patch
+> diff --git a/pkgs/by-name/tp/tplay/package.nix b/pkgs/by-name/tp/tplay/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  env.LIBCLANG_PATH = "${libclang.lib}/lib";
+> +
+> +  meta = {
+> +    description = "Terminal Media Player";
+> +    homepage = "https://github.com/maxcurzi/tplay";
+> +    platforms = lib.platforms.linux;
+> +    license = with lib.licenses; [ mit ];
+> +    maintainers = with lib.maintainers; [  ];
 
-(or else move it to the "gcc 6 and earlier" section if you want it applied to `gcc6`)
+That's not true. That behaviour is deprecated. See the warning on line 149: [https://github.com/NixOS/nixpkgs/blob/master/lib/meta.nix](https://github.com/NixOS/nixpkgs/blob/master/lib/meta.nix)

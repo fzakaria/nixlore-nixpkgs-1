@@ -1,53 +1,58 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] nixos/postgresql: improve the assertions for equality of DB user and DB name
-Date: Wed, 08 Nov 2023 13:29:37 +0000
-Message-ID: <266270.patch.d57926c0b62f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] nixos/tests/pgbouncer: do not use `ensureDBOwnership`
+Date: Wed, 08 Nov 2023 13:29:38 +0000
+Message-ID: <266270.patch.73198870cd8a@nixpkgs.nixlore.dev>
 In-Reply-To: <266270@nixpkgs.nixlore.dev>
 References: <266270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266270/commits/d57926c0b62f4cdbaf005f5410a5c795e063aff3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266270/commits/73198870cd8afe6f763b1d2e801b143d3015363e
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is hard to figure out which one is offending without the database name.
+pgbouncer test is special in the sense where it actually tries
+to connect via SCRAM SHA, let's avoid `ensureDBOwnership` here
+otherwise for some reason pgbouncer will try to look in pg_shadow
+for the authuser…
 ---
- .../modules/services/databases/postgresql.nix | 23 ++++++++-----------
- 1 file changed, 10 insertions(+), 13 deletions(-)
+ nixos/tests/pgbouncer.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-index 1c5de85bf2bc..a9067d5974a9 100644
---- a/nixos/modules/services/databases/postgresql.nix
-+++ b/nixos/modules/services/databases/postgresql.nix
-@@ -455,19 +455,16 @@ in
+diff --git a/nixos/tests/pgbouncer.nix b/nixos/tests/pgbouncer.nix
+index 814ca0d58865..bb5afd35ee28 100644
+--- a/nixos/tests/pgbouncer.nix
++++ b/nixos/tests/pgbouncer.nix
+@@ -17,18 +17,18 @@ in
  
-   config = mkIf cfg.enable {
+       systemd.services.postgresql = {
+         postStart = ''
+-            ${pkgs.postgresql}/bin/psql -U postgres -c "ALTER ROLE testuser WITH LOGIN PASSWORD 'testpass'";
++          ${pkgs.postgresql}/bin/psql -U postgres -c "ALTER ROLE testuser WITH LOGIN PASSWORD 'testpass'";
++          ${pkgs.postgresql}/bin/psql -U postgres -c "ALTER DATABASE testdb OWNER TO testuser;";
+         '';
+       };
  
--    assertions = [
--      {
--        assertion = all
--          ({ name, ensureDBOwnership, ... }: ensureDBOwnership -> builtins.elem name cfg.ensureDatabases)
--          cfg.ensureUsers;
--        message = ''
--          For each database user defined with `services.postgresql.ensureUsers` and
--          `ensureDBOwnership = true;`, a database with the same name must be defined
--          in `services.postgresql.ensureDatabases`.
--        '';
--      }
--    ];
--
-+    assertions = map ({ name, ensureDBOwnership, ... }: {
-+      assertion = ensureDBOwnership -> builtins.elem name cfg.ensureDatabases;
-+      message = ''
-+        For each database user defined with `services.postgresql.ensureUsers` and
-+        `ensureDBOwnership = true;`, a database with the same name must be defined
-+        in `services.postgresql.ensureDatabases`.
-+
-+        Offender: ${name} has not been found among databases.
-+      '';
-+    }) cfg.ensureUsers;
-     # `ensurePermissions` is now deprecated, let's avoid it.
-     warnings = lib.optional (any ({ ensurePermissions, ... }: ensurePermissions != {}) cfg.ensureUsers) "
-       `services.postgresql.*.ensurePermissions` is used in your expressions,
+       services = {
+         postgresql = {
+           enable = true;
+-          ensureDatabases = [ "test" ];
++          ensureDatabases = [ "testdb" ];
+           ensureUsers = [
+           {
+-            name = "test";
+-            ensureDBOwnership = true;
++            name = "testuser";
+           }];
+           authentication = ''
+             local testdb testuser scram-sha-256
+@@ -38,7 +38,7 @@ in
+         pgbouncer = {
+           enable = true;
+           listenAddress = "localhost";
+-          databases = { test = "host=/run/postgresql/ port=5432 auth_user=testuser dbname=test"; };
++          databases = { test = "host=/run/postgresql/ port=5432 auth_user=testuser dbname=testdb"; };
+           authType = "scram-sha-256";
+           authFile = testAuthFile;
+         };

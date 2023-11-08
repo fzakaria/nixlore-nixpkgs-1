@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "valff" <valff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariadb-connector-java: init at 3.2.0
-Date: Wed, 08 Nov 2023 10:29:09 +0000
-Message-ID: <263606.c1801567038@nixpkgs.nixlore.dev>
-In-Reply-To: <263606@nixpkgs.nixlore.dev>
-References: <263606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix FreeCAD with Python 3.11
+Date: Wed, 08 Nov 2023 10:57:04 +0000
+Message-ID: <263599.c1801639338@nixpkgs.nixlore.dev>
+In-Reply-To: <263599@nixpkgs.nixlore.dev>
+References: <263599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263606#issuecomment-1801567038
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263599#issuecomment-1801639338
+X-GitHub-Login: valff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2893
+Unfortunately this PR broke FreeCAD's CLI: https://github.com/NixOS/nixpkgs/issues/266246

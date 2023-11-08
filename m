@@ -1,13 +1,13 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Atry" <Atry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] google-compute-image: support NVMe and UEFI
-Date: Wed, 08 Nov 2023 18:08:42 +0000
-Message-ID: <265481.rc1387020908@nixpkgs.nixlore.dev>
-In-Reply-To: <265481.patch.329a9ccef6f5@nixpkgs.nixlore.dev>
-References: <265481@nixpkgs.nixlore.dev> <265481.patch.329a9ccef6f5@nixpkgs.nixlore.dev>
+Date: Wed, 08 Nov 2023 18:10:51 +0000
+Message-ID: <265481.rc1387023335@nixpkgs.nixlore.dev>
+In-Reply-To: <265481.rc1387020908@nixpkgs.nixlore.dev>
+References: <265481@nixpkgs.nixlore.dev> <265481.rc1387020908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265481#discussion_r1387020908
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265481#discussion_r1387023335
+X-GitHub-Login: Atry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +      mkEnableOption (lib.mdDoc "Whether to use EFI booting") // {
 > +        default = false;
 
-This is default already: https://github.com/nixos/nixpkgs/blob/master/lib/options.nix#L101-L101
+Thank you. Updated

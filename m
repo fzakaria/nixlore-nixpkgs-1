@@ -1,21 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "allusive-dev" <allusive-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/sway: disable enableRealtime by default and remove nonworking patch
-Date: Wed, 08 Nov 2023 00:05:43 +0000
-Message-ID: <265358.c1800583737@nixpkgs.nixlore.dev>
-In-Reply-To: <265358@nixpkgs.nixlore.dev>
-References: <265358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picom-allusive: 1.2.5 -> 1.3.3
+Date: Wed, 08 Nov 2023 03:14:44 +0000
+Message-ID: <265500.r1719251480@nixpkgs.nixlore.dev>
+In-Reply-To: <265500@nixpkgs.nixlore.dev>
+References: <265500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265358#issuecomment-1800583737
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265500#pullrequestreview-1719251480
+X-GitHub-Login: allusive-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Wouldn't sway using rtkit fix the issues?
-> 
-> They didn't like the idea of having dbus in sway, search for original PR for adding cap_sys_nice support in sway.
+Changes requested.
 
-For the interested
-https://github.com/swaywm/sway/pull/6994
-https://github.com/swaywm/sway/pull/6992
+@IogaMaster 
+I had to backtrack some changes so can you please switch back to version `1.3.2`
+This was my mistake sorry.

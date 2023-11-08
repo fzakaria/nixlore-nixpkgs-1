@@ -1,30 +1,29 @@
-From: "lovasoa" <lovasoa@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_sqlpage_0.9.5_=E2=86=92_0.15.1?=
-Date: Wed, 08 Nov 2023 23:13:19 +0000
-Message-ID: <266352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newlib: constrain to non-hosted environments
+Date: Wed, 08 Nov 2023 23:14:18 +0000
+Message-ID: <266268.c1802873499@nixpkgs.nixlore.dev>
+In-Reply-To: <266268@nixpkgs.nixlore.dev>
+References: <266268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266352
-X-GitHub-Login: lovasoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266268#issuecomment-1802873499
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: sqpage
-- Latest released version: [0.15.1](https://github.com/lovasoa/SQLpage/releases/tag/v0.15.1)
-- Current version on the unstable channel: 0.9.5
-- Current version on the stable/release channel: -
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+> failed as: https://hydra.nixos.org/log/nv0q296sc06achvd7ljlrsn8x3qh8fg1-newlib-4.3.0.20230120.drv
 
-**Notify maintainers**
+I can't view this right now because
 
-@dit7ya 
+> Looks like Hydra is having some problems. Sorry about that!
 
-note: the currently packaged version is vulnerable to [ CVE-2023-42454](https://github.com/lovasoa/SQLpage/security/advisories/GHSA-v5wf-jg37-r9m5)
+but if it's
 
------
+> an assertion was added when $out is an empty directory
 
-Note for maintainers: Please tag this issue in your PR.
+can't we just remove the assertion?
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/266352
+Marking `newlib` as broken for almost-every platform seems like quite a sledgehammer.
+
+When hydra is back online I'll fix whatever platforms it's broken on.

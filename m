@@ -1,27 +1,17 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.htmllistparse: init at 0.6.1
-Date: Wed, 08 Nov 2023 15:15:54 +0000
-Message-ID: <266267.rc1386785294@nixpkgs.nixlore.dev>
-In-Reply-To: <266267.rc1386766789@nixpkgs.nixlore.dev>
-References: <266267@nixpkgs.nixlore.dev> <266267.rc1386766789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] AusweisApp2: 1.26.7 -> 2.0.1
+Date: Wed, 08 Nov 2023 15:15:55 +0000
+Message-ID: <266228.c1802095201@nixpkgs.nixlore.dev>
+In-Reply-To: <266228@nixpkgs.nixlore.dev>
+References: <266228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266267#discussion_r1386785294
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266228#issuecomment-1802095201
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/htmllistparse/default.nix b/pkgs/development/python-modules/htmllistparse/default.nix
-> @@ -0,0 +1,20 @@
-> [...]
-> +
-> +  propagatedBuildInputs = [ beautifulsoup4 html5lib requests fusepy ];
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/gumblex/htmllisting-parser";
-> +    description = "Python parser for Apache/nginx-style HTML directory listing";
-> +    license = [ licenses.mit ] ;
-> +    maintainers = with maintainers; [ hexchen ];
+Thank you for the feedback. I was not aware of the "no uppercase letters" rule, but I agree that it looked wrong.
 
-I see. Sorry for the inconvenience (:
+I have updated all names and removed the `rec` and `with lib;` uses.

@@ -1,15 +1,15 @@
-From: "Avimitin" <Avimitin@users.noreply.github.com>
+From: "volfyd" <volfyd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wal-lang: init at rev 06498c3f5341ce687a37ad52647f300b72dff52a
-Date: Wed, 08 Nov 2023 17:45:15 +0000
-Message-ID: <266305.c1802367320@nixpkgs.nixlore.dev>
-In-Reply-To: <266305@nixpkgs.nixlore.dev>
-References: <266305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dvb-apps: init at 1.1.1-unstable-2014-03-21
+Date: Wed, 08 Nov 2023 17:46:32 +0000
+Message-ID: <266108.c1802369184@nixpkgs.nixlore.dev>
+In-Reply-To: <266108@nixpkgs.nixlore.dev>
+References: <266108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266305#issuecomment-1802367320
-X-GitHub-Login: Avimitin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266108#issuecomment-1802369184
+X-GitHub-Login: volfyd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes are all applied. Please make a new review.
+wegank If this looks good, let me know and I can change this to 2 commits (first commit updating maintainers file, second commit adding package).

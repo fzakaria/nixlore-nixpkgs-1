@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprland: 0.31.0 -> 0.32.0
-Date: Wed, 08 Nov 2023 20:34:24 +0000
-Message-ID: <266329.c1802635161@nixpkgs.nixlore.dev>
-In-Reply-To: <266329@nixpkgs.nixlore.dev>
-References: <266329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_zen: 6.6-zen1 -> 6.6.1-zen1 ; linuxKernel.kernels.linux_lqx: 6.5.10-lqx1 -> 6.5.11-lqx1
+Date: Wed, 08 Nov 2023 20:38:09 +0000
+Message-ID: <266319.r1721232609@nixpkgs.nixlore.dev>
+In-Reply-To: <266319@nixpkgs.nixlore.dev>
+References: <266319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266329#issuecomment-1802635161
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266319#pullrequestreview-1721232609
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2896
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

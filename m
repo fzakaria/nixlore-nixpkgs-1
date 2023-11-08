@@ -1,17 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ivandimitrov8080" <ivandimitrov8080@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.pyparted: fix build after update to 3.13.0
-Date: Wed, 08 Nov 2023 01:08:08 +0000
-Message-ID: <264228.r1719137653@nixpkgs.nixlore.dev>
-In-Reply-To: <264228@nixpkgs.nixlore.dev>
-References: <264228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] glaxnimate: 0.5.1 -> 0.5.4 + fix #263731
+Date: Wed, 08 Nov 2023 08:53:41 +0000
+Message-ID: <264387.c1801348292@nixpkgs.nixlore.dev>
+In-Reply-To: <264387@nixpkgs.nixlore.dev>
+References: <264387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264228#pullrequestreview-1719137653
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264387#issuecomment-1801348292
+X-GitHub-Login: ivandimitrov8080
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: pbsds <pbsds@users.noreply.github.com>
+blazingly fast checks

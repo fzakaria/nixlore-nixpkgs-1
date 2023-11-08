@@ -1,15 +1,19 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "AsbjornOlling" <AsbjornOlling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] simde: init at 0.7.6
-Date: Wed, 08 Nov 2023 09:37:26 +0000
-Message-ID: <264701.merged.1699436246@nixpkgs.nixlore.dev>
-In-Reply-To: <264701@nixpkgs.nixlore.dev>
-References: <264701@nixpkgs.nixlore.dev>
+Subject: Re: qutebrowser is broken on some systems if vulkan support is enabled
+Date: Wed, 08 Nov 2023 11:01:45 +0000
+Message-ID: <264668.c1801651306@nixpkgs.nixlore.dev>
+In-Reply-To: <264668@nixpkgs.nixlore.dev>
+References: <264668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264701
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264668#issuecomment-1801651306
+X-GitHub-Login: AsbjornOlling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a1f927eea31dcc5f224557641a70724d3908c06.
+> but I may just be an outlier here, idk
+
+I have all of the problems you mention. Setting `enableVulkan=false` seems to fix them.
+
+I'm also using sway and i915 on an i5-10210U.

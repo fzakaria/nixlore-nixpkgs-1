@@ -1,35 +1,28 @@
-From: "n-riesco" <n-riesco@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 23.05: crun: kernel 6.1.59 breaks compatibility with crun < 1.9.2
-Date: Wed, 08 Nov 2023 20:50:05 +0000
-Message-ID: <266302.c1802654261@nixpkgs.nixlore.dev>
-In-Reply-To: <266302@nixpkgs.nixlore.dev>
-References: <266302@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add NixOS test for `security.pam.enableSSHAgentAuth`
+Date: Wed, 08 Nov 2023 20:54:12 +0000
+Message-ID: <266332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266302#issuecomment-1802654261
-X-GitHub-Login: n-riesco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266332
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue is fixed in `podman v4.7.2` from `nixos-unstable` (as it's linked to `crun v1.11.1`).
+## Description of changes
+Add a new NixOS test, for `pam_ssh_agent_auth(8)` support  
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+- [x] Tested, as applicable:
+  - `nixosTests.ssh-agent-auth`
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-
-Tested using the following overlay:
-```nix
-  nixpkgs.overlays = let
-    # Ensure <nixos-unstable> is defined:
-    #   sudo nix-channel --add https://nixos.org/channels/nixos-unstable nixos-unstable
-    # And to update:
-    #   sudo nix-channel --update
-    nixos-unstable = import <nixos-unstable> {};
-  in [
-    # Install podman from unstable.
-    # See:
-    #   https://github.com/NixOS/nixpkgs/issues/266302
-    (final: prev: {
-      inherit (nixos-unstable.pkgs) podman podman-compose podman-desktop podman-tui;
-    })
-  ];
-```
+GitHub: https://github.com/NixOS/nixpkgs/pull/266332
+base-commit: 8f5f711332e39744519720eb01bccbe674bafd33

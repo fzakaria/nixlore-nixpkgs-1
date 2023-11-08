@@ -1,119 +1,57 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "6t8k" <6t8k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] metasploit: 6.3.40 -> 6.3.41
-Date: Wed, 08 Nov 2023 22:22:51 +0000
-Message-ID: <266342.patch.2c141df80dd8@nixpkgs.nixlore.dev>
-In-Reply-To: <266342@nixpkgs.nixlore.dev>
-References: <266342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] exiv2: 0.28.0 -> 0.28.1
+Date: Wed, 08 Nov 2023 22:24:03 +0000
+Message-ID: <266341.c1802775731@nixpkgs.nixlore.dev>
+In-Reply-To: <266341@nixpkgs.nixlore.dev>
+References: <266341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266342/commits/2c141df80dd8e7991d9b33723bb5f5fca66714ca
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266341#issuecomment-1802775731
+X-GitHub-Login: 6t8k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/metasploit/Gemfile      |  2 +-
- pkgs/tools/security/metasploit/Gemfile.lock | 10 +++++-----
- pkgs/tools/security/metasploit/default.nix  |  4 ++--
- pkgs/tools/security/metasploit/gemset.nix   | 10 +++++-----
- 4 files changed, 13 insertions(+), 13 deletions(-)
+Build does not yet succeed. On `x86_64-linux`:
 
-diff --git a/pkgs/tools/security/metasploit/Gemfile b/pkgs/tools/security/metasploit/Gemfile
-index 99481a946b57..d5a631da85fc 100644
---- a/pkgs/tools/security/metasploit/Gemfile
-+++ b/pkgs/tools/security/metasploit/Gemfile
-@@ -1,4 +1,4 @@
- # frozen_string_literal: true
- source "https://rubygems.org"
- 
--gem "metasploit-framework", git: "https://github.com/rapid7/metasploit-framework", ref: "refs/tags/6.3.40"
-+gem "metasploit-framework", git: "https://github.com/rapid7/metasploit-framework", ref: "refs/tags/6.3.41"
-diff --git a/pkgs/tools/security/metasploit/Gemfile.lock b/pkgs/tools/security/metasploit/Gemfile.lock
-index 0441b9c8268f..c9e411b68c00 100644
---- a/pkgs/tools/security/metasploit/Gemfile.lock
-+++ b/pkgs/tools/security/metasploit/Gemfile.lock
-@@ -1,9 +1,9 @@
- GIT
-   remote: https://github.com/rapid7/metasploit-framework
--  revision: e4a23dc9d09f5b6b1b82768770e8063014a940bb
--  ref: refs/tags/6.3.40
-+  revision: dccba8b77c15014ff479b439e98a9b69880424c6
-+  ref: refs/tags/6.3.41
-   specs:
--    metasploit-framework (6.3.40)
-+    metasploit-framework (6.3.41)
-       actionpack (~> 7.0.0)
-       activerecord (~> 7.0.0)
-       activesupport (~> 7.0.0)
-@@ -35,7 +35,7 @@ GIT
-       metasploit-concern
-       metasploit-credential
-       metasploit-model
--      metasploit-payloads (= 2.0.156)
-+      metasploit-payloads (= 2.0.159)
-       metasploit_data_models
-       metasploit_payloads-mettle (= 1.0.26)
-       mqtt
-@@ -252,7 +252,7 @@ GEM
-       activemodel (~> 7.0)
-       activesupport (~> 7.0)
-       railties (~> 7.0)
--    metasploit-payloads (2.0.156)
-+    metasploit-payloads (2.0.159)
-     metasploit_data_models (6.0.2)
-       activerecord (~> 7.0)
-       activesupport (~> 7.0)
-diff --git a/pkgs/tools/security/metasploit/default.nix b/pkgs/tools/security/metasploit/default.nix
-index 433d49e237ba..47ffdcb00c1c 100644
---- a/pkgs/tools/security/metasploit/default.nix
-+++ b/pkgs/tools/security/metasploit/default.nix
-@@ -15,13 +15,13 @@ let
-   };
- in stdenv.mkDerivation rec {
-   pname = "metasploit-framework";
--  version = "6.3.40";
-+  version = "6.3.41";
- 
-   src = fetchFromGitHub {
-     owner = "rapid7";
-     repo = "metasploit-framework";
-     rev = version;
--    sha256 = "sha256-vGCAkXLpsUvSXDf1H3pNStEYUZwFBxJnA7kdNJjqYwo=";
-+    sha256 = "sha256-y8SCoUfsE3CIerhWc7dZ5QAc+r+ilOAkrAmYZI8YNWU=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
-diff --git a/pkgs/tools/security/metasploit/gemset.nix b/pkgs/tools/security/metasploit/gemset.nix
-index f5d060dd9654..e11aae49a108 100644
---- a/pkgs/tools/security/metasploit/gemset.nix
-+++ b/pkgs/tools/security/metasploit/gemset.nix
-@@ -654,12 +654,12 @@
-     platforms = [];
-     source = {
-       fetchSubmodules = false;
--      rev = "e4a23dc9d09f5b6b1b82768770e8063014a940bb";
--      sha256 = "02k3xac387dr0dki41q5ki8iilaa9mx1zx9pbk94pcg9fa8q0q5w";
-+      rev = "dccba8b77c15014ff479b439e98a9b69880424c6";
-+      sha256 = "0r9m327n9609mhjf1552pzx1q075b6vp6mmqga4704zc8yhq5i6b";
-       type = "git";
-       url = "https://github.com/rapid7/metasploit-framework";
-     };
--    version = "6.3.40";
-+    version = "6.3.41";
-   };
-   metasploit-model = {
-     groups = ["default"];
-@@ -676,10 +676,10 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "1x2lyyz9n89ii16v1pkw69yrywyjx1mv46rg5z4wa95gbp236mmy";
-+      sha256 = "1d4jg0wqqqnyk5ba8rpxdz1hd980qmdwpi4fankr036rpm4b79m1";
-       type = "gem";
-     };
--    version = "2.0.156";
-+    version = "2.0.159";
-   };
-   metasploit_data_models = {
-     groups = ["default"];
+`$ nix build .#exiv2 -L --debug`:
+```
+<snip>
+building of '/nix/store/m1f6hpxnx8nlqxahyd8ig52lcf1v1l5j-exiv2-0.28.1.drv^man,out' from .drv file: got EOF
+building of '/nix/store/m1f6hpxnx8nlqxahyd8ig52lcf1v1l5j-exiv2-0.28.1.drv^man,out' from .drv file: woken up
+building of '/nix/store/m1f6hpxnx8nlqxahyd8ig52lcf1v1l5j-exiv2-0.28.1.drv^man,out' from .drv file: build done
+killing process 20957
+builder process for '/nix/store/m1f6hpxnx8nlqxahyd8ig52lcf1v1l5j-exiv2-0.28.1.drv' finished
+killing all processes running under uid '30001'
+scanning for references for output 'dev' in temp location '/nix/store/m1f6hpxnx8nlqxahyd8ig52lcf1v1l5j-exiv2-0.28.1.drv.chroot/nix/store/1z03dgk82md5zvgaid4m2438682spmgw-exiv2-0.28.1-dev'
+found reference to 'md7my7c0ikc2c4n3sz5lcm7j398c7a9v' at offset '18'
+found reference to 'rvr5igdbzrnzmyjk0s2vl7skj1smk2il' at offset '104'
+found reference to '1z03dgk82md5zvgaid4m2438682spmgw' at offset '180'
+found reference to 'pac274s4q2znz5mha3102gw4zfg1f8s2' at offset '11'
+found reference to '4rrd2p4db74nf732nm98bhd47zqg5k2d' at offset '72'
+found reference to 'gk9785yw44w60bpya3bj8il5lc971d2n' at offset '132'
+found reference to '686lhcz4bwg3wk09pi1xxjgzbxv7ys5q' at offset '184'
+scanning for references for output 'doc' in temp location '/nix/store/m1f6hpxnx8nlqxahyd8ig52lcf1v1l5j-exiv2-0.28.1.drv.chroot/nix/store/xywxl6j0brwykc6hqh0m0rlbry2pj7p9-exiv2-0.28.1-doc'
+scanning for references for output 'lib' in temp location '/nix/store/m1f6hpxnx8nlqxahyd8ig52lcf1v1l5j-exiv2-0.28.1.drv.chroot/nix/store/rvr5igdbzrnzmyjk0s2vl7skj1smk2il-exiv2-0.28.1-lib'
+found reference to '8py3bfw4k5b6lpxlwi3nmnakihxa63jp' at offset '19133'
+found reference to '4zb4ivz3y2sx8xvjbv1wwqzrsbcp3jai' at offset '19198'
+found reference to 'gk9785yw44w60bpya3bj8il5lc971d2n' at offset '19258'
+found reference to 's5gzrzha72q79v92wqq61x9ir8xiwbxk' at offset '19314'
+found reference to 'gqghjch4p1s69sv4mcjksb2kb65rwqjy' at offset '19371'
+found reference to '9fy9zzhf613xp0c3jsjxbjq6yp8afrsv' at offset '19433'
+found reference to 'rvr5igdbzrnzmyjk0s2vl7skj1smk2il' at offset '1923'
+scanning for references for output 'man' in temp location '/nix/store/m1f6hpxnx8nlqxahyd8ig52lcf1v1l5j-exiv2-0.28.1.drv.chroot/nix/store/9n0cnx6yqbslfxjjpgxn4x1k7nl4ypkc-exiv2-0.28.1-man'
+scanning for references for output 'out' in temp location '/nix/store/m1f6hpxnx8nlqxahyd8ig52lcf1v1l5j-exiv2-0.28.1.drv.chroot/nix/store/md7my7c0ikc2c4n3sz5lcm7j398c7a9v-exiv2-0.28.1'
+found reference to 'gqghjch4p1s69sv4mcjksb2kb65rwqjy' at offset '803'
+found reference to 'rvr5igdbzrnzmyjk0s2vl7skj1smk2il' at offset '37687'
+found reference to '9fy9zzhf613xp0c3jsjxbjq6yp8afrsv' at offset '37814'
+found reference to '1z03dgk82md5zvgaid4m2438682spmgw' at offset '2572'
+lock released on '/nix/store/1z03dgk82md5zvgaid4m2438682spmgw-exiv2-0.28.1-dev.lock'
+lock released on '/nix/store/9n0cnx6yqbslfxjjpgxn4x1k7nl4ypkc-exiv2-0.28.1-man.lock'
+lock released on '/nix/store/md7my7c0ikc2c4n3sz5lcm7j398c7a9v-exiv2-0.28.1.lock'
+lock released on '/nix/store/rvr5igdbzrnzmyjk0s2vl7skj1smk2il-exiv2-0.28.1-lib.lock'
+lock released on '/nix/store/xywxl6j0brwykc6hqh0m0rlbry2pj7p9-exiv2-0.28.1-doc.lock'
+building of '/nix/store/m1f6hpxnx8nlqxahyd8ig52lcf1v1l5j-exiv2-0.28.1.drv^man,out' from .drv file: goal destroyed
+error: cycle detected in build of '/nix/store/m1f6hpxnx8nlqxahyd8ig52lcf1v1l5j-exiv2-0.28.1.drv' in the references of output 'dev' from output 'out'
+```
+Unsure how to best debug this - help appreciated.

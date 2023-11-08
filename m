@@ -1,10 +1,12 @@
-From: "loewenheim" <loewenheim@users.noreply.github.com>
+From: "Sebastian Zivota" <loewenheim@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sentry-cli: 2.21.2 -> 2.21.3
-Date: Wed, 08 Nov 2023 15:47:30 +0000
-Message-ID: <266288@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sentry-cli: 2.21.2 -> 2.21.3
+Date: Wed, 08 Nov 2023 15:47:31 +0000
+Message-ID: <266288.patch.b9e4a171d04d@nixpkgs.nixlore.dev>
+In-Reply-To: <266288@nixpkgs.nixlore.dev>
+References: <266288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266288/commits/b9e4a171d04d16a1acb1aa392423b41744b6ae46
 X-GitHub-Login: loewenheim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,34 +14,66 @@ Content-Transfer-Encoding: 8bit
 
 This also adds completions for bash, fish, and
 zsh.
-
-## Description of changes
-
-See https://github.com/getsentry/sentry-cli/commit/81dbfc5dc0bd1420d6239f395f82726d3125ceac.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266288
-base-commit: 68e8d488a3b5e4f722733de4629bf5c49e2d4caf
+ pkgs/development/tools/sentry-cli/default.nix | 32 ++++++++++---------
+ 1 file changed, 17 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/tools/sentry-cli/default.nix b/pkgs/development/tools/sentry-cli/default.nix
+index c5fa54b240be..612c555a4426 100644
+--- a/pkgs/development/tools/sentry-cli/default.nix
++++ b/pkgs/development/tools/sentry-cli/default.nix
+@@ -1,37 +1,39 @@
+-{ rustPlatform
+-, fetchFromGitHub
+-, lib
+-, openssl
+-, pkg-config
+-, stdenv
+-, Security
+-, SystemConfiguration
+-}:
++{ rustPlatform, fetchFromGitHub, installShellFiles, lib, openssl, pkg-config
++, stdenv, Security, SystemConfiguration }:
+ rustPlatform.buildRustPackage rec {
+   pname = "sentry-cli";
+-  version = "2.21.2";
++  version = "2.21.3";
+ 
+   src = fetchFromGitHub {
+     owner = "getsentry";
+     repo = "sentry-cli";
+     rev = version;
+-    sha256 = "sha256-2CNV1y2/D2KrQylWqd5DDQYOAhR7pGeBFva1wysGZRw=";
++    sha256 = "sha256-qT32d+21vdP+CvserBXnMbMlYu3ZFVNS54hUHOFWQjU=";
+   };
+   doCheck = false;
+ 
+   # Needed to get openssl-sys to use pkgconfig.
+   OPENSSL_NO_VENDOR = 1;
+ 
+-  buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ Security SystemConfiguration ];
+-  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ openssl ]
++    ++ lib.optionals stdenv.isDarwin [ Security SystemConfiguration ];
++  nativeBuildInputs = [ installShellFiles pkg-config ];
+ 
+-  cargoHash = "sha256-jZUL2/iLOITIfonXzJS/K6wRSPPb2aY9ASbq1KTf+kM=";
++  postInstall = ''
++    installShellCompletion --cmd sentry-cli \
++        --bash <($out/bin/sentry-cli completions bash) \
++        --fish <($out/bin/sentry-cli completions fish) \
++        --zsh <($out/bin/sentry-cli completions zsh)
++  '';
++
++  cargoHash = "sha256-7LCbeyTZf//5xVlSOU8EQj9xTmXZuDJ2KKPdioX67Uk=";
+ 
+   meta = with lib; {
+     homepage = "https://docs.sentry.io/cli/";
+     license = licenses.bsd3;
+     description = "A command line utility to work with Sentry";
+-    changelog = "https://github.com/getsentry/sentry-cli/raw/${version}/CHANGELOG.md";
++    changelog =
++      "https://github.com/getsentry/sentry-cli/raw/${version}/CHANGELOG.md";
+     maintainers = with maintainers; [ rizary loewenheim ];
+   };
+ }

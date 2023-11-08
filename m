@@ -1,30 +1,47 @@
-From: "IogaMaster" <IogaMaster@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gruvbox-plus-icon-pack: init at unstable-2023-11-07
-Date: Wed, 08 Nov 2023 05:32:02 +0000
-Message-ID: <266188.rc1386015267@nixpkgs.nixlore.dev>
-In-Reply-To: <266188.r1719399394@nixpkgs.nixlore.dev>
-References: <266188@nixpkgs.nixlore.dev> <266188.r1719399394@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openbrf: fix build
+Date: Wed, 08 Nov 2023 05:32:04 +0000
+Message-ID: <266190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266188#discussion_r1386015267
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266190
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/icons/gruvbox-plus-icon-pack/default.nix b/pkgs/data/icons/gruvbox-plus-icon-pack/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +stdenvNoCC.mkDerivation rec {
-> +  pname = "gruvbox-plus-icon-pack";
-> +  version = "4.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "SylEleuth";
-> +    repo = pname;
-> +    rev = "refs/tags/v${version}";
+## Description of changes
+ZHF: #265948
+https://hydra.nixos.org/build/239129983
 
-```suggestion
-    rev = "v${version}";
-```
-This works fine as is, just a style choice. It is more common not to use `refs/tags`
+use version 1.0.1 of c++ template library vcg package (2016). nixpkgs updated vcg package this year and broke openbrf. openbrf has not seen any modifications since 2016.
+
+[openbrf](https://github.com/cfcohen/openbrf)
+[vcglib](https://github.com/cnr-isti-vclab/vcglib)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266190
+base-commit: e7a5bb59fbe5b57dcf8cd66cb187758bda42adcc

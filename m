@@ -1,20 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libuv: 1.46.0 -> 1.47.0
-Date: Wed, 08 Nov 2023 20:43:55 +0000
-Message-ID: <265974.r1721241747@nixpkgs.nixlore.dev>
-In-Reply-To: <265974@nixpkgs.nixlore.dev>
-References: <265974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feather: init at 2.5.2
+Date: Wed, 08 Nov 2023 20:44:29 +0000
+Message-ID: <265694.rc1387179524@nixpkgs.nixlore.dev>
+In-Reply-To: <265694.rc1384801881@nixpkgs.nixlore.dev>
+References: <265694@nixpkgs.nixlore.dev> <265694.rc1384801881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265974#pullrequestreview-1721241747
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265694#discussion_r1387179524
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/fe/feather/package.nix b/pkgs/by-name/fe/feather/package.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +    "-DProtobuf_PROTOC_EXECUTABLE=${lib.getExe protobuf}"
+> +    "-DReadline_INCLUDE_DIR=${lib.getDev readline}/include/readline"
+> +    "-DReadline_LIBRARY=${lib.getLib readline}/lib/libreadline.so"
+> +    "-DReadline_ROOT_DIR=${lib.getDev readline}"
+> +    "-DTOR_DIR=${lib.makeBinPath [ tor ]}"
+> +    "-DTOR_VERSION=${tor.version}"
+> +  ];
+> +
 
-I had done the same changes locally so approved. 
-If you want to have a look at https://github.com/NixOS/nixpkgs/pull/265974
-
-Reviewed-by: teto <teto@users.noreply.github.com>
+That's so cool, thanks

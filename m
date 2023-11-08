@@ -1,25 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fkusei" <fkusei@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teller: fix build
-Date: Wed, 08 Nov 2023 12:41:23 +0000
-Message-ID: <266224.c1801814017@nixpkgs.nixlore.dev>
-In-Reply-To: <266224@nixpkgs.nixlore.dev>
-References: <266224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] automatix: init at 1.12.1
+Date: Wed, 08 Nov 2023 12:48:51 +0000
+Message-ID: <266261.rc1386569935@nixpkgs.nixlore.dev>
+In-Reply-To: <266261.patch.c83e4a338650@nixpkgs.nixlore.dev>
+References: <266261@nixpkgs.nixlore.dev> <266261.patch.c83e4a338650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266224#issuecomment-1801814017
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266261#discussion_r1386569935
+X-GitHub-Login: fkusei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @robert-manchester
-> 
-> ```
-> nixpkgs-review pr 266224
-> ```
-> 
-> is passing for me now
-> 
-> is it possible that we had a regression in those 50 commits ?
+> diff --git a/pkgs/development/python-modules/automatix/default.nix b/pkgs/development/python-modules/automatix/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "sha256-Lgft8lUUu8kKpoSutw7VxRz6Ktws2HG+0H7KfSoSFrA=";
+> +  };
+> +
+> +  # The dependency on bundlewrap and bundlewrap-teamvault is undeclared
+> +  propagatedBuildInputs = [ pyyaml importlib-metadata bundlewrap bundlewrap-teamvault ];
 
-i did not modify the PR to merge in master. there is one force push but that happened 5 min after i created the PR and I just put "" around the subshell. either you were triggering a different issue or there is something going on with your setup. either way, seems unrelated to this change.
+If this is true, please report this issue upstream. As far as i understand the automatix documentation, the dependencies on `bundlewrap` and `bundlewrap-teamvault` should be loose, aka you only need those if you intend to use bundlewrap or teamvault in your automatix scripts.

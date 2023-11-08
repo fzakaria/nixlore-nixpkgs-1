@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zam-plugins: 4.1 -> 4.2
-Date: Wed, 08 Nov 2023 11:45:08 +0000
-Message-ID: <266058.merged.1699443908@nixpkgs.nixlore.dev>
-In-Reply-To: <266058@nixpkgs.nixlore.dev>
-References: <266058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vlc: 3.0.18 -> 3.0.20
+Date: Wed, 08 Nov 2023 11:45:38 +0000
+Message-ID: <266219.merged.1699443938@nixpkgs.nixlore.dev>
+In-Reply-To: <266219@nixpkgs.nixlore.dev>
+References: <266219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266058
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266219
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05517c1dd930d89f2ec16a8122d64260426633c4.
+Merged into master as b2d85a6e68ed33579ed789546cb49a78f755eef1.

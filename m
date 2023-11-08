@@ -1,30 +1,41 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tplay: init at 0.4.5
-Date: Wed, 08 Nov 2023 18:00:58 +0000
-Message-ID: <266300.rc1387012204@nixpkgs.nixlore.dev>
-In-Reply-To: <266300.rc1386964900@nixpkgs.nixlore.dev>
-References: <266300@nixpkgs.nixlore.dev> <266300.rc1386964900@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] exim: 4.96.2 -> 4.97.1
+Date: Wed, 08 Nov 2023 18:04:56 +0000
+Message-ID: <266312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266300#discussion_r1387012204
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266312
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tp/tplay/package.nix b/pkgs/by-name/tp/tplay/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +  env.LIBCLANG_PATH = "${libclang.lib}/lib";
-> +
-> +  meta = {
-> +    description = "Terminal Media Player";
-> +    homepage = "https://github.com/maxcurzi/tplay";
-> +    platforms = lib.platforms.linux;
-> +    license = with lib.licenses; [ mit ];
-> +    maintainers = with lib.maintainers; [ demine ];
+## Description of changes
+https://lists.exim.org/lurker/message/20231104.135832.37148bbd.en.html
+https://lists.exim.org/lurker/message/20231228.211920.dd3e6d22.en.html
 
-The motivation is to be found here:
-[https://github.com/NixOS/nixpkgs/blob/master/doc/stdenv/meta.chapter.md](https://github.com/NixOS/nixpkgs/blob/master/doc/stdenv/meta.chapter.md)
+## Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-And was primarily minded on the licenses not written in the preferred way. Then while at it I suggested a general change so it was more similar to the documentation example and many other packages.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266312
+base-commit: 1cb26fc22c0a460d84c9582e882ab33d45b6a666

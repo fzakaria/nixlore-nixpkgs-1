@@ -1,99 +1,48 @@
-From: "hexchen" <hexchen@lilwit.ch>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] automatix: init at 1.12.1
-Date: Wed, 08 Nov 2023 12:39:38 +0000
-Message-ID: <266261.patch.c83e4a338650@nixpkgs.nixlore.dev>
-In-Reply-To: <266261@nixpkgs.nixlore.dev>
-References: <266261@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apx: 1.8.2 -> 2.0.0
+Date: Wed, 08 Nov 2023 12:40:38 +0000
+Message-ID: <266262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266261/commits/c83e4a33865016020e03f708aeaffe604ad2dd76
-X-GitHub-Login: hexchen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266262
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/automatix/default.nix      | 46 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/automatix/default.nix
+## Description of changes
+- Updated from 1.8.2 to 2.0.0 (https://github.com/Vanilla-OS/apx/releases/tag/v2.0.0)
+- Removed dependency on docker (user must install docker or podman)
+- Changed default config to match upstream
+- Added myself to maintainers
+- Wasn't picking up config file. Fixed by @NIckCao
+- Closes #265938 & #249727
 
-diff --git a/pkgs/development/python-modules/automatix/default.nix b/pkgs/development/python-modules/automatix/default.nix
-new file mode 100644
-index 000000000000..c730207245a5
---- /dev/null
-+++ b/pkgs/development/python-modules/automatix/default.nix
-@@ -0,0 +1,46 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, setuptools
-+, pyyaml
-+, importlib-metadata
-+, withBundlewrap ? true, bundlewrap
-+, withBundlewrapTeamvault ? withBundlewrap, bundlewrap-teamvault
-+, pytest
-+}:
-+
-+assert withBundlewrapTeamvault -> withBundlewrap;
-+
-+buildPythonPackage rec {
-+  pname = "automatix";
-+  version = "1.12.1";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-Lgft8lUUu8kKpoSutw7VxRz6Ktws2HG+0H7KfSoSFrA=";
-+  };
-+
-+  nativeBuildInputs = [ setuptools ];
-+
-+  propagatedBuildInputs = [ pyyaml importlib-metadata ]
-+    ++ lib.optional withBundlewrap bundlewrap
-+    ++ lib.optional withBundlewrapTeamvault bundlewrap-teamvault;
-+
-+  buildInputs = [ pytest ];
-+
-+  # Tests are currently broken
-+  # Also, there's only integration tests requiring a docker setup
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "automatix"
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/seibert-media/automatix";
-+    description = "Automation wrapper for bash and python commands";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ hexchen ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c03327c9de0a..4cccf4ff9b0a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18301,6 +18301,8 @@ with pkgs;
- 
-   autoadb = callPackage ../misc/autoadb { };
- 
-+  automatix = python3Packages.toPythonApplication python3Packages.automatix;
-+
-   ansible = ansible_2_15;
-   ansible_2_15 = python3Packages.toPythonApplication python3Packages.ansible-core;
-   ansible_2_14 = python3Packages.toPythonApplication (python3Packages.ansible-core.overridePythonAttrs (oldAttrs: rec {
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d22a4b638426..e3ace97efe3f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -922,6 +922,8 @@ self: super: with self; {
- 
-   automate-home = callPackage ../development/python-modules/automate-home { };
- 
-+  automatix = callPackage ../development/python-modules/automatix { };
-+
-   automx2 = callPackage ../development/python-modules/automx2 { };
- 
-   autopage = callPackage ../development/python-modules/autopage { };
+Ping @LennyLizowzskiy for testing
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266262
+base-commit: 7585c07e679bfeffb7e0cc8897b39b28343bcb1a

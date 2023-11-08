@@ -1,44 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ZHAO Jin-Xiang" <xiaoxiangmoe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/51] tparse: 0.16.0 -> 0.17.0
-Date: Wed, 08 Nov 2023 10:31:33 +0000
-Message-ID: <266241.patch.cac2f0ab8c52@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/51] ast-grep: 0.34.4 -> 0.35.0
+Date: Wed, 08 Nov 2023 10:31:34 +0000
+Message-ID: <266241.patch.787763a6796b@nixpkgs.nixlore.dev>
 In-Reply-To: <266241@nixpkgs.nixlore.dev>
 References: <266241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266241/commits/cac2f0ab8c52aaab1297c58c56357531ea075cc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266241/commits/787763a6796b08330d18d112ad674abb61894299
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tp/tparse/package.nix | 6 +++---
+ pkgs/by-name/as/ast-grep/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/tp/tparse/package.nix b/pkgs/by-name/tp/tparse/package.nix
-index 5441a1413cc8..338ab7df26f8 100644
---- a/pkgs/by-name/tp/tparse/package.nix
-+++ b/pkgs/by-name/tp/tparse/package.nix
-@@ -5,7 +5,7 @@
- }:
- let
-   pname = "tparse";
--  version = "0.16.0";
-+  version = "0.17.0";
- in
- buildGoModule {
-   inherit pname version;
-@@ -14,10 +14,10 @@ buildGoModule {
-     owner = "mfridman";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-fljSjch09kQCpnZerI/h4SRCyxUydfFZGyOXsxmgYOk=";
-+    hash = "sha256-yU4hP+EJ+Ci3Ms0dAoSuqZFT9RRwqmN1V0x5cV+87z0=";
+diff --git a/pkgs/by-name/as/ast-grep/package.nix b/pkgs/by-name/as/ast-grep/package.nix
+index 85fe7124311d..c309a816fc27 100644
+--- a/pkgs/by-name/as/ast-grep/package.nix
++++ b/pkgs/by-name/as/ast-grep/package.nix
+@@ -12,17 +12,17 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "ast-grep";
+-  version = "0.34.4";
++  version = "0.35.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ast-grep";
+     repo = "ast-grep";
+     tag = version;
+-    hash = "sha256-fS2zuL0j/4Z24wvRIu2M47CafC/f0Ta3rMmQomB3P1Q=";
++    hash = "sha256-uiQYqVcSSQT32Vu8iE5ATIHFGDiyuxaQvg8hkBtB4DU=";
    };
  
--  vendorHash = "sha256-gGmPQ8YaTk7xG5B8UPK7vOui5YFeEnkuGrAsf0eylXQ=";
-+  vendorHash = "sha256-m0YTGzzjr7/4+vTNhfPb7y2xtsI/y4Q2pbg+3yqSFaw=";
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-b0t5t7qla4/xZiR3YqhLUDRCj+V2jEUjY4sGGA7L+hE=";
++  cargoHash = "sha256-B/egtLMBrlLobB1m04L1NlNmZ6+DdQIV9Ae0LVPmO2Y=";
  
-   ldflags = [
-     "-s"
+   nativeBuildInputs = [ installShellFiles ];
+ 

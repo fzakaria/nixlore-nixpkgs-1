@@ -1,182 +1,42 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.dash: 2.13.0 -> 2.14.1
-Date: Wed, 08 Nov 2023 08:37:18 +0000
-Message-ID: <266221.patch.1f053e75de92@nixpkgs.nixlore.dev>
-In-Reply-To: <266221@nixpkgs.nixlore.dev>
-References: <266221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gengetopt: fix build with clang 16
+Date: Wed, 08 Nov 2023 08:40:03 +0000
+Message-ID: <266222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266221/commits/1f053e75de9272ec2e9b07b335edb1100d3ce313
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266222
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/dash/default.nix           | 110 +++++++++++++-----
- 1 file changed, 79 insertions(+), 31 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/dash/default.nix b/pkgs/development/python-modules/dash/default.nix
-index 5d99a40c004b..59e28a31daf4 100644
---- a/pkgs/development/python-modules/dash/default.nix
-+++ b/pkgs/development/python-modules/dash/default.nix
-@@ -1,27 +1,43 @@
- { lib
- , buildPythonPackage
--, celery
--, dash-core-components
-+, pythonOlder
-+, fetchFromGitHub
-+
-+, nodejs
-+, yarn
-+, fixup_yarn_lock
-+, fetchYarnDeps
-+
-+, setuptools
-+, flask
-+, werkzeug
-+, plotly
- , dash-html-components
-+, dash-core-components
- , dash-table
-+, importlib-metadata
-+, typing-extensions
-+, requests
-+, retrying
-+, ansi2html
-+, nest-asyncio
-+
-+, celery
-+, redis
- , diskcache
--, fetchFromGitHub
--, flask
--, flask-compress
--, mock
- , multiprocess
--, plotly
- , psutil
--, pytest-mock
-+, flask-compress
-+
- , pytestCheckHook
--, pythonOlder
-+, pytest-mock
-+, mock
- , pyyaml
--, redis
- }:
- 
- buildPythonPackage rec {
-   pname = "dash";
--  version = "2.13.0";
-+  version = "2.14.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -30,16 +46,52 @@ buildPythonPackage rec {
-     owner = "plotly";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-+pTxEPuXtcu+ZekphqXD/k2tQ5werH/1ueGJOxA8pZw=";
-+    hash = "sha256-vQOfX9RCIbr5lfUyT2knwrO374/vm7jH+/1+BeqmRjI=";
-   };
- 
-+  nativeBuildInputs = [
-+    nodejs
-+    yarn
-+    fixup_yarn_lock
-+  ];
-+
-+  yarnDeps = fetchYarnDeps {
-+    yarnLock = src + "/@plotly/dash-jupyterlab/yarn.lock";
-+    hash = "sha256-mkiyrA0jGiP0zbabSjgHFLEUX3f+LZdJ8eARI5QA8CU=";
-+  };
-+
-+  preBuild = ''
-+    pushd @plotly/dash-jupyterlab
-+
-+    export HOME=$(mktemp -d)
-+
-+    yarn config --offline set yarn-offline-mirror ${yarnDeps}
-+    fixup_yarn_lock yarn.lock
-+
-+    substituteInPlace package.json --replace jlpm yarn
-+    yarn install --offline --frozen-lockfile --ignore-engines --ignore-scripts
-+    patchShebangs .
-+
-+    # Generates the jupyterlab extension files
-+    yarn run build:pack
-+
-+    popd
-+  '';
-+
-   propagatedBuildInputs = [
--    dash-core-components
--    dash-html-components
--    dash-table
-+    setuptools # for importing pkg_resources
-     flask
--    flask-compress
-+    werkzeug
-     plotly
-+    dash-html-components
-+    dash-core-components
-+    dash-table
-+    importlib-metadata
-+    typing-extensions
-+    requests
-+    retrying
-+    ansi2html
-+    nest-asyncio
-   ];
- 
-   passthru.optional-dependencies = {
-@@ -52,35 +104,31 @@ buildPythonPackage rec {
-       multiprocess
-       psutil
-     ];
-+    compress = [
-+      flask-compress
-+    ];
-   };
- 
-   nativeCheckInputs = [
--    mock
--    pytest-mock
-     pytestCheckHook
-+    pytest-mock
-+    mock
-     pyyaml
-   ];
- 
-   disabledTestPaths = [
-     "tests/unit/test_browser.py"
--    "tests/unit/test_app_runners.py" # Use selenium
-+    "tests/unit/test_app_runners.py" # Uses selenium
-     "tests/integration"
-   ];
- 
--  disabledTests = [
--    # Failed: DID NOT RAISE <class 'ImportError'>
--    "test_missing_flask_compress_raises"
--  ];
--
--  pythonImportsCheck = [
--    "dash"
--  ];
-+  pythonImportsCheck = [ "dash" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Python framework for building analytical web applications";
-     homepage = "https://dash.plot.ly/";
--    changelog = "https://github.com/plotly/dash/blob/v${version}/CHANGELOG.md";
--    license = licenses.mit;
--    maintainers = with maintainers; [ antoinerg ];
-+    changelog = "https://github.com/plotly/dash/blob/${src.rev}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ antoinerg tomasajt ];
-   };
- }
+https://bugs.gentoo.org/913636
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266222
+base-commit: 2188896a57dd7b574d10aa0da4b159079e8c74d6

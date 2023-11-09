@@ -1,15 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "felipeqq2" <felipeqq2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cudaPackages: keep unsupported attributes, mark unsupported, explain why
-Date: Thu, 09 Nov 2023 23:21:49 +0000
-Message-ID: <266475.c1804834563@nixpkgs.nixlore.dev>
-In-Reply-To: <266475@nixpkgs.nixlore.dev>
-References: <266475@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Polonium
+Date: Thu, 09 Nov 2023 23:25:03 +0000
+Message-ID: <266479.closed.1699572303@nixpkgs.nixlore.dev>
+In-Reply-To: <266479@nixpkgs.nixlore.dev>
+References: <266479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266475#issuecomment-1804834563
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266479
+X-GitHub-Login: felipeqq2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this currently blocking any packages/PRs? It looks like https://github.com/NixOS/nixpkgs/pull/266115 has already been merged
+Closed as not planned.

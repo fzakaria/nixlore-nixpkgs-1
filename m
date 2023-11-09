@@ -1,27 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gecode_3: fix build with clang 16
-Date: Thu, 09 Nov 2023 16:49:31 +0000
-Message-ID: <266394.c1804191774@nixpkgs.nixlore.dev>
-In-Reply-To: <266394@nixpkgs.nixlore.dev>
-References: <266394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipopt: 3.14.12 -> 3.14.13
+Date: Thu, 09 Nov 2023 16:49:48 +0000
+Message-ID: <266412.r1723055809@nixpkgs.nixlore.dev>
+In-Reply-To: <266412@nixpkgs.nixlore.dev>
+References: <266412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266394#issuecomment-1804191774
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266412#pullrequestreview-1723055809
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 266394` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package marked as broken and skipped:
+Diff: https://github.com/coin-or/Ipopt/compare/releases/3.14.12...releases/3.14.13
 
-- rubyPackages_2_7.dep-selector-libgecode
-
-  5 packages built:
-
-- gecode_3
-- rubyPackages.dep-selector-libgecode (rubyPackages_3_1.dep-selector-libgecode)
-- rubyPackages_3_0.dep-selector-libgecode
-- rubyPackages_3_2.dep-selector-libgecode
-- rubyPackages_3_3.dep-selector-libgecode
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

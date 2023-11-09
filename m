@@ -1,75 +1,42 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.flax: fix build by adding missing dependency orbax-checkpoint
-Date: Thu, 09 Nov 2023 14:11:48 +0000
-Message-ID: <266467.patch.ca76d94d6b46@nixpkgs.nixlore.dev>
-In-Reply-To: <266467@nixpkgs.nixlore.dev>
-References: <266467@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/hercules-ci-agents: rewrite
+Date: Thu, 09 Nov 2023 14:12:19 +0000
+Message-ID: <266468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266467/commits/ca76d94d6b46203714f6969876aa2cda18daf92c
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266468
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/flax/default.nix           | 21 +++++++++++++++++--
- 1 file changed, 19 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/flax/default.nix b/pkgs/development/python-modules/flax/default.nix
-index fa0f053f86de..357d08b22770 100644
---- a/pkgs/development/python-modules/flax/default.nix
-+++ b/pkgs/development/python-modules/flax/default.nix
-@@ -7,6 +7,7 @@
- , jax
- , msgpack
- , numpy
-+, orbax-checkpoint
- , optax
- , pyyaml
- , rich
-@@ -21,7 +22,7 @@
- , tensorflow
- }:
- 
--buildPythonPackage rec {
-+let flax = buildPythonPackage rec {
-   pname = "flax";
-   version = "0.7.5";
-   pyproject = true;
-@@ -43,6 +44,7 @@ buildPythonPackage rec {
-     jax
-     msgpack
-     numpy
-+    orbax-checkpoint
-     optax
-     pyyaml
-     rich
-@@ -91,6 +93,21 @@ buildPythonPackage rec {
-     "tests/checkpoints_test.py"
-   ];
- 
-+  # Two clashing versions of protobuf (one provided by tensorflow, and the other one by orbax-checkpoint)
-+  doCheck = false;
-+  passthru.tests.check = flax.overridePythonAttrs (_: {
-+    pname = "${pname}-check";
-+    doCheck = true;
-+    # We don't have to install because the only purpose
-+    # of this passthru test is to, well, test.
-+    # This fixes having to set `catchConflicts` to false.
-+    # dontInstall = true;
-+    catchConflicts = false;
-+  });
-+
-+
-+
-+
-   meta = with lib; {
-     description = "Neural network library for JAX";
-     homepage = "https://github.com/google/flax";
-@@ -98,4 +115,4 @@ buildPythonPackage rec {
-     license = licenses.asl20;
-     maintainers = with maintainers; [ ndl ];
-   };
--}
-+}; in flax
+context: messed up previous attempts :yawning_face:
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266468
+base-commit: d7b41c8bd7a008f71d75faeceaf2266319302431

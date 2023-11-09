@@ -1,80 +1,17 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cryptor: init at 1.0.3
-Date: Thu, 09 Nov 2023 09:55:45 +0000
-Message-ID: <266440.patch.26f8d696af5b@nixpkgs.nixlore.dev>
-In-Reply-To: <266440@nixpkgs.nixlore.dev>
-References: <266440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbe: 1.1 -> 1.1-unstable-2023-08-18
+Date: Thu, 09 Nov 2023 09:56:54 +0000
+Message-ID: <266292.c1803511537@nixpkgs.nixlore.dev>
+In-Reply-To: <266292@nixpkgs.nixlore.dev>
+References: <266292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266440/commits/26f8d696af5bd91c9eb014b8e9b3f9aae28759bf
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266292#issuecomment-1803511537
+X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/cryptor/package.nix | 55 +++++++++++++++++++++++++++++
- 1 file changed, 55 insertions(+)
- create mode 100644 pkgs/by-name/cr/cryptor/package.nix
+> I think we shouldn't jump to unstable versions like this, especially since [1.2 is coming soon](https://lists.sr.ht/~mpu/qbe/%3CZPkmHE9KLohoEohE%40cloudsdale.the-delta.net.eu.org%3E). Since this is nix, we can override the qbe version just for the hare package
 
-diff --git a/pkgs/by-name/cr/cryptor/package.nix b/pkgs/by-name/cr/cryptor/package.nix
-new file mode 100644
-index 000000000000..5c11cab2f679
---- /dev/null
-+++ b/pkgs/by-name/cr/cryptor/package.nix
-@@ -0,0 +1,55 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, makeBinaryWrapper
-+, meson
-+, ninja
-+, pkg-config
-+, vala
-+, wrapGAppsHook
-+, gocryptfs
-+, gtk3
-+, json-glib
-+, libgee
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "cryptor";
-+  version = "1.0.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "moson-mo";
-+    repo = "cryptor";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-bgOOueOKSc6dLyxGU+ds9XYWM5mO+qCKC4dkCu2B1sQ=";
-+  };
-+
-+  nativeBuildInputs = [
-+    makeBinaryWrapper
-+    meson
-+    ninja
-+    pkg-config
-+    vala
-+    wrapGAppsHook
-+  ];
-+
-+  buildInputs = [
-+    gtk3
-+    json-glib
-+    libgee
-+  ];
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/cryptor \
-+      --prefix PATH : "${lib.makeBinPath [ gocryptfs ]}"
-+  '';
-+
-+  meta = {
-+    description = "Simple gocryptfs GUI";
-+    homepage = "https://github.com/moson-mo/cryptor";
-+    license = lib.licenses.bsd3;
-+    mainProgram = "cryptor";
-+    maintainers = with lib.maintainers; [ fgaz ];
-+    platforms = lib.platforms.all;
-+  };
-+})
+Really didn't think about that. Going to close this PR and override qbe for hare when updating it; thanks for the suggestion.

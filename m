@@ -1,19 +1,35 @@
-From: "majiru" <majiru@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hare: unstable-2023-04-23 -> unstable-2023-10-22; harec: unstable-2023-04-23 -> unstable-2023-10-23
-Date: Thu, 09 Nov 2023 17:36:26 +0000
-Message-ID: <266456.r1723153657@nixpkgs.nixlore.dev>
-In-Reply-To: <266456@nixpkgs.nixlore.dev>
-References: <266456@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/3]_mpvScripts.simple-mpv-webui:_2.1.0_=E2=86=92_3.0.0?=
+Date: Thu, 09 Nov 2023 17:38:11 +0000
+Message-ID: <266505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266456#pullrequestreview-1723153657
-X-GitHub-Login: majiru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266505
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Description of changes
 
-The comments around the temporary changes are nice and the refactoring seems like an improvement to me.
+In `mpvScripts`:
+- update `buildLua` to handle scripts packaged as directories ;
+- refactor `simple-mpv-ui` using `buildLua` and update to v3.0.0.
 
-Reviewed-by: majiru <majiru@users.noreply.github.com>
+cc @cript0nauta, @zopieux
+
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266505
+base-commit: e4baad1ea299fc9488bc10d0b506389b9ed7c3f2

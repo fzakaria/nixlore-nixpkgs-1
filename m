@@ -1,19 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krill: 0.13.1 -> 0.14.0
-Date: Thu, 09 Nov 2023 06:36:04 +0000
-Message-ID: <265189.c1803241697@nixpkgs.nixlore.dev>
-In-Reply-To: <265189@nixpkgs.nixlore.dev>
-References: <265189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plantuml: 1.2023.11 -> 1.2023.12
+Date: Thu, 09 Nov 2023 07:29:12 +0000
+Message-ID: <265161.merged.1699514952@nixpkgs.nixlore.dev>
+In-Reply-To: <265161@nixpkgs.nixlore.dev>
+References: <265161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265189#issuecomment-1803241697
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265161
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 265189` at 981e1c37 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- krill <https://gist.github.com/natsukium/07fa6bb88d42dfb575e1eea798859599>
+Merged into master as c2d3d05cfebb9760fefadf7ddcff2334e7dcb340.

@@ -1,15 +1,22 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/syncoid: change sshKey options to disallow path-types
-Date: Thu, 09 Nov 2023 17:04:11 +0000
-Message-ID: <266284.c1804216291@nixpkgs.nixlore.dev>
-In-Reply-To: <266284@nixpkgs.nixlore.dev>
-References: <266284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cosmic-panel: unstable-2023-09-22 -> unstable-2023-11-13
+Date: Thu, 09 Nov 2023 17:05:44 +0000
+Message-ID: <266378.rc1388307730@nixpkgs.nixlore.dev>
+In-Reply-To: <266378.patch.24f42e92a708@nixpkgs.nixlore.dev>
+References: <266378@nixpkgs.nixlore.dev> <266378.patch.24f42e92a708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266284#issuecomment-1804216291
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266378#discussion_r1388307730
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, fair enough. I'll change it to use a custom type that does the same checks `types.path` does on the string, and self-describes as `string containing path`, or something along those lines, for nixos option search, so the type would show as `null or string containing path`.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -30953,8 +30953,6 @@ with pkgs;
+>  
+>    cosmic-applets = callPackage ../applications/window-managers/cosmic/applets { };
+>  
+> -  cosmic-panel = callPackage ../applications/window-managers/cosmic/panel { };
+
+This path still exists.

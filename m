@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Silver-Golden" <Silver-Golden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pygls: 1.1.1 -> 1.1.2
-Date: Thu, 09 Nov 2023 11:52:58 +0000
-Message-ID: <265717.merged.1699530778@nixpkgs.nixlore.dev>
-In-Reply-To: <265717@nixpkgs.nixlore.dev>
-References: <265717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Bitwarden directory connector: init
+Date: Thu, 09 Nov 2023 12:13:20 +0000
+Message-ID: <265783.c1803718204@nixpkgs.nixlore.dev>
+In-Reply-To: <265783@nixpkgs.nixlore.dev>
+References: <265783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265717
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265783#issuecomment-1803718204
+X-GitHub-Login: Silver-Golden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5c5d763c3ffcb495851a4707dca50bd9821516f.
+Do I need to do anything to get another reviewer?

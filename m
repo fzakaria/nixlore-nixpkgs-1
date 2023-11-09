@@ -1,38 +1,42 @@
-From: "nicoo" <nicoo@mur.at>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/3]_mpvScripts.quality-menu:_4.1.0_=E2=86=92_4.1.1?=
-Date: Thu, 09 Nov 2023 16:30:05 +0000
-Message-ID: <266495.patch.c9f5c80a1fe6@nixpkgs.nixlore.dev>
-In-Reply-To: <266495@nixpkgs.nixlore.dev>
-References: <266495@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nextcloud-notify_push: 0.6.3 -> 0.6.5
+Date: Thu, 09 Nov 2023 16:30:42 +0000
+Message-ID: <266496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266495/commits/c9f5c80a1fe6513c0028819480731076240f6b9e
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266496
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/mpv/scripts/quality-menu.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/video/mpv/scripts/quality-menu.nix b/pkgs/applications/video/mpv/scripts/quality-menu.nix
-index 6a2f8acf5b50..d0eb2ca0119b 100644
---- a/pkgs/applications/video/mpv/scripts/quality-menu.nix
-+++ b/pkgs/applications/video/mpv/scripts/quality-menu.nix
-@@ -6,13 +6,13 @@
- 
- buildLua rec {
-   pname = "mpv-quality-menu";
--  version = "4.1.0";
-+  version = "4.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "christoph-heinrich";
-     repo = "mpv-quality-menu";
-     rev = "v${version}";
--    hash = "sha256-93WoTeX61xzbjx/tgBgUVuwyR9MkAUzCfVSrbAC7Ddc=";
-+    hash = "sha256-yrcTxqpLnOI1Tq3khhflO3wzhyeTPuvKifyH5/P57Ns=";
-   };
- 
-   passthru.scriptName = "quality-menu.lua";
+~~Didn't deploy it yet but I have planned that for later today 🤞🏼~~ done
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266496
+base-commit: ecbb7ad92a082f76b7004a8422bb9313dc0b658e

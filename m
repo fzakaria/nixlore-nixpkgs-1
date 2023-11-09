@@ -1,51 +1,18 @@
-From: "Anseryde" <Anseryde@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `libsForQt5.xp-pen-deco-01-v2-driver` src url wrong
-Date: Thu, 09 Nov 2023 08:02:41 +0000
-Message-ID: <266416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/syncoid: change sshKey options to disallow path-types
+Date: Thu, 09 Nov 2023 08:06:04 +0000
+Message-ID: <266284.c1803335515@nixpkgs.nixlore.dev>
+In-Reply-To: <266284@nixpkgs.nixlore.dev>
+References: <266284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266416
-X-GitHub-Login: Anseryde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266284#issuecomment-1803335515
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Attempting to install libsForQt5.xp-pen-deco-01-v2-driver gives error:
 
-curl: (22) The requested URL returned error: 404
-error: cannot download xp-pen-deco-01-v2-driver-3.2.3.230215-1.tar.gz from any mirror
+> Not sure if we're quite on the same page about why I want this. It's a pedagogical issue for users, rather than anything about transformation as such. I don't want users supplying path-types to other options and being extra surprised and confused later when it copies to the nix store. After all, they already "found out it doesn't do that" from the behavior of this option. Consistency in behavior, and ease of learning the ecosystem's patterns, is what I'm going for.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. either modify /etc/nixos/configuration.nix to add the named package or do "nix-shell -p libsForQt5.xp-pen-deco-01-v2-driver" in terminal
-
-### Expected behavior
-Package installs sucessfully.
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-![Screenshot_20231109_155706](https://github.com/NixOS/nixpkgs/assets/57579816/fa83e51a-636c-4b0d-9edb-e2b0f465d0c4)
-
-### Additional context
-I could be wrong, but it seems that the download link for the xp pen tablet driver was changed by xp pen upstream, and the link used here is now invalid.
-
-### Notify maintainers
-
- @virchau13
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-``
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.61, NixOS, 23.11 (Tapir), 23.11pre544052.85f1ba3e5167`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.1`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/266416
+I do understand why you want this change and why this brings more consistency to the behavior of the `types.path` type. However, I also think this makes us loose quite a lot in terms of readability. The type of the option is displayed on `search.nixos.org` and is a piece of information the user will read in order to understand what the option does. With an `str` type, the user may think they have to paste their ssh key here which is arguably worse. Additionally, types are used to validate the data entered by the user. While Nix would give a type error in case the user did not provide a path, with this change the error would happen at runtime and probably be harder to debug.

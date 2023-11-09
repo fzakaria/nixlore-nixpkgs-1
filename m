@@ -1,41 +1,36 @@
-From: "znaniye" <znaniye@users.noreply.github.com>
+From: "znaniye" <zn4niye@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spectmorph: 0.5.2 -> 0.6.1
-Date: Thu, 09 Nov 2023 15:32:31 +0000
-Message-ID: <266484@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spectmorph: 0.5.2 -> 0.6.1
+Date: Thu, 09 Nov 2023 15:32:32 +0000
+Message-ID: <266484.patch.7628710dc9c5@nixpkgs.nixlore.dev>
+In-Reply-To: <266484@nixpkgs.nixlore.dev>
+References: <266484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266484/commits/7628710dc9c58260791b187984b529bea7b64669
 X-GitHub-Login: znaniye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-spectmorph: 0.5.2 -> 0.6.1
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266484
-base-commit: 2251d8ffde6ad42897b7c97c51e117a2c6ec7f23
+ pkgs/applications/audio/spectmorph/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/audio/spectmorph/default.nix b/pkgs/applications/audio/spectmorph/default.nix
+index 90348e7b80b1..8ae8001b6e5c 100644
+--- a/pkgs/applications/audio/spectmorph/default.nix
++++ b/pkgs/applications/audio/spectmorph/default.nix
+@@ -2,10 +2,10 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "spectmorph";
+-  version = "0.5.2";
++  version = "0.6.1";
+   src = fetchurl {
+-    url = "https://spectmorph.org/files/releases/${pname}-${version}.tar.bz2";
+-    sha256 = "0yrq7mknhk096wfsx0q3b6wwa2w5la0rxa113di26rrrw136xl1f";
++    url = "https://github.com/swesterfeld/spectmorph/releases/download/${version}/${pname}-${version}.tar.bz2";
++    hash = "sha256-H/PaczAkjxeu2Q6S/jazZ0PU9oCmhBzsLgbGLusxXm8=";
+   };
+ 
+   buildInputs = [  libjack2 lv2 glib qt5.qtbase libao cairo libsndfile fftwFloat ];

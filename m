@@ -1,40 +1,132 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] `lib.fileset.fileFilter`: Predicate attribute for file extension
-Date: Thu, 09 Nov 2023 00:36:02 +0000
-Message-ID: <266362@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.fileset.fileFilter: Predicate attribute for file extension
+Date: Thu, 09 Nov 2023 00:36:03 +0000
+Message-ID: <266362.patch.6816f28c960c@nixpkgs.nixlore.dev>
+In-Reply-To: <266362@nixpkgs.nixlore.dev>
+References: <266362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266362/commits/6816f28c960c523e6a30f2ad4a1cc812251f5ffb
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Makes it more convenient to use `lib.fileset.fileFilter` to filter by file extension:
-```nix
-lib.fileset.fileFilter (file:
-  lib.any file.hasExt [ "nix" "hs" ]
-) ./.
-```
-
-Whereas previously this would've needed
-```nix
-lib.fileset.fileFilter (file:
-  lib.any (ext: lib.hasSuffix ".${ext}" file.name) [ "nix" "hs" ]
-) ./.
-```
-
-I'd imagine this should be fairly popular, but we need to confirm first.
-
-This work is sponsored by [Antithesis](https://antithesis.com/) :sparkles:
-
-## Things done
-
-- [x] Tests
-- [x] Docs
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266362
-base-commit: 0b59886c20b7a5ad4f8da5809b9f4ef93bff0d9a
+ lib/fileset/default.nix  |  9 ++++++++-
+ lib/fileset/internal.nix |  5 ++++-
+ lib/fileset/tests.sh     | 35 ++++++++++++++++++++++++++++++++++-
+ 3 files changed, 46 insertions(+), 3 deletions(-)
+
+diff --git a/lib/fileset/default.nix b/lib/fileset/default.nix
+index 2cb361ec9ba1..1c3efaed43aa 100644
+--- a/lib/fileset/default.nix
++++ b/lib/fileset/default.nix
+@@ -573,6 +573,7 @@ in {
+         ({
+           name :: String,
+           type :: String,
++          hasExt :: String -> Bool,
+           ...
+         } -> Bool)
+         -> Path
+@@ -583,7 +584,7 @@ in {
+       fileFilter (file: file.name == "default.nix") ./.
+ 
+       # Include all non-Nix files from the current directory
+-      fileFilter (file: ! hasSuffix ".nix" file.name) ./.
++      fileFilter (file: ! file.hasExt "nix") ./.
+ 
+       # Include all files that start with a "." in the current directory
+       fileFilter (file: hasPrefix "." file.name) ./.
+@@ -603,6 +604,12 @@ in {
+       - `type` (String, one of `"regular"`, `"symlink"` or `"unknown"`): The type of the file.
+         This matches result of calling [`builtins.readFileType`](https://nixos.org/manual/nix/stable/language/builtins.html#builtins-readFileType) on the file's path.
+ 
++      - `hasExt` (String -> Bool): Whether the file has a certain file extension.
++        `hasExt ext` is true only if `hasSuffix ".${ext}" name`.
++
++        This also means that e.g. for a file with name `.gitignore`,
++        `hasExt "gitignore"` is true.
++
+       Other attributes may be added in the future.
+     */
+     predicate:
+diff --git a/lib/fileset/internal.nix b/lib/fileset/internal.nix
+index 23d7b847204c..e2f4ba3ca3fe 100644
+--- a/lib/fileset/internal.nix
++++ b/lib/fileset/internal.nix
+@@ -52,6 +52,7 @@ let
+     concatStringsSep
+     substring
+     stringLength
++    hasSuffix
+     ;
+ 
+ in
+@@ -796,9 +797,11 @@ rec {
+         if
+           predicate {
+             inherit name type;
++            hasExt = ext: hasSuffix ".${ext}" name;
++
+             # To ensure forwards compatibility with more arguments being added in the future,
+             # adding an attribute which can't be deconstructed :)
+-            "lib.fileset.fileFilter: The predicate function passed as the first argument must be able to handle extra attributes for future compatibility. If you're using `{ name, file }:`, use `{ name, file, ... }:` instead." = null;
++            "lib.fileset.fileFilter: The predicate function passed as the first argument must be able to handle extra attributes for future compatibility. If you're using `{ name, file, hasExt }:`, use `{ name, file, hasExt, ... }:` instead." = null;
+           }
+         then
+           type
+diff --git a/lib/fileset/tests.sh b/lib/fileset/tests.sh
+index 06f92f297d88..046a6bc22e68 100755
+--- a/lib/fileset/tests.sh
++++ b/lib/fileset/tests.sh
+@@ -846,7 +846,7 @@ checkFileset 'fileFilter (file: abort "this is not needed") ./.'
+ 
+ # The predicate must be able to handle extra attributes
+ touch a
+-expectFailure 'toSource { root = ./.; fileset = fileFilter ({ name, type }: true) ./.; }' 'called with unexpected argument '\''"lib.fileset.fileFilter: The predicate function passed as the first argument must be able to handle extra attributes for future compatibility. If you'\''re using `\{ name, file \}:`, use `\{ name, file, ... \}:` instead."'\'
++expectFailure 'toSource { root = ./.; fileset = fileFilter ({ name, type, hasExt }: true) ./.; }' 'called with unexpected argument '\''"lib.fileset.fileFilter: The predicate function passed as the first argument must be able to handle extra attributes for future compatibility. If you'\''re using `\{ name, file, hasExt \}:`, use `\{ name, file, hasExt, ... \}:` instead."'\'
+ rm -rf -- *
+ 
+ # .name is the name, and it works correctly, even recursively
+@@ -894,6 +894,39 @@ expectEqual \
+     'toSource { root = ./.; fileset = union ./d/a ./d/b; }'
+ rm -rf -- *
+ 
++# Check that .hasExt checks for the file extension
++# The empty extension is the same as a file ending with a .
++tree=(
++    [a]=0
++    [a.]=1
++    [a.b]=0
++    [a.b.]=1
++    [a.b.c]=0
++)
++checkFileset 'fileFilter (file: file.hasExt "") ./.'
++
++# It can check for the last extension
++tree=(
++    [a]=0
++    [.a]=1
++    [.a.]=0
++    [.b.a]=1
++    [.b.a.]=0
++)
++checkFileset 'fileFilter (file: file.hasExt "a") ./.'
++
++# It can check for any extension
++tree=(
++    [a.b.c.d]=1
++)
++checkFileset 'fileFilter (file:
++  all file.hasExt [
++    "b.c.d"
++    "c.d"
++    "d"
++  ]
++) ./.'
++
+ # It's lazy
+ tree=(
+     [b]=1

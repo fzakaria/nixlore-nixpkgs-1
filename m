@@ -1,34 +1,15 @@
-From: "nicoo" <nicoo@mur.at>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_mpvScripts.thumbfast:_unstable-2023-06-06_=E2=86=92?= =?utf-8?q?_2023-06-08?=
-Date: Thu, 09 Nov 2023 15:47:55 +0000
-Message-ID: <266487.patch.9a360a73c083@nixpkgs.nixlore.dev>
-In-Reply-To: <266487@nixpkgs.nixlore.dev>
-References: <266487@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Polonium
+Date: Thu, 09 Nov 2023 15:57:26 +0000
+Message-ID: <266479.c1804100954@nixpkgs.nixlore.dev>
+In-Reply-To: <266479@nixpkgs.nixlore.dev>
+References: <266479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266487/commits/9a360a73c083476000b9a8c7a5b367aedffaf919
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266479#issuecomment-1804100954
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Includes a bugfix for `audio=no` case.
----
- pkgs/applications/video/mpv/scripts/thumbfast.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/video/mpv/scripts/thumbfast.nix b/pkgs/applications/video/mpv/scripts/thumbfast.nix
-index f7a692efb3bc..0226074ca31b 100644
---- a/pkgs/applications/video/mpv/scripts/thumbfast.nix
-+++ b/pkgs/applications/video/mpv/scripts/thumbfast.nix
-@@ -7,8 +7,8 @@ buildLua {
-   src = fetchFromGitHub {
-     owner = "po5";
-     repo = "thumbfast";
--    rev = "6f1d92da25a7b807427f55f085e7ad4d60c4e0d7";
--    hash = "sha256-7CCxMPmZZRDIcWn+YbV4xzZFL80qZS5UFA25E+Y2P2Q=";
-+    rev = "4241c7daa444d3859b51b65a39d30e922adb87e9";
-+    hash = "sha256-7EnFJVjEzqhWXAvhzURoOp/kad6WzwyidWxug6u8lVw=";
-   };
- 
-   postPatch = ''
+Duplicate of #239369.

@@ -1,39 +1,35 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] yosys: 0.34 -> 0.35
-Date: Thu, 09 Nov 2023 15:42:40 +0000
-Message-ID: <266486.patch.46478168d230@nixpkgs.nixlore.dev>
-In-Reply-To: <266486@nixpkgs.nixlore.dev>
-References: <266486@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_mpvScripts.thumbfast:_unstable-2023-06-06_=E2=86=92?= =?utf-8?q?_2023-06-08?=
+Date: Thu, 09 Nov 2023 15:47:53 +0000
+Message-ID: <266487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266486/commits/46478168d230fa48d623b44802747c8cda1f1a21
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266487
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/YosysHQ/yosys/releases/tag/yosys-0.35
----
- pkgs/development/compilers/yosys/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/compilers/yosys/default.nix b/pkgs/development/compilers/yosys/default.nix
-index 3761090c3e43..6d086d57b017 100644
---- a/pkgs/development/compilers/yosys/default.nix
-+++ b/pkgs/development/compilers/yosys/default.nix
-@@ -71,13 +71,13 @@ let
- 
- in stdenv.mkDerivation (finalAttrs: {
-   pname   = "yosys";
--  version = "0.34";
-+  version = "0.35";
- 
-   src = fetchFromGitHub {
-     owner = "YosysHQ";
-     repo  = "yosys";
-     rev   = "refs/tags/${finalAttrs.pname}-${finalAttrs.version}";
--    hash  = "sha256-GHDsMBj7DRb9ffESgzd1HzDAA6Cyft5PomidvIMzn9g=";
-+    hash  = "sha256-jB8y7XGDX9rVF6c4FSTLOyvsxPhdjU8Taj6MQeoU4KQ=";
-   };
- 
-   enableParallelBuilding = true;
+In `mpvScripts.thumbfast`:
+- refactored using the `buildLua` helper;
+- updated to a commit from 2023-06-08 (2 days later) to include a bugfix.
+
+cc @apfelkuchen6
+
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266487
+base-commit: 61202fc8677a6e9e0a82eb6610eeef28852fc790

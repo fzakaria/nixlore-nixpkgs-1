@@ -1,19 +1,27 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] woodpecker: 1.0.3 -> 1.0.5
-Date: Thu, 09 Nov 2023 14:44:49 +0000
-Message-ID: <266462.c1803966583@nixpkgs.nixlore.dev>
-In-Reply-To: <266462@nixpkgs.nixlore.dev>
-References: <266462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apx: 1.8.2 -> 2.0.0
+Date: Thu, 09 Nov 2023 14:47:45 +0000
+Message-ID: <266262.rc1388113868@nixpkgs.nixlore.dev>
+In-Reply-To: <266262.patch.f30fdf2d9018@nixpkgs.nixlore.dev>
+References: <266262@nixpkgs.nixlore.dev> <266262.patch.f30fdf2d9018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266462#issuecomment-1803966583
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266262#discussion_r1388113868
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That sounds like breaking changes. Too late for NixOS 23.11.
+> diff --git a/pkgs/tools/package-management/apx/default.nix b/pkgs/tools/package-management/apx/default.nix
+> @@ -30,25 +30,24 @@ buildGoModule rec {
+> [...]
+> -      "image": "docker.io/library/ubuntu",
+> -      "pkgmanager": "apt",
+> -      "distroboxpath": "${distrobox}/bin/distrobox"
+> +      "apxPath": "$out/bin/apx",
+> +      "distroboxpath": "${distrobox}/bin/distrobox",
+> +      "storageDriver": "btrfs"
+>      }
+>      EOF
 
-It is semver breaking, but only in the most minor ways (they're removing things that have been deprecated since 1.0.0).
-
-Also, unless I'm mistaken targeting `master` for breaking changes is fine.
+Can we just use `substituteInPlace` to modify the upstream configuration file, saving the trouble to update this everytime.

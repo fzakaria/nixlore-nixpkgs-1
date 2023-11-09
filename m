@@ -1,36 +1,38 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python2: fix build with clang 16 on x86_64-darwin
-Date: Thu, 09 Nov 2023 00:16:01 +0000
-Message-ID: <266358.patch.34b48d4af610@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] lftp: fix build with clang 16
+Date: Thu, 09 Nov 2023 00:16:02 +0000
+Message-ID: <266358.patch.3925a35d86af@nixpkgs.nixlore.dev>
 In-Reply-To: <266358@nixpkgs.nixlore.dev>
 References: <266358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266358/commits/34b48d4af610d2aa8ea4bf285871066d0f464d88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266358/commits/3925a35d86afa37405290ba59a42442643b3b69f
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apply the patch to fix using libutil.h instead of util.h on Darwin for
-`forkpty` and `openpty`.
+The `configure` script fails to detect several C standard library
+functions due to not including the required headers. Suppressing the
+warning about implicit function declarations allows the checks to
+succeed and lftp build.
 ---
- pkgs/development/interpreters/python/cpython/2.7/default.nix | 5 +++++
+ pkgs/tools/networking/lftp/default.nix | 5 +++++
  1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/interpreters/python/cpython/2.7/default.nix b/pkgs/development/interpreters/python/cpython/2.7/default.nix
-index b336caf6a0ad..5cdd307e70fe 100644
---- a/pkgs/development/interpreters/python/cpython/2.7/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/2.7/default.nix
-@@ -133,6 +133,11 @@ let
+diff --git a/pkgs/tools/networking/lftp/default.nix b/pkgs/tools/networking/lftp/default.nix
+index aaa26a38c3ae..637214809d41 100644
+--- a/pkgs/tools/networking/lftp/default.nix
++++ b/pkgs/tools/networking/lftp/default.nix
+@@ -18,6 +18,11 @@ stdenv.mkDerivation rec {
  
-     ] ++ lib.optionals (x11Support && stdenv.isDarwin) [
-       ./use-correct-tcl-tk-on-darwin.patch
-+
-+    ] ++ lib.optionals stdenv.isDarwin [
-+      # Fix darwin build https://bugs.python.org/issue34027
-+      ../3.7/darwin-libutil.patch
-+
-     ] ++ lib.optionals stdenv.isLinux [
+   hardeningDisable = lib.optional stdenv.isDarwin "format";
  
-       # Disable the use of ldconfig in ctypes.util.find_library (since
++  env = lib.optionalAttrs stdenv.isDarwin {
++    # Required to build with clang 16 or `configure` will fail to detect several standard functions.
++    NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration";
++  };
++
+   configureFlags = [
+     "--with-openssl"
+     "--with-readline=${readline.dev}"

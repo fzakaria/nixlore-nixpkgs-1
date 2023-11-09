@@ -1,19 +1,19 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feather: init at 2.5.2
-Date: Thu, 09 Nov 2023 07:59:13 +0000
-Message-ID: <265694.r1721912833@nixpkgs.nixlore.dev>
-In-Reply-To: <265694@nixpkgs.nixlore.dev>
-References: <265694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Bitwarden directory connector: init
+Date: Thu, 09 Nov 2023 08:17:47 +0000
+Message-ID: <265783.r1721941746@nixpkgs.nixlore.dev>
+In-Reply-To: <265783@nixpkgs.nixlore.dev>
+References: <265783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265694#pullrequestreview-1721912833
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265783#pullrequestreview-1721941746
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Stuck on the weak ARM hardware so can't test building, but OfBorg is fine & the version test runs so LGTM!
+LGTM overall. Let's see what other reviewers say.
 
-Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

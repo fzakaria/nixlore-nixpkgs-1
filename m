@@ -1,31 +1,31 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.ionoscloud: init at 6.1.8
-Date: Thu, 09 Nov 2023 03:44:49 +0000
-Message-ID: <266263.rc1387450209@nixpkgs.nixlore.dev>
-In-Reply-To: <266263.patch.0590b13a4de1@nixpkgs.nixlore.dev>
-References: <266263@nixpkgs.nixlore.dev> <266263.patch.0590b13a4de1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cassandra-driver: 3.26.0 -> 3.28.0
+Date: Thu, 09 Nov 2023 03:47:33 +0000
+Message-ID: <266334.c1803118601@nixpkgs.nixlore.dev>
+In-Reply-To: <266334@nixpkgs.nixlore.dev>
+References: <266334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266263#discussion_r1387450209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266334#issuecomment-1803118601
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ionoscloud/default.nix b/pkgs/development/python-modules/ionoscloud/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +
-> +  pythonImportsCheck = [
-> +    "ionoscloud"
-> +  ];
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/ionos-cloud/sdk-python";
-> +    description = "Python API client for ionoscloud";
+Result of `nixpkgs-review pr 266334` at 0981d534 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    description = "Python API client for ionoscloud";
-    changelog = "https://github.com/ionos-cloud/sdk-python/blob/v${version}/docs/CHANGELOG.md";
-```
-Adding changelog is useful for future updates.
+  2 packages failed to build:
+
+- python310Packages.cassandra-driver <https://gist.github.com/natsukium/3340c2796809399ea3119cfe6fa375c1>
+- python311Packages.cassandra-driver <https://gist.github.com/natsukium/4fcc18929e27aa6b54f2a0c1d4165c3e>
+
+I guess that failure is related to my sandbox environment.
+
+--------
+
+Result of `nixpkgs-review pr 266334` at 0981d534 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python310Packages.cassandra-driver
+- python311Packages.cassandra-driver

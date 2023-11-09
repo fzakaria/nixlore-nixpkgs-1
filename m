@@ -1,18 +1,27 @@
-From: "Silver-Golden" <Silver-Golden@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Bitwarden directory connector: init
-Date: Thu, 09 Nov 2023 13:50:24 +0000
-Message-ID: <265783.c1803869354@nixpkgs.nixlore.dev>
-In-Reply-To: <265783@nixpkgs.nixlore.dev>
-References: <265783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vxl: enable tests
+Date: Thu, 09 Nov 2023 15:00:47 +0000
+Message-ID: <265892.rc1388133767@nixpkgs.nixlore.dev>
+In-Reply-To: <265892.patch.a7b3b431e947@nixpkgs.nixlore.dev>
+References: <265892@nixpkgs.nixlore.dev> <265892.patch.a7b3b431e947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265783#issuecomment-1803869354
-X-GitHub-Login: Silver-Golden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265892#discussion_r1388133767
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@amarshall @kiwi ye are the maintainers for bitwarden and   
-@msteen @ivan ye are the maintainers for vaultwarden.   
-Pinged both of ye as itis related to both.  
-Would ye mind taking a look?
+> diff --git a/pkgs/development/libraries/vxl/default.nix b/pkgs/development/libraries/vxl/default.nix
+> @@ -1,23 +1,52 @@
+> [...]
+> +  doCheck = true;
+> +  # test failure on aarch64-linux; unknown reason:
+> +  ctestArgs = lib.optionalString stdenv.isAarch64 "-E 'vgl_test_frustum_3d'";
+> +  checkPhase = ''
+> +    runHook preCheck
+> +    ctest ${finalAttrs.ctestArgs}
+> +    runHook postCheck
+> +  '';
+
+You may set `-DCMAKE_CTEST_ARGUMENTS=...` in `cmakeFlags` instead.

@@ -1,27 +1,17 @@
-From: "chayleaf" <chayleaf@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/maubot: init
-Date: Wed, 08 Nov 2023 22:50:42 +0000
-Message-ID: <265368.rc1387284011@nixpkgs.nixlore.dev>
-In-Reply-To: <265368.rc1386486220@nixpkgs.nixlore.dev>
-References: <265368@nixpkgs.nixlore.dev> <265368.rc1386486220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] signal-desktop: 6.36.0 -> 6.37.0, signal-desktop-beta: 6.36.0-beta.2 -> 6.38.0-beta1
+Date: Thu, 09 Nov 2023 00:14:39 +0000
+Message-ID: <265405.r1721482180@nixpkgs.nixlore.dev>
+In-Reply-To: <265405@nixpkgs.nixlore.dev>
+References: <265405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265368#discussion_r1387284011
-X-GitHub-Login: chayleaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265405#pullrequestreview-1721482180
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/matrix/maubot.md b/nixos/modules/services/matrix/maubot.md
-> @@ -0,0 +1,103 @@
-> [...]
-> +
-> +   ```yaml
-> +   admins:
-> +       admin_username: $2b$12$g.oIStUeUCvI58ebYoVMtO/vb9QZJo81PsmVOomHiNCFbh0dJpZVa
-> +   ```
-> +
-> +   Where `admin_username` is your username, and `$2b...` is the bcrypted
-> +   password.
+Approved.
 
-in my opinion a concrete example is clearer to the user in terms of what is expected to be here
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>

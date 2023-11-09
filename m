@@ -1,44 +1,58 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] doc/languages-frameworks/python: update interpreters version
-Date: Thu, 09 Nov 2023 02:52:43 +0000
-Message-ID: <266380@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] doc/languages-frameworks/python: update interpreters version
+Date: Thu, 09 Nov 2023 02:52:44 +0000
+Message-ID: <266380.patch.224ea037e4de@nixpkgs.nixlore.dev>
+In-Reply-To: <266380@nixpkgs.nixlore.dev>
+References: <266380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266380/commits/224ea037e4de1c0695d937166cb05ce67a974b76
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-1. change the default version to python3.11
-2. replace `pythonPackages` with `python3Packages` to avoid misuse
-3. change recommended commit message to reduce manual `@ofborg build python311Packages.pkg-name` calls
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266380
-base-commit: d6e1c7cae61183d28297a0eaab4782591e812423
+ doc/languages-frameworks/python.section.md | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+index 69a95f482fb7..16e8ff6573c8 100644
+--- a/doc/languages-frameworks/python.section.md
++++ b/doc/languages-frameworks/python.section.md
+@@ -9,8 +9,8 @@
+ | python27   | python2, python | CPython 2.7 |
+ | python38   |                 | CPython 3.8 |
+ | python39   |                 | CPython 3.9 |
+-| python310  | python3         | CPython 3.10 |
+-| python311  |                 | CPython 3.11 |
++| python310  |                 | CPython 3.10 |
++| python311  | python3         | CPython 3.11 |
+ | python312  |                 | CPython 3.12 |
+ | python313  |                 | CPython 3.13 |
+ | pypy27     | pypy2, pypy     | PyPy2.7 |
+@@ -64,12 +64,14 @@ sets are
+ * `pkgs.python39Packages`
+ * `pkgs.python310Packages`
+ * `pkgs.python311Packages`
++* `pkgs.python312Packages`
++* `pkgs.python313Packages`
+ * `pkgs.pypyPackages`
+ 
+ and the aliases
+ 
+ * `pkgs.python2Packages` pointing to `pkgs.python27Packages`
+-* `pkgs.python3Packages` pointing to `pkgs.python310Packages`
++* `pkgs.python3Packages` pointing to `pkgs.python311Packages`
+ * `pkgs.pythonPackages` pointing to `pkgs.python2Packages`
+ 
+ #### `buildPythonPackage` function {#buildpythonpackage-function}
+@@ -525,7 +527,7 @@ There is a boolean value `lib.inNixShell` set to `true` if nix-shell is invoked.
+ 
+ Several versions of the Python interpreter are available on Nix, as well as a
+ high amount of packages. The attribute `python3` refers to the default
+-interpreter, which is currently CPython 3.10. The attribute `python` refers to
++interpreter, which is currently CPython 3.11. The attribute `python` refers to
+ CPython 2.7 for backwards-compatibility. It is also possible to refer to
+ specific versions, e.g. `python311` refers to CPython 3.11, and `pypy` refers to
+ the default PyPy interpreter.

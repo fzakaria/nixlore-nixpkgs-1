@@ -1,28 +1,24 @@
-From: "zh4ngx" <zh4ngx@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_gnomeExtensions.vitals_61_=E2=86=92_63?=
-Date: Thu, 09 Nov 2023 19:39:38 +0000
-Message-ID: <266520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.scikit-rf: 0.29.0 -> 0.29.1; fix build
+Date: Thu, 09 Nov 2023 19:41:37 +0000
+Message-ID: <266389.rc1388504945@nixpkgs.nixlore.dev>
+In-Reply-To: <266389.rc1388469480@nixpkgs.nixlore.dev>
+References: <266389@nixpkgs.nixlore.dev> <266389.rc1388469480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266520
-X-GitHub-Login: zh4ngx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266389#discussion_r1388504945
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: gnomeExtensions.vitals
-- Latest released version: 63
+> diff --git a/pkgs/development/python-modules/scikit-rf/default.nix b/pkgs/development/python-modules/scikit-rf/default.nix
+> @@ -99,6 +102,10 @@ buildPythonPackage rec {
+>      pytestCheckHook
+>    ];
+>  
+> +  # test_calibration.py generates a divide by zero error on darwin
+> +  disabledTestPaths =
+> +    lib.optional stdenv.isDarwin "skrf/calibration/tests/test_calibration.py";
 
-- Current version on the unstable channel: 61
-- Current version on the stable/release channel: 61
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/266520
+can mark it as broken tho.

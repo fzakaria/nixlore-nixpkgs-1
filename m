@@ -1,15 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "danielfullmer" <danielfullmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qrtool: init at 0.8.4
-Date: Thu, 09 Nov 2023 16:25:00 +0000
-Message-ID: <266163.merged.1699547100@nixpkgs.nixlore.dev>
-In-Reply-To: <266163@nixpkgs.nixlore.dev>
-References: <266163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fwts: use absolute path for dtc utility
+Date: Thu, 09 Nov 2023 16:25:53 +0000
+Message-ID: <266407.rc1388252093@nixpkgs.nixlore.dev>
+In-Reply-To: <266407.rc1388066532@nixpkgs.nixlore.dev>
+References: <266407@nixpkgs.nixlore.dev> <266407.rc1388066532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266163
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266407#discussion_r1388252093
+X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dab5c7b1673fbc66c799559e99d00173db57bf2d.
+> diff --git a/pkgs/os-specific/linux/fwts/default.nix b/pkgs/os-specific/linux/fwts/default.nix
+> @@ -20,6 +20,12 @@ stdenv.mkDerivation rec {
+> [...]
+>        --replace "/usr/sbin/dmidecode" "${dmidecode}/bin/dmidecode" \
+>        --replace "/usr/bin/iasl"       "${acpica-tools}/bin/iasl"
+> +
+> +    substituteInPlace src/lib/src/fwts_devicetree.c \
+> +      --replace "dtc -I" "${dtc}/bin/dtc -I"
+> +
+> +    substituteInPlace src/devicetree/dt_base/dt_base.c \
+> +      --replace "dtc -I" "${dtc}/bin/dtc -I"
+
+TIL. Thanks. Fixed in latest push

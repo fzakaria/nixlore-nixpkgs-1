@@ -1,17 +1,25 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/postgresql: deprecate ensurePermissions, fix ensureUsers for postgresql15
-Date: Thu, 09 Nov 2023 18:25:54 +0000
-Message-ID: <266270.c1804338426@nixpkgs.nixlore.dev>
-In-Reply-To: <266270@nixpkgs.nixlore.dev>
-References: <266270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-modules/generic-builder.nix: work around libc++abi issue
+Date: Thu, 09 Nov 2023 18:32:56 +0000
+Message-ID: <266172.rc1388433103@nixpkgs.nixlore.dev>
+In-Reply-To: <266172.rc1388388324@nixpkgs.nixlore.dev>
+References: <266172@nixpkgs.nixlore.dev> <266172.rc1388388324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266270#issuecomment-1804338426
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266172#discussion_r1388433103
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What about making `ensureDBOwnerhip` a list, and asserting that there is no overlap across users?
+> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+> @@ -811,5 +811,12 @@ stdenv.mkDerivation ({
+>  // optionalAttrs (args ? dontStrip)              { inherit dontStrip; }
+>  // optionalAttrs (postPhases != [])              { inherit postPhases; }
+>  // optionalAttrs (stdenv.buildPlatform.libc == "glibc"){ LOCALE_ARCHIVE = "${glibcLocales}/lib/locale/locale-archive"; }
+> +
+> +# Ensure libc++abi is linked even when clang is invoked as just `clang` or `cc`.
+> +# Works around https://github.com/NixOS/nixpkgs/issues/166205.
+> +# This can be dropped once a fix has been committed to cc-wrapper.
 
-This would make the migration easier for users that _do_ have a different DB name and DB owner (one example I've seen multiple times, including in my own config, is having `gitea` use the `git` user to make the SSH address "prettier").
+@toonn is working on the fix to cc-wrapper. I don’t believe he’s opened a PR for it yet.

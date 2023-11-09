@@ -1,107 +1,43 @@
-From: "Profpatsch" <mail@profpatsch.de>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skawarePackages.tipidee: init at 0.0.1.0
-Date: Thu, 09 Nov 2023 08:37:42 +0000
-Message-ID: <266427.patch.01a679a3a182@nixpkgs.nixlore.dev>
-In-Reply-To: <266427@nixpkgs.nixlore.dev>
-References: <266427@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/samba: make securityType an enum
+Date: Thu, 09 Nov 2023 08:38:26 +0000
+Message-ID: <266428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266427/commits/01a679a3a1829a7cae593e9d1742a5e78d039659
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266428
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/skaware-packages/default.nix |  7 +++-
- .../skaware-packages/tipidee/default.nix      | 40 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 3 files changed, 47 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/skaware-packages/tipidee/default.nix
 
-diff --git a/pkgs/development/skaware-packages/default.nix b/pkgs/development/skaware-packages/default.nix
-index afded05e0c08..798ae11df5cb 100644
---- a/pkgs/development/skaware-packages/default.nix
-+++ b/pkgs/development/skaware-packages/default.nix
-@@ -8,17 +8,22 @@ lib.makeScope pkgs.newScope (self:
-   buildPackage = callPackage ./build-skaware-package.nix { };
-   cleanPackaging = callPackage ./clean-packaging.nix { };
- 
-+  # execline
-   execline = callPackage ./execline { };
-   execline-man-pages = callPackage ./execline-man-pages { };
- 
-+  # servers & tools
-   mdevd = callPackage ./mdevd { };
-   nsss = callPackage ./nsss { };
--  sdnotify-wrapper = callPackage ./sdnotify-wrapper { };
-+  tipidee = callPackage ./tipidee { };
-   utmps = callPackage ./utmps { };
- 
-+  # libs
-   skalibs = callPackage ./skalibs { };
-   skalibs_2_10 = callPackage ./skalibs/2_10.nix { };
-+  sdnotify-wrapper = callPackage ./sdnotify-wrapper { };
- 
-+  # s6 tooling
-   s6 = callPackage ./s6 { };
-   s6-dns = callPackage ./s6-dns { };
-   s6-linux-init = callPackage ./s6-linux-init { };
-diff --git a/pkgs/development/skaware-packages/tipidee/default.nix b/pkgs/development/skaware-packages/tipidee/default.nix
-new file mode 100644
-index 000000000000..6b44516615a0
---- /dev/null
-+++ b/pkgs/development/skaware-packages/tipidee/default.nix
-@@ -0,0 +1,40 @@
-+{ skawarePackages }:
-+
-+with skawarePackages;
-+
-+buildPackage {
-+  pname = "tipidee";
-+  version = "0.0.1.0";
-+  sha256 = "sha256-rKi9IX9CcRhY4n44i2vDom9MIeuGxRAHF7u0C3nNvFU=";
-+
-+  description = "A HTTP 1.1 webserver, serving static files and CGI/NPH";
-+
-+  outputs = [ "bin" "lib" "out" "dev" "doc" ];
-+
-+  configureFlags = [
-+    "--libdir=\${lib}/lib"
-+    "--libexecdir=\${lib}/libexec"
-+    "--dynlibdir=\${lib}/lib"
-+    "--bindir=\${bin}/bin"
-+    "--includedir=\${dev}/include"
-+    "--with-sysdeps=${skalibs.lib}/lib/skalibs/sysdeps"
-+    "--with-include=${skalibs.dev}/include"
-+    "--with-lib=${skalibs.lib}/lib"
-+    "--with-dynlib=${skalibs.lib}/lib"
-+
-+    # we set sysconfdir to /etc here to allow tipidee-config
-+    # to look in the global paths for its configs.
-+    # This is not encouraged, but a valid use-case.
-+    "--sysconfdir=/etc"
-+  ];
-+
-+  postInstall = ''
-+    # remove all tipidee executables from build directory
-+    rm $(find -type f -mindepth 1 -maxdepth 1 -executable)
-+    rm libtipidee.*
-+
-+    mv doc $doc/share/doc/tipidee/html
-+    mv examples $doc/share/doc/tipidee/examples
-+  '';
-+
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8388ef624c6b..d7577a82b2d0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24991,6 +24991,7 @@ with pkgs;
-     sdnotify-wrapper
-     skalibs
-     skalibs_2_10
-+    tipidee
-     utmps;
- 
-   kgt = callPackage ../development/tools/kgt {
+## Description of changes
+
+The possible values were sourced from reading `man smb.conf`. This is a trivial change that basically just improves type safety at no negative consequence. Maybe if so motivated I might also rewrite `shares` to actually be type safe another day in another PR x_x.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266428
+base-commit: a5e0fd8ecbcb6606261c2e94134b847c17b475c0

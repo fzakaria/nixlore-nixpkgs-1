@@ -1,42 +1,94 @@
-From: "Emantor" <Emantor@users.noreply.github.com>
+From: "Rouven Czerwinski" <rouven@czerwinskis.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.labgrid: fix the build
-Date: Thu, 09 Nov 2023 11:45:41 +0000
-Message-ID: <266451@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.labgrid: fix the build
+Date: Thu, 09 Nov 2023 11:45:42 +0000
+Message-ID: <266451.patch.c09b2b902683@nixpkgs.nixlore.dev>
+In-Reply-To: <266451@nixpkgs.nixlore.dev>
+References: <266451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266451/commits/c09b2b90268319a4ab33c54d33514f3d6e777274
 X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-Switch to pyproject, remove the no longer required patch and use pythonRelaxDepsHook.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Switch to pyproject, remove the no longer required patch and use
+pythonRelaxDepsHook.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266451
-base-commit: f3565a2c088883636f198550eac349ed82c6a2b3
+ ...driver-remove-pyserial-version-check.patch | 33 -------------------
+ .../python-modules/labgrid/default.nix        | 12 ++++---
+ 2 files changed, 7 insertions(+), 38 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/labgrid/0001-serialdriver-remove-pyserial-version-check.patch
+
+diff --git a/pkgs/development/python-modules/labgrid/0001-serialdriver-remove-pyserial-version-check.patch b/pkgs/development/python-modules/labgrid/0001-serialdriver-remove-pyserial-version-check.patch
+deleted file mode 100644
+index d3e3082b352d..000000000000
+--- a/pkgs/development/python-modules/labgrid/0001-serialdriver-remove-pyserial-version-check.patch
++++ /dev/null
+@@ -1,33 +0,0 @@
+-From 75baa1751973378cb96fb204b0a18a74e5caa2d1 Mon Sep 17 00:00:00 2001
+-From: Rouven Czerwinski <r.czerwinski@pengutronix.de>
+-Date: Wed, 17 Feb 2021 14:03:20 +0100
+-Subject: [PATCH] serialdriver: remove pyserial version check
+-
+-This check isn't required on NixOS, since pyserial within NixOS already
+-contains the patches.
+-
+-Signed-off-by: Rouven Czerwinski <r.czerwinski@pengutronix.de>
+----
+- labgrid/driver/serialdriver.py | 6 ------
+- 1 file changed, 6 deletions(-)
+-
+-diff --git a/labgrid/driver/serialdriver.py b/labgrid/driver/serialdriver.py
+-index 126f674e..59a92269 100644
+---- a/labgrid/driver/serialdriver.py
+-+++ b/labgrid/driver/serialdriver.py
+-@@ -27,12 +27,6 @@ class SerialDriver(ConsoleExpectMixin, Driver, ConsoleProtocol):
+-         bindings = {"port": "SerialPort", }
+-     else:
+-         bindings = {"port": {"SerialPort", "NetworkSerialPort"}, }
+--    if version.parse(serial.__version__) != version.Version('3.4.0.1'):
+--        message = ("The installed pyserial version does not contain important RFC2217 fixes.\n"
+--                   "You can install the labgrid fork via:\n"
+--                   "pip uninstall pyserial\n"
+--                   "pip install https://github.com/labgrid-project/pyserial/archive/v3.4.0.1.zip#egg=pyserial\n")  # pylint: disable=line-too-long
+--        warnings.warn(message)
+- 
+-     txdelay = attr.ib(default=0.0, validator=attr.validators.instance_of(float))
+-     timeout = attr.ib(default=3.0, validator=attr.validators.instance_of(float))
+--- 
+-2.30.0
+-
+diff --git a/pkgs/development/python-modules/labgrid/default.nix b/pkgs/development/python-modules/labgrid/default.nix
+index 0e96bf2fe9ae..aa4b10d49d5f 100644
+--- a/pkgs/development/python-modules/labgrid/default.nix
++++ b/pkgs/development/python-modules/labgrid/default.nix
+@@ -17,7 +17,9 @@
+ , pyusb
+ , pyyaml
+ , requests
++, setuptools
+ , setuptools-scm
++, wheel
+ , xmodem
+ }:
+ 
+@@ -32,13 +34,13 @@ buildPythonPackage rec {
+     sha256 = "sha256-yhlBqqCLOt6liw4iv8itG6E4QfIa7cW76QJqefUM5dw=";
+   };
+ 
+-  patches = [
+-    # Pyserial within Nixpkgs already includes the necessary fix, remove the
+-    # pyserial version check from labgrid.
+-    ./0001-serialdriver-remove-pyserial-version-check.patch
++  nativeBuildInputs = [
++    setuptools
++    setuptools-scm
++    wheel
+   ];
+ 
+-  nativeBuildInputs = [ setuptools-scm ];
++  pyproject = true;
+ 
+   propagatedBuildInputs = [
+     ansicolors

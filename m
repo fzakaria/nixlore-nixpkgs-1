@@ -1,27 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "roblabla" <roblabla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] tomb: 2.9 -> 2.10
-Date: Thu, 09 Nov 2023 19:36:42 +0000
-Message-ID: <261750.rc1388500459@nixpkgs.nixlore.dev>
-In-Reply-To: <261750.rc1373547881@nixpkgs.nixlore.dev>
-References: <261750@nixpkgs.nixlore.dev> <261750.rc1373547881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghidra: 10.3.3 -> 10.4
+Date: Thu, 09 Nov 2023 19:45:08 +0000
+Message-ID: <261924.c1804529385@nixpkgs.nixlore.dev>
+In-Reply-To: <261924@nixpkgs.nixlore.dev>
+References: <261924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261750#discussion_r1388500459
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261924#issuecomment-1804529385
+X-GitHub-Login: roblabla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/tomb/default.nix b/pkgs/os-specific/linux/tomb/default.nix
-> @@ -1,29 +1,42 @@
-> [...]
-> +, libargon2
-> +, lsof
->  , util-linux
->  , e2fsprogs
-> -, sudo
-> +, testers
-> +, nix-update-script
-> +, sudoPath ? "/run/wrappers/bin/sudo"
-
-Why not always use PATH?
+Huh, nice catch, looks like the problem comes from the files being +x in the upstream repo. I'll make a patch upstream and apply it here.

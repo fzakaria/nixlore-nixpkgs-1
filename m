@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.scikit-rf: 0.29.0 -> 0.29.1; fix build
-Date: Thu, 09 Nov 2023 14:03:37 +0000
-Message-ID: <266389.c1803892348@nixpkgs.nixlore.dev>
-In-Reply-To: <266389@nixpkgs.nixlore.dev>
-References: <266389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.experiment-utilities: 0.3.5 -> 0.3.6
+Date: Thu, 09 Nov 2023 14:05:02 +0000
+Message-ID: <266466.c1803896452@nixpkgs.nixlore.dev>
+In-Reply-To: <266466@nixpkgs.nixlore.dev>
+References: <266466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266389#issuecomment-1803892348
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266466#issuecomment-1803896452
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`skrf/calibration/tests/test_calibration.py` failed with divide by zero errors on darwin. disabled test.
+There are two new dependencies: `notebook <= 6.5.6` (the one in nixpkgs is 7.0.3) and `jupyter_contrib_nbextensions >= 0.7.0` (which is broken).

@@ -1,17 +1,24 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] persepolis: ZHF: fix build and runtime errors on darwin
-Date: Thu, 09 Nov 2023 19:50:07 +0000
-Message-ID: <266050.rc1388513902@nixpkgs.nixlore.dev>
-In-Reply-To: <266050.rc1388350717@nixpkgs.nixlore.dev>
-References: <266050@nixpkgs.nixlore.dev> <266050.rc1388350717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] awscli2: 2.13.28 -> 2.13.33
+Date: Thu, 09 Nov 2023 22:31:12 +0000
+Message-ID: <265949.c1804785641@nixpkgs.nixlore.dev>
+In-Reply-To: <265949@nixpkgs.nixlore.dev>
+References: <265949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266050#discussion_r1388513902
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265949#issuecomment-1804785641
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/persepolis/0003-Search-PATH-for-aria2c-on-darwin.patch b/pkgs/tools/networking/persepolis/0003-Search-PATH-for-aria2c-on-darwin.patch
+Result of `nixpkgs-review pr 265949` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-There are [attempts on the upstream](https://github.com/persepolisdm/persepolis/pull/936/files), although that one doesn't touch the install dependencies. If you still prefer not to send the patches upstream then please note near `patches` that the software is abandonware. This however is IMO subject to change
+  1 package marked as broken and skipped:
+
+- liquidsoap
+
+  2 packages built:
+
+- awscli2
+- awscli2.dist

@@ -1,42 +1,40 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "midchildan" <git@midchildan.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] magic-wormhole: add missing Darwin dependency
-Date: Thu, 09 Nov 2023 16:37:41 +0000
-Message-ID: <266499@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] magic-wormhole: add missing Darwin dependency
+Date: Thu, 09 Nov 2023 16:37:42 +0000
+Message-ID: <266499.patch.65caecccb9f3@nixpkgs.nixlore.dev>
+In-Reply-To: <266499@nixpkgs.nixlore.dev>
+References: <266499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266499/commits/65caecccb9f3376cec03851c941381e16981003c
 X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes the Darwin build for magic-wormhole.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266499
-base-commit: a1e93cb97d4ea97a57100c1683964b10e53e0fc8
+ pkgs/development/python-modules/magic-wormhole/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/magic-wormhole/default.nix b/pkgs/development/python-modules/magic-wormhole/default.nix
+index d25daaf21bc0..353e2c0e053b 100644
+--- a/pkgs/development/python-modules/magic-wormhole/default.nix
++++ b/pkgs/development/python-modules/magic-wormhole/default.nix
+@@ -24,6 +24,7 @@
+ 
+ # tests
+ , nettools
++, unixtools
+ , mock
+ , magic-wormhole-transit-relay
+ , magic-wormhole-mailbox-server
+@@ -72,7 +73,8 @@ buildPythonPackage rec {
+     magic-wormhole-mailbox-server
+     pytestCheckHook
+   ]
+-  ++ passthru.optional-dependencies.dilation;
++  ++ passthru.optional-dependencies.dilation
++  ++ lib.optionals stdenv.isDarwin [ unixtools.locale ];
+ 
+   disabledTests = lib.optionals stdenv.isDarwin [
+     # These tests doesn't work within Darwin's sandbox

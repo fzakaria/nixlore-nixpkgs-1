@@ -1,44 +1,51 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "makefu" <github@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apt-cacher-ng: fix build with ubuntu patch for HAVE_STRLCPY
-Date: Thu, 09 Nov 2023 22:21:05 +0000
-Message-ID: <266542@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apt-cacher-ng: fix build with ubuntu patch for HAVE_STRLCPY
+Date: Thu, 09 Nov 2023 22:21:06 +0000
+Message-ID: <266542.patch.d9943219c672@nixpkgs.nixlore.dev>
+In-Reply-To: <266542@nixpkgs.nixlore.dev>
+References: <266542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266542/commits/d9943219c672a2c60d588bddee013b5ff328e3d4
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-fixes apt-cacher-ng build with the ubuntu upstream patch.
-
-Upstream issue: https://bugs.launchpad.net/ubuntu/+source/apt-cacher-ng/+bug/2036822
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266542
-base-commit: c20ad5d379dfc0b5c54cc1e0efa12eaaada9c091
+ pkgs/servers/http/apt-cacher-ng/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/http/apt-cacher-ng/default.nix b/pkgs/servers/http/apt-cacher-ng/default.nix
+index 9cdc0c58ee44..326fbceaa04d 100644
+--- a/pkgs/servers/http/apt-cacher-ng/default.nix
++++ b/pkgs/servers/http/apt-cacher-ng/default.nix
+@@ -12,6 +12,7 @@
+ , tcp_wrappers
+ , zlib
+ , c-ares
++, fetchpatch
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -20,12 +21,18 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://ftp.debian.org/debian/pool/main/a/apt-cacher-ng/apt-cacher-ng_${version}.orig.tar.xz";
+-    sha256 = "0pwsj9rf6a6q7cnfbpcrfq2gjcy7sylqzqqr49g2zi39lrrh8533";
++    sha256 = "sha256-YxQEc6ZpxC9eIhnjj6nXxzP5BHaZ3eUsO9go43KSml8=";
+   };
+ 
+   nativeBuildInputs = [ cmake doxygen pkg-config ];
+   buildInputs = [ bzip2 fuse libevent xz openssl systemd tcp_wrappers zlib c-ares ];
+-
++  patches = [
++    ( fetchpatch {
++      name = "Adjust HAVE_STRLCPY macro with glib 2.38";
++      url = "https://git.launchpad.net/ubuntu/+source/apt-cacher-ng/plain/debian/patches/0001-Adjust-HAVE_STRLCPY-macro-check.patch";
++      sha256 = "sha256-uhQj+ZcHCV36Tm0pF/+JG59bSaRdTZCrMcKL3YhZTk8=";
++    })
++  ];
+   meta = with lib; {
+     description = "A caching proxy specialized for Linux distribution files";
+     homepage = "https://www.unix-ag.uni-kl.de/~bloch/acng/";

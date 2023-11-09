@@ -1,15 +1,21 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_osu-lazer_2023.815.0_=E2=86=92_2023.1026.0?=
-Date: Thu, 09 Nov 2023 17:10:48 +0000
-Message-ID: <265814.closed.1699549848@nixpkgs.nixlore.dev>
-In-Reply-To: <265814@nixpkgs.nixlore.dev>
-References: <265814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: run patchShebangs on the configure script when it's a file
+Date: Thu, 09 Nov 2023 17:15:11 +0000
+Message-ID: <265738.r1723114152@nixpkgs.nixlore.dev>
+In-Reply-To: <265738@nixpkgs.nixlore.dev>
+References: <265738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265814
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265738#pullrequestreview-1723114152
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+LGTM.
+
+You might also want to wrap it into a `if [ -z "${dontPatchConfigure:-}" ]; then` in an unlikely case when it does some harm (I can't come up with a plausible scenario though).
+
+Reviewed-by: trofi <trofi@users.noreply.github.com>

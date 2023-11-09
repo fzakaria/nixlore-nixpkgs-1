@@ -1,17 +1,15 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] awscli2: 2.13.28 -> 2.13.33
-Date: Thu, 09 Nov 2023 22:31:16 +0000
-Message-ID: <265949.r1723613318@nixpkgs.nixlore.dev>
-In-Reply-To: <265949@nixpkgs.nixlore.dev>
-References: <265949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aichat: 0.8.0 -> 0.9.0
+Date: Thu, 09 Nov 2023 23:14:04 +0000
+Message-ID: <266005.c1804828635@nixpkgs.nixlore.dev>
+In-Reply-To: <266005@nixpkgs.nixlore.dev>
+References: <266005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265949#pullrequestreview-1723613318
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266005#issuecomment-1804828635
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: devusb <devusb@users.noreply.github.com>
+tested it and worked for me nice

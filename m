@@ -1,27 +1,16 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.flax: dependencies and tests check up
-Date: Thu, 09 Nov 2023 02:08:46 +0000
-Message-ID: <266239.rc1387400499@nixpkgs.nixlore.dev>
-In-Reply-To: <266239.rc1387029714@nixpkgs.nixlore.dev>
-References: <266239@nixpkgs.nixlore.dev> <266239.rc1387029714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] newlib: fix newlib host/target workaround
+Date: Thu, 09 Nov 2023 02:10:07 +0000
+Message-ID: <266364.c1803053192@nixpkgs.nixlore.dev>
+In-Reply-To: <266364@nixpkgs.nixlore.dev>
+References: <266364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266239#discussion_r1387400499
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266364#issuecomment-1803053192
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/flax/default.nix b/pkgs/development/python-modules/flax/default.nix
-> @@ -37,24 +40,27 @@ buildPythonPackage rec {
-> [...]
-> -    matplotlib
->      msgpack
->      numpy
->      optax
-> +    pyyaml
->      rich
->      tensorstore
-> +    typing-extensions
-
-Makes sense, transitive dependency propagation bites again...
+- newlib on x86_64-linux — Success [Details](https://github.com/NixOS/nixpkgs/pull/266364/checks?check_run_id=18507541961)
+- pkgsCross.arm-embedded.newlib on x86_64-linux — [Success](https://github.com/NixOS/nixpkgs/pull/266364/checks?check_run_id=18507632547)

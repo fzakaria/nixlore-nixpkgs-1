@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Compile-Time" <Compile-Time@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update request: QGIS 3.32 -> QGIS 3.34
-Date: Thu, 09 Nov 2023 19:15:52 +0000
-Message-ID: <264482.closed.1699557352@nixpkgs.nixlore.dev>
-In-Reply-To: <264482@nixpkgs.nixlore.dev>
-References: <264482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keym: init at unstable-2022-07-10
+Date: Thu, 09 Nov 2023 20:39:30 +0000
+Message-ID: <264430.c1804650763@nixpkgs.nixlore.dev>
+In-Reply-To: <264430@nixpkgs.nixlore.dev>
+References: <264430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264482
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264430#issuecomment-1804650763
+X-GitHub-Login: Compile-Time
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@eclairevoyant Is the lack of activity a strong reason not to merge this?

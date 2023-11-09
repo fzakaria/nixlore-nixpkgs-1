@@ -1,15 +1,37 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix: 2.17.1 -> 2.18.1
-Date: Thu, 09 Nov 2023 15:39:44 +0000
-Message-ID: <266264.merged.1699544384@nixpkgs.nixlore.dev>
-In-Reply-To: <266264@nixpkgs.nixlore.dev>
-References: <266264@nixpkgs.nixlore.dev>
+Subject: Documentation: document pitfalls with `overrideAttrs`
+Date: Thu, 09 Nov 2023 15:42:34 +0000
+Message-ID: <266485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266264
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266485
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22e859ae442d8db72711dfb69aeaeae5df5df18f.
+## Problem
+
+There is a common pitfall when using `overrideAttrs` on attributes that are coupled, such as `version` and `url`.
+
+Related: https://github.com/NixOS/nix.dev/pull/762
+
+## Proposal
+
+Show the pitfall and a common resolution, refer to `finalAttrs` and how to do it properly if it's available.
+
+## Checklist
+
+- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [x] checked [open documentation issues] for possible duplicates
+- [x] checked [open documentation pull requests] for possible solutions
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/266485

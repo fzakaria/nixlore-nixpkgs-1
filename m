@@ -1,34 +1,25 @@
 From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] tomb: 2.9 -> 2.10
-Date: Thu, 09 Nov 2023 11:52:38 +0000
-Message-ID: <261750.rc1387895782@nixpkgs.nixlore.dev>
-In-Reply-To: <261750.rc1373547881@nixpkgs.nixlore.dev>
-References: <261750@nixpkgs.nixlore.dev> <261750.rc1373547881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-sso-cli: 1.14.0 -> 1.14.2
+Date: Thu, 09 Nov 2023 12:24:11 +0000
+Message-ID: <261946.r1722416019@nixpkgs.nixlore.dev>
+In-Reply-To: <261946@nixpkgs.nixlore.dev>
+References: <261946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261750#discussion_r1387895782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261946#pullrequestreview-1722416019
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/tomb/default.nix b/pkgs/os-specific/linux/tomb/default.nix
-> @@ -1,29 +1,42 @@
-> [...]
-> +, libargon2
-> +, lsof
->  , util-linux
->  , e2fsprogs
-> -, sudo
-> +, testers
-> +, nix-update-script
-> +, sudoPath ? "/run/wrappers/bin/sudo"
+Approved.
 
-@pbsds Hello. Thanks for the review.
-Do you have any ideas about the best way to solve this problem?
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-I don't have any other options apart from allowing the user to override the `sudoPath` attribute according to their system.
+Result of `nixpkgs-review pr 261946` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-An another option could be also to remove this `sudoPath` attribute and the sudo buildInput, but this would make installation of the `tomb` package conditional on the presence of the sudo binary in its PATH.
+1 package built:
 
-Do you have any idea?
+- aws-sso-cli
+
+Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>

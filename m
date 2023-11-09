@@ -1,42 +1,53 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nextcloud-notify_push: 0.6.3 -> 0.6.5
-Date: Thu, 09 Nov 2023 16:30:42 +0000
-Message-ID: <266496@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nextcloud-notify_push: 0.6.3 -> 0.6.5
+Date: Thu, 09 Nov 2023 16:30:43 +0000
+Message-ID: <266496.patch.1a6f28cbd851@nixpkgs.nixlore.dev>
+In-Reply-To: <266496@nixpkgs.nixlore.dev>
+References: <266496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266496/commits/1a6f28cbd85187f5a64ef36c1d1ca77f80594bde
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-~~Didn't deploy it yet but I have planned that for later today 🤞🏼~~ done
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/nextcloud/notify_push/releases/tag/v0.6.4
+Changelog: https://github.com/nextcloud/notify_push/releases/tag/v0.6.5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266496
-base-commit: ecbb7ad92a082f76b7004a8422bb9313dc0b658e
+ pkgs/servers/nextcloud/notify_push.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/nextcloud/notify_push.nix b/pkgs/servers/nextcloud/notify_push.nix
+index 78a121a2e155..51be1e026adf 100644
+--- a/pkgs/servers/nextcloud/notify_push.nix
++++ b/pkgs/servers/nextcloud/notify_push.nix
+@@ -6,16 +6,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "notify_push";
+-  version = "0.6.3";
++  version = "0.6.5";
+ 
+   src = fetchFromGitHub {
+     owner = "nextcloud";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-5Vd8fD0nB2POtxDFNVtkJfVEe+O8tjnwlwYosDJjIDA=";
++    hash = "sha256-go41ZIUBj1nj8rDI/c4Pk5cnDbM8Y2+bCZIab4XdhUY=";
+   };
+ 
+-  cargoHash = "sha256-TF4rL7KXsbfYiEOfkKRyr3PCvyocq6tg90OZURZh8f8=";
++  cargoHash = "sha256-EuYwPQo2TucAaQw63pESkJGAtyuMhk3JT6mBg6E84Xs=";
+ 
+   passthru = rec {
+     test_client = rustPlatform.buildRustPackage {
+@@ -24,7 +24,7 @@ rustPlatform.buildRustPackage rec {
+ 
+       buildAndTestSubdir = "test_client";
+ 
+-      cargoHash = "sha256-ES0LBKirOUqXOtA9O2KouA+NWisIMoe8XhmnTC8w1cg=";
++      cargoHash = "sha256-m4FHCrVGAmGIrgnMMleiTRgYGYh+b7EIH1ORE0tiBkY=";
+     };
+     tests = {
+       inherit (nixosTests.nextcloud) with-postgresql-and-redis26;

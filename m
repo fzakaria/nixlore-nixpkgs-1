@@ -1,8 +1,8 @@
 From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] picom-allusive: 1.2.5 -> 1.3.3
-Date: Thu, 09 Nov 2023 06:26:24 +0000
-Message-ID: <265500.reopened.1699511184@nixpkgs.nixlore.dev>
+Date: Thu, 09 Nov 2023 06:26:27 +0000
+Message-ID: <265500.closed.1699511187@nixpkgs.nixlore.dev>
 In-Reply-To: <265500@nixpkgs.nixlore.dev>
 References: <265500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.

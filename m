@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "wathiede" <wathiede@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cassandra-driver: 3.26.0 -> 3.28.0
-Date: Thu, 09 Nov 2023 03:39:22 +0000
-Message-ID: <266334.c1803113593@nixpkgs.nixlore.dev>
-In-Reply-To: <266334@nixpkgs.nixlore.dev>
-References: <266334@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Keymapp
+Date: Thu, 09 Nov 2023 03:42:53 +0000
+Message-ID: <266113.c1803115752@nixpkgs.nixlore.dev>
+In-Reply-To: <266113@nixpkgs.nixlore.dev>
+References: <266113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266334#issuecomment-1803113593
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266113#issuecomment-1803115752
+X-GitHub-Login: wathiede
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python311Packages.cassandra-driver
+https://blog.zsa.io/keymapp/ states it will not be opensource.

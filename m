@@ -1,68 +1,51 @@
-From: "nicoo" <nicoo@mur.at>
+From: "ajaxbits" <ajaxbits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpvScripts.thumbnail: Refactor with buildLua
-Date: Thu, 09 Nov 2023 18:00:39 +0000
-Message-ID: <266510.patch.6a25a622360a@nixpkgs.nixlore.dev>
-In-Reply-To: <266510@nixpkgs.nixlore.dev>
-References: <266510@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/modules/services/web-apps/miniflux: fix permissions for PostgreSQL 15
+Date: Thu, 09 Nov 2023 18:02:18 +0000
+Message-ID: <266511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266510/commits/6a25a622360a5f9f492ada8bbe11476000250e4e
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266511
+X-GitHub-Login: ajaxbits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../video/mpv/scripts/default.nix             |  2 +-
- .../video/mpv/scripts/thumbnail.nix           | 19 +++++--------------
- 2 files changed, 6 insertions(+), 15 deletions(-)
+In 23.11 and above, `services.postgresql` is going to [default to Postgres 15](https://github.com/NixOS/nixpkgs/commit/e0379772393d14090d1b112a7340bfefe580b0c9).  Postgres 15 [removes `CREATE` permissions](https://www.postgresql.org/about/news/postgresql-15-released-2526/) for all users on the `public` schema.
 
-diff --git a/pkgs/applications/video/mpv/scripts/default.nix b/pkgs/applications/video/mpv/scripts/default.nix
-index 562e3de1645b..f64461553a3f 100644
---- a/pkgs/applications/video/mpv/scripts/default.nix
-+++ b/pkgs/applications/video/mpv/scripts/default.nix
-@@ -21,7 +21,7 @@ in lib.recurseIntoAttrs
-     simple-mpv-webui = callPackage ./simple-mpv-webui.nix { };
-     sponsorblock = callPackage ./sponsorblock.nix { };
-     thumbfast = callPackage ./thumbfast.nix { };
--    thumbnail = callPackage ./thumbnail.nix { };
-+    thumbnail = callPackage ./thumbnail.nix { inherit buildLua; };
-     uosc = callPackage ./uosc.nix { };
-     visualizer = callPackage ./visualizer.nix { };
-     vr-reversal = callPackage ./vr-reversal.nix { };
-diff --git a/pkgs/applications/video/mpv/scripts/thumbnail.nix b/pkgs/applications/video/mpv/scripts/thumbnail.nix
-index 291db71dc75f..29509bd033f3 100644
---- a/pkgs/applications/video/mpv/scripts/thumbnail.nix
-+++ b/pkgs/applications/video/mpv/scripts/thumbnail.nix
-@@ -1,6 +1,6 @@
--{ lib, stdenvNoCC, fetchFromGitHub, python3 }:
-+{ lib, buildLua, fetchFromGitHub, python3 }:
- 
--stdenvNoCC.mkDerivation rec {
-+buildLua rec {
-   pname = "mpv-thumbnail-script";
-   version = "0.5.3";
- 
-@@ -12,19 +12,10 @@ stdenvNoCC.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ python3 ];
-+  postPatch = "patchShebangs concat_files.py";
-+  dontBuild = false;
- 
--  postPatch = ''
--    patchShebangs concat_files.py
--  '';
--
--  installPhase = ''
--    runHook preInstall
--    mkdir -p $out/share/mpv/scripts
--    cp mpv_thumbnail_script_{client_osc,server}.lua $out/share/mpv/scripts
--    runHook postInstall
--  '';
--
--  passthru.scriptName = "mpv_thumbnail_script_{client_osc,server}.lua";
-+  scriptPath = "mpv_thumbnail_script_{client_osc,server}.lua";
- 
-   meta = with lib; {
-     description = "A lua script to show preview thumbnails in mpv's OSC seekbar";
+Miniflux [needs `CREATE` permissions](https://github.com/miniflux/v2/blob/1bd5d57884a9a812ae8e703ca5a5502a702b9551/internal/database/migrations.go#L16) in order to do migrations. This PR adds that capability back.
+
+Associated NixOS tests now pass successfully.
+
+Part of ZHF: #265948
+
+## Description of changes
+
+- Makes the miniflux `${dbUser}` the owner of the `${dbName}` database. Giving them all necessary permissions.
+- Adds a maintainer to the associated NixOS test.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`) [Made sure it worked with `nixos-shell`].
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266511
+base-commit: 2251d8ffde6ad42897b7c97c51e117a2c6ec7f23

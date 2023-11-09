@@ -1,17 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cosmic-panel: unstable-2023-09-22 -> unstable-2023-11-13
-Date: Thu, 09 Nov 2023 17:06:58 +0000
-Message-ID: <266378.r1723096205@nixpkgs.nixlore.dev>
-In-Reply-To: <266378@nixpkgs.nixlore.dev>
-References: <266378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spectmorph: 0.5.2 -> 0.6.1
+Date: Thu, 09 Nov 2023 17:08:03 +0000
+Message-ID: <266484.c1804222966@nixpkgs.nixlore.dev>
+In-Reply-To: <266484@nixpkgs.nixlore.dev>
+References: <266484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266378#pullrequestreview-1723096205
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266484#issuecomment-1804222966
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 266484` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Are there actual user-facing changes in this update?  We don't necessarily want to be updating to every new git rev of packages with committed Cargo.lock files, because they're very big and end up making the git history bigger forever.
+  1 package built:
+
+- spectmorph

@@ -1,42 +1,32 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "Jared Baur" <jaredbaur@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ubootTools: add `mkeficapsule` to installed tools
-Date: Thu, 09 Nov 2023 22:43:51 +0000
-Message-ID: <266547@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ubootTools: add `mkeficapsule` to installed tools
+Date: Thu, 09 Nov 2023 22:43:52 +0000
+Message-ID: <266547.patch.d8c6eaa95b77@nixpkgs.nixlore.dev>
+In-Reply-To: <266547@nixpkgs.nixlore.dev>
+References: <266547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266547/commits/d8c6eaa95b775101ac7a7060137aae356008f910
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This tool is useful for generating UEFI capsule files that can be consumed by u-boot for firmware updates.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This tool is useful for generating UEFI capsule files that can be
+consumed by u-boot for firmware updates.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266547
-base-commit: 7e479454de61a65961af7999c0abe71a6ddb7f23
+ pkgs/misc/uboot/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
+index 8142ede3407d..051bfd3500d6 100644
+--- a/pkgs/misc/uboot/default.nix
++++ b/pkgs/misc/uboot/default.nix
+@@ -199,6 +199,7 @@ in
+       "tools/mkenvimage"
+       "tools/mkimage"
+       "tools/env/fw_printenv"
++      "tools/mkeficapsule"
+     ];
+ 
+     pythonScriptsToInstall = {

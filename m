@@ -1,19 +1,29 @@
 From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] mujoco: 2.3.7 -> 3.0.1, add Python bindings
-Date: Thu, 09 Nov 2023 01:59:35 +0000
-Message-ID: <266099.rc1387394346@nixpkgs.nixlore.dev>
+Date: Thu, 09 Nov 2023 02:01:23 +0000
+Message-ID: <266099.rc1387395240@nixpkgs.nixlore.dev>
 In-Reply-To: <266099.patch.dd6fa9c2e691@nixpkgs.nixlore.dev>
 References: <266099@nixpkgs.nixlore.dev> <266099.patch.dd6fa9c2e691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266099#discussion_r1387394346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266099#discussion_r1387395240
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/robotics/mujoco/default.nix b/pkgs/applications/science/robotics/mujoco/default.nix
-> @@ -1,122 +1,179 @@
->  { cmake
+> diff --git a/pkgs/development/python-modules/mujoco/default.nix b/pkgs/development/python-modules/mujoco/default.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +, pkgs
+> +, python3Packages
+> +, fetchPypi
+> +, glfw
+> +, python3
+> +}:
+> +
+> +let mujoco = pkgs.mujoco;
 
-nit: i like to keep argument lists sorted
+```suggestion
+```
+let's add `mujoco` to the arguments list instead

@@ -1,25 +1,40 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Alex Jackson" <contact@ajaxbits.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-modules/generic-builder.nix: work around libc++abi issue
+Subject: [PATCH 1/2] nixos/modules/services/web-apps/miniflux: add CREATE permissions for dbUser
 Date: Thu, 09 Nov 2023 18:02:19 +0000
-Message-ID: <266172.rc1388388324@nixpkgs.nixlore.dev>
-In-Reply-To: <266172.patch.8164b1909683@nixpkgs.nixlore.dev>
-References: <266172@nixpkgs.nixlore.dev> <266172.patch.8164b1909683@nixpkgs.nixlore.dev>
+Message-ID: <266511.patch.31bbd8b76c90@nixpkgs.nixlore.dev>
+In-Reply-To: <266511@nixpkgs.nixlore.dev>
+References: <266511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266172#discussion_r1388388324
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266511/commits/31bbd8b76c900cadd8cc86f039af24bf27930db0
+X-GitHub-Login: ajaxbits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-> @@ -811,5 +811,12 @@ stdenv.mkDerivation ({
->  // optionalAttrs (args ? dontStrip)              { inherit dontStrip; }
->  // optionalAttrs (postPhases != [])              { inherit postPhases; }
->  // optionalAttrs (stdenv.buildPlatform.libc == "glibc"){ LOCALE_ARCHIVE = "${glibcLocales}/lib/locale/locale-archive"; }
-> +
-> +# Ensure libc++abi is linked even when clang is invoked as just `clang` or `cc`.
-> +# Works around https://github.com/NixOS/nixpkgs/issues/166205.
-> +# This can be dropped once a fix has been committed to cc-wrapper.
+In 23.11 and above, services.postgresql is going to default to
+PostgreSQL 15.
 
-Has a PR with the proposed fix to `cc-wrapper` been opened?
+Postgres 15 removes CREATE permissions for all users on the public
+schema.
+
+Miniflux needs CREATE permissions in order to do migrations. We add that
+back here by giving ${dbUser} ownership of the ${dbName} database.
+
+Co-authored-by: Bruno BELANYI <bruno@belanyi.fr>
+---
+ nixos/modules/services/web-apps/miniflux.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/web-apps/miniflux.nix b/nixos/modules/services/web-apps/miniflux.nix
+index 3374c746ad3d..9035e34a79b7 100644
+--- a/nixos/modules/services/web-apps/miniflux.nix
++++ b/nixos/modules/services/web-apps/miniflux.nix
+@@ -13,6 +13,7 @@ let
+   preStart = pkgs.writeScript "miniflux-pre-start" ''
+     #!${pkgs.runtimeShell}
+     ${pgbin}/psql "${dbName}" -c "CREATE EXTENSION IF NOT EXISTS hstore"
++    ${pgbin}/psql "${dbName}" -c "ALTER DATABASE ${dbName} OWNER TO ${dbUser};"
+   '';
+ in
+ 

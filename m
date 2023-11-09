@@ -1,42 +1,44 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "makefu" <github@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hovercraft: fix build 2.7 with upstream debian patch
-Date: Thu, 09 Nov 2023 21:34:41 +0000
-Message-ID: <266531@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hovercraft: fix build 2.7 with upstream debian patch
+Date: Thu, 09 Nov 2023 21:34:42 +0000
+Message-ID: <266531.patch.d057a2eec360@nixpkgs.nixlore.dev>
+In-Reply-To: <266531@nixpkgs.nixlore.dev>
+References: <266531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266531/commits/d057a2eec360bf7c618f98a141eea1fa4788a1d6
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-fixes build of hovercraft tool with the debian upstream patch
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266531
-base-commit: bd87316ace40a37f720d0c70ad5909a6e17eeb4d
+ pkgs/applications/misc/hovercraft/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/applications/misc/hovercraft/default.nix b/pkgs/applications/misc/hovercraft/default.nix
+index ccb597db62d0..25e541cf3d48 100644
+--- a/pkgs/applications/misc/hovercraft/default.nix
++++ b/pkgs/applications/misc/hovercraft/default.nix
+@@ -9,6 +9,7 @@
+ , svg-path
+ , pygments
+ , watchdog
++, fetchpatch
+ }:
+ 
+ buildPythonApplication rec {
+@@ -25,6 +26,13 @@ buildPythonApplication rec {
+ 
+   nativeCheckInputs = [ manuel ];
+   propagatedBuildInputs = [ setuptools docutils lxml svg-path pygments watchdog ];
++  patches = [
++    (fetchpatch {
++      name = "fix tests with pygments 2.14";
++      url = "https://sources.debian.org/data/main/h/hovercraft/2.7-5/debian/patches/0003-Fix-tests-with-pygments-2.14.patch";
++      sha256 = "sha256-qz4Kp4MxlS3KPKRB5/VESCI++66U9q6cjQ0cHy3QjTc=";
++    })
++  ];
+ 
+   meta = with lib; {
+     description = "Makes impress.js presentations from reStructuredText";

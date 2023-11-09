@@ -1,42 +1,40 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.experiment-utilities: 0.3.5 -> 0.3.6
-Date: Thu, 09 Nov 2023 13:53:36 +0000
-Message-ID: <266466@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.experiment-utilities: 0.3.5 -> 0.3.6
+Date: Thu, 09 Nov 2023 13:53:37 +0000
+Message-ID: <266466.patch.6bd4bff5cdca@nixpkgs.nixlore.dev>
+In-Reply-To: <266466@nixpkgs.nixlore.dev>
+References: <266466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266466/commits/6bd4bff5cdca50218c908fded2d37505fd6ee055
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Changelog: https://gitlab.inria.fr/creinke/exputils/-/commit/437a36a34ec3a260ce8bfc8928c0c83269aa2f0e
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266466
-base-commit: d4fa46ed9079e4f757bd446e11871ed35b246bea
+ .../python-modules/experiment-utilities/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/experiment-utilities/default.nix b/pkgs/development/python-modules/experiment-utilities/default.nix
+index a5201ed5e009..a236a2405918 100644
+--- a/pkgs/development/python-modules/experiment-utilities/default.nix
++++ b/pkgs/development/python-modules/experiment-utilities/default.nix
+@@ -19,14 +19,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "experiment-utilities";
+-  version = "0.3.5";
++  version = "0.3.6";
+ 
+   src = fetchFromGitLab {
+     owner = "creinke";
+     repo = "exputils";
+     domain = "gitlab.inria.fr";
+     rev = "refs/tags/version_${version}";
+-    hash = "sha256-y+I/TpEC1alP3145ByM6H//lZl2FrpLT/70lzn04P6w=";
++    hash = "sha256-jo0CBSpUc/F1lJ2vagocngDM1Lopw5/AJnt1QwCunA8=";
+   };
+ 
+   # This dependency constraint (<=7.6.5) was due to a bug in qgrid that has been patched in its

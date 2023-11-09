@@ -1,45 +1,42 @@
-From: "nicoo" <nicoo@mur.at>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/3]_mpvScripts.simple-mpv-ui:_2.1.0_=E2=86=92_3.0.0?=
-Date: Thu, 09 Nov 2023 17:38:14 +0000
-Message-ID: <266505.patch.183a4ceba7ff@nixpkgs.nixlore.dev>
-In-Reply-To: <266505@nixpkgs.nixlore.dev>
-References: <266505@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dnf5: 5.1.6 -> 5.1.7
+Date: Thu, 09 Nov 2023 17:38:37 +0000
+Message-ID: <266506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266505/commits/183a4ceba7ff7f3992ed6184c18d7b33e2edf40e
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266506
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/mpv/scripts/simple-mpv-webui.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/video/mpv/scripts/simple-mpv-webui.nix b/pkgs/applications/video/mpv/scripts/simple-mpv-webui.nix
-index 7920796b7840..c3b53c618396 100644
---- a/pkgs/applications/video/mpv/scripts/simple-mpv-webui.nix
-+++ b/pkgs/applications/video/mpv/scripts/simple-mpv-webui.nix
-@@ -2,17 +2,18 @@
- , fetchFromGitHub }:
- buildLua rec {
-   pname = "simple-mpv-ui";
--  version = "2.1.0";
-+  version = "3.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "open-dynaMIX";
-     repo = "simple-mpv-webui";
-     rev = "v${version}";
--    sha256 = "1z0y8sdv5mbxznxqh43w5592ym688vkvqg7w26p8cinrhf09pbw8";
-+    hash = "sha256-I8lwpo3Hfpy3UnPMmHEJCdArVQnNL245NkxsYVmnMF0=";
-+    sparseCheckout = [ "main.lua" "webui-page" ];
-   };
- 
--  scriptPath = "webui.lua";
--  postInstall = "cp -a webui-page $out/share/mpv/scripts/";
-+  scriptPath = ".";
-+  passthru.scriptName = "webui.lua";
- 
-   meta = with lib; {
-     description = "A web based user interface with controls for the mpv mediaplayer";
+changelog: https://github.com/rpm-software-management/dnf5/releases/tag/5.1.7
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266506
+base-commit: ec67db7ba755f53a6700358e477e1de9445d8724

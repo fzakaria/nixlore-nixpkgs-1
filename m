@@ -1,13 +1,13 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc: avoid 'simply'
-Date: Thu, 09 Nov 2023 10:45:33 +0000
-Message-ID: <266434.rc1387822117@nixpkgs.nixlore.dev>
+Date: Thu, 09 Nov 2023 10:47:33 +0000
+Message-ID: <266434.rc1387824568@nixpkgs.nixlore.dev>
 In-Reply-To: <266434.rc1387727675@nixpkgs.nixlore.dev>
 References: <266434@nixpkgs.nixlore.dev> <266434.rc1387727675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266434#discussion_r1387822117
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266434#discussion_r1387824568
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -Sometimes writing valid DocBook is simply too difficult. In this case,
 > +Sometimes writing valid DocBook is too difficult. In this case,
 
-Yeah, most of the time is *simply* redundand.
+@rnhmjoj If you really want to keep it, you could ~~simply~~ just replace `simply` with `just` !

@@ -1,42 +1,123 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.orbax-checkpoint: init at 0.5.3
-Date: Thu, 09 Nov 2023 14:11:46 +0000
-Message-ID: <266467@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.orbax-checkpoint: init at 0.5.3
+Date: Thu, 09 Nov 2023 14:11:47 +0000
+Message-ID: <266467.patch.1a06b7f1290c@nixpkgs.nixlore.dev>
+In-Reply-To: <266467@nixpkgs.nixlore.dev>
+References: <266467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266467/commits/1a06b7f1290c535618df01cb65ce03dec36d0c45
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add [orbax-checkpoint](https://pypi.org/project/orbax-checkpoint).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266467
-base-commit: 9f7b59b2758aa5913232ef797effe43d3384ca68
+ .../orbax-checkpoint/default.nix              | 84 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 86 insertions(+)
+ create mode 100644 pkgs/development/python-modules/orbax-checkpoint/default.nix
+
+diff --git a/pkgs/development/python-modules/orbax-checkpoint/default.nix b/pkgs/development/python-modules/orbax-checkpoint/default.nix
+new file mode 100644
+index 000000000000..fc23d94e022d
+--- /dev/null
++++ b/pkgs/development/python-modules/orbax-checkpoint/default.nix
+@@ -0,0 +1,84 @@
++{ lib
++, buildPythonPackage
++, pythonOlder
++, fetchPypi
++, flit-core
++, absl-py
++, etils
++, importlib-resources
++, jax
++, jaxlib
++, msgpack
++, nest-asyncio
++, numpy
++, protobuf
++, pyyaml
++, tensorstore
++, typing-extensions
++, flax
++, pytest
++, pytest-xdist
++, pytestCheckHook
++}:
++
++let orbax-checkpoint = buildPythonPackage rec {
++  pname = "orbax-checkpoint";
++  version = "0.5.3";
++  pyproject = true;
++
++  disabled = pythonOlder "3.9";
++
++  src = fetchPypi {
++    pname = "orbax_checkpoint";
++    inherit version;
++    hash = "sha256-FXKQTLv+hROSfg2A+AtzDg7y9oAzLTwoENhENTKTi0U=";
++  };
++
++  nativeBuildInputs = [
++    flit-core
++  ];
++
++  propagatedBuildInputs = [
++    absl-py
++    etils
++    jax
++    jaxlib
++    importlib-resources
++    msgpack
++    nest-asyncio
++    numpy
++    protobuf
++    pyyaml
++    tensorstore
++    typing-extensions
++  ];
++
++  nativeCheckInputs = [
++    flax
++    pytest-xdist
++    pytestCheckHook
++  ];
++
++  preCheck = ''
++    export HOME=$(mktemp -d)
++  '';
++
++  doCheck = false;
++
++  # Tests depend on flax, which depends on this package.
++  # To avoid infinite recursion, we only enable tests when building passthru.tests.
++  passthru.tests = {
++    check = orbax-checkpoint.overridePythonAttrs (_: { doCheck = true; });
++  };
++
++  pythonImportsCheck = [ "orbax.checkpoint" ];
++
++  meta = with lib; {
++    description = "A checkpointing library oriented towards JAX users";
++    homepage = "https://pypi.org/project/orbax-checkpoint";
++    changelog = "https://github.com/google/orbax/blob/main/checkpoint/CHANGELOG.md";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ GaetanLepage ];
++  };
++};
++in orbax-checkpoint
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 03bb52d050b0..c7b0c6d49bba 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8892,6 +8892,8 @@ self: super: with self; {
+ 
+   oras = callPackage ../development/python-modules/oras { };
+ 
++  orbax-checkpoint = callPackage ../development/python-modules/orbax-checkpoint { };
++
+   orderedmultidict = callPackage ../development/python-modules/orderedmultidict { };
+ 
+   ordered-set = callPackage ../development/python-modules/ordered-set { };

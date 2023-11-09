@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Lugarun" <Lugarun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clockify: 2.0.3 -> 2.1.6
-Date: Thu, 09 Nov 2023 22:51:14 +0000
-Message-ID: <266513.c1804805701@nixpkgs.nixlore.dev>
-In-Reply-To: <266513@nixpkgs.nixlore.dev>
-References: <266513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.scikit-rf: 0.29.0 -> 0.29.1; fix build
+Date: Thu, 09 Nov 2023 22:55:06 +0000
+Message-ID: <266389.r1723644654@nixpkgs.nixlore.dev>
+In-Reply-To: <266389@nixpkgs.nixlore.dev>
+References: <266389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266513#issuecomment-1804805701
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266389#pullrequestreview-1723644654
+X-GitHub-Login: Lugarun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-no hope they fix it ? the website looks alive
+Approved.
+
+Reviewed-by: Lugarun <Lugarun@users.noreply.github.com>

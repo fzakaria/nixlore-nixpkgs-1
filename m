@@ -1,53 +1,35 @@
 From: "Adam House" <hi@adamhouse.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] litterbox: init at 1.9
-Date: Thu, 09 Nov 2023 20:22:13 +0000
-Message-ID: <266526.patch.5c2dd96da8dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maintainers: add ajwhouse
+Date: Thu, 09 Nov 2023 20:22:14 +0000
+Message-ID: <266526.patch.cdc1387527b9@nixpkgs.nixlore.dev>
 In-Reply-To: <266526@nixpkgs.nixlore.dev>
 References: <266526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266526/commits/5c2dd96da8dcb2c5604364dfa11774b184f01b35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266526/commits/cdc1387527b9666188713e4c60e6c9fd891bb060
 X-GitHub-Login: adamtrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/litterbox/package.nix | 28 +++++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
- create mode 100644 pkgs/by-name/li/litterbox/package.nix
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/li/litterbox/package.nix b/pkgs/by-name/li/litterbox/package.nix
-new file mode 100644
-index 000000000000..dcf6a3d0d125
---- /dev/null
-+++ b/pkgs/by-name/li/litterbox/package.nix
-@@ -0,0 +1,28 @@
-+{ lib, stdenv, libressl, fetchzip, pkg-config, sqlite }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "litterbox";
-+  version = "1.9";
-+
-+  src = fetchzip {
-+    url = "https://git.causal.agency/litterbox/snapshot/litterbox-${version}.tar.gz";
-+    hash = "sha256-w4qW7J5CKm+hXHsNNbl9roBslHD14JOe0Nj5WntETqM=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 2d6774de786c..6b3efa79b747 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -601,6 +601,12 @@
+     githubId = 1229027;
+     name = "Andreas Schrägle";
+   };
++  ajwhouse = {
++    email = "adam@ajwh.chat";
++    github = "ajwhouse";
++    githubId = 56616368;
++    name = "Adam House";
 +  };
-+
-+  buildInputs = [ libressl sqlite ];
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  strictDeps = true;
-+
-+  buildFlags = [ "all" ];
-+
-+  meta = with lib; {
-+    description = "Simple TLS-only IRC logger";
-+    homepage = "https://code.causal.agency/june/litterbox";
-+    license = licenses.gpl3Plus;
-+    mainProgram = "litterbox";
-+    maintainers = with maintainers; [ ajwhouse ];
-+    platforms = platforms.linux;
-+  };
-+}
+   ak = {
+     email = "ak@formalprivacy.com";
+     github = "alexanderkjeldaas";

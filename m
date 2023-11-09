@@ -1,15 +1,23 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildNpmPackage: make nodejs overridable
-Date: Thu, 09 Nov 2023 16:19:24 +0000
-Message-ID: <265171.merged.1699546764@nixpkgs.nixlore.dev>
-In-Reply-To: <265171@nixpkgs.nixlore.dev>
-References: <265171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trilium-{desktop,server}: 0.60.4 -> 0.61.14
+Date: Thu, 09 Nov 2023 16:29:28 +0000
+Message-ID: <265276.r1722992916@nixpkgs.nixlore.dev>
+In-Reply-To: <265276@nixpkgs.nixlore.dev>
+References: <265276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265171
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265276#pullrequestreview-1722992916
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5aaeafbe2603df195938edaa91c2a68739eb499d.
+Approved.
+
+Tested by cherry-picking on NixOS 23.05.
+
+- [x] {desktop,server} build
+- [x] migration runs with no errors
+- [x] {desktop,server} work
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

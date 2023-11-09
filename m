@@ -1,26 +1,15 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tandoor-recipes: fix `django-allauth`
-Date: Thu, 09 Nov 2023 17:30:33 +0000
-Message-ID: <266469.rc1388343321@nixpkgs.nixlore.dev>
-In-Reply-To: <266469.patch.2fa56fcb3024@nixpkgs.nixlore.dev>
-References: <266469@nixpkgs.nixlore.dev> <266469.patch.2fa56fcb3024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcpp: fix build with clang 16
+Date: Thu, 09 Nov 2023 17:31:15 +0000
+Message-ID: <266390.c1804262267@nixpkgs.nixlore.dev>
+In-Reply-To: <266390@nixpkgs.nixlore.dev>
+References: <266390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266469#discussion_r1388343321
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266390#issuecomment-1804262267
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/tandoor-recipes.nix b/nixos/tests/tandoor-recipes.nix
-> @@ -21,7 +21,11 @@ import ./make-test-python.nix ({ lib, ... }: {
->        ensureUsers = [
->          {
->            name = "tandoor_recipes";
-> -          ensurePermissions."DATABASE tandoor_recipes" = "ALL PRIVILEGES";
-> +          ensurePermissions = {
-> +            "DATABASE tandoor_recipes" = "ALL PRIVILEGES";
-> +            # Needed for running migrations
-> +            "SCHEMA public" = "ALL PRIVILEGES";
-
-I am unclear on what the security implications are for this permission: would compromising `tandoor-recipes` allow an attacker to drop other services' tables?
+I've added a workaround from https://github.com/zeroc-ice/mcpp/commit/1c4b0f26614bff331eb8a9f2b514309af6f31fd0, which doesn't apply cleanly, however.

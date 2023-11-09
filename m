@@ -1,17 +1,23 @@
-From: "B4dM4n" <B4dM4n@users.noreply.github.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] AusweisApp2: 1.26.7 -> 2.0.1
-Date: Thu, 09 Nov 2023 14:37:06 +0000
-Message-ID: <266228.c1803952103@nixpkgs.nixlore.dev>
-In-Reply-To: <266228@nixpkgs.nixlore.dev>
-References: <266228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wgo: 0.5.3 -> 0.5.4
+Date: Thu, 09 Nov 2023 14:43:32 +0000
+Message-ID: <266387.r1722712407@nixpkgs.nixlore.dev>
+In-Reply-To: <266387@nixpkgs.nixlore.dev>
+References: <266387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266228#issuecomment-1803952103
-X-GitHub-Login: B4dM4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266387#pullrequestreview-1722712407
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed a new update with version 2.0.1.
+Approved.
 
-I also added a `version` test, to ensure the binary version matches the expected one (I forgot to change the src hash and used the old one for some time).
+Result of `nixpkgs-review pr 266387` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- wgo
+
+Reviewed-by: nevivurn <nevivurn@users.noreply.github.com>

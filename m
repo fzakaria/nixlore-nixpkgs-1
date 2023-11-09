@@ -1,19 +1,31 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-modules/generic-builder.nix: work around libc++abi issue
-Date: Thu, 09 Nov 2023 18:07:33 +0000
-Message-ID: <266172.c1804313039@nixpkgs.nixlore.dev>
-In-Reply-To: <266172@nixpkgs.nixlore.dev>
-References: <266172@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] root5: Fix build
+Date: Thu, 09 Nov 2023 18:09:07 +0000
+Message-ID: <266512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266172#issuecomment-1804313039
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266512
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Hydra log from the top of this issue has been deleted so I can't see the failure.
+## Description of changes
 
-I suspect the root cause is that Darwin's `libcxx` doesn't have `isLLVM=true` even though it is LLVM-based:
+Fixes root5, fixing the builds for applgrid, apfelgrid and xfitter
 
-https://github.com/NixOS/nixpkgs/blob/ab5d8762780613cc7f99132ba29f8e6ef950178e/pkgs/build-support/cc-wrapper/default.nix#L528-L533
+Done during [Nix Hour 51](https://www.youtube.com/watch?v=90BEKi4Iz8U&list=PLyzwHTVJlRc8yjlx4VR4LU5A5O44og9in&index=1&pp=iAQB), for ZHF https://github.com/NixOS/nixpkgs/issues/265948
+
+See also https://github.com/NixOS/nixpkgs/pull/266538 for dropping root5
+
+## Things done
+
+- [x] Built successfully for all commits on x86_64-linux:
+  - [x] root5
+  - [x] applgrid
+  - [x] apfelgrid
+  - [x] xfitter
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266512
+base-commit: c20ad5d379dfc0b5c54cc1e0efa12eaaada9c091

@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmt32emu: 2.7.0 -> 2.7.1
-Date: Thu, 09 Nov 2023 02:56:37 +0000
-Message-ID: <265574.merged.1699498597@nixpkgs.nixlore.dev>
-In-Reply-To: <265574@nixpkgs.nixlore.dev>
-References: <265574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pdm: 2.10.0 -> 2.10.1; fix #265883
+Date: Thu, 09 Nov 2023 03:26:32 +0000
+Message-ID: <266016.merged.1699500392@nixpkgs.nixlore.dev>
+In-Reply-To: <266016@nixpkgs.nixlore.dev>
+References: <266016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265574
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266016
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4bbb3547dd07e55878afb3d355b11406bafb1b9f.
+Merged into master as 7774af65405389faa8bd2a61f0a1fc7c216048df.

@@ -1,19 +1,26 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oauth2l: init at 1.3.0
-Date: Thu, 09 Nov 2023 17:21:27 +0000
-Message-ID: <266457.r1723125642@nixpkgs.nixlore.dev>
-In-Reply-To: <266457@nixpkgs.nixlore.dev>
-References: <266457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tandoor-recipes: fix `django-allauth`
+Date: Thu, 09 Nov 2023 17:30:33 +0000
+Message-ID: <266469.rc1388343321@nixpkgs.nixlore.dev>
+In-Reply-To: <266469.patch.2fa56fcb3024@nixpkgs.nixlore.dev>
+References: <266469@nixpkgs.nixlore.dev> <266469.patch.2fa56fcb3024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266457#pullrequestreview-1723125642
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266469#discussion_r1388343321
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/tests/tandoor-recipes.nix b/nixos/tests/tandoor-recipes.nix
+> @@ -21,7 +21,11 @@ import ./make-test-python.nix ({ lib, ... }: {
+>        ensureUsers = [
+>          {
+>            name = "tandoor_recipes";
+> -          ensurePermissions."DATABASE tandoor_recipes" = "ALL PRIVILEGES";
+> +          ensurePermissions = {
+> +            "DATABASE tandoor_recipes" = "ALL PRIVILEGES";
+> +            # Needed for running migrations
+> +            "SCHEMA public" = "ALL PRIVILEGES";
 
-diff LGTM
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+I am unclear on what the security implications are for this permission: would compromising `tandoor-recipes` allow an attacker to drop other services' tables?

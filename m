@@ -1,31 +1,30 @@
 From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] abc-verifier: add Luflosi as maintainer
-Date: Thu, 09 Nov 2023 15:42:35 +0000
-Message-ID: <266486.patch.0942f79dda06@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] yosys: add Luflosi as maintainer
+Date: Thu, 09 Nov 2023 15:42:36 +0000
+Message-ID: <266486.patch.e24783fe6fae@nixpkgs.nixlore.dev>
 In-Reply-To: <266486@nixpkgs.nixlore.dev>
 References: <266486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266486/commits/0942f79dda06f86faecd831bf571d5066f34c590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266486/commits/e24783fe6faeff5d04f9bf4608fbb41bc99b08bb
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/logic/abc/default.nix | 2 +-
+ pkgs/development/compilers/yosys/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/science/logic/abc/default.nix b/pkgs/applications/science/logic/abc/default.nix
-index 1d4a11bfb3f2..1c2a54386cde 100644
---- a/pkgs/applications/science/logic/abc/default.nix
-+++ b/pkgs/applications/science/logic/abc/default.nix
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
-     description = "A tool for squential logic synthesis and formal verification";
-     homepage    = "https://people.eecs.berkeley.edu/~alanmi/abc";
-     license     = licenses.mit;
--    maintainers = with maintainers; [ thoughtpolice ];
-+    maintainers = with maintainers; [ thoughtpolice Luflosi ];
-     mainProgram = "abc";
-     platforms   = platforms.unix;
+diff --git a/pkgs/development/compilers/yosys/default.nix b/pkgs/development/compilers/yosys/default.nix
+index 0ea755f7348b..73fbb209b1ba 100644
+--- a/pkgs/development/compilers/yosys/default.nix
++++ b/pkgs/development/compilers/yosys/default.nix
+@@ -150,6 +150,6 @@ in stdenv.mkDerivation rec {
+     homepage    = "https://yosyshq.net/yosys/";
+     license     = licenses.isc;
+     platforms   = platforms.all;
+-    maintainers = with maintainers; [ shell thoughtpolice emily ];
++    maintainers = with maintainers; [ shell thoughtpolice emily Luflosi ];
    };
+ }

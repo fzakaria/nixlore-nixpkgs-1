@@ -1,35 +1,19 @@
-From: "tu-maurice" <valentin.gehrke@zom.bi>
+From: "ajaxbits" <ajaxbits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pidginPackages.pidgin-sipe: fix compile error
-Date: Thu, 09 Nov 2023 22:16:11 +0000
-Message-ID: <266541.patch.800193d83a58@nixpkgs.nixlore.dev>
-In-Reply-To: <266541@nixpkgs.nixlore.dev>
-References: <266541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/modules/services/web-apps/miniflux: fix permissions for PostgreSQL 15
+Date: Thu, 09 Nov 2023 22:16:33 +0000
+Message-ID: <266511.c1804769891@nixpkgs.nixlore.dev>
+In-Reply-To: <266511@nixpkgs.nixlore.dev>
+References: <266511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266541/commits/800193d83a58f96d9a1f0fc59dad7aa0a367f299
-X-GitHub-Login: tu-maurice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266511#issuecomment-1804769891
+X-GitHub-Login: ajaxbits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../pidgin/pidgin-plugins/sipe/default.nix                  | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+> This is not the safest way to fix the issue. I think `gitea` has a better fix already merged (can't link it as I'm on mobile).
 
-diff --git a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/sipe/default.nix b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/sipe/default.nix
-index a01477997047..1cf7fed874e9 100644
---- a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/sipe/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/sipe/default.nix
-@@ -25,7 +25,11 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ intltool ];
-   buildInputs = [ pidgin gmime libxml2 nss ];
--  configureFlags = [ "--without-dbus" ];
-+  configureFlags = [
-+    "--without-dbus"
-+    "--enable-quality-check=no"
-+  ];
-+
-   enableParallelBuilding = true;
- 
-   postInstall = "ln -s \$out/lib/purple-2 \$out/share/pidgin-sipe";
+@ambroisie Thank you so much for the feedback! I'll look into all those resources. 
+
+This is my first major PR to `nixpkgs`, and maybe I opened the PR too soon, since this was still very much WIP. So I'm sorry if I wasted any of your time -- I'll implement those suggestions and confirm all the tests pass before marking as ready for review.

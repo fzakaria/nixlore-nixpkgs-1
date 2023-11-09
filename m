@@ -1,46 +1,42 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nuspell: 5.1.3 -> 5.1.4
-Date: Thu, 09 Nov 2023 08:18:20 +0000
-Message-ID: <266421.patch.4d7c82abab83@nixpkgs.nixlore.dev>
-In-Reply-To: <266421@nixpkgs.nixlore.dev>
-References: <266421@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.camlidl:_1.11_=E2=86=92_1.12?=
+Date: Thu, 09 Nov 2023 08:18:52 +0000
+Message-ID: <266422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266421/commits/4d7c82abab83072e3991ebbaffc121e151a5711d
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266422
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/nuspell/nuspell/releases/tag/v5.1.4
----
- pkgs/development/libraries/nuspell/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/nuspell/default.nix b/pkgs/development/libraries/nuspell/default.nix
-index 5ef4f676aebc..c9e6aeeba363 100644
---- a/pkgs/development/libraries/nuspell/default.nix
-+++ b/pkgs/development/libraries/nuspell/default.nix
-@@ -1,18 +1,18 @@
--{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, icu, catch2 }:
-+{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, icu, catch2_3 }:
- 
- stdenv.mkDerivation rec {
-   pname = "nuspell";
--  version = "5.1.3";
-+  version = "5.1.4";
- 
-   src = fetchFromGitHub {
-     owner = "nuspell";
-     repo = "nuspell";
-     rev = "v${version}";
--    hash = "sha256-ww7Kqzlnf7065i9RZLeFDUOPBMCVgV/6sBnN0+WvBTk=";
-+    hash = "sha256-KteLH031QP8MunQXsodzsPhD/YN9n3O7b2kb/1mFQRY=";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config ];
--  buildInputs = [ catch2 ];
-+  buildInputs = [ catch2_3 ];
-   propagatedBuildInputs = [ icu ];
- 
-   cmakeFlags = [ "-DBUILD_TESTING=YES" ];
+https://github.com/xavierleroy/camlidl/releases/tag/camlidl112
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266422
+base-commit: a5e0fd8ecbcb6606261c2e94134b847c17b475c0

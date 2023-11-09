@@ -1,45 +1,30 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "arcnmx" <git@git.arcn.mx>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] subversion: add meta.mainProgram
-Date: Thu, 09 Nov 2023 19:00:36 +0000
-Message-ID: <266519@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] subversion: add meta.mainProgram
+Date: Thu, 09 Nov 2023 19:00:37 +0000
+Message-ID: <266519.patch.e5d537e53723@nixpkgs.nixlore.dev>
+In-Reply-To: <266519@nixpkgs.nixlore.dev>
+References: <266519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266519/commits/e5d537e5372371704dccfa12b6bb3d738bcc48fe
 X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Resolves errors like:
-```bash
-:; nix run nixpkgs#subversion
-error: unable to execute '/nix/store/d1xn6is1sbchdlwd1yxn05ng173ci28p-subversion-1.14.2/bin/subversion': No such file or directory
-```
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266519
-base-commit: 187c04f19c5af3c623c86ab5addf7a9fdc57cd91
+ pkgs/applications/version-management/subversion/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/version-management/subversion/default.nix b/pkgs/applications/version-management/subversion/default.nix
+index 6f03b139cf1b..ecb5093f4be1 100644
+--- a/pkgs/applications/version-management/subversion/default.nix
++++ b/pkgs/applications/version-management/subversion/default.nix
+@@ -114,6 +114,7 @@ let
+       description = "A version control system intended to be a compelling replacement for CVS in the open source community";
+       license = licenses.asl20;
+       homepage = "https://subversion.apache.org/";
++      mainProgram = "svn";
+       maintainers = with maintainers; [ eelco lovek323 ];
+       platforms = platforms.linux ++ platforms.darwin;
+     };

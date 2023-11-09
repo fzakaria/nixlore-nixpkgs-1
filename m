@@ -1,15 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metasploit: 6.3.40 -> 6.3.41
-Date: Thu, 09 Nov 2023 09:31:56 +0000
-Message-ID: <266342.merged.1699522316@nixpkgs.nixlore.dev>
-In-Reply-To: <266342@nixpkgs.nixlore.dev>
-References: <266342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: avoid 'simply'
+Date: Thu, 09 Nov 2023 09:32:14 +0000
+Message-ID: <266434.rc1387724662@nixpkgs.nixlore.dev>
+In-Reply-To: <266434.patch.ddf9dc60902b@nixpkgs.nixlore.dev>
+References: <266434@nixpkgs.nixlore.dev> <266434.patch.ddf9dc60902b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266342
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266434#discussion_r1387724662
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9dbed9151b9936c719d020872e947d6c4cdc639c.
+> diff --git a/nixos/doc/manual/configuration/modularity.section.md b/nixos/doc/manual/configuration/modularity.section.md
+> @@ -37,7 +37,7 @@ Note that both `configuration.nix` and `kde.nix` define the option
+>  [](#opt-environment.systemPackages). When multiple modules define an
+>  option, NixOS will try to *merge* the definitions. In the case of
+>  [](#opt-environment.systemPackages), that's easy: the lists of
+> -packages can simply be concatenated. The value in `configuration.nix` is
+> +packages can be concatenated. The value in `configuration.nix` is
+
+```suggestion
+packages are just concatenated. The value in `configuration.nix` is
+```

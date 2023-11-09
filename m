@@ -1,17 +1,25 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "turzinski" <turzinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_21: 1.21.3 -> 1.21.4
-Date: Thu, 09 Nov 2023 12:53:59 +0000
-Message-ID: <266382.r1722466594@nixpkgs.nixlore.dev>
-In-Reply-To: <266382@nixpkgs.nixlore.dev>
-References: <266382@nixpkgs.nixlore.dev>
+Subject: Package request: nerdy.nvim
+Date: Thu, 09 Nov 2023 12:58:57 +0000
+Message-ID: <266460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266382#pullrequestreview-1722466594
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266460
+X-GitHub-Login: turzinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-Reviewed-by: mfrw <mfrw@users.noreply.github.com>
+A Neovim Plugin to search, preview and insert nerd font glyphs.
+
+**Metadata**
+
+* homepage URL: https://github.com/2KAbhishek/nerdy.nvim
+* source URL: https://github.com/2KAbhishek/nerdy.nvim
+* license: [GPL 3.0](https://github.com/2KAbhishek/nerdy.nvim/blob/main/LICENSE)
+* platforms: all
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/266460

@@ -1,21 +1,17 @@
-From: "jsoo1" <jsoo1@users.noreply.github.com>
+From: "tu-maurice" <tu-maurice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/installer: remove nixos-option compat shim
-Date: Thu, 09 Nov 2023 20:59:52 +0000
-Message-ID: <266509.c1804677323@nixpkgs.nixlore.dev>
-In-Reply-To: <266509@nixpkgs.nixlore.dev>
-References: <266509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prayer: use html-tidy 5.6
+Date: Thu, 09 Nov 2023 21:03:42 +0000
+Message-ID: <266129.c1804681777@nixpkgs.nixlore.dev>
+In-Reply-To: <266129@nixpkgs.nixlore.dev>
+References: <266129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266509#issuecomment-1804677323
-X-GitHub-Login: jsoo1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266129#issuecomment-1804681777
+X-GitHub-Login: tu-maurice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This was added in https://github.com/NixOS/nixpkgs/pull/129835, and has never been modified since.
-> 
-> 
-> 
-> It was introduced in order to fix this issue: https://github.com/NixOS/nixpkgs/pull/129696#issuecomment-877538207
+You're right. I just looked into getting this to build again, but there seems to be a lot of other stuff wrong with this now. the icons folder is placed right next to bin and share etc. it should probably be somewhere below share/prayer/ it also contains an etc which should probably not exist. I can confirm the reply from the server is empty. There's also a few hardcoded absolute paths in one of the config files in the etc folder, like /usr/bin/passwd.
 
-Thank you very much for the background. I was so confused by this.
+There's also no maintainer and it hasn't been touched in almost 4 years. It just happen to break when html-tidy got updated. I guess it's not worth the effort since nobody seems to use it. What do you think?

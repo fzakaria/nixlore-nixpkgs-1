@@ -1,48 +1,44 @@
-From: "nat" <nat@nekopon.pl>
+From: "tu-maurice" <tu-maurice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/malloc: add graphene-hardened-light
-Date: Thu, 09 Nov 2023 22:15:41 +0000
-Message-ID: <266540.patch.af65b87b2346@nixpkgs.nixlore.dev>
-In-Reply-To: <266540@nixpkgs.nixlore.dev>
-References: <266540@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pidginPackages.pidgin-sipe: fix compile error
+Date: Thu, 09 Nov 2023 22:16:10 +0000
+Message-ID: <266541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266540/commits/af65b87b2346d608d90654b09050a40ee1e565b4
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266541
+X-GitHub-Login: tu-maurice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/config/malloc.nix | 19 +++++++++++++++++--
- 1 file changed, 17 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/nixos/modules/config/malloc.nix b/nixos/modules/config/malloc.nix
-index 4214ae598315..e414970b0be5 100644
---- a/nixos/modules/config/malloc.nix
-+++ b/nixos/modules/config/malloc.nix
-@@ -9,8 +9,23 @@ let
-     graphene-hardened = {
-       libPath = "${pkgs.graphene-hardened-malloc}/lib/libhardened_malloc.so";
-       description = ''
--        An allocator designed to mitigate memory corruption attacks, such as
--        those caused by use-after-free bugs.
-+        Hardened memory allocator coming from GrapheneOS project.
-+        The default configuration template has all normal optional security
-+        features enabled and is quite aggressive in terms of sacrificing
-+        performance and memory usage for security.
-+      '';
-+    };
-+
-+    graphene-hardened-light = {
-+      libPath = "${pkgs.graphene-hardened-malloc}/lib/libhardened_malloc-light.so";
-+      description = ''
-+        Hardened memory allocator coming from GrapheneOS project.
-+        The light configuration template disables the slab quarantines,
-+        write after free check, slot randomization and raises the guard
-+        slab interval from 1 to 8 but leaves zero-on-free and slab canaries enabled.
-+        The light configuration has solid performance and memory usage while still
-+        being far more secure than mainstream allocators with much better security
-+        properties.
-       '';
-     };
- 
+Build fails due to a deprecation warning. For now it's enough to not treat it as error.
+
+ZHF: #265948
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266541
+base-commit: a660a21f1f4bf1f9a977d49457aaa1d1ae6e068e

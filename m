@@ -1,94 +1,42 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib.tests: build nix without flaky aws-sdk-cpp
-Date: Thu, 09 Nov 2023 10:11:25 +0000
-Message-ID: <266443.patch.54c9a08aaf98@nixpkgs.nixlore.dev>
-In-Reply-To: <266443@nixpkgs.nixlore.dev>
-References: <266443@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.types-awscrt: 0.19.8 -> 0.19.9
+Date: Thu, 09 Nov 2023 10:15:33 +0000
+Message-ID: <266444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266443/commits/54c9a08aaf98d6d3fd94dc843003360077bee4cc
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266444
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The aws-sdk-cpp tests are flaky.
+Changelog: https://github.com/youtype/types-awscrt/releases/tag/0.19.9
 
-Since pull requests to staging cause nix to be rebuilt, this means
-that staging PRs end up getting false CI failures due to whatever is
-flaky in the AWS SDK tests.  Since none of our CI needs to (or
-should be able to) contact AWS S3, let's just omit it all.  Bonus:
-the tests build way faster.
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- lib/path/tests/default.nix  |  9 ++++++---
- lib/tests/nix-for-tests.nix | 17 +++++++++++++++++
- lib/tests/release.nix       |  5 +++--
- 3 files changed, 26 insertions(+), 5 deletions(-)
- create mode 100644 lib/tests/nix-for-tests.nix
-
-diff --git a/lib/path/tests/default.nix b/lib/path/tests/default.nix
-index 50d40cdfa476..93aea798acca 100644
---- a/lib/path/tests/default.nix
-+++ b/lib/path/tests/default.nix
-@@ -6,16 +6,19 @@
-     overlays = [];
-     inherit system;
-   },
-+  nixVersions ? import ../../tests/nix-for-tests.nix { inherit pkgs; },
-   libpath ? ../..,
-   # Random seed
-   seed ? null,
- }:
-+
- pkgs.runCommand "lib-path-tests" {
--  nativeBuildInputs = with pkgs; [
--    nix
-+  nativeBuildInputs = [
-+    nixVersions.stable
-+  ] ++ (with pkgs; [
-     jq
-     bc
--  ];
-+  ]);
- } ''
-   # Needed to make Nix evaluation work
-   export TEST_ROOT=$(pwd)/test-tmp
-diff --git a/lib/tests/nix-for-tests.nix b/lib/tests/nix-for-tests.nix
-new file mode 100644
-index 000000000000..69dedece3874
---- /dev/null
-+++ b/lib/tests/nix-for-tests.nix
-@@ -0,0 +1,17 @@
-+{ pkgs
-+}:
-+
-+# The aws-sdk-cpp tests are flaky.  Since pull requests to staging
-+# cause nix to be rebuilt, this means that staging PRs end up
-+# getting false CI failures due to whatever is flaky in the AWS
-+# SDK tests.  Since none of our CI needs to (or should be able to)
-+# contact AWS S3, let's just omit it all from the Nix that runs
-+# CI.  Bonus: the tests build way faster.
-+#
-+# See also: https://github.com/NixOS/nix/issues/7582
-+
-+builtins.mapAttrs (_: pkg:
-+  if builtins.isAttrs pkg
-+  then pkg.override { withAWS = false; }
-+  else pkg)
-+  pkgs.nixVersions
-diff --git a/lib/tests/release.nix b/lib/tests/release.nix
-index c8d6b810122e..1286ccf385ff 100644
---- a/lib/tests/release.nix
-+++ b/lib/tests/release.nix
-@@ -1,8 +1,9 @@
- { # The pkgs used for dependencies for the testing itself
-   # Don't test properties of pkgs.lib, but rather the lib in the parent directory
-   pkgs ? import ../.. {} // { lib = throw "pkgs.lib accessed, but the lib tests should use nixpkgs' lib path directly!"; },
--  nix ? pkgs.nix,
--  nixVersions ? [ pkgs.nixVersions.minimum nix pkgs.nixVersions.unstable ],
-+  nix ? pkgs-nixVersions.stable,
-+  nixVersions ? [ pkgs-nixVersions.minimum nix pkgs-nixVersions.unstable ],
-+  pkgs-nixVersions ? import ./nix-for-tests.nix { inherit pkgs; },
- }:
- 
- let
+GitHub: https://github.com/NixOS/nixpkgs/pull/266444
+base-commit: 18e76671a16cebf6bcf52d9196d25a5a9f8c9ad7

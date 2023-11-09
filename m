@@ -1,40 +1,56 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] quickemu: 4.8 -> 4.9
-Date: Thu, 09 Nov 2023 01:20:06 +0000
-Message-ID: <266371@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] quickemu: 4.8 -> 4.9
+Date: Thu, 09 Nov 2023 01:20:07 +0000
+Message-ID: <266371.patch.82c55fdc0b66@nixpkgs.nixlore.dev>
+In-Reply-To: <266371@nixpkgs.nixlore.dev>
+References: <266371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266371/commits/82c55fdc0b66d1021e2e4a3bece214fcbe5c1945
 X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266371
-base-commit: a5741b3dcfecaa0223756afc8de31ae445de6ab9
+ pkgs/development/quickemu/default.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/quickemu/default.nix b/pkgs/development/quickemu/default.nix
+index 95043c7be482..39400d5b4bc6 100644
+--- a/pkgs/development/quickemu/default.nix
++++ b/pkgs/development/quickemu/default.nix
+@@ -25,6 +25,7 @@
+ , quickemu
+ , testers
+ , installShellFiles
++, fetchpatch
+ }:
+ let
+   runtimePaths = [
+@@ -50,15 +51,23 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "quickemu";
+-  version = "4.8";
++  version = "4.9";
+ 
+   src = fetchFromGitHub {
+     owner = "quickemu-project";
+     repo = "quickemu";
+     rev = version;
+-    hash = "sha256-QchY9inmBqAwNEhUL+uFCRX1laaM57ICbDJEBW7qTic=";
++    hash = "sha256-ZCHGZb4mdtnNfFBcSqZJRW7fmkTBrWrVko3iwEhO1RY=";
+   };
+ 
++  patches = [
++    # https://github.com/quickemu-project/quickemu/pull/815
++    (fetchpatch {
++      url = "https://github.com/quickemu-project/quickemu/commit/2b9d95a746fd85be0cea48e5544b18dc3ae18d27.patch";
++      hash = "sha256-fTJEd3o7LznT1mGwfxXWlW8XM1BmIeId+j8pGjIfIcE=";
++    })
++  ];
++
+   postPatch = ''
+     sed -i \
+       -e '/OVMF_CODE_4M.secboot.fd/s|ovmfs=(|ovmfs=("${OVMFFull.fd}/FV/OVMF_CODE.fd","${OVMFFull.fd}/FV/OVMF_VARS.fd" |' \

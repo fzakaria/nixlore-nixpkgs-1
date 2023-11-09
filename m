@@ -1,23 +1,15 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spectmorph: 0.5.2 -> 0.6.1
-Date: Thu, 09 Nov 2023 17:09:01 +0000
-Message-ID: <266484.r1723096419@nixpkgs.nixlore.dev>
-In-Reply-To: <266484@nixpkgs.nixlore.dev>
-References: <266484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] babashka-unwrapped: 1.3.185 -> 1.3.186
+Date: Thu, 09 Nov 2023 17:10:30 +0000
+Message-ID: <266446.merged.1699549830@nixpkgs.nixlore.dev>
+In-Reply-To: <266446@nixpkgs.nixlore.dev>
+References: <266446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266484#pullrequestreview-1723096419
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266446
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-```
-╰─λ ./results/spectmorph/bin/smtool --help
-usage: smtool <sm_file> <mode> [ <mode_specific_args> ]
-```
-
-Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
+Merged into master as d4cd00c651a0add775216114d42974a39da8aaed.

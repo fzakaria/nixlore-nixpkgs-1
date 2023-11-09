@@ -1,39 +1,15 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] webrtc-audio-processing_1: fix build on Darwin
-Date: Thu, 09 Nov 2023 05:08:15 +0000
-Message-ID: <266391.patch.ed55f94d3098@nixpkgs.nixlore.dev>
-In-Reply-To: <266391@nixpkgs.nixlore.dev>
-References: <266391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helm: 3.13.1 -> 3.13.2
+Date: Thu, 09 Nov 2023 05:08:45 +0000
+Message-ID: <266286.merged.1699506525@nixpkgs.nixlore.dev>
+In-Reply-To: <266286@nixpkgs.nixlore.dev>
+References: <266286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266391/commits/ed55f94d309897fb163f7c329d64e88893babfe6
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266286
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/webrtc-audio-processing/default.nix           | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/webrtc-audio-processing/default.nix b/pkgs/development/libraries/webrtc-audio-processing/default.nix
-index 2c1e15bfbef3..b0f9ce53e72e 100644
---- a/pkgs/development/libraries/webrtc-audio-processing/default.nix
-+++ b/pkgs/development/libraries/webrtc-audio-processing/default.nix
-@@ -1,4 +1,6 @@
--{ lib, stdenv, fetchFromGitLab
-+{ lib
-+, stdenv
-+, fetchFromGitLab
- , darwin
- , abseil-cpp
- , meson
-@@ -28,7 +30,7 @@ stdenv.mkDerivation rec {
-     abseil-cpp
-   ];
- 
--  buildInputs = lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [ ApplicationServices ]);
-+  buildInputs = lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [ ApplicationServices Foundation ]);
- 
-   meta = with lib; {
-     homepage = "https://www.freedesktop.org/software/pulseaudio/webrtc-audio-processing";
+Merged into master as 3aebcd28be23c5664a8927712f4d4ae42f2b5e04.

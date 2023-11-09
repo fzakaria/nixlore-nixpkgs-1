@@ -1,35 +1,67 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_mpvScripts.thumbfast:_unstable-2023-06-06_=E2=86=92?= =?utf-8?q?_2023-06-08?=
-Date: Thu, 09 Nov 2023 15:47:53 +0000
-Message-ID: <266487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mpvScripts.thumbfast: Refactor with `buildLua`
+Date: Thu, 09 Nov 2023 15:47:54 +0000
+Message-ID: <266487.patch.d518566a3076@nixpkgs.nixlore.dev>
+In-Reply-To: <266487@nixpkgs.nixlore.dev>
+References: <266487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266487/commits/d518566a3076800978a2593c5f96cbf891983a26
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-In `mpvScripts.thumbfast`:
-- refactored using the `buildLua` helper;
-- updated to a commit from 2023-06-08 (2 days later) to include a bugfix.
-
-cc @apfelkuchen6
-
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266487
-base-commit: 61202fc8677a6e9e0a82eb6610eeef28852fc790
+ .../video/mpv/scripts/default.nix             |  2 +-
+ .../video/mpv/scripts/thumbfast.nix           | 19 ++++---------------
+ 2 files changed, 5 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/applications/video/mpv/scripts/default.nix b/pkgs/applications/video/mpv/scripts/default.nix
+index cdc641043f37..772194651748 100644
+--- a/pkgs/applications/video/mpv/scripts/default.nix
++++ b/pkgs/applications/video/mpv/scripts/default.nix
+@@ -20,7 +20,7 @@ in lib.recurseIntoAttrs
+     quality-menu = callPackage ./quality-menu.nix { inherit buildLua; };
+     simple-mpv-webui = callPackage ./simple-mpv-webui.nix { };
+     sponsorblock = callPackage ./sponsorblock.nix { };
+-    thumbfast = callPackage ./thumbfast.nix { };
++    thumbfast = callPackage ./thumbfast.nix { inherit buildLua; };
+     thumbnail = callPackage ./thumbnail.nix { inherit buildLua; };
+     uosc = callPackage ./uosc.nix { };
+     visualizer = callPackage ./visualizer.nix { };
+diff --git a/pkgs/applications/video/mpv/scripts/thumbfast.nix b/pkgs/applications/video/mpv/scripts/thumbfast.nix
+index 88209f049f6b..f7a692efb3bc 100644
+--- a/pkgs/applications/video/mpv/scripts/thumbfast.nix
++++ b/pkgs/applications/video/mpv/scripts/thumbfast.nix
+@@ -1,7 +1,7 @@
+-{ lib, stdenvNoCC, fetchFromGitHub, mpv-unwrapped }:
++{ lib, fetchFromGitHub, buildLua, mpv-unwrapped }:
+ 
+-stdenvNoCC.mkDerivation {
+-  name = "mpv-thumbfast";
++buildLua {
++  pname = "mpv-thumbfast";
+   version = "unstable-2023-06-04";
+ 
+   src = fetchFromGitHub {
+@@ -16,18 +16,7 @@ stdenvNoCC.mkDerivation {
+       --replace 'mpv_path = "mpv"' 'mpv_path = "${lib.getExe mpv-unwrapped}"'
+   '';
+ 
+-  dontBuild = true;
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/share/mpv/scripts
+-    cp -r thumbfast.lua $out/share/mpv/scripts/thumbfast.lua
+-
+-    runHook postInstall
+-  '';
+-
+-  passthru.scriptName = "thumbfast.lua";
++  scriptPath = "thumbfast.lua";
+ 
+   meta = {
+     description = "High-performance on-the-fly thumbnailer for mpv";

@@ -1,15 +1,17 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] Make openai-triton/pytorch free again (and various fixes)
-Date: Wed, 08 Nov 2023 22:36:52 +0000
-Message-ID: <263048.c1802788795@nixpkgs.nixlore.dev>
-In-Reply-To: <263048@nixpkgs.nixlore.dev>
-References: <263048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/75] haskellPackages: update stackage and hackage
+Date: Thu, 09 Nov 2023 10:30:34 +0000
+Message-ID: <262645.c1803569137@nixpkgs.nixlore.dev>
+In-Reply-To: <262645@nixpkgs.nixlore.dev>
+References: <262645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263048#issuecomment-1802788795
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262645#issuecomment-1803569137
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed d1d1abbe3f780aa3f99f38c84bb265f4e5c972cd due to merge conflict. (Someone else pushed a fix)
+I think the monad-bayes situation is the only thing which needs fixing. This PR has been open quite a while.
+
+I don’t think waiting for the upstream fix to be merged and then bumping hackage is a good option, because the branch is otherwise ready to merge. Let’s either apply the patch or disable the checks now and rip them out in the next iteration.

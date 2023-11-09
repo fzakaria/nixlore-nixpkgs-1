@@ -1,15 +1,18 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Silver-Golden" <Silver-Golden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] get_iplayer: 3.33 -> 3.34
-Date: Thu, 09 Nov 2023 13:50:23 +0000
-Message-ID: <265660.merged.1699537823@nixpkgs.nixlore.dev>
-In-Reply-To: <265660@nixpkgs.nixlore.dev>
-References: <265660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Bitwarden directory connector: init
+Date: Thu, 09 Nov 2023 13:50:24 +0000
+Message-ID: <265783.c1803869354@nixpkgs.nixlore.dev>
+In-Reply-To: <265783@nixpkgs.nixlore.dev>
+References: <265783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265660
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265783#issuecomment-1803869354
+X-GitHub-Login: Silver-Golden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 892efda8e551393eccee0a5af8abe7171138799b.
+@amarshall @kiwi ye are the maintainers for bitwarden and   
+@msteen @ivan ye are the maintainers for vaultwarden.   
+Pinged both of ye as itis related to both.  
+Would ye mind taking a look?

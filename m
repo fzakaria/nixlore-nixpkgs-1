@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.farm-haystack: 1.21.2 -> 1.22.0
-Date: Thu, 09 Nov 2023 22:25:38 +0000
-Message-ID: <266470.merged.1699568738@nixpkgs.nixlore.dev>
-In-Reply-To: <266470@nixpkgs.nixlore.dev>
-References: <266470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prayer: remove
+Date: Thu, 09 Nov 2023 22:26:44 +0000
+Message-ID: <266532.c1804780824@nixpkgs.nixlore.dev>
+In-Reply-To: <266532@nixpkgs.nixlore.dev>
+References: <266532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266470
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266532#issuecomment-1804780824
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd87316ace40a37f720d0c70ad5909a6e17eeb4d.
+NixOS modules have `rename.nix` I believe (can't check as I'm on mobile).

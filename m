@@ -1,42 +1,65 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mcpp: fix build with clang 16
-Date: Thu, 09 Nov 2023 04:53:49 +0000
-Message-ID: <266390@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mcpp: fix build with clang 16
+Date: Thu, 09 Nov 2023 04:53:50 +0000
+Message-ID: <266390.patch.7b9f87ff7189@nixpkgs.nixlore.dev>
+In-Reply-To: <266390@nixpkgs.nixlore.dev>
+References: <266390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266390/commits/7b9f87ff71892d243dd532051d763e907a47c52f
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/Homebrew/homebrew-core/commit/a0e87996291840a2c6971109ce48c4557bbae49a
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266390
-base-commit: 3f616fad02c82853a8e6e3cf8fd3aea95945f70e
+ pkgs/development/compilers/mcpp/default.nix   |  4 ++++
+ .../development/compilers/mcpp/readlink.patch | 24 +++++++++++++++++++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/compilers/mcpp/readlink.patch
+
+diff --git a/pkgs/development/compilers/mcpp/default.nix b/pkgs/development/compilers/mcpp/default.nix
+index 0f556f85daa3..e8eb62a15f13 100644
+--- a/pkgs/development/compilers/mcpp/default.nix
++++ b/pkgs/development/compilers/mcpp/default.nix
+@@ -14,6 +14,10 @@ stdenv.mkDerivation (finalAttrs: {
+     hash= "sha256-T4feegblOeG+NU+c+PAobf8HT8KDSfcINkRAa1hNpkY=";
+   };
+ 
++  patches = [
++    ./readlink.patch
++  ];
++
+   configureFlags = [ "--enable-mcpplib" ];
+ 
+   meta = with lib; {
+diff --git a/pkgs/development/compilers/mcpp/readlink.patch b/pkgs/development/compilers/mcpp/readlink.patch
+new file mode 100644
+index 000000000000..0f5fc6d7e963
+--- /dev/null
++++ b/pkgs/development/compilers/mcpp/readlink.patch
+@@ -0,0 +1,24 @@
++From 1c4b0f26614bff331eb8a9f2b514309af6f31fd0 Mon Sep 17 00:00:00 2001
++From: Jose <pepone@users.noreply.github.com>
++Date: Mon, 26 Jun 2023 16:43:43 +0200
++Subject: [PATCH] Add 'unistd' header for readlink (#8)
++
++---
++ src/system.c | 5 +++++
++ 1 file changed, 5 insertions(+)
++
++diff --git a/src/system.c b/src/system.c
++index a3501f9..646caf6 100644
++--- a/src/system.c
+++++ b/src/system.c
++@@ -37,6 +37,11 @@
++  *      2. append the system-dependent routines in this file.
++  */
+++
+++#ifndef _MSC_VER
+++#  include <unistd.h> // For readlink()
+++#endif
+++
++ #if PREPROCESSED
++ #include    "mcpp.H"
++ #else

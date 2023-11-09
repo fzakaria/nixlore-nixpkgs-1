@@ -1,17 +1,24 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging-next] llvmPackages: 12 -> 16 on wasm
-Date: Thu, 09 Nov 2023 11:08:18 +0000
-Message-ID: <266321.r1722289729@nixpkgs.nixlore.dev>
-In-Reply-To: <266321@nixpkgs.nixlore.dev>
-References: <266321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: avoid 'simply'
+Date: Thu, 09 Nov 2023 11:13:39 +0000
+Message-ID: <266434.rc1387854822@nixpkgs.nixlore.dev>
+In-Reply-To: <266434.rc1387728422@nixpkgs.nixlore.dev>
+References: <266434@nixpkgs.nixlore.dev> <266434.rc1387728422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266321#pullrequestreview-1722289729
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266434#discussion_r1387854822
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/doc/manual/release-notes/rl-1609.section.md b/nixos/doc/manual/release-notes/rl-1609.section.md
+> @@ -46,7 +46,7 @@ When upgrading from a previous release, please be aware of the following incompa
+>  
+>  Other notable improvements:
+>  
+> -- Revamped grsecurity/PaX support. There is now only a single general-purpose distribution kernel and the configuration interface has been streamlined. Desktop users should be able to simply set
+> +- Revamped grsecurity/PaX support. There is now only a single general-purpose distribution kernel and the configuration interface has been streamlined. Desktop users should be able to set
 
-Reviewed-by: yu-re-ka <yu-re-ka@users.noreply.github.com>
+It's not really a problem, I think they should be considered archived.
+Besides, practically no one is going to look at them, anyway.

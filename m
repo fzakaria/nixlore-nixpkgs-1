@@ -1,33 +1,26 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fwts: use absolute path for dtc utility
-Date: Thu, 09 Nov 2023 14:14:37 +0000
-Message-ID: <266407.rc1388066532@nixpkgs.nixlore.dev>
-In-Reply-To: <266407.patch.142e4cddafa1@nixpkgs.nixlore.dev>
-References: <266407@nixpkgs.nixlore.dev> <266407.patch.142e4cddafa1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.click-aliases: 1.0.2 -> 1.0.3
+Date: Thu, 09 Nov 2023 14:15:51 +0000
+Message-ID: <266441.c1803914826@nixpkgs.nixlore.dev>
+In-Reply-To: <266441@nixpkgs.nixlore.dev>
+References: <266441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266407#discussion_r1388066532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266441#issuecomment-1803914826
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/fwts/default.nix b/pkgs/os-specific/linux/fwts/default.nix
-> @@ -20,6 +20,12 @@ stdenv.mkDerivation rec {
-> [...]
->        --replace "/usr/sbin/dmidecode" "${dmidecode}/bin/dmidecode" \
->        --replace "/usr/bin/iasl"       "${acpica-tools}/bin/iasl"
-> +
-> +    substituteInPlace src/lib/src/fwts_devicetree.c \
-> +      --replace "dtc -I" "${dtc}/bin/dtc -I"
-> +
-> +    substituteInPlace src/devicetree/dt_base/dt_base.c \
-> +      --replace "dtc -I" "${dtc}/bin/dtc -I"
+Result of `nixpkgs-review pr 266441` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    substituteInPlace src/lib/src/fwts_devicetree.c \
-                      src/devicetree/dt_base/dt_base.c \
-      --replace "dtc -I" "${dtc}/bin/dtc -I"
-```
+  8 packages built:
 
-`substituteInPlace` accepts multiple files as parameters.
+- nitrokey-app2
+- nitrokey-app2.dist
+- pynitrokey
+- pynitrokey.dist
+- python310Packages.click-aliases
+- python310Packages.click-aliases.dist
+- python311Packages.click-aliases
+- python311Packages.click-aliases.dist

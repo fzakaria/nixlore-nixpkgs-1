@@ -1,45 +1,48 @@
-From: "Richard Marko" <srk@48.io>
+From: "CRTified" <CRTified@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.servant-JuicyPixels: unbreak
-Date: Thu, 09 Nov 2023 10:47:36 +0000
-Message-ID: <266449.patch.704a2b7c9d16@nixpkgs.nixlore.dev>
-In-Reply-To: <266449@nixpkgs.nixlore.dev>
-References: <266449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/adguardhome: run --check-config before merging
+Date: Thu, 09 Nov 2023 10:50:13 +0000
+Message-ID: <266450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266449/commits/704a2b7c9d1654516f86f78d5921c603b0068eb5
-X-GitHub-Login: sorki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266450
+X-GitHub-Login: CRTified
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix           | 2 --
- 2 files changed, 3 deletions(-)
+To prevent merging configurations on different `schema_version`, we will now check the existing configuration, which has the side-effect of updating the `schema_version`.
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 1f6e01bf0f26..ff0a507ef3b0 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -4868,7 +4868,6 @@ broken-packages:
-   - servant-http-streams # failure in job https://hydra.nixos.org/build/233242852 at 2023-09-02
-   - servant-iCalendar # failure in job https://hydra.nixos.org/build/233200493 at 2023-09-02
-   - servant-jquery # failure in job https://hydra.nixos.org/build/233238796 at 2023-09-02
--  - servant-JuicyPixels # failure in job https://hydra.nixos.org/build/233222224 at 2023-09-02
-   - servant-kotlin # failure in job https://hydra.nixos.org/build/233598190 at 2023-09-02
-   - servant-namedargs # failure in job https://hydra.nixos.org/build/233258674 at 2023-09-02
-   - servant-nix # failure in job https://hydra.nixos.org/build/233236159 at 2023-09-02
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index f3492e9811c1..8da701f3316c 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -265761,9 +265761,7 @@ self: {
-        ];
-        description = "Servant support for JuicyPixels";
-        license = lib.licenses.bsd3;
--       hydraPlatforms = lib.platforms.none;
-        mainProgram = "image-conversion";
--       broken = true;
-      }) {};
- 
-   "servant-aeson-specs" = callPackage
+Fixes #246461 as described in https://github.com/NixOS/nixpkgs/issues/246461#issuecomment-1667663556
+
+Should work/merge independent of #247828, which changes the generation of the default config.
+
+## Description of changes
+
+Add an additional call to `adguardhome --check-config` to the `preStart`.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [X] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266450
+base-commit: 33ae86a95140f3fdc877b4507955343debe32014

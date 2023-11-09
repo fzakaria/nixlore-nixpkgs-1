@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dm0328" <dm0328@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.parsedmarc: 8.6.1 -> 8.6.4
-Date: Thu, 09 Nov 2023 04:30:54 +0000
-Message-ID: <266385.patch.e483398f780c@nixpkgs.nixlore.dev>
-In-Reply-To: <266385@nixpkgs.nixlore.dev>
-References: <266385@nixpkgs.nixlore.dev>
+Subject: Package request: Notesnook
+Date: Thu, 09 Nov 2023 04:38:28 +0000
+Message-ID: <266386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266385/commits/e483398f780cbe7bbf2c0398d5ab7e3ef2b1a663
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266386
+X-GitHub-Login: dm0328
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/parsedmarc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
+Notesnook is a free (as in speech) & open-source note-taking app focused on user privacy & ease of use. To ensure zero knowledge principles, Notesnook encrypts everything on your device using XChaCha20-Poly1305 & Argon2.
 
-diff --git a/pkgs/development/python-modules/parsedmarc/default.nix b/pkgs/development/python-modules/parsedmarc/default.nix
-index b09442627d4b..576b54860557 100644
---- a/pkgs/development/python-modules/parsedmarc/default.nix
-+++ b/pkgs/development/python-modules/parsedmarc/default.nix
-@@ -39,14 +39,14 @@ let
- in
- buildPythonPackage rec {
-   pname = "parsedmarc";
--  version = "8.6.1";
-+  version = "8.6.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-lnIhXkBodvLWVeqiwFcnU4M53zwWDmtFz+9TThQY63I=";
-+    hash = "sha256-ibxSp1M85WngQKdjlRC4JvLxn0rEn9oVkid/V4iD6zY=";
-   };
- 
-   postPatch = ''
+Notesnook is our proof that privacy does not (always) have to come at the cost of convenience. We aim to provide users peace of mind & 100% confidence that their notes are safe and secure. The decision to go fully open source is one of the most crucial steps towards that.
+
+
+
+**Metadata**
+
+* homepage URL: https://app.notesnook.com
+* source URL: https://github.com/streetwriters/notesnook
+* license: mit, bsd, gpl2+ , ...GPL3.0
+* platforms: unix, linux, darwin, ...Linux, Windows, MacOS, iOS, Android
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/266386

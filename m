@@ -1,15 +1,24 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nsf-ordlista: init at unstable-2022-08-15
-Date: Thu, 09 Nov 2023 19:18:49 +0000
-Message-ID: <266344.merged.1699557529@nixpkgs.nixlore.dev>
-In-Reply-To: <266344@nixpkgs.nixlore.dev>
-References: <266344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.scikit-rf: 0.29.0 -> 0.29.1; fix build
+Date: Thu, 09 Nov 2023 19:27:53 +0000
+Message-ID: <266389.rc1388491562@nixpkgs.nixlore.dev>
+In-Reply-To: <266389.rc1388469480@nixpkgs.nixlore.dev>
+References: <266389@nixpkgs.nixlore.dev> <266389.rc1388469480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266344
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266389#discussion_r1388491562
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ccf52b4b332e050b057501f84581007da1b8f30a.
+> diff --git a/pkgs/development/python-modules/scikit-rf/default.nix b/pkgs/development/python-modules/scikit-rf/default.nix
+> @@ -99,6 +102,10 @@ buildPythonPackage rec {
+>      pytestCheckHook
+>    ];
+>  
+> +  # test_calibration.py generates a divide by zero error on darwin
+> +  disabledTestPaths =
+> +    lib.optional stdenv.isDarwin "skrf/calibration/tests/test_calibration.py";
+
+hmm. if it were linux yes, but for macos, i do not have access to a system so i can not.

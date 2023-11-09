@@ -1,44 +1,23 @@
-From: "makefu" <github@syntax-fehler.de>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hovercraft: fix build 2.7 with upstream debian patch
-Date: Thu, 09 Nov 2023 21:34:42 +0000
-Message-ID: <266531.patch.d057a2eec360@nixpkgs.nixlore.dev>
-In-Reply-To: <266531@nixpkgs.nixlore.dev>
-References: <266531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iso-image: allow passing on to next entry in EFI boot order
+Date: Thu, 09 Nov 2023 21:36:37 +0000
+Message-ID: <266474.c1804721440@nixpkgs.nixlore.dev>
+In-Reply-To: <266474@nixpkgs.nixlore.dev>
+References: <266474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266531/commits/d057a2eec360bf7c618f98a141eea1fa4788a1d6
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266474#issuecomment-1804721440
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/hovercraft/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Icons [are from breeze](https://github.com/NixOS/nixos-artwork/blob/da4697b5621460fe438de0cf2f44c42c926e045d/bootloader/README.md?plain=1#L31-L34).
 
-diff --git a/pkgs/applications/misc/hovercraft/default.nix b/pkgs/applications/misc/hovercraft/default.nix
-index ccb597db62d0..25e541cf3d48 100644
---- a/pkgs/applications/misc/hovercraft/default.nix
-+++ b/pkgs/applications/misc/hovercraft/default.nix
-@@ -9,6 +9,7 @@
- , svg-path
- , pygments
- , watchdog
-+, fetchpatch
- }:
- 
- buildPythonApplication rec {
-@@ -25,6 +26,13 @@ buildPythonApplication rec {
- 
-   nativeCheckInputs = [ manuel ];
-   propagatedBuildInputs = [ setuptools docutils lxml svg-path pygments watchdog ];
-+  patches = [
-+    (fetchpatch {
-+      name = "fix tests with pygments 2.14";
-+      url = "https://sources.debian.org/data/main/h/hovercraft/2.7-5/debian/patches/0003-Fix-tests-with-pygments-2.14.patch";
-+      sha256 = "sha256-qz4Kp4MxlS3KPKRB5/VESCI++66U9q6cjQ0cHy3QjTc=";
-+    })
-+  ];
- 
-   meta = with lib; {
-     description = "Makes impress.js presentations from reStructuredText";
+Here's a few I'd consider:
+
+ - https://github.com/KDE/breeze-icons/blob/master/icons/actions/32/dialog-cancel.svg
+ - https://github.com/KDE/breeze-icons/blob/master/icons/actions/32/system-log-out-rtl.svg
+ - https://github.com/KDE/breeze-icons/blob/master/icons/actions/32/media-skip-forward.svg
+ - https://github.com/KDE/breeze-icons/blob/master/icons/actions/32/go-next-skip.svg
+ - https://github.com/KDE/breeze-icons/blob/master/icons/actions/32/go-last.svg

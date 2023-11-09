@@ -1,39 +1,60 @@
 From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] freecad: switch back to isolated config with env vars turned on
-Date: Thu, 09 Nov 2023 16:33:53 +0000
-Message-ID: <266498.patch.50bee5c144aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] freecad: add passthru.tests.python-path to test patch
+Date: Thu, 09 Nov 2023 16:33:54 +0000
+Message-ID: <266498.patch.defc86124408@nixpkgs.nixlore.dev>
 In-Reply-To: <266498@nixpkgs.nixlore.dev>
 References: <266498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266498/commits/50bee5c144aa33c20d43cbb1e062f9ac0fc4fb04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266498/commits/defc861244087a350f5b6c967c173694574904f3
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../freecad/0001-NIXOS-don-t-ignore-PYTHONPATH.patch       | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/applications/graphics/freecad/default.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/pkgs/applications/graphics/freecad/0001-NIXOS-don-t-ignore-PYTHONPATH.patch b/pkgs/applications/graphics/freecad/0001-NIXOS-don-t-ignore-PYTHONPATH.patch
-index 371da24680e0..27e5fb81b8d0 100644
---- a/pkgs/applications/graphics/freecad/0001-NIXOS-don-t-ignore-PYTHONPATH.patch
-+++ b/pkgs/applications/graphics/freecad/0001-NIXOS-don-t-ignore-PYTHONPATH.patch
-@@ -24,12 +24,13 @@ diff --git a/src/Base/Interpreter.cpp b/src/Base/Interpreter.cpp
- index 52c47168af..9966bd0013 100644
- --- a/src/Base/Interpreter.cpp
- +++ b/src/Base/Interpreter.cpp
--@@ -554,7 +554,7 @@ void initInterpreter(int argc,char *argv[])
-+@@ -554,7 +554,9 @@ void initInterpreter(int argc,char *argv[])
-  {
-      PyStatus status;
-      PyConfig config;
---    PyConfig_InitIsolatedConfig(&config);
--+    PyConfig_InitPythonConfig(&config);
-+     PyConfig_InitIsolatedConfig(&config);
-++    config.isolated = 0;
-++    config.use_environment = 1;
-  
-      status = PyConfig_SetBytesArgv(&config, argc, argv);
-      if (PyStatus_Exception(status)) {
+diff --git a/pkgs/applications/graphics/freecad/default.nix b/pkgs/applications/graphics/freecad/default.nix
+index 76b2a38320d8..857365cd66d5 100644
+--- a/pkgs/applications/graphics/freecad/default.nix
++++ b/pkgs/applications/graphics/freecad/default.nix
+@@ -9,6 +9,7 @@
+ , boost
+ , coin3d
+ , eigen
++, freecad  # for passthru.tests
+ , gfortran
+ , gts
+ , hdf5
+@@ -35,6 +36,7 @@
+ , qtwebengine
+ , qtx11extras
+ , qtxmlpatterns
++, runCommand  # for passthru.tests
+ , scipy
+ , shiboken2
+ , soqt
+@@ -147,6 +149,21 @@ stdenv.mkDerivation (finalAttrs: {
+     ln -s $out/bin/FreeCADCmd $out/bin/freecadcmd
+   '';
+ 
++  passthru.tests = {
++    # Check that things such as argument parsing still work correctly with
++    # the above PYTHONPATH patch. Previously the patch used above changed
++    # the `PyConfig_InitIsolatedConfig` to `PyConfig_InitPythonConfig`,
++    # which caused the built-in interpreter to attempt (and fail) to doubly
++    # parse argv. This should catch if that ever regresses and also ensures
++    # that PYTHONPATH is still respected enough for the FreeCAD console to
++    # successfully run and check that it was included in `sys.path`.
++    python-path = runCommand "freecad-test-console" {
++      nativeBuildInputs = [ freecad ];
++    } ''
++      HOME="$(mktemp -d)" PYTHONPATH="$(pwd)/test" FreeCADCmd --log-file $out -c "if not '$(pwd)/test' in sys.path: sys.exit(1)" </dev/null
++    '';
++  };
++
+   meta = {
+     homepage = "https://www.freecad.org";
+     description = "General purpose Open Source 3D CAD/MCAD/CAx/CAE/PLM modeler";

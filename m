@@ -1,44 +1,128 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] systemd-lib: add Install WantedBy section to make units similar to upstream ones
-Date: Thu, 09 Nov 2023 01:14:11 +0000
-Message-ID: <266370@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systemd-lib: add Install WantedBy section to make units similar to upstream ones
+Date: Thu, 09 Nov 2023 01:14:12 +0000
+Message-ID: <266370.patch.9fbf82d9cb48@nixpkgs.nixlore.dev>
+In-Reply-To: <266370@nixpkgs.nixlore.dev>
+References: <266370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266370/commits/9fbf82d9cb48d7dab89611139c51816d599dbe2d
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add Install WantedBy section to make units similar to upstream ones and make them better grepable.
-
-depends on #266369
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+and make them better grepable
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266370
-base-commit: f6a028db3038df255cf30db6cc6501b344546448
+ nixos/lib/systemd-lib.nix | 59 +++++++++++++++++++--------------------
+ 1 file changed, 29 insertions(+), 30 deletions(-)
+
+diff --git a/nixos/lib/systemd-lib.nix b/nixos/lib/systemd-lib.nix
+index 820ccbcbf72a..22a7dd1ff9a1 100644
+--- a/nixos/lib/systemd-lib.nix
++++ b/nixos/lib/systemd-lib.nix
+@@ -360,9 +360,13 @@ in rec {
+     };
+   };
+ 
+-  commonUnitText = def: ''
++  commonUnitText = def: lines: ''
+       [Unit]
+       ${attrsToSection def.unitConfig}
++    '' + lines + lib.optionalString (def.wantedBy != [ ]) ''
++
++      [Install]
++      WantedBy=${concatStringsSep " " def.wantedBy}
+     '';
+ 
+   targetToUnit = name: def:
+@@ -376,7 +380,7 @@ in rec {
+ 
+   serviceToUnit = name: def:
+     { inherit (def) aliases wantedBy requiredBy enable overrideStrategy;
+-      text = commonUnitText def + ''
++      text = commonUnitText def (''
+         [Service]
+       '' + (let env = cfg.globalEnvironment // def.environment;
+         in concatMapStrings (n:
+@@ -392,45 +396,41 @@ in rec {
+       '' else "")
+        + optionalString (def ? stopIfChanged && !def.stopIfChanged) ''
+          X-StopIfChanged=false
+-      '' + attrsToSection def.serviceConfig;
++      '' + attrsToSection def.serviceConfig);
+     };
+ 
+   socketToUnit = name: def:
+     { inherit (def) aliases wantedBy requiredBy enable overrideStrategy;
+-      text = commonUnitText def +
+-        ''
+-          [Socket]
+-          ${attrsToSection def.socketConfig}
+-          ${concatStringsSep "\n" (map (s: "ListenStream=${s}") def.listenStreams)}
+-          ${concatStringsSep "\n" (map (s: "ListenDatagram=${s}") def.listenDatagrams)}
+-        '';
++      text = commonUnitText def ''
++        [Socket]
++        ${attrsToSection def.socketConfig}
++        ${concatStringsSep "\n" (map (s: "ListenStream=${s}") def.listenStreams)}
++        ${concatStringsSep "\n" (map (s: "ListenDatagram=${s}") def.listenDatagrams)}
++      '';
+     };
+ 
+   timerToUnit = name: def:
+     { inherit (def) aliases wantedBy requiredBy enable overrideStrategy;
+-      text = commonUnitText def +
+-        ''
+-          [Timer]
+-          ${attrsToSection def.timerConfig}
+-        '';
++      text = commonUnitText def ''
++        [Timer]
++        ${attrsToSection def.timerConfig}
++      '';
+     };
+ 
+   pathToUnit = name: def:
+     { inherit (def) aliases wantedBy requiredBy enable overrideStrategy;
+-      text = commonUnitText def +
+-        ''
+-          [Path]
+-          ${attrsToSection def.pathConfig}
+-        '';
++      text = commonUnitText def ''
++        [Path]
++        ${attrsToSection def.pathConfig}
++      '';
+     };
+ 
+   mountToUnit = name: def:
+     { inherit (def) aliases wantedBy requiredBy enable overrideStrategy;
+-      text = commonUnitText def +
+-        ''
+-          [Mount]
+-          ${attrsToSection def.mountConfig}
+-        '';
++      text = commonUnitText def ''
++        [Mount]
++        ${attrsToSection def.mountConfig}
++      '';
+     };
+ 
+   automountToUnit = name: def:
+@@ -444,11 +444,10 @@ in rec {
+ 
+   sliceToUnit = name: def:
+     { inherit (def) aliases wantedBy requiredBy enable overrideStrategy;
+-      text = commonUnitText def +
+-        ''
+-          [Slice]
+-          ${attrsToSection def.sliceConfig}
+-        '';
++      text = commonUnitText def ''
++        [Slice]
++        ${attrsToSection def.sliceConfig}
++      '';
+     };
+ 
+   # Create a directory that contains systemd definition files from an attrset

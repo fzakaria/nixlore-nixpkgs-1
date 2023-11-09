@@ -1,30 +1,17 @@
-From: "Martino Fontana" <tinozzo123@gmail.com>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] recyclarr: add mainProgram
-Date: Thu, 09 Nov 2023 14:36:44 +0000
-Message-ID: <266472.patch.dfe365839ab2@nixpkgs.nixlore.dev>
-In-Reply-To: <266472@nixpkgs.nixlore.dev>
-References: <266472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] AusweisApp2: 1.26.7 -> 2.0.1
+Date: Thu, 09 Nov 2023 14:37:06 +0000
+Message-ID: <266228.c1803952103@nixpkgs.nixlore.dev>
+In-Reply-To: <266228@nixpkgs.nixlore.dev>
+References: <266228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266472/commits/dfe365839ab2273065c99f733043d1f7d128464e
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266228#issuecomment-1803952103
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/video/recyclarr/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Pushed a new update with version 2.0.1.
 
-diff --git a/pkgs/tools/video/recyclarr/default.nix b/pkgs/tools/video/recyclarr/default.nix
-index f3dce8775532..c360d191064d 100644
---- a/pkgs/tools/video/recyclarr/default.nix
-+++ b/pkgs/tools/video/recyclarr/default.nix
-@@ -83,6 +83,7 @@ stdenv.mkDerivation rec {
-     changelog = "https://github.com/recyclarr/recyclarr/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ josephst ];
-+    mainProgram = "recyclarr";
-     platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
-   };
- }
+I also added a `version` test, to ensure the binary version matches the expected one (I forgot to change the src hash and used the old one for some time).

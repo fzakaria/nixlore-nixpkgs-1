@@ -1,40 +1,31 @@
-From: "mightyiam" <mightyiam@users.noreply.github.com>
+From: "Shahar \"Dawn\" Or" <mightyiampresence@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix typo in CONTRIBUTING.md
-Date: Thu, 09 Nov 2023 07:53:32 +0000
-Message-ID: <266413@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update CONTRIBUTING.md
+Date: Thu, 09 Nov 2023 07:53:33 +0000
+Message-ID: <266413.patch.54b6d7de0f65@nixpkgs.nixlore.dev>
+In-Reply-To: <266413@nixpkgs.nixlore.dev>
+References: <266413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266413/commits/54b6d7de0f655b2418b8780c48a1e85e3873cfaa
 X-GitHub-Login: mightyiam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266413
-base-commit: 51ea6bf33cafe69bb0caebe36351390575cab155
+ CONTRIBUTING.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+index 06b9c10dfec6..483267935c84 100644
+--- a/CONTRIBUTING.md
++++ b/CONTRIBUTING.md
+@@ -352,7 +352,7 @@ In a case a contributor definitively leaves the Nix community, they should creat
+ 
+ # Flow of merged pull requests
+ 
+-After a pull requests is merged, it eventually makes it to the [official Hydra CI](https://hydra.nixos.org/).
++After a pull request is merged, it eventually makes it to the [official Hydra CI](https://hydra.nixos.org/).
+ Hydra regularly evaluates and builds Nixpkgs, updating [the official channels](http://channels.nixos.org/) when specific Hydra jobs succeeded.
+ See [Nix Channel Status](https://status.nixos.org/) for the current channels and their state.
+ Here's a brief overview of the main Git branches and what channels they're used for:

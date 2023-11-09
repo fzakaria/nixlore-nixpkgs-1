@@ -1,21 +1,33 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: refine the Overriding chapter of the Nixpkgs manual
-Date: Thu, 09 Nov 2023 16:00:45 +0000
-Message-ID: <266373.c1804107263@nixpkgs.nixlore.dev>
-In-Reply-To: <266373@nixpkgs.nixlore.dev>
-References: <266373@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpvScripts.convert: refactor around `buildLua`
+Date: Thu, 09 Nov 2023 16:04:14 +0000
+Message-ID: <266488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266373#issuecomment-1804107263
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266488
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Triaged in documentation team meeting:
+## Description of changes
 
-- it doesn't look quite right, but we don't have the resources to review it to conclusion
-- very briefly
-  - introducing new terms doesn't help and the introduction is probably too abstract
-  - it's not exactly clear why we need to make this change
-  - having an introduction is good, but this proposal does not really explain where these functions come from
+Refactored `mpvScripts.convert` using the new `buildLua` helper.
+
+cc @Profpatsch
+
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266488
+base-commit: b75b355b5022dc8f5156590088ef98fa124f2997

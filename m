@@ -1,63 +1,39 @@
 From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] yosys: use finalAttrs
-Date: Thu, 09 Nov 2023 15:42:38 +0000
-Message-ID: <266486.patch.e947b23190f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] abc-verifier: unstable-2023-09-13 -> unstable-2023-10-13
+Date: Thu, 09 Nov 2023 15:42:39 +0000
+Message-ID: <266486.patch.783a01c64eb9@nixpkgs.nixlore.dev>
 In-Reply-To: <266486@nixpkgs.nixlore.dev>
 References: <266486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266486/commits/e947b23190f5793c06f42b59865638a68b170552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266486/commits/783a01c64eb94ed3efb19b240be1b91c6fce3440
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/yosys/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/applications/science/logic/abc/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/yosys/default.nix b/pkgs/development/compilers/yosys/default.nix
-index 73fbb209b1ba..3761090c3e43 100644
---- a/pkgs/development/compilers/yosys/default.nix
-+++ b/pkgs/development/compilers/yosys/default.nix
-@@ -69,14 +69,14 @@ let
-   } // (yosys-symbiflow);
+diff --git a/pkgs/applications/science/logic/abc/default.nix b/pkgs/applications/science/logic/abc/default.nix
+index 03e1ce07d8f1..1685bb7aba33 100644
+--- a/pkgs/applications/science/logic/abc/default.nix
++++ b/pkgs/applications/science/logic/abc/default.nix
+@@ -7,13 +7,13 @@
  
- 
--in stdenv.mkDerivation rec {
-+in stdenv.mkDerivation (finalAttrs: {
-   pname   = "yosys";
-   version = "0.34";
+ stdenv.mkDerivation (finalAttrs: {
+   pname   = "abc-verifier";
+-  version = "unstable-2023-09-13";
++  version = "unstable-2023-10-13";
  
    src = fetchFromGitHub {
-     owner = "YosysHQ";
-     repo  = "yosys";
--    rev   = "refs/tags/${pname}-${version}";
-+    rev   = "refs/tags/${finalAttrs.pname}-${finalAttrs.version}";
-     hash  = "sha256-GHDsMBj7DRb9ffESgzd1HzDAA6Cyft5PomidvIMzn9g=";
+     owner = "yosyshq";
+     repo  = "abc";
+-    rev   = "daad9ede0137dc58487a0abc126253e671a85b14";
+-    hash  = "sha256-5XeFYvdqT08xduFUDC5yK1jEOV1fYzyQD7N9ZmG3mpQ=";
++    rev   = "896e5e7dedf9b9b1459fa019f1fa8aa8101fdf43";
++    hash  = "sha256-ou+E2lvDEOxXRXNygE/TyVi7quqk+CJHRI+HDI0xljE=";
    };
  
-@@ -101,7 +101,7 @@ in stdenv.mkDerivation rec {
- 
-   postPatch = ''
-     substituteInPlace ./Makefile \
--      --replace 'echo UNKNOWN' 'echo ${builtins.substring 0 10 src.rev}'
-+      --replace 'echo UNKNOWN' 'echo ${builtins.substring 0 10 finalAttrs.src.rev}'
- 
-     chmod +x ./misc/yosys-config.in
-     patchShebangs tests ./misc/yosys-config.in
-@@ -120,7 +120,7 @@ in stdenv.mkDerivation rec {
-     fi
- 
-     if ! grep -q "YOSYS_VER := $version" Makefile; then
--      echo "ERROR: yosys version in Makefile isn't equivalent to version of the nix package (allegedly ${version}), failing."
-+      echo "ERROR: yosys version in Makefile isn't equivalent to version of the nix package (allegedly ${finalAttrs.version}), failing."
-       exit 1
-     fi
-   '';
-@@ -152,4 +152,4 @@ in stdenv.mkDerivation rec {
-     platforms   = platforms.all;
-     maintainers = with maintainers; [ shell thoughtpolice emily Luflosi ];
-   };
--}
-+})
+   nativeBuildInputs = [ cmake ];

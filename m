@@ -1,15 +1,15 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.coinmetrics-api-client: 2023.9.29.14 -> 2023.10.30.13
-Date: Thu, 09 Nov 2023 02:55:41 +0000
-Message-ID: <265584.merged.1699498541@nixpkgs.nixlore.dev>
-In-Reply-To: <265584@nixpkgs.nixlore.dev>
-References: <265584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmt32emu: 2.7.0 -> 2.7.1
+Date: Thu, 09 Nov 2023 02:56:37 +0000
+Message-ID: <265574.merged.1699498597@nixpkgs.nixlore.dev>
+In-Reply-To: <265574@nixpkgs.nixlore.dev>
+References: <265574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265574
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e9b678cb6ae590619e4f4502c57415bdb0593b0.
+Merged into master as 4bbb3547dd07e55878afb3d355b11406bafb1b9f.

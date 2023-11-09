@@ -1,15 +1,31 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.google-cloud-dlp: 3.12.3 -> 3.13.0
-Date: Thu, 09 Nov 2023 09:35:52 +0000
-Message-ID: <265077.merged.1699522552@nixpkgs.nixlore.dev>
-In-Reply-To: <265077@nixpkgs.nixlore.dev>
-References: <265077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/maubot: init
+Date: Thu, 09 Nov 2023 09:45:56 +0000
+Message-ID: <265368.rc1387741817@nixpkgs.nixlore.dev>
+In-Reply-To: <265368.rc1386484843@nixpkgs.nixlore.dev>
+References: <265368@nixpkgs.nixlore.dev> <265368.rc1386484843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265077
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265368#discussion_r1387741817
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42b92419b5d8df90b829a0397891dfeea8972c07.
+> diff --git a/nixos/modules/services/matrix/maubot.md b/nixos/modules/services/matrix/maubot.md
+> @@ -0,0 +1,103 @@
+> [...]
+> +         default_location: New York
+> +         default_units: M
+> +         default_language:
+> +         show_link: true
+> +         show_image: false
+> +       '';
+> +     })
+> +   ] ++ allOfficialPlugins;
+
+It's at line 53 as well though
+
+```nix
+services.maubot.plugins = config.services.maubot.package.plugins.allOfficialPlugins;
+```

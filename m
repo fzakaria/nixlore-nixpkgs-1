@@ -1,38 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ipopt: 3.14.12 -> 3.14.13
-Date: Thu, 09 Nov 2023 07:46:46 +0000
-Message-ID: <266412.patch.aea67320577e@nixpkgs.nixlore.dev>
-In-Reply-To: <266412@nixpkgs.nixlore.dev>
-References: <266412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.1.4 -> 0.1.5
+Date: Thu, 09 Nov 2023 07:47:45 +0000
+Message-ID: <266404.c1803312201@nixpkgs.nixlore.dev>
+In-Reply-To: <266404@nixpkgs.nixlore.dev>
+References: <266404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266412/commits/aea67320577e7805c7d9867f018f8ed644b47c3d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266404#issuecomment-1803312201
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/science/math/ipopt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 266404` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/science/math/ipopt/default.nix b/pkgs/development/libraries/science/math/ipopt/default.nix
-index 9b26b352cdad..cea4d5b4c6fa 100644
---- a/pkgs/development/libraries/science/math/ipopt/default.nix
-+++ b/pkgs/development/libraries/science/math/ipopt/default.nix
-@@ -12,13 +12,13 @@ assert (!blas.isILP64) && (!lapack.isILP64);
- 
- stdenv.mkDerivation rec {
-   pname = "ipopt";
--  version = "3.14.12";
-+  version = "3.14.13";
- 
-   src = fetchFromGitHub {
-     owner = "coin-or";
-     repo = "Ipopt";
-     rev = "releases/${version}";
--    sha256 = "sha256-cyV3tgmZz5AExxxdGJ12r+PPXn7v2AEhxb9icBxolS8=";
-+    sha256 = "sha256-51isH1hlzgbD0JVtGp3NuaGY5l2CeS1S7oVeRYG+vWI=";
-   };
- 
-   CXXDEFS = [ "-DHAVE_RAND" "-DHAVE_CSTRING" "-DHAVE_CSTDIO" ];
+  4 packages failed to build:
+
+- python310Packages.pydantic-settings
+- python310Packages.pydantic-settings.dist
+- python311Packages.pydantic-settings
+- python311Packages.pydantic-settings.dist
+
+  42 packages built:
+
+- emacsPackages.lsp-bridge
+- nbqa
+- nbqa.dist
+- python310Packages.fastai
+- python310Packages.fastai.dist
+- python310Packages.pytest-examples
+- python310Packages.pytest-examples.dist
+- python310Packages.python-lsp-ruff
+- python310Packages.python-lsp-ruff.dist
+- python310Packages.spacy
+- python310Packages.spacy-lookups-data
+- python310Packages.spacy-lookups-data.dist
+- python310Packages.spacy-transformers
+- python310Packages.spacy-transformers.dist
+- python310Packages.spacy.dist
+- python310Packages.textacy
+- python310Packages.textacy.dist
+- python310Packages.textnets
+- python310Packages.textnets.dist
+- python310Packages.weasel
+- python310Packages.weasel.dist
+- python311Packages.fastai
+- python311Packages.fastai.dist
+- python311Packages.pytest-examples
+- python311Packages.pytest-examples.dist
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- python311Packages.spacy
+- python311Packages.spacy-lookups-data
+- python311Packages.spacy-lookups-data.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.spacy.dist
+- python311Packages.textacy
+- python311Packages.textacy.dist
+- python311Packages.textnets
+- python311Packages.textnets.dist
+- python311Packages.weasel
+- python311Packages.weasel.dist
+- ruff
+- ruff-lsp
+- ruff-lsp.dist

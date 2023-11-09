@@ -1,19 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.owslib: 0.29.2 -> 0.29.3
-Date: Thu, 09 Nov 2023 07:32:32 +0000
-Message-ID: <266187.r1721872565@nixpkgs.nixlore.dev>
-In-Reply-To: <266187@nixpkgs.nixlore.dev>
-References: <266187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dia: use wrapGAppsHook to make open dialog not segfault
+Date: Thu, 09 Nov 2023 07:34:56 +0000
+Message-ID: <266330.merged.1699515296@nixpkgs.nixlore.dev>
+In-Reply-To: <266330@nixpkgs.nixlore.dev>
+References: <266330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266187#pullrequestreview-1721872565
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266330
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Version bump and changelog URL update look good. Thanks.
-
-Reviewed-by: imincik <imincik@users.noreply.github.com>
+Merged into master as e12421be638632c5363cae4589aacb8b9a9fd78f.

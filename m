@@ -1,30 +1,23 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nsf-ordlista: init at unstable-2022-08-15
-Date: Thu, 09 Nov 2023 00:08:19 +0000
-Message-ID: <266344.rc1387330560@nixpkgs.nixlore.dev>
-In-Reply-To: <266344.patch.3c97878788ef@nixpkgs.nixlore.dev>
-References: <266344@nixpkgs.nixlore.dev> <266344.patch.3c97878788ef@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-modules/generic-builder.nix: work around libc++abi issue
+Date: Thu, 09 Nov 2023 00:14:30 +0000
+Message-ID: <266172.c1802959363@nixpkgs.nixlore.dev>
+In-Reply-To: <266172@nixpkgs.nixlore.dev>
+References: <266172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266344#discussion_r1387330560
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266172#issuecomment-1802959363
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ns/nsf-ordlista/package.nix b/pkgs/by-name/ns/nsf-ordlista/package.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +, stdenvNoCC
-> +, fetchzip
-> +}:
-> +stdenvNoCC.mkDerivation {
-> +  pname = "nsf-ordlista";
-> +  version = "unstable-2022-08-15";
-> +  src = fetchzip {
-> +    url = "http://www2.scrabbleforbundet.no/wp-content/uploads/2022/08/nsf2022.zip";
+> My primary concern with modifying haskell-modules/generic-builder.nix until cc-wrapper is fixed is the number of rebuilds it will cause.
+>
+> The other Haskell issues don’t appear to be related to this one. It doesn’t seem not worth the mass rebuilds to use a more general fix.
 
-Found this
-```suggestion
-    url = "http://www2.scrabbleforbundet.no/wp-content/uploads/2023/08/nsf2023.zip";
-```
+The thing about the Haskell stuff in Nixpkgs is that it is commonly used by end users, to build their own packages not included in Nixpkgs.
+
+If there is a way we can fix it generally, so that individual packages/users don't have to worry about it, I'd say we should do it.
+
+My personal opinion is that it is more important to not break end-users' code, rather than trying to minimalize rebuilds on Hydra.

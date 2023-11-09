@@ -1,15 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "olegrok" <olegrok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.paste: 3.6.1 -> 3.7.1
-Date: Thu, 09 Nov 2023 08:14:55 +0000
-Message-ID: <266388.merged.1699517695@nixpkgs.nixlore.dev>
-In-Reply-To: <266388@nixpkgs.nixlore.dev>
-References: <266388@nixpkgs.nixlore.dev>
+Subject: Build failure: libbacktrace
+Date: Thu, 09 Nov 2023 08:17:11 +0000
+Message-ID: <266420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266388
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266420
+X-GitHub-Login: olegrok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5e0fd8ecbcb6606261c2e94134b847c17b475c0.
+It's impossible to build libbacktrace with pkgsMusl and pkgsStatic.
+
+In case of musl it segfaults (probably it could be fixed in case if zstd will be disabled (but currently it's impossible to pass such options)
+
+In case of static build it fails with with ld error.
+
+Both logs are below:
+[static.log](https://github.com/NixOS/nixpkgs/files/13305569/static.log)
+[musl.log](https://github.com/NixOS/nixpkgs/files/13305570/musl.log)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/266420

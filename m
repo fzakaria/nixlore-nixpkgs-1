@@ -1,70 +1,42 @@
-From: "Rob" <86313040+robert-manchester@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.scikit-rf: 0.29.0 -> 0.29.1; fix build
-Date: Thu, 09 Nov 2023 04:49:27 +0000
-Message-ID: <266389.patch.f7902ce8c6e8@nixpkgs.nixlore.dev>
-In-Reply-To: <266389@nixpkgs.nixlore.dev>
-References: <266389@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mcpp: fix build with clang 16
+Date: Thu, 09 Nov 2023 04:53:49 +0000
+Message-ID: <266390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266389/commits/f7902ce8c6e8a15407927a9250cb4f1bace49048
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266390
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/scikit-rf/scikit-rf/releases/tag/v0.29.1
-add pytest-mock to fix build
----
- .../python-modules/scikit-rf/default.nix           | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/scikit-rf/default.nix b/pkgs/development/python-modules/scikit-rf/default.nix
-index 130e56896e31..a2cf6d82a35b 100644
---- a/pkgs/development/python-modules/scikit-rf/default.nix
-+++ b/pkgs/development/python-modules/scikit-rf/default.nix
-@@ -27,12 +27,13 @@
- , setuptools
- , pytestCheckHook
- , pytest-cov
-+, pytest-mock
- }:
- 
- buildPythonPackage rec {
-   pname = "scikit-rf";
--  version = "0.29.0";
--  format = "pyproject";
-+  version = "0.29.1";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-@@ -40,7 +41,7 @@ buildPythonPackage rec {
-     owner = "scikit-rf";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-rBOw1rIEF8Ia6xXlXxVzRRiUxrOjOAlipFuKiL+gRl0=";
-+    hash = "sha256-sLE6rcBGUKmk5y7oO06rHON3GVIjcvnKlr6Tgddj64Y=";
-   };
- 
-   buildInputs = [
-@@ -88,6 +89,7 @@ buildPythonPackage rec {
-     coverage
-     flake8
-     pytest-cov
-+    pytest-mock
-     nbval
-     matplotlib
-     pyvisa
-@@ -99,6 +101,12 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
-+  # test_calibration.py generates a divide by zero error on darwin
-+  # https://github.com/scikit-rf/scikit-rf/issues/972
-+  disabledTestPaths =
-+    lib.optional (stdenv.isAarch64 && stdenv.isDarwin)
-+    "skrf/calibration/tests/test_calibration.py";
-+
-   pythonImportsCheck = [
-     "skrf"
-   ];
+https://github.com/Homebrew/homebrew-core/commit/a0e87996291840a2c6971109ce48c4557bbae49a
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266390
+base-commit: 3f616fad02c82853a8e6e3cf8fd3aea95945f70e

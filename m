@@ -1,132 +1,46 @@
-From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib.fileset.fileFilter: Predicate attribute for file extension
-Date: Thu, 09 Nov 2023 00:36:03 +0000
-Message-ID: <266362.patch.6816f28c960c@nixpkgs.nixlore.dev>
-In-Reply-To: <266362@nixpkgs.nixlore.dev>
-References: <266362@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] signal-desktop: 6.37.0 -> 6.38.0, signal-desktop-beta: 6.38.0-beta1 -> 6.39.0-beta2
+Date: Thu, 09 Nov 2023 00:40:30 +0000
+Message-ID: <266363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266362/commits/6816f28c960c523e6a30f2ad4a1cc812251f5ffb
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266363
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/fileset/default.nix  |  9 ++++++++-
- lib/fileset/internal.nix |  5 ++++-
- lib/fileset/tests.sh     | 35 ++++++++++++++++++++++++++++++++++-
- 3 files changed, 46 insertions(+), 3 deletions(-)
 
-diff --git a/lib/fileset/default.nix b/lib/fileset/default.nix
-index 2cb361ec9ba1..1c3efaed43aa 100644
---- a/lib/fileset/default.nix
-+++ b/lib/fileset/default.nix
-@@ -573,6 +573,7 @@ in {
-         ({
-           name :: String,
-           type :: String,
-+          hasExt :: String -> Bool,
-           ...
-         } -> Bool)
-         -> Path
-@@ -583,7 +584,7 @@ in {
-       fileFilter (file: file.name == "default.nix") ./.
- 
-       # Include all non-Nix files from the current directory
--      fileFilter (file: ! hasSuffix ".nix" file.name) ./.
-+      fileFilter (file: ! file.hasExt "nix") ./.
- 
-       # Include all files that start with a "." in the current directory
-       fileFilter (file: hasPrefix "." file.name) ./.
-@@ -603,6 +604,12 @@ in {
-       - `type` (String, one of `"regular"`, `"symlink"` or `"unknown"`): The type of the file.
-         This matches result of calling [`builtins.readFileType`](https://nixos.org/manual/nix/stable/language/builtins.html#builtins-readFileType) on the file's path.
- 
-+      - `hasExt` (String -> Bool): Whether the file has a certain file extension.
-+        `hasExt ext` is true only if `hasSuffix ".${ext}" name`.
-+
-+        This also means that e.g. for a file with name `.gitignore`,
-+        `hasExt "gitignore"` is true.
-+
-       Other attributes may be added in the future.
-     */
-     predicate:
-diff --git a/lib/fileset/internal.nix b/lib/fileset/internal.nix
-index 23d7b847204c..e2f4ba3ca3fe 100644
---- a/lib/fileset/internal.nix
-+++ b/lib/fileset/internal.nix
-@@ -52,6 +52,7 @@ let
-     concatStringsSep
-     substring
-     stringLength
-+    hasSuffix
-     ;
- 
- in
-@@ -796,9 +797,11 @@ rec {
-         if
-           predicate {
-             inherit name type;
-+            hasExt = ext: hasSuffix ".${ext}" name;
-+
-             # To ensure forwards compatibility with more arguments being added in the future,
-             # adding an attribute which can't be deconstructed :)
--            "lib.fileset.fileFilter: The predicate function passed as the first argument must be able to handle extra attributes for future compatibility. If you're using `{ name, file }:`, use `{ name, file, ... }:` instead." = null;
-+            "lib.fileset.fileFilter: The predicate function passed as the first argument must be able to handle extra attributes for future compatibility. If you're using `{ name, file, hasExt }:`, use `{ name, file, hasExt, ... }:` instead." = null;
-           }
-         then
-           type
-diff --git a/lib/fileset/tests.sh b/lib/fileset/tests.sh
-index 06f92f297d88..046a6bc22e68 100755
---- a/lib/fileset/tests.sh
-+++ b/lib/fileset/tests.sh
-@@ -846,7 +846,7 @@ checkFileset 'fileFilter (file: abort "this is not needed") ./.'
- 
- # The predicate must be able to handle extra attributes
- touch a
--expectFailure 'toSource { root = ./.; fileset = fileFilter ({ name, type }: true) ./.; }' 'called with unexpected argument '\''"lib.fileset.fileFilter: The predicate function passed as the first argument must be able to handle extra attributes for future compatibility. If you'\''re using `\{ name, file \}:`, use `\{ name, file, ... \}:` instead."'\'
-+expectFailure 'toSource { root = ./.; fileset = fileFilter ({ name, type, hasExt }: true) ./.; }' 'called with unexpected argument '\''"lib.fileset.fileFilter: The predicate function passed as the first argument must be able to handle extra attributes for future compatibility. If you'\''re using `\{ name, file, hasExt \}:`, use `\{ name, file, hasExt, ... \}:` instead."'\'
- rm -rf -- *
- 
- # .name is the name, and it works correctly, even recursively
-@@ -894,6 +894,39 @@ expectEqual \
-     'toSource { root = ./.; fileset = union ./d/a ./d/b; }'
- rm -rf -- *
- 
-+# Check that .hasExt checks for the file extension
-+# The empty extension is the same as a file ending with a .
-+tree=(
-+    [a]=0
-+    [a.]=1
-+    [a.b]=0
-+    [a.b.]=1
-+    [a.b.c]=0
-+)
-+checkFileset 'fileFilter (file: file.hasExt "") ./.'
-+
-+# It can check for the last extension
-+tree=(
-+    [a]=0
-+    [.a]=1
-+    [.a.]=0
-+    [.b.a]=1
-+    [.b.a.]=0
-+)
-+checkFileset 'fileFilter (file: file.hasExt "a") ./.'
-+
-+# It can check for any extension
-+tree=(
-+    [a.b.c.d]=1
-+)
-+checkFileset 'fileFilter (file:
-+  all file.hasExt [
-+    "b.c.d"
-+    "c.d"
-+    "d"
-+  ]
-+) ./.'
-+
- # It's lazy
- tree=(
-     [b]=1
+## Description of changes
+https://github.com/signalapp/Signal-Desktop/releases/tag/v6.38.0
+
+https://github.com/signalapp/Signal-Desktop/compare/v6.38.0-beta.1...v6.39.0-beta.1
+
+Backport depends on #265405.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266363
+base-commit: 0b6392116635695c7171a500e990b396baa6e88d

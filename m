@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quickemu: 4.8 -> 4.9
-Date: Thu, 09 Nov 2023 03:50:51 +0000
-Message-ID: <266371.merged.1699501851@nixpkgs.nixlore.dev>
-In-Reply-To: <266371@nixpkgs.nixlore.dev>
-References: <266371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.wagtail: 5.1.1 -> 5.1.3
+Date: Thu, 09 Nov 2023 03:51:51 +0000
+Message-ID: <266275.r1721646761@nixpkgs.nixlore.dev>
+In-Reply-To: <266275@nixpkgs.nixlore.dev>
+References: <266275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266371
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266275#pullrequestreview-1721646761
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 636d0705675f9aec9e35f50a97e4ef2d47cb2a4c.
+Approved.
+
+LGTM, thanks.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

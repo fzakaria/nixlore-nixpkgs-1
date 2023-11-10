@@ -1,71 +1,120 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 52/66] changelog-d: Move out updateScript
-Date: Fri, 10 Nov 2023 11:43:40 +0000
-Message-ID: <266650.patch.25df0e640974@nixpkgs.nixlore.dev>
+Subject: [PATCH 53/66] haskellPackages.changelog-d: Rename file
+Date: Fri, 10 Nov 2023 11:43:41 +0000
+Message-ID: <266650.patch.0ff56d503a31@nixpkgs.nixlore.dev>
 In-Reply-To: <266650@nixpkgs.nixlore.dev>
 References: <266650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266650/commits/25df0e640974599c813e9bb3e8a9fba28f79bd12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266650/commits/0ff56d503a3177e21816d9864a215ee3da3d42ac
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ch/changelog-d/package.nix      | 13 +------------
- pkgs/by-name/ch/changelog-d/updateScript.nix | 12 ++++++++++++
- 2 files changed, 13 insertions(+), 12 deletions(-)
- create mode 100644 pkgs/by-name/ch/changelog-d/updateScript.nix
+ pkgs/by-name/ch/changelog-d/updateScript.nix  |  2 +-
+ .../haskell-modules/non-hackage-packages.nix  |  2 +-
+ .../misc/haskell/changelog-d/changelog-d.nix  | 30 -------------------
+ .../misc/haskell/changelog-d/default.nix      | 30 +++++++++++++++++++
+ 4 files changed, 32 insertions(+), 32 deletions(-)
+ delete mode 100644 pkgs/development/misc/haskell/changelog-d/changelog-d.nix
+ create mode 100644 pkgs/development/misc/haskell/changelog-d/default.nix
 
-diff --git a/pkgs/by-name/ch/changelog-d/package.nix b/pkgs/by-name/ch/changelog-d/package.nix
-index c855beca0fe2..444e6de23357 100644
---- a/pkgs/by-name/ch/changelog-d/package.nix
-+++ b/pkgs/by-name/ch/changelog-d/package.nix
-@@ -1,10 +1,8 @@
- {
--  cabal2nix,
-   callPackage,
-   lib,
-   haskell,
-   haskellPackages,
--  writeShellApplication,
- }:
- 
- let
-@@ -16,16 +14,7 @@ let
- 
-     version = oldAttrs.version + "-git-${lib.strings.substring 0 7 oldAttrs.src.rev}";
- 
--    passthru.updateScript = lib.getExe (writeShellApplication {
--      name = "update-changelog-d";
--      runtimeInputs = [
--        cabal2nix
--      ];
--      text = ''
--        cd pkgs/development/misc/haskell/changelog-d
--        cabal2nix https://codeberg.org/fgaz/changelog-d >changelog-d.nix
--      '';
--    });
-+    passthru.updateScript = lib.getExe (callPackage ./updateScript.nix { });
-     passthru.tests = {
-       basic = callPackage ./tests/basic.nix { changelog-d = finalAttrs.finalPackage; };
-     };
 diff --git a/pkgs/by-name/ch/changelog-d/updateScript.nix b/pkgs/by-name/ch/changelog-d/updateScript.nix
-new file mode 100644
-index 000000000000..7ef55f57f4cf
---- /dev/null
+index 7ef55f57f4cf..fae22a161b6d 100644
+--- a/pkgs/by-name/ch/changelog-d/updateScript.nix
 +++ b/pkgs/by-name/ch/changelog-d/updateScript.nix
-@@ -0,0 +1,12 @@
-+{ writeShellApplication, cabal2nix }:
-+
-+writeShellApplication {
-+  name = "update-changelog-d";
-+  runtimeInputs = [
-+    cabal2nix
+@@ -7,6 +7,6 @@ writeShellApplication {
+   ];
+   text = ''
+     cd pkgs/development/misc/haskell/changelog-d
+-    cabal2nix https://codeberg.org/fgaz/changelog-d >changelog-d.nix
++    cabal2nix https://codeberg.org/fgaz/changelog-d >default.nix
+   '';
+ }
+diff --git a/pkgs/development/haskell-modules/non-hackage-packages.nix b/pkgs/development/haskell-modules/non-hackage-packages.nix
+index 81dae23301d6..f78e333ae1d7 100644
+--- a/pkgs/development/haskell-modules/non-hackage-packages.nix
++++ b/pkgs/development/haskell-modules/non-hackage-packages.nix
+@@ -7,7 +7,7 @@
+ # files.
+ self: super: {
+ 
+-  changelog-d = self.callPackage ../misc/haskell/changelog-d/changelog-d.nix {};
++  changelog-d = self.callPackage ../misc/haskell/changelog-d {};
+ 
+   dconf2nix = self.callPackage ../tools/haskell/dconf2nix/dconf2nix.nix { };
+ 
+diff --git a/pkgs/development/misc/haskell/changelog-d/changelog-d.nix b/pkgs/development/misc/haskell/changelog-d/changelog-d.nix
+deleted file mode 100644
+index 7abc707540ce..000000000000
+--- a/pkgs/development/misc/haskell/changelog-d/changelog-d.nix
++++ /dev/null
+@@ -1,30 +0,0 @@
+-{ mkDerivation, base, bytestring, cabal-install-parsers
+-, Cabal-syntax, containers, directory, fetchgit, filepath
+-, generic-lens-lite, lib, mtl, optparse-applicative, parsec, pretty
+-, regex-applicative
+-}:
+-mkDerivation {
+-  pname = "changelog-d";
+-  version = "0.1";
+-  src = fetchgit {
+-    url = "https://codeberg.org/fgaz/changelog-d";
+-    sha256 = "0r0gr3bl88am9jivic3i8lfi9l5v1dj7xx4fvw6hhy3wdx7z50z7";
+-    rev = "2816ddb78cec8b7fa4462c25028437ebfe3ad314";
+-    fetchSubmodules = true;
+-  };
+-  isLibrary = false;
+-  isExecutable = true;
+-  libraryHaskellDepends = [
+-    base bytestring cabal-install-parsers Cabal-syntax containers
+-    directory filepath generic-lens-lite mtl parsec pretty
+-    regex-applicative
+-  ];
+-  executableHaskellDepends = [
+-    base bytestring Cabal-syntax directory filepath
+-    optparse-applicative
+-  ];
+-  doHaddock = false;
+-  description = "Concatenate changelog entries into a single one";
+-  license = lib.licenses.gpl3Plus;
+-  mainProgram = "changelog-d";
+-}
+diff --git a/pkgs/development/misc/haskell/changelog-d/default.nix b/pkgs/development/misc/haskell/changelog-d/default.nix
+new file mode 100644
+index 000000000000..7abc707540ce
+--- /dev/null
++++ b/pkgs/development/misc/haskell/changelog-d/default.nix
+@@ -0,0 +1,30 @@
++{ mkDerivation, base, bytestring, cabal-install-parsers
++, Cabal-syntax, containers, directory, fetchgit, filepath
++, generic-lens-lite, lib, mtl, optparse-applicative, parsec, pretty
++, regex-applicative
++}:
++mkDerivation {
++  pname = "changelog-d";
++  version = "0.1";
++  src = fetchgit {
++    url = "https://codeberg.org/fgaz/changelog-d";
++    sha256 = "0r0gr3bl88am9jivic3i8lfi9l5v1dj7xx4fvw6hhy3wdx7z50z7";
++    rev = "2816ddb78cec8b7fa4462c25028437ebfe3ad314";
++    fetchSubmodules = true;
++  };
++  isLibrary = false;
++  isExecutable = true;
++  libraryHaskellDepends = [
++    base bytestring cabal-install-parsers Cabal-syntax containers
++    directory filepath generic-lens-lite mtl parsec pretty
++    regex-applicative
 +  ];
-+  text = ''
-+    cd pkgs/development/misc/haskell/changelog-d
-+    cabal2nix https://codeberg.org/fgaz/changelog-d >changelog-d.nix
-+  '';
++  executableHaskellDepends = [
++    base bytestring Cabal-syntax directory filepath
++    optparse-applicative
++  ];
++  doHaddock = false;
++  description = "Concatenate changelog entries into a single one";
++  license = lib.licenses.gpl3Plus;
++  mainProgram = "changelog-d";
 +}

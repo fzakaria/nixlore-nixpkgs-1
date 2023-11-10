@@ -1,41 +1,79 @@
-From: "Lurkki14" <Lurkki14@users.noreply.github.com>
+From: "Jussi Kuokkanen" <jussi.kuokkanen@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.hwdata: init at 2.4.1
-Date: Fri, 10 Nov 2023 15:15:19 +0000
-Message-ID: <266684@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.hwdata: init at 2.4.1
+Date: Fri, 10 Nov 2023 15:15:20 +0000
+Message-ID: <266684.patch.f78ce1455e2d@nixpkgs.nixlore.dev>
+In-Reply-To: <266684@nixpkgs.nixlore.dev>
+References: <266684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266684/commits/f78ce1455e2d79a52304f08b5523990ec5190d55
 X-GitHub-Login: Lurkki14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Added https://github.com/xsuchy/python-hwdata, Python library to search hwdata databases
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266684
-base-commit: e94bccefd066ffa046fb1fd213c5ae6cbc88a5b0
+ .../python-modules/hwdata/default.nix         | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/hwdata/default.nix
+
+diff --git a/pkgs/development/python-modules/hwdata/default.nix b/pkgs/development/python-modules/hwdata/default.nix
+new file mode 100644
+index 000000000000..9e73fb610170
+--- /dev/null
++++ b/pkgs/development/python-modules/hwdata/default.nix
+@@ -0,0 +1,40 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pkgs
++, setuptools
++}:
++
++buildPythonPackage rec {
++  pname = "hwdata";
++  version = "2.4.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "xsuchy";
++    repo = "python-hwdata";
++    rev = "python-hwdata-${version}-1";
++    hash = "sha256-hmvxVF9LOkezXnJdbtbEJWhU4uvUJgxQHYeWUoiniF0=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  patchPhase = ''
++    substituteInPlace hwdata.py --replace "/usr/share/hwdata" "${pkgs.hwdata}/share/hwdata"
++  '';
++
++  pythonImportsCheck = [
++    "hwdata"
++  ];
++
++  doCheck = false; # no tests
++
++  meta = with lib; {
++    description = "Python bindings to hwdata";
++    homepage = "https://github.com/xsuchy/python-hwdata";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ lurkki ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 53d451ec6f11..5f12e483d3bd 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5170,6 +5170,8 @@ self: super: with self; {
+ 
+   hvplot = callPackage ../development/python-modules/hvplot { };
+ 
++  hwdata = callPackage ../development/python-modules/hwdata { };
++
+   hwi = callPackage ../development/python-modules/hwi { };
+ 
+   hy = callPackage ../development/python-modules/hy { };

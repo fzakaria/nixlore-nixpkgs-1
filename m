@@ -1,17 +1,26 @@
-From: "KingRocco21" <KingRocco21@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] COSMIC stable 1.8.0
-Date: Sat, 12 Dec 2026 17:57:08 +0000
-Message-ID: <562003.c7656946261@nixpkgs.nixlore.dev>
-In-Reply-To: <562003@nixpkgs.nixlore.dev>
-References: <562003@nixpkgs.nixlore.dev>
+Subject: Known `fetchpatch` and `fetchpatch2` issues
+Date: Fri, 10 Nov 2023 00:32:00 +0000
+Message-ID: <266556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562003#issuecomment-7656946261
-X-GitHub-Login: KingRocco21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266556
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Even if it does have exclusive features, I'm not sure a power daemon focused on one manufacturer's hardware makes sense as a default on NixOS.
+Creating this tracking issue in case a `fetchpatch3` ever gets made. These are notable issues in the `fetchpatch{,2}` normalization:
 
-cosmic-comp does make use of system76-power, as shown [here](https://github.com/pop-os/cosmic-comp/blob/master/src/dbus/power.rs). Since cosmic-comp isn’t hardware-specific, this makes me think that system76-power is actually meant to work an any hardware. You should still report the bug to system76-power though.
+* [x] https://github.com/twaugh/patchutils/issues/22
+  * #32084
+* [x] https://github.com/twaugh/patchutils/issues/59
+* [ ] https://github.com/NixOS/nixpkgs/issues/204320
+* [ ] https://github.com/NixOS/nixpkgs/issues/257446
+
+fixes found in the wild:
+
+* https://github.com/anduril/jetpack-nixos/commit/8bf417eb6c8ebe61de31d1c1049dd8bd03856dec
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/266556

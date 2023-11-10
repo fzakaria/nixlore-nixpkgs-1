@@ -1,27 +1,15 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "sdht0" <sdht0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_dorion:_5.0.1_=E2=86=92_6.7.1;_dorion:_build_fr?= =?utf-8?q?om_source?=
-Date: Fri, 10 Nov 2023 01:48:07 +0000
-Message-ID: <265771.rc1388781451@nixpkgs.nixlore.dev>
-In-Reply-To: <265771.rc1388763940@nixpkgs.nixlore.dev>
-References: <265771@nixpkgs.nixlore.dev> <265771.rc1388763940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] JetBrains Update
+Date: Fri, 10 Nov 2023 02:56:29 +0000
+Message-ID: <265558.c1804998483@nixpkgs.nixlore.dev>
+In-Reply-To: <265558@nixpkgs.nixlore.dev>
+References: <265558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265771#discussion_r1388781451
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265558#issuecomment-1804998483
+X-GitHub-Login: sdht0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/dorion/package.nix b/pkgs/by-name/do/dorion/package.nix
-> @@ -1,65 +1,176 @@
-> [...]
-> -  src = fetchurl {
-> -    url = "https://github.com/SpikeHD/Dorion/releases/download/v${finalAttrs.version }/Dorion_${finalAttrs.version}_amd64.deb";
-> -    hash = "sha256-FghJM34GMt8+4b6jsQQSsfmHIyua/pjRHKNErGyK/kw=";
-> +  src = fetchFromGitHub {
-> +    owner = "SpikeHD";
-> +    repo = pname;
-> +    rev = "08f784baa85bbdc2a0125a6133d85827a8d891dc";
-> +    sha256 = "sha256-6lYnRW1vHmwuNEr2NNgyPtq/m4dQNmBVBquje528IGI=";
-
-fixed that
+RustRover has a new update: https://www.jetbrains.com/rust/nextversion/

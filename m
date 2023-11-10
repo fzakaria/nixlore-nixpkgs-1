@@ -1,57 +1,54 @@
-From: "Alex Jackson" <contact@ajaxbits.com>
+From: "winny-" <winny-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.fly: deprecate provider
-Date: Fri, 10 Nov 2023 01:45:40 +0000
-Message-ID: <266564.patch.5122541875a4@nixpkgs.nixlore.dev>
-In-Reply-To: <266564@nixpkgs.nixlore.dev>
-References: <266564@nixpkgs.nixlore.dev>
+Subject: nix run nixpkgs#kmail fails to launch -- The Email program encountered a fatal error and will terminate now. The error was: Unable to obtain agent type ''.
+Date: Fri, 10 Nov 2023 01:50:08 +0000
+Message-ID: <266565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266564/commits/5122541875a44aba4f767342f45547e8313290b2
-X-GitHub-Login: ajaxbits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266565
+X-GitHub-Login: winny-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fly.io will no longer maintain their terraform provider as of
-10/24/2023 and doesn't recommend using it anymore:
+### Describe the bug
+Testing out kmail - cannot do so because kmail does not appear to pull in necessary runtime dependencies.
 
-https://github.com/fly-apps/terraform-provider-fly/commit/9d4be5a3010aa94ecdff6ee1a1cbf49b804511d0
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Set up NixOS, do not add anything related to akonadi to your system.environmentPackages.
+2. run `nix run nixpkgs#kmail`
+3. Observe this fatal error:
+```
+The Email program encountered a fatal error and will terminate now.
+The error was:
+Unable to obtain agent type ''.
+```
+### Expected behavior
+kmail pulls in necessary dependencies and launches gracefully.
 
-This PR deprecates the provider in nixpkgs.
+### Screenshots
+![image](https://github.com/NixOS/nixpkgs/assets/3893828/d6a2cd91-23c2-413b-8917-767f417523e8)
+
+### Additional context
+See:
+- #102167 (same error message, seems unrelated)
+- https://discourse.nixos.org/t/kde-on-nixos-issues/14871/7 (More perspectives on this bug)
+
+### Notify maintainers
+
+@ttuegel @vandenoever @nyanloutre
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+winston@icarus ~ $ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.55, NixOS, 23.05 (Stoat), 23.05.20230927.e3f57c8`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.5`
+ - nixpkgs: `/nix/store/x87x8b1dfvmzwgapjqphkgw27am77b37-source`
+```
+
 ---
- .../networking/cluster/terraform-providers/default.nix   | 1 +
- .../cluster/terraform-providers/providers.json           | 9 ---------
- 2 files changed, 1 insertion(+), 9 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-index 94bc2827ec9d..b89cc624bd43 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform-providers/default.nix
-@@ -95,6 +95,7 @@ let
-       removed = name: date: throw "the ${name} terraform provider removed from nixpkgs on ${date}";
-     in
-     lib.optionalAttrs config.allowAliases {
-+      fly = archived "fly" "2023/10";
-       ksyun = removed "ksyun" "2023/04";
-     };
- 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index bd7012619b66..9caf5d07ff60 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -425,15 +425,6 @@
-     "spdx": "MPL-2.0",
-     "vendorHash": "sha256-RqYzqKPzb5GcrzHnEDZC7GaBt1zP8g28Wo3WNAe07Ck="
-   },
--  "fly": {
--    "hash": "sha256-9QB2fbggCKcJz8tkSYgq/X8r+MB2M76VCWXgsHARTkU=",
--    "homepage": "https://registry.terraform.io/providers/fly-apps/fly",
--    "owner": "fly-apps",
--    "repo": "terraform-provider-fly",
--    "rev": "v0.0.23",
--    "spdx": "BSD-3-Clause",
--    "vendorHash": "sha256-f+Z6Y2WPxqJoHoCwuK6sgFa8nUnkW/WwrD55dtU0wtM="
--  },
-   "fortios": {
-     "hash": "sha256-RpcKMndbO3wbkHmrINkbsQ+UeFsZrQ7x02dv8ZpFMec=",
-     "homepage": "https://registry.terraform.io/providers/fortinetdev/fortios",
+GitHub: https://github.com/NixOS/nixpkgs/issues/266565

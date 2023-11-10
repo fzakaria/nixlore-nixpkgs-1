@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.evohome-async: 0.4.4 -> 0.4.8
-Date: Fri, 10 Nov 2023 07:18:26 +0000
-Message-ID: <266516.merged.1699600706@nixpkgs.nixlore.dev>
-In-Reply-To: <266516@nixpkgs.nixlore.dev>
-References: <266516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] websecprobe: init at 0.0.10
+Date: Fri, 10 Nov 2023 07:18:52 +0000
+Message-ID: <266152.merged.1699600732@nixpkgs.nixlore.dev>
+In-Reply-To: <266152@nixpkgs.nixlore.dev>
+References: <266152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266152
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4bd85036ef7430e96d055e62c25c44965fb4875d.
+Merged into master as efd04c5e02271dd91bacc97bafb22b64b85082a7.

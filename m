@@ -1,12 +1,12 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] monaspace: init at v1.000
-Date: Fri, 10 Nov 2023 02:51:48 +0000
-Message-ID: <266552.rc1388815152@nixpkgs.nixlore.dev>
+Date: Fri, 10 Nov 2023 02:53:04 +0000
+Message-ID: <266552.rc1388815750@nixpkgs.nixlore.dev>
 In-Reply-To: <266552.patch.53512ccb2ea1@nixpkgs.nixlore.dev>
 References: <266552@nixpkgs.nixlore.dev> <266552.patch.53512ccb2ea1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266552#discussion_r1388815152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266552#discussion_r1388815750
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,16 +16,16 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,39 @@
 > [...]
 > +
-> +  src = fetchzip {
-> +    url = "https://github.com/githubnext/monaspace/releases/download/v${version}/monaspace-v${version}.zip";
-> +    hash = "sha256-H8NOS+pVkrY9DofuJhPR2OlzkF4fMdmP2zfDBfrk83A=";
-> +    stripRoot = false;
-> +  };
-> +
-> +  outputs = [ "out" "otf" "variable" ];
+> +  meta = with lib; {
+> +    description = "Monaspace";
+> +    longDescription = "An innovative superfamily of fonts for code.";
+> +    homepage = "https://monaspace.githubnext.com/";
+> +    license = licenses.ofl;
+> +    platforms = platforms.all;
+> +    maintainers = [];
+
+If you are not interested in keeping this package, I  can adopt it.
 
 ```suggestion
-  outputs = [ "out" "variable" ];
+    maintainers = with  maintainers; [ AndersonTorres ];
 ```
-
-There is no sense on duplicate the files.

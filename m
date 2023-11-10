@@ -1,103 +1,149 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.ghostscript: init at 0.7
-Date: Fri, 10 Nov 2023 16:21:20 +0000
-Message-ID: <266696.patch.e96458ad97d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python311Packages.camelot: enable tests and fix runtime error
+Date: Fri, 10 Nov 2023 16:21:21 +0000
+Message-ID: <266696.patch.37c1b864ba24@nixpkgs.nixlore.dev>
 In-Reply-To: <266696@nixpkgs.nixlore.dev>
 References: <266696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266696/commits/e96458ad97d7e15946be354e4f069b34e8a98ed2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266696/commits/37c1b864ba24341bfe046fedb056c40f93beba69
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ghostscript/default.nix    | 64 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 66 insertions(+)
- create mode 100644 pkgs/development/python-modules/ghostscript/default.nix
+ .../python-modules/camelot/default.nix        | 97 +++++++++++++++----
+ 1 file changed, 80 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ghostscript/default.nix b/pkgs/development/python-modules/ghostscript/default.nix
-new file mode 100644
-index 000000000000..86f965676659
---- /dev/null
-+++ b/pkgs/development/python-modules/ghostscript/default.nix
-@@ -0,0 +1,64 @@
-+{ lib
-+, stdenv
-+, buildPythonPackage
-+, fetchFromGitLab
-+, ghostscript_headless
+diff --git a/pkgs/development/python-modules/camelot/default.nix b/pkgs/development/python-modules/camelot/default.nix
+index 392bdf9a7ec8..4ee06a6421a8 100644
+--- a/pkgs/development/python-modules/camelot/default.nix
++++ b/pkgs/development/python-modules/camelot/default.nix
+@@ -1,19 +1,23 @@
+ { lib
+-, stdenv
+ , buildPythonPackage
+-, chardet
+-, openpyxl
+-, charset-normalizer
+-, fetchPypi
++, fetchFromGitHub
+ , fetchpatch
+ , pythonOlder
+-, pandas
+-, tabulate
 +, setuptools
-+, wheel
++, chardet
+ , click
++, numpy
++, openpyxl
++, pandas
+ , pdfminer-six
+ , pypdf
++, tabulate
++, ghostscript
++, matplotlib
+ , opencv4
+-, setuptools
++, pytest-mpl
++, pytest-xdist
 +, pytestCheckHook
-+}:
+ }:
+ 
+ buildPythonPackage rec {
+@@ -23,26 +27,85 @@ buildPythonPackage rec {
+ 
+   disabled = pythonOlder "3.7";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-l6fZBtaF5AWaSlSaY646UfCrcqPIJlV/hEPGWhGB3+Y=";
++  src = fetchFromGitHub {
++    owner = "camelot-dev";
++    repo = "camelot";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-vR/oX3t2npPTrd7RM1GiZwryp88dlJ0fzSgPS36/QXw=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "pandas_2-compatibility.patch";
++      url = "https://github.com/camelot-dev/camelot/commit/44b4e6846ffda916b288d81f4e700dbb9e0e9ca9.patch";
++      hash = "sha256-voHUXgdGbGfnUsfKPfG2tXedljrZwVk4ru9yuyXIZK8=";
++    })
++  ];
 +
-+buildPythonPackage rec {
-+  pname = "ghostscript";
-+  version = "0.7";
-+  pyproject = true;
-+
-+  src = fetchFromGitLab {
-+    owner = "pdftools";
-+    repo = "python-ghostscript";
-+    rev = "v${version}";
-+    hash = "sha256-yBJuAnLK/4YDU9PBsSWPQay4pDws3bP+3rCplysq41w=";
-+  };
-+
-+  # AttributeError: module 'ghostscript' has no attribute '__version__'
++  # the exception is thrown because ctypes.util.find_library() is used to find the ghostscript,
++  # but we don't need that exception
 +  postPatch = ''
-+    substituteInPlace setup.cfg \
-+      --replace "attr:ghostscript.__version__" ${version}
-+    substituteInPlace ghostscript/_gsprint.py \
-+      --replace 'cdll.LoadLibrary("libgs.so")' "cdll.LoadLibrary('${ghostscript_headless}/lib/libgs${stdenv.hostPlatform.extensions.sharedLibrary}')"
++    substituteInPlace camelot/backends/ghostscript_backend.py \
++      --replace "if not self.installed():" "if False:"
 +  '';
 +
-+  nativeBuildInputs = [
-+    setuptools
-+    wheel
-+  ];
+   nativeBuildInputs = [ setuptools ];
+ 
+   propagatedBuildInputs = [
+-    charset-normalizer
+     chardet
+-    pandas
+-    tabulate
+     click
+-    pdfminer-six
++    numpy
+     openpyxl
++    pandas
++    pdfminer-six
+     pypdf
+-    opencv4
++    tabulate
++    # it is an optional-dependencies, but necessary for minimal usage
++  ] ++ passthru.optional-dependencies.base;
 +
-+  buildInputs = [
-+    ghostscript_headless
-+  ];
++  passthru.optional-dependencies = {
++    all = passthru.optional-dependencies.base ++ passthru.optional-dependencies.plot;
++    base = [
++      ghostscript
++      opencv4
++      # it is very wired to deal with a vendor poppler
++      # also, it is an alternative backend to ghostscript, so there is no significant problem without it
++      # pdftopng
++    ];
++    plot = [
++      matplotlib
++    ];
++  };
 +
 +  nativeCheckInputs = [
++    pytest-mpl
++    pytest-xdist
 +    pytestCheckHook
-+  ];
+   ];
+ 
+-  doCheck = false;
++  preCheck = ''
++    substituteInPlace setup.cfg \
++      --replace "--cov-config .coveragerc --cov-report term --cov-report xml --cov=camelot" ""
++  '';
 +
 +  disabledTests = [
-+    # flaky test that fails because 2 or 3 pixels cannot be reproduced
-+    "test_simple"
-+    "test_unicode_arguments"
-+    "test_run_string"
-+    "test_stdin"
-+    "test_run_string"
-+    "test_simple"
-+    "test_stdin"
++    # touch the network
++    "test_pages_poppler"
++    "test_repr_poppler"
++    "test_url_poppler"
++    "test_pages_ghostscript"
++    "test_url_ghostscript"
++
++    # require pdftopng
++    "test_grid_plot_poppler"
++    "test_lattice_contour_plot_poppler"
++    "test_joint_plot_poppler"
++    "test_line_plot_poppler"
++
++    # flaky tests that fail because of noise in the image
++    "test_joint_plot_ghostscript"
++    "test_lattice_contour_plot_ghostscript"
 +  ];
-+
-+  pythonImportsCheck = [ "ghostscript" ];
-+
-+  meta = with lib; {
-+    description = "Interface to the Ghostscript C-API";
-+    homepage = "https://gitlab.com/pdftools/python-ghostscript";
-+    changelog = "https://gitlab.com/pdftools/python-ghostscript/-/blob/${src.rev}/CHANGES.txt";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ natsukium ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 54f155f47c95..321eb4b8d3b9 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4435,6 +4435,8 @@ self: super: with self; {
  
-   ghdiff = callPackage ../development/python-modules/ghdiff { };
- 
-+  ghostscript = callPackage ../development/python-modules/ghostscript { };
-+
-   ghp-import = callPackage ../development/python-modules/ghp-import { };
- 
-   ghrepo-stats = callPackage ../development/python-modules/ghrepo-stats { };
+   pythonImportsCheck = [
+     "camelot"

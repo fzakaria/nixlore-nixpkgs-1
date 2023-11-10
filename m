@@ -1,44 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] python311Packages.python-songpal: 0.15.2 -> 0.16
-Date: Fri, 10 Nov 2023 11:57:13 +0000
-Message-ID: <266653.patch.be623fc648f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] python311Packages.pyduotecno: 2023.11.0 -> 2023.11.1
+Date: Fri, 10 Nov 2023 11:57:14 +0000
+Message-ID: <266653.patch.80ee4a1b8974@nixpkgs.nixlore.dev>
 In-Reply-To: <266653@nixpkgs.nixlore.dev>
 References: <266653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266653/commits/be623fc648f299b1062a66bec47e45840e19ff2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266653/commits/80ee4a1b8974bac8730ef36a41d8cfa3e2df9c85
 X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/rytilahti/python-songpal/releases/tag/release%2F0.16
----
- pkgs/development/python-modules/python-songpal/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/Cereal2nd/pyDuotecno/compare/refs/tags/2023.11.0...2023.11.1
 
-diff --git a/pkgs/development/python-modules/python-songpal/default.nix b/pkgs/development/python-modules/python-songpal/default.nix
-index 44deb68dc6d9..3f73bf1e5a94 100644
---- a/pkgs/development/python-modules/python-songpal/default.nix
-+++ b/pkgs/development/python-modules/python-songpal/default.nix
-@@ -12,17 +12,17 @@
+Changelog: https://github.com/Cereal2nd/pyDuotecno/releases/tag/2023.11.1
+---
+ pkgs/development/python-modules/pyduotecno/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyduotecno/default.nix b/pkgs/development/python-modules/pyduotecno/default.nix
+index 365490a224c5..237570b0e9ca 100644
+--- a/pkgs/development/python-modules/pyduotecno/default.nix
++++ b/pkgs/development/python-modules/pyduotecno/default.nix
+@@ -8,7 +8,7 @@
  
  buildPythonPackage rec {
-   pname = "python-songpal";
--  version = "0.15.2";
-+  version = "0.16";
- 
+   pname = "pyduotecno";
+-  version = "2023.11.0";
++  version = "2023.11.1";
    format = "pyproject";
  
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "rytilahti";
-     repo = "python-songpal";
-     rev = "refs/tags/release/${version}";
--    hash = "sha256-bAlMOxX4rx4URk+xvlte7l005i3H0VDaH67AWMdhTeY=";
-+    hash = "sha256-wHyq63RG0lhzG33ssWyvzLjc7s1OqquXMN26N2MBHU8=";
+   disabled = pythonOlder "3.9";
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "Cereal2nd";
+     repo = "pyDuotecno";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-XtNaghYVoE28Dp6YY92SNy0Zw2BxZLYX83EzUSvx/HM=";
++    hash = "sha256-gLP5N07msjuQeeyjbCvZK4TrVyZKUCSSKsjNY5Pa9gQ=";
    };
  
    nativeBuildInputs = [

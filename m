@@ -1,42 +1,41 @@
-From: "Philipp Arras" <c@philipp-arras.de>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] python3Packages.ducc0: 0.31.0 -> 0.32.0
-Date: Fri, 10 Nov 2023 11:57:49 +0000
-Message-ID: <266653.patch.34c35360ffdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] python311Packages.dask-awkward: 2023.10.1 -> 2023.11.0
+Date: Fri, 10 Nov 2023 11:57:50 +0000
+Message-ID: <266653.patch.1beba82fba33@nixpkgs.nixlore.dev>
 In-Reply-To: <266653@nixpkgs.nixlore.dev>
 References: <266653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266653/commits/34c35360ffdf0f73e11eef4c8326b9f77f7e1448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266653/commits/1beba82fba331fa581a68ecb2434cbf6217fcdcc
 X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/dask-contrib/dask-awkward/releases/tag/2023.11.0
 ---
- pkgs/development/python-modules/ducc0/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/dask-awkward/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ducc0/default.nix b/pkgs/development/python-modules/ducc0/default.nix
-index 14289caae466..f75d32688738 100644
---- a/pkgs/development/python-modules/ducc0/default.nix
-+++ b/pkgs/development/python-modules/ducc0/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/development/python-modules/dask-awkward/default.nix b/pkgs/development/python-modules/dask-awkward/default.nix
+index bcc274b7771c..706bad871469 100644
+--- a/pkgs/development/python-modules/dask-awkward/default.nix
++++ b/pkgs/development/python-modules/dask-awkward/default.nix
+@@ -13,7 +13,7 @@
  
  buildPythonPackage rec {
-   pname = "ducc0";
--  version = "0.31.0";
-+  version = "0.32.0";
+   pname = "dask-awkward";
+-  version = "2023.10.1";
++  version = "2023.11.0";
+   pyproject = true;
  
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.mpcdf.mpg.de";
-     owner = "mtr";
-     repo = "ducc";
-     rev = "ducc0_${lib.replaceStrings ["."] ["_"] version}";
--    hash = "sha256-4aNIq5RNo1Qqiqr2wjYB/FXKyvbARsRF1yW1ZzZlAOo=";
-+    hash = "sha256-D+Gt5RrzljZQHBijaPuCuNsK08VxxJoWhqxSDu4bjH0=";
+   disabled = pythonOlder "3.8";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "dask-contrib";
+     repo = "dask-awkward";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-ov5vE9O+dq0ByfSMluQl7NN0vZAcvvBX27iwoYSruSs=";
++    hash = "sha256-oOIXqKwKjF6wCgRNRJ2EZn4F7sMqUKDSNQuGUpvL7sA=";
    };
  
-   buildInputs = [ pybind11 ];
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;

@@ -1,48 +1,30 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] haskellPackages.releaser + other fixups
-Date: Fri, 10 Nov 2023 17:49:44 +0000
-Message-ID: <266708@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] haskellPackages.releaser: Unmark broken
+Date: Fri, 10 Nov 2023 17:49:45 +0000
+Message-ID: <266708.patch.8b0f2aefa002@nixpkgs.nixlore.dev>
+In-Reply-To: <266708@nixpkgs.nixlore.dev>
+References: <266708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266708/commits/8b0f2aefa0021a9cce077b15e060ceb67c8d984a
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- I've fixed `releaser`
-- A bunch of version renames. Are these ok?
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-     - `releaser`
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Context
-
-- Set up to merge into #266650
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266708
-base-commit: 136a1508497656863215563ec4b53ea42b978f3f
+ .../haskell-modules/configuration-hackage2nix/broken.yaml        | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 5723167b408d..ebf411e27784 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -4627,7 +4627,6 @@ broken-packages:
+   - reify # failure in job https://hydra.nixos.org/build/233247509 at 2023-09-02
+   - relacion # failure in job https://hydra.nixos.org/build/233241624 at 2023-09-02
+   - relation # failure in job https://hydra.nixos.org/build/233244581 at 2023-09-02
+-  - releaser # failure in job https://hydra.nixos.org/build/233239420 at 2023-09-02
+   - relevant-time # failure in job https://hydra.nixos.org/build/233190794 at 2023-09-02
+   - reload # failure in job https://hydra.nixos.org/build/233212925 at 2023-09-02
+   - remark # failure in job https://hydra.nixos.org/build/233240981 at 2023-09-02

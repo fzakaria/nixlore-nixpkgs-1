@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] exiv2: 0.28.0 -> 0.28.1
-Date: Fri, 10 Nov 2023 00:56:04 +0000
-Message-ID: <266341.c1804908368@nixpkgs.nixlore.dev>
-In-Reply-To: <266341@nixpkgs.nixlore.dev>
-References: <266341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/modules/services/web-apps/miniflux: fix permissions for PostgreSQL 15
+Date: Fri, 10 Nov 2023 01:06:06 +0000
+Message-ID: <266511.c1804916160@nixpkgs.nixlore.dev>
+In-Reply-To: <266511@nixpkgs.nixlore.dev>
+References: <266511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266341#issuecomment-1804908368
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266511#issuecomment-1804916160
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build digikam
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/unable-to-add-zhf-fixes-pr-label/35263/1

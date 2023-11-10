@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ff2mpv-go: init at 1.0.1
-Date: Fri, 10 Nov 2023 12:59:12 +0000
-Message-ID: <266098.c1805687794@nixpkgs.nixlore.dev>
-In-Reply-To: <266098@nixpkgs.nixlore.dev>
-References: <266098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drone-scp: init at 1.6.11
+Date: Fri, 10 Nov 2023 12:59:13 +0000
+Message-ID: <266097.c1805687819@nixpkgs.nixlore.dev>
+In-Reply-To: <266097@nixpkgs.nixlore.dev>
+References: <266097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266098#issuecomment-1805687794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266097#issuecomment-1805687819
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

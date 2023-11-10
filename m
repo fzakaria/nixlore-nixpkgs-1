@@ -1,15 +1,17 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plausible, nixos/plausible: Add `listenAddress` option
-Date: Fri, 10 Nov 2023 16:59:39 +0000
-Message-ID: <266702.c1806087427@nixpkgs.nixlore.dev>
-In-Reply-To: <266702@nixpkgs.nixlore.dev>
-References: <266702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whois: 5.5.19 -> 5.5.20
+Date: Fri, 10 Nov 2023 17:08:27 +0000
+Message-ID: <266686.r1725215951@nixpkgs.nixlore.dev>
+In-Reply-To: <266686@nixpkgs.nixlore.dev>
+References: <266686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266702#issuecomment-1806087427
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266686#pullrequestreview-1725215951
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @azahi @Tom-Hubrecht from https://github.com/NixOS/nixpkgs/pull/130297#issuecomment-1806005444
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

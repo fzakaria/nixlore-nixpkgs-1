@@ -1,51 +1,42 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libopenshot: fix build on Darwin
-Date: Fri, 10 Nov 2023 14:26:29 +0000
-Message-ID: <266679.patch.38a5be67ea98@nixpkgs.nixlore.dev>
-In-Reply-To: <266679@nixpkgs.nixlore.dev>
-References: <266679@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] monaspace: init at 1.000
+Date: Fri, 10 Nov 2023 14:37:20 +0000
+Message-ID: <266680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266679/commits/38a5be67ea98e5e7d1a5466a9ed476e18a855b50
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266680
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Make sure it includes MagickCore when linking libopenshot.dylib, or it
-will fail with missing symbols. Use the 11.0 SDK to build.
----
- pkgs/applications/video/openshot-qt/libopenshot.nix | 4 ++++
- pkgs/top-level/qt5-packages.nix                     | 4 +++-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/applications/video/openshot-qt/libopenshot.nix b/pkgs/applications/video/openshot-qt/libopenshot.nix
-index 8335e01e2db3..38366782f3be 100644
---- a/pkgs/applications/video/openshot-qt/libopenshot.nix
-+++ b/pkgs/applications/video/openshot-qt/libopenshot.nix
-@@ -31,6 +31,10 @@ stdenv.mkDerivation rec {
- 
-   postPatch = ''
-     sed -i 's/{UNITTEST++_INCLUDE_DIR}/ENV{UNITTEST++_INCLUDE_DIR}/g' tests/CMakeLists.txt
-+  '' + lib.optionalString stdenv.isDarwin ''
-+    # Darwin requires both Magick++ and MagickCore or it will fail to link.
-+    substituteInPlace src/CMakeLists.txt \
-+      --replace 'target_link_libraries(openshot PUBLIC ImageMagick::Magick++)' 'target_link_libraries(openshot PUBLIC ImageMagick::Magick++ ImageMagick::MagickCore)'
-   '';
- 
-   nativeBuildInputs = lib.optionals stdenv.isLinux [
-diff --git a/pkgs/top-level/qt5-packages.nix b/pkgs/top-level/qt5-packages.nix
-index 2de212792e5d..93b9c23bc35b 100644
---- a/pkgs/top-level/qt5-packages.nix
-+++ b/pkgs/top-level/qt5-packages.nix
-@@ -128,7 +128,9 @@ in (kdeFrameworks // plasmaMobileGear // plasma5 // plasma5.thirdParty // kdeGea
- 
-   liblastfm = callPackage ../development/libraries/liblastfm { };
- 
--  libopenshot = callPackage ../applications/video/openshot-qt/libopenshot.nix { };
-+  libopenshot = callPackage ../applications/video/openshot-qt/libopenshot.nix {
-+    stdenv = if pkgs.stdenv.isDarwin then pkgs.overrideSDK pkgs.stdenv "11.0" else pkgs.stdenv;
-+  };
- 
-   packagekit-qt = callPackage ../tools/package-management/packagekit/qt.nix { };
- 
+Closes #266552
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266680
+base-commit: 83e0b3df363cc128508b5bf5437936dfb9cd7ff4

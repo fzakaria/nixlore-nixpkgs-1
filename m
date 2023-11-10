@@ -1,132 +1,41 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] treewide: replace ghostscript in pythonmodules with headless
-Date: Fri, 10 Nov 2023 16:21:22 +0000
-Message-ID: <266696.patch.3615754b6e17@nixpkgs.nixlore.dev>
-In-Reply-To: <266696@nixpkgs.nixlore.dev>
-References: <266696@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xdg-desktop-portal-cosmic: init at unstable-2023-12-07
+Date: Fri, 10 Nov 2023 16:22:47 +0000
+Message-ID: <266697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266696/commits/3615754b6e17c8411da3fa5412b61153c8aa63ac
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266697
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/img2pdf/default.nix    | 4 ++--
- pkgs/development/python-modules/ocrmypdf/default.nix   | 4 ++--
- pkgs/development/python-modules/pydyf/default.nix      | 4 ++--
- pkgs/development/python-modules/pygmt/default.nix      | 4 ++--
- pkgs/development/python-modules/weasyprint/default.nix | 4 ++--
- 5 files changed, 10 insertions(+), 10 deletions(-)
+## Description of changes
+Add xd directory & init xdg-desktop-portal-cosmic
 
-diff --git a/pkgs/development/python-modules/img2pdf/default.nix b/pkgs/development/python-modules/img2pdf/default.nix
-index a94681ada0f1..375d672bafff 100644
---- a/pkgs/development/python-modules/img2pdf/default.nix
-+++ b/pkgs/development/python-modules/img2pdf/default.nix
-@@ -10,7 +10,7 @@
- , pillow
- , stdenv
- , exiftool
--, ghostscript
-+, ghostscript_headless
- , imagemagick
- , mupdf
- , netpbm
-@@ -68,7 +68,7 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
-     exiftool
--    ghostscript
-+    ghostscript_headless
-     imagemagick
-     mupdf
-     netpbm
-diff --git a/pkgs/development/python-modules/ocrmypdf/default.nix b/pkgs/development/python-modules/ocrmypdf/default.nix
-index 05b71d2b4520..c66d611b49fe 100644
---- a/pkgs/development/python-modules/ocrmypdf/default.nix
-+++ b/pkgs/development/python-modules/ocrmypdf/default.nix
-@@ -2,7 +2,7 @@
- , buildPythonPackage
- , deprecation
- , fetchFromGitHub
--, ghostscript
-+, ghostscript_headless
- , hypothesis
- , img2pdf
- , importlib-resources
-@@ -55,7 +55,7 @@ buildPythonPackage rec {
-   patches = [
-     (substituteAll {
-       src = ./paths.patch;
--      gs = lib.getExe ghostscript;
-+      gs = lib.getExe ghostscript_headless;
-       jbig2 = lib.getExe jbig2enc;
-       pngquant = lib.getExe pngquant;
-       tesseract = lib.getExe tesseract;
-diff --git a/pkgs/development/python-modules/pydyf/default.nix b/pkgs/development/python-modules/pydyf/default.nix
-index 0cf3c5677cdc..dbdc01a70f83 100644
---- a/pkgs/development/python-modules/pydyf/default.nix
-+++ b/pkgs/development/python-modules/pydyf/default.nix
-@@ -2,7 +2,7 @@
- , buildPythonPackage
- , fetchPypi
- , flit-core
--, ghostscript
-+, ghostscript_headless
- , pillow
- , pytestCheckHook
- , pythonOlder
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-   ];
- 
-   nativeCheckInputs = [
--    ghostscript
-+    ghostscript_headless
-     pillow
-     pytestCheckHook
-   ];
-diff --git a/pkgs/development/python-modules/pygmt/default.nix b/pkgs/development/python-modules/pygmt/default.nix
-index 31b9fdd7c3a1..bf311550ce4e 100644
---- a/pkgs/development/python-modules/pygmt/default.nix
-+++ b/pkgs/development/python-modules/pygmt/default.nix
-@@ -12,7 +12,7 @@
- , xarray
- , pytest-mpl
- , ipython
--, ghostscript
-+, ghostscript_headless
- , pytestCheckHook
- }:
- 
-@@ -50,7 +50,7 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     pytestCheckHook
-     pytest-mpl
--    ghostscript
-+    ghostscript_headless
-     ipython
-   ];
- 
-diff --git a/pkgs/development/python-modules/weasyprint/default.nix b/pkgs/development/python-modules/weasyprint/default.nix
-index d5fc26be9c68..4978d2e6b3b3 100644
---- a/pkgs/development/python-modules/weasyprint/default.nix
-+++ b/pkgs/development/python-modules/weasyprint/default.nix
-@@ -8,7 +8,7 @@
- , flit-core
- , fontconfig
- , fonttools
--, ghostscript
-+, ghostscript_headless
- , glib
- , harfbuzz
- , html5lib
-@@ -64,7 +64,7 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
-     pytestCheckHook
--    ghostscript
-+    ghostscript_headless
-   ];
- 
-   disabledTests = [
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266697
+base-commit: f63903a90faf6cce169eb2bcc93fb45c457b1d31

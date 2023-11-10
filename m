@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "iFreilicht" <iFreilicht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omniorb: 4.3.0 -> 4.3.1
-Date: Fri, 10 Nov 2023 09:05:25 +0000
-Message-ID: <265557.merged.1699607125@nixpkgs.nixlore.dev>
-In-Reply-To: <265557@nixpkgs.nixlore.dev>
-References: <265557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] persepolis: ZHF: fix build and runtime errors on darwin
+Date: Fri, 10 Nov 2023 09:13:07 +0000
+Message-ID: <266050.rc1389117739@nixpkgs.nixlore.dev>
+In-Reply-To: <266050.rc1388350717@nixpkgs.nixlore.dev>
+References: <266050@nixpkgs.nixlore.dev> <266050.rc1388350717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265557
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266050#discussion_r1389117739
+X-GitHub-Login: iFreilicht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a76a2900dbdbe090ac7e993494f6e0a1d95e2c8d.
+> diff --git a/pkgs/tools/networking/persepolis/0003-Search-PATH-for-aria2c-on-darwin.patch b/pkgs/tools/networking/persepolis/0003-Search-PATH-for-aria2c-on-darwin.patch
+
+Indeed, I linked that same PR in the comments already. But good point, I added a note with the currently latest commit date on master, so it's easy to determine in the future if maintenance has been picked up again.

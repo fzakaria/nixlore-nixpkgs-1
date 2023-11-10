@@ -1,42 +1,55 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] webmacs: use GCC instead of clang
-Date: Fri, 10 Nov 2023 13:50:55 +0000
-Message-ID: <266668@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] webmacs: use GCC instead of clang
+Date: Fri, 10 Nov 2023 13:50:56 +0000
+Message-ID: <266668.patch.f29fed8f5c76@nixpkgs.nixlore.dev>
+In-Reply-To: <266668@nixpkgs.nixlore.dev>
+References: <266668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266668/commits/f29fed8f5c765fbf3fc62d958a336496d72ea484
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-clang fails to build webmacs due to numerous errors relating to its use of the C++ standard library.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+clang fails to build webmacs due to numerous errors relating to its use
+of the C++ standard library.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266668
-base-commit: bc8214427e83b3b96a3320510c2c839c6a27f2fa
+ pkgs/applications/networking/browsers/webmacs/default.nix | 3 +++
+ pkgs/top-level/all-packages.nix                           | 4 +++-
+ 2 files changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/browsers/webmacs/default.nix b/pkgs/applications/networking/browsers/webmacs/default.nix
+index de3c1cfdcdba..2f63670128bb 100644
+--- a/pkgs/applications/networking/browsers/webmacs/default.nix
++++ b/pkgs/applications/networking/browsers/webmacs/default.nix
+@@ -1,4 +1,5 @@
+ { lib
++, stdenv
+ , mkDerivationWith
+ , fetchFromGitHub
+ , python3Packages
+@@ -6,6 +7,8 @@
+ }:
+ 
+ mkDerivationWith python3Packages.buildPythonApplication rec {
++  inherit stdenv;
++
+   pname = "webmacs";
+   version = "0.8";
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6e9cc272b445..1f53eeb9e2dd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -36439,7 +36439,9 @@ with pkgs;
+ 
+   webex = callPackage ../applications/networking/instant-messengers/webex { };
+ 
+-  webmacs = libsForQt5.callPackage ../applications/networking/browsers/webmacs { };
++  webmacs = libsForQt5.callPackage ../applications/networking/browsers/webmacs {
++    stdenv = if stdenv.cc.isClang then gccStdenv else stdenv;
++  };
+ 
+   websploit = python3Packages.callPackage ../tools/security/websploit { };
+ 

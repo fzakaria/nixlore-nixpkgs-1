@@ -1,12 +1,12 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spice-gtk: fix sound (gstreamer plugins)
-Date: Fri, 10 Nov 2023 16:54:44 +0000
-Message-ID: <266692.r1725191898@nixpkgs.nixlore.dev>
-In-Reply-To: <266692@nixpkgs.nixlore.dev>
-References: <266692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stress-ng: 0.17.00 -> 0.17.01
+Date: Fri, 10 Nov 2023 16:56:40 +0000
+Message-ID: <266672.r1725194913@nixpkgs.nixlore.dev>
+In-Reply-To: <266672@nixpkgs.nixlore.dev>
+References: <266672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266692#pullrequestreview-1725191898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266672#pullrequestreview-1725194913
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

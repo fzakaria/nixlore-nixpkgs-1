@@ -1,44 +1,91 @@
-From: "nbdd0121" <nbdd0121@users.noreply.github.com>
+From: "Gary Guo" <gary@garyguo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tpm2-pkcs11: 1.8.0 -> 1.9.0
-Date: Fri, 10 Nov 2023 02:23:43 +0000
-Message-ID: <266568@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tpm2-pkcs11: 1.8.0 -> 1.9.0
+Date: Fri, 10 Nov 2023 02:23:44 +0000
+Message-ID: <266568.patch.6037b4dfcf67@nixpkgs.nixlore.dev>
+In-Reply-To: <266568@nixpkgs.nixlore.dev>
+References: <266568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266568/commits/6037b4dfcf67d28147edf5f7554131ef24313f2c
 X-GitHub-Login: nbdd0121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Upgrade tpm2-pkcs11 from 1.8 to 1.9
-  - Changelog: https://github.com/tpm2-software/tpm2-pkcs11/releases/tag/1.9.0
-- Add an overridable option to disable fapi support.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266568
-base-commit: 7c19f30a07d07d3fceaa2f6fced02c42c43563a8
+ .../tpm2-pkcs11/0001-configure-ac-version.patch     | 13 -------------
+ pkgs/misc/tpm2-pkcs11/default.nix                   | 11 ++++-------
+ pkgs/misc/tpm2-pkcs11/version.patch                 | 10 ++++++++++
+ 3 files changed, 14 insertions(+), 20 deletions(-)
+ delete mode 100644 pkgs/misc/tpm2-pkcs11/0001-configure-ac-version.patch
+ create mode 100644 pkgs/misc/tpm2-pkcs11/version.patch
+
+diff --git a/pkgs/misc/tpm2-pkcs11/0001-configure-ac-version.patch b/pkgs/misc/tpm2-pkcs11/0001-configure-ac-version.patch
+deleted file mode 100644
+index fa2575cb938a..000000000000
+--- a/pkgs/misc/tpm2-pkcs11/0001-configure-ac-version.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/configure.ac b/configure.ac
+-index e861e42..018c19c 100644
+---- a/configure.ac
+-+++ b/configure.ac
+-@@ -26,7 +26,7 @@
+- #;**********************************************************************;
+- 
+- AC_INIT([tpm2-pkcs11],
+--  [m4_esyscmd_s([git describe --tags --always --dirty])],
+-+  [git-@VERSION@],
+-   [https://github.com/tpm2-software/tpm2-pkcs11/issues],
+-   [],
+-   [https://github.com/tpm2-software/tpm2-pkcs11])
+diff --git a/pkgs/misc/tpm2-pkcs11/default.nix b/pkgs/misc/tpm2-pkcs11/default.nix
+index dd0cf011b158..faf2bdd5570c 100644
+--- a/pkgs/misc/tpm2-pkcs11/default.nix
++++ b/pkgs/misc/tpm2-pkcs11/default.nix
+@@ -6,25 +6,22 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "tpm2-pkcs11";
+-  version = "1.8.0";
++  version = "1.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "tpm2-software";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-f5wi0nIM071yaQCwPkY1agKc7OEQa/IxHJc4V2i0Q9I=";
++    sha256 = "sha256-SoHtgZRIYNJg4/w1MIocZAM26mkrM+UOQ+RKCh6nwCk=";
+   };
+ 
+-  patches = lib.singleton (
+-    substituteAll {
+-      src = ./0001-configure-ac-version.patch;
+-      VERSION = version;
+-    });
++  patches = [ ./version.patch ];
+ 
+   # The preConfigure phase doesn't seem to be working here
+   # ./bootstrap MUST be executed as the first step, before all
+   # of the autoreconfHook stuff
+   postPatch = ''
++    echo ${version} > VERSION
+     ./bootstrap
+   '';
+ 
+diff --git a/pkgs/misc/tpm2-pkcs11/version.patch b/pkgs/misc/tpm2-pkcs11/version.patch
+new file mode 100644
+index 000000000000..297a7bd53736
+--- /dev/null
++++ b/pkgs/misc/tpm2-pkcs11/version.patch
+@@ -0,0 +1,10 @@
++--- a/bootstrap
+++++ b/bootstrap
++@@ -4,7 +4,6 @@
++ 
++ # Generate a VERSION file that is included in the dist tarball to avoid needed git
++ # when calling autoreconf in a release tarball.
++-git describe --tags --always --dirty > VERSION
++ 
++ # generate list of source files for use in Makefile.am
++ # if you add new source files, you must run ./bootstrap again

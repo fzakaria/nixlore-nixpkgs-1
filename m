@@ -1,15 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvirt: 9.7.0 -> 9.9.0
-Date: Fri, 10 Nov 2023 14:00:18 +0000
-Message-ID: <266494.c1805779918@nixpkgs.nixlore.dev>
-In-Reply-To: <266494@nixpkgs.nixlore.dev>
-References: <266494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Zhf/mark broken packages
+Date: Fri, 10 Nov 2023 14:01:36 +0000
+Message-ID: <266535.c1805781743@nixpkgs.nixlore.dev>
+In-Reply-To: <266535@nixpkgs.nixlore.dev>
+References: <266535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266494#issuecomment-1805779918
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266535#issuecomment-1805781743
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`multipass` and `collectd` have already been failing before these changes.
+i've updated the broken flake for snapraid

@@ -1,56 +1,54 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] zellij: 0.38.2 -> 0.39.0
-Date: Fri, 10 Nov 2023 11:57:34 +0000
-Message-ID: <266653.patch.8b7214bdde71@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] summoning-pixel-dungeon: 1.2.5 -> 1.2.5a
+Date: Fri, 10 Nov 2023 11:57:35 +0000
+Message-ID: <266653.patch.d95475367dcd@nixpkgs.nixlore.dev>
 In-Reply-To: <266653@nixpkgs.nixlore.dev>
 References: <266653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266653/commits/8b7214bdde717266d1757d9efebd476eb5db3e9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266653/commits/d95475367dcdd866d314776390b8a59f45ed3676
 X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/zellij-org/zellij/releases/tag/v0.39.0
 ---
- pkgs/tools/misc/zellij/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ .../games/shattered-pixel-dungeon/disable-git-version.patch | 2 +-
+ .../shattered-pixel-dungeon/summoning-pixel-dungeon.nix     | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/misc/zellij/default.nix b/pkgs/tools/misc/zellij/default.nix
-index 670ad866dff8..6274dae69489 100644
---- a/pkgs/tools/misc/zellij/default.nix
-+++ b/pkgs/tools/misc/zellij/default.nix
-@@ -3,6 +3,7 @@
- , rustPlatform
- , stdenv
- , installShellFiles
-+, perl
- , pkg-config
- , libiconv
- , openssl
-@@ -15,20 +16,21 @@
+diff --git a/pkgs/games/shattered-pixel-dungeon/disable-git-version.patch b/pkgs/games/shattered-pixel-dungeon/disable-git-version.patch
+index b7d051541d17..fb905939f66d 100644
+--- a/pkgs/games/shattered-pixel-dungeon/disable-git-version.patch
++++ b/pkgs/games/shattered-pixel-dungeon/disable-git-version.patch
+@@ -21,7 +21,7 @@ diff --git a/build.gradle b/build.gradle
+          appName = 'Summoning Pixel Dungeon'
+          appPackageName = 'com.trashboxbobylev.summoningpixeldungeon'
+  
+-         appVersionCode = 430
++         appVersionCode = 432
+ -        appVersionName = '@version@-' + details.gitHash.substring(0, 7)
+ +        appVersionName = '@version@'
+  
+diff --git a/pkgs/games/shattered-pixel-dungeon/summoning-pixel-dungeon.nix b/pkgs/games/shattered-pixel-dungeon/summoning-pixel-dungeon.nix
+index beec48b746cc..488110684c09 100644
+--- a/pkgs/games/shattered-pixel-dungeon/summoning-pixel-dungeon.nix
++++ b/pkgs/games/shattered-pixel-dungeon/summoning-pixel-dungeon.nix
+@@ -6,14 +6,14 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "zellij";
--  version = "0.38.2";
-+  version = "0.39.0";
+ callPackage ./generic.nix rec {
+   pname = "summoning-pixel-dungeon";
+-  version = "1.2.5";
++  version = "1.2.5a";
  
    src = fetchFromGitHub {
-     owner = "zellij-org";
-     repo = "zellij";
-     rev = "v${version}";
--    hash = "sha256-rq7M4g+s44j9jh5GzOjOCBr7VK3m/EQej/Qcnp67NhY=";
-+    hash = "sha256-ZKtYXUNuBwQtEHTaPlptiRncFWattkkcAGGzbKalJZE=";
+     owner = "TrashboxBobylev";
+     repo = "Summoning-Pixel-Dungeon";
+     # The GH release is named "$version-$hash", but it's actually a mutable "_latest" tag
+-    rev = "fc63a89a0f9bdf9cb86a750dfec65bc56d9fddcb";
+-    hash = "sha256-n1YR7jYJ8TQFe654aERgmOHRgaPZ82eXxu0K12/5MGw=";
++    rev = "89ff59e7f42abcc88b7a1f24391f95ddc30f9d29";
++    hash = "sha256-VQcWkbGe/0qyt3M5WWgTxczwC5mE3lRHbYidOwRoukI=";
    };
  
--  cargoHash = "sha256-xK7lLgjVFUISo4stF6MgfgI4mT5qHuph70cyYaLYZ30=";
-+  cargoHash = "sha256-4XRCXQYJaYvnIfEK2b0VuLy/HIFrafLrK9BvZMnCKpY=";
- 
-   nativeBuildInputs = [
-     mandown
-     installShellFiles
-+    perl
-     pkg-config
-   ];
- 
+   patches = [(substitute {

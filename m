@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.preshed: 3.0.9 -> 4.0.0
-Date: Fri, 10 Nov 2023 05:13:20 +0000
-Message-ID: <266594.patch.193d4be33bea@nixpkgs.nixlore.dev>
-In-Reply-To: <266594@nixpkgs.nixlore.dev>
-References: <266594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pillow-heif: fix build on darwin
+Date: Fri, 10 Nov 2023 05:29:47 +0000
+Message-ID: <266580.c1805124400@nixpkgs.nixlore.dev>
+In-Reply-To: <266580@nixpkgs.nixlore.dev>
+References: <266580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266594/commits/193d4be33beaf72ed9a2445831ae4a6bfa66b4fc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266580#issuecomment-1805124400
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/preshed/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Nice! It used to work: https://hydra.nixos.org/job/nixpkgs/trunk/python311Packages.pillow-heif.aarch64-darwin but then something changed. Do you have an idea for why?
 
-diff --git a/pkgs/development/python-modules/preshed/default.nix b/pkgs/development/python-modules/preshed/default.nix
-index e0d37c51a2b1..557045649425 100644
---- a/pkgs/development/python-modules/preshed/default.nix
-+++ b/pkgs/development/python-modules/preshed/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "preshed";
--  version = "3.0.9";
-+  version = "4.0.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-chhjxSRP/NJlGtCSiVGix8d7EC9OEaJRrYXTfudiFmA=";
-+    hash = "sha256-XisLKgfdGo3uqtZhIBmEXGAu4kkH9pNuqvF6q9VuVEw=";
-   };
- 
-   nativeBuildInputs = [
+Is it just that some dependency changed the order they imported things, or something similar? Does it only affect the test?

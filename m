@@ -1,35 +1,31 @@
 From: "Swastik" <swstkbaranwal@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] maintainers: add delta231
-Date: Fri, 10 Nov 2023 11:56:15 +0000
-Message-ID: <266653.patch.f28be28efc88@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] vlang: add delta231 as maintainer
+Date: Fri, 10 Nov 2023 11:56:16 +0000
+Message-ID: <266653.patch.7a6567b98a5f@nixpkgs.nixlore.dev>
 In-Reply-To: <266653@nixpkgs.nixlore.dev>
 References: <266653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266653/commits/f28be28efc888c1ba8133cc493f91e09a41f1f71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266653/commits/7a6567b98a5fb780b62ebeda9cba60625635224e
 X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/compilers/vlang/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 40c1c894f955..302620a5b369 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -4215,6 +4215,12 @@
-     githubId = 12224254;
-     name = "Delta";
+diff --git a/pkgs/development/compilers/vlang/default.nix b/pkgs/development/compilers/vlang/default.nix
+index 60aa48d722f2..2a8ea72b9f5b 100644
+--- a/pkgs/development/compilers/vlang/default.nix
++++ b/pkgs/development/compilers/vlang/default.nix
+@@ -111,7 +111,7 @@ stdenv.mkDerivation {
+     homepage = "https://vlang.io/";
+     description = "Simple, fast, safe, compiled language for developing maintainable software";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ Madouura ];
++    maintainers = with maintainers; [ Madouura delta231 ];
+     mainProgram = "v";
+     platforms = platforms.all;
    };
-+  delta231 = {
-+    email = "swstkbaranwal@gmail.com";
-+    github = "Delta456";
-+    githubId = 28479139;
-+    name = "Swastik Baranwal";
-+  };
-   deltadelta = {
-     email = "contact@libellules.eu";
-     name = "Dara Ly";

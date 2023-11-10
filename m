@@ -1,22 +1,17 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "Lurkki14" <Lurkki14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/postgresql: deprecate ensurePermissions, fix ensureUsers for postgresql15
-Date: Fri, 10 Nov 2023 17:47:02 +0000
-Message-ID: <266270.rc1389702498@nixpkgs.nixlore.dev>
-In-Reply-To: <266270.patch.d57926c0b62f@nixpkgs.nixlore.dev>
-References: <266270@nixpkgs.nixlore.dev> <266270.patch.d57926c0b62f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] cosmic-edit: unstable-2023-11-02 -> unstable-2023-11-29
+Date: Fri, 10 Nov 2023 17:47:42 +0000
+Message-ID: <266271.r1725275327@nixpkgs.nixlore.dev>
+In-Reply-To: <266271@nixpkgs.nixlore.dev>
+References: <266271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266270#discussion_r1389702498
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266271#pullrequestreview-1725275327
+X-GitHub-Login: Lurkki14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-> @@ -165,25 +165,13 @@ in
->                '';
->              };
->  
-> -            ensurePermissions = mkOption {
+Approved.
 
-Could we deprecate this, with instructions what to do, instead of outright deleting the option?
+Reviewed-by: Lurkki14 <Lurkki14@users.noreply.github.com>

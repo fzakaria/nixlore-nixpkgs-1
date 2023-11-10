@@ -1,39 +1,67 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "Rob" <86313040+robert-manchester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] numbat: Add modules folder
-Date: Fri, 10 Nov 2023 11:57:46 +0000
-Message-ID: <266653.patch.91126e9b8151@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] python311Packages.scikit-survival: 0.21.0 -> 0.22.1; fix build
+Date: Fri, 10 Nov 2023 11:57:47 +0000
+Message-ID: <266653.patch.04ed98b6a746@nixpkgs.nixlore.dev>
 In-Reply-To: <266653@nixpkgs.nixlore.dev>
 References: <266653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266653/commits/91126e9b8151346c6c06b60cf988af021942d7f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266653/commits/04ed98b6a7463e8088368731ec65abc29f09a929
 X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-numbat: use env as evironment variable prefix
-
-Co-authored-by: OTABI Tomoya <tomoya.otabi@gmail.com>
+disable test_coxnet on darwin aarch64 due to 2e-05 floating point mismatch
 ---
- pkgs/by-name/nu/numbat/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../python-modules/scikit-survival/default.nix | 18 +++++++++++++-----
+ 1 file changed, 13 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/nu/numbat/package.nix b/pkgs/by-name/nu/numbat/package.nix
-index 3543115eda49..5da88e6af8ed 100644
---- a/pkgs/by-name/nu/numbat/package.nix
-+++ b/pkgs/by-name/nu/numbat/package.nix
-@@ -24,6 +24,13 @@ rustPlatform.buildRustPackage rec {
-     darwin.apple_sdk.frameworks.Security
-   ];
+diff --git a/pkgs/development/python-modules/scikit-survival/default.nix b/pkgs/development/python-modules/scikit-survival/default.nix
+index b2c4218e5f33..9a766cedece3 100644
+--- a/pkgs/development/python-modules/scikit-survival/default.nix
++++ b/pkgs/development/python-modules/scikit-survival/default.nix
+@@ -17,12 +17,12 @@
  
-+  env.NUMBAT_SYSTEM_MODULE_PATH = "${placeholder "out"}/share/${pname}/modules";
-+
-+  postInstall = ''
-+    mkdir -p $out/share/${pname}
-+    cp -r $src/${pname}/modules $out/share/${pname}/
+ buildPythonPackage rec {
+   pname = "scikit-survival";
+-  version = "0.21.0";
+-  format = "setuptools";
++  version = "0.22.1";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-rcdEtlmD3O2BQuwxRlOJ/HOEBdWJBRJR5UR6rZoeArw=";
++    hash = "sha256-Ft0Hg5iF9Sb9VSOsFMgfAvc4Nsam216kzt5Xv2iykv8=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -45,6 +45,11 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
++  # treat numpy versions as lower bounds, same as setuptools build
++  postPatch = ''
++    sed -i 's/numpy==/numpy>=/' pyproject.toml
 +  '';
 +
-   passthru.tests.version = testers.testVersion {
-     package = numbat;
-   };
+   # Hack needed to make pytest + cython work
+   # https://github.com/NixOS/nixpkgs/pull/82410#issuecomment-827186298
+   preCheck = ''
+@@ -63,10 +68,13 @@ buildPythonPackage rec {
+     "test_pandas_inputs"
+     "test_survival_svm"
+     "test_tree"
+-  ];
++  ] ++ lib.optional (stdenv.isDarwin && stdenv.isAarch64)
++    # floating point mismatch on aarch64
++    # 27079905.88052468 to far from 27079905.880496684
++    "test_coxnet"
++  ;
+ 
+   meta = with lib; {
+-    broken = (stdenv.isLinux && stdenv.isAarch64);
+     description = "Survival analysis built on top of scikit-learn";
+     homepage = "https://github.com/sebp/scikit-survival";
+     license = licenses.gpl3Only;

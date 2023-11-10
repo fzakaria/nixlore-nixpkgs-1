@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.multi-key-dict: rename from multi_key_dict
-Date: Fri, 10 Nov 2023 11:01:48 +0000
-Message-ID: <265582.merged.1699614108@nixpkgs.nixlore.dev>
-In-Reply-To: <265582@nixpkgs.nixlore.dev>
-References: <265582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] corefonts: bugfix for macOS
+Date: Fri, 10 Nov 2023 11:16:57 +0000
+Message-ID: <265718.c1805536402@nixpkgs.nixlore.dev>
+In-Reply-To: <265718@nixpkgs.nixlore.dev>
+References: <265718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265582
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265718#issuecomment-1805536402
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as edbaace5a0a4c585f358c195b7fea420cd4aeb0d.
+Ok I'm going to close this PR.

@@ -1,32 +1,44 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/sudo: check that sudo is enabled by default
-Date: Fri, 10 Nov 2023 02:33:14 +0000
-Message-ID: <266571.patch.6d475b6d95d1@nixpkgs.nixlore.dev>
-In-Reply-To: <266571@nixpkgs.nixlore.dev>
-References: <266571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clang-tidy-sarif: init at 0.4.2
+Date: Fri, 10 Nov 2023 02:35:52 +0000
+Message-ID: <266572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266571/commits/6d475b6d95d1b4bd402b97a0087b1734ea65781f
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266572
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/sudo.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/nixos/tests/sudo.nix b/nixos/tests/sudo.nix
-index 1b177391488d..1fe478f0bff1 100644
---- a/nixos/tests/sudo.nix
-+++ b/nixos/tests/sudo.nix
-@@ -21,7 +21,8 @@ in
-         };
- 
-         security.sudo = {
--          enable = true;
-+          # Explicitly _not_ defining 'enable = true;' here, to check that sudo is enabled by default
-+
-           wheelNeedsPassword = false;
- 
-           extraConfig = ''
+`clang-tidy-sarif` is a CLI tool to convert clang-tidy diagnostics into SARIF. It is a part of the [sarif-rs](https://psastras.github.io/sarif-rs/) group of projects
+
+related to #266558, #266570
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266572
+base-commit: 58bec65d4ec9507aa07d8fa6ffccda1e18b8018e

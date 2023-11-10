@@ -1,17 +1,15 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: floorp: WebRTC is not supported in nixpkgs build, while in distributed flatpak / binaries it works fine
-Date: Fri, 10 Nov 2023 09:52:48 +0000
-Message-ID: <266620.c1805420577@nixpkgs.nixlore.dev>
-In-Reply-To: <266620@nixpkgs.nixlore.dev>
-References: <266620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sudo: 1.9.15p1 -> 1.9.15p2
+Date: Fri, 10 Nov 2023 09:54:40 +0000
+Message-ID: <266625.merged.1699610080@nixpkgs.nixlore.dev>
+In-Reply-To: <266625@nixpkgs.nixlore.dev>
+References: <266625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266620#issuecomment-1805420577
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266625
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for reporting!
-
-Your assessment seems to be right, I'll look into it - you can most likely expect a PR in the coming days.
+Merged into master as 5ce4351e177d74f74a62af49df1134ac4c72f20b.

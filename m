@@ -1,34 +1,44 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] blahtexml: fix build with clang 16
-Date: Fri, 10 Nov 2023 02:23:46 +0000
-Message-ID: <266569.patch.8a05519cead6@nixpkgs.nixlore.dev>
-In-Reply-To: <266569@nixpkgs.nixlore.dev>
-References: <266569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sarif-fmt: init at 0.4.2
+Date: Fri, 10 Nov 2023 02:24:38 +0000
+Message-ID: <266570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266569/commits/8a05519cead638df8f9168e311ea69d8b33ebfd7
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266570
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/typesetting/tex/blahtexml/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/tools/typesetting/tex/blahtexml/default.nix b/pkgs/tools/typesetting/tex/blahtexml/default.nix
-index ce071c7006f2..43981eb2ae92 100644
---- a/pkgs/tools/typesetting/tex/blahtexml/default.nix
-+++ b/pkgs/tools/typesetting/tex/blahtexml/default.nix
-@@ -11,6 +11,11 @@ stdenv.mkDerivation rec {
-     hash = "sha256-DL5DyfARHHbwWBVHSa/VwHzNaAx/v7EDdnw1GLOk+y0=";
-   };
- 
-+  postPatch = lib.optionalString stdenv.cc.isClang ''
-+    substituteInPlace makefile \
-+      --replace "\$(CXX)" "\$(CXX) -std=c++98"
-+  '';
-+
-   outputs = [ "out" "doc" ];
- 
-   nativeBuildInputs = [ texliveFull ]; # scheme-full needed for ucs package
+`sarif-fmt` is a CLI tool to pretty print SARIF diagnostics. It is a part of the [sarif-rs](https://psastras.github.io/sarif-rs/) group of projects
+
+related to #266558
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266570
+base-commit: 0667eb8297a15cb16f016ca1c4f898d75638a90d

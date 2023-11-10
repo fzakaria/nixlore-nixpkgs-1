@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.plexapi: 4.15.4 -> 4.15.5
-Date: Fri, 10 Nov 2023 07:50:47 +0000
-Message-ID: <266590.merged.1699602647@nixpkgs.nixlore.dev>
-In-Reply-To: <266590@nixpkgs.nixlore.dev>
-References: <266590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pipdeptree: 2.13.0 -> 2.13.1
+Date: Fri, 10 Nov 2023 07:51:44 +0000
+Message-ID: <266588.r1724204900@nixpkgs.nixlore.dev>
+In-Reply-To: <266588@nixpkgs.nixlore.dev>
+References: <266588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266588#pullrequestreview-1724204900
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3de83f192a99c74ce97e283570c30d4d0e49573f.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] athens: init at 0.12.1
-Date: Fri, 10 Nov 2023 09:21:15 +0000
-Message-ID: <265349.c1805366955@nixpkgs.nixlore.dev>
-In-Reply-To: <265349@nixpkgs.nixlore.dev>
-References: <265349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdhtml: 0.2.2 -> 0.3.0
+Date: Fri, 10 Nov 2023 09:21:31 +0000
+Message-ID: <265469.r1724355864@nixpkgs.nixlore.dev>
+In-Reply-To: <265469@nixpkgs.nixlore.dev>
+References: <265469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265349#issuecomment-1805366955
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265469#pullrequestreview-1724355864
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2901
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

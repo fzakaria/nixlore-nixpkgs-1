@@ -1,27 +1,17 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cosmic-launcher: init at unstable-2023-12-13
-Date: Fri, 10 Nov 2023 19:38:04 +0000
-Message-ID: <266716.rc1389833438@nixpkgs.nixlore.dev>
-In-Reply-To: <266716.rc1389828553@nixpkgs.nixlore.dev>
-References: <266716@nixpkgs.nixlore.dev> <266716.rc1389828553@nixpkgs.nixlore.dev>
+Date: Fri, 10 Nov 2023 19:42:19 +0000
+Message-ID: <266716.c1806336447@nixpkgs.nixlore.dev>
+In-Reply-To: <266716@nixpkgs.nixlore.dev>
+References: <266716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266716#discussion_r1389833438
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266716#issuecomment-1806336447
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-launcher/package.nix b/pkgs/by-name/co/cosmic-launcher/package.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +    "prefix"
-> +    (placeholder "out")
-> +    "--set"
-> +    "bin-src"
-> +    "target/${rust.lib.toRustTargetSpecShort stdenv.hostPlatform}/release/cosmic-launcher"
-> +  ];
-> +
-> +  RUSTFLAGS = "--cfg tokio_unstable";
+Since this package has some unusual stuff in it, like `RUSTFLAGS`, we should check it's using the right variables for cross-compilation:
 
-Nope, there isn't.
+@OfBorg test pkgsCross.riscv64.cosmic-launcher

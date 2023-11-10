@@ -1,24 +1,47 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlint: update pg_query to 4.2.3; fix build
-Date: Fri, 10 Nov 2023 20:24:56 +0000
-Message-ID: <266597.c1806387298@nixpkgs.nixlore.dev>
-In-Reply-To: <266597@nixpkgs.nixlore.dev>
-References: <266597@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vieb: 10.4.0 -> 10.6.0
+Date: Fri, 10 Nov 2023 20:26:22 +0000
+Message-ID: <266725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266597#issuecomment-1806387298
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266725
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > @robert-manchester thank you for looking into this.
-> > please create an issue or even better pull request upstream. You then can reference a patch from upstream pull request here. Just trying to avoid divergence of nixpkgs with upstream.
-> 
-> thanks! i do not understand your request. the upstream owner and maintainer is listed as a reviewer. i am puzzled how a patch would work in this situation and this PR seems plenty adequate to me -- i do not plan to do anything further but am happy to close this PR if it is not sufficient.
+## Description of changes
+- Bumped hashes.
+- Removed the `updateScript`, as nixpkgs-update can now [handle](https://github.com/ryantm/nixpkgs-update/pull/337) `npmDepsHash` on its own.
+- Moved to `pkgs/by-name`.
 
-usually a pull request is created upstream. In this case more correct would be to patch `Gemfile`, as it lists requirements for `pg_query` that differ from whats listed in `sqlint.gemspec`. If that PR gets accepted upstream, then there is nothing that  needs to be done in nixpkgs. Often however while waiting for upstream, nixpkgs PR with patches from upstream PR is created and merged.
+Upstream release and changelog:
+- https://github.com/Jelmerro/Vieb/releases/tag/10.5.0
+- https://github.com/Jelmerro/Vieb/releases/tag/10.6.0
 
-In this case package maintainer is also an upstream owner.  So I guess we can wait to see what @purcell says.
+## Things done
 
-But hopefully "upstream first, when possible" approach makes sense. ideally nixpkgs contains less differences from upstream.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266725
+base-commit: 08be2ef0bfd785b984bd0fc66d764b153afaf28f

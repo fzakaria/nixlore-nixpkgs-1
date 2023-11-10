@@ -1,38 +1,39 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] fastfetch: 2.2.1 -> 2.2.2
-Date: Fri, 10 Nov 2023 11:57:45 +0000
-Message-ID: <266653.patch.97bdb505e838@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] numbat: Add modules folder
+Date: Fri, 10 Nov 2023 11:57:46 +0000
+Message-ID: <266653.patch.91126e9b8151@nixpkgs.nixlore.dev>
 In-Reply-To: <266653@nixpkgs.nixlore.dev>
 References: <266653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266653/commits/97bdb505e838e5f714e485e347f49fc44e0e63c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266653/commits/91126e9b8151346c6c06b60cf988af021942d7f5
 X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/fastfetch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+numbat: use env as evironment variable prefix
 
-diff --git a/pkgs/tools/misc/fastfetch/default.nix b/pkgs/tools/misc/fastfetch/default.nix
-index ced223496bf4..3213e6dea361 100644
---- a/pkgs/tools/misc/fastfetch/default.nix
-+++ b/pkgs/tools/misc/fastfetch/default.nix
-@@ -43,13 +43,13 @@
+Co-authored-by: OTABI Tomoya <tomoya.otabi@gmail.com>
+---
+ pkgs/by-name/nu/numbat/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/nu/numbat/package.nix b/pkgs/by-name/nu/numbat/package.nix
+index 3543115eda49..5da88e6af8ed 100644
+--- a/pkgs/by-name/nu/numbat/package.nix
++++ b/pkgs/by-name/nu/numbat/package.nix
+@@ -24,6 +24,13 @@ rustPlatform.buildRustPackage rec {
+     darwin.apple_sdk.frameworks.Security
+   ];
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fastfetch";
--  version = "2.2.1";
-+  version = "2.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "fastfetch-cli";
-     repo = "fastfetch";
-     rev = finalAttrs.version;
--    hash = "sha256-7g2p33j97hu26xwBLrakc7/bIpYHNTC5jqCj/Fs4fKo=";
-+    hash = "sha256-ejyAXwVsxI16J295WHfMLMtF/kGW89l3N0qV0mH4DX0=";
++  env.NUMBAT_SYSTEM_MODULE_PATH = "${placeholder "out"}/share/${pname}/modules";
++
++  postInstall = ''
++    mkdir -p $out/share/${pname}
++    cp -r $src/${pname}/modules $out/share/${pname}/
++  '';
++
+   passthru.tests.version = testers.testVersion {
+     package = numbat;
    };
- 
-   nativeBuildInputs = [

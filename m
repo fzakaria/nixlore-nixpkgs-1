@@ -1,56 +1,56 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] libcomps: init at 0.1.20
-Date: Fri, 10 Nov 2023 10:04:19 +0000
-Message-ID: <266635.patch.1d845b40d4cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] dnf4: init at 4.18.1
+Date: Fri, 10 Nov 2023 10:04:20 +0000
+Message-ID: <266635.patch.0465f2806e56@nixpkgs.nixlore.dev>
 In-Reply-To: <266635@nixpkgs.nixlore.dev>
 References: <266635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266635/commits/1d845b40d4cb3e111f0fed7e4fc22af19db4509a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266635/commits/0465f2806e56ed038c4fc223ec3e4d6c5dd16885
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../package-management/libcomps/default.nix   | 65 +++++++++++++++++++
- .../libcomps/fix-python-install-dir.patch     | 13 ++++
+ .../python-modules/dnf4/default.nix           | 83 +++++++++++++++++++
+ .../dnf4/fix-python-install-dir.patch         | 13 +++
  pkgs/top-level/all-packages.nix               |  2 +
- pkgs/top-level/python-packages.nix            |  7 ++
- 4 files changed, 87 insertions(+)
- create mode 100644 pkgs/tools/package-management/libcomps/default.nix
- create mode 100644 pkgs/tools/package-management/libcomps/fix-python-install-dir.patch
+ pkgs/top-level/python-packages.nix            |  2 +
+ 4 files changed, 100 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dnf4/default.nix
+ create mode 100644 pkgs/development/python-modules/dnf4/fix-python-install-dir.patch
 
-diff --git a/pkgs/tools/package-management/libcomps/default.nix b/pkgs/tools/package-management/libcomps/default.nix
+diff --git a/pkgs/development/python-modules/dnf4/default.nix b/pkgs/development/python-modules/dnf4/default.nix
 new file mode 100644
-index 000000000000..89c2982497df
+index 000000000000..a40e22a4317f
 --- /dev/null
-+++ b/pkgs/tools/package-management/libcomps/default.nix
-@@ -0,0 +1,65 @@
++++ b/pkgs/development/python-modules/dnf4/default.nix
+@@ -0,0 +1,83 @@
 +{ lib
-+, check
++, buildPythonPackage
 +, cmake
-+, doxygen
-+, expat
 +, fetchFromGitHub
-+, libxml2
++, gettext
++, libcomps
++, libdnf
 +, python
++, rpm
 +, sphinx
-+, stdenv
-+, zlib
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "libcomps";
-+  version = "0.1.20";
++buildPythonPackage rec {
++  pname = "dnf4";
++  version = "4.18.1";
++  format = "other";
 +
-+  outputs = [ "out" "dev" "py" ];
++  outputs = [ "out" "man" ];
 +
 +  src = fetchFromGitHub {
 +    owner = "rpm-software-management";
-+    repo = "libcomps";
++    repo = "dnf";
 +    rev = version;
-+    hash = "sha256-IX4du1+G7lwWrGnllydnBDap2aqK5pzos1Mdyu4MzOU=";
++    hash = "sha256-pgS4y87HbFiaS+fftdhKHOZAl2hYTUds3XVXUuQN6tU=";
 +  };
 +
 +  patches = [
@@ -58,87 +58,100 @@ index 000000000000..89c2982497df
 +  ];
 +
 +  postPatch = ''
-+    substituteInPlace libcomps/src/python/src/CMakeLists.txt \
-+      --replace "@PYTHON_INSTALL_DIR@" "$out/${python.sitePackages}"
++    substituteInPlace CMakeLists.txt \
++      --replace "@PYTHON_INSTALL_DIR@" "$out/${python.sitePackages}" \
++      --replace "SYSCONFDIR /etc" "SYSCONFDIR $out/etc" \
++      --replace "SYSTEMD_DIR /usr/lib/systemd/system" "SYSTEMD_DIR $out/lib/systemd/system"
++    substituteInPlace etc/tmpfiles.d/CMakeLists.txt \
++      --replace "DESTINATION /usr/lib/tmpfiles.d" "DESTINATION $out/usr/lib/tmpfiles.d"
++    substituteInPlace dnf/const.py.in \
++      --replace "/etc" "$out/etc"
++    substituteInPlace doc/CMakeLists.txt \
++      --replace 'SPHINX_BUILD_NAME "sphinx-build-3"' 'SPHINX_BUILD_NAME "${sphinx}/bin/sphinx-build"'
 +  '';
 +
 +  nativeBuildInputs = [
-+    check
 +    cmake
-+    doxygen
-+    python
++    gettext
 +    sphinx
 +  ];
 +
-+  buildInputs = [
-+    expat
-+    libxml2
-+    zlib
++  propagatedBuildInputs = [
++    libcomps
++    libdnf
++    rpm
 +  ];
 +
-+  dontUseCmakeBuildDir = true;
-+  cmakeDir = "libcomps";
++  cmakeFlags = [
++    "-DPYTHON_DESIRED=${lib.head (lib.splitString ["."] python.version)}"
++  ];
 +
-+  postFixup = ''
-+    ls $out/lib
-+    moveToOutput "lib/${python.libPrefix}" "$py"
++  postBuild = ''
++    make doc-man
++  '';
++
++  postInstall = ''
++    # See https://github.com/rpm-software-management/dnf/blob/41a287e2bd60b4d1100c329a274776ff32ba8740/dnf.spec#L218-L220
++    ln -s dnf-3 $out/bin/dnf
++    ln -s dnf-3 $out/bin/dnf4
++    mv $out/bin/dnf-automatic-3 $out/bin/dnf-automatic
++    # See https://github.com/rpm-software-management/dnf/blob/41a287e2bd60b4d1100c329a274776ff32ba8740/dnf.spec#L231-L232
++    ln -s $out/etc/dnf/dnf.conf $out/etc/yum.conf
++    ln -s dnf-3 $out/bin/yum
 +  '';
 +
 +  meta = with lib; {
-+    description = "Comps XML file manipulation library";
-+    homepage = "https://github.com/rpm-software-management/libcomps";
++    description = "Package manager based on libdnf and libsolv. Replaces YUM";
++    homepage = "https://github.com/rpm-software-management/dnf";
++    changelog = "https://github.com/rpm-software-management/dnf/releases/tag/${version}";
 +    license = licenses.gpl2Only;
 +    maintainers = with maintainers; [ katexochen ];
++    mainProgram = "dnf";
 +    platforms = platforms.unix;
 +  };
 +}
-diff --git a/pkgs/tools/package-management/libcomps/fix-python-install-dir.patch b/pkgs/tools/package-management/libcomps/fix-python-install-dir.patch
+diff --git a/pkgs/development/python-modules/dnf4/fix-python-install-dir.patch b/pkgs/development/python-modules/dnf4/fix-python-install-dir.patch
 new file mode 100644
-index 000000000000..958b4c80843c
+index 000000000000..07b68242d8fc
 --- /dev/null
-+++ b/pkgs/tools/package-management/libcomps/fix-python-install-dir.patch
++++ b/pkgs/development/python-modules/dnf4/fix-python-install-dir.patch
 @@ -0,0 +1,13 @@
-+diff --git a/libcomps/src/python/src/CMakeLists.txt b/libcomps/src/python/src/CMakeLists.txt
-+index d22b84e..57bd1c2 100644
-+--- a/libcomps/src/python/src/CMakeLists.txt
-++++ b/libcomps/src/python/src/CMakeLists.txt
-+@@ -85,7 +85,7 @@ IF (SKBUILD)
-+     INSTALL(FILES libcomps/__init__.py DESTINATION libcomps/src/python/src/libcomps)
-+     INSTALL(TARGETS pycomps LIBRARY DESTINATION libcomps/src/python/src/libcomps)
-+ ELSE ()
-+-    EXECUTE_PROCESS(COMMAND ${PYTHON_EXECUTABLE} -c "from sys import stdout; from sysconfig import get_path; stdout.write(get_path('platlib'))" OUTPUT_VARIABLE PYTHON_INSTALL_DIR)
-++    SET(PYTHON_INSTALL_DIR "@PYTHON_INSTALL_DIR@")
++diff --git a/CMakeLists.txt b/CMakeLists.txt
++index 4aee99fb..0bb28897 100644
++--- a/CMakeLists.txt
+++++ b/CMakeLists.txt
++@@ -19,7 +19,7 @@ ELSE ()
++     MESSAGE (FATAL_ERROR "Invalid PYTHON_DESIRED value: " ${PYTHON_DESIRED})
++ ENDIF()
 +
-+     INSTALL(FILES ${pycomps_SRCDIR}/libcomps/__init__.py DESTINATION ${PYTHON_INSTALL_DIR}/libcomps)
-+     #INSTALL(FILES ${pycomps_SRCDIR}/tests/__test.py DESTINATION
++-EXECUTE_PROCESS(COMMAND ${PYTHON_EXECUTABLE} -c "from sys import stdout; from sysconfig import get_path; stdout.write(get_path('purelib'))" OUTPUT_VARIABLE PYTHON_INSTALL_DIR)
+++SET(PYTHON_INSTALL_DIR "@PYTHON_INSTALL_DIR@")
++ MESSAGE(STATUS "Python install dir is ${PYTHON_INSTALL_DIR}")
++
++ ADD_SUBDIRECTORY (dnf)
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7d5bddf97c7e..b78335bf26f4 100644
+index b78335bf26f4..65ab4c74cd0f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -22570,6 +22570,8 @@ with pkgs;
+@@ -605,6 +605,8 @@ with pkgs;
  
-   libcollectdclient = callPackage ../development/libraries/libcollectdclient { };
+   dec-decode = callPackage ../development/tools/dec-decode { };
  
-+  libcomps = callPackage ../tools/package-management/libcomps { python = python3; };
++  dnf4 =  with python3Packages; toPythonApplication dnf4;
 +
-   libcpr = callPackage ../development/libraries/libcpr { };
+   dnf5 = callPackage ../tools/package-management/dnf5 { };
  
-   libcredis = callPackage ../development/libraries/libcredis { };
+   documenso = callPackage ../applications/office/documenso { };
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 39a01434cd0c..ab3462a2a171 100644
+index ab3462a2a171..a950a0ca5e52 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6137,6 +6137,13 @@ self: super: with self; {
+@@ -3204,6 +3204,8 @@ self: super: with self; {
  
-   libcloud = callPackage ../development/python-modules/libcloud { };
+   dnachisel = callPackage ../development/python-modules/dnachisel { };
  
-+  libcomps = lib.pipe pkgs.libcomps [
-+    toPythonModule
-+    (p: p.overrideAttrs (super: { meta = super.meta // { outputsToInstall = [ "py" ]; }; }))
-+    (p: p.override { inherit python; })
-+    (p: p.py)
-+  ];
++  dnf4 = callPackage ../development/python-modules/dnf4 { };
 +
-   libcst = callPackage ../development/python-modules/libcst { };
+   dnfile = callPackage ../development/python-modules/dnfile { };
  
-   libdnf = lib.pipe pkgs.libdnf [
+   dnslib = callPackage ../development/python-modules/dnslib { };

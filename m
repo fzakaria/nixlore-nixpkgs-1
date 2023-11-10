@@ -1,27 +1,37 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] tomb: 2.9 -> 2.10
-Date: Thu, 09 Nov 2023 23:09:25 +0000
-Message-ID: <261750.rc1388683131@nixpkgs.nixlore.dev>
-In-Reply-To: <261750.rc1388680583@nixpkgs.nixlore.dev>
-References: <261750@nixpkgs.nixlore.dev> <261750.rc1388680583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghidra: 10.3.3 -> 10.4
+Date: Fri, 10 Nov 2023 00:35:59 +0000
+Message-ID: <261924.rc1388735922@nixpkgs.nixlore.dev>
+In-Reply-To: <261924.patch.d1ef3d7089cf@nixpkgs.nixlore.dev>
+References: <261924@nixpkgs.nixlore.dev> <261924.patch.d1ef3d7089cf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261750#discussion_r1388683131
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261924#discussion_r1388735922
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/tomb/default.nix b/pkgs/os-specific/linux/tomb/default.nix
-> @@ -23,22 +41,39 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/tools/security/ghidra/build.nix b/pkgs/tools/security/ghidra/build.nix
+> @@ -116,13 +99,19 @@ in stdenv.mkDerivation {
 > [...]
->      description = "File encryption on GNU/Linux";
-> -    homepage    = "https://www.dyne.org/software/tomb/";
-> -    license     = licenses.gpl3;
-> -    maintainers = with maintainers; [ peterhoeg ];
-> -    platforms   = platforms.linux;
-> +    homepage = "https://www.dyne.org/software/tomb/";
-> +    changelog = "https://github.com/dyne/Tomb/blob/v${version}/ChangeLog.md";
-> +    license = licenses.gpl3;
+> -  postPatch = fixProtoc;
+> +  patches = [
+> +    ./0001-Use-protobuf-gradle-plugin.patch
+> +    (fetchurl {
+> +      name = "0002-remove-executable-bit.patch";
+> +      url = "https://github.com/NationalSecurityAgency/ghidra/commit/e2a945624b74e5d42dc85e9c1f992315dd154db1.patch";
+> +      sha256 = "sha256-DUePl8sZOhouivkrOkRzg4pmnglTxE9FVOxozvfhfPc=";
+> +    })
 
-Thanks! I fixed the meta.license to gpl3Only
+Like you discovered, it seems like `fetchpatch` has [issues](https://github.com/NixOS/nixpkgs/issues/266556), and fetchurl is indeed the way to go. To minimize the chance of unreproducibility however i think we should use the `diff` version instead.
+
+```suggestion
+    # we use fetchurl since the fetchpatch normalization strips the whole diff
+    # https://github.com/NixOS/nixpkgs/issues/266556
+    (fetchurl {
+      name = "0002-remove-executable-bit.patch";
+      url = "https://github.com/NationalSecurityAgency/ghidra/commit/e2a945624b74e5d42dc85e9c1f992315dd154db1.diff";
+      hash = "sha256-something";
+    })
+```

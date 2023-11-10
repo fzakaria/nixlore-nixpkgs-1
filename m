@@ -1,15 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/33] lxqt: update to version 1.4.0
-Date: Fri, 10 Nov 2023 13:50:47 +0000
-Message-ID: <265726.merged.1699624247@nixpkgs.nixlore.dev>
-In-Reply-To: <265726@nixpkgs.nixlore.dev>
-References: <265726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apt-cacher-ng: fix build for glibc >= 2.38
+Date: Fri, 10 Nov 2023 13:54:14 +0000
+Message-ID: <266030.r1724829195@nixpkgs.nixlore.dev>
+In-Reply-To: <266030@nixpkgs.nixlore.dev>
+References: <266030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265726
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266030#pullrequestreview-1724829195
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da50b888bd46b14f7af5b381a558bca3e1ae214f.
+Approved.
+
+Reviewed-by: makefu <makefu@users.noreply.github.com>

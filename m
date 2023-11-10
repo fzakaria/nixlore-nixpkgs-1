@@ -1,49 +1,69 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yarn-berry: 3.4.1 -> 4.0.1
-Date: Fri, 10 Nov 2023 17:42:29 +0000
-Message-ID: <266706@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yarn-berry: 3.4.1 -> 4.0.1
+Date: Fri, 10 Nov 2023 17:42:30 +0000
+Message-ID: <266706.patch.82ffca47cc85@nixpkgs.nixlore.dev>
+In-Reply-To: <266706@nixpkgs.nixlore.dev>
+References: <266706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266706/commits/82ffca47cc85b0b725cd2d9825e32db97395421b
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 The only breaking change here is that Yarn drops support for NodeJS versions <18.12
 
-Besides that, no major changes that I think deserve a mention.
-
-See the [upstream changelog](https://github.com/yarnpkg/berry/blob/master/CHANGELOG.md) for more info on changes between the current and new version.
-
-## Things done
-
-- Updated `yarn-berry` from 3.4.1 to 4.0.1
-- Updated 23.11 changelog to reflect this, as it is a major version bump and incurs breaking changes.
-- Run the result binaries on the [iceshrimp](https://iceshrimp.dev/iceshrimp/iceshrimp) repo, a large production codebase. No difference between this and other non-nixos contributors using non nix-packaged yarn 4.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Besides that, no major changes that I think deserve a mention
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266706
-base-commit: b3610b80cebc3889836a3e68c945eed3fee92dd1
+ nixos/doc/manual/release-notes/rl-2311.section.md | 2 ++
+ pkgs/development/tools/yarn-berry/default.nix     | 8 ++++----
+ 2 files changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index f6359e5c341d..dd441fc308c0 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -33,6 +33,8 @@
+ - All [ROCm](https://rocm.docs.amd.com/en/latest/) packages have been updated to 5.7.0.
+   - [ROCm](https://rocm.docs.amd.com/en/latest/) package attribute sets are versioned: `rocmPackages` -> `rocmPackages_5`.
+ 
++- `yarn-berry` has been updated to 4.0.1. This means that NodeJS versions less than `18.12` are no longer supported by it. More details at the [upstream changelog](https://github.com/yarnpkg/berry/blob/master/CHANGELOG.md).
++
+ - If the user has a custom shell enabled via `users.users.${USERNAME}.shell = ${CUSTOMSHELL}`, the
+   assertion will require them to also set `programs.${CUSTOMSHELL}.enable =
+   true`. This is generally safe behavior, but for anyone needing to opt out from
+diff --git a/pkgs/development/tools/yarn-berry/default.nix b/pkgs/development/tools/yarn-berry/default.nix
+index b8181e812fc2..e9ae6ef416a0 100644
+--- a/pkgs/development/tools/yarn-berry/default.nix
++++ b/pkgs/development/tools/yarn-berry/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "yarn-berry";
+-  version = "3.4.1";
++  version = "4.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "yarnpkg";
+     repo = "berry";
+     rev = "@yarnpkg/cli/${version}";
+-    hash = "sha256-eBBB/F+mnGi93Qf23xgt306/ogoV76RXOM90O14u5Tw=";
++    hash = "sha256-9QNeXamNqRx+Bfg8nAhnImPuNFyqrHIs1eF9prSwIR4=";
+   };
+ 
+   buildInputs = [
+@@ -33,11 +33,11 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
+-   meta = with lib; {
++  meta = with lib; {
+     homepage = "https://yarnpkg.com/";
+     description = "Fast, reliable, and secure dependency management.";
+     license = licenses.bsd2;
+-    maintainers = with maintainers; [ ryota-ka ];
++    maintainers = with maintainers; [ ryota-ka thehedgeh0g ];
+     platforms = platforms.unix;
+   };
+ }

@@ -1,54 +1,40 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] summoning-pixel-dungeon: 1.2.5 -> 1.2.5a
-Date: Fri, 10 Nov 2023 11:57:35 +0000
-Message-ID: <266653.patch.d95475367dcd@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] python310Packages.mypy-boto3-builder: 7.19.0 -> 7.19.1
+Date: Fri, 10 Nov 2023 11:57:36 +0000
+Message-ID: <266653.patch.28837854a58d@nixpkgs.nixlore.dev>
 In-Reply-To: <266653@nixpkgs.nixlore.dev>
 References: <266653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266653/commits/d95475367dcdd866d314776390b8a59f45ed3676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266653/commits/28837854a58d1257e9ef31716b37f0d94072a5a4
 X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../games/shattered-pixel-dungeon/disable-git-version.patch | 2 +-
- .../shattered-pixel-dungeon/summoning-pixel-dungeon.nix     | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ .../development/python-modules/mypy-boto3-builder/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/shattered-pixel-dungeon/disable-git-version.patch b/pkgs/games/shattered-pixel-dungeon/disable-git-version.patch
-index b7d051541d17..fb905939f66d 100644
---- a/pkgs/games/shattered-pixel-dungeon/disable-git-version.patch
-+++ b/pkgs/games/shattered-pixel-dungeon/disable-git-version.patch
-@@ -21,7 +21,7 @@ diff --git a/build.gradle b/build.gradle
-          appName = 'Summoning Pixel Dungeon'
-          appPackageName = 'com.trashboxbobylev.summoningpixeldungeon'
-  
--         appVersionCode = 430
-+         appVersionCode = 432
- -        appVersionName = '@version@-' + details.gitHash.substring(0, 7)
- +        appVersionName = '@version@'
-  
-diff --git a/pkgs/games/shattered-pixel-dungeon/summoning-pixel-dungeon.nix b/pkgs/games/shattered-pixel-dungeon/summoning-pixel-dungeon.nix
-index beec48b746cc..488110684c09 100644
---- a/pkgs/games/shattered-pixel-dungeon/summoning-pixel-dungeon.nix
-+++ b/pkgs/games/shattered-pixel-dungeon/summoning-pixel-dungeon.nix
-@@ -6,14 +6,14 @@
+diff --git a/pkgs/development/python-modules/mypy-boto3-builder/default.nix b/pkgs/development/python-modules/mypy-boto3-builder/default.nix
+index 37564eeb2137..f3c06701eb65 100644
+--- a/pkgs/development/python-modules/mypy-boto3-builder/default.nix
++++ b/pkgs/development/python-modules/mypy-boto3-builder/default.nix
+@@ -18,7 +18,7 @@
  
- callPackage ./generic.nix rec {
-   pname = "summoning-pixel-dungeon";
--  version = "1.2.5";
-+  version = "1.2.5a";
+ buildPythonPackage rec {
+   pname = "mypy-boto3-builder";
+-  version = "7.19.0";
++  version = "7.19.1";
+   format = "pyproject";
  
-   src = fetchFromGitHub {
-     owner = "TrashboxBobylev";
-     repo = "Summoning-Pixel-Dungeon";
-     # The GH release is named "$version-$hash", but it's actually a mutable "_latest" tag
--    rev = "fc63a89a0f9bdf9cb86a750dfec65bc56d9fddcb";
--    hash = "sha256-n1YR7jYJ8TQFe654aERgmOHRgaPZ82eXxu0K12/5MGw=";
-+    rev = "89ff59e7f42abcc88b7a1f24391f95ddc30f9d29";
-+    hash = "sha256-VQcWkbGe/0qyt3M5WWgTxczwC5mE3lRHbYidOwRoukI=";
+   disabled = pythonOlder "3.10";
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+     owner = "youtype";
+     repo = "mypy_boto3_builder";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-Wczk1DNoOpvd7efnZFUf4FSjYqHdkMKMNwNVeQOPeEg=";
++    hash = "sha256-Gz6OJ2ER60R14aTmhPfodX22FlbicUClBtlqNglTjC4=";
    };
  
-   patches = [(substitute {
+   nativeBuildInputs = [

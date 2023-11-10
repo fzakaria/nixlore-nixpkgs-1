@@ -1,43 +1,35 @@
-From: "pabloaul" <pabloaul@users.noreply.github.com>
+From: "Nojus D." <nojus64@hotmail.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] parsec-bin: 150-90c -> 150-91a
-Date: Fri, 10 Nov 2023 23:10:20 +0000
-Message-ID: <266745@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers: add pabloaul
+Date: Fri, 10 Nov 2023 23:10:21 +0000
+Message-ID: <266745.patch.dd5bcbfb998d@nixpkgs.nixlore.dev>
+In-Reply-To: <266745@nixpkgs.nixlore.dev>
+References: <266745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266745/commits/dd5bcbfb998d39f38619b51e0c7ff999c9013f1c
 X-GitHub-Login: pabloaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-package 150-90c -> 150-91a
-ffmpeg_4 -> ffmpeg_5
-add pabloaul as maintainer
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266745
-base-commit: 4d8e10e3124746ccd24c6c5dc849032aa7f5dc32
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index aa09b1fe5e45..dd95159b17ea 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -13873,6 +13873,12 @@
+     github = "p3psi-boo";
+     githubId = 43925055;
+   };
++  pabloaul = {
++    email = "contact@nojus.org";
++    github = "pabloaul";
++    githubId = 35423980;
++    name = "Nojus Dulskis";
++  };
+   pablovsky = {
+     email = "dealberapablo07@gmail.com";
+     github = "Pablo1107";

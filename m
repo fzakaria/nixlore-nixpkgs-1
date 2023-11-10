@@ -1,43 +1,37 @@
 From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] python311Packages.home-assistant-bluetooth: 1.10.3 -> 1.10.4 (#261990)
-Date: Fri, 10 Nov 2023 16:58:35 +0000
-Message-ID: <266703.patch.3e02cb66cdb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] python311Packages.tailscale: 0.3.0 -> 0.6.0 (#265627)
+Date: Fri, 10 Nov 2023 16:58:36 +0000
+Message-ID: <266703.patch.d247c57a7488@nixpkgs.nixlore.dev>
 In-Reply-To: <266703@nixpkgs.nixlore.dev>
 References: <266703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266703/commits/3e02cb66cdb598c66fe86b9f1f92353398954b87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266703/commits/d247c57a748824e2691f003b3e295bc906a97645
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/home-assistant-libs/home-assistant-bluetooth/compare/refs/tags/v1.10.3...v1.10.4
+Diff: frenck/python-tailscale@refs/tags/v0.3.0...v0.6.0
 
-Changelog: https://github.com/home-assistant-libs/home-assistant-bluetooth/blob/v1.10.4/CHANGELOG.md
+Changelog:
+- https://github.com/frenck/python-tailscale/releases/tag/v0.4.0
+- https://github.com/frenck/python-tailscale/releases/tag/v0.5.0
+- https://github.com/frenck/python-tailscale/releases/tag/v0.6.0
 ---
- .../python-modules/home-assistant-bluetooth/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/tailscale/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/home-assistant-bluetooth/default.nix b/pkgs/development/python-modules/home-assistant-bluetooth/default.nix
-index a0833b20798e..c5cd3d2e4f3c 100644
---- a/pkgs/development/python-modules/home-assistant-bluetooth/default.nix
-+++ b/pkgs/development/python-modules/home-assistant-bluetooth/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "home-assistant-bluetooth";
--  version = "1.10.3";
-+  version = "1.10.4";
+diff --git a/pkgs/development/python-modules/tailscale/default.nix b/pkgs/development/python-modules/tailscale/default.nix
+index d40e9adafbc5..c146c7fd9bd8 100644
+--- a/pkgs/development/python-modules/tailscale/default.nix
++++ b/pkgs/development/python-modules/tailscale/default.nix
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+   version = "0.6.0";
    format = "pyproject";
  
-   disabled = pythonOlder "3.9";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "home-assistant-libs";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-77RrqmoCftPc48fFtuuFo0KqGX3n+6aDx2RFkwGCNzQ=";
-+    hash = "sha256-7gkesxQI6QBxyQpHlSSh1w6MDeid0dSdXn+jnxvafD0=";
-   };
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.11";
  
-   postPatch = ''
+   src = fetchFromGitHub {
+     owner = "frenck";

@@ -1,15 +1,27 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] {rad,son,baz,lid,read,recycl}arr: add mainProgram
-Date: Fri, 10 Nov 2023 10:57:07 +0000
-Message-ID: <266472.c1805511054@nixpkgs.nixlore.dev>
-In-Reply-To: <266472@nixpkgs.nixlore.dev>
-References: <266472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cosmic-panel: unstable-2023-09-22 -> unstable-2023-11-13
+Date: Fri, 10 Nov 2023 11:15:40 +0000
+Message-ID: <266378.rc1389267570@nixpkgs.nixlore.dev>
+In-Reply-To: <266378.rc1388408081@nixpkgs.nixlore.dev>
+References: <266378@nixpkgs.nixlore.dev> <266378.rc1388408081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266472#issuecomment-1805511054
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266378#discussion_r1389267570
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Never used them, so I don't know their executable name. (Is it just their name with the first letter capitalized?)
+> diff --git a/pkgs/by-name/co/cosmic-panel/package.nix b/pkgs/by-name/co/cosmic-panel/package.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +
+> +  justFlags = [
+> +    "--set"
+> +    "prefix"
+> +    (placeholder "out")
+> +    "--set"
+> +    "bin-src"
+> +    "target/${rust.lib.toRustTargetSpecShort stdenv.hostPlatform}/release/cosmic-panel"
+
+All other COSMIC packages have this type of formatting, so it's consistent to have it for this too.

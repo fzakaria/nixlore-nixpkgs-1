@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jcdickinson" <jcdickinson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.precis-i18n: 1.0.5 -> 1.1.0
-Date: Fri, 10 Nov 2023 05:11:31 +0000
-Message-ID: <266593.patch.f0329a27c01a@nixpkgs.nixlore.dev>
-In-Reply-To: <266593@nixpkgs.nixlore.dev>
-References: <266593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] osmo-rtl-sdr: init at 2.0.1
+Date: Fri, 10 Nov 2023 05:12:40 +0000
+Message-ID: <266592.rc1388912624@nixpkgs.nixlore.dev>
+In-Reply-To: <266592.r1724015190@nixpkgs.nixlore.dev>
+References: <266592@nixpkgs.nixlore.dev> <266592.r1724015190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266593/commits/f0329a27c01ac46b97bb2ee08ac644bcc41579a7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266592#discussion_r1388912624
+X-GitHub-Login: jcdickinson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/precis-i18n/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/radio/osmo-rtl-sdr/default.nix b/pkgs/applications/radio/osmo-rtl-sdr/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    "-DWITH_RPC=ON"
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Software to turn the RTL2832U into a SDR receiver";
+> +    homepage = "https://gitea.osmocom.org/sdr/rtl-sdr";
+> +    license = licenses.gpl2Plus;
+> +    platforms = platforms.linux ++ platforms.darwin;
 
-diff --git a/pkgs/development/python-modules/precis-i18n/default.nix b/pkgs/development/python-modules/precis-i18n/default.nix
-index 8d5969d18f08..87a91743b674 100644
---- a/pkgs/development/python-modules/precis-i18n/default.nix
-+++ b/pkgs/development/python-modules/precis-i18n/default.nix
-@@ -6,7 +6,7 @@
- 
- buildPythonPackage rec {
-   pname = "precis-i18n";
--  version = "1.0.5";
-+  version = "1.1.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-     owner = "byllyfish";
-     repo = "precis_i18n";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-DSm+KomveGs9ZzNFiT0B1gAjx2fh0BaUdKW0J+kW24U=";
-+    hash = "sha256-0Z8JbakShuB8FFGl3NS8VFpHAQgr2P900HVxUafAmyU=";
-   };
- 
-   pythonImportsCheck = [
+maintainers meta is required, even if empty.

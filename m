@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustus: 0.7.4 -> 0.7.6
-Date: Fri, 10 Nov 2023 05:28:51 +0000
-Message-ID: <266523.merged.1699594131@nixpkgs.nixlore.dev>
-In-Reply-To: <266523@nixpkgs.nixlore.dev>
-References: <266523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_21: 1.21.3 -> 1.21.4
+Date: Fri, 10 Nov 2023 06:04:54 +0000
+Message-ID: <266382.merged.1699596294@nixpkgs.nixlore.dev>
+In-Reply-To: <266382@nixpkgs.nixlore.dev>
+References: <266382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266523
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266382
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3565a2c088883636f198550eac349ed82c6a2b3.
+Merged into staging as 96d916a1799006f09a24cbd351c0dd270d80c117.

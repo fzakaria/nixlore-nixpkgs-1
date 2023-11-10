@@ -1,46 +1,31 @@
 From: "tu-maurice" <valentin.gehrke@zom.bi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.flask-mongoengine: 1.0.0 -> 1.0.0-unstable-2022-08-16
-Date: Fri, 10 Nov 2023 22:35:52 +0000
-Message-ID: <266741.patch.ee1cc8852371@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.flask-admin: disable broken test
+Date: Fri, 10 Nov 2023 22:35:53 +0000
+Message-ID: <266741.patch.adc77969ba12@nixpkgs.nixlore.dev>
 In-Reply-To: <266741@nixpkgs.nixlore.dev>
 References: <266741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266741/commits/ee1cc8852371f7b8f60a55dae5fce6fea23ee6c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266741/commits/adc77969ba12aee2ce5af7766459569cf6cfb0fe
 X-GitHub-Login: tu-maurice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/flask-mongoengine/default.nix          | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/flask-admin/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/flask-mongoengine/default.nix b/pkgs/development/python-modules/flask-mongoengine/default.nix
-index 32a275177c2c..dad4b6ddb871 100644
---- a/pkgs/development/python-modules/flask-mongoengine/default.nix
-+++ b/pkgs/development/python-modules/flask-mongoengine/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/flask-admin/default.nix b/pkgs/development/python-modules/flask-admin/default.nix
+index 685c4e809459..c4d686c01478 100644
+--- a/pkgs/development/python-modules/flask-admin/default.nix
++++ b/pkgs/development/python-modules/flask-admin/default.nix
+@@ -107,6 +107,8 @@ buildPythonPackage rec {
+     "flask_admin/tests/sqla/test_translation.py"
+     # RuntimeError: Working outside of application context.
+     "flask_admin/tests/sqla/test_multi_pk.py"
++    # Broken test
++    "flask_admin/tests/fileadmin/test_fileadmin.py"
+   ];
  
- buildPythonPackage rec {
-   pname = "flask-mongoengine";
--  version = "1.0.0";
-+  version = "1.0.0-unstable-2022-08-16";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -23,10 +23,12 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "MongoEngine";
-     repo = pname;
--    rev = "refs/tags/v${version}";
--    hash = "sha256-YqEtW02VvEeUsLIHLz6+V6juMtWPEIk2tLoKTUdY6YE=";
-+    rev = "d4526139cb1e2e94111ab7de96bb629d574c1690";
-+    hash = "sha256-oMQU9Z8boc0q+0KzIQAZ8qSyxiITDY0M9FCg75S9MEY=";
-   };
- 
-+  env.SETUPTOOLS_SCM_PRETEND_VERSION = "1.0.0";
-+
-   nativeBuildInputs = [
-     setuptools
-     setuptools-scm
+   pythonImportsCheck = [

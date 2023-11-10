@@ -1,15 +1,15 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] glaxnimate: 0.5.1 -> 0.5.4 + fix #263731
-Date: Fri, 10 Nov 2023 15:46:57 +0000
-Message-ID: <264387.c1805969926@nixpkgs.nixlore.dev>
-In-Reply-To: <264387@nixpkgs.nixlore.dev>
-References: <264387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] todoist-electron: 8.6.0 -> 8.9.3
+Date: Fri, 10 Nov 2023 16:09:31 +0000
+Message-ID: <264333.merged.1699632571@nixpkgs.nixlore.dev>
+In-Reply-To: <264333@nixpkgs.nixlore.dev>
+References: <264333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264387#issuecomment-1805969926
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264333
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could someone merge (make sure to squash during the merge) this? I keep receiving new PR trying to do the same thing.
+Merged into master as a820a9b1fafd85d7696354aea197572c8a7cd668.

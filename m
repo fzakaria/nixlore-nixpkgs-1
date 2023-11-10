@@ -1,42 +1,49 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "maralorn" <mail@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell-language-server: Add toplevel jobs for all ghc versions
-Date: Fri, 10 Nov 2023 14:56:53 +0000
-Message-ID: <266682@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell-language-server: Add toplevel jobs for all ghc versions
+Date: Fri, 10 Nov 2023 14:56:54 +0000
+Message-ID: <266682.patch.46175bc01df4@nixpkgs.nixlore.dev>
+In-Reply-To: <266682@nixpkgs.nixlore.dev>
+References: <266682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266682/commits/46175bc01df41531e33dbb2123f63b2ddc466650
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This ensures, that users always get a cached hls for all supported ghc versions.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266682
-base-commit: 42a3a1f8fff18eaf6ff63d1a1946ff7426ae70ec
+ pkgs/top-level/all-packages.nix    | 4 ++++
+ pkgs/top-level/release-haskell.nix | 4 ++++
+ 2 files changed, 8 insertions(+)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9c5e14fa9ddc..0e8243cbc3fe 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9114,6 +9114,10 @@ with pkgs;
+   hash-slinger = callPackage ../tools/security/hash-slinger { };
+ 
+   haskell-language-server = callPackage ../development/tools/haskell/haskell-language-server/withWrapper.nix { };
++  haskell-language-server-ghc-9_0 = callPackage ../development/tools/haskell/haskell-language-server/withWrapper.nix { supportedGhcVersions = [ "90" ]; };
++  haskell-language-server-ghc-9_2 = callPackage ../development/tools/haskell/haskell-language-server/withWrapper.nix { supportedGhcVersions = [ "92" ]; };
++  haskell-language-server-ghc-9_4 = callPackage ../development/tools/haskell/haskell-language-server/withWrapper.nix { supportedGhcVersions = [ "94" ]; };
++  haskell-language-server-ghc-9_6 = callPackage ../development/tools/haskell/haskell-language-server/withWrapper.nix { supportedGhcVersions = [ "96" ]; };
+ 
+   hassil = with python3Packages; toPythonApplication hassil;
+ 
+diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+index 4da9f03952af..7bb0ed5a63ea 100644
+--- a/pkgs/top-level/release-haskell.nix
++++ b/pkgs/top-level/release-haskell.nix
+@@ -295,6 +295,10 @@ let
+         hadolint
+         haskell-ci
+         haskell-language-server
++        haskell-language-server-ghc-9_0
++        haskell-language-server-ghc-9_2
++        haskell-language-server-ghc-9_4
++        haskell-language-server-ghc-9_6
+         hasura-graphql-engine
+         hci
+         hercules-ci-agent

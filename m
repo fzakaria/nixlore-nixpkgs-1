@@ -1,42 +1,70 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.azure-appconfiguration: 1.4.0 -> 1.5.0
-Date: Fri, 10 Nov 2023 08:58:37 +0000
-Message-ID: <266631@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.azure-appconfiguration: 1.4.0 -> 1.5.0
+Date: Fri, 10 Nov 2023 08:58:38 +0000
+Message-ID: <266631.patch.7c4874fa9f93@nixpkgs.nixlore.dev>
+In-Reply-To: <266631@nixpkgs.nixlore.dev>
+References: <266631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266631/commits/7c4874fa9f935a31c230896be12992ae2b2f45bf
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/Azure/azure-sdk-for-python/blob/azure-appconfiguration_1.5.0/sdk/appconfiguration/azure-appconfiguration/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266631
-base-commit: c894ab17c0f403c6daa23d2b3238b4c437ffb588
+ .../azure-appconfiguration/default.nix        | 26 ++++++++++++++-----
+ 1 file changed, 19 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/azure-appconfiguration/default.nix b/pkgs/development/python-modules/azure-appconfiguration/default.nix
+index db43d7770d2b..40726506f72b 100644
+--- a/pkgs/development/python-modules/azure-appconfiguration/default.nix
++++ b/pkgs/development/python-modules/azure-appconfiguration/default.nix
+@@ -1,27 +1,39 @@
+-{ lib, buildPythonPackage, fetchPypi, azure-core
+-, msrest
++{ lib
++, pythonOlder
++, isodate
++, fetchPypi
++, buildPythonPackage
++, azure-core
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "azure-appconfiguration";
+-  version = "1.4.0";
++  version = "1.5.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    extension = "zip";
+-    hash = "sha256-fzZyT6j3K90FClJawf3o0F2TSMSu5pVqZvP8yJwTdBc=";
++    hash = "sha256-cJIRe68GzY6T7ukhN+coF2m0AD/EFtSh7aZGuyVkAnw=";
+   };
+ 
+   propagatedBuildInputs = [
+     azure-core
+-    msrest
++    isodate
+   ];
+ 
+-  pythonImportsCheck = [ "azure.appconfiguration" ];
++  # Tests are not shipped
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "azure.appconfiguration"
++  ];
+ 
+   meta = with lib; {
+     description = "Microsoft App Configuration Data Library for Python";
+     homepage = "https://github.com/Azure/azure-sdk-for-python/tree/master/sdk/appconfiguration/azure-appconfiguration";
++    changelog = "https://github.com/Azure/azure-sdk-for-python/blob/azure-appconfiguration_${version}/sdk/appconfiguration/azure-appconfiguration/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ jonringer ];
+   };

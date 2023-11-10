@@ -1,15 +1,22 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] R: 4.3.1 -> 4.3.2
-Date: Fri, 10 Nov 2023 15:12:43 +0000
-Message-ID: <264760.merged.1699629163@nixpkgs.nixlore.dev>
-In-Reply-To: <264760@nixpkgs.nixlore.dev>
-References: <264760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nncp: 8.9.0 -> 8.10.0
+Date: Fri, 10 Nov 2023 17:14:38 +0000
+Message-ID: <264773.rc1389670947@nixpkgs.nixlore.dev>
+In-Reply-To: <264773.rc1378777861@nixpkgs.nixlore.dev>
+References: <264773@nixpkgs.nixlore.dev> <264773.rc1378777861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264760
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264773#discussion_r1389670947
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c93b3710996ab76c99a4b196cde1d144540f696.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -34063,8 +34063,6 @@ with pkgs;
+>  
+>    ninjas2 = callPackage ../applications/audio/ninjas2 { };
+>  
+> -  nncp = darwin.apple_sdk_11_0.callPackage ../tools/misc/nncp { };
+
+meta already has `    broken = stdenv.isDarwin;` btw, but if it wasn't there then this shouldn't have been removed.

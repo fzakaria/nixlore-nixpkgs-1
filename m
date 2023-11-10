@@ -1,42 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zed: 1.10.0 -> 1.11.0
-Date: Fri, 10 Nov 2023 15:31:42 +0000
-Message-ID: <266688.patch.7fbd91bfa633@nixpkgs.nixlore.dev>
-In-Reply-To: <266688@nixpkgs.nixlore.dev>
-References: <266688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libopenshot: fix build on Darwin
+Date: Fri, 10 Nov 2023 15:34:07 +0000
+Message-ID: <266679.c1805951287@nixpkgs.nixlore.dev>
+In-Reply-To: <266679@nixpkgs.nixlore.dev>
+References: <266679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266688/commits/7fbd91bfa633868e56ba080cec1e16596b0e9aab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266679#issuecomment-1805951287
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/zed/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 266679` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/zed/default.nix b/pkgs/development/tools/zed/default.nix
-index 557e0aff6e27..884b73e9ede8 100644
---- a/pkgs/development/tools/zed/default.nix
-+++ b/pkgs/development/tools/zed/default.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "zed";
--  version = "1.10.0";
-+  version = "1.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "brimdata";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-d/XJirgJlS4jTlmATQpFH+Yn7M4EdY0yNDKM1A2NjoA=";
-+    sha256 = "sha256-jW++0am4UfMR9f4Qib7LSald06MzjDVTBWJKV4Ebbsw=";
-   };
- 
--  vendorHash = "sha256-n/7HV3dyV8qsJeEk+vikZvuM5G7nf0QOwVBtInJdU2k=";
-+  vendorHash = "sha256-BWvMy1dc3PzAc3kDTXtI6Y8kjRGLWR+aUleItg5EgRU=";
- 
-   subPackages = [ "cmd/zed" "cmd/zq" ];
- 
+  3 packages built:
+
+- libsForQt5.libopenshot
+- openshot-qt
+- openshot-qt.dist

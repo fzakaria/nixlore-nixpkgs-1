@@ -1,37 +1,17 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib2geom: skip failing test on musl
-Date: Fri, 10 Nov 2023 00:03:11 +0000
-Message-ID: <266553.patch.32869163e522@nixpkgs.nixlore.dev>
-In-Reply-To: <266553@nixpkgs.nixlore.dev>
-References: <266553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hare: unstable-2023-04-23 -> unstable-2023-10-22; harec: unstable-2023-04-23 -> unstable-2023-10-23
+Date: Fri, 10 Nov 2023 00:05:49 +0000
+Message-ID: <266456.c1804868226@nixpkgs.nixlore.dev>
+In-Reply-To: <266456@nixpkgs.nixlore.dev>
+References: <266456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266553/commits/32869163e522bdb07017ee44aeb2ae4b6262f6dd
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266456#issuecomment-1804868226
+X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/lib2geom/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+> Due to the himitsu breakage this is likely blocked until after the 23.11 branch-of, since himitsu 0.4 looks to be a breaking change. Feel free to ping me after the branch-of 😃
 
-diff --git a/pkgs/development/libraries/lib2geom/default.nix b/pkgs/development/libraries/lib2geom/default.nix
-index 0c97f116a0bf..8c2d0adf60e7 100644
---- a/pkgs/development/libraries/lib2geom/default.nix
-+++ b/pkgs/development/libraries/lib2geom/default.nix
-@@ -70,7 +70,13 @@ stdenv.mkDerivation rec {
-         # Broken on all platforms, test just accidentally passes on some.
-         # https://gitlab.com/inkscape/lib2geom/-/issues/63
-         "elliptical-arc-test"
--      ];
-+      ]
-+      ++ lib.optionals stdenv.hostPlatform.isMusl [
-+        # Fails due to rounding differences
-+        # https://gitlab.com/inkscape/lib2geom/-/issues/70
-+        "circle-test"
-+      ]
-+      ;
-   in ''
-     runHook preCheck
-     ctest --output-on-failure -E '^${lib.concatStringsSep "|" disabledTests}$'
+No worries. Should I do something to this PR to indicate that it is waiting for the `23.11` release? Perhaps renaming the title or adding a label?

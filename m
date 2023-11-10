@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.pytrydan: init at 0.4.0
-Date: Fri, 10 Nov 2023 08:58:25 +0000
-Message-ID: <266630@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.pytrydan: init at 0.4.0
+Date: Fri, 10 Nov 2023 08:58:26 +0000
+Message-ID: <266630.patch.5adccb42a165@nixpkgs.nixlore.dev>
+In-Reply-To: <266630@nixpkgs.nixlore.dev>
+References: <266630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266630/commits/5adccb42a165b80043019ec04977466327ad1f9d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,32 +15,94 @@ Content-Transfer-Encoding: 8bit
 Library to interface with V2C EVSE Trydan
 
 https://github.com/dgomes/pytrydan
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266630
-base-commit: c894ab17c0f403c6daa23d2b3238b4c437ffb588
+ .../python-modules/pytrydan/default.nix       | 66 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 68 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytrydan/default.nix
+
+diff --git a/pkgs/development/python-modules/pytrydan/default.nix b/pkgs/development/python-modules/pytrydan/default.nix
+new file mode 100644
+index 000000000000..ef54cf77b4f2
+--- /dev/null
++++ b/pkgs/development/python-modules/pytrydan/default.nix
+@@ -0,0 +1,66 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, httpx
++, orjson
++, poetry-core
++, pytest-asyncio
++, pytestCheckHook
++, pythonOlder
++, respx
++, rich
++, syrupy
++, tenacity
++, typer
++}:
++
++buildPythonPackage rec {
++  pname = "pytrydan";
++  version = "0.4.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.10";
++
++  src = fetchFromGitHub {
++    owner = "dgomes";
++    repo = "pytrydan";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-9PyRICtZ+0Ezinu28oFgFOSnOyCmD7zZbdc/chN+sCo=";
++  };
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace " --cov=pytrydan --cov-report=term-missing:skip-covered" ""
++  '';
++
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
++  propagatedBuildInputs = [
++    httpx
++    orjson
++    rich
++    tenacity
++    typer
++  ];
++
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytestCheckHook
++    respx
++    syrupy
++  ];
++
++  pythonImportsCheck = [
++    "pytrydan"
++  ];
++
++  meta = with lib; {
++    description = "Library to interface with V2C EVSE Trydan";
++    homepage = "https://github.com/dgomes/pytrydan";
++    changelog = "https://github.com/dgomes/pytrydan/blob/${version}/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c76f4ea814d6..a274d5dd8dce 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11674,6 +11674,8 @@ self: super: with self; {
+ 
+   pytricia = callPackage ../development/python-modules/pytricia { };
+ 
++  pytrydan = callPackage ../development/python-modules/pytrydan { };
++
+   pyttsx3 = callPackage ../development/python-modules/pyttsx3 { };
+ 
+   pytube = callPackage ../development/python-modules/pytube { };

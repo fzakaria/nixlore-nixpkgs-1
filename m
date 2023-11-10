@@ -1,22 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wolfssl: 5.6.3 -> 5.6.4
-Date: Thu, 09 Nov 2023 22:16:03 +0000
-Message-ID: <264440.c1804769298@nixpkgs.nixlore.dev>
-In-Reply-To: <264440@nixpkgs.nixlore.dev>
-References: <264440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] searxng: unstable-2023-10-01 -> unstable-2023-10-31
+Date: Fri, 10 Nov 2023 08:22:16 +0000
+Message-ID: <264348.c1805289498@nixpkgs.nixlore.dev>
+In-Reply-To: <264348@nixpkgs.nixlore.dev>
+References: <264348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264440#issuecomment-1804769298
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264348#issuecomment-1805289498
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yup
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```
-Undefined symbols for architecture x86_64:
-  "_SecTrustEvaluateWithError", referenced from:
-      _ProcessPeerCerts in libwolfssl_la-internal.o
-ld: symbol(s) not found for architecture x86_64
-```
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2900

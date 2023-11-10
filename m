@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wifi-qr: init at 2023-09-30
-Date: Fri, 10 Nov 2023 12:59:11 +0000
-Message-ID: <266102.c1805687774@nixpkgs.nixlore.dev>
-In-Reply-To: <266102@nixpkgs.nixlore.dev>
-References: <266102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ff2mpv-go: init at 1.0.1
+Date: Fri, 10 Nov 2023 12:59:12 +0000
+Message-ID: <266098.c1805687794@nixpkgs.nixlore.dev>
+In-Reply-To: <266098@nixpkgs.nixlore.dev>
+References: <266098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266102#issuecomment-1805687774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266098#issuecomment-1805687794
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

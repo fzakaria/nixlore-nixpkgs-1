@@ -1,31 +1,52 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/14] haskellPackages: Fixup crypton minor version in overrides
-Date: Fri, 10 Nov 2023 17:49:52 +0000
-Message-ID: <266708.patch.d92b7a7f3741@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/14] haskellPackages: Fixup hspec-core minor version in overrides
+Date: Fri, 10 Nov 2023 17:49:53 +0000
+Message-ID: <266708.patch.743a7a597fa7@nixpkgs.nixlore.dev>
 In-Reply-To: <266708@nixpkgs.nixlore.dev>
 References: <266708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266708/commits/d92b7a7f3741cadcc93557f1f2aab4f052b26c20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266708/commits/743a7a597fa7d275f44e1f40420ca3d43df80de1
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 55100075272d..922cd118a662 100644
+index 922cd118a662..651d260a4947 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1176,7 +1176,7 @@ self: super: {
-         # stack-2.13.1 requires a bunch of the latest packages.
-         (drv: drv.overrideScope (hfinal: hprev: {
-           ansi-terminal = hprev.ansi-terminal_1_0; # needs ansi-terminal >= 1.0
--          crypton = hprev.crypton_0_33; # needs crypton >= 0.33
-+          crypton = hprev.crypton_0_34; # needs crypton >= 0.33
-           hedgehog = doJailbreak hprev.hedgehog; # has too strict version bound for ansi-terminal
-           hpack = hprev.hpack_0_36_0; # needs hpack == 0.36.0
-           http-client-tls = hprev.http-client-tls_0_3_6_3; # needs http-client-tls >= 0.3.6.2
+@@ -57,7 +57,7 @@ self: super: {
+           # not solvable short of recompiling GHC. Instead of adding
+           # allowInconsistentDependencies for all reverse dependencies of hspec-core,
+           # just upgrade to an hspec version without the offending dependency.
+-          hspec-core = cself.hspec-core_2_11_6;
++          hspec-core = cself.hspec-core_2_11_7;
+           hspec-discover = cself.hspec-discover_2_11_6;
+           hspec = cself.hspec_2_11_6;
+ 
+@@ -1673,7 +1673,7 @@ self: super: {
+   # Give latest hspec correct dependency versions without overrideScope
+   hspec_2_11_6 = doDistribute (super.hspec_2_11_6.override {
+     hspec-discover = self.hspec-discover_2_11_6;
+-    hspec-core = self.hspec-core_2_11_6;
++    hspec-core = self.hspec-core_2_11_7;
+   });
+   hspec-meta_2_11_6 = doDistribute (super.hspec-meta_2_11_6.override {
+     hspec-expectations = self.hspec-expectations_0_8_4;
+@@ -1681,9 +1681,9 @@ self: super: {
+   hspec-discover_2_11_6 = doDistribute (super.hspec-discover_2_11_6.override {
+     hspec-meta = self.hspec-meta_2_11_6;
+   });
+-  # Need to disable tests to prevent an infinite recursion if hspec-core_2_11_6
++  # Need to disable tests to prevent an infinite recursion if hspec-core_2_11_7
+   # is overlayed to hspec-core.
+-  hspec-core_2_11_6 = doDistribute (dontCheck (super.hspec-core_2_11_6.override {
++  hspec-core_2_11_7 = doDistribute (dontCheck (super.hspec-core_2_11_7.override {
+     hspec-expectations = self.hspec-expectations_0_8_4;
+   }));
+ 

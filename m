@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-studio-plugins.obs-vkcapture: 1.4.4 -> 1.4.5
-Date: Fri, 10 Nov 2023 19:05:17 +0000
-Message-ID: <266718.patch.42125464d225@nixpkgs.nixlore.dev>
-In-Reply-To: <266718@nixpkgs.nixlore.dev>
-References: <266718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apptainer: 1.2.2 -> 1.2.4, singularity-ce: 3.11.4 -> 4.0.1
+Date: Fri, 10 Nov 2023 19:06:19 +0000
+Message-ID: <266628.c1806289823@nixpkgs.nixlore.dev>
+In-Reply-To: <266628@nixpkgs.nixlore.dev>
+References: <266628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266718/commits/42125464d225219dc1747352910dc889607646d5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266628#issuecomment-1806289823
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/obs-studio/plugins/obs-vkcapture.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Also, there's a major version bump for Sylabs's SingularityCE, which brings full support to building and running OCI images instead of the native Apptainer/Singularity SIF images. Has anyone already tested it?
 
-diff --git a/pkgs/applications/video/obs-studio/plugins/obs-vkcapture.nix b/pkgs/applications/video/obs-studio/plugins/obs-vkcapture.nix
-index ecfe1376eea3..f418e997333d 100644
---- a/pkgs/applications/video/obs-studio/plugins/obs-vkcapture.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/obs-vkcapture.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "obs-vkcapture";
--  version = "1.4.4";
-+  version = "1.4.5";
- 
-   src = fetchFromGitHub {
-     owner = "nowrep";
-     repo = finalAttrs.pname;
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-sDgYHa6zwUsGAinWptFeeaTG5n9t7SCLYgjDurdMT6g=";
-+    hash = "sha256-C5dMDfCFkUNENA4qQlmGeavKqYpbRHkUz79LVM5aVao=";
-   };
- 
-   cmakeFlags = lib.optionals stdenv.isi686 [
+It's also a strong signal that we should prefer definition files to sandboxes or direct mksquasfs when implementing `singularity-tools.buildImage`.

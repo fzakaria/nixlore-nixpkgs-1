@@ -1,44 +1,45 @@
-From: "squalus" <squalus@users.noreply.github.com>
+From: "squalus" <squalus@squalus.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] librewolf-unwrapped: 119.0-5 -> 119.0.1-1
-Date: Fri, 10 Nov 2023 03:29:07 +0000
-Message-ID: <266583@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librewolf-unwrapped: 119.0-5 -> 119.0.1-1
+Date: Fri, 10 Nov 2023 03:29:08 +0000
+Message-ID: <266583.patch.0b74f7fd8d50@nixpkgs.nixlore.dev>
+In-Reply-To: <266583@nixpkgs.nixlore.dev>
+References: <266583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266583/commits/0b74f7fd8d5085b4aadbc0ff6eda1a68cf4d3f57
 X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updates Librewolf to 119.0.1-1.
-
-Manual browsing tests pass on NixOS x86_64-linux.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266583
-base-commit: 34d8f8d6f86f02122a3c6905fab31b1b50be967f
+ .../networking/browsers/librewolf/src.json         | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/librewolf/src.json b/pkgs/applications/networking/browsers/librewolf/src.json
+index 7810db67afb3..afe766f841bc 100644
+--- a/pkgs/applications/networking/browsers/librewolf/src.json
++++ b/pkgs/applications/networking/browsers/librewolf/src.json
+@@ -1,15 +1,15 @@
+ {
+-  "packageVersion": "119.0-5",
++  "packageVersion": "119.0.1-1",
+   "source": {
+-    "rev": "119.0-5",
+-    "sha256": "0ql4i6b4fvydiyscj8ki2pnzr67bmb3azpdm6kk5y8yyw2697230"
++    "rev": "119.0.1-1",
++    "sha256": "1ghxrylxrb5i37i4z2hrb8dn9lndhs75pjvhdafg079jmar5wfn7"
+   },
+   "settings": {
+-    "rev": "9c862f06f970d69e00c1035e0d4774fb44fd84a6",
+-    "sha256": "0ay58wrhfn0b56748phpn0ahz11ls9y8d2fd1z4zrj6dv398vlmb"
++    "rev": "095f50ed91aa7db2de9c67763cf46bae09146a58",
++    "sha256": "0nwrzcqxa72wcbxjbilxl340i69m5l0qr7gq2s6a76bbzxg502gi"
+   },
+   "firefox": {
+-    "version": "119.0",
+-    "sha512": "4b555c444add36567fd538752b122f227cf78bb70b72c79e6d8ae8d9c2e61c3cdacfae79c37970753b8b5c7716b28c686071eb7b551773c30a76852f3550676c"
++    "version": "119.0.1",
++    "sha512": "4f3201aee10e7b831cc384b2c7430a24f4de81f703115a917f9eb7acecb2ae1725f11af56c41257a056bb9d7a4d749d590cc9baffcd6e13852be45aaecf8163a"
+   }
+ }

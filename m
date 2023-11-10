@@ -1,30 +1,28 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gifgen: init at 1.2.0
-Date: Fri, 10 Nov 2023 05:58:02 +0000
-Message-ID: <266595.rc1388943178@nixpkgs.nixlore.dev>
-In-Reply-To: <266595.patch.9d68ff32d7d4@nixpkgs.nixlore.dev>
-References: <266595@nixpkgs.nixlore.dev> <266595.patch.9d68ff32d7d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/fwupd: Fix fwupd-refresh service
+Date: Fri, 10 Nov 2023 05:59:22 +0000
+Message-ID: <266598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266595#discussion_r1388943178
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266598
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/gifgen/package.nix b/pkgs/by-name/gi/gifgen/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Simple high quality GIF encoding";
-> +    homepage = "https://github.com/lukechilds/gifgen";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ snowflake ];
+## Description of changes
 
-```suggestion
-    maintainers = with maintainers; [ snowflake ];
-    mainProgram = "gifgen";
-```
+I'm running into this issue (though the error isn't visible unless you do `StandardError = "inherit"` for the `fwupd-refresh` service, which I'm also adding in this PR):
+
+    fwupdmgr[439074]: Failed to connect to daemon: The connection is closed
+
+This PR fixes this by creating a persistent user for fwupd, getting rid of the DynamicUser which was just recently introduced by @peterhoeg in https://github.com/NixOS/nixpkgs/commit/dde6a4f397532bbd01b346466ea751e7c3cd9d06
+
+@GaetanLepage also ran into this, see https://github.com/NixOS/nixpkgs/pull/261993#issuecomment-1801845171 for more context
+
+## Things done
+- [x] Tested on my x86_64-linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266598
+base-commit: f3565a2c088883636f198550eac349ed82c6a2b3

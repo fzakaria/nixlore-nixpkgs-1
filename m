@@ -1,33 +1,51 @@
 From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.openai: 0.28.1 -> 1.3.4
-Date: Fri, 10 Nov 2023 20:22:48 +0000
-Message-ID: <265946.c1806385499@nixpkgs.nixlore.dev>
+Date: Fri, 10 Nov 2023 20:23:40 +0000
+Message-ID: <265946.c1806386163@nixpkgs.nixlore.dev>
 In-Reply-To: <265946@nixpkgs.nixlore.dev>
 References: <265946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265946#issuecomment-1806385499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265946#issuecomment-1806386163
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 265946` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 265946` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages marked as broken and skipped:
+  18 packages marked as broken and skipped:
 
 - chatgpt-retrieval-plugin
 - chatgpt-retrieval-plugin.dist
+- khoj
+- khoj.dist
+- openai-full
+- openai-full.dist
+- pentestgpt
+- pentestgpt.dist
+- python310Packages.guidance
+- python310Packages.guidance.dist
+- python310Packages.langchain
+- python310Packages.langchain.dist
+- python310Packages.minichain
+- python310Packages.minichain.dist
+- python311Packages.guidance
+- python311Packages.guidance.dist
+- python311Packages.langchain
+- python311Packages.langchain.dist
 
-  17 packages built:
+  1 package failed to build:
+
+- home-assistant-component-tests.openai_conversation
+
+  15 packages built:
 
 - chatblade
 - chatblade.dist
 - checkov
 - checkov.dist
 - imaginer
-- open-interpreter
-- open-interpreter.dist
 - openai (python311Packages.openai)
 - openai.dist (python311Packages.openai.dist)
 - python310Packages.litellm

@@ -1,36 +1,42 @@
-From: "Gabriella Gonzalez" <GenuineGabriella@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] haskell.lib.packagesFromDirectory: only `.nix` files
-Date: Fri, 10 Nov 2023 11:57:09 +0000
-Message-ID: <266653.patch.b375afafde95@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] ldeep: 1.0.43 -> 1.0.44
+Date: Fri, 10 Nov 2023 11:57:10 +0000
+Message-ID: <266653.patch.43daa1f37b8d@nixpkgs.nixlore.dev>
 In-Reply-To: <266653@nixpkgs.nixlore.dev>
 References: <266653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266653/commits/b375afafde95f6100bb7875e77f8a395a14a1d01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266653/commits/43daa1f37b8db2fca8aef6b98fc7c9fe9a4aa575
 X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This changes `haskell.lib.packagesFromDirectory` to ignore non-Nix
-files so that it doesn't attempt to run `callPackage` on, say, a
-`.md` file in the same directory.
----
- pkgs/development/haskell-modules/lib/compose.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Diff: https://github.com/franc-pentest/ldeep/compare/refs/tags/1.0.43...1.0.44
 
-diff --git a/pkgs/development/haskell-modules/lib/compose.nix b/pkgs/development/haskell-modules/lib/compose.nix
-index fa6d2a20a9a2..f3a25e293d88 100644
---- a/pkgs/development/haskell-modules/lib/compose.nix
-+++ b/pkgs/development/haskell-modules/lib/compose.nix
-@@ -407,7 +407,9 @@ rec {
+Changelog: https://github.com/franc-pentest/ldeep/releases/tag/1.0.44
+---
+ pkgs/tools/security/ldeep/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/ldeep/default.nix b/pkgs/tools/security/ldeep/default.nix
+index 79cb5f4def81..6d05f3972499 100644
+--- a/pkgs/tools/security/ldeep/default.nix
++++ b/pkgs/tools/security/ldeep/default.nix
+@@ -5,14 +5,14 @@
  
-     self: super:
-       let
--        haskellPaths = builtins.attrNames (builtins.readDir directory);
-+        haskellPaths =
-+          lib.filter (lib.hasSuffix ".nix")
-+            (builtins.attrNames (builtins.readDir directory));
+ python3.pkgs.buildPythonApplication rec {
+   pname = "ldeep";
+-  version = "1.0.43";
++  version = "1.0.44";
+   format = "setuptools";
  
-         toKeyVal = file: {
-           name  = builtins.replaceStrings [ ".nix" ] [ "" ] file;
+   src = fetchFromGitHub {
+     owner = "franc-pentest";
+     repo = "ldeep";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-JuhpfgKk+qb5halKpjlSWJGtuNA/QgELJnFqka33nlU=";
++    hash = "sha256-qjo5vpT+CtNiNBS0enLzQcsyq/dqRrOTHVB1qqOReM8=";
+   };
+ 
+   nativeBuildInputs = with python3.pkgs; [

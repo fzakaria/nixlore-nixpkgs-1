@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-ls: 0.32.2 -> 0.32.3
-Date: Fri, 10 Nov 2023 10:05:41 +0000
-Message-ID: <266209.merged.1699610741@nixpkgs.nixlore.dev>
-In-Reply-To: <266209@nixpkgs.nixlore.dev>
-References: <266209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.click-aliases: 1.0.2 -> 1.0.3
+Date: Fri, 10 Nov 2023 10:18:57 +0000
+Message-ID: <266441.c1805456219@nixpkgs.nixlore.dev>
+In-Reply-To: <266441@nixpkgs.nixlore.dev>
+References: <266441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266209
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266441#issuecomment-1805456219
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b6ac4a05127e36e140f1fba402d411754ef7ffa.
+Ok. Backporting label removed.

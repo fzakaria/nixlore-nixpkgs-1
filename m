@@ -1,17 +1,15 @@
-From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
+From: "mjm" <mjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] beeper: 3.83.18 -> 3.85.17
-Date: Fri, 10 Nov 2023 21:21:09 +0000
-Message-ID: <266481.r1725662383@nixpkgs.nixlore.dev>
+Date: Fri, 10 Nov 2023 21:24:23 +0000
+Message-ID: <266481.c1806452808@nixpkgs.nixlore.dev>
 In-Reply-To: <266481@nixpkgs.nixlore.dev>
 References: <266481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266481#pullrequestreview-1725662383
-X-GitHub-Login: jshcmpbll
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266481#issuecomment-1806452808
+X-GitHub-Login: mjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jshcmpbll <jshcmpbll@users.noreply.github.com>
+They bumped the build today, not sure why, but I updated this to 3.85.**17**.

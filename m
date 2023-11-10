@@ -1,27 +1,15 @@
-From: "iFreilicht" <iFreilicht@users.noreply.github.com>
+From: "tcoopman" <tcoopman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] persepolis: ZHF: fix build and runtime errors on darwin
-Date: Fri, 10 Nov 2023 09:13:30 +0000
-Message-ID: <266050.rc1389118254@nixpkgs.nixlore.dev>
-In-Reply-To: <266050.rc1388332750@nixpkgs.nixlore.dev>
-References: <266050@nixpkgs.nixlore.dev> <266050.rc1388332750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update gleam, use v0.32.2
+Date: Fri, 10 Nov 2023 09:23:44 +0000
+Message-ID: <265867.c1805370213@nixpkgs.nixlore.dev>
+In-Reply-To: <265867@nixpkgs.nixlore.dev>
+References: <265867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266050#discussion_r1389118254
-X-GitHub-Login: iFreilicht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265867#issuecomment-1805370213
+X-GitHub-Login: tcoopman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/persepolis/default.nix b/pkgs/tools/networking/persepolis/default.nix
-> @@ -26,10 +30,25 @@ buildPythonApplication rec {
-> [...]
->  
-> -  preBuild=''
-> +  preBuild=
-> +  # Make setup automatic
-> +  ''
->      substituteInPlace setup.py --replace "answer = input(" "answer = 'y'#"
-> +  '' +
-> +  # Replace abandoned youtube-dl with maintined for yt-dlp. Fixes https://github.com/persepolisdm/persepolis/issues/930,
-
-Alright, done!
+@happysalada thanks, I quickly tried some stuff, but I couldn't get it to work. Don't have any time right now to explore more unfortunately, so I'll wait a bit...

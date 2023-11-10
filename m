@@ -1,37 +1,32 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sudo: 1.9.15p1 -> 1.9.15p2
-Date: Fri, 10 Nov 2023 08:34:28 +0000
-Message-ID: <266625.patch.11b441293478@nixpkgs.nixlore.dev>
-In-Reply-To: <266625@nixpkgs.nixlore.dev>
-References: <266625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.annexremote: 1.6.0 -> 1.6.4
+Date: Fri, 10 Nov 2023 08:35:27 +0000
+Message-ID: <266623.c1805307911@nixpkgs.nixlore.dev>
+In-Reply-To: <266623@nixpkgs.nixlore.dev>
+References: <266623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266625/commits/11b441293478339618d79a9c59017b3e450a3f1c
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266623#issuecomment-1805307911
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://www.sudo.ws/releases/stable/#1.9.15p2
----
- pkgs/tools/security/sudo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 266623` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/security/sudo/default.nix b/pkgs/tools/security/sudo/default.nix
-index 28ee46b89e62..e286f7e7aee3 100644
---- a/pkgs/tools/security/sudo/default.nix
-+++ b/pkgs/tools/security/sudo/default.nix
-@@ -14,11 +14,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sudo";
--  version = "1.9.15p1";
-+  version = "1.9.15p2";
- 
-   src = fetchurl {
-     url = "https://www.sudo.ws/dist/${pname}-${version}.tar.gz";
--    hash = "sha256-Fmw3q5NFShgYb5Iv5k7VzWe6bd28sO+6LfWJhyPclHQ=";
-+    hash = "sha256-GZwM2/p+/P/6nIhoSo4vsgamK3CjFlB+SpHInIc7vMg=";
-   };
- 
-   prePatch = ''
+  14 packages built:
+
+- datalad
+- datalad.dist
+- git-annex-remote-dbx
+- git-annex-remote-dbx.dist
+- git-annex-remote-googledrive
+- git-annex-remote-googledrive.dist
+- python310Packages.annexremote
+- python310Packages.annexremote.dist
+- python310Packages.heudiconv
+- python310Packages.heudiconv.dist
+- python311Packages.annexremote
+- python311Packages.annexremote.dist
+- python311Packages.heudiconv
+- python311Packages.heudiconv.dist

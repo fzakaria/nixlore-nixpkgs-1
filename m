@@ -1,15 +1,29 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reversal-icon-theme: init at unstable-2023-05-13
-Date: Fri, 10 Nov 2023 13:17:33 +0000
-Message-ID: <263785.merged.1699622253@nixpkgs.nixlore.dev>
-In-Reply-To: <263785@nixpkgs.nixlore.dev>
-References: <263785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dazl: init at 7.11.0
+Date: Fri, 10 Nov 2023 20:07:13 +0000
+Message-ID: <263614.rc1389865122@nixpkgs.nixlore.dev>
+In-Reply-To: <263614.patch.ef8a8c13560c@nixpkgs.nixlore.dev>
+References: <263614@nixpkgs.nixlore.dev> <263614.patch.ef8a8c13560c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263785
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263614#discussion_r1389865122
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2c20286e4bf5beb370653f43667aa9fb60d5a5d.
+> diff --git a/pkgs/development/python-modules/dazl/default.nix b/pkgs/development/python-modules/dazl/default.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +, semver
+> +, toposort
+> +
+> +#, async_exit_stack
+> +#, dataclasses
+> +, google-auth
+> +, oauthlib
+> +, prometheus_client
+
+```suggestion
+, prometheus-client
+```

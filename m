@@ -1,10 +1,12 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] telegram-desktop: 4.11.5 -> 4.11.6
-Date: Fri, 10 Nov 2023 14:06:43 +0000
-Message-ID: <266673@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] telegram-desktop: 4.11.5 -> 4.11.6
+Date: Fri, 10 Nov 2023 14:06:44 +0000
+Message-ID: <266673.patch.210b6619f397@nixpkgs.nixlore.dev>
+In-Reply-To: <266673@nixpkgs.nixlore.dev>
+References: <266673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266673/commits/210b6619f397f9cd1438c11e44ff164127be5f8e
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,32 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/telegramdesktop/tdesktop/compare/v4.11.5...v4.11.6
 
 Changelog: https://github.com/telegramdesktop/tdesktop/releases/tag/v4.11.6
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266673
-base-commit: 68f01c41f1b40923feeaf47719d819040fbdd0a5
+ .../instant-messengers/telegram/telegram-desktop/default.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
+index f37363dc7173..c6191e8b4776 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
+@@ -103,14 +103,14 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "telegram-desktop";
+-  version = "4.11.5";
++  version = "4.11.6";
+ 
+   src = fetchFromGitHub {
+     owner = "telegramdesktop";
+     repo = "tdesktop";
+     rev = "v${version}";
+     fetchSubmodules = true;
+-    hash = "sha256-NkUm05bR5y5TAI5SL0en029n9903PzarQ6HC2vot27o=";
++    hash = "sha256-GV5jaC1chm4cq097/aP18Z4QemTO4tt8SBrdxCQYaS8=";
+   };
+ 
+   patches = [

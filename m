@@ -1,35 +1,61 @@
 From: "criyle" <gaoyang4425@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add criyle
-Date: Fri, 10 Nov 2023 02:49:16 +0000
-Message-ID: <266576.patch.6adf29e69a6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] go-judge: init at 1.8.0
+Date: Fri, 10 Nov 2023 02:49:17 +0000
+Message-ID: <266576.patch.3290ef648d2c@nixpkgs.nixlore.dev>
 In-Reply-To: <266576@nixpkgs.nixlore.dev>
 References: <266576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266576/commits/6adf29e69a6c7b19d4ae0264730b3740ea840525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266576/commits/3290ef648d2c5ce4e4b3b1eb4d95e7a586ba4e39
 X-GitHub-Login: criyle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/go/go-judge/package.nix | 36 ++++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+ create mode 100644 pkgs/by-name/go/go-judge/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 8a7de50f98dc..90c4ed60fb4f 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3692,6 +3692,12 @@
-     githubId = 1222362;
-     name = "Matías Lang";
-   };
-+  criyle = {
-+    email = "i+nixos@goj.ac";
-+    name = "Yang Gao";
-+    githubId = 6821729;
-+    github = "criyle";
+diff --git a/pkgs/by-name/go/go-judge/package.nix b/pkgs/by-name/go/go-judge/package.nix
+new file mode 100644
+index 000000000000..aab0ab3d6358
+--- /dev/null
++++ b/pkgs/by-name/go/go-judge/package.nix
+@@ -0,0 +1,36 @@
++{ buildGoModule
++, fetchFromGitHub
++, lib
++}:
++
++buildGoModule rec {
++  pname = "go-judge";
++  version = "1.8.0";
++
++  src = fetchFromGitHub {
++    owner = "criyle";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-iKSOD/jh7NgGUNeQxFqlZDcctUXBDC1Tjxsm0Q2iZ3I=";
 +  };
-   CRTified = {
-     email = "carl.schneider+nixos@rub.de";
-     matrix = "@schnecfk:ruhr-uni-bochum.de";
++
++  vendorHash = "sha256-GVsRflqqt+PwVGWaNGMH4prKQ5pWqPRlsTBJZtC+7zo=";
++
++  tags = [ "nomsgpack" ];
++
++  subPackages = [ "cmd/go-judge" ];
++
++  preBuild = ''
++    echo v${version} > ./cmd/go-judge/version/version.txt
++  '';
++
++  CGO_ENABLED = 0;
++
++  meta = with lib; {
++    description = "High performance sandbox service based on container technologies";
++    homepage = "https://github.com/criyle/go-judge";
++    license = licenses.mit;
++    mainProgram = "go-judge";
++    maintainers = with maintainers; [ criyle ];
++  };
++}

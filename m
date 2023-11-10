@@ -1,17 +1,27 @@
-From: "IreneKnapp" <IreneKnapp@users.noreply.github.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] authelia: fix update script
-Date: Fri, 10 Nov 2023 06:08:25 +0000
-Message-ID: <266455.c1805155230@nixpkgs.nixlore.dev>
-In-Reply-To: <266455@nixpkgs.nixlore.dev>
-References: <266455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.labgrid: fix the build
+Date: Fri, 10 Nov 2023 06:10:35 +0000
+Message-ID: <266451.rc1388953160@nixpkgs.nixlore.dev>
+In-Reply-To: <266451.rc1388711272@nixpkgs.nixlore.dev>
+References: <266451@nixpkgs.nixlore.dev> <266451.rc1388711272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266455#issuecomment-1805155230
-X-GitHub-Login: IreneKnapp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266451#discussion_r1388953160
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested this (manually tweaking NEW_VERSION to "4.38.0-beta3", as we discussed on Matrix), and it works great!
+> diff --git a/pkgs/development/python-modules/labgrid/default.nix b/pkgs/development/python-modules/labgrid/default.nix
+> @@ -32,13 +35,17 @@ buildPythonPackage rec {
+> [...]
+>  
+> -  patches = [
+> -    # Pyserial within Nixpkgs already includes the necessary fix, remove the
+> -    # pyserial version check from labgrid.
+> -    ./0001-serialdriver-remove-pyserial-version-check.patch
+> +  # pythonRelaxDepsHook is used to relax all dependencies. Can be removed with
+> +  # the next labgrid release, master already switched to more relaxed
+> +  # dependencies.
 
-Kudos also on the change to substituteInPlace instead of a patch file, I wouldn't have thought of that.
+Indeed, removing it also lets the package build. I looked into the docs and code, but couldn't find out why I no longer need to remove the hard dependencies inside the `pyproject.toml`. If someone knows why please post :smile: Pushed a version without `pythonRelaxDepsHook`.

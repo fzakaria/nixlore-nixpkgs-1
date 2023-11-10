@@ -1,27 +1,21 @@
-From: "Lurkki14" <Lurkki14@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] litterbox: init at 1.9
-Date: Fri, 10 Nov 2023 18:24:54 +0000
-Message-ID: <266526.rc1389737314@nixpkgs.nixlore.dev>
-In-Reply-To: <266526.r1725328821@nixpkgs.nixlore.dev>
-References: <266526@nixpkgs.nixlore.dev> <266526.r1725328821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/postgresql: deprecate ensurePermissions, fix ensureUsers for postgresql15
+Date: Fri, 10 Nov 2023 18:26:19 +0000
+Message-ID: <266270.c1806212535@nixpkgs.nixlore.dev>
+In-Reply-To: <266270@nixpkgs.nixlore.dev>
+References: <266270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266526#discussion_r1389737314
-X-GitHub-Login: Lurkki14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266270#issuecomment-1806212535
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -33413,6 +33413,8 @@ with pkgs;
->  
->    linuxsampler = callPackage ../applications/audio/linuxsampler { };
->  
-> +  litterbox = callPackage ../applications/networking/irc/litterbox { };
-> +
+> You don't need to migrate existing systems, just remove ensureUsers and ensurePermissions. The removal of those options is ignored (part of why they're broken in the first place).
 
-New packages are recommended to go to `pkgs/by-name` https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md
+I kind of disagree, if possible we should make it so people are able to actually migrate their current configuration to one that has the same semantics.
 
-```suggestion
+Otherwise we could just remove the `ensure*` options and tell everybody that this is state that has to be managed by hand.
 
-```
+Having it be in the configuration makes it easier to e.g: redeploy from a backup. And it isn't really any harder to make it so the new option can accommodate existing setups for migration.

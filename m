@@ -1,15 +1,17 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.click-aliases: 1.0.2 -> 1.0.3
-Date: Fri, 10 Nov 2023 10:18:57 +0000
-Message-ID: <266441.c1805456219@nixpkgs.nixlore.dev>
-In-Reply-To: <266441@nixpkgs.nixlore.dev>
-References: <266441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spectmorph: 0.5.2 -> 0.6.1
+Date: Fri, 10 Nov 2023 10:33:42 +0000
+Message-ID: <266484.r1724501972@nixpkgs.nixlore.dev>
+In-Reply-To: <266484@nixpkgs.nixlore.dev>
+References: <266484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266441#issuecomment-1805456219
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266484#pullrequestreview-1724501972
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok. Backporting label removed.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

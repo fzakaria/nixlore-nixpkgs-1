@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "grische" <grische@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.torchmetrics: tests.check fails due to duplicate packages
-Date: Fri, 10 Nov 2023 14:58:49 +0000
-Message-ID: <263144.closed.1699628329@nixpkgs.nixlore.dev>
-In-Reply-To: <263144@nixpkgs.nixlore.dev>
-References: <263144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mstflint: 4.17 -> 4.26
+Date: Fri, 10 Nov 2023 17:29:58 +0000
+Message-ID: <263149.c1806141036@nixpkgs.nixlore.dev>
+In-Reply-To: <263149@nixpkgs.nixlore.dev>
+References: <263149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263144
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263149#issuecomment-1806141036
+X-GitHub-Login: grische
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I tested this PR with `nixpkgs-review pr 263149` right now and at least the tools mstflint and mstfwreset work like a charm.

@@ -1,15 +1,17 @@
-From: "rupurt" <rupurt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 1.0.7 -> 1.0.10
-Date: Fri, 10 Nov 2023 00:53:08 +0000
-Message-ID: <266007.c1804905836@nixpkgs.nixlore.dev>
-In-Reply-To: <266007@nixpkgs.nixlore.dev>
-References: <266007@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_23.11_=E2=80=94_Zero_Hydra_Failures?=
+Date: Fri, 10 Nov 2023 01:06:07 +0000
+Message-ID: <265948.c1804916176@nixpkgs.nixlore.dev>
+In-Reply-To: <265948@nixpkgs.nixlore.dev>
+References: <265948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266007#issuecomment-1804905836
-X-GitHub-Login: rupurt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265948#issuecomment-1804916176
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've created a nix flake if you need to install a version of bun that's not in the official nix repo yet https://github.com/rupurt/bun-nix
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/unable-to-add-zhf-fixes-pr-label/35263/1

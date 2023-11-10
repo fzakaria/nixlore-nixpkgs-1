@@ -1,17 +1,17 @@
-From: "JohnTitor" <JohnTitor@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-update: 13.1.0 -> 13.2.0
-Date: Fri, 10 Nov 2023 20:47:53 +0000
-Message-ID: <266700.r1725604655@nixpkgs.nixlore.dev>
-In-Reply-To: <266700@nixpkgs.nixlore.dev>
-References: <266700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] persepolis,qnotero: mark broken on Darwin for ZHF
+Date: Fri, 10 Nov 2023 21:03:20 +0000
+Message-ID: <266670.c1806430835@nixpkgs.nixlore.dev>
+In-Reply-To: <266670@nixpkgs.nixlore.dev>
+References: <266670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266700#pullrequestreview-1725604655
-X-GitHub-Login: JohnTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266670#issuecomment-1806430835
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I'd say these are leftovers from the last ZHF and should have been marked as broken five months ago.
 
-Reviewed-by: JohnTitor <JohnTitor@users.noreply.github.com>
+And I am indeed surprised that there's a PR fixing one of them.

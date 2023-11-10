@@ -1,19 +1,24 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freecad: switch back to isolated config with env vars turned on
-Date: Fri, 10 Nov 2023 18:35:52 +0000
-Message-ID: <266498.c1806235391@nixpkgs.nixlore.dev>
-In-Reply-To: <266498@nixpkgs.nixlore.dev>
-References: <266498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/51] libuv: expose 'toDisable' from nix
+Date: Fri, 10 Nov 2023 18:41:08 +0000
+Message-ID: <266241.rc1389752221@nixpkgs.nixlore.dev>
+In-Reply-To: <266241.patch.cc0459249ef1@nixpkgs.nixlore.dev>
+References: <266241@nixpkgs.nixlore.dev> <266241.patch.cc0459249ef1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266498#issuecomment-1806235391
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266241#discussion_r1389752221
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Usually I prefer a passsthru smoke-test, like in Spigot package.
+> diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
+> @@ -26,6 +26,8 @@ stdenv.mkDerivation (finalAttrs: {
+>    version = "1.46.0";
+>    pname = "libuv";
+>  
+> +  __structuredAttrs = true;
 
-I was under the impression `installCheckPhase` was preferred for simple does-it-execute tests like this (independent of stuff like `testVersion` which gets annoying when upstream doesn't update the version number in their source), but it seems that guidance was rejected in #119731 (despite reviewers having since urged me to do otherwise to get PRs merged...)
+The package's log and outputs have to be diffed on all supported platforms (linux and darwin and static on them) when enabling structuredAttrs because there may be hooks and platform specific hooks which don't work with it.
 
-I'll change it to a `runCommand` in `passthru.tests` to match the current guidance in the Nixpkgs manual, thanks @AndersonTorres!
+Alternative is to put `disabledTests` in to `passthru`

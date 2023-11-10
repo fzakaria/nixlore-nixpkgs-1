@@ -1,27 +1,19 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "hexchen" <hexchen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cosmic-panel: unstable-2023-09-22 -> unstable-2023-11-13
-Date: Fri, 10 Nov 2023 11:15:40 +0000
-Message-ID: <266378.rc1389267570@nixpkgs.nixlore.dev>
-In-Reply-To: <266378.rc1388408081@nixpkgs.nixlore.dev>
-References: <266378@nixpkgs.nixlore.dev> <266378.rc1388408081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alfaview: 9.4.0 -> 9.5.0
+Date: Fri, 10 Nov 2023 11:24:01 +0000
+Message-ID: <266525.r1724580750@nixpkgs.nixlore.dev>
+In-Reply-To: <266525@nixpkgs.nixlore.dev>
+References: <266525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266378#discussion_r1389267570
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266525#pullrequestreview-1724580750
+X-GitHub-Login: hexchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-panel/package.nix b/pkgs/by-name/co/cosmic-panel/package.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +
-> +  justFlags = [
-> +    "--set"
-> +    "prefix"
-> +    (placeholder "out")
-> +    "--set"
-> +    "bin-src"
-> +    "target/${rust.lib.toRustTargetSpecShort stdenv.hostPlatform}/release/cosmic-panel"
+Approved.
 
-All other COSMIC packages have this type of formatting, so it's consistent to have it for this too.
+Looks good to me. Application builds and starts.
+
+Reviewed-by: hexchen <hexchen@users.noreply.github.com>

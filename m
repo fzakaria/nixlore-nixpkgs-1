@@ -1,15 +1,29 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python311Packages.nbxmpp:_4.4.0_=E2=86=92_4.5.0?=
-Date: Fri, 10 Nov 2023 10:21:07 +0000
-Message-ID: <265166.merged.1699611667@nixpkgs.nixlore.dev>
-In-Reply-To: <265166@nixpkgs.nixlore.dev>
-References: <265166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python311Packages.line-profiler: 4.0.2 -> 4.1.2; rename from line_profiler
+Date: Fri, 10 Nov 2023 10:55:52 +0000
+Message-ID: <265256.rc1389248431@nixpkgs.nixlore.dev>
+In-Reply-To: <265256.patch.1115e9fcf30b@nixpkgs.nixlore.dev>
+References: <265256@nixpkgs.nixlore.dev> <265256.patch.1115e9fcf30b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265166
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265256#discussion_r1389248431
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dbe4ec0c8d36c35cb56c94e94ad250e2afe73db7.
+> diff --git a/pkgs/development/python-modules/ubelt/default.nix b/pkgs/development/python-modules/ubelt/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +  pyproject = true;
+> +
+> +  disabled = pythonOlder "3.6";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Erotemic";
+> +    repo = "ubelt";
+> +    rev = "refs/tagsv${version}";
+
+```suggestion
+    rev = "refs/tags/v${version}";
+```

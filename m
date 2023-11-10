@@ -1,17 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] corefonts: bugfix for macOS
-Date: Fri, 10 Nov 2023 03:04:17 +0000
-Message-ID: <265718.c1805003395@nixpkgs.nixlore.dev>
-In-Reply-To: <265718@nixpkgs.nixlore.dev>
-References: <265718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/42] staging-next-23.05 iteration 10 - 2023-11-05
+Date: Fri, 10 Nov 2023 06:13:34 +0000
+Message-ID: <265704.merged.1699596814@nixpkgs.nixlore.dev>
+In-Reply-To: <265704@nixpkgs.nixlore.dev>
+References: <265704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265718#issuecomment-1805003395
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265704
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd actually prefer #265716 over this one for a smaller diff and fewer build inputs.
-
-@SuperSandro2000 what do you think?
+Merged into release-23.05 as da4024d0ead5d7820f6bd15147d3fe2a0c0cec73.

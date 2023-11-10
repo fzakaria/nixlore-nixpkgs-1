@@ -1,15 +1,17 @@
-From: "Wulfsta" <Wulfsta@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfive: add python bindings
-Date: Thu, 09 Nov 2023 22:41:51 +0000
-Message-ID: <261150.c1804796506@nixpkgs.nixlore.dev>
-In-Reply-To: <261150@nixpkgs.nixlore.dev>
-References: <261150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] mupdf: 1.23.0 -> 1.23.5; only build and install shared libraries
+Date: Fri, 10 Nov 2023 02:42:01 +0000
+Message-ID: <261113.r1723851478@nixpkgs.nixlore.dev>
+In-Reply-To: <261113@nixpkgs.nixlore.dev>
+References: <261113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261150#issuecomment-1804796506
-X-GitHub-Login: Wulfsta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261113#pullrequestreview-1723851478
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's see if that does it.
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] websecprobe: init at 0.0.10
-Date: Fri, 10 Nov 2023 07:18:52 +0000
-Message-ID: <266152.merged.1699600732@nixpkgs.nixlore.dev>
-In-Reply-To: <266152@nixpkgs.nixlore.dev>
-References: <266152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uiua: 0.1.0 -> 0.2.0
+Date: Fri, 10 Nov 2023 07:19:10 +0000
+Message-ID: <266527.c1805219967@nixpkgs.nixlore.dev>
+In-Reply-To: <266527@nixpkgs.nixlore.dev>
+References: <266527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266152
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266527#issuecomment-1805219967
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as efd04c5e02271dd91bacc97bafb22b64b85082a7.
+> AFAIK, this is built automatically by OfBorg (you can see it in the last few log lines)
+
+Yea I know, I just feel like approving without performing any validation myself would be nothing but a rubber stamp.

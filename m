@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eigenpy: 3.1.1 -> 3.1.2
-Date: Fri, 10 Nov 2023 01:40:03 +0000
-Message-ID: <266438.merged.1699580403@nixpkgs.nixlore.dev>
-In-Reply-To: <266438@nixpkgs.nixlore.dev>
-References: <266438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Zhf/mark broken packages
+Date: Fri, 10 Nov 2023 01:41:05 +0000
+Message-ID: <266535.c1804942224@nixpkgs.nixlore.dev>
+In-Reply-To: <266535@nixpkgs.nixlore.dev>
+References: <266535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266438
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266535#issuecomment-1804942224
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63cb718e92ef16c1bfbd7d2bada93b4cb17febbe.
+snapraid seems to build fine on aarch64-darwin, only broken on x86_64-darwin, I think.

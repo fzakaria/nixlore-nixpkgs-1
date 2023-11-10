@@ -1,40 +1,83 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gustavo Coutinho de Souza" <dev@onemoresuza.mailer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] python310Packages.gspread: 5.11.3 -> 5.12.0
-Date: Fri, 10 Nov 2023 11:56:20 +0000
-Message-ID: <266653.patch.01fb09d4a31b@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] hare: add onemoresuza as the maintainer
+Date: Fri, 10 Nov 2023 11:56:21 +0000
+Message-ID: <266653.patch.b345993038f3@nixpkgs.nixlore.dev>
 In-Reply-To: <266653@nixpkgs.nixlore.dev>
 References: <266653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266653/commits/01fb09d4a31b724576216488cbaf8c1ddb9c8673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266653/commits/b345993038f313904035d65d2781e4a2ca3ee1ad
 X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Since harec is part of its bootstrapping and it's also orphaned, also
+add onemoresuza as its maintainer.
 ---
- pkgs/development/python-modules/gspread/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../compilers/hare/hare/default.nix           | 22 +++++++++----------
+ .../compilers/hare/harec/default.nix          |  2 +-
+ 2 files changed, 12 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/gspread/default.nix b/pkgs/development/python-modules/gspread/default.nix
-index 285a552ac933..f71690c877e2 100644
---- a/pkgs/development/python-modules/gspread/default.nix
-+++ b/pkgs/development/python-modules/gspread/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/development/compilers/hare/hare/default.nix b/pkgs/development/compilers/hare/hare/default.nix
+index 1845a9c062b8..f95bff23f612 100644
+--- a/pkgs/development/compilers/hare/hare/default.nix
++++ b/pkgs/development/compilers/hare/hare/default.nix
+@@ -57,15 +57,15 @@ stdenv.mkDerivation (finalAttrs: {
+         inherit arch platform hareflags;
+       };
+     in
+-      ''
+-        runHook preConfigure
++    ''
++      runHook preConfigure
  
- buildPythonPackage rec {
-   pname = "gspread";
--  version = "5.11.3";
-+  version = "5.12.0";
-   format = "pyproject";
+-        export HARECACHE="$NIX_BUILD_TOP/.harecache"
+-        export BINOUT="$NIX_BUILD_TOP/.bin"
+-        cat ${config-file} > config.mk
++      export HARECACHE="$NIX_BUILD_TOP/.harecache"
++      export BINOUT="$NIX_BUILD_TOP/.bin"
++      cat ${config-file} > config.mk
  
-   disabled = pythonOlder "3.7";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "burnash";
-     repo = "gspread";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-O6uhT8zfCGiGr0v8pEMZ4uLuDAdFpiTie7EC3rphZQI=";
-+    hash = "sha256-v6kpje5rw3/OfcoMWdSCZdkmETyIJ08cly8lLUt9j64=";
+-        runHook postConfigure
+-      '';
++      runHook postConfigure
++    '';
+ 
+   makeFlags = [
+     "PREFIX=${placeholder "out"}"
+@@ -81,9 +81,9 @@ stdenv.mkDerivation (finalAttrs: {
+         qbe
+       ];
+     in
+-      ''
+-        wrapProgram $out/bin/hare --prefix PATH : ${binPath}
+-      '';
++    ''
++      wrapProgram $out/bin/hare --prefix PATH : ${binPath}
++    '';
+ 
+   setupHook = ./setup-hook.sh;
+ 
+@@ -92,7 +92,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description =
+       "A systems programming language designed to be simple, stable, and robust";
+     license = lib.licenses.gpl3Only;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ onemoresuza ];
+     inherit (harec.meta) platforms badPlatforms;
    };
- 
-   nativeBuildInputs = [
+ })
+diff --git a/pkgs/development/compilers/hare/harec/default.nix b/pkgs/development/compilers/hare/harec/default.nix
+index 0def9fb193ac..6b71e0df0252 100644
+--- a/pkgs/development/compilers/hare/harec/default.nix
++++ b/pkgs/development/compilers/hare/harec/default.nix
+@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "http://harelang.org/";
+     description = "Bootstrapping Hare compiler written in C for POSIX systems";
+     license = lib.licenses.gpl3Only;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ onemoresuza ];
+     # The upstream developers do not like proprietary operating systems; see
+     # https://harelang.org/platforms/
+     # UPDATE: https://github.com/hshq/harelang provides a MacOS port

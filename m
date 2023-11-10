@@ -1,51 +1,65 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] vaultwarden.webvault: 2023.7.1 -> 2023.10.0
-Date: Fri, 10 Nov 2023 11:56:34 +0000
-Message-ID: <266653.patch.c7565ff28ea1@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] vaultwarden: fix update-script
+Date: Fri, 10 Nov 2023 11:56:35 +0000
+Message-ID: <266653.patch.92b0b2ea899f@nixpkgs.nixlore.dev>
 In-Reply-To: <266653@nixpkgs.nixlore.dev>
 References: <266653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266653/commits/c7565ff28ea1d45259d16aa2df10f2628a03a7bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266653/commits/92b0b2ea899fc607cd3560cc7f7e9e90516a8101
 X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/vaultwarden/webvault.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/security/vaultwarden/update.nix | 31 ++++++++++++----------
+ 1 file changed, 17 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/tools/security/vaultwarden/webvault.nix b/pkgs/tools/security/vaultwarden/webvault.nix
-index 585c1b5c5162..52f153b6a30d 100644
---- a/pkgs/tools/security/vaultwarden/webvault.nix
-+++ b/pkgs/tools/security/vaultwarden/webvault.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/tools/security/vaultwarden/update.nix b/pkgs/tools/security/vaultwarden/update.nix
+index c2c03413cc43..4d0c6c4a5047 100644
+--- a/pkgs/tools/security/vaultwarden/update.nix
++++ b/pkgs/tools/security/vaultwarden/update.nix
+@@ -1,4 +1,4 @@
+-{ writeShellScript
++{ writeShellApplication
+ , lib
+ , nix
+ , nix-prefetch-git
+@@ -8,20 +8,23 @@
+ , gnugrep
+ , gnused
+ , jq
++, yq
  }:
  
- let
--  version = "2023.7.1";
-+  version = "2023.10.0";
+-writeShellScript "update-vaultwarden" ''
+-  PATH=${lib.makeBinPath [ curl git gnugrep gnused jq nix nix-prefetch-git nix-update ]}
++lib.getExe (writeShellApplication {
++  name = "update-vaultwarden";
++  runtimeInputs = [ curl git gnugrep gnused jq yq nix nix-prefetch-git nix-update ];
  
-   bw_web_builds = fetchFromGitHub {
-     owner = "dani-garcia";
-     repo = "bw_web_builds";
-     rev = "v${version}";
--    hash = "sha256-B7FGLKuwxldlHnIIzQbDjZT9cs5+lixo/fBtlexNLQc=";
-+    hash = "sha256-5vfmMJIGKyZlTQDi/t1YKAALbW/6BFAcWODfkypk/eA=";
-   };
- in buildNpmPackage rec {
-   pname = "vaultwarden-webvault";
-@@ -23,10 +23,10 @@ in buildNpmPackage rec {
-     owner = "bitwarden";
-     repo = "clients";
-     rev = "web-v${lib.removeSuffix "b" version}";
--    hash = "sha256-HEEUboaIY/Zi/wUhp9y7oIOuQl6csjo97eygTLPNfNo=";
-+    hash = "sha256-egXToXWfb9XV7JuCRBYJO4p/e+WOwMncPKz0oBgeALQ=";
-   };
+-  set -euxo pipefail
++  text = ''
++    VAULTWARDEN_VERSION=$(curl --silent https://api.github.com/repos/dani-garcia/vaultwarden/releases/latest | jq -r '.tag_name')
++    nix-update "vaultwarden" --version "$VAULTWARDEN_VERSION"
  
--  npmDepsHash = "sha256-8Epkvjzllt//kdrKT4jUDOhj47Fnb0qSFU1qJthL2Mo=";
-+  npmDepsHash = "sha256-iO8ZozVl1vOOqowQARnRJWSFUFnau46+dKfcMSkyU3o=";
- 
-   postPatch = ''
-     ln -s ${bw_web_builds}/{patches,resources} ..
+-  VAULTWARDEN_VERSION=$(curl --silent https://api.github.com/repos/dani-garcia/vaultwarden/releases/latest | jq -r '.tag_name')
+-  nix-update "vaultwarden" --version "$VAULTWARDEN_VERSION"
+-
+-  URL="https://raw.githubusercontent.com/dani-garcia/vaultwarden/''${VAULTWARDEN_VERSION}/docker/Dockerfile.j2"
+-  WEBVAULT_VERSION=$(curl --silent "$URL" | grep "set vault_version" | sed -E "s/.*\"v([^\"]+)\".*/\\1/")
+-  old_hash=$(nix --extra-experimental-features nix-command eval -f default.nix --raw vaultwarden.webvault.bw_web_builds.outputHash)
+-  new_hash=$(nix --extra-experimental-features nix-command hash to-sri --type sha256 $(nix-prefetch-git https://github.com/dani-garcia/bw_web_builds.git --rev "v$WEBVAULT_VERSION" | jq --raw-output ".sha256"))
+-  sed -e "s#$old_hash#$new_hash#" -i pkgs/tools/security/vaultwarden/webvault.nix
+-  nix-update "vaultwarden.webvault" --version "$WEBVAULT_VERSION"
+-''
++    URL="https://raw.githubusercontent.com/dani-garcia/vaultwarden/''${VAULTWARDEN_VERSION}/docker/DockerSettings.yaml"
++    WEBVAULT_VERSION="$(curl --silent "$URL" | yq -r ".vault_version" | sed s/^v//)"
++    old_hash="$(nix --extra-experimental-features nix-command eval -f default.nix --raw vaultwarden.webvault.bw_web_builds.outputHash)"
++    new_hash="$(nix-prefetch-git https://github.com/dani-garcia/bw_web_builds.git --rev "v$WEBVAULT_VERSION" | jq --raw-output ".sha256")"
++    new_hash_sri="$(nix --extra-experimental-features nix-command hash to-sri --type sha256 "$new_hash")"
++    sed -e "s#$old_hash#$new_hash_sri#" -i pkgs/tools/security/vaultwarden/webvault.nix
++    nix-update "vaultwarden.webvault" --version "$WEBVAULT_VERSION"
++  '';
++})

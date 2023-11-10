@@ -1,64 +1,35 @@
-From: "h7x4" <h7x4@nani.wtf>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] lib.strings: add `replicate`
-Date: Fri, 10 Nov 2023 11:56:38 +0000
-Message-ID: <266653.patch.f174d01f4a68@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] nixosTests.gitea: remove emilylange from maintainers
+Date: Fri, 10 Nov 2023 11:56:39 +0000
+Message-ID: <266653.patch.bd422c0f9d9a@nixpkgs.nixlore.dev>
 In-Reply-To: <266653@nixpkgs.nixlore.dev>
 References: <266653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266653/commits/f174d01f4a68fce9d8a374262e74a25c369e5963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266653/commits/bd422c0f9d9a5ca17978dcb1ab2c54be84286300
 X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`strings.replicate` returns n copies of a string, concatenated into a new
-string
-
-Co-authored-by: Silvan Mosberger <github@infinisil.com>
+I no longer contribute to this test nor do I plan to do so in the
+future.
+My contributions moved to nixosTests.forgejo, after we (nixpkgs) decided
+to split the gitea and forgejo nixpkgs modules.
 ---
- lib/strings.nix    | 14 ++++++++++++++
- lib/tests/misc.nix |  5 +++++
- 2 files changed, 19 insertions(+)
+ nixos/tests/gitea.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/lib/strings.nix b/lib/strings.nix
-index 628669d86bbd..695aaaacd348 100644
---- a/lib/strings.nix
-+++ b/lib/strings.nix
-@@ -144,6 +144,20 @@ rec {
-   */
-   concatLines = concatMapStrings (s: s + "\n");
+diff --git a/nixos/tests/gitea.nix b/nixos/tests/gitea.nix
+index f574b59be545..f62c72bddddc 100644
+--- a/nixos/tests/gitea.nix
++++ b/nixos/tests/gitea.nix
+@@ -26,7 +26,7 @@ let
+   supportedDbTypes = [ "mysql" "postgres" "sqlite3" ];
+   makeGiteaTest = type: nameValuePair type (makeTest {
+     name = "${giteaPackage.pname}-${type}";
+-    meta.maintainers = with maintainers; [ aanderse emilylange kolaente ma27 ];
++    meta.maintainers = with maintainers; [ aanderse kolaente ma27 ];
  
-+  /*
-+    Replicate a string n times,
-+    and concatenate the parts into a new string.
-+
-+    Type: replicate :: int -> string -> string
-+
-+    Example:
-+      replicate 3 "v"
-+      => "vvv"
-+      replicate 5 "hello"
-+      => "hellohellohellohellohello"
-+  */
-+  replicate = n: s: concatStrings (lib.lists.replicate n s);
-+
-   /* Construct a Unix-style, colon-separated search path consisting of
-      the given `subDir` appended to each of the given paths.
- 
-diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index 47853f47278a..0d30e93aafb9 100644
---- a/lib/tests/misc.nix
-+++ b/lib/tests/misc.nix
-@@ -191,6 +191,11 @@ runTests {
-     expected = "a\nb\nc\n";
-   };
- 
-+  testReplicateString = {
-+    expr = strings.replicate 5 "hello";
-+    expected = "hellohellohellohellohello";
-+  };
-+
-   testSplitStringsSimple = {
-     expr = strings.splitString "." "a.b.c.d";
-     expected = [ "a" "b" "c" "d" ];
+     nodes = {
+       server = { config, pkgs, ... }: {

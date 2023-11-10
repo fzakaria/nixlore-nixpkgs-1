@@ -1,15 +1,17 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freecad: switch back to isolated config with env vars turned on
-Date: Fri, 10 Nov 2023 21:05:02 +0000
-Message-ID: <266498.c1806433830@nixpkgs.nixlore.dev>
-In-Reply-To: <266498@nixpkgs.nixlore.dev>
-References: <266498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beeper: 3.83.18 -> 3.85.17
+Date: Fri, 10 Nov 2023 21:21:09 +0000
+Message-ID: <266481.r1725662383@nixpkgs.nixlore.dev>
+In-Reply-To: <266481@nixpkgs.nixlore.dev>
+References: <266481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266498#issuecomment-1806433830
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266481#pullrequestreview-1725662383
+X-GitHub-Login: jshcmpbll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done! I've now also made the test check that `PYTHONPATH` works in general, in addition to making sure argument parsing doesn't fail in the same way as before this change
+Approved.
+
+Reviewed-by: jshcmpbll <jshcmpbll@users.noreply.github.com>

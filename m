@@ -1,42 +1,42 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] boost-sml: 1.1.6 -> 1.1.9
-Date: Fri, 10 Nov 2023 11:12:48 +0000
-Message-ID: <266646@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] boost-sml: 1.1.6 -> 1.1.9
+Date: Fri, 10 Nov 2023 11:12:49 +0000
+Message-ID: <266646.patch.cea954291bde@nixpkgs.nixlore.dev>
+In-Reply-To: <266646@nixpkgs.nixlore.dev>
+References: <266646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266646/commits/cea954291bdefff23496076aafc249756848d4d7
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/boost-ext/sml/compare/v1.1.6...v1.1.9
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266646
-base-commit: edbaace5a0a4c585f358c195b7fea420cd4aeb0d
+ .../development/libraries/boost-ext/boost-sml/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/boost-ext/boost-sml/default.nix b/pkgs/development/libraries/boost-ext/boost-sml/default.nix
+index fd69db12d3c0..0383adca64a4 100644
+--- a/pkgs/development/libraries/boost-ext/boost-sml/default.nix
++++ b/pkgs/development/libraries/boost-ext/boost-sml/default.nix
+@@ -7,15 +7,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "boost-sml";
+-  # This is first commit since 1.1.6 that passes all tests (test_policies_logging is commented out)
+-  version = "1.1.6";
+-  working_tests = "24d762d1901f4f6afaa5c5e0d1b7b77537964694";
++  version = "1.1.9";
+ 
+   src = fetchFromGitHub {
+     owner = "boost-ext";
+     repo = "sml";
+-    rev = "${working_tests}";
+-    hash = "sha256-ZhIfyYdzrzPTAYevOz5I6tAcUiLRMV8HENKX9jychEY=";
++    rev = "v${version}";
++    hash = "sha256-RYgSpnsmgZybpkJALIzxpkDRfe9QF2FHG+nA3msFaK0=";
+   };
+ 
+   buildInputs = [ boost ];

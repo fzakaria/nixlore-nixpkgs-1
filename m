@@ -1,42 +1,44 @@
-From: "90-008" <90-008@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: floorp: WebRTC is not supported in nixpkgs build, while in distributed flatpak / binaries it works fine
-Date: Fri, 10 Nov 2023 08:14:10 +0000
-Message-ID: <266620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.pyoverkiz: 1.13.0 -> 1.13.1
+Date: Fri, 10 Nov 2023 08:15:25 +0000
+Message-ID: <266621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266620
-X-GitHub-Login: 90-008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266621
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Diff: https://github.com/iMicknl/python-overkiz-api/compare/refs/tags/v1.13.0...v1.13.1
 
-`floorp` build in nixpkgs disables WebRTC support and thus WebRTC does not function. This does not happen in the officially provided Flatpak and binaries.
+Changelog: https://github.com/iMicknl/python-overkiz-api/releases/tag/v1.13.1
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Get floorp from both nixpkgs and flatpak
-2. open some application that uses WebRTC (in my case, i used Discord)
-3. with the nixpkgs build, it won't function, but the flatpak build will work fine
+## Description of changes
 
-### Expected behavior
-WebRTC should function correctly.
+## Things done
 
-### Additional context
-This looks like it happens because `privacySupport` is set to `true` in the build:
-
-https://github.com/NixOS/nixpkgs/blob/067dd6a0857258577bed3b447ef08c50d1d0aa8b/pkgs/applications/networking/browsers/floorp/default.nix#L45
-
-which looks like it disables `webrtcSupport` indirectly:
-
-https://github.com/NixOS/nixpkgs/blob/067dd6a0857258577bed3b447ef08c50d1d0aa8b/pkgs/applications/networking/browsers/firefox/common.nix#L113
-
-Considering the official distributions support WebRTC fine, either `privacySupport` should be set to `false` or `webrtcSupport` should be set to `true`.
-
-### Notify maintainers
-
-@christoph-heiss
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/266620
+GitHub: https://github.com/NixOS/nixpkgs/pull/266621
+base-commit: 067dd6a0857258577bed3b447ef08c50d1d0aa8b

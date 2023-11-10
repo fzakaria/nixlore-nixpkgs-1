@@ -1,15 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "IreneKnapp" <IreneKnapp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wsjtx: unvendor hamlib
-Date: Fri, 10 Nov 2023 06:07:12 +0000
-Message-ID: <266355.c1805154303@nixpkgs.nixlore.dev>
-In-Reply-To: <266355@nixpkgs.nixlore.dev>
-References: <266355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] authelia: fix update script
+Date: Fri, 10 Nov 2023 06:08:25 +0000
+Message-ID: <266455.c1805155230@nixpkgs.nixlore.dev>
+In-Reply-To: <266455@nixpkgs.nixlore.dev>
+References: <266455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266355#issuecomment-1805154303
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266455#issuecomment-1805155230
+X-GitHub-Login: IreneKnapp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry about merging so eagerly, figured it was good. Do you want a revert or what are next steps?
+I tested this (manually tweaking NEW_VERSION to "4.38.0-beta3", as we discussed on Matrix), and it works great!
+
+Kudos also on the change to substituteInPlace instead of a patch file, I wouldn't have thought of that.

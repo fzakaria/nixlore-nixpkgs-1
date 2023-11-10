@@ -1,44 +1,62 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clang-tidy-sarif: init at 0.4.2
-Date: Fri, 10 Nov 2023 02:35:52 +0000
-Message-ID: <266572@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clang-tidy-sarif: init at 0.4.2
+Date: Fri, 10 Nov 2023 02:35:53 +0000
+Message-ID: <266572.patch.fbb2d4dea97d@nixpkgs.nixlore.dev>
+In-Reply-To: <266572@nixpkgs.nixlore.dev>
+References: <266572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266572/commits/fbb2d4dea97dd36905beabe0f37196f152dbdbe8
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-`clang-tidy-sarif` is a CLI tool to convert clang-tidy diagnostics into SARIF. It is a part of the [sarif-rs](https://psastras.github.io/sarif-rs/) group of projects
-
-related to #266558, #266570
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266572
-base-commit: 58bec65d4ec9507aa07d8fa6ffccda1e18b8018e
+ pkgs/by-name/cl/clang-tidy-sarif/package.nix | 37 ++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/cl/clang-tidy-sarif/package.nix
+
+diff --git a/pkgs/by-name/cl/clang-tidy-sarif/package.nix b/pkgs/by-name/cl/clang-tidy-sarif/package.nix
+new file mode 100644
+index 000000000000..64b8da01af3f
+--- /dev/null
++++ b/pkgs/by-name/cl/clang-tidy-sarif/package.nix
+@@ -0,0 +1,37 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++  clang-tidy-sarif,
++  testers,
++}:
++rustPlatform.buildRustPackage rec {
++  pname = "clang-tidy-sarif";
++  version = "0.4.2";
++
++  src = fetchFromGitHub {
++    owner = "psastras";
++    repo = "sarif-rs";
++    rev = "clang-tidy-sarif-v${version}";
++    hash = "sha256-EzWzDeIeSJ11CVcVyAhMjYQJcKHnieRrFkULc5eXAno=";
++  };
++
++  cargoHash = "sha256-NzdgfHRDgLB6sMhBflk9rACEocLP23KlZL22iAfBfh8=";
++  cargoBuildFlags = [
++    "--package"
++    "clang-tidy-sarif"
++  ];
++  cargoTestFlags = cargoBuildFlags;
++
++  passthru = {
++    tests.version = testers.testVersion { package = clang-tidy-sarif; };
++  };
++
++  meta = {
++    description = "A CLI tool to convert clang-tidy diagnostics into SARIF";
++    mainProgram = "clang-tidy-sarif";
++    homepage = "https://psastras.github.io/sarif-rs";
++    maintainers = with lib.maintainers; [ getchoo ];
++    license = lib.licenses.mit;
++  };
++}

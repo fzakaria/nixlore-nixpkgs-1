@@ -1,44 +1,115 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/sonic-server: init
-Date: Fri, 10 Nov 2023 14:12:18 +0000
-Message-ID: <266675@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/sonic-server: init
+Date: Fri, 10 Nov 2023 14:12:19 +0000
+Message-ID: <266675.patch.b0d279d21937@nixpkgs.nixlore.dev>
+In-Reply-To: <266675@nixpkgs.nixlore.dev>
+References: <266675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266675/commits/b0d279d2193732c5ce3d5414a707f871a70c47be
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/valeriansaliou/sonic
-
-> Sonic is a fast, lightweight and schema-less search backend. It ingests search texts and identifier tuples that can then be queried against in a microsecond's time.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266675
-base-commit: 714e527a726c9613fca8e13586a1b19198d68d9b
+ nixos/modules/module-list.nix                 |  1 +
+ .../modules/services/search/sonic-server.nix  | 77 +++++++++++++++++++
+ 2 files changed, 78 insertions(+)
+ create mode 100644 nixos/modules/services/search/sonic-server.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 6679e5bb7c65..e2aeaeee616f 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1152,6 +1152,7 @@
+   ./services/search/meilisearch.nix
+   ./services/search/opensearch.nix
+   ./services/search/qdrant.nix
++  ./services/search/sonic-server.nix
+   ./services/search/typesense.nix
+   ./services/security/aesmd.nix
+   ./services/security/authelia.nix
+diff --git a/nixos/modules/services/search/sonic-server.nix b/nixos/modules/services/search/sonic-server.nix
+new file mode 100644
+index 000000000000..ac186260fa97
+--- /dev/null
++++ b/nixos/modules/services/search/sonic-server.nix
+@@ -0,0 +1,77 @@
++{ config, lib, pkgs, ... }:
++
++let
++  cfg = config.services.sonic-server;
++
++  settingsFormat = pkgs.formats.toml { };
++  configFile = settingsFormat.generate "sonic-server-config.toml" cfg.settings;
++
++in {
++  meta.maintainers = [ lib.maintainers.anthonyroussel ];
++
++  options = {
++    services.sonic-server = {
++      enable = lib.mkEnableOption (lib.mdDoc "Sonic Search Index");
++
++      package = lib.mkPackageOptionMD pkgs "sonic-server" { };
++
++      settings = lib.mkOption {
++        type = lib.types.submodule { freeformType = settingsFormat.type; };
++        default = {
++          store.kv.path = "/var/lib/sonic/kv";
++          store.fst.path = "/var/lib/sonic/fst";
++        };
++        example = {
++          server.log_level = "debug";
++          channel.inet = "[::1]:1491";
++        };
++        description = lib.mdDoc ''
++          Sonic Server configuration options.
++
++          Refer to
++          <https://github.com/valeriansaliou/sonic/blob/master/CONFIGURATION.md>
++          for a full list of available options.
++        '';
++      };
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    services.sonic-server.settings = lib.mapAttrs (name: lib.mkDefault) {
++      server = {};
++      channel.search = {};
++      store = {
++        kv = {
++          path = "/var/lib/sonic/kv";
++          database = {};
++          pool = {};
++        };
++        fst = {
++          path = "/var/lib/sonic/fst";
++          graph = {};
++          pool = {};
++        };
++      };
++    };
++
++    systemd.services.sonic-server = {
++      description = "Sonic Search Index";
++
++      wantedBy = [ "multi-user.target" ];
++      after = [ "network.target" ];
++
++      serviceConfig = {
++        Type = "simple";
++
++        ExecStart = "${lib.getExe cfg.package} -c ${configFile}";
++        DynamicUser = true;
++        Group = "sonic";
++        LimitNOFILE = "infinity";
++        Restart = "on-failure";
++        StateDirectory = "sonic";
++        StateDirectoryMode = "750";
++        User = "sonic";
++      };
++    };
++  };
++}

@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pluto: 5.18.5 -> 5.18.6
-Date: Fri, 10 Nov 2023 20:08:37 +0000
-Message-ID: <266724.patch.7c9a24af83c1@nixpkgs.nixlore.dev>
-In-Reply-To: <266724@nixpkgs.nixlore.dev>
-References: <266724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlint: update pg_query to 4.2.3; fix build
+Date: Fri, 10 Nov 2023 20:24:56 +0000
+Message-ID: <266597.c1806387298@nixpkgs.nixlore.dev>
+In-Reply-To: <266597@nixpkgs.nixlore.dev>
+References: <266597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266724/commits/7c9a24af83c135e399140961abfe66f066440f9f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266597#issuecomment-1806387298
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/pluto/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> > @robert-manchester thank you for looking into this.
+> > please create an issue or even better pull request upstream. You then can reference a patch from upstream pull request here. Just trying to avoid divergence of nixpkgs with upstream.
+> 
+> thanks! i do not understand your request. the upstream owner and maintainer is listed as a reviewer. i am puzzled how a patch would work in this situation and this PR seems plenty adequate to me -- i do not plan to do anything further but am happy to close this PR if it is not sufficient.
 
-diff --git a/pkgs/applications/networking/cluster/pluto/default.nix b/pkgs/applications/networking/cluster/pluto/default.nix
-index 3cb89329990f..b496d5a80152 100644
---- a/pkgs/applications/networking/cluster/pluto/default.nix
-+++ b/pkgs/applications/networking/cluster/pluto/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "pluto";
--  version = "5.18.5";
-+  version = "5.18.6";
- 
-   src = fetchFromGitHub {
-     owner = "FairwindsOps";
-     repo = "pluto";
-     rev = "v${version}";
--    hash = "sha256-zdfzGmEL1ZsU3g3jmkgOfxcIGyffkC9UeiU18jPOr7Y=";
-+    hash = "sha256-PQf1gEFlZ6Y9KMQjKeXAZy/OfxCbiKfST3pr9xp0/vg=";
-   };
- 
-   vendorHash = "sha256-8ZOYp/vM16PugmE+3QK7ZRDwIwRCMEwD0NRyiOBlh14=";
+usually a pull request is created upstream. In this case more correct would be to patch `Gemfile`, as it lists requirements for `pg_query` that differ from whats listed in `sqlint.gemspec`. If that PR gets accepted upstream, then there is nothing that  needs to be done in nixpkgs. Often however while waiting for upstream, nixpkgs PR with patches from upstream PR is created and merged.
+
+In this case package maintainer is also an upstream owner.  So I guess we can wait to see what @purcell says.
+
+But hopefully "upstream first, when possible" approach makes sense. ideally nixpkgs contains less differences from upstream.

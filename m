@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.spyder-kernels: 2.4.4 -> 2.5.0
-Date: Fri, 10 Nov 2023 08:59:04 +0000
-Message-ID: <266318.merged.1699606744@nixpkgs.nixlore.dev>
-In-Reply-To: <266318@nixpkgs.nixlore.dev>
-References: <266318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-lib: add Install WantedBy section to make units similar to upstream ones
+Date: Fri, 10 Nov 2023 08:59:44 +0000
+Message-ID: <266370.c1805338834@nixpkgs.nixlore.dev>
+In-Reply-To: <266370@nixpkgs.nixlore.dev>
+References: <266370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266318
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266370#issuecomment-1805338834
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d777e23d1637b09e3b341a196d38055db6571e76.
+Why only service units? Other unit types have `wantedBy`.

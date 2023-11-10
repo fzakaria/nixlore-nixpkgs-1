@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circleci-cli: 0.1.29041 -> 0.1.29314
-Date: Fri, 10 Nov 2023 14:05:07 +0000
-Message-ID: <266550.r1724859971@nixpkgs.nixlore.dev>
-In-Reply-To: <266550@nixpkgs.nixlore.dev>
-References: <266550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pidginPackages.pidgin-sipe: fix compile error
+Date: Fri, 10 Nov 2023 14:05:11 +0000
+Message-ID: <266541.merged.1699625111@nixpkgs.nixlore.dev>
+In-Reply-To: <266541@nixpkgs.nixlore.dev>
+References: <266541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266550#pullrequestreview-1724859971
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266541
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as bef38f033464fd8680e11c6409076c19e55b2c3e.

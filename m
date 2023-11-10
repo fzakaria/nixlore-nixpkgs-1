@@ -1,39 +1,42 @@
-From: "P. R. d. O." <d.ol.rod@tutanota.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lifeograph: add mainProgram
-Date: Fri, 10 Nov 2023 14:16:28 +0000
-Message-ID: <266678.patch.5089662ccbcf@nixpkgs.nixlore.dev>
-In-Reply-To: <266678@nixpkgs.nixlore.dev>
-References: <266678@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libopenshot: fix build on Darwin
+Date: Fri, 10 Nov 2023 14:26:28 +0000
+Message-ID: <266679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266678/commits/5089662ccbcf6aa74fee297da6f5863df7ec11d3
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266679
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/lifeograph/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/applications/editors/lifeograph/default.nix b/pkgs/applications/editors/lifeograph/default.nix
-index 099aec1558b2..2a9557dce62e 100644
---- a/pkgs/applications/editors/lifeograph/default.nix
-+++ b/pkgs/applications/editors/lifeograph/default.nix
-@@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
-   src = fetchgit {
-     url = "https://git.launchpad.net/lifeograph";
-     rev = "v${version}";
--    sha256 = "sha256-RotbTdTtpwXmo+UKOyp93IAC6CCstv++KtnX2doN+nM=";
-+    hash = "sha256-RotbTdTtpwXmo+UKOyp93IAC6CCstv++KtnX2doN+nM=";
-   };
- 
-   nativeBuildInputs = [
-@@ -36,6 +36,7 @@ stdenv.mkDerivation rec {
-     description = "Lifeograph is an off-line and private journal and note taking application";
-     license = licenses.gpl3Only;
-     maintainers = with maintainers; [ wolfangaukang ];
-+    mainProgram = "lifeograph";
-     platforms = platforms.linux;
-   };
- }
+Make sure it includes MagickCore when linking libopenshot.dylib, or it will fail with missing symbols. Use the 11.0 SDK to build. Targeting staging-next #263535 because it uses `overrideSDK` to specify the SDK.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266679
+base-commit: afabc4a15d5ba6631bd4d865b8be37fc67d52809

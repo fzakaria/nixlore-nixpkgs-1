@@ -1,27 +1,17 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cosmic-panel: unstable-2023-09-22 -> unstable-2023-11-13
-Date: Fri, 10 Nov 2023 12:10:36 +0000
-Message-ID: <266378.rc1389316932@nixpkgs.nixlore.dev>
-In-Reply-To: <266378.rc1388408081@nixpkgs.nixlore.dev>
-References: <266378@nixpkgs.nixlore.dev> <266378.rc1388408081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] {rad,son,baz,lid,read,recycl}arr: add mainProgram
+Date: Fri, 10 Nov 2023 12:23:18 +0000
+Message-ID: <266472.c1805644136@nixpkgs.nixlore.dev>
+In-Reply-To: <266472@nixpkgs.nixlore.dev>
+References: <266472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266378#discussion_r1389316932
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266472#issuecomment-1805644136
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-panel/package.nix b/pkgs/by-name/co/cosmic-panel/package.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +
-> +  justFlags = [
-> +    "--set"
-> +    "prefix"
-> +    (placeholder "out")
-> +    "--set"
-> +    "bin-src"
-> +    "target/${rust.lib.toRustTargetSpecShort stdenv.hostPlatform}/release/cosmic-panel"
+They appear in the package, since they all need to be wrapped to run under `mono`.
 
-cosmic-settings, and all other cosmic prs have this formatting applied.
+But yes that's what I would assume.

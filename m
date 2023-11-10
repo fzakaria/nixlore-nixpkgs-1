@@ -1,72 +1,42 @@
-From: =?utf-8?q?Ga=C3=ABl_Reyrol?= <me@gaelreyrol.dev>
+From: "Zane van Iperen" <zane@zanevaniperen.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] phpExtensions.memprof: init at 3.0.2 (#266086)
-Date: Fri, 10 Nov 2023 11:57:41 +0000
-Message-ID: <266653.patch.d0b50e5c5830@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] supersonic: 0.6.0 -> 0.7.0
+Date: Fri, 10 Nov 2023 11:57:42 +0000
+Message-ID: <266653.patch.4eb872156614@nixpkgs.nixlore.dev>
 In-Reply-To: <266653@nixpkgs.nixlore.dev>
 References: <266653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266653/commits/d0b50e5c5830ba6770ff51a8dbe69ed290020cfa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266653/commits/4eb872156614e91f7905fc73bc58c2cd9f5dca21
 X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../php-packages/memprof/default.nix          | 33 +++++++++++++++++++
- pkgs/top-level/php-packages.nix               |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/php-packages/memprof/default.nix
+ pkgs/by-name/su/supersonic/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/php-packages/memprof/default.nix b/pkgs/development/php-packages/memprof/default.nix
-new file mode 100644
-index 000000000000..04ef8e6be590
---- /dev/null
-+++ b/pkgs/development/php-packages/memprof/default.nix
-@@ -0,0 +1,33 @@
-+{ buildPecl
-+, lib
-+, fetchFromGitHub
-+, judy
-+}:
-+
-+let
-+  version = "3.0.2";
-+in buildPecl {
-+  inherit version;
-+  pname = "memprof";
-+
-+  src = fetchFromGitHub {
-+    owner = "arnaud-lb";
-+    repo = "php-memory-profiler";
-+    rev = version;
-+    hash = "sha256-K8YcvCobErBkaWFTkVGLXXguQPOLIgQuRGWJF+HAIRA=";
-+  };
-+
-+  configureFlags = [
-+    "--with-judy-dir=${judy}"
-+  ];
-+
-+  doCheck = true;
-+
-+  meta = {
-+    changelog = "https://github.com/arnaud-lb/php-memory-profiler/releases/tag/${version}";
-+    description = "Memory profiler for PHP. Helps finding memory leaks in PHP scripts";
-+    homepage = "https://github.com/arnaud-lb/php-memory-profiler";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ gaelreyrol ];
-+  };
-+}
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index e0ccb6aa9a08..3810390f7862 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -266,6 +266,8 @@ lib.makeScope pkgs.newScope (self: with self; {
+diff --git a/pkgs/by-name/su/supersonic/package.nix b/pkgs/by-name/su/supersonic/package.nix
+index db635f073a63..f329dcfa794c 100644
+--- a/pkgs/by-name/su/supersonic/package.nix
++++ b/pkgs/by-name/su/supersonic/package.nix
+@@ -20,16 +20,16 @@ assert waylandSupport -> stdenv.isLinux;
  
-     meminfo = callPackage ../development/php-packages/meminfo { };
+ buildGoModule rec {
+   pname = "supersonic" + lib.optionalString waylandSupport "-wayland";
+-  version = "0.6.0";
++  version = "0.7.0";
  
-+    memprof = callPackage ../development/php-packages/memprof { };
-+
-     mongodb = callPackage ../development/php-packages/mongodb {
-       inherit (pkgs) darwin;
-     };
+   src = fetchFromGitHub {
+     owner = "dweymouth";
+     repo = "supersonic";
+     rev = "v${version}";
+-    hash = "sha256-elDVkhRW1mTez56OKQJJ0m0VxP8/Bq+HcXf5iokeY5I=";
++    hash = "sha256-DVduZ1qPbcDlH+B5hibC2HUjwEUV+CpDDpMI8GdPwro";
+   };
+ 
+-  vendorHash = "sha256-z1sDlyc7HW+tYfG0Z4EjUCEM3Su4JjmWIKxU2MV6GOA=";
++  vendorHash = "sha256-Dj6I+gt0gB5HWTWdFXCV5UpLuvg+HhuygRJAdvV/Yp8";
+ 
+   nativeBuildInputs = [
+     copyDesktopItems

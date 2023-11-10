@@ -1,17 +1,20 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] apptainer: 1.2.2 -> 1.2.4, singularity-ce: 3.11.4 -> 4.0.1
-Date: Fri, 10 Nov 2023 19:06:19 +0000
-Message-ID: <266628.c1806289823@nixpkgs.nixlore.dev>
-In-Reply-To: <266628@nixpkgs.nixlore.dev>
-References: <266628@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] ejabberd: Add awk to ejabberdctl path
+Date: Fri, 10 Nov 2023 19:08:35 +0000
+Message-ID: <266719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266628#issuecomment-1806289823
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266719
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, there's a major version bump for Sylabs's SingularityCE, which brings full support to building and running OCI images instead of the native Apptainer/Singularity SIF images. Has anyone already tested it?
+Bot-based backport to `release-23.05`, triggered by a label in #230650.
 
-It's also a strong signal that we should prefer definition files to sandboxes or direct mksquasfs when implementing `singularity-tools.buildImage`.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266719
+base-commit: 220a5ae4c374703e94a45379ff9d1f866fdb3f1a

@@ -1,43 +1,49 @@
-From: "Dennis Gosnell" <cdep.illabout@gmail.com>
+From: "maralorn" <mail@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/66] haskellPackages.vty-windows: disable on all platforms other than windows
-Date: Fri, 10 Nov 2023 11:43:13 +0000
-Message-ID: <266650.patch.42a3a1f8fff1@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/66] haskell-language-server: Add toplevel jobs for all ghc versions
+Date: Fri, 10 Nov 2023 11:43:14 +0000
+Message-ID: <266650.patch.46175bc01df4@nixpkgs.nixlore.dev>
 In-Reply-To: <266650@nixpkgs.nixlore.dev>
 References: <266650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266650/commits/42a3a1f8fff18eaf6ff63d1a1946ff7426ae70ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266650/commits/46175bc01df41531e33dbb2123f63b2ddc466650
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-hackage2nix/main.yaml          | 1 +
- pkgs/development/haskell-modules/hackage-packages.nix            | 1 +
- 2 files changed, 2 insertions(+)
+ pkgs/top-level/all-packages.nix    | 4 ++++
+ pkgs/top-level/release-haskell.nix | 4 ++++
+ 2 files changed, 8 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index cede4e0140ed..dcf6deed10ec 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -773,6 +773,7 @@ supported-platforms:
-   systemd-api:                                  [ platforms.linux ]
-   tasty-papi:                                   [ platforms.linux ] # limited by pkgs.papi
-   udev:                                         [ platforms.linux ]
-+  vty-windows:                                  [ platforms.windows ] # depends on Win32
-   Win32-console:                                [ platforms.windows ]
-   Win32-dhcp-server:                            [ platforms.windows ]
-   Win32-errors:                                 [ platforms.windows ]
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index c15444a2d6c7..8d5bbbeb4395 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -317970,6 +317970,7 @@ self: {
-        ];
-        description = "Windows backend for Vty";
-        license = lib.licenses.bsd3;
-+       platforms = lib.platforms.windows;
-      }) {};
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9c5e14fa9ddc..0e8243cbc3fe 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9114,6 +9114,10 @@ with pkgs;
+   hash-slinger = callPackage ../tools/security/hash-slinger { };
  
-   "vulkan" = callPackage
+   haskell-language-server = callPackage ../development/tools/haskell/haskell-language-server/withWrapper.nix { };
++  haskell-language-server-ghc-9_0 = callPackage ../development/tools/haskell/haskell-language-server/withWrapper.nix { supportedGhcVersions = [ "90" ]; };
++  haskell-language-server-ghc-9_2 = callPackage ../development/tools/haskell/haskell-language-server/withWrapper.nix { supportedGhcVersions = [ "92" ]; };
++  haskell-language-server-ghc-9_4 = callPackage ../development/tools/haskell/haskell-language-server/withWrapper.nix { supportedGhcVersions = [ "94" ]; };
++  haskell-language-server-ghc-9_6 = callPackage ../development/tools/haskell/haskell-language-server/withWrapper.nix { supportedGhcVersions = [ "96" ]; };
+ 
+   hassil = with python3Packages; toPythonApplication hassil;
+ 
+diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+index 4da9f03952af..7bb0ed5a63ea 100644
+--- a/pkgs/top-level/release-haskell.nix
++++ b/pkgs/top-level/release-haskell.nix
+@@ -295,6 +295,10 @@ let
+         hadolint
+         haskell-ci
+         haskell-language-server
++        haskell-language-server-ghc-9_0
++        haskell-language-server-ghc-9_2
++        haskell-language-server-ghc-9_4
++        haskell-language-server-ghc-9_6
+         hasura-graphql-engine
+         hci
+         hercules-ci-agent

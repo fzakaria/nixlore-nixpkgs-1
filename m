@@ -1,15 +1,15 @@
-From: "hadilq" <hadilq@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidenv fix avd directory, and making config options more available
-Date: Fri, 10 Nov 2023 17:49:52 +0000
-Message-ID: <265504.c1806165530@nixpkgs.nixlore.dev>
-In-Reply-To: <265504@nixpkgs.nixlore.dev>
-References: <265504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lamdera: 1.2.0 -> 1.2.1
+Date: Fri, 10 Nov 2023 18:57:42 +0000
+Message-ID: <265512.merged.1699642662@nixpkgs.nixlore.dev>
+In-Reply-To: <265512@nixpkgs.nixlore.dev>
+References: <265512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265504#issuecomment-1806165530
-X-GitHub-Login: hadilq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265512
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@numinit Hey buddy :)   Do you have time to review it?
+Merged into master as dee8714463ea974c32dae2280fba608aef07e6a0.

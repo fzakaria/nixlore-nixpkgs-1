@@ -1,26 +1,42 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Known `fetchpatch` and `fetchpatch2` issues
-Date: Fri, 10 Nov 2023 00:32:00 +0000
-Message-ID: <266556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] gnulib: 20210702 -> 20231109
+Date: Fri, 10 Nov 2023 00:38:41 +0000
+Message-ID: <266557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266556
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266557
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Creating this tracking issue in case a `fetchpatch3` ever gets made. These are notable issues in the `fetchpatch{,2}` normalization:
+## Description of changes
 
-* [x] https://github.com/twaugh/patchutils/issues/22
-  * #32084
-* [x] https://github.com/twaugh/patchutils/issues/59
-* [ ] https://github.com/NixOS/nixpkgs/issues/204320
-* [ ] https://github.com/NixOS/nixpkgs/issues/257446
+https://github.com/coreutils/gnulib/compare/901694b904cd861adc2529b2e05a3fb33f9b534f...2dd1a7984c6b3e6056cef7e3f9933e0039c21634 (:warning: huge changelog)
 
-fixes found in the wild:
+## Things done
 
-* https://github.com/anduril/jetpack-nixos/commit/8bf417eb6c8ebe61de31d1c1049dd8bd03856dec
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/266556
+GitHub: https://github.com/NixOS/nixpkgs/pull/266557
+base-commit: d01cf5e7c81502f3a1d50ec3de09ff15a4bee29b

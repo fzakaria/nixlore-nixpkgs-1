@@ -1,56 +1,46 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "tu-maurice" <tu-maurice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_lagrange:_1.17.2_=E2=86=92_1.17.3?=
-Date: Fri, 10 Nov 2023 22:33:45 +0000
-Message-ID: <266740.patch.9ac5b107a079@nixpkgs.nixlore.dev>
-In-Reply-To: <266740@nixpkgs.nixlore.dev>
-References: <266740@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fix flask-mongoengine & flask-admin
+Date: Fri, 10 Nov 2023 22:35:51 +0000
+Message-ID: <266741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266740/commits/9ac5b107a079884a09918bb9600eee1ec1b5c188
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266741
+X-GitHub-Login: tu-maurice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/lagrange/default.nix        | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/browsers/lagrange/default.nix b/pkgs/applications/networking/browsers/lagrange/default.nix
-index e1d79afac044..9f778ed50082 100644
---- a/pkgs/applications/networking/browsers/lagrange/default.nix
-+++ b/pkgs/applications/networking/browsers/lagrange/default.nix
-@@ -1,7 +1,6 @@
- { stdenv
- , lib
- , fetchFromGitHub
--, fetchpatch
- , nix-update-script
- , cmake
- , pkg-config
-@@ -18,23 +17,15 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lagrange";
--  version = "1.17.2";
-+  version = "1.17.3";
- 
-   src = fetchFromGitHub {
-     owner = "skyjake";
-     repo = "lagrange";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-x80le9/mkL57NQGgmqAdbixYGxcoKKO3Rl+BlpOzTwc=";
-+    hash = "sha256-YPC+mwXKZOOhLtUU+WHdkQtHFYfIYOiadbuAHLvAXxM=";
-   };
- 
--  patches = [
--    # Remove on next release
--    (fetchpatch {
--      url = "https://github.com/skyjake/lagrange/commit/e8295f0065e8ecddab2e291e420098ac7981e0a9.patch";
--      hash = "sha256-s8Ryace6DOjw4C4h1Kb2ti5oygvsAAs/MF9pC3eQbAM=";
--    })
--  ];
--
-   nativeBuildInputs = [ cmake pkg-config zip ];
- 
-   buildInputs = [ the-foundation ]
+flask-mongoengine is still maintained but hasn't had a release tag in 3 years. The last release is incompatible to the current flask version, but the master branch is compatible.
+
+flask-admin builds, but two tests fail, one test fails while requesting a file that has not been created, the other due to a TypeError (str instead of bytes object). Both fails seem to be caused by the tests themselves and not the part they're supposed to test.
+
+ZHF: #265948
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266741
+base-commit: 54da2986be07ad2ffbade0b3cefaf7f0c2553c88

@@ -1,56 +1,51 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Rob" <86313040+robert-manchester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sqlint: update pg_query to 4.2.3; fix build
-Date: Fri, 10 Nov 2023 05:43:58 +0000
-Message-ID: <266597@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sqlint: update pg_query to 4.2.3; fix build
+Date: Fri, 10 Nov 2023 05:43:59 +0000
+Message-ID: <266597.patch.3c4f2dd5c2ed@nixpkgs.nixlore.dev>
+In-Reply-To: <266597@nixpkgs.nixlore.dev>
+References: <266597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266597/commits/3c4f2dd5c2eda0feeace53debd1918f762a8a925
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-pg_query was failing due conflicting types for strchrnul. the update fixes this. however the sqlint seems to want a pg_query < 3, which this change violates.
-
-testing: very little.
-```sh
-result/bin/sqlint <<SQL
-select
-a,
-b,
-c
-from "table";
-SQL
-```
-seems to work.
-ZHF: #265948
-https://hydra.nixos.org/build/239078062
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+pg_query was failing due conflicting types for strchrnul. the update
+to 4.2.3 fixes this.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266597
-base-commit: f3565a2c088883636f198550eac349ed82c6a2b3
+ pkgs/development/tools/sqlint/Gemfile.lock | 2 +-
+ pkgs/development/tools/sqlint/gemset.nix   | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/sqlint/Gemfile.lock b/pkgs/development/tools/sqlint/Gemfile.lock
+index 2449a6038ec1..d1641b9aa4d8 100644
+--- a/pkgs/development/tools/sqlint/Gemfile.lock
++++ b/pkgs/development/tools/sqlint/Gemfile.lock
+@@ -2,7 +2,7 @@ GEM
+   remote: https://rubygems.org/
+   specs:
+     google-protobuf (3.21.2)
+-    pg_query (2.1.3)
++    pg_query (4.2.3)
+       google-protobuf (>= 3.19.2)
+     sqlint (0.2.1)
+       pg_query (~> 2)
+diff --git a/pkgs/development/tools/sqlint/gemset.nix b/pkgs/development/tools/sqlint/gemset.nix
+index 0bbd8fe00574..6f1ddb2c4312 100644
+--- a/pkgs/development/tools/sqlint/gemset.nix
++++ b/pkgs/development/tools/sqlint/gemset.nix
+@@ -15,10 +15,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "00bhwkhjy6bkp04313m5il7vd165i3fz0x4jissflf66i164ppgk";
++      sha256 = "sha256-HMmVXHvOjlHhq8EfGVLj2dDxzUwWxYxW7HXVqvHP1pc=";
+       type = "gem";
+     };
+-    version = "2.1.3";
++    version = "4.2.3";
+   };
+   sqlint = {
+     dependencies = ["pg_query"];

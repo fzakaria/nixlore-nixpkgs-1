@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "eikek" <eikek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff-lsp: 0.0.42 -> 0.0.45
-Date: Fri, 10 Nov 2023 10:25:46 +0000
-Message-ID: <266606.merged.1699611946@nixpkgs.nixlore.dev>
-In-Reply-To: <266606@nixpkgs.nixlore.dev>
-References: <266606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cdrkit: fix build with clang 16
+Date: Fri, 10 Nov 2023 10:28:53 +0000
+Message-ID: <266627.r1724494243@nixpkgs.nixlore.dev>
+In-Reply-To: <266627@nixpkgs.nixlore.dev>
+References: <266627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266606
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266627#pullrequestreview-1724494243
+X-GitHub-Login: eikek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98a7b05e1212f5c4112db6f0fb6a86192c166fc9.
+Approved.
+
+Reviewed-by: eikek <eikek@users.noreply.github.com>

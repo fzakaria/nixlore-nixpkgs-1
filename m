@@ -1,27 +1,45 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] `lib.fileset.gitTracked`: init
-Date: Fri, 10 Nov 2023 19:35:09 +0000
-Message-ID: <264891.rc1389831617@nixpkgs.nixlore.dev>
-In-Reply-To: <264891.rc1389786984@nixpkgs.nixlore.dev>
-References: <264891@nixpkgs.nixlore.dev> <264891.rc1389786984@nixpkgs.nixlore.dev>
+Date: Fri, 10 Nov 2023 19:36:50 +0000
+Message-ID: <264891.c1806330518@nixpkgs.nixlore.dev>
+In-Reply-To: <264891@nixpkgs.nixlore.dev>
+References: <264891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264891#discussion_r1389831617
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264891#issuecomment-1806330518
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/fileset/default.nix b/lib/fileset/default.nix
-> @@ -510,4 +516,107 @@ If a directory does not recursively contain any file, it is omitted from the sto
-> [...]
->        # but that would then duplicate work for consumers of the fileset, because then they have to coerce it again
->        actualFileset;
-> +
-> +  /*
-> +    Like [`gitTrackedWith`](#function-library-lib.fileset.gitTrackedWith) with `{}` as the first argument, therefore using the defaults.
-> +
-> +    Type:
-> +      gitTracked :: Path -> FileSet
+> Perhaps also relevant is a helper that only applies this when there's a `.git` at the expected location. That way users can support local development and tarballs simultaneously, e.g. if the code will be used in another project via `niv` or flakes.
 
-How did I not see that comment. Suggestion incoming.
+This could be done with
+
+```nix
+if builtins.pathExists ./.git then
+  gitTracked ./.
+else
+  ./.
+```
+
+But yeah having a convenience function for this might be nice. Better in a separate PR though :)
+
+> EDIT: actually it's not possible, because tracked and non-ignored are different sets, where tracked requires reading the staging area, which I don't think is feasible.
+
+Hehe yeah, I wonder if we should have a combination of the two though, something like "all files that would be tracked if you ran git add -A". Probably that would be
+```nix
+let
+  tracked = gitTracked ./.;
+  ignored = gitIgnored ./.;
+in
+union tracked
+  (intersection
+    (difference ./. tracked)
+    (difference ./. ignored)
+  )
+```
+
+(and probably some nice set identity could be used to make this smaller).
+
+But that's also for another PR :)

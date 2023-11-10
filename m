@@ -1,39 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] python310Packages.holoviews: 1.17.1 -> 1.18.0
-Date: Fri, 10 Nov 2023 11:56:18 +0000
-Message-ID: <266653.patch.e7aad2c16c35@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] python310Packages.hg-evolve: 11.0.2 -> 11.1.0
+Date: Fri, 10 Nov 2023 11:56:19 +0000
+Message-ID: <266653.patch.00c780a2f1ce@nixpkgs.nixlore.dev>
 In-Reply-To: <266653@nixpkgs.nixlore.dev>
 References: <266653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266653/commits/e7aad2c16c35a2da55cf083da1c78177f3c610c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266653/commits/00c780a2f1ce669c8fcfd88ef3298abcaf20cf01
 X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/holoviews/default.nix | 4 ++--
+ pkgs/development/python-modules/hg-evolve/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/holoviews/default.nix b/pkgs/development/python-modules/holoviews/default.nix
-index f2008520e1f3..47f30ce2fc20 100644
---- a/pkgs/development/python-modules/holoviews/default.nix
-+++ b/pkgs/development/python-modules/holoviews/default.nix
-@@ -17,14 +17,14 @@
+diff --git a/pkgs/development/python-modules/hg-evolve/default.nix b/pkgs/development/python-modules/hg-evolve/default.nix
+index 1e914096f7d5..cfb79f88b72a 100644
+--- a/pkgs/development/python-modules/hg-evolve/default.nix
++++ b/pkgs/development/python-modules/hg-evolve/default.nix
+@@ -6,11 +6,11 @@
  
  buildPythonPackage rec {
-   pname = "holoviews";
--  version = "1.17.1";
-+  version = "1.18.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
+   pname = "hg-evolve";
+-  version = "11.0.2";
++  version = "11.1.0";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-yjDGYVCLIunowRnbw+Sl2FGYe0PDBWXbGAspHY/XcKQ=";
-+    hash = "sha256-urcpYat6GHlNsmk1HZBVI/Kq3K1ZOzIVEpJ86T3J35E=";
+-    hash = "sha256-qDURFcDm7zvDEv1Z+aoXtFfbilul6q6KlkjBvhkeYkM=";
++    hash = "sha256-sMvHvHwLuMT0LaH2XFDePuePbwCXjvl66QGdERR0k6g=";
    };
  
-   propagatedBuildInputs = [
+   nativeCheckInputs = [

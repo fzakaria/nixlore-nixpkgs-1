@@ -1,45 +1,43 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pillow-heif: disable test on darwin
-Date: Fri, 10 Nov 2023 11:17:53 +0000
-Message-ID: <266647.patch.84d2bcfd495c@nixpkgs.nixlore.dev>
-In-Reply-To: <266647@nixpkgs.nixlore.dev>
-References: <266647@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] nagios: 4.4.6 -> 4.4.14
+Date: Fri, 10 Nov 2023 11:29:31 +0000
+Message-ID: <266648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266647/commits/84d2bcfd495cc62b008146f70c521a90f585585a
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266648
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream in response to an issue created a test, that would crash opencv
-somewhere in x265, but that crash does not happen on nixpkgs.
----
- pkgs/development/python-modules/pillow-heif/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/pillow-heif/default.nix b/pkgs/development/python-modules/pillow-heif/default.nix
-index 6edc041ed481..37b8bc8ade66 100644
---- a/pkgs/development/python-modules/pillow-heif/default.nix
-+++ b/pkgs/development/python-modules/pillow-heif/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, stdenv
- 
- # build-system
- , cmake
-@@ -63,6 +64,12 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
-+  disabledTests = lib.optional (stdenv.isDarwin) [
-+    # does not crash on darwin for us
-+    # https://github.com/bigcat88/pillow_heif/issues/89
-+    "test_opencv_crash"
-+  ];
-+
-   meta = {
-     changelog = "https://github.com/bigcat88/pillow_heif/releases/tag/v${version}";
-     description = "Python library for working with HEIF images and plugin for Pillow";
+https://github.com/NagiosEnterprises/nagioscore/releases/tag/nagios-4.4.14
+https://github.com/NagiosEnterprises/nagioscore/compare/nagios-4.4.6...nagios-4.4.14
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266648
+base-commit: 292b9620ab350718ddd800a27d84566f038fa52b

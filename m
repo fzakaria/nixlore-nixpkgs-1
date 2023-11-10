@@ -1,15 +1,29 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.lablgl:_1.06_=E2=86=92_1.07?=
-Date: Fri, 10 Nov 2023 04:37:00 +0000
-Message-ID: <265180.c1805073589@nixpkgs.nixlore.dev>
-In-Reply-To: <265180@nixpkgs.nixlore.dev>
-References: <265180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpv: sign darwin bundle executable
+Date: Fri, 10 Nov 2023 05:44:37 +0000
+Message-ID: <265529.c1805134755@nixpkgs.nixlore.dev>
+In-Reply-To: <265529@nixpkgs.nixlore.dev>
+References: <265529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265180#issuecomment-1805073589
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265529#issuecomment-1805134755
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build glsurf
+Thanks for the approval, I'll merge this soon.
+
+On 10 November 2023 6:02:44 GMT+02:00, "M. Ian Graham" ***@***.***> wrote:
+>@miangraham approved this pull request.
+>
+>
+>
+>
+>
+>-- 
+>Reply to this email directly or view it on GitHub:
+>https://github.com/NixOS/nixpkgs/pull/265529#pullrequestreview-1723939517
+>You are receiving this because you were mentioned.
+>
+>Message ID: ***@***.***>

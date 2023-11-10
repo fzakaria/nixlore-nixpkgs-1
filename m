@@ -1,19 +1,19 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freecad: switch back to isolated config with env vars turned on
-Date: Fri, 10 Nov 2023 16:28:26 +0000
-Message-ID: <266498.c1806044430@nixpkgs.nixlore.dev>
-In-Reply-To: <266498@nixpkgs.nixlore.dev>
-References: <266498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimPlugin : Update vim plugin lsp-zero-nvim to use the repository default branch `v3.x`
+Date: Fri, 10 Nov 2023 16:32:58 +0000
+Message-ID: <266100.r1725158452@nixpkgs.nixlore.dev>
+In-Reply-To: <266100@nixpkgs.nixlore.dev>
+References: <266100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266498#issuecomment-1806044430
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266100#pullrequestreview-1725158452
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 266498` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+LGTM
 
-- freecad
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

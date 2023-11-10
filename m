@@ -1,61 +1,44 @@
-From: "criyle" <gaoyang4425@gmail.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] go-judge: init at 1.8.0
-Date: Fri, 10 Nov 2023 02:49:17 +0000
-Message-ID: <266576.patch.3290ef648d2c@nixpkgs.nixlore.dev>
-In-Reply-To: <266576@nixpkgs.nixlore.dev>
-References: <266576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hadolint-sarif: init at 0.4.2
+Date: Fri, 10 Nov 2023 02:51:07 +0000
+Message-ID: <266577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266576/commits/3290ef648d2c5ce4e4b3b1eb4d95e7a586ba4e39
-X-GitHub-Login: criyle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266577
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-judge/package.nix | 36 ++++++++++++++++++++++++++++
- 1 file changed, 36 insertions(+)
- create mode 100644 pkgs/by-name/go/go-judge/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/go/go-judge/package.nix b/pkgs/by-name/go/go-judge/package.nix
-new file mode 100644
-index 000000000000..aab0ab3d6358
---- /dev/null
-+++ b/pkgs/by-name/go/go-judge/package.nix
-@@ -0,0 +1,36 @@
-+{ buildGoModule
-+, fetchFromGitHub
-+, lib
-+}:
-+
-+buildGoModule rec {
-+  pname = "go-judge";
-+  version = "1.8.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "criyle";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-iKSOD/jh7NgGUNeQxFqlZDcctUXBDC1Tjxsm0Q2iZ3I=";
-+  };
-+
-+  vendorHash = "sha256-GVsRflqqt+PwVGWaNGMH4prKQ5pWqPRlsTBJZtC+7zo=";
-+
-+  tags = [ "nomsgpack" ];
-+
-+  subPackages = [ "cmd/go-judge" ];
-+
-+  preBuild = ''
-+    echo v${version} > ./cmd/go-judge/version/version.txt
-+  '';
-+
-+  CGO_ENABLED = 0;
-+
-+  meta = with lib; {
-+    description = "High performance sandbox service based on container technologies";
-+    homepage = "https://github.com/criyle/go-judge";
-+    license = licenses.mit;
-+    mainProgram = "go-judge";
-+    maintainers = with maintainers; [ criyle ];
-+  };
-+}
+`hadolint-sarif` is a CLI tool to convert hadolint diagnostics into SARIF. It is a part of the [sarif-rs](https://psastras.github.io/sarif-rs/) group of projects
+
+related to #266558, #266570, #266572, #266575
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266577
+base-commit: c3c768577f9d81eef5f56a742793b2cc7709503c

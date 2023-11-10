@@ -1,24 +1,31 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] manual: Fix unsafe QEMU_NET_OPTS opening non-localhost ports, add info for tests
-Date: Fri, 10 Nov 2023 17:49:48 +0000
-Message-ID: <266709@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/14] haskellPackages: Fixup cabal-install-solver minor version in overrides
+Date: Fri, 10 Nov 2023 17:49:49 +0000
+Message-ID: <266708.patch.b4d06896fb42@nixpkgs.nixlore.dev>
+In-Reply-To: <266708@nixpkgs.nixlore.dev>
+References: <266708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266709
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266708/commits/b4d06896fb4260d99501a5aca9966a8ff1c7310f
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-See added commit messages.
-
-## Things done
-
-- [x] Docs-only change.
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266709
-base-commit: eef729c8669bcbc6f48eab7a1634816ba23809a1
+ pkgs/development/haskell-modules/configuration-common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 40529c6c564b..55100075272d 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -35,7 +35,7 @@ self: super: {
+       cabalInstallOverlay = cself: csuper:
+         {
+           # Needs to be upgraded compared to Stackage LTS 21
+-          cabal-install-solver = cself.cabal-install-solver_3_10_1_0;
++          cabal-install-solver = cself.cabal-install-solver_3_10_2_1;
+           # Needs to be downgraded compared to Stackage LTS 21
+           resolv = cself.resolv_0_1_2_0;
+         } // lib.optionalAttrs (lib.versionOlder self.ghc.version "9.6") {

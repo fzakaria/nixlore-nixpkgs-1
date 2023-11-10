@@ -1,19 +1,22 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlint: update pg_query to 4.2.3; fix build
-Date: Fri, 10 Nov 2023 20:03:59 +0000
-Message-ID: <266597.c1806365323@nixpkgs.nixlore.dev>
-In-Reply-To: <266597@nixpkgs.nixlore.dev>
-References: <266597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-prefetch-git: respect NETRC
+Date: Fri, 10 Nov 2023 20:06:24 +0000
+Message-ID: <266723.rc1389864589@nixpkgs.nixlore.dev>
+In-Reply-To: <266723.patch.f408a19fdcc3@nixpkgs.nixlore.dev>
+References: <266723@nixpkgs.nixlore.dev> <266723.patch.f408a19fdcc3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266597#issuecomment-1806365323
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266723#discussion_r1389864589
+X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @robert-manchester thank you for looking into this.
-> 
-> please create an issue or even better pull request upstream. You then can reference a patch from upstream pull request here. Just trying to avoid divergence of nixpkgs with upstream.
+> diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
+> @@ -90,6 +90,7 @@ stdenvNoCC.mkDerivation {
+>      ${netrcPhase}
+>      # required that git uses the netrc file
+>      mv {,.}netrc
+> +    export NETRC=$PWD/.netrc
 
-thanks! i do not understand your request. the upstream owner and maintainer is listed as a reviewer. i am puzzled how a patch would work in this situation and this PR seems plenty adequate to me -- i do not plan to do anything further but am happy to close this PR if it is not sufficient.
+I think this is technically not needed because `$HOME/.netrc` will be used by default, but it seems better to be explicit.

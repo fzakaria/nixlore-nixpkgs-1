@@ -1,54 +1,24 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/14] haskellPackages: Fixup Cabal minor version in overrides
+Subject: [PATCH 0/2] manual: Fix unsafe QEMU_NET_OPTS opening non-localhost ports, add info for tests
 Date: Fri, 10 Nov 2023 17:49:48 +0000
-Message-ID: <266708.patch.22cf6681f697@nixpkgs.nixlore.dev>
-In-Reply-To: <266708@nixpkgs.nixlore.dev>
-References: <266708@nixpkgs.nixlore.dev>
+Message-ID: <266709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266708/commits/22cf6681f6977997d805720ea9d87a7fdfa9050a
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266709
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++--
- pkgs/top-level/release-haskell.nix                        | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index aa3b092ae603..40529c6c564b 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -20,7 +20,7 @@ with haskellLib;
- 
- self: super: {
-   # Make sure that Cabal 3.10.* can be built as-is
--  Cabal_3_10_2_0 = doDistribute (super.Cabal_3_10_2_0.override ({
-+  Cabal_3_10_2_1 = doDistribute (super.Cabal_3_10_2_1.override ({
-     Cabal-syntax = self.Cabal-syntax_3_10_2_0;
-   } // lib.optionalAttrs (lib.versionOlder self.ghc.version "9.2.5") {
-     # Use process core package when possible
-@@ -39,7 +39,7 @@ self: super: {
-           # Needs to be downgraded compared to Stackage LTS 21
-           resolv = cself.resolv_0_1_2_0;
-         } // lib.optionalAttrs (lib.versionOlder self.ghc.version "9.6") {
--          Cabal = cself.Cabal_3_10_2_0;
-+          Cabal = cself.Cabal_3_10_2_1;
-           Cabal-syntax = cself.Cabal-syntax_3_10_2_0;
-         } // lib.optionalAttrs (lib.versionOlder self.ghc.version "9.4") {
-           # We need at least directory >= 1.3.7.0. Using the latest version
-diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index 4da9f03952af..39ea843bcea2 100644
---- a/pkgs/top-level/release-haskell.nix
-+++ b/pkgs/top-level/release-haskell.nix
-@@ -487,7 +487,7 @@ let
-       cabal-install = lib.subtractLists [
-         compilerNames.ghc981
-       ] released;
--      Cabal_3_10_2_0 = lib.subtractLists [
-+      Cabal_3_10_2_1 = lib.subtractLists [
-         compilerNames.ghc981
-       ] released;
-       Cabal-syntax_3_10_1_0 = lib.subtractLists [
+See added commit messages.
+
+## Things done
+
+- [x] Docs-only change.
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266709
+base-commit: eef729c8669bcbc6f48eab7a1634816ba23809a1

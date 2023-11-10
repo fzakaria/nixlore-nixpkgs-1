@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vopono: 0.10.6 -> 0.10.7
-Date: Fri, 10 Nov 2023 09:20:27 +0000
-Message-ID: <265531.merged.1699608027@nixpkgs.nixlore.dev>
-In-Reply-To: <265531@nixpkgs.nixlore.dev>
-References: <265531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] athens: init at 0.12.1
+Date: Fri, 10 Nov 2023 09:21:15 +0000
+Message-ID: <265349.c1805366955@nixpkgs.nixlore.dev>
+In-Reply-To: <265349@nixpkgs.nixlore.dev>
+References: <265349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265531
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265349#issuecomment-1805366955
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62f7a6f761140f717df149a039c6d3fa80ef3b90.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2901

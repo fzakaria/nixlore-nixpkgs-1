@@ -1,13 +1,13 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_dorion:_5.0.1_=E2=86=92_6.7.1;_dorion:_build_fr?= =?utf-8?q?om_source?=
-Date: Fri, 10 Nov 2023 01:46:33 +0000
-Message-ID: <265771.rc1388780020@nixpkgs.nixlore.dev>
-In-Reply-To: <265771.rc1388766233@nixpkgs.nixlore.dev>
-References: <265771@nixpkgs.nixlore.dev> <265771.rc1388766233@nixpkgs.nixlore.dev>
+Date: Fri, 10 Nov 2023 01:48:07 +0000
+Message-ID: <265771.rc1388781451@nixpkgs.nixlore.dev>
+In-Reply-To: <265771.rc1388763940@nixpkgs.nixlore.dev>
+References: <265771@nixpkgs.nixlore.dev> <265771.rc1388763940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265771#discussion_r1388780020
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265771#discussion_r1388781451
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,17 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/do/dorion/package.nix b/pkgs/by-name/do/dorion/package.nix
 > @@ -1,65 +1,176 @@
 > [...]
->  
-> -  unpackCmd = ''
-> -    dpkg -X $curSrc .
-> -  '';
-> +  shelter = fetchurl {
-> +    url = "https://raw.githubusercontent.com/uwu/shelter-builds/ea1db7b8780b56b9dabf65a0ea7bd87a0265907e/shelter.js";
-> +    hash = "sha256-pH+zc7ck6rP3F3UQZHTtORYYvEH6HAbI2bJYcKaCFUU=";
-> +  };
+> -  src = fetchurl {
+> -    url = "https://github.com/SpikeHD/Dorion/releases/download/v${finalAttrs.version }/Dorion_${finalAttrs.version}_amd64.deb";
+> -    hash = "sha256-FghJM34GMt8+4b6jsQQSsfmHIyua/pjRHKNErGyK/kw=";
+> +  src = fetchFromGitHub {
+> +    owner = "SpikeHD";
+> +    repo = pname;
+> +    rev = "08f784baa85bbdc2a0125a6133d85827a8d891dc";
+> +    sha256 = "sha256-6lYnRW1vHmwuNEr2NNgyPtq/m4dQNmBVBquje528IGI=";
 
-This is not `binaryNativeCode`, though I suppose we don't have a good source type right now to describe prebuilt/minified typescript
-
-If we need to put something here, I suppose `binaryBytecode` would be closest?
-
-Looking into it, a source build could be done in a separate derivation, but would be prohibitively difficult until we have pnpm-native tooling given its use of pnpm workspaces
+fixed that

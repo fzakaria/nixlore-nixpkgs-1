@@ -1,24 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] gnulib: 20210702 -> 20231109
+Subject: Re: [PATCH 0/1] python311Packages.azure-appconfiguration: 1.4.0 -> 1.5.0
 Date: Fri, 10 Nov 2023 11:38:51 +0000
-Message-ID: <266557.rc1389289058@nixpkgs.nixlore.dev>
-In-Reply-To: <266557.patch.07b8ca7ea175@nixpkgs.nixlore.dev>
-References: <266557@nixpkgs.nixlore.dev> <266557.patch.07b8ca7ea175@nixpkgs.nixlore.dev>
+Message-ID: <266631.merged.1699616331@nixpkgs.nixlore.dev>
+In-Reply-To: <266631@nixpkgs.nixlore.dev>
+References: <266631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266557#discussion_r1389289058
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266631
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/gnulib/default.nix b/pkgs/development/tools/gnulib/default.nix
-> @@ -40,6 +40,7 @@ stdenv.mkDerivation {
->    meta = with lib; {
->      description = "Central location for code to be shared among GNU packages";
->      homepage = "https://www.gnu.org/software/gnulib/";
-> +    changelog = "https://git.savannah.gnu.org/gitweb/?p=${pname}.git;a=blob;f=ChangeLog";
-
-```suggestion
-    changelog = "https://git.savannah.gnu.org/gitweb/?p=gnulib.git;a=blob;f=ChangeLog";
-```
+Merged into master as d01cf5e7c81502f3a1d50ec3de09ff15a4bee29b.

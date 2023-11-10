@@ -1,40 +1,46 @@
-From: "6t8k" <58048945+6t8k@users.noreply.github.com>
+From: "FliegendeWurst" <2012gdwu+github@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] nixos/tests/openssh: wait for sshd(.socket) units, add timeout=30
-Date: Fri, 10 Nov 2023 11:57:17 +0000
-Message-ID: <266653.patch.5d7edf69e28c@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] wavebox: 10.114.26-2 -> 10.117.18-2
+Date: Fri, 10 Nov 2023 11:57:18 +0000
+Message-ID: <266653.patch.c4320b6eb789@nixpkgs.nixlore.dev>
 In-Reply-To: <266653@nixpkgs.nixlore.dev>
 References: <266653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266653/commits/5d7edf69e28cfc2875a8c6a2d233fca2afc365ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266653/commits/c4320b6eb7899a2689fb4bf9c737a0a6663cd116
 X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Motivated by recently observed flakiness of this test on Hydra:
-
-[1] https://github.com/NixOS/nixpkgs/pull/259051#issuecomment-1752363951
-[2] https://hydra.nixos.org/build/237478399
 ---
- nixos/tests/openssh.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ .../networking/instant-messengers/wavebox/default.nix       | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/openssh.nix b/nixos/tests/openssh.nix
-index 881eb9d7d91c..799497477993 100644
---- a/nixos/tests/openssh.nix
-+++ b/nixos/tests/openssh.nix
-@@ -103,7 +103,12 @@ in {
-   testScript = ''
-     start_all()
+diff --git a/pkgs/applications/networking/instant-messengers/wavebox/default.nix b/pkgs/applications/networking/instant-messengers/wavebox/default.nix
+index 3d0ea6353d48..49423834f31e 100644
+--- a/pkgs/applications/networking/instant-messengers/wavebox/default.nix
++++ b/pkgs/applications/networking/instant-messengers/wavebox/default.nix
+@@ -18,7 +18,7 @@
+ }:
  
--    server.wait_for_unit("sshd")
-+    server.wait_for_unit("sshd", timeout=30)
-+    server_localhost_only.wait_for_unit("sshd", timeout=30)
-+    server_match_rule.wait_for_unit("sshd", timeout=30)
-+
-+    server_lazy.wait_for_unit("sshd.socket", timeout=30)
-+    server_localhost_only_lazy.wait_for_unit("sshd.socket", timeout=30)
+ let
+-  version = "10.114.26-2";
++  version = "10.117.18-2";
+   desktopItem = makeDesktopItem rec {
+     name = "Wavebox";
+     exec = "wavebox";
+@@ -36,11 +36,13 @@ stdenv.mkDerivation {
+   inherit version;
+   src = fetchurl {
+     url = "https://download.wavebox.app/stable/linux/tar/${tarball}";
+-    sha256 = "1yk664zgahjg6n98n3kc9avcay0nqwcyq8wq231p7kvd79zazk0r";
++    hash = "sha256-2t59VmCR3TWeLDozR6EVlqd62zHCdXHDXW4gIFaGLlg=";
+   };
  
-     with subtest("manual-authkey"):
-         client.succeed("mkdir -m 700 /root/.ssh")
+   # don't remove runtime deps
+   dontPatchELF = true;
++  # ignore optional Qt 6 shim
++  autoPatchelfIgnoreMissingDeps = [ "libQt6Widgets.so.6" "libQt6Gui.so.6" "libQt6Core.so.6" ];
+ 
+   nativeBuildInputs = [ autoPatchelfHook makeWrapper qt5.wrapQtAppsHook ];
+ 

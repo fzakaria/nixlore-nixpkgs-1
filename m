@@ -1,44 +1,39 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glaxnimate: 0.5.1 -> 0.5.2
-Date: Fri, 10 Nov 2023 13:59:48 +0000
-Message-ID: <266671@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glaxnimate: 0.5.1 -> 0.5.2
+Date: Fri, 10 Nov 2023 13:59:49 +0000
+Message-ID: <266671.patch.5801ae231075@nixpkgs.nixlore.dev>
+In-Reply-To: <266671@nixpkgs.nixlore.dev>
+References: <266671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266671/commits/5801ae2310752262e4d7c11adf6e6e2354a6f872
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 https://gitlab.com/mattbas/glaxnimate/-/releases/0.5.2
-
-Bumping the version adds compatibility with Python 3.11, fixing a broken build on staging-next #263535.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266671
-base-commit: 91dc7bf0d5f152815c5fcd83fa1d52085ffe370c
+ pkgs/applications/video/glaxnimate/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/glaxnimate/default.nix b/pkgs/applications/video/glaxnimate/default.nix
+index 0878c2f1ed59..17dd5cd052d2 100644
+--- a/pkgs/applications/video/glaxnimate/default.nix
++++ b/pkgs/applications/video/glaxnimate/default.nix
+@@ -37,13 +37,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "glaxnimate";
+-  version = "0.5.1";
++  version = "0.5.2";
+ 
+   src = fetchFromGitLab {
+     owner = "mattbas";
+     repo = "${pname}";
+     rev = version;
+-    sha256 = "G4ykcOvXXnVIQZUYpRIrALtDSsGqxMvDtcmobjjtlKw=";
++    hash = "sha256-ueZSyKvYPArDdrQSKtYWEd0uoXXDOWqhpJZu8ZY1IUk=";
+     fetchSubmodules = true;
+   };
+ 

@@ -1,15 +1,21 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Zhf/mark broken packages
-Date: Fri, 10 Nov 2023 14:10:44 +0000
-Message-ID: <266535.c1805811734@nixpkgs.nixlore.dev>
-In-Reply-To: <266535@nixpkgs.nixlore.dev>
-References: <266535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvirt: 9.7.0 -> 9.9.0
+Date: Fri, 10 Nov 2023 14:21:41 +0000
+Message-ID: <266494.rc1389465103@nixpkgs.nixlore.dev>
+In-Reply-To: <266494.patch.8db5423a5654@nixpkgs.nixlore.dev>
+References: <266494@nixpkgs.nixlore.dev> <266494.patch.8db5423a5654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266535#issuecomment-1805811734
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266494#discussion_r1389465103
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#266584 merged
+> diff --git a/pkgs/development/libraries/libvirt/default.nix b/pkgs/development/libraries/libvirt/default.nix
+> @@ -114,13 +114,13 @@ stdenv.mkDerivation rec {
+>    # NOTE: You must also bump:
+>    # <nixpkgs/pkgs/development/python-modules/libvirt/default.nix>
+>    # SysVirt in <nixpkgs/pkgs/top-level/perl-packages.nix>
+
+Is the comment about SysVirt in perl-packages.nix outdated? If so (SysVirt shouldn't be updated), please update/remove the comment in commit 1, then have the version bump as commit 2.

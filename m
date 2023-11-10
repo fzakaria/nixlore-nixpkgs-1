@@ -1,54 +1,40 @@
 From: "FliegendeWurst" <2012gdwu+github@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] wavebox: add update script
-Date: Fri, 10 Nov 2023 11:57:19 +0000
-Message-ID: <266653.patch.e17ffd3aeab1@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] wavebox: 10.117.18-2 -> 10.117.21-2
+Date: Fri, 10 Nov 2023 11:57:20 +0000
+Message-ID: <266653.patch.842e80076a32@nixpkgs.nixlore.dev>
 In-Reply-To: <266653@nixpkgs.nixlore.dev>
 References: <266653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266653/commits/e17ffd3aeab163a93ac3ef2255cca54df18def9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266653/commits/842e80076a32b668123ef07b87c008485c02ae77
 X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../instant-messengers/wavebox/default.nix        |  2 ++
- .../instant-messengers/wavebox/update.sh          | 15 +++++++++++++++
- 2 files changed, 17 insertions(+)
- create mode 100755 pkgs/applications/networking/instant-messengers/wavebox/update.sh
+ .../networking/instant-messengers/wavebox/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/wavebox/default.nix b/pkgs/applications/networking/instant-messengers/wavebox/default.nix
-index 49423834f31e..151ea3d21aad 100644
+index 151ea3d21aad..c7fedc51b582 100644
 --- a/pkgs/applications/networking/instant-messengers/wavebox/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/wavebox/default.nix
-@@ -79,6 +79,8 @@ stdenv.mkDerivation {
-     --prefix PATH : ${xdg-utils}/bin
-   '';
+@@ -18,7 +18,7 @@
+ }:
  
-+  passthru.updateScript = ./update.sh;
-+
-   meta = with lib; {
-     description = "Wavebox messaging application";
-     homepage = "https://wavebox.io";
-diff --git a/pkgs/applications/networking/instant-messengers/wavebox/update.sh b/pkgs/applications/networking/instant-messengers/wavebox/update.sh
-new file mode 100755
-index 000000000000..e881601b4711
---- /dev/null
-+++ b/pkgs/applications/networking/instant-messengers/wavebox/update.sh
-@@ -0,0 +1,15 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p coreutils curl gnugrep
-+set -euo pipefail
-+
-+cd $(dirname "${BASH_SOURCE[0]}")
-+
-+setKV () {
-+    sed -i "s|$2 = \".*\"|$2 = \"${3:-}\"|" $1
-+}
-+
-+version=$(curl -LIs --show-error -o /dev/null -w %{url_effective} 'https://download.wavebox.app/latest/stable/linux/tar' | grep -oP 'Wavebox_\K(.+)(?=.tar.gz)')
-+
-+sha256_linux64=$(nix-prefetch-url --quiet https://download.wavebox.app/stable/linux/tar/Wavebox_${version}.tar.gz)
-+setKV ./default.nix version $version
-+setKV ./default.nix sha256 "$sha256_linux64"
+ let
+-  version = "10.117.18-2";
++  version = "10.117.21-2";
+   desktopItem = makeDesktopItem rec {
+     name = "Wavebox";
+     exec = "wavebox";
+@@ -36,7 +36,7 @@ stdenv.mkDerivation {
+   inherit version;
+   src = fetchurl {
+     url = "https://download.wavebox.app/stable/linux/tar/${tarball}";
+-    hash = "sha256-2t59VmCR3TWeLDozR6EVlqd62zHCdXHDXW4gIFaGLlg=";
++    sha256 = "1g2mf3xmcaz3y6vwa65r4ccw71ddqj1cn12p0k1f1xawfl74kc5c";
+   };
+ 
+   # don't remove runtime deps

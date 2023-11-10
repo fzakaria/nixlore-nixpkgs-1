@@ -1,36 +1,44 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] superlu: fix build with clang 16
-Date: Fri, 10 Nov 2023 15:21:01 +0000
-Message-ID: <266685.patch.95d8200aba09@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] apbs: fix build with clang 16
+Date: Fri, 10 Nov 2023 15:21:02 +0000
+Message-ID: <266685.patch.66bcff76ebe9@nixpkgs.nixlore.dev>
 In-Reply-To: <266685@nixpkgs.nixlore.dev>
 References: <266685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266685/commits/95d8200aba09f0a65fbc442013fbd369ad630f91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266685/commits/66bcff76ebe98fed18a2a6798242494b617268f3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/science/math/superlu/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/applications/science/chemistry/apbs/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/libraries/science/math/superlu/default.nix b/pkgs/development/libraries/science/math/superlu/default.nix
-index 26dd00d96069..f99e86ffe478 100644
---- a/pkgs/development/libraries/science/math/superlu/default.nix
-+++ b/pkgs/development/libraries/science/math/superlu/default.nix
-@@ -21,6 +21,13 @@ stdenv.mkDerivation rec {
-     "-DUSE_XSDK_DEFAULTS=true"
+diff --git a/pkgs/applications/science/chemistry/apbs/default.nix b/pkgs/applications/science/chemistry/apbs/default.nix
+index f4a2bab4243d..228c77ee5c0e 100644
+--- a/pkgs/applications/science/chemistry/apbs/default.nix
++++ b/pkgs/applications/science/chemistry/apbs/default.nix
+@@ -33,6 +33,10 @@ let
+       "-DBUILD_SUPERLU=OFF"
+     ];
+ 
++    env = lib.optionalAttrs stdenv.cc.isClang {
++      NIX_CFLAGS_COMPILE = "-Wno-error=implicit-int";
++    };
++
+     buildInputs = [
+       blas
+       superlu
+@@ -92,6 +96,10 @@ stdenv.mkDerivation (finalAttrs: {
+     "-DENABLE_TESTS=1"
    ];
  
 +  env = lib.optionalAttrs stdenv.cc.isClang {
-+    NIX_CFLAGS_COMPILE = toString [
-+      "-Wno-error=implicit-function-declaration"
-+      "-Wno-error=implicit-int"
-+    ];
++    NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-function-pointer-types";
 +  };
 +
-   patches = [
-     ./add-superlu-lib-as-dependency-for-the-unit-tests.patch
-   ];
+   doCheck = true;
+ 
+   meta = with lib; {

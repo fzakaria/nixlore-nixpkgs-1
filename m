@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drone-scp: init at 1.6.11
-Date: Fri, 10 Nov 2023 12:59:13 +0000
-Message-ID: <266097.c1805687819@nixpkgs.nixlore.dev>
-In-Reply-To: <266097@nixpkgs.nixlore.dev>
-References: <266097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimix-cursors: init at 2021-09-18
+Date: Fri, 10 Nov 2023 12:59:14 +0000
+Message-ID: <266094.c1805687840@nixpkgs.nixlore.dev>
+In-Reply-To: <266094@nixpkgs.nixlore.dev>
+References: <266094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266097#issuecomment-1805687819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266094#issuecomment-1805687840
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

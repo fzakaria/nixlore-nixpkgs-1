@@ -1,44 +1,36 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] apbs: fix build with clang 16
-Date: Fri, 10 Nov 2023 15:21:02 +0000
-Message-ID: <266685.patch.66bcff76ebe9@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] hdf4: fix build with clang 16
+Date: Fri, 10 Nov 2023 15:21:03 +0000
+Message-ID: <266685.patch.d5f9e4c783c3@nixpkgs.nixlore.dev>
 In-Reply-To: <266685@nixpkgs.nixlore.dev>
 References: <266685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266685/commits/66bcff76ebe98fed18a2a6798242494b617268f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266685/commits/d5f9e4c783c36ebba13b66a26ca0ee3696cf026a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/chemistry/apbs/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/tools/misc/hdf4/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/applications/science/chemistry/apbs/default.nix b/pkgs/applications/science/chemistry/apbs/default.nix
-index f4a2bab4243d..228c77ee5c0e 100644
---- a/pkgs/applications/science/chemistry/apbs/default.nix
-+++ b/pkgs/applications/science/chemistry/apbs/default.nix
-@@ -33,6 +33,10 @@ let
-       "-DBUILD_SUPERLU=OFF"
-     ];
- 
-+    env = lib.optionalAttrs stdenv.cc.isClang {
-+      NIX_CFLAGS_COMPILE = "-Wno-error=implicit-int";
-+    };
-+
-     buildInputs = [
-       blas
-       superlu
-@@ -92,6 +96,10 @@ stdenv.mkDerivation (finalAttrs: {
-     "-DENABLE_TESTS=1"
-   ];
+diff --git a/pkgs/tools/misc/hdf4/default.nix b/pkgs/tools/misc/hdf4/default.nix
+index b6577a17bb19..2636cb71717b 100644
+--- a/pkgs/tools/misc/hdf4/default.nix
++++ b/pkgs/tools/misc/hdf4/default.nix
+@@ -95,6 +95,13 @@ stdenv.mkDerivation rec {
+   else [ "-DHDF4_BUILD_FORTRAN=OFF" ]
+   );
  
 +  env = lib.optionalAttrs stdenv.cc.isClang {
-+    NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-function-pointer-types";
++    NIX_CFLAGS_COMPILE = toString [
++      "-Wno-error=implicit-function-declaration"
++      "-Wno-error=implicit-int"
++    ];
 +  };
 +
    doCheck = true;
  
-   meta = with lib; {
+   excludedTests = lib.optionals stdenv.isDarwin [

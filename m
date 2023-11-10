@@ -1,32 +1,31 @@
-From: "Rodrigo Gryzinski" <contact@rogryza.me>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] nixos/wireguard: add wireguard to default kernel modules
-Date: Fri, 10 Nov 2023 11:57:27 +0000
-Message-ID: <266653.patch.b72ac78a3db4@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] nixos/initrd-ssh: Only warn about shell when using systemd initrd
+Date: Fri, 10 Nov 2023 11:57:28 +0000
+Message-ID: <266653.patch.e63ddb848980@nixpkgs.nixlore.dev>
 In-Reply-To: <266653@nixpkgs.nixlore.dev>
 References: <266653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266653/commits/b72ac78a3db426142fd79f62ddec59a6f6267d52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266653/commits/e63ddb848980a906d5dbae1cd9f3093b0d1c0aae
 X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously the module was only dynamically loaded on service startup,
-this is needed in case security.lockKernelModules is enabled.
 ---
- nixos/modules/services/networking/wireguard.nix | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/modules/system/boot/initrd-ssh.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
-index d4099be12a27..d36be87daf60 100644
---- a/nixos/modules/services/networking/wireguard.nix
-+++ b/nixos/modules/services/networking/wireguard.nix
-@@ -586,6 +586,7 @@ in
-         }) all_peers;
+diff --git a/nixos/modules/system/boot/initrd-ssh.nix b/nixos/modules/system/boot/initrd-ssh.nix
+index 3df14030ab68..a8cd2e8f05fc 100644
+--- a/nixos/modules/system/boot/initrd-ssh.nix
++++ b/nixos/modules/system/boot/initrd-ssh.nix
+@@ -166,7 +166,7 @@ in
+       }
+     ];
  
-     boot.extraModulePackages = optional (versionOlder kernel.kernel.version "5.6") kernel.wireguard;
-+    boot.kernelModules = [ "wireguard" ];
-     environment.systemPackages = [ pkgs.wireguard-tools ];
+-    warnings = lib.optional (config.boot.initrd.systemd.enable -> cfg.shell != null) ''
++    warnings = lib.optional (config.boot.initrd.systemd.enable && cfg.shell != null) ''
+       Please set 'boot.initrd.systemd.users.root.shell' instead of 'boot.initrd.network.ssh.shell'
+     '';
  
-     systemd.services =

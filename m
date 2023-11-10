@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hare: unstable-2023-04-23 -> unstable-2023-10-22; harec: unstable-2023-04-23 -> unstable-2023-10-23
-Date: Fri, 10 Nov 2023 20:59:19 +0000
-Message-ID: <266456.c1806422984@nixpkgs.nixlore.dev>
-In-Reply-To: <266456@nixpkgs.nixlore.dev>
-References: <266456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdns-recursor: 4.9.1 -> 4.9.2
+Date: Fri, 10 Nov 2023 21:04:36 +0000
+Message-ID: <266452.r1725639909@nixpkgs.nixlore.dev>
+In-Reply-To: <266452@nixpkgs.nixlore.dev>
+References: <266452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266456#issuecomment-1806422984
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266452#pullrequestreview-1725639909
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think we have a convention for such. I've been toying with the idea of proposing a post-ZHF merge queue, and a wait-for-maintainer-feedback-but-a-committer-wants-to-merge-it merge queue.
+Approved.
+
+Looks good. I managed to build and test aarch64 locally.
+
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>

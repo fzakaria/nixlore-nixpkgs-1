@@ -1,48 +1,44 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] Revert "spirv-llvm-translator: move spirv-tools to nativeBuildInputs"
-Date: Fri, 10 Nov 2023 15:21:36 +0000
-Message-ID: <266685.patch.a9fd593f394b@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] dar: fix build on darwin
+Date: Fri, 10 Nov 2023 15:21:37 +0000
+Message-ID: <266685.patch.9cae443aea8b@nixpkgs.nixlore.dev>
 In-Reply-To: <266685@nixpkgs.nixlore.dev>
 References: <266685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266685/commits/a9fd593f394b838a0792d76d2c4cfae388f06ec4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266685/commits/9cae443aea8bb4a5205cd546d3006885dd345f56
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 69a71a0ec2da81a4213e1f0ceedb95545d9e2414.
-
-Previously, the only use for spirv-tools was its commands being used
-to run tests, but now, spirv-llvm-translator also links against its
-libraries.  Tests won't be run when cross compiling to a
-non-compatible architecture anyway, so to keep spirv-llvm-translator
-cross compiling, we should move spirv-tools back to being a build
-input so that the libraries can be found.  We could try to convince
-CMake to use SPIRV-Tools.cmake from the host spirv-tools and
-SPIRV-Tools-tools.cmake from the build spirv-tools, but since we never
-actually need both when cross compiling it's not worth it.
-
-This fixes the cross build LLVM/SPIRV-LLVM-Translator 16.
 ---
- pkgs/development/compilers/spirv-llvm-translator/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/backup/dar/default.nix | 9 +--------
+ 1 file changed, 1 insertion(+), 8 deletions(-)
 
-diff --git a/pkgs/development/compilers/spirv-llvm-translator/default.nix b/pkgs/development/compilers/spirv-llvm-translator/default.nix
-index c6c743ce1e59..f19501a6d7d8 100644
---- a/pkgs/development/compilers/spirv-llvm-translator/default.nix
-+++ b/pkgs/development/compilers/spirv-llvm-translator/default.nix
-@@ -55,10 +55,10 @@ stdenv.mkDerivation {
-     })
-   ];
+diff --git a/pkgs/tools/backup/dar/default.nix b/pkgs/tools/backup/dar/default.nix
+index a55dbc96f107..96eeeb39a9cb 100644
+--- a/pkgs/tools/backup/dar/default.nix
++++ b/pkgs/tools/backup/dar/default.nix
+@@ -1,7 +1,6 @@
+-args @ {
++{
+   lib,
+   stdenv,
+-  llvmPackages_12, # Anything newer than 11
+   fetchzip,
+   which,
+   attr,
+@@ -22,12 +21,6 @@ args @ {
+   CoreFoundation,
+ }:
  
--  nativeBuildInputs = [ pkg-config cmake spirv-tools ]
-+  nativeBuildInputs = [ pkg-config cmake ]
-     ++ (if isROCm then [ llvm ] else [ llvm.dev ]);
- 
--  buildInputs = [ spirv-headers ]
-+  buildInputs = [ spirv-headers spirv-tools ]
-     ++ lib.optionals (!isROCm) [ llvm ];
- 
-   nativeCheckInputs = [ lit ];
+-let
+-  # Fails to build with clang-11 on Darwin:
+-  # error: exception specification of overriding function is more lax than base version
+-  stdenv = if args.stdenv.isDarwin then llvmPackages_12.stdenv else args.stdenv;
+-in
+-
+ stdenv.mkDerivation rec {
+   version = "2.7.13";
+   pname = "dar";

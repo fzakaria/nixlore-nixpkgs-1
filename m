@@ -1,57 +1,55 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.mayavi: fix build with Python 3.11 and clang 16
-Date: Fri, 10 Nov 2023 14:47:25 +0000
-Message-ID: <266681.patch.f409f152d226@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] vorbis-tools: fix build with clang 16 and on Darwin
+Date: Fri, 10 Nov 2023 14:47:26 +0000
+Message-ID: <266681.patch.7ba619345c24@nixpkgs.nixlore.dev>
 In-Reply-To: <266681@nixpkgs.nixlore.dev>
 References: <266681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266681/commits/f409f152d226d488c402a9668fdbe41d8a47f4af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266681/commits/7ba619345c243d219013d5835e875183e6fde25e
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Apply a patch from upstream that adds Python 3.11 compatibility; and
-* Apply a patch that fixes an incompatible function pointer conversion.
+* Use iconv on Darwin to eliminate a call to undeclared function
+  `charset_convert`; and
+* Applies a patch to fix a call to undeclared function `utf8_decode`.
 ---
- .../python-modules/mayavi/default.nix         | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ .../audio/vorbis-tools/default.nix             | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mayavi/default.nix b/pkgs/development/python-modules/mayavi/default.nix
-index bdc0a74007d8..1eebee06cfa5 100644
---- a/pkgs/development/python-modules/mayavi/default.nix
-+++ b/pkgs/development/python-modules/mayavi/default.nix
-@@ -3,6 +3,7 @@
- , buildPythonPackage
- , envisage
- , fetchPypi
-+, fetchpatch
- , numpy
- , packaging
- , pyface
-@@ -26,6 +27,24 @@ buildPythonPackage rec {
-     hash = "sha256-n0J+8spska542S02ibpr7KJMhGDicG2KHJuEKJrT/Z4=";
+diff --git a/pkgs/applications/audio/vorbis-tools/default.nix b/pkgs/applications/audio/vorbis-tools/default.nix
+index 46e67c7dc33e..877f670d6861 100644
+--- a/pkgs/applications/audio/vorbis-tools/default.nix
++++ b/pkgs/applications/audio/vorbis-tools/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, libogg, libvorbis, libao, pkg-config, curl
++{ lib, stdenv, fetchurl, fetchpatch, libogg, libvorbis, libao, pkg-config, curl, libiconv
+ , speex, flac
+ , autoreconfHook }:
+ 
+@@ -11,12 +11,18 @@ stdenv.mkDerivation rec {
+     sha256 = "1c7h4ivgfdyygz2hyh6nfibxlkz8kdk868a576qkkjgj5gn78xyv";
    };
  
-+  patches = [
-+    # Adds compatibility with Python 3.11.
-+    # https://github.com/enthought/mayavi/pull/1199
+-  nativeBuildInputs = [ autoreconfHook pkg-config ];
+-  buildInputs = [ libogg libvorbis libao curl speex flac ];
++  patches = lib.optionals stdenv.cc.isClang [
++    # Fixes a call to undeclared function `utf8_decode`.
++    # https://github.com/xiph/vorbis-tools/pull/33
 +    (fetchpatch {
-+      name = "python311-compat.patch";
-+      url = "https://github.com/enthought/mayavi/commit/50c0cbfcf97560be69c84b7c924635a558ebf92f.patch";
-+      hash = "sha256-zZOT6on/f5cEjnDBrNGog/wPQh7rBkaFqrxkBYDUQu0=";
-+      includes = [ "tvtk/src/*" ];
-+    })
-+    # Fixes an incompatible function pointer conversion error
-+    # https://github.com/enthought/mayavi/pull/1266
-+    (fetchpatch {
-+      name = "incompatible-pointer-conversion.patch";
-+      url = "https://github.com/enthought/mayavi/commit/887adc8fe2b076a368070f5b1d564745b03b1964.patch";
-+      hash = "sha256-88H1NNotd4pO0Zw1oLrYk5WNuuVrmTU01HJgsTRfKlo=";
++      url = "https://github.com/xiph/vorbis-tools/commit/8a645f78b45ae7e370c0dc2a52d0f2612aa6110b.patch";
++      hash = "sha256-RkT9Xa0pRu/oO9E9qhDa17L0luWgYHI2yINIkPZanmI=";
 +    })
 +  ];
-+
-   postPatch = ''
-     # building the docs fails with the usual Qt xcb error, so skip:
-     substituteInPlace setup.py \
+ 
+-  env = lib.optionalAttrs stdenv.cc.isClang {
+-    NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration";
+-  };
++  nativeBuildInputs = [ autoreconfHook pkg-config ];
++  buildInputs = [ libogg libvorbis libao curl speex flac ]
++    ++ lib.optionals stdenv.isDarwin [ libiconv ];
+ 
+   meta = with lib; {
+     description = "Extra tools for Ogg-Vorbis audio codec";

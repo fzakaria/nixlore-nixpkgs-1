@@ -1,53 +1,72 @@
-From: =?utf-8?q?Nicolas_M=C3=A9meint?= <nicomem@pm.me>
+From: =?utf-8?q?Ga=C3=ABl_Reyrol?= <me@gaelreyrol.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] sigtop: 0.3.1 -> 0.7.0
-Date: Fri, 10 Nov 2023 11:57:40 +0000
-Message-ID: <266653.patch.3bc6c0a2b5e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] phpExtensions.memprof: init at 3.0.2 (#266086)
+Date: Fri, 10 Nov 2023 11:57:41 +0000
+Message-ID: <266653.patch.d0b50e5c5830@nixpkgs.nixlore.dev>
 In-Reply-To: <266653@nixpkgs.nixlore.dev>
 References: <266653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266653/commits/3bc6c0a2b5e97c9d36206d618b38a30575dc4b83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266653/commits/d0b50e5c5830ba6770ff51a8dbe69ed290020cfa
 X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the version and set platforms to all as it is not only available
-to darwin ones
 ---
- pkgs/tools/backup/sigtop/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../php-packages/memprof/default.nix          | 33 +++++++++++++++++++
+ pkgs/top-level/php-packages.nix               |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/php-packages/memprof/default.nix
 
-diff --git a/pkgs/tools/backup/sigtop/default.nix b/pkgs/tools/backup/sigtop/default.nix
-index f7aae8165ef5..ab46893b0d21 100644
---- a/pkgs/tools/backup/sigtop/default.nix
-+++ b/pkgs/tools/backup/sigtop/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/development/php-packages/memprof/default.nix b/pkgs/development/php-packages/memprof/default.nix
+new file mode 100644
+index 000000000000..04ef8e6be590
+--- /dev/null
++++ b/pkgs/development/php-packages/memprof/default.nix
+@@ -0,0 +1,33 @@
++{ buildPecl
++, lib
++, fetchFromGitHub
++, judy
++}:
++
++let
++  version = "3.0.2";
++in buildPecl {
++  inherit version;
++  pname = "memprof";
++
++  src = fetchFromGitHub {
++    owner = "arnaud-lb";
++    repo = "php-memory-profiler";
++    rev = version;
++    hash = "sha256-K8YcvCobErBkaWFTkVGLXXguQPOLIgQuRGWJF+HAIRA=";
++  };
++
++  configureFlags = [
++    "--with-judy-dir=${judy}"
++  ];
++
++  doCheck = true;
++
++  meta = {
++    changelog = "https://github.com/arnaud-lb/php-memory-profiler/releases/tag/${version}";
++    description = "Memory profiler for PHP. Helps finding memory leaks in PHP scripts";
++    homepage = "https://github.com/arnaud-lb/php-memory-profiler";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ gaelreyrol ];
++  };
++}
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index e0ccb6aa9a08..3810390f7862 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -266,6 +266,8 @@ lib.makeScope pkgs.newScope (self: with self; {
  
- buildGoModule rec {
-   name = "sigtop";
--  version = "0.3.1";
-+  version = "0.7.0";
+     meminfo = callPackage ../development/php-packages/meminfo { };
  
-   src = fetchFromGitHub {
-     owner = "tbvdm";
-     repo = "sigtop";
-     rev = "v${version}";
--    sha256 = "sha256-U+S+VXRkedq2LkO9Fw/AfNS97GvFEfjD8dq/VMlBOv4=";
-+    sha256 = "sha256-goGvgn1QyWqipcrBvO27BjzFbp7cIPFWzWJaOpp2/1Q=";
-   };
- 
--  vendorHash = "sha256-xrJ/KLM/f/HVPL4MJzRc1xDlO4e+Iu2lcPG4GnjFRBo=";
-+  vendorHash = "sha256-K33VZeyOFoLLo64FuYt9bxJvaESSlHEy/2O8kLxxL5U=";
- 
-   makeFlags = [
-     "PREFIX=\${out}"
-@@ -20,7 +20,7 @@ buildGoModule rec {
-   meta = with lib; {
-     description = "Utility to export messages, attachments and other data from Signal Desktop";
-     license = licenses.isc;
--    platforms = platforms.darwin;
-+    platforms = platforms.all;
-     maintainers = with maintainers; [ fricklerhandwerk ];
-   };
- }
++    memprof = callPackage ../development/php-packages/memprof { };
++
+     mongodb = callPackage ../development/php-packages/mongodb {
+       inherit (pkgs) darwin;
+     };

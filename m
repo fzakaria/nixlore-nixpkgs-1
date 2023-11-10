@@ -1,22 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/51] libuv: expose 'toDisable' from nix
-Date: Fri, 10 Nov 2023 17:10:41 +0000
-Message-ID: <266241.rc1389667667@nixpkgs.nixlore.dev>
-In-Reply-To: <266241.rc1389248090@nixpkgs.nixlore.dev>
-References: <266241@nixpkgs.nixlore.dev> <266241.rc1389248090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devbox: 0.7.1 -> 0.8.1
+Date: Fri, 10 Nov 2023 17:12:20 +0000
+Message-ID: <266304.c1806105154@nixpkgs.nixlore.dev>
+In-Reply-To: <266304@nixpkgs.nixlore.dev>
+References: <266304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266241#discussion_r1389667667
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266304#issuecomment-1806105154
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
-> @@ -35,47 +37,48 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    outputs = [ "out" "dev" ];
->  
-> +  toDisable = [
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I fully agree. Done
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1219

@@ -1,17 +1,19 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cosmic-panel: unstable-2023-09-22 -> unstable-2023-11-13
-Date: Fri, 10 Nov 2023 16:46:42 +0000
-Message-ID: <266378.c1806069883@nixpkgs.nixlore.dev>
-In-Reply-To: <266378@nixpkgs.nixlore.dev>
-References: <266378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.ionoscloud: init at 6.1.8
+Date: Fri, 10 Nov 2023 16:47:35 +0000
+Message-ID: <266263.r1725181101@nixpkgs.nixlore.dev>
+In-Reply-To: <266263@nixpkgs.nixlore.dev>
+References: <266263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266378#issuecomment-1806069883
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266263#pullrequestreview-1725181101
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [#266539 (review)](https://github.com/NixOS/nixpkgs/pull/266539#pullrequestreview-1725158875)
+Approved.
 
-done
+LGTM, thanks.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

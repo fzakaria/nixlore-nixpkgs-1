@@ -1,45 +1,45 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/14] haskellPackages: Fixup fourmolu minor version in overrides
+Subject: [PATCH 2/2] manual: tests: Describe how to port-forward into test VMs
 Date: Fri, 10 Nov 2023 17:49:50 +0000
-Message-ID: <266708.patch.c71bf5bc06ee@nixpkgs.nixlore.dev>
-In-Reply-To: <266708@nixpkgs.nixlore.dev>
-References: <266708@nixpkgs.nixlore.dev>
+Message-ID: <266709.patch.e05aa6407697@nixpkgs.nixlore.dev>
+In-Reply-To: <266709@nixpkgs.nixlore.dev>
+References: <266709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266708/commits/c71bf5bc06ee9f0940b9425641fd81fe2c2bde16
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266709/commits/e05aa640769791f582844beb011817af05755d64
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix | 2 +-
- pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ .../running-nixos-tests-interactively.section.md | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-index d36f50505201..67933d716fbb 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-@@ -124,7 +124,7 @@ in {
-         haskell-language-server = allowInconsistentDependencies super.haskell-language-server;
-         # Tests fail due to the newly-build fourmolu not being in PATH
-         # https://github.com/fourmolu/fourmolu/issues/231
--        fourmolu = dontCheck super.fourmolu_0_14_0_0;
-+        fourmolu = dontCheck super.fourmolu_0_14_1_0;
-         ormolu = self.generateOptparseApplicativeCompletions [ "ormolu" ] (enableSeparateBinOutput super.ormolu_0_7_3_0);
-         hlint = super.hlint_3_6_1;
-         stylish-haskell = super.stylish-haskell;
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-index f85122e2e017..a0aebea4ff08 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-@@ -97,7 +97,7 @@ self: super: {
+diff --git a/nixos/doc/manual/development/running-nixos-tests-interactively.section.md b/nixos/doc/manual/development/running-nixos-tests-interactively.section.md
+index 54002941d634..a816213f37df 100644
+--- a/nixos/doc/manual/development/running-nixos-tests-interactively.section.md
++++ b/nixos/doc/manual/development/running-nixos-tests-interactively.section.md
+@@ -57,6 +57,22 @@ using:
+ Once the connection is established, you can enter commands in the socat terminal
+ where socat is running.
  
-   # Tests fail due to the newly-build fourmolu not being in PATH
-   # https://github.com/fourmolu/fourmolu/issues/231
--  fourmolu = dontCheck super.fourmolu_0_14_0_0;
-+  fourmolu = dontCheck super.fourmolu_0_14_1_0;
-   ormolu = self.generateOptparseApplicativeCompletions [ "ormolu" ] (enableSeparateBinOutput super.ormolu_0_7_3_0);
-   hlint = super.hlint_3_6_1;
++## Port forwarding to NixOS test VMs {#sec-nixos-test-port-forwarding}
++
++If your test has only a single VM, you may use e.g.
++
++```ShellSession
++$ QEMU_NET_OPTS="hostfwd=tcp:127.0.0.1:2222-127.0.0.1:22" ./result/bin/nixos-test-driver
++```
++
++to port-forward a port in the VM (here `22`) to the host machine (here port `2222`).
++
++This naturally does not work when multiple machines are involved,
++since a single port on the host cannot forward to multiple VMs.
++
++If the test defines multiple machines, you may opt to _temporarily_ set
++`virtualisation.forwardPorts` in the test definition for debugging.
++
+ ## Reuse VM state {#sec-nixos-test-reuse-vm-state}
  
+ You can re-use the VM states coming from a previous run by setting the

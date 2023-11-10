@@ -1,27 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "rb2k" <rb2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] encfs,grass,mayavi,aggdraw,vorbis-tools: fix builds on staging-next
-Date: Fri, 10 Nov 2023 14:54:53 +0000
-Message-ID: <266681.rc1389503679@nixpkgs.nixlore.dev>
-In-Reply-To: <266681.patch.7ba619345c24@nixpkgs.nixlore.dev>
-References: <266681@nixpkgs.nixlore.dev> <266681.patch.7ba619345c24@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] dnf4: init at 4.18.1
+Date: Fri, 10 Nov 2023 14:55:16 +0000
+Message-ID: <266635.c1805887228@nixpkgs.nixlore.dev>
+In-Reply-To: <266635@nixpkgs.nixlore.dev>
+References: <266635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266681#discussion_r1389503679
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266635#issuecomment-1805887228
+X-GitHub-Login: rb2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/vorbis-tools/default.nix b/pkgs/applications/audio/vorbis-tools/default.nix
-> @@ -11,8 +11,18 @@ stdenv.mkDerivation rec {
-> [...]
-> +  ];
-> +
->    nativeBuildInputs = [ autoreconfHook pkg-config ];
-> -  buildInputs = [ libogg libvorbis libao curl speex flac ];
-> +  buildInputs = [ libogg libvorbis libao curl speex flac ]
-> +    ++ lib.optionals stdenv.isDarwin [ libiconv ];
->  
->    env = lib.optionalAttrs stdenv.cc.isClang {
+Oh neat!
 
-Probably revert this naive `env.NIX_CFLAGS_COMPILE` fix.
+I'm afraid I don't have access to our macs at work anymore (switched teams) which is where I usually tested the microdnf stuff.
+
+Seems like the biuld logs at least on aarch64-darwin seem angry about:
+
+`error: attribute 'tests' in selection path 'libdnf.passthru.tests' not found`
+
+But I haven't had enough coffee yet to understand what that means :)

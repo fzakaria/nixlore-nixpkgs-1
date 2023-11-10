@@ -1,43 +1,44 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] python311Packages.reolink-aio: 0.7.14 -> 0.7.15
-Date: Fri, 10 Nov 2023 11:57:12 +0000
-Message-ID: <266653.patch.aa728b76ef10@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] python311Packages.python-songpal: 0.15.2 -> 0.16
+Date: Fri, 10 Nov 2023 11:57:13 +0000
+Message-ID: <266653.patch.be623fc648f2@nixpkgs.nixlore.dev>
 In-Reply-To: <266653@nixpkgs.nixlore.dev>
 References: <266653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266653/commits/aa728b76ef10b593d563409b25ed6d3722470ce3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266653/commits/be623fc648f299b1062a66bec47e45840e19ff2b
 X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/starkillerOG/reolink_aio/compare/refs/tags/0.7.14...0.7.15
-
-Changelog: https://github.com/starkillerOG/reolink_aio/releases/tag/0.7.15
+Changelog: https://github.com/rytilahti/python-songpal/releases/tag/release%2F0.16
 ---
- pkgs/development/python-modules/reolink-aio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/python-songpal/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/reolink-aio/default.nix b/pkgs/development/python-modules/reolink-aio/default.nix
-index 5b4e8eb6bd3e..832d84384759 100644
---- a/pkgs/development/python-modules/reolink-aio/default.nix
-+++ b/pkgs/development/python-modules/reolink-aio/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/python-songpal/default.nix b/pkgs/development/python-modules/python-songpal/default.nix
+index 44deb68dc6d9..3f73bf1e5a94 100644
+--- a/pkgs/development/python-modules/python-songpal/default.nix
++++ b/pkgs/development/python-modules/python-songpal/default.nix
+@@ -12,17 +12,17 @@
  
  buildPythonPackage rec {
-   pname = "reolink-aio";
--  version = "0.7.14";
-+  version = "0.7.15";
-   format = "setuptools";
+   pname = "python-songpal";
+-  version = "0.15.2";
++  version = "0.16";
  
-   disabled = pythonOlder "3.9";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "starkillerOG";
-     repo = "reolink_aio";
-     rev = "refs/tags/${version}";
--    hash = "sha256-fF/IwhHCTqi5eSRgfcUARWAqQ7jJ4nRpcWWOMx7IxLY=";
-+    hash = "sha256-BSl7dECYJIjR9QTvcizUF3Lz1jmgm9xi4kPt7PdO/Nk=";
+   format = "pyproject";
+ 
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "rytilahti";
+     repo = "python-songpal";
+     rev = "refs/tags/release/${version}";
+-    hash = "sha256-bAlMOxX4rx4URk+xvlte7l005i3H0VDaH67AWMdhTeY=";
++    hash = "sha256-wHyq63RG0lhzG33ssWyvzLjc7s1OqquXMN26N2MBHU8=";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [

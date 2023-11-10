@@ -1,17 +1,17 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-language-server: Add toplevel jobs for all ghc versions
-Date: Fri, 10 Nov 2023 18:32:29 +0000
-Message-ID: <266682.r1725347966@nixpkgs.nixlore.dev>
-In-Reply-To: <266682@nixpkgs.nixlore.dev>
-References: <266682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] anki-bin: 23.10 -> 23.10.1
+Date: Fri, 10 Nov 2023 18:37:13 +0000
+Message-ID: <266660.r1725353720@nixpkgs.nixlore.dev>
+In-Reply-To: <266660@nixpkgs.nixlore.dev>
+References: <266660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266682#pullrequestreview-1725347966
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266660#pullrequestreview-1725353720
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: fgaz <fgaz@users.noreply.github.com>
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>

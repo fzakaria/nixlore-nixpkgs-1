@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] cloudflared: 2023.8.2 -> 2023.10.0
-Date: Fri, 10 Nov 2023 11:56:25 +0000
-Message-ID: <266653.patch.d386f694ca13@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] mbedtls_2: 2.28.4 -> 2.28.5
+Date: Fri, 10 Nov 2023 11:56:26 +0000
+Message-ID: <266653.patch.77fc82e1615c@nixpkgs.nixlore.dev>
 In-Reply-To: <266653@nixpkgs.nixlore.dev>
 References: <266653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266653/commits/d386f694ca13b91896ab4579ed9bafa3bffc8d41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266653/commits/77fc82e1615c979b4ec7a69f3329f9d654e7e51c
 X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cloudflared/default.nix | 4 ++--
+ pkgs/development/libraries/mbedtls/2.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cloudflared/default.nix b/pkgs/applications/networking/cloudflared/default.nix
-index a83f1e1dfa61..8ef403599688 100644
---- a/pkgs/applications/networking/cloudflared/default.nix
-+++ b/pkgs/applications/networking/cloudflared/default.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/development/libraries/mbedtls/2.nix b/pkgs/development/libraries/mbedtls/2.nix
+index 3711e2d2b4ff..18793114c219 100644
+--- a/pkgs/development/libraries/mbedtls/2.nix
++++ b/pkgs/development/libraries/mbedtls/2.nix
+@@ -1,6 +1,6 @@
+ { callPackage }:
  
- buildGoModule rec {
-   pname = "cloudflared";
--  version = "2023.8.2";
-+  version = "2023.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "cloudflare";
-     repo = "cloudflared";
-     rev = "refs/tags/${version}";
--    hash = "sha256-8khwpGOBSpbAHnKeKFZUrJoE0dgQB3bN6Y/W2gwRfCM=";
-+    hash = "sha256-T+hxNvsckL8PAVb4GjXhnkVi3rXMErTjRgGxCUypwVA=";
-   };
- 
-   vendorHash = null;
+ callPackage ./generic.nix {
+-  version = "2.28.4";
+-  hash = "sha256-88Lnj9NgS5PWg2hydvb9cwi6s6BG3UMvkUH2Ny1jmtE=";
++  version = "2.28.5";
++  hash = "sha256-Gl4UQMSvAwYbOi2b/AUMz+zgkOl1o0UA2VveF/3ek8o=";
+ }

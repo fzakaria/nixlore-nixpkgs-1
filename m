@@ -1,42 +1,53 @@
-From: "Luiz Ferraz" <luiz@lferraz.com>
+From: =?utf-8?q?Nicolas_M=C3=A9meint?= <nicomem@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] turso-cli: 0.86.3 -> 0.87.1
-Date: Fri, 10 Nov 2023 11:57:39 +0000
-Message-ID: <266653.patch.a06732663772@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] sigtop: 0.3.1 -> 0.7.0
+Date: Fri, 10 Nov 2023 11:57:40 +0000
+Message-ID: <266653.patch.3bc6c0a2b5e9@nixpkgs.nixlore.dev>
 In-Reply-To: <266653@nixpkgs.nixlore.dev>
 References: <266653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266653/commits/a067326637724a0b4d2e856458985299513297ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266653/commits/3bc6c0a2b5e97c9d36206d618b38a30575dc4b83
 X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Update the version and set platforms to all as it is not only available
+to darwin ones
 ---
- pkgs/development/tools/turso-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/backup/sigtop/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/turso-cli/default.nix b/pkgs/development/tools/turso-cli/default.nix
-index ed1655cbd793..2a72686cf96a 100644
---- a/pkgs/development/tools/turso-cli/default.nix
-+++ b/pkgs/development/tools/turso-cli/default.nix
-@@ -8,16 +8,16 @@
- }:
- buildGo121Module rec {
-   pname = "turso-cli";
--  version = "0.86.3";
-+  version = "0.87.1";
+diff --git a/pkgs/tools/backup/sigtop/default.nix b/pkgs/tools/backup/sigtop/default.nix
+index f7aae8165ef5..ab46893b0d21 100644
+--- a/pkgs/tools/backup/sigtop/default.nix
++++ b/pkgs/tools/backup/sigtop/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   name = "sigtop";
+-  version = "0.3.1";
++  version = "0.7.0";
  
    src = fetchFromGitHub {
-     owner = "tursodatabase";
-     repo = "turso-cli";
+     owner = "tbvdm";
+     repo = "sigtop";
      rev = "v${version}";
--    hash = "sha256-hTqjNQSScQzCUBs4pYgxRnRvUSoQXXeZIceSZAR1Oa0=";
-+    hash = "sha256-wPL4fYFkk1rtHIYIVOGk5GG6S/pmOpg6WcbnpleDkUA=";
+-    sha256 = "sha256-U+S+VXRkedq2LkO9Fw/AfNS97GvFEfjD8dq/VMlBOv4=";
++    sha256 = "sha256-goGvgn1QyWqipcrBvO27BjzFbp7cIPFWzWJaOpp2/1Q=";
    };
  
--  vendorHash = "sha256-EqND/W+NNatoBUMXWrsjNPfxAtX0oUASUxN6Rmhp7SQ=";
-+  vendorHash = "sha256-Jf2ZLzODPnvNrED8ST0u7rHGWivPwcyptkJbu8mdnoA=";
+-  vendorHash = "sha256-xrJ/KLM/f/HVPL4MJzRc1xDlO4e+Iu2lcPG4GnjFRBo=";
++  vendorHash = "sha256-K33VZeyOFoLLo64FuYt9bxJvaESSlHEy/2O8kLxxL5U=";
  
-   nativeBuildInputs = [ installShellFiles ];
- 
+   makeFlags = [
+     "PREFIX=\${out}"
+@@ -20,7 +20,7 @@ buildGoModule rec {
+   meta = with lib; {
+     description = "Utility to export messages, attachments and other data from Signal Desktop";
+     license = licenses.isc;
+-    platforms = platforms.darwin;
++    platforms = platforms.all;
+     maintainers = with maintainers; [ fricklerhandwerk ];
+   };
+ }

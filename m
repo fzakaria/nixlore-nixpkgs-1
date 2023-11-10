@@ -1,74 +1,42 @@
-From: "Jonathan Dickinson" <oss@jonathan.dickinson.id>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] monaspace: init at v1.000
-Date: Fri, 10 Nov 2023 00:00:30 +0000
-Message-ID: <266552.patch.53512ccb2ea1@nixpkgs.nixlore.dev>
-In-Reply-To: <266552@nixpkgs.nixlore.dev>
-References: <266552@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib2geom: skip failing test on musl
+Date: Fri, 10 Nov 2023 00:03:10 +0000
+Message-ID: <266553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266552/commits/53512ccb2ea14564373b2c257781b5b9faba30ca
-X-GitHub-Login: jcdickinson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266553
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/monaspace/default.nix | 35 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/data/fonts/monaspace/default.nix
+## Description of changes
 
-diff --git a/pkgs/data/fonts/monaspace/default.nix b/pkgs/data/fonts/monaspace/default.nix
-new file mode 100644
-index 000000000000..3c9158f0ec71
---- /dev/null
-+++ b/pkgs/data/fonts/monaspace/default.nix
-@@ -0,0 +1,35 @@
-+{ lib, stdenvNoCC, fetchzip }:
-+
-+stdenvNoCC.mkDerivation rec {
-+  pname = "monaspace";
-+  version = "1.000";
-+
-+  src = fetchzip {
-+    url = "https://github.com/githubnext/monaspace/releases/download/v${version}/monaspace-v${version}.zip";
-+    hash = "sha256-H8NOS+pVkrY9DofuJhPR2OlzkF4fMdmP2zfDBfrk83A=";
-+    stripRoot = false;
-+  };
-+
-+  outputs = [ "out" ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/fonts/monaspace
-+    mkdir -p $out/share/fonts/monaspace-variable
-+
-+    cp monaspace-v${version}/fonts/otf/*.otf $out/share/fonts/monaspace
-+    cp monaspace-v${version}/fonts/variable/*.ttf $out/share/fonts/monaspace-variable
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Monaspace";
-+    longDescription = "An innovative superfamily of fonts for code.";
-+    homepage = "https://monaspace.githubnext.com/";
-+    license = licenses.ofl;
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [ AndersonTorres ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 67b62f9e2e1f..901c1998c0cd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6042,6 +6042,8 @@ with pkgs;
-     inherit (gst_all_1) gstreamer gst-plugins-base;
-   };
- 
-+  monaspace = callPackage ../data/fonts/monaspace { };
-+
-   mons = callPackage ../tools/misc/mons { };
- 
-   monsoon = callPackage ../tools/security/monsoon { };
+Fixes pkgsMusl.lib2geom
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266553
+base-commit: 2251d8ffde6ad42897b7c97c51e117a2c6ec7f23

@@ -1,41 +1,122 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clash: drop as upstream has gone
-Date: Fri, 10 Nov 2023 23:24:16 +0000
-Message-ID: <266747@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clash: drop as upstream has gone
+Date: Fri, 10 Nov 2023 23:24:17 +0000
+Message-ID: <266747.patch.f398f6c38fe5@nixpkgs.nixlore.dev>
+In-Reply-To: <266747@nixpkgs.nixlore.dev>
+References: <266747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266747/commits/f398f6c38fe54d723e1afce28139a869dc79dbca
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://github.com/NixOS/nixpkgs/issues/265200
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266747
-base-commit: 061b245b4721853f5552d71dcc1f7c230d9ad0f7
+ .../networking/clash-verge/default.nix        |  2 -
+ pkgs/tools/networking/clash/default.nix       | 49 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 -
+ 4 files changed, 1 insertion(+), 53 deletions(-)
+ delete mode 100644 pkgs/tools/networking/clash/default.nix
+
+diff --git a/pkgs/applications/networking/clash-verge/default.nix b/pkgs/applications/networking/clash-verge/default.nix
+index 82a31f3e5e2b..f83583283d4f 100644
+--- a/pkgs/applications/networking/clash-verge/default.nix
++++ b/pkgs/applications/networking/clash-verge/default.nix
+@@ -4,7 +4,6 @@
+ , dpkg
+ , wrapGAppsHook
+ , autoPatchelfHook
+-, clash
+ , clash-meta
+ , openssl
+ , webkitgtk
+@@ -49,7 +48,6 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   postFixup = ''
+-    ln -s ${lib.getExe clash} $out/bin/clash
+     ln -s ${lib.getExe clash-meta} $out/bin/clash-meta
+   '';
+ 
+diff --git a/pkgs/tools/networking/clash/default.nix b/pkgs/tools/networking/clash/default.nix
+deleted file mode 100644
+index 6cce7d247a5e..000000000000
+--- a/pkgs/tools/networking/clash/default.nix
++++ /dev/null
+@@ -1,49 +0,0 @@
+-{ lib
+-, fetchFromGitHub
+-, buildGoModule
+-, testers
+-, clash
+-}:
+-
+-buildGoModule rec {
+-  pname = "clash";
+-  version = "1.18.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "Dreamacro";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-LqjSPlPkR5sB4Z1pmpdE9r66NN7pwgE9GK4r1zSFlxs=";
+-  };
+-
+-  vendorHash = "sha256-EWAbEFYr15RiJk9IXF6KaaX4GaSCa6E4+8rKL4/XG8Y=";
+-
+-  # Do not build testing suit
+-  excludedPackages = [ "./test" ];
+-
+-  CGO_ENABLED = 0;
+-
+-  ldflags = [
+-    "-s"
+-    "-w"
+-    "-X github.com/Dreamacro/clash/constant.Version=${version}"
+-  ];
+-
+-  checkFlags = [
+-    "-skip=TestParseRule" # Flaky tests
+-  ];
+-
+-  passthru.tests.version = testers.testVersion {
+-    package = clash;
+-    command = "clash -v";
+-  };
+-
+-  meta = with lib; {
+-    description = "A rule-based tunnel in Go";
+-    homepage = "https://dreamacro.github.io/clash/";
+-    changelog = "https://github.com/Dreamacro/clash/releases/tag/v${version}";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ contrun Br1ght0ne ];
+-    mainProgram = "clash";
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 1a7bc5b7c4d9..4734680af775 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -145,6 +145,7 @@ mapAliases ({
+   composable_kernel = throw "'composable_kernel' has been replaced with 'rocmPackages.composable_kernel'"; # Added 2023-10-08
+   cpp-ipfs-api = cpp-ipfs-http-client; # Project has been renamed. Added 2022-05-15
+   crispyDoom = crispy-doom; # Added 2023-05-01
++  clash = throw "'clash' has been removed, upstream gone. Consider using 'clash-meta' instead."; # added 2023-11-10
+   clasp = clingo; # added 2022-12-22
+   claws-mail-gtk3 = claws-mail; # Added 2021-07-10
+   cntk = throw "'cntk' has been removed from nixpkgs, as it was broken and unmaintained"; # Added 2023-10-09
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8e2eefb8a0e7..cbe7e325da75 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4672,8 +4672,6 @@ with pkgs;
+ 
+   map-cmd = callPackage ../tools/misc/map { };
+ 
+-  clash = callPackage ../tools/networking/clash { };
+-
+   clash-geoip = callPackage ../data/misc/clash-geoip { };
+ 
+   clash-meta = callPackage ../tools/networking/clash-meta { };

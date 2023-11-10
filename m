@@ -1,25 +1,30 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_23.11_=E2=80=94_Zero_Hydra_Failures?=
-Date: Fri, 10 Nov 2023 10:29:14 +0000
-Message-ID: <265948.c1805470385@nixpkgs.nixlore.dev>
-In-Reply-To: <265948@nixpkgs.nixlore.dev>
-References: <265948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] corefonts: fix macOS build
+Date: Fri, 10 Nov 2023 10:30:19 +0000
+Message-ID: <265716.rc1389219777@nixpkgs.nixlore.dev>
+In-Reply-To: <265716.patch.54cf6849c9e8@nixpkgs.nixlore.dev>
+References: <265716@nixpkgs.nixlore.dev> <265716.patch.54cf6849c9e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265948#issuecomment-1805470385
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265716#discussion_r1389219777
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> what to do about abandoned upstream packages? eg: [livestream](https://github.com/streamlink/streamlink) was abandoned -- there is a maintained fork, [streamlink](https://github.com/streamlink/streamlink), which is in nixpkgs. how to mark the livestream and livestream-curses packages for removal.
-> 
-> they are fixable, but fixing abandoned packages seems to just bring in more trouble and makes reviews harder.
-> 
-> apologies is this is not the correct forum to post questions.
+> diff --git a/pkgs/data/fonts/corefonts/default.nix b/pkgs/data/fonts/corefonts/default.nix
+> @@ -39,9 +39,11 @@ stdenv.mkDerivation {
+> [...]
+>  
+>      # rename to more standard names
+> +    # handle broken macOS file-system
+>      mv andalemo.ttf  Andale_Mono.ttf
+>      mv ariblk.ttf    Arial_Black.ttf
+> -    mv arial.ttf     Arial.ttf
+> +    mv arial.ttf         Arial.ttf.tmp
+> +    mv Arial.ttf.tmp     Arial.ttf
 
-These but with different throw messages
-
-For python modules https://github.com/NixOS/nixpkgs/commit/afb1afc55ef92f81c1b1a2f10fc3fe6bfa1b9129
-
-For top-level packages https://github.com/NixOS/nixpkgs/commit/44c3048f284b34a5d1452e2c2af4d073d8b915b5
+```suggestion
+    mv arial.ttf     Arial.ttf.tmp
+    mv Arial.ttf.tmp Arial.ttf
+```

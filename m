@@ -1,17 +1,23 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-bg: init at unstable-2023-10-10
-Date: Fri, 10 Nov 2023 23:24:24 +0000
-Message-ID: <266687.r1725785375@nixpkgs.nixlore.dev>
-In-Reply-To: <266687@nixpkgs.nixlore.dev>
-References: <266687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [plyfile] fix build
+Date: Fri, 10 Nov 2023 23:24:47 +0000
+Message-ID: <266695.rc1390015938@nixpkgs.nixlore.dev>
+In-Reply-To: <266695.patch.b731c385b04c@nixpkgs.nixlore.dev>
+References: <266695@nixpkgs.nixlore.dev> <266695.patch.b731c385b04c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266687#pullrequestreview-1725785375
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266695#discussion_r1390015938
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/plyfile/default.nix b/pkgs/development/python-modules/plyfile/default.nix
+> @@ -11,6 +11,8 @@ buildPythonPackage rec {
+>    };
+>  
+>    propagatedBuildInputs = [ numpy ];
+> +  buildInputs = [ pdm-pep517 ];
+> +  pyproject = true;
 
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+Generally this line is located right below the `version` line.

@@ -1,44 +1,68 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] audacity: 3.3.3 -> 3.4.1
-Date: Fri, 10 Nov 2023 22:40:09 +0000
-Message-ID: <266743@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] audacity: 3.3.3 -> 3.4.1
+Date: Fri, 10 Nov 2023 22:40:10 +0000
+Message-ID: <266743.patch.dd4f5a70648f@nixpkgs.nixlore.dev>
+In-Reply-To: <266743@nixpkgs.nixlore.dev>
+References: <266743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266743/commits/dd4f5a70648fca0391583cc2937074285313b27c
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/audacity/audacity/releases/tag/Audacity-3.4.1
-
-Darwin builds only succeed on staging-next (#263535), not on master.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266743
-base-commit: 0b6c597fe2602e45fd2ffe7fb3deb454443810b3
+ pkgs/applications/audio/audacity/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/audio/audacity/default.nix b/pkgs/applications/audio/audacity/default.nix
+index d3c1d868d21f..16bc4fe78891 100644
+--- a/pkgs/applications/audio/audacity/default.nix
++++ b/pkgs/applications/audio/audacity/default.nix
+@@ -1,7 +1,6 @@
+ { stdenv
+ , lib
+ , fetchFromGitHub
+-, fetchpatch
+ , cmake
+ , makeWrapper
+ , wrapGAppsHook
+@@ -15,6 +14,8 @@
+ , lv2
+ , lilv
+ , mpg123
++, opusfile
++, rapidjson
+ , serd
+ , sord
+ , sqlite
+@@ -61,13 +62,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "audacity";
+-  version = "3.3.3";
++  version = "3.4.1";
+ 
+   src = fetchFromGitHub {
+-    owner = pname;
+-    repo = pname;
++    owner = "audacity";
++    repo = "audacity";
+     rev = "Audacity-${version}";
+-    hash = "sha256-m38Awdv2ew+MKqd68x/ZsRBwidM2KJ3BRykIKgnFSx4=";
++    hash = "sha256-g9VdwVRrZrIKd4VUU12C691aM2ilgTJdW5Ic7sokk4M=";
+   };
+ 
+   postPatch = ''
+@@ -109,8 +110,10 @@ stdenv.mkDerivation rec {
+     lilv
+     lv2
+     mpg123
++    opusfile
+     pcre
+     portmidi
++    rapidjson
+     serd
+     sord
+     soundtouch

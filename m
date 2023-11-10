@@ -1,41 +1,40 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] Revert "python3Packages.torch: fix by using older kernel headers"
-Date: Fri, 10 Nov 2023 15:20:43 +0000
-Message-ID: <266685.patch.fb9712cdd20f@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] linuxHeaders_5_19: drop
+Date: Fri, 10 Nov 2023 15:20:44 +0000
+Message-ID: <266685.patch.b4a443d8199a@nixpkgs.nixlore.dev>
 In-Reply-To: <266685@nixpkgs.nixlore.dev>
 References: <266685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266685/commits/fb9712cdd20f0b5ddc8fab20fb11dfd9ace44200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266685/commits/b4a443d8199a2ab4793da80f5b71fd48f1c6436c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 87d9283fb75a5740bbefec3f6d6bfa13f4a3ec5d.
-It's not needed anymore, and the 5.19 headers are broken right now.
+- it got broken recently
+- all usage dropped from nixpkgs
+- doesn't seem very likely to be used from outside nixpkgs
 ---
- pkgs/development/python-modules/torch/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 8 --------
+ 1 file changed, 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
-index 765a8d9468bc..8fa47f71d609 100644
---- a/pkgs/development/python-modules/torch/default.nix
-+++ b/pkgs/development/python-modules/torch/default.nix
-@@ -34,8 +34,6 @@
-   # ninja (https://ninja-build.org) must be available to run C++ extensions tests,
-   ninja,
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 84d0c8697c4d..91b96687435a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28098,14 +28098,6 @@ with pkgs;
+   inherit (callPackages ../os-specific/linux/kernel-headers { inherit (pkgsBuildBuild) elf-header; })
+     linuxHeaders makeLinuxHeaders;
  
--  linuxHeaders_5_19,
+-  linuxHeaders_5_19 = linuxHeaders.overrideAttrs rec {
+-    version = "5.19.16";
+-    src = fetchurl {
+-      url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
+-      hash = "sha256-oeuvZn4QWa4tcqpjdKTW4v68C4zNpqEkaHrMLqlh4I0=";
+-    };
+-  };
 -
-   # dependencies for torch.utils.tensorboard
-   pillow, six, future, tensorboard, protobuf,
+   klibc = callPackage ../os-specific/linux/klibc { };
  
-@@ -294,7 +292,6 @@ in buildPythonPackage rec {
-   ++ lib.optionals rocmSupport [ rocmtoolkit_joined ];
- 
-   buildInputs = [ blas blas.provider pybind11 ]
--    ++ lib.optionals stdenv.isLinux [ linuxHeaders_5_19 ] # TMP: avoid "flexible array member" errors for now
-     ++ lib.optionals cudaSupport (with cudaPackages; [
-       cuda_cccl.dev # <thrust/*>
-       cuda_cudart # cuda_runtime.h and libraries
+   klibcShrunk = lowPrio (callPackage ../os-specific/linux/klibc/shrunk.nix { });

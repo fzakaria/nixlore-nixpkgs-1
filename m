@@ -1,48 +1,84 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "nat" <nat@nekopon.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] microbin: import few fixes from PRs
-Date: Fri, 10 Nov 2023 00:19:20 +0000
-Message-ID: <266554@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] microbin: import few fixes from PRs
+Date: Fri, 10 Nov 2023 00:19:21 +0000
+Message-ID: <266554.patch.3c28c4ea38cc@nixpkgs.nixlore.dev>
+In-Reply-To: <266554@nixpkgs.nixlore.dev>
+References: <266554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266554/commits/3c28c4ea38cc3b2dc6ea80c17226c3e9ed06aa16
 X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Applied
-- https://github.com/szabodanika/microbin/pull/194
-- https://github.com/szabodanika/microbin/pull/211
-- https://github.com/szabodanika/microbin/pull/215
-- https://github.com/szabodanika/microbin/pull/218
-
-Upstream seems inactive for now and these patches are fixing bugs that aren't just some edge cases.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266554
-base-commit: 44cf4801c0937b76cc6f416a0b160b5d1b3286af
+ pkgs/servers/microbin/default.nix | 47 ++++++++++++++++++++++++++++---
+ 1 file changed, 43 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/microbin/default.nix b/pkgs/servers/microbin/default.nix
+index 3d75a7ff8c7c..163b4ba7d800 100644
+--- a/pkgs/servers/microbin/default.nix
++++ b/pkgs/servers/microbin/default.nix
+@@ -1,11 +1,12 @@
+-{ lib
+-, rustPlatform
++{ darwin
+ , fetchFromGitHub
+-, pkg-config
++, fetchpatch
++, lib
+ , oniguruma
+ , openssl
++, pkg-config
++, rustPlatform
+ , stdenv
+-, darwin
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -21,6 +22,44 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoHash = "sha256-7GSgyh2aJ2f8pozoh/0Yxzbk8Wg3JYuqSy/34ywAc2s=";
+ 
++  patches = [
++    # Prefix some URLs with args.public_path_as_str() by PeterUpfold
++    # https://github.com/szabodanika/microbin/pull/194
++    # MicroBin returns wrong URLs on deployments with non-root URLs.
++    (fetchpatch {
++      name = "0001-fixup-explicit-urls.patch";
++      url = "https://github.com/szabodanika/microbin/compare/b8a0c5490d681550d982ad02d67a1aaa0897f503..df062134cbaf3fd0ebcb67af8453a4c66844cd13.patch";
++      hash = "sha256-h13FBuzu2O4AwdhRHF5EX5LaKyPeWJAcaV6SGTaYzTg=";
++    })
++
++    # Minor fixups by LuK1337
++    # https://github.com/szabodanika/microbin/pull/211
++    # Fixup styling, password protected and private pastas.
++    (fetchpatch {
++      name = "0002-minor-fixups.patch";
++      url = "https://github.com/szabodanika/microbin/compare/b8a0c5490d681550d982ad02d67a1aaa0897f503..3b0c025e9b6dc1ca69269541940bdb53032a048a.patch";
++      hash = "sha256-cZB/jx5d6F+C4xOn49TQ1at/Z4ov26efo9PTtWEdCHw=";
++    })
++
++    # Fix MICROBIN_ETERNAL_PASTA by SouthFox-D
++    # https://github.com/szabodanika/microbin/pull/215
++    # MICROBIN_ETERNAL_PASTA config doesn't work without this.
++    (fetchpatch {
++      name = "0003-fix-microbin-eternal-pasta.patch";
++      url = "https://github.com/szabodanika/microbin/compare/b8a0c5490d681550d982ad02d67a1aaa0897f503..c7c846c64344b8d51500aa9a4b2e9a92de8d09d8.patch";
++      hash = "sha256-gCio73Jt0F7YCFtQxtf6pPBDLNcyOAcfSsiyjLFzEzY=";
++    })
++
++    # Fix raw pastes returning 404 by GizmoTjaz
++    # https://github.com/szabodanika/microbin/pull/218
++    # Existing pastas return code 404 even when they exist.
++    (fetchpatch {
++      name = "0004-fix-raw-pastas-returning-404.patch";
++      url = "https://github.com/szabodanika/microbin/compare/b8a0c5490d681550d982ad02d67a1aaa0897f503..e789901520824d4bf610d28923097affe85ead7d.patch";
++      hash = "sha256-R47ozwu/FD1kCu5nx4Gf1cOFeLVFdS67K8RNDygwoZM=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     pkg-config
+   ];

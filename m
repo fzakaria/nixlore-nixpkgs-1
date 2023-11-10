@@ -1,48 +1,58 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] python311Packages.mechanize: migrate to pyproject
-Date: Fri, 10 Nov 2023 07:37:47 +0000
-Message-ID: <266614.patch.4ca74b16b043@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] python311Packages.mechanize: enable tests
+Date: Fri, 10 Nov 2023 07:37:48 +0000
+Message-ID: <266614.patch.10349c347326@nixpkgs.nixlore.dev>
 In-Reply-To: <266614@nixpkgs.nixlore.dev>
 References: <266614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266614/commits/4ca74b16b04386c92b3e118123c40e358cf558ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266614/commits/10349c347326deffdd74953e6e00c02c47daaabe
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mechanize/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ .../python-modules/mechanize/default.nix        | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/mechanize/default.nix b/pkgs/development/python-modules/mechanize/default.nix
-index 735098f432cd..0394572cff4e 100644
+index 0394572cff4e..0f89f3f42525 100644
 --- a/pkgs/development/python-modules/mechanize/default.nix
 +++ b/pkgs/development/python-modules/mechanize/default.nix
-@@ -3,12 +3,13 @@
+@@ -2,6 +2,7 @@
+ , buildPythonPackage
  , fetchPypi
  , html5lib
++, pytestCheckHook
  , pythonOlder
-+, setuptools
+ , setuptools
  }:
- 
- buildPythonPackage rec {
-   pname = "mechanize";
-   version = "0.4.9";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-@@ -17,6 +18,10 @@ buildPythonPackage rec {
-     hash = "sha256-aaXtsJYvkh6LEINzaMIkLYrQSfC5H/aZzn9gG/xDFSE=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
+@@ -26,12 +27,26 @@ buildPythonPackage rec {
      html5lib
    ];
+ 
+-  doCheck = false;
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
+ 
+   pythonImportsCheck = [
+     "mechanize"
+   ];
+ 
++  disabledTestPaths = [
++    # Tests require network access
++    "test/test_urllib2_localnet.py"
++    "test/test_functional.py"
++  ];
++
++  disabledTests = [
++    # Tests require network access
++    "test_pickling"
++    "test_password_manager"
++  ];
++
+   meta = with lib; {
+     description = "Stateful programmatic web browsing in Python";
+     homepage = "https://github.com/python-mechanize/mechanize";

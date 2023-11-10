@@ -1,30 +1,45 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/14] haskellPackages.releaser: Unmark broken
-Date: Fri, 10 Nov 2023 17:49:45 +0000
-Message-ID: <266708.patch.8b0f2aefa002@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/14] haskellPackages: Fixup ormolu minor version in overrides
+Date: Fri, 10 Nov 2023 17:49:46 +0000
+Message-ID: <266708.patch.acb51580ca06@nixpkgs.nixlore.dev>
 In-Reply-To: <266708@nixpkgs.nixlore.dev>
 References: <266708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266708/commits/8b0f2aefa0021a9cce077b15e060ceb67c8d984a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266708/commits/acb51580ca06f9c487d3adcf25164bcb4b4617be
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-hackage2nix/broken.yaml        | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix | 2 +-
+ pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 5723167b408d..ebf411e27784 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -4627,7 +4627,6 @@ broken-packages:
-   - reify # failure in job https://hydra.nixos.org/build/233247509 at 2023-09-02
-   - relacion # failure in job https://hydra.nixos.org/build/233241624 at 2023-09-02
-   - relation # failure in job https://hydra.nixos.org/build/233244581 at 2023-09-02
--  - releaser # failure in job https://hydra.nixos.org/build/233239420 at 2023-09-02
-   - relevant-time # failure in job https://hydra.nixos.org/build/233190794 at 2023-09-02
-   - reload # failure in job https://hydra.nixos.org/build/233212925 at 2023-09-02
-   - remark # failure in job https://hydra.nixos.org/build/233240981 at 2023-09-02
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
+index d13e4cfe9cfc..d36f50505201 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
+@@ -125,7 +125,7 @@ in {
+         # Tests fail due to the newly-build fourmolu not being in PATH
+         # https://github.com/fourmolu/fourmolu/issues/231
+         fourmolu = dontCheck super.fourmolu_0_14_0_0;
+-        ormolu = self.generateOptparseApplicativeCompletions [ "ormolu" ] (enableSeparateBinOutput super.ormolu_0_7_2_0);
++        ormolu = self.generateOptparseApplicativeCompletions [ "ormolu" ] (enableSeparateBinOutput super.ormolu_0_7_3_0);
+         hlint = super.hlint_3_6_1;
+         stylish-haskell = super.stylish-haskell;
+       }
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
+index 24e722a9913e..f85122e2e017 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
+@@ -98,7 +98,7 @@ self: super: {
+   # Tests fail due to the newly-build fourmolu not being in PATH
+   # https://github.com/fourmolu/fourmolu/issues/231
+   fourmolu = dontCheck super.fourmolu_0_14_0_0;
+-  ormolu = self.generateOptparseApplicativeCompletions [ "ormolu" ] (enableSeparateBinOutput super.ormolu_0_7_2_0);
++  ormolu = self.generateOptparseApplicativeCompletions [ "ormolu" ] (enableSeparateBinOutput super.ormolu_0_7_3_0);
+   hlint = super.hlint_3_6_1;
+ 
+   # v0.1.6 forbids base >= 4.18

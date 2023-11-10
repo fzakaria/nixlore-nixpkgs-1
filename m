@@ -1,56 +1,27 @@
-From: "Snowflake" <snowflake@pissmail.com>
+From: "Scandiravian" <Scandiravian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emojify: init at 2.2.0
-Date: Fri, 10 Nov 2023 12:24:25 +0000
-Message-ID: <266658.patch.2c816df73285@nixpkgs.nixlore.dev>
-In-Reply-To: <266658@nixpkgs.nixlore.dev>
-References: <266658@nixpkgs.nixlore.dev>
+Subject: Package request: EMQX Open Source
+Date: Fri, 10 Nov 2023 12:26:08 +0000
+Message-ID: <266659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266658/commits/2c816df73285f93ab42de590e529d87490c715a8
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266659
+X-GitHub-Login: Scandiravian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/em/emojify/package.nix | 31 +++++++++++++++++++++++++++++
- 1 file changed, 31 insertions(+)
- create mode 100644 pkgs/by-name/em/emojify/package.nix
+**Project description**
 
-diff --git a/pkgs/by-name/em/emojify/package.nix b/pkgs/by-name/em/emojify/package.nix
-new file mode 100644
-index 000000000000..05833d931654
---- /dev/null
-+++ b/pkgs/by-name/em/emojify/package.nix
-@@ -0,0 +1,31 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "emojify";
-+  version = "2.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "mrowa44";
-+    repo = "emojify";
-+    rev = version;
-+    hash = "sha256-6cV+S8wTqJxPGsxiJ3hP6/CYPMWdF3qnz4ddL+F/oJU=";
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm755 emojify $out/bin/emojify
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Emoji on the command line";
-+    homepage = "https://github.com/mrowa44/emojify";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ snowflake ];
-+    platforms = platforms.all;
-+    mainProgram = "emojify";
-+  };
-+}
+EMQX is an open-source, highly scalable, and feature-rich MQTT broker designed for IoT and real-time messaging applications. It supports up to 100 million concurrent IoT device connections per cluster while maintaining a throughput of 1 million messages per second and a millisecond latency.
+
+EMQX supports various protocols, including MQTT (3.1, 3.1.1, and 5.0), HTTP, QUIC, and WebSocket. It also provides secure bi-directional communication with MQTT over TLS/SSL and various authentication mechanisms, ensuring reliable and efficient communication infrastructure for IoT devices and applications.
+
+**Metadata**
+
+* homepage URL: https://www.emqx.io/
+* source URL: https://github.com/emqx/emqx
+* license: asl20
+* platforms: linux, darwin, windows
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/266659

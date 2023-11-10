@@ -1,39 +1,28 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ctranslate2: 3.20.0 -> 3.21.0
-Date: Fri, 10 Nov 2023 21:20:02 +0000
-Message-ID: <266731.patch.dcfd1e86423e@nixpkgs.nixlore.dev>
-In-Reply-To: <266731@nixpkgs.nixlore.dev>
-References: <266731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.python-telegram: fix build
+Date: Fri, 10 Nov 2023 21:24:49 +0000
+Message-ID: <266730.c1806453180@nixpkgs.nixlore.dev>
+In-Reply-To: <266730@nixpkgs.nixlore.dev>
+References: <266730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266731/commits/dcfd1e86423e9e604511fc477fb595312d8f020c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266730#issuecomment-1806453180
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/OpenNMT/CTranslate2/blob/v3.21.0/CHANGELOG.md
----
- pkgs/development/libraries/ctranslate2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 266730` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/ctranslate2/default.nix b/pkgs/development/libraries/ctranslate2/default.nix
-index 04bbcf6e6b10..c2799b97e2a5 100644
---- a/pkgs/development/libraries/ctranslate2/default.nix
-+++ b/pkgs/development/libraries/ctranslate2/default.nix
-@@ -24,13 +24,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "ctranslate2";
--  version = "3.20.0";
-+  version = "3.21.0";
- 
-   src = fetchFromGitHub {
-     owner = "OpenNMT";
-     repo = "CTranslate2";
-     rev = "v${version}";
--    hash = "sha256-PdCjzLyc5O1rrTtPz8JD08unY7uMNS5fcD3ZLHJDeYg=";
-+    hash = "sha256-ehybfwwMYMKPPeyv05zgDxmw0zr35eoY8wc/tb7DQw0=";
-     fetchSubmodules = true;
-   };
- 
+  10 packages built:
+
+- python310Packages.python-telegram
+- python310Packages.python-telegram.dist
+- python310Packages.telegram-text
+- python310Packages.telegram-text.dist
+- python311Packages.python-telegram
+- python311Packages.python-telegram.dist
+- python311Packages.telegram-text
+- python311Packages.telegram-text.dist
+- tg
+- tg.dist

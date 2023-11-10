@@ -1,15 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/restic: allow timer to be disabled
-Date: Fri, 10 Nov 2023 09:51:14 +0000
-Message-ID: <266150.merged.1699609874@nixpkgs.nixlore.dev>
-In-Reply-To: <266150@nixpkgs.nixlore.dev>
-References: <266150@nixpkgs.nixlore.dev>
+Subject: Re: Package request: `gitlab-ci-local`
+Date: Fri, 10 Nov 2023 09:52:37 +0000
+Message-ID: <266130.c1805420334@nixpkgs.nixlore.dev>
+In-Reply-To: <266130@nixpkgs.nixlore.dev>
+References: <266130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266150
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266130#issuecomment-1805420334
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36f4c9052633971cde686d38f70977e5e982f7fb.
+another way to debug gitlab jobs is to log into the running container so that you can run commands directly in it (either via netcat or you ssh into the gitlab-runner machine and `docker exec -it <NAME>` into the container)

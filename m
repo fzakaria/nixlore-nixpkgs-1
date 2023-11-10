@@ -1,17 +1,17 @@
-From: "elohmeier" <elohmeier@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] mupdf: 1.23.0 -> 1.23.5; only build and install shared libraries
-Date: Fri, 10 Nov 2023 19:13:37 +0000
-Message-ID: <261113.r1725435908@nixpkgs.nixlore.dev>
-In-Reply-To: <261113@nixpkgs.nixlore.dev>
-References: <261113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kemai: wayland support, set mainProgram, update
+Date: Fri, 10 Nov 2023 22:34:37 +0000
+Message-ID: <261258.r1725744431@nixpkgs.nixlore.dev>
+In-Reply-To: <261258@nixpkgs.nixlore.dev>
+References: <261258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261113#pullrequestreview-1725435908
-X-GitHub-Login: elohmeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261258#pullrequestreview-1725744431
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: elohmeier <elohmeier@users.noreply.github.com>
+Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>

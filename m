@@ -1,17 +1,20 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-comp: unstable-2023-10-04 -> unstable-2023-11-13
-Date: Fri, 10 Nov 2023 16:44:55 +0000
-Message-ID: <266539.c1806067772@nixpkgs.nixlore.dev>
-In-Reply-To: <266539@nixpkgs.nixlore.dev>
-References: <266539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.ionoscloud: init at 6.1.8
+Date: Fri, 10 Nov 2023 16:45:52 +0000
+Message-ID: <266263.c1806068862@nixpkgs.nixlore.dev>
+In-Reply-To: <266263@nixpkgs.nixlore.dev>
+References: <266263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266539#issuecomment-1806067772
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266263#issuecomment-1806068862
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please don't set `repo = pname;`. It adds indirection, which reduces cognitive overhead when reading, but isn't going to ever safe us any work. It was fine as it was.
+Result of `nixpkgs-review pr 266263` at 0590b13a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Aw alright :3
+  2 packages built successfully:
+
+- python310Packages.ionoscloud
+- python311Packages.ionoscloud

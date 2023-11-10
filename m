@@ -1,22 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/51] libuv: expose 'toDisable' from nix
-Date: Fri, 10 Nov 2023 20:25:33 +0000
-Message-ID: <266241.rc1389878628@nixpkgs.nixlore.dev>
-In-Reply-To: <266241.rc1389752221@nixpkgs.nixlore.dev>
-References: <266241@nixpkgs.nixlore.dev> <266241.rc1389752221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-session: init at 0-unstable-2024-01-17
+Date: Fri, 10 Nov 2023 20:29:32 +0000
+Message-ID: <266339.c1806392214@nixpkgs.nixlore.dev>
+In-Reply-To: <266339@nixpkgs.nixlore.dev>
+References: <266339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266241#discussion_r1389878628
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266339#issuecomment-1806392214
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
-> @@ -26,6 +26,8 @@ stdenv.mkDerivation (finalAttrs: {
->    version = "1.46.0";
->    pname = "libuv";
->  
-> +  __structuredAttrs = true;
+Result of `nixpkgs-review pr 266339` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-thanks for the precision but how is a simple contributor like myself supposed to check that ? is there some kind of tooling or anyone to ping who can confirm it works on all platforms ?
+  1 package built:
+
+- cosmic-session

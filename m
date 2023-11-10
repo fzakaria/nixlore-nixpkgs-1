@@ -1,149 +1,132 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python311Packages.camelot: enable tests and fix runtime error
-Date: Fri, 10 Nov 2023 16:21:21 +0000
-Message-ID: <266696.patch.37c1b864ba24@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] treewide: replace ghostscript in pythonmodules with headless
+Date: Fri, 10 Nov 2023 16:21:22 +0000
+Message-ID: <266696.patch.3615754b6e17@nixpkgs.nixlore.dev>
 In-Reply-To: <266696@nixpkgs.nixlore.dev>
 References: <266696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266696/commits/37c1b864ba24341bfe046fedb056c40f93beba69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266696/commits/3615754b6e17c8411da3fa5412b61153c8aa63ac
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/camelot/default.nix        | 97 +++++++++++++++----
- 1 file changed, 80 insertions(+), 17 deletions(-)
+ pkgs/development/python-modules/img2pdf/default.nix    | 4 ++--
+ pkgs/development/python-modules/ocrmypdf/default.nix   | 4 ++--
+ pkgs/development/python-modules/pydyf/default.nix      | 4 ++--
+ pkgs/development/python-modules/pygmt/default.nix      | 4 ++--
+ pkgs/development/python-modules/weasyprint/default.nix | 4 ++--
+ 5 files changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/camelot/default.nix b/pkgs/development/python-modules/camelot/default.nix
-index 392bdf9a7ec8..4ee06a6421a8 100644
---- a/pkgs/development/python-modules/camelot/default.nix
-+++ b/pkgs/development/python-modules/camelot/default.nix
-@@ -1,19 +1,23 @@
- { lib
--, stdenv
+diff --git a/pkgs/development/python-modules/img2pdf/default.nix b/pkgs/development/python-modules/img2pdf/default.nix
+index a94681ada0f1..375d672bafff 100644
+--- a/pkgs/development/python-modules/img2pdf/default.nix
++++ b/pkgs/development/python-modules/img2pdf/default.nix
+@@ -10,7 +10,7 @@
+ , pillow
+ , stdenv
+ , exiftool
+-, ghostscript
++, ghostscript_headless
+ , imagemagick
+ , mupdf
+ , netpbm
+@@ -68,7 +68,7 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     exiftool
+-    ghostscript
++    ghostscript_headless
+     imagemagick
+     mupdf
+     netpbm
+diff --git a/pkgs/development/python-modules/ocrmypdf/default.nix b/pkgs/development/python-modules/ocrmypdf/default.nix
+index 05b71d2b4520..c66d611b49fe 100644
+--- a/pkgs/development/python-modules/ocrmypdf/default.nix
++++ b/pkgs/development/python-modules/ocrmypdf/default.nix
+@@ -2,7 +2,7 @@
  , buildPythonPackage
--, chardet
--, openpyxl
--, charset-normalizer
--, fetchPypi
-+, fetchFromGitHub
- , fetchpatch
+ , deprecation
+ , fetchFromGitHub
+-, ghostscript
++, ghostscript_headless
+ , hypothesis
+ , img2pdf
+ , importlib-resources
+@@ -55,7 +55,7 @@ buildPythonPackage rec {
+   patches = [
+     (substituteAll {
+       src = ./paths.patch;
+-      gs = lib.getExe ghostscript;
++      gs = lib.getExe ghostscript_headless;
+       jbig2 = lib.getExe jbig2enc;
+       pngquant = lib.getExe pngquant;
+       tesseract = lib.getExe tesseract;
+diff --git a/pkgs/development/python-modules/pydyf/default.nix b/pkgs/development/python-modules/pydyf/default.nix
+index 0cf3c5677cdc..dbdc01a70f83 100644
+--- a/pkgs/development/python-modules/pydyf/default.nix
++++ b/pkgs/development/python-modules/pydyf/default.nix
+@@ -2,7 +2,7 @@
+ , buildPythonPackage
+ , fetchPypi
+ , flit-core
+-, ghostscript
++, ghostscript_headless
+ , pillow
+ , pytestCheckHook
  , pythonOlder
--, pandas
--, tabulate
-+, setuptools
-+, chardet
- , click
-+, numpy
-+, openpyxl
-+, pandas
- , pdfminer-six
- , pypdf
-+, tabulate
-+, ghostscript
-+, matplotlib
- , opencv4
--, setuptools
-+, pytest-mpl
-+, pytest-xdist
-+, pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-@@ -23,26 +27,85 @@ buildPythonPackage rec {
- 
-   disabled = pythonOlder "3.7";
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-l6fZBtaF5AWaSlSaY646UfCrcqPIJlV/hEPGWhGB3+Y=";
-+  src = fetchFromGitHub {
-+    owner = "camelot-dev";
-+    repo = "camelot";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-vR/oX3t2npPTrd7RM1GiZwryp88dlJ0fzSgPS36/QXw=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "pandas_2-compatibility.patch";
-+      url = "https://github.com/camelot-dev/camelot/commit/44b4e6846ffda916b288d81f4e700dbb9e0e9ca9.patch";
-+      hash = "sha256-voHUXgdGbGfnUsfKPfG2tXedljrZwVk4ru9yuyXIZK8=";
-+    })
-+  ];
-+
-+  # the exception is thrown because ctypes.util.find_library() is used to find the ghostscript,
-+  # but we don't need that exception
-+  postPatch = ''
-+    substituteInPlace camelot/backends/ghostscript_backend.py \
-+      --replace "if not self.installed():" "if False:"
-+  '';
-+
-   nativeBuildInputs = [ setuptools ];
- 
-   propagatedBuildInputs = [
--    charset-normalizer
-     chardet
--    pandas
--    tabulate
-     click
--    pdfminer-six
-+    numpy
-     openpyxl
-+    pandas
-+    pdfminer-six
-     pypdf
--    opencv4
-+    tabulate
-+    # it is an optional-dependencies, but necessary for minimal usage
-+  ] ++ passthru.optional-dependencies.base;
-+
-+  passthru.optional-dependencies = {
-+    all = passthru.optional-dependencies.base ++ passthru.optional-dependencies.plot;
-+    base = [
-+      ghostscript
-+      opencv4
-+      # it is very wired to deal with a vendor poppler
-+      # also, it is an alternative backend to ghostscript, so there is no significant problem without it
-+      # pdftopng
-+    ];
-+    plot = [
-+      matplotlib
-+    ];
-+  };
-+
-+  nativeCheckInputs = [
-+    pytest-mpl
-+    pytest-xdist
-+    pytestCheckHook
+@@ -30,7 +30,7 @@ buildPythonPackage rec {
    ];
  
--  doCheck = false;
-+  preCheck = ''
-+    substituteInPlace setup.cfg \
-+      --replace "--cov-config .coveragerc --cov-report term --cov-report xml --cov=camelot" ""
-+  '';
-+
-+  disabledTests = [
-+    # touch the network
-+    "test_pages_poppler"
-+    "test_repr_poppler"
-+    "test_url_poppler"
-+    "test_pages_ghostscript"
-+    "test_url_ghostscript"
-+
-+    # require pdftopng
-+    "test_grid_plot_poppler"
-+    "test_lattice_contour_plot_poppler"
-+    "test_joint_plot_poppler"
-+    "test_line_plot_poppler"
-+
-+    # flaky tests that fail because of noise in the image
-+    "test_joint_plot_ghostscript"
-+    "test_lattice_contour_plot_ghostscript"
-+  ];
+   nativeCheckInputs = [
+-    ghostscript
++    ghostscript_headless
+     pillow
+     pytestCheckHook
+   ];
+diff --git a/pkgs/development/python-modules/pygmt/default.nix b/pkgs/development/python-modules/pygmt/default.nix
+index 31b9fdd7c3a1..bf311550ce4e 100644
+--- a/pkgs/development/python-modules/pygmt/default.nix
++++ b/pkgs/development/python-modules/pygmt/default.nix
+@@ -12,7 +12,7 @@
+ , xarray
+ , pytest-mpl
+ , ipython
+-, ghostscript
++, ghostscript_headless
+ , pytestCheckHook
+ }:
  
-   pythonImportsCheck = [
-     "camelot"
+@@ -50,7 +50,7 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     pytestCheckHook
+     pytest-mpl
+-    ghostscript
++    ghostscript_headless
+     ipython
+   ];
+ 
+diff --git a/pkgs/development/python-modules/weasyprint/default.nix b/pkgs/development/python-modules/weasyprint/default.nix
+index d5fc26be9c68..4978d2e6b3b3 100644
+--- a/pkgs/development/python-modules/weasyprint/default.nix
++++ b/pkgs/development/python-modules/weasyprint/default.nix
+@@ -8,7 +8,7 @@
+ , flit-core
+ , fontconfig
+ , fonttools
+-, ghostscript
++, ghostscript_headless
+ , glib
+ , harfbuzz
+ , html5lib
+@@ -64,7 +64,7 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
+-    ghostscript
++    ghostscript_headless
+   ];
+ 
+   disabledTests = [

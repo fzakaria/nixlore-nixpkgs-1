@@ -1,115 +1,63 @@
-From: "Aidan Gauland" <aidalgol@fastmail.net>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] heroic: 2.9.2 -> 2.10.0
-Date: Fri, 10 Nov 2023 11:57:31 +0000
-Message-ID: <266653.patch.626b7dab4bc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] heroic: fix infinite loop when starting some games
+Date: Fri, 10 Nov 2023 11:57:32 +0000
+Message-ID: <266653.patch.7b0628ffff7e@nixpkgs.nixlore.dev>
 In-Reply-To: <266653@nixpkgs.nixlore.dev>
 References: <266653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266653/commits/626b7dab4bc4f953d9f39ff9dae7896ce388c71e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266653/commits/7b0628ffff7e259db43f333cae6e16183cac715d
 X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #264156.
 ---
- pkgs/games/heroic/default.nix              | 13 +++++++++---
- pkgs/games/heroic/remove-drm-support.patch | 24 +++++++++++++---------
- pkgs/top-level/all-packages.nix            |  2 +-
- 3 files changed, 25 insertions(+), 14 deletions(-)
+ pkgs/games/heroic/default.nix             |  3 +++
+ pkgs/games/heroic/fix-infinite-loop.patch | 23 +++++++++++++++++++++++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/games/heroic/fix-infinite-loop.patch
 
 diff --git a/pkgs/games/heroic/default.nix b/pkgs/games/heroic/default.nix
-index eca086020709..079ec4976604 100644
+index 079ec4976604..65ff3b90403f 100644
 --- a/pkgs/games/heroic/default.nix
 +++ b/pkgs/games/heroic/default.nix
-@@ -17,18 +17,18 @@
- let appName = "heroic";
- in stdenv.mkDerivation rec {
-   pname = "heroic-unwrapped";
--  version = "2.9.2";
-+  version = "2.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "Heroic-Games-Launcher";
-     repo = "HeroicGamesLauncher";
-     rev = "v${version}";
--    hash = "sha256-kCvMUhN1kjGb5rV+lkKm1FFYBJUSQGOKTY1DQdiAWLU=";
-+    hash = "sha256-umPQIxwIahjbO4QbkKEoeSSeYT2UatsTGRPrLgw5KW8=";
-   };
- 
-   offlineCache = fetchYarnDeps {
-     yarnLock = "${src}/yarn.lock";
--    hash = "sha256-kHZL7TENVK58dvr8PBFtWYZ2PSKEYESX4e1xYmMA5+Y=";
-+    hash = "sha256-o5ztk4okH21Op1jqHZfranR12M8B1Y/K95aWb10tf5o=";
-   };
- 
-   nativeBuildInputs = [
-@@ -47,6 +47,13 @@ in stdenv.mkDerivation rec {
+@@ -45,6 +45,9 @@ in stdenv.mkDerivation rec {
+     ./remove-drm-support.patch
+     # Make Heroic create Steam shortcuts (to non-steam games) with the correct path to heroic.
      ./fix-non-steam-shortcuts.patch
++    # Fix reg add infinite loop
++    # Submitted upstream: https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/pull/3210
++    ./fix-infinite-loop.patch
    ];
  
-+  postPatch = ''
-+    # We are not packaging this as an Electron application bundle, so Electron
-+    # reports to the application that is is not "packaged", which causes Heroic
-+    # to take some incorrect codepaths meant for development environments.
-+    substituteInPlace src/**/*.ts --replace 'app.isPackaged' 'true'
-+  '';
+   postPatch = ''
+diff --git a/pkgs/games/heroic/fix-infinite-loop.patch b/pkgs/games/heroic/fix-infinite-loop.patch
+new file mode 100644
+index 000000000000..99aae02c3a1a
+--- /dev/null
++++ b/pkgs/games/heroic/fix-infinite-loop.patch
+@@ -0,0 +1,23 @@
++From b698779053b7ba31bd8e69b230e86515e3019bf6 Mon Sep 17 00:00:00 2001
++From: K900 <me@0upti.me>
++Date: Sun, 5 Nov 2023 22:04:32 +0300
++Subject: [PATCH] Force add the registry entry
 +
-   configurePhase = ''
-     runHook preConfigure
- 
-diff --git a/pkgs/games/heroic/remove-drm-support.patch b/pkgs/games/heroic/remove-drm-support.patch
-index f3cd80f003f3..44045bef2bf6 100644
---- a/pkgs/games/heroic/remove-drm-support.patch
-+++ b/pkgs/games/heroic/remove-drm-support.patch
-@@ -1,22 +1,26 @@
- diff --git a/src/backend/main.ts b/src/backend/main.ts
--index 2cd1a28f..a60e04d0 100644
-+index 83b58bb2..f61656fa 100644
- --- a/src/backend/main.ts
- +++ b/src/backend/main.ts
--@@ -19,8 +19,7 @@ import {
--   powerSaveBlocker,
-+@@ -19,7 +19,6 @@ import {
-    protocol,
-    screen,
---  clipboard,
---  components
--+  clipboard
-+   clipboard,
-+-  components,
-+   session
-  } from 'electron'
-  import 'backend/updater'
-- import { autoUpdater } from 'electron-updater'
--@@ -286,8 +285,7 @@ if (!gotTheLock) {
--     initImagesCache()
-+@@ -310,14 +309,7 @@ if (!gotTheLock) {
-+     }
-  
-      if (!process.env.CI) {
---      await components.whenReady()
-+-      await components.whenReady().catch((e) => {
-+-        logError([
-+-          'Failed to download / update DRM components.',
-+-          'Make sure you do not block update.googleapis.com domain if you want to use WideVine in Browser sideloaded apps',
-+-          e
-+-        ])
-+-      })
- -      logInfo(['DRM module staus', components.status()])
- +      logInfo('DRM modules disabled for nixpkgs')
-      }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3ec4961fca23..c03327c9de0a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -37318,7 +37318,7 @@ with pkgs;
- 
-   heroic-unwrapped = callPackage ../games/heroic {
-     # Match the version used by the upstream package.
--    electron = electron_24;
-+    electron = electron_27;
-   };
- 
-   heroic = callPackage ../games/heroic/fhsenv.nix { };
++Otherwise, newer Wine versions will prompt to overwrite it and loop there forever.
++---
++ src/backend/storeManagers/legendary/setup.ts | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/src/backend/storeManagers/legendary/setup.ts b/src/backend/storeManagers/legendary/setup.ts
++index 1837106621..b5c2432435 100644
++--- a/src/backend/storeManagers/legendary/setup.ts
+++++ b/src/backend/storeManagers/legendary/setup.ts
++@@ -20,7 +20,7 @@ export const legendarySetup = async (appName: string) => {
++ 
++   // Fixes games like Fallout New Vegas and Dishonored: Death of the Outsider
++   await runWineCommandOnGame(appName, {
++-    commandParts: ['reg', 'add', 'HKEY_CLASSES_ROOT\\com.epicgames.launcher'],
+++    commandParts: ['reg', 'add', 'HKEY_CLASSES_ROOT\\com.epicgames.launcher', '/f'],
++     wait: true,
++     protonVerb: 'waitforexitandrun'
++   })

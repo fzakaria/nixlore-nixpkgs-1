@@ -1,66 +1,49 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "skovati" <skovati@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.yaml:_3.1.0_=E2=86=92_3.2.0?=
-Date: Fri, 10 Nov 2023 04:46:21 +0000
-Message-ID: <266591.patch.099511157c15@nixpkgs.nixlore.dev>
-In-Reply-To: <266591@nixpkgs.nixlore.dev>
-References: <266591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] osmo-rtl-sdr: init at 2.0.1
+Date: Fri, 10 Nov 2023 04:56:40 +0000
+Message-ID: <266592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266591/commits/099511157c1580994cd3ecef9e8f6c22d730c7ae
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266592
+X-GitHub-Login: skovati
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/yaml/default.nix   | 5 ++---
- pkgs/development/ocaml-modules/yaml/yaml-sexp.nix | 9 ++++++---
- 2 files changed, 8 insertions(+), 6 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/ocaml-modules/yaml/default.nix b/pkgs/development/ocaml-modules/yaml/default.nix
-index 416438dafbd3..99b6fb245a26 100644
---- a/pkgs/development/ocaml-modules/yaml/default.nix
-+++ b/pkgs/development/ocaml-modules/yaml/default.nix
-@@ -6,15 +6,14 @@
- 
- buildDunePackage rec {
-   pname = "yaml";
--  version = "3.1.0";
-+  version = "3.2.0";
- 
-   src = fetchurl {
-     url = "https://github.com/avsm/ocaml-yaml/releases/download/v${version}/yaml-${version}.tbz";
--    hash = "sha256-0KngriGEpp5tcgK/43B9EEOdMacSQYYCNLGfAgRS7Mc=";
-+    hash = "sha256-xQ0qyii5+WZ5K3HhYDNR5dJO2k39PkRT+9UDZqOggic=";
-   };
- 
-   minimalOCamlVersion = "4.13";
--  duneVersion = "3";
- 
-   buildInputs = [ dune-configurator ];
-   propagatedBuildInputs = [ bos ctypes ];
-diff --git a/pkgs/development/ocaml-modules/yaml/yaml-sexp.nix b/pkgs/development/ocaml-modules/yaml/yaml-sexp.nix
-index aa8566ea6087..e0cc9fac177d 100644
---- a/pkgs/development/ocaml-modules/yaml/yaml-sexp.nix
-+++ b/pkgs/development/ocaml-modules/yaml/yaml-sexp.nix
-@@ -1,14 +1,17 @@
--{ lib, fetchurl, buildDunePackage, yaml, dune-configurator, ppx_sexp_conv, sexplib }:
-+{ lib, fetchurl, buildDunePackage, yaml, dune-configurator, ppx_sexp_conv, sexplib
-+, junit_alcotest
-+}:
- 
- buildDunePackage rec {
-   pname = "yaml-sexp";
- 
-   inherit (yaml) version src;
- 
--  duneVersion = "3";
--
-   propagatedBuildInputs = [ yaml ppx_sexp_conv sexplib ];
- 
-+  doCheck = true;
-+  checkInputs = [ junit_alcotest ];
-+
-   meta = yaml.meta // {
-     description = "ocaml-yaml with sexp support";
-   };
+`osmo-rtl-sdr` is a library for turning a RTL2832 based DVB dongle into a Software Defined Radio (SDR).
+
+This propose package is the upstream of the existing `rtl-sdr` nixpkg, [which is a fork](https://github.com/librtlsdr/librtlsdr). This `rtl-sdr` fork no longer cuts releases, so the nixpkg is stuck on a 2020 release.
+
+`osmo-rtl-sdr`, the new package this PR adds, instead directly builds the upstream project, which gets regularly versioned releases.
+
+https://gitea.osmocom.org/sdr/rtl-sdr/
+https://osmocom.org/projects/rtl-sdr/wiki
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266592
+base-commit: 3d88cc85dd12a695cd029b2f907ef609d7c25c68

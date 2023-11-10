@@ -1,43 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.aioelectricitymaps: 0.1.4 -> 0.1.5
-Date: Fri, 10 Nov 2023 08:12:26 +0000
-Message-ID: <266617.patch.3b3f0a24ec4d@nixpkgs.nixlore.dev>
-In-Reply-To: <266617@nixpkgs.nixlore.dev>
-References: <266617@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brook: pin to go1.20
+Date: Fri, 10 Nov 2023 08:13:20 +0000
+Message-ID: <266618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266617/commits/3b3f0a24ec4dceedcb6d55081a7eaec972e76aab
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266618
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jpbede/aioelectricitymaps/compare/refs/tags/v0.1.4...v0.1.5
+## Description of changes
 
-Changelog: https://github.com/jpbede/aioelectricitymaps/releases/tag/v0.1.5
+ZHF: #265948
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../development/python-modules/aioelectricitymaps/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/aioelectricitymaps/default.nix b/pkgs/development/python-modules/aioelectricitymaps/default.nix
-index 8aca66a80b4c..79a07c06e9e9 100644
---- a/pkgs/development/python-modules/aioelectricitymaps/default.nix
-+++ b/pkgs/development/python-modules/aioelectricitymaps/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "aioelectricitymaps";
--  version = "0.1.4";
-+  version = "0.1.5";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "jpbede";
-     repo = "aioelectricitymaps";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Whg3F4Oyfqn2Lod44e15Pxc3m0dEB2F+MK0bvEM7c7w=";
-+    hash = "sha256-XJw3oy5IHyXmdoVxSU15dWHcc4Wd435Lyr/wpz53aZI=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/266618
+base-commit: 067dd6a0857258577bed3b447ef08c50d1d0aa8b

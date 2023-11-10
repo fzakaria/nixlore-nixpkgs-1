@@ -1,24 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.censys: 2.2.8 -> 2.2.9
-Date: Fri, 10 Nov 2023 09:14:27 +0000
-Message-ID: <266619.c1805357987@nixpkgs.nixlore.dev>
-In-Reply-To: <266619@nixpkgs.nixlore.dev>
-References: <266619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sudo: 1.9.15p1 -> 1.9.15p2
+Date: Fri, 10 Nov 2023 09:18:39 +0000
+Message-ID: <266625.c1805363645@nixpkgs.nixlore.dev>
+In-Reply-To: <266625@nixpkgs.nixlore.dev>
+References: <266625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266619#issuecomment-1805357987
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266625#issuecomment-1805363645
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 266619` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+FWIW we're not impacted by the only bug fixed in this p2 version (according to the changelog).
 
-  6 packages built:
-
-- python310Packages.censys
-- python310Packages.censys.dist
-- python311Packages.censys
-- python311Packages.censys.dist
-- theharvester
-- theharvester.dist
+@ofborg build sudo nixosTests.sudo

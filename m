@@ -1,30 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] `nix`: check fallback paths
-Date: Fri, 10 Nov 2023 18:52:57 +0000
-Message-ID: <266347.rc1389780622@nixpkgs.nixlore.dev>
-In-Reply-To: <266347.patch.4105d387f4ea@nixpkgs.nixlore.dev>
-References: <266347@nixpkgs.nixlore.dev> <266347.patch.4105d387f4ea@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/postgresql: deprecate ensurePermissions, fix ensureUsers for postgresql15
+Date: Fri, 10 Nov 2023 18:55:43 +0000
+Message-ID: <266270.c1806277296@nixpkgs.nixlore.dev>
+In-Reply-To: <266270@nixpkgs.nixlore.dev>
+References: <266270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266347#discussion_r1389780622
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266270#issuecomment-1806277296
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-> @@ -112,6 +113,41 @@ let
-> [...]
-> +    { nix-fallback-paths =
-> +        runCommand "test-nix-fallback-paths-version-equals-nix-stable" {
-> +          paths = lib.concatStringsSep "\n" (builtins.attrValues (import ../../../../nixos/modules/installer/tools/nix-fallback-paths.nix));
-> +        } ''
-> +          # From nix test suite
-> +          grepQuietInverse() {
-> +            ! grep "$@" > /dev/null
-> +          }
+Still reading here and thinking.
 
-```suggestion
-```
+> So, if this were to go in as-is, I'd request that we do it after release, to give the ecosystem time to stablilize.
 
-Unused
+Just FWIW, if we don't merge something, we will merge a broken set of NixOS modules w.r.t. to the new Postgres release, so doing nothing is not an option, so if we block this, someone has to propose a proper solution (so far, only Ma27 worked on the matter as one of the maintainers around…)

@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.udatetime: fix build
-Date: Fri, 10 Nov 2023 09:31:46 +0000
-Message-ID: <266613.r1724374573@nixpkgs.nixlore.dev>
+Date: Fri, 10 Nov 2023 09:32:22 +0000
+Message-ID: <266613.merged.1699608742@nixpkgs.nixlore.dev>
 In-Reply-To: <266613@nixpkgs.nixlore.dev>
 References: <266613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266613#pullrequestreview-1724374573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266613
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into staging-next as 9a0c85ffc5aedc46b4d81f3b9fc22d7f488e3ff9.

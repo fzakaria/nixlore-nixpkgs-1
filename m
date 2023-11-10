@@ -1,31 +1,48 @@
-From: "Paul Haerle" <hello@phaer.org>
+From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/by-name/si/signal-export/package.nix
-Date: Fri, 10 Nov 2023 19:54:26 +0000
-Message-ID: <266722.patch.241d92f36621@nixpkgs.nixlore.dev>
-In-Reply-To: <266722@nixpkgs.nixlore.dev>
-References: <266722@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-prefetch-git: respect NETRC
+Date: Fri, 10 Nov 2023 19:59:32 +0000
+Message-ID: <266723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266722/commits/241d92f36621f099dc421603e28b8d0c47fe3f18
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266723
+X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Félix <1219785+picnoir@users.noreply.github.com>
----
- pkgs/by-name/si/signal-export/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This script needs to support being run both as part of a `fetchgit` derivation and as a standalone, command-line tool.
 
-diff --git a/pkgs/by-name/si/signal-export/package.nix b/pkgs/by-name/si/signal-export/package.nix
-index de0926c60794..d1e20fa68a0a 100644
---- a/pkgs/by-name/si/signal-export/package.nix
-+++ b/pkgs/by-name/si/signal-export/package.nix
-@@ -35,6 +35,6 @@ python3.pkgs.buildPythonApplication rec {
-     description = "Export your Signal chats to markdown files with attachments.";
-     platforms = platforms.unix;
-     license = licenses.mit;
--    maintainers = with maintainers; [ phaer ];
-+    maintainers = with maintainers; [ phaer picnoir ];
-   };
- }
+The use of `$NIX_BUILD_TOP` only works when used in `fetchgit` but not when invoked as a standalone tool. Instead we try to respect `$NETRC` so that the command-line invocation behaves more like standard tools and the `fetchgit` derivation can explicitly set `$NETRC` when `netrcPhase` is used to avoid all ambiguity.
+
+I've done some basic testing, but I would appreciate any additional testing reviewers can afford.
+
+Ref: https://github.com/NixOS/nixpkgs/pull/259620
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266723
+base-commit: cc0b49cc27e98e6b8375fdae0a5077aac1458d90

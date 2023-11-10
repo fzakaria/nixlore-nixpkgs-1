@@ -1,15 +1,17 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.adjusttext: 0.8.0 -> 0.8.1
-Date: Fri, 10 Nov 2023 09:29:52 +0000
-Message-ID: <265352.merged.1699608592@nixpkgs.nixlore.dev>
-In-Reply-To: <265352@nixpkgs.nixlore.dev>
-References: <265352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pwsafe: 1.17.0 -> 1.18.0
+Date: Fri, 10 Nov 2023 09:31:05 +0000
+Message-ID: <265312.r1724373449@nixpkgs.nixlore.dev>
+In-Reply-To: <265312@nixpkgs.nixlore.dev>
+References: <265312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265312#pullrequestreview-1724373449
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cbe612266748e4e037b9612abd9c31ca9e8a5d45.
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

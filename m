@@ -1,47 +1,45 @@
-From: "techyporcupine" <techyporcupine@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ESPhome: ModuleNotFoundError: No module named 'pkg_resources'
-Date: Sat, 11 Nov 2023 17:03:26 +0000
-Message-ID: <266883@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vtk: cleanup
+Date: Sat, 11 Nov 2023 17:06:08 +0000
+Message-ID: <266884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266883
-X-GitHub-Login: techyporcupine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266884
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Hello, I have been messing around with ESPhome more on NixOS and recently tried using the `esp-idf` framework for a device. When I run the yaml file, I get the following error: `ModuleNotFoundError: No module named 'pkg_resources':` followed by a bunch of text. (If it's needed, I can send it as well.)
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Create a ESPhome file for an ESP32 and use the `esp-idf` framework
-2. Try to build/run the file
-3. Observe the error
+Remove unnecessary conditionals for obsolete VTK versions no longer in tree.
+Lift `version` and remove `rec` from argument of `mkDerivation`.
 
-### Expected behavior
-I expected for it to compile, then get uploaded to my device.
+This change does not affect the derivation produced for VTK (at least on x64 Linux).
 
-### Additional context
-I have attempted adding `setuptools` as a build input for it in a fork of nixpkgs and then using the package from there, but it didn't seem to work, unless I did something wrong...
+## Things done
 
-### Notify maintainers
-@mweinelt 
-
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.0, NixOS, 23.11 (Tapir), 23.11.20231104.85f1ba3`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.1`
- - channels(redacted): `""`
- - nixpkgs: `/nix/store/kcmipm57ph9bpzz8bs80iiijiwbyzwy3-source`
-
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/266883
+GitHub: https://github.com/NixOS/nixpkgs/pull/266884
+base-commit: 580fc8a960816d4f3feab9492aadbad617f0a1fb

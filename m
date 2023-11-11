@@ -1,27 +1,27 @@
 From: "criyle" <criyle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] go-judge: init at 1.8.0
-Date: Sat, 11 Nov 2023 02:44:39 +0000
-Message-ID: <266576.rc1390097486@nixpkgs.nixlore.dev>
-In-Reply-To: <266576.rc1389794959@nixpkgs.nixlore.dev>
-References: <266576@nixpkgs.nixlore.dev> <266576.rc1389794959@nixpkgs.nixlore.dev>
+Date: Sat, 11 Nov 2023 02:45:01 +0000
+Message-ID: <266576.rc1390097517@nixpkgs.nixlore.dev>
+In-Reply-To: <266576.rc1389733582@nixpkgs.nixlore.dev>
+References: <266576@nixpkgs.nixlore.dev> <266576.rc1389733582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266576#discussion_r1390097486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266576#discussion_r1390097517
 X-GitHub-Login: criyle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/go-judge/default.nix b/pkgs/servers/go-judge/default.nix
-> @@ -0,0 +1,35 @@
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -3692,6 +3692,12 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "criyle";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    hash = "sha256-iKSOD/jh7NgGUNeQxFqlZDcctUXBDC1Tjxsm0Q2iZ3I=";
+>      name = "Matías Lang";
+>    };
+> +  criyle = {
+> +    email = "i+nixos@goj.ac";
+> +    name = "Yang Gao";
+> +    githubId = 6821729;
+> +    github = "criyle";
 > +  };
-> +
-> +  vendorSha256 = "sha256-GVsRflqqt+PwVGWaNGMH4prKQ5pWqPRlsTBJZtC+7zo=";
 
-Thanks, updated
+Thanks, moved to a separate commit

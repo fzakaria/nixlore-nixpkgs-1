@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: use bash with fallback $PATH consisting of basic shell utils
-Date: Sat, 11 Nov 2023 11:36:15 +0000
-Message-ID: <265041.c1806792468@nixpkgs.nixlore.dev>
-In-Reply-To: <265041@nixpkgs.nixlore.dev>
-References: <265041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] checkov: 2.5.15 -> 3.0.15
+Date: Sat, 11 Nov 2023 11:56:22 +0000
+Message-ID: <264751.merged.1699703782@nixpkgs.nixlore.dev>
+In-Reply-To: <264751@nixpkgs.nixlore.dev>
+References: <264751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265041#issuecomment-1806792468
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264751
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Revert PR here: https://github.com/NixOS/nixpkgs/pull/266842
+Merged into master as f781f1123d97720105d23460eba091f5f1cba00d.

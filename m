@@ -1,15 +1,15 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Anyone working towards a Plasma 6 alpha overlay/flake?
-Date: Sat, 11 Nov 2023 17:38:20 +0000
-Message-ID: <266465.c1806873868@nixpkgs.nixlore.dev>
-In-Reply-To: <266465@nixpkgs.nixlore.dev>
-References: <266465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supercollider: use bash from nixpkgs for popen
+Date: Sat, 11 Nov 2023 17:48:03 +0000
+Message-ID: <266546.merged.1699724883@nixpkgs.nixlore.dev>
+In-Reply-To: <266546@nixpkgs.nixlore.dev>
+References: <266546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266465#issuecomment-1806873868
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266546
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some relevant changes #266868
+Merged into master as 1234b665906865f105e881faef6450295042c4f4.

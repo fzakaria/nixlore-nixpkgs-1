@@ -1,17 +1,15 @@
-From: "ccellado" <ccellado@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] vips: 8.14.5 -> 8.15.0
-Date: Sat, 11 Nov 2023 19:51:34 +0000
-Message-ID: <266865.r1726118292@nixpkgs.nixlore.dev>
-In-Reply-To: <266865@nixpkgs.nixlore.dev>
-References: <266865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-23.05] Firefox 120.0b9 and buildMozillaMach include path hack for dbus-1
+Date: Sat, 11 Nov 2023 19:56:40 +0000
+Message-ID: <266750.c1806904128@nixpkgs.nixlore.dev>
+In-Reply-To: <266750@nixpkgs.nixlore.dev>
+References: <266750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266865#pullrequestreview-1726118292
-X-GitHub-Login: ccellado
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266750#issuecomment-1806904128
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ccellado <ccellado@users.noreply.github.com>
+The dependencies are new enough for master, not new enough for release-23.05. So additional work is required before the backport can be merged.

@@ -1,42 +1,51 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] appeditor: 1.1.3 -> 1.1.5
-Date: Sat, 11 Nov 2023 02:15:15 +0000
-Message-ID: <266764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] appeditor: 1.1.3 -> 1.1.5
+Date: Sat, 11 Nov 2023 02:15:16 +0000
+Message-ID: <266764.patch.8e9cc49c95ff@nixpkgs.nixlore.dev>
+In-Reply-To: <266764@nixpkgs.nixlore.dev>
+References: <266764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266764/commits/8e9cc49c95ffb80fc0f16719de1140a595111e2d
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/donadigo/appeditor/compare/1.1.3...1.1.5
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266764
-base-commit: f32145f2e437123a7aaf6263678aed961068920d
+ pkgs/applications/misc/appeditor/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/misc/appeditor/default.nix b/pkgs/applications/misc/appeditor/default.nix
+index 1362bab0afc3..508c59bab7c2 100644
+--- a/pkgs/applications/misc/appeditor/default.nix
++++ b/pkgs/applications/misc/appeditor/default.nix
+@@ -16,13 +16,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "appeditor";
+-  version = "1.1.3";
++  version = "1.1.5";
+ 
+   src = fetchFromGitHub {
+     owner = "donadigo";
+     repo = "appeditor";
+     rev = version;
+-    sha256 = "sha256-0zutz1nnThyF7h44cDxjE53hhAJfJf6DTs9p4HflXr8=";
++    sha256 = "sha256-A0YasHw5osGrgUPiUPuRBnv1MR/Pth6jVHGEx/klOGY=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -43,11 +43,6 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   postPatch = ''
+-    # Fix build with vala 0.56
+-    # https://github.com/donadigo/appeditor/pull/122
+-    substituteInPlace src/Application.vala \
+-      --replace "private static string? create_exec_filename;" "public static string? create_exec_filename;"
+-
+     chmod +x meson/post_install.py
+     patchShebangs meson/post_install.py
+   '';

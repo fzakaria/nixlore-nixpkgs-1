@@ -1,49 +1,44 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python311Packages.zope-configuration: 4.4.1 -> 5.0
-Date: Sat, 11 Nov 2023 18:16:56 +0000
-Message-ID: <266888.patch.98b74e8ae768@nixpkgs.nixlore.dev>
-In-Reply-To: <266888@nixpkgs.nixlore.dev>
-References: <266888@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python311Packages.zope-dottedname: 5.0 -> 6.0; rename from zope_dottedname
+Date: Sat, 11 Nov 2023 18:29:19 +0000
+Message-ID: <266889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266888/commits/98b74e8ae768e0e8d5df13966b591a225aeaacda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266889
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/zopefoundation/zope.configuration/blob/5.0/CHANGES.rst
----
- .../python-modules/zope-configuration/default.nix          | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/zope-configuration/default.nix b/pkgs/development/python-modules/zope-configuration/default.nix
-index c3593f46146c..b1c6e027a36d 100644
---- a/pkgs/development/python-modules/zope-configuration/default.nix
-+++ b/pkgs/development/python-modules/zope-configuration/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, pythonOlder
- , setuptools
- , zope-i18nmessageid
- , zope_interface
-@@ -13,13 +14,15 @@
- 
- buildPythonPackage rec {
-   pname = "zope-configuration";
--  version = "4.4.1";
-+  version = "5.0";
-   pyproject = true;
- 
-+  disabled = pythonOlder "3.7";
-+
-   src = fetchPypi {
-     pname = "zope.configuration";
-     inherit version;
--    hash = "sha256-giPqSvU5hmznqccwrH6xjlHRfrUVk6p3c7NZPI1tdgg=";
-+    hash = "sha256-I0tKGMcfazub9rzyJSZLrgFJrGjeoHsHLw9pmkzsJuc=";
-   };
- 
-   nativeBuildInputs = [
+Changelog: https://github.com/zopefoundation/zope.dottedname/blob/6.0/CHANGES.rst
+
+part of #245383
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266889
+base-commit: a4e452c906b13806fcea511ab58792d7748203b0

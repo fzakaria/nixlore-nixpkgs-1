@@ -1,46 +1,88 @@
-From: "purcell" <purcell@users.noreply.github.com>
+From: "Steve Purcell" <steve@sanityinc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sqlint: 0.2.1 -> 0.3.0
-Date: Sat, 11 Nov 2023 10:37:05 +0000
-Message-ID: <266835@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sqlint: 0.2.1 -> 0.3.0
+Date: Sat, 11 Nov 2023 10:37:06 +0000
+Message-ID: <266835.patch.75dc87e7b400@nixpkgs.nixlore.dev>
+In-Reply-To: <266835@nixpkgs.nixlore.dev>
+References: <266835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266835/commits/75dc87e7b4000382d465e88c1d22e63ae8343e82
 X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Replacement for #266597, whereby I have properly fixed and released the dependencies upstream.
-
-~First necessary to resolve the google-protobuf build error.~
-
-This PR also adds an override for the `google-protobuf` gem, the latest version of which fails unless the compiler hardening settings are relaxed somewhat.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266835
-base-commit: 045472e056a50ffbc8094de0a6e40618df64b56e
+ pkgs/development/tools/sqlint/Gemfile.lock | 12 ++++++------
+ pkgs/development/tools/sqlint/gemset.nix   | 12 ++++++------
+ 2 files changed, 12 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/tools/sqlint/Gemfile.lock b/pkgs/development/tools/sqlint/Gemfile.lock
+index 2449a6038ec1..dab324f352f1 100644
+--- a/pkgs/development/tools/sqlint/Gemfile.lock
++++ b/pkgs/development/tools/sqlint/Gemfile.lock
+@@ -1,11 +1,11 @@
+ GEM
+   remote: https://rubygems.org/
+   specs:
+-    google-protobuf (3.21.2)
+-    pg_query (2.1.3)
+-      google-protobuf (>= 3.19.2)
+-    sqlint (0.2.1)
+-      pg_query (~> 2)
++    google-protobuf (3.25.0)
++    pg_query (4.2.3)
++      google-protobuf (>= 3.22.3)
++    sqlint (0.3.0)
++      pg_query (>= 1)
+ 
+ PLATFORMS
+   ruby
+@@ -14,4 +14,4 @@ DEPENDENCIES
+   sqlint
+ 
+ BUNDLED WITH
+-   2.3.9
++   2.4.20
+diff --git a/pkgs/development/tools/sqlint/gemset.nix b/pkgs/development/tools/sqlint/gemset.nix
+index 0bbd8fe00574..05925a45e69e 100644
+--- a/pkgs/development/tools/sqlint/gemset.nix
++++ b/pkgs/development/tools/sqlint/gemset.nix
+@@ -4,10 +4,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "1i5g23mjc4fiwymrfkvgcmsym50rapw7vm988fm46rlpg3zijgl1";
++      sha256 = "18d1w5j7vjaza3v1ig9j7zyis04kxqdkb1272vbgncxn03ck45mm";
+       type = "gem";
+     };
+-    version = "3.21.2";
++    version = "3.25.0";
+   };
+   pg_query = {
+     dependencies = ["google-protobuf"];
+@@ -15,10 +15,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "00bhwkhjy6bkp04313m5il7vd165i3fz0x4jissflf66i164ppgk";
++      sha256 = "15ynrzqsmmbmxib8ri8n9k6z3l6rwd91j7y1mghm33nfgdf9bj8w";
+       type = "gem";
+     };
+-    version = "2.1.3";
++    version = "4.2.3";
+   };
+   sqlint = {
+     dependencies = ["pg_query"];
+@@ -26,9 +26,9 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "1wbsi0ivashmpgavz7j22qns3zcya8j6sd2f9y8hk8bnqx7i3ak0";
++      sha256 = "06gljzjhbfvxs85699jr1p7y2j8hhi629kfarad7yjqy7ssl541n";
+       type = "gem";
+     };
+-    version = "0.2.1";
++    version = "0.3.0";
+   };
+ }

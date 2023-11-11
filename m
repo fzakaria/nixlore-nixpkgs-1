@@ -1,21 +1,15 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packages that where maintained by @svenkeidel need new maintainers
-Date: Sat, 11 Nov 2023 19:41:56 +0000
-Message-ID: <266901.c1806901141@nixpkgs.nixlore.dev>
-In-Reply-To: <266901@nixpkgs.nixlore.dev>
-References: <266901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Elisp updates
+Date: Sat, 11 Nov 2023 19:47:35 +0000
+Message-ID: <266757.merged.1699732055@nixpkgs.nixlore.dev>
+In-Reply-To: <266757@nixpkgs.nixlore.dev>
+References: <266757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266901#issuecomment-1806901141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266757
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Picking for me
-
-- ~~cool-retro-term~~ (dead project)
-- gnu-smalltalk
-- paperkey
-- libtcod
-- brogue
+Merged into master as 4a84d357b3f2bbaafd03275b3c627bc02f96057e.

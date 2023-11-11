@@ -1,46 +1,35 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell-modules/generic-builder.nix: set NIX_LDFLAGS at the top level
-Date: Sat, 11 Nov 2023 15:46:57 +0000
-Message-ID: <266878@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell-modules/generic-builder.nix: set `NIX_LDFLAGS` at the top level
+Date: Sat, 11 Nov 2023 15:46:58 +0000
+Message-ID: <266878.patch.b974b808a027@nixpkgs.nixlore.dev>
+In-Reply-To: <266878@nixpkgs.nixlore.dev>
+References: <266878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266878/commits/b974b808a02737b698496434dea05f44a1990001
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This is a follow-up PR to #266172 to address the feedback left by @sternenseemann regarding `env`.
+This is a follow-up PR to #266172 to address the feedback left by
+@sternenseemann regarding `env`.
 
 Rebuilds on staging-next #263535 should be limited if there are any.
-
-Also pinging @vcunat.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266878
-base-commit: eb26e06e9b4f8d9a173099699ef6b8602c22e329
+ pkgs/development/haskell-modules/generic-builder.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index 6cfd92fb4307..f8d8133ec28b 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -816,7 +816,7 @@ stdenv.mkDerivation ({
+ # Works around https://github.com/NixOS/nixpkgs/issues/166205.
+ # This can be dropped once a fix has been committed to cc-wrapper.
+ // lib.optionalAttrs (stdenv.cc.isClang && stdenv.cc.libcxx != null) {
+-  env.NIX_LDFLAGS = "-l${stdenv.cc.libcxx.cxxabi.libName}";
++  NIX_LDFLAGS = "-l${stdenv.cc.libcxx.cxxabi.libName}";
+ }
+ )
+ )

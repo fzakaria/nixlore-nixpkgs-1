@@ -1,55 +1,65 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.psutil: 5.9.5 -> 5.9.6
-Date: Sat, 11 Nov 2023 00:38:00 +0000
-Message-ID: <266754.patch.7f00c5cd491a@nixpkgs.nixlore.dev>
-In-Reply-To: <266754@nixpkgs.nixlore.dev>
-References: <266754@nixpkgs.nixlore.dev>
+Subject: `python3Packages.jaxlib` build failure on x86_64-linux as of `02f05fce`
+Date: Sat, 11 Nov 2023 00:47:27 +0000
+Message-ID: <266755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266754/commits/7f00c5cd491a5a607e09f7af29586ecbf278ff4c
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266755
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/giampaolo/psutil/blob/release-5.9.6/HISTORY.rst
----
- pkgs/development/python-modules/psutil/default.nix | 6 ++++--
- pkgs/top-level/python-packages.nix                 | 1 +
- 2 files changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/psutil/default.nix b/pkgs/development/python-modules/psutil/default.nix
-index 015e82de857e..a08ff4c7a697 100644
---- a/pkgs/development/python-modules/psutil/default.nix
-+++ b/pkgs/development/python-modules/psutil/default.nix
-@@ -11,14 +11,16 @@
- 
- buildPythonPackage rec {
-   pname = "psutil";
--  version = "5.9.5";
-+  version = "5.9.6";
-   format = "setuptools";
- 
-+  inherit stdenv;
-+
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-VBBjjk3znFTZV/xRzgMEis2ObWCrwPUQevUeX7Vm6zw=";
-+    hash = "sha256-5Lkt3NfdTN0/kAGA6h4QSTLHvOI0+4iXbio7KWRBIlo=";
-   };
- 
-   buildInputs =
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5bf99550ca34..b88069c8252c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9600,6 +9600,7 @@ self: super: with self; {
-   psd-tools = callPackage ../development/python-modules/psd-tools { };
- 
-   psutil = callPackage ../development/python-modules/psutil {
-+    stdenv = if pkgs.stdenv.isDarwin then pkgs.overrideSDK pkgs.stdenv "11.0" else pkgs.stdenv;
-     inherit (pkgs.darwin.apple_sdk.frameworks) CoreFoundation IOKit;
-   };
- 
+## Issue description
+Build of `python3Packages.jaxlib` failed on x86_64-linux as of 02f05fceedefc00f90ecf27bda9e94ed2318aa50. This is currently breaking `python3Packages.jaxlibWithCuda`.
+
+```
+error: builder for '/nix/store/bih6i9xrb82nnn6s34i0x14l1irfmmhf-bazel-build-jaxlib-0.4.19.drv' failed with exit code 1;
+       last 10 log lines:
+       > ERROR: /build/output/external/local_config_python/BUILD:78:8: Executing genrule @local_config_python//:python_include failed: (Exit 1): bash failed: error executing command (from target @local_config_python//:python_include) /nix/store/j2l90z41r5c85zpfbj91dsxycm6mm8s9-bash/bin/bash -c ... (remaining 1 argument skipped)
+       > src/main/tools/process-wrapper-legacy.cc:80: "execvp(/nix/store/j2l90z41r5c85zpfbj91dsxycm6mm8s9-bash/bin/bash, ...)": No such file or directory
+       > Target //jaxlib/tools:build_wheel failed to build
+       > Use --verbose_failures to see the command lines of failed build steps.
+       > ERROR: /build/output/external/local_config_python/BUILD:47:11 Middleman _middlemen/@local_Uconfig_Upython_S_S_Cpython_Uheaders-cc_library-compile failed: (Exit 1): bash failed: error executing command (from target @local_config_python//:python_include) /nix/store/j2l90z41r5c85zpfbj91dsxycm6mm8s9-bash/bin/bash -c ... (remaining 1 argument skipped)
+       > INFO: Elapsed time: 9.081s, Critical Path: 0.08s
+       > INFO: 21 processes: 21 internal.
+       > FAILED: Build did NOT complete successfully
+       > ERROR: Build failed. Not running target
+       > 
+       For full logs, run 'nix log /nix/store/bih6i9xrb82nnn6s34i0x14l1irfmmhf-bazel-build-jaxlib-0.4.19.drv'.
+error: 1 dependencies of derivation '/nix/store/x7ijk2c9knbqljh3xh44qywnfm6q2jgv-python3.11-jaxlib-0.4.19.drv' failed to build
+```
+
+[full build log](https://github.com/samuela/nixpkgs-upkeep/actions/runs/6830818803)
+
+python3Packages.jaxlibWithCuda maintainers cc: @ndl
+python3Packages.jaxlib maintainers cc: @ndl
+Other cc: n/a
+
+### Steps to reproduce
+1. Checkout nixpkgs at commit 02f05fceedefc00f90ecf27bda9e94ed2318aa50
+2. Run `nix-build -A python3Packages.jaxlib`
+
+## Technical details
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.2.0-1015-azure, Ubuntu, 22.04.3 LTS (Jammy Jellyfish), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.16.1`
+ - nixpkgs: `/nix/store/gnksm3mncl4l8lqdjz6891npcnb7bwjl-source`
+```
+
+Contents of `~/.config/nixpkgs/config.nix`:
+```
+{ allowUnfree = true; cudaSupport = true; cudaCapabilities = ["8.0"]; }
+```
+
+## Misc.
+This issue was automatically generated by [nixpkgs-upkeep](https://github.com/samuela/nixpkgs-upkeep).
+- [CI workflow](https://github.com/samuela/nixpkgs-upkeep/actions/runs/6830818803) that created this issue.
+- Internal tags: -739494111212585463 194736192501278520
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/266755

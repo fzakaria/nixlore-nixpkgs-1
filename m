@@ -1,191 +1,61 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] rename run-nixpkgs-check-by-name.sh to reproduce.sh
-Date: Sat, 11 Nov 2023 23:52:01 +0000
-Message-ID: <266937.patch.692fc8e68ad6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] give $rev a more descriptive name
+Date: Sat, 11 Nov 2023 23:52:02 +0000
+Message-ID: <266937.patch.81cb1011bd3f@nixpkgs.nixlore.dev>
 In-Reply-To: <266937@nixpkgs.nixlore.dev>
 References: <266937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266937/commits/692fc8e68ad6d485a9534237f0a7542376a7c929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266937/commits/81cb1011bd3f10b4a7efe7b8c2a3e4b7794bd345
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../workflows/check-by-name/reproduce.sh      | 79 +++++++++++++++++++
- .../run-nixpkgs-check-by-name.sh              | 79 -------------------
- 2 files changed, 79 insertions(+), 79 deletions(-)
- create mode 100755 pkgs/test/nixpkgs-check-by-name/workflows/check-by-name/reproduce.sh
- delete mode 100755 pkgs/test/nixpkgs-check-by-name/workflows/check-by-name/run-nixpkgs-check-by-name.sh
+ .../check-by-name/fetch-latest-version-of-channel.sh        | 6 +++---
+ .../check-by-name/fetch-pre-built-by-name-from-channel.sh   | 2 +-
+ .../workflows/check-by-name/reproduce.sh                    | 4 ++--
+ 3 files changed, 6 insertions(+), 6 deletions(-)
 
+diff --git a/pkgs/test/nixpkgs-check-by-name/workflows/check-by-name/fetch-latest-version-of-channel.sh b/pkgs/test/nixpkgs-check-by-name/workflows/check-by-name/fetch-latest-version-of-channel.sh
+index adeff99e82fc..cc8279797538 100755
+--- a/pkgs/test/nixpkgs-check-by-name/workflows/check-by-name/fetch-latest-version-of-channel.sh
++++ b/pkgs/test/nixpkgs-check-by-name/workflows/check-by-name/fetch-latest-version-of-channel.sh
+@@ -3,7 +3,7 @@ echo "Fetching latest version of channel $channel"
+ # This is probably the easiest way to get Nix to output the path to a downloaded channel!
+ nixpkgs=$(nix-instantiate --find-file nixpkgs -I nixpkgs=channel:"$channel")
+ # This file only exists in channels
+-rev=$(<"$nixpkgs"/.git-revision)
+-echo "Channel $channel is at revision $rev"
++toolingBinariesSha=$(<"$nixpkgs"/.git-revision)
++echo "Channel $channel is at revision $toolingBinariesSha"
+ echo "nixpkgs=$nixpkgs" >> "$GITHUB_ENV"
+-echo "rev=$rev" >> "$GITHUB_ENV"
++echo "toolingBinariesSha=$toolingbinariesSha" >> "$GITHUB_ENV"
+diff --git a/pkgs/test/nixpkgs-check-by-name/workflows/check-by-name/fetch-pre-built-by-name-from-channel.sh b/pkgs/test/nixpkgs-check-by-name/workflows/check-by-name/fetch-pre-built-by-name-from-channel.sh
+index b2bedd5dea6c..59f9191c2304 100755
+--- a/pkgs/test/nixpkgs-check-by-name/workflows/check-by-name/fetch-pre-built-by-name-from-channel.sh
++++ b/pkgs/test/nixpkgs-check-by-name/workflows/check-by-name/fetch-pre-built-by-name-from-channel.sh
+@@ -1,4 +1,4 @@
+ #!/usr/bin/env bash
+-echo "Fetching pre-built nixpkgs-check-by-name from channel $channel at revision $rev"
++echo "Fetching pre-built nixpkgs-check-by-name from channel $channel at revision $toolingBinariesSha"
+ # Passing --max-jobs 0 makes sure that we won't build anything
+ nix-build "$nixpkgs" -A tests.nixpkgs-check-by-name --max-jobs 0
 diff --git a/pkgs/test/nixpkgs-check-by-name/workflows/check-by-name/reproduce.sh b/pkgs/test/nixpkgs-check-by-name/workflows/check-by-name/reproduce.sh
-new file mode 100755
-index 000000000000..c7642e11b84c
---- /dev/null
+index c7642e11b84c..c85fd63acc87 100755
+--- a/pkgs/test/nixpkgs-check-by-name/workflows/check-by-name/reproduce.sh
 +++ b/pkgs/test/nixpkgs-check-by-name/workflows/check-by-name/reproduce.sh
-@@ -0,0 +1,79 @@
-+#!/usr/bin/env bash
-+echo "Checking whether the check succeeds on the base branch $GITHUB_BASE_REF"
-+git checkout -q "$baseSha"
-+if baseOutput=$(result/bin/nixpkgs-check-by-name . 2>&1); then
-+    baseSuccess=1
-+else
-+    baseSuccess=
-+fi
-+printf "%s\n" "$baseOutput"
-+
-+echo "Checking whether the check would succeed after merging this pull request"
-+git checkout -q "$mergedSha"
-+if mergedOutput=$(result/bin/nixpkgs-check-by-name . 2>&1); then
-+    mergedSuccess=1
-+    exitCode=0
-+else
-+    mergedSuccess=
-+    exitCode=1
-+fi
-+printf "%s\n" "$mergedOutput"
-+
-+resultToEmoji() {
-+    if [[ -n "$1" ]]; then
-+        echo ":heavy_check_mark:"
-+    else
-+        echo ":x:"
-+    fi
-+}
-+
-+# Print a markdown summary in GitHub actions
-+{
-+    echo "| Nixpkgs version | Check result |"
-+    echo "| --- | --- |"
-+    echo "| Latest base commit | $(resultToEmoji "$baseSuccess") |"
-+    echo "| After merging this PR | $(resultToEmoji "$mergedSuccess") |"
-+    echo ""
-+
-+    if [[ -n "$baseSuccess" ]]; then
-+        if [[ -n "$mergedSuccess" ]]; then
-+            echo "The check succeeds on both the base branch and after merging this PR"
-+        else
-+            echo "The check succeeds on the base branch, but would fail after merging this PR:"
-+            echo "\`\`\`"
-+            echo "$mergedOutput"
-+            echo "\`\`\`"
-+            echo ""
-+        fi
-+    else
-+        if [[ -n "$mergedSuccess" ]]; then
-+            echo "The check fails on the base branch, but this PR fixes it, nicely done!"
-+        else
-+            echo "The check fails on both the base branch and after merging this PR, unknown if only this PRs changes would satisfy the check, the base branch needs to be fixed first."
-+            echo ""
-+            echo "Failure on the base branch:"
-+            echo "\`\`\`"
-+            echo "$baseOutput"
-+            echo "\`\`\`"
-+            echo ""
-+            echo "Failure after merging this PR:"
-+            echo "\`\`\`"
-+            echo "$mergedOutput"
-+            echo "\`\`\`"
-+            echo ""
-+        fi
-+    fi
-+
-+    echo "### Details"
-+    echo "- nixpkgs-check-by-name tool:"
-+    echo "  - Channel: $channel"
-+    echo "  - Nixpkgs commit: [$rev](https://github.com/${GITHUB_REPOSITORY}/commit/$rev)"
-+    echo "  - Store path: \`$(realpath result)\`"
-+    echo "- Tested Nixpkgs:"
-+    echo "  - Base branch: $GITHUB_BASE_REF"
-+    echo "  - Latest base branch commit: [$baseSha](https://github.com/${GITHUB_REPOSITORY}/commit/$baseSha)"
-+    echo "  - Latest PR commit: [$headSha](https://github.com/${GITHUB_REPOSITORY}/commit/$headSha)"
-+    echo "  - Merge commit: [$mergedSha](https://github.com/${GITHUB_REPOSITORY}/commit/$mergedSha)"
-+} >> "$GITHUB_STEP_SUMMARY"
-+
-+exit "$exitCode"
-diff --git a/pkgs/test/nixpkgs-check-by-name/workflows/check-by-name/run-nixpkgs-check-by-name.sh b/pkgs/test/nixpkgs-check-by-name/workflows/check-by-name/run-nixpkgs-check-by-name.sh
-deleted file mode 100755
-index c7642e11b84c..000000000000
---- a/pkgs/test/nixpkgs-check-by-name/workflows/check-by-name/run-nixpkgs-check-by-name.sh
-+++ /dev/null
-@@ -1,79 +0,0 @@
--#!/usr/bin/env bash
--echo "Checking whether the check succeeds on the base branch $GITHUB_BASE_REF"
--git checkout -q "$baseSha"
--if baseOutput=$(result/bin/nixpkgs-check-by-name . 2>&1); then
--    baseSuccess=1
--else
--    baseSuccess=
--fi
--printf "%s\n" "$baseOutput"
--
--echo "Checking whether the check would succeed after merging this pull request"
--git checkout -q "$mergedSha"
--if mergedOutput=$(result/bin/nixpkgs-check-by-name . 2>&1); then
--    mergedSuccess=1
--    exitCode=0
--else
--    mergedSuccess=
--    exitCode=1
--fi
--printf "%s\n" "$mergedOutput"
--
--resultToEmoji() {
--    if [[ -n "$1" ]]; then
--        echo ":heavy_check_mark:"
--    else
--        echo ":x:"
--    fi
--}
--
--# Print a markdown summary in GitHub actions
--{
--    echo "| Nixpkgs version | Check result |"
--    echo "| --- | --- |"
--    echo "| Latest base commit | $(resultToEmoji "$baseSuccess") |"
--    echo "| After merging this PR | $(resultToEmoji "$mergedSuccess") |"
--    echo ""
--
--    if [[ -n "$baseSuccess" ]]; then
--        if [[ -n "$mergedSuccess" ]]; then
--            echo "The check succeeds on both the base branch and after merging this PR"
--        else
--            echo "The check succeeds on the base branch, but would fail after merging this PR:"
--            echo "\`\`\`"
--            echo "$mergedOutput"
--            echo "\`\`\`"
--            echo ""
--        fi
--    else
--        if [[ -n "$mergedSuccess" ]]; then
--            echo "The check fails on the base branch, but this PR fixes it, nicely done!"
--        else
--            echo "The check fails on both the base branch and after merging this PR, unknown if only this PRs changes would satisfy the check, the base branch needs to be fixed first."
--            echo ""
--            echo "Failure on the base branch:"
--            echo "\`\`\`"
--            echo "$baseOutput"
--            echo "\`\`\`"
--            echo ""
--            echo "Failure after merging this PR:"
--            echo "\`\`\`"
--            echo "$mergedOutput"
--            echo "\`\`\`"
--            echo ""
--        fi
--    fi
--
--    echo "### Details"
+@@ -65,9 +65,9 @@ resultToEmoji() {
+     fi
+ 
+     echo "### Details"
 -    echo "- nixpkgs-check-by-name tool:"
--    echo "  - Channel: $channel"
++    echo "- nixpkgs-check-by-name tool binaries:"
+     echo "  - Channel: $channel"
 -    echo "  - Nixpkgs commit: [$rev](https://github.com/${GITHUB_REPOSITORY}/commit/$rev)"
--    echo "  - Store path: \`$(realpath result)\`"
--    echo "- Tested Nixpkgs:"
--    echo "  - Base branch: $GITHUB_BASE_REF"
--    echo "  - Latest base branch commit: [$baseSha](https://github.com/${GITHUB_REPOSITORY}/commit/$baseSha)"
--    echo "  - Latest PR commit: [$headSha](https://github.com/${GITHUB_REPOSITORY}/commit/$headSha)"
--    echo "  - Merge commit: [$mergedSha](https://github.com/${GITHUB_REPOSITORY}/commit/$mergedSha)"
--} >> "$GITHUB_STEP_SUMMARY"
--
--exit "$exitCode"
++    echo "  - Tooling binaries built at nixpkgs commit: [$toolingBinariesSha](https://github.com/${GITHUB_REPOSITORY}/commit/$toolingBinariesSha)"
+     echo "  - Store path: \`$(realpath result)\`"
+     echo "- Tested Nixpkgs:"
+     echo "  - Base branch: $GITHUB_BASE_REF"

@@ -1,15 +1,20 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pycuda: 2022.2.2 -> 2023.1
-Date: Sat, 11 Nov 2023 04:18:06 +0000
-Message-ID: <266749.merged.1699676286@nixpkgs.nixlore.dev>
-In-Reply-To: <266749@nixpkgs.nixlore.dev>
-References: <266749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyorthanc: 1.12.3 -> 1.13.1
+Date: Sat, 11 Nov 2023 04:18:16 +0000
+Message-ID: <266769.c1806671846@nixpkgs.nixlore.dev>
+In-Reply-To: <266769@nixpkgs.nixlore.dev>
+References: <266769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266769#issuecomment-1806671846
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14067a629890dd44775f45e0f45f22d10a993881.
+Result of `nixpkgs-review pr 266769` at 40babe6a run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python310Packages.pyorthanc
+- python311Packages.pyorthanc

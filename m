@@ -1,30 +1,46 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] python311Packages.pyvips: add meta.changelog
-Date: Sat, 11 Nov 2023 14:05:40 +0000
-Message-ID: <266865.patch.390190b64e3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] vips: add passthru.updateScript
+Date: Sat, 11 Nov 2023 14:05:41 +0000
+Message-ID: <266865.patch.40d48a14d2b0@nixpkgs.nixlore.dev>
 In-Reply-To: <266865@nixpkgs.nixlore.dev>
 References: <266865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266865/commits/390190b64e3cb3bde0143ef46bcb6e97cfcd4cc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266865/commits/40d48a14d2b0424fd5b2b651570d8c548ef07f33
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyvips/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/tools/graphics/vips/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyvips/default.nix b/pkgs/development/python-modules/pyvips/default.nix
-index 477463e2c08d..07af9047fe18 100644
---- a/pkgs/development/python-modules/pyvips/default.nix
-+++ b/pkgs/development/python-modules/pyvips/default.nix
-@@ -44,6 +44,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "A python wrapper for libvips";
-     homepage = "https://github.com/libvips/pyvips";
-+    changelog = "https://github.com/libvips/pyvips/blob/v${version}/CHANGELOG.rst";
-     license = licenses.mit;
-     maintainers = with maintainers; [ ccellado anthonyroussel ];
+diff --git a/pkgs/tools/graphics/vips/default.nix b/pkgs/tools/graphics/vips/default.nix
+index dd0bb3b3f86a..96095bdc5ad5 100644
+--- a/pkgs/tools/graphics/vips/default.nix
++++ b/pkgs/tools/graphics/vips/default.nix
+@@ -37,6 +37,7 @@
+ , libheif
+ , cgif
+ , testers
++, nix-update-script
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -110,8 +111,13 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optional (imagemagick == null) "-Dmagick=disabled"
+   ;
+ 
+-  passthru.tests.pkg-config = testers.hasPkgConfigModules {
+-    package = finalAttrs.finalPackage;
++  passthru = {
++    tests.pkg-config = testers.hasPkgConfigModules {
++      package = finalAttrs.finalPackage;
++    };
++    updateScript = nix-update-script {
++      extraArgs = [ "--version-regex" "v([0-9.]+)" ];
++    };
    };
+ 
+   meta = with lib; {

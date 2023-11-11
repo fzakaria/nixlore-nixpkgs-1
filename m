@@ -1,43 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python311Packages.google-cloud-artifact-registry: update URL
-Date: Sat, 11 Nov 2023 10:28:23 +0000
-Message-ID: <266831.patch.cef136f84371@nixpkgs.nixlore.dev>
-In-Reply-To: <266831@nixpkgs.nixlore.dev>
-References: <266831@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.google-cloud-dns: 0.34.1 -> 0.34.2
+Date: Sat, 11 Nov 2023 10:28:28 +0000
+Message-ID: <266832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266831/commits/cef136f8437143fc6acaa44526db89caf2259697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266832
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../google-cloud-artifact-registry/default.nix             | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+Changelog: https://github.com/googleapis/python-dns/blob/v0.34.2/CHANGELOG.md
 
-diff --git a/pkgs/development/python-modules/google-cloud-artifact-registry/default.nix b/pkgs/development/python-modules/google-cloud-artifact-registry/default.nix
-index cc59c5d512ad..f778b745cb4c 100644
---- a/pkgs/development/python-modules/google-cloud-artifact-registry/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-artifact-registry/default.nix
-@@ -24,7 +24,9 @@ buildPythonPackage rec {
-     grpc-google-iam-v1
-   ] ++ google-api-core.optional-dependencies.grpc;
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
- 
-   pythonImportsCheck = [
-     "google.cloud.artifactregistry"
-@@ -34,7 +36,8 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Google Cloud Artifact Registry API client library";
--    homepage = "https://github.com/googleapis/google-cloud-python";
-+    homepage = "https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-artifact-registry";
-+    changelog = "https://github.com/googleapis/google-cloud-python/blob/google-cloud-artifact-registry-v${version}/packages/google-cloud-artifact-registry/CHANGELOG.md";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ samuela ];
-   };
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266832
+base-commit: 045472e056a50ffbc8094de0a6e40618df64b56e

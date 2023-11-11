@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] faad2: 2.10.1 -> 2.11.0
-Date: Sat, 11 Nov 2023 18:34:32 +0000
-Message-ID: <266891@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] faad2: 2.10.1 -> 2.11.0
+Date: Sat, 11 Nov 2023 18:34:33 +0000
+Message-ID: <266891.patch.2377882c2e24@nixpkgs.nixlore.dev>
+In-Reply-To: <266891@nixpkgs.nixlore.dev>
+References: <266891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266891/commits/2377882c2e24cf1dacc8361339c36e3a2b62924d
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,32 +15,70 @@ Content-Transfer-Encoding: 8bit
 Main change is switch to `cmake` build system.
 
 Changes: https://github.com/knik0/faad2/releases/tag/2.11.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266891
-base-commit: c389a3f8776eb3bc6a3abaec9994e54c40897d94
+ pkgs/development/libraries/faad2/default.nix | 37 ++++++++++++++++----
+ 1 file changed, 30 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/libraries/faad2/default.nix b/pkgs/development/libraries/faad2/default.nix
+index f72e6f4f9543..2804d7b11f03 100644
+--- a/pkgs/development/libraries/faad2/default.nix
++++ b/pkgs/development/libraries/faad2/default.nix
+@@ -1,8 +1,8 @@
+ {lib
+ , stdenv
+ , fetchFromGitHub
+-, autoreconfHook
+-, drmSupport ? false # Digital Radio Mondiale
++, fetchpatch
++, cmake
+ 
+ # for passthru.tests
+ , gst_all_1
+@@ -13,19 +13,42 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "faad2";
+-  version = "2.10.1";
++  version = "2.11.0";
+ 
+   src = fetchFromGitHub {
+     owner = "knik0";
+     repo = "faad2";
+     rev = version;
+-    sha256 = "sha256-k7y12OwCn3YkNZY9Ov5Y9EQtlrZh6oFUzM27JDR960w=";
++    hash = "sha256-fp8RGG9HQOcyudTA9osGaI3oVIY8vo8vhJtd04+wNKc=";
+   };
+ 
+-  configureFlags = []
+-    ++ lib.optional drmSupport "--with-drm";
++  patches = [
++    # i686Linux packports
++    # TODO: remove with next release
++    (fetchpatch {
++      name = "lrintf-p1.patch";
++      url = "https://github.com/knik0/faad2/commit/1001f9576cbb29242671c489cd861de61cfe08e2.patch";
++      hash = "sha256-du3oIbtaSU0ZhzMyMmIBHA6lndImA0tmT5D8pK8r49g=";
++    })
++    (fetchpatch {
++      name = "lrintf-p2.patch";
++      url = "https://github.com/knik0/faad2/commit/047fd22172a7ff6974b9ac6ca7e4ffdb1944f2e0.patch";
++      hash = "sha256-F7VXjtiDbii2oBKuJHZbKSsYGyO+rolPk8KjcvPIRsw=";
++    })
++    (fetchpatch {
++      name = "lrintf-p3.patch";
++      url = "https://github.com/knik0/faad2/commit/2c1eebc89dd21ab25c24b664762515af39bd9700.patch";
++      hash = "sha256-MSd7dU5IxxpkqCGs1vTvMtOMz6CnY2nXt+w4mj0yd60=";
++    })
++  ];
+ 
+-  nativeBuildInputs = [ autoreconfHook ];
++  outputs = [ "out" "dev" ];
++
++  nativeBuildInputs = [ cmake ];
++
++  cmakeFlags = lib.optionals (!stdenv.hostPlatform.isStatic) [
++    "-DBUILD_SHARED_LIBS=ON"
++  ];
+ 
+   passthru.tests = {
+     inherit mpd vlc;

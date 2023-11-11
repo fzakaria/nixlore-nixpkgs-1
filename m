@@ -1,44 +1,42 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] docuseal: init at 2.1.7
-Date: Sat, 11 Nov 2023 16:12:36 +0000
-Message-ID: <266880@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] docuseal: init 2.1.7
+Date: Sat, 11 Nov 2023 16:12:37 +0000
+Message-ID: <266880.patch.c70a1e268dc2@nixpkgs.nixlore.dev>
+In-Reply-To: <266880@nixpkgs.nixlore.dev>
+References: <266880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266880/commits/c70a1e268dc250d2596e24d3a282b10f8fca65d1
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/docusealco/docuseal
-
-e.g. `nix build .#nixosTests.docuseal-sqlite`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Jasi <normalc@posteo.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266880
-base-commit: 0b4defa2584313f3b781240b29d61f6f9f7e0df3
+ .../manual/release-notes/rl-2511.section.md   |    2 +
+ pkgs/by-name/do/docuseal/Gemfile              |   77 +
+ pkgs/by-name/do/docuseal/Gemfile.lock         |  660 ++
+ pkgs/by-name/do/docuseal/gemset.nix           | 3169 ++++++++
+ pkgs/by-name/do/docuseal/package.nix          |  134 +
+ pkgs/by-name/do/docuseal/update.sh            |   46 +
+ pkgs/by-name/do/docuseal/yarn.lock            | 6605 +++++++++++++++++
+ 7 files changed, 10693 insertions(+)
+ create mode 100644 pkgs/by-name/do/docuseal/Gemfile
+ create mode 100644 pkgs/by-name/do/docuseal/Gemfile.lock
+ create mode 100644 pkgs/by-name/do/docuseal/gemset.nix
+ create mode 100644 pkgs/by-name/do/docuseal/package.nix
+ create mode 100755 pkgs/by-name/do/docuseal/update.sh
+ create mode 100644 pkgs/by-name/do/docuseal/yarn.lock
+
+[nixlore: this patch is 421474 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+diff --git a/pkgs/by-name/do/docuseal/Gemfile b/pkgs/by-name/do/docuseal/Gemfile
+diff --git a/pkgs/by-name/do/docuseal/Gemfile.lock b/pkgs/by-name/do/docuseal/Gemfile.lock
+diff --git a/pkgs/by-name/do/docuseal/gemset.nix b/pkgs/by-name/do/docuseal/gemset.nix
+diff --git a/pkgs/by-name/do/docuseal/package.nix b/pkgs/by-name/do/docuseal/package.nix
+diff --git a/pkgs/by-name/do/docuseal/update.sh b/pkgs/by-name/do/docuseal/update.sh
+diff --git a/pkgs/by-name/do/docuseal/yarn.lock b/pkgs/by-name/do/docuseal/yarn.lock
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/c70a1e268dc250d2596e24d3a282b10f8fca65d1.patch

@@ -1,132 +1,56 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/22] qca: rename from qca-qt5, add Qt6 support
-Date: Sat, 11 Nov 2023 14:46:01 +0000
-Message-ID: <266868.patch.834c685ee558@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/22] packagekit-qt: add Qt6 support
+Date: Sat, 11 Nov 2023 14:46:02 +0000
+Message-ID: <266868.patch.98527bc5aea5@nixpkgs.nixlore.dev>
 In-Reply-To: <266868@nixpkgs.nixlore.dev>
 References: <266868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266868/commits/834c685ee5588bfe31e40a6fa2cbb438bad72f6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266868/commits/98527bc5aea5abbc24ea9d2d6367749af0d5c89c
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/qca-qt5/default.nix | 30 ----------------
- pkgs/development/libraries/qca/default.nix    | 35 +++++++++++++++++++
- pkgs/top-level/qt5-packages.nix               |  3 +-
- pkgs/top-level/qt6-packages.nix               |  4 +++
- 4 files changed, 41 insertions(+), 31 deletions(-)
- delete mode 100644 pkgs/development/libraries/qca-qt5/default.nix
- create mode 100644 pkgs/development/libraries/qca/default.nix
+ pkgs/tools/package-management/packagekit/qt.nix | 8 ++++++--
+ pkgs/top-level/qt6-packages.nix                 | 1 +
+ 2 files changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/qca-qt5/default.nix b/pkgs/development/libraries/qca-qt5/default.nix
-deleted file mode 100644
-index 336a9e63ca63..000000000000
---- a/pkgs/development/libraries/qca-qt5/default.nix
-+++ /dev/null
-@@ -1,30 +0,0 @@
--{ lib, stdenv, fetchurl, cmake, openssl, pkg-config, qtbase }:
--
+diff --git a/pkgs/tools/package-management/packagekit/qt.nix b/pkgs/tools/package-management/packagekit/qt.nix
+index 72045735cba3..897f8d9e7b4a 100644
+--- a/pkgs/tools/package-management/packagekit/qt.nix
++++ b/pkgs/tools/package-management/packagekit/qt.nix
+@@ -1,7 +1,9 @@
+-{ stdenv, fetchFromGitHub, cmake, pkg-config
++{ stdenv, lib, fetchFromGitHub, cmake, pkg-config
+ , qttools, packagekit }:
+ 
 -stdenv.mkDerivation rec {
--  pname = "qca-qt5";
--  version = "2.3.6";
--
--  src = fetchurl {
--    url = "http://download.kde.org/stable/qca/${version}/qca-${version}.tar.xz";
--    sha256 = "sha256-7lnVMdS4L7FoX02NdMLKoHd/UBgA90JuqjchCaQwUkk=";
--  };
--
--  buildInputs = [ openssl qtbase ];
--  nativeBuildInputs = [ cmake pkg-config ];
--
--  dontWrapQtApps = true;
--
--  # tells CMake to use this CA bundle file if it is accessible
--  preConfigure = "export QC_CERTSTORE_PATH=/etc/ssl/certs/ca-certificates.crt";
--
--  # tricks CMake into using this CA bundle file if it is not accessible (in a sandbox)
--  cmakeFlags = [ "-Dqca_CERTSTORE=/etc/ssl/certs/ca-certificates.crt" ];
--
--  meta = with lib; {
--    description = "Qt 5 Cryptographic Architecture";
--    homepage = "http://delta.affinix.com/qca";
--    maintainers = with maintainers; [ ttuegel ];
--    license = licenses.lgpl21Plus;
--    platforms = with platforms; unix;
--  };
--}
-diff --git a/pkgs/development/libraries/qca/default.nix b/pkgs/development/libraries/qca/default.nix
-new file mode 100644
-index 000000000000..6e2afe6f0deb
---- /dev/null
-+++ b/pkgs/development/libraries/qca/default.nix
-@@ -0,0 +1,35 @@
-+{ lib, stdenv, fetchurl, cmake, openssl, pkg-config, qtbase, qt5compat ? null }:
-+
 +let
-+  isQt6 = lib.versions.major qtbase.version == "6";
++  isQt6 = lib.versions.major qttools.version == "6";
 +in stdenv.mkDerivation rec {
-+  pname = "qca";
-+  version = "2.3.7";
-+
-+  src = fetchurl {
-+    url = "mirror://kde/stable/qca/${version}/qca-${version}.tar.xz";
-+    sha256 = "sha256-/uI0O1RofVvj4w+zPOKW7lCseuXiPXq3JfY//fevP0M=";
-+  };
-+
-+  buildInputs = [ openssl qtbase qt5compat ];
-+  nativeBuildInputs = [ cmake pkg-config ];
-+
-+  dontWrapQtApps = true;
-+
-+  # tells CMake to use this CA bundle file if it is accessible
-+  preConfigure = "export QC_CERTSTORE_PATH=/etc/ssl/certs/ca-certificates.crt";
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "QT6" isQt6)
-+    # tricks CMake into using this CA bundle file if it is not accessible (in a sandbox)
-+    "-Dqca_CERTSTORE=/etc/ssl/certs/ca-certificates.crt"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Qt Cryptographic Architecture";
-+    homepage = "https://invent.kde.org/libraries/qca";
-+    maintainers = with maintainers; [ ttuegel ];
-+    license = licenses.lgpl21Plus;
-+    platforms = with platforms; unix;
-+  };
-+}
-diff --git a/pkgs/top-level/qt5-packages.nix b/pkgs/top-level/qt5-packages.nix
-index f38a4c1c4907..0078ddaac505 100644
---- a/pkgs/top-level/qt5-packages.nix
-+++ b/pkgs/top-level/qt5-packages.nix
-@@ -196,10 +196,11 @@ in (noExtraAttrs (kdeFrameworks // plasmaMobileGear // plasma5 // plasma5.thirdP
+   pname = "packagekit-qt";
+   version = "1.1.1";
  
-   pulseaudio-qt = callPackage ../development/libraries/pulseaudio-qt { };
+@@ -16,6 +18,8 @@ stdenv.mkDerivation rec {
  
--  qca-qt5 = callPackage ../development/libraries/qca-qt5 {
-+  qca = callPackage ../development/libraries/qca {
-     stdenv = if pkgs.stdenv.isDarwin then pkgs.overrideSDK pkgs.stdenv "11.0" else pkgs.stdenv;
-     inherit (libsForQt5) qtbase;
-   };
-+  qca-qt5 = self.qca;
+   nativeBuildInputs = [ cmake pkg-config qttools ];
  
-   qcoro = callPackage ../development/libraries/qcoro { };
++  cmakeFlags = [ (lib.cmakeBool "BUILD_WITH_QT6" isQt6) ];
++
+   dontWrapQtApps = true;
  
+   meta = packagekit.meta // {
 diff --git a/pkgs/top-level/qt6-packages.nix b/pkgs/top-level/qt6-packages.nix
-index dd689f214031..8970910883ed 100644
+index 8970910883ed..5dee4e79af89 100644
 --- a/pkgs/top-level/qt6-packages.nix
 +++ b/pkgs/top-level/qt6-packages.nix
-@@ -31,6 +31,10 @@ makeScopeWithSplicing' {
-   # LIBRARIES
-   kdsoap = callPackage ../development/libraries/kdsoap { };
+@@ -34,6 +34,7 @@ makeScopeWithSplicing' {
+   qca = pkgs.darwin.apple_sdk_11_0.callPackage ../development/libraries/qca {
+     inherit (qt6) qtbase qt5compat;
+   };
++  packagekit-qt = callPackage ../tools/package-management/packagekit/qt.nix { };
  
-+  qca = pkgs.darwin.apple_sdk_11_0.callPackage ../development/libraries/qca {
-+    inherit (qt6) qtbase qt5compat;
-+  };
-+
    qt6ct = callPackage ../tools/misc/qt6ct { };
  
-   qt6gtk2 = callPackage ../tools/misc/qt6gtk2 { };

@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.editableInstallHook: init
-Date: Sat, 11 Nov 2023 18:22:54 +0000
-Message-ID: <265375.rc1390266871@nixpkgs.nixlore.dev>
+Date: Sat, 11 Nov 2023 18:39:41 +0000
+Message-ID: <265375.rc1390268692@nixpkgs.nixlore.dev>
 In-Reply-To: <265375.rc1390263192@nixpkgs.nixlore.dev>
 References: <265375@nixpkgs.nixlore.dev> <265375.rc1390263192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265375#discussion_r1390266871
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265375#discussion_r1390268692
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    # use `python3` to use the python hooked up to the activated venv
 > +    eval "python3 -m pip install -e . --no-build-isolation >&2"
 
-1. That's interesting, does the wrapper reset some of the venv related env variables?
+I'm not sure there's any wrapper, I think it's just that the python3 in the store tries to install to the site packages adjacent to itself, which is in the store, and same with the one in the venv. Activation of a venv doesn't set `PYTHONHOME`.
+
+I don't see how there could be confusion about which python3 is being invoked, PATH will have the one in the venv first. I developed and tested all this on an FHS distro with Nix installed and it worked fine.

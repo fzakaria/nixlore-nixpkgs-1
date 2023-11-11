@@ -1,48 +1,68 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python310Packages.tableauserverclient: update meta
-Date: Sat, 11 Nov 2023 22:34:24 +0000
-Message-ID: <266923.patch.2a1ba96040a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python310Packages.tableauserverclient: modernize
+Date: Sat, 11 Nov 2023 22:34:25 +0000
+Message-ID: <266923.patch.d663d6922989@nixpkgs.nixlore.dev>
 In-Reply-To: <266923@nixpkgs.nixlore.dev>
 References: <266923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266923/commits/2a1ba96040a8f30592287af28920c2e177829f3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266923/commits/d663d69229895240066d20820d569ad6ad980f38
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/tableauserverclient/default.nix  | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ .../tableauserverclient/default.nix           | 21 +++++++++++++------
+ 1 file changed, 15 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/python-modules/tableauserverclient/default.nix b/pkgs/development/python-modules/tableauserverclient/default.nix
-index 369b956029bc..4dc0ead10797 100644
+index 4dc0ead10797..f87c975f5a2c 100644
 --- a/pkgs/development/python-modules/tableauserverclient/default.nix
 +++ b/pkgs/development/python-modules/tableauserverclient/default.nix
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
+@@ -1,30 +1,39 @@
+ { lib
+ , buildPythonPackage
+-, python
+ , fetchPypi
+ , defusedxml
+ , requests
+ , packaging
+ , requests-mock
+ , pytestCheckHook
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "tableauserverclient";
+   version = "0.28";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-jSblDVkuuBBZ7GmPKUYji8wtRoPS7g8r6Ye9EpnjvKA=";
-+    hash = "sha256-jSblDVkuuBBZ7GmPKUYji8wtRoPS7g8r6Ye9EpnjvKA=";
+     hash = "sha256-jSblDVkuuBBZ7GmPKUYji8wtRoPS7g8r6Ye9EpnjvKA=";
    };
  
-   propagatedBuildInputs = [ defusedxml requests packaging ];
-@@ -26,10 +26,11 @@ buildPythonPackage rec {
+-  propagatedBuildInputs = [ defusedxml requests packaging ];
+-
+-  checkInputs = [ requests-mock ];
++  propagatedBuildInputs = [
++    defusedxml
++    requests
++    packaging
++  ];
  
-   doCheck = false; # it attempts to create some file artifacts and fails
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    requests-mock
++    pytestCheckHook
++  ];
  
--  meta = {
--    description = "A Python module for working with the Tableau Server REST API.";
--    homepage = "https://pypi.org/project/tableauserverclient/";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ ];
-+  meta = with lib; {
-+    description = "Module for working with the Tableau Server REST API";
-+    homepage = "https://github.com/tableau/server-client-python";
-+    changelog = "https://github.com/tableau/server-client-python/releases/tag/v${version}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ ];
-   };
- }
+-  doCheck = false; # it attempts to create some file artifacts and fails
++  # Tests attempt to create some file artifacts and fails
++  doCheck = false;
+ 
+   meta = with lib; {
+     description = "Module for working with the Tableau Server REST API";

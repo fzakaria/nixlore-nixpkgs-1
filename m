@@ -1,59 +1,75 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python311Packages.langchain: 0.0.325 -> 0.0.334
-Date: Sat, 11 Nov 2023 06:54:52 +0000
-Message-ID: <266794.patch.743bbdec1f05@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python311Packages.langchain: clean up test dependencies and fix build on darwin
+Date: Sat, 11 Nov 2023 06:54:53 +0000
+Message-ID: <266794.patch.3dff06ecf6ab@nixpkgs.nixlore.dev>
 In-Reply-To: <266794@nixpkgs.nixlore.dev>
 References: <266794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266794/commits/743bbdec1f050425c5cf68d516e9c420073fac0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266794/commits/3dff06ecf6abdcdbdb419fb24502cf98637e0dc8
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/hwchase17/langchain/compare/refs/tags/v0.0.325...v0.0.334
-
-Changelog: https://github.com/hwchase17/langchain/releases/tag/v0.0.334
 ---
- pkgs/development/python-modules/langchain/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../development/python-modules/langchain/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/langchain/default.nix b/pkgs/development/python-modules/langchain/default.nix
-index e14f008d0cb7..cc3e6297f366 100644
+index cc3e6297f366..c2fabc40c03a 100644
 --- a/pkgs/development/python-modules/langchain/default.nix
 +++ b/pkgs/development/python-modules/langchain/default.nix
-@@ -78,6 +78,7 @@
+@@ -42,7 +42,6 @@
+ , librosa
+ , lxml
+ , manifest-ml
+-, markdownify
+ , neo4j
+ , networkx
+ , nlpcloud
+@@ -76,7 +75,6 @@
+ , pytest-asyncio
+ , pytest-mock
  , pytest-socket
- , pytest-vcr
+-, pytest-vcr
  , pytestCheckHook
-+, requests-mock
+ , requests-mock
  , responses
- , syrupy
- , toml
-@@ -85,7 +86,7 @@
+@@ -254,22 +252,22 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "langchain";
--  version = "0.0.325";
-+  version = "0.0.334";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -94,7 +95,7 @@ buildPythonPackage rec {
-     owner = "hwchase17";
-     repo = "langchain";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-/bk4RafDDL4nozyFOiikyU4auBSftej21m5/FnEtDog=";
-+    hash = "sha256-mXPqc8wF9DhEtITm8h5R9kHBcMJ7AEK4kL5Z7V2p8NE=";
-   };
- 
-   sourceRoot = "${src.name}/libs/langchain";
-@@ -260,6 +261,7 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     freezegun
+-    markdownify
++    lark
+     pandas
+     pytest-asyncio
+     pytest-mock
      pytest-socket
-     pytest-vcr
+-    pytest-vcr
      pytestCheckHook
-+    requests-mock
+     requests-mock
      responses
      syrupy
      toml
+-  ] ++ passthru.optional-dependencies.all;
++  ];
+ 
+   pytestFlagsArray = [
+     # integration_tests have many network, db access and require `OPENAI_API_KEY`, etc.
+     "tests/unit_tests"
++    "--only-core"
+   ];
+ 
+   disabledTests = [
+@@ -281,6 +279,10 @@ buildPythonPackage rec {
+     "test_socket_disabled"
+   ];
+ 
++  pythonImportsCheck = [
++    "langchain"
++  ];
++
+   meta = with lib; {
+     description = "Building applications with LLMs through composability";
+     homepage = "https://github.com/hwchase17/langchain";

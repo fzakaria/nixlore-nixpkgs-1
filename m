@@ -1,15 +1,23 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.84.0 -> 1.84.1
-Date: Sat, 11 Nov 2023 11:22:27 +0000
-Message-ID: <265969.closed.1699701747@nixpkgs.nixlore.dev>
-In-Reply-To: <265969@nixpkgs.nixlore.dev>
-References: <265969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: run patchShebangs on the configure script when it's a file
+Date: Sat, 11 Nov 2023 12:25:47 +0000
+Message-ID: <265738.r1726053325@nixpkgs.nixlore.dev>
+In-Reply-To: <265738@nixpkgs.nixlore.dev>
+References: <265738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265969
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265738#pullrequestreview-1726053325
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+I agree with @trofi that
+
+> `if [ -z "${dontPatchConfigure:-}" ]; then`
+
+is a good idea.  Adding it now means the first person who finds a need for it won't have to cause a mass-rebuild.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

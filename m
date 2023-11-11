@@ -1,26 +1,17 @@
-From: "ProggerX" <ProggerX@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: yaamp
-Date: Sat, 11 Nov 2023 20:44:35 +0000
-Message-ID: <266908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolibarr: 18.0.2 -> 18.0.3
+Date: Sat, 11 Nov 2023 20:47:10 +0000
+Message-ID: <266717.r1726124404@nixpkgs.nixlore.dev>
+In-Reply-To: <266717@nixpkgs.nixlore.dev>
+References: <266717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266908
-X-GitHub-Login: ProggerX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266717#pullrequestreview-1726124404
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-Yaamp is WinAMP with Yandex music integrated.
-It supports skins just like original WinAMP.
-
-**Metadata**
-
-* homepage URL: https://yaamp.ru
-* source URL: https://github.com/umnik1/yaamp
-* license: mit
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/266908
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>

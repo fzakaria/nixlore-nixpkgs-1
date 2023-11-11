@@ -1,17 +1,17 @@
-From: "malt3" <malt3@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: use bash with fallback $PATH consisting of basic shell utils
-Date: Sat, 11 Nov 2023 12:07:43 +0000
-Message-ID: <265041.c1806799494@nixpkgs.nixlore.dev>
-In-Reply-To: <265041@nixpkgs.nixlore.dev>
-References: <265041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.urllib3: 2.0.6 -> 2.0.7
+Date: Sat, 11 Nov 2023 16:13:10 +0000
+Message-ID: <264917.c1806854975@nixpkgs.nixlore.dev>
+In-Reply-To: <264917@nixpkgs.nixlore.dev>
+References: <264917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265041#issuecomment-1806799494
-X-GitHub-Login: malt3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264917#issuecomment-1806854975
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> bazel-build-jaxlib> src/main/tools/process-wrapper-legacy.cc:80: "execvp(/nix/store/j2l90z41r5c85zpfbj91dsxycm6mm8s9-bash/bin/bash, ...)": No such file or directory
+> Hmm tests fail for me on nixos x86_64:
 
-I'm pretty sure this is my `bashWithDefaultShellUtils`. I forgot properly add it as a buildInput of Bazel so it wasn't guaranteed to be available at runtime when `bazel` is used to build other derivations.
+Yeah, I just made them reachable via `passthru.tests`. I'm not sure what is going on there, but since we weren't running them for years...

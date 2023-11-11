@@ -1,26 +1,15 @@
-From: "JakeMartinezz" <JakeMartinezz@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Triggercmd
-Date: Sat, 11 Nov 2023 14:03:32 +0000
-Message-ID: <266862@nixpkgs.nixlore.dev>
+Subject: Re: `python3Packages.jaxlib` build failure on x86_64-linux as of `02f05fce`
+Date: Sat, 11 Nov 2023 14:04:29 +0000
+Message-ID: <266755.c1806825735@nixpkgs.nixlore.dev>
+In-Reply-To: <266755@nixpkgs.nixlore.dev>
+References: <266755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266862
-X-GitHub-Login: JakeMartinezz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266755#issuecomment-1806825735
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**TRIGGERcmd is a cloud service that allows you to securely and remotely run commands on your computers.
-
-Your commands could install updates, open your garage, run a script, or anything else you decide.
-**
-
-Triggercmd Allows to execute command and scripts on linux using Amazon Alexa
-
-* homepage URL: https://www.triggercmd.com/en/
-* source URL: https://www.triggercmd.com/en/
-* license: did not found
-* platforms: linux, windows and mac
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/266862
+I guess it is fixed now. https://github.com/NixOS/nixpkgs/pull/265041

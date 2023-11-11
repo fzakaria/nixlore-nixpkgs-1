@@ -1,42 +1,79 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.jupyterlab_launcher: remove
-Date: Sat, 11 Nov 2023 08:17:34 +0000
-Message-ID: <266803@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.jupyterlab_launcher: remove
+Date: Sat, 11 Nov 2023 08:17:35 +0000
+Message-ID: <266803.patch.269aaa466f3f@nixpkgs.nixlore.dev>
+In-Reply-To: <266803@nixpkgs.nixlore.dev>
+References: <266803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266803/commits/269aaa466f3fc9f11a20bc0e64ae8c72927a1531
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 removed as it's abandoned for over 5 years and broken
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266803
-base-commit: d40361134a407a930e383d7474aca84351b30703
+ .../jupyterlab_launcher/default.nix           | 26 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 28 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/jupyterlab_launcher/default.nix
+
+diff --git a/pkgs/development/python-modules/jupyterlab_launcher/default.nix b/pkgs/development/python-modules/jupyterlab_launcher/default.nix
+deleted file mode 100644
+index 15b53f523b57..000000000000
+--- a/pkgs/development/python-modules/jupyterlab_launcher/default.nix
++++ /dev/null
+@@ -1,26 +0,0 @@
+-{ lib, buildPythonPackage, fetchPypi, jsonschema, notebook, pythonOlder }:
+-buildPythonPackage rec {
+-  pname = "jupyterlab_launcher";
+-  version = "0.13.1";
+-  disabled = pythonOlder "3.5";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "f880eada0b8b1f524d5951dc6fcae0d13b169897fc8a247d75fb5beadd69c5f0";
+-  };
+-
+-  propagatedBuildInputs = [
+-    jsonschema
+-    notebook
+-  ];
+-
+-  # depends on requests and a bunch of other libraries
+-  doCheck = false;
+-
+-  meta = with lib; {
+-    description = "This package is used to launch an application built using JupyterLab";
+-    license = with licenses; [ bsd3 ];
+-    homepage = "https://jupyter.org/";
+-    maintainers = with maintainers; [ zimbatm ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 4f843ef4a891..650abfa72b1e 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -212,6 +212,7 @@ mapAliases ({
+   jupyter_core = jupyter-core; # added 2023-01-05
+   jupyter_server = jupyter-server; # added 2023-01-05
+   jupyter-server-ydoc = jupyter-collaboration; # added 2023-07-18
++  jupyterlab_launcher = throw "jupyterlab_launcher has been removed as it's abandoned for over 5 years and broken"; # added 2023-11-11
+   Kajiki = kajiki; # added 2023-02-19
+   Keras = keras; # added 2021-11-25
+   ldap = python-ldap; # added 2022-09-16
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ecbb5b97bcb0..0056c6646ab1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5823,8 +5823,6 @@ self: super: with self; {
+ 
+   jupyterlab-git = callPackage ../development/python-modules/jupyterlab-git { };
+ 
+-  jupyterlab_launcher = callPackage ../development/python-modules/jupyterlab_launcher { };
+-
+   jupyterlab-pygments = callPackage ../development/python-modules/jupyterlab-pygments { };
+ 
+   jupyterlab_server = callPackage ../development/python-modules/jupyterlab_server { };

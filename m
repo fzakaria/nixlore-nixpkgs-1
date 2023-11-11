@@ -1,33 +1,45 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/mediawiki: drop sqlite variant
-Date: Sat, 11 Nov 2023 14:39:25 +0000
-Message-ID: <266867.patch.a9db1b86de98@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/mediawiki: quote shell flags passed to installer
+Date: Sat, 11 Nov 2023 14:39:26 +0000
+Message-ID: <266867.patch.642c91cfce69@nixpkgs.nixlore.dev>
 In-Reply-To: <266867@nixpkgs.nixlore.dev>
 References: <266867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266867/commits/a9db1b86de98c1ae9f5e1dc6fc49ccad7b48e0ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266867/commits/642c91cfce69f787c71c5c7c7ac8ad763e958b2f
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably no one ever tested this, mediawiki tries to create the database inside the read-only
-package. There might be a proper fix but for now it's better to not advertise unsupported options.
 ---
- nixos/modules/services/web-apps/mediawiki.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/services/web-apps/mediawiki.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/nixos/modules/services/web-apps/mediawiki.nix b/nixos/modules/services/web-apps/mediawiki.nix
-index 8b494b7c1208..716e94feed8d 100644
+index 716e94feed8d..924a01e3dfa6 100644
 --- a/nixos/modules/services/web-apps/mediawiki.nix
 +++ b/nixos/modules/services/web-apps/mediawiki.nix
-@@ -310,7 +310,7 @@ in
+@@ -611,15 +611,15 @@ in
+         ${pkgs.php}/bin/php ${pkg}/share/mediawiki/maintenance/install.php \
+           --confpath /tmp \
+           --scriptpath / \
+-          --dbserver "${dbAddr}" \
++          --dbserver ${lib.escapeShellArg dbAddr} \
+           --dbport ${toString cfg.database.port} \
+-          --dbname ${cfg.database.name} \
+-          ${optionalString (cfg.database.tablePrefix != null) "--dbprefix ${cfg.database.tablePrefix}"} \
+-          --dbuser ${cfg.database.user} \
+-          ${optionalString (cfg.database.passwordFile != null) "--dbpassfile ${cfg.database.passwordFile}"} \
+-          --passfile ${cfg.passwordFile} \
++          --dbname ${lib.escapeShellArg cfg.database.name} \
++          ${optionalString (cfg.database.tablePrefix != null) "--dbprefix ${lib.escapeShellArg cfg.database.tablePrefix}"} \
++          --dbuser ${lib.escapeShellArg cfg.database.user} \
++          ${optionalString (cfg.database.passwordFile != null) "--dbpassfile ${lib.escapeShellArg cfg.database.passwordFile}"} \
++          --passfile ${lib.escapeShellArg cfg.passwordFile} \
+           --dbtype ${cfg.database.type} \
+-          ${cfg.name} \
++          ${lib.escapeShellArg cfg.name} \
+           admin
  
-       database = {
-         type = mkOption {
--          type = types.enum [ "mysql" "postgres" "sqlite" "mssql" "oracle" ];
-+          type = types.enum [ "mysql" "postgres" "mssql" "oracle" ];
-           default = "mysql";
-           description = lib.mdDoc "Database engine to use. MySQL/MariaDB is the database of choice by MediaWiki developers.";
-         };
+         ${pkgs.php}/bin/php ${pkg}/share/mediawiki/maintenance/update.php --conf ${mediawikiConfig} --quick

@@ -1,20 +1,29 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ggshield: 1.20.0 -> 1.21.0
-Date: Sat, 11 Nov 2023 10:03:27 +0000
-Message-ID: <266819.c1806771211@nixpkgs.nixlore.dev>
-In-Reply-To: <266819@nixpkgs.nixlore.dev>
-References: <266819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.holidays: 0.35 -> 0.36
+Date: Sat, 11 Nov 2023 10:03:34 +0000
+Message-ID: <266820.c1806771230@nixpkgs.nixlore.dev>
+In-Reply-To: <266820@nixpkgs.nixlore.dev>
+References: <266820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266819#issuecomment-1806771211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266820#issuecomment-1806771230
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 266819` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 266820` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built:
+  11 packages built:
 
-- ggshield
-- ggshield.dist
+- calcure
+- calcure.dist
+- home-assistant-component-tests.workday
+- python310Packages.holidays
+- python310Packages.holidays.dist
+- python310Packages.prophet
+- python310Packages.prophet.dist
+- python311Packages.holidays
+- python311Packages.holidays.dist
+- python311Packages.prophet
+- python311Packages.prophet.dist

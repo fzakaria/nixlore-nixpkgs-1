@@ -1,43 +1,25 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] timescaledb-tune: 0.14.4 -> 0.15.0
-Date: Sat, 11 Nov 2023 22:03:35 +0000
-Message-ID: <266919.patch.92186ddefbe1@nixpkgs.nixlore.dev>
-In-Reply-To: <266919@nixpkgs.nixlore.dev>
-References: <266919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-modules/generic-builder.nix: set NIX_LDFLAGS at the top level
+Date: Sat, 11 Nov 2023 22:06:15 +0000
+Message-ID: <266878.rc1390292626@nixpkgs.nixlore.dev>
+In-Reply-To: <266878.rc1390256966@nixpkgs.nixlore.dev>
+References: <266878@nixpkgs.nixlore.dev> <266878.rc1390256966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266919/commits/92186ddefbe1d1b7362f6faa5817bbe1e85ea19d
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266878#discussion_r1390292626
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/timescale/timescaledb-tune/compare/v0.14.4...v0.15.0
----
- .../development/tools/database/timescaledb-tune/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+> @@ -816,7 +816,14 @@ stdenv.mkDerivation ({
+>  # Works around https://github.com/NixOS/nixpkgs/issues/166205.
+>  # This can be dropped once a fix has been committed to cc-wrapper.
+>  // lib.optionalAttrs (stdenv.cc.isClang && stdenv.cc.libcxx != null) {
+> -  env.NIX_LDFLAGS = "-l${stdenv.cc.libcxx.cxxabi.libName}";
+> +  env = (
+> +    let
+> +      args_env = args.env or { };
 
-diff --git a/pkgs/development/tools/database/timescaledb-tune/default.nix b/pkgs/development/tools/database/timescaledb-tune/default.nix
-index 0236a5f51f3d..38bbd1cb157f 100644
---- a/pkgs/development/tools/database/timescaledb-tune/default.nix
-+++ b/pkgs/development/tools/database/timescaledb-tune/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "timescaledb-tune";
--  version = "0.14.4";
-+  version = "0.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "timescale";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-lCbxGW6+/r5AnsSXvrE7jYL1ZywcTlb4RK3MurL1JWg=";
-+    sha256 = "sha256-YgG8yuHnJrhrqJHNUkMjJvKNzEQ3ClY9OQzt+ET4LEk=";
-   };
- 
--  vendorHash = "sha256-yXWeINubvfZ2S+3gVFsrzeVO3XXIiZ14qfK+9Bj3SV4=";
-+  vendorHash = "sha256-8Q+KMYu1yiHEYS035NmCvxSgIS/+oRhhcZa6SwmvGgk=";
- 
-   ldflags = [ "-s" "-w" ];
- 
+I guess we can just leave it as is on `staging-next`, the change I'd like would mean a mass rebuild I think.

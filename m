@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlab: 5.10.1 -> 5.11.0
-Date: Sat, 11 Nov 2023 17:29:47 +0000
-Message-ID: <265719.merged.1699723787@nixpkgs.nixlore.dev>
-In-Reply-To: <265719@nixpkgs.nixlore.dev>
-References: <265719@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_iterm2:_3.4.21_=E2=86=92_3.4.22?=
+Date: Sat, 11 Nov 2023 19:43:31 +0000
+Message-ID: <265697.c1806901504@nixpkgs.nixlore.dev>
+In-Reply-To: <265697@nixpkgs.nixlore.dev>
+References: <265697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265719
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265697#issuecomment-1806901504
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 529e5c2d9d0b655c84f011bffbc4810b19a5d571.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/2909

@@ -1,15 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quartus-prime-lite: expose all modelsim programs
-Date: Fri, 10 Nov 2023 23:32:30 +0000
-Message-ID: <265921.c1806560346@nixpkgs.nixlore.dev>
-In-Reply-To: <265921@nixpkgs.nixlore.dev>
-References: <265921@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_dorion:_5.0.1_=E2=86=92_6.7.1;_dorion:_build_fr?= =?utf-8?q?om_source?=
+Date: Sat, 11 Nov 2023 00:11:50 +0000
+Message-ID: <265771.rc1390052617@nixpkgs.nixlore.dev>
+In-Reply-To: <265771.rc1388766233@nixpkgs.nixlore.dev>
+References: <265771@nixpkgs.nixlore.dev> <265771.rc1388766233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265921#issuecomment-1806560346
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265771#discussion_r1390052617
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merging in 2 days, unless there are objections.
+> diff --git a/pkgs/by-name/do/dorion/package.nix b/pkgs/by-name/do/dorion/package.nix
+> @@ -1,65 +1,176 @@
+> [...]
+>  
+> -  unpackCmd = ''
+> -    dpkg -X $curSrc .
+> -  '';
+> +  shelter = fetchurl {
+> +    url = "https://raw.githubusercontent.com/uwu/shelter-builds/ea1db7b8780b56b9dabf65a0ea7bd87a0265907e/shelter.js";
+> +    hash = "sha256-pH+zc7ck6rP3F3UQZHTtORYYvEH6HAbI2bJYcKaCFUU=";
+> +  };
+
+Added the license

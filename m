@@ -1,15 +1,19 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] signal-export: init at 1.6.1
-Date: Sat, 11 Nov 2023 12:53:45 +0000
-Message-ID: <266722.merged.1699707225@nixpkgs.nixlore.dev>
-In-Reply-To: <266722@nixpkgs.nixlore.dev>
-References: <266722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sketchybar: 2.18.0 -> 2.19.1
+Date: Sat, 11 Nov 2023 13:10:54 +0000
+Message-ID: <266760.c1806813645@nixpkgs.nixlore.dev>
+In-Reply-To: <266760@nixpkgs.nixlore.dev>
+References: <266760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266722
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266760#issuecomment-1806813645
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47127ce66e7f7c7dff3541fdd1bd7f80a339af5e.
+> Diff looks good to me. [FelixKratz/SketchyBar@v2.18.0...v2.19.1](https://github.com/FelixKratz/SketchyBar/compare/v2.18.0...v2.19.1)
+> 
+> It would be nice to review it if you could attach a diff or changelog.
+
+Sounds good, will do in future.

@@ -1,47 +1,57 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "Martino Fontana" <tinozzo123@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] winePackages.{unstable,staging}: 8.17 -> 8.20
-Date: Sat, 11 Nov 2023 19:31:03 +0000
-Message-ID: <266899@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] winePackages.{unstable,staging}: 8.17 -> 8.20
+Date: Sat, 11 Nov 2023 19:31:04 +0000
+Message-ID: <266899.patch.43b435183532@nixpkgs.nixlore.dev>
+In-Reply-To: <266899@nixpkgs.nixlore.dev>
+References: <266899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266899/commits/43b4351835324b7d47638ee292147293908dc242
 X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://www.winehq.org/announce/8.18
-https://www.winehq.org/announce/8.19
-https://www.winehq.org/announce/8.20
-
-Closes #263014.
-Closes #263016.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266899
-base-commit: 821f7cf825b3190e5550f3444acdf495f6dc4f8d
+ pkgs/applications/emulators/wine/sources.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/emulators/wine/sources.nix b/pkgs/applications/emulators/wine/sources.nix
+index 813d032bf964..885e7520e499 100644
+--- a/pkgs/applications/emulators/wine/sources.nix
++++ b/pkgs/applications/emulators/wine/sources.nix
+@@ -69,9 +69,9 @@ in rec {
+ 
+   unstable = fetchurl rec {
+     # NOTE: Don't forget to change the hash for staging as well.
+-    version = "8.17";
++    version = "8.20";
+     url = "https://dl.winehq.org/wine/source/8.x/wine-${version}.tar.xz";
+-    hash = "sha256-8BeFvTFix05l3rE6oK3XEeN8SERUcZvt0OjCsaNGm34=";
++    hash = "sha256-SNa3a9ZDBaICBX+8GdkiwfSWJfbRqYJZJ8ChhXJzmYI=";
+     inherit (stable) patches;
+ 
+     ## see http://wiki.winehq.org/Gecko
+@@ -88,9 +88,9 @@ in rec {
+ 
+     ## see http://wiki.winehq.org/Mono
+     mono = fetchurl rec {
+-      version = "8.0.0";
++      version = "8.1.0";
+       url = "https://dl.winehq.org/wine/wine-mono/${version}/wine-mono-${version}-x86.msi";
+-      hash = "sha256-dbP0XcodyJhX/p6TLaeHEPZMxtSe8asMcjoXcIW0cRs=";
++      hash = "sha256-DtPsUzrvebLzEhVZMc97EIAAmsDFtMK8/rZ4rJSOCBA=";
+     };
+ 
+     updateScript = writeShellScript "update-wine-unstable" ''
+@@ -116,8 +116,8 @@ in rec {
+ 
+   staging = fetchFromGitHub rec {
+     # https://github.com/wine-staging/wine-staging/releases
+-    version = "8.17.1";
+-    hash = "sha256-h36NDFYsI0y8TG41IH10IdF4QEuBkBewQ3knZ9iwDpg=";
++    inherit (unstable) version;
++    hash = "sha256-CiWTXjUR1+GY+MO7djHfVUH71zSo3lpH9IaqS5zCeJ8=";
+     owner = "wine-staging";
+     repo = "wine-staging";
+     rev = "v${version}";

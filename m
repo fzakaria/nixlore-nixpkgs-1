@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.sphinxcontrib-plantuml: 0.26 -> 0.27
-Date: Sat, 11 Nov 2023 21:02:26 +0000
-Message-ID: <266910.patch.21e07e5c77a8@nixpkgs.nixlore.dev>
-In-Reply-To: <266910@nixpkgs.nixlore.dev>
-References: <266910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eslint_d: 12.2.1 -> 13.0.0
+Date: Sat, 11 Nov 2023 21:05:11 +0000
+Message-ID: <266909.c1806917043@nixpkgs.nixlore.dev>
+In-Reply-To: <266909@nixpkgs.nixlore.dev>
+References: <266909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266910/commits/21e07e5c77a826306f290e0a81ac28430a7c75f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266909#issuecomment-1806917043
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/sphinxcontrib-plantuml/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 266909` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/sphinxcontrib-plantuml/default.nix b/pkgs/development/python-modules/sphinxcontrib-plantuml/default.nix
-index cfdfd6de623b..aabc1c49d0c2 100644
---- a/pkgs/development/python-modules/sphinxcontrib-plantuml/default.nix
-+++ b/pkgs/development/python-modules/sphinxcontrib-plantuml/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "sphinxcontrib-plantuml";
--  version = "0.26";
-+  version = "0.27";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-rbM5fVywYTYyzT2teJQ4FCK6wkRkw5PLBQQE3WcSsac=";
-+    hash = "sha256-iXV3ju2cFCpC7NxOzYMTLewGkMA1yueIwSN1Dq1SZwM=";
-   };
- 
-   propagatedBuildInputs = [
+  1 package built:
+
+- eslint_d

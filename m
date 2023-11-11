@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python310Packages.pymetno: 0.11.0 -> 0.12.0
-Date: Sat, 11 Nov 2023 01:58:23 +0000
-Message-ID: <266762.patch.3bbf4790b220@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python311Packages.pymetno: add changelog to meta
+Date: Sat, 11 Nov 2023 01:58:24 +0000
+Message-ID: <266762.patch.839ef09e3add@nixpkgs.nixlore.dev>
 In-Reply-To: <266762@nixpkgs.nixlore.dev>
 References: <266762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266762/commits/3bbf4790b220f42a1ddf0f681c6d703a070ea3b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266762/commits/839ef09e3add5df1da8485844b83074618fa6a60
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pymetno/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pymetno/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/pymetno/default.nix b/pkgs/development/python-modules/pymetno/default.nix
-index cab8e0040148..596d74f7df6d 100644
+index 596d74f7df6d..1decdbd25a85 100644
 --- a/pkgs/development/python-modules/pymetno/default.nix
 +++ b/pkgs/development/python-modules/pymetno/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "pymetno";
--  version = "0.11.0";
-+  version = "0.12.0";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "Danielhiversen";
-     repo = "PyMetno";
-     rev = "refs/tags/${version}";
--    hash = "sha256-NikfHQwVviCKWGfY1atirFVaqWQHfXg8WAgZIDnGn4Q=";
-+    hash = "sha256-wRSUIaonjjucLM+A4GsF9Lrq2vZYCquEvblbmjKYpQE=";
+@@ -36,6 +36,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "A library to communicate with the met.no API";
+     homepage = "https://github.com/Danielhiversen/pyMetno/";
++    changelog = "https://github.com/Danielhiversen/pyMetno/releases/tag/${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ flyfloh ];
    };
- 
-   propagatedBuildInputs = [

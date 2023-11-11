@@ -1,28 +1,15 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentelemetry-cpp: init at 1.13.0
-Date: Sat, 11 Nov 2023 15:56:13 +0000
-Message-ID: <262139.r1726080926@nixpkgs.nixlore.dev>
-In-Reply-To: <262139@nixpkgs.nixlore.dev>
-References: <262139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove skeidel
+Date: Sat, 11 Nov 2023 19:28:45 +0000
+Message-ID: <262310.merged.1699730925@nixpkgs.nixlore.dev>
+In-Reply-To: <262310@nixpkgs.nixlore.dev>
+References: <262310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262139#pullrequestreview-1726080926
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262310
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM.
-
-Result of `nixpkgs-review pr 262139` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- opentelemetry-cpp
-- opentelemetry-cpp.dev
-
-Edit: it may even be nice to backport it onto 23.11.
-
-Reviewed-by: panicgh <panicgh@users.noreply.github.com>
+Merged into master as db7401360a30a65a6afe38828404d630908f9611.

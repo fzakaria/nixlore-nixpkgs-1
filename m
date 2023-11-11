@@ -1,15 +1,16 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ShalokShalom" <ShalokShalom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlint: update pg_query to 4.2.3; fix build
-Date: Sat, 11 Nov 2023 09:40:52 +0000
-Message-ID: <266597.c1806766033@nixpkgs.nixlore.dev>
-In-Reply-To: <266597@nixpkgs.nixlore.dev>
-References: <266597@nixpkgs.nixlore.dev>
+Subject: Re: alsa-tools missing dependency (fuser)
+Date: Sat, 11 Nov 2023 09:41:17 +0000
+Message-ID: <266824.c1806766104@nixpkgs.nixlore.dev>
+In-Reply-To: <266824@nixpkgs.nixlore.dev>
+References: <266824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266597#issuecomment-1806766033
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266824#issuecomment-1806766104
+X-GitHub-Login: ShalokShalom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cool -- seem like i should close this PR then.
+Note: fuser is part of psmisc and installing it solved this issue. 
+Please add **psmisc** to alsa-tools as dependency.

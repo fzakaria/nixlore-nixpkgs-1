@@ -1,30 +1,44 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "comex" <comex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.social-auth-core: add cahngelog to meta
-Date: Sat, 11 Nov 2023 20:12:55 +0000
-Message-ID: <266906.patch.e3997ff79957@nixpkgs.nixlore.dev>
-In-Reply-To: <266906@nixpkgs.nixlore.dev>
-References: <266906@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libass: enable CoreText backend on darwin
+Date: Sat, 11 Nov 2023 20:13:12 +0000
+Message-ID: <266907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266906/commits/e3997ff7995701532e70886c3bd84c7c353c9258
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266907
+X-GitHub-Login: comex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/social-auth-core/default.nix | 1 +
- 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/social-auth-core/default.nix b/pkgs/development/python-modules/social-auth-core/default.nix
-index 68e9ffccbd40..d81101ac9a9d 100644
---- a/pkgs/development/python-modules/social-auth-core/default.nix
-+++ b/pkgs/development/python-modules/social-auth-core/default.nix
-@@ -75,6 +75,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Module for social authentication/registration mechanisms";
-     homepage = "https://github.com/python-social-auth/social-core";
-+    changelog = "https://github.com/python-social-auth/social-core/blob/${version}/CHANGELOG.md";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ n0emis ];
-   };
+## Description of changes
+
+libass has multiple font rendering backends which are autodetected by the configure script.  On macOS, there is a CoreText backend, but it was disabled in Nix's build because the relevant native frameworks weren't visible to the configure script.  Fix that.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+   - (libass itself has no binary files but I tested basic functionality of mpv subtitle rendering using libass)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266907
+base-commit: 12fe8f044b104617281b24c1029c0fb5994d179e

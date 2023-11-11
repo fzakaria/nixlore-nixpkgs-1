@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildkite-agent: 3.55.0 -> 3.59.0
-Date: Sat, 11 Nov 2023 03:07:30 +0000
-Message-ID: <266409.merged.1699672050@nixpkgs.nixlore.dev>
-In-Reply-To: <266409@nixpkgs.nixlore.dev>
-References: <266409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binance: remove
+Date: Sat, 11 Nov 2023 04:39:49 +0000
+Message-ID: <266507.merged.1699677589@nixpkgs.nixlore.dev>
+In-Reply-To: <266507@nixpkgs.nixlore.dev>
+References: <266507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266409
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266507
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba9eba5aaac2251bfe787913f1242ec6eeabfeee.
+Merged into master as 78d4812ec70db0e4471d28a1e2e7ea47635030a1.

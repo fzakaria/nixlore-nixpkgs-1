@@ -1,27 +1,27 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-modules/generic-builder.nix: work around libc++abi issue
-Date: Sat, 11 Nov 2023 16:00:18 +0000
-Message-ID: <266172.rc1390246648@nixpkgs.nixlore.dev>
-In-Reply-To: <266172.rc1390231325@nixpkgs.nixlore.dev>
-References: <266172@nixpkgs.nixlore.dev> <266172.rc1390231325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] graphene-hardened-malloc: migrate to by-name, build light variant
+Date: Sat, 11 Nov 2023 16:09:26 +0000
+Message-ID: <266540.rc1390247746@nixpkgs.nixlore.dev>
+In-Reply-To: <266540.patch.b1e8c3bdeaa2@nixpkgs.nixlore.dev>
+References: <266540@nixpkgs.nixlore.dev> <266540.patch.b1e8c3bdeaa2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266172#discussion_r1390246648
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266540#discussion_r1390247746
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-> @@ -811,5 +811,12 @@ stdenv.mkDerivation ({
-> [...]
->  // optionalAttrs (postPhases != [])              { inherit postPhases; }
->  // optionalAttrs (stdenv.buildPlatform.libc == "glibc"){ LOCALE_ARCHIVE = "${glibcLocales}/lib/locale/locale-archive"; }
+> diff --git a/pkgs/by-name/gr/graphene-hardened-malloc/package.nix b/pkgs/by-name/gr/graphene-hardened-malloc/package.nix
+> @@ -23,9 +23,17 @@ stdenv.mkDerivation (finalAttrs: {
+>    # these tests cover use as a build-time-linked library
+>    checkTarget = "test";
+>  
+> +  buildPhase = ''
+> +    runHook preBuild
 > +
-> +# Ensure libc++abi is linked even when clang is invoked as just `clang` or `cc`.
-> +# Works around https://github.com/NixOS/nixpkgs/issues/166205.
-> +# This can be dropped once a fix has been committed to cc-wrapper.
-> +// lib.optionalAttrs (stdenv.cc.isClang && stdenv.cc.libcxx != null) {
-> +  env.NIX_LDFLAGS = "-l${stdenv.cc.libcxx.cxxabi.libName}";
+> +    for VARIANT in default light; do make VARIANT=$VARIANT; done
 
-I opened #266878 to preserve `env` since this got merged before I could push the update.
+```suggestion
+    for VARIANT in default light; do make $makeFlags ''${enableParallelBuilding:+-j$NIX_BUILD_CORES} VARIANT=$VARIANT; done
+```

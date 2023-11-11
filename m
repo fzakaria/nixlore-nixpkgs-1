@@ -1,43 +1,42 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] vimPlugins.coq_nvim: update python dependencies
-Date: Sat, 11 Nov 2023 13:40:30 +0000
-Message-ID: <266859@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python311Packages.std2: unstable-2023-07-09 -> unstable-2023-10-07
+Date: Sat, 11 Nov 2023 13:40:31 +0000
+Message-ID: <266859.patch.c630cf648470@nixpkgs.nixlore.dev>
+In-Reply-To: <266859@nixpkgs.nixlore.dev>
+References: <266859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266859/commits/c630cf6484706140fba0b3d7323dc7d9c3685e7c
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Update the python dependencies of `coq_nvim`.
-- Adapt the patch applied to `coq_nvim` source to the version currently packaged in nixpkgs.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266859
-base-commit: 75fbff257673aaed7dce7b8b8fad77eb536cb5c4
+ pkgs/development/python-modules/std2/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/std2/default.nix b/pkgs/development/python-modules/std2/default.nix
+index 2b51f9caaec6..8e117b10e775 100644
+--- a/pkgs/development/python-modules/std2/default.nix
++++ b/pkgs/development/python-modules/std2/default.nix
+@@ -6,15 +6,14 @@
+ 
+ buildPythonPackage {
+   pname = "std2";
+-  version = "unstable-2023-07-09";
+-
+-  format = "pyproject";
++  version = "unstable-2023-10-07";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "ms-jpq";
+     repo = "std2";
+-    rev = "2d5594b40585ecae60ce5175bee68cc8b3085ee6";
+-    hash = "sha256-phGIWow7PGOtS1Pre1Gz0Xg6izGp6BiUTmze5jI/BwY=";
++    rev = "6332e559ee51c3a7c956804afdd7e1cc6ad47965";
++    hash = "sha256-huN7P/Ws6anrFXDG7L5xxMenS25BHquV9cMi1s7WFJ4=";
+   };
+ 
+   nativeBuildInputs = [ setuptools ];

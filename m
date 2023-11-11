@@ -1,15 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ctranslate2: 3.20.0 -> 3.21.0
-Date: Sat, 11 Nov 2023 12:02:14 +0000
-Message-ID: <266731.merged.1699704134@nixpkgs.nixlore.dev>
-In-Reply-To: <266731@nixpkgs.nixlore.dev>
-References: <266731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plausible, nixos/plausible: Add `listenAddress` option
+Date: Sat, 11 Nov 2023 12:04:33 +0000
+Message-ID: <266702.rc1390214748@nixpkgs.nixlore.dev>
+In-Reply-To: <266702.rc1389720125@nixpkgs.nixlore.dev>
+References: <266702@nixpkgs.nixlore.dev> <266702.rc1389720125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266731
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266702#discussion_r1390214748
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as adf69b28be15bf86d7bb43de6d6c7b82ec6c1cd2.
+> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+> @@ -317,6 +317,8 @@
+>  
+>  - Package `pash` was removed due to being archived upstream. Use `powershell` as an alternative.
+>  
+> +- The option `services.plausible.releaseCookiePath` has been removed: Plausible does not use any distributed Erlang features, and does not plan to (see [discussion](https://github.com/NixOS/nixpkgs/pull/130297#issuecomment-1805851333)), so NixOS now disable them, and the Erlang cookie becomes unnecessary. You may delete the file that `releaseCookiePath` was set to.
+
+Thanks, fixed!

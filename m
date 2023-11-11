@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-language-server: Add toplevel jobs for all ghc versions
-Date: Sat, 11 Nov 2023 11:26:09 +0000
-Message-ID: <266682.c1806789928@nixpkgs.nixlore.dev>
-In-Reply-To: <266682@nixpkgs.nixlore.dev>
-References: <266682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sqlint: 0.2.1 -> 0.3.0
+Date: Sat, 11 Nov 2023 11:26:34 +0000
+Message-ID: <266835.c1806790006@nixpkgs.nixlore.dev>
+In-Reply-To: <266835@nixpkgs.nixlore.dev>
+References: <266835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266682#issuecomment-1806789928
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266835#issuecomment-1806790006
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uuuuh, this is exciting. I get to do a rebase without pinging everyone!
+I think I did it. 🤞

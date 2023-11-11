@@ -1,33 +1,53 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python311Packages.dask: disable failing tests on aarch64-darwin
-Date: Sat, 11 Nov 2023 14:05:10 +0000
-Message-ID: <266863.patch.2beca056004c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python311Packages.pillow-heif: disable hdr tests
+Date: Sat, 11 Nov 2023 14:05:11 +0000
+Message-ID: <266863.patch.630a6407b35c@nixpkgs.nixlore.dev>
 In-Reply-To: <266863@nixpkgs.nixlore.dev>
 References: <266863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266863/commits/2beca056004ca602db416a5ebe429d9b4783ff59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266863/commits/630a6407b35cb346e04997407847cca70e18ae0a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dask/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Our x265 package does not come with support for hdr10/12 for
+aarch64-linux.
 
-diff --git a/pkgs/development/python-modules/dask/default.nix b/pkgs/development/python-modules/dask/default.nix
-index fcf2e03ad596..63a13d779913 100644
---- a/pkgs/development/python-modules/dask/default.nix
-+++ b/pkgs/development/python-modules/dask/default.nix
-@@ -133,6 +133,10 @@ buildPythonPackage rec {
-     "test_auto_blocksize_csv"
-     # AttributeError: 'str' object has no attribute 'decode'
-     "test_read_dir_nometa"
-+  ] ++ lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
-+    # concurrent.futures.process.BrokenProcessPool: A process in the process pool terminated abpruptly...
-+    "test_foldby_tree_reduction"
-+    "test_to_bag"
-   ] ++ [
-     # https://github.com/dask/dask/issues/10347#issuecomment-1589683941
-     "test_concat_categorical"
+Removes `addopts`, so we get a proper test summary.
+---
+ .../python-modules/pillow-heif/default.nix          | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/pkgs/development/python-modules/pillow-heif/default.nix b/pkgs/development/python-modules/pillow-heif/default.nix
+index 198e7ff2ff38..1d0505e22ed5 100644
+--- a/pkgs/development/python-modules/pillow-heif/default.nix
++++ b/pkgs/development/python-modules/pillow-heif/default.nix
+@@ -35,6 +35,10 @@ buildPythonPackage rec {
+     hash = "sha256-GbOW29rGpLMS7AfShuO6UCzcspdHtFS7hyNKori0otI=";
+   };
+ 
++  postPatch = ''
++    sed -i '/addopts/d' pyproject.toml
++  '';
++
+   nativeBuildInputs = [
+     cmake
+     nasm
+@@ -68,6 +72,15 @@ buildPythonPackage rec {
+     # https://github.com/bigcat88/pillow_heif/issues/89
+     # not reproducible in nixpkgs
+     "test_opencv_crash"
++  ] ++ lib.optionals (stdenv.isLinux && stdenv.isAarch64) [
++    # RuntimeError: Encoder plugin generated an error: Unsupported bit depth: Bit depth not supported by x265
++    "test_open_heif_compare_non_standard_modes_data"
++    "test_open_save_disable_16bit"
++    "test_save_bgr_16bit_to_10_12_bit"
++    "test_save_bgra_16bit_to_10_12_bit"
++    "test_premultiplied_alpha"
++    "test_hdr_save"
++    "test_I_color_modes_to_10_12_bit"
+   ];
+ 
+   meta = {

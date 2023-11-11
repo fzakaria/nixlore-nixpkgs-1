@@ -1,21 +1,24 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faad2: 2.10.1 -> 2.11.0
-Date: Sat, 11 Nov 2023 20:15:55 +0000
-Message-ID: <266891.c1806907710@nixpkgs.nixlore.dev>
-In-Reply-To: <266891@nixpkgs.nixlore.dev>
-References: <266891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plausible, nixos/plausible: Add `listenAddress` option
+Date: Sat, 11 Nov 2023 20:23:24 +0000
+Message-ID: <266702.rc1390281266@nixpkgs.nixlore.dev>
+In-Reply-To: <266702.patch.65a471717c53@nixpkgs.nixlore.dev>
+References: <266702@nixpkgs.nixlore.dev> <266702.patch.65a471717c53@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266891#issuecomment-1806907710
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266702#discussion_r1390281266
+X-GitHub-Login: Tom-Hubrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs to backport a few upstream fixed to get `i686Linux.faad` to compile:
+> diff --git a/nixos/modules/services/web-apps/plausible.nix b/nixos/modules/services/web-apps/plausible.nix
+> @@ -180,7 +180,8 @@ in {
+>        enable = true;
+>      };
+>  
+> -    services.epmd.enable = true;
+> +    # See note [plausible-needs-no-erlang-distributed-features].
+> +    services.epmd.enable = false;
 
-```
-faad2> /nix/store/pldw5bd9yc7da0mjh01zd9azbfshpd2c-glibc-2.38-23-dev/include/bits/mathcalls.h:317:1: error: conflicting types for 'lrintf'; have 'long int(float)'
-faad2>   317 | __MATHDECL (long int,lrint,, (_Mdouble_ __x));
-faad2>       | ^~~~~~~~~~
-```
+The default for `services.epmd` is false, so just unsetting the option would do what we want, setting it explicitely to `false` might clash with another service using it and break some setups.

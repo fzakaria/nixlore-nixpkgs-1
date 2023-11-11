@@ -1,40 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.pygnmi: 0.8.12 -> 0.8.13
-Date: Sat, 11 Nov 2023 01:12:50 +0000
-Message-ID: <266758.patch.103d81eae303@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python310Packages.pygnmi: add changelog to meta
+Date: Sat, 11 Nov 2023 01:12:51 +0000
+Message-ID: <266758.patch.5d94872a446c@nixpkgs.nixlore.dev>
 In-Reply-To: <266758@nixpkgs.nixlore.dev>
 References: <266758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266758/commits/103d81eae303ea3f2bb9a2fed34262e5bab0c5a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266758/commits/5d94872a446caedb2f34816ace8accf94776a5cb
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pygnmi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pygnmi/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/pygnmi/default.nix b/pkgs/development/python-modules/pygnmi/default.nix
-index 312faf202bb0..6f4f7458226b 100644
+index 6f4f7458226b..831ed9993b09 100644
 --- a/pkgs/development/python-modules/pygnmi/default.nix
 +++ b/pkgs/development/python-modules/pygnmi/default.nix
-@@ -10,14 +10,14 @@
+@@ -35,11 +35,14 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
  
- buildPythonPackage rec {
-   pname = "pygnmi";
--  version = "0.8.12";
-+  version = "0.8.13";
-   format = "setuptools";
+-  pythonImportsCheck = [ "pygnmi" ];
++  pythonImportsCheck = [
++    "pygnmi"
++  ];
  
-   src = fetchFromGitHub {
-     owner = "akarneliuk";
-     repo = "pygnmi";
--    rev = "v${version}";
--    sha256 = "sha256-5dAjN/HDFKQmJIjhergBjSmHQKhBxqy/Jneh1pLCHrw=";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-NkByimHk1DoBjMMD7ywplo38VxBpp1pnClYUzhtKwY4=";
+   meta = with lib; {
+     description = "Pure Python gNMI client to manage network functions and collect telemetry";
+     homepage = "https://github.com/akarneliuk/pygnmi";
++    changelog = "https://github.com/akarneliuk/pygnmi/releases/tag/v${version}";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ ];
    };
- 
-   propagatedBuildInputs = [

@@ -1,51 +1,33 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] mpvScripts.buildLua: Infer `scriptName` from `scriptPath` over `pname`
-Date: Sat, 11 Nov 2023 23:06:50 +0000
-Message-ID: <266926.patch.9c2b07c6d70f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] mpvScripts.quality-menu: Update following change in `buildLua`
+Date: Sat, 11 Nov 2023 23:06:51 +0000
+Message-ID: <266926.patch.44828070c335@nixpkgs.nixlore.dev>
 In-Reply-To: <266926@nixpkgs.nixlore.dev>
 References: <266926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266926/commits/9c2b07c6d70f6d7cd0980e5e691483917bf467d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266926/commits/44828070c33572fc24fa37129af5542d1d63a1c6
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/mpv/scripts/buildLua.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ pkgs/applications/video/mpv/scripts/quality-menu.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/video/mpv/scripts/buildLua.nix b/pkgs/applications/video/mpv/scripts/buildLua.nix
-index f00b35254efe..769e11798a6a 100644
---- a/pkgs/applications/video/mpv/scripts/buildLua.nix
-+++ b/pkgs/applications/video/mpv/scripts/buildLua.nix
-@@ -8,10 +8,17 @@ let
- in
- lib.makeOverridable (
-   { pname
--  , scriptPath ? "${pname}.lua"
-   , extraScripts ? []
-   , ... }@args:
--
-+  let
-+    # either passthru.scriptName, inferred from scriptPath, or from pname
-+    scriptName = (args.passthru or {}).scriptName or (
-+      if args ? scriptPath
-+      then fileName args.scriptPath
-+      else "${pname}.lua"
-+    );
-+    scriptPath = args.scriptPath or "./${scriptName}";
-+  in
-   stdenvNoCC.mkDerivation (lib.attrsets.recursiveUpdate {
-     dontBuild = true;
-     preferLocalBuild = true;
-@@ -24,7 +31,7 @@ lib.makeOverridable (
-       runHook postInstall
-     '';
+diff --git a/pkgs/applications/video/mpv/scripts/quality-menu.nix b/pkgs/applications/video/mpv/scripts/quality-menu.nix
+index d0eb2ca0119b..e4d82d17ca39 100644
+--- a/pkgs/applications/video/mpv/scripts/quality-menu.nix
++++ b/pkgs/applications/video/mpv/scripts/quality-menu.nix
+@@ -15,8 +15,8 @@ buildLua rec {
+     hash = "sha256-yrcTxqpLnOI1Tq3khhflO3wzhyeTPuvKifyH5/P57Ns=";
+   };
  
--    passthru.scriptName = fileName scriptPath;
-+    passthru = { inherit scriptName; };
-     meta.platforms = lib.platforms.all;
-   } args)
- )
+-  passthru.scriptName = "quality-menu.lua";
+-  scriptPath = if oscSupport then "*.lua" else passthru.scriptName;
++  scriptPath = "quality-menu.lua";
++  extraScripts = lib.optional oscSupport "quality-menu-osc.lua";
+ 
+   meta = with lib; {
+     description = "A userscript for MPV that allows you to change youtube video quality (ytdl-format) on the fly";

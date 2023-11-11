@@ -1,48 +1,57 @@
-From: "the-furry-hubofeverything" <the-furry-hubofeverything@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: grocy: can't set all settings declaratively
-Date: Sat, 11 Nov 2023 13:16:13 +0000
-Message-ID: <266852@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] fetchPypiLegacy: init PyPi legacy API fetcher
+Date: Sat, 11 Nov 2023 13:19:09 +0000
+Message-ID: <266853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266852
-X-GitHub-Login: the-furry-hubofeverything
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266853
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Here's a list of all settings that grocy has: https://github.com/grocy/grocy/blob/master/config-dist.php
+This fetcher is to be used with PyPi mirrors exposing the "legacy" API, such as devpi.
 
-During installation, [the user is expected to copy `config-dist.php` into `data/config.php`](https://github.com/grocy/grocy#how-to-install). The NixOS module doesn't include all the settings listed in `config-dist.php`, nor does it have other defaults. [Their docker](https://github.com/grocy/grocy-docker/blob/e7b43bf31ecec8b544f730b55b18d1f50597e888/Containerfile-backend#L63) does this as well.
+A variant of this fetcher has been used in poetry2nix for years and has served us well there to support private PyPi mirrors and Devpi.
 
-I haven't actually set up grocy yet because I needed to change non-listed settings (`BASE_URL` and `BASE_PATH`).
-
-### Expected behavior
-
-There are three ways to override the settings, and they are outlined in `conf-dist.php`
+Example usage:
+``` nix
+fetchPypiLegacy {
+  file = "urllib3-1.26.2.tar.gz";
+  hash = "sha256:19188f96923873c92ccb987120ec4acaa12f0461fa9ce5d3d0772bc965a39e08";
+  pname = "urllib3";
+  url = "https://pypi.org/simple";
+}
 ```
-// Settings can also be overwritten in two ways:
-//
-// First priority:
-// A .txt file with the same name as the setting in /data/settingoverrides
-// the content of the file is used as the setting value
-//
-// Second priority:
-// An environment variable with the same name as the setting and prefix "GROCY_"
-// so for example "GROCY_BASE_URL"
-//
-// Third priority:
-// The settings defined here below
-```
-So, in theory, we could copy `config-dist.php`, and use one of the ways to override for customizing the settings, and preferably in a generated fashion so future configurations can be set without intervention.
+cc @lewo who wrote the this originally
+cc contributors @rskew @gmacon @jperras @Smaug123
+cc @DavHau @phaer for dream2nix implications
 
-### Additional context
-These are the only settings that are currently available to NixOS, though it is possible to edit the files imperatively to add more options.
+## Description of changes
 
-https://github.com/NixOS/nixpkgs/blob/04ba0883815d54efa12dba5b9fea7834b9962cf3/nixos/modules/services/web-apps/grocy.nix#L97-L103
+## Things done
 
-### Notify maintainers
-@Ma27
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/266852
+GitHub: https://github.com/NixOS/nixpkgs/pull/266853
+base-commit: 8423b2dff7b10463eb97f9242bd62a1ff8d2ee3e

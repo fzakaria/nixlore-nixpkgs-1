@@ -1,17 +1,17 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "yoav-lavi" <yoav-lavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] remove myself from maintainers list
-Date: Sat, 11 Nov 2023 21:09:20 +0000
-Message-ID: <266904.r1726126652@nixpkgs.nixlore.dev>
-In-Reply-To: <266904@nixpkgs.nixlore.dev>
-References: <266904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] commit-mono: 1.139 -> 1.141
+Date: Sat, 11 Nov 2023 21:14:55 +0000
+Message-ID: <266848.r1726127173@nixpkgs.nixlore.dev>
+In-Reply-To: <266848@nixpkgs.nixlore.dev>
+References: <266848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266904#pullrequestreview-1726126652
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266848#pullrequestreview-1726127173
+X-GitHub-Login: yoav-lavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: MikaelFangel <MikaelFangel@users.noreply.github.com>
+Reviewed-by: yoav-lavi <yoav-lavi@users.noreply.github.com>

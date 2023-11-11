@@ -1,40 +1,51 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sketchybar: 2.18.0 -> 2.19.1
-Date: Sat, 11 Nov 2023 01:51:13 +0000
-Message-ID: <266760@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sketchybar: 2.18.0 -> 2.19.1
+Date: Sat, 11 Nov 2023 01:51:14 +0000
+Message-ID: <266760.patch.8b3fc633821a@nixpkgs.nixlore.dev>
+In-Reply-To: <266760@nixpkgs.nixlore.dev>
+References: <266760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266760/commits/8b3fc633821a7aced2293f139025f8ad85e181a6
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266760
-base-commit: 1e39f4681dea3883d897e2a22bc51319b7dde6d4
+ pkgs/os-specific/darwin/sketchybar/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/darwin/sketchybar/default.nix b/pkgs/os-specific/darwin/sketchybar/default.nix
+index 702da5a1718b..e218ef091669 100644
+--- a/pkgs/os-specific/darwin/sketchybar/default.nix
++++ b/pkgs/os-specific/darwin/sketchybar/default.nix
+@@ -22,13 +22,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sketchybar";
+-  version = "2.18.0";
++  version = "2.19.1";
+ 
+   src = fetchFromGitHub {
+     owner = "FelixKratz";
+     repo = "SketchyBar";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-GeFB+eE/NW9ZopwVSmSfMK3WiJLCJNXOdmQpYc3m8WE=";
++    hash = "sha256-Ge15Df65fvNJ8ZdJ8giqvYytIivup2IIFPS+Ie3Yl9A=";
+   };
+ 
+   buildInputs = [
+@@ -43,6 +43,12 @@ stdenv.mkDerivation (finalAttrs: {
+     SkyLight
+   ];
+ 
++  # NOTE: Release didn't bump patch version remove with next release
++  postPatch = ''
++    substituteInPlace src/sketchybar.c \
++      --replace "#define PATCH 0" "#define PATCH 1"
++  '';
++
+   makeFlags = [
+     target
+   ];

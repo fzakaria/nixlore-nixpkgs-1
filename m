@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cimg: 3.3.1 -> 3.3.2
-Date: Sat, 11 Nov 2023 08:36:19 +0000
-Message-ID: <266806.patch.3c0a41629668@nixpkgs.nixlore.dev>
-In-Reply-To: <266806@nixpkgs.nixlore.dev>
-References: <266806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python310Packages.pymetno: 0.11.0 -> 0.12.0
+Date: Sat, 11 Nov 2023 08:47:59 +0000
+Message-ID: <266762.c1806753493@nixpkgs.nixlore.dev>
+In-Reply-To: <266762@nixpkgs.nixlore.dev>
+References: <266762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266806/commits/3c0a41629668bb3eff8564a86fb8f5f3b39a011a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266762#issuecomment-1806753493
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ci/cimg/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 266762` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/ci/cimg/package.nix b/pkgs/by-name/ci/cimg/package.nix
-index fdc8724af614..116bf14760c2 100644
---- a/pkgs/by-name/ci/cimg/package.nix
-+++ b/pkgs/by-name/ci/cimg/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cimg";
--  version = "3.3.1";
-+  version = "3.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "GreycLab";
-     repo = "CImg";
-     rev = "v.${finalAttrs.version}";
--    hash = "sha256-Y3UPfBH+Sa1f529J1JXx8Ul0zi3b1mkOvo1tbxBSYRk=";
-+    hash = "sha256-utIbezFhz5BFAiErxF1OGt24f9fTUmRSPdlyWtB5S4w=";
-   };
- 
-   outputs = [ "out" "doc" ];
+  6 packages built:
+
+- home-assistant-component-tests.met
+- home-assistant-component-tests.onboarding
+- python310Packages.pymetno
+- python310Packages.pymetno.dist
+- python311Packages.pymetno
+- python311Packages.pymetno.dist

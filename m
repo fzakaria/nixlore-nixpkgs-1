@@ -1,29 +1,34 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_mpvScripts.simple-mpv-webui:_2.1.0_=E2=86=92_3.?= =?utf-8?q?0.0?=
-Date: Sat, 11 Nov 2023 19:10:57 +0000
-Message-ID: <266505.rc1390272751@nixpkgs.nixlore.dev>
-In-Reply-To: <266505.rc1390255046@nixpkgs.nixlore.dev>
-References: <266505@nixpkgs.nixlore.dev> <266505.rc1390255046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microbin: import few fixes from PRs
+Date: Sat, 11 Nov 2023 19:14:05 +0000
+Message-ID: <266554.rc1390273228@nixpkgs.nixlore.dev>
+In-Reply-To: <266554.patch.3c28c4ea38cc@nixpkgs.nixlore.dev>
+References: <266554@nixpkgs.nixlore.dev> <266554.patch.3c28c4ea38cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266505#discussion_r1390272751
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266554#discussion_r1390273228
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mpv/scripts/simple-mpv-webui.nix b/pkgs/applications/video/mpv/scripts/simple-mpv-webui.nix
-> @@ -1,22 +1,19 @@
+> diff --git a/pkgs/servers/microbin/default.nix b/pkgs/servers/microbin/default.nix
+> @@ -1,11 +1,13 @@
 > [...]
-> -  dontBuild = true;
-> -  installPhase = ''
-> -    mkdir -p $out/share/mpv/scripts
-> -    cp -r webui.lua webui-page $out/share/mpv/scripts/
-> -  '';
-> +  scriptPath = ".";
->    passthru.scriptName = "webui.lua";
-> +  preInstall = "rm -r screenshots tests *.md LICENSE setup.cfg";
+> +, lib
+>  , oniguruma
+>  , openssl
+> +, pkg-config
+> +, rustPlatform
+>  , stdenv
+> -, darwin
+> +, noPatches ? false
 
-It looks like `lib.fileset` can't be used with a fetcher, so instead I went and used `unpackPhase` to filter the source tree.
+Equivalent functionality to setting `dontPatch = true;`, and it prolly makes more sense to just have the maintainers decide whether the patches are good & worth applying in general or not.
 
-I'm not sure I like that solution, so feel free to kick out the last commit if you prefer the previous version.
+```suggestion
+```
+
+Edit:
+Link to manual: https://nixos.org/manual/nixpkgs/stable/#var-stdenv-dontPatch
+Code that uses it: https://github.com/NixOS/nixpkgs/blob/3a520f8f3b9e3537502e73e0bff5a059856ff6b1/pkgs/stdenv/generic/setup.sh#L1567-L1569

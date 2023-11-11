@@ -1,15 +1,26 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariadb-connector-java: init at 3.2.0
-Date: Sat, 11 Nov 2023 03:00:59 +0000
-Message-ID: <263606.merged.1699671659@nixpkgs.nixlore.dev>
-In-Reply-To: <263606@nixpkgs.nixlore.dev>
-References: <263606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openai-whipser: Add rocm support flag
+Date: Sat, 11 Nov 2023 05:01:42 +0000
+Message-ID: <264007.rc1390131388@nixpkgs.nixlore.dev>
+In-Reply-To: <264007.patch.14dc441b27d7@nixpkgs.nixlore.dev>
+References: <264007@nixpkgs.nixlore.dev> <264007.patch.14dc441b27d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263606
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264007#discussion_r1390131388
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a992b089568a61b45307ad7d422e5b3f6352a56.
+> diff --git a/pkgs/development/python-modules/openai-whisper/default.nix b/pkgs/development/python-modules/openai-whisper/default.nix
+> @@ -50,11 +51,13 @@ buildPythonPackage rec {
+>      numba
+>      scipy
+>      tiktoken
+> -  ] ++ lib.optionals (!cudaSupport) [
+> +  ] ++ lib.optionals (!cudaSupport && !rocmSupport) [
+>      torch
+>    ] ++ lib.optionals (cudaSupport) [
+>      openai-triton
+
+``openai-triton`` is currently propagated on all ``torch`` builds.

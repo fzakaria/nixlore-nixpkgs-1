@@ -1,25 +1,29 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "ProxyVT" <ProxyVT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-modules/generic-builder.nix: set NIX_LDFLAGS at the top level
-Date: Sat, 11 Nov 2023 22:06:15 +0000
-Message-ID: <266878.rc1390292626@nixpkgs.nixlore.dev>
-In-Reply-To: <266878.rc1390256966@nixpkgs.nixlore.dev>
-References: <266878@nixpkgs.nixlore.dev> <266878.rc1390256966@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_ffmpeg_6.0_=E2=86=92_6.1?=
+Date: Sat, 11 Nov 2023 22:15:51 +0000
+Message-ID: <266920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266878#discussion_r1390292626
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266920
+X-GitHub-Login: ProxyVT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-> @@ -816,7 +816,14 @@ stdenv.mkDerivation ({
->  # Works around https://github.com/NixOS/nixpkgs/issues/166205.
->  # This can be dropped once a fix has been committed to cc-wrapper.
->  // lib.optionalAttrs (stdenv.cc.isClang && stdenv.cc.libcxx != null) {
-> -  env.NIX_LDFLAGS = "-l${stdenv.cc.libcxx.cxxabi.libName}";
-> +  env = (
-> +    let
-> +      args_env = args.env or { };
+- Package name: [ffmpeg](https://www.ffmpeg.org/)
+- Latest released version: [6.1](https://github.com/FFmpeg/FFmpeg/blob/n6.1/Changelog)
 
-I guess we can just leave it as is on `staging-next`, the change I'd like would mean a mass rebuild I think.
+- Current version on the unstable channel: [6.0](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/development/libraries/ffmpeg/6.nix)
+- Current version on the stable/release channel: [5.1.3](https://github.com/NixOS/nixpkgs/blob/nixos-23.05/pkgs/development/libraries/ffmpeg/5.nix)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@Atemu
+
+-----
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/266920

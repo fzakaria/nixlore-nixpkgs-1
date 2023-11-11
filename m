@@ -1,32 +1,51 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sqlint: 0.2.1 -> 0.3.0
-Date: Sat, 11 Nov 2023 11:39:20 +0000
-Message-ID: <266835.r1726046873@nixpkgs.nixlore.dev>
-In-Reply-To: <266835@nixpkgs.nixlore.dev>
-References: <266835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.camelot: enable tests and fix runtime error
+Date: Sat, 11 Nov 2023 11:40:20 +0000
+Message-ID: <266696.c1806793334@nixpkgs.nixlore.dev>
+In-Reply-To: <266696@nixpkgs.nixlore.dev>
+References: <266696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266835#pullrequestreview-1726046873
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266696#issuecomment-1806793334
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 266696` at 3615754b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
-basic test worked.
-```sh
-result/bin/sqlint <<SQL
-select
-a,
-b,
-c
-from "table";
-SQL
-```
-Result of `nixpkgs-review pr 266835` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    1 package built:
+  22 packages built successfully:
 
-- sqlint
+- img2pdf (python311Packages.img2pdf)
+- manga-cli
+- ocrmypdf (python311Packages.ocrmypdf)
+- paperless-ngx
+- pdfarranger
+- python310Packages.camelot
+- python310Packages.dnachisel
+- python310Packages.flametree
+- python310Packages.ghostscript
+- python310Packages.img2pdf
+- python310Packages.ocrmypdf
+- python310Packages.pydyf
+- python310Packages.trytond
+- python310Packages.weasyprint
+- python311Packages.camelot
+- python311Packages.dnachisel
+- python311Packages.flametree
+- python311Packages.ghostscript
+- python311Packages.pydyf
+- trytond (python311Packages.trytond)
+- python311Packages.weasyprint
+- sourcehut.metasrht
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+--------
+
+Result of `nixpkgs-review pr 266696` at 3615754b run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built successfully:
+
+- python310Packages.camelot
+- python310Packages.ghostscript
+- python311Packages.camelot
+- python311Packages.ghostscript

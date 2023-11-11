@@ -1,19 +1,27 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supercollider: use bash from nixpkgs for popen
-Date: Sat, 11 Nov 2023 15:55:15 +0000
-Message-ID: <266546.r1726080845@nixpkgs.nixlore.dev>
-In-Reply-To: <266546@nixpkgs.nixlore.dev>
-References: <266546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-modules/generic-builder.nix: work around libc++abi issue
+Date: Sat, 11 Nov 2023 16:00:18 +0000
+Message-ID: <266172.rc1390246648@nixpkgs.nixlore.dev>
+In-Reply-To: <266172.rc1390231325@nixpkgs.nixlore.dev>
+References: <266172@nixpkgs.nixlore.dev> <266172.rc1390231325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266546#pullrequestreview-1726080845
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266172#discussion_r1390246648
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+> @@ -811,5 +811,12 @@ stdenv.mkDerivation ({
+> [...]
+>  // optionalAttrs (postPhases != [])              { inherit postPhases; }
+>  // optionalAttrs (stdenv.buildPlatform.libc == "glibc"){ LOCALE_ARCHIVE = "${glibcLocales}/lib/locale/locale-archive"; }
+> +
+> +# Ensure libc++abi is linked even when clang is invoked as just `clang` or `cc`.
+> +# Works around https://github.com/NixOS/nixpkgs/issues/166205.
+> +# This can be dropped once a fix has been committed to cc-wrapper.
+> +// lib.optionalAttrs (stdenv.cc.isClang && stdenv.cc.libcxx != null) {
+> +  env.NIX_LDFLAGS = "-l${stdenv.cc.libcxx.cxxabi.libName}";
 
-Diff looks good to me now, pending ofborg eval+builds succeeding. Thank you!
-
-Reviewed-by: lilyinstarlight <lilyinstarlight@users.noreply.github.com>
+I opened #266878 to preserve `env` since this got merged before I could push the update.

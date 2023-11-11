@@ -1,54 +1,45 @@
-From: "kinzoku-dev" <kinzokudev4869@gmail.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mapscii: init at 0.3.1
-Date: Sat, 11 Nov 2023 23:02:57 +0000
-Message-ID: <266925.patch.fda7293d15fe@nixpkgs.nixlore.dev>
-In-Reply-To: <266925@nixpkgs.nixlore.dev>
-References: <266925@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] mpvScripts.buildLua: Add `extraScripts` parameter, infer `scriptName` better
+Date: Sat, 11 Nov 2023 23:06:48 +0000
+Message-ID: <266926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266925/commits/fda7293d15feed9a10c21de020677a8eedfc08ec
-X-GitHub-Login: kinzokudev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266926
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: IogaMaster <67164465+IogaMaster@users.noreply.github.com>
----
- pkgs/by-name/ma/mapscii/package.nix | 28 ++++++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
- create mode 100644 pkgs/by-name/ma/mapscii/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/ma/mapscii/package.nix b/pkgs/by-name/ma/mapscii/package.nix
-new file mode 100644
-index 000000000000..088e5bd4b567
---- /dev/null
-+++ b/pkgs/by-name/ma/mapscii/package.nix
-@@ -0,0 +1,28 @@
-+{ lib
-+, fetchFromGitHub
-+, buildNpmPackage
-+}:
-+buildNpmPackage rec {
-+  pname = "mapscii";
-+  version = "0.3.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "rastapasta";
-+    repo = "mapscii";
-+    rev = "v${version}";
-+    hash = "sha256-IFVX3l2b3pu0nfMZebVix0mwHUvnE2NUNrB3+jr3G2Q=";
-+  };
-+
-+  npmDepsHash = "sha256-w/gTRritttShxrj6n6RzjCVin6TjJl+o/sVoBafAM+0=";
-+
-+  dontNpmBuild = true;
-+
-+  meta = with lib; {
-+    description = "MapSCII is a Braille & ASCII world map renderer for your console";
-+    homepage = "https://github.com/rastapasta/mapscii";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ kinzoku ];
-+    mainProgram = "mapscii";
-+    platforms = platforms.all;
-+  };
-+}
+In `mpvScripts`:
+- `buildLua`
+  - Add `extraScripts` parameter, don't expand globs in `scriptPath`.
+   this makes extending `buildLua` to handle scripts packaged as directories a lot simpler.
+  - Infer `scriptName` from `scriptPath` before falling back to `${pname}.lua`
+- Update `quality-menu` and `thumbnail` in consequence
+  as a bonus, this made `quality-menu` a fair bit cleaner  <3
+
+## Context
+
+Mpv has well-defined expectations for where to find scripts: either `scripts/${name}.ext` or `scripts/${name}/main.ext`.
+
+In an ideal world, this is what upstreams would use, and the packaging helper wouldn't need globs or `extraScripts`.
+Unfortunately, a number of upstreams ship either a bunch of dependencies directly in `scripts/`, or in `script/${name}_external`.
+
+I was previously using shell patterns in `scriptPath` to cope with those cases, but it got in the way of implementing directory-based scripts as needed for #266501 and #266505.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266926
+base-commit: 67ee67d1d8d25f676ba2daa1b57bcd2fe275f6ed

@@ -1,44 +1,47 @@
-From: "hypevhs" <hypevhs@users.noreply.github.com>
+From: "libjared" <libjared@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.sensei: patch flaky test
-Date: Sat, 11 Nov 2023 21:19:41 +0000
-Message-ID: <266911@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.sensei: patch flaky test
+Date: Sat, 11 Nov 2023 21:19:42 +0000
+Message-ID: <266911.patch.be36bce31c5b@nixpkgs.nixlore.dev>
+In-Reply-To: <266911@nixpkgs.nixlore.dev>
+References: <266911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266911/commits/be36bce31c5b904e2cda09030baa32e9b447ecbd
 X-GitHub-Login: hypevhs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixed sensei broken build by adding a patch for the test.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Set up to merge into #266650
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266911
-base-commit: 03b2d8c50120d8ac72450b22d91c61d8f8b174a5
+ .../haskell-modules/configuration-common.nix     | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 0768f0f182b4..c6b5459b756d 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1046,13 +1046,19 @@ self: super: {
+   # test suite requires git and does a bunch of git operations
+   restless-git = dontCheck super.restless-git;
+ 
+-  # requires git at test-time *and* runtime, but we'll just rely on users to
+-  # bring their own git at runtime. Additionally, sensei passes `-package
+-  # hspec-meta` to GHC in the tests, but doesn't depend on it itself.
+-  sensei = overrideCabal (drv: {
++  # patch out a flaky test that depends on output from hspec >= v2.11.7.
++  # https://github.com/hspec/sensei/issues/125
++  sensei = appendPatch (fetchpatch {
++    url = "https://github.com/hspec/sensei/commit/5c11026fa48e13ea1c351ab882765eb0966f2e97.patch";
++    sha256 = "0n01paghasqy6q82g37dda9jhgcgk30xpys31b9zrifdk3gdjqff";
++  }) (overrideCabal (drv: {
++    # sensei passes `-package hspec-meta` to GHC in the tests, but doesn't
++    # depend on it itself.
+     testHaskellDepends = drv.testHaskellDepends or [] ++ [ self.hspec-meta ];
++    # requires git at test-time *and* runtime, but we'll just rely on users to
++    # bring their own git at runtime.
+     testToolDepends = drv.testToolDepends or [] ++ [ pkgs.git ];
+-  }) super.sensei;
++  }) super.sensei);
+ 
+   # Depends on broken fluid.
+   fluid-idl-http-client = markBroken super.fluid-idl-http-client;

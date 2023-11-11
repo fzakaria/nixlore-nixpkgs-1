@@ -1,17 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "malt3" <malt3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-language-server: Add toplevel jobs for all ghc versions
-Date: Sat, 11 Nov 2023 11:38:06 +0000
-Message-ID: <266682.c1806792872@nixpkgs.nixlore.dev>
-In-Reply-To: <266682@nixpkgs.nixlore.dev>
-References: <266682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "bazel: use bash with fallback $PATH consisting of basic shell utils"
+Date: Sat, 11 Nov 2023 11:38:54 +0000
+Message-ID: <266842.c1806793041@nixpkgs.nixlore.dev>
+In-Reply-To: <266842@nixpkgs.nixlore.dev>
+References: <266842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266682#issuecomment-1806792872
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266842#issuecomment-1806793041
+X-GitHub-Login: malt3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wow, I did everyone right but forgot to actually change the base branch. :see_no_evil: 
-
-Okay, whatever. Now, I have a strong interest to get the haskell-updates branch working.^^
+I can take a look and try to provide an implementation that doesn't break jaxlib.

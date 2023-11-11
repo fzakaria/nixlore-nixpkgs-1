@@ -1,44 +1,62 @@
-From: "comex" <comex@users.noreply.github.com>
+From: "comex" <comexk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libass: enable CoreText backend on darwin
-Date: Sat, 11 Nov 2023 20:13:12 +0000
-Message-ID: <266907@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libass: enable CoreText backend on darwin
+Date: Sat, 11 Nov 2023 20:13:13 +0000
+Message-ID: <266907.patch.406de7fdc309@nixpkgs.nixlore.dev>
+In-Reply-To: <266907@nixpkgs.nixlore.dev>
+References: <266907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266907/commits/406de7fdc30979f745f6a0747d16985a5cd811c5
 X-GitHub-Login: comex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
-libass has multiple font rendering backends which are autodetected by the configure script.  On macOS, there is a CoreText backend, but it was disabled in Nix's build because the relevant native frameworks weren't visible to the configure script.  Fix that.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-   - (libass itself has no binary files but I tested basic functionality of mpv subtitle rendering using libass)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+libass has multiple font rendering backends which are autodetected by
+the configure script.  On macOS, there is a CoreText backend, but it
+was disabled in Nix's build because the relevant native frameworks
+weren't visible to the configure script.  Fix that.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266907
-base-commit: 12fe8f044b104617281b24c1029c0fb5994d179e
+ nixos/doc/manual/release-notes/rl-2311.section.md | 2 ++
+ pkgs/development/libraries/libass/default.nix     | 8 +++++++-
+ 2 files changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index d838d33e35dc..e04e054865c2 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -519,6 +519,8 @@ The module update takes care of the new config syntax and the data itself (user
+ 
+ - The Home Assistant module now offers support for installing custom components and lovelace modules. Available at [`services.home-assistant.customComponents`](#opt-services.home-assistant.customComponents) and [`services.home-assistant.customLovelaceModules`](#opt-services.home-assistant.customLovelaceModules).
+ 
++- `libass` now uses the native CoreText backend on Darwin, which may fix subtitle rendering issues with `mpv`, `ffmpeg`, etc.
++
+ ## Nixpkgs internals {#sec-release-23.11-nixpkgs-internals}
+ 
+ - The use of `sourceRoot = "source";`, `sourceRoot = "source/subdir";`, and similar lines in package derivations using the default `unpackPhase` is deprecated as it requires `unpackPhase` to always produce a directory named "source". Use `sourceRoot = src.name`, `sourceRoot = "${src.name}/subdir";`, or `setSourceRoot = "sourceRoot=$(echo */subdir)";` or similar instead.
+diff --git a/pkgs/development/libraries/libass/default.nix b/pkgs/development/libraries/libass/default.nix
+index 3265fd7d093e..ad94f55ccb6d 100644
+--- a/pkgs/development/libraries/libass/default.nix
++++ b/pkgs/development/libraries/libass/default.nix
+@@ -4,6 +4,7 @@
+ , rasterizerSupport ? false # Internal rasterizer
+ , largeTilesSupport ? false # Use larger tiles in the rasterizer
+ , libiconv
++, darwin
+ }:
+ 
+ assert fontconfigSupport -> fontconfig != null;
+@@ -29,7 +30,12 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ freetype fribidi harfbuzz ]
+     ++ lib.optional fontconfigSupport fontconfig
+-    ++ lib.optional stdenv.isDarwin libiconv;
++    ++ lib.optional stdenv.isDarwin [
++      libiconv
++      darwin.apple_sdk.frameworks.ApplicationServices
++      darwin.apple_sdk.frameworks.CoreFoundation
++      darwin.apple_sdk.frameworks.CoreText
++    ];
+ 
+   meta = with lib; {
+     description = "Portable ASS/SSA subtitle renderer";

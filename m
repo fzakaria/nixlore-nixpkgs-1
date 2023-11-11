@@ -1,23 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Compile-Time" <Compile-Time@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: fix redirected and broken URLs
-Date: Sat, 11 Nov 2023 09:49:17 +0000
-Message-ID: <264442.rc1390190215@nixpkgs.nixlore.dev>
-In-Reply-To: <264442.rc1390037102@nixpkgs.nixlore.dev>
-References: <264442@nixpkgs.nixlore.dev> <264442.rc1390037102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keym: init at unstable-2022-07-10
+Date: Sat, 11 Nov 2023 11:51:21 +0000
+Message-ID: <264430.c1806795661@nixpkgs.nixlore.dev>
+In-Reply-To: <264430@nixpkgs.nixlore.dev>
+References: <264430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264442#discussion_r1390190215
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264430#issuecomment-1806795661
+X-GitHub-Login: Compile-Time
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/mediatomb.nix b/nixos/modules/services/misc/mediatomb.nix
-> @@ -186,7 +186,7 @@ let
->    defaultFirewallRules = {
->      # udp 1900 port needs to be opened for SSDP (not configurable within
->      # mediatomb/gerbera) cf.
-> -    # http://docs.gerbera.io/en/latest/run.html?highlight=udp%20port#network-setup
-> +    # https://docs.gerbera.io/en/latest/run.html#network-setup
-
-Fixed, thanks for the review
+@eclairevoyant I incorporated your feedback and amended it to the init commit.

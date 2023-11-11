@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Any way for LD_LIBRARY_PATH to *not* break nix-env's absolute paths for dynamic libs
-Date: Fri, 03 Nov 2023 00:00:54 +0000
-Message-ID: <327854.c2232713007@nixpkgs.nixlore.dev>
+Date: Sat, 11 Nov 2023 05:19:07 +0000
+Message-ID: <327854.c2232713017@nixpkgs.nixlore.dev>
 In-Reply-To: <327854@nixpkgs.nixlore.dev>
 References: <327854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327854#issuecomment-2232713007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327854#issuecomment-2232713017
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,4 +14,4 @@ Content-Transfer-Encoding: 8bit
 
 This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://discourse.nixos.org/t/envfs-fix-shebangs-on-nixos/11234/2
+https://discourse.nixos.org/t/envfs-fix-shebangs-on-nixos/11234/4

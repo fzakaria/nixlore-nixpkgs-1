@@ -1,15 +1,15 @@
-From: "whazor" <whazor@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: 23.1.7 -> 23.3.0, bump patches
-Date: Sat, 11 Nov 2023 16:22:25 +0000
-Message-ID: <265740.c1806857177@nixpkgs.nixlore.dev>
-In-Reply-To: <265740@nixpkgs.nixlore.dev>
-References: <265740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/google-compute-config: Support sudo-rs
+Date: Sat, 11 Nov 2023 17:09:20 +0000
+Message-ID: <265725.merged.1699722560@nixpkgs.nixlore.dev>
+In-Reply-To: <265725@nixpkgs.nixlore.dev>
+References: <265725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265740#issuecomment-1806857177
-X-GitHub-Login: whazor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265725
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am looking forward to AV1 video encoding on AMD graphic cards, which is added on Mesa 23.3: https://www.phoronix.com/news/AMD-Mesa-AV1-VA-API-Encode
+Merged into master as c647a12d7fb398bcf0eea6f8499a825139b3ebaa.

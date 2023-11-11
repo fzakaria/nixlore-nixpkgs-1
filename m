@@ -1,15 +1,32 @@
-From: "malt3" <malt3@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "bazel: use bash with fallback $PATH consisting of basic shell utils"
-Date: Sat, 11 Nov 2023 11:38:54 +0000
-Message-ID: <266842.c1806793041@nixpkgs.nixlore.dev>
-In-Reply-To: <266842@nixpkgs.nixlore.dev>
-References: <266842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sqlint: 0.2.1 -> 0.3.0
+Date: Sat, 11 Nov 2023 11:39:20 +0000
+Message-ID: <266835.r1726046873@nixpkgs.nixlore.dev>
+In-Reply-To: <266835@nixpkgs.nixlore.dev>
+References: <266835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266842#issuecomment-1806793041
-X-GitHub-Login: malt3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266835#pullrequestreview-1726046873
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can take a look and try to provide an implementation that doesn't break jaxlib.
+Approved.
+
+LGTM
+basic test worked.
+```sh
+result/bin/sqlint <<SQL
+select
+a,
+b,
+c
+from "table";
+SQL
+```
+Result of `nixpkgs-review pr 266835` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    1 package built:
+
+- sqlint
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

@@ -1,39 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python311Packages.pygnmi: disable on unsupported Python releases
-Date: Sat, 11 Nov 2023 01:12:52 +0000
-Message-ID: <266758.patch.93900ac8efe1@nixpkgs.nixlore.dev>
-In-Reply-To: <266758@nixpkgs.nixlore.dev>
-References: <266758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-language-server: Add toplevel jobs for all ghc versions
+Date: Sat, 11 Nov 2023 01:12:53 +0000
+Message-ID: <266682.rc1390079751@nixpkgs.nixlore.dev>
+In-Reply-To: <266682.patch.46175bc01df4@nixpkgs.nixlore.dev>
+References: <266682@nixpkgs.nixlore.dev> <266682.patch.46175bc01df4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266758/commits/93900ac8efe1599b2b74741e73bbda8e2c47a1c7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266682#discussion_r1390079751
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pygnmi/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -9108,6 +9108,10 @@ with pkgs;
+>    hash-slinger = callPackage ../tools/security/hash-slinger { };
+>  
+>    haskell-language-server = callPackage ../development/tools/haskell/haskell-language-server/withWrapper.nix { };
+> +  haskell-language-server-ghc-9_0 = callPackage ../development/tools/haskell/haskell-language-server/withWrapper.nix { supportedGhcVersions = [ "90" ]; };
+> +  haskell-language-server-ghc-9_2 = callPackage ../development/tools/haskell/haskell-language-server/withWrapper.nix { supportedGhcVersions = [ "92" ]; };
+> +  haskell-language-server-ghc-9_4 = callPackage ../development/tools/haskell/haskell-language-server/withWrapper.nix { supportedGhcVersions = [ "94" ]; };
+> +  haskell-language-server-ghc-9_6 = callPackage ../development/tools/haskell/haskell-language-server/withWrapper.nix { supportedGhcVersions = [ "96" ]; };
 
-diff --git a/pkgs/development/python-modules/pygnmi/default.nix b/pkgs/development/python-modules/pygnmi/default.nix
-index 831ed9993b09..a5218555b36b 100644
---- a/pkgs/development/python-modules/pygnmi/default.nix
-+++ b/pkgs/development/python-modules/pygnmi/default.nix
-@@ -6,6 +6,7 @@
- , grpcio
- , protobuf
- , pytestCheckHook
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-@@ -13,6 +14,8 @@ buildPythonPackage rec {
-   version = "0.8.13";
-   format = "setuptools";
- 
-+  disabled = pythonOlder "3.7";
-+
-   src = fetchFromGitHub {
-     owner = "akarneliuk";
-     repo = "pygnmi";
+Not that I have a strong opinion either way, but in the Haskell package sets use a format like `ghc94` instead of `ghc-9_4`.  It might make more sense to keep the same format for HLS as well, so use an attribute name like `haskell-language-server-ghc94`?
+
+On the flip side, it feels like most packages in `all-packages.nix` use a format similar to `ghc-9_4` for version-specific attributes, so maybe a format like `haskell-language-server-ghc-9_4` is better?

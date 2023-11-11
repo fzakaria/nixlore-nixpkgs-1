@@ -1,35 +1,86 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell-modules/generic-builder.nix: set `NIX_LDFLAGS` at the top level
-Date: Sat, 11 Nov 2023 15:46:58 +0000
-Message-ID: <266878.patch.b974b808a027@nixpkgs.nixlore.dev>
-In-Reply-To: <266878@nixpkgs.nixlore.dev>
-References: <266878@nixpkgs.nixlore.dev>
+Subject: Build failure: webcord on nixos-23.05
+Date: Sat, 11 Nov 2023 15:49:36 +0000
+Message-ID: <266879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266878/commits/b974b808a02737b698496434dea05f44a1990001
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266879
+X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a follow-up PR to #266172 to address the feedback left by
-@sternenseemann regarding `env`.
+### Steps To Reproduce
 
-Rebuilds on staging-next #263535 should be limited if there are any.
+Steps to reproduce the behavior:
+1. build *webcord* on nixos-23.05
+
+### Build log
+
+```
+ Known issues:
+  - Electron version 24.8.6 is EOL
+
+ You can install it anyway by allowing this package, using the
+ following methods:
+
+ a) To temporarily allow all insecure packages, you can use an environment
+    variable for a single invocation of the nix tools:
+
+      $ export NIXPKGS_ALLOW_INSECURE=1
+
+  Note: For `nix shell`, `nix build`, `nix develop` or any other Nix 2.4+
+  (Flake) command, `--impure` must be passed in order to read this
+  environment variable.
+
+ b) for `nixos-rebuild` you can add ‘electron-24.8.6’ to
+    `nixpkgs.config.permittedInsecurePackages` in the configuration.nix,
+    like so:
+
+      {
+        nixpkgs.config.permittedInsecurePackages = [
+          "electron-24.8.6"
+        ];
+      }
+
+ c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+    ‘electron-24.8.6’ to `permittedInsecurePackages` in
+    ~/.config/nixpkgs/config.nix, like so:
+
+      {
+        permittedInsecurePackages = [
+          "electron-24.8.6"
+        ];
+      }
+(use '--show-trace' to show detailed location information)
+```
+
+### Additional context
+
+It seems to work if you update to electron 25
+
+```nix
+pkgs.webcord.override {
+  electron_24 = pkgs.electron_25;
+}
+```
+
+### Notify maintainers
+
+@huantianad 
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.59, NixOS, 23.05 (Stoat), 23.05.20231106.41de143`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.6`
+ - nixpkgs: `/nix/store/s02jdlqmv902b0y19jy4kybl86ylwvvy-source`
+```
+
 ---
- pkgs/development/haskell-modules/generic-builder.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index 6cfd92fb4307..f8d8133ec28b 100644
---- a/pkgs/development/haskell-modules/generic-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -816,7 +816,7 @@ stdenv.mkDerivation ({
- # Works around https://github.com/NixOS/nixpkgs/issues/166205.
- # This can be dropped once a fix has been committed to cc-wrapper.
- // lib.optionalAttrs (stdenv.cc.isClang && stdenv.cc.libcxx != null) {
--  env.NIX_LDFLAGS = "-l${stdenv.cc.libcxx.cxxabi.libName}";
-+  NIX_LDFLAGS = "-l${stdenv.cc.libcxx.cxxabi.libName}";
- }
- )
- )
+GitHub: https://github.com/NixOS/nixpkgs/issues/266879

@@ -1,12 +1,12 @@
 From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] chromium: 119.0.6045.105 -> 119.0.6045.123
-Date: Sat, 11 Nov 2023 15:12:30 +0000
-Message-ID: <266871.patch.15eb951a10b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ungoogled-chromium: 119.0.6045.105-1 -> 119.0.6045.123-1
+Date: Sat, 11 Nov 2023 15:12:31 +0000
+Message-ID: <266871.patch.37f3260f5572@nixpkgs.nixlore.dev>
 In-Reply-To: <266871@nixpkgs.nixlore.dev>
 References: <266871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266871/commits/15eb951a10b940b076e4ff825c55fb82db983212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266871/commits/37f3260f557283c0263dd54e9c5340afaa2ccf43
 X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,15 +19,21 @@ This update includes 1 security fix.
 CVEs:
 CVE-2023-5996
 ---
- .../networking/browsers/chromium/upstream-info.nix          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/browsers/chromium/upstream-info.nix     | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index 5a7bc3efa8d8..fcb0894a7d00 100644
+index fcb0894a7d00..4714704c0e79 100644
 --- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
 +++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -15,9 +15,9 @@
+@@ -28,12 +28,12 @@
          version = "2023-09-12";
+       };
+       ungoogled-patches = {
+-        hash = "sha256-+1ln5xD+VwhB+f64rnSXeNOYmhbnm6Kb2xBe5Aanxkc=";
+-        rev = "119.0.6045.105-1";
++        hash = "sha256-4EbfM62KuG8nHrYWwp183V5G9ac7FICjpyJahnKbQjE=";
++        rev = "119.0.6045.123-1";
        };
      };
 -    hash = "sha256-sVBZ0FnaJg1P9a2X8N1MSs8ehPSPzgfbhprb+4v0gXA=";
@@ -37,5 +43,4 @@ index 5a7bc3efa8d8..fcb0894a7d00 100644
 +    hash_deb_amd64 = "sha256-PIBWkCwU/7N242wR/WmpJDDJKLDGk/sJxPxa05bOQSE=";
 +    version = "119.0.6045.123";
    };
-   ungoogled-chromium = {
-     deps = {
+ }

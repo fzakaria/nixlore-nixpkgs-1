@@ -1,36 +1,47 @@
-From: "Fiona Weber" <git@vidister.de>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tor: 0.4.8.7 -> 0.4.8.9
-Date: Sat, 11 Nov 2023 23:43:44 +0000
-Message-ID: <266934.patch.0a946167d585@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tor: enable Proof of Work defense for onion services
+Date: Sat, 11 Nov 2023 23:43:45 +0000
+Message-ID: <266934.patch.5aa01c8fe5e8@nixpkgs.nixlore.dev>
 In-Reply-To: <266934@nixpkgs.nixlore.dev>
 References: <266934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266934/commits/0a946167d5856e94204b809fc3ef84135a68ba84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266934/commits/5aa01c8fe5e834c1a3f42509587001c6500d0619
 X-GitHub-Login: unfokus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+by allowing inclusion of GPL-licensed code
+
+for more details see
+https://gitlab.torproject.org/tpo/onion-services/onion-support/-/wikis/Documentation/PoW-FAQ#compiling-c-tor-with-the-pow-defense
 ---
- pkgs/tools/security/tor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/security/tor/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/security/tor/default.nix b/pkgs/tools/security/tor/default.nix
-index a4c0fc51b644..f9c9b3485109 100644
+index f9c9b3485109..34088e3afbc6 100644
 --- a/pkgs/tools/security/tor/default.nix
 +++ b/pkgs/tools/security/tor/default.nix
-@@ -30,11 +30,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "tor";
--  version = "0.4.8.7";
-+  version = "0.4.8.9";
+@@ -46,6 +46,11 @@ stdenv.mkDerivation rec {
+   patches = [ ./disable-monotonic-timer-tests.patch ];
  
-   src = fetchurl {
-     url = "https://dist.torproject.org/${pname}-${version}.tar.gz";
--    sha256 = "sha256-sg0rnHTbKKAMB/CQ7lsCQbK2hPOv3szMa4AIkxxVdJE=";
-+    sha256 = "sha256-Wbt9iJD2ExtM5TRPPc6l3rIYK39PEP8MtOTYHxGyz2U=";
-   };
+   configureFlags =
++    # allow inclusion of GPL-licensed code (needed for Proof of Work defense for onion services)
++    # for more details see
++    # https://gitlab.torproject.org/tpo/onion-services/onion-support/-/wikis/Documentation/PoW-FAQ#compiling-c-tor-with-the-pow-defense
++    [ "--enable-gpl" ]
++    ++
+     # cross compiles correctly but needs the following
+     lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [ "--disable-tool-name-check" ]
+     ++
+@@ -113,7 +118,7 @@ stdenv.mkDerivation rec {
+       the TCP protocol.
+     '';
  
-   outputs = [ "out" "geoip" ];
+-    license = licenses.bsd3;
++    license = with licenses; [ bsd3 gpl3Only ];
+ 
+     maintainers = with maintainers;
+       [ thoughtpolice joachifm prusnak ];

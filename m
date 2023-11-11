@@ -1,17 +1,18 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Garmelon" <Garmelon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-23.05] Firefox 120.0b9 and buildMozillaMach include path hack for dbus-1
-Date: Sat, 11 Nov 2023 02:19:32 +0000
-Message-ID: <266750.c1806632566@nixpkgs.nixlore.dev>
-In-Reply-To: <266750@nixpkgs.nixlore.dev>
-References: <266750@nixpkgs.nixlore.dev>
+Subject: Re: mediawiki-init service fails when using sqlite
+Date: Sat, 11 Nov 2023 02:25:33 +0000
+Message-ID: <266761.c1806634955@nixpkgs.nixlore.dev>
+In-Reply-To: <266761@nixpkgs.nixlore.dev>
+References: <266761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266750#issuecomment-1806632566
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266761#issuecomment-1806634955
+X-GitHub-Login: Garmelon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Requires Rust 1.70.
+I just noticed that this isn't shell quoted either. I named my wiki "Something Wiki" and was having trouble loggin in as admin. However, my admin was called "Wiki"...
+https://github.com/NixOS/nixpkgs/blob/f32145f2e437123a7aaf6263678aed961068920d/nixos/modules/services/web-apps/mediawiki.nix#L622
 
-TODO.
+Maybe a placeholder can be used here since the wiki name is specified in `LocalSettings.php` anyways.

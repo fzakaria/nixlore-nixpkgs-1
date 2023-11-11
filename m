@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.urllib3: 2.0.6 -> 2.0.7
-Date: Sat, 11 Nov 2023 16:30:54 +0000
-Message-ID: <264917.merged.1699720254@nixpkgs.nixlore.dev>
-In-Reply-To: <264917@nixpkgs.nixlore.dev>
-References: <264917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kotlin-native: 1.9.10 -> 1.9.20
+Date: Sat, 11 Nov 2023 22:46:22 +0000
+Message-ID: <264833.merged.1699742782@nixpkgs.nixlore.dev>
+In-Reply-To: <264833@nixpkgs.nixlore.dev>
+References: <264833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264917
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264833
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as deb82d98d00e732c5080ea4bd572991bd4159e00.
+Merged into master as 67ee67d1d8d25f676ba2daa1b57bcd2fe275f6ed.

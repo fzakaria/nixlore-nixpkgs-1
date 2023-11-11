@@ -1,45 +1,93 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vtk: cleanup
-Date: Sat, 11 Nov 2023 17:06:08 +0000
-Message-ID: <266884@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vtk: cleanup
+Date: Sat, 11 Nov 2023 17:06:09 +0000
+Message-ID: <266884.patch.d6179b962527@nixpkgs.nixlore.dev>
+In-Reply-To: <266884@nixpkgs.nixlore.dev>
+References: <266884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266884/commits/d6179b962527013836a98f3ad7e55e223d42c889
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Remove unnecessary conditionals for obsolete VTK versions no longer in tree.
+Remove unnecessary conditionals for obsolete VTK versions no longer in
+tree.
 Lift `version` and remove `rec` from argument of `mkDerivation`.
 
-This change does not affect the derivation produced for VTK (at least on x64 Linux).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This change does not affect the derivation produced for VTK 9 (at least
+on x64 Linux).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266884
-base-commit: 580fc8a960816d4f3feab9492aadbad617f0a1fb
+ pkgs/development/libraries/vtk/generic.nix | 21 ++++++++-------------
+ 1 file changed, 8 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/libraries/vtk/generic.nix b/pkgs/development/libraries/vtk/generic.nix
+index bf1d1ae7c1fd..c17173192925 100644
+--- a/pkgs/development/libraries/vtk/generic.nix
++++ b/pkgs/development/libraries/vtk/generic.nix
+@@ -1,7 +1,7 @@
+ { majorVersion, minorVersion, sourceSha256, patchesToFetch ? [] }:
+ { stdenv, lib, fetchurl, cmake, libGLU, libGL, libX11, xorgproto, libXt, libpng, libtiff
+ , fetchpatch
+-, enableQt ? false, qtbase, qtx11extras, qttools, qtdeclarative, qtEnv
++, enableQt ? false, qtx11extras, qttools, qtdeclarative, qtEnv
+ , enablePython ? false, python ? throw "vtk: Python support requested, but no python interpreter was given."
+ # Darwin support
+ , AGL, Cocoa, CoreServices, DiskArbitration, IOKit, CFNetwork, Security, GLUT, OpenGL
+@@ -11,11 +11,12 @@
+ let
+   inherit (lib) optionalString optionals optional;
+ 
++  version = "${majorVersion}.${minorVersion}";
+   pythonMajor = lib.substring 0 1 python.pythonVersion;
+ 
+-in stdenv.mkDerivation rec {
++in stdenv.mkDerivation {
+   pname = "vtk${optionalString enableQt "-qvtk"}";
+-  version = "${majorVersion}.${minorVersion}";
++  inherit version;
+ 
+   src = fetchurl {
+     url = "https://www.vtk.org/files/release/${majorVersion}/VTK-${version}.tar.gz";
+@@ -25,9 +26,7 @@ in stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake ];
+ 
+   buildInputs = [ libpng libtiff ]
+-    ++ optionals enableQt (if lib.versionOlder majorVersion "9"
+-                           then [ qtbase qtx11extras qttools ]
+-                           else  [ (qtEnv "qvtk-qt-env" [ qtx11extras qttools qtdeclarative ]) ])
++    ++ optionals enableQt [ (qtEnv "qvtk-qt-env" [ qtx11extras qttools qtdeclarative ]) ]
+     ++ optionals stdenv.isLinux [
+       libGLU
+       xorgproto
+@@ -66,8 +65,8 @@ in stdenv.mkDerivation rec {
+   cmakeFlags = [
+     "-DCMAKE_C_FLAGS=-fPIC"
+     "-DCMAKE_CXX_FLAGS=-fPIC"
+-    "-D${if lib.versionOlder version "9.0" then "VTK_USE_SYSTEM_PNG" else "VTK_MODULE_USE_EXTERNAL_vtkpng"}=ON"
+-    "-D${if lib.versionOlder version "9.0" then "VTK_USE_SYSTEM_TIFF" else "VTK_MODULE_USE_EXTERNAL_vtktiff"}=1"
++    "-DVTK_MODULE_USE_EXTERNAL_vtkpng=ON"
++    "-DVTK_MODULE_USE_EXTERNAL_vtktiff=1"
+   ] ++ lib.optionals (!stdenv.isDarwin) [
+     "-DOPENGL_INCLUDE_DIR=${libGL}/include"
+   ] ++ [
+@@ -76,9 +75,7 @@ in stdenv.mkDerivation rec {
+     "-DCMAKE_INSTALL_BINDIR=bin"
+     "-DVTK_VERSIONED_INSTALL=OFF"
+   ] ++ optionals enableQt [
+-    "-D${if lib.versionOlder version "9.0" then "VTK_Group_Qt:BOOL=ON" else "VTK_GROUP_ENABLE_Qt:STRING=YES"}"
+-  ] ++ optionals (enableQt && lib.versionOlder version "8.0") [
+-    "-DVTK_QT_VERSION=5"
++    "-DVTK_GROUP_ENABLE_Qt:STRING=YES"
+   ]
+     ++ optionals stdenv.isDarwin [ "-DOPENGL_INCLUDE_DIR=${OpenGL}/Library/Frameworks" ]
+     ++ optionals enablePython [
+@@ -105,7 +102,5 @@ in stdenv.mkDerivation rec {
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ knedlsepp tfmoraes lheckemann ];
+     platforms = with platforms; unix;
+-    # /nix/store/xxxxxxx-apple-framework-Security/Library/Frameworks/Security.framework/Headers/Authorization.h:192:7: error: variably modified 'bytes' at file scope
+-    broken = stdenv.isDarwin && (lib.versions.major majorVersion == "8");
+   };
+ }

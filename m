@@ -1,15 +1,26 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "JakeMartinezz" <JakeMartinezz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffoscope: 250 -> 251
-Date: Sat, 11 Nov 2023 14:03:09 +0000
-Message-ID: <266641.merged.1699711389@nixpkgs.nixlore.dev>
-In-Reply-To: <266641@nixpkgs.nixlore.dev>
-References: <266641@nixpkgs.nixlore.dev>
+Subject: Package request: Triggercmd
+Date: Sat, 11 Nov 2023 14:03:32 +0000
+Message-ID: <266862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266641
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266862
+X-GitHub-Login: JakeMartinezz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aacdad1ceb018acc231111c0426a55147c578afd.
+**TRIGGERcmd is a cloud service that allows you to securely and remotely run commands on your computers.
+
+Your commands could install updates, open your garage, run a script, or anything else you decide.
+**
+
+Triggercmd Allows to execute command and scripts on linux using Amazon Alexa
+
+* homepage URL: https://www.triggercmd.com/en/
+* source URL: https://www.triggercmd.com/en/
+* license: did not found
+* platforms: linux, windows and mac
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/266862

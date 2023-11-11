@@ -1,19 +1,15 @@
-From: "errnoh" <errnoh@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goxlr-utility: 0.12.6 -> 1.0.0
-Date: Sat, 11 Nov 2023 14:15:22 +0000
-Message-ID: <266604.r1726070595@nixpkgs.nixlore.dev>
-In-Reply-To: <266604@nixpkgs.nixlore.dev>
-References: <266604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pluto: 5.18.5 -> 5.18.6
+Date: Sat, 11 Nov 2023 14:16:25 +0000
+Message-ID: <266724.merged.1699712185@nixpkgs.nixlore.dev>
+In-Reply-To: <266724@nixpkgs.nixlore.dev>
+References: <266724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266604#pullrequestreview-1726070595
-X-GitHub-Login: errnoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266724
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Apart from requiring rustc 1.70 (not an issue in unstable) I'm not seeing any issues with building or functionality. Based on patch notes there aren't any other larger changes that would be needed. lgtm.
-
-Reviewed-by: errnoh <errnoh@users.noreply.github.com>
+Merged into master as c5fd1da80ff80bbc33644705be5ea9f01be65a94.

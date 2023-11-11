@@ -1,17 +1,20 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: Test the perf impact of inheriting from lib
-Date: Sat, 11 Nov 2023 17:26:54 +0000
-Message-ID: <266886.c1806871334@nixpkgs.nixlore.dev>
-In-Reply-To: <266886@nixpkgs.nixlore.dev>
-References: <266886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] osmo-rtl-sdr: init at 2.0.1
+Date: Sat, 11 Nov 2023 17:28:24 +0000
+Message-ID: <266592.c1806871674@nixpkgs.nixlore.dev>
+In-Reply-To: <266592@nixpkgs.nixlore.dev>
+References: <266592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266886#issuecomment-1806871334
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266592#issuecomment-1806871674
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I expect any difference in performance to be swamped by statistical noise from the instantiation and concurrent processes running on the machine that evaluates it.
-This needs to be tested with a tool like `bench` in a controlled environment. Maybe running `nix-instantiate` with `--readonly-mode` helps a bit.
-Perhaps a better way to confirm the effectiveness of such a refactor wrt time is to create a microbenchmark using `lib` functions instead.
+> I think we should try first if we can simply upgrade the existing rtlsdr to the new osmocom sources. If that works and doesn't cause any breakage with packages using it, then there is no point in keeping two variants of the library around. The main upgrades in the library are probably the support of newer dongle versions.
+> 
+> CC @bjornfor
+
+The current fork has some improvements that are not present in the osmocom source: https://github.com/librtlsdr/librtlsdr/blob/master/README_improvements.md
+I belive that the current source should be kept in nixpkgs as an alternative to the osmocom version.

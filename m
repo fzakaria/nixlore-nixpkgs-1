@@ -1,41 +1,54 @@
-From: "vhsconnect" <vhsconnect@users.noreply.github.com>
+From: "vhsconnect" <90valentin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.themed-tabs-nvim: init at 2023-11-09
-Date: Sat, 11 Nov 2023 18:43:02 +0000
-Message-ID: <266892@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.themed-tabs-nvim: init at 2023-11-09
+Date: Sat, 11 Nov 2023 18:43:03 +0000
+Message-ID: <266892.patch.5183bab0c6f6@nixpkgs.nixlore.dev>
+In-Reply-To: <266892@nixpkgs.nixlore.dev>
+References: <266892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266892/commits/5183bab0c6f65c430d12b380c43a3dca508e098f
 X-GitHub-Login: vhsconnect
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-`themed-tabs.nvim` is a neovim plugin for reducing context switching when using a lot of tabs.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266892
-base-commit: 7859adb9d6cf0cd45011148d673660c976c1ee70
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 36553edc74e4..b86260ee2090 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -10075,6 +10075,18 @@ final: prev:
+     meta.homepage = "https://github.com/johmsalas/text-case.nvim/";
+   };
+ 
++  themed-tabs-nvim = buildVimPlugin {
++    pname = "themed-tabs.nvim";
++    version = "2023-11-09";
++    src = fetchFromGitHub {
++      owner = "vhsconnect";
++      repo = "themed-tabs.nvim";
++      rev = "2ab0e463b929d717b58d10d600589e1ef642f7a4";
++      sha256 = "04i76ndixdi2vpavqb6dy0pf72a7gya4dsr6l1vyjmray45jbda0";
++    };
++    meta.homepage = "https://github.com/vhsconnect/themed-tabs.nvim/";
++  };
++
+   thesaurus_query-vim = buildVimPlugin {
+     pname = "thesaurus_query.vim";
+     version = "2022-12-11";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 83de6aabbac3..5f04030b1f17 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -844,6 +844,7 @@ https://github.com/oberblastmeister/termwrapper.nvim/,,
+ https://github.com/ternjs/tern_for_vim/,,
+ https://github.com/KeitaNakamura/tex-conceal.vim/,,
+ https://github.com/johmsalas/text-case.nvim/,HEAD,
++https://github.com/vhsconnect/themed-tabs.nvim/,HEAD,
+ https://github.com/ron89/thesaurus_query.vim/,,
+ https://github.com/itchyny/thumbnail.vim/,,
+ https://github.com/vim-scripts/timestamp.vim/,,

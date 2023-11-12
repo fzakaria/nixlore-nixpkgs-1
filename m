@@ -1,42 +1,31 @@
 From: "Ilya Fedin" <fedin-ilja2010@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] kotatogram-desktop: fix build on Darwin after #234359
-Date: Sun, 12 Nov 2023 13:34:09 +0000
-Message-ID: <267053.patch.2ffc4462c1c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kotatogram-desktop: downgrade to llvmPackages_12 compiler on Darwin
+Date: Sun, 12 Nov 2023 13:34:10 +0000
+Message-ID: <267053.patch.e31cf313a940@nixpkgs.nixlore.dev>
 In-Reply-To: <267053@nixpkgs.nixlore.dev>
 References: <267053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267053/commits/2ffc4462c1c074401c8b895cfcd71ae1985e2836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267053/commits/e31cf313a940cca22a8489ccd0ae31f0180bb07c
 X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../telegram/kotatogram-desktop/tg_owt.nix                | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/tg_owt.nix b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/tg_owt.nix
-index b5879ffe5b46..694021d0f7fe 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/tg_owt.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/tg_owt.nix
-@@ -82,15 +82,15 @@ stdenv.mkDerivation {
-     })
-   ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3712806cf012..787746099c7e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33130,7 +33130,7 @@ with pkgs;
+       CoreMediaIO QuartzCore AppKit CoreWLAN WebKit IOKit GSS MediaPlayer IOSurface Metal MetalKit;
  
--  postPatch = lib.optionalString stdenv.isLinux ''
-+  postPatch = ''
-+    rm -r src/third_party/libsrtp
-+    cp -r --no-preserve=mode ${libsrtp} src/third_party/libsrtp
-+  '' + lib.optionalString stdenv.isLinux ''
-     substituteInPlace src/modules/desktop_capture/linux/egl_dmabuf.cc \
-       --replace '"libEGL.so.1"' '"${libGL}/lib/libEGL.so.1"' \
-       --replace '"libGL.so.1"' '"${libGL}/lib/libGL.so.1"' \
-       --replace '"libgbm.so.1"' '"${mesa}/lib/libgbm.so.1"' \
-       --replace '"libdrm.so.2"' '"${libdrm}/lib/libdrm.so.2"'
--
--    rm -r src/third_party/libsrtp
--    cp -r --no-preserve=mode ${libsrtp} src/third_party/libsrtp
-   '';
+     stdenv = if stdenv.isDarwin
+-      then darwin.apple_sdk_11_0.stdenv
++      then overrideLibcxx darwin.apple_sdk_11_0.llvmPackages_12.stdenv
+       else stdenv;
  
-   outputs = [ "out" "dev" ];
+     # telegram-desktop has random crashes when jemalloc is built with gcc.

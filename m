@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.aiocomelit: 0.3.1 -> 0.5.0
-Date: Sun, 12 Nov 2023 12:34:08 +0000
-Message-ID: <267028.merged.1699792448@nixpkgs.nixlore.dev>
-In-Reply-To: <267028@nixpkgs.nixlore.dev>
-References: <267028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clickhouse: 23.3.13.6 -> 23.10.3.5
+Date: Sun, 12 Nov 2023 12:41:57 +0000
+Message-ID: <267033.c1807115744@nixpkgs.nixlore.dev>
+In-Reply-To: <267033@nixpkgs.nixlore.dev>
+References: <267033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267028
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267033#issuecomment-1807115744
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d74719d8cd5598a96cc8bb46fad14959727a36b2.
+Thanks!

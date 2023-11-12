@@ -1,15 +1,16 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-generate: 0.18.4 -> 0.18.5
-Date: Sun, 12 Nov 2023 19:20:41 +0000
-Message-ID: <266981.merged.1699816841@nixpkgs.nixlore.dev>
-In-Reply-To: <266981@nixpkgs.nixlore.dev>
-References: <266981@nixpkgs.nixlore.dev>
+Subject: Re: Konsole colorscheme and profiles shown twice
+Date: Sun, 12 Nov 2023 19:37:33 +0000
+Message-ID: <266938.c1807219159@nixpkgs.nixlore.dev>
+In-Reply-To: <266938@nixpkgs.nixlore.dev>
+References: <266938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266981
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266938#issuecomment-1807219159
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3eea3ca9e52cab1172cdab6479ab131e915a712.
+Thats weird, I have three system and on all three is the same behaviour.
+Do you install Konsole manualy or via enabling the plasma desktop?

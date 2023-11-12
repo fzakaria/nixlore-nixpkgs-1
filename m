@@ -1,49 +1,42 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "Jappie3" <Jappie3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tor: enable Proof of Work defense for onion services
-Date: Sun, 12 Nov 2023 10:32:14 +0000
-Message-ID: <267025.patch.082d5da0ff56@nixpkgs.nixlore.dev>
-In-Reply-To: <267025@nixpkgs.nixlore.dev>
-References: <267025@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jsrsasign: init at 10.8.6
+Date: Sun, 12 Nov 2023 10:32:28 +0000
+Message-ID: <267026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267025/commits/082d5da0ff56f82a77d70c52179793ab614ca63c
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267026
+X-GitHub-Login: Jappie3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-by allowing inclusion of GPL-licensed code
+## Description of changes
 
-for more details see
-https://gitlab.torproject.org/tpo/onion-services/onion-support/-/wikis/Documentation/PoW-FAQ#compiling-c-tor-with-the-pow-defense
+Adds the NPM package `jsrsasign` to `nodePackages`.
 
-(cherry picked from commit 5aa01c8fe5e834c1a3f42509587001c6500d0619)
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/security/tor/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/security/tor/default.nix b/pkgs/tools/security/tor/default.nix
-index f9c9b3485109..34088e3afbc6 100644
---- a/pkgs/tools/security/tor/default.nix
-+++ b/pkgs/tools/security/tor/default.nix
-@@ -46,6 +46,11 @@ stdenv.mkDerivation rec {
-   patches = [ ./disable-monotonic-timer-tests.patch ];
- 
-   configureFlags =
-+    # allow inclusion of GPL-licensed code (needed for Proof of Work defense for onion services)
-+    # for more details see
-+    # https://gitlab.torproject.org/tpo/onion-services/onion-support/-/wikis/Documentation/PoW-FAQ#compiling-c-tor-with-the-pow-defense
-+    [ "--enable-gpl" ]
-+    ++
-     # cross compiles correctly but needs the following
-     lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [ "--disable-tool-name-check" ]
-     ++
-@@ -113,7 +118,7 @@ stdenv.mkDerivation rec {
-       the TCP protocol.
-     '';
- 
--    license = licenses.bsd3;
-+    license = with licenses; [ bsd3 gpl3Only ];
- 
-     maintainers = with maintainers;
-       [ thoughtpolice joachifm prusnak ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/267026
+base-commit: 1536404b817fdd174e8764ccd67038d766309396

@@ -1,31 +1,32 @@
-From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
+From: "dadada" <dadada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steam-run: Set meta.mainProgram
-Date: Sun, 12 Nov 2023 21:57:44 +0000
-Message-ID: <267112.patch.fe94af355c48@nixpkgs.nixlore.dev>
-In-Reply-To: <267112@nixpkgs.nixlore.dev>
-References: <267112@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_soft-serve_0.6.2_=E2=86=92_0.7.1?=
+Date: Sun, 12 Nov 2023 21:59:18 +0000
+Message-ID: <267113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267112/commits/fe94af355c4860f527722dffd4bcd4ce14bc3e0a
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267113
+X-GitHub-Login: dadada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise it is inheriting "steam" from `steam.meta`.
----
- pkgs/games/steam/fhsenv.nix | 1 +
- 1 file changed, 1 insertion(+)
+I wonder why the bot did not notice the update.
 
-diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
-index 78c669614c07..0171bc347122 100644
---- a/pkgs/games/steam/fhsenv.nix
-+++ b/pkgs/games/steam/fhsenv.nix
-@@ -314,6 +314,7 @@ in buildFHSEnv rec {
- 
-     meta = (steam.meta or {}) // {
-       description = "Run commands in the same FHS environment that is used for Steam";
-+      mainProgram = "steam-run";
-       name = "steam-run";
-     };
-   };
+- Package name: soft-serve
+- Latest released version: 0.7.1
+
+- Current version on the unstable channel: 0.6.2
+- Current version on the stable/release channel: Not packaged
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@penguwin
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/267113

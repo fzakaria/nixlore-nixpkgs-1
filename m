@@ -1,40 +1,44 @@
-From: =?utf-8?q?Anselm_Sch=C3=BCler?= <mail@anselmschueler.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mypy: 1.5.1 -> 1.8.0
-Date: Sun, 12 Nov 2023 21:25:21 +0000
-Message-ID: <267104.patch.77288bdd80fd@nixpkgs.nixlore.dev>
-In-Reply-To: <267104@nixpkgs.nixlore.dev>
-References: <267104@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fzf: 0.43.0 -> 0.44.0
+Date: Sun, 12 Nov 2023 21:28:28 +0000
+Message-ID: <267105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267104/commits/77288bdd80fdabb808e5ac603d9566eb382207a3
-X-GitHub-Login: schuelermine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267105
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mypy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/junegunn/fzf/compare/0.43.0...0.44.0
 
-diff --git a/pkgs/development/python-modules/mypy/default.nix b/pkgs/development/python-modules/mypy/default.nix
-index 0ee96a6d690d..691f0cb8bcbd 100644
---- a/pkgs/development/python-modules/mypy/default.nix
-+++ b/pkgs/development/python-modules/mypy/default.nix
-@@ -30,7 +30,7 @@
- 
- buildPythonPackage rec {
-   pname = "mypy";
--  version = "1.5.1";
-+  version = "1.8.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -39,7 +39,7 @@ buildPythonPackage rec {
-     owner = "python";
-     repo = "mypy";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-qs+axm2+UWNuWzLW8CI4qBV7k7Ra8gBajid8mYKDsso=";
-+    hash = "sha256-1YgAswqLadOVV5ZSi5ZXWYK3p114882IlSx0nKChGPs=";
-   };
- 
-   nativeBuildInputs = [
+Changelog: https://github.com/junegunn/fzf/blob/0.44.0/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267105
+base-commit: e909d72f7f71ae13c7ad70133541e07d28f7ae22

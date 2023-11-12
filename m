@@ -1,15 +1,22 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] newlib: fix newlib host/target workaround
-Date: Sun, 12 Nov 2023 02:12:42 +0000
-Message-ID: <266364.merged.1699755162@nixpkgs.nixlore.dev>
-In-Reply-To: <266364@nixpkgs.nixlore.dev>
-References: <266364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/postgresql: deprecate ensurePermissions, fix ensureUsers for postgresql15
+Date: Sun, 12 Nov 2023 02:19:35 +0000
+Message-ID: <266270.rc1390318289@nixpkgs.nixlore.dev>
+In-Reply-To: <266270.rc1389702498@nixpkgs.nixlore.dev>
+References: <266270@nixpkgs.nixlore.dev> <266270.rc1389702498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266364
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266270#discussion_r1390318289
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e47c87fd239258c2e5e8259765053c24b5f50d9.
+> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+> @@ -165,25 +165,13 @@ in
+>                '';
+>              };
+>  
+> -            ensurePermissions = mkOption {
+
+There will be a mkOptionRemoved when this is out of draft

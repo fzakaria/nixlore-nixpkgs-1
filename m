@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python310Packages.qcengine: 0.28.1 -> 0.29.0
-Date: Sun, 12 Nov 2023 13:03:23 +0000
-Message-ID: <266857.r1726247456@nixpkgs.nixlore.dev>
+Date: Sun, 12 Nov 2023 13:03:29 +0000
+Message-ID: <266857.merged.1699794209@nixpkgs.nixlore.dev>
 In-Reply-To: <266857@nixpkgs.nixlore.dev>
 References: <266857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266857#pullrequestreview-1726247456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266857
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 93a1227efe084cb15db7a74df2dca051b9161ef4.

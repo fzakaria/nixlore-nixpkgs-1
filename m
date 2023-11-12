@@ -1,40 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] tailscale: 1.60.0 -> 1.60.1
-Date: Sun, 12 Nov 2023 20:56:30 +0000
-Message-ID: <267099.patch.ed16a70aca89@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] upbound: 0.24.1 -> 0.24.2
+Date: Sun, 12 Nov 2023 20:56:31 +0000
+Message-ID: <267099.patch.127e5b8dcc7a@nixpkgs.nixlore.dev>
 In-Reply-To: <267099@nixpkgs.nixlore.dev>
 References: <267099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267099/commits/ed16a70aca89a4d355695766a0c62937824098e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267099/commits/127e5b8dcc7a315f0942ac8bff9612d79bad42b2
 X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/tailscale/default.nix | 4 ++--
+ pkgs/development/tools/upbound/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
-index 11bace1ae1e3..6ad51525c078 100644
---- a/pkgs/servers/tailscale/default.nix
-+++ b/pkgs/servers/tailscale/default.nix
-@@ -12,7 +12,7 @@
- }:
+diff --git a/pkgs/development/tools/upbound/default.nix b/pkgs/development/tools/upbound/default.nix
+index c1ac7b1a19b0..6d91ea46a969 100644
+--- a/pkgs/development/tools/upbound/default.nix
++++ b/pkgs/development/tools/upbound/default.nix
+@@ -2,13 +2,13 @@
  
- let
--  version = "1.60.0";
-+  version = "1.60.1";
- in
- buildGoModule {
-   pname = "tailscale";
-@@ -22,7 +22,7 @@ buildGoModule {
-     owner = "tailscale";
-     repo = "tailscale";
+ buildGoModule rec {
+   pname = "upbound";
+-  version = "0.24.1";
++  version = "0.24.2";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = "up";
      rev = "v${version}";
--    hash = "sha256-qx6ukgaEsdsq76E+GQkYH/Ydv3VKO9jLTh1zm0pGeWw=";
-+    hash = "sha256-1BzzXRqbs8dS9263cXCujYYSStQlvyQr3dm3tyr+64k=";
+-    sha256 = "sha256-1WSkNL1XpgnkWeL4tDiOxoKX6N5LYepD3DU0109pWC4=";
++    sha256 = "sha256-MDpe5CM5pgbrdVozh1yXiALLd8BkhrtNjL/su2JubcE=";
    };
-   vendorHash = "sha256-eci4f6golU1eIQOezplA+I+gmOfof40ktIdpr0v/uMc=";
  
+   vendorHash = "sha256-jHVwI5fQbS/FhRptRXtNezG1djaZKHJgpPJfuEH/zO0=";

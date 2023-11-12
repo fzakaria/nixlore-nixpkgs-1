@@ -1,15 +1,15 @@
-From: "Lurkki14" <Lurkki14@users.noreply.github.com>
+From: "narang99" <narang99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ktx-tools: init at 4.3.2
-Date: Sun, 12 Nov 2023 21:41:01 +0000
-Message-ID: <267009.r1726333420@nixpkgs.nixlore.dev>
-In-Reply-To: <267009@nixpkgs.nixlore.dev>
-References: <267009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fix long error messages in nix-instantiate
+Date: Sun, 12 Nov 2023 21:45:04 +0000
+Message-ID: <267048.c1807249217@nixpkgs.nixlore.dev>
+In-Reply-To: <267048@nixpkgs.nixlore.dev>
+References: <267048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267009#pullrequestreview-1726333420
-X-GitHub-Login: Lurkki14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267048#issuecomment-1807249217
+X-GitHub-Login: narang99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@Mic92 added the changes

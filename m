@@ -1,48 +1,103 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] rustc: allow building/git-bisecting without tarballs
-Date: Sun, 12 Nov 2023 04:55:36 +0000
-Message-ID: <266971@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] rust: allow building/git-bisecting without tarballs
+Date: Sun, 12 Nov 2023 04:55:37 +0000
+Message-ID: <266971.patch.b6a3fabcc169@nixpkgs.nixlore.dev>
+In-Reply-To: <266971@nixpkgs.nixlore.dev>
+References: <266971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266971/commits/b6a3fabcc1691a769e0cbe130f08dd5f2a285e02
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+This commit adds the machinery required to get our `rustc.nix` to
+work using upstream's git repository, directly, without them waving
+dead chickens over it and performing whatever other occult rituals
+are involved in creating a release tarball.
 
-This commit adds the machinery required to get our `rustc.nix` to work using upstream's git repository, directly, without them waving dead chickens over it and performing whatever other occult rituals are involved in creating a release tarball.
-
-This PR also adds to the manual an example of how this functionality can be used to run a `git bisect` on `rustc` in order to find the `rustc` commit that broke some downstream code within nixpkgs.
-
-:warning: **No chickens, live or dead, were harmed in the creation of this commit.** :warning:
-
-![chicken](https://github.com/NixOS/nixpkgs/assets/54836058/56012eb7-99d5-45ae-9c1e-d634a82b10d9)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+No chickens, live or dead, were harmed in the creation of this
+commit.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266971
-base-commit: 6f314053897165a8c629484836a45d1de1a0e965
+ pkgs/development/compilers/rust/default.nix |  2 +-
+ pkgs/development/compilers/rust/rustc.nix   | 22 ++++++++++++++++++---
+ 2 files changed, 20 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/compilers/rust/default.nix b/pkgs/development/compilers/rust/default.nix
+index 0a0af7832366..efd7042c230c 100644
+--- a/pkgs/development/compilers/rust/default.nix
++++ b/pkgs/development/compilers/rust/default.nix
+@@ -73,7 +73,7 @@ in
+         patches = rustcPatches;
+ 
+         # Use boot package set to break cycle
+-        inherit (bootstrapRustPackages) cargo rustc;
++        inherit (bootstrapRustPackages) cargo rustc rustfmt;
+       });
+       rustfmt = self.callPackage ./rustfmt.nix {
+         inherit Security;
+diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+index 3a649bde95dd..1550887c3567 100644
+--- a/pkgs/development/compilers/rust/rustc.nix
++++ b/pkgs/development/compilers/rust/rustc.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, removeReferencesTo, pkgsBuildBuild, pkgsBuildHost, pkgsBuildTarget, targetPackages
+ , llvmShared, llvmSharedForBuild, llvmSharedForHost, llvmSharedForTarget, llvmPackages
+ , fetchurl, file, python3
+-, darwin, cargo, cmake, rust, rustc
++, darwin, cargo, cmake, rust, rustc, rustfmt
+ , pkg-config, openssl, xz
+ , libiconv
+ , which, libffi
+@@ -24,13 +24,15 @@
+ let
+   inherit (lib) optionals optional optionalString concatStringsSep;
+   inherit (darwin.apple_sdk.frameworks) Security;
+-in stdenv.mkDerivation rec {
++in stdenv.mkDerivation (finalAttrs: {
+   pname = "${targetPackages.stdenv.cc.targetPrefix}rustc";
+   inherit version;
+ 
+   src = fetchurl {
+     url = "https://static.rust-lang.org/dist/rustc-${version}-src.tar.gz";
+     inherit sha256;
++    # See https://nixos.org/manual/nixpkgs/stable/#using-git-bisect-on-the-rust-compiler
++    passthru.isReleaseTarball = true;
+   };
+ 
+   __darwinAllowLocalNetworking = true;
+@@ -79,6 +81,12 @@ in stdenv.mkDerivation rec {
+     "--release-channel=stable"
+     "--set=build.rustc=${rustc}/bin/rustc"
+     "--set=build.cargo=${cargo}/bin/cargo"
++  ] ++ lib.optionals (!(finalAttrs.src.passthru.isReleaseTarball or false)) [
++    # release tarballs vendor the rustfmt source; when
++    # git-bisect'ing from upstream's git repo we must prevent
++    # attempts to download the missing source tarball
++    "--set=build.rustfmt=${rustfmt}/bin/rustfmt"
++  ] ++ [
+     "--tools=rustc,rust-analyzer-proc-macro-srv"
+     "--enable-rpath"
+     "--enable-vendor"
+@@ -203,6 +211,14 @@ in stdenv.mkDerivation rec {
+     # See https://github.com/jemalloc/jemalloc/issues/1997
+     # Using a value of 48 should work on both emulated and native x86_64-darwin.
+     export JEMALLOC_SYS_WITH_LG_VADDR=48
++  '' + lib.optionalString (!(finalAttrs.src.passthru.isReleaseTarball or false)) ''
++    mkdir .cargo
++    cat > .cargo/config <<\EOF
++    [source.crates-io]
++    replace-with = "vendored-sources"
++    [source.vendored-sources]
++    directory = "vendor"
++    EOF
+   '';
+ 
+   # rustc unfortunately needs cmake to compile llvm-rt but doesn't
+@@ -281,4 +297,4 @@ in stdenv.mkDerivation rec {
+       "i686-windows" "x86_64-windows"
+     ];
+   };
+-}
++})

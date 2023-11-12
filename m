@@ -1,28 +1,15 @@
-From: "Silver-Golden" <Silver-Golden@users.noreply.github.com>
+From: "Silverdev2482" <Silverdev2482@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Bitwarden directory connector: init
-Date: Sun, 12 Nov 2023 23:21:44 +0000
-Message-ID: <265783.rc1390505339@nixpkgs.nixlore.dev>
-In-Reply-To: <265783.rc1390504522@nixpkgs.nixlore.dev>
-References: <265783@nixpkgs.nixlore.dev> <265783.rc1390504522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Factorio: Add Hugepages support
+Date: Sun, 12 Nov 2023 23:47:04 +0000
+Message-ID: <265887.c1807285135@nixpkgs.nixlore.dev>
+In-Reply-To: <265887@nixpkgs.nixlore.dev>
+References: <265887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265783#discussion_r1390505339
-X-GitHub-Login: Silver-Golden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265887#issuecomment-1807285135
+X-GitHub-Login: Silverdev2482
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/bitwarden-directory-connector.nix b/nixos/modules/services/security/bitwarden-directory-connector.nix
-> @@ -0,0 +1,349 @@
-> [...]
-> +            rm -f ${cfg.directory}/data.json
-> +
-> +            # set the client id
-> +            orgID=$(echo $BW_CLIENTID | sed 's/organization\.//g')
-> +            jq ".[$account].directorySettings.organizationId |= \"$orgID\" " ${cfg.directory}/data1.json > ${cfg.directory}/data2.json
-> +
-> +            # and sync data
-> +            jq ".[$account].directorySettings.sync |= ${json_string sync_data}" ${cfg.directory}/data2.json > ${cfg.directory}/data.json
-
-Its almost wild how many functions like ``escapeShellArg`` are really useful but discoverability is not great.  
-Thanks for this.
+On Saturday no one who could help join the VC on the NixOS discord, on Sunday I was busy, if anyone wants to help ping me on discord, my name is Silverdev2482, I'll most likely be available 5-9 PM on any week day.

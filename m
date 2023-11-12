@@ -1,19 +1,19 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stylua: 0.18.2 -> 0.19.0
-Date: Sun, 12 Nov 2023 21:31:17 +0000
-Message-ID: <267103.c1807245802@nixpkgs.nixlore.dev>
-In-Reply-To: <267103@nixpkgs.nixlore.dev>
-References: <267103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shellhub-agent: 0.12.5 -> 0.13.3
+Date: Sun, 12 Nov 2023 21:33:48 +0000
+Message-ID: <267102.c1807246452@nixpkgs.nixlore.dev>
+In-Reply-To: <267102@nixpkgs.nixlore.dev>
+References: <267102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267103#issuecomment-1807245802
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267102#issuecomment-1807246452
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 267103` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 267102` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
-- stylua
+- shellhub-agent

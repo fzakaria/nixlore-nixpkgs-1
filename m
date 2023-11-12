@@ -1,24 +1,33 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mujoco: 2.3.7 -> 3.0.1, add Python bindings
-Date: Sun, 12 Nov 2023 03:53:13 +0000
-Message-ID: <266099.rc1390325893@nixpkgs.nixlore.dev>
-In-Reply-To: <266099.patch.290bc1fbe085@nixpkgs.nixlore.dev>
-References: <266099@nixpkgs.nixlore.dev> <266099.patch.290bc1fbe085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] `nix`: check fallback paths
+Date: Sun, 12 Nov 2023 04:08:44 +0000
+Message-ID: <266347.rc1390327254@nixpkgs.nixlore.dev>
+In-Reply-To: <266347.rc1390225167@nixpkgs.nixlore.dev>
+References: <266347@nixpkgs.nixlore.dev> <266347.rc1390225167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266099#discussion_r1390325893
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266347#discussion_r1390327254
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -7119,6 +7119,11 @@ self: super: with self; {
->  
->    mutf8 = callPackage ../development/python-modules/mutf8 { };
->  
-> +  mujoco = callPackage ../development/python-modules/mujoco {
-> +    inherit (pkgs) mujoco;
-> +    pythonVersion = python.version;
+> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+> @@ -112,6 +113,37 @@ let
+> [...]
+> +            exit 1
+> +          else
+> +            echo "nix-fallback-paths versions up to date"
+> +            touch $out
+> +          fi
+> +        '';
+> +    }
+> +    pkg;
 
-Ah I led you slightly astray. I was under the impression that `pythonVersion` was automatically passed as an argument to python module derivations, but it lives as `python.pythonVersion`. see eg [here](https://github.com/NixOS/nixpkgs/blob/67c0a676dd5e9998beb12d4f79ec44d676181802/pkgs/development/python-modules/torchvision/bin.nix#L16)
+> It'll have to be added to the nix attribute in any case, just like we add nixosTests.
+
+That can be done in the `nixos` module for `nix`.
+
+>  I can't think of a other place to put it.
+
+I can: in `nixos/`.  These "fallback paths" are meaningless on non-NixOS uses of nixpkgs.

@@ -1,10 +1,12 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: =?utf-8?q?F=C3=A9lix_Baylac_Jacqu=C3=A9?= <felix@alternativebit.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests/pleroma: fix test
-Date: Sun, 12 Nov 2023 09:59:56 +0000
-Message-ID: <267014@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests/pleroma: fix test
+Date: Sun, 12 Nov 2023 09:59:57 +0000
+Message-ID: <267014.patch.8116a7f0a4d2@nixpkgs.nixlore.dev>
+In-Reply-To: <267014@nixpkgs.nixlore.dev>
+References: <267014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267014/commits/8116a7f0a4d261bb9bdcd72a38dc8a8845dea068
 X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,38 +14,63 @@ Content-Transfer-Encoding: 8bit
 
 Two issues:
 
-1. We need a subjectAltName on the TLS cert. Stolen from the akkoma test. <3 illdefined
-2. There's a bug in the current toot release wrt. date parsing. It's been fixed upstream but it's not been released yet. Using the current toot master for this VM test to work around this.
+1. We need a subjectAltName on the TLS cert. Stolen from the akkoma
+   test. <3 illdefined
+2. There's a bug in the current toot release wrt. date parsing. It's
+   been fixed upstream but it's not been released yet. Using the
+   current toot master for this VM test to work around this.
 
 Note: I warned upstream we'd need a new toot release.
 
 Fixes https://github.com/NixOS/nixpkgs/issues/264951
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-@GrahamcOfBorg test pleroma
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267014
-base-commit: fe141a0a8c3804d90a61baa80464f055ab43a6c4
+ nixos/tests/pleroma.nix | 21 ++++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/tests/pleroma.nix b/nixos/tests/pleroma.nix
+index 4f1aef854146..c80f48e52ed5 100644
+--- a/nixos/tests/pleroma.nix
++++ b/nixos/tests/pleroma.nix
+@@ -25,6 +25,18 @@
+ 
+ import ./make-test-python.nix ({ pkgs, ... }:
+   let
++  # Fix for https://github.com/ihabunek/toot/pull/405. Includes
++  # https://github.com/ihabunek/toot/pull/405. TOREMOVE when
++  # toot > 0.38.1
++  patched-toot = pkgs.toot.overrideAttrs (old: {
++    version = "unstable-24-09-2023";
++    src = pkgs.fetchFromGitHub {
++      owner = "ihabunek";
++      repo = "toot";
++      rev = "30857f570d64a26da80d0024227a8259f7cb65b5";
++      sha256 = "sha256-BxrI7UY9bfqPzS+VLqCFSmu4PkIkvhntcEeNJb1AzOs=";
++    };
++  });
+   send-toot = pkgs.writeScriptBin "send-toot" ''
+     set -eux
+     # toot is using the requests library internally. This library
+@@ -164,9 +176,12 @@ import ./make-test-python.nix ({ pkgs, ... }:
+   '';
+ 
+   tls-cert = pkgs.runCommand "selfSignedCerts" { buildInputs = [ pkgs.openssl ]; } ''
+-    openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -nodes -subj '/CN=pleroma.nixos.test' -days 36500
+     mkdir -p $out
+-    cp key.pem cert.pem $out
++    openssl req -x509 \
++      -subj '/CN=pleroma.nixos.test/' -days 49710 \
++      -addext 'subjectAltName = DNS:pleroma.nixos.test' \
++      -keyout "$out/key.pem" -newkey ed25519 \
++      -out "$out/cert.pem" -noenc
+   '';
+ 
+   hosts = nodes: ''
+@@ -180,7 +195,7 @@ import ./make-test-python.nix ({ pkgs, ... }:
+       security.pki.certificateFiles = [ "${tls-cert}/cert.pem" ];
+       networking.extraHosts = hosts nodes;
+       environment.systemPackages = with pkgs; [
+-        toot
++        patched-toot
+         send-toot
+       ];
+     };

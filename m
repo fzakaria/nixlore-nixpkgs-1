@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gnome/at-spi2-core: fix disabling a11y in all contexts
-Date: Sun, 12 Nov 2023 04:44:44 +0000
-Message-ID: <265886.c1807001533@nixpkgs.nixlore.dev>
-In-Reply-To: <265886@nixpkgs.nixlore.dev>
-References: <265886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kool: 2.1.1 -> 2.2.0
+Date: Sun, 12 Nov 2023 07:02:36 +0000
+Message-ID: <265917.merged.1699772556@nixpkgs.nixlore.dev>
+In-Reply-To: <265917@nixpkgs.nixlore.dev>
+References: <265917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265886#issuecomment-1807001533
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265917
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This merge broke `nixosTests.udisk2` (bisected) and thus is blocking nixos-unstable channel.  Hydra log: https://hydra.nixos.org/build/240495929/nixlog/1/tail
-
-EDIT: apparently resolved within several hours.  I haven't tried to find out how/where.
+Merged into master as fefb290ffd5ae723eb89f5696155d5084837f63c.

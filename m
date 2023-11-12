@@ -1,15 +1,15 @@
-From: "jim3692" <jim3692@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-{beta,devedition}-unwrapped: 119.0b9 -> 120.0b4
-Date: Sun, 12 Nov 2023 12:12:43 +0000
-Message-ID: <264553.closed.1699791163@nixpkgs.nixlore.dev>
-In-Reply-To: <264553@nixpkgs.nixlore.dev>
-References: <264553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.05] brave: 1.59.120 -> 1.59.124
+Date: Sun, 12 Nov 2023 18:51:12 +0000
+Message-ID: <264459.merged.1699815072@nixpkgs.nixlore.dev>
+In-Reply-To: <264459@nixpkgs.nixlore.dev>
+References: <264459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264553
-X-GitHub-Login: jim3692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264459
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into release-23.05 as d06badbbd076cfcf9ddee3ea54d7a3d6ad3c33b0.

@@ -1,38 +1,39 @@
 From: "Evils" <evils.devils@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] wxGTK32: 3.2.3 -> 3.2.4
-Date: Sun, 12 Nov 2023 01:29:57 +0000
-Message-ID: <266945.patch.4b23a7183cc3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] audacity: patch wxGTK to work with 3.2.4
+Date: Sun, 12 Nov 2023 01:29:58 +0000
+Message-ID: <266945.patch.a17eab02804a@nixpkgs.nixlore.dev>
 In-Reply-To: <266945@nixpkgs.nixlore.dev>
 References: <266945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266945/commits/4b23a7183cc39ee2d59a49c25d7d839996b7ac77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266945/commits/a17eab02804a17c5813414b3543321e07c30cc73
 X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/wxwidgets/wxGTK32.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/libraries/wxwidgets/wxGTK32.nix b/pkgs/development/libraries/wxwidgets/wxGTK32.nix
-index 280602eee59b..91a0b00670c9 100644
---- a/pkgs/development/libraries/wxwidgets/wxGTK32.nix
-+++ b/pkgs/development/libraries/wxwidgets/wxGTK32.nix
-@@ -50,13 +50,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "wxwidgets";
--  version = "3.2.3";
-+  version = "3.2.4";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dd11f05cc250..c05d0e697b61 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30456,6 +30456,16 @@ with pkgs;
  
-   src = fetchFromGitHub {
-     owner = "wxWidgets";
-     repo = "wxWidgets";
-     rev = "v${version}";
--    hash = "sha256-tuLNNhQA9HGax1aueZHQ+eB2dyIQnKjlmarp7e6Jplc=";
-+    hash = "sha256-YkV150sDsfBEHvHne0GF6i8Y5881NrByPkLtPAmb24E=";
+   audacity = callPackage ../applications/audio/audacity {
+     inherit (darwin.apple_sdk.frameworks) AppKit CoreAudioKit;
++    wxGTK32 = wxGTK32.overrideAttrs {
++      patches = [
++       (fetchpatch { # required to run audacity 3.3.3 on wxGTK 3.2.4, see PR #266945
++         url = "https://github.com/wxWidgets/wxWidgets/commit/425d9455e8307c1267a79d47d77e3dafeb4d86de.patch";
++         excludes = [ "docs/changes.txt" ];
++         revert = true;
++         hash = "sha256-6LOYLDLtVCHxNdHAWv3zhlCsljIpi//RJb9XVLGD5hM=";
++       })
++     ];
++    };
    };
  
-   nativeBuildInputs = [ pkg-config ];
+   audio-recorder = callPackage ../applications/audio/audio-recorder { };

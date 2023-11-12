@@ -1,40 +1,46 @@
-From: "nix-julia" <nix-julia@users.noreply.github.com>
+From: "nix-julia" <nix-julia@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mdbook: add shell completions
-Date: Sun, 12 Nov 2023 14:57:50 +0000
-Message-ID: <267061@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mdbook: add shell completions
+Date: Sun, 12 Nov 2023 14:57:51 +0000
+Message-ID: <267061.patch.bfa27b35065f@nixpkgs.nixlore.dev>
+In-Reply-To: <267061@nixpkgs.nixlore.dev>
+References: <267061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267061/commits/bfa27b35065f88e5a300829c8bc02926bcc0665f
 X-GitHub-Login: nix-julia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267061
-base-commit: 115ddb0662ddffc011c6eb1bd86046fef2086300
+ pkgs/tools/text/mdbook/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/text/mdbook/default.nix b/pkgs/tools/text/mdbook/default.nix
+index e0529c77917b..95483b8465ed 100644
+--- a/pkgs/tools/text/mdbook/default.nix
++++ b/pkgs/tools/text/mdbook/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, nix, rustPlatform, CoreServices }:
++{ lib, stdenv, fetchFromGitHub, nix, rustPlatform, CoreServices, installShellFiles }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "mdbook";
+@@ -13,8 +13,17 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoHash = "sha256-D0XhrweO0A1+81Je4JZ0lmnbIHstNvefpmogCyB4FEE=";
+ 
++  nativeBuildInputs = [ installShellFiles ];
++
+   buildInputs = lib.optionals stdenv.isDarwin [ CoreServices ];
+ 
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd mdbook \
++      --bash <($out/bin/mdbook completions bash) \
++      --fish <($out/bin/mdbook completions fish) \
++      --zsh  <($out/bin/mdbook completions zsh )
++  '';
++
+   passthru = {
+     tests = {
+       inherit nix;

@@ -1,42 +1,84 @@
-From: "Twey" <Twey@users.noreply.github.com>
+From: =?utf-8?q?James_=E2=80=98Twey=E2=80=99_Kay?= <twey@twey.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ouroboros: init at 0.20.1
-Date: Sun, 12 Nov 2023 17:17:22 +0000
-Message-ID: <267080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ouroboros: init at 0.20.1
+Date: Sun, 12 Nov 2023 17:17:23 +0000
+Message-ID: <267080.patch.019147176d59@nixpkgs.nixlore.dev>
+In-Reply-To: <267080@nixpkgs.nixlore.dev>
+References: <267080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267080/commits/019147176d59fe31905f938852c2dfca37ae8176
 X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[Ouroboros](https://ouroboros.rocks/) ([GitHub mirror](https://github.com/dstaesse/ouroboros)) is a future networking architecture [descended from](https://ouroboros.rocks/blog/2021/03/20/how-does-ouroboros-relate-to-rina-the-recursive-internetwork-architecture/) the [Recursive Internetwork Architecture (RINA)](https://en.wikipedia.org/wiki/Recursive_Internetwork_Architecture).  This package provides a prototype userspace implementation of the architecture for Linux.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267080
-base-commit: 9ac9ea24583f4e5aaa0f42d4f86a99c3726af7b5
+ .../networking/ouroboros/default.nix          | 45 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/applications/networking/ouroboros/default.nix
+
+diff --git a/pkgs/applications/networking/ouroboros/default.nix b/pkgs/applications/networking/ouroboros/default.nix
+new file mode 100644
+index 000000000000..9ca48c1d8fd5
+--- /dev/null
++++ b/pkgs/applications/networking/ouroboros/default.nix
+@@ -0,0 +1,45 @@
++{ stdenv
++, lib
++, cmake
++, dnsutils
++, fetchgit
++, fuse
++, libgcrypt
++, openssl
++, pkg-config
++, protobuf
++, protobufc
++, systemd
++}:
++stdenv.mkDerivation rec {
++  pname = "ouroboros";
++  version = "0.20.1";
++  src = fetchgit {
++    url = "git://ouroboros.rocks/${pname}";
++    rev = version;
++    hash = "sha256-r5IyWEdNDfrJnW8Th+pWvGVFHsxEp91IQomesLNADJI=";
++  };
++  buildInputs = [
++    cmake
++    dnsutils
++    fuse
++    libgcrypt
++    openssl
++    pkg-config
++    protobuf
++    protobufc
++    systemd
++  ];
++  cmakeFlags = [ "-DSYSTEMD_UNITDIR=${placeholder "out"}/etc/systemd/system" ];
++  meta = {
++    description = "A future network prototype descended from RINA";
++    homepage = "https://ouroboros.rocks/";
++    license = with lib.licenses; [
++      lgpl21 # library
++      gpl2 # daemons
++      bsd3 # tools
++    ];
++    maintainers = with lib.maintainers; [ twey ];
++    platforms = lib.platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6db14e7aa9cb..a8d2a2989665 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5665,6 +5665,8 @@ with pkgs;
+ 
+   otf2bdf = callPackage ../applications/misc/otf2bdf { };
+ 
++  ouroboros = callPackage ../applications/networking/ouroboros { };
++
+   pastel = callPackage ../applications/misc/pastel {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };

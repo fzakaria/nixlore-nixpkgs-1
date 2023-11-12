@@ -1,36 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] questdb: 7.3.3 -> 7.3.4
-Date: Sun, 12 Nov 2023 09:59:12 +0000
-Message-ID: <267013.patch.e5b328b4c4d2@nixpkgs.nixlore.dev>
-In-Reply-To: <267013@nixpkgs.nixlore.dev>
-References: <267013@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixosTests/pleroma: fix test
+Date: Sun, 12 Nov 2023 09:59:56 +0000
+Message-ID: <267014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267013/commits/e5b328b4c4d28e8bf67d0588b8f73002d026715e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267014
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nosql/questdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Two issues:
 
-diff --git a/pkgs/servers/nosql/questdb/default.nix b/pkgs/servers/nosql/questdb/default.nix
-index d989d125b2fb..a9b5aa97a64e 100644
---- a/pkgs/servers/nosql/questdb/default.nix
-+++ b/pkgs/servers/nosql/questdb/default.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "questdb";
--  version = "7.3.3";
-+  version = "7.3.4";
- 
-   src = fetchurl {
-     url = "https://github.com/questdb/questdb/releases/download/${finalAttrs.version}/questdb-${finalAttrs.version}-no-jre-bin.tar.gz";
--    hash = "sha256-THQGgvSxij1xpAsOj3oCYYDfhoe/ji3jZ6PMT+5UThc=";
-+    hash = "sha256-Y3ymL0THOXfNbEDZhXjLtjWnM5bODDSNgSzpTYL2Qsc=";
-   };
- 
-   nativeBuildInputs = [
+1. We need a subjectAltName on the TLS cert. Stolen from the akkoma test. <3 illdefined
+2. There's a bug in the current toot release wrt. date parsing. It's been fixed upstream but it's not been released yet. Using the current toot master for this VM test to work around this.
+
+Note: I warned upstream we'd need a new toot release.
+
+Fixes https://github.com/NixOS/nixpkgs/issues/264951
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+@GrahamcOfBorg test pleroma
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267014
+base-commit: fe141a0a8c3804d90a61baa80464f055ab43a6c4

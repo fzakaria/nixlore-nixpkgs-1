@@ -1,22 +1,29 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apacheAnt_1_9: remove
-Date: Sun, 12 Nov 2023 08:56:55 +0000
-Message-ID: <266987.rc1390365542@nixpkgs.nixlore.dev>
-In-Reply-To: <266987.rc1390364690@nixpkgs.nixlore.dev>
-References: <266987@nixpkgs.nixlore.dev> <266987.rc1390364690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch: Suppress spammy warnings
+Date: Sun, 12 Nov 2023 08:58:29 +0000
+Message-ID: <266995.rc1390365768@nixpkgs.nixlore.dev>
+In-Reply-To: <266995.patch.c8f136c23683@nixpkgs.nixlore.dev>
+References: <266995@nixpkgs.nixlore.dev> <266995.patch.c8f136c23683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266987#discussion_r1390365542
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266995#discussion_r1390365768
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -67,6 +67,7 @@ mapAliases ({
->    alsaUtils = alsa-utils; # Added 2021-06-10
->    angelfish = libsForQt5.kdeGear.angelfish; # Added 2021-10-06
->    ansible_2_12 = throw "Ansible 2.12 goes end of life in 2023/05 and can't be supported throughout the 23.05 release cycle"; # Added 2023-05-16
-> +  apacheAnt_1_9 = throw "Ant 1.9 has been removed since it's not used in nixpkgs anymore"; # Added 2023-11-12
+> diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
+> @@ -150,6 +150,8 @@ in buildPythonPackage rec {
+>      # Propagate CUPTI to Kineto by overriding the search path with environment variables.
+>      # https://github.com/pytorch/pytorch/pull/108847
+>      ./pytorch-pr-108847.patch
+> +  ] ++ lib.optionals rocmSupport [
+> +    ./0000-rocm-suppress-spammy-warnings.patch
 
-We can do that but it's weird to alias ant 1.9 to ant 1.10. Did we do that in other cases? If it's the convention I have no problem to follow it.
+The build system can be bypassed with
+
+`NIX_CFLAGS_COMPILE`
+
+ex: https://github.com/NixOS/nixpkgs/blob/bab997db72a94fd58c6d3864f71ad8a81544cc6a/pkgs/development/libraries/libdynd/default.nix#L18
+
+There are a lot of warnings even without `rocmSupport` so it would be good to reduce those too.

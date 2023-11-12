@@ -1,19 +1,20 @@
-From: "IreneKnapp" <IreneKnapp@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wxGTK32: 3.2.3 -> 3.2.4
-Date: Sun, 12 Nov 2023 06:43:38 +0000
-Message-ID: <266945.c1807021222@nixpkgs.nixlore.dev>
-In-Reply-To: <266945@nixpkgs.nixlore.dev>
-References: <266945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.py-stringmatching: rename from py_stringmatching
+Date: Sun, 12 Nov 2023 06:47:00 +0000
+Message-ID: <266983.c1807021834@nixpkgs.nixlore.dev>
+In-Reply-To: <266983@nixpkgs.nixlore.dev>
+References: <266983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266945#issuecomment-1807021222
-X-GitHub-Login: IreneKnapp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266983#issuecomment-1807021834
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-in the case of Tenacity, the problem is caused by wxGTK having implemented initializer_list support for wxArrayString. this caused a few bits of code that were written on the assumption it didn't exist to misbehave.
+Result of `nixpkgs-review pr 266983` at b9311bee run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I have prepared a two-line patch to the Tenacity code. I am happy to add that patch to the nix Tenacity package, and to drive the process of getting it upstreamed. Fortunately, it's a backwards-compatible fix, so there's nothing stopping it from being applied either before or after the wxGTK update.
+  2 packages built successfully:
 
-This is my first time getting a notification about breakage in one of my packages. What's the procedure here, do you want to add my changes to your PR or should they be their own?
+- python310Packages.py-stringmatching
+- python311Packages.py-stringmatching

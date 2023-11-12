@@ -1,45 +1,41 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.pymc: 5.9.1 -> 5.9.2, python311Packages.pytensor: 2.17.3 -> 2.18.1
-Date: Sun, 12 Nov 2023 10:55:27 +0000
-Message-ID: <267030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.pymc: 5.9.1 -> 5.9.2
+Date: Sun, 12 Nov 2023 10:55:28 +0000
+Message-ID: <267030.patch.c5fb2d566298@nixpkgs.nixlore.dev>
+In-Reply-To: <267030@nixpkgs.nixlore.dev>
+References: <267030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267030/commits/c5fb2d5662984dacd6202bcceee6f6b80bfd9dc7
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Changelog pymc: https://github.com/pymc-devs/pymc/releases/tag/v5.9.2
-Changelog pytensor: https://github.com/pymc-devs/pytensor/releases/tag/rel-2.18.1
-
-cc @nidabdella @bcdarwin
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/pymc-devs/pymc/releases/tag/v5.9.2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267030
-base-commit: d2f4d3b7aff7efd236f0651bbb7f21fa395ca7af
+ pkgs/development/python-modules/pymc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pymc/default.nix b/pkgs/development/python-modules/pymc/default.nix
+index 5ca2b1ce9395..4fd1a1535ecd 100644
+--- a/pkgs/development/python-modules/pymc/default.nix
++++ b/pkgs/development/python-modules/pymc/default.nix
+@@ -14,7 +14,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pymc";
+-  version = "5.9.1";
++  version = "5.9.2";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "pymc-devs";
+     repo = "pymc";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-yY8W3B1yqj0oOkR6+nMbFgCFmTStXkePWnEYPHI8Zto=";
++    hash = "sha256-fbS4JSbmdOGz570awEpT6ut0NJ8TbiAeJWaETMBeI3c=";
+   };
+ 
+   propagatedBuildInputs = [

@@ -1,15 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.05] texlive.combine: ensure rungs is available in bin
-Date: Sun, 12 Nov 2023 00:07:35 +0000
-Message-ID: <266856.merged.1699747655@nixpkgs.nixlore.dev>
-In-Reply-To: <266856@nixpkgs.nixlore.dev>
-References: <266856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] remove myself from maintainers list
+Date: Sun, 12 Nov 2023 00:25:49 +0000
+Message-ID: <266904.c1806956749@nixpkgs.nixlore.dev>
+In-Reply-To: <266904@nixpkgs.nixlore.dev>
+References: <266904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266856
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266904#issuecomment-1806956749
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as ad6d039eb5e08ec89c3d065d868e2b23ece6e02c.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1221

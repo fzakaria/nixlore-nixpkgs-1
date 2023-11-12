@@ -1,104 +1,32 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins.sniprun: 1.3.7 -> 1.3.8
-Date: Sun, 12 Nov 2023 20:33:24 +0000
-Message-ID: <266870.c1807231595@nixpkgs.nixlore.dev>
-In-Reply-To: <266870@nixpkgs.nixlore.dev>
-References: <266870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emocli: init at 1.0.0
+Date: Sun, 12 Nov 2023 20:53:03 +0000
+Message-ID: <266900.rc1390480550@nixpkgs.nixlore.dev>
+In-Reply-To: <266900.patch.1c37d53709c5@nixpkgs.nixlore.dev>
+References: <266900@nixpkgs.nixlore.dev> <266900.patch.1c37d53709c5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266870#issuecomment-1807231595
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266900#discussion_r1390480550
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 266870` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/em/emocli/package.nix b/pkgs/by-name/em/emocli/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +
+> +nimPackages.buildNimPackage rec {
+> +  pname = "emocli";
+> +  version = "1.0.0";
+> +  src = fetchFromGitLab {
+> +    owner = "AsbjornOlling";
+> +    repo = "emocli";
+> +    rev = "v${version}";
 
-  86 packages built:
+Because of how you created the tag this should be:
+```suggestion
+    rev = version;
+```
 
-- vimPlugins.SchemaStore-nvim
-- vimPlugins.aerial-nvim
-- vimPlugins.alpha-nvim
-- vimPlugins.aurora
-- vimPlugins.barbecue-nvim
-- vimPlugins.catppuccin-nvim
-- vimPlugins.ccc-nvim
-- vimPlugins.cmp-snippy
-- vimPlugins.cmp-vim-lsp
-- vimPlugins.completion-treesitter
-- vimPlugins.conform-nvim
-- vimPlugins.crates-nvim
-- vimPlugins.dropbar-nvim
-- vimPlugins.elixir-tools-nvim
-- vimPlugins.godbolt-nvim
-- vimPlugins.gruvbox-nvim
-- vimPlugins.haskell-tools-nvim
-- vimPlugins.image-nvim
-- vimPlugins.lazy-lsp-nvim
-- vimPlugins.lean-nvim
-- vimPlugins.leap-ast-nvim
-- vimPlugins.litee-calltree-nvim
-- vimPlugins.litee-nvim
-- vimPlugins.lsp_signature-nvim
-- vimPlugins.lspsaga-nvim
-- vimPlugins.luasnip
-- vimPlugins.mason-lspconfig-nvim
-- vimPlugins.mini-nvim
-- vimPlugins.modicator-nvim
-- vimPlugins.multicursors-nvim
-- vimPlugins.neo-tree-nvim
-- vimPlugins.neodev-nvim
-- vimPlugins.neoformat
-- vimPlugins.neorg-telescope
-- vimPlugins.neoscroll-nvim
-- vimPlugins.neotest
-- vimPlugins.neotest-haskell
-- vimPlugins.neotest-python
-- vimPlugins.no-neck-pain-nvim
-- vimPlugins.nvim-lspconfig
-- vimPlugins.nvim-navbuddy
-- vimPlugins.nvim-navic
-- vimPlugins.nvim-osc52
-- vimPlugins.nvim-scrollview
-- vimPlugins.nvim-snippy
-- vimPlugins.nvim-spectre
-- vimPlugins.nvim-surround
-- vimPlugins.nvim-tree-lua
-- vimPlugins.nvim-treesitter
-- vimPlugins.nvim-treesitter-context
-- vimPlugins.nvim-treesitter-parsers.bitbake
-- vimPlugins.nvim-treesitter-parsers.groovy
-- vimPlugins.nvim-treesitter-parsers.janet_simple
-- vimPlugins.nvim-treesitter-parsers.liquidsoap
-- vimPlugins.nvim-treesitter-parsers.markdown
-- vimPlugins.nvim-treesitter-parsers.markdown_inline
-- vimPlugins.nvim-treesitter-parsers.pymanifest
-- vimPlugins.nvim-treesitter-parsers.requirements
-- vimPlugins.nvim-treesitter-parsers.sql
-- vimPlugins.nvim-treesitter-parsers.wing
-- vimPlugins.nvim-treesitter-parsers.xcompose
-- vimPlugins.nvim-ts-context-commentstring
-- vimPlugins.nvim-ufo
-- vimPlugins.nvim-web-devicons
-- vimPlugins.onedarkpro-nvim
-- vimPlugins.orgmode
-- vimPlugins.package-info-nvim
-- vimPlugins.playground
-- vimPlugins.rainbow-delimiters-nvim
-- vimPlugins.refactoring-nvim
-- vimPlugins.rest-nvim
-- vimPlugins.rustaceanvim
-- vimPlugins.snap
-- vimPlugins.sniprun
-- vimPlugins.ssr
-- vimPlugins.telescope-undo-nvim
-- vimPlugins.term-edit-nvim
-- vimPlugins.text-case-nvim
-- vimPlugins.typescript-tools-nvim
-- vimPlugins.typst-vim
-- vimPlugins.undotree
-- vimPlugins.vim-code-dark
-- vimPlugins.vim-gitgutter
-- vimPlugins.vim-lsp
-- vimPlugins.vim-pandoc
-- vimPlugins.vim-vsnip
+It can't build without this change.

@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.teslajsonpy: 3.9.6 -> 3.9.7
-Date: Sun, 12 Nov 2023 23:24:23 +0000
-Message-ID: <266928.merged.1699831463@nixpkgs.nixlore.dev>
-In-Reply-To: <266928@nixpkgs.nixlore.dev>
-References: <266928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whistle: 2.9.58 -> 2.9.59
+Date: Sun, 12 Nov 2023 23:24:56 +0000
+Message-ID: <266918.r1726364015@nixpkgs.nixlore.dev>
+In-Reply-To: <266918@nixpkgs.nixlore.dev>
+References: <266918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266918#pullrequestreview-1726364015
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 867e23b2a0761074ca24d5c411d118e719146be2.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

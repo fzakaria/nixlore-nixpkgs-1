@@ -1,17 +1,23 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: Test the perf impact of inheriting from lib
-Date: Sun, 12 Nov 2023 00:28:29 +0000
-Message-ID: <266886.c1806957515@nixpkgs.nixlore.dev>
-In-Reply-To: <266886@nixpkgs.nixlore.dev>
-References: <266886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fix flask-mongoengine & flask-admin
+Date: Sun, 12 Nov 2023 00:31:21 +0000
+Message-ID: <266741.rc1390307999@nixpkgs.nixlore.dev>
+In-Reply-To: <266741.rc1390269925@nixpkgs.nixlore.dev>
+References: <266741@nixpkgs.nixlore.dev> <266741.rc1390269925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266886#issuecomment-1806957515
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266741#discussion_r1390307999
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is really sad that we are performing undergraduate-level compiler optimizations by hand on our source code instead of improving our compiler/interpreter so it does that work for us.
+> diff --git a/pkgs/development/python-modules/flask-mongoengine/default.nix b/pkgs/development/python-modules/flask-mongoengine/default.nix
+> @@ -15,18 +15,20 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "flask-mongoengine";
+> -  version = "1.0.0";
+> +  version = "unstable-2023-11-10";
 
-:frown:
+I believe setuptools supports the scheme `MAJOR.MINOR.PATCH+LOCAL`

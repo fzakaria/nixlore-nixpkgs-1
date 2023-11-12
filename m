@@ -1,18 +1,25 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Lurkki14" <Lurkki14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] postgresql: 12.16 -> 12.17, 13.12 -> 13.13, 14.9 -> 14.10, 15.4 -> 15.5, 16.0 -> 16.1
-Date: Sun, 12 Nov 2023 14:09:12 +0000
-Message-ID: <266642.c1807139481@nixpkgs.nixlore.dev>
-In-Reply-To: <266642@nixpkgs.nixlore.dev>
-References: <266642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sha2wordlist: init at unstable-2023-02-20
+Date: Sun, 12 Nov 2023 14:13:12 +0000
+Message-ID: <266727.rc1390420165@nixpkgs.nixlore.dev>
+In-Reply-To: <266727.r1726268442@nixpkgs.nixlore.dev>
+References: <266727@nixpkgs.nixlore.dev> <266727.r1726268442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266642#issuecomment-1807139481
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266727#discussion_r1390420165
+X-GitHub-Login: Lurkki14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->Uh, they often won't build. I trusted the checkbox above
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -13131,6 +13131,8 @@ with pkgs;
+>  
+>    sha1collisiondetection = callPackage ../tools/security/sha1collisiondetection { };
+>  
+> +  sha2wordlist = callPackage ../tools/security/sha2wordlist { };
+> +
 
-I did build/test these changes on `x86_64-darwin` and `x86_64-linux` on top of master; and Ofborg could also build it on staging.
-Unfortunately, I didn't notice the JIT variants patches. It should be fixed in https://github.com/NixOS/nixpkgs/pull/267055.
+```suggestion
+```
+New top-level packages should go to `pkgs/by-name` https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md

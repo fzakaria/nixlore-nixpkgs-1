@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] python311Packages.llama-index-legacy: 0.10.12 -> 0.10.14
-Date: Sun, 12 Nov 2023 20:55:43 +0000
-Message-ID: <267099.patch.0950e4d62f4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] python311Packages.llama-index-readers-file: 0.10.12 -> 0.10.14
+Date: Sun, 12 Nov 2023 20:55:44 +0000
+Message-ID: <267099.patch.f65e4ee59032@nixpkgs.nixlore.dev>
 In-Reply-To: <267099@nixpkgs.nixlore.dev>
 References: <267099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267099/commits/0950e4d62f4d7c515569845923610f681cf1d3b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267099/commits/f65e4ee59032e50ad5318de85f8da8d258fa36fc
 X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

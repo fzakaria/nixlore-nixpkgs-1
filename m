@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_webkitgtk:_2.42.1_=E2=86=92_2.42.2?=
-Date: Sun, 12 Nov 2023 10:21:11 +0000
-Message-ID: <266766.c1807082643@nixpkgs.nixlore.dev>
-In-Reply-To: <266766@nixpkgs.nixlore.dev>
-References: <266766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tor: 0.4.8.7 -> 0.4.8.9
+Date: Sun, 12 Nov 2023 10:31:40 +0000
+Message-ID: <266934.merged.1699785100@nixpkgs.nixlore.dev>
+In-Reply-To: <266934@nixpkgs.nixlore.dev>
+References: <266934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266766#issuecomment-1807082643
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266934
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-23.05 with exitcode 1
+Merged into master as 62a5ba7bde0b478ef8e4cd6c102797e6a4349073.

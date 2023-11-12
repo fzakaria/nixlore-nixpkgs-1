@@ -1,39 +1,40 @@
-From: "Patrick Widmer" <patrick.widmer@ergon.ch>
+From: "nix-julia" <nix-julia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] himitsu: 0.3 -> 0.4
-Date: Sun, 12 Nov 2023 14:25:24 +0000
-Message-ID: <267060.patch.8fb0991a3257@nixpkgs.nixlore.dev>
-In-Reply-To: <267060@nixpkgs.nixlore.dev>
-References: <267060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mdbook: add shell completions
+Date: Sun, 12 Nov 2023 14:57:50 +0000
+Message-ID: <267061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267060/commits/8fb0991a32574162eaeb0e667051bf5540dd6c3d
-X-GitHub-Login: patwid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267061
+X-GitHub-Login: nix-julia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/himitsu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/security/himitsu/default.nix b/pkgs/tools/security/himitsu/default.nix
-index a29b65ae3b17..2dc1ba5ba9bb 100644
---- a/pkgs/tools/security/himitsu/default.nix
-+++ b/pkgs/tools/security/himitsu/default.nix
-@@ -7,14 +7,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "himitsu";
--  version = "0.3";
-+  version = "0.4";
- 
-   src = fetchFromSourcehut {
-     name = pname + "-src";
-     owner = "~sircmpwn";
-     repo = pname;
-     rev = version;
--    hash = "sha256-HoAntg9aQhMmff3T3/xnor7Sf3yX9qBbZlpVfyac5o8=";
-+    hash = "sha256-Y2QSzYfG1F9Z8MjeVvQ3+Snff+nqSjeK6VNzRaRDLYo=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267061
+base-commit: 115ddb0662ddffc011c6eb1bd86046fef2086300

@@ -1,27 +1,28 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.editableInstallHook: init
-Date: Sun, 12 Nov 2023 00:07:33 +0000
-Message-ID: <265375.rc1390303857@nixpkgs.nixlore.dev>
-In-Reply-To: <265375.rc1390303796@nixpkgs.nixlore.dev>
-References: <265375@nixpkgs.nixlore.dev> <265375.rc1390303796@nixpkgs.nixlore.dev>
+Date: Sun, 12 Nov 2023 00:12:47 +0000
+Message-ID: <265375.rc1390304466@nixpkgs.nixlore.dev>
+In-Reply-To: <265375.patch.9d98aa3a9b4a@nixpkgs.nixlore.dev>
+References: <265375@nixpkgs.nixlore.dev> <265375.patch.9d98aa3a9b4a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265375#discussion_r1390303857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265375#discussion_r1390304466
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-> @@ -1445,24 +1447,26 @@ referencing it using `sphinxHook` from top-level.
-> [...]
->  
-> -As a Python developer you're likely aware of [development mode](http://setuptools.readthedocs.io/en/latest/setuptools.html#development-mode)
-> -(`python setup.py develop`); instead of installing the package this command
-> -creates a special link to the project code. That way, you can run updated code
-> -without having to reinstall after each and every change you make. Development
-> -mode is also available. Let's see how you can use it.
-> +As a Python developer you're likely aware of [development mode]
-> +(https://setuptools.pypa.io/en/latest/userguide/development_mode.html)
+> @@ -1471,6 +1475,9 @@ with python311Packages;
+>  buildPythonPackage rec {
+>    name = "mypackage";
+>    src = ./path/to/package/source;
+> +  venvDir = "./.venv"; # used as the editable install destination
 
-There are multiple instances of this
+A very possible user-error is the following change:
+
+```suggestion
+  venvDir = ./.venv; # used as the editable install destination
+```
+
+This will be turned into a nix store path, which may cause cryptic errors. Could you add a check against this? Considering the store prefix `/nix/store` is configurable, i think checking the type is the way to go.

@@ -1,42 +1,146 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.py-stringmatching: rename from py_stringmatching
-Date: Sun, 12 Nov 2023 06:40:45 +0000
-Message-ID: <266983@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.py-stringmatching: rename from py_stringmatching
+Date: Sun, 12 Nov 2023 06:40:46 +0000
+Message-ID: <266983.patch.42e586d75c7a@nixpkgs.nixlore.dev>
+In-Reply-To: <266983@nixpkgs.nixlore.dev>
+References: <266983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266983/commits/42e586d75c7a96f58085ed5fb646df70862af1e6
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-part of #245383
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266983
-base-commit: 6f314053897165a8c629484836a45d1de1a0e965
+ .../py-stringmatching/default.nix             | 43 +++++++++++++++++++
+ .../py_stringmatching/default.nix             | 43 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 4 files changed, 45 insertions(+), 44 deletions(-)
+ create mode 100644 pkgs/development/python-modules/py-stringmatching/default.nix
+ delete mode 100644 pkgs/development/python-modules/py_stringmatching/default.nix
+
+diff --git a/pkgs/development/python-modules/py-stringmatching/default.nix b/pkgs/development/python-modules/py-stringmatching/default.nix
+new file mode 100644
+index 000000000000..8c49de1e5287
+--- /dev/null
++++ b/pkgs/development/python-modules/py-stringmatching/default.nix
+@@ -0,0 +1,43 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, nose
++, numpy
++, pythonOlder
++, six
++}:
++
++buildPythonPackage rec {
++  pname = "py-stringmatching";
++  version = "0.4.3";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchPypi {
++    pname = "py_stringmatching";
++    inherit version;
++    sha256 = "sha256-khubsWOzEN80HDOCORMgT3sMqfajGfW0UUCDAL03je4=";
++  };
++
++  propagatedBuildInputs = [
++    numpy
++    six
++  ];
++
++  nativeCheckInputs = [
++    nose
++  ];
++
++  pythonImportsCheck = [
++    "py_stringmatching"
++  ];
++
++  meta = with lib; {
++    description = "Python string matching library including string tokenizers and string similarity measures";
++    homepage = "https://github.com/anhaidgroup/py_stringmatching";
++    changelog = "https://github.com/anhaidgroup/py_stringmatching/blob/v${version}/CHANGES.txt";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ ixxie ];
++  };
++}
+diff --git a/pkgs/development/python-modules/py_stringmatching/default.nix b/pkgs/development/python-modules/py_stringmatching/default.nix
+deleted file mode 100644
+index 8c49de1e5287..000000000000
+--- a/pkgs/development/python-modules/py_stringmatching/default.nix
++++ /dev/null
+@@ -1,43 +0,0 @@
+-{ lib
+-, buildPythonPackage
+-, fetchPypi
+-, nose
+-, numpy
+-, pythonOlder
+-, six
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "py-stringmatching";
+-  version = "0.4.3";
+-  format = "setuptools";
+-
+-  disabled = pythonOlder "3.7";
+-
+-  src = fetchPypi {
+-    pname = "py_stringmatching";
+-    inherit version;
+-    sha256 = "sha256-khubsWOzEN80HDOCORMgT3sMqfajGfW0UUCDAL03je4=";
+-  };
+-
+-  propagatedBuildInputs = [
+-    numpy
+-    six
+-  ];
+-
+-  nativeCheckInputs = [
+-    nose
+-  ];
+-
+-  pythonImportsCheck = [
+-    "py_stringmatching"
+-  ];
+-
+-  meta = with lib; {
+-    description = "Python string matching library including string tokenizers and string similarity measures";
+-    homepage = "https://github.com/anhaidgroup/py_stringmatching";
+-    changelog = "https://github.com/anhaidgroup/py_stringmatching/blob/v${version}/CHANGES.txt";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ ixxie ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 30a0d6472232..3a1900e82bae 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -279,6 +279,7 @@ mapAliases ({
+   pushbullet = pushbullet-py;  # Added 2022-10-15
+   Pweave = pweave; # added 2023-02-19
+   py-radix = throw "py-radix has been removed, since it abandoned"; # added 2023-07-07
++  py_stringmatching = py-stringmatching; # added 2023-11-12
+   pyalmond = throw "pyalmond has been removed, since its API endpoints have been shutdown"; # added 2023-02-02
+   pyblake2 = throw "pyblake2 is deprecated in favor of hashlib"; # added 2023-04-23
+   pyblock = throw "pyblock has been removed, since it is abandoned and broken"; # added 2023-06-20
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 41cf6b5344fc..e59994a683ac 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11043,7 +11043,7 @@ self: super: with self; {
+ 
+   pystray = callPackage ../development/python-modules/pystray { };
+ 
+-  py_stringmatching = callPackage ../development/python-modules/py_stringmatching { };
++  py-stringmatching = callPackage ../development/python-modules/py-stringmatching { };
+ 
+   pysvg-py3 = callPackage ../development/python-modules/pysvg-py3 { };
+ 

@@ -1,69 +1,38 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] plasma6: fix meta.position
-Date: Sun, 12 Nov 2023 20:55:33 +0000
-Message-ID: <267099.patch.32740242f337@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] gortr: 0.14.8 -> 0.15.0
+Date: Sun, 12 Nov 2023 20:55:34 +0000
+Message-ID: <267099.patch.6a9f2aaa31f4@nixpkgs.nixlore.dev>
 In-Reply-To: <267099@nixpkgs.nixlore.dev>
 References: <267099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267099/commits/32740242f3375ca62af92aa6598868f756cfcbea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267099/commits/6a9f2aaa31f4cbfc4fe2cd69a4b749b97fb408a7
 X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes nix edit kdePackages.plasma-browser-integration
 ---
- pkgs/kde/lib/mk-kde-derivation.nix | 27 +++++++++++++--------------
- 1 file changed, 13 insertions(+), 14 deletions(-)
+ pkgs/servers/gortr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/kde/lib/mk-kde-derivation.nix b/pkgs/kde/lib/mk-kde-derivation.nix
-index ddada8fb77f0..80508eebb7d4 100644
---- a/pkgs/kde/lib/mk-kde-derivation.nix
-+++ b/pkgs/kde/lib/mk-kde-derivation.nix
-@@ -78,7 +78,6 @@ in
-     extraNativeBuildInputs ? [],
-     extraPropagatedBuildInputs ? [],
-     extraCmakeFlags ? [],
--    meta ? {},
-     ...
-   } @ args: let
-     # FIXME(later): this is wrong for cross, some of these things really need to go into nativeBuildInputs,
-@@ -101,18 +100,6 @@ in
-       cmakeFlags = ["-DQT_MAJOR_VERSION=6"] ++ extraCmakeFlags;
+diff --git a/pkgs/servers/gortr/default.nix b/pkgs/servers/gortr/default.nix
+index fb365342bd68..ef569eef53a4 100644
+--- a/pkgs/servers/gortr/default.nix
++++ b/pkgs/servers/gortr/default.nix
+@@ -5,13 +5,13 @@
  
-       separateDebugInfo = true;
--
--      meta =
--        {
--          description = projectInfo.${pname}.description;
--          homepage = "https://invent.kde.org/${projectInfo.${pname}.repo_path}";
--          license = lib.filter (l: l != null) (map (l: licensesBySpdxId.${l}) licenseInfo.${pname});
--          maintainers = lib.teams.qt-kde.members;
--          # Platforms are currently limited to what upstream tests in CI, but can be extended if
--          # there's interest.
--          platforms = lib.platforms.linux ++ lib.platforms.freebsd;
--        }
--        // meta;
-     };
+ buildGoModule rec {
+   pname = "gortr";
+-  version = "0.14.8";
++  version = "0.15.0";
  
-     cleanArgs = builtins.removeAttrs args [
-@@ -122,5 +109,17 @@ in
-       "extraCmakeFlags"
-       "meta"
-     ];
-+
-+    meta = let
-+      pos = builtins.unsafeGetAttrPos "pname" args;
-+    in {
-+      description = projectInfo.${pname}.description;
-+      homepage = "https://invent.kde.org/${projectInfo.${pname}.repo_path}";
-+      license = lib.filter (l: l != null) (map (l: licensesBySpdxId.${l}) licenseInfo.${pname});
-+      maintainers = lib.teams.qt-kde.members;
-+      # Platforms are currently limited to what upstream tests in CI, but can be extended if there's interest.
-+      platforms = lib.platforms.linux ++ lib.platforms.freebsd;
-+      position = "${pos.file}:${toString pos.line}";
-+    } // (args.meta or { });
-   in
--    stdenv.mkDerivation (defaultArgs // cleanArgs)
-+    stdenv.mkDerivation (defaultArgs // cleanArgs) // { inherit meta; }
+   src = fetchFromGitHub {
+     owner = "cloudflare";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-3aZf5HINoFIJrN+196kk1lt2S+fN9DlQakwGnkMU5U8=";
++    sha256 = "sha256-W6+zCLPcORGcRJF0F6/LRPap4SNVn/oKGs21T4nSNO0=";
+   };
+ 
+   vendorHash = null;

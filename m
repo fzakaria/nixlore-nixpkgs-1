@@ -1,17 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python311Packages.shapely:_2.0.1_=E2=86=92_2.0.?= =?utf-8?q?2?=
-Date: Sat, 11 Nov 2023 23:58:46 +0000
-Message-ID: <263989.r1726141273@nixpkgs.nixlore.dev>
-In-Reply-To: <263989@nixpkgs.nixlore.dev>
-References: <263989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openrussian-cli: fix build & misc cleanups
+Date: Sun, 12 Nov 2023 00:33:43 +0000
+Message-ID: <263916.c1806958594@nixpkgs.nixlore.dev>
+In-Reply-To: <263916@nixpkgs.nixlore.dev>
+References: <263916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263989#pullrequestreview-1726141273
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263916#issuecomment-1806958594
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+@ofborg build openrussian-cli openrussian-cli.passthru.tests

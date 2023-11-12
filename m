@@ -1,38 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python310Packages.unicodedata2: 15.0.0 -> 15.1.0
-Date: Sun, 12 Nov 2023 03:53:17 +0000
-Message-ID: <266964.patch.fb396fe84526@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python310Packages.unicodedata2: add changelog to meta
+Date: Sun, 12 Nov 2023 03:53:18 +0000
+Message-ID: <266964.patch.1155b21e5d3e@nixpkgs.nixlore.dev>
 In-Reply-To: <266964@nixpkgs.nixlore.dev>
 References: <266964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266964/commits/fb396fe845262945ee0b7059170ef305d73a595e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266964/commits/1155b21e5d3eab45dfd53829dd259631ad4461c0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/unicodedata2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/unicodedata2/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/unicodedata2/default.nix b/pkgs/development/python-modules/unicodedata2/default.nix
-index 5e09df1f6d1f..73e34f6ee445 100644
+index 73e34f6ee445..7a9d4d3fc647 100644
 --- a/pkgs/development/python-modules/unicodedata2/default.nix
 +++ b/pkgs/development/python-modules/unicodedata2/default.nix
-@@ -2,13 +2,13 @@
- 
- buildPythonPackage rec {
-   pname = "unicodedata2";
--  version = "15.0.0";
-+  version = "15.1.0";
- 
-   disabled = isPy27;
- 
-   src = fetchPypi {
-     inherit version pname;
--    sha256 = "0bcgls7m2zndpd8whgznnd5908jbsa50si2bh88wsn0agcznhv7d";
-+    sha256 = "sha256-yzDxia1mSC+FKaRdpxsqiEHpvSuzdswpMwA6SlWgdkg=";
+@@ -16,7 +16,8 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Backport and updates for the unicodedata module";
+     homepage = "https://github.com/mikekap/unicodedata2";
++    changelog = "https://github.com/fonttools/unicodedata2/releases/tag/${version}";
+     license = licenses.asl20;
+-    maintainers = [ maintainers.sternenseemann ];
++    maintainers = with maintainers; [ sternenseemann ];
    };
- 
-   nativeCheckInputs = [ pytestCheckHook ];
+ }

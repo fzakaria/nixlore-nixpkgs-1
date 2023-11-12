@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rustc: allow building/git-bisecting without tarballs
-Date: Sun, 12 Nov 2023 19:46:26 +0000
-Message-ID: <266971.merged.1699818386@nixpkgs.nixlore.dev>
-In-Reply-To: <266971@nixpkgs.nixlore.dev>
-References: <266971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-23.05] Firefox 120.0b9 and buildMozillaMach include path hack for dbus-1
+Date: Sun, 12 Nov 2023 20:00:12 +0000
+Message-ID: <266750.c1807224016@nixpkgs.nixlore.dev>
+In-Reply-To: <266750@nixpkgs.nixlore.dev>
+References: <266750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266971
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266750#issuecomment-1807224016
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 060c273f288af0f0d0447796129e556843598a40.
+The include path is to make firefox build on version 120 and newer.

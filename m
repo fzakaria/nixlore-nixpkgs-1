@@ -1,29 +1,42 @@
 From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Bitwarden directory connector: init
-Date: Sun, 12 Nov 2023 23:03:35 +0000
-Message-ID: <265783.rc1390502346@nixpkgs.nixlore.dev>
-In-Reply-To: <265783.rc1390324662@nixpkgs.nixlore.dev>
-References: <265783@nixpkgs.nixlore.dev> <265783.rc1390324662@nixpkgs.nixlore.dev>
+Date: Sun, 12 Nov 2023 23:17:13 +0000
+Message-ID: <265783.rc1390504522@nixpkgs.nixlore.dev>
+In-Reply-To: <265783@nixpkgs.nixlore.dev>
+References: <265783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265783#discussion_r1390502346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265783#discussion_r1390504522
 X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/security/bitwarden-directory-connector.nix b/nixos/modules/services/security/bitwarden-directory-connector.nix
-> @@ -0,0 +1,346 @@
+> @@ -0,0 +1,349 @@
 > [...]
-> +        };
-> +        filter = mkOption {
-> +          type = types.str;
-> +          description = lib.mdDoc "Filter for groups.";
-> +          example = "(cn=sales)";
-> +        };
-> +      };
-> +    };
+> +            rm -f ${cfg.directory}/data.json
+> +
+> +            # set the client id
+> +            orgID=$(echo $BW_CLIENTID | sed 's/organization\.//g')
+> +            jq ".[$account].directorySettings.organizationId |= \"$orgID\" " ${cfg.directory}/data1.json > ${cfg.directory}/data2.json
+> +
+> +            # and sync data
+> +            jq ".[$account].directorySettings.sync |= ${json_string sync_data}" ${cfg.directory}/data2.json > ${cfg.directory}/data.json
 
-Proper handling of a password requires the ability to read it from a path at runtime. That would allow integration with secret systems like sops-nix and agenix, and keep it out of the store.
+Rather than pasting data directly into the `jq` script and trying to make sure it's escaped correctly, I'd use `jq`'s `--arg` and `--argjson` options, together with `lib.escapeShellArg`.
 
-It doesn't necessarily invalidate using this scheme for `ldap_data`, though, it just means you need to shove an extra attribute in there with `jq` in `ExecStartPre` (which you needed to do anyway, to properly handle secrets).
+```suggestion
+            account=$(jq '.authenticatedAccounts[0]?' ${cfg.directory}/data.json)
+            jq '.[$account].directoryConfigurations.ldap |= $ldap_data' --arg account "$account" --argjson ldap_data ${lib.escapeShellArg ldap_data} ${cfg.directory}/data.json > ${cfg.directory}/data1.json
+
+            # remove the original
+            rm -f ${cfg.directory}/data.json
+
+            # set the client id
+            orgID=$(echo $BW_CLIENTID | sed 's/organization\.//g')
+            jq '.[$account].directorySettings.organizationId |= $orgID' --arg account "$account" --arg orgID "$orgID" ${cfg.directory}/data1.json > ${cfg.directory}/data2.json
+
+            # and sync data
+            jq '.[$account].directorySettings.sync |= $sync_data' --arg account "$account" --argjson sync_data ${lib.escapeShellArg sync_data} ${cfg.directory}/data2.json > ${cfg.directory}/data.json
+```

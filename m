@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] orbiton: 2.65.10 -> 2.65.11
-Date: Sun, 12 Nov 2023 20:55:36 +0000
-Message-ID: <267099.patch.1e265eb2a13e@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] open-policy-agent: 0.61.0 -> 0.62.0
+Date: Sun, 12 Nov 2023 20:55:37 +0000
+Message-ID: <267099.patch.ff5ae9b17741@nixpkgs.nixlore.dev>
 In-Reply-To: <267099@nixpkgs.nixlore.dev>
 References: <267099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267099/commits/1e265eb2a13e391bac193b840a76d29f9aa45c5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267099/commits/ff5ae9b1774117c480775c676200b52401864e69
 X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/orbiton/default.nix | 4 ++--
+ pkgs/development/tools/open-policy-agent/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/orbiton/default.nix b/pkgs/applications/editors/orbiton/default.nix
-index 413af1ab5c54..1e64c5950798 100644
---- a/pkgs/applications/editors/orbiton/default.nix
-+++ b/pkgs/applications/editors/orbiton/default.nix
-@@ -4,13 +4,13 @@
+diff --git a/pkgs/development/tools/open-policy-agent/default.nix b/pkgs/development/tools/open-policy-agent/default.nix
+index ee249c2c7657..873d9b19da4a 100644
+--- a/pkgs/development/tools/open-policy-agent/default.nix
++++ b/pkgs/development/tools/open-policy-agent/default.nix
+@@ -11,13 +11,13 @@ assert enableWasmEval && stdenv.isDarwin -> builtins.throw "building with wasm o
  
  buildGoModule rec {
-   pname = "orbiton";
--  version = "2.65.10";
-+  version = "2.65.11";
+   pname = "open-policy-agent";
+-  version = "0.61.0";
++  version = "0.62.0";
  
    src = fetchFromGitHub {
-     owner = "xyproto";
-     repo = "orbiton";
+     owner = "open-policy-agent";
+     repo = "opa";
      rev = "v${version}";
--    hash = "sha256-z81Xled6OFs9tKVJgUnws81C86Vle5XR85f3z96N2Gw=";
-+    hash = "sha256-eb7Ku1hgvYdmRgemXcEZMl53oNXYcomh4wYHpRzLTUc=";
+-    hash = "sha256-d0/S9XP/W6Mhs1b9IBzm7kerb6SJ7UzsYS0DnTDVfvY=";
++    hash = "sha256-Afaa6ykGyZQGjzSDYuJ954LF0IOzRDG8rV9hgXVT7YE=";
    };
  
    vendorHash = null;

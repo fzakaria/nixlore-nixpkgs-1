@@ -1,41 +1,46 @@
-From: "vtuan10" <vtuan10@users.noreply.github.com>
+From: "Van Tuan Vo" <mail@tuan-vo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] klipper-firmware: update simulator config
-Date: Sun, 12 Nov 2023 16:11:24 +0000
-Message-ID: <267070@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] klipper-firmware: update simulator config
+Date: Sun, 12 Nov 2023 16:11:25 +0000
+Message-ID: <267070.patch.8ddb6c272a6c@nixpkgs.nixlore.dev>
+In-Reply-To: <267070@nixpkgs.nixlore.dev>
+References: <267070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267070/commits/8ddb6c272a6c4719a13e6fb88acea601476e65ed
 X-GitHub-Login: vtuan10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Update out-of-date simulator.cfg so that `klipper-firmware` builds again.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267070
-base-commit: d9b120b3ac88f8af16a1311ea89c4ca191d8d6ef
+ pkgs/servers/klipper/simulator.cfg | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/servers/klipper/simulator.cfg b/pkgs/servers/klipper/simulator.cfg
+index 4dc19b1e40ff..6a4122ce3aa5 100644
+--- a/pkgs/servers/klipper/simulator.cfg
++++ b/pkgs/servers/klipper/simulator.cfg
+@@ -4,8 +4,10 @@
+ # CONFIG_MACH_ATSAMD is not set
+ # CONFIG_MACH_LPC176X is not set
+ # CONFIG_MACH_STM32 is not set
++# CONFIG_MACH_HC32F460 is not set
+ # CONFIG_MACH_RP2040 is not set
+ # CONFIG_MACH_PRU is not set
++# CONFIG_MACH_AR100 is not set
+ # CONFIG_MACH_LINUX is not set
+ CONFIG_MACH_SIMU=y
+ CONFIG_BOARD_DIRECTORY="simulator"
+@@ -16,6 +18,12 @@ CONFIG_SERIAL_BAUD=250000
+ CONFIG_USB_VENDOR_ID=0x1d50
+ CONFIG_USB_DEVICE_ID=0x614e
+ CONFIG_USB_SERIAL_NUMBER="12345"
++CONFIG_WANT_GPIO_BITBANGING=y
++CONFIG_WANT_DISPLAYS=y
++CONFIG_WANT_SENSORS=y
++CONFIG_WANT_LIS2DW=y
++CONFIG_WANT_SOFTWARE_SPI=y
++CONFIG_CANBUS_FREQUENCY=1000000
+ CONFIG_HAVE_GPIO=y
+ CONFIG_HAVE_GPIO_ADC=y
+ CONFIG_HAVE_GPIO_SPI=y

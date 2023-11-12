@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] kube-bench: 0.7.1 -> 0.7.2
-Date: Sun, 12 Nov 2023 20:55:35 +0000
-Message-ID: <267099.patch.a91b0e863c35@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] orbiton: 2.65.10 -> 2.65.11
+Date: Sun, 12 Nov 2023 20:55:36 +0000
+Message-ID: <267099.patch.1e265eb2a13e@nixpkgs.nixlore.dev>
 In-Reply-To: <267099@nixpkgs.nixlore.dev>
 References: <267099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267099/commits/a91b0e863c3571c5778afb75e973ccd28be65579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267099/commits/1e265eb2a13e391bac193b840a76d29f9aa45c5d
 X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/kube-bench/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/editors/orbiton/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/kube-bench/default.nix b/pkgs/tools/security/kube-bench/default.nix
-index 28b90f3d4bae..673dde4a58a1 100644
---- a/pkgs/tools/security/kube-bench/default.nix
-+++ b/pkgs/tools/security/kube-bench/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/applications/editors/orbiton/default.nix b/pkgs/applications/editors/orbiton/default.nix
+index 413af1ab5c54..1e64c5950798 100644
+--- a/pkgs/applications/editors/orbiton/default.nix
++++ b/pkgs/applications/editors/orbiton/default.nix
+@@ -4,13 +4,13 @@
  
  buildGoModule rec {
-   pname = "kube-bench";
--  version = "0.7.1";
-+  version = "0.7.2";
+   pname = "orbiton";
+-  version = "2.65.10";
++  version = "2.65.11";
  
    src = fetchFromGitHub {
-     owner = "aquasecurity";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-EsUjGc7IIu5PK9KaODlQSfmm8jpjuBXvGZPNjSc1824=";
-+    hash = "sha256-e8iB66fXc8lKwFEZlkk4qbsgExKUrf5WpEVCOiHiZUg=";
+     owner = "xyproto";
+     repo = "orbiton";
+     rev = "v${version}";
+-    hash = "sha256-z81Xled6OFs9tKVJgUnws81C86Vle5XR85f3z96N2Gw=";
++    hash = "sha256-eb7Ku1hgvYdmRgemXcEZMl53oNXYcomh4wYHpRzLTUc=";
    };
  
--  vendorHash = "sha256-i4k7eworPUvLUustr5U53qizHqUVw8yqGjdPQT6UIf4=";
-+  vendorHash = "sha256-8DWjuweGCx2yxocm1GvcP+O3QYWYUdOFKmu6neQfWI4=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+   vendorHash = null;

@@ -1,42 +1,39 @@
 From: "Larry May" <192939+mayl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] openems: unstable-2020-02-15 -> v0.0.36
-Date: Sun, 12 Nov 2023 03:02:38 +0000
-Message-ID: <266961.patch.4803b4b51775@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] csxcad: unstable-2022-05-18 -> v0.6.3
+Date: Sun, 12 Nov 2023 03:02:39 +0000
+Message-ID: <266961.patch.d7632d8a73a2@nixpkgs.nixlore.dev>
 In-Reply-To: <266961@nixpkgs.nixlore.dev>
 References: <266961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266961/commits/4803b4b51775e6d89f2846a852a837c986b4e1af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266961/commits/d7632d8a73a2ff0cb4371580590de069d0e57fa3
 X-GitHub-Login: mayl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/electronics/openems/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/science/electronics/csxcad/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/science/electronics/openems/default.nix b/pkgs/applications/science/electronics/openems/default.nix
-index 083f01a42881..864b120993d9 100644
---- a/pkgs/applications/science/electronics/openems/default.nix
-+++ b/pkgs/applications/science/electronics/openems/default.nix
-@@ -18,15 +18,15 @@
- , hyp2mat
- }:
+diff --git a/pkgs/applications/science/electronics/csxcad/default.nix b/pkgs/applications/science/electronics/csxcad/default.nix
+index f6b0ff93fff5..abdb0716f370 100644
+--- a/pkgs/applications/science/electronics/csxcad/default.nix
++++ b/pkgs/applications/science/electronics/csxcad/default.nix
+@@ -13,13 +13,13 @@
  
--stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   pname = "openems";
--  version = "unstable-2020-02-15";
-+  version = "0.0.36";
+ stdenv.mkDerivation rec {
+   pname = "csxcad";
+-  version = "unstable-2022-05-18";
++  version = "0.6.3";
  
    src = fetchFromGitHub {
      owner = "thliebig";
-     repo = "openEMS";
--    rev = "ba793ac84e2f78f254d6d690bb5a4c626326bbfd";
--    sha256 = "1dca6b6ccy771irxzsj075zvpa3dlzv4mjb8xyg9d889dqlgyl45";
+     repo = "CSXCAD";
+-    rev = "cd9decb4d9cebe3c8bf115e2c0ee73f730f22da1";
+-    sha256 = "1604amhvp7dm8ych7gwzxwawqvb9hpjglk5ffd4qm0y3k6r89arn";
 +    rev = "v${version}";
-+    sha256 = "sha256-wdH+Zw7G2ZigzBMX8p3GKdFVx/AhbTNL+P3w+YjI/dc=";
++    sha256 = "sha256-SSV5ulx3rCJg99I/oOQbqe+gOSs+BfcCo6UkWHVhnSs=";
    };
  
-   nativeBuildInputs = [
+   patches = [./searchPath.patch ];

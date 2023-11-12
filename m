@@ -1,21 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] WIP: python3Packages.pytestCheckXfailHook: init
-Date: Sat, 11 Nov 2023 23:53:15 +0000
-Message-ID: <264175.c1806946841@nixpkgs.nixlore.dev>
-In-Reply-To: <264175@nixpkgs.nixlore.dev>
-References: <264175@nixpkgs.nixlore.dev>
+Subject: Re: protonvpn-cli: An unknown error has occured. Please ensure that you have internet connectivity.
+Date: Sun, 12 Nov 2023 04:00:50 +0000
+Message-ID: <264110.c1806994060@nixpkgs.nixlore.dev>
+In-Reply-To: <264110@nixpkgs.nixlore.dev>
+References: <264110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264175#issuecomment-1806946841
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264110#issuecomment-1806994060
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does pytest-xdist break tests, even if we leave existing disabledTests in place? If this problem could be solved, it would be nice if it could be integrated into pytestCheckHook itself.
+> Anyone knows what's going on?
 
-It seems `pynetdicom` fails with `pytest-xdist`, even without this new hook. /shrug
-Running a test now, but it will take a while.
-UPDATE: `pynetdicom` with this hook added times out with `client_loop: send disconnect: Broken pipe`.
-
-I'd be careful extending `pytestCheckHook` to include this, due to all the false positives it may xfail. Maybe if we strip all the defaults.
+They are now releasing a version 4 of their software, but there is only a GUI version https://protonvpn.com/support/linux-vpn-setup/

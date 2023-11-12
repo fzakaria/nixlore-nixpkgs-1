@@ -1,52 +1,33 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python310Packages.unicodedata2: modernize
-Date: Sun, 12 Nov 2023 03:53:19 +0000
-Message-ID: <266964.patch.a4fc57190fc8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python310Packages.unicodedata2: add pythonImportsCheck
+Date: Sun, 12 Nov 2023 03:53:20 +0000
+Message-ID: <266964.patch.1af710178701@nixpkgs.nixlore.dev>
 In-Reply-To: <266964@nixpkgs.nixlore.dev>
 References: <266964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266964/commits/a4fc57190fc8bd5afe988681d7bdad5aec414c1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266964/commits/1af710178701f68e91f40555f5bcb89ac257907f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/unicodedata2/default.nix      | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/unicodedata2/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/python-modules/unicodedata2/default.nix b/pkgs/development/python-modules/unicodedata2/default.nix
-index 7a9d4d3fc647..25dcbd7c37f3 100644
+index 25dcbd7c37f3..972aa3093a8c 100644
 --- a/pkgs/development/python-modules/unicodedata2/default.nix
 +++ b/pkgs/development/python-modules/unicodedata2/default.nix
-@@ -1,17 +1,25 @@
--{ lib, buildPythonPackage, fetchPypi, pytestCheckHook, isPy27 }:
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pytestCheckHook
-+, pythonOlder
-+}:
+@@ -21,6 +21,10 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
  
- buildPythonPackage rec {
-   pname = "unicodedata2";
-   version = "15.1.0";
-+  format = "setuptools";
- 
--  disabled = isPy27;
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit version pname;
--    sha256 = "sha256-yzDxia1mSC+FKaRdpxsqiEHpvSuzdswpMwA6SlWgdkg=";
-+    hash = "sha256-yzDxia1mSC+FKaRdpxsqiEHpvSuzdswpMwA6SlWgdkg=";
-   };
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
++  pythonImportsCheck = [
++    "unicodedata2"
 +  ];
- 
++
    meta = with lib; {
      description = "Backport and updates for the unicodedata module";
+     homepage = "https://github.com/mikekap/unicodedata2";

@@ -1,44 +1,92 @@
-From: "bonsairobo" <bonsairobo@users.noreply.github.com>
+From: "Duncan Fairbanks" <duncanfairbanks6@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ktx-tools: init at 4.3.2
-Date: Sun, 12 Nov 2023 09:37:37 +0000
-Message-ID: <267009@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ktx-tools: init at 4.2.1
+Date: Sun, 12 Nov 2023 09:37:38 +0000
+Message-ID: <267009.patch.c27e1bcb98fc@nixpkgs.nixlore.dev>
+In-Reply-To: <267009@nixpkgs.nixlore.dev>
+References: <267009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267009/commits/c27e1bcb98fc8ec2db629ce2ea3d2fa3d310214d
 X-GitHub-Login: bonsairobo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-KTX is a standard GPU texture container format. This package includes `libktx` and several CLI tools for creating KTX files.
-
-Home Page: https://github.com/KhronosGroup/KTX-Software
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Jussi Kuokkanen <44469719+Lurkki14@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267009
-base-commit: 62281e537eb70bc1b6d1d702de39674f2d0c7820
+ pkgs/by-name/kt/ktx-tools/package.nix | 66 +++++++++++++++++++++++++++
+ 1 file changed, 66 insertions(+)
+ create mode 100644 pkgs/by-name/kt/ktx-tools/package.nix
+
+diff --git a/pkgs/by-name/kt/ktx-tools/package.nix b/pkgs/by-name/kt/ktx-tools/package.nix
+new file mode 100644
+index 000000000000..5eba2f3f4788
+--- /dev/null
++++ b/pkgs/by-name/kt/ktx-tools/package.nix
+@@ -0,0 +1,66 @@
++{
++  cmake,
++  doxygen,
++  fetchFromGitHub,
++  getopt,
++  ninja,
++  lib,
++  pkg-config,
++  stdenv,
++}:
++stdenv.mkDerivation rec {
++  pname = "ktx-tools";
++  version = "4.3.2";
++
++  src = fetchFromGitHub {
++    owner = "KhronosGroup";
++    repo = "KTX-Software";
++    rev = "v${version}";
++    hash = "sha256-zjiJ8B8FEZUJ3iFTYXRmuIEtcaCWtBIbYwz0DwjTDFo";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    doxygen
++    getopt
++    ninja
++    pkg-config
++  ];
++
++  cmakeBuildType = "RelWithDebInfo";
++
++  cmakeFlags = [ "-DKTX_FEATURE_DOC=ON" ];
++
++  postPatch = ''
++    patchShebangs .
++  '';
++
++  meta = with lib; {
++    description = "KTX (Khronos Texture) Library and Tools";
++    longDescription = ''
++      KTX (Khronos Texture) is a lightweight container for textures for OpenGL®,
++      Vulkan® and other GPU APIs. KTX files contain all the parameters needed
++      for texture loading. A single file can contain anything from a simple
++      base-level 2D texture through to a cubemap array texture with mipmaps.
++
++      This software package contains:
++        - libktx: a small library of functions for writing and reading KTX
++          files, and instantiating OpenGL®, OpenGL ES™️ and Vulkan® textures
++          from them.
++        - ktx2check: a tool for validating KTX Version 2 format files.
++        - ktx2ktx2: a tool for converting a KTX Version 1 file to a KTX Version
++          2 file.
++        - ktxinfo: a tool to display information about a KTX file in human
++          readable form.
++        - ktxsc: a tool to supercompress a KTX Version 2 file that contains
++          uncompressed images.
++        - toktx: a tool to create KTX files from PNG, Netpbm or JPEG format
++          images. It supports mipmap generation, encoding to Basis Universal
++          formats and Zstd supercompression.
++    '';
++    homepage = "https://github.com/KhronosGroup/KTX-Software";
++    license = licenses.asl20;
++    maintainers = [ ];
++    platforms = platforms.linux;
++  };
++}

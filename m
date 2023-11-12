@@ -1,40 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.txtai: 6.1.0 -> 6.2.0
-Date: Sun, 12 Nov 2023 01:55:10 +0000
-Message-ID: <266949.patch.79b5c3f40dcc@nixpkgs.nixlore.dev>
-In-Reply-To: <266949@nixpkgs.nixlore.dev>
-References: <266949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {,ungoogled-}chromium: 119.0.6045.105 -> 119.0.6045.123
+Date: Sun, 12 Nov 2023 01:58:56 +0000
+Message-ID: <266871.r1726159814@nixpkgs.nixlore.dev>
+In-Reply-To: <266871@nixpkgs.nixlore.dev>
+References: <266871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266949/commits/79b5c3f40dccf73499d927e77478078155f783d8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266871#pullrequestreview-1726159814
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/txtai/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/txtai/default.nix b/pkgs/development/python-modules/txtai/default.nix
-index 75b83aaaa090..45e8980da423 100644
---- a/pkgs/development/python-modules/txtai/default.nix
-+++ b/pkgs/development/python-modules/txtai/default.nix
-@@ -52,7 +52,7 @@
- , unittestCheckHook
- }:
- let
--  version = "6.1.0";
-+  version = "6.2.0";
-   api = [ aiohttp fastapi uvicorn ];
-   # cloud = [ apache-libcloud ];
-   console = [ rich ];
-@@ -105,7 +105,7 @@ buildPythonPackage {
-     owner = "neuml";
-     repo = "txtai";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ZUMfDyebroa9r01bOUFYDyVjuNUqlPU88HBocp3YQJ4=";
-+    hash = "sha256-aWuY2z5DIVhZ5bRADhKSadCofIQQdLQAb52HnjPMS/4=";
-   };
- 
-   nativeBuildInputs = [
+Result of `nixpkgs-review pr 266871` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  20 packages built:
+
+- chromium
+- chromium.sandbox
+- fast-cli
+- google-chrome
+- mermaid-cli
+- mermaid-filter
+- netflix
+- percollate
+- playwright-test
+- puppeteer-cli
+- python310Packages.pytest-playwright
+- python310Packages.pytest-playwright.dist
+- python311Packages.pytest-playwright
+- python311Packages.pytest-playwright.dist
+- sharedown
+- sitespeed-io
+- ungoogled-chromium
+- ungoogled-chromium.sandbox
+- vhs
+- wayback
+
+---
+```
+nix-build nixos/tests/chromium.nix -A ungoogled -A stable
+/nix/store/6446lzn55njp94c92a39b9csl3x88pvl-vm-test-run-chromium-ungoogled
+/nix/store/5nbvhjcd6pl85sn152qdg6zyirfbn0fn-vm-test-run-chromium-stable
+```
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>

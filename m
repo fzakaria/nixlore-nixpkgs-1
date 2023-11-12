@@ -1,12 +1,12 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.editableInstallHook: init
-Date: Sun, 12 Nov 2023 00:07:18 +0000
-Message-ID: <265375.rc1390303796@nixpkgs.nixlore.dev>
-In-Reply-To: <265375.patch.9d98aa3a9b4a@nixpkgs.nixlore.dev>
-References: <265375@nixpkgs.nixlore.dev> <265375.patch.9d98aa3a9b4a@nixpkgs.nixlore.dev>
+Date: Sun, 12 Nov 2023 00:07:33 +0000
+Message-ID: <265375.rc1390303857@nixpkgs.nixlore.dev>
+In-Reply-To: <265375.rc1390303796@nixpkgs.nixlore.dev>
+References: <265375@nixpkgs.nixlore.dev> <265375.rc1390303796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265375#discussion_r1390303796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265375#discussion_r1390303857
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +As a Python developer you're likely aware of [development mode]
 > +(https://setuptools.pypa.io/en/latest/userguide/development_mode.html)
 
-This line break within the link does not render as an anchor in neither github nor with `pandoc --from commonmark`
+There are multiple instances of this

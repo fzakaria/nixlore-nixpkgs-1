@@ -1,91 +1,44 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "dadada" <dadada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] tinycompress: migrate to by-name
-Date: Sun, 12 Nov 2023 22:09:17 +0000
-Message-ID: <267115.patch.9de6f3d4cb5a@nixpkgs.nixlore.dev>
-In-Reply-To: <267115@nixpkgs.nixlore.dev>
-References: <267115@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_soft-serve:_0.6.2_=E2=86=92_0.7.1?=
+Date: Sun, 12 Nov 2023 22:11:49 +0000
+Message-ID: <267116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267115/commits/9de6f3d4cb5a9ae2c6c07c7eae43f6a22dbe6f19
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267116
+X-GitHub-Login: dadada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tinycompress/package.nix      | 22 +++++++++++++++++++
- .../libraries/tinycompress/default.nix        | 22 -------------------
- pkgs/top-level/all-packages.nix               |  2 --
- 3 files changed, 22 insertions(+), 24 deletions(-)
- create mode 100644 pkgs/by-name/ti/tinycompress/package.nix
- delete mode 100644 pkgs/development/libraries/tinycompress/default.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/ti/tinycompress/package.nix b/pkgs/by-name/ti/tinycompress/package.nix
-new file mode 100644
-index 000000000000..96b82bc696fc
---- /dev/null
-+++ b/pkgs/by-name/ti/tinycompress/package.nix
-@@ -0,0 +1,22 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "tinycompress";
-+  version = "1.2.8";
-+
-+  src = fetchurl {
-+    url = "mirror://alsa/tinycompress/${pname}-${version}.tar.bz2";
-+    hash = "sha256-L4l+URLNO8pnkLXOz9puBmLIvF7g+6uXKyR6DMYg1mw=";
-+  };
-+
-+  meta = with lib; {
-+    homepage = "http://www.alsa-project.org/";
-+    description = "a userspace library for anyone who wants to use the ALSA compressed APIs";
-+    license = licenses.bsd3;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ k900 ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/tinycompress/default.nix b/pkgs/development/libraries/tinycompress/default.nix
-deleted file mode 100644
-index 96b82bc696fc..000000000000
---- a/pkgs/development/libraries/tinycompress/default.nix
-+++ /dev/null
-@@ -1,22 +0,0 @@
--{ lib
--, stdenv
--, fetchurl
--}:
--
--stdenv.mkDerivation rec {
--  pname = "tinycompress";
--  version = "1.2.8";
--
--  src = fetchurl {
--    url = "mirror://alsa/tinycompress/${pname}-${version}.tar.bz2";
--    hash = "sha256-L4l+URLNO8pnkLXOz9puBmLIvF7g+6uXKyR6DMYg1mw=";
--  };
--
--  meta = with lib; {
--    homepage = "http://www.alsa-project.org/";
--    description = "a userspace library for anyone who wants to use the ALSA compressed APIs";
--    license = licenses.bsd3;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ k900 ];
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3432ac545128..687563c5c5a8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13919,8 +13919,6 @@ with pkgs;
- 
-   tinycbor = callPackage ../development/libraries/tinycbor { };
- 
--  tinycompress = callPackage ../development/libraries/tinycompress { };
--
-   tinyfecvpn = callPackage ../tools/networking/tinyfecvpn { };
- 
-   tinyobjloader = callPackage ../development/libraries/tinyobjloader { };
+Manually updates soft-serve to 0.7.1. I'm not sure why the bot did not catch the update.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Closes #267113
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267116
+base-commit: 5cfc5b082cfd5cf5883d0cf161e90249b444cad1

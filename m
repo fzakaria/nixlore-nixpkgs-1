@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] gortr: 0.14.8 -> 0.15.0
-Date: Sun, 12 Nov 2023 20:55:34 +0000
-Message-ID: <267099.patch.6a9f2aaa31f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] kube-bench: 0.7.1 -> 0.7.2
+Date: Sun, 12 Nov 2023 20:55:35 +0000
+Message-ID: <267099.patch.a91b0e863c35@nixpkgs.nixlore.dev>
 In-Reply-To: <267099@nixpkgs.nixlore.dev>
 References: <267099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267099/commits/6a9f2aaa31f4cbfc4fe2cd69a4b749b97fb408a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267099/commits/a91b0e863c3571c5778afb75e973ccd28be65579
 X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/gortr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/security/kube-bench/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/gortr/default.nix b/pkgs/servers/gortr/default.nix
-index fb365342bd68..ef569eef53a4 100644
---- a/pkgs/servers/gortr/default.nix
-+++ b/pkgs/servers/gortr/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/tools/security/kube-bench/default.nix b/pkgs/tools/security/kube-bench/default.nix
+index 28b90f3d4bae..673dde4a58a1 100644
+--- a/pkgs/tools/security/kube-bench/default.nix
++++ b/pkgs/tools/security/kube-bench/default.nix
+@@ -2,16 +2,16 @@
  
  buildGoModule rec {
-   pname = "gortr";
--  version = "0.14.8";
-+  version = "0.15.0";
+   pname = "kube-bench";
+-  version = "0.7.1";
++  version = "0.7.2";
  
    src = fetchFromGitHub {
-     owner = "cloudflare";
+     owner = "aquasecurity";
      repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-3aZf5HINoFIJrN+196kk1lt2S+fN9DlQakwGnkMU5U8=";
-+    sha256 = "sha256-W6+zCLPcORGcRJF0F6/LRPap4SNVn/oKGs21T4nSNO0=";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-EsUjGc7IIu5PK9KaODlQSfmm8jpjuBXvGZPNjSc1824=";
++    hash = "sha256-e8iB66fXc8lKwFEZlkk4qbsgExKUrf5WpEVCOiHiZUg=";
    };
  
-   vendorHash = null;
+-  vendorHash = "sha256-i4k7eworPUvLUustr5U53qizHqUVw8yqGjdPQT6UIf4=";
++  vendorHash = "sha256-8DWjuweGCx2yxocm1GvcP+O3QYWYUdOFKmu6neQfWI4=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 

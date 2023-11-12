@@ -1,31 +1,42 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "Twey" <Twey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Revert "configd: fix build with clang 16"
-Date: Sun, 12 Nov 2023 17:12:24 +0000
-Message-ID: <267079.patch.55bf8aa8c1f8@nixpkgs.nixlore.dev>
-In-Reply-To: <267079@nixpkgs.nixlore.dev>
-References: <267079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ouroboros: init at 0.20.1
+Date: Sun, 12 Nov 2023 17:17:22 +0000
+Message-ID: <267080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267079/commits/55bf8aa8c1f8cd60f52f64491a9eb5aaf6bbddde
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267080
+X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 550137e330ebb5e0d7b114f8af2e0d244e07dcb7.
----
- .../os-specific/darwin/apple-source-releases/configd/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/configd/default.nix b/pkgs/os-specific/darwin/apple-source-releases/configd/default.nix
-index 3b8512cd89ce..998bc867e757 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/configd/default.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/configd/default.nix
-@@ -21,7 +21,6 @@ appleDerivation' stdenv {
-     NIX_CFLAGS_COMPILE = toString [
-       "-ISystemConfiguration.framework/Headers"
-       "-I${xnu}/Library/Frameworks/System.framework/Versions/B/PrivateHeaders"
--      "-D_DNS_SD_LIBDISPATCH" # Needed for DNSServiceSetDispatchQueue to be available
-     ];
-   };
- 
+[Ouroboros](https://ouroboros.rocks/) ([GitHub mirror](https://github.com/dstaesse/ouroboros)) is a future networking architecture [descended from](https://ouroboros.rocks/blog/2021/03/20/how-does-ouroboros-relate-to-rina-the-recursive-internetwork-architecture/) the [Recursive Internetwork Architecture (RINA)](https://en.wikipedia.org/wiki/Recursive_Internetwork_Architecture).  This package provides a prototype userspace implementation of the architecture for Linux.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267080
+base-commit: 9ac9ea24583f4e5aaa0f42d4f86a99c3726af7b5

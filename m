@@ -1,15 +1,37 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] Merge pull request #267802 from lilyinstarlight/upd/systemd-254.6
-Date: Sun, 12 Nov 2023 15:31:24 +0000
-Message-ID: <267065.patch.3d733b683aa2@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] libaom: 3.7.0 -> 3.7.1
+Date: Sun, 12 Nov 2023 15:31:25 +0000
+Message-ID: <267065.patch.5afd78645bb0@nixpkgs.nixlore.dev>
 In-Reply-To: <267065@nixpkgs.nixlore.dev>
 References: <267065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267065/commits/3d733b683aa213547ea4752c6ebacfc21fd37209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267065/commits/5afd78645bb04b31796204718d35b6c30b664414
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 3d733b683aa213547ea4752c6ebacfc21fd37209 is a merge and has no patch of its own.]
+Changes: https://aomedia.googlesource.com/aom/+/refs/tags/v3.7.1
+---
+ pkgs/development/libraries/libaom/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libaom/default.nix b/pkgs/development/libraries/libaom/default.nix
+index 30d3c0d81b55..826dc544a88f 100644
+--- a/pkgs/development/libraries/libaom/default.nix
++++ b/pkgs/development/libraries/libaom/default.nix
+@@ -9,11 +9,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "libaom";
+-  version = "3.7.0";
++  version = "3.7.1";
+ 
+   src = fetchzip {
+     url = "https://aomedia.googlesource.com/aom/+archive/v${version}.tar.gz";
+-    hash = "sha256-Zf0g/CMI73O9Dkn9o7aIvwZ/8wh3lCmVY8nZaPwBp68=";
++    hash = "sha256-v2SBiDE4zZe3LMrlo/tP9GzmG/PJZ42rKi1svKJR6ZA=";
+     stripRoot = false;
+   };
+ 

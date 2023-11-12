@@ -1,31 +1,24 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "pabloaul" <pabloaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emocli: init at 1.0.0
-Date: Sun, 12 Nov 2023 20:59:49 +0000
-Message-ID: <266900.rc1390481577@nixpkgs.nixlore.dev>
-In-Reply-To: <266900.patch.1c37d53709c5@nixpkgs.nixlore.dev>
-References: <266900@nixpkgs.nixlore.dev> <266900.patch.1c37d53709c5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] parsec-bin: 150-90c -> 150-91a
+Date: Sun, 12 Nov 2023 21:11:16 +0000
+Message-ID: <266745.rc1390483395@nixpkgs.nixlore.dev>
+In-Reply-To: <266745.rc1390457497@nixpkgs.nixlore.dev>
+References: <266745@nixpkgs.nixlore.dev> <266745.rc1390457497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266900#discussion_r1390481577
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266745#discussion_r1390483395
+X-GitHub-Login: pabloaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/em/emocli/package.nix b/pkgs/by-name/em/emocli/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    "--gcc.exe:musl-gcc"
-> +    "--gcc.linkerexe:musl-gcc"
-> +    "--passL:-static"
-> +    "--maxLoopIterationsVM:1000000000"
-> +  ];
-> +  doCheck = true;
-> +  EMOCLI_DATAFILE = fetchurl {
-> +    url = "https://unicode.org/Public/emoji/15.1/emoji-test.txt";
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -34603,9 +34603,7 @@ with pkgs;
+>      enableDbusUi = false;
+>    };
+>  
+> -  parsec-bin = callPackage ../applications/misc/parsec/bin.nix {
+> -    ffmpeg = ffmpeg_4;
 
-Also, I think you might have a licensing issue, as I can't find the below license anywhere in your project?
-
-[https://www.unicode.org/license.txt](https://www.unicode.org/license.txt)
-
-I suggest that this gets added to the nix package.
+I was encouraged to remove options from the all-packages.nix file to reduce clutter in it.
+Is there any reason why one would want to stick on older ffmpeg_3/ffmpeg_4?

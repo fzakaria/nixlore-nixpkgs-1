@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-eval-jobs: 2.17.1 -> 2.18.0
-Date: Sun, 12 Nov 2023 22:45:43 +0000
-Message-ID: <267056.merged.1699829143@nixpkgs.nixlore.dev>
-In-Reply-To: <267056@nixpkgs.nixlore.dev>
-References: <267056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimv-rs: 3.0.0 -> 3.1.0
+Date: Sun, 12 Nov 2023 22:52:26 +0000
+Message-ID: <267106.merged.1699829546@nixpkgs.nixlore.dev>
+In-Reply-To: <267106@nixpkgs.nixlore.dev>
+References: <267106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267056
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267106
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce00e82ca3d67091ee5c2fe7a3d77568b7adae27.
+Merged into master as d88f440302a4cd0bdb85139732ba313c84a38283.

@@ -1,42 +1,69 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] fioctl: 0.40 -> 0.41
-Date: Sun, 12 Nov 2023 20:55:32 +0000
-Message-ID: <267099.patch.bd4bd30e2907@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] plasma6: fix meta.position
+Date: Sun, 12 Nov 2023 20:55:33 +0000
+Message-ID: <267099.patch.32740242f337@nixpkgs.nixlore.dev>
 In-Reply-To: <267099@nixpkgs.nixlore.dev>
 References: <267099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267099/commits/bd4bd30e290733d732c3bc669debc2b0ce9e5db1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267099/commits/32740242f3375ca62af92aa6598868f756cfcbea
 X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes nix edit kdePackages.plasma-browser-integration
 ---
- pkgs/tools/admin/fioctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/kde/lib/mk-kde-derivation.nix | 27 +++++++++++++--------------
+ 1 file changed, 13 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/tools/admin/fioctl/default.nix b/pkgs/tools/admin/fioctl/default.nix
-index 06c30bda2be0..e384f38f6499 100644
---- a/pkgs/tools/admin/fioctl/default.nix
-+++ b/pkgs/tools/admin/fioctl/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/kde/lib/mk-kde-derivation.nix b/pkgs/kde/lib/mk-kde-derivation.nix
+index ddada8fb77f0..80508eebb7d4 100644
+--- a/pkgs/kde/lib/mk-kde-derivation.nix
++++ b/pkgs/kde/lib/mk-kde-derivation.nix
+@@ -78,7 +78,6 @@ in
+     extraNativeBuildInputs ? [],
+     extraPropagatedBuildInputs ? [],
+     extraCmakeFlags ? [],
+-    meta ? {},
+     ...
+   } @ args: let
+     # FIXME(later): this is wrong for cross, some of these things really need to go into nativeBuildInputs,
+@@ -101,18 +100,6 @@ in
+       cmakeFlags = ["-DQT_MAJOR_VERSION=6"] ++ extraCmakeFlags;
  
- buildGoModule rec {
-   pname = "fioctl";
--  version = "0.40";
-+  version = "0.41";
+       separateDebugInfo = true;
+-
+-      meta =
+-        {
+-          description = projectInfo.${pname}.description;
+-          homepage = "https://invent.kde.org/${projectInfo.${pname}.repo_path}";
+-          license = lib.filter (l: l != null) (map (l: licensesBySpdxId.${l}) licenseInfo.${pname});
+-          maintainers = lib.teams.qt-kde.members;
+-          # Platforms are currently limited to what upstream tests in CI, but can be extended if
+-          # there's interest.
+-          platforms = lib.platforms.linux ++ lib.platforms.freebsd;
+-        }
+-        // meta;
+     };
  
-   src = fetchFromGitHub {
-     owner = "foundriesio";
-     repo = "fioctl";
-     rev = "v${version}";
--    sha256 = "sha256-G1CHm5z2D7l3NDmUMhubJsrXYUHb6FJ70EsYQShhsDE=";
-+    sha256 = "sha256-N+bLW1Gf0lr5FKgd1lr84HVrhdjB+npaeS3nzYXoVl0=";
-   };
- 
--  vendorHash = "sha256-j0tdFvOEp9VGx8OCfUruCzwVSB8thcenpvVNn7Rf0dA=";
-+  vendorHash = "sha256-cu1TwCWdDQi2ZR96SvEeH/LIP7sZOVZoly3VczKZfRw=";
- 
-   ldflags = [
-     "-s" "-w"
+     cleanArgs = builtins.removeAttrs args [
+@@ -122,5 +109,17 @@ in
+       "extraCmakeFlags"
+       "meta"
+     ];
++
++    meta = let
++      pos = builtins.unsafeGetAttrPos "pname" args;
++    in {
++      description = projectInfo.${pname}.description;
++      homepage = "https://invent.kde.org/${projectInfo.${pname}.repo_path}";
++      license = lib.filter (l: l != null) (map (l: licensesBySpdxId.${l}) licenseInfo.${pname});
++      maintainers = lib.teams.qt-kde.members;
++      # Platforms are currently limited to what upstream tests in CI, but can be extended if there's interest.
++      platforms = lib.platforms.linux ++ lib.platforms.freebsd;
++      position = "${pos.file}:${toString pos.line}";
++    } // (args.meta or { });
+   in
+-    stdenv.mkDerivation (defaultArgs // cleanArgs)
++    stdenv.mkDerivation (defaultArgs // cleanArgs) // { inherit meta; }

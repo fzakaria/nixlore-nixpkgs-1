@@ -1,37 +1,23 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/flatpak: pass system icons and fonts
-Date: Sun, 12 Nov 2023 11:17:34 +0000
-Message-ID: <262462.rc1390387031@nixpkgs.nixlore.dev>
-In-Reply-To: <262462.patch.b333f2676c96@nixpkgs.nixlore.dev>
-References: <262462@nixpkgs.nixlore.dev> <262462.patch.b333f2676c96@nixpkgs.nixlore.dev>
+Date: Sun, 12 Nov 2023 11:47:27 +0000
+Message-ID: <262462.rc1390391913@nixpkgs.nixlore.dev>
+In-Reply-To: <262462.r1726225278@nixpkgs.nixlore.dev>
+References: <262462@nixpkgs.nixlore.dev> <262462.r1726225278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262462#discussion_r1390387031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262462#discussion_r1390391913
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/flatpak/fix-fonts-icons.patch b/pkgs/development/libraries/flatpak/fix-fonts-icons.patch
-> @@ -0,0 +1,92 @@
-> [...]
-> ++        {
-> ++          *strchr(path + strlen("/nix/store/"), '/') = 0;
-> ++          g_hash_table_add(closure, path);
-> ++        }
-> ++      else
-> ++        {
-> ++          g_free(path);
-> ++        }
+> diff --git a/nixos/modules/config/fonts/fontdir.nix b/nixos/modules/config/fonts/fontdir.nix
+> @@ -29,7 +29,8 @@ in
+>  
+>        enable = mkOption {
+>          type = types.bool;
+> -        default = false;
+> +        default = config.services.flatpak.enable;
 
-Another place where automatic memory management can simplify the code a bit, combined with [`g_steal_pointer`](https://docs.gtk.org/glib/func.steal_pointer.html):
-
-```suggestion
-+      g_autofree gchar *path = g_malloc(PATH_MAX);
-+      realpath(source_path, path);
-+      if (g_str_has_prefix(path, "/nix/store/"))
-+        {
-+          *strchr(path + strlen("/nix/store/"), '/') = 0;
-+          g_hash_table_add(closure, g_steal_pointer (&path));
-+        }
-```
+Maybe enable it explicitly in the flatpak module. That way people will not be able to just override it accidentally. It will also be properly shown in nixos-option as defined by flatpak.

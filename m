@@ -1,22 +1,15 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apacheAnt_1_9: remove
-Date: Sun, 12 Nov 2023 09:19:36 +0000
-Message-ID: <266987.rc1390369006@nixpkgs.nixlore.dev>
-In-Reply-To: <266987.rc1390364690@nixpkgs.nixlore.dev>
-References: <266987@nixpkgs.nixlore.dev> <266987.rc1390364690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/udisks2: actually start udisks
+Date: Sun, 12 Nov 2023 09:30:30 +0000
+Message-ID: <267008.merged.1699781430@nixpkgs.nixlore.dev>
+In-Reply-To: <267008@nixpkgs.nixlore.dev>
+References: <267008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266987#discussion_r1390369006
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267008
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -67,6 +67,7 @@ mapAliases ({
->    alsaUtils = alsa-utils; # Added 2021-06-10
->    angelfish = libsForQt5.kdeGear.angelfish; # Added 2021-10-06
->    ansible_2_12 = throw "Ansible 2.12 goes end of life in 2023/05 and can't be supported throughout the 23.05 release cycle"; # Added 2023-05-16
-> +  apacheAnt_1_9 = throw "Ant 1.9 has been removed since it's not used in nixpkgs anymore"; # Added 2023-11-12
-
-I thought it's better to throw instead of alias to another version and maybe breaks something else later.
+Merged into master as e44462d6021bfe23dfb24b775cc7c390844f773d.

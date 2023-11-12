@@ -1,25 +1,25 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {,ungoogled-}chromium: 119.0.6045.105 -> 119.0.6045.123
-Date: Sun, 12 Nov 2023 01:59:40 +0000
-Message-ID: <266871.c1806974564@nixpkgs.nixlore.dev>
-In-Reply-To: <266871@nixpkgs.nixlore.dev>
-References: <266871@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wolfssl: fix builds on non-x86, non-asm platforms
+Date: Sun, 12 Nov 2023 01:59:44 +0000
+Message-ID: <266950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266871#issuecomment-1806974564
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266950
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.05`, because it was unable to cherry-pick the commit(s).
+## Description of changes
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-23.05
-git worktree add -d .worktree/backport-266871-to-release-23.05 origin/release-23.05
-cd .worktree/backport-266871-to-release-23.05
-git checkout -b backport-266871-to-release-23.05
-ancref=$(git merge-base 18c1b4fa2f63a95714ff291d77a962a82afd9fdc 37f3260f557283c0263dd54e9c5340afaa2ccf43)
-git cherry-pick -x $ancref..37f3260f557283c0263dd54e9c5340afaa2ccf43
-```
+Previously this expression implicitly assumed that the only non-asm platforms were x86_32.  This commit corrects that.
+
+## Things done
+
+- Built on platform(s)
+  - [x] powerpc64le-linux
+  - [x] mips64el-linux (in progress, cross from x86_64-linux)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/266950
+base-commit: 44223898c94d7d9dbe6ab5b5eb254fe9a214eaa1

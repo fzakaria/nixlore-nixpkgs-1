@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-23.05] Firefox 120.0b9 and buildMozillaMach include path hack for dbus-1
-Date: Sun, 12 Nov 2023 22:58:13 +0000
-Message-ID: <266750.c1807270651@nixpkgs.nixlore.dev>
-In-Reply-To: <266750@nixpkgs.nixlore.dev>
-References: <266750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.thinc: 8.2.0 -> 8.2.1
+Date: Sun, 12 Nov 2023 23:23:48 +0000
+Message-ID: <266936.r1726363804@nixpkgs.nixlore.dev>
+In-Reply-To: <266936@nixpkgs.nixlore.dev>
+References: <266936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266750#issuecomment-1807270651
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266936#pullrequestreview-1726363804
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit message of the second commit is still off. Should say rust 1.70, not 1.72. Will fix once the CI has passed.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

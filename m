@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "blackheaven" <blackheaven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: texstudio for macOS
-Date: Sun, 12 Nov 2023 16:12:13 +0000
-Message-ID: <266548.closed.1699805533@nixpkgs.nixlore.dev>
-In-Reply-To: <266548@nixpkgs.nixlore.dev>
-References: <266548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos.programs.neovim: add vimdiffAlias option
+Date: Sun, 12 Nov 2023 16:23:32 +0000
+Message-ID: <266117.c1807174561@nixpkgs.nixlore.dev>
+In-Reply-To: <266117@nixpkgs.nixlore.dev>
+References: <266117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266548
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266117#issuecomment-1807174561
+X-GitHub-Login: blackheaven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+I'm not sure to understand, can you rephrase it please?

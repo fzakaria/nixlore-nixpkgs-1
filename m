@@ -1,44 +1,48 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lua-language-server: 3.7.0 -> 3.7.3
-Date: Sun, 12 Nov 2023 13:31:21 +0000
-Message-ID: <267052@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lua-language-server: 3.7.0 -> 3.7.3
+Date: Sun, 12 Nov 2023 13:31:22 +0000
+Message-ID: <267052.patch.d1ec93357d4b@nixpkgs.nixlore.dev>
+In-Reply-To: <267052@nixpkgs.nixlore.dev>
+References: <267052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267052/commits/d1ec93357d4b7d6b9b11171cbbe9f79006cc2449
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Diff: https://github.com/LuaLS/lua-language-server/compare/3.7.0...3.7.3
-
-Changelog: https://github.com/LuaLS/lua-language-server/blob/3.7.3/changelog.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+also add gepbird as a maintainer
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267052
-base-commit: abd473227ec233b2715afa3a7cc8ea8a810f7ec2
+ .../tools/language-servers/lua-language-server/default.nix  | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/language-servers/lua-language-server/default.nix b/pkgs/development/tools/language-servers/lua-language-server/default.nix
+index faf662981068..c6eec2aff591 100644
+--- a/pkgs/development/tools/language-servers/lua-language-server/default.nix
++++ b/pkgs/development/tools/language-servers/lua-language-server/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "lua-language-server";
+-  version = "3.7.0";
++  version = "3.7.3";
+ 
+   src = fetchFromGitHub {
+     owner = "luals";
+     repo = "lua-language-server";
+     rev = version;
+-    sha256 = "sha256-kUtiMNwJJN7ZAktSC7tZriAcTDFhvcfSwBE6KFzceMg=";
++    hash = "sha256-iAxRGG7/zaUbJ/PWgmjxGS0UTq9/OXc8RWzlpUTUftc=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -80,7 +80,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/luals/lua-language-server";
+     changelog = "https://github.com/LuaLS/lua-language-server/blob/${version}/changelog.md";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ figsoda sei40kr ];
++    maintainers = with maintainers; [ figsoda gepbird sei40kr ];
+     mainProgram = "lua-language-server";
+     platforms = platforms.linux ++ platforms.darwin;
+   };

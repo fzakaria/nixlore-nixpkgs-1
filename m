@@ -1,65 +1,42 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.tracerite: 1.1.0 -> 1.1.1
-Date: Sun, 12 Nov 2023 13:36:32 +0000
-Message-ID: <266939.c1807131173@nixpkgs.nixlore.dev>
-In-Reply-To: <266939@nixpkgs.nixlore.dev>
-References: <266939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.05] {,ungoogled-}chromium: 119.0.6045.105 -> 119.0.6045.123
+Date: Sun, 12 Nov 2023 13:45:45 +0000
+Message-ID: <266951.c1807133524@nixpkgs.nixlore.dev>
+In-Reply-To: <266951@nixpkgs.nixlore.dev>
+References: <266951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266939#issuecomment-1807131173
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266951#issuecomment-1807133524
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 266939` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 266951` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages failed to build:
+  17 packages built:
 
-- python310Packages.strawberry-graphql
-- python310Packages.strawberry-graphql.dist
+- chromium
+- chromium.sandbox
+- fast-cli
+- google-chrome
+- netflix
+- playwright-test
+- puppeteer-cli
+- python310Packages.pytest-playwright
+- python310Packages.pytest-playwright.dist
+- python311Packages.pytest-playwright
+- python311Packages.pytest-playwright.dist
+- reveal-md
+- sharedown
+- ungoogled-chromium
+- ungoogled-chromium.sandbox
+- vhs
+- wayback
 
-  42 packages built:
-
-- dyndnsc
-- dyndnsc.dist
-- python310Packages.elastic-apm
-- python310Packages.elastic-apm.dist
-- python310Packages.entrance
-- python310Packages.entrance-with-router-features
-- python310Packages.entrance-with-router-features.dist
-- python310Packages.entrance.dist
-- python310Packages.json-logging
-- python310Packages.json-logging.dist
-- python310Packages.sanic
-- python310Packages.sanic-auth
-- python310Packages.sanic-auth.dist
-- python310Packages.sanic-testing
-- python310Packages.sanic-testing.dist
-- python310Packages.sanic-testing.testsout
-- python310Packages.sanic.dist
-- python310Packages.slack-bolt
-- python310Packages.slack-bolt.dist
-- python310Packages.tracerite
-- python310Packages.tracerite.dist
-- python311Packages.elastic-apm
-- python311Packages.elastic-apm.dist
-- python311Packages.entrance
-- python311Packages.entrance-with-router-features
-- python311Packages.entrance-with-router-features.dist
-- python311Packages.entrance.dist
-- python311Packages.json-logging
-- python311Packages.json-logging.dist
-- python311Packages.sanic
-- python311Packages.sanic-auth
-- python311Packages.sanic-auth.dist
-- python311Packages.sanic-testing
-- python311Packages.sanic-testing.dist
-- python311Packages.sanic-testing.testsout
-- python311Packages.sanic.dist
-- python311Packages.slack-bolt
-- python311Packages.slack-bolt.dist
-- python311Packages.strawberry-graphql
-- python311Packages.strawberry-graphql.dist
-- python311Packages.tracerite
-- python311Packages.tracerite.dist
+---
+```
+nix-build nixos/tests/chromium.nix -A ungoogled -A stable
+/nix/store/1igcx5b30nxwl74lvhy22wbvv4il8x1h-vm-test-run-chromium-ungoogled
+/nix/store/08yysj8rz3f3w1c561ni1rjbndiw3bv3-vm-test-run-chromium-stable
+```

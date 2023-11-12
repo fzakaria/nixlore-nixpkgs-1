@@ -1,46 +1,44 @@
-From: "Tony Zorman" <soliditsallgood@mailbox.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacs: Add withSmallJaDic flag
-Date: Sun, 12 Nov 2023 10:11:04 +0000
-Message-ID: <267017.patch.d2c3b7799abc@nixpkgs.nixlore.dev>
-In-Reply-To: <267017@nixpkgs.nixlore.dev>
-References: <267017@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sigma-cli: 0.7.8 -> 0.7.9
+Date: Sun, 12 Nov 2023 10:12:03 +0000
+Message-ID: <267018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267017/commits/d2c3b7799abceebadbe9b742b4e1652533949306
-X-GitHub-Login: slotThe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267018
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quoting from the Emacs 29 release notes:
+Diff: https://github.com/SigmaHQ/sigma-cli/compare/refs/tags/v0.7.8...v0.7.9
 
-> Building Emacs includes generation of a Japanese dictionary, which is
-> used by Japanese input methods.  Previously, the build included a step
-> of reducing the size of this dictionary's vocabulary.  This vocabulary
-> reduction is now optional, by default off.  If you need the Emacs
-> build to include the vocabulary reduction, configure Emacs with the
-> option '--with-small-ja-dic'.
+Changelog: https://github.com/SigmaHQ/sigma-cli/releases/tag/v0.7.9
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/editors/emacs/make-emacs.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
-index d3aabb739ec8..c5cc91c1268d 100644
---- a/pkgs/applications/editors/emacs/make-emacs.nix
-+++ b/pkgs/applications/editors/emacs/make-emacs.nix
-@@ -89,6 +89,7 @@
- , withX ? !(stdenv.isDarwin || noGui || withPgtk)
- , withXinput2 ? withX && lib.versionAtLeast version "29"
- , withXwidgets ? !stdenv.isDarwin && !noGui && (withGTK3 || withPgtk)
-+, withSmallJaDic ? false
- 
- # Options
- , siteStart ? ./site-start.el
-@@ -337,6 +338,7 @@ mkDerivation (finalAttrs: {
-   ++ lib.optional withTreeSitter "--with-tree-sitter"
-   ++ lib.optional withXinput2 "--with-xinput2"
-   ++ lib.optional withXwidgets "--with-xwidgets"
-+  ++ lib.optional withSmallJaDic "--with-small-ja-dic"
-   ;
- 
-   env = lib.optionalAttrs withNativeCompilation {
+GitHub: https://github.com/NixOS/nixpkgs/pull/267018
+base-commit: 005576a68442b421950cff2951cf6dd78090fbc6

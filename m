@@ -1,23 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fix flask-mongoengine & flask-admin
-Date: Sun, 12 Nov 2023 00:01:35 +0000
-Message-ID: <266741.rc1390303312@nixpkgs.nixlore.dev>
-In-Reply-To: <266741.rc1390269925@nixpkgs.nixlore.dev>
-References: <266741@nixpkgs.nixlore.dev> <266741.rc1390269925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mapscii: init at 0.3.1
+Date: Sun, 12 Nov 2023 00:03:53 +0000
+Message-ID: <266925.c1806948813@nixpkgs.nixlore.dev>
+In-Reply-To: <266925@nixpkgs.nixlore.dev>
+References: <266925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266741#discussion_r1390303312
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266925#issuecomment-1806948813
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/flask-mongoengine/default.nix b/pkgs/development/python-modules/flask-mongoengine/default.nix
-> @@ -15,18 +15,20 @@
->  
->  buildPythonPackage rec {
->    pname = "flask-mongoengine";
-> -  version = "1.0.0";
-> +  version = "unstable-2023-11-10";
+Result of `nixpkgs-review pr 266925` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Is this version sent to the upstream via some user tracking? Then it might courteous to indicate this is a patched version.
+  1 package built:
+
+- mapscii

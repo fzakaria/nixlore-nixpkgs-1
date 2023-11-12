@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Linux kernels 2023-11-10
-Date: Sun, 12 Nov 2023 08:37:59 +0000
-Message-ID: <266677.c1807057034@nixpkgs.nixlore.dev>
-In-Reply-To: <266677@nixpkgs.nixlore.dev>
-References: <266677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] postgresql: 12.16 -> 12.17, 13.12 -> 13.13, 14.9 -> 14.10, 15.4 -> 15.5, 16.0 -> 16.1
+Date: Sun, 12 Nov 2023 08:44:46 +0000
+Message-ID: <266642.c1807058724@nixpkgs.nixlore.dev>
+In-Reply-To: <266642@nixpkgs.nixlore.dev>
+References: <266642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266677#issuecomment-1807057034
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266642#issuecomment-1807058724
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.05`:
-- #267004
+Uh, they often won't build.  I trusted the checkbox above, but patches need to be dropped (at least).

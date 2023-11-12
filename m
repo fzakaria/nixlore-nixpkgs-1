@@ -1,24 +1,21 @@
 From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] AusweisApp2: 1.26.7 -> 2.0.1
-Date: Sun, 12 Nov 2023 21:11:34 +0000
-Message-ID: <266228.c1807240793@nixpkgs.nixlore.dev>
+Date: Sun, 12 Nov 2023 21:12:52 +0000
+Message-ID: <266228.r1726328690@nixpkgs.nixlore.dev>
 In-Reply-To: <266228@nixpkgs.nixlore.dev>
 References: <266228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266228#issuecomment-1807240793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266228#pullrequestreview-1726328690
 X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 266228` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages blacklisted:
+I did mainly check for functionality, refactored app works fine for me.
+Did read out the id card by the app and tried browser login with firefox (login to elster (taxes in germany))
+I used also a smartphone as card reader, like kilianar.
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  1 package built:
-
-- ausweisapp
+Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>

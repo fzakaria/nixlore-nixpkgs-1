@@ -1,44 +1,116 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python311Packages.sorl-thumbnail: 12.9.0 -> 12.10.0; rename from sorl_thumbnail
-Date: Sun, 12 Nov 2023 06:14:53 +0000
-Message-ID: <266978@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python311Packages.sorl-thumbnail: rename from sorl_thumbnail
+Date: Sun, 12 Nov 2023 06:14:54 +0000
+Message-ID: <266978.patch.ba68404c7cbd@nixpkgs.nixlore.dev>
+In-Reply-To: <266978@nixpkgs.nixlore.dev>
+References: <266978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266978/commits/ba68404c7cbd1c76635c2fd8b5b3e5e15aed549e
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Changelog: https://github.com/jazzband/sorl-thumbnail/blob/12.10.0/CHANGES.rst
-
-part of #245383
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266978
-base-commit: c7ab0e2f0e816ffe29633f7820afae3833b17347
+ .../python-modules/sorl-thumbnail/default.nix | 28 +++++++++++++++++++
+ .../python-modules/sorl_thumbnail/default.nix | 28 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 4 files changed, 30 insertions(+), 29 deletions(-)
+ create mode 100644 pkgs/development/python-modules/sorl-thumbnail/default.nix
+ delete mode 100644 pkgs/development/python-modules/sorl_thumbnail/default.nix
+
+diff --git a/pkgs/development/python-modules/sorl-thumbnail/default.nix b/pkgs/development/python-modules/sorl-thumbnail/default.nix
+new file mode 100644
+index 000000000000..dedd7864f24e
+--- /dev/null
++++ b/pkgs/development/python-modules/sorl-thumbnail/default.nix
+@@ -0,0 +1,28 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, isPy27
++, setuptools-scm
++}:
++
++buildPythonPackage rec {
++  pname = "sorl-thumbnail";
++  version = "12.9.0";
++  disabled = isPy27;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-DLwvUhUufyJm48LLSuXYOv0ulv1eHELlZnNiuqo9LbM=";
++  };
++
++  nativeBuildInputs = [ setuptools-scm ];
++  # Disabled due to an improper configuration error when tested against django. This looks like something broken in the test cases for sorl.
++  doCheck = false;
++
++  meta = with lib; {
++    homepage = "https://sorl-thumbnail.readthedocs.org/en/latest/";
++    description = "Thumbnails for Django";
++    license = licenses.bsd3;
++  };
++
++}
+diff --git a/pkgs/development/python-modules/sorl_thumbnail/default.nix b/pkgs/development/python-modules/sorl_thumbnail/default.nix
+deleted file mode 100644
+index dedd7864f24e..000000000000
+--- a/pkgs/development/python-modules/sorl_thumbnail/default.nix
++++ /dev/null
+@@ -1,28 +0,0 @@
+-{ lib
+-, buildPythonPackage
+-, fetchPypi
+-, isPy27
+-, setuptools-scm
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "sorl-thumbnail";
+-  version = "12.9.0";
+-  disabled = isPy27;
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-DLwvUhUufyJm48LLSuXYOv0ulv1eHELlZnNiuqo9LbM=";
+-  };
+-
+-  nativeBuildInputs = [ setuptools-scm ];
+-  # Disabled due to an improper configuration error when tested against django. This looks like something broken in the test cases for sorl.
+-  doCheck = false;
+-
+-  meta = with lib; {
+-    homepage = "https://sorl-thumbnail.readthedocs.org/en/latest/";
+-    description = "Thumbnails for Django";
+-    license = licenses.bsd3;
+-  };
+-
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 30a0d6472232..b2e04a44b428 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -402,6 +402,7 @@ mapAliases ({
+   smart_open = smart-open; # added 2021-03-14
+   smmap2 = throw "smmap2 has been deprecated, use smmap instead."; # added 2020-03-14
+   somecomfort = throw "somecomfort was removed because Home Assistant switched to aiosomecomfort"; # added 2023-02-01
++  sorl_thumbnail = sorl-thumbnail; # added 2023-11-12
+   SPARQLWrapper = sparqlwrapper;
+   sphinx-jquery = sphinxcontrib-jquery; # added 2023-02-24
+   sphinx_pypi_upload = throw "sphinx_pypi_upload has been removed since it is abandoned."; # added 2023-10-11
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 41cf6b5344fc..0b5471339e0c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13094,7 +13094,7 @@ self: super: with self; {
+ 
+   sopel = callPackage ../development/python-modules/sopel { };
+ 
+-  sorl_thumbnail = callPackage ../development/python-modules/sorl_thumbnail { };
++  sorl-thumbnail = callPackage ../development/python-modules/sorl-thumbnail { };
+ 
+   sortedcollections = callPackage ../development/python-modules/sortedcollections { };
+ 

@@ -1,15 +1,17 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torch: Suppress spammy warnings
-Date: Sun, 12 Nov 2023 17:32:38 +0000
-Message-ID: <266995.c1807191079@nixpkgs.nixlore.dev>
-In-Reply-To: <266995@nixpkgs.nixlore.dev>
-References: <266995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magic-vlsi: 8.3.277 -> 8.3.446
+Date: Sun, 12 Nov 2023 18:01:36 +0000
+Message-ID: <267015.r1726301033@nixpkgs.nixlore.dev>
+In-Reply-To: <267015@nixpkgs.nixlore.dev>
+References: <267015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266995#issuecomment-1807191079
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267015#pullrequestreview-1726301033
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would be a good idea to add a comment explaining why the flags were added.
+Approved.
+
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>

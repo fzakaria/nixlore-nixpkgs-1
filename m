@@ -1,27 +1,20 @@
 From: "EBADBEEF" <EBADBEEF@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zxtune: init at r5054
-Date: Sun, 12 Nov 2023 23:14:53 +0000
-Message-ID: <265519.rc1390504163@nixpkgs.nixlore.dev>
-In-Reply-To: <265519.rc1390483623@nixpkgs.nixlore.dev>
-References: <265519@nixpkgs.nixlore.dev> <265519.rc1390483623@nixpkgs.nixlore.dev>
+Date: Sun, 12 Nov 2023 23:15:45 +0000
+Message-ID: <265519.c1807276420@nixpkgs.nixlore.dev>
+In-Reply-To: <265519@nixpkgs.nixlore.dev>
+References: <265519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265519#discussion_r1390504163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265519#issuecomment-1807276420
 X-GitHub-Login: EBADBEEF
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/zxtune/default.nix b/pkgs/applications/audio/zxtune/default.nix
-> @@ -0,0 +1,128 @@
-> [...]
-> +  ];
-> +
-> +  buildPhase = let
-> +    setOptionalSupport = name: var:
-> +      "support_${name}=" + (if (var) then "1" else "");
-> +    makeOptsCommon = [
-> +      ''-j$NIX_BUILD_CORES''
-> +      ''root.version=${version}''
+> Result of `nixpkgs-review pr 265519` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> 
+> 1 package built:
+> I'm assuming you tested the off-by-default file/audio backends.
 
-Yeah, should be, will do.
+Uh oh. You caught me! It doesn't build with SDL2 enabled.

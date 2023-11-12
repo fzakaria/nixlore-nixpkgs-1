@@ -1,26 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/51] libuv: expose 'toDisable' from nix
-Date: Sun, 12 Nov 2023 16:11:26 +0000
-Message-ID: <266241.rc1390439389@nixpkgs.nixlore.dev>
-In-Reply-To: <266241.rc1389752221@nixpkgs.nixlore.dev>
-References: <266241@nixpkgs.nixlore.dev> <266241.rc1389752221@nixpkgs.nixlore.dev>
+Subject: Re: Package request: texstudio for macOS
+Date: Sun, 12 Nov 2023 16:12:13 +0000
+Message-ID: <266548.c1807171228@nixpkgs.nixlore.dev>
+In-Reply-To: <266548@nixpkgs.nixlore.dev>
+References: <266548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266241#discussion_r1390439389
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266548#issuecomment-1807171228
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
-> @@ -26,6 +26,8 @@ stdenv.mkDerivation (finalAttrs: {
->    version = "1.46.0";
->    pname = "libuv";
->  
-> +  __structuredAttrs = true;
-
-it's sad we can't use __structuredAttrs after all these years. passthru would be fine here but I would prefer if we could enable __structuredAttrs. So maybe let's wait for after the release and then:
-- see if people with the knowhow can actually confirm it's ok
-- alternatively merge and fix whatever needs fixing or revert if too painful 
-
-I've enabled _structuredAttrs in the lua ecosystem without anyone complaining so I am tempted to think __structuredAttrs  could work here too without problem.
+Personally, I won't. I don't support proprietary operating systems. If you want to add it to the package, feel free, but I won't ever be able to test it and therefore will be unable to maintain it.

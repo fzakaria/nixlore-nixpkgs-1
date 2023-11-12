@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_sqlpage_0.9.5_=E2=86=92_0.15.1?=
-Date: Sun, 12 Nov 2023 12:32:51 +0000
-Message-ID: <266352.closed.1699792371@nixpkgs.nixlore.dev>
-In-Reply-To: <266352@nixpkgs.nixlore.dev>
-References: <266352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimPlugin : Update vim plugin lsp-zero-nvim to use the repository default branch `v3.x`
+Date: Sun, 12 Nov 2023 14:40:04 +0000
+Message-ID: <266100.merged.1699800004@nixpkgs.nixlore.dev>
+In-Reply-To: <266100@nixpkgs.nixlore.dev>
+References: <266100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266352
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266100
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 9aaf62766103d9409ec9d6177c0ea8b83932f9e7.

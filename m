@@ -1,15 +1,28 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Silver-Golden" <Silver-Golden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.flask-login: 0.6.2 -> 0.6.3
-Date: Sun, 12 Nov 2023 20:44:53 +0000
-Message-ID: <265777.merged.1699821893@nixpkgs.nixlore.dev>
-In-Reply-To: <265777@nixpkgs.nixlore.dev>
-References: <265777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Bitwarden directory connector: init
+Date: Sun, 12 Nov 2023 21:24:55 +0000
+Message-ID: <265783.rc1390485352@nixpkgs.nixlore.dev>
+In-Reply-To: <265783.rc1390324013@nixpkgs.nixlore.dev>
+References: <265783@nixpkgs.nixlore.dev> <265783.rc1390324013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265777
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265783#discussion_r1390485352
+X-GitHub-Login: Silver-Golden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0e3e12d6c672ed87dd5a02501cc00c5412b1181.
+> diff --git a/nixos/modules/services/security/bitwarden-directory-connector.nix b/nixos/modules/services/security/bitwarden-directory-connector.nix
+> @@ -0,0 +1,346 @@
+> [...]
+> +      "groupObjectClass": "${cfg.sync.groups.objectClass}",
+> +      "groupNameAttribute": "${cfg.sync.groups.nameAttribute}",
+> +      "groupFilter": "${cfg.sync.groups.filter}",
+> +    ''}
+> +
+> +      "interval": 5
+> +    }
+> +  '';
+
+Another functions I learnt about.  
+It did make it much easier to work with.

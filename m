@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] python311Packages.llama-index-readers-file: 0.10.12 -> 0.10.14
-Date: Sun, 12 Nov 2023 20:55:44 +0000
-Message-ID: <267099.patch.f65e4ee59032@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] python311Packages.llama-index-llms-openai: 0.10.12 -> 0.10.14
+Date: Sun, 12 Nov 2023 20:55:45 +0000
+Message-ID: <267099.patch.07fbe94d7a6d@nixpkgs.nixlore.dev>
 In-Reply-To: <267099@nixpkgs.nixlore.dev>
 References: <267099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267099/commits/f65e4ee59032e50ad5318de85f8da8d258fa36fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267099/commits/07fbe94d7a6d58f1725431d49bc33f65bf98d35f
 X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,12 +1,12 @@
 From: "Silver-Golden" <Silver-Golden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Bitwarden directory connector: init
-Date: Sun, 12 Nov 2023 23:20:35 +0000
-Message-ID: <265783.rc1390505163@nixpkgs.nixlore.dev>
+Date: Sun, 12 Nov 2023 23:21:44 +0000
+Message-ID: <265783.rc1390505339@nixpkgs.nixlore.dev>
 In-Reply-To: <265783.rc1390504522@nixpkgs.nixlore.dev>
 References: <265783@nixpkgs.nixlore.dev> <265783.rc1390504522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265783#discussion_r1390505163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265783#discussion_r1390505339
 X-GitHub-Login: Silver-Golden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,5 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +            # and sync data
 > +            jq ".[$account].directorySettings.sync |= ${json_string sync_data}" ${cfg.directory}/data2.json > ${cfg.directory}/data.json
 
-Thats what I was trying to do for a good chunk of the day, couldnt for teh life of me get it to work.  
-I'll test out what ye suggest and hopefully that works.
+Its almost wild how many functions like ``escapeShellArg`` are really useful but discoverability is not great.  
+Thanks for this.

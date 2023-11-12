@@ -1,40 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] scraper: 0.18.1 -> 0.19.0
-Date: Sun, 12 Nov 2023 20:56:25 +0000
-Message-ID: <267099.patch.71daae4aa560@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] ruff-lsp: 0.0.52 -> 0.0.53
+Date: Sun, 12 Nov 2023 20:56:26 +0000
+Message-ID: <267099.patch.11a19b61065a@nixpkgs.nixlore.dev>
 In-Reply-To: <267099@nixpkgs.nixlore.dev>
 References: <267099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267099/commits/71daae4aa560f8bdca180ca2081770e8a45b426b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267099/commits/11a19b61065a7165c763688be3d1f63859389ba5
 X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/scraper/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/language-servers/ruff-lsp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/text/scraper/default.nix b/pkgs/tools/text/scraper/default.nix
-index 05c4957f27dd..c148f1e57f3f 100644
---- a/pkgs/tools/text/scraper/default.nix
-+++ b/pkgs/tools/text/scraper/default.nix
-@@ -2,14 +2,14 @@
+diff --git a/pkgs/development/tools/language-servers/ruff-lsp/default.nix b/pkgs/development/tools/language-servers/ruff-lsp/default.nix
+index e446df7f70e2..4cfcb4c6e064 100644
+--- a/pkgs/development/tools/language-servers/ruff-lsp/default.nix
++++ b/pkgs/development/tools/language-servers/ruff-lsp/default.nix
+@@ -16,7 +16,7 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "scraper";
--  version = "0.18.1";
-+  version = "0.19.0";
+ buildPythonPackage rec {
+   pname = "ruff-lsp";
+-  version = "0.0.52";
++  version = "0.0.53";
+   pyproject = true;
+   disabled = pythonOlder "3.7";
  
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-fnX2v7VxVFgn9UT1+qWBvN+oDDI2DbK6UFKmby5aB5c=";
-+    hash = "sha256-HfZ8zyjghTXIyIYS+MaGF5OdMLJv6NIjQswdn/tvQbU=";
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+     owner = "astral-sh";
+     repo = "ruff-lsp";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-T18c0vKy/RUWiDjX2oScVxgVIhlj7t3M/+IoKsQ0N4w=";
++    hash = "sha256-gtMqIsgGCzSBo5D4+Ne8tUloDV9+MufYkN96yr7XVd4=";
    };
  
--  cargoHash = "sha256-HeT3U4H/OM/91BdXTvZq+gpmOnt/P4wTlqc2dl4erlQ=";
-+  cargoHash = "sha256-py8VVciNJ36/aSTlTH+Bx36yrh/8AuzB9XNNv/PrFak=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+   postPatch = ''

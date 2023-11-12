@@ -1,16 +1,21 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: torchWithRocm: Log limit exceeded
-Date: Sun, 12 Nov 2023 00:46:18 +0000
-Message-ID: <266895.c1806961373@nixpkgs.nixlore.dev>
-In-Reply-To: <266895@nixpkgs.nixlore.dev>
-References: <266895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: Test the perf impact of inheriting from lib
+Date: Sun, 12 Nov 2023 00:47:27 +0000
+Message-ID: <266886.r1726154799@nixpkgs.nixlore.dev>
+In-Reply-To: <266886@nixpkgs.nixlore.dev>
+References: <266886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266895#issuecomment-1806961373
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266886#pullrequestreview-1726154799
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How exactly do you fix this? Is there a hydra option we can put in the derivation?
-Otherwise, do we have to omit warnings?
+Approved.
+
+It is really sad that we are performing undergraduate-level compiler optimizations by hand on our source code instead of improving our compiler/interpreter so it does that work for us.
+
+:frown:
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

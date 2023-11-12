@@ -1,52 +1,74 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "devurandom" <devurandom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.geopandas: 0.14.0 -> 0.14.1
-Date: Sun, 12 Nov 2023 21:16:11 +0000
-Message-ID: <267098.c1807241949@nixpkgs.nixlore.dev>
-In-Reply-To: <267098@nixpkgs.nixlore.dev>
-References: <267098@nixpkgs.nixlore.dev>
+Subject: localectl list-locales has empty output
+Date: Sun, 12 Nov 2023 21:19:08 +0000
+Message-ID: <267101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267098#issuecomment-1807241949
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267101
+X-GitHub-Login: devurandom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 267098` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
 
-  4 packages marked as broken and skipped:
+Executing `localectl list-locales` results in empty output:
 
-- python310Packages.rlax
-- python310Packages.rlax.dist
-- python311Packages.rlax
-- python311Packages.rlax.dist
+### Steps To Reproduce
 
-  8 packages failed to build:
+I have a default locale and some overrides for specific data types set:
+```nix
+  i18n.defaultLocale = "en_US.UTF-8";
+  i18n.extraLocaleSettings = {
+    LC_ADDRESS = "de_DE.UTF-8";
+    LC_IDENTIFICATION = "de_DE.UTF-8";
+    LC_MEASUREMENT = "de_DE.UTF-8";
+    LC_MONETARY = "de_DE.UTF-8";
+    LC_NAME = "de_DE.UTF-8";
+    LC_NUMERIC = "de_DE.UTF-8";
+    LC_PAPER = "de_DE.UTF-8";
+    LC_TELEPHONE = "de_DE.UTF-8";
+    LC_TIME = "de_DE.UTF-8";
+  };
+```
 
-- python310Packages.bsuite
-- python310Packages.bsuite.dist
-- python310Packages.plotnine
-- python310Packages.plotnine.dist
-- python311Packages.bsuite
-- python311Packages.bsuite.dist
-- python311Packages.plotnine
-- python311Packages.plotnine.dist
+Executing `localectl list-locales` on the command line results in empty output:
+```
+❯ localectl
+System Locale: LANG=en_US.UTF-8
+               LC_NUMERIC=de_DE.UTF-8
+               LC_TIME=de_DE.UTF-8
+               LC_MONETARY=de_DE.UTF-8
+               LC_PAPER=de_DE.UTF-8
+               LC_NAME=de_DE.UTF-8
+               LC_ADDRESS=de_DE.UTF-8
+               LC_TELEPHONE=de_DE.UTF-8
+               LC_MEASUREMENT=de_DE.UTF-8
+               LC_IDENTIFICATION=de_DE.UTF-8
+    VC Keymap: us
+   X11 Layout: us
+    X11 Model: pc104
+  X11 Options: terminate:ctrl_alt_bksp
 
-  16 packages built:
+❯ localectl list-locales
+```
 
-- python310Packages.folium
-- python310Packages.folium.dist
-- python310Packages.geopandas
-- python310Packages.geopandas.dist
-- python310Packages.osmnx
-- python310Packages.osmnx.dist
-- python310Packages.wktutils
-- python310Packages.wktutils.dist
-- python311Packages.folium
-- python311Packages.folium.dist
-- python311Packages.geopandas
-- python311Packages.geopandas.dist
-- python311Packages.osmnx
-- python311Packages.osmnx.dist
-- python311Packages.wktutils
-- python311Packages.wktutils.dist
+### Expected behavior
+
+All locales supported by the system should be listed.
+
+### Metadata
+
+```
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.0, NixOS, 23.05 (Stoat), 23.05.20231105.aeefe20`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.6`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/267101

@@ -1,64 +1,46 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "Stekke" <Stekke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alsa-tools: add psmisc as dependency for hdajackretask
-Date: Sun, 12 Nov 2023 20:13:42 +0000
-Message-ID: <267094.patch.655ac28df379@nixpkgs.nixlore.dev>
-In-Reply-To: <267094@nixpkgs.nixlore.dev>
-References: <267094@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] monocypher: 3.1.3 -> 4.0.2
+Date: Sun, 12 Nov 2023 20:21:40 +0000
+Message-ID: <267095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267094/commits/655ac28df3793eaa3afeb7500040c67a7e81f208
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267095
+X-GitHub-Login: Stekke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../linux/alsa-project/alsa-tools/default.nix       | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+Changelog: https://monocypher.org/changelog
 
-diff --git a/pkgs/os-specific/linux/alsa-project/alsa-tools/default.nix b/pkgs/os-specific/linux/alsa-project/alsa-tools/default.nix
-index 10f7f2e64d04..b52e15200967 100644
---- a/pkgs/os-specific/linux/alsa-project/alsa-tools/default.nix
-+++ b/pkgs/os-specific/linux/alsa-project/alsa-tools/default.nix
-@@ -5,7 +5,9 @@
- , fltk13
- , gtk2
- , gtk3
-+, makeWrapper
- , pkg-config
-+, psmisc
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -18,6 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   nativeBuildInputs = [
-+    makeWrapper
-     pkg-config
-   ];
- 
-@@ -26,6 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
-     fltk13
-     gtk2
-     gtk3
-+    psmisc
-   ];
- 
-   env.TOOLSET = lib.concatStringsSep " " [
-@@ -91,6 +95,15 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
-+  fixupPhase = ''
-+    runHook preFixup
-+
-+    wrapProgram $out/bin/hdajackretask \
-+      --prefix PATH : ${lib.makeBinPath [ psmisc ]}
-+
-+    runHook postFixup
-+  '';
-+
-   meta = {
-     homepage = "http://www.alsa-project.org/";
-     description = "ALSA Tools";
+This package had a nixos specific patch, but I don't think it's still needed in this version.
+I tested on x64, maybe it was needed for a different architecture?
+@sikmir
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267095
+base-commit: f8bd787134a22e626d663d7cc57792d450e67189

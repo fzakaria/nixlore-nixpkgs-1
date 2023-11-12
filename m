@@ -1,23 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qt6: use makeScopeWithSplicing
-Date: Sun, 12 Nov 2023 08:33:39 +0000
-Message-ID: <265524.c1807056173@nixpkgs.nixlore.dev>
-In-Reply-To: <265524@nixpkgs.nixlore.dev>
-References: <265524@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.lablgl:_1.06_=E2=86=92_1.07?=
+Date: Sun, 12 Nov 2023 08:35:39 +0000
+Message-ID: <265180.merged.1699778139@nixpkgs.nixlore.dev>
+In-Reply-To: <265180@nixpkgs.nixlore.dev>
+References: <265180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265524#issuecomment-1807056173
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265180
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm having trouble testing this in my tree.
-> 
-> There's probably something in `master` that it needs, but I'm stuck on `staging` until it merges back.
-> 
-> As soon as #263535 merge happens I will rebase to `master` and test this.
-
-I didn't build anything, only made sure it evals. what package are you having an issue with?
-
-master is in staging https://github.com/NixOS/nixpkgs/actions/workflows/periodic-merge-6h.yml
+Merged into master as e65455a3b46c72511ba0df93608e9d164b8290e6.

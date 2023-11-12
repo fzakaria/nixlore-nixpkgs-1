@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torch: Suppress spammy warnings
-Date: Sun, 12 Nov 2023 18:41:13 +0000
-Message-ID: <266995.c1807207201@nixpkgs.nixlore.dev>
-In-Reply-To: <266995@nixpkgs.nixlore.dev>
-References: <266995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {grab-site,python38Packages.ludios_wpull}: remove
+Date: Sun, 12 Nov 2023 19:06:26 +0000
+Message-ID: <267001.r1726308385@nixpkgs.nixlore.dev>
+In-Reply-To: <267001@nixpkgs.nixlore.dev>
+References: <267001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266995#issuecomment-1807207201
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267001#pullrequestreview-1726308385
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you please rebase this on staging-next? The flags there are different for Clang support.
+Approved.
+
+Reviewed-by: ivan <ivan@users.noreply.github.com>

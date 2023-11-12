@@ -1,13 +1,13 @@
-From: "Silver-Golden" <Silver-Golden@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Bitwarden directory connector: init
-Date: Sun, 12 Nov 2023 22:59:31 +0000
-Message-ID: <265783.rc1390501334@nixpkgs.nixlore.dev>
+Date: Sun, 12 Nov 2023 23:03:35 +0000
+Message-ID: <265783.rc1390502346@nixpkgs.nixlore.dev>
 In-Reply-To: <265783.rc1390324662@nixpkgs.nixlore.dev>
 References: <265783@nixpkgs.nixlore.dev> <265783.rc1390324662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265783#discussion_r1390501334
-X-GitHub-Login: Silver-Golden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265783#discussion_r1390502346
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      };
 > +    };
 
-I see.
+Proper handling of a password requires the ability to read it from a path at runtime. That would allow integration with secret systems like sops-nix and agenix, and keep it out of the store.
 
-I can see that working really well for ``sync``/``sync_data``, however ``ldap_data`` contains a password, would not be wise to write that to the nix store.
-
-I'll take a gender at it.
+It doesn't necessarily invalidate using this scheme for `ldap_data`, though, it just means you need to shove an extra attribute in there with `jq` in `ExecStartPre` (which you needed to do anyway, to properly handle secrets).

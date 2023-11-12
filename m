@@ -1,46 +1,33 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] clickhose: fix build on aarch64-darwin
-Date: Sun, 12 Nov 2023 11:32:41 +0000
-Message-ID: <267033.patch.6a011160336b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] clickhouse: drop comment on rustSupport flag
+Date: Sun, 12 Nov 2023 11:32:42 +0000
+Message-ID: <267033.patch.f5d4318214b6@nixpkgs.nixlore.dev>
 In-Reply-To: <267033@nixpkgs.nixlore.dev>
 References: <267033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267033/commits/6a011160336b90ebcd9f42a20cb4d8f4ef8c0250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267033/commits/f5d4318214b6f6c93a801d70e64ce9c8536677a4
 X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It's not just blake3 that's provided in there.
+
+Also verified clickhouse still builds even when this is set to false
 ---
- pkgs/servers/clickhouse/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/servers/clickhouse/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/servers/clickhouse/default.nix b/pkgs/servers/clickhouse/default.nix
-index f50037ab8b99..41da80bf8311 100644
+index 41da80bf8311..19a0b5e92340 100644
 --- a/pkgs/servers/clickhouse/default.nix
 +++ b/pkgs/servers/clickhouse/default.nix
-@@ -152,6 +152,10 @@ in mkDerivation rec {
-     popd
+@@ -12,7 +12,6 @@
+ , darwin
+ , findutils
  
-     cargoSetupPostPatchHook() { true; }
-+  '' + lib.optionalString stdenv.isDarwin ''
-+    # Make sure Darwin invokes lld.ld64 not lld.
-+    substituteInPlace cmake/tools.cmake \
-+      --replace '--ld-path=''${LLD_PATH}' '-fuse-ld=lld'
-   '';
+-# currently for BLAKE3 hash function
+ , rustSupport ? true
  
-   cmakeFlags = [
-@@ -160,6 +164,12 @@ in mkDerivation rec {
-     "-DENABLE_EMBEDDED_COMPILER=ON"
-   ];
- 
-+  env = lib.optionalAttrs stdenv.isDarwin {
-+    # Silence ``-Wimplicit-const-int-float-conversion` error in MemoryTracker.cpp and
-+    # ``-Wno-unneeded-internal-declaration` TreeOptimizer.cpp.
-+    NIX_CFLAGS_COMPILE = "-Wno-implicit-const-int-float-conversion -Wno-unneeded-internal-declaration";
-+  };
-+
-   # https://github.com/ClickHouse/ClickHouse/issues/49988
-   hardeningDisable = [ "fortify" ];
- 
+ , corrosion

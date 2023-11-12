@@ -1,66 +1,45 @@
-From: "Akira Komamura" <akira.komamura@gmail.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tree-sitter-grammars: Add koka
-Date: Sun, 12 Nov 2023 08:14:19 +0000
-Message-ID: <267000.patch.336269c4193f@nixpkgs.nixlore.dev>
-In-Reply-To: <267000@nixpkgs.nixlore.dev>
-References: <267000@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] {grab-site,python38Packages.ludios_wpull}: remove
+Date: Sun, 12 Nov 2023 08:16:44 +0000
+Message-ID: <267001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267000/commits/336269c4193fdc35914109beb9e5138ecd3d124c
-X-GitHub-Login: akirak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267001
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/parsing/tree-sitter/grammars/default.nix   |  1 +
- .../tree-sitter/grammars/tree-sitter-koka.json       | 12 ++++++++++++
- .../development/tools/parsing/tree-sitter/update.nix |  4 ++++
- 3 files changed, 17 insertions(+)
- create mode 100644 pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-koka.json
+## Description of changes
 
-diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
-index 57152c24fe4a..53c06662793c 100644
---- a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
-+++ b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
-@@ -51,6 +51,7 @@
-   tree-sitter-jsonnet = lib.importJSON ./tree-sitter-jsonnet.json;
-   tree-sitter-julia = lib.importJSON ./tree-sitter-julia.json;
-   tree-sitter-just = lib.importJSON ./tree-sitter-just.json;
-+  tree-sitter-koka = lib.importJSON ./tree-sitter-koka.json;
-   tree-sitter-kotlin = lib.importJSON ./tree-sitter-kotlin.json;
-   tree-sitter-latex = lib.importJSON ./tree-sitter-latex.json;
-   tree-sitter-ledger = lib.importJSON ./tree-sitter-ledger.json;
-diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-koka.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-koka.json
-new file mode 100644
-index 000000000000..56153f9ac2a5
---- /dev/null
-+++ b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-koka.json
-@@ -0,0 +1,12 @@
-+{
-+  "url": "https://github.com/mtoohey31/tree-sitter-koka",
-+  "rev": "96d070c3700692858035f3524cc0ad944cef2594",
-+  "date": "2024-01-21T20:56:11-05:00",
-+  "path": "/nix/store/n0cy7vhsiw6i2s9i2hzwcm0ddj7d4ffi-tree-sitter-koka",
-+  "sha256": "1bxmflc8ynqpdkzwc74fqqcjhzkggkzxbzhbx0ji4g7kfknc0ldk",
-+  "hash": "sha256-s1HA7HTzPBIl6Av+1f98b34oGcaOHMb/bBdbjxh1ta8=",
-+  "fetchLFS": false,
-+  "fetchSubmodules": false,
-+  "deepClone": false,
-+  "leaveDotGit": false
-+}
-diff --git a/pkgs/development/tools/parsing/tree-sitter/update.nix b/pkgs/development/tools/parsing/tree-sitter/update.nix
-index 80d5f78845dd..c4d64cbd25aa 100644
---- a/pkgs/development/tools/parsing/tree-sitter/update.nix
-+++ b/pkgs/development/tools/parsing/tree-sitter/update.nix
-@@ -417,6 +417,10 @@ let
-       orga = "gleam-lang";
-       repo = "tree-sitter-gleam";
-     };
-+    "tree-sitter-koka" = {
-+      orga = "mtoohey31";
-+      repo = "tree-sitter-koka";
-+    };
-   };
- 
-   allGrammars =
+These packages have not been maintained upstream for several years and still rely on python 3.8.
+Since many python libraries have already dropped support for 3.8, it will take quite a lot of effort to make them work.
+
+cc @ivan
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267001
+base-commit: 782e4f664dc923b7c851cd92f3ab6cd823806e2f

@@ -1,42 +1,35 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] maintainers-list.nix: Document (current) invitation process, add get-maintainer.sh
-Date: Sun, 12 Nov 2023 17:36:56 +0000
-Message-ID: <267084@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] maintainer-list: Document automatic invites to @NixOS/nixpkgs-maintainers
+Date: Sun, 12 Nov 2023 17:36:57 +0000
+Message-ID: <267084.patch.ee441324d727@nixpkgs.nixlore.dev>
+In-Reply-To: <267084@nixpkgs.nixlore.dev>
+References: <267084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267084/commits/ee441324d7272e71da4d03211d9efa42575b5640
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Add `maintainers/scripts/get-maintainer.sh` to query `maintainers-list.nix`
-  It supports querying by exact match against a maintainer's handle or any of the documented attributes of `maintainers.${handle}`.
-
-- Document the [RFC 39] invitation process to [nixpkgs-maintainers] as it stands now.
-
-- ~~Add new `reinvite-maintainers.yml` workflow, which:~~
-  - triggers on comments on #234293, from non-bot users, that contain “invite me” ;
-  - checks whether the GitHub user is present in `maintainers-list.nix` (taken from branch `master`) ;
-  - invites the user to the [nixpkgs-maintainers] team, created by [RFC 39] ;
-  - replies (if successful) to the user, informing them they were invited to the team.
-
-[nixpkgs-maintainers]: https://github.com/orgs/NixOS/teams/nixpkgs-maintainers
-[RFC 39]: https://github.com/NixOS/rfcs/blob/master/rfcs/0039-unprivileged-maintainer-teams.md#summary
-
-
-## Things done
-
-- Tested `get-maintainer.nix`
-  - [x] all selectors work, on both existing maintainers and negative queries ;
-  - [x] the script always exits with a non-zero exit code when no match was found.
-  The latter allows the workflow to more-easily check whether a match exists.
-
-- ~~`reinvite-maintainers.yml` isn't tested yet~~
-  I guess the only way to do so would be to test it on a dummy org?
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267084
-base-commit: eb9a60ef1bf947d260c5943eca0b703b3acc1763
+ maintainers/maintainer-list.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3c12412e7a64..d501421a967d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -26,8 +26,10 @@
+     - `githubId` is your GitHub user ID, which can be found at `https://api.github.com/users/<userhandle>`,
+     - `keys` is a list of your PGP/GPG key fingerprints.
+ 
+-    Specifying a GitHub account ensures that you automatically get a review request on
+-    pull requests that modify a package for which you are a maintainer.
++    Specifying a GitHub account ensures that you automatically:
++    - get invited to the @NixOS/nixpkgs-maintainers team ;
++    - once you are part of the @NixOS org, OfBorg will request you review
++      pull requests that modify a package for which you are a maintainer.
+ 
+     `handle == github` is strongly preferred whenever `github` is an acceptable attribute name and is short and convenient.
+ 

@@ -1,44 +1,42 @@
-From: "dadada" <dadada@users.noreply.github.com>
+From: "dadada" <dadada@dadada.li>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_soft-serve:_0.6.2_=E2=86=92_0.7.1?=
-Date: Sun, 12 Nov 2023 22:11:49 +0000
-Message-ID: <267116@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] soft-serve: update from 0.6.2 to 0.7.1
+Date: Sun, 12 Nov 2023 22:11:50 +0000
+Message-ID: <267116.patch.a3e083306b82@nixpkgs.nixlore.dev>
+In-Reply-To: <267116@nixpkgs.nixlore.dev>
+References: <267116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267116/commits/a3e083306b82ba02801db20859ccce37c107cc5b
 X-GitHub-Login: dadada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Manually updates soft-serve to 0.7.1. I'm not sure why the bot did not catch the update.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Closes #267113
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267116
-base-commit: 5cfc5b082cfd5cf5883d0cf161e90249b444cad1
+ pkgs/servers/soft-serve/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/soft-serve/default.nix b/pkgs/servers/soft-serve/default.nix
+index 2cfd41f7caf8..5def527fd099 100644
+--- a/pkgs/servers/soft-serve/default.nix
++++ b/pkgs/servers/soft-serve/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "soft-serve";
+-  version = "0.6.2";
++  version = "0.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "charmbracelet";
+     repo = "soft-serve";
+     rev = "v${version}";
+-    hash = "sha256-gmgIuQk+8MRkuFZaJq82hHNdUMSqrylwgk6vi/Q0OQ0=";
++    hash = "sha256-PY/BHfuDRHXpzyUawzZhDr1m0c1tWqawW7GP9muhYAs=";
+   };
+ 
+-  vendorHash = "sha256-7lzdngj6xBpEe2nZdPW1GLbarPBdCHMnf+Dyxuq2Ikw=";
++  vendorHash = "sha256-jtEiikjEOThTSrd+UIEInxQmt2z5YVyksuTC17VmdkA=";
+ 
+   doCheck = false;
+ 

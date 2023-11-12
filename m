@@ -1,15 +1,18 @@
-From: "Lurkki14" <Lurkki14@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shellcheck-sarif: init at 0.4.2
-Date: Sun, 12 Nov 2023 14:08:38 +0000
-Message-ID: <266575.r1726267804@nixpkgs.nixlore.dev>
-In-Reply-To: <266575@nixpkgs.nixlore.dev>
-References: <266575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] postgresql: 12.16 -> 12.17, 13.12 -> 13.13, 14.9 -> 14.10, 15.4 -> 15.5, 16.0 -> 16.1
+Date: Sun, 12 Nov 2023 14:09:12 +0000
+Message-ID: <266642.c1807139481@nixpkgs.nixlore.dev>
+In-Reply-To: <266642@nixpkgs.nixlore.dev>
+References: <266642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266575#pullrequestreview-1726267804
-X-GitHub-Login: Lurkki14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266642#issuecomment-1807139481
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+>Uh, they often won't build. I trusted the checkbox above
+
+I did build/test these changes on `x86_64-darwin` and `x86_64-linux` on top of master; and Ofborg could also build it on staging.
+Unfortunately, I didn't notice the JIT variants patches. It should be fixed in https://github.com/NixOS/nixpkgs/pull/267055.

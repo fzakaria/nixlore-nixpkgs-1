@@ -1,17 +1,19 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.strawberry-graphql: 0.208.0 -> 0.213.0
-Date: Sun, 12 Nov 2023 10:08:44 +0000
-Message-ID: <266916.r1726216344@nixpkgs.nixlore.dev>
-In-Reply-To: <266916@nixpkgs.nixlore.dev>
-References: <266916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.vertica-python: 1.3.5 -> 1.3.6
+Date: Sun, 12 Nov 2023 10:15:20 +0000
+Message-ID: <266969.r1726218083@nixpkgs.nixlore.dev>
+In-Reply-To: <266969@nixpkgs.nixlore.dev>
+References: <266969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266916#pullrequestreview-1726216344
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266969#pullrequestreview-1726218083
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

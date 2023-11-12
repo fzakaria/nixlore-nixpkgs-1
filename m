@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pydantic-settings: mark broken
-Date: Sun, 12 Nov 2023 18:49:29 +0000
-Message-ID: <267088.r1726306464@nixpkgs.nixlore.dev>
-In-Reply-To: <267088@nixpkgs.nixlore.dev>
-References: <267088@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.05] microsoft-edge: 118.0.2088.76 -> 119.0.2151.44
+Date: Sun, 12 Nov 2023 18:51:22 +0000
+Message-ID: <267089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267088#pullrequestreview-1726306464
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267089
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I packaged that for pydantic 2.0, but reverted pyantic 2.0 when the regressions became too much, so here we are.
+Bot-based backport to `release-23.05`, triggered by a label in #265739.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267089
+base-commit: d06badbbd076cfcf9ddee3ea54d7a3d6ad3c33b0

@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] python311Packages.llama-index-question-gen-openai: 0.10.12 -> 0.10.14
-Date: Sun, 12 Nov 2023 20:55:41 +0000
-Message-ID: <267099.patch.a28224747204@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] python311Packages.llama-index-multi-modal-llms-openai: 0.10.12 -> 0.10.14
+Date: Sun, 12 Nov 2023 20:55:42 +0000
+Message-ID: <267099.patch.39072149d18e@nixpkgs.nixlore.dev>
 In-Reply-To: <267099@nixpkgs.nixlore.dev>
 References: <267099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267099/commits/a28224747204f0e06db6b7a72976f81539918f08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267099/commits/39072149d18e67c22d25167f87bd8d2a784364a3
 X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

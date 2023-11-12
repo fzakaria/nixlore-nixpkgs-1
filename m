@@ -1,45 +1,112 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {grab-site,python38Packages.ludios_wpull}: remove
-Date: Sun, 12 Nov 2023 08:16:44 +0000
-Message-ID: <267001@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] grab-site: remove
+Date: Sun, 12 Nov 2023 08:16:45 +0000
+Message-ID: <267001.patch.656ad4af936f@nixpkgs.nixlore.dev>
+In-Reply-To: <267001@nixpkgs.nixlore.dev>
+References: <267001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267001/commits/656ad4af936f9c1a9aeb025ba4eec7ccc047b855
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-These packages have not been maintained upstream for several years and still rely on python 3.8.
-Since many python libraries have already dropped support for 3.8, it will take quite a lot of effort to make them work.
-
-cc @ivan
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+grab-site has been removed because it's unmaintained and broken
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267001
-base-commit: 782e4f664dc923b7c851cd92f3ab6cd823806e2f
+ pkgs/tools/backup/grab-site/default.nix | 59 -------------------------
+ pkgs/top-level/aliases.nix              |  1 +
+ pkgs/top-level/all-packages.nix         |  2 -
+ 3 files changed, 1 insertion(+), 61 deletions(-)
+ delete mode 100644 pkgs/tools/backup/grab-site/default.nix
+
+diff --git a/pkgs/tools/backup/grab-site/default.nix b/pkgs/tools/backup/grab-site/default.nix
+deleted file mode 100644
+index ee30ab3037a4..000000000000
+--- a/pkgs/tools/backup/grab-site/default.nix
++++ /dev/null
+@@ -1,59 +0,0 @@
+-{ lib, python38, fetchPypi, fetchFromGitHub }:
+-let
+-  python = python38.override {
+-    self = python;
+-    packageOverrides = self: super: {
+-      sqlalchemy = super.sqlalchemy.overridePythonAttrs (oldAttrs: rec {
+-        version = "1.3.24";
+-        src = fetchPypi {
+-          inherit (oldAttrs) pname;
+-          inherit version;
+-          hash = "sha256-67t3fL+TEjWbiXv4G6ANrg9ctp+6KhgmXcwYpvXvdRk=";
+-        };
+-        doCheck = false;
+-      });
+-      tornado = super.tornado_4;
+-    };
+-  };
+-
+-in
+-with python.pkgs; buildPythonApplication rec {
+-  pname = "grab-site";
+-  version = "2.2.7";
+-
+-  src = fetchFromGitHub {
+-    rev = version;
+-    owner = "ArchiveTeam";
+-    repo = "grab-site";
+-    sha256 = "sha256-tf8GyFjya3+TVc2VjlY6ztfjCJgof6tg4an18pz+Ig8=";
+-  };
+-
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace '"wpull @ https://github.com/ArchiveTeam/ludios_wpull/tarball/master#egg=wpull-${ludios_wpull.version}"' '"wpull"'
+-  '';
+-
+-  propagatedBuildInputs = [
+-    click
+-    ludios_wpull
+-    manhole
+-    lmdb
+-    autobahn
+-    fb-re2
+-    websockets
+-    faust-cchardet
+-  ];
+-
+-  checkPhase = ''
+-    export PATH=$PATH:$out/bin
+-    bash ./tests/offline-tests
+-  '';
+-
+-  meta = with lib; {
+-    description = "Crawler for web archiving with WARC output";
+-    homepage = "https://github.com/ArchiveTeam/grab-site";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ ivan ];
+-    platforms = platforms.all;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 43fb25304dac..23301bec0aa5 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -334,6 +334,7 @@ mapAliases ({
+   graalvm11-ce = throw "graalvm11-ce has been removed because upstream dropped support to different JDK versions for each GraalVM release. Please use graalvm-ce instead"; # Added 2023-09-26
+   graalvm17-ce = throw "graalvm17-ce has been removed because upstream dropped support to different JDK versions for each GraalVM release. Please use graalvm-ce instead"; # Added 2023-09-26
+   graalvm19-ce = throw "graalvm19-ce has been removed because upstream dropped support to different JDK versions for each GraalVM release. Please use graalvm-ce instead"; # Added 2023-09-26
++  grab-site = throw "grab-site has been removed because it's unmaintained and broken"; # Added 2023-11-12
+   gradle_4 = throw "gradle_4 has been removed because it's no longer being updated"; # Added 2023-01-17
+   gradle_5 = throw "gradle_5 has been removed because it's no longer being updated"; # Added 2023-01-17
+   gr-ais = throw "'gr-ais' has been renamed to/replaced by 'gnuradio3_7.pkgs.ais'"; # Converted to throw 2023-09-10
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e120ee67b902..6ec78d87d81d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21751,8 +21751,6 @@ with pkgs;
+ 
+   gperftools = callPackage ../development/libraries/gperftools { };
+ 
+-  grab-site = callPackage ../tools/backup/grab-site { };
+-
+   grilo = callPackage ../development/libraries/grilo { };
+ 
+   grilo-plugins = callPackage ../development/libraries/grilo-plugins { };

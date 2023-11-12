@@ -1,20 +1,20 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: rustc 1.73 breaks crate2nix cross compilation #313
-Date: Sun, 12 Nov 2023 08:28:50 +0000
-Message-ID: <267003@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-23.05] Linux kernels 2023-11-10
+Date: Sun, 12 Nov 2023 08:37:58 +0000
+Message-ID: <267004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267003
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267004
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Originally reported in crate2nix:
+Bot-based backport to `release-23.05`, triggered by a label in #266677.
 
-- https://github.com/nix-community/crate2nix/issues/313
-
-Opening an issue here to be able to link it to the PR that fixes it (incoming...)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/267003
+GitHub: https://github.com/NixOS/nixpkgs/pull/267004
+base-commit: 9502d0245983bb233da8083b55d60d96fd3c29ff

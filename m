@@ -1,15 +1,17 @@
-From: "Lurkki14" <Lurkki14@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sha2wordlist: init at unstable-2023-02-20
-Date: Sun, 12 Nov 2023 14:15:54 +0000
-Message-ID: <266727.c1807141189@nixpkgs.nixlore.dev>
-In-Reply-To: <266727@nixpkgs.nixlore.dev>
-References: <266727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/roundcube: Ignore newline at end of password file
+Date: Sun, 12 Nov 2023 14:16:44 +0000
+Message-ID: <266746.r1726269044@nixpkgs.nixlore.dev>
+In-Reply-To: <266746@nixpkgs.nixlore.dev>
+References: <266746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266727#issuecomment-1807141189
-X-GitHub-Login: Lurkki14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266746#pullrequestreview-1726269044
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You need to squash your commits
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

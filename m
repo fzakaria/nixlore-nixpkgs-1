@@ -1,27 +1,24 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bk: init at 0.6.0
-Date: Sun, 12 Nov 2023 20:34:32 +0000
-Message-ID: <266324.rc1390477716@nixpkgs.nixlore.dev>
-In-Reply-To: <266324.rc1390474511@nixpkgs.nixlore.dev>
-References: <266324@nixpkgs.nixlore.dev> <266324.rc1390474511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] AusweisApp2: 1.26.7 -> 2.0.1
+Date: Sun, 12 Nov 2023 21:11:34 +0000
+Message-ID: <266228.c1807240793@nixpkgs.nixlore.dev>
+In-Reply-To: <266228@nixpkgs.nixlore.dev>
+References: <266228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266324#discussion_r1390477716
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266228#issuecomment-1807240793
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bk/bk/package.nix b/pkgs/by-name/bk/bk/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  };
-> +
-> +  cargoHash = "sha256-pE5loMwNMdHL3GODiw3kVVHj374hf3+vIDEYTqvx5WI=";
-> +
-> +  nativeBuildInputs = [ go-md2man installShellFiles pkg-config ];
-> +
-> +  postBuild = ''
-> +    sed -i '$ a # Source and further info' README.md
+Result of `nixpkgs-review pr 266228` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
- I believe because I thought I want/need to insert the lines somewhere in the middle, but then decided appending fits better.
+  2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  1 package built:
+
+- ausweisapp

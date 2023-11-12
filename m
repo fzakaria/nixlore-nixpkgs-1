@@ -1,42 +1,40 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Update unstructured
-Date: Sun, 12 Nov 2023 06:02:06 +0000
-Message-ID: <266977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python311Packages.unstructured: 0.10.24 -> 0.10.30
+Date: Sun, 12 Nov 2023 06:02:07 +0000
+Message-ID: <266977.patch.5aa73dae96c2@nixpkgs.nixlore.dev>
+In-Reply-To: <266977@nixpkgs.nixlore.dev>
+References: <266977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266977/commits/5aa73dae96c249ccc96154ecddf9487d11f61576
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/Unstructured-IO/unstructured/releases
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/266977
-base-commit: 6f314053897165a8c629484836a45d1de1a0e965
+ pkgs/development/python-modules/unstructured/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/unstructured/default.nix b/pkgs/development/python-modules/unstructured/default.nix
+index acadf65a7529..582d0040e109 100644
+--- a/pkgs/development/python-modules/unstructured/default.nix
++++ b/pkgs/development/python-modules/unstructured/default.nix
+@@ -56,7 +56,7 @@
+ , grpcio
+ }:
+ let
+-  version = "0.10.24";
++  version = "0.10.30";
+   optional-dependencies = {
+     huggingflace = [
+       langdetect
+@@ -90,7 +90,7 @@ buildPythonPackage {
+     owner = "Unstructured-IO";
+     repo = "unstructured";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-C1rjZRNXFr3syPnq7uhKRYz9Xydmunc/0uQcLxfN6tU=";
++    hash = "sha256-RaVg4XNmh1S5G1CHQiME7t/BmK0MI9M8wI2YTKjpqzM=";
+   };
+ 
+   propagatedBuildInputs = [

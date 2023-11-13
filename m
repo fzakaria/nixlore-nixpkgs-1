@@ -1,63 +1,47 @@
-From: "Mike cm" <mikecmcleod@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pyperf from 2.6.1 -> 2.6.2
-Date: Mon, 13 Nov 2023 20:14:27 +0000
-Message-ID: <267290.patch.558ce7af8833@nixpkgs.nixlore.dev>
-In-Reply-To: <267290@nixpkgs.nixlore.dev>
-References: <267290@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dxvk: change targetPlatform to hostPlatform
+Date: Mon, 13 Nov 2023 20:16:14 +0000
+Message-ID: <267291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267290/commits/558ce7af88334d1ba572b923e0f59d28fc30dc90
-X-GitHub-Login: MaxwellDupre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267291
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pyperf/default.nix           | 17 +++++++----------
- 1 file changed, 7 insertions(+), 10 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/pyperf/default.nix b/pkgs/development/python-modules/pyperf/default.nix
-index fc87620c6b9c..bafe646a9ecd 100644
---- a/pkgs/development/python-modules/pyperf/default.nix
-+++ b/pkgs/development/python-modules/pyperf/default.nix
-@@ -5,26 +5,23 @@
- , pythonOlder
- , psutil
- , unittestCheckHook
-+, setuptools
- }:
- 
- buildPythonPackage rec {
-   pname = "pyperf";
--  version = "2.6.1";
--  format = "setuptools";
-+  version = "2.6.2";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Fxrqabjv3mEhDlEhZth2Tndlqcdni3aAUhdLAfNJ8kc=";
-+    hash = "sha256-ZNj63OanT0ePKYMsHqoqBIVmVev/FyktUjf8gxfDo8U=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      name = "fix-pythonpath-in-tests.patch";
--      url = "https://github.com/psf/pyperf/commit/d373c5e56c0257d2d7abd705b676bea25cf66566.patch";
--      hash = "sha256-2q1fTf+uU3qj3BG8P5otX4f7mSTnQxm4sfmmgIUuszA=";
--    })
-+  nativeBuildInputs = [
-+    setuptools
-   ];
- 
-   propagatedBuildInputs = [
-@@ -41,6 +38,6 @@ buildPythonPackage rec {
-     description = "Python module to generate and modify perf";
-     homepage = "https://pyperf.readthedocs.io/";
-     license = licenses.mit;
--    maintainers = [ ];
-+    maintainers = with maintainers; [ ];
-   };
- }
+`stdenv.targetPlatform` really shouldn't be used by software that doesn't generate or manipulate binaries.
+
+I did a mass replacement in https://github.com/NixOS/nixpkgs/pull/267229 and this was the only package for which the change affected eval on Linux, so I'm putting it in a
+separate PR.
+
+If the previous behavior was correct, we should document why `targetPlatform` is used here.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267291
+base-commit: 0fd5ff65bc78a8c0bc963e8190349aff593a1d5f

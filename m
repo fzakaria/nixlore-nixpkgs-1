@@ -1,36 +1,26 @@
-From: "Uri Shaked" <uri@urishaked.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] magic-vlsi: 8.3.446 -> 8.3.447
-Date: Mon, 13 Nov 2023 10:02:43 +0000
-Message-ID: <267187.patch.4335400d7812@nixpkgs.nixlore.dev>
-In-Reply-To: <267187@nixpkgs.nixlore.dev>
-References: <267187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freshBootstrapTools: Overlay the package set with the desired LLVM
+Date: Mon, 13 Nov 2023 10:06:13 +0000
+Message-ID: <267058.rc1390889848@nixpkgs.nixlore.dev>
+In-Reply-To: <267058.rc1390620173@nixpkgs.nixlore.dev>
+References: <267058@nixpkgs.nixlore.dev> <267058.rc1390620173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267187/commits/4335400d78125100cc00c56b31adec997044859a
-X-GitHub-Login: urish
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267058#discussion_r1390889848
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/electronics/magic-vlsi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/stdenv/darwin/make-bootstrap-tools.nix b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
+> @@ -1,5 +1,8 @@
+>  { pkgspath ? ../../.., test-pkgspath ? pkgspath
+>  , localSystem ? { system = builtins.currentSystem; }
+> +# Specify the desired LLVM version in an overlay to avoid the use of
+> +# mismatching versions.
 
-diff --git a/pkgs/applications/science/electronics/magic-vlsi/default.nix b/pkgs/applications/science/electronics/magic-vlsi/default.nix
-index 623f0897a7c4..c816b3562671 100644
---- a/pkgs/applications/science/electronics/magic-vlsi/default.nix
-+++ b/pkgs/applications/science/electronics/magic-vlsi/default.nix
-@@ -13,11 +13,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "magic-vlsi";
--  version = "8.3.446";
-+  version = "8.3.447";
- 
-   src = fetchurl {
-     url    = "http://opencircuitdesign.com/magic/archive/magic-${version}.tgz";
--    sha256 = "sha256-Isg8KAHicfTIETTmYoGsCYWt4+sLWdR+pGLaxu11Fe4=";
-+    sha256 = "sha256-t/gJ43VIdBIiozLfqaTy7tJsXK674gWBbW1aPHKEj3U=";
-   };
- 
-   nativeBuildInputs = [ python3 ];
+The `llvmPackages` that we take things (clang, libc++ and such) from is specified explicitly to be `llvmPackages_11` to keep the bootstrap-tools stable.
+
+However, tools like otool, install_name_tool and strip are taken straight from `stdenv.cc`, which, after the bump, is a different LLVM version altogether.
+
+This is what caused the mismatch and the simplest solution seems to me to simply get everything using the same LLVM version. The original intent was that bootstrap-tools specified LLVM 11 exhaustively but it didn't. That should be rectified with this PR. As to why stick with 11? That's just to keep the bootstrap-tools unchanged. There's no benefit to changing the bootstrap-tools unless we upload the tarball and use it as the bootstrap for the Darwin stdenv and that causes the most massive of rebuilds. Having the bootstrap-tools tarball differ from what `make-bootstrap-tools.nix` generates is confusing. So until we have a good reason to change the bootstrap-tools, I'd rather keep it as is.

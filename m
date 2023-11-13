@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "generic-pers0n" <generic-pers0n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: Test the perf impact of inheriting from lib
-Date: Mon, 13 Nov 2023 04:35:08 +0000
-Message-ID: <266886.c1807464062@nixpkgs.nixlore.dev>
-In-Reply-To: <266886@nixpkgs.nixlore.dev>
-References: <266886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wxGTK32: 3.2.3 -> 3.2.4
+Date: Mon, 13 Nov 2023 04:39:37 +0000
+Message-ID: <266945.c1807467057@nixpkgs.nixlore.dev>
+In-Reply-To: <266945@nixpkgs.nixlore.dev>
+References: <266945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266886#issuecomment-1807464062
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266945#issuecomment-1807467057
+X-GitHub-Login: generic-pers0n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For that you'd have to magically switch out the `Expr` in the relevant thunks (not tractable)
-
-It's called inlining.  There's no magic involved.
+Tenacity 1.3.3 has just been released with improved compatibility with wxWidgets 3.2.4.

@@ -1,40 +1,43 @@
-From: "Herwig Hochleitner" <herwig@bendlas.net>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] nixos/postgresql/docs: service type -> serviceConfig.Type
-Date: Mon, 13 Nov 2023 15:37:22 +0000
-Message-ID: <267238.patch.84355b18b18c@nixpkgs.nixlore.dev>
-In-Reply-To: <267238@nixpkgs.nixlore.dev>
-References: <267238@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] veloren: init at 0.16.0
+Date: Mon, 13 Nov 2023 15:38:44 +0000
+Message-ID: <267239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267238/commits/84355b18b18ceabedeac649919838ae739614ff9
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267239
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/databases/postgresql.md | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/nixos/modules/services/databases/postgresql.md b/nixos/modules/services/databases/postgresql.md
-index acfe502cf33e..e5e0b7efec29 100644
---- a/nixos/modules/services/databases/postgresql.md
-+++ b/nixos/modules/services/databases/postgresql.md
-@@ -106,7 +106,7 @@ are already created.
- 
- ```nix
-     systemd.services."migrate-service1-db1" = {
--      type = "oneshot";
-+      serviceConfig.Type = "oneshot";
-       requiredBy = "service1.service";
-       before = "service1.service";
-       after = "postgresql.service";
-@@ -143,7 +143,7 @@ are already created.
- 
- ```nix
-     systemd.services."migrate-service1-db1" = {
--      type = "oneshot";
-+      serviceConfig.Type = "oneshot";
-       requiredBy = "service1.service";
-       before = "service1.service";
-       after = "postgresql.service";
+An actual package of veloren, not just the downloader/launcher (see https://github.com/NixOS/nixpkgs/issues/95226).
+This is built from source using the stable rust toolchain, against all odds.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267239
+base-commit: ba475a088357b2011fc163900065f283ab08b15b

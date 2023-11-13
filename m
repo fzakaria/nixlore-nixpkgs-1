@@ -1,40 +1,43 @@
 From: "eryngion" <eryngion@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/26] qt5.qtbase: remove the unused withQttranslation parameter
-Date: Mon, 13 Nov 2023 22:01:10 +0000
-Message-ID: <267311.patch.f4423ca7f70f@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/26] qt5.qtbase: remove broken QMAKEMODULES code
+Date: Mon, 13 Nov 2023 22:01:11 +0000
+Message-ID: <267311.patch.636a2757a8c4@nixpkgs.nixlore.dev>
 In-Reply-To: <267311@nixpkgs.nixlore.dev>
 References: <267311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267311/commits/f4423ca7f70fef2346fbe8608e7187d5dd3ee4cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267311/commits/636a2757a8c49d3b87a5a1b33dfd41e89bc6f960
 X-GitHub-Login: eryngion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It never worked and it's just an attempt to duplicate the logic
+from qmake (i.e. QMAKEPATH -> QMAKEMODULES translation) that qmake
+does all by itself.
 ---
- pkgs/development/libraries/qt-5/modules/qtbase.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
-index 0720a23b8936..d7ac655b6eb9 100644
---- a/pkgs/development/libraries/qt-5/modules/qtbase.nix
-+++ b/pkgs/development/libraries/qt-5/modules/qtbase.nix
-@@ -56,7 +56,6 @@
-   withGtk3 ? false,
-   dconf,
-   gtk3,
--  withQttranslation ? true,
-   qttranslations ? null,
-   withLibinput ? false,
-   libinput,
-@@ -492,8 +491,7 @@ stdenv.mkDerivation (
-             "-I"
-             "${libmysqlclient}/include"
-           ]
--          ++ lib.optional (withQttranslation && (qttranslations != null)) [
--            # depends on x11
-+          ++ lib.optional (qttranslations != null) [
-             "-translationdir"
-             "${qttranslations}/translations"
-           ]
+diff --git a/pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh b/pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh
+index 1a9b94032868..5984ad114ced 100644
+--- a/pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh
++++ b/pkgs/development/libraries/qt-5/hooks/qtbase-setup-hook.sh
+@@ -41,9 +41,6 @@ export QMAKE
+ QMAKEPATH=
+ export QMAKEPATH
+ 
+-QMAKEMODULES=
+-export QMAKEMODULES
+-
+ declare -Ag qmakePathSeen=()
+ qmakePathHook() {
+     # Skip this path if we have seen it before.
+@@ -52,7 +49,6 @@ qmakePathHook() {
+     qmakePathSeen[$1]=1
+     if [ -d "$1/mkspecs" ]
+     then
+-        QMAKEMODULES="${QMAKEMODULES}${QMAKEMODULES:+:}/mkspecs"
+         QMAKEPATH="${QMAKEPATH}${QMAKEPATH:+:}$1"
+     fi
+ }

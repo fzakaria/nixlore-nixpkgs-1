@@ -1,48 +1,42 @@
-From: "mairs8" <mairs8@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Android Emulator not working on NixOS unstable
-Date: Mon, 13 Nov 2023 08:49:43 +0000
-Message-ID: <267176@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tailspin: 2.0.0 -> 2.1.0
+Date: Mon, 13 Nov 2023 08:57:28 +0000
+Message-ID: <267177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267176
-X-GitHub-Login: mairs8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267177
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I am trying to run emulator in android studio but getting error "The emulator process for AVD has terminated". I have installed the `android-studio` package in home-manger. Android studio opens but it is just the emulator that is not working.
+## Description of changes
 
-Is there any additional configuration i need to declare in my nix files in order to get the emulator to run?
+Updates tailspin to the following [release](https://github.com/bensadeh/tailspin/releases/tag/2.1.0)
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Add `android-studio` package to home-manager and run `home-manager switch`.
-2. Launch Android Studio.
-3. Open new project. 
-4. Run app
+## Things done
 
-### Expected behavior
-Android Emulator should launch and show on screen. 
-
-### Notify maintainers
-@alapshin
-
-### Metadata
-nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.61, NixOS, 23.11 (Tapir), 23.11.20231104.85f1ba3`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.1`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Some other points that I think could be causing the issue:
-- do i need to change any environment variables.
-- do i need to change any setting in android studio e.g. to make sure it works with the nixos file hierachy.
-- i do not have Wifi working. i know this is needed for a physical device but didn't think i need this for an avd.
-- I am using hyprland desktop which is Wayland compositor (the emulator was working on my arch + hyprland setup however).
-- I am using flakes and home-manager.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/267176
+GitHub: https://github.com/NixOS/nixpkgs/pull/267177
+base-commit: 6c868762955e3b8eb6cf3f4e3101a26b59e8ddaa

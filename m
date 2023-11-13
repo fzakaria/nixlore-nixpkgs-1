@@ -1,40 +1,84 @@
-From: "MaxwellDupre" <MaxwellDupre@users.noreply.github.com>
+From: "Mike cm" <mikecmcleod@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.pyperf: 2.6.1 -> 2.6.2
-Date: Mon, 13 Nov 2023 15:30:43 +0000
-Message-ID: <267236@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Python package pyperf:2.6.1 -> 2.6.2
+Date: Mon, 13 Nov 2023 15:30:44 +0000
+Message-ID: <267236.patch.c299a4fa6fd0@nixpkgs.nixlore.dev>
+In-Reply-To: <267236@nixpkgs.nixlore.dev>
+References: <267236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267236/commits/c299a4fa6fd0bd5127dad5c619240cfd14449531
 X-GitHub-Login: MaxwellDupre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267236
-base-commit: 806d915d4b4d945ebd58daf0e87e4e5422fdf98f
+ maintainers/maintainer-list.nix                |  6 ++++++
+ .../python-modules/pyperf/default.nix          | 18 +++++++-----------
+ 2 files changed, 13 insertions(+), 11 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a45a827946c5..e8054c896bc5 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11719,6 +11719,12 @@
+     github = "mikefaille";
+     githubId = 978196;
+     name = "Michaël Faille";
++  };
++    mikecm = {
++    email = "mikecmcleod@gmail.com";
++    github = "MaxwellDupre";
++    githubId = 14096356;
++    name = "Michael McLeod";
+   };
+   mikesperber = {
+     email = "sperber@deinprogramm.de";
+diff --git a/pkgs/development/python-modules/pyperf/default.nix b/pkgs/development/python-modules/pyperf/default.nix
+index fc87620c6b9c..3342ab818c4e 100644
+--- a/pkgs/development/python-modules/pyperf/default.nix
++++ b/pkgs/development/python-modules/pyperf/default.nix
+@@ -1,30 +1,26 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, fetchpatch
+ , pythonOlder
+ , psutil
+ , unittestCheckHook
++, setuptools-scm
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pyperf";
+-  version = "2.6.1";
+-  format = "setuptools";
++  version = "2.6.2";
++  format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-Fxrqabjv3mEhDlEhZth2Tndlqcdni3aAUhdLAfNJ8kc=";
++     sha256 = "sha256-ZNj63OanT0ePKYMsHqoqBIVmVev/FyktUjf8gxfDo8U=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "fix-pythonpath-in-tests.patch";
+-      url = "https://github.com/psf/pyperf/commit/d373c5e56c0257d2d7abd705b676bea25cf66566.patch";
+-      hash = "sha256-2q1fTf+uU3qj3BG8P5otX4f7mSTnQxm4sfmmgIUuszA=";
+-    })
++  nativeBuildInputs = [
++    setuptools-scm
+   ];
+ 
+   propagatedBuildInputs = [
+@@ -43,4 +39,4 @@ buildPythonPackage rec {
+     license = licenses.mit;
+     maintainers = [ ];
+   };
+-}
++}
+\ No newline at end of file

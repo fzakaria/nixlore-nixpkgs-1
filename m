@@ -1,31 +1,15 @@
-From: "Janik H." <janik@aq0.de>
+From: "zilti" <zilti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] eslint_d: fix meta.homepage
-Date: Mon, 13 Nov 2023 19:26:08 +0000
-Message-ID: <267276.patch.a40dab0e6556@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] Merge pull request #243428 from wineee/erofs
+Date: Mon, 13 Nov 2023 19:26:09 +0000
+Message-ID: <267276.patch.937204ae055c@nixpkgs.nixlore.dev>
 In-Reply-To: <267276@nixpkgs.nixlore.dev>
 References: <267276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267276/commits/a40dab0e6556b225dbe03f65f96a02e1062e5f8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267276/commits/937204ae055c37893900ad030b3ddd64c1ed52ad
 X-GitHub-Login: zilti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/eslint_d/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/tools/eslint_d/default.nix b/pkgs/development/tools/eslint_d/default.nix
-index a49dbfdefc7a..e7e01bf8b5ae 100644
---- a/pkgs/development/tools/eslint_d/default.nix
-+++ b/pkgs/development/tools/eslint_d/default.nix
-@@ -17,7 +17,7 @@ buildNpmPackage rec {
- 
-   meta = with lib; {
-     description = "Makes eslint the fastest linter on the planet";
--    homepage = "github.com/mantoni/eslint_d.js";
-+    homepage = "https://github.com/mantoni/eslint_d.js";
-     license = licenses.mit;
-     maintainers = [ maintainers.ehllie ];
-     mainProgram = "eslint_d";
+[nixlore: commit 937204ae055c37893900ad030b3ddd64c1ed52ad is a merge and has no patch of its own.]

@@ -1,27 +1,47 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "IreneKnapp" <IreneKnapp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixpkgs-check-by-name: make all github-driven checks locally reproducible
-Date: Mon, 13 Nov 2023 00:06:13 +0000
-Message-ID: <266937.rc1390513736@nixpkgs.nixlore.dev>
-In-Reply-To: <266937.patch.8187fe5bab80@nixpkgs.nixlore.dev>
-References: <266937@nixpkgs.nixlore.dev> <266937.patch.8187fe5bab80@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wxGTK32: 3.2.3 -> 3.2.4
+Date: Mon, 13 Nov 2023 00:09:45 +0000
+Message-ID: <266945.c1807292941@nixpkgs.nixlore.dev>
+In-Reply-To: <266945@nixpkgs.nixlore.dev>
+References: <266945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266937#discussion_r1390513736
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266945#issuecomment-1807292941
+X-GitHub-Login: IreneKnapp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/check-by-name.yml b/.github/workflows/check-by-name.yml
-> @@ -21,34 +21,9 @@ jobs:
-> [...]
-> -          else
-> -            echo "The PR cannot be merged, it has a merge conflict"
-> -            exit 1
-> -          fi
-> -          echo "mergedSha=$mergedSha" >> "$GITHUB_ENV"
-> +          env
-> +          set -x
-> +          exec pkgs/test/nixpkgs-check-by-name/workflows/check-by-name/check-mergeability.sh
+oh how lovely, thanks @generic-pers0n ! it sounds like the timeframe works out such that we can just wait for that
 
-This is very GitHub Actions specific. Locally you'd want to test your current working tree, not the PR's HEAD, so this should stay here.
+here's my changes, in case they're useful just in moving up the timeline or anything like that. I don't think they're particularly idiomatic, I only ever intended them to be temporary
+```
+diff --git a/src/Tags.cpp b/src/Tags.cpp
+index 50c940bcd..1833307fe 100644
+--- a/src/Tags.cpp
++++ b/src/Tags.cpp
+@@ -631,7 +631,7 @@ class ComboEditor final : public wxGridCellChoiceEditor
+ public:
+    ComboEditor(const wxArrayString& choices, bool allowOthers = false)
+    :  wxGridCellChoiceEditor(choices, allowOthers)
+-   ,  m_choices{ choices }
++   ,  m_choices(choices)
+    ,  m_allowOthers{ allowOthers }
+    {
+    }
+diff --git a/src/prefs/GUIPrefs.cpp b/src/prefs/GUIPrefs.cpp
+index 1e6a93e56..36a73ee3b 100644
+--- a/src/prefs/GUIPrefs.cpp
++++ b/src/prefs/GUIPrefs.cpp
+@@ -80,7 +80,7 @@ void GUIPrefs::GetRangeChoices(
+       wxT("145") ,
+    };
+    if (pCodes)
+-      *pCodes = sCodes;
++      *pCodes = static_cast<const wxArrayStringEx&>(sCodes);
+ 
+    static const std::initializer_list<TranslatableString> sChoices = {
+       XO("-36 dB (shallow range for high-amplitude editing)") ,
+-- 
+```
+(edit: syntax)

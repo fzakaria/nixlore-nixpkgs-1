@@ -1,15 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "andrevmatos" <andrevmatos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] aws-c-*: updates
-Date: Mon, 13 Nov 2023 15:14:06 +0000
-Message-ID: <262060.c1808354113@nixpkgs.nixlore.dev>
-In-Reply-To: <262060@nixpkgs.nixlore.dev>
-References: <262060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/flatpak: pass system icons and fonts
+Date: Mon, 13 Nov 2023 16:58:51 +0000
+Message-ID: <262462.c1808586226@nixpkgs.nixlore.dev>
+In-Reply-To: <262462@nixpkgs.nixlore.dev>
+References: <262462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262060#issuecomment-1808354113
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262462#issuecomment-1808586226
+X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseded by #267232
+I'm running this locally, it seems to work fine, at least for fonts (I can see my system fonts in Inkscape without the bindfs workaround).
+cursors though seems to work in some apps, and fallback to a black cursor in Gtk3+ ones, not sure if something with this patch or my local config (KDE, cursors set in Plasma and Gtk configs to Oxygen White)

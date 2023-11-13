@@ -1,19 +1,22 @@
-From: "alciono" <alciono@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.kubo: state-related "cannot connect to the api" error
-Date: Mon, 13 Nov 2023 12:52:23 +0000
-Message-ID: <265048.c1808109350@nixpkgs.nixlore.dev>
-In-Reply-To: <265048@nixpkgs.nixlore.dev>
-References: <265048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] papirus-icon-theme: 20230901 -> 20231101
+Date: Mon, 13 Nov 2023 13:22:21 +0000
+Message-ID: <264845.c1808156522@nixpkgs.nixlore.dev>
+In-Reply-To: <264845@nixpkgs.nixlore.dev>
+References: <264845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265048#issuecomment-1808109350
-X-GitHub-Login: alciono
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264845#issuecomment-1808156522
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for helping.
+The update itself looks good to me. The release notes advise splitting the icons into two separate packages if the distro packages the Pantheon desktop (as NixOS does):
 
-I am not familiar with this; could you please give me the steps to "nuke the dataDir" and get it to work? 
-
-Many thanks.
+> **For package maintainers**
+> The default behavior didn't change. The Makefile still installs all the available icon themes. But we recommend two options to deal with ePapirus and ePapirus-Dark themes:
+> 1. If your distro supports [Pantheon Desktop](https://en.wikipedia.org/wiki/Elementary_OS#Pantheon_desktop_environment) please split the package to `papirus-icon-theme` (Papirus, Papirus-Dark, Papirus-Light), and  `epapirus-icon-theme` (ePapirus, ePapirus-Dark).  epapirus-icon-theme should have `papirus-icon-theme` as dependency. See example for [deb package](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme/commit/635c7bc416edd41b028a328df61ffae4cf053a7c).
+> 2. If your distro does **NOT** support [Pantheon Desktop](https://en.wikipedia.org/wiki/Elementary_OS#Pantheon_desktop_environment), please exclude ePapirus and ePapirus-Dark from `papirus-icon-theme` package using EXCLUDE notation: `make EXCLUDE="ePapirus ePapirus-Dark" install`.
+>
+> This saves up to 17309 inodes and up to 72MB of disk space for your users.

@@ -1,56 +1,44 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nextcloud: fix docu of packages
-Date: Mon, 13 Nov 2023 19:26:28 +0000
-Message-ID: <267278.patch.7f9abdcfcb7a@nixpkgs.nixlore.dev>
-In-Reply-To: <267278@nixpkgs.nixlore.dev>
-References: <267278@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] pv-migrate: 1.3.0 -> 1.7.1
+Date: Mon, 13 Nov 2023 19:26:29 +0000
+Message-ID: <267276.patch.ca3b26505447@nixpkgs.nixlore.dev>
+In-Reply-To: <267276@nixpkgs.nixlore.dev>
+References: <267276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267278/commits/7f9abdcfcb7a44a9e8bbf954adeb6cce8e6800fe
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267276/commits/ca3b265054471f80c9ea5fb7dcbf10238c74308f
+X-GitHub-Login: zilti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/nextcloud.nix | 7 +------
- pkgs/servers/nextcloud/packages/README.md     | 8 +++-----
- 2 files changed, 4 insertions(+), 11 deletions(-)
+ pkgs/applications/networking/cluster/pv-migrate/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-index f1ac3770d403..d3d318304ee9 100644
---- a/nixos/modules/services/web-apps/nextcloud.nix
-+++ b/nixos/modules/services/web-apps/nextcloud.nix
-@@ -125,12 +125,7 @@ in {
-       '';
-       example = literalExpression ''
-         {
--          maps = pkgs.fetchNextcloudApp {
--            name = "maps";
--            sha256 = "007y80idqg6b6zk6kjxg4vgw0z8fsxs9lajnv49vv1zjy6jx2i1i";
--            url = "https://github.com/nextcloud/maps/releases/download/v0.1.9/maps-0.1.9.tar.gz";
--            version = "0.1.9";
--          };
-+          inherit (pkgs.nextcloud25Packages.apps) mail calendar contact;
-           phonetrack = pkgs.fetchNextcloudApp {
-             name = "phonetrack";
-             sha256 = "0qf366vbahyl27p9mshfma1as4nvql6w75zy2zk5xwwbp343vsbc";
-diff --git a/pkgs/servers/nextcloud/packages/README.md b/pkgs/servers/nextcloud/packages/README.md
-index 452dc4c62ae2..469b80ef694d 100644
---- a/pkgs/servers/nextcloud/packages/README.md
-+++ b/pkgs/servers/nextcloud/packages/README.md
-@@ -30,11 +30,9 @@ services.nextcloud = {
-   package = pkgs.nextcloud25;
-   hostName = "localhost";
-   config.adminpassFile = "${pkgs.writeText "adminpass" "hunter2"}";
--  extraApps = with pkgs.nextcloud25Packages.apps; [
--    mail
--    calendar
--    contacts
--  ];
-+  extraApps = with pkgs.nextcloud25Packages.apps; {
-+    inherit mail calendar contact;
-+  };
-   extraAppsEnable = true;
- };
- ```
+diff --git a/pkgs/applications/networking/cluster/pv-migrate/default.nix b/pkgs/applications/networking/cluster/pv-migrate/default.nix
+index 67f19882205e..871f8287b825 100644
+--- a/pkgs/applications/networking/cluster/pv-migrate/default.nix
++++ b/pkgs/applications/networking/cluster/pv-migrate/default.nix
+@@ -2,18 +2,18 @@
+ 
+ buildGoModule rec {
+   pname = "pv-migrate";
+-  version = "1.3.0";
++  version = "1.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "utkuozdemir";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-J4GsXLff9OQNiLv3AvBLtmz383E2JPEB3VEN3nzE5R8=";
++    sha256 = "sha256-xbg32ckxAUQkkN/yumHz4v1U4FvUcmx5ftd3+4zc3/c=";
+   };
+ 
+   subPackages = [ "cmd/pv-migrate" ];
+ 
+-  vendorHash = "sha256-PzmNCBTw9AfDUBh/tWlukH5EGJffEBCBT1gJTMIZRO0=";
++  vendorHash = "sha256-AqR9Gy8sAX4wrKGPnQUj33juBOfhUn0BR8OyJPiDrO0=";
+ 
+   ldflags = [
+     "-s"

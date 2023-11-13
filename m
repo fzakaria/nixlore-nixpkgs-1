@@ -1,12 +1,12 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/postgresql: document psql 15 changes
-Date: Mon, 13 Nov 2023 19:36:35 +0000
-Message-ID: <267238.rc1391602257@nixpkgs.nixlore.dev>
+Date: Mon, 13 Nov 2023 19:36:42 +0000
+Message-ID: <267238.rc1391602646@nixpkgs.nixlore.dev>
 In-Reply-To: <267238.rc1391288887@nixpkgs.nixlore.dev>
 References: <267238@nixpkgs.nixlore.dev> <267238.rc1391288887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267238#discussion_r1391602257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267238#discussion_r1391602646
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +The corresponding system user should be database owner in most cases. This can be done with `services.postgresql.ensureUsers.*.ensureDBOwnership = true;`
 
-Awesome.
+(just mention it then!)

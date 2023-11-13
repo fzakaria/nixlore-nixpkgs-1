@@ -1,91 +1,23 @@
-From: "Bruno Bigras" <bigras.bruno@gmail.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.html2image: init at 2.0.4.3
-Date: Mon, 13 Nov 2023 18:09:20 +0000
-Message-ID: <267260.patch.e91e0c330d05@nixpkgs.nixlore.dev>
-In-Reply-To: <267260@nixpkgs.nixlore.dev>
-References: <267260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Use cuda_compat drivers when available
+Date: Mon, 13 Nov 2023 18:11:07 +0000
+Message-ID: <267247.c1808733462@nixpkgs.nixlore.dev>
+In-Reply-To: <267247@nixpkgs.nixlore.dev>
+References: <267247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267260/commits/e91e0c330d0526f817a4f0a2aa0653974a55da62
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267247#issuecomment-1808733462
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/html2image/default.nix     | 52 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/html2image/default.nix
+Actually, no we do not want `addOpenGLRunpath` to know about `cuda_compat`. I thought we might, because it's a dependency for every cuda package, but there are other ways
 
-diff --git a/pkgs/development/python-modules/html2image/default.nix b/pkgs/development/python-modules/html2image/default.nix
-new file mode 100644
-index 000000000000..1a3ded61b065
---- /dev/null
-+++ b/pkgs/development/python-modules/html2image/default.nix
-@@ -0,0 +1,52 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pillow
-+, poetry-core
-+, pytestCheckHook
-+, pythonOlder
-+, requests
-+, websocket-client
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "html2image";
-+  version = "2.0.4.3";
-+  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "vgalin";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "sha256-BDl2Kibp1WOAOYNlXa2aaEgQTitk+OZu72OgytciZYI=";
-+  };
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pillow
-+  ];
-+
-+  pythonImportsCheck = [ "html2image" ];
-+
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
-+
-+  propagatedBuildInputs = [
-+    requests
-+    websocket-client
-+  ];
-+
-+  # remove this when upstream releases a new version > 0.19.0
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace "poetry>=0.12" "poetry-core>=1.5.2" \
-+      --replace "poetry.masonry.api" "poetry.core.masonry.api"
-+  '';
-+
-+  meta = with lib; {
-+    description = "Wrapper around the headless mode of existing web browsers to generate images from URLs";
-+    homepage = "https://github.com/vgalin/html2image";
-+    license = licenses.mit;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3be0b4503ed5..ea5e4a9cd52c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5090,6 +5090,8 @@ self: super: with self; {
- 
-   hstspreload = callPackage ../development/python-modules/hstspreload { };
- 
-+  html2image = callPackage ../development/python-modules/html2image { };
-+
-   html2text = callPackage ../development/python-modules/html2text { };
- 
-   html5lib = callPackage ../development/python-modules/html5lib { };
+What we really want is `buildInputs = optionals isJetson [ cuda_compat ]` in every package that uses CUDA, and we want to ensure that `cuda_compat` is loaded before the impurely deployed driver  (so maybe an explicit `--add-needed`). E.g. `propagatedBuildInputs = optionals isJetson [ cuda_compat ]` in the `setupCudaHook` would do something akin
+
+Potential blockers:
+
+- `addOpenGLRunpath` currently prepends instead of appending, thus it'll have higher priority unless we `--add-needed` by the absolute path, or add cuda_compat's runpath in the `postFixup`s, or change `addOpenGLRunpath`'s prioriy
+- Many packages won't declare libcuda.so in DT_NEEDED, but will dlopen, which is how we might end up loading the wrong driver unless priorities are taken care of
+  - Most, however, will first load one of the toolkit libraries, so if we just get priorities in those right, we'll be mostly fine

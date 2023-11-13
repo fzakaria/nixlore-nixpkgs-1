@@ -1,15 +1,18 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] fetchPypiLegacy: init PyPi legacy API fetcher
-Date: Mon, 13 Nov 2023 02:42:53 +0000
-Message-ID: <266853.c1807392720@nixpkgs.nixlore.dev>
-In-Reply-To: <266853@nixpkgs.nixlore.dev>
-References: <266853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wxGTK32: 3.2.3 -> 3.2.4
+Date: Mon, 13 Nov 2023 02:53:18 +0000
+Message-ID: <266945.c1807399496@nixpkgs.nixlore.dev>
+In-Reply-To: <266945@nixpkgs.nixlore.dev>
+References: <266945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266853#issuecomment-1807392720
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266945#issuecomment-1807399496
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know why github decided to close it.. And now I can't reopen it so: #267129
+no double ping, though the email i got had a different name tagged there
+
+i'm not actually the wxGTK package maintainer, but the KiCad package maintainer
+and there's been a bunch of stuff happening with wxWidgets and KiCad related to wayland support, so i updated this to keep an eye on that

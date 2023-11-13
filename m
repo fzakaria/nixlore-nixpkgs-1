@@ -1,44 +1,53 @@
-From: "willemml" <willemml@users.noreply.github.com>
+From: "willemml" <willem@leit.so>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hishtory: v215 -> v251
-Date: Mon, 13 Nov 2023 09:09:06 +0000
-Message-ID: <267179@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hishtory: v215 -> v251
+Date: Mon, 13 Nov 2023 09:09:07 +0000
+Message-ID: <267179.patch.952b3939ca56@nixpkgs.nixlore.dev>
+In-Reply-To: <267179@nixpkgs.nixlore.dev>
+References: <267179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267179/commits/952b3939ca56c17dfaa6e19463efe3da4accc605
 X-GitHub-Login: willemml
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updates the hishtory package to version 251. See changelog here: [ddworken/hishtory/v0.215...v0.251](https://github.com/ddworken/hishtory/compare/v0.215...v0.251).
-
-Due to the way new versions of hishtory are organized, the client submodule is now also ignored by default and only built as a dependency to the main module.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267179
-base-commit: 6c868762955e3b8eb6cf3f4e3101a26b59e8ddaa
+ pkgs/shells/hishtory/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/shells/hishtory/default.nix b/pkgs/shells/hishtory/default.nix
+index 1d5256e401ac..7e8bbde409ba 100644
+--- a/pkgs/shells/hishtory/default.nix
++++ b/pkgs/shells/hishtory/default.nix
+@@ -5,20 +5,20 @@
+ 
+ buildGoModule rec {
+   pname = "hishtory";
+-  version = "0.215";
++  version = "0.251";
+ 
+   src = fetchFromGitHub {
+     owner = "ddworken";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-XDxAzMQjtCfufWnEO5NXP8Zv823a85qYhkZcEZKxIXs=";
++    hash = "sha256-as7OO14S2ia9ty/HRP35Zw9EOvFxBQeCzCluDWo/VnI=";
+   };
+ 
+-  vendorHash = "sha256-aXHqPk8iBMbe0NlsY3ZR7iozBGCAKlOOQ23FAD/5hL8=";
++  vendorHash = "sha256-HzHLGrPXUSkyt2Dr7tLjfJrbg/EPBHkljoXIlPWIppU=";
+ 
+-  ldflags = [ "-X github.com/ddworken/hishtory/client/lib.Version=${version}" ];
++  ldflags = [ "-s -w -X github.com/ddworken/hishtory/client/lib.Version=${version} -extldflags '-static'" ];
+ 
+-  excludedPackages = [ "backend/server" ];
++  excludedPackages = [ "backend/server" "client" ];
+ 
+   postInstall = ''
+     mkdir -p $out/share/hishtory
+@@ -34,4 +34,3 @@ buildGoModule rec {
+     maintainers = with maintainers; [ Enzime ];
+   };
+ }
+-

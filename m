@@ -1,15 +1,19 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-mommy: 0.2.0 -> 0.3.1
-Date: Mon, 13 Nov 2023 07:56:13 +0000
-Message-ID: <267163.c1807624762@nixpkgs.nixlore.dev>
-In-Reply-To: <267163@nixpkgs.nixlore.dev>
-References: <267163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: 23.10.1 -> 23.11.1
+Date: Mon, 13 Nov 2023 07:56:45 +0000
+Message-ID: <267096.r1726696090@nixpkgs.nixlore.dev>
+In-Reply-To: <267096@nixpkgs.nixlore.dev>
+References: <267096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267163#issuecomment-1807624762
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267096#pullrequestreview-1726696090
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, this PR is already open now but sure :)
+Approved.
+
+LGTM
+
+Reviewed-by: pbek <pbek@users.noreply.github.com>

@@ -1,27 +1,20 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/postgresql: document psql 15 changes
-Date: Mon, 13 Nov 2023 15:45:52 +0000
-Message-ID: <267238.rc1391295993@nixpkgs.nixlore.dev>
-In-Reply-To: <267238.rc1391288887@nixpkgs.nixlore.dev>
-References: <267238@nixpkgs.nixlore.dev> <267238.rc1391288887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.bentoml: 1.1.7 -> 1.1.9
+Date: Mon, 13 Nov 2023 15:46:22 +0000
+Message-ID: <267169.r1727611063@nixpkgs.nixlore.dev>
+In-Reply-To: <267169@nixpkgs.nixlore.dev>
+References: <267169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267238#discussion_r1391295993
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267169#pullrequestreview-1727611063
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/postgresql.md b/nixos/modules/services/databases/postgresql.md
-> @@ -39,6 +39,77 @@ By default, PostgreSQL stores its databases in {file}`/var/lib/postgresql/$psqlS
-> [...]
-> +- psql >= 15 instead gives only the database owner create permissions
-> +- Even on psql < 15 (or databases migrated to >= 15), it is recommended to manually assign permissions along these lines
-> +  - https://www.postgresql.org/docs/release/15.0/
-> +  - https://www.postgresql.org/docs/15/ddl-schemas.html#DDL-SCHEMAS-PRIV
-> +
-> +### Assigning ownership
-> +
-> +The corresponding system user should be database owner in most cases. This can be done with `services.postgresql.ensureUsers.*.ensureDBOwnership = true;`
+Approved.
 
-I think that might already work, AFAICT postgres deals in string user names.
+Thanks! Looks good to me.
+I'm waiting for the CI to merge.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

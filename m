@@ -1,41 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] cnspec: 9.5.0 -> 9.5.1
-Date: Mon, 13 Nov 2023 19:26:34 +0000
-Message-ID: <267276.patch.e458ccdf40a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] python311Packages.rns: 0.6.3 -> 0.6.5
+Date: Mon, 13 Nov 2023 19:26:35 +0000
+Message-ID: <267276.patch.eba88ece4e1b@nixpkgs.nixlore.dev>
 In-Reply-To: <267276@nixpkgs.nixlore.dev>
 References: <267276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267276/commits/e458ccdf40a9ae6774422d74a37a894f758910d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267276/commits/eba88ece4e1b3c8bb6b784cefe697352b24ea0f8
 X-GitHub-Login: zilti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mondoohq/cnspec/compare/refs/tags/v9.5.0...v9.5.1
+Diff: https://github.com/markqvist/Reticulum/compare/refs/tags/0.6.3...0.6.5
 
-Changelog: https://github.com/mondoohq/cnspec/releases/tag/v9.5.1
+Changelog: https://github.com/markqvist/Reticulum/releases/tag/0.6.5
 ---
- pkgs/tools/security/cnspec/default.nix | 4 ++--
+ pkgs/development/python-modules/rns/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/cnspec/default.nix b/pkgs/tools/security/cnspec/default.nix
-index 0f4c544f8f48..4e0782c752de 100644
---- a/pkgs/tools/security/cnspec/default.nix
-+++ b/pkgs/tools/security/cnspec/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/development/python-modules/rns/default.nix b/pkgs/development/python-modules/rns/default.nix
+index 83980ecdcd0a..141276717c62 100644
+--- a/pkgs/development/python-modules/rns/default.nix
++++ b/pkgs/development/python-modules/rns/default.nix
+@@ -9,7 +9,7 @@
  
- buildGoModule rec {
-   pname = "cnspec";
--  version = "9.5.0";
-+  version = "9.5.1";
+ buildPythonPackage rec {
+   pname = "rns";
+-  version = "0.6.3";
++  version = "0.6.5";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "mondoohq";
-     repo = "cnspec";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-XDsZyDTULetUnV0zFn6ZhP/2MJN0gs/HlvWmdeTa0NU=";
-+    hash = "sha256-nQ6Dd87ZkA+DPUtLnL83+jGcBNOoO6jmqtQXoynMS+8=";
+   disabled = pythonOlder "3.7";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "markqvist";
+     repo = "Reticulum";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-3pcQsSUBHlgHKuZt5kb4ozvIujP6dsaYMab/+fri4a4=";
++    hash = "sha256-Ro8glYHzekuk85DQgRwvrmhbez37EEIiLSMrN5AziB8=";
    };
  
-   proxyVendor = true;
+   propagatedBuildInputs = [

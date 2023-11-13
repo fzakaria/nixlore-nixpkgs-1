@@ -1,27 +1,25 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "nbdd0121" <nbdd0121@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mujoco: 2.3.7 -> 3.0.1, add Python bindings
-Date: Mon, 13 Nov 2023 20:29:49 +0000
-Message-ID: <266099.rc1391669472@nixpkgs.nixlore.dev>
-In-Reply-To: <266099.rc1390510843@nixpkgs.nixlore.dev>
-References: <266099@nixpkgs.nixlore.dev> <266099.rc1390510843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/postgresql: deprecate ensurePermissions, fix ensureUsers for postgresql15
+Date: Mon, 13 Nov 2023 20:36:27 +0000
+Message-ID: <266270.rc1391676352@nixpkgs.nixlore.dev>
+In-Reply-To: <266270.patch.7cd63bff21f6@nixpkgs.nixlore.dev>
+References: <266270@nixpkgs.nixlore.dev> <266270.patch.7cd63bff21f6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266099#discussion_r1391669472
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266270#discussion_r1391676352
+X-GitHub-Login: nbdd0121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/robotics/mujoco/default.nix b/pkgs/applications/science/robotics/mujoco/default.nix
-> @@ -1,122 +1,184 @@
-> [...]
-> +    ln -s ${pin.lodepng} build/_deps/lodepng-src
-> +    ln -s ${pin.qhull} build/_deps/qhull-src
-> +    ln -s ${pin.tinyobjloader} build/_deps/tinyobjloader-src
-> +    ln -s ${pin.tinyxml2} build/_deps/tinyxml2-src
-> +    ln -s ${pin.marchingcubecpp} build/_deps/marchingcubecpp-src
->    '';
->  
-> +  passthru.pin = { inherit (pin) lodepng eigen3 abseil-cpp; };
+> diff --git a/nixos/modules/services/misc/sourcehut/service.nix b/nixos/modules/services/misc/sourcehut/service.nix
+> @@ -162,7 +162,7 @@ in
+>      postgresql = {
+>        database = mkOption {
+>          type = types.str;
+> -        default = "${srv}.sr.ht";
+> +        default = srvsrht;
 
-ok fair enough
+This is a breaking change for people upgrading who doesn't have the value set.
+
+Maybe ensureDBOwnership should be a DB -> username mapping instead of a boolean value?

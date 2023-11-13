@@ -1,15 +1,17 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "MaxwellDupre" <MaxwellDupre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hp2p: 3.3 -> unstable-2023-10-25
-Date: Mon, 13 Nov 2023 18:27:50 +0000
-Message-ID: <267242.c1808759944@nixpkgs.nixlore.dev>
-In-Reply-To: <267242@nixpkgs.nixlore.dev>
-References: <267242@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: add mikecm
+Date: Mon, 13 Nov 2023 18:28:09 +0000
+Message-ID: <267264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267242#issuecomment-1808759944
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267264
+X-GitHub-Login: MaxwellDupre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you add yourself as a maintainer and add yourself to the maintainer list under the maintainer folder?
+Please add to maintainers list user mikecm
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267264
+base-commit: c703e26314ddfe078069dea90dde4bdf6114c771

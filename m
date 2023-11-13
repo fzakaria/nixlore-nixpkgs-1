@@ -1,35 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "elijahimmer" <elijahimmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] leatherman: 1.12.10 -> 1.12.11
-Date: Mon, 13 Nov 2023 03:27:21 +0000
-Message-ID: <267133.patch.18c6fd5a200a@nixpkgs.nixlore.dev>
-In-Reply-To: <267133@nixpkgs.nixlore.dev>
-References: <267133@nixpkgs.nixlore.dev>
+Subject: Reorganizing Wayland specific NixOS modules
+Date: Mon, 13 Nov 2023 03:32:51 +0000
+Message-ID: <267134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267133/commits/18c6fd5a200ae7319fd6bb0de73e15d7759fb410
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267134
+X-GitHub-Login: elijahimmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/leatherman/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The NixOS Modules for Wayland are very unorganized, and have no clear structure for where to place them.
 
-diff --git a/pkgs/development/libraries/leatherman/default.nix b/pkgs/development/libraries/leatherman/default.nix
-index 8c6eeb3f3fb1..47bdd0ffb480 100644
---- a/pkgs/development/libraries/leatherman/default.nix
-+++ b/pkgs/development/libraries/leatherman/default.nix
-@@ -2,10 +2,10 @@
- 
- stdenv.mkDerivation rec {
-   pname = "leatherman";
--  version = "1.12.10";
-+  version = "1.12.11";
- 
-   src = fetchFromGitHub {
--    sha256 = "sha256-0AHChU96LOVCsd+b77nKV4lOt1FtbVfv+OSNvGjekYo=";
-+    sha256 = "sha256-XB5qIXPe1Tu+cfxuL+HAfR9QQNiUY/noO51CVEz9hsU=";
-     rev = version;
-     repo = "leatherman";
-     owner = "puppetlabs";
+Currently, the `nixos/modules/services/X11` folder has taken more of the place for all desktop environments, such as this PR for cosmic (#267099 ) which has no X11 support.
+
+I can think of two main ways of organizing this. Either creating a separate folder in services for all desktops (like `nixos/modules/services/graphical`, or to separate technologies better move all Wayland desktops to a `nixos/modules/services/Wayland/desktops` or similar folder.
+
+I personally think we should go for the second option, and keep the `nixos/modules/services/X11` for X11 specific tools, window managers, desktops, etc. and create another folder `nixos/modules/services/Wayland` for Wayland specific things. This should again be followed when eventually some technology will come and replace Wayland.
+
+If we go the second route, more discussion needs to take place on where to place desktops with X11 and Wayland support.
+
+With the Linux desktop world moving to Wayland, it will be important to show where these modules should be placed and just be able to clean up the Wayland specific services, as they have been placed fairly loosely.
+
+(I saw no guidelines on where to propose something like this, so I hope that this is where it should be, if not please tell me and I can do whatever is needed to this idea looked it)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/267134

@@ -1,15 +1,32 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radarr: 5.0.3.8127 -> 5.1.3.8246
-Date: Mon, 13 Nov 2023 19:57:49 +0000
-Message-ID: <267016.merged.1699905469@nixpkgs.nixlore.dev>
-In-Reply-To: <267016@nixpkgs.nixlore.dev>
-References: <267016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch: Suppress spammy warnings
+Date: Mon, 13 Nov 2023 23:24:17 +0000
+Message-ID: <266995.rc1391806941@nixpkgs.nixlore.dev>
+In-Reply-To: <266995.patch.c8f136c23683@nixpkgs.nixlore.dev>
+References: <266995@nixpkgs.nixlore.dev> <266995.patch.c8f136c23683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267016
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266995#discussion_r1391806941
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8301203f6f6ac00fdc6d95c161a116956e1f1fc1.
+> diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
+> @@ -290,6 +290,22 @@ in buildPythonPackage rec {
+> [...]
+> +    "-Wno-deprecated-declarations"
+> +    "-Wno-defaulted-function-deleted"
+> +    "-Wno-pass-failed"
+> +  ] ++ [
+> +    "-Wno-unused-command-line-argument"
+> +    "-Wno-maybe-uninitialized"
+> +    "-Wno-uninitialized"
+> +    "-Wno-array-bounds"
+
+```suggestion
+    "-Wno-array-bounds"
+    "-Wno-stringop-overflow"
+    "-Wno-free-nonheap-object"
+    "-Wno-unused-result"
+```

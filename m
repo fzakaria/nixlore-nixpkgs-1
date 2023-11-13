@@ -1,17 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podman-tui: 0.11.0 -> 0.12.0
-Date: Mon, 13 Nov 2023 09:00:07 +0000
-Message-ID: <267154.r1726806302@nixpkgs.nixlore.dev>
-In-Reply-To: <267154@nixpkgs.nixlore.dev>
-References: <267154@nixpkgs.nixlore.dev>
+Subject: Re: Android Emulator not working on NixOS unstable
+Date: Mon, 13 Nov 2023 09:03:06 +0000
+Message-ID: <267176.c1807715805@nixpkgs.nixlore.dev>
+In-Reply-To: <267176@nixpkgs.nixlore.dev>
+References: <267176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267154#pullrequestreview-1726806302
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267176#issuecomment-1807715805
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I've just tested on my android-studio setup (stable-channel) and it works as expected. Can you provide some more info and preferably a log file showing the error?
 
-Reviewed-by: teto <teto@users.noreply.github.com>
+```
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.61, NixOS, 23.11 (Tapir), 23.11.20231104.85f1ba3`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.17.1`
+ - channels(root): `""`
+ - channels(mikael): `""`
+ - nixpkgs: `/nix/store/kcmipm57ph9bpzz8bs80iiijiwbyzwy3-source`
+```

@@ -1,44 +1,30 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "eyjhb" <eyjhbb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/flexget: remove TZ envvar
-Date: Mon, 13 Nov 2023 09:50:17 +0000
-Message-ID: <267185@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/flexget: remove TZ envvar
+Date: Mon, 13 Nov 2023 09:50:18 +0000
+Message-ID: <267185.patch.f8a60f3ed9a0@nixpkgs.nixlore.dev>
+In-Reply-To: <267185@nixpkgs.nixlore.dev>
+References: <267185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267185/commits/f8a60f3ed9a0fb11f8e22ebe33ca44929a142a7e
 X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Removing TZ envvar, as it's not needed as Python will pickup the correct timezone using `/etc/localtime`.
-Flexget is the only NixOS module to set this envvar.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-EDIT: Tagging @pennae and @pbsds as they last worked on this module :)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267185
-base-commit: 93cb2c2a9257ab39d4927fdcfbfc2abe77e56a12
+ nixos/modules/services/torrent/flexget.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/nixos/modules/services/torrent/flexget.nix b/nixos/modules/services/torrent/flexget.nix
+index 5cd7ae6ad7db..58a4b7001497 100644
+--- a/nixos/modules/services/torrent/flexget.nix
++++ b/nixos/modules/services/torrent/flexget.nix
+@@ -64,7 +64,6 @@ in {
+         path = [ pkg ];
+         serviceConfig = {
+           User = cfg.user;
+-          Environment = "TZ=${config.time.timeZone}";
+           ExecStartPre = "${pkgs.coreutils}/bin/install -m644 ${ymlFile} ${configFile}";
+           ExecStart = "${pkg}/bin/flexget -c ${configFile} daemon start";
+           ExecStop = "${pkg}/bin/flexget -c ${configFile} daemon stop";

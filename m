@@ -1,40 +1,23 @@
-From: "Bruno Bigras" <bigras.bruno@gmail.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-interpreter: 0.1.7 -> 0.1.11
-Date: Mon, 13 Nov 2023 17:22:50 +0000
-Message-ID: <267251.patch.9f0859bce85a@nixpkgs.nixlore.dev>
-In-Reply-To: <267251@nixpkgs.nixlore.dev>
-References: <267251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Use cuda_compat drivers when available
+Date: Mon, 13 Nov 2023 17:24:11 +0000
+Message-ID: <267247.rc1391442875@nixpkgs.nixlore.dev>
+In-Reply-To: <267247.patch.d6c198a5d95f@nixpkgs.nixlore.dev>
+References: <267247@nixpkgs.nixlore.dev> <267247.patch.d6c198a5d95f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267251/commits/9f0859bce85a075c31f8874a79901464ed5f6ca4
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267247#discussion_r1391442875
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/llm/open-interpreter/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/cuda-modules/setup-hooks/extension.nix b/pkgs/development/cuda-modules/setup-hooks/extension.nix
 
-diff --git a/pkgs/tools/llm/open-interpreter/default.nix b/pkgs/tools/llm/open-interpreter/default.nix
-index 0b66df79b97d..b8624fdc4831 100644
---- a/pkgs/tools/llm/open-interpreter/default.nix
-+++ b/pkgs/tools/llm/open-interpreter/default.nix
-@@ -4,7 +4,7 @@
- , semgrep
- }:
- let
--  version = "0.1.7";
-+  version = "0.1.11";
- in
- python3.pkgs.buildPythonApplication {
-   pname = "open-interpreter";
-@@ -15,7 +15,7 @@ python3.pkgs.buildPythonApplication {
-     owner = "KillianLucas";
-     repo = "open-interpreter";
-     rev = "v${version}";
--    hash = "sha256-U+GKvlFY9vkjXaPI0H5RsoMFLlLq1+IuSy/cOj/LNSw=";
-+    hash = "sha256-viUMGUBy5UNWag6P8tXE4TcJIx53Q/tASNV3bmCCK0g=";
-   };
- 
-   nativeBuildInputs = [
+I think propagating a different version of `addOpenGLRunpath` might cause conflicts in derivations that explicitly consume their own version.
+
+Initially, I thought that all we'd need is `patchelf --add-needed` with the absolute path to `${cuda_compat}/lib/libcuda.so` in https://github.com/NixOS/nixpkgs/blob/bb142a6838c823a2cd8235e1d0dd3641e7dcfd63/pkgs/development/compilers/cudatoolkit/redist/build-cuda-redist-package.nix. This would ensure that anybody trying to load, for example, `libcudart.so` ends up loading the cuda-compat driver first.
+
+Now I think that might be insufficient (how do we know people don't _try_ to dlopen libcuda directly?) and you're right about overriding `addOpenGLRunpath`. Except we might want to do that on an even more global scale, i.e. we might want to change `pkgs.addOpenGLRunpath` whenever our nixpkgs instantiation happens to target an nvidia jetson (e.g. `config.cudaSupport && hostPlatform.system == "aarch64-linux"`, but also maybe a special flag)
+
+All in all, I think we need to ponder at the available options a bit more. Thank you for starting this!

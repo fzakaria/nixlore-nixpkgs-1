@@ -1,21 +1,17 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_protonvpn-gui_legacy_=E2=86=92_gtk-ver?=
-Date: Mon, 13 Nov 2023 02:37:24 +0000
-Message-ID: <264004.c1807389037@nixpkgs.nixlore.dev>
-In-Reply-To: <264004@nixpkgs.nixlore.dev>
-References: <264004@nixpkgs.nixlore.dev>
+Subject: Re: nixos/manual: lengthScale default value formatting depends on nix version
+Date: Mon, 13 Nov 2023 07:45:56 +0000
+Message-ID: <263730.c1807613526@nixpkgs.nixlore.dev>
+In-Reply-To: <263730@nixpkgs.nixlore.dev>
+References: <263730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264004#issuecomment-1807389037
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263730#issuecomment-1807613526
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good news, I got it working
+> Perhaps it's not super important to be reproducible across nix versions, and we should specify using consistent nix versions as a prerequisite for reproducibility of the manual/ISO/etc?
 
-![image](https://github.com/NixOS/nixpkgs/assets/8378365/f71aa004-9f74-4de7-b406-d23d0fa94496)
-
-![image](https://github.com/NixOS/nixpkgs/assets/8378365/ed5725a7-6f79-4147-bd13-24507d90b60c)
-
-I plan to create a PR soon. There is a bunch of modules to clean up, and I need to move the previous client to version 3.
+I guess so then, closing

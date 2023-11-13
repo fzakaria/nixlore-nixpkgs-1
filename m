@@ -1,43 +1,76 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.webdav4: disable CLI tests
-Date: Mon, 13 Nov 2023 12:15:37 +0000
-Message-ID: <267203@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.webdav4: disable CLI tests
+Date: Mon, 13 Nov 2023 12:15:38 +0000
+Message-ID: <267203.patch.a76575adaf1d@nixpkgs.nixlore.dev>
+In-Reply-To: <267203@nixpkgs.nixlore.dev>
+References: <267203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267203/commits/a76575adaf1d214ee72357b6375977f11ba6798c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fix build (https://hydra.nixos.org/build/239671950)
-
-ZHF: #265948
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267203
-base-commit: 6ed37e8e041cf94df958a42912a89f55e1b78446
+ .../python-modules/webdav4/default.nix           | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/webdav4/default.nix b/pkgs/development/python-modules/webdav4/default.nix
+index 2237f80f3b93..22c1ea8a964e 100644
+--- a/pkgs/development/python-modules/webdav4/default.nix
++++ b/pkgs/development/python-modules/webdav4/default.nix
+@@ -17,19 +17,24 @@
+ buildPythonPackage rec {
+   pname = "webdav4";
+   version = "0.9.8";
+-  format = "pyproject";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
+ 
+   src = fetchFromGitHub {
+     owner = "skshetry";
+-    repo = pname;
++    repo = "webdav4";
+     rev = "refs/tags/v${version}";
+     hash = "sha256-Le/gABaUxMmSW2SjgucsBKqjxOq1h9UCAWl5YyUsCPk=";
+   };
+ 
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+ 
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace " --cov" ""
++  '';
++
+   nativeBuildInputs = [
+     hatch-vcs
+     hatchling
+@@ -61,11 +66,6 @@ buildPythonPackage rec {
+     ];
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace " --cov" ""
+-  '';
+-
+   pythonImportsCheck = [
+     "webdav4"
+   ];
+@@ -80,12 +80,14 @@ buildPythonPackage rec {
+     "test_cp_cli"
+     "test_mv_cli"
+     "test_sync_remote_to_local"
++
+   ];
+ 
+   disabledTestPaths = [
+     # Tests requires network access
+     "tests/test_client.py"
+     "tests/test_fsspec.py"
++    "tests/test_cli.py"
+   ];
+ 
+   meta = with lib; {

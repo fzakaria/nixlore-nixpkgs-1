@@ -1,28 +1,28 @@
 From: "P." <d.ol.rod@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] python3Packages.proton-vpn-network-manager: init at 0.3.0-unstable-2023-09-05
-Date: Mon, 13 Nov 2023 18:08:51 +0000
-Message-ID: <267259.patch.fa25dd8118aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] python3Packages.proton-vpn-killswitch-network-manager: init at 0.2.0-unstable-2023-09-05
+Date: Mon, 13 Nov 2023 18:08:52 +0000
+Message-ID: <267259.patch.5d5343aae292@nixpkgs.nixlore.dev>
 In-Reply-To: <267259@nixpkgs.nixlore.dev>
 References: <267259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267259/commits/fa25dd8118aa2e44655a22d9fd81d32dbc3507e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267259/commits/5d5343aae2924e2aa19be594e95855dec50d83ef
 X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../proton-vpn-network-manager/default.nix    | 58 +++++++++++++++++++
+ .../default.nix                               | 58 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 60 insertions(+)
- create mode 100644 pkgs/development/python-modules/proton-vpn-network-manager/default.nix
+ create mode 100644 pkgs/development/python-modules/proton-vpn-killswitch-network-manager/default.nix
 
-diff --git a/pkgs/development/python-modules/proton-vpn-network-manager/default.nix b/pkgs/development/python-modules/proton-vpn-network-manager/default.nix
+diff --git a/pkgs/development/python-modules/proton-vpn-killswitch-network-manager/default.nix b/pkgs/development/python-modules/proton-vpn-killswitch-network-manager/default.nix
 new file mode 100644
-index 000000000000..f8874e1d0f3a
+index 000000000000..d0f62ac6f998
 --- /dev/null
-+++ b/pkgs/development/python-modules/proton-vpn-network-manager/default.nix
++++ b/pkgs/development/python-modules/proton-vpn-killswitch-network-manager/default.nix
 @@ -0,0 +1,58 @@
 +{ lib
 +, buildPythonPackage
@@ -30,27 +30,27 @@ index 000000000000..f8874e1d0f3a
 +, gobject-introspection
 +, setuptools
 +, networkmanager
-+, proton-core
-+, proton-vpn-connection
++, proton-vpn-killswitch
++, proton-vpn-logger
 +, pycairo
 +, pygobject3
 +, pytestCheckHook
 +}:
 +
 +buildPythonPackage {
-+  pname = "proton-vpn-network-manager";
-+  version = "0.3.0-unstable-2023-09-05";
++  pname = "proton-vpn-killswitch-network-manager";
++  version = "0.2.0-unstable-2023-09-05";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "ProtonVPN";
-+    repo = "python-proton-vpn-network-manager";
-+    rev = "6ffd04fa0ae88a89d2b733443317066ef23b3ccd";
-+    hash = "sha256-Bqlwo7U/mwodQarl30n3/BNETqit1MVQUJT+mAhC6AI=";
++    repo = "python-proton-vpn-killswitch-network-manager";
++    rev = "39d4398f169539e335c1f661e0dfc5551df0e6af";
++    hash = "sha256-vmTXMIhXZgRvXeUX/XslT+ShqY60w4P7kJBQzWhA66k=";
 +  };
 +
 +  nativeBuildInputs = [
-+    # Needed to recognize the NM namespace
++    # Solves ImportError: cannot import name NM, introspection typelib not found
 +    gobject-introspection
 +    setuptools
 +  ];
@@ -58,40 +58,40 @@ index 000000000000..f8874e1d0f3a
 +  propagatedBuildInputs = [
 +    # Needed here for the NM namespace
 +    networkmanager
-+    proton-core
-+    proton-vpn-connection
++    proton-vpn-killswitch
++    proton-vpn-logger
 +    pycairo
 +    pygobject3
 +  ];
 +
 +  postPatch = ''
 +    substituteInPlace setup.cfg \
-+      --replace "--cov=proton/vpn/backend/linux/networkmanager --cov-report html --cov-report term" ""
++      --replace "--cov=proton.vpn.killswitch.backend.linux.networkmanager --cov-report=html --cov-report=term" ""
 +  '';
 +
-+  pythonImportsCheck = [ "proton.vpn.backend.linux.networkmanager" ];
++  pythonImportsCheck = [ "proton.vpn.killswitch.backend.linux.networkmanager" ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
 +  ];
 +
 +  meta = with lib; {
-+    description = "Provides the necessary functionality for other ProtonVPN components to interact with NetworkManager";
-+    homepage = "https://github.com/ProtonVPN/python-proton-vpn-network-manager";
++    description = "Implementation of the proton-vpn-killswitch interface using Network Manager";
++    homepage = "https://github.com/ProtonVPN/python-proton-vpn-killswitch-network-manager";
 +    license = licenses.gpl3Only;
 +    maintainers = with maintainers; [ wolfangaukang ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d62a3a330c97..4d9732c4bf80 100644
+index 4d9732c4bf80..507fa88bb167 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9731,6 +9731,8 @@ self: super: with self; {
+@@ -9729,6 +9729,8 @@ self: super: with self; {
  
+   proton-vpn-killswitch = callPackage ../development/python-modules/proton-vpn-killswitch { };
+ 
++  proton-vpn-killswitch-network-manager = callPackage ../development/python-modules/proton-vpn-killswitch-network-manager { };
++
    proton-vpn-logger = callPackage ../development/python-modules/proton-vpn-logger { };
  
-+  proton-vpn-network-manager = callPackage ../development/python-modules/proton-vpn-network-manager { };
-+
-   proton-vpn-session = callPackage ../development/python-modules/proton-vpn-session { };
- 
-   protonup-ng = callPackage ../development/python-modules/protonup-ng { };
+   proton-vpn-network-manager = callPackage ../development/python-modules/proton-vpn-network-manager { };

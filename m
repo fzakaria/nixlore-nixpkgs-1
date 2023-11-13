@@ -1,15 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Resolve #253928: add gst_all-1 to gnome-control-center for playbin
-Date: Sun, 12 Nov 2023 20:12:09 +0000
-Message-ID: <262568.c1807226828@nixpkgs.nixlore.dev>
-In-Reply-To: <262568@nixpkgs.nixlore.dev>
-References: <262568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] Make openai-triton/pytorch free again (and various fixes)
+Date: Mon, 13 Nov 2023 09:56:55 +0000
+Message-ID: <263048.c1807824236@nixpkgs.nixlore.dev>
+In-Reply-To: <263048@nixpkgs.nixlore.dev>
+References: <263048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262568#issuecomment-1807226828
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263048#issuecomment-1807824236
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks.
+Does this break torch on x86_64-darwin/aarch64-darwin/aarch64-linux?
+
+https://hydra.nixos.org/job/nixpkgs/trunk/python311Packages.torch.x86_64-darwin
+https://hydra.nixos.org/job/nixpkgs/trunk/python311Packages.torch.aarch64-darwin
+https://hydra.nixos.org/job/nixpkgs/trunk/python311Packages.torch.aarch64-linux

@@ -1,32 +1,57 @@
 From: "Herwig Hochleitner" <herwig@bendlas.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] nixos/forgejo/docs: clarify sentence
-Date: Mon, 13 Nov 2023 17:07:31 +0000
-Message-ID: <267248.patch.268575a42a29@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] nixos/forgejo/docs: document migration via gitea impersonation
+Date: Mon, 13 Nov 2023 17:07:32 +0000
+Message-ID: <267248.patch.9d66f3e038ff@nixpkgs.nixlore.dev>
 In-Reply-To: <267248@nixpkgs.nixlore.dev>
 References: <267248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267248/commits/268575a42a29753346c5b359380355e4e7dad10d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267248/commits/9d66f3e038ff569081bc2b24e09a27b8ae510529
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Trolli Schmittlauch <schmittlauch@users.noreply.github.com>
 ---
- nixos/doc/manual/release-notes/rl-2311.section.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/services/misc/forgejo.md | 24 +++++++++++++++++++++++-
+ 1 file changed, 23 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
-index f6512d07097f..2fd64a39fc68 100644
---- a/nixos/doc/manual/release-notes/rl-2311.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2311.section.md
-@@ -139,7 +139,7 @@
+diff --git a/nixos/modules/services/misc/forgejo.md b/nixos/modules/services/misc/forgejo.md
+index d671dcb186d6..61762073dc17 100644
+--- a/nixos/modules/services/misc/forgejo.md
++++ b/nixos/modules/services/misc/forgejo.md
+@@ -10,7 +10,11 @@ See [upstream docs](https://forgejo.org/docs/latest/)
  
- - [c2FmZQ](https://github.com/c2FmZQ/c2FmZQ/), an application that can securely encrypt, store, and share files, including but not limited to pictures and videos. Available as [services.c2fmzq-server](#opt-services.c2fmzq-server.enable).
+ The method of choice for running forgejo used to be with the
+ `services.gitea` module. For migrating such a setup to the
+-`services.forgejo` module (for default options):
++`services.forgejo` module:
++
++### for default options
++
++for PostgreSQL, adapt accordingly on other DBs
  
--- [forgejo](https://forgejo.org/), a git forge. Previously deployed as a drop-in to gitea. Available as [services.forgejo](#opt-services.forgejo.enable). See migration instructions in [manual](https://nixos.org/manual/nixos/stable#module-forgejo)
-+- [forgejo](https://forgejo.org/), a git forge. Previously deployed as a drop-in replacement package in the gitea module. Available as [services.forgejo](#opt-services.forgejo.enable). See migration instructions in [manual](https://nixos.org/manual/nixos/stable#module-forgejo)
- 
- ## Backward Incompatibilities {#sec-release-23.11-incompatibilities}
- 
+ ```sh
+ systemctl stop gitea
+@@ -23,3 +27,21 @@ nixos-rebuild switch
+ chown -R forgejo:forgejo /var/lib/forgejo
+ systemctl restart forgejo
+ ```
++
++### impersonating gitea
++
++Alternatively, instead of renaming the database, the state folder and
++changing the user, the forgejo module can be set up to directly work
++with gitea state. Be careful to disable `services.gitea`, when doing
++this.
++
++```nix
++services.forgejo = {
++  enable = true;
++  user = "gitea";
++  group = "gitea";
++  stateDir = "/var/lib/gitea";
++  database.name = "gitea";
++  database.user = "gitea";
++};
++```

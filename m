@@ -1,49 +1,43 @@
-From: "kacperwyczawski" <kacperwyczawski@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: Icons in `gnome-text-editor` package don't display
-Date: Mon, 13 Nov 2023 19:25:10 +0000
-Message-ID: <267277@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] python311Packages.aioairzone-cloud: 0.3.1 -> 0.3.2
+Date: Mon, 13 Nov 2023 19:25:11 +0000
+Message-ID: <267276.patch.3be8b8b7d322@nixpkgs.nixlore.dev>
+In-Reply-To: <267276@nixpkgs.nixlore.dev>
+References: <267276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267277
-X-GitHub-Login: kacperwyczawski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267276/commits/3be8b8b7d3223366fead4bed2cc9781c143c18f0
+X-GitHub-Login: zilti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Icons, like *New tab* or *View options* do not display, unless package `gnome.adwaita-icon-theme` is installed. Probably it's a missing dependency.
+Diff: https://github.com/Noltari/aioairzone-cloud/compare/refs/tags/0.3.1...0.3.2
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install `gnome-text-editor`
-2. Run it
-3. Icons don't display
-4. Install `gnome.adwaita-icon-theme`
-5. Icons display
-
-### Expected behavior
-Icons should work
-
-### Screenshots
-
-Before installing `gnome.adwaita-icon-theme`:
-![before](https://github.com/NixOS/nixpkgs/assets/97523625/5b999c67-81ae-4ab3-ad5b-63f70d250be0)
-
-After:
-![after](https://github.com/NixOS/nixpkgs/assets/97523625/1207d58f-4e2d-43ed-b0b4-1f09ffce2ecb)
-
-### Notify maintainers
-
-### Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.61, NixOS, 23.11 (Tapir), 23.11.20231104.85f1ba3`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.1`
- - channels(root): `"home-manager-23.05.tar.gz, nixos-23.05, nixpkgs-23.05"`
- - channels(kacper): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
+Changelog: https://github.com/Noltari/aioairzone-cloud/releases/tag/0.3.2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/267277
+ pkgs/development/python-modules/aioairzone-cloud/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aioairzone-cloud/default.nix b/pkgs/development/python-modules/aioairzone-cloud/default.nix
+index 2325bf4ff0fc..586f74c89c7a 100644
+--- a/pkgs/development/python-modules/aioairzone-cloud/default.nix
++++ b/pkgs/development/python-modules/aioairzone-cloud/default.nix
+@@ -8,7 +8,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "aioairzone-cloud";
+-  version = "0.3.1";
++  version = "0.3.2";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "Noltari";
+     repo = "aioairzone-cloud";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-PWdyyzdPXDOfZgyLasT9TW+g+So2wOkcf9Fy77Oydl4=";
++    hash = "sha256-aaa2/E6QCeWtTc1c7n0z05Kn3gCCjuQVbdwCgMAYX1A=";
+   };
+ 
+   nativeBuildInputs = [

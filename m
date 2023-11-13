@@ -1,40 +1,48 @@
-From: "Sophie Tauchert" <sophie@999eagle.moe>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-mommy: 0.2.0 -> 0.3.1
-Date: Mon, 13 Nov 2023 07:46:32 +0000
-Message-ID: <267163.patch.3cc61163d125@nixpkgs.nixlore.dev>
-In-Reply-To: <267163@nixpkgs.nixlore.dev>
-References: <267163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.geopandas: 0.14.0 -> 0.14.1
+Date: Mon, 13 Nov 2023 07:47:35 +0000
+Message-ID: <267098.c1807615245@nixpkgs.nixlore.dev>
+In-Reply-To: <267098@nixpkgs.nixlore.dev>
+References: <267098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267163/commits/3cc61163d12598f07e15a1ba418bae14fda52ae1
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267098#issuecomment-1807615245
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-mommy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 267098` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/rust/cargo-mommy/default.nix b/pkgs/development/tools/rust/cargo-mommy/default.nix
-index 556446af316a..22bfe3ac1f20 100644
---- a/pkgs/development/tools/rust/cargo-mommy/default.nix
-+++ b/pkgs/development/tools/rust/cargo-mommy/default.nix
-@@ -2,14 +2,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-mommy";
--  version = "0.2.0";
-+  version = "0.3.1";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-/f6jHXwUJqAlqmVvvxfB4tvKkYwCmqI8GgPBHf5Qg1E=";
-+    hash = "sha256-2WR6xUYL/bLgZlI4ADbPAtdLq0y4MoVP8Loxdu/58Wc=";
-   };
- 
--  cargoSha256 = "sha256-hj6oRuTlCxGq5SosVBkVwrG0Sgv5iDz5naCXPueYFqM=";
-+  cargoHash = "sha256-iQt6eTCcpzhFnrDkUmT4x7JX+Z7fWdW5ovbB/9Ui7Sw=";
- 
-   meta = with lib; {
-     description = "Cargo wrapper that encourages you after running commands";
+  4 packages marked as broken and skipped:
+
+- python310Packages.bsuite
+- python310Packages.bsuite.dist
+- python311Packages.bsuite
+- python311Packages.bsuite.dist
+
+  4 packages failed to build:
+
+- python310Packages.plotnine
+- python310Packages.plotnine.dist
+- python311Packages.plotnine
+- python311Packages.plotnine.dist
+
+  16 packages built:
+
+- python310Packages.folium
+- python310Packages.folium.dist
+- python310Packages.geopandas
+- python310Packages.geopandas.dist
+- python310Packages.osmnx
+- python310Packages.osmnx.dist
+- python310Packages.wktutils
+- python310Packages.wktutils.dist
+- python311Packages.folium
+- python311Packages.folium.dist
+- python311Packages.geopandas
+- python311Packages.geopandas.dist
+- python311Packages.osmnx
+- python311Packages.osmnx.dist
+- python311Packages.wktutils
+- python311Packages.wktutils.dist

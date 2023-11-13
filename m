@@ -1,16 +1,16 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hping: fix cross
-Date: Mon, 13 Nov 2023 05:13:24 +0000
-Message-ID: <267143@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hping: fix cross
+Date: Mon, 13 Nov 2023 05:13:25 +0000
+Message-ID: <267143.patch.c9c6fc6fecf4@nixpkgs.nixlore.dev>
+In-Reply-To: <267143@nixpkgs.nixlore.dev>
+References: <267143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267143/commits/c9c6fc6fecf463a313ebfad915a69dcd54db8439
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-## Description of changes
 
 hping tries to run a compiled binary to detect endianness, and also
 runs the end-product of the build process with `-v` for some reason
@@ -21,30 +21,25 @@ This commit addresses both of these behaviors.
 Tested on:
 - [x] mips64el-linux-gnu (cross from x86_64-linux)
 - [x] aarch64-linux-gnu (cross from x86_64-linux)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267143
-base-commit: 419b6b2d5cf2ee247dbd90d02def42270d4dc95b
+ pkgs/tools/networking/hping/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/tools/networking/hping/default.nix b/pkgs/tools/networking/hping/default.nix
+index 33663a44d2a9..11a8cad05b9c 100644
+--- a/pkgs/tools/networking/hping/default.nix
++++ b/pkgs/tools/networking/hping/default.nix
+@@ -28,6 +28,13 @@ stdenv.mkDerivation rec {
+   '' + lib.optionalString stdenv.isLinux ''
+     sed -i -e 's|#include <net/bpf.h>|#include <pcap/bpf.h>|' \
+       libpcap_stuff.c script.c
++  '' + lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
++    substituteInPlace configure --replace 'BYTEORDER=`./byteorder -m`' BYTEORDER=${
++      {
++        littleEndian = "__LITTLE_ENDIAN_BITFIELD";
++        bigEndian = "__BIG_ENDIAN_BITFIELD";
++      }.${stdenv.hostPlatform.parsed.cpu.significantByte.name}}
++    substituteInPlace Makefile.in --replace './hping3 -v' ""
+   '';
+ 
+   configureFlags = [ (if withTcl then "TCLSH=${tcl}/bin/tclsh" else "--no-tcl") ];

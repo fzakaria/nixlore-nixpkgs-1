@@ -1,42 +1,26 @@
-From: "Jan Votava" <votava@deployment.cz>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] timoni: 0.15.0 -> 0.16.0
-Date: Mon, 13 Nov 2023 04:37:46 +0000
-Message-ID: <267142.patch.8916b60c80ea@nixpkgs.nixlore.dev>
-In-Reply-To: <267142@nixpkgs.nixlore.dev>
-References: <267142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freshBootstrapTools: Overlay the package set with the desired LLVM
+Date: Mon, 13 Nov 2023 04:42:36 +0000
+Message-ID: <267058.rc1390620173@nixpkgs.nixlore.dev>
+In-Reply-To: <267058.patch.985ff1cb889d@nixpkgs.nixlore.dev>
+References: <267058@nixpkgs.nixlore.dev> <267058.patch.985ff1cb889d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267142/commits/8916b60c80ea9f2f7b120725032231e74696654a
-X-GitHub-Login: janvotava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267058#discussion_r1390620173
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/timoni/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/stdenv/darwin/make-bootstrap-tools.nix b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
+> @@ -1,5 +1,8 @@
+>  { pkgspath ? ../../.., test-pkgspath ? pkgspath
+>  , localSystem ? { system = builtins.currentSystem; }
+> +# Specify the desired LLVM version in an overlay to avoid the use of
+> +# mismatching versions.
 
-diff --git a/pkgs/applications/networking/cluster/timoni/default.nix b/pkgs/applications/networking/cluster/timoni/default.nix
-index 8ea2defea91a..88cb57c81cc1 100644
---- a/pkgs/applications/networking/cluster/timoni/default.nix
-+++ b/pkgs/applications/networking/cluster/timoni/default.nix
-@@ -6,16 +6,16 @@
- 
- buildGo121Module rec {
-   pname = "timoni";
--  version = "0.15.0";
-+  version = "0.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "stefanprodan";
-     repo = "timoni";
-     rev = "v${version}";
--    hash = "sha256-kMqQiFicuKa0j/li9UmitEeSof0vLlgGR4AMtJksROs=";
-+    hash = "sha256-bOmyhApp/fgZjZK5oRxdrMR5Aa+DFln6BvlqCp36BL8=";
-   };
- 
--  vendorHash = "sha256-tAqmTl+5tScXOaYWEvMs2RPTdyLTAemQN1VqOQGe6lU=";
-+  vendorHash = "sha256-kmItii9/9QHMzK2ZwHDbUEku9vD6DnmH3QYbagFtiAw=";
- 
-   subPackages = [ "cmd/timoni" ];
-   nativeBuildInputs = [ installShellFiles ];
+Could you clarify here what is mismatched with what?
+
+As I understand it, prior to this PR, there was only one version of `llvmPackages` visible in this derivation.  It might not have been `llvmPackages_11`, but at least there was only one version.
+
+What is the source of the "11" constraint?

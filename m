@@ -1,46 +1,44 @@
-From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-node-exporter: 1.6.1 -> 1.7.0
-Date: Mon, 13 Nov 2023 03:53:17 +0000
-Message-ID: <267138.patch.6037e18ff042@nixpkgs.nixlore.dev>
-In-Reply-To: <267138@nixpkgs.nixlore.dev>
-References: <267138@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pyenv: 2.3.31 -> 2.3.32
+Date: Mon, 13 Nov 2023 03:59:17 +0000
+Message-ID: <267139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267138/commits/6037e18ff0426743bd23931678e585bbe65a02b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267139
 X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/prometheus/node_exporter/compare/v1.6.1...v1.7.0
-Changelog: https://github.com/prometheus/node_exporter/blob/v1.7.0/CHANGELOG.md
 Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
----
- pkgs/servers/monitoring/prometheus/node-exporter.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/prometheus/node-exporter.nix b/pkgs/servers/monitoring/prometheus/node-exporter.nix
-index 83e6d38c82d8..78d611cd3f92 100644
---- a/pkgs/servers/monitoring/prometheus/node-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/node-exporter.nix
-@@ -5,17 +5,17 @@
- 
- buildGoModule rec {
-   pname = "node_exporter";
--  version = "1.6.1";
-+  version = "1.7.0";
-   rev = "v${version}";
- 
-   src = fetchFromGitHub {
-     inherit rev;
-     owner = "prometheus";
-     repo = "node_exporter";
--    sha256 = "sha256-BCZLMSJP/63N+pZsK8er87Zem7IFGdkyruDs6UVDZSM=";
-+    sha256 = "sha256-+KY/YXEqT/40QzODOk8lKAo0zMcNuiMvj6ippbJE9ho=";
-   };
- 
--  vendorHash = "sha256-hn2cMKhLl5qsm4sZErs6PXTs8yajowxw9a9vtHe5cAk=";
-+  vendorHash = "sha256-HrlzDupZP9+GxB58Lg62tvku1Sl2zo2iV0KnBNwkM58=";
- 
-   # FIXME: tests fail due to read-only nix store
-   doCheck = false;
+## Description of changes
+Diff: https://github.com/pyenv/pyenv/compare/refs/tags/v2.3.31...v2.3.32
+Changelog: https://github.com/pyenv/pyenv/blob/refs/tags/v2.3.32/CHANGELOG.md
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267139
+base-commit: bcd19c5881747a4f24561fb7d58d0d068192d639

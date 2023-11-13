@@ -1,43 +1,79 @@
-From: "evanrichter" <evanrichter@users.noreply.github.com>
+From: "Evan Richter" <evanjrichter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gex: 0.6.3. -> 0.6.4
-Date: Mon, 13 Nov 2023 19:13:24 +0000
-Message-ID: <267275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gex: 0.6.3. -> 0.6.4
+Date: Mon, 13 Nov 2023 19:13:25 +0000
+Message-ID: <267275.patch.ad4c77e4fdfe@nixpkgs.nixlore.dev>
+In-Reply-To: <267275@nixpkgs.nixlore.dev>
+References: <267275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267275/commits/ad4c77e4fdfe7aa6c910b5f264a77a08cd3a6dd6
 X-GitHub-Login: evanrichter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[upstream release notes
-](https://github.com/Piturnah/gex/releases/tag/v0.6.4)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267275
-base-commit: b1c25de57b225245433fb95fd995cb7293ed6af6
+ .../version-management/gex/default.nix          | 17 ++++++++++++-----
+ pkgs/top-level/all-packages.nix                 |  4 +++-
+ 2 files changed, 15 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/version-management/gex/default.nix b/pkgs/applications/version-management/gex/default.nix
+index bb190a272b06..7d6af92b7e79 100644
+--- a/pkgs/applications/version-management/gex/default.nix
++++ b/pkgs/applications/version-management/gex/default.nix
+@@ -1,28 +1,35 @@
+ { lib
++, stdenv
+ , rustPlatform
+ , fetchFromGitHub
+ , pkg-config
+-, libgit2_1_6
++, libgit2
++, Security
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "gex";
+-  version = "0.6.3";
++  version = "0.6.4";
+ 
+   src = fetchFromGitHub {
+     owner = "Piturnah";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-ADVF+Kb0DDiR3dS43uzhefFFEg1O8IC22i5fmziEp6I=";
++    hash = "sha256-Xer7a3UtFIv3idchI7DfZ5u6qgDW/XFWi5ihtcREXqo=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+   buildInputs = [
+-    libgit2_1_6
++    libgit2
++  ] ++ lib.optionals stdenv.isDarwin [
++    Security
+   ];
+ 
+-  cargoHash = "sha256-XBBZ56jvBtYI5J/sSc4ckk/KXzCHNgM9A4jGolGKh2E=";
++  # force the libgit2-sys crate to use the system libgit2 library
++  LIBGIT2_NO_VENDOR = 1;
++
++  cargoHash = "sha256-HNz1wwn0eUhNR6ZLLPMse8LmAS4CzADx0ZR9gJgJQCg=";
+ 
+   meta = with lib; {
+     description = "Git Explorer: cross-platform git workflow improvement tool inspired by Magit";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 75a32b51704f..9fc16c7c5994 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2227,7 +2227,9 @@ with pkgs;
+ 
+   diff-so-fancy = callPackage ../applications/version-management/diff-so-fancy { };
+ 
+-  gex = callPackage ../applications/version-management/gex { };
++  gex = callPackage ../applications/version-management/gex {
++    inherit (darwin.apple_sdk.frameworks) Security;
++  };
+ 
+   gfold = callPackage ../applications/version-management/gfold {
+     inherit (darwin.apple_sdk.frameworks) Security;

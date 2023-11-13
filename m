@@ -1,68 +1,44 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] aws-sdk-cpp: add 'tests.cmake-find-package'
-Date: Mon, 13 Nov 2023 15:12:00 +0000
-Message-ID: <267232.patch.de9a34d3f1d0@nixpkgs.nixlore.dev>
-In-Reply-To: <267232@nixpkgs.nixlore.dev>
-References: <267232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.dvc-data: 2.20.0 -> 2.21.0
+Date: Mon, 13 Nov 2023 15:12:32 +0000
+Message-ID: <267233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267232/commits/de9a34d3f1d00d5b6416a09f8aefb73dcb3b5f9c
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267233
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tests for 'aws-sdk-cpp does not work with cmake's find_package() issue 70075'
----
- .../libraries/aws-sdk-cpp/default.nix         | 31 +++++++++++++++++++
- 1 file changed, 31 insertions(+)
+Diff: https://github.com/iterative/dvc-data/compare/refs/tags/2.20.0...2.21.0
 
-diff --git a/pkgs/development/libraries/aws-sdk-cpp/default.nix b/pkgs/development/libraries/aws-sdk-cpp/default.nix
-index 45e1597143a7..a22cd04b5efd 100644
---- a/pkgs/development/libraries/aws-sdk-cpp/default.nix
-+++ b/pkgs/development/libraries/aws-sdk-cpp/default.nix
-@@ -10,6 +10,7 @@
- , AudioToolbox
- , nix
- , arrow-cpp
-+, aws-sdk-cpp
- , # Allow building a limited set of APIs, e.g. ["s3" "ec2"].
-   apis ? ["*"]
- , # Whether to enable AWS' custom memory management.
-@@ -110,6 +111,36 @@ stdenv.mkDerivation rec {
-   passthru = {
-     tests = {
-       inherit nix arrow-cpp;
-+      cmake-find-package = stdenv.mkDerivation {
-+        pname = "aws-sdk-cpp-cmake-find-package-test";
-+        version = "0";
-+        dontUnpack = true;
-+        nativeBuildInputs = [ cmake ];
-+        buildInputs = [ aws-sdk-cpp ];
-+        buildCommand = ''
-+          cat > CMakeLists.txt <<'EOF'
-+          find_package(AWSSDK)
-+          EOF
-+
-+          # Intentionally not using 'cmakeConfigurePhase' to test that find_package works without it.
-+          mkdir build && cd build
-+          if output=$(cmake -Wno-dev .. 2>&1); then
-+            if grep -Fw -- "Found AWS" - <<< "$output"; then
-+              touch "$out"
-+            else
-+              echo "'Found AWS' not found in the cmake output!" >&2
-+              echo "The output was:" >&2
-+              echo "$output" >&2
-+              exit 1
-+            fi
-+          else
-+            echo -n "'cmake -Wno-dev ..'" >&2
-+            echo " returned a non-zero exit code." >&2
-+            echo "$output" >&2
-+            exit 1
-+          fi
-+        '';
-+      };
-     };
-   };
- 
+Changelog: https://github.com/iterative/dvc-data/releases/tag/2.21.0
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267233
+base-commit: 9cec5c807af15237c3cbf377268d3611424d5bd3

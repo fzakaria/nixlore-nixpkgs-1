@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/printing: Fix openFirewall option
-Date: Mon, 13 Nov 2023 10:15:18 +0000
-Message-ID: <266025.merged.1699870518@nixpkgs.nixlore.dev>
-In-Reply-To: <266025@nixpkgs.nixlore.dev>
-References: <266025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gimp: 2.10.34 -> 2.10.36
+Date: Mon, 13 Nov 2023 11:52:50 +0000
+Message-ID: <266010.c1808015870@nixpkgs.nixlore.dev>
+In-Reply-To: <266010@nixpkgs.nixlore.dev>
+References: <266010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266025
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266010#issuecomment-1808015870
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f38dbab82f4b0ba4f1448307d56248ab76d79f9.
+CI is stalled ?

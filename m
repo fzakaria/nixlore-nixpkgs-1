@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pytenable: disable tests which requires network access
-Date: Mon, 13 Nov 2023 13:33:40 +0000
-Message-ID: <267193.merged.1699882420@nixpkgs.nixlore.dev>
-In-Reply-To: <267193@nixpkgs.nixlore.dev>
-References: <267193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi-bin: 3.92.0 -> 3.93.0
+Date: Mon, 13 Nov 2023 13:33:51 +0000
+Message-ID: <267192.r1727328843@nixpkgs.nixlore.dev>
+In-Reply-To: <267192@nixpkgs.nixlore.dev>
+References: <267192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267192#pullrequestreview-1727328843
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67296a9cacbb76f5248d78fcfbb4f1ad415d2a77.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

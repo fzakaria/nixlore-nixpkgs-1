@@ -1,15 +1,32 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gimp: 2.10.34 -> 2.10.36
-Date: Mon, 13 Nov 2023 11:52:50 +0000
-Message-ID: <266010.c1808015870@nixpkgs.nixlore.dev>
-In-Reply-To: <266010@nixpkgs.nixlore.dev>
-References: <266010@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_dorion:_5.0.1_=E2=86=92_6.7.1;_dorion:_build_fr?= =?utf-8?q?om_source?=
+Date: Mon, 13 Nov 2023 12:53:35 +0000
+Message-ID: <265771.rc1391078533@nixpkgs.nixlore.dev>
+In-Reply-To: <265771.patch.2f51cb1f8f65@nixpkgs.nixlore.dev>
+References: <265771@nixpkgs.nixlore.dev> <265771.patch.2f51cb1f8f65@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266010#issuecomment-1808015870
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265771#discussion_r1391078533
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CI is stalled ?
+> diff --git a/pkgs/by-name/do/dorion/package.nix b/pkgs/by-name/do/dorion/package.nix
+> @@ -1,65 +1,190 @@
+> [...]
+> +        tauri.conf.json
+> 
+> -    runHook postInstall
+> +
+> +        substituteInPlace src/util/helpers.rs \
+> +          --replace '"shelter.js"' '"browser.js"'
+> +
+> +        (cd $cargoDepsCopy/tauri-utils-* && patch -p3 <${./tauri-env-resource-dir.patch})
+
+```suggestion
+    substituteInPlace src/util/helpers.rs \
+      --replace '"shelter.js"' '"browser.js"'
+
+    (cd $cargoDepsCopy/tauri-utils-* && patch -p3 <${./tauri-env-resource-dir.patch})
+```

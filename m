@@ -1,15 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.nose2: 0.13.0 -> 0.14.0
-Date: Mon, 13 Nov 2023 16:56:52 +0000
-Message-ID: <267137.merged.1699894612@nixpkgs.nixlore.dev>
-In-Reply-To: <267137@nixpkgs.nixlore.dev>
-References: <267137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtx: 2023.10.2 -> 2023.11.2
+Date: Mon, 13 Nov 2023 17:05:06 +0000
+Message-ID: <267206.r1727793875@nixpkgs.nixlore.dev>
+In-Reply-To: <267206@nixpkgs.nixlore.dev>
+References: <267206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267137
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267206#pullrequestreview-1727793875
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb142a6838c823a2cd8235e1d0dd3641e7dcfd63.
+Approved.
+
+linux works ok
+
+Reviewed-by: konradmalik <konradmalik@users.noreply.github.com>

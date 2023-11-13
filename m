@@ -1,22 +1,15 @@
-From: "giomf" <giomf@users.noreply.github.com>
+From: "Demine0" <Demine0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] numbat: add myself as maintainer
-Date: Mon, 13 Nov 2023 14:59:54 +0000
-Message-ID: <267218.r1727508280@nixpkgs.nixlore.dev>
-In-Reply-To: <267218@nixpkgs.nixlore.dev>
-References: <267218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kew: init at 1.5.2
+Date: Mon, 13 Nov 2023 15:00:11 +0000
+Message-ID: <267222.closed.1699887611@nixpkgs.nixlore.dev>
+In-Reply-To: <267222@nixpkgs.nixlore.dev>
+References: <267222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267218#pullrequestreview-1727508280
-X-GitHub-Login: giomf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267222
+X-GitHub-Login: Demine0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Hi,
-
-nice! I will add you if any review is needed :)
-Or does it add you as reviewer automagicly?
-
-Reviewed-by: giomf <giomf@users.noreply.github.com>
+Closed without merging.

@@ -1,27 +1,15 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: woodpecker-*: 1.0.5 -> 2.0.0
-Date: Mon, 13 Nov 2023 23:23:11 +0000
-Message-ID: <267320.rc1391806357@nixpkgs.nixlore.dev>
-In-Reply-To: <267320.rc1391787134@nixpkgs.nixlore.dev>
-References: <267320@nixpkgs.nixlore.dev> <267320.rc1391787134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thunderbird*: 115.4.1 -> 115.4.2
+Date: Mon, 13 Nov 2023 23:32:48 +0000
+Message-ID: <267283.merged.1699918368@nixpkgs.nixlore.dev>
+In-Reply-To: <267283@nixpkgs.nixlore.dev>
+References: <267283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267320#discussion_r1391806357
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267283
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/continuous-integration/woodpecker/frontend.nix b/pkgs/development/tools/continuous-integration/woodpecker/frontend.nix
-> @@ -29,7 +29,13 @@ mkYarnPackage {
-> [...]
-> -  ESBUILD_BINARY_PATH = lib.getExe esbuild_0_17_19;
-> +  ESBUILD_BINARY_PATH = lib.getExe esbuild_0_18_20;
-> +
-> +  postPatch = ''
-> +    substituteInPlace vite.config.ts \
-> +      --replace 'src/' '/build/web/deps/woodpecker-ci/src/' \
-> +      --replace 'node_modules/' '/build/web/node_modules/'
-> +  '';
-
-Doesnt seem to be.
+Merged into master as 459d7dc984615637fd80ee3e2f1ef2d6605b4708.

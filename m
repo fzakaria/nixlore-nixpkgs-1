@@ -1,39 +1,38 @@
-From: "Benno Bielmeier" <nix@bbenno.com>
+From: "Trundle" <Trundle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] whatsapp-chat-exporter: 0.9.1 -> 0.9.7
-Date: Mon, 13 Nov 2023 22:34:03 +0000
-Message-ID: <267318.patch.a5511cf11248@nixpkgs.nixlore.dev>
-In-Reply-To: <267318@nixpkgs.nixlore.dev>
-References: <267318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi: 3.90.1 -> 3.93.0
+Date: Mon, 13 Nov 2023 22:36:53 +0000
+Message-ID: <267316.c1809245454@nixpkgs.nixlore.dev>
+In-Reply-To: <267316@nixpkgs.nixlore.dev>
+References: <267316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267318/commits/a5511cf11248912afb7dd5440cc4393786bbf517
-X-GitHub-Login: bbenno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267316#issuecomment-1809245454
+X-GitHub-Login: Trundle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/whatsapp-chat-exporter/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 267316` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/whatsapp-chat-exporter/default.nix b/pkgs/tools/misc/whatsapp-chat-exporter/default.nix
-index e6d2f7af0b7b..9b2281d07a6f 100644
---- a/pkgs/tools/misc/whatsapp-chat-exporter/default.nix
-+++ b/pkgs/tools/misc/whatsapp-chat-exporter/default.nix
-@@ -5,14 +5,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "whatsapp-chat-exporter";
--  version = "0.9.1";
-+  version = "0.9.7";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "KnugiHK";
-     repo = "Whatsapp-Chat-Exporter";
-     rev = "refs/tags/${version}";
--    hash = "sha256-DvCYMfR9GgdP9rVpcoIR5nG9b4ToOBMG1a9OTvjfIiU=";
-+    hash = "sha256-ySKZM7zmPKb+AHAK7IDpn07qinwz0YY8btb4KWGfy7w=";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [
+  20 packages built:
+
+- pulumi
+- pulumiPackages.pulumi-language-go
+- pulumiPackages.pulumi-language-nodejs
+- pulumiPackages.pulumi-language-python
+- python310Packages.pulumi
+- python310Packages.pulumi-aws
+- python310Packages.pulumi-aws.dist
+- python310Packages.pulumi.dist
+- python311Packages.pulumi
+- python311Packages.pulumi-aws
+- python311Packages.pulumi-aws-native
+- python311Packages.pulumi-aws-native.dist
+- python311Packages.pulumi-aws.dist
+- python311Packages.pulumi-azure-native
+- python311Packages.pulumi-azure-native.dist
+- python311Packages.pulumi-command
+- python311Packages.pulumi-command.dist
+- python311Packages.pulumi-random
+- python311Packages.pulumi-random.dist
+- python311Packages.pulumi.dist

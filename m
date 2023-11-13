@@ -1,43 +1,23 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "veselyn" <veselyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zellij: 0.39.0 -> 0.39.1
-Date: Mon, 13 Nov 2023 08:32:47 +0000
-Message-ID: <267174.patch.2cb360ea5695@nixpkgs.nixlore.dev>
-In-Reply-To: <267174@nixpkgs.nixlore.dev>
-References: <267174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yabai: 6.0.0 -> 6.0.1
+Date: Mon, 13 Nov 2023 08:40:48 +0000
+Message-ID: <267108.c1807684151@nixpkgs.nixlore.dev>
+In-Reply-To: <267108@nixpkgs.nixlore.dev>
+References: <267108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267174/commits/2cb360ea56957971e9531642cd4c493b167e0ae5
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267108#issuecomment-1807684151
+X-GitHub-Login: veselyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- pkgs/tools/misc/zellij/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> aarch64? you changed x86 only.
+>
+> ```
+>   hash = "sha256-CXkGVoJcGSkooxe7eIhwaM6FkOI45NVw5jdLJAzgFBM=";
+> ```
+>
+> https://user-images.githubusercontent.com/1778670/282339701-7f45f2fb-7bef-4266-9339-0a2848497dc3.png
 
-diff --git a/pkgs/tools/misc/zellij/default.nix b/pkgs/tools/misc/zellij/default.nix
-index 6274dae69489..624fa1d15d5d 100644
---- a/pkgs/tools/misc/zellij/default.nix
-+++ b/pkgs/tools/misc/zellij/default.nix
-@@ -16,16 +16,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "zellij";
--  version = "0.39.0";
-+  version = "0.39.1";
- 
-   src = fetchFromGitHub {
-     owner = "zellij-org";
-     repo = "zellij";
-     rev = "v${version}";
--    hash = "sha256-ZKtYXUNuBwQtEHTaPlptiRncFWattkkcAGGzbKalJZE=";
-+    hash = "sha256-nT4P/ZlquJz48T8LCRQd5menL8vtGMBSUgZNJYx0Pn4=";
-   };
- 
--  cargoHash = "sha256-4XRCXQYJaYvnIfEK2b0VuLy/HIFrafLrK9BvZMnCKpY=";
-+  cargoHash = "sha256-jp3FS+sEvQY0DtVPCkJjAZlEc2bJOiA20+Pdt//yat4=";
- 
-   nativeBuildInputs = [
-     mandown
+Good catch!

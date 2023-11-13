@@ -1,15 +1,15 @@
-From: "IogaMaster" <IogaMaster@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sketchybar: 2.19.1 -> 2.19.2
-Date: Mon, 13 Nov 2023 04:46:25 +0000
-Message-ID: <267128.c1807471565@nixpkgs.nixlore.dev>
-In-Reply-To: <267128@nixpkgs.nixlore.dev>
-References: <267128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdal: unbreak
+Date: Mon, 13 Nov 2023 04:47:17 +0000
+Message-ID: <267117.merged.1699850837@nixpkgs.nixlore.dev>
+In-Reply-To: <267117@nixpkgs.nixlore.dev>
+References: <267117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267128#issuecomment-1807471565
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267117
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+Merged into master as 1582451dc5b8cd1ba5833dbbd8f4f69a90ef37e1.

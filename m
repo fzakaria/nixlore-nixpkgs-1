@@ -1,44 +1,39 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qtwebengine: replace targetPlatform with hostPlatform
-Date: Mon, 13 Nov 2023 20:22:49 +0000
-Message-ID: <267292@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qtwebengine: replace targetPlatform with hostPlatform
+Date: Mon, 13 Nov 2023 20:22:50 +0000
+Message-ID: <267292.patch.91ac57c627e3@nixpkgs.nixlore.dev>
+In-Reply-To: <267292@nixpkgs.nixlore.dev>
+References: <267292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267292/commits/91ac57c627e3e0f0e446d06d42bb9c9a9e09733e
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+stdenv.targetPlatform really shouldn't be used by software that
+doesn't generate or manipulate binaries.
 
-`stdenv.targetPlatform` really shouldn't be used by software that doesn't generate or manipulate binaries.
-
-I did a mass-replacement in https://github.com/NixOS/nixpkgs/pull/267229 and it affected eval for only two packages; one of them is qt6-qtwebengine, but it is affected only on Darwin.  So I am breaking this out into a separate PR.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+I did a mass-replacement in
+https://github.com/NixOS/nixpkgs/pull/267229 and it affected eval
+for only two packages; one of them is qt6-qtwebengine, but it is
+affected only on Darwin.  So I am breaking this out into a separate
+PR.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267292
-base-commit: 5c6e85ee472d37c904dd43f8f76b680602b9128f
+ pkgs/development/libraries/qt-6/modules/qtwebengine.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/qt-6/modules/qtwebengine.nix b/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
+index 8670fba6bb2a..ad3434051210 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
+@@ -196,7 +196,7 @@ qtModule {
+   ] ++ lib.optionals enableProprietaryCodecs [
+     "-DQT_FEATURE_webengine_proprietary_codecs=ON"
+   ] ++ lib.optionals stdenv.isDarwin [
+-    "-DCMAKE_OSX_DEPLOYMENT_TARGET=${stdenv.targetPlatform.darwinSdkVersion}"
++    "-DCMAKE_OSX_DEPLOYMENT_TARGET=${stdenv.hostPlatform.darwinSdkVersion}"
+   ];
+ 
+   propagatedBuildInputs = [

@@ -1,53 +1,59 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/3]_hol=5Flight:_2023-07-21_=E2=86=92_2023-11-03?=
-Date: Mon, 13 Nov 2023 05:21:33 +0000
-Message-ID: <267145.patch.007eef95d96c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/3]_ocamlPackages.camlp5:_8.00.05_=E2=86=92_8.02.1?=
+Date: Mon, 13 Nov 2023 05:21:34 +0000
+Message-ID: <267145.patch.19e5d5ea227d@nixpkgs.nixlore.dev>
 In-Reply-To: <267145@nixpkgs.nixlore.dev>
 References: <267145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267145/commits/007eef95d96c5494f6b867c9ddb806f969a19887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267145/commits/19e5d5ea227d04d9925f024b50f6c1e8c0e16789
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/logic/hol_light/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/development/tools/ocaml/camlp5/default.nix | 15 ++++-----------
+ 1 file changed, 4 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/applications/science/logic/hol_light/default.nix b/pkgs/applications/science/logic/hol_light/default.nix
-index 5f4bc89db397..813397ba01f9 100644
---- a/pkgs/applications/science/logic/hol_light/default.nix
-+++ b/pkgs/applications/science/logic/hol_light/default.nix
-@@ -12,10 +12,12 @@ let
-     ''
-       #!${runtimeShell}
-       cd $out/lib/hol_light
-+      export OCAMLPATH="''${OCAMLPATH-}''${OCAMLPATH:+:}${camlp5}/lib/ocaml/${ocaml.version}/site-lib/"
-       exec ${ocaml}/bin/ocaml \
-         -I \`${camlp5}/bin/camlp5 -where\` \
-         ${load_num} \
--        -I ${camlp-streams}/lib/ocaml/${ocaml.version}/site-lib/camlp-streams camlp_streams.cma
-+        -I ${findlib}/lib/ocaml/${ocaml.version}/site-lib/ \
-+        -I ${camlp-streams}/lib/ocaml/${ocaml.version}/site-lib/camlp-streams camlp_streams.cma \
-         -init make.ml
-     '';
- in
-@@ -25,13 +27,13 @@ lib.throwIf (lib.versionAtLeast ocaml.version "5.0")
+diff --git a/pkgs/development/tools/ocaml/camlp5/default.nix b/pkgs/development/tools/ocaml/camlp5/default.nix
+index 02355cb9846c..d0308f31f7ee 100644
+--- a/pkgs/development/tools/ocaml/camlp5/default.nix
++++ b/pkgs/development/tools/ocaml/camlp5/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchFromGitHub, ocaml, findlib, perl, makeWrapper
+-, rresult, bos, ocaml_pcre, re, camlp-streams
++, rresult, bos, re, camlp-streams
+ , legacy ? false
+ }:
  
- stdenv.mkDerivation {
-   pname = "hol_light";
--  version = "unstable-2023-07-21";
-+  version = "unstable-2023-11-03";
+@@ -10,26 +10,19 @@ else
+ let params =
+   if lib.versionAtLeast ocaml.version "4.12" && !legacy
+   then rec {
+-    version = "8.00.05";
++    version = "8.02.01";
  
-   src = fetchFromGitHub {
-     owner = "jrh13";
-     repo = "hol-light";
--    rev = "29b3e114f5c166584f4fbcfd1e1f9b13a25b7349";
--    hash = "sha256-Z5/4dCfLRwLMHBmth3xMdFW1M6NzUT/aPEEwSz1/S2E=";
-+    rev = "dcd765c6032f52a0c0bf21fce5da4794a823e880";
-+    hash = "sha256-k2RBNDo4tc3eobKB84Y2xr0UQJvef0hv6jyFCaDCQFM=";
-   };
+     src = fetchFromGitHub {
+       owner = "camlp5";
+       repo = "camlp5";
+       rev = version;
+-      hash = "sha256-Havr3RB6iUP7QzV+LUGwMHtGzmRdS5RqYsqJ0N5w6gE=";
++      hash = "sha256-qSA2559vqWLU+0ns7LPUGI2K5f8sfu+QQ0sCH8sR6To=";
+     };
  
-   patches = [
+     nativeBuildInputs = [ makeWrapper ocaml findlib perl ];
+-    buildInputs = [ bos ocaml_pcre re rresult ];
++    buildInputs = [ bos re rresult ];
+     propagatedBuildInputs = [ camlp-streams ];
+ 
+-    postFixup = ''
+-      for p in camlp5 camlp5o camlp5r camlp5sch mkcamlp5 ocpp5
+-      do
+-        wrapProgram $out/bin/$p \
+-        --suffix CAML_LD_LIBRARY_PATH : ${ocaml_pcre}/lib/ocaml/${ocaml.version}/site-lib/stublibs
+-      done
+-    '';
+   } else rec {
+     version = "7.14";
+     src = fetchFromGitHub {

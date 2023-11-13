@@ -1,36 +1,42 @@
-From: "Philipp Schuster" <phip1611@gmail.com>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lib: use ansi module in trivial.warn
-Date: Mon, 13 Nov 2023 10:39:40 +0000
-Message-ID: <267189.patch.b0b4ebed9f3b@nixpkgs.nixlore.dev>
-In-Reply-To: <267189@nixpkgs.nixlore.dev>
-References: <267189@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fscan: 1.8.2 -> 1.8.3
+Date: Mon, 13 Nov 2023 10:42:52 +0000
+Message-ID: <267190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267189/commits/b0b4ebed9f3baafcca6ff0b30bd9fde3a24b32db
-X-GitHub-Login: phip1611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267190
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/trivial.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/shadow1ng/fscan/compare/1.8.2...1.8.3
 
-diff --git a/lib/trivial.nix b/lib/trivial.nix
-index 2364002668a9..be36a81c08be 100644
---- a/lib/trivial.nix
-+++ b/lib/trivial.nix
-@@ -790,11 +790,11 @@ in
-       # `builtins.warn` requires a string message, so we enforce that in our implementation, so that callers aren't accidentally incompatible with newer Nix versions.
-       assert isString msg;
-       if mustAbort then
--        builtins.trace "[1;31mevaluation warning:[0m ${msg}" (
-+        builtins.trace "${lib.ansi.stylizeError "evaluation warning:"} ${msg}" (
-           abort "NIX_ABORT_ON_WARN=true; warnings are treated as unrecoverable errors."
-         )
-       else
--        builtins.trace "[1;35mevaluation warning:[0m ${msg}" v
-+        builtins.trace "${lib.ansi.stylizeError "evaluation warning:"} ${msg}" v
-     );
- 
-   /**
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267190
+base-commit: 115ddb0662ddffc011c6eb1bd86046fef2086300

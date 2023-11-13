@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove jfrankenau
-Date: Mon, 13 Nov 2023 19:32:54 +0000
-Message-ID: <267114.r1728106512@nixpkgs.nixlore.dev>
-In-Reply-To: <267114@nixpkgs.nixlore.dev>
-References: <267114@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_lunarml:_0.0.20230924_=E2=86=92_0.0.20231113?=
+Date: Mon, 13 Nov 2023 19:35:18 +0000
+Message-ID: <267273.c1808898386@nixpkgs.nixlore.dev>
+In-Reply-To: <267273@nixpkgs.nixlore.dev>
+References: <267273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267114#pullrequestreview-1728106512
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267273#issuecomment-1808898386
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Shouldn't the hash change as well?

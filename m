@@ -1,15 +1,32 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "freddydumont" <freddydumont@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/forgejo: changelog and migration instructions
-Date: Mon, 13 Nov 2023 17:08:18 +0000
-Message-ID: <267248.c1808603609@nixpkgs.nixlore.dev>
-In-Reply-To: <267248@nixpkgs.nixlore.dev>
-References: <267248@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_gdtoolkit_3.3.1_=E2=86=92_4.1.0?=
+Date: Mon, 13 Nov 2023 17:09:19 +0000
+Message-ID: <267249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267248#issuecomment-1808603609
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267249
+X-GitHub-Login: freddydumont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @schmittlauch as per https://github.com/NixOS/nixpkgs/pull/248310#issuecomment-1741817292
+- Package name: gdtoolkit
+- Latest released version: 4.1.0
+
+- Current version on the unstable channel: 3.3.1
+- Current version on the stable/release channel: 3.3.1
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@shiryel
+@hesiod
+
+It's a bit of an odd situation because both Godot 3 and 4 are in use, so maybe this one should be renamed to gdtoolkit3 or the opposite for the time being. Haven't had any success yet trying to override the package on my own.
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/267249

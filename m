@@ -1,15 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: protonvpn-cli: An unknown error has occured. Please ensure that you have internet connectivity.
-Date: Sun, 12 Nov 2023 23:46:21 +0000
-Message-ID: <264110.c1807284950@nixpkgs.nixlore.dev>
-In-Reply-To: <264110@nixpkgs.nixlore.dev>
-References: <264110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-c-event-stream: 0.3.1 -> 0.3.2
+Date: Mon, 13 Nov 2023 18:12:58 +0000
+Message-ID: <264120.c1808735917@nixpkgs.nixlore.dev>
+In-Reply-To: <264120@nixpkgs.nixlore.dev>
+References: <264120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264110#issuecomment-1807284950
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264120#issuecomment-1808735917
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ProtonVPN sometimes breaks/gets fixed out of the blue, so it is not surprising.
+https://github.com/NixOS/nixpkgs/pull/267232

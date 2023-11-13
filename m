@@ -1,19 +1,17 @@
-From: "qjoly" <qjoly@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kaniko: 1.17.0 -> 1.18.0
-Date: Mon, 13 Nov 2023 20:00:55 +0000
-Message-ID: <267243.r1728165738@nixpkgs.nixlore.dev>
-In-Reply-To: <267243@nixpkgs.nixlore.dev>
-References: <267243@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: add explanatory code comment
+Date: Mon, 13 Nov 2023 20:02:12 +0000
+Message-ID: <267285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267243#pullrequestreview-1728165738
-X-GitHub-Login: qjoly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267285
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@basvandijk
 
-Diff LGTM
-
-Reviewed-by: qjoly <qjoly@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267285
+base-commit: 8301203f6f6ac00fdc6d95c161a116956e1f1fc1

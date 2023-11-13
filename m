@@ -1,15 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-comp: unstable-2023-10-04 -> unstable-2023-11-13
-Date: Mon, 13 Nov 2023 20:22:55 +0000
-Message-ID: <266539.merged.1699906975@nixpkgs.nixlore.dev>
-In-Reply-To: <266539@nixpkgs.nixlore.dev>
-References: <266539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mujoco: 2.3.7 -> 3.0.1, add Python bindings
+Date: Mon, 13 Nov 2023 20:29:49 +0000
+Message-ID: <266099.rc1391669472@nixpkgs.nixlore.dev>
+In-Reply-To: <266099.rc1390510843@nixpkgs.nixlore.dev>
+References: <266099@nixpkgs.nixlore.dev> <266099.rc1390510843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266539
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266099#discussion_r1391669472
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c6e85ee472d37c904dd43f8f76b680602b9128f.
+> diff --git a/pkgs/applications/science/robotics/mujoco/default.nix b/pkgs/applications/science/robotics/mujoco/default.nix
+> @@ -1,122 +1,184 @@
+> [...]
+> +    ln -s ${pin.lodepng} build/_deps/lodepng-src
+> +    ln -s ${pin.qhull} build/_deps/qhull-src
+> +    ln -s ${pin.tinyobjloader} build/_deps/tinyobjloader-src
+> +    ln -s ${pin.tinyxml2} build/_deps/tinyxml2-src
+> +    ln -s ${pin.marchingcubecpp} build/_deps/marchingcubecpp-src
+>    '';
+>  
+> +  passthru.pin = { inherit (pin) lodepng eigen3 abseil-cpp; };
+
+ok fair enough

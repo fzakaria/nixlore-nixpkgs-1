@@ -1,44 +1,45 @@
-From: "shanesveller" <shanesveller@users.noreply.github.com>
+From: "Shane Sveller" <shanesveller@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jujutsu: 0.10.0 -> 0.11.0
-Date: Mon, 13 Nov 2023 20:29:23 +0000
-Message-ID: <267295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jujutsu: 0.10.0 -> 0.11.0
+Date: Mon, 13 Nov 2023 20:29:24 +0000
+Message-ID: <267295.patch.048e899e0ad4@nixpkgs.nixlore.dev>
+In-Reply-To: <267295@nixpkgs.nixlore.dev>
+References: <267295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267295/commits/048e899e0ad4583c2ca4c06db09083b6529e1701
 X-GitHub-Login: shanesveller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Diff: https://github.com/martinvonz/jj/compare/v0.10.0...v0.11.0
 
 Changelog: https://github.com/martinvonz/jj/blob/2f6cce1e4f349a54f5a9242da8dfb354a41ca26b/CHANGELOG.md#0110---2023-11-01
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267295
-base-commit: 5c6e85ee472d37c904dd43f8f76b680602b9128f
+ pkgs/applications/version-management/jujutsu/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/version-management/jujutsu/default.nix b/pkgs/applications/version-management/jujutsu/default.nix
+index c86cd6e6b303..a4e68c190ae1 100644
+--- a/pkgs/applications/version-management/jujutsu/default.nix
++++ b/pkgs/applications/version-management/jujutsu/default.nix
+@@ -20,16 +20,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "jujutsu";
+-  version = "0.10.0";
++  version = "0.11.0";
+ 
+   src = fetchFromGitHub {
+     owner = "martinvonz";
+     repo = "jj";
+     rev = "v${version}";
+-    hash = "sha256-LJW4Px3K5cz6RJ4sUbwUXsp2+rzEW5wowi+DALHajYA=";
++    hash = "sha256-yEW7+0MnJlW0WeZ6UItaCDrihPLA52mLcu15tJwZx9w=";
+   };
+ 
+-  cargoHash = "sha256-fs1cWhBFp2u3HiEx/mMnbwvgwKo97KmftA/sr4dGsiM=";
++  cargoHash = "sha256-xA9SDq1Kc0u8qFEPFFCic9uwE2Y/BXJzUHBCs1Czxtw=";
+ 
+   cargoBuildFlags = [ "--bin" "jj" ]; # don't install the fake editors
+   useNextest = true; # nextest is the upstream integration framework

@@ -1,45 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] nuclei: 3.0.2 -> 3.0.3
-Date: Mon, 13 Nov 2023 19:26:33 +0000
-Message-ID: <267276.patch.aea11e744907@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] cnspec: 9.5.0 -> 9.5.1
+Date: Mon, 13 Nov 2023 19:26:34 +0000
+Message-ID: <267276.patch.e458ccdf40a9@nixpkgs.nixlore.dev>
 In-Reply-To: <267276@nixpkgs.nixlore.dev>
 References: <267276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267276/commits/aea11e744907be01d76cc25f7206cb7c8b9a5c3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267276/commits/e458ccdf40a9ae6774422d74a37a894f758910d2
 X-GitHub-Login: zilti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/projectdiscovery/nuclei/compare/refs/tags/v3.0.2...v3.0.3
+Diff: https://github.com/mondoohq/cnspec/compare/refs/tags/v9.5.0...v9.5.1
 
-Changelog: https://github.com/projectdiscovery/nuclei/releases/tag/v3.0.3
+Changelog: https://github.com/mondoohq/cnspec/releases/tag/v9.5.1
 ---
- pkgs/tools/security/nuclei/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/security/cnspec/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/nuclei/default.nix b/pkgs/tools/security/nuclei/default.nix
-index 78b564263c78..8cba4e1e3634 100644
---- a/pkgs/tools/security/nuclei/default.nix
-+++ b/pkgs/tools/security/nuclei/default.nix
-@@ -5,16 +5,16 @@
+diff --git a/pkgs/tools/security/cnspec/default.nix b/pkgs/tools/security/cnspec/default.nix
+index 0f4c544f8f48..4e0782c752de 100644
+--- a/pkgs/tools/security/cnspec/default.nix
++++ b/pkgs/tools/security/cnspec/default.nix
+@@ -5,13 +5,13 @@
  
  buildGoModule rec {
-   pname = "nuclei";
--  version = "3.0.2";
-+  version = "3.0.3";
+   pname = "cnspec";
+-  version = "9.5.0";
++  version = "9.5.1";
  
    src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = pname;
+     owner = "mondoohq";
+     repo = "cnspec";
      rev = "refs/tags/v${version}";
--    hash = "sha256-vttAIkQzZKkqKer/rnX9irNev3i7y8kfTqO4LH1xANo=";
-+    hash = "sha256-yqpSkKebhX3kszL4mSbKUd9JR7rJizLdrk7tHlh6zlc=";
+-    hash = "sha256-XDsZyDTULetUnV0zFn6ZhP/2MJN0gs/HlvWmdeTa0NU=";
++    hash = "sha256-nQ6Dd87ZkA+DPUtLnL83+jGcBNOoO6jmqtQXoynMS+8=";
    };
  
--  vendorHash = "sha256-cEp/bMOWoAfpFoi9zVcSoYyPwL9hVnoOzRzCPacrSiM=";
-+  vendorHash = "sha256-pekirk3nYXDLzoy4iBJblYvN9fkViyMUsRFC0Dx1r9M=";
- 
-   subPackages = [
-     "cmd/nuclei/"
+   proxyVendor = true;

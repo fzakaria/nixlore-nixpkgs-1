@@ -1,21 +1,17 @@
-From: "msfjarvis" <msfjarvis@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] scrcpy: 2.1.1 -> 2.2
-Date: Mon, 13 Nov 2023 09:46:32 +0000
-Message-ID: <267175.r1726903498@nixpkgs.nixlore.dev>
-In-Reply-To: <267175@nixpkgs.nixlore.dev>
-References: <267175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdal: unbreak
+Date: Mon, 13 Nov 2023 09:49:47 +0000
+Message-ID: <267117.c1807804178@nixpkgs.nixlore.dev>
+In-Reply-To: <267117@nixpkgs.nixlore.dev>
+References: <267117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267175#pullrequestreview-1726903498
-X-GitHub-Login: msfjarvis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267117#issuecomment-1807804178
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> It was there last i checked. There has been discussions lately about hosting costs for build logs. I'm not aware of all steps implemented, but pruning might be one of them. No longer is the raw s3 bucket endpoint used on hydra, but a CDN endpoint instead
 
-LGTM.
-
-For future PRs, it is recommended to include a link to the changelog or diff in the PR description (such as this https://github.com/Genymobile/scrcpy/releases/tag/v2.2) so it's easier for reviewers to identify if there are any breaking changes to be aware of.
-
-Reviewed-by: msfjarvis <msfjarvis@users.noreply.github.com>
+Thanks.

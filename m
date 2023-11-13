@@ -1,102 +1,15 @@
-From: "toastal" <561087+toastal@users.noreply.github.com>
+From: "zilti" <zilti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_077/100]_ocamlPackages.eio:_0.12_=E2=86=92_0.13_(#265029?= =?utf-8?q?)?=
-Date: Mon, 13 Nov 2023 19:26:18 +0000
-Message-ID: <267276.patch.f60921aeede3@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] Merge pull request #265190 from ereslibre/bump-wasmtime
+Date: Mon, 13 Nov 2023 19:26:19 +0000
+Message-ID: <267276.patch.452b6c244d99@nixpkgs.nixlore.dev>
 In-Reply-To: <267276@nixpkgs.nixlore.dev>
 References: <267276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267276/commits/f60921aeede3ea43ea9c2cecf818934f1c6abbb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267276/commits/452b6c244d9958cbc4a8170bd45ce9fe9701b454
 X-GitHub-Login: zilti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But hold onto 0.12 for OCaml 5.0
-https://github.com/ocaml-multicore/eio/releases/tag/v0.13
----
- .../development/ocaml-modules/eio/default.nix | 22 ++++++++++++++-----
- pkgs/development/ocaml-modules/eio/linux.nix  |  1 -
- pkgs/development/ocaml-modules/eio/main.nix   |  1 -
- pkgs/development/ocaml-modules/eio/posix.nix  |  1 -
- 4 files changed, 17 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/development/ocaml-modules/eio/default.nix b/pkgs/development/ocaml-modules/eio/default.nix
-index 1f9e18e887e0..005364039e02 100644
---- a/pkgs/development/ocaml-modules/eio/default.nix
-+++ b/pkgs/development/ocaml-modules/eio/default.nix
-@@ -1,4 +1,6 @@
- { lib
-+, ocaml
-+, version ? if lib.versionAtLeast ocaml.version "5.1" then "0.13" else "0.12"
- , buildDunePackage
- , bigstringaf
- , cstruct
-@@ -16,16 +18,26 @@
- , mdx
- }:
- 
-+let
-+  param = {
-+    "0.12" = {
-+      minimalOCamlVersion = "5.0";
-+      hash = "sha256-2EhHzoX/t4ZBSWrSS+PGq1zCxohc7a1q4lfsrFnZJqA=";
-+    };
-+    "0.13" = {
-+      minimalOCamlVersion = "5.1";
-+      hash = "sha256-glN+4cWxgp/eggdhSk459WC9WCMyhBKQ7V73ZpHzr3A=";
-+    };
-+  }."${version}";
-+in
- buildDunePackage rec {
-   pname = "eio";
--  version = "0.12";
--
--  minimalOCamlVersion = "5.0";
--  duneVersion = "3";
-+  inherit version;
-+  inherit (param) minimalOCamlVersion;
- 
-   src = fetchurl {
-     url = "https://github.com/ocaml-multicore/${pname}/releases/download/v${version}/${pname}-${version}.tbz";
--    sha256 = "2EhHzoX/t4ZBSWrSS+PGq1zCxohc7a1q4lfsrFnZJqA=";
-+    inherit (param) hash;
-   };
- 
-   propagatedBuildInputs = [
-diff --git a/pkgs/development/ocaml-modules/eio/linux.nix b/pkgs/development/ocaml-modules/eio/linux.nix
-index 62f9800790b5..b376f709794a 100644
---- a/pkgs/development/ocaml-modules/eio/linux.nix
-+++ b/pkgs/development/ocaml-modules/eio/linux.nix
-@@ -10,7 +10,6 @@ buildDunePackage {
-   inherit (eio) meta src version;
- 
-   minimalOCamlVersion = "5.0";
--  duneVersion = "3";
- 
-   dontStrip = true;
- 
-diff --git a/pkgs/development/ocaml-modules/eio/main.nix b/pkgs/development/ocaml-modules/eio/main.nix
-index def30f2a0597..410e53551275 100644
---- a/pkgs/development/ocaml-modules/eio/main.nix
-+++ b/pkgs/development/ocaml-modules/eio/main.nix
-@@ -11,7 +11,6 @@ buildDunePackage {
-   inherit (eio) meta src version;
- 
-   minimalOCamlVersion = "5.0";
--  duneVersion = "3";
- 
-   dontStrip = true;
- 
-diff --git a/pkgs/development/ocaml-modules/eio/posix.nix b/pkgs/development/ocaml-modules/eio/posix.nix
-index 6c3042e65fae..e8dc4072bab1 100644
---- a/pkgs/development/ocaml-modules/eio/posix.nix
-+++ b/pkgs/development/ocaml-modules/eio/posix.nix
-@@ -11,7 +11,6 @@ buildDunePackage {
-   inherit (eio) meta src version;
- 
-   minimalOCamlVersion = "5.0";
--  duneVersion = "3";
- 
-   dontStrip = true;
- 
+[nixlore: commit 452b6c244d9958cbc4a8170bd45ce9fe9701b454 is a merge and has no patch of its own.]

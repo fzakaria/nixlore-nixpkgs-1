@@ -1,43 +1,41 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hydra_unstable: 2023-08-23 -> 2023-10-20
-Date: Mon, 13 Nov 2023 21:25:11 +0000
-Message-ID: <267303@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hydra_unstable: 2023-08-23 -> 2023-10-20
+Date: Mon, 13 Nov 2023 21:25:12 +0000
+Message-ID: <267303.patch.3b49ba73bc42@nixpkgs.nixlore.dev>
+In-Reply-To: <267303@nixpkgs.nixlore.dev>
+References: <267303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267303/commits/3b49ba73bc422ce29d564944382fe03428d7a27c
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Diff: https://github.com/NixOS/hydra/compare/00d30874da759eb0f44f446415b2469920ff41b5..6a5fb9efaea35ca29836371307f5083576f421ab
-
-<s>Only functional change is supporting new versions of C::P::Argon2.</s>
-
-Actually no, the length of displayed commit hashes also has changed.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Only functional change is supporting new versions of C::P::Argon2.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267303
-base-commit: f524257148bab1be874c678a34083269e888d5d2
+ pkgs/development/tools/misc/hydra/unstable.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/hydra/unstable.nix b/pkgs/development/tools/misc/hydra/unstable.nix
+index 410bad35251e..02774ac41058 100644
+--- a/pkgs/development/tools/misc/hydra/unstable.nix
++++ b/pkgs/development/tools/misc/hydra/unstable.nix
+@@ -123,13 +123,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "hydra";
+-  version = "2023-08-23";
++  version = "2023-10-20";
+ 
+   src = fetchFromGitHub {
+     owner = "NixOS";
+     repo = "hydra";
+-    rev = "00d30874da759eb0f44f446415b2469920ff41b5";
+-    sha256 = "sha256-e+68WCN1e1h2rf1pmwNNukTt5EBtF9KQNXhqJtoyJzo=";
++    rev = "33f8a36736ea52d0cc31b947dc7e500134866a92";
++    hash = "sha256-ovt2GZQ4Ia+q6D0XboBNIdXrzy1rWC52UYzxmcMlgYk=";
+   };
+ 
+   buildInputs = [

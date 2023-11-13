@@ -1,22 +1,19 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/postgresql: deprecate ensurePermissions, fix ensureUsers for postgresql15
-Date: Mon, 13 Nov 2023 15:03:58 +0000
-Message-ID: <266270.c1808334677@nixpkgs.nixlore.dev>
-In-Reply-To: <266270@nixpkgs.nixlore.dev>
-References: <266270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] listenbrainz-mpd: 2.2.0 -> 2.3.1
+Date: Mon, 13 Nov 2023 15:09:28 +0000
+Message-ID: <266315.r1727531164@nixpkgs.nixlore.dev>
+In-Reply-To: <266315@nixpkgs.nixlore.dev>
+References: <266315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266270#issuecomment-1808334677
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266315#pullrequestreview-1727531164
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> _matrix-sliding-sync_: @emilylange @yayayayaka
+Approved.
 
-LGTM
+LGTM, thanks.
 
----
-
-`forgejo` has a temp-work-around as of #262741, which is still present in here.
-Just wanted to note that. Not blocking, as it doesn't conflict (just redundant). I can clean it up in another PR.
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

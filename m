@@ -1,20 +1,21 @@
-From: "EBADBEEF" <EBADBEEF@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zxtune: init at r5054
-Date: Sun, 12 Nov 2023 23:15:45 +0000
-Message-ID: <265519.c1807276420@nixpkgs.nixlore.dev>
-In-Reply-To: <265519@nixpkgs.nixlore.dev>
-References: <265519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qt6: use makeScopeWithSplicing
+Date: Mon, 13 Nov 2023 04:44:31 +0000
+Message-ID: <265524.c1807470348@nixpkgs.nixlore.dev>
+In-Reply-To: <265524@nixpkgs.nixlore.dev>
+References: <265524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265519#issuecomment-1807276420
-X-GitHub-Login: EBADBEEF
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265524#issuecomment-1807470348
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Result of `nixpkgs-review pr 265519` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-> 
-> 1 package built:
-> I'm assuming you tested the off-by-default file/audio backends.
+> master is in staging https://github.com/NixOS/nixpkgs/actions/workflows/periodic-merge-6h.yml
 
-Uh oh. You caught me! It doesn't build with SDL2 enabled.
+Yeah but since I'm stuck on staging every rebase is a mass-rebuild.  So I don't rebase often.
+
+Once staging (and the commits on staging that I currently need) merges back to master I can resume my usual rebase-every-few-days.
+
+We've been in "staging will merge back to master in the next day or two" for like a week now.  The merge always seems to be a day or two away, so I just keep waiting for it.

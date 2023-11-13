@@ -1,43 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python311Packages.voluptuous: 0.14.0 -> 0.14.1
+Subject: [PATCH 1/1] python311Packages.sqlmap: 1.7.10 -> 1.7.11
 Date: Mon, 13 Nov 2023 07:50:06 +0000
-Message-ID: <267164.patch.961c5f8499a8@nixpkgs.nixlore.dev>
-In-Reply-To: <267164@nixpkgs.nixlore.dev>
-References: <267164@nixpkgs.nixlore.dev>
+Message-ID: <267165.patch.4dc51ec21050@nixpkgs.nixlore.dev>
+In-Reply-To: <267165@nixpkgs.nixlore.dev>
+References: <267165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267164/commits/961c5f8499a8815d0db97d6b6bf4329a4d1fb623
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267165/commits/4dc51ec2105043ccd155ef41f67e25ba020984af
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/alecthomas/voluptuous/compare/refs/tags/0.14.0...0.14.1
-
-Changelog: https://github.com/alecthomas/voluptuous/blob/0.14.1/CHANGELOG.md
 ---
- pkgs/development/python-modules/voluptuous/default.nix | 4 ++--
+ pkgs/development/python-modules/sqlmap/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/voluptuous/default.nix b/pkgs/development/python-modules/voluptuous/default.nix
-index 2bae89092530..d82008e8e542 100644
---- a/pkgs/development/python-modules/voluptuous/default.nix
-+++ b/pkgs/development/python-modules/voluptuous/default.nix
-@@ -7,7 +7,7 @@
+diff --git a/pkgs/development/python-modules/sqlmap/default.nix b/pkgs/development/python-modules/sqlmap/default.nix
+index 8a09309d53a3..936d904c6523 100644
+--- a/pkgs/development/python-modules/sqlmap/default.nix
++++ b/pkgs/development/python-modules/sqlmap/default.nix
+@@ -8,14 +8,14 @@
  
  buildPythonPackage rec {
-   pname = "voluptuous";
--  version = "0.14.0";
-+  version = "0.14.1";
+   pname = "sqlmap";
+-  version = "1.7.10";
++  version = "1.7.11";
    format = "setuptools";
  
    disabled = pythonOlder "3.7";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     owner = "alecthomas";
-     repo = "voluptuous";
-     rev = "refs/tags/${version}";
--    hash = "sha256-xUVKh9IqOIiZNrGSG87KDQffcBDRMTb1hyfC1OvKK0c=";
-+    hash = "sha256-7KXuypcKoqZboHTzoNKK5sYUR57wWGJu6y9zkLecep0=";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-7b9NZQeKb6dDllAgGOEdIYNUYKgF74VlMt2NKCIV+KQ=";
++    hash = "sha256-gjObtmEvvyCnqd+bLdirzW18/AarmvhF6ItvqJ2Qmuo=";
    };
  
-   nativeCheckInputs = [
+   postPatch = ''

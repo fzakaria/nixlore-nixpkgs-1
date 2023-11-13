@@ -1,16 +1,17 @@
-From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
+From: "Dmitry Ivankov" <boltzmannrain@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.pthread: mark as broken on darwin
-Date: Mon, 13 Nov 2023 20:09:35 +0000
-Message-ID: <267288@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.pthread: mark as broken on darwin
+Date: Mon, 13 Nov 2023 20:09:36 +0000
+Message-ID: <267288.patch.c388aff461ea@nixpkgs.nixlore.dev>
+In-Reply-To: <267288@nixpkgs.nixlore.dev>
+References: <267288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267288/commits/c388aff461ead6174fb2b1f2888e0ee0b5c38cda
 X-GitHub-Login: boltzmannrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 ```
 Preprocessing library for pthread-0.2.1..
 compiling dist/build/System/Posix/Thread_hsc_make.c failed (exit code 1)
@@ -30,35 +31,27 @@ Thread.hsc:59:5: error: operand of type 'double' cannot be cast to a pointer typ
                              ^~~
 2 errors generated.
 ```
-Fails on `double` -> `pthread_t` in generated C code. Maybe there's some CFLAG that can make it work but not exactly clear if that'd be a safe choice without closer knowledge of the cast intent.
+
+Fails on `double` -> `pthread_t` in generated C code. Maybe there's some
+CFLAG that can make it work but not exactly clear if that'd be a safe
+choice without closer knowledge of the cast intent.
 
 Let's mark package as broken on darwin for now.
 
 ZHF: #265948
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [X] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267288
-base-commit: 8301203f6f6ac00fdc6d95c161a116956e1f1fc1
+ pkgs/development/haskell-modules/hackage-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 005dfd53a42e..e2b869e19ebd 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -243216,6 +243216,7 @@ self: {
+        testToolDepends = [ hspec-discover ];
+        description = "Bindings for the pthread library";
+        license = lib.licenses.bsd3;
++       badPlatforms = lib.platforms.darwin;
+      }) {};
+ 
+   "ptr" = callPackage

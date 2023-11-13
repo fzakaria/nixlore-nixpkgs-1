@@ -1,17 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-23.05] Firefox 120.0b9 and buildMozillaMach include path hack for dbus-1
-Date: Mon, 13 Nov 2023 17:47:29 +0000
-Message-ID: <266750.c1808671425@nixpkgs.nixlore.dev>
-In-Reply-To: <266750@nixpkgs.nixlore.dev>
-References: <266750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] node-gyp: add missing libtool dependency on Darwin
+Date: Mon, 13 Nov 2023 18:00:08 +0000
+Message-ID: <266893.c1808717807@nixpkgs.nixlore.dev>
+In-Reply-To: <266893@nixpkgs.nixlore.dev>
+References: <266893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266750#issuecomment-1808671425
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266893#issuecomment-1808717807
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Commit message of the second commit is still off. Should say rust 1.70, not 1.72. Will fix once the CI has passed.
+> I'd rather this be fixed at the buildNpmPackage level with just adding `python3` and `darwin.cctools` by default in `nativeBuildInputs` for `buildNpmPackage` derivations
 
-Aaaaaaaaaaaaand I forgot to push this change before merging. Sorry.
+Would you be interested in contributing this part or would you rather I made a separate PR to do this? (because I've vaguely wanted it for a while and I really think at this point it would be a good idea if nothing else to just avoid confusion)
+
+Thank you for bringing this problem up!

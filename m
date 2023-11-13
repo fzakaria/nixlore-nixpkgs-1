@@ -1,32 +1,33 @@
-From: "IogaMaster" <iogamastercode@gmail.com>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] guile: enable jit on aarch64-darwin
-Date: Mon, 13 Nov 2023 19:26:22 +0000
-Message-ID: <267276.patch.b4829c8372fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] talosctl: pin golang
+Date: Mon, 13 Nov 2023 19:26:23 +0000
+Message-ID: <267276.patch.4396643abec3@nixpkgs.nixlore.dev>
 In-Reply-To: <267276@nixpkgs.nixlore.dev>
 References: <267276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267276/commits/b4829c8372fc4d417dce6537fa0f419df5ae02b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267276/commits/4396643abec38492b53973b5601edd5c6d3e45c9
 X-GitHub-Login: zilti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/guile/3.0.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/interpreters/guile/3.0.nix b/pkgs/development/interpreters/guile/3.0.nix
-index 818377912808..2fe786271a78 100644
---- a/pkgs/development/interpreters/guile/3.0.nix
-+++ b/pkgs/development/interpreters/guile/3.0.nix
-@@ -104,9 +104,6 @@ builder rec {
-     # See below.
-     "--without-threads"
-   ]
--  # Disable JIT on Apple Silicon, as it is not yet supported
--  # https://debbugs.gnu.org/cgi/bugreport.cgi?bug=44505";
--  ++ lib.optional (stdenv.isDarwin && stdenv.isAarch64) "--enable-jit=no"
-   # At least on x86_64-darwin '-flto' autodetection is not correct:
-   #  https://github.com/NixOS/nixpkgs/pull/160051#issuecomment-1046193028
-   ++ lib.optional (stdenv.isDarwin) "--disable-lto";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 99bf72a34481..2f352a0c9749 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -35668,7 +35668,9 @@ with pkgs;
+ 
+   taizen = callPackage ../applications/misc/taizen { };
+ 
+-  talosctl = callPackage ../applications/networking/cluster/talosctl { };
++  talosctl = callPackage ../applications/networking/cluster/talosctl {
++    buildGoModule = buildGo120Module;
++  };
+ 
+   talentedhack = callPackage ../applications/audio/talentedhack { };
+ 

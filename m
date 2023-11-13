@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] openai-triton-llvm: fix aarch64 and cross-compilation
-Date: Mon, 13 Nov 2023 14:56:29 +0000
-Message-ID: <267209.rc1391227185@nixpkgs.nixlore.dev>
-In-Reply-To: <267209.patch.e3d4beac9df5@nixpkgs.nixlore.dev>
-References: <267209@nixpkgs.nixlore.dev> <267209.patch.e3d4beac9df5@nixpkgs.nixlore.dev>
+Date: Mon, 13 Nov 2023 14:59:13 +0000
+Message-ID: <267209.rc1391231824@nixpkgs.nixlore.dev>
+In-Reply-To: <267209.rc1391227185@nixpkgs.nixlore.dev>
+References: <267209@nixpkgs.nixlore.dev> <267209.rc1391227185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267209#discussion_r1391227185
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267209#discussion_r1391231824
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  # ROCm build and `torch.compile` requires openai-triton
 > +  ++ lib.optionals (!stdenv.isDarwin) [ openai-triton ]
 
-What do you think about https://github.com/NixOS/nixpkgs/pull/263048#issuecomment-1806066394
+I think we can do that.
+I prefer ``enableTriton``, since it's possible it might be used for more than just ``torch.compile`` now or in the future.
+I also think it would be best to enable it by default (or in this case, all but darwin) - There's no reason to exclude ``torch.compile`` by default.

@@ -1,48 +1,17 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dxvk: change targetPlatform to hostPlatform
-Date: Mon, 13 Nov 2023 20:16:15 +0000
-Message-ID: <267291.patch.47e2c4fbc8a0@nixpkgs.nixlore.dev>
-In-Reply-To: <267291@nixpkgs.nixlore.dev>
-References: <267291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shellhub-agent: 0.12.5 -> 0.13.4
+Date: Mon, 13 Nov 2023 20:16:23 +0000
+Message-ID: <267286.r1728197444@nixpkgs.nixlore.dev>
+In-Reply-To: <267286@nixpkgs.nixlore.dev>
+References: <267286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267291/commits/47e2c4fbc8a01dd1127a834102076fb5af1e46a0
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267286#pullrequestreview-1728197444
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-stdenv.targetPlatform really shouldn't be used by software that
-doesn't generate or manipulate binaries; I think the package was
-using the wrong platform.
----
- pkgs/by-name/dx/dxvk_1/package.nix | 2 +-
- pkgs/by-name/dx/dxvk_2/package.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/dx/dxvk_1/package.nix b/pkgs/by-name/dx/dxvk_1/package.nix
-index 44a39eeaba25..45cf7ba92a51 100644
---- a/pkgs/by-name/dx/dxvk_1/package.nix
-+++ b/pkgs/by-name/dx/dxvk_1/package.nix
-@@ -10,7 +10,7 @@
- }:
- 
- let
--  isCross = stdenv.hostPlatform != stdenv.targetPlatform;
-+  isCross = stdenv.hostPlatform != stdenv.buildPlatform;
- in
- stdenv.mkDerivation (finalAttrs:  {
-   pname = "dxvk";
-diff --git a/pkgs/by-name/dx/dxvk_2/package.nix b/pkgs/by-name/dx/dxvk_2/package.nix
-index e1fa64ffee05..14ed87dc4f56 100644
---- a/pkgs/by-name/dx/dxvk_2/package.nix
-+++ b/pkgs/by-name/dx/dxvk_2/package.nix
-@@ -19,7 +19,7 @@
- assert !sdl2Support || !glfwSupport;
- 
- let
--  isCross = stdenv.hostPlatform != stdenv.targetPlatform;
-+  isCross = stdenv.hostPlatform != stdenv.buildPlatform;
-   isWindows = stdenv.hostPlatform.uname.system == "Windows";
- in
- stdenv.mkDerivation (finalAttrs:  {
+Reviewed-by: otavio <otavio@users.noreply.github.com>

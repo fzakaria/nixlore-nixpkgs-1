@@ -1,48 +1,153 @@
-From: "eryngion" <eryngion@users.noreply.github.com>
+From: "eryngion" <eryngion@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/26] qt5: cross compile with a clean separation of build and host binaries
-Date: Mon, 13 Nov 2023 22:01:08 +0000
-Message-ID: <267311@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/26] qt5: simplify package functions' definitions and calls
+Date: Mon, 13 Nov 2023 22:01:09 +0000
+Message-ID: <267311.patch.051cefa0bfa0@nixpkgs.nixlore.dev>
+In-Reply-To: <267311@nixpkgs.nixlore.dev>
+References: <267311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267311/commits/051cefa0bfa09e8ee63e41c5800c9774571a6d4c
 X-GitHub-Login: eryngion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-By default when cross compiling QT builds all binaries that are marked in their .pro files with ```option(host_build)``` for the build platform instead of the host platform, and those binaries end up in the dev outputs (maybe not only there) of packages intended for the host platform. While there is some expectation of this situation in Nix [1], it prevents us from easily swapping natively and cross built dependencies, i.e. "lazy cross-compiling" and the host platform doesn't get the full set of binaries.
-
-Here I'm attempting to have only host-targeted binaries in the cross-compiled packages and somehow live with this new situation. Even if this approach fails, I have here a couple of fixes that can helpful elsewhere.
-
-I'll direct this PR to staging when we will be done discussing it.
-
-[1] ```patchShebangs``` expects that binaries in dev outputs will be run on the build platform, and ```propagatedNativeBuildInputs```, being implemented as an in-store dependency, essentially adds the same hard dependency on the platform where the package was built.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux (cross)
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Rely on callPackage whenever possible.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267311
-base-commit: 0cb3a504cbdaec18f53b94ab63ba2f9b7a924b77
+ .../libraries/qt-5/5.15/default.nix           | 21 +------------
+ .../libraries/qt-5/modules/qtmultimedia.nix   | 25 ++++++++--------
+ pkgs/top-level/all-packages.nix               | 30 +------------------
+ 3 files changed, 15 insertions(+), 61 deletions(-)
+
+diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
+index 863684149df2..2e4d3c1b1997 100644
+--- a/pkgs/development/libraries/qt-5/5.15/default.nix
++++ b/pkgs/development/libraries/qt-5/5.15/default.nix
+@@ -16,17 +16,7 @@
+   fetchpatch,
+   fetchFromGitHub,
+   makeSetupHook,
+-  makeWrapper,
+-  bison,
+-  cups ? null,
+-  harfbuzz,
+-  libGL,
+-  perl,
+   python3,
+-  gstreamer,
+-  gst-plugins-base,
+-  gtk3,
+-  dconf,
+   llvmPackages_19,
+   darwin,
+ 
+@@ -282,14 +272,7 @@ let
+       qtbase = callPackage ../modules/qtbase.nix {
+         inherit (srcs.qtbase) src version;
+         patches = patches.qtbase;
+-        inherit
+-          bison
+-          cups
+-          harfbuzz
+-          libGL
+-          ;
+         withGtk3 = !stdenv.hostPlatform.isDarwin;
+-        inherit dconf gtk3;
+         inherit developerBuild decryptSslTraffic;
+       };
+ 
+@@ -305,9 +288,7 @@ let
+       qtlocation = callPackage ../modules/qtlocation.nix { };
+       qtlottie = callPackage ../modules/qtlottie.nix { };
+       qtmacextras = callPackage ../modules/qtmacextras.nix { };
+-      qtmultimedia = callPackage ../modules/qtmultimedia.nix {
+-        inherit gstreamer gst-plugins-base;
+-      };
++      qtmultimedia = callPackage ../modules/qtmultimedia.nix { };
+       qtnetworkauth = callPackage ../modules/qtnetworkauth.nix { };
+       qtpim = callPackage ../modules/qtpim.nix { };
+       qtpositioning = callPackage ../modules/qtpositioning.nix { };
+diff --git a/pkgs/development/libraries/qt-5/modules/qtmultimedia.nix b/pkgs/development/libraries/qt-5/modules/qtmultimedia.nix
+index d54bbd0a9284..b4ff43033bc2 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtmultimedia.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtmultimedia.nix
+@@ -6,8 +6,7 @@
+   qtdeclarative,
+   pkg-config,
+   alsa-lib,
+-  gstreamer,
+-  gst-plugins-base,
++  gst_all_1,
+   libpulseaudio,
+   wayland,
+ }:
+@@ -19,16 +18,18 @@ qtModule {
+     qtdeclarative
+   ];
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [
+-    gstreamer
+-    gst-plugins-base
+-  ]
+-  # https://github.com/NixOS/nixpkgs/pull/169336 regarding libpulseaudio
+-  ++ lib.optionals stdenv.hostPlatform.isLinux [
+-    libpulseaudio
+-    alsa-lib
+-    wayland
+-  ];
++  buildInputs =
++    with gst_all_1;
++    [
++      gstreamer
++      gst-plugins-base
++    ]
++    # https://github.com/NixOS/nixpkgs/pull/169336 regarding libpulseaudio
++    ++ lib.optionals stdenv.hostPlatform.isLinux [
++      libpulseaudio
++      alsa-lib
++      wayland
++    ];
+   outputs = [
+     "bin"
+     "dev"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9cd2ced0ed46..8e883b871f03 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7484,35 +7484,7 @@ with pkgs;
+     python3 = null;
+   };
+ 
+-  qt5 = recurseIntoAttrs (
+-    makeOverridable (import ../development/libraries/qt-5/5.15) {
+-      inherit (__splicedPackages)
+-        makeScopeWithSplicing'
+-        generateSplicesForMkScope
+-        lib
+-        stdenv
+-        gcc14Stdenv
+-        fetchurl
+-        fetchpatch
+-        fetchgit
+-        fetchFromGitHub
+-        makeSetupHook
+-        makeWrapper
+-        bison
+-        cups
+-        dconf
+-        harfbuzz
+-        libGL
+-        perl
+-        gtk3
+-        python3
+-        llvmPackages_19
+-        darwin
+-        ;
+-      inherit (__splicedPackages.gst_all_1) gstreamer gst-plugins-base;
+-      inherit config;
+-    }
+-  );
++  qt5 = recurseIntoAttrs (__splicedPackages.callPackage ../development/libraries/qt-5/5.15 { });
+ 
+   libsForQt5 = recurseIntoAttrs (
+     import ./qt5-packages.nix {

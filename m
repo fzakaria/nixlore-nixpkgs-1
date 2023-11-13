@@ -1,15 +1,16 @@
-From: "zilti" <zilti@users.noreply.github.com>
+From: "mdblack98" <mdblack98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pharo: 10.0.5 -> 10.0.8
-Date: Mon, 13 Nov 2023 19:25:09 +0000
-Message-ID: <266491.closed.1699903509@nixpkgs.nixlore.dev>
-In-Reply-To: <266491@nixpkgs.nixlore.dev>
-References: <266491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wsjtx: unvendor hamlib
+Date: Mon, 13 Nov 2023 19:59:58 +0000
+Message-ID: <266355.c1808956518@nixpkgs.nixlore.dev>
+In-Reply-To: <266355@nixpkgs.nixlore.dev>
+References: <266355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266491
-X-GitHub-Login: zilti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266355#issuecomment-1808956518
+X-GitHub-Login: mdblack98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Try the latest Hamlib -- I put in a patch that  should fix  this.
+https://github.com/Hamlib/Hamlib

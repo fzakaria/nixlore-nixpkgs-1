@@ -1,47 +1,42 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "Henri Menke" <henri@henrimenke.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spglib: enable Fortran support
-Date: Mon, 13 Nov 2023 08:20:17 +0000
-Message-ID: <267172@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spglib: enable Fortran support
+Date: Mon, 13 Nov 2023 08:20:18 +0000
+Message-ID: <267172.patch.a83d9dc77387@nixpkgs.nixlore.dev>
+In-Reply-To: <267172@nixpkgs.nixlore.dev>
+References: <267172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267172/commits/a83d9dc773871689bbdea9c0a3d23aa0a557c1b0
 X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Compile and install the Fortran bindings of spglib.
-
-@markuskowa Should this be behind a feature flag like `enableFortran` or can we enable this unconditionally? The difference in closure size is marginal.
-```
-Before: /nix/store/ipfr1nk9l33zs5smk514aqyq953agchl-spglib-2.1.0          32.9M
-After:  /nix/store/xm2cwv0d4ra7g6hw4na7m9888qdd03n1-spglib-2.1.0          51.3M
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267172
-base-commit: 593869a360b4383ab11176b026d9842f0351d926
+ pkgs/development/libraries/spglib/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/spglib/default.nix b/pkgs/development/libraries/spglib/default.nix
+index 7cb99f065055..73de0a287cba 100644
+--- a/pkgs/development/libraries/spglib/default.nix
++++ b/pkgs/development/libraries/spglib/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchFromGitHub, cmake, gtest, openmp }:
++{ stdenv, lib, fetchFromGitHub, cmake, gfortran, gtest, openmp }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "spglib";
+@@ -11,10 +11,12 @@ stdenv.mkDerivation rec {
+     hash = "sha256-EL3jkzyurc8fnzk9kAdTaEtLfLlLtmaVDFwChfCDOrQ=";
+   };
+ 
+-  nativeBuildInputs = [ cmake gtest ];
++  nativeBuildInputs = [ cmake gfortran gtest ];
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [ openmp ];
+ 
++  cmakeFlags = [ "-DSPGLIB_WITH_Fortran=On" ];
++
+   doCheck = true;
+ 
+   meta = with lib; {

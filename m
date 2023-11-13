@@ -1,40 +1,41 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.nose: disable for Python 3.11+
-Date: Mon, 13 Nov 2023 03:39:31 +0000
-Message-ID: <267135@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.nose: disable for Python 3.11+
+Date: Mon, 13 Nov 2023 03:39:32 +0000
+Message-ID: <267135.patch.60fd0ba4b0ec@nixpkgs.nixlore.dev>
+In-Reply-To: <267135@nixpkgs.nixlore.dev>
+References: <267135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267135/commits/60fd0ba4b0ec77431c57a7e364f01fd78afc777d
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267135
-base-commit: bbe0a7c27eecdf7bc66e2fadffc09d3e09379479
+ pkgs/development/python-modules/nose/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/nose/default.nix b/pkgs/development/python-modules/nose/default.nix
+index 981d5dc03729..773e6ec11a33 100644
+--- a/pkgs/development/python-modules/nose/default.nix
++++ b/pkgs/development/python-modules/nose/default.nix
+@@ -5,13 +5,17 @@
+ , isPyPy
+ , python
+ , coverage
+-, buildPackages
++, pythonAtLeast
+ }:
+ 
+ buildPythonPackage rec {
+   version = "1.3.7";
+   pname = "nose";
+ 
++  # The getargspec() function has been removed from inspect module in 3.11.
++  # See https://github.com/nose-devs/nose/blob/7c26ad1e6b7d308cafa328ad34736d34028c122a/nose/plugins/manager.py#L108.
++  disabled = pythonAtLeast "3.11";
++
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "f1bffef9cbc82628f6e7d7b40d7e255aefaa1adb6a1b1d26c69a8b79e6208a98";

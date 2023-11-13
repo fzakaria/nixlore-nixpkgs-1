@@ -1,51 +1,47 @@
 From: "P." <d.ol.rod@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/13] python3Packages.proton-core: init at 0.1.15-unstable-2023-10-24
-Date: Mon, 13 Nov 2023 18:08:45 +0000
-Message-ID: <267259.patch.f4176dac0954@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/13] python3Packages.proton-vpn-logger: init at 0.2.1-unstable-2023-05-10
+Date: Mon, 13 Nov 2023 18:08:46 +0000
+Message-ID: <267259.patch.a85895797539@nixpkgs.nixlore.dev>
 In-Reply-To: <267259@nixpkgs.nixlore.dev>
 References: <267259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267259/commits/f4176dac0954addbec901a6fbc6712477c4c2eeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267259/commits/a85895797539c4fff3891287f07006b334d0c133
 X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/proton-core/default.nix    | 76 +++++++++++++++++++
+ .../proton-vpn-logger/default.nix             | 51 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 78 insertions(+)
- create mode 100644 pkgs/development/python-modules/proton-core/default.nix
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/proton-vpn-logger/default.nix
 
-diff --git a/pkgs/development/python-modules/proton-core/default.nix b/pkgs/development/python-modules/proton-core/default.nix
+diff --git a/pkgs/development/python-modules/proton-vpn-logger/default.nix b/pkgs/development/python-modules/proton-vpn-logger/default.nix
 new file mode 100644
-index 000000000000..9623cb0544d9
+index 000000000000..6091c2b25a1e
 --- /dev/null
-+++ b/pkgs/development/python-modules/proton-core/default.nix
-@@ -0,0 +1,76 @@
++++ b/pkgs/development/python-modules/proton-vpn-logger/default.nix
+@@ -0,0 +1,51 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
 +, setuptools
-+, aiohttp
-+, bcrypt
-+, pyopenssl
-+, python-gnupg
-+, requests
++, proton-core
 +, pytestCheckHook
 +}:
 +
 +buildPythonPackage {
-+  pname = "proton-core";
-+  version = "0.1.15-unstable-2023-10-24";
++  pname = "proton-vpn-logger";
++  version = "0.2.1-unstable-2023-05-10";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "ProtonVPN";
-+    repo = "python-proton-core";
-+    rev = "5e795e04094dff67c03c56f2f3de03ff43514cc4";
-+    hash = "sha256-hchwrolc65tVmSe2IzxwH2zDU2JZzXrCMzWaETWcMDI=";
++    repo = "python-proton-vpn-logger";
++    rev = "0acbc1ab41a65cbc9ceb340e3db011e6f89eb65a";
++    hash = "sha256-VIggBKopAAKiNdQ5ypG1qI74E2WMDwDSriSuka/DBKA=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -53,62 +49,41 @@ index 000000000000..9623cb0544d9
 +  ];
 +
 +  propagatedBuildInputs = [
-+    bcrypt
-+    aiohttp
-+    pyopenssl
-+    python-gnupg
-+    requests
++    proton-core
 +  ];
 +
 +  postPatch = ''
 +    substituteInPlace setup.cfg \
-+      --replace "--cov=proton --cov-report html --cov-report term" ""
++      --replace "--cov=proton/vpn/logging/ --cov-report html --cov-report term" ""
 +  '';
 +
-+  pythonImportsCheck = [ "proton" ];
++  pythonImportsCheck = [ "proton.vpn.logging" ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
 +  ];
 +
-+  disabledTestPaths = [
-+    # Single test, requires internet connection
-+    "tests/test_alternativerouting.py"
-+  ];
++  preCheck = ''
++    # Needed for Permission denied: '/homeless-shelter'
++    export HOME=$(mktemp -d)
++  '';
 +
-+  disabledTests = [
-+    # Invalid modulus
-+    "test_modulus_verification"
-+    # Permission denied: '/run'
-+    "test_broken_data"
-+    "test_broken_index"
-+    "test_sessions"
-+    # No working transports found
-+    "test_auto_works_on_prod"
-+    "test_ping"
-+    "test_successful"
-+    "test_without_pinning"
-+    # Failed assertions
-+    "test_bad_pinning_fingerprint_changed"
-+    "test_bad_pinning_url_changed"
-+  ];
-+
-+  meta = {
-+    description = "Core logic used by the other Proton components";
-+    homepage = "https://github.com/ProtonVPN/python-proton-core";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ wolfangaukang ];
++  meta = with lib; {
++    description = "General purpose logging package for the entire ProtonVPN Linux client";
++    homepage = "https://github.com/ProtonVPN/python-proton-vpn-logger";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ wolfangaukang ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4c088f84d056..c9c46cc8284b 100644
+index c9c46cc8284b..b67de8d57dc2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9721,6 +9721,8 @@ self: super: with self; {
+@@ -9723,6 +9723,8 @@ self: super: with self; {
  
-   proton-client = callPackage ../development/python-modules/proton-client { };
+   proton-core = callPackage ../development/python-modules/proton-core { };
  
-+  proton-core = callPackage ../development/python-modules/proton-core { };
++  proton-vpn-logger = callPackage ../development/python-modules/proton-vpn-logger { };
 +
    protonup-ng = callPackage ../development/python-modules/protonup-ng { };
  

@@ -1,15 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/postgresql: deprecate ensurePermissions, fix ensureUsers for postgresql15
-Date: Mon, 13 Nov 2023 15:11:02 +0000
-Message-ID: <266270.c1808348145@nixpkgs.nixlore.dev>
-In-Reply-To: <266270@nixpkgs.nixlore.dev>
-References: <266270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-crontab: init at 0.7.1
+Date: Mon, 13 Nov 2023 15:53:00 +0000
+Message-ID: <266237.merged.1699890780@nixpkgs.nixlore.dev>
+In-Reply-To: <266237@nixpkgs.nixlore.dev>
+References: <266237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266270#issuecomment-1808348145
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266237
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mautrix-facebook seems like it should be fine. It doesn't do anything weird AFAIK.
+Merged into master as 3c19b6d4c213ed61d9ea357a011d345f1222d26d.

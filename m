@@ -1,17 +1,22 @@
 From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nixos/forgejo: changelog and migration instructions
-Date: Mon, 13 Nov 2023 23:40:09 +0000
-Message-ID: <267248.c1809306958@nixpkgs.nixlore.dev>
-In-Reply-To: <267248@nixpkgs.nixlore.dev>
-References: <267248@nixpkgs.nixlore.dev>
+Date: Mon, 13 Nov 2023 23:43:04 +0000
+Message-ID: <267248.rc1391818279@nixpkgs.nixlore.dev>
+In-Reply-To: <267248.rc1391424742@nixpkgs.nixlore.dev>
+References: <267248@nixpkgs.nixlore.dev> <267248.rc1391424742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267248#issuecomment-1809306958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267248#discussion_r1391818279
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I do not intend to upgrade my stable forgejo instance yet
+> diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+> @@ -139,6 +139,8 @@
+>  
+>  - [c2FmZQ](https://github.com/c2FmZQ/c2FmZQ/), an application that can securely encrypt, store, and share files, including but not limited to pictures and videos. Available as [services.c2fmzq-server](#opt-services.c2fmzq-server.enable).
+>  
+> +- [forgejo](https://forgejo.org/), a git forge. Previously deployed as a drop-in to gitea. Available as [services.forgejo](#opt-services.forgejo.enable). See migration instructions in [manual](https://nixos.org/manual/nixos/stable#module-forgejo)
 
-Maybe I could interest you in verifying the instructions for running the forgejo module in gitea mode, that I added? Because I don't think I've got an instance with gitea module left :see_no_evil:
+:heavy_check_mark:

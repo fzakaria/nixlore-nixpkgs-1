@@ -1,41 +1,35 @@
-From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyenv: 2.3.31 -> 2.3.32
-Date: Mon, 13 Nov 2023 03:59:18 +0000
-Message-ID: <267139.patch.2d4c9ed30ff4@nixpkgs.nixlore.dev>
-In-Reply-To: <267139@nixpkgs.nixlore.dev>
-References: <267139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildFHSEnv: fixup /etc permissions
+Date: Mon, 13 Nov 2023 04:14:49 +0000
+Message-ID: <267125.c1807450145@nixpkgs.nixlore.dev>
+In-Reply-To: <267125@nixpkgs.nixlore.dev>
+References: <267125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267139/commits/2d4c9ed30ff4a0f50d54301692c9af26245b1620
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267125#issuecomment-1807450145
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pyenv/pyenv/compare/refs/tags/v2.3.31...v2.3.32
-Changelog: https://github.com/pyenv/pyenv/blob/refs/tags/v2.3.32/CHANGELOG.md
-Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
----
- pkgs/development/tools/pyenv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+demo:
+```nix
+with import <nixpkgs> {};
 
-diff --git a/pkgs/development/tools/pyenv/default.nix b/pkgs/development/tools/pyenv/default.nix
-index b5f73a13c358..d8d528090834 100644
---- a/pkgs/development/tools/pyenv/default.nix
-+++ b/pkgs/development/tools/pyenv/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pyenv";
--  version = "2.3.31";
-+  version = "2.3.32";
- 
-   src = fetchFromGitHub {
-     owner = "pyenv";
-     repo = "pyenv";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-liDm8lcHSdn9f/tNISRlnqEIcBtmusMplH0N4tW5Lgo=";
-+    hash = "sha256-miJ/WONNDieLryD2J9JmkmSCG5Iesg2N2GT/FI9NGY0=";
-   };
- 
-   postPatch = ''
+buildFHSEnv {
+  name = "demo";
+  targetPkgs = pkgs: [
+    pkgs.bash
+  ];
+}
+```
+before:
+```
+$ result/bin/demo -c 'stat /etc' | grep Uid
+Access: (0700/drwx------)  Uid: ( 1000)   Gid: ( 1000)
+```
+after:
+```
+$ result/bin/demo -c 'stat /etc' | grep Uid
+Access: (0755/drwxr-xr-x)  Uid: ( 1000)   Gid: ( 1000)
+```

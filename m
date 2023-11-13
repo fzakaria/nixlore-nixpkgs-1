@@ -1,103 +1,42 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] makeOverridablePythonPackage: take care of overrideAttrs
-Date: Mon, 13 Nov 2023 20:37:09 +0000
-Message-ID: <267296.patch.ca6c0900829c@nixpkgs.nixlore.dev>
-In-Reply-To: <267296@nixpkgs.nixlore.dev>
-References: <267296@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tiledb: fixup build by using cmake to 3.26 again
+Date: Mon, 13 Nov 2023 20:40:16 +0000
+Message-ID: <267297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267296/commits/ca6c0900829c0612cc949ee20f1ec313f6b0a3c9
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267297
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Make it possible to mix overridePythonAttrs and overrideAttrs, i.e.
-((<pkg>.overrideAttrs (_: { foo = "a"; })).overridePythonAttrs (_: { })).foo now works
+https://hydra.nixos.org/build/240530029
 
-Co-authored-by: Matt Sturgeon <matt@sturgeon.me.uk>
+/cc target PR: #263535 and maintainer @Rakesh4G
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python/python-packages-base.nix           |  5 +++
- pkgs/test/overriding.nix                      | 39 +++++++++++++++++++
- 2 files changed, 44 insertions(+)
-
-diff --git a/pkgs/development/interpreters/python/python-packages-base.nix b/pkgs/development/interpreters/python/python-packages-base.nix
-index 22c829bf736c..97ec3f5076f2 100644
---- a/pkgs/development/interpreters/python/python-packages-base.nix
-+++ b/pkgs/development/interpreters/python/python-packages-base.nix
-@@ -14,6 +14,9 @@ let
- 
-   # Derivations built with `buildPythonPackage` can already be overridden with `override`, `overrideAttrs`, and `overrideDerivation`.
-   # This function introduces `overridePythonAttrs` and it overrides the call to `buildPythonPackage`.
-+  #
-+  # Overridings specified through `overridePythonAttrs` will always be applied
-+  # before those specified by `overrideAttrs`, even if invoked after them.
-   makeOverridablePythonPackage =
-     f:
-     lib.mirrorFunctionArgs f (
-@@ -26,6 +29,8 @@ let
-         result
-         // {
-           overridePythonAttrs = newArgs: makeOverridablePythonPackage f (overrideWith newArgs);
-+          overrideAttrs =
-+            newArgs: makeOverridablePythonPackage (args: (f args).overrideAttrs newArgs) origArgs;
-         }
-       else
-         result
-diff --git a/pkgs/test/overriding.nix b/pkgs/test/overriding.nix
-index 16ad0ec909c9..a41400d0d6c1 100644
---- a/pkgs/test/overriding.nix
-+++ b/pkgs/test/overriding.nix
-@@ -407,6 +407,14 @@ let
-         p.overridePythonAttrs (previousAttrs: {
-           overridePythonAttrsFlag = previousAttrs.overridePythonAttrsFlag or 0 + 1;
-         });
-+      overrideAttrsFooBar =
-+        drv:
-+        drv.overrideAttrs (
-+          finalAttrs: previousAttrs: {
-+            FOO = "a";
-+            BAR = finalAttrs.FOO;
-+          }
-+        );
-     in
-     {
-       overridePythonAttrs = {
-@@ -418,6 +426,37 @@ let
-           (applyOverridePythonAttrs (applyOverridePythonAttrs python-package-stub)).overridePythonAttrsFlag;
-         expected = 2;
-       };
-+      overrideAttrs-overridePythonAttrs-test-overrideAttrs = {
-+        expr = {
-+          inherit (applyOverridePythonAttrs (overrideAttrsFooBar python-package-stub))
-+            FOO
-+            BAR
-+            ;
-+        };
-+        expected = {
-+          FOO = "a";
-+          BAR = "a";
-+        };
-+      };
-+      overrideAttrs-overridePythonAttrs-test-overridePythonAttrs = {
-+        expr =
-+          (applyOverridePythonAttrs (overrideAttrsFooBar python-package-stub)) ? overridePythonAttrsFlag;
-+        expected = true;
-+      };
-+      overrideAttrs-overridePythonAttrs-test-commutation = {
-+        expr = overrideAttrsFooBar (applyOverridePythonAttrs python-package-stub);
-+        expected = applyOverridePythonAttrs (overrideAttrsFooBar python-package-stub);
-+      };
-+      chain-of-overrides = rec {
-+        expr = lib.pipe python-package-stub [
-+          (p: p.overrideAttrs { inherit (expected) a; })
-+          (p: p.overridePythonAttrs { inherit (expected) b; })
-+          (p: p.overrideAttrs { inherit (expected) c; })
-+          (p: p.overridePythonAttrs { inherit (expected) d; })
-+          (builtins.intersectAttrs expected)
-+        ];
-+        expected = lib.genAttrs [ "a" "b" "c" "d" ] lib.id;
-+      };
-     };
- 
- in
+GitHub: https://github.com/NixOS/nixpkgs/pull/267297
+base-commit: 884449105ea418fb8d205c0e1cd37a32b49c18db

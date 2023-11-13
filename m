@@ -1,15 +1,15 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden: add meta.mainProgram
-Date: Mon, 13 Nov 2023 05:48:50 +0000
-Message-ID: <266966.c1807514164@nixpkgs.nixlore.dev>
-In-Reply-To: <266966@nixpkgs.nixlore.dev>
-References: <266966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wxGTK32: 3.2.3 -> 3.2.4
+Date: Mon, 13 Nov 2023 06:28:54 +0000
+Message-ID: <266945.c1807543454@nixpkgs.nixlore.dev>
+In-Reply-To: <266945@nixpkgs.nixlore.dev>
+References: <266945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266966#issuecomment-1807514164
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266945#issuecomment-1807543454
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, then this PR now should only contain one commit with the earlier described format. With that I mean you should use rebase and force push the result (:
+Thanks for the heads up, erlang-ls built fine, just tested it on linux-x86_64. So all good on that this.

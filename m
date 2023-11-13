@@ -1,51 +1,31 @@
 From: "Daniel Ziltener" <zilti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Pharo 10.0.5 -> 10.0.8
-Date: Mon, 13 Nov 2023 19:35:44 +0000
-Message-ID: <267279.patch.e890af0051ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Modify Pharo entry in rl-2311.section.md
+Date: Mon, 13 Nov 2023 19:35:45 +0000
+Message-ID: <267279.patch.676c6030feb7@nixpkgs.nixlore.dev>
 In-Reply-To: <267279@nixpkgs.nixlore.dev>
 References: <267279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267279/commits/e890af0051ca2b408d404c83a4b442204af9c0b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267279/commits/676c6030feb72354f8530398fbbdf6e482196c0a
 X-GitHub-Login: zilti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/pharo/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ nixos/doc/manual/release-notes/rl-2311.section.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/pharo/default.nix b/pkgs/development/pharo/default.nix
-index 2cf98d493698..3c17b2bd7933 100644
---- a/pkgs/development/pharo/default.nix
-+++ b/pkgs/development/pharo/default.nix
-@@ -23,8 +23,8 @@ let
-   pharo-sources = fetchurl {
-     # It is necessary to download from there instead of from the repository because that archive
-     # also contains artifacts necessary for the bootstrapping.
--    url = "https://files.pharo.org/vm/pharo-spur64-headless/Linux-x86_64/source/PharoVM-10.0.5-2757766-Linux-x86_64-c-src.zip";
--    hash = "sha256-i6WwhdVdyzmqGlx1Fn12mCq5+HnRORT65HEiJo0joCE=";
-+    url = "https://files.pharo.org/vm/pharo-spur64-headless/Linux-x86_64/source/PharoVM-10.0.8-b323c5f-Linux-x86_64-c-src.zip";
-+    hash = "sha256-5IHymk6yl3pMLG3FeM4nqos0yLYMa3B2+hYW08Yo1V0=";
-   };
-   library_path = makeLibraryPath [
-     libgit2
-@@ -35,7 +35,7 @@ let
- in
- stdenv.mkDerivation {
-   pname = "pharo";
--  version = "10.0.5";
-+  version = "10.0.8";
-   src = pharo-sources;
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index d838d33e35dc..a2c85084b162 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -300,7 +300,7 @@
  
-   buildInputs = [
-@@ -64,6 +64,8 @@ stdenv.mkDerivation {
-   cmakeFlags = [
-     # Necessary to perform the bootstrapping without already having Pharo available.
-     "-DGENERATED_SOURCE_DIR=."
-+    "-DALWAYS_INTERACTIVE=ON"
-+    "-DBUILD_IS_RELEASE=ON"
-     "-DGENERATE_SOURCES=OFF"
-     # Prevents CMake from trying to download stuff.
-     "-DBUILD_BUNDLE=OFF"
+ - The default `kops` version is now 1.28.0 and support for 1.25 and older has been dropped.
+ 
+-- `pharo` has been updated to latest stable (PharoVM 10.0.5), which is compatible with the latest stable and oldstable images (Pharo 10 and 11). The VM in question is the 64bit Spur. The 32bit version has been dropped due to lack of maintenance. The Cog VM has been deleted because it is severily outdated. Finally, the `pharo-launcher` package has been deleted because it was not compatible with the newer VM, and due to lack of maintenance.
++- `pharo` has been updated to latest stable (PharoVM 10.0.8), which is compatible with the latest stable and oldstable images (Pharo 10 and 11). The VM in question is the 64bit Spur. The 32bit version has been dropped due to lack of maintenance. The Cog VM has been deleted because it is severily outdated. Finally, the `pharo-launcher` package has been deleted because it was not compatible with the newer VM, and due to lack of maintenance.
+ 
+ - Emacs mainline version 29 was introduced. This new version includes many major additions, most notably `tree-sitter` support (enabled by default) and the pgtk variant (useful for Wayland users), which is available under the attribute `emacs29-pgtk`.
+ 

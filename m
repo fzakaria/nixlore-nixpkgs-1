@@ -1,39 +1,39 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/12] aws-c-mqtt: 0.9.9 -> 0.9.10
-Date: Mon, 13 Nov 2023 15:11:53 +0000
-Message-ID: <267232.patch.30a16c34c7ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/12] aws-c-s3: 0.3.23 -> 0.4.0
+Date: Mon, 13 Nov 2023 15:11:54 +0000
+Message-ID: <267232.patch.b521d9caa2fc@nixpkgs.nixlore.dev>
 In-Reply-To: <267232@nixpkgs.nixlore.dev>
 References: <267232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267232/commits/30a16c34c7ce3c3169864396c354fa9ddddd748d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267232/commits/b521d9caa2fc13272b23650e21e05639731f3df3
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/awslabs/aws-c-mqtt/compare/v0.9.9...v0.9.10
+Diff: https://github.com/awslabs/aws-c-s3/compare/v0.3.23...v0.4.0
 ---
- pkgs/development/libraries/aws-c-mqtt/default.nix | 4 ++--
+ pkgs/development/libraries/aws-c-s3/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/aws-c-mqtt/default.nix b/pkgs/development/libraries/aws-c-mqtt/default.nix
-index 082887ee3a3d..eb20be82f353 100644
---- a/pkgs/development/libraries/aws-c-mqtt/default.nix
-+++ b/pkgs/development/libraries/aws-c-mqtt/default.nix
-@@ -13,13 +13,13 @@
+diff --git a/pkgs/development/libraries/aws-c-s3/default.nix b/pkgs/development/libraries/aws-c-s3/default.nix
+index ca07b930109e..b3051916fbb8 100644
+--- a/pkgs/development/libraries/aws-c-s3/default.nix
++++ b/pkgs/development/libraries/aws-c-s3/default.nix
+@@ -14,13 +14,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "aws-c-mqtt";
--  version = "0.8.14";
-+  version = "0.9.10";
+   pname = "aws-c-s3";
+-  version = "0.3.13";
++  version = "0.4.0";
  
    src = fetchFromGitHub {
      owner = "awslabs";
-     repo = "aws-c-mqtt";
+     repo = "aws-c-s3";
      rev = "v${version}";
--    sha256 = "sha256-LPhd4ygh/3BtqDZwWtigXWUGZ0fzkcWkFl6dpJIspow=";
-+    sha256 = "sha256-hxisqBUARJLtmZniXaZ2th0hqWiKn4XQIy6I0Oz/kUs=";
+-    sha256 = "sha256-SXMDyzQ8hjPx9q9GhE11lYjj3IZY35mvUWELlYQmgGU=";
++    sha256 = "sha256-tb9h78Gd4N11DPB2ETq241lvDQqHIy2HYBsJrBlLpxA=";
    };
  
    nativeBuildInputs = [

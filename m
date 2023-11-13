@@ -1,15 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi-bin: 3.92.0 -> 3.93.0
-Date: Mon, 13 Nov 2023 13:33:58 +0000
-Message-ID: <267192.merged.1699882438@nixpkgs.nixlore.dev>
-In-Reply-To: <267192@nixpkgs.nixlore.dev>
-References: <267192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Linux kernels 2023-11-13
+Date: Mon, 13 Nov 2023 13:34:41 +0000
+Message-ID: <267195.c1808176262@nixpkgs.nixlore.dev>
+In-Reply-To: <267195@nixpkgs.nixlore.dev>
+References: <267195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267192
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267195#issuecomment-1808176262
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e8b39752670be60cb7f3ae443230c104e8e1c99.
+Result of `nixpkgs-review pr 267195` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- linux_testing
+- linux_testing.dev (linux_testing.dev.dev)

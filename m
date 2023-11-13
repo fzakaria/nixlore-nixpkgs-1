@@ -1,15 +1,36 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptomator: 1.10.1 -> 1.11.0
-Date: Mon, 13 Nov 2023 21:14:03 +0000
-Message-ID: <266307.merged.1699910043@nixpkgs.nixlore.dev>
-In-Reply-To: <266307@nixpkgs.nixlore.dev>
-References: <266307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libsForQt5: use makeScopeWithSplicing
+Date: Mon, 13 Nov 2023 22:45:50 +0000
+Message-ID: <266537.rc1391783626@nixpkgs.nixlore.dev>
+In-Reply-To: <266537.patch.d895c56c60c6@nixpkgs.nixlore.dev>
+References: <266537@nixpkgs.nixlore.dev> <266537.patch.d895c56c60c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266307
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266537#discussion_r1391783626
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6be9316ded736a09b4884ec83c899463f985625e.
+> diff --git a/pkgs/top-level/qt5-packages.nix b/pkgs/top-level/qt5-packages.nix
+> @@ -7,13 +7,19 @@
+> [...]
+> +, generateSplicesForMkScope
+>  }:
+>  
+> -(lib.makeScope pkgs.newScope ( self:
+> -
+>  let
+> +  pkgs = __splicedPackages;
+> +  qt5 = __splicedPackages.qt5;
+
+@amjoseph-nixpkgs 
+this is the issue
+
+```
+nix-repl> pkgsCross.aarch64-multiplatform.pkgsBuildTarget.targetPackages.libsForQt5.qtbase ? __spliced
+true
+```
+
+
+Fixing it..

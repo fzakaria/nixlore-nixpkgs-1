@@ -1,37 +1,27 @@
-From: "Quantenzitrone" <quantenzitrone@protonmail.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] doge: patch adding small doge
-Date: Mon, 13 Nov 2023 16:32:22 +0000
-Message-ID: <267244.patch.a336d0190cb0@nixpkgs.nixlore.dev>
-In-Reply-To: <267244@nixpkgs.nixlore.dev>
-References: <267244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/postgresql: document psql 15 changes
+Date: Mon, 13 Nov 2023 16:36:40 +0000
+Message-ID: <267238.rc1391365568@nixpkgs.nixlore.dev>
+In-Reply-To: <267238.rc1391291367@nixpkgs.nixlore.dev>
+References: <267238@nixpkgs.nixlore.dev> <267238.rc1391291367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267244/commits/a336d0190cb00a28e1c38e76495f3fa786d9355e
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267238#discussion_r1391365568
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/doge/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+> diff --git a/nixos/modules/services/databases/postgresql.md b/nixos/modules/services/databases/postgresql.md
+> @@ -39,6 +39,77 @@ By default, PostgreSQL stores its databases in {file}`/var/lib/postgresql/$psqlS
+> [...]
+> +
+> +```nix
+> +    systemd.services."migrate-service1-db1" = {
+> +      type = "oneshot";
+> +      requiredBy = "service1.service";
+> +      before = "service1.service";
+> +      after = "postgresql.service";
+> +      serviceConfig.User = "service1";
 
-diff --git a/pkgs/by-name/do/doge/package.nix b/pkgs/by-name/do/doge/package.nix
-index 49c48751995c..975fbfa84922 100644
---- a/pkgs/by-name/do/doge/package.nix
-+++ b/pkgs/by-name/do/doge/package.nix
-@@ -15,6 +15,14 @@ python3Packages.buildPythonPackage rec {
-     hash = "sha256-72nRghD5k0ofrlvV3hEdyrr6uzV4+8At1bOCmRZTxhk=";
-   };
- 
-+  patches = [
-+    # https://github.com/Olivia5k/doge/pull/66, adds a small doge
-+    (fetchpatch {
-+      url = "https://github.com/Olivia5k/doge/commit/14e3ccc0a3f1e91862492e20a34d008768a34039.patch";
-+      hash = "sha256-3F+7F9RuoiVWoN+69T7tM871AXX1IQbHqFxD+S3TjxQ=";
-+    })
-+  ];
-+
-   meta = {
-     homepage = "https://github.com/Olivia5k/doge";
-     description = "Wow very terminal doge";
+added

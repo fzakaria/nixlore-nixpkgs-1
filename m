@@ -1,46 +1,27 @@
-From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: keycloak hostname-url not configurable
-Date: Mon, 13 Nov 2023 15:05:37 +0000
-Message-ID: <267230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openai-triton-llvm: fix aarch64 and cross-compilation
+Date: Mon, 13 Nov 2023 15:06:03 +0000
+Message-ID: <267209.rc1391241177@nixpkgs.nixlore.dev>
+In-Reply-To: <267209.patch.da817841490f@nixpkgs.nixlore.dev>
+References: <267209@nixpkgs.nixlore.dev> <267209.patch.da817841490f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267230
-X-GitHub-Login: Chaostheorie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267209#discussion_r1391241177
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+> diff --git a/pkgs/by-name/op/openai-triton-llvm/package.nix b/pkgs/by-name/op/openai-triton-llvm/package.nix
+> @@ -69,57 +93,83 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    (lib.cmakeBool "SPHINX_OUTPUT_MAN" buildMan)
+> +    (lib.cmakeBool "SPHINX_WARNINGS_AS_ERRORS" false)
+> +    (lib.cmakeBool "LLVM_INCLUDE_TESTS" buildTests)
+> +    (lib.cmakeBool "MLIR_INCLUDE_TESTS" buildTests)
+> +    (lib.cmakeBool "LLVM_BUILD_TESTS" buildTests)
+> +  ] ++ lib.optionals (!isNative) (let
+> +    nativeToolchainFlags = let
+> +      nativeCC = pkgsBuildBuild.targetPackages.stdenv.cc;
 
-Keycloak offers the option to configure either the `hostname` or `hostname-url` configuration setting. The current keycloak module doesn't support the `hostname-url` option due to the way the config file is generated.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Configure a keycloak service with only `services.keycloak.settings.hostname-url` and **not** `services.keycloak.settings.hostname`.
-2. Build a system with this service and get `error: The option 'services.keycloak.settings.hostname' is used but not defined.`
-
-### Expected behavior
-Be able to configure either `hostname-url` or `hostname` as a setting.
-
-### Notify maintainers
-
-@talyz  (maintainer of keycloak module: `nixos/modules/services/web-apps/keycloak.nix`)
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-nixpkgs on  nixos-23.05
-❯ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.61, NixOS, 23.05 (Stoat), 23.05.20231110.da4024d`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.6`
- - channels(cobalt): `""`
- - channels(root): `"home-manager-22.11.tar.gz, nixos-22.11, nixos-hardware, nixos-unstable"`
- - nixpkgs: `/nix/store/c8aplaf4cij0zr4bca19y1k2vi9qhslz-source`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/267230
+Oh... could you briefly explain what is the difference between `pkgsBuildBuild.pkgsTargetTarget` and ~~`pkgsBuildHost`~~ ~~`pkgsHostTarget`~~ [`pkgsHostHost`](https://matrix.to/#/%23cross-compiling%3Anixos.org/%24d_lvx3PUpFzy_dAWoXxqUgIzzkpnxQl3KazCpkH03LY?via=someonex.net&via=matrix.org&via=catgirl.cloud&via=nixos.dev)? If I were trying to implement the cross support myself, how would I figure out I need to use this particular incantation?

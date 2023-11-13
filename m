@@ -1,15 +1,17 @@
-From: "Lurkki14" <Lurkki14@users.noreply.github.com>
+From: "sund3RRR" <sund3RRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sha2wordlist: init at unstable-2023-02-20
-Date: Mon, 13 Nov 2023 08:24:00 +0000
-Message-ID: <266727.r1726741796@nixpkgs.nixlore.dev>
-In-Reply-To: <266727@nixpkgs.nixlore.dev>
-References: <266727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.pyglm: 2.7.0 -> 2.7.1
+Date: Mon, 13 Nov 2023 08:25:17 +0000
+Message-ID: <266881.r1726748024@nixpkgs.nixlore.dev>
+In-Reply-To: <266881@nixpkgs.nixlore.dev>
+References: <266881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266727#pullrequestreview-1726741796
-X-GitHub-Login: Lurkki14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266881#pullrequestreview-1726748024
+X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: sund3RRR <sund3RRR@users.noreply.github.com>

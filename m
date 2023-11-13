@@ -1,42 +1,41 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "Lily Foster" <lily@lily.flowers>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] npmHooks.npmInstallHook: only overwrite npm cache for `npm pack` rather than for entire hook
-Date: Mon, 13 Nov 2023 22:15:14 +0000
-Message-ID: <267314@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] npmHooks.npmInstallHook: only overwrite npm cache for `npm pack` rather than for entire hook
+Date: Mon, 13 Nov 2023 22:15:15 +0000
+Message-ID: <267314.patch.357c8cdb8971@nixpkgs.nixlore.dev>
+In-Reply-To: <267314@nixpkgs.nixlore.dev>
+References: <267314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267314/commits/357c8cdb89715d68defb712f944be2c0fe9644e9
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This works around various npm bugs where `npm prune` tries to reify some modules again but fails to do so without the cache
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267314
-base-commit: f2fc5b419592f164e387b377908e22c67b7f8ab0
+ .../node/build-npm-package/hooks/npm-install-hook.sh        | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh b/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh
+index a2f77bdc6d43..1e446bb1b051 100644
+--- a/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh
++++ b/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh
+@@ -5,16 +5,14 @@ npmInstallHook() {
+ 
+     runHook preInstall
+ 
+-    # `npm pack` writes to cache
+-    npm config delete cache
+-
+     local -r packageOut="$out/lib/node_modules/$(@jq@ --raw-output '.name' package.json)"
+ 
++    # `npm pack` writes to cache so temporarily override it
+     while IFS= read -r file; do
+         local dest="$packageOut/$(dirname "$file")"
+         mkdir -p "$dest"
+         cp "${npmWorkspace-.}/$file" "$dest"
+-    done < <(@jq@ --raw-output '.[0].files | map(.path) | join("\n")' <<< "$(npm pack --json --dry-run --loglevel=warn --no-foreground-scripts ${npmWorkspace+--workspace=$npmWorkspace} $npmPackFlags "${npmPackFlagsArray[@]}" $npmFlags "${npmFlagsArray[@]}")")
++    done < <(@jq@ --raw-output '.[0].files | map(.path) | join("\n")' <<< "$(npm_config_cache="$HOME/.npm" npm pack --json --dry-run --loglevel=warn --no-foreground-scripts ${npmWorkspace+--workspace=$npmWorkspace} $npmPackFlags "${npmPackFlagsArray[@]}" $npmFlags "${npmFlagsArray[@]}")")
+ 
+     # Based on code from Python's buildPythonPackage wrap.sh script, for
+     # supporting both the case when makeWrapperArgs is an array and a

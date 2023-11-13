@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "fundon" <fundon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] scrcpy: 2.1.1 -> 2.2
-Date: Mon, 13 Nov 2023 11:26:47 +0000
-Message-ID: <267175.c1807976951@nixpkgs.nixlore.dev>
-In-Reply-To: <267175@nixpkgs.nixlore.dev>
-References: <267175@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: gettext on aarch64-darwin
+Date: Mon, 13 Nov 2023 11:27:22 +0000
+Message-ID: <267188.c1807977757@nixpkgs.nixlore.dev>
+In-Reply-To: <267188@nixpkgs.nixlore.dev>
+References: <267188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267175#issuecomment-1807976951
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267188#issuecomment-1807977757
+X-GitHub-Login: fundon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 267175` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+By the way, I have tested that if I build the downloaded `gettext` alone,  it compiles successfully.
 
-  1 package built:
-
-- scrcpy
+Is it because of the missing `xz` command?

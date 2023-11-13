@@ -1,44 +1,40 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] svtplay-dl: use nose3 for Python 3.11
-Date: Mon, 13 Nov 2023 09:45:09 +0000
-Message-ID: <267184@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] svtplay-dl: use nose3 for Python 3.11
+Date: Mon, 13 Nov 2023 09:45:10 +0000
+Message-ID: <267184.patch.73a65850e012@nixpkgs.nixlore.dev>
+In-Reply-To: <267184@nixpkgs.nixlore.dev>
+References: <267184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267184/commits/73a65850e012de139fe30611436c98f6f8090e9d
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-ZHF: #265948
-
-https://hydra.nixos.org/build/238966882
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267184
-base-commit: 605b466982bf07dc1084199fb71519a2f94e1b5f
+ pkgs/tools/misc/svtplay-dl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/svtplay-dl/default.nix b/pkgs/tools/misc/svtplay-dl/default.nix
+index 04503b29e31a..5f7b29ded042 100644
+--- a/pkgs/tools/misc/svtplay-dl/default.nix
++++ b/pkgs/tools/misc/svtplay-dl/default.nix
+@@ -12,7 +12,7 @@
+ let
+ 
+   inherit (python3Packages)
+-    python pytest nose cryptography pyyaml requests mock requests-mock
++    python pytest nose3 cryptography pyyaml requests mock requests-mock
+     python-dateutil setuptools;
+ 
+   version = "4.28.1";
+@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
+   pythonPaths = [ cryptography pyyaml requests ];
+   buildInputs = [ python perl python-dateutil setuptools ] ++ pythonPaths;
+   nativeBuildInputs = [ gitMinimal zip makeWrapper ];
+-  nativeCheckInputs = [ nose pytest mock requests-mock ];
++  nativeCheckInputs = [ nose3 pytest mock requests-mock ];
+ 
+   postPatch = ''
+     substituteInPlace scripts/run-tests.sh \

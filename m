@@ -1,19 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miniflux: 2.0.49 -> 2.0.50
-Date: Mon, 13 Nov 2023 15:57:36 +0000
-Message-ID: <267225.c1808444623@nixpkgs.nixlore.dev>
-In-Reply-To: <267225@nixpkgs.nixlore.dev>
-References: <267225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.05] python3Packages.urllib3: revert upstream commit to fix jupyter-server
+Date: Mon, 13 Nov 2023 15:59:52 +0000
+Message-ID: <267121.r1727643346@nixpkgs.nixlore.dev>
+In-Reply-To: <267121@nixpkgs.nixlore.dev>
+References: <267121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267225#issuecomment-1808444623
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267121#pullrequestreview-1727643346
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 267225` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- miniflux
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

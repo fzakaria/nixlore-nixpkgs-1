@@ -1,38 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] podman: 4.7.0 -> 4.7.2
-Date: Mon, 13 Nov 2023 19:25:50 +0000
-Message-ID: <267276.patch.de9c794291cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] tusc-sh: 1.1.0 -> 1.1.1 https://github.com/adhocore/tusc.sh/releases/tag/1.1.1
+Date: Mon, 13 Nov 2023 19:25:51 +0000
+Message-ID: <267276.patch.3de81b07243b@nixpkgs.nixlore.dev>
 In-Reply-To: <267276@nixpkgs.nixlore.dev>
 References: <267276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267276/commits/de9c794291cb05ad85ecf4b2fb7945056aeacc3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267276/commits/3de81b07243b53baa6c47c79c8be23f6a12d6e44
 X-GitHub-Login: zilti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/virtualization/podman/default.nix | 4 ++--
+ pkgs/by-name/tu/tusc-sh/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/podman/default.nix b/pkgs/applications/virtualization/podman/default.nix
-index c1fdc2977a78..8841abcd3671 100644
---- a/pkgs/applications/virtualization/podman/default.nix
-+++ b/pkgs/applications/virtualization/podman/default.nix
-@@ -62,13 +62,13 @@ let
- in
- buildGoModule rec {
-   pname = "podman";
--  version = "4.7.0";
-+  version = "4.7.2";
+diff --git a/pkgs/by-name/tu/tusc-sh/package.nix b/pkgs/by-name/tu/tusc-sh/package.nix
+index 387b68f85222..f5b1ce36e152 100644
+--- a/pkgs/by-name/tu/tusc-sh/package.nix
++++ b/pkgs/by-name/tu/tusc-sh/package.nix
+@@ -10,13 +10,13 @@
+ let
+   tusc = stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "tusc-sh";
+-  version = "1.1.0";
++  version = "1.1.1";
  
    src = fetchFromGitHub {
-     owner = "containers";
-     repo = "podman";
-     rev = "v${version}";
--    hash = "sha256-xbU2F/QYtTKeZacTmwKDfIGuUg9VStEO/jkpChK0DyU=";
-+    hash = "sha256-o5FTCuFUbTlENqvh+u6fPEfD816tKWPxHu2yhBi/Mf0=";
+     owner = "adhocore";
+     repo = "tusc.sh";
+     rev = finalAttrs.version;
+-    hash = "sha256-9bTv6ih9N3nPtY5fioZvUCSvCHHB0+yVpxA++z8uGWY=";
++    hash = "sha256-EKlcE+rsVh5lUd8dQzAwXDjiUvrrud5yWfF6JWSZQFE=";
    };
  
-   patches = [
+   dontConfigure = true;

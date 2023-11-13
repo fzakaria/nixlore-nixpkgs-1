@@ -1,40 +1,32 @@
 From: "Herwig Hochleitner" <herwig@bendlas.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] nixos/forgejo/docs: header ids
-Date: Mon, 13 Nov 2023 17:07:35 +0000
-Message-ID: <267248.patch.bed13bcc15ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] nixos/forgejo/docs: clarify release notes entry
+Date: Mon, 13 Nov 2023 17:07:36 +0000
+Message-ID: <267248.patch.2b6d5f0682e0@nixpkgs.nixlore.dev>
 In-Reply-To: <267248@nixpkgs.nixlore.dev>
 References: <267248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267248/commits/bed13bcc15abd0d6df7a4a103d64ac5d20b30b0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267248/commits/2b6d5f0682e05fad0cff20c04cda7148e5331cd1
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Emily <git@emilylange.de>
 ---
- nixos/modules/services/misc/forgejo.md | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/doc/manual/release-notes/rl-2311.section.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/misc/forgejo.md b/nixos/modules/services/misc/forgejo.md
-index eb76618bccde..366fbd008aee 100644
---- a/nixos/modules/services/misc/forgejo.md
-+++ b/nixos/modules/services/misc/forgejo.md
-@@ -16,7 +16,7 @@ The method of choice for running forgejo used to be with the
- gitea - drop-in method is expected to continue working for the time
- being.
+diff --git a/nixos/doc/manual/release-notes/rl-2311.section.md b/nixos/doc/manual/release-notes/rl-2311.section.md
+index 2fd64a39fc68..ca0d412fb538 100644
+--- a/nixos/doc/manual/release-notes/rl-2311.section.md
++++ b/nixos/doc/manual/release-notes/rl-2311.section.md
+@@ -139,7 +139,7 @@
  
--### for default options
-+### for default options {#module-forgejo-migration-gitea-default}
+ - [c2FmZQ](https://github.com/c2FmZQ/c2FmZQ/), an application that can securely encrypt, store, and share files, including but not limited to pictures and videos. Available as [services.c2fmzq-server](#opt-services.c2fmzq-server.enable).
  
- for PostgreSQL, adapt accordingly on other DBs
+-- [forgejo](https://forgejo.org/), a git forge. Previously deployed as a drop-in replacement package in the gitea module. Available as [services.forgejo](#opt-services.forgejo.enable). See migration instructions in [manual](https://nixos.org/manual/nixos/stable#module-forgejo)
++- [forgejo](https://forgejo.org/), a git forge. Previously deployed as a drop-in replacement package in the [gitea module](#opt-services.gitea.package). Available as [services.forgejo](#opt-services.forgejo.enable). See migration instructions in the [NixOS manual](#module-forgejo) on how to migrate your forgejo instance using [`services.gitea.package = pkgs.forgejo`](#opt-services.gitea.package) to [`services.forgejo`](#opt-services.forgejo.enable).
  
-@@ -34,7 +34,7 @@ chown -R forgejo:forgejo /var/lib/forgejo
- systemctl restart forgejo
- ```
+ ## Backward Incompatibilities {#sec-release-23.11-incompatibilities}
  
--### impersonating gitea
-+### impersonating gitea {#module-forgejo-migration-gitea-impersonate}
- 
- Alternatively, instead of renaming the database, the state folder and
- changing the user, the forgejo module can be set up to directly work

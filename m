@@ -1,55 +1,39 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] update aws packages
-Date: Mon, 13 Nov 2023 15:11:48 +0000
-Message-ID: <267232@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] aws-c-auth: 0.7.6 -> 0.7.7
+Date: Mon, 13 Nov 2023 15:11:49 +0000
+Message-ID: <267232.patch.0a437bc53510@nixpkgs.nixlore.dev>
+In-Reply-To: <267232@nixpkgs.nixlore.dev>
+References: <267232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267232/commits/0a437bc535100721ad0b94084e6ad9e0d7af31fc
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-nix-update aws-c-auth --commit --build
-nix-update aws-c-common --commit --build
-nix-update aws-c-event-stream --commit --build
-nix-update aws-c-http --commit --build
-nix-update aws-c-mqtt --commit --build
-nix-update aws-c-s3 --commit --build
-nix-update aws-c-compression --commit --build
-nix-update aws-c-io --commit --build
-nix-update aws-checksums --commit --build
-nix-update aws-crt-cpp --commit --build
-nix-update aws-c-sdkutils --commit --build
-nix-update aws-c-cal --commit --build
-nix-update aws-sdk-cpp --commit --build
-```
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Diff: https://github.com/awslabs/aws-c-auth/compare/v0.7.6...v0.7.7
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267232
-base-commit: e4f5cbeca56dfa81e3c86dae39af356ecce10f16
+ pkgs/development/libraries/aws-c-auth/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/aws-c-auth/default.nix b/pkgs/development/libraries/aws-c-auth/default.nix
+index 7a57315a5f4d..284671b43f17 100644
+--- a/pkgs/development/libraries/aws-c-auth/default.nix
++++ b/pkgs/development/libraries/aws-c-auth/default.nix
+@@ -14,13 +14,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "aws-c-auth";
+-  version = "0.7.0";
++  version = "0.7.7";
+ 
+   src = fetchFromGitHub {
+     owner = "awslabs";
+     repo = "aws-c-auth";
+     rev = "v${version}";
+-    sha256 = "sha256-DzUobQ8qZNb83CwVKK9E1V51uHHo22nlBGKdN55W7UY=";
++    sha256 = "sha256-GO3Sfbi1dwsqQM6rlnEHyE7wolQjdVwD5BAu5ychEuY=";
+   };
+ 
+   nativeBuildInputs = [

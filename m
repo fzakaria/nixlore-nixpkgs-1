@@ -1,43 +1,78 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.python-twitch-client: fix build
-Date: Mon, 13 Nov 2023 11:03:04 +0000
-Message-ID: <267194@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.python-twitch-client: fix build
+Date: Mon, 13 Nov 2023 11:03:05 +0000
+Message-ID: <267194.patch.95b40d0ffdb2@nixpkgs.nixlore.dev>
+In-Reply-To: <267194@nixpkgs.nixlore.dev>
+References: <267194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267194/commits/95b40d0ffdb292be563c3abc54cba4c68376abf3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fix build (https://hydra.nixos.org/build/238892895)
-
-ZHF: #265948
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267194
-base-commit: 115ddb0662ddffc011c6eb1bd86046fef2086300
+ .../python-twitch-client/default.nix          | 28 +++++++++++++++----
+ 1 file changed, 23 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-twitch-client/default.nix b/pkgs/development/python-modules/python-twitch-client/default.nix
+index b069de34c3f4..29a10ced06f2 100644
+--- a/pkgs/development/python-modules/python-twitch-client/default.nix
++++ b/pkgs/development/python-modules/python-twitch-client/default.nix
+@@ -5,32 +5,50 @@
+ , pythonOlder
+ , requests
+ , responses
++, setuptools
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "python-twitch-client";
+   version = "0.7.1";
++  pyproject = true;
++
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "tsifrer";
+-    repo = pname;
+-    rev = version;
+-    sha256 = "10wwkam3dw0nqr3v9xzigx1zjlrnrhzr7jvihddvzi84vjb6j443";
++    repo = "python-twitch-client";
++    rev = "refs/tags/${version}";
++    sha256 = "sha256-gxBpltwExb9bg3HLkz/MNlP5Q3/x97RHxhbwNqqanIM=";
+   };
+ 
+-  propagatedBuildInputs = [ requests ];
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  propagatedBuildInputs = [
++    requests
++  ];
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
+     responses
+   ];
+ 
+-  pythonImportsCheck = [ "twitch" ];
++  pythonImportsCheck = [
++    "twitch"
++  ];
++
++  disabledTests = [
++    # Tests require network access
++    "test_delete_from_community"
++    "test_update"
++  ];
+ 
+   meta = with lib; {
+     description = "Python wrapper for the Twitch API";
+     homepage = "https://github.com/tsifrer/python-twitch-client";
++    changelog = "https://github.com/tsifrer/python-twitch-client/blob/${version}/CHANGELOG.md";
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ fab ];
+   };

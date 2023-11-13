@@ -1,21 +1,32 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monocypher: 3.1.3 -> 4.0.2
-Date: Mon, 13 Nov 2023 15:19:55 +0000
-Message-ID: <267095.c1808365522@nixpkgs.nixlore.dev>
-In-Reply-To: <267095@nixpkgs.nixlore.dev>
-References: <267095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.dvc-data: 2.20.0 -> 2.21.0
+Date: Mon, 13 Nov 2023 15:21:13 +0000
+Message-ID: <267233.c1808367889@nixpkgs.nixlore.dev>
+In-Reply-To: <267233@nixpkgs.nixlore.dev>
+References: <267233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267095#issuecomment-1808365522
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267233#issuecomment-1808367889
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This package had a nixos specific patch, but I don't think it's still needed in this version.
+Result of `nixpkgs-review pr 267233` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-You are right, that patch is part of 4.0.2 now (https://github.com/LoupVaillant/Monocypher/pull/239).
+  14 packages built:
 
-> I tested on x64, maybe it was needed for a different architecture?
-
-It was needed for cross-compilation. It fixed in 4.0.2.
+- dvc (python311Packages.dvc)
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist (python311Packages.dvc.dist)
+- python310Packages.dvc
+- python310Packages.dvc-data
+- python310Packages.dvc-data.dist
+- python310Packages.dvc.dist
+- python310Packages.dvclive
+- python310Packages.dvclive.dist
+- python311Packages.dvc-data
+- python311Packages.dvc-data.dist
+- python311Packages.dvclive
+- python311Packages.dvclive.dist

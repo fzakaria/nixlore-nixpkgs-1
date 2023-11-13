@@ -1,27 +1,17 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/postgresql: document psql 15 changes
-Date: Mon, 13 Nov 2023 16:36:40 +0000
-Message-ID: <267238.rc1391365568@nixpkgs.nixlore.dev>
-In-Reply-To: <267238.rc1391291367@nixpkgs.nixlore.dev>
-References: <267238@nixpkgs.nixlore.dev> <267238.rc1391291367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hurl: set meta.mainProgram
+Date: Mon, 13 Nov 2023 16:37:38 +0000
+Message-ID: <267235.r1727723344@nixpkgs.nixlore.dev>
+In-Reply-To: <267235@nixpkgs.nixlore.dev>
+References: <267235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267238#discussion_r1391365568
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267235#pullrequestreview-1727723344
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/postgresql.md b/nixos/modules/services/databases/postgresql.md
-> @@ -39,6 +39,77 @@ By default, PostgreSQL stores its databases in {file}`/var/lib/postgresql/$psqlS
-> [...]
-> +
-> +```nix
-> +    systemd.services."migrate-service1-db1" = {
-> +      type = "oneshot";
-> +      requiredBy = "service1.service";
-> +      before = "service1.service";
-> +      after = "postgresql.service";
-> +      serviceConfig.User = "service1";
+Approved.
 
-added
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

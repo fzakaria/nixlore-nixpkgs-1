@@ -1,27 +1,15 @@
-From: "Silver-Golden" <Silver-Golden@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Bitwarden directory connector: init
-Date: Mon, 13 Nov 2023 07:36:55 +0000
-Message-ID: <265783.rc1390705639@nixpkgs.nixlore.dev>
-In-Reply-To: <265783.rc1390602130@nixpkgs.nixlore.dev>
-References: <265783@nixpkgs.nixlore.dev> <265783.rc1390602130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nc4nix: unstable-2023-06-06 -> unstable-2023-11-06
+Date: Mon, 13 Nov 2023 08:36:40 +0000
+Message-ID: <266026.merged.1699864600@nixpkgs.nixlore.dev>
+In-Reply-To: <266026@nixpkgs.nixlore.dev>
+References: <266026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265783#discussion_r1390705639
-X-GitHub-Login: Silver-Golden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266026
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/bitwarden-directory-connector.nix b/nixos/modules/services/security/bitwarden-directory-connector.nix
-> @@ -0,0 +1,328 @@
-> [...]
-> +              --argjson ldap_data ${escapeShellArg ldap_data} \
-> +              --arg orgID "''${BW_CLIENTID//organization.}" \
-> +              --argjson sync_data ${escapeShellArg sync_data} \
-> +              ${escapeShellArg cfg.directory}/data.json \
-> +              > ${escapeShellArg cfg.directory}/data.json.tmp
-> +
-> +            mv -f -- ${escapeShellArg cfg.directory}/data.json.tmp ${escapeShellArg cfg.directory}/data.json
-> +            chmod 600 ${escapeShellArg cfg.directory}/data.json
-
-Moved it up to where the config file is created, fits better there.
+Merged into master as 2a3d60cfa30359e44d4d40e081ce1dfd1d162932.

@@ -1,15 +1,15 @@
-From: "evanrichter" <evanrichter@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gex: 0.6.3. -> 0.6.4
-Date: Mon, 13 Nov 2023 20:56:19 +0000
-Message-ID: <267275.c1809099526@nixpkgs.nixlore.dev>
-In-Reply-To: <267275@nixpkgs.nixlore.dev>
-References: <267275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: {target->host}Platform non-compiler-ish packages
+Date: Mon, 13 Nov 2023 21:05:31 +0000
+Message-ID: <267229.c1809120488@nixpkgs.nixlore.dev>
+In-Reply-To: <267229@nixpkgs.nixlore.dev>
+References: <267229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267275#issuecomment-1809099526
-X-GitHub-Login: evanrichter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267229#issuecomment-1809120488
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ready for review @Azd325 and @Piturnah :)
+`gobject-introspection` compiles code, but via an emulator because it's not a cross-compiler :weary:

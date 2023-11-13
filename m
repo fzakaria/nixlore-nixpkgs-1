@@ -1,27 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "zilti" <zilti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avr-sim: init at 2.8
+Subject: [PATCH 071/100] Merge pull request #265280 from Janik-Haag/eslint_d
 Date: Mon, 13 Nov 2023 19:26:12 +0000
-Message-ID: <267240.rc1391588108@nixpkgs.nixlore.dev>
-In-Reply-To: <267240@nixpkgs.nixlore.dev>
-References: <267240@nixpkgs.nixlore.dev>
+Message-ID: <267276.patch.275ec9436ab6@nixpkgs.nixlore.dev>
+In-Reply-To: <267276@nixpkgs.nixlore.dev>
+References: <267276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267240#discussion_r1391588108
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267276/commits/275ec9436ab6ca6b6d3c4f6424fc8f75f23db7f0
+X-GitHub-Login: zilti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/avr-sim/default.nix b/pkgs/development/tools/avr-sim/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +
-> +    cp avr_sim $out/bin
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "AVR assembler simulator for the stepwise execution of assembler source code - with many extras.";
-
-Nit: meta.description should not end with a dot.
+[nixlore: commit 275ec9436ab6ca6b6d3c4f6424fc8f75f23db7f0 is a merge and has no patch of its own.]

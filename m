@@ -1,15 +1,15 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "Rucadi" <Rucadi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] Make openai-triton/pytorch free again (and various fixes)
-Date: Mon, 13 Nov 2023 13:03:56 +0000
-Message-ID: <263048.c1808127078@nixpkgs.nixlore.dev>
-In-Reply-To: <263048@nixpkgs.nixlore.dev>
-References: <263048@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: linuxKernel.packages.linux_6_5.virtualboxGuestAdditions
+Date: Mon, 13 Nov 2023 16:14:44 +0000
+Message-ID: <262815.c1808480833@nixpkgs.nixlore.dev>
+In-Reply-To: <262815@nixpkgs.nixlore.dev>
+References: <262815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263048#issuecomment-1808127078
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262815#issuecomment-1808480833
+X-GitHub-Login: Rucadi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@azuwis see #267209
+is this backported to 22.05? There is no way to compile vbox there since older linux kernels are removed.

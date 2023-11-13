@@ -1,69 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pytest-json-report: disable failing test
-Date: Mon, 13 Nov 2023 10:46:12 +0000
-Message-ID: <267191.patch.08ef1603a520@nixpkgs.nixlore.dev>
-In-Reply-To: <267191@nixpkgs.nixlore.dev>
-References: <267191@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pulumi-bin: 3.92.0 -> 3.93.0
+Date: Mon, 13 Nov 2023 10:50:05 +0000
+Message-ID: <267192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267191/commits/08ef1603a520d6d58a5b1b1f63085509cd578f29
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267192
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pytest-json-report/default.nix   | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/pytest-json-report/default.nix b/pkgs/development/python-modules/pytest-json-report/default.nix
-index 335f2de30a84..f3b556699e8b 100644
---- a/pkgs/development/python-modules/pytest-json-report/default.nix
-+++ b/pkgs/development/python-modules/pytest-json-report/default.nix
-@@ -6,22 +6,27 @@
- , pytest-xdist
- , pytestCheckHook
- , pythonOlder
-+, setuptools
- }:
- 
- buildPythonPackage rec {
-   pname = "pytest-json-report";
-   version = "1.5.0";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "numirias";
--    repo = pname;
--    rev = "v${version}";
-+    repo = "pytest-json-report";
-+    rev = "refs/tags/v${version}";
-     hash = "sha256-hMB/atDuo7CjwhHFUOxVfgJ7Qp4AA9J428iv7hyQFcs=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   buildInputs = [
-     pytest
-   ];
-@@ -38,6 +43,7 @@ buildPythonPackage rec {
-   disabledTests = [
-     # pytest-flaky is not available at the moment
-     "test_bug_31"
-+    "test_environment_via_metadata_plugin"
-   ];
- 
-   pythonImportsCheck = [
-@@ -47,6 +53,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Pytest plugin to report test results as JSON";
-     homepage = "https://github.com/numirias/pytest-json-report";
-+    changelog = "https://github.com/numirias/pytest-json-report/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-   };
+https://github.com/pulumi/pulumi/compare/v3.92.0...v3.93.0
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267192
+base-commit: 115ddb0662ddffc011c6eb1bd86046fef2086300

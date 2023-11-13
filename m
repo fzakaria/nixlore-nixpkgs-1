@@ -1,67 +1,48 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <github@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] Revert "libdeltachat: also install interactive repl"
-Date: Mon, 13 Nov 2023 19:25:53 +0000
-Message-ID: <267276.patch.4e530c29c8b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] Revert "deltachat-cursed: 0.7.2 -> 0.8.0"
+Date: Mon, 13 Nov 2023 19:25:54 +0000
+Message-ID: <267276.patch.d9f13926adfd@nixpkgs.nixlore.dev>
 In-Reply-To: <267276@nixpkgs.nixlore.dev>
 References: <267276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267276/commits/4e530c29c8b860ddff42df8800279870d9ae93be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267276/commits/d9f13926adfd1a0bc1f5bf63c46282acfd5662f4
 X-GitHub-Login: zilti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 5016616e6bdc347af514110c877cf3635c0020c6.
+This reverts commit 60602f1d4b7f5bd03776c3bb3d105ccda7d198aa.
 ---
- pkgs/development/libraries/libdeltachat/default.nix | 13 -------------
- .../python-modules/deltachat/default.nix            |  7 ++-----
- 2 files changed, 2 insertions(+), 18 deletions(-)
+ .../instant-messengers/deltachat-cursed/default.nix         | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/libdeltachat/default.nix b/pkgs/development/libraries/libdeltachat/default.nix
-index d66fa031e2e0..8d110da2b2f2 100644
---- a/pkgs/development/libraries/libdeltachat/default.nix
-+++ b/pkgs/development/libraries/libdeltachat/default.nix
-@@ -1,5 +1,4 @@
- { lib
--, rust
- , stdenv
- , fetchFromGitHub
- , cargo
-@@ -43,18 +42,6 @@ stdenv.mkDerivation rec {
-     };
+diff --git a/pkgs/applications/networking/instant-messengers/deltachat-cursed/default.nix b/pkgs/applications/networking/instant-messengers/deltachat-cursed/default.nix
+index b803224e0f19..f1361fea1392 100644
+--- a/pkgs/applications/networking/instant-messengers/deltachat-cursed/default.nix
++++ b/pkgs/applications/networking/instant-messengers/deltachat-cursed/default.nix
+@@ -5,13 +5,13 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "deltachat-cursed";
+-  version = "0.8.0";
++  version = "0.7.2";
+ 
+   src = fetchFromGitHub {
+     owner = "adbenitez";
+     repo = "deltachat-cursed";
+     rev = "v${version}";
+-    hash = "sha256-1QNhNPa6ZKn0lGQXs/cmfdSFHscwlYwFC/2DpnMoHvY=";
++    hash = "sha256-Cv2QT8GsPAcA5TTZGfNvFNwnUITSR0PmQE0QCO1nFNk=";
    };
  
--  outputs = [ "bin" "out" ];
--
--  preBuild = ''
--    cargo build \
--      --target ${rust.envVars.rustHostPlatformSpec} \
--      --release \
--      -p deltachat-repl \
--      --frozen \
--      -j $NIX_BUILD_CORES \
--      -Z unstable-options --out-dir $bin/bin/
--  '';
--
    nativeBuildInputs = [
-     cmake
-     perl
-diff --git a/pkgs/development/python-modules/deltachat/default.nix b/pkgs/development/python-modules/deltachat/default.nix
-index 6e31227e6b33..034be82d7e39 100644
---- a/pkgs/development/python-modules/deltachat/default.nix
-+++ b/pkgs/development/python-modules/deltachat/default.nix
-@@ -56,11 +56,8 @@ buildPythonPackage rec {
-     "deltachat.message"
+@@ -25,8 +25,6 @@ python3.pkgs.buildPythonApplication rec {
+     emoji
+     notify-py
+     urwid-readline
+-    setuptools
+-    appdirs
    ];
  
--  meta = {
-+  meta = libdeltachat.meta // {
-     description = "Python bindings for the Delta Chat Core library";
-     homepage = "https://github.com/deltachat/deltachat-core-rust/tree/master/python";
--    license = lib.licenses.mpl20;
--    maintainers = with lib.maintainers; [ dotlambda srapenne ];
--    platforms = lib.platforms.unix;
--};
-+  };
- }
+   doCheck = false; # no tests implemented

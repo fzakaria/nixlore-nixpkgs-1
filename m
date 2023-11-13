@@ -1,21 +1,15 @@
-From: "dotemup" <dotemup@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gridtracker: 1.23.0402 -> 1.23.1112
-Date: Mon, 13 Nov 2023 17:55:56 +0000
-Message-ID: <267253.r1727904619@nixpkgs.nixlore.dev>
-In-Reply-To: <267253@nixpkgs.nixlore.dev>
-References: <267253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/team-list: update team configuration
+Date: Mon, 13 Nov 2023 17:56:40 +0000
+Message-ID: <267168.merged.1699898200@nixpkgs.nixlore.dev>
+In-Reply-To: <267168@nixpkgs.nixlore.dev>
+References: <267168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267253#pullrequestreview-1727904619
-X-GitHub-Login: dotemup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267168
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested working as expected.
-
-For some reason when I built the 1109 build from the last PR I had to repoint the tqsl path in the log settings. But no issues since, even after updating to this 1112 release it stayed the same to my /run/current-system/ bin path i linked.
-
-Reviewed-by: dotemup <dotemup@users.noreply.github.com>
+Merged into master as 62d7760b4ea7af9c4f96fcbecc09d7fe2de55982.

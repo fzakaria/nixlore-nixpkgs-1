@@ -1,34 +1,22 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.tests.release: build nix without flaky aws-sdk-cpp
-Date: Mon, 13 Nov 2023 03:40:21 +0000
-Message-ID: <266443.rc1390596821@nixpkgs.nixlore.dev>
-In-Reply-To: <266443.rc1390559409@nixpkgs.nixlore.dev>
-References: <266443@nixpkgs.nixlore.dev> <266443.rc1390559409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/postgresql: deprecate ensurePermissions, fix ensureUsers for postgresql15
+Date: Mon, 13 Nov 2023 04:26:02 +0000
+Message-ID: <266270.rc1390614191@nixpkgs.nixlore.dev>
+In-Reply-To: <266270.rc1389702498@nixpkgs.nixlore.dev>
+References: <266270@nixpkgs.nixlore.dev> <266270.rc1389702498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266443#discussion_r1390596821
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266270#discussion_r1390614191
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/path/tests/default.nix b/lib/path/tests/default.nix
-> @@ -10,9 +10,16 @@
-> [...]
-> -    nix
-> +    # The aws-sdk-cpp tests are flaky.  Since pull requests to
-> +    # staging cause nix to be rebuilt, this means that staging PRs
-> +    # end up getting false CI failures due to whatever is flaky in
-> +    # the AWS SDK tests.  Since none of our CI needs to (or should
-> +    # be able to) contact AWS S3, let's just omit it all.  Bonus:
-> +    # the tests build way faster.
-> +    (nix.override { withAWS = false; })
+> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+> @@ -165,25 +165,13 @@ in
+>                '';
+>              };
+>  
+> -            ensurePermissions = mkOption {
 
-> We can avoid the duplication
-
-Okay, I refactored to avoid duplication
-
-
-> not trying to make this file usable on its own, requiring people to go through `release.nix` instead
-
-I don't necessarily object to that, but a policy change like that should not be mixed up with this PR which simply turns off `withAWS` for CI.
+I don't like the idea of removing the option outright. There are valid use cases for `ensurePermissions`, that are not affected by the pg15 change. Maybe we can put a warning about this, when the option is used?

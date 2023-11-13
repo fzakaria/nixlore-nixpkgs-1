@@ -1,99 +1,220 @@
 From: "eryngion" <eryngion@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/26] qt5.qtdeclarative: fix cross for qtdeclarative and some of it's users
-Date: Mon, 13 Nov 2023 22:01:27 +0000
-Message-ID: <267311.patch.0b2dde4652a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/26] qt5.qttools: fix detection of lrelease and other tools in cross builds with qttools as a buildInput
+Date: Mon, 13 Nov 2023 22:01:28 +0000
+Message-ID: <267311.patch.e5549185d139@nixpkgs.nixlore.dev>
 In-Reply-To: <267311@nixpkgs.nixlore.dev>
 References: <267311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267311/commits/0b2dde4652a344c9f11a32eb11a10c6021e48460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267311/commits/e5549185d13937b8cda4b973d87c2f689ac31e2f
 X-GitHub-Login: eryngion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you're a nativeBuildInput somewhere, you probably shouldn't propagate
-qtbase.
+And don't propagate qtbase to avoid pulling in a second qtbase.dev in
+cross builds.
 ---
- .../libraries/qt-5/5.15/default.nix           |  1 +
- .../qt-5/5.15/qtdeclarative-cross-build.patch | 38 +++++++++++++++++++
- .../libraries/qt-5/modules/qtdeclarative.nix  | 14 +++++--
- .../libraries/qt-5/modules/qtdoc.nix          | 11 +++++-
- .../qt-5/modules/qtgraphicaleffects.nix       | 11 +++++-
- .../qt-5/modules/qtquickcontrols.nix          | 11 +++++-
- .../qt-5/modules/qtquickcontrols2.nix         | 11 +++++-
- .../libraries/qt-5/modules/qtsvg.nix          |  2 +-
- 8 files changed, 87 insertions(+), 12 deletions(-)
- create mode 100644 pkgs/development/libraries/qt-5/5.15/qtdeclarative-cross-build.patch
+ .../libraries/qt-5/5.15/default.nix           |   5 +-
+ .../qt-5/5.15/qttools-cross-build.patch       | 139 ++++++++++++++++++
+ .../qt-5/hooks/qttools-setup-hook.sh          |  16 +-
+ .../libraries/qt-5/modules/qttools.nix        |  12 +-
+ 4 files changed, 167 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/development/libraries/qt-5/5.15/qttools-cross-build.patch
 
 diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
-index 6f94da06c7fc..c96c1477350a 100644
+index c96c1477350a..b0a727cd7007 100644
 --- a/pkgs/development/libraries/qt-5/5.15/default.nix
 +++ b/pkgs/development/libraries/qt-5/5.15/default.nix
-@@ -62,6 +62,7 @@ let
-       # add version specific QML import path
-       ./qtdeclarative-qml-paths.patch
-       ./qtdeclarative-gcc15.patch
-+      ./qtdeclarative-cross-build.patch
+@@ -250,7 +250,10 @@ let
+       ./qtwebkit-darwin-no-readline.patch
+       ./qtwebkit-darwin-no-qos-classes.patch
      ];
-     qtlocation = lib.optionals stdenv.cc.isClang [
-       # Fix build with Clang 16
-diff --git a/pkgs/development/libraries/qt-5/5.15/qtdeclarative-cross-build.patch b/pkgs/development/libraries/qt-5/5.15/qtdeclarative-cross-build.patch
+-    qttools = [ ./qttools.patch ];
++    qttools = [
++      ./qttools.patch
++      ./qttools-cross-build.patch
++    ];
+   };
+ 
+   addPackages =
+diff --git a/pkgs/development/libraries/qt-5/5.15/qttools-cross-build.patch b/pkgs/development/libraries/qt-5/5.15/qttools-cross-build.patch
 new file mode 100644
-index 000000000000..ca41a9320f02
+index 000000000000..e97105d0c2cf
 --- /dev/null
-+++ b/pkgs/development/libraries/qt-5/5.15/qtdeclarative-cross-build.patch
-@@ -0,0 +1,38 @@
-+diff --git a/tools/qmlcachegen/Qt5QuickCompilerConfig.cmake.in b/tools/qmlcachegen/Qt5QuickCompilerConfig.cmake.in
-+index 8a91fb8b87..b0f7cac849 100644
-+--- a/tools/qmlcachegen/Qt5QuickCompilerConfig.cmake.in
-++++ b/tools/qmlcachegen/Qt5QuickCompilerConfig.cmake.in
-+@@ -18,11 +18,8 @@ function(QTQUICK_COMPILER_ADD_RESOURCES outfiles)
-+ 
-+     find_package(Qt5 COMPONENTS Qml Core)
++++ b/pkgs/development/libraries/qt-5/5.15/qttools-cross-build.patch
+@@ -0,0 +1,139 @@
++diff --git a/src/assistant/help/Qt5HelpConfigExtras.cmake.in b/src/assistant/help/Qt5HelpConfigExtras.cmake.in
++index 1f7544b62..bd18710f9 100644
++--- a/src/assistant/help/Qt5HelpConfigExtras.cmake.in
+++++ b/src/assistant/help/Qt5HelpConfigExtras.cmake.in
++@@ -2,30 +2,20 @@
++ if (NOT TARGET Qt5::qcollectiongenerator)
++     add_executable(Qt5::qcollectiongenerator IMPORTED)
 + 
 +-!!IF isEmpty(CMAKE_BIN_DIR_IS_ABSOLUTE)
-+-    set(compiler_path \"${_qt5Core_install_prefix}/$${CMAKE_BIN_DIR}qmlcachegen$$CMAKE_BIN_SUFFIX\")
++-    set(imported_location \"${_qt5Help_install_prefix}/$${CMAKE_BIN_DIR}qcollectiongenerator$$CMAKE_BIN_SUFFIX\")
 +-!!ELSE
-+-    set(compiler_path \"$${CMAKE_BIN_DIR}qmlcachegen$$CMAKE_BIN_SUFFIX\")
++-    set(imported_location \"$${CMAKE_BIN_DIR}qcollectiongenerator$$CMAKE_BIN_SUFFIX\")
 +-!!ENDIF
-++    find_program(compiler_path \"qmlcachegen$$CMAKE_BIN_SUFFIX\" PATHS ENV PATH NO_DEFAULT_PATH)
-++
-+     if(NOT EXISTS \"${compiler_path}\" )
-+         message(FATAL_ERROR \"The package \\\"Qt5QuickCompilerConfig\\\" references the file
-+    \\\"${compiler_path}\\\"
-+diff --git a/tools/qmlimportscanner/Qt5QmlImportScannerConfig.cmake.in b/tools/qmlimportscanner/Qt5QmlImportScannerConfig.cmake.in
-+index f92b8d295d..c85ec4d206 100644
-+--- a/tools/qmlimportscanner/Qt5QmlImportScannerConfig.cmake.in
-++++ b/tools/qmlimportscanner/Qt5QmlImportScannerConfig.cmake.in
-+@@ -13,12 +13,9 @@ function(QT5_IMPORT_QML_PLUGINS target)
++-    _qt5_Help_check_file_exists(${imported_location})
+++    find_program(qcollectiongenerator_imported_location \"qcollectiongenerator$$CMAKE_BIN_SUFFIX\" PATHS ENV PATH NO_DEFAULT_PATH)
 + 
-+     # Find location of qmlimportscanner.
-+     find_package(Qt5 COMPONENTS Core)
++     set_target_properties(Qt5::qcollectiongenerator PROPERTIES
++-        IMPORTED_LOCATION ${imported_location}
+++        IMPORTED_LOCATION ${qcollectiongenerator_imported_location}
++     )
++ endif()
++ 
++ if (NOT TARGET Qt5::qhelpgenerator)
++     add_executable(Qt5::qhelpgenerator IMPORTED)
++ 
 +-!!IF isEmpty(CMAKE_BIN_DIR_IS_ABSOLUTE)
-+-    set(tool_path
-+-        \"${_qt5Core_install_prefix}/$${CMAKE_BIN_DIR}qmlimportscanner$$CMAKE_BIN_SUFFIX\")
++-    set(imported_location \"${_qt5Help_install_prefix}/$${CMAKE_BIN_DIR}qhelpgenerator$$CMAKE_BIN_SUFFIX\")
 +-!!ELSE
-+-    set(tool_path \"$${CMAKE_BIN_DIR}qmlimportscanner$$CMAKE_BIN_SUFFIX\")
++-    set(imported_location \"$${CMAKE_BIN_DIR}qhelpgenerator$$CMAKE_BIN_SUFFIX\")
 +-!!ENDIF
-++
-++    find_program(tool_path \"qmlimportscanner$$CMAKE_BIN_SUFFIX\" PATHS ENV PATH NO_DEFAULT_PATH)
-++
-+     if(NOT EXISTS \"${tool_path}\" )
-+         message(FATAL_ERROR \"The package \\\"Qt5QmlImportScannerConfig\\\" references the file
-+    \\\"${tool_path}\\\"
-diff --git a/pkgs/development/libraries/qt-5/modules/qtdeclarative.nix b/pkgs/development/libraries/qt-5/modules/qtdeclarative.nix
-index ad58f39837d7..3a31ebf84b8a 100644
---- a/pkgs/development/libraries/qt-5/modules/qtdeclarative.nix
-+++ b/pkgs/development/libraries/qt-5/modules/qtdeclarative.nix
-@@ -1,15 +1,23 @@
- {
-+  lib,
-+  stdenv,
-   qtModule,
-   python3,
++-    _qt5_Help_check_file_exists(${imported_location})
+++    find_program(qhelpgenerator_imported_location \"qhelpgenerator$$CMAKE_BIN_SUFFIX\" PATHS ENV PATH NO_DEFAULT_PATH)
++ 
++     set_target_properties(Qt5::qhelpgenerator PROPERTIES
++-        IMPORTED_LOCATION ${imported_location}
+++        IMPORTED_LOCATION ${qhelpgenerator_imported_location}
++     )
++ endif()
++ 
++diff --git a/src/linguist/Qt5LinguistToolsConfig.cmake.in b/src/linguist/Qt5LinguistToolsConfig.cmake.in
++index 2e99bc762..36af1a596 100644
++--- a/src/linguist/Qt5LinguistToolsConfig.cmake.in
+++++ b/src/linguist/Qt5LinguistToolsConfig.cmake.in
++@@ -44,45 +44,30 @@ endmacro()
++ if (NOT TARGET Qt5::lrelease)
++     add_executable(Qt5::lrelease IMPORTED)
++ 
++-!!IF isEmpty(CMAKE_BIN_DIR_IS_ABSOLUTE)
++-    set(imported_location \"${_qt5_linguisttools_install_prefix}/$${CMAKE_BIN_DIR}lrelease$$CMAKE_BIN_SUFFIX\")
++-!!ELSE
++-    set(imported_location \"$${CMAKE_BIN_DIR}lrelease$$CMAKE_BIN_SUFFIX\")
++-!!ENDIF
++-    _qt5_LinguistTools_check_file_exists(${imported_location})
+++    find_program(lrelease_imported_location \"lrelease$$CMAKE_BIN_SUFFIX\" PATHS ENV PATH NO_DEFAULT_PATH)
++ 
++     set_target_properties(Qt5::lrelease PROPERTIES
++-        IMPORTED_LOCATION ${imported_location}
+++        IMPORTED_LOCATION ${lrelease_imported_location}
++     )
++ endif()
++ 
++ if (NOT TARGET Qt5::lupdate)
++     add_executable(Qt5::lupdate IMPORTED)
++ 
++-!!IF isEmpty(CMAKE_BIN_DIR_IS_ABSOLUTE)
++-    set(imported_location \"${_qt5_linguisttools_install_prefix}/$${CMAKE_BIN_DIR}lupdate$$CMAKE_BIN_SUFFIX\")
++-!!ELSE
++-    set(imported_location \"$${CMAKE_BIN_DIR}lupdate$$CMAKE_BIN_SUFFIX\")
++-!!ENDIF
++-    _qt5_LinguistTools_check_file_exists(${imported_location})
+++    find_program(lupdate_imported_location \"lupdate$$CMAKE_BIN_SUFFIX\" PATHS ENV PATH NO_DEFAULT_PATH)
++ 
++     set_target_properties(Qt5::lupdate PROPERTIES
++-        IMPORTED_LOCATION ${imported_location}
+++        IMPORTED_LOCATION ${lupdate_imported_location}
++     )
++ endif()
++ 
++ if (NOT TARGET Qt5::lconvert)
++     add_executable(Qt5::lconvert IMPORTED)
++ 
++-!!IF isEmpty(CMAKE_BIN_DIR_IS_ABSOLUTE)
++-    set(imported_location \"${_qt5_linguisttools_install_prefix}/$${CMAKE_BIN_DIR}lconvert$$CMAKE_BIN_SUFFIX\")
++-!!ELSE
++-    set(imported_location \"$${CMAKE_BIN_DIR}lconvert$$CMAKE_BIN_SUFFIX\")
++-!!ENDIF
++-    _qt5_LinguistTools_check_file_exists(${imported_location})
+++    find_program(lconvert_imported_location \"lconvert$$CMAKE_BIN_SUFFIX\" PATHS ENV PATH NO_DEFAULT_PATH)
++ 
++     set_target_properties(Qt5::lconvert PROPERTIES
++-        IMPORTED_LOCATION ${imported_location}
+++        IMPORTED_LOCATION ${lconvert_imported_location}
++     )
++ endif()
++ 
++diff --git a/src/qdoc/Qt5DocToolsConfig.cmake.in b/src/qdoc/Qt5DocToolsConfig.cmake.in
++index 2a252bb31..6b2555c4d 100644
++--- a/src/qdoc/Qt5DocToolsConfig.cmake.in
+++++ b/src/qdoc/Qt5DocToolsConfig.cmake.in
++@@ -43,15 +43,10 @@ endmacro()
++ if (NOT TARGET Qt5::qdoc)
++     add_executable(Qt5::qdoc IMPORTED)
++ 
++-!!IF isEmpty(CMAKE_BIN_DIR_IS_ABSOLUTE)
++-    set(imported_location \"${_qt5_qdoctools_install_prefix}/$${CMAKE_BIN_DIR}qdoc$$CMAKE_BIN_SUFFIX\")
++-!!ELSE
++-    set(imported_location \"$${CMAKE_BIN_DIR}qdoc$$CMAKE_BIN_SUFFIX\")
++-!!ENDIF
++-    _qt5_DocTools_check_file_exists(${imported_location})
+++    find_program(qdoc_imported_location \"qdoc$$CMAKE_BIN_SUFFIX\" PATHS ENV PATH NO_DEFAULT_PATH)
++ 
++     set_target_properties(Qt5::qdoc PROPERTIES
++-        IMPORTED_LOCATION ${imported_location}
+++        IMPORTED_LOCATION ${qdoc_imported_location}
++     )
++ endif()
++ 
++diff --git a/src/qtattributionsscanner/Qt5AttributionsScannerTools.cmake.in b/src/qtattributionsscanner/Qt5AttributionsScannerTools.cmake.in
++index e99540bfa..85171c76b 100644
++--- a/src/qtattributionsscanner/Qt5AttributionsScannerTools.cmake.in
+++++ b/src/qtattributionsscanner/Qt5AttributionsScannerTools.cmake.in
++@@ -43,15 +43,10 @@ endmacro()
++ if (NOT TARGET Qt5::qtattributionsscanner)
++     add_executable(Qt5::qtattributionsscanner IMPORTED)
++ 
++-!!IF isEmpty(CMAKE_BIN_DIR_IS_ABSOLUTE)
++-    set(imported_location \"${_qt5_qattributionsscannertools_install_prefix}/$${CMAKE_BIN_DIR}qtattributionsscanner$$CMAKE_BIN_SUFFIX\")
++-!!ELSE
++-    set(imported_location \"$${CMAKE_BIN_DIR}qtattributionsscanner$$CMAKE_BIN_SUFFIX\")
++-!!ENDIF
++-    _qt5_AttributionsScannerTools_check_file_exists(${imported_location})
+++    find_program(qtattributionsscanner_imported_location \"qtattributionsscanner$$CMAKE_BIN_SUFFIX\" PATHS ENV PATH NO_DEFAULT_PATH)
++ 
++     set_target_properties(Qt5::qtattributionsscanner PROPERTIES
++-        IMPORTED_LOCATION ${imported_location}
+++        IMPORTED_LOCATION ${qtattributionsscanner_imported_location}
++     )
++ endif()
++ 
+diff --git a/pkgs/development/libraries/qt-5/hooks/qttools-setup-hook.sh b/pkgs/development/libraries/qt-5/hooks/qttools-setup-hook.sh
+index 099c0879ed39..0602f8dee6ce 100644
+--- a/pkgs/development/libraries/qt-5/hooks/qttools-setup-hook.sh
++++ b/pkgs/development/libraries/qt-5/hooks/qttools-setup-hook.sh
+@@ -1 +1,15 @@
+-appendToVar qmakeFlags "QMAKE_LRELEASE=@dev@/bin/lrelease"
++# Nowadays lrelease feature in mkspecs of qtbase can automatically find the tool in PATH with qtPrepareTool
++# and process TRANSLATIONS if the pro file has CONFIG+=lrelease in it.
++# But for some reason QMAKE_LRELEASE from qtPrepareTool does not propagate to the pro file itself, and some
++# packages still use QMAKE_LRELEASE directly, so we'll need to pass it explicitly until there's a better
++# mkspecs based solution.
++# NB: this could be non-overridable via qmakeFlags attribute in a package due to hook ordering.
++
++if [[ -z "${__nix_qttoolsHook-}" ]]; then
++    __nix_qttoolsHook=1  # Don't run this hook more than once.
++
++    if ! appendToVar qmakeFlags "QMAKE_LRELEASE=$(PATH="$_PATH" command -v lrelease)" ; then
++        echo "FYI: can't find a runnable lrelease in PATH. If this package doesn't use it than it's perfectly fine."
++        echo "Otherwise you should add qttools to nativeBuildInputs."
++    fi
++fi
+diff --git a/pkgs/development/libraries/qt-5/modules/qttools.nix b/pkgs/development/libraries/qt-5/modules/qttools.nix
+index d9d49dbdc844..d4bbb7da8d20 100644
+--- a/pkgs/development/libraries/qt-5/modules/qttools.nix
++++ b/pkgs/development/libraries/qt-5/modules/qttools.nix
+@@ -4,10 +4,15 @@
+   lib,
    qtbase,
-+  qtdeclarative,
+   qtdeclarative,
++  qttools,
+   replaceVars,
+   llvmPackages,
  }:
  
 +let
@@ -101,113 +222,23 @@ index ad58f39837d7..3a31ebf84b8a 100644
 +in
 +
  qtModule {
-   pname = "qtdeclarative";
--  propagatedBuildInputs = [
--    qtbase
+   pname = "qttools";
+ 
+@@ -20,13 +25,14 @@ qtModule {
+   buildInputs = with llvmPackages; [
+     libclang
+     libllvm
 -  ];
-+  buildInputs = [ qtbase ];
-   nativeBuildInputs = [ python3 ];
-+  # We need a runnable qmlcachegen to build qtdeclarative itself, and some dependers
-+  # of this package also expect to get runnable tools with it.
-+  propagatedNativeBuildInputs = lib.optional isCrossBuild qtdeclarative;
-   outputs = [
-     "out"
-     "dev"
-diff --git a/pkgs/development/libraries/qt-5/modules/qtdoc.nix b/pkgs/development/libraries/qt-5/modules/qtdoc.nix
-index 93620e42667e..48b61f33ce7c 100644
---- a/pkgs/development/libraries/qt-5/modules/qtdoc.nix
-+++ b/pkgs/development/libraries/qt-5/modules/qtdoc.nix
-@@ -1,7 +1,14 @@
--{ qtModule, qtdeclarative }:
-+{
-+  qtModule,
-+  qtbase,
-+  qtdeclarative,
-+}:
+-
+-  propagatedBuildInputs = [
+     qtbase
+     qtdeclarative
+   ];
  
- qtModule {
-   pname = "qtdoc";
--  propagatedBuildInputs = [ qtdeclarative ];
-+  propagatedBuildInputs = [
-+    qtbase
-+    qtdeclarative
-+  ];
-   outputs = [ "out" ];
- }
-diff --git a/pkgs/development/libraries/qt-5/modules/qtgraphicaleffects.nix b/pkgs/development/libraries/qt-5/modules/qtgraphicaleffects.nix
-index df1c9bf14884..686775c9fc74 100644
---- a/pkgs/development/libraries/qt-5/modules/qtgraphicaleffects.nix
-+++ b/pkgs/development/libraries/qt-5/modules/qtgraphicaleffects.nix
-@@ -1,8 +1,15 @@
--{ qtModule, qtdeclarative }:
-+{
-+  qtModule,
-+  qtbase,
-+  qtdeclarative,
-+}:
- 
- qtModule {
-   pname = "qtgraphicaleffects";
--  propagatedBuildInputs = [ qtdeclarative ];
-+  propagatedBuildInputs = [
-+    qtbase
-+    qtdeclarative
-+  ];
-   outputs = [
-     "out"
-     "dev"
-diff --git a/pkgs/development/libraries/qt-5/modules/qtquickcontrols.nix b/pkgs/development/libraries/qt-5/modules/qtquickcontrols.nix
-index 3b78a2a6c87e..c2770b220965 100644
---- a/pkgs/development/libraries/qt-5/modules/qtquickcontrols.nix
-+++ b/pkgs/development/libraries/qt-5/modules/qtquickcontrols.nix
-@@ -1,6 +1,13 @@
--{ qtModule, qtdeclarative }:
-+{
-+  qtModule,
-+  qtbase,
-+  qtdeclarative,
-+}:
- 
- qtModule {
-   pname = "qtquickcontrols";
--  propagatedBuildInputs = [ qtdeclarative ];
-+  propagatedBuildInputs = [
-+    qtbase
-+    qtdeclarative
-+  ];
- }
-diff --git a/pkgs/development/libraries/qt-5/modules/qtquickcontrols2.nix b/pkgs/development/libraries/qt-5/modules/qtquickcontrols2.nix
-index 041a00174374..8abdeda55dc3 100644
---- a/pkgs/development/libraries/qt-5/modules/qtquickcontrols2.nix
-+++ b/pkgs/development/libraries/qt-5/modules/qtquickcontrols2.nix
-@@ -1,8 +1,15 @@
--{ qtModule, qtdeclarative }:
-+{
-+  qtModule,
-+  qtbase,
-+  qtdeclarative,
-+}:
- 
- qtModule {
-   pname = "qtquickcontrols2";
--  propagatedBuildInputs = [ qtdeclarative ];
-+  propagatedBuildInputs = [
-+    qtbase
-+    qtdeclarative
-+  ];
-   outputs = [
-     "out"
-     "dev"
-diff --git a/pkgs/development/libraries/qt-5/modules/qtsvg.nix b/pkgs/development/libraries/qt-5/modules/qtsvg.nix
-index 5800a959d8d1..59e7f1e24379 100644
---- a/pkgs/development/libraries/qt-5/modules/qtsvg.nix
-+++ b/pkgs/development/libraries/qt-5/modules/qtsvg.nix
-@@ -2,7 +2,7 @@
- 
- qtModule {
-   pname = "qtsvg";
--  propagatedBuildInputs = [ qtbase ];
-+  buildInputs = [ qtbase ];
-   outputs = [
-     "out"
-     "dev"
++  # We don't need this to build qttools itself, only for the packages that include qttools
++  # in their buildInputs and expect to get not only libs but also runnable tools.
++  propagatedNativeBuildInputs = lib.optional isCrossBuild qttools;
++
+   patches = [
+     # fixQtBuiltinPaths overwrites builtin paths we should keep
+     (replaceVars ./qttools-QT_HOST_DATA-refs.patch {

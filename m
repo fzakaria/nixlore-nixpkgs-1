@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/fwupd: Fix fwupd-refresh service
-Date: Mon, 13 Nov 2023 14:14:52 +0000
-Message-ID: <266598.r1727407230@nixpkgs.nixlore.dev>
-In-Reply-To: <266598@nixpkgs.nixlore.dev>
-References: <266598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.pyglm: 2.7.0 -> 2.7.1
+Date: Mon, 13 Nov 2023 14:58:56 +0000
+Message-ID: <266881.merged.1699887536@nixpkgs.nixlore.dev>
+In-Reply-To: <266881@nixpkgs.nixlore.dev>
+References: <266881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266598#pullrequestreview-1727407230
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266881
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 61b95ec6b0e269275b6e34c13b29a320087ac814.

@@ -1,42 +1,51 @@
-From: "zilti" <zilti@users.noreply.github.com>
+From: "Daniel Ziltener" <zilti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Pharo 10.0.5 -> 10.0.8
-Date: Mon, 13 Nov 2023 19:35:43 +0000
-Message-ID: <267279@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Pharo 10.0.5 -> 10.0.8
+Date: Mon, 13 Nov 2023 19:35:44 +0000
+Message-ID: <267279.patch.e890af0051ca@nixpkgs.nixlore.dev>
+In-Reply-To: <267279@nixpkgs.nixlore.dev>
+References: <267279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267279/commits/e890af0051ca2b408d404c83a4b442204af9c0b5
 X-GitHub-Login: zilti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This updates the Pharo VM to version 10.0.8.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267279
-base-commit: bf92b7d76dad6d3906978ba09fc98b2263aeb3c0
+ pkgs/development/pharo/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/pharo/default.nix b/pkgs/development/pharo/default.nix
+index 2cf98d493698..3c17b2bd7933 100644
+--- a/pkgs/development/pharo/default.nix
++++ b/pkgs/development/pharo/default.nix
+@@ -23,8 +23,8 @@ let
+   pharo-sources = fetchurl {
+     # It is necessary to download from there instead of from the repository because that archive
+     # also contains artifacts necessary for the bootstrapping.
+-    url = "https://files.pharo.org/vm/pharo-spur64-headless/Linux-x86_64/source/PharoVM-10.0.5-2757766-Linux-x86_64-c-src.zip";
+-    hash = "sha256-i6WwhdVdyzmqGlx1Fn12mCq5+HnRORT65HEiJo0joCE=";
++    url = "https://files.pharo.org/vm/pharo-spur64-headless/Linux-x86_64/source/PharoVM-10.0.8-b323c5f-Linux-x86_64-c-src.zip";
++    hash = "sha256-5IHymk6yl3pMLG3FeM4nqos0yLYMa3B2+hYW08Yo1V0=";
+   };
+   library_path = makeLibraryPath [
+     libgit2
+@@ -35,7 +35,7 @@ let
+ in
+ stdenv.mkDerivation {
+   pname = "pharo";
+-  version = "10.0.5";
++  version = "10.0.8";
+   src = pharo-sources;
+ 
+   buildInputs = [
+@@ -64,6 +64,8 @@ stdenv.mkDerivation {
+   cmakeFlags = [
+     # Necessary to perform the bootstrapping without already having Pharo available.
+     "-DGENERATED_SOURCE_DIR=."
++    "-DALWAYS_INTERACTIVE=ON"
++    "-DBUILD_IS_RELEASE=ON"
+     "-DGENERATE_SOURCES=OFF"
+     # Prevents CMake from trying to download stuff.
+     "-DBUILD_BUNDLE=OFF"

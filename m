@@ -1,15 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.django-q: fix for Hyperkitty
-Date: Mon, 13 Nov 2023 14:36:40 +0000
-Message-ID: <265870.merged.1699886200@nixpkgs.nixlore.dev>
-In-Reply-To: <265870@nixpkgs.nixlore.dev>
-References: <265870@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_dorion:_5.0.1_=E2=86=92_6.7.1;_dorion:_build_fr?= =?utf-8?q?om_source?=
+Date: Mon, 13 Nov 2023 15:01:55 +0000
+Message-ID: <265771.rc1391235413@nixpkgs.nixlore.dev>
+In-Reply-To: <265771.rc1391078533@nixpkgs.nixlore.dev>
+References: <265771@nixpkgs.nixlore.dev> <265771.rc1391078533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265870
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265771#discussion_r1391235413
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 771cae0903f05ad58ee5831c03d898a4a26550bd.
+> diff --git a/pkgs/by-name/do/dorion/package.nix b/pkgs/by-name/do/dorion/package.nix
+> @@ -1,65 +1,190 @@
+> [...]
+> +        tauri.conf.json
+> 
+> -    runHook postInstall
+> +
+> +        substituteInPlace src/util/helpers.rs \
+> +          --replace '"shelter.js"' '"browser.js"'
+> +
+> +        (cd $cargoDepsCopy/tauri-utils-* && patch -p3 <${./tauri-env-resource-dir.patch})
+
+Did nixpkgs-fmt

@@ -1,50 +1,93 @@
-From: "rewine" <luhongxu@deepin.org>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] deepin-desktop-theme: 1.0.8 -> 1.0.9
-Date: Tue, 14 Nov 2023 04:23:04 +0000
-Message-ID: <267356.patch.8f22af327723@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] python311Packages.id: init at 1.1.0
+Date: Tue, 14 Nov 2023 04:23:05 +0000
+Message-ID: <267356.patch.6531239bbd1d@nixpkgs.nixlore.dev>
 In-Reply-To: <267356@nixpkgs.nixlore.dev>
 References: <267356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267356/commits/8f22af327723392fcf47ed61a36ca6873fee7a8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267356/commits/6531239bbd1d2a3f9ed4c7d1d870fa8d7f7ac719
 X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../deepin/artwork/deepin-desktop-theme/default.nix      | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+A tool for generating OIDC identities
 
-diff --git a/pkgs/desktops/deepin/artwork/deepin-desktop-theme/default.nix b/pkgs/desktops/deepin/artwork/deepin-desktop-theme/default.nix
-index 402eaba74180..a8c94910ccfc 100644
---- a/pkgs/desktops/deepin/artwork/deepin-desktop-theme/default.nix
-+++ b/pkgs/desktops/deepin/artwork/deepin-desktop-theme/default.nix
-@@ -12,13 +12,13 @@
+https://github.com/di/id
+---
+ .../development/python-modules/id/default.nix | 51 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/id/default.nix
+
+diff --git a/pkgs/development/python-modules/id/default.nix b/pkgs/development/python-modules/id/default.nix
+new file mode 100644
+index 000000000000..c4b59268b4bc
+--- /dev/null
++++ b/pkgs/development/python-modules/id/default.nix
+@@ -0,0 +1,51 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, flit-core
++, pretend
++, pydantic
++, pytestCheckHook
++, pythonOlder
++, requests
++}:
++
++buildPythonPackage rec {
++  pname = "id";
++  version = "1.1.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "di";
++    repo = "id";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-T3p13EnXU1Efysnu1RQw5st1BgHyZNdrKtkzQSguRtM=";
++  };
++
++  nativeBuildInputs = [
++    flit-core
++  ];
++
++  propagatedBuildInputs = [
++    pydantic
++    requests
++  ];
++
++  nativeCheckInputs = [
++    pretend
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "id"
++  ];
++
++  meta = with lib; {
++    description = "A tool for generating OIDC identities";
++    homepage = "https://github.com/di/id";
++    changelog = "https://github.com/di/id/blob/${version}/CHANGELOG.md";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9b903c10aa5d..ff9578aaf486 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5292,6 +5292,8 @@ self: super: with self; {
  
- stdenv.mkDerivation rec {
-   pname = "deepin-desktop-theme";
--  version = "1.0.8";
-+  version = "1.0.9";
+   icontract = callPackage ../development/python-modules/icontract { };
  
-   src = fetchFromGitHub {
-     owner = "linuxdeepin";
-     repo = pname;
-     rev = version;
--    hash = "sha256-Zn4QbVuzySHHizvw78uawbdBNKsvxhNQdq+WlLbabc0=";
-+    hash = "sha256-rhbxqKT9yrtW4JJ8jCUSpsIh0JeEIttkS414vBhD9vs=";
-   };
++  id = callPackage ../development/python-modules/id { };
++
+   identify = callPackage ../development/python-modules/identify { };
  
-   makeFlags = [ "PREFIX=${placeholder "out"}" ];
-@@ -38,10 +38,7 @@ stdenv.mkDerivation rec {
- 
-   dontDropIconThemeCache = true;
- 
--  # flow theme has invalid gtk icon cache
--  # https://github.com/linuxdeepin/developer-center/issues/4291
--  postFixup = ''
--    rm -r $out/share/icons/flow
-+  preFixup = ''
-     for theme in $out/share/icons/*; do
-       gtk-update-icon-cache $theme
-     done
+   idna = callPackage ../development/python-modules/idna { };

@@ -1,36 +1,39 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mupdf: move xcbuild to nativeBuildInputs
-Date: Tue, 14 Nov 2023 15:04:02 +0000
-Message-ID: <267467.patch.f72d0314211e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mupdf: fix darwin dylib
+Date: Tue, 14 Nov 2023 15:04:03 +0000
+Message-ID: <267467.patch.e4eed59c8314@nixpkgs.nixlore.dev>
 In-Reply-To: <267467@nixpkgs.nixlore.dev>
 References: <267467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267467/commits/f72d0314211e093bd4a12fc5c6b83d731869626e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267467/commits/e4eed59c831493c4b419be07388609f1825a7de6
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-xcbuild provides tools that execute during the build, so it needs to be
-in `nativeBuildInputs` instead of `buildInputs`.
 ---
- pkgs/applications/misc/mupdf/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/applications/misc/mupdf/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/misc/mupdf/default.nix b/pkgs/applications/misc/mupdf/default.nix
-index 438134981499..ebd1e8e97b26 100644
+index ebd1e8e97b26..db08bd5c14ce 100644
 --- a/pkgs/applications/misc/mupdf/default.nix
 +++ b/pkgs/applications/misc/mupdf/default.nix
-@@ -99,10 +99,9 @@ stdenv.mkDerivation rec {
+@@ -7,6 +7,7 @@
+ , desktopToDarwinBundle
+ , buildPackages
+ , pkg-config
++, fixDarwinDylibNames
+ , freetype
+ , harfbuzz
+ , openjpeg
+@@ -99,7 +100,7 @@ stdenv.mkDerivation rec {
      ++ lib.optional (enableGL || enableX11) copyDesktopItems
      ++ lib.optionals (enableCxx || enablePython) [ python3 python3.pkgs.setuptools python3.pkgs.libclang ]
      ++ lib.optionals (enablePython) [ which swig ]
--    ++ lib.optional stdenv.isDarwin desktopToDarwinBundle;
-+    ++ lib.optionals stdenv.isDarwin [ desktopToDarwinBundle xcbuild ];
+-    ++ lib.optionals stdenv.isDarwin [ desktopToDarwinBundle xcbuild ];
++    ++ lib.optionals stdenv.isDarwin [ desktopToDarwinBundle fixDarwinDylibNames xcbuild ];
  
    buildInputs = [ freetype harfbuzz openjpeg jbig2dec libjpeg gumbo ]
--    ++ lib.optional stdenv.isDarwin xcbuild
      ++ lib.optionals enableX11 [ libX11 libXext libXi libXrandr ]
-     ++ lib.optionals enableCurl [ curl openssl ]
-     ++ lib.optionals enableGL (

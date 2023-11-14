@@ -1,24 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mastodon: update elasticsearch configuration
-Date: Tue, 14 Nov 2023 20:33:53 +0000
-Message-ID: <262601.rc1393241540@nixpkgs.nixlore.dev>
-In-Reply-To: <262601.rc1391351710@nixpkgs.nixlore.dev>
-References: <262601@nixpkgs.nixlore.dev> <262601.rc1391351710@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: feishin
+Date: Tue, 14 Nov 2023 22:05:31 +0000
+Message-ID: <262739.c1811436803@nixpkgs.nixlore.dev>
+In-Reply-To: <262739@nixpkgs.nixlore.dev>
+References: <262739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262601#discussion_r1393241540
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262739#issuecomment-1811436803
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-> @@ -33,13 +33,15 @@ let
->      PAPERCLIP_ROOT_PATH = "/var/lib/mastodon/public-system";
->      PAPERCLIP_ROOT_URL = "/system";
->      ES_ENABLED = if (cfg.elasticsearch.host != null) then "true" else "false";
-> -    ES_HOST = cfg.elasticsearch.host;
-> -    ES_PORT = toString(cfg.elasticsearch.port);
-> +    ES_PRESET = cfg.elasticsearch.preset;
-
-Fixed.
+@avh4 I can confirm the issue, I also have a white screen with Feishin 0.5.1 and Electron 25.

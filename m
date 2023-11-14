@@ -1,95 +1,83 @@
 From: "Dee Anzorge" <d.anzorge@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.livestreamer: drop
-Date: Tue, 14 Nov 2023 13:40:13 +0000
-Message-ID: <267456.patch.b551d2c4c4f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.livestreamer-curses: drop
+Date: Tue, 14 Nov 2023 13:40:14 +0000
+Message-ID: <267456.patch.8d640bcc656f@nixpkgs.nixlore.dev>
 In-Reply-To: <267456@nixpkgs.nixlore.dev>
 References: <267456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267456/commits/b551d2c4c4f2c02d8873769fa5c3f483b4a2c096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267456/commits/8d640bcc656f18253ba0843dfc57b7789924b756
 X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Project appears unmaintained. Last upstream release was on 2015-05-02,
-and their last commit was on 2016-02-02.
-
-Nixpkgs includes 'streamlink' in the top level, which is a currently
-maintained fork of livestreamer.
+'livestreamer' itself has been removed from Nixpkgs. Additionally,
+livestreamer-curses has seen no commits since 2015, and appears
+unmaintained.
 ---
- .../python-modules/livestreamer/default.nix   | 38 -------------------
+ .../livestreamer-curses/default.nix           | 28 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 40 deletions(-)
- delete mode 100644 pkgs/development/python-modules/livestreamer/default.nix
+ pkgs/top-level/python-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 30 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/livestreamer-curses/default.nix
 
-diff --git a/pkgs/development/python-modules/livestreamer/default.nix b/pkgs/development/python-modules/livestreamer/default.nix
+diff --git a/pkgs/development/python-modules/livestreamer-curses/default.nix b/pkgs/development/python-modules/livestreamer-curses/default.nix
 deleted file mode 100644
-index c7c4b06a9746..000000000000
---- a/pkgs/development/python-modules/livestreamer/default.nix
+index 213caaf4fb30..000000000000
+--- a/pkgs/development/python-modules/livestreamer-curses/default.nix
 +++ /dev/null
-@@ -1,38 +0,0 @@
+@@ -1,28 +0,0 @@
 -{ lib
 -, buildPythonPackage
 -, fetchFromGitHub
 -, isPyPy
--, makeWrapper
--, rtmpdump
--, pycrypto
--, requests
+-, livestreamer
 -}:
 -
 -buildPythonPackage rec {
--  pname = "livestreamer";
--  version = "1.12.2";
+-  pname = "livestreamer-curses";
+-  version = "1.5.2";
 -  disabled = isPyPy;
 -
 -  src = fetchFromGitHub {
--    owner = "chrippa";
--    repo = "livestreamer";
+-    owner = "gapato";
+-    repo = "livestreamer-curses";
 -    rev = "v${version}";
--    hash = "sha256-PqqyBh+oMmu7Ynly3fqx/+6mQYX+6SpI0Okj2O+YLz0=";
+-    hash = "sha256-Pi0PIOUhMMAWft9ackB04IgF6DyPrXppNqyVjozIjN4=";
 -  };
 -
--  nativeBuildInputs = [ makeWrapper ];
--
--  propagatedBuildInputs = [ rtmpdump pycrypto requests ];
--
--  postInstall = ''
--    wrapProgram $out/bin/livestreamer --prefix PATH : ${lib.makeBinPath [ rtmpdump ]}
--  '';
+-  propagatedBuildInputs = [ livestreamer ];
 -
 -  meta = with lib; {
--    homepage = "http://livestreamer.tanuki.se";
--    description = "Livestreamer is CLI program that extracts streams from various services and pipes them into a video player of choice";
--    license = licenses.bsd2;
+-    homepage = "https://github.com/gapato/livestreamer-curses";
+-    description = "Curses frontend for livestreamer";
+-    license = licenses.mit;
 -    maintainers = with maintainers; [ ];
 -  };
--
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 24ffa5b35136..f8d238bd7457 100644
+index f8d238bd7457..0aaadc9ba368 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -224,6 +224,7 @@ mapAliases ({
-   lazy_imports = lazy-imports; # added 2023-10-13
+@@ -225,6 +225,7 @@ mapAliases ({
    lektor = throw "lektor has been promoted to a top-level attribute"; # added 2023-08-01
    line_profiler = line-profiler; # added 2023-11-04
-+  livestreamer = throw "'livestreamer' has been removed, as it unmaintained. A currently maintained fork is 'streamlink'."; # added 2023-11-14
+   livestreamer = throw "'livestreamer' has been removed, as it unmaintained. A currently maintained fork is 'streamlink'."; # added 2023-11-14
++  livestreamer-curses = throw "'livestreamer-curses' has been removed as it, and livestreamer itself are unmaintained."; # added 2023-11-14
    logilab_astng = throw "logilab-astng has not been released since 2013 and is unmaintained"; # added 2022-11-29
    logilab_common = logilab-common; # added 2022-11-21
    loo-py = loopy; # added 2022-05-03
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 313c9687e354..0d9cbbfee845 100644
+index 0d9cbbfee845..87d99e51a9a2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -6376,8 +6376,6 @@ self: super: with self; {
  
    livereload = callPackage ../development/python-modules/livereload { };
  
--  livestreamer = callPackage ../development/python-modules/livestreamer { };
+-  livestreamer-curses = callPackage ../development/python-modules/livestreamer-curses { };
 -
-   livestreamer-curses = callPackage ../development/python-modules/livestreamer-curses { };
- 
    lizard = callPackage ../development/python-modules/lizard { };
+ 
+   llfuse = callPackage ../development/python-modules/llfuse {

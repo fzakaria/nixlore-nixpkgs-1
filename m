@@ -1,20 +1,15 @@
-From: "akirak" <akirak@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars: Add koka
-Date: Tue, 14 Nov 2023 10:09:51 +0000
-Message-ID: <267000.c1809908612@nixpkgs.nixlore.dev>
-In-Reply-To: <267000@nixpkgs.nixlore.dev>
-References: <267000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch: Suppress spammy warnings
+Date: Tue, 14 Nov 2023 10:15:34 +0000
+Message-ID: <266995.merged.1699956934@nixpkgs.nixlore.dev>
+In-Reply-To: <266995@nixpkgs.nixlore.dev>
+References: <266995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267000#issuecomment-1809908612
-X-GitHub-Login: akirak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266995
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 267000` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- diffsitter
-- tree-sitter-grammars.tree-sitter-koka
+Merged into staging-next as 2605fad79520679232edcf4de591013d7b34b0a5.

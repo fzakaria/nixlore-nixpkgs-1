@@ -1,30 +1,17 @@
-From: "igo95862" <igo95862@users.noreply.github.com>
+From: "Lurkki14" <Lurkki14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_cfs-zen-tweaks_1.2.0_=E2=86=92_1.3.0?=
-Date: Tue, 14 Nov 2023 11:11:30 +0000
-Message-ID: <267429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omorfi: add upstream patch for python3.11 to fix build
+Date: Tue, 14 Nov 2023 11:15:56 +0000
+Message-ID: <267367.r1729510663@nixpkgs.nixlore.dev>
+In-Reply-To: <267367@nixpkgs.nixlore.dev>
+References: <267367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267429
-X-GitHub-Login: igo95862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267367#pullrequestreview-1729510663
+X-GitHub-Login: Lurkki14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: cfs-zen-tweaks
-- Latest released version: 1.3.0
+Approved.
 
-- Current version on the unstable channel:  1.2.0
-- Current version on the stable/release channel:  1.2.0
-
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@mkg20001
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/267429
+Reviewed-by: Lurkki14 <Lurkki14@users.noreply.github.com>

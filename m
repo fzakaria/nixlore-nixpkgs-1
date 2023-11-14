@@ -1,149 +1,37 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vala: look for files in `targetOffset`
-Date: Tue, 14 Nov 2023 23:07:45 +0000
-Message-ID: <267550.patch.18951ce70317@nixpkgs.nixlore.dev>
-In-Reply-To: <267550@nixpkgs.nixlore.dev>
-References: <267550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vala: look for files in `targetOffset`
+Date: Tue, 14 Nov 2023 23:08:53 +0000
+Message-ID: <267550.rc1393422481@nixpkgs.nixlore.dev>
+In-Reply-To: <267550.patch.18951ce70317@nixpkgs.nixlore.dev>
+References: <267550@nixpkgs.nixlore.dev> <267550.patch.18951ce70317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267550/commits/18951ce703172c79e9624277b21d6103b450557f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267550#discussion_r1393422481
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-when vala is in `nativeBuildInputs`, look for files in `buildInputs`.
----
- pkgs/desktops/gnome/apps/gnome-clocks/default.nix            | 2 --
- pkgs/desktops/gnome/apps/seahorse/default.nix                | 4 ----
- pkgs/desktops/gnome/core/baobab/default.nix                  | 4 ----
- pkgs/desktops/gnome/core/gnome-calculator/default.nix        | 2 --
- pkgs/desktops/gnome/games/gnome-mines/default.nix            | 5 ++---
- pkgs/development/compilers/vala/setup-hook.sh                | 2 +-
- .../development/libraries/libgnome-games-support/default.nix | 2 --
- 7 files changed, 3 insertions(+), 18 deletions(-)
+> diff --git a/pkgs/desktops/gnome/apps/gnome-clocks/default.nix b/pkgs/desktops/gnome/apps/gnome-clocks/default.nix
 
-diff --git a/pkgs/desktops/gnome/apps/gnome-clocks/default.nix b/pkgs/desktops/gnome/apps/gnome-clocks/default.nix
-index ab05d40677ec..be7896f6b11a 100644
---- a/pkgs/desktops/gnome/apps/gnome-clocks/default.nix
-+++ b/pkgs/desktops/gnome/apps/gnome-clocks/default.nix
-@@ -9,7 +9,6 @@
- , itstool
- , desktop-file-utils
- , vala
--, gobject-introspection
- , libxml2
- , gtk4
- , glib
-@@ -43,7 +42,6 @@ stdenv.mkDerivation rec {
-     wrapGAppsHook4
-     desktop-file-utils
-     libxml2
--    gobject-introspection # for finding vapi files
-   ];
- 
-   buildInputs = [
-diff --git a/pkgs/desktops/gnome/apps/seahorse/default.nix b/pkgs/desktops/gnome/apps/seahorse/default.nix
-index bbab612b9c8d..1207d7969610 100644
---- a/pkgs/desktops/gnome/apps/seahorse/default.nix
-+++ b/pkgs/desktops/gnome/apps/seahorse/default.nix
-@@ -57,10 +57,6 @@ stdenv.mkDerivation rec {
-     gnupg
-     desktop-file-utils
-     gcr
--    # error: Package `...' not found in specified Vala API directories or GObject-Introspection GIR directories
--    # TODO: the vala setuphook should look for vala filess in targetOffset instead of hostOffset
--    libhandy
--    libsecret
-   ];
- 
-   buildInputs = [
-diff --git a/pkgs/desktops/gnome/core/baobab/default.nix b/pkgs/desktops/gnome/core/baobab/default.nix
-index e813f5f591ab..b459677a3e36 100644
---- a/pkgs/desktops/gnome/core/baobab/default.nix
-+++ b/pkgs/desktops/gnome/core/baobab/default.nix
-@@ -36,10 +36,6 @@ stdenv.mkDerivation rec {
-     pkg-config
-     vala
-     wrapGAppsHook4
--    # Prevents “error: Package `libadwaita-1' not found in specified Vala API
--    # directories or GObject-Introspection GIR directories” with strictDeps,
--    # even though it should only be a runtime dependency.
--    libadwaita
-   ];
- 
-   buildInputs = [
-diff --git a/pkgs/desktops/gnome/core/gnome-calculator/default.nix b/pkgs/desktops/gnome/core/gnome-calculator/default.nix
-index 73863ccfaf33..0ea86b7b4511 100644
---- a/pkgs/desktops/gnome/core/gnome-calculator/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-calculator/default.nix
-@@ -12,7 +12,6 @@
- , glib
- , gtksourceview5
- , wrapGAppsHook4
--, gobject-introspection
- , gnome
- , mpfr
- , gmp
-@@ -40,7 +39,6 @@ stdenv.mkDerivation rec {
-     gettext
-     itstool
-     wrapGAppsHook4
--    gobject-introspection # for finding vapi files
-   ];
- 
-   buildInputs = [
-diff --git a/pkgs/desktops/gnome/games/gnome-mines/default.nix b/pkgs/desktops/gnome/games/gnome-mines/default.nix
-index dd214f38071f..4640c5842493 100644
---- a/pkgs/desktops/gnome/games/gnome-mines/default.nix
-+++ b/pkgs/desktops/gnome/games/gnome-mines/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, meson, ninja, vala, gobject-introspection, pkg-config, gnome, gtk3, wrapGAppsHook
-+{ lib, stdenv, fetchurl, meson, ninja, vala, pkg-config, gnome, gtk3, wrapGAppsHook
- , librsvg, gettext, itstool, python3, libxml2, libgnome-games-support, libgee, desktop-file-utils }:
- 
- stdenv.mkDerivation rec {
-@@ -10,9 +10,8 @@ stdenv.mkDerivation rec {
-     sha256 = "NQLps/ccs7LnEcDmAZGH/rzCvKh349RW3KtwD3vjEnI=";
-   };
- 
--  # gobject-introspection for finding vapi files
-   nativeBuildInputs = [
--    meson ninja vala gobject-introspection pkg-config gettext itstool python3
-+    meson ninja vala pkg-config gettext itstool python3
-     libxml2 wrapGAppsHook desktop-file-utils
-   ];
-   buildInputs = [ gtk3 librsvg gnome.adwaita-icon-theme libgnome-games-support libgee ];
-diff --git a/pkgs/development/compilers/vala/setup-hook.sh b/pkgs/development/compilers/vala/setup-hook.sh
-index 33acdf1daee0..53976e5cd0db 100644
---- a/pkgs/development/compilers/vala/setup-hook.sh
-+++ b/pkgs/development/compilers/vala/setup-hook.sh
-@@ -5,7 +5,7 @@ make_vala_find_vapi_files() {
-     fi
- }
- 
--addEnvHooks "$hostOffset" make_vala_find_vapi_files
-+addEnvHooks "$targetOffset" make_vala_find_vapi_files
- 
- disable_incompabile_pointer_conversion_warning() {
-     # Work around incompatible function pointer conversion errors with clang 16
-diff --git a/pkgs/development/libraries/libgnome-games-support/default.nix b/pkgs/development/libraries/libgnome-games-support/default.nix
-index edfd21a46968..e63d7f8fe656 100644
---- a/pkgs/development/libraries/libgnome-games-support/default.nix
-+++ b/pkgs/development/libraries/libgnome-games-support/default.nix
-@@ -2,7 +2,6 @@
- , fetchurl
- , pkg-config
- , glib
--, gobject-introspection
- , gtk3
- , libgee
- , gettext
-@@ -24,7 +23,6 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [
-     gettext
--    gobject-introspection
-     meson
-     ninja
-     pkg-config
+`pkgsCross.aarch64-multiplatform.gnome.gnome-clocks` doesn't build anymore :(
+
+fails with
+
+```
+error: builder for '/nix/store/s617q8r4jjzbk9ggqkdaxm40qfrdgjl1-qtsvg-5.15.10.drv' failed with exit code 1;
+       last 3 log lines:
+       > Error: detected mismatched Qt dependencies:
+       >     /nix/store/br4gj9l8s4zlf0w66zscvhznvg0q45zj-qtbase-5.15.10-dev
+       >     /nix/store/jfsn6q4hqr75fram7kvqjh1d00lp7dsa-qtbase-5.15.10-dev
+       For full logs, run 'nix log /nix/store/s617q8r4jjzbk9ggqkdaxm40qfrdgjl1-qtsvg-5.15.10.drv'.
+error: 1 dependencies of derivation '/nix/store/dk2c0f4lghxsjj7p93dh86wrr50jm2jl-python3.11-PyQt5-5.15.9.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/jlkbwc40kwv6d9imv8jd8c3r1dcygp9x-ffado-2.4.7.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/75ma0q1ksl6a2hhi6ficlji76rvb7qnz-pipewire-0.3.80.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/8w0nikpm948g5fg13l626wcsh6bj5ch0-SDL2-2.28.3.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/366dkm8yshzfylr78ja6r0p4jl8cyvxc-openal-soft-1.23.1.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/kzaq6jq6923z8a6ssqx3zrv8g0ffm9zr-gst-plugins-bad-1.22.6.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/14hc07w3g6viw4ib8wcswklpkc8cj7i5-gtk4-4.10.4.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/818xgfgjayq8jmf9ksgv4r9qywasm0hi-wrap-gapps-hook.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/k5p6gikvndp1pl66s23rgmpmw7gdawa3-gnome-clocks-aarch64-unknown-linux-gnu-44.0.drv' failed to build
+```

@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "joser93" <joser93@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minizincide: 2.5.5 -> 2.7.6
-Date: Tue, 14 Nov 2023 07:29:23 +0000
-Message-ID: <265073.c1809672155@nixpkgs.nixlore.dev>
-In-Reply-To: <265073@nixpkgs.nixlore.dev>
-References: <265073@nixpkgs.nixlore.dev>
+Subject: Re: Docker socket location in /run/user?
+Date: Tue, 14 Nov 2023 09:06:36 +0000
+Message-ID: <265419.c1809803643@nixpkgs.nixlore.dev>
+In-Reply-To: <265419@nixpkgs.nixlore.dev>
+References: <265419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265073#issuecomment-1809672155
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265419#issuecomment-1809803643
+X-GitHub-Login: joser93
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+@NickCao Thanks for the reply.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2915
+Indeed, I wanted to use rootless configuration using the official documentation https://nixos.wiki/wiki/Docker, and checking the DOCKER_HOST variable, I find out that actually signs it incorrectly.
+
+```
+echo $DOCKER_HOST
+unix:///run/user/0/docker.sock
+```
+
+Still, this configuration I had it since gen 1, didn't encounter this issue on that time and can't find a way to rollback the situation. The only clue that I have, is that loginctl might do something or I might did something wrong with my user configuration that for some reason, the docker_host that wants to reach, is not properly assigned.

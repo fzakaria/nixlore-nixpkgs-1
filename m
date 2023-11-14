@@ -1,77 +1,121 @@
 From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lib.fileset.fileFilter: Minor cleanups and more tests
-Date: Tue, 14 Nov 2023 06:36:23 +0000
-Message-ID: <267381.patch.e1d833173839@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lib.fileset.fileFilter: Don't run predicate unnecessarily
+Date: Tue, 14 Nov 2023 06:36:24 +0000
+Message-ID: <267381.patch.2035f8a3247a@nixpkgs.nixlore.dev>
 In-Reply-To: <267381@nixpkgs.nixlore.dev>
 References: <267381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267381/commits/e1d833173839985fdb5dfa3dc3d93bf7db374737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267381/commits/2035f8a3247a0fce215963e16a161d9387f4b070
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/fileset/default.nix  | 4 ++--
- lib/fileset/internal.nix | 4 ++++
- lib/fileset/tests.sh     | 7 +++++++
- 3 files changed, 13 insertions(+), 2 deletions(-)
+Before:
 
-diff --git a/lib/fileset/default.nix b/lib/fileset/default.nix
-index fe7b304ba698..54aace0ea142 100644
---- a/lib/fileset/default.nix
-+++ b/lib/fileset/default.nix
-@@ -304,7 +304,7 @@ in {
-       fileFilter (file: hasPrefix "." file.name) ./.
- 
-       # Include all regular files (not symlinks or others) in the current directory
--      fileFilter (file: file.type == "regular")
-+      fileFilter (file: file.type == "regular") ./.
-   */
-   fileFilter =
-     /*
-@@ -325,7 +325,7 @@ in {
-     fileset:
-     if ! isFunction predicate then
-       throw ''
--        lib.fileset.fileFilter: First argument is of type ${typeOf predicate}, but it should be a function.''
-+        lib.fileset.fileFilter: First argument is of type ${typeOf predicate}, but it should be a function instead.''
-     else
-       _fileFilter predicate
-         (_coerce "lib.fileset.fileFilter: Second argument" fileset);
+    nix-repl> fileset.trace (fileset.fileFilter (file: builtins.trace file.name false) ./default.nix)
+    trace: README.md
+    trace: benchmark.sh
+    trace: default.nix
+    trace: internal.nix
+    trace: mock-splitRoot.nix
+    trace: tests.sh
+
+After:
+
+    nix-repl> fileset.trace (fileset.fileFilter (file: builtins.trace file.name false) ./default.nix)
+    trace: default.nix
+---
+ lib/fileset/internal.nix | 39 +++++++++++++++++++++++----------------
+ lib/fileset/tests.sh     | 20 ++++++++++++++++++++
+ 2 files changed, 43 insertions(+), 16 deletions(-)
+
 diff --git a/lib/fileset/internal.nix b/lib/fileset/internal.nix
-index d55c84a395e7..a4a230a47983 100644
+index a4a230a47983..622e9506679d 100644
 --- a/lib/fileset/internal.nix
 +++ b/lib/fileset/internal.nix
-@@ -728,8 +728,12 @@ rec {
-         _differenceTree (path + "/${name}") lhsValue (rhs.${name} or null)
-       ) (_directoryEntries path lhs);
- 
-+  # Filters all files in a file set based on a predicate
-+  # Type: ({ name, type, ... } -> Bool) -> FileSet -> FileSet
+@@ -732,29 +732,36 @@ rec {
+   # Type: ({ name, type, ... } -> Bool) -> FileSet -> FileSet
    _fileFilter = predicate: fileset:
      let
-+      # Check the predicate for a path and a filesetTree, returning a new filesetTree
-+      # Type: Path -> filesetTree -> filesetTree
-       recurse = path: tree:
+-      # Check the predicate for a path and a filesetTree, returning a new filesetTree
+-      # Type: Path -> filesetTree -> filesetTree
+-      recurse = path: tree:
++      # Check the predicate for a single file
++      # Type: String -> String -> filesetTree
++      fromFile = name: type:
++        if
++          predicate {
++            inherit name type;
++            # To ensure forwards compatibility with more arguments being added in the future,
++            # adding an attribute which can't be deconstructed :)
++            "lib.fileset.fileFilter: The predicate function passed as the first argument must be able to handle extra attributes for future compatibility. If you're using `{ name, file }:`, use `{ name, file, ... }:` instead." = null;
++          }
++        then
++          type
++        else
++          null;
++
++      # Check the predicate for all files in a directory
++      # Type: Path -> filesetTree
++      fromDir = path: tree:
          mapAttrs (name: subtree:
            if isAttrs subtree || subtree == "directory" then
+-            recurse (path + "/${name}") subtree
+-          else if
+-            predicate {
+-              inherit name;
+-              type = subtree;
+-              # To ensure forwards compatibility with more arguments being added in the future,
+-              # adding an attribute which can't be deconstructed :)
+-              "lib.fileset.fileFilter: The predicate function passed as the first argument must be able to handle extra attributes for future compatibility. If you're using `{ name, file }:`, use `{ name, file, ... }:` instead." = null;
+-            }
+-          then
+-            subtree
+-          else
++            fromDir (path + "/${name}") subtree
++          else if subtree == null then
+             null
++          else
++            fromFile name subtree
+         ) (_directoryEntries path tree);
+     in
+     if fileset._internalIsEmptyWithoutBase then
+       _emptyWithoutBase
+     else
+       _create fileset._internalBase
+-        (recurse fileset._internalBase fileset._internalTree);
++        (fromDir fileset._internalBase fileset._internalTree);
+ }
 diff --git a/lib/fileset/tests.sh b/lib/fileset/tests.sh
-index c1c67800f5e2..4247c71efcfe 100755
+index 4247c71efcfe..4ddfe3a82a4e 100755
 --- a/lib/fileset/tests.sh
 +++ b/lib/fileset/tests.sh
-@@ -785,6 +785,13 @@ checkFileset 'difference ./. ./b'
+@@ -857,6 +857,26 @@ checkFileset 'union ./c/a (fileFilter (file: assert file.name != "a"; true) ./.)
+ # but here we need to use ./c
+ checkFileset 'union (fileFilter (file: assert file.name != "a"; true) ./.) ./c'
  
- ## File filter
++# Also lazy, the filter isn't called on a filtered out path
++tree=(
++    [a]=1
++    [b]=0
++    [c]=0
++)
++checkFileset 'fileFilter (file: assert file.name != "c"; file.name == "a") (difference ./. ./c)'
++
++# Make sure single files are filtered correctly
++tree=(
++    [a]=1
++    [b]=0
++)
++checkFileset 'fileFilter (file: assert file.name == "a"; true) ./a'
++tree=(
++    [a]=0
++    [b]=0
++)
++checkFileset 'fileFilter (file: assert file.name == "a"; false) ./a'
++
+ ## Tracing
  
-+# The first argument needs to be a function
-+expectFailure 'fileFilter null (abort "this is not needed")' 'lib.fileset.fileFilter: First argument is of type null, but it should be a function instead.'
-+
-+# The second argument can be a file set or an existing path
-+expectFailure 'fileFilter (file: abort "this is not needed") null' 'lib.fileset.fileFilter: Second argument is of type null, but it should be a file set or a path instead.'
-+expectFailure 'fileFilter (file: abort "this is not needed") ./a' 'lib.fileset.fileFilter: Second argument \('"$work"'/a\) is a path that does not exist.'
-+
- # The predicate is not called when there's no files
- tree=()
- checkFileset 'fileFilter (file: abort "this is not needed") ./.'
+ # The second trace argument is returned

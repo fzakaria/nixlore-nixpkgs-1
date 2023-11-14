@@ -1,17 +1,17 @@
 From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logstash: remove myself as a maintainer
-Date: Tue, 14 Nov 2023 18:08:49 +0000
-Message-ID: <267483.r1730406086@nixpkgs.nixlore.dev>
-In-Reply-To: <267483@nixpkgs.nixlore.dev>
-References: <267483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.gekko: init at 1.0.6
+Date: Tue, 14 Nov 2023 18:13:16 +0000
+Message-ID: <267470.r1730414687@nixpkgs.nixlore.dev>
+In-Reply-To: <267470@nixpkgs.nixlore.dev>
+References: <267470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267483#pullrequestreview-1730406086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267470#pullrequestreview-1730414687
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: katexochen <katexochen@users.noreply.github.com>
+Hey, currently your package isn't included anywhere, and thus won't be build. You must add it to `pkgs/top-level/python-packages.nix`.

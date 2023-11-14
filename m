@@ -1,26 +1,43 @@
-From: "mairs8" <mairs8@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Android Emulator not working on NixOS unstable
-Date: Tue, 14 Nov 2023 08:50:05 +0000
-Message-ID: <267176.c1809776103@nixpkgs.nixlore.dev>
-In-Reply-To: <267176@nixpkgs.nixlore.dev>
-References: <267176@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] crun: 1.11.1 -> 1.11.2
+Date: Tue, 14 Nov 2023 08:53:42 +0000
+Message-ID: <267402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267176#issuecomment-1809776103
-X-GitHub-Login: mairs8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267402
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yes I followed the guidelines to create virtual device in android studio. I only mentioned the command line as I was trying different options/debugging. 
+## Description of changes
 
-I tried getting an error log from android studio but it doesn't show anything in the logcat. It looks like it is not even able to connect to the avd and hence no error log. 
+Update crun to the latest release
 
-Some other points that I think could be causing the issue:
-- do i need to change any environment variables.
-- do i need to change any setting in android studio e.g. to make sure it works with the nixos file hierachy.
-- i do not have Wifi working. i know this is needed for a physical device but didn't think i need this for an avd. 
-- I am using hyprland desktop which is Wayland compositor (the emulator was working on my arch + hyprland setup however).
-- I am using flakes and home-manager.
+cc @NixOS/podman
+## Things done
 
-Are you able to share the working .nix xonfiguration you are using? If this doesn't work on my machine then I can only imagine it is something outside of nix configuration (android studio settings/environment variables).
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267402
+base-commit: c3104c4cad14301c1866f76f0d374364feae4d29

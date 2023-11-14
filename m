@@ -1,50 +1,54 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "Sergey Volkov" <taranarmo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.vim-emacs-bindings: init at 2016-10-07
-Date: Tue, 14 Nov 2023 10:09:29 +0000
-Message-ID: <267414@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.vim-emacs-bindings: init at 2016-10-07
+Date: Tue, 14 Nov 2023 10:09:30 +0000
+Message-ID: <267414.patch.f39ae5680852@nixpkgs.nixlore.dev>
+In-Reply-To: <267414@nixpkgs.nixlore.dev>
+References: <267414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267414/commits/f39ae56808527e651e1df4f0c8f25ef8fec3897a
 X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add vim plugin adding emacs bindings to insert mode
-https://github.com/kentarosasaki/vim-emacs-bindings
-
-Locally updated vim plugins with `nix run .\#vimPluginsUpdater` and tested the package functionality inside
-```
-nix-shell -p 'vim-full.customize{
-  vimrcConfig.packages.myVimPackage = with pkgs.vimPlugins; {
-     start = [ vim-emacs-bindings ];
-  };
-}' -I nixpkgs=`pwd`
-```
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267414
-base-commit: 6253ab74614478bdf3b7899228cde7a3a62d9bc2
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 089aefcea4e8..02896139a7a9 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -17696,6 +17696,18 @@ final: prev:
+     meta.homepage = "https://github.com/inkarkat/vim-AdvancedSorters/";
+   };
+ 
++  vim-emacs-bindings = buildVimPlugin {
++    pname = "vim-emacs-bindings";
++    version = "2016-10-07";
++    src = fetchFromGitHub {
++      owner = "kentarosasaki";
++      repo = "vim-emacs-bindings";
++      rev = "a8037ef1b0cc0eca9aca15d4e2cab6d462aa57ee";
++      sha256 = "18bhcvs5vnrr394waz9mg2fdnrycsc2ng589s2jw892pap9zxq36";
++    };
++    meta.homepage = "https://github.com/kentarosasaki/vim-emacs-bindings/";
++  };
++
+   vim-docbk-snippets = buildVimPlugin {
+     pname = "vim-docbk-snippets";
+     version = "2023-09-29";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 6862fb28c563..3bb0d26e7766 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -1105,6 +1105,7 @@ https://github.com/xolox/vim-easytags/,,
+ https://github.com/justincampbell/vim-eighties/,,
+ https://github.com/elixir-editors/vim-elixir/,,
+ https://github.com/andys8/vim-elm-syntax/,,
++https://github.com/kentarosasaki/vim-emacs-bindings/,HEAD,
+ https://github.com/junegunn/vim-emoji/,,
+ https://github.com/tpope/vim-endwise/,,
+ https://github.com/Olical/vim-enmasse/,HEAD,

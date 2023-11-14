@@ -1,46 +1,41 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Y=C7=94ch=C4=93n_Gu=C5=8D_=E9=83=AD=E5=AE=87=E7=90=9B?= <yguo@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] texworks: add qtwayland as dependency
-Date: Tue, 14 Nov 2023 10:53:23 +0000
-Message-ID: <267427@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] texworks: add qtwayland as dependency
+Date: Tue, 14 Nov 2023 10:53:24 +0000
+Message-ID: <267427.patch.a5934c1de629@nixpkgs.nixlore.dev>
+In-Reply-To: <267427@nixpkgs.nixlore.dev>
+References: <267427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267427/commits/a5934c1de62924a699eefd56ab169d13a7c9a39a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-On Linux platform, add qtwayland as a dependency.  Otherwise, this program will not run on pure-Wayland platforms.
-
-QT programs will not run on Wayland, unless `qtwayland` is explicitly added as `buildInput`.  See https://github.com/NixOS/nixpkgs/issues/219724#issuecomment-1455518086
-
-Related pull request: https://github.com/NixOS/nixpkgs/pull/249937
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Yǔchēn Guō 郭宇琛 <yguo@posteo.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267427
-base-commit: a889e9049dfdee096ea41b897af1be0bfd29ec8c
+ pkgs/applications/editors/texworks/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/texworks/default.nix b/pkgs/applications/editors/texworks/default.nix
+index 72db4262c877..b27ab8bbb69b 100644
+--- a/pkgs/applications/editors/texworks/default.nix
++++ b/pkgs/applications/editors/texworks/default.nix
+@@ -8,6 +8,7 @@
+ , poppler
+ , qt5compat
+ , qttools
++, qtwayland
+ , withLua ? true, lua
+ , withPython ? true, python3 }:
+ 
+@@ -36,7 +37,8 @@ stdenv.mkDerivation rec {
+     qt5compat
+     qttools
+   ] ++ lib.optional withLua lua
+-    ++ lib.optional withPython python3;
++    ++ lib.optional withPython python3
++    ++ lib.optional stdenv.isLinux qtwayland;
+ 
+   cmakeFlags = [
+     "-DQT_DEFAULT_MAJOR_VERSION=6"

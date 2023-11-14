@@ -1,33 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "djmaze" <djmaze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kops: 1.28.0 -> 1.28.1
-Date: Tue, 14 Nov 2023 09:17:04 +0000
-Message-ID: <267407.patch.93431b315078@nixpkgs.nixlore.dev>
-In-Reply-To: <267407@nixpkgs.nixlore.dev>
-References: <267407@nixpkgs.nixlore.dev>
+Subject: immersed-vr from unstable fails to run
+Date: Tue, 14 Nov 2023 09:17:51 +0000
+Message-ID: <267408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267407/commits/93431b3150785a58a3d61a1fe61799c72b8f5c24
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267408
+X-GitHub-Login: djmaze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kops/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+When running immersed-vr from unstable I get the following error output:
 
-diff --git a/pkgs/applications/networking/cluster/kops/default.nix b/pkgs/applications/networking/cluster/kops/default.nix
-index c3ae7d5081b7..f753c739eb7e 100644
---- a/pkgs/applications/networking/cluster/kops/default.nix
-+++ b/pkgs/applications/networking/cluster/kops/default.nix
-@@ -61,8 +61,8 @@ rec {
-   };
- 
-   kops_1_28 = mkKops rec {
--    version = "1.28.0";
--    sha256 = "sha256-a/3amvgGG7Gro6K7uIi20jwCo+JAlSuPB3/EUf75hxc=";
-+    version = "1.28.1";
-+    sha256 = "sha256-jVaSqBdxg70XODwmFIpufJGXqB4r0UfNc/J+ZnjkhDU=";
-     rev = "v${version}";
-   };
- }
+```
+ps: error while loading shared libraries: libgpg-error.so.0: cannot open shared object file: No such file or directory
+```
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix-shell -I nixpkgs=channel:nixpkgs-unstable -p immersed-vr --run immersed-vr`
+
+### Expected behavior
+Expecting the app to start and open its GUI.
+
+### Notify maintainers
+
+@haruki7049
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.44, NixOS, 23.05 (Stoat), 23.05.4720.78f3a4ae19f0`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.6`
+ - channels(martin): `"home-manager-23.05.tar.gz, nixos-23.05, nixpkgs-unstable"`
+ - channels(root): `"nixos-23.05, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/267408

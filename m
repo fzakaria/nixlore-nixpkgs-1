@@ -1,46 +1,43 @@
-From: "Tomas Antonio Lopez" <entropy.overseer@entropic.network>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] sourcehut.pastesrht: 0.15.1 -> 0.15.2
-Date: Tue, 14 Nov 2023 21:55:00 +0000
-Message-ID: <267538.patch.d84b211fea38@nixpkgs.nixlore.dev>
-In-Reply-To: <267538@nixpkgs.nixlore.dev>
-References: <267538@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] verilator: 5.016 -> 5.018
+Date: Tue, 14 Nov 2023 22:02:20 +0000
+Message-ID: <267539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267538/commits/d84b211fea38cb5f1e6fcfd6d34ab3bd29a14a79
-X-GitHub-Login: nessdoor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267539
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/sourcehut/paste.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/version-management/sourcehut/paste.nix b/pkgs/applications/version-management/sourcehut/paste.nix
-index 689ae0dad132..9f1aa7f91a79 100644
---- a/pkgs/applications/version-management/sourcehut/paste.nix
-+++ b/pkgs/applications/version-management/sourcehut/paste.nix
-@@ -9,20 +9,20 @@
- }:
- 
- let
--  version = "0.15.1";
-+  version = "0.15.2";
- 
-   src = fetchFromSourcehut {
-     owner = "~sircmpwn";
-     repo = "paste.sr.ht";
-     rev = version;
--    sha256 = "sha256-IUFX7/V8AWqN+iuisLAyu7lMNIUCzSMoOfcZiYJTnrM=";
-+    sha256 = "sha256-ZZzcd14Jbo1MfET7B56X/fl9xWXpCJ8TuKrGVgJwZfQ=";
-   };
- 
-   pastesrht-api = buildGoModule ({
-     inherit src version;
-     pname = "pastesrht-api";
-     modRoot = "api";
--    vendorSha256 = "sha256-jiE73PUPSHxtWp7XBdH4mJw95pXmZjCl4tk2wQUf2M4";
-+    vendorHash = "sha256-jiE73PUPSHxtWp7XBdH4mJw95pXmZjCl4tk2wQUf2M4=";
-   } // import ./fix-gqlgen-trimpath.nix { inherit unzip; });
- in
- buildPythonPackage rec {
+Diff: https://github.com/verilator/verilator/compare/v5.016...v5.018
+Changelog: https://github.com/verilator/verilator/blob/v5.018/Changes#verilator-5018-2023-10-30
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267539
+base-commit: 3298a053090d4bc6a7315588f786b6c96114970f

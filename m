@@ -1,38 +1,19 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sketchybar: 2.19.2 -> 2.19.3
-Date: Tue, 14 Nov 2023 02:01:40 +0000
-Message-ID: <267342.patch.99cfb55694a4@nixpkgs.nixlore.dev>
-In-Reply-To: <267342@nixpkgs.nixlore.dev>
-References: <267342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] config.rocmSupport: init option
+Date: Tue, 14 Nov 2023 02:04:54 +0000
+Message-ID: <267334.c1809425423@nixpkgs.nixlore.dev>
+In-Reply-To: <267334@nixpkgs.nixlore.dev>
+References: <267334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267342/commits/99cfb55694a474074ce40c6e782db55ef04995bf
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267334#issuecomment-1809425423
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/darwin/sketchybar/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> We'll also be needing an analogue of `config.cudaCapabilities`, from which we could populate e.g. `gpuTargets` in `torch` whenever `rocmSupport` is `true`.
 
-diff --git a/pkgs/os-specific/darwin/sketchybar/default.nix b/pkgs/os-specific/darwin/sketchybar/default.nix
-index 060fa90abdb4..ab1c0b58185f 100644
---- a/pkgs/os-specific/darwin/sketchybar/default.nix
-+++ b/pkgs/os-specific/darwin/sketchybar/default.nix
-@@ -22,13 +22,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sketchybar";
--  version = "2.19.2";
-+  version = "2.19.3";
- 
-   src = fetchFromGitHub {
-     owner = "FelixKratz";
-     repo = "SketchyBar";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-nuK1Ip/B1yGMtKwtRIiQ4ATJU5JEDfpQyq6+WR46EMw=";
-+    hash = "sha256-QT926AnV9jLc1KvYks6ukIAcMbVHOupTJWQ6vBHpcxc=";
-   };
- 
-   buildInputs = [
+We could probably move ``rocmPackages.clr.passthru.gpuTargets`` to it's own ``.nix`` file like ``cudaPackages`` does.
+So we'd have ``rocmPackages_5.rocmCapabilities``, or we could just keep it as ``rocmPackages_5.gpuTargets``.
+We could also place it [here](https://github.com/Madouura/nixpkgs/blob/5b347f1fcebcb522b056d9ab9f7c023cc3bfa48a/pkgs/development/rocm-modules/5/utilities.nix) in this very in-dev upcoming PR.

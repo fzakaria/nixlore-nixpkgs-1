@@ -1,34 +1,31 @@
 From: "Olli Helenius" <liff@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] ncspot: install a desktop file
-Date: Tue, 14 Nov 2023 18:27:51 +0000
-Message-ID: <267502.patch.35ced865ae79@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] ncspot: add liff as a maintainer
+Date: Tue, 14 Nov 2023 18:27:52 +0000
+Message-ID: <267502.patch.978bb7658261@nixpkgs.nixlore.dev>
 In-Reply-To: <267502@nixpkgs.nixlore.dev>
 References: <267502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267502/commits/35ced865ae79bc06a6b311ce5c03d21586158bd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267502/commits/978bb765826145a718292b7f4d2753d98a4c33a7
 X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/ncspot/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/applications/audio/ncspot/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/audio/ncspot/default.nix b/pkgs/applications/audio/ncspot/default.nix
-index 84fc9169a8f2..a32800b3d4e9 100644
+index a32800b3d4e9..9410a9a2d18f 100644
 --- a/pkgs/applications/audio/ncspot/default.nix
 +++ b/pkgs/applications/audio/ncspot/default.nix
-@@ -56,6 +56,11 @@ rustPlatform.buildRustPackage rec {
-     ++ lib.optional withMPRIS "mpris"
-     ++ lib.optional withNotify "notify";
- 
-+  postInstall = ''
-+    install -D --mode=444 $src/misc/ncspot.desktop $out/share/applications/${pname}.desktop
-+    install -D --mode=444 $src/images/logo.svg $out/share/icons/hicolor/scalable/apps/${pname}.png
-+  '';
-+
-   passthru = {
-     updateScript = nix-update-script { };
-     tests.version = testers.testVersion { package = ncspot; };
+@@ -71,7 +71,7 @@ rustPlatform.buildRustPackage rec {
+     homepage = "https://github.com/hrkfdn/ncspot";
+     changelog = "https://github.com/hrkfdn/ncspot/releases/tag/v${version}";
+     license = licenses.bsd2;
+-    maintainers = [ maintainers.marsam ];
++    maintainers = with maintainers; [ marsam liff ];
+     mainProgram = "ncspot";
+   };
+ }

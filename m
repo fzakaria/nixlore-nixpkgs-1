@@ -1,24 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libhugetlbfs: fix cross compile
-Date: Tue, 14 Nov 2023 06:30:26 +0000
-Message-ID: <266529.rc1392047449@nixpkgs.nixlore.dev>
-In-Reply-To: <266529.rc1390244465@nixpkgs.nixlore.dev>
-References: <266529@nixpkgs.nixlore.dev> <266529.rc1390244465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.pysuez: init at 0.2.0
+Date: Tue, 14 Nov 2023 07:30:06 +0000
+Message-ID: <266210.rc1392106398@nixpkgs.nixlore.dev>
+In-Reply-To: <266210.rc1386346833@nixpkgs.nixlore.dev>
+References: <266210@nixpkgs.nixlore.dev> <266210.rc1386346833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266529#discussion_r1392047449
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266210#discussion_r1392106398
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libhugetlbfs/default.nix b/pkgs/development/libraries/libhugetlbfs/default.nix
-> @@ -32,6 +32,9 @@ stdenv.mkDerivation rec {
->      "EXEDIR=$(bin)/bin"
->      "DOCDIR=$(doc)/share/doc/libhugetlbfs"
->      "MANDIR=$(man)/share/man"
-> +  ] ++ lib.optionals (stdenv.buildPlatform.system != stdenv.hostPlatform.system) [
-> +    # The ARCH logic defaults to querying `uname`, which will return build platform arch
-> +    "ARCH=${stdenv.hostPlatform.system}"
+> diff --git a/pkgs/development/python-modules/pysuez/default.nix b/pkgs/development/python-modules/pysuez/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +    repo = "pySuez";
+> +    rev = "refs/tags/v${version}";
+> +    hash = "sha256-Xgd0E/oFO2yyytBjuwr1vDJfKWC0Iw8P6GStCuCni/g=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    setuptools
+> +    wheel
 
-thanks
+Removed, thanks.

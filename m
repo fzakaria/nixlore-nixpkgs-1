@@ -1,37 +1,26 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "elijahimmer" <elijahimmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] abseil-cpp_202308: drop unnecessary patch
-Date: Tue, 14 Nov 2023 00:13:36 +0000
-Message-ID: <267331.patch.16b92feec9a2@nixpkgs.nixlore.dev>
-In-Reply-To: <267331@nixpkgs.nixlore.dev>
-References: <267331@nixpkgs.nixlore.dev>
+Subject: Re: Add a `meta.instructions` field
+Date: Tue, 14 Nov 2023 00:16:02 +0000
+Message-ID: <267284.c1809337605@nixpkgs.nixlore.dev>
+In-Reply-To: <267284@nixpkgs.nixlore.dev>
+References: <267284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267331/commits/16b92feec9a227fab1c07cc592c61a3b432274f9
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267284#issuecomment-1809337605
+X-GitHub-Login: elijahimmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-abseill-cpp 202308 does not link the absolute path to CoreFoundation, so
-the patch is not needed.
----
- pkgs/development/libraries/abseil-cpp/202308.nix | 6 ------
- 1 file changed, 6 deletions(-)
+> What do you mean by other options in the module? My recommendation would be to target the package directly, not the module (a module might not even exist for this package).
+I misunderstood you there, a little, I thought you were talking about a module for it.
 
-diff --git a/pkgs/development/libraries/abseil-cpp/202308.nix b/pkgs/development/libraries/abseil-cpp/202308.nix
-index 78651024ab5d..7ec0ac8a775f 100644
---- a/pkgs/development/libraries/abseil-cpp/202308.nix
-+++ b/pkgs/development/libraries/abseil-cpp/202308.nix
-@@ -18,12 +18,6 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-uNGrTNg5G5xFGtc+BSWE389x0tQ/KxJQLHfebNWas/k=";
-   };
- 
--  patches = lib.optionals stdenv.isDarwin [
--    # Don’t propagate the path to CoreFoundation. Otherwise, it’s impossible to build packages
--    # that require a different SDK other than the default one.
--    ./cmake-core-foundation.patch
--  ];
--
-   cmakeFlags = [
-     "-DABSL_BUILD_TEST_HELPERS=ON"
-     "-DABSL_USE_EXTERNAL_GOOGLETEST=ON"
+I also agree that searching the manual isn't the best, but more often then not wikis fall behind and are hard to maintain, the arch wiki being one of them that do work well.
+
+Yet I am not sure this is the correct solution. This can be useful if limited to something like adding to udev, but udev is only one of the few options things that would be an instruction. The issue is that you would be maintaining not just a manual that gives this information, but it would also be in the code. Anytime you state something twice, there will be times when one of them is out of sync, and that is one of the reasons for not wanting to maintain a wiki as well as a manual.
+
+I don't think that it is really an issue with needing more data on the package, as the manual has the information (or atleast should), but maybe adding manual links or snips to the nixpkgs search when you click on a package, as that has the same effect you are looking for while not adding multiple sources of information.
+
+It is not an issue of lack of information (as it should be int he manual), but of lack of convenience which I think is the problem.
+
+I could not think of other cases for instructions that would be useful, and should not be in the manual (tell me if you can think of any).

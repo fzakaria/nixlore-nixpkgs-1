@@ -1,51 +1,48 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Anna Lee" <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] omorfi: add upstream patch for python3.11 to fix build
-Date: Tue, 14 Nov 2023 05:16:04 +0000
-Message-ID: <267367@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] omorfi: add upstream patch for python3.11 to fix build
+Date: Tue, 14 Nov 2023 05:16:05 +0000
+Message-ID: <267367.patch.1a20cea3671f@nixpkgs.nixlore.dev>
+In-Reply-To: <267367@nixpkgs.nixlore.dev>
+References: <267367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267367/commits/1a20cea3671fa0eb1d303250a06234933cf23109
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-adds patch https://github.com/flammie/omorfi/commit/9736452ae6624060dbea0876a722c3731e776357
-
-ZHF: #265948
-https://hydra.nixos.org/build/239208513
-
-Result of `nixpkgs-review pr 267367` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- omorfi
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/flammie/omorfi/commit/9736452ae6624060dbea0876a722c3731e776357
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267367
-base-commit: 9008bc4eb62c878d0812105ea1b34255d651df88
+ pkgs/development/libraries/omorfi/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/development/libraries/omorfi/default.nix b/pkgs/development/libraries/omorfi/default.nix
+index d6d0f1741d17..6002ea464673 100644
+--- a/pkgs/development/libraries/omorfi/default.nix
++++ b/pkgs/development/libraries/omorfi/default.nix
+@@ -3,6 +3,7 @@
+ , autoreconfHook
+ , cg3
+ , fetchFromGitHub
++, fetchpatch
+ , hfst
+ , hfst-ospell
+ , icu
+@@ -24,6 +25,16 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-UoqdwNWCNOPX6u1YBlnXUcB/fmcvcy/HXbYciVrMBOY=";
+   };
+ 
++  patches = [
++    # allow building with python311.
++    # patch is incorporated upstream and should be removed on the next update
++    (fetchpatch {
++      name = "python311.patch";
++      url = "https://github.com/flammie/omorfi/commit/9736452ae6624060dbea0876a722c3731e776357.patch";
++      hash = "sha256-Q4fi5HMmO0fq8YI833vgv2EYp//9Um/xFoRk28WrUMk=";
++    })
++  ];
++
+   # Fix for omorfi-hyphenate.sh file not found error
+   postInstall = ''
+     ln -s $out/share/omorfi/{omorfi.hyphenate-rules.hfst,omorfi.hyphenate.hfst}

@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-modules/generic-builder.nix: work around int conversion errors
-Date: Tue, 14 Nov 2023 06:36:54 +0000
-Message-ID: <267349.merged.1699943814@nixpkgs.nixlore.dev>
-In-Reply-To: <267349@nixpkgs.nixlore.dev>
-References: <267349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qq: fix update script; 3.2.1-17412 -> 3.2.2-18394
+Date: Tue, 14 Nov 2023 06:37:34 +0000
+Message-ID: <267366.c1809625000@nixpkgs.nixlore.dev>
+In-Reply-To: <267366@nixpkgs.nixlore.dev>
+References: <267366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267349
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267366#issuecomment-1809625000
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 1c5b46d103fca1e11cec262eafbffc37496a1e2a.
+Result of `nixpkgs-review pr 267366` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- qq

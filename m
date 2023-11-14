@@ -1,85 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] python311Packages.sigstore-protobuf-specs: init at 0.2.2
-Date: Tue, 14 Nov 2023 04:23:10 +0000
-Message-ID: <267356.patch.2edb3ed148f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] python311Packages.mirakuru: 2.5.1 -> 2.5.2
+Date: Tue, 14 Nov 2023 04:23:11 +0000
+Message-ID: <267356.patch.94168e1a2d9d@nixpkgs.nixlore.dev>
 In-Reply-To: <267356@nixpkgs.nixlore.dev>
 References: <267356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267356/commits/2edb3ed148f5437890f72e2e36922df7c43d79f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267356/commits/94168e1a2d9d79dd669ec2123ed8cf0a7467a75a
 X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Library for serializing and deserializing Sigstore messages
+Diff: https://github.com/ClearcodeHQ/mirakuru/compare/refs/tags/v2.5.1...v2.5.2
 
-https://pypi.org/project/sigstore-protobuf-specs/
+Changelog: https://github.com/ClearcodeHQ/mirakuru/blob/v2.5.2/CHANGES.rst
 ---
- .../sigstore-protobuf-specs/default.nix       | 43 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/sigstore-protobuf-specs/default.nix
+ pkgs/development/python-modules/mirakuru/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sigstore-protobuf-specs/default.nix b/pkgs/development/python-modules/sigstore-protobuf-specs/default.nix
-new file mode 100644
-index 000000000000..be58c8b5f4cd
---- /dev/null
-+++ b/pkgs/development/python-modules/sigstore-protobuf-specs/default.nix
-@@ -0,0 +1,43 @@
-+{ lib
-+, pythonOlder
-+, flit-core
-+, fetchPypi
-+, buildPythonPackage
-+, betterproto
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "sigstore-protobuf-specs";
-+  version = "0.2.2";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.8";
-+
-+  src = fetchPypi {
-+    pname = "sigstore_protobuf_specs";
-+    inherit version;
-+    hash = "sha256-wFwedHioCvDH3qnMLRHwR4JuTAKVc9VkE394jhE3c5E=";
-+  };
-+
-+  nativeBuildInputs = [
-+    flit-core
-+  ];
-+
-+  propagatedBuildInputs = [
-+    betterproto
-+  ];
-+
-+  # Module has no tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "sigstore_protobuf_specs"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Library for serializing and deserializing Sigstore messages";
-+    homepage = "https://pypi.org/project/sigstore-protobuf-specs/";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 17c68f99d57b..3c6dc66d3b0f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12931,6 +12931,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/mirakuru/default.nix b/pkgs/development/python-modules/mirakuru/default.nix
+index 4376c9387fcf..97f1cef438ae 100644
+--- a/pkgs/development/python-modules/mirakuru/default.nix
++++ b/pkgs/development/python-modules/mirakuru/default.nix
+@@ -12,7 +12,7 @@
  
-   sigrok = callPackage ../development/python-modules/sigrok { };
+ buildPythonPackage rec {
+   pname = "mirakuru";
+-  version = "2.5.1";
++  version = "2.5.2";
+   format = "pyproject";
  
-+  sigstore-protobuf-specs = callPackage ../development/python-modules/sigstore-protobuf-specs { };
-+
-   sigstore-rekor-types = callPackage ../development/python-modules/sigstore-rekor-types { };
+   disabled = pythonOlder "3.8";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "ClearcodeHQ";
+     repo = "mirakuru";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-jBsSvIy2FaAYlDZLjJXl9hyCiK+nk/cM5j128f24dRc=";
++    hash = "sha256-I1TKP0ESuBMTcReZf0tryjvGpSpwzofwmOiQqhyr6Zg=";
+   };
  
-   sigtools = callPackage ../development/python-modules/sigtools { };
+   nativeBuildInputs = [ setuptools ];

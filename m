@@ -1,89 +1,138 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] python311Packages.pyspx: init at 0.5.2
-Date: Tue, 14 Nov 2023 04:23:06 +0000
-Message-ID: <267356.patch.32b23d16d8b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] python311Packages.securesystemslib: init at 0.30.0
+Date: Tue, 14 Nov 2023 04:23:07 +0000
+Message-ID: <267356.patch.e4e3b917c494@nixpkgs.nixlore.dev>
 In-Reply-To: <267356@nixpkgs.nixlore.dev>
 References: <267356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267356/commits/32b23d16d8b0ee9aae479d67cb6adf6dfb12e726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267356/commits/e4e3b917c494b97f49d8a29eb3eb8afab668ed8e
 X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python bindings for SPHINCS
+Cryptographic and general-purpose routines
 
-https://github.com/sphincs/pyspx
+https://github.com/secure-systems-lab/securesystemslib
 ---
- .../python-modules/pyspx/default.nix          | 47 +++++++++++++++++++
+ .../securesystemslib/default.nix              | 96 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyspx/default.nix
+ 2 files changed, 98 insertions(+)
+ create mode 100644 pkgs/development/python-modules/securesystemslib/default.nix
 
-diff --git a/pkgs/development/python-modules/pyspx/default.nix b/pkgs/development/python-modules/pyspx/default.nix
+diff --git a/pkgs/development/python-modules/securesystemslib/default.nix b/pkgs/development/python-modules/securesystemslib/default.nix
 new file mode 100644
-index 000000000000..b8e3cb49df6f
+index 000000000000..4a0ce694866b
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyspx/default.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/development/python-modules/securesystemslib/default.nix
+@@ -0,0 +1,96 @@
 +{ lib
++, asn1crypto
++, azure-identity
++, azure-keyvault-keys
++, boto3
++, botocore
 +, buildPythonPackage
-+, cffi
++, cryptography
++, ed25519
 +, fetchFromGitHub
++, google-cloud-kms
++, hatchling
++, pynacl
++, pyspx
 +, pytestCheckHook
 +, pythonOlder
-+, setuptools
-+, wheel
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyspx";
-+  version = "0.5.2";
++  pname = "securesystemslib";
++  version = "0.30.0";
 +  pyproject = true;
 +
-+  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
 +
 +  src = fetchFromGitHub {
-+    owner = "sphincs";
-+    repo = "pyspx";
++    owner = "secure-systems-lab";
++    repo = "securesystemslib";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-hMZ7JZoo5RdUwQYpGjtZznH/O6rBUXv+svfOAI0cjqs=";
-+    fetchSubmodules = true;
++    hash = "sha256-Jqw65VTMLA/X7VQGxN0BlTzF/lxBYirDKBf+xI9cfhg=";
 +  };
 +
 +  nativeBuildInputs = [
-+    cffi
-+    setuptools
-+    wheel
++    hatchling
 +  ];
++
++  passthru.optional-dependencies = {
++    PySPX = [
++      pyspx
++    ];
++    awskms = [
++      boto3
++      botocore
++      cryptography
++    ];
++    azurekms = [
++      azure-identity
++      azure-keyvault-keys
++      cryptography
++    ];
++    crypto = [
++      cryptography
++    ];
++    gcpkms = [
++      cryptography
++      google-cloud-kms
++    ];
++    hsm = [
++      asn1crypto
++      cryptography
++    #   pykcs11
++    ];
++    pynacl = [
++      pynacl
++    ];
++    # Circular dependency
++    # sigstore = [
++    #   sigstore
++    # ];
++  };
 +
 +  nativeCheckInputs = [
++    ed25519
 +    pytestCheckHook
-+  ];
++  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
 +
 +  pythonImportsCheck = [
-+    "pyspx"
++    "securesystemslib"
++  ];
++
++  disabledTestPaths = [
++    # pykcs11 is not available
++    "tests/test_hsm_signer.py"
++    # Ignore vendorized tests
++    "securesystemslib/_vendor/"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Python bindings for SPHINCS";
-+    homepage = "https://github.com/sphincs/pyspx";
-+    changelog = "https://github.com/sphincs/pyspx/releases/tag/v${version}";
-+    license = licenses.cc0;
++    description = "Cryptographic and general-purpose routines";
++    homepage = "https://github.com/secure-systems-lab/securesystemslib";
++    changelog = "https://github.com/secure-systems-lab/securesystemslib/blob/${version}/CHANGELOG.md";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
++
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ff9578aaf486..bb519effb71c 100644
+index bb519effb71c..d77247bb54ef 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11102,6 +11102,8 @@ self: super: with self; {
+@@ -12755,6 +12755,8 @@ self: super: with self; {
  
-   pysptk = callPackage ../development/python-modules/pysptk { };
+   secure = callPackage ../development/python-modules/secure { };
  
-+  pyspx = callPackage ../development/python-modules/pyspx { };
++  securesystemslib = callPackage ../development/python-modules/securesystemslib { };
 +
-   pysqlcipher3 = callPackage ../development/python-modules/pysqlcipher3 {
-     inherit (pkgs) sqlcipher;
-   };
+   securetar = callPackage ../development/python-modules/securetar { };
+ 
+   sectools = callPackage ../development/python-modules/sectools { };

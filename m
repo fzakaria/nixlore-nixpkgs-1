@@ -1,35 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] lilypond-unstable: 2.25.9 -> 2.25.10
-Date: Tue, 14 Nov 2023 04:23:34 +0000
-Message-ID: <267356.patch.1f1885c0d9e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] libfabric: 1.19.0 -> 1.20.0
+Date: Tue, 14 Nov 2023 04:23:35 +0000
+Message-ID: <267356.patch.4c1da9551b96@nixpkgs.nixlore.dev>
 In-Reply-To: <267356@nixpkgs.nixlore.dev>
 References: <267356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267356/commits/1f1885c0d9e12a28d3dab872a5a3cedb1e7efea3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267356/commits/4c1da9551b9689267d6269fafb5bc293c04698b5
 X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/lilypond/unstable.nix | 4 ++--
+ pkgs/development/libraries/libfabric/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/lilypond/unstable.nix b/pkgs/misc/lilypond/unstable.nix
-index 57cecfc6b898..0285a72393c7 100644
---- a/pkgs/misc/lilypond/unstable.nix
-+++ b/pkgs/misc/lilypond/unstable.nix
-@@ -1,10 +1,10 @@
- { lib, fetchurl, lilypond }:
+diff --git a/pkgs/development/libraries/libfabric/default.nix b/pkgs/development/libraries/libfabric/default.nix
+index ab2da122da74..34089dbdcaa8 100644
+--- a/pkgs/development/libraries/libfabric/default.nix
++++ b/pkgs/development/libraries/libfabric/default.nix
+@@ -12,7 +12,7 @@
  
- lilypond.overrideAttrs (oldAttrs: rec {
--  version = "2.25.9";
-+  version = "2.25.10";
-   src = fetchurl {
-     url = "https://lilypond.org/download/sources/v${lib.versions.majorMinor version}/lilypond-${version}.tar.gz";
--    hash = "sha256-ncsmHeCcnAtfrzDOcyHgfmsHGrUJ70zqFQLl+97tgpM=";
-+    hash = "sha256-j1XeQRkcBtrGMJQaFIbp/XktYREEL6ODGXnKt/RtwSA=";
+ stdenv.mkDerivation rec {
+   pname = "libfabric";
+-  version = "1.19.0";
++  version = "1.20.0";
+ 
+   enableParallelBuilding = true;
+ 
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+     owner = "ofiwg";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-7VOhdZOPBe1qh8OK8OTNKA5I4A5whl6aOubAzsUDSRw=";
++    sha256 = "sha256-woRkm/5kLIv1ypSlCosP/ewYgnSXQJYzkuOqdHvEH8I=";
    };
  
-   passthru.updateScript = {
+   outputs = [ "out" "dev" "man" ];

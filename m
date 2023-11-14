@@ -1,50 +1,71 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.xdg: fetch from PyPI instead of GitHub
-Date: Tue, 14 Nov 2023 12:03:48 +0000
-Message-ID: <267436@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.xdg: fetch from PyPI instead of GitHub
+Date: Tue, 14 Nov 2023 12:03:49 +0000
+Message-ID: <267436.patch.7565e18097c7@nixpkgs.nixlore.dev>
+In-Reply-To: <267436@nixpkgs.nixlore.dev>
+References: <267436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267436/commits/7565e18097c71c0926014c3428827bb9619dfac1
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the github source uses `xdg_base_dirs`, but pypi's sdist maintains `xdg` for compatibility. there are actually breaking changes in xdg_base_dirs, and libraries that want to support python 3.9 and below need to use xdg.
-for example, https://github.com/Textualize/frogmouth/pull/59#issuecomment-1585504373
-
-Because pythonImportsCheck was not set, hydra cannot detect a break in xdg itself, but it causes downstream packages to break. e.g. #267385
-
-ZHF: https://github.com/NixOS/nixpkgs/issues/265948
-- python311Packages.rmcl: https://hydra.nixos.org/build/238937793
-- python311Pacakges.rmrl: https://hydra.nixos.org/build/238900130
-- rmfuse: https://hydra.nixos.org/build/238986343
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+the github source uses `xdg_base_dirs`, but pypi's sdist maintains `xdg` for compatibility.
+there are actually breaking changes in xdg_base_dirs,
+and libraries that want to support python 3.9 and below need to use xdg.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267436
-base-commit: aba830385baac22d06a22085f5b5baeb88c88b46
+ .../python-modules/xdg/default.nix            | 26 ++++++++++++-------
+ 1 file changed, 17 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/xdg/default.nix b/pkgs/development/python-modules/xdg/default.nix
+index f44d2e443566..065f434bd7ee 100644
+--- a/pkgs/development/python-modules/xdg/default.nix
++++ b/pkgs/development/python-modules/xdg/default.nix
+@@ -1,20 +1,23 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, isPy27
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
+ , clikit
+ , poetry-core
+-, pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+   version = "6.0.0";
+   pname = "xdg";
+-  disabled = isPy27;
++  disabled = pythonOlder "3.7";
+   format = "pyproject";
+ 
+-  src = fetchFromGitHub {
+-    owner = "srstevenson";
+-    repo = pname;
+-    rev = "refs/tags/${version}";
+-    hash = "sha256-yVuruSKv99IZGNCpY9cKwAe6gJNAWjL+Lol2D1/0hiI=";
++  # the github source uses `xdg_base_dirs`, but pypi's sdist maintains `xdg` for compatibility.
++  # there are actually breaking changes in xdg_base_dirs,
++  # and libraries that want to support python 3.9 and below need to use xdg.
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-JCeAlPLUXoRtHrKKLruS17Z/wMq1JJ7jzojJX2SaHJI=";
+   };
+ 
+   nativeBuildInputs = [ poetry-core ];
+@@ -23,7 +26,12 @@ buildPythonPackage rec {
+     clikit
+   ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  # sdist has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "xdg"
++  ];
+ 
+   meta = with lib; {
+     description = "XDG Base Directory Specification for Python";

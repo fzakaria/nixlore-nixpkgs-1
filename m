@@ -1,48 +1,73 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Anna Lee" <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trinity: 1.9 -> 1.9-unstable-2023-07-10; fix build
-Date: Tue, 14 Nov 2023 01:25:01 +0000
-Message-ID: <267338@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trinity: 1.9 -> 1.9-unstable-2023-07-10; fix build
+Date: Tue, 14 Nov 2023 01:25:02 +0000
+Message-ID: <267338.patch.d47357799408@nixpkgs.nixlore.dev>
+In-Reply-To: <267338@nixpkgs.nixlore.dev>
+References: <267338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267338/commits/d47357799408304a33bf21a1fe7be56eab11b42a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tags not updated since 2019. updating to last commit puts nixpkgs on par with debian/ubuntu/Devuan/Kali distributions.
+tags not updated since 2019. updating to last commit puts nixpkgs on par
+with debian/ubuntu/Devuan/Kali distributions.
 
-compare: https://github.com/kernelslacker/trinity/compare/v1.9...e71872454d26baf37ae1d12e9b04a73d64179555
-
-update homepage to https://github.com/kernelslacker/trinity (same as debian) as old page https://codemonkey.org.uk/projects/trinity/ is not reachable.
-
-ZHF: #265948
-https://hydra.nixos.org/build/239192139
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+update homepage to github (same as debian) as old page
+https://codemonkey.org.uk/projects/trinity/ is not reachable.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267338
-base-commit: 6508a69e07b233fc25bfa64b4533682a108b8dfa
+ pkgs/os-specific/linux/trinity/default.nix | 23 +++++++---------------
+ 1 file changed, 7 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/trinity/default.nix b/pkgs/os-specific/linux/trinity/default.nix
+index 09a2d8bf638d..e0ab2b2802f1 100644
+--- a/pkgs/os-specific/linux/trinity/default.nix
++++ b/pkgs/os-specific/linux/trinity/default.nix
+@@ -1,25 +1,16 @@
+-{ lib, stdenv, fetchFromGitHub, fetchpatch }:
++{ lib, stdenv, fetchFromGitHub }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "trinity";
+-  version = "1.9";
++  version = "1.9-unstable-2023-07-10";
+ 
+   src = fetchFromGitHub {
+     owner = "kernelslacker";
+     repo = "trinity";
+-    rev = "v${version}";
+-    sha256 = "0z1a7x727xacam74jccd223k303sllgwpq30lnq9b6xxy8b659bv";
++    rev = "e71872454d26baf37ae1d12e9b04a73d64179555";
++    hash = "sha256-Zy+4L1CuB2Ul5iF+AokDkAW1wheDzoCTNkvRZFGRNps=";
+   };
+ 
+-  patches = [
+-    # Pull upstream fix for -fno-common toolchains
+-    (fetchpatch {
+-      name = "fno-common.patch";
+-      url = "https://github.com/kernelslacker/trinity/commit/e53e25cc8dd5bdb5f7d9b4247de9e9921eec81d8.patch";
+-      sha256 = "0dbhyc98x11cmac6rj692zymnfqfqcbawlrkg1lhgfagzjxxwshg";
+-    })
+-  ];
+-
+   postPatch = ''
+     patchShebangs configure
+     patchShebangs scripts
+@@ -27,12 +18,12 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  makeFlags = [ "DESTDIR=$(out)" ];
++  installFlags = [ "DESTDIR=$(out)" ];
+ 
+   meta = with lib; {
+     description = "A Linux System call fuzz tester";
+-    homepage = "https://codemonkey.org.uk/projects/trinity/";
+-    license = licenses.gpl2;
++    homepage = "https://github.com/kernelslacker/trinity";
++    license = licenses.gpl2Only;
+     maintainers = [ maintainers.dezgeg ];
+     platforms = platforms.linux;
+   };

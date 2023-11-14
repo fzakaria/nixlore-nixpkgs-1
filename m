@@ -1,48 +1,81 @@
-From: "seirl" <seirl@users.noreply.github.com>
+From: "Antoine Pietri" <antoine.pietri1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] patool: 1.12 -> 2.0.0
-Date: Tue, 14 Nov 2023 19:58:18 +0000
-Message-ID: <267518@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] patool: 1.12 -> 2.0.0
+Date: Tue, 14 Nov 2023 19:58:19 +0000
+Message-ID: <267518.patch.4b31fbecbb76@nixpkgs.nixlore.dev>
+In-Reply-To: <267518@nixpkgs.nixlore.dev>
+References: <267518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267518/commits/4b31fbecbb76fd3cc15b09c2d242feb1d2cb8dda
 X-GitHub-Login: seirl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Add support for unar to extract rar files.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-    ```
-    18 packages built:
-    bottles bottles-unwrapped datalad datalad.dist patool patool.dist portmod portmod.dist python310Packages.heudiconv python310Packages.heudiconv.dist python310Packages.patool python310Packages.patool.dist python310Packages.pyunpack python310Packages.pyunpack.dist python311Packages.heudiconv python311Packages.heudiconv.dist python311Packages.pyunpack python311Packages.pyunpack.dist
-    ```
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-@marius851000
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267518
-base-commit: e6e261526ebe0762e1fb7a80cd320d09602ade5a
+ .../python-modules/patool/default.nix         | 24 ++++---------------
+ 1 file changed, 4 insertions(+), 20 deletions(-)
+
+diff --git a/pkgs/development/python-modules/patool/default.nix b/pkgs/development/python-modules/patool/default.nix
+index 7d22c167a356..9d31fa9e93ee 100644
+--- a/pkgs/development/python-modules/patool/default.nix
++++ b/pkgs/development/python-modules/patool/default.nix
+@@ -9,6 +9,7 @@
+ , lzip
+ , zpaq
+ , gnutar
++, unar  # Free alternative to unrar
+ , gnugrep
+ , diffutils
+ , file
+@@ -17,13 +18,11 @@
+ , xz
+ }:
+ 
+-# unrar is unfree, as well as 7z with unrar support, not including it (patool doesn't support unar)
+-# it will still use unrar if present in the path
+-
+ let
+   compression-utilities = [
+     p7zip
+     gnutar
++    unar
+     cabextract
+     zip
+     lzip
+@@ -38,7 +37,7 @@ let
+ in
+ buildPythonPackage rec {
+   pname = "patool";
+-  version = "1.12";
++  version = "2.0.0";
+   format = "setuptools";
+ 
+   #pypi doesn't have test data
+@@ -46,24 +45,9 @@ buildPythonPackage rec {
+     owner = "wummel";
+     repo = pname;
+     rev = "upstream/${version}";
+-    hash = "sha256-Xv4aCUnLi+b1T29tuKRADTIWwK2dO8iDP/D7UfU5mWw=";
++    hash = "sha256-Hjpifsi5Q1eoe/MFWuQBDyjoXi/aUG4VN84yNMkAZaE=";
+   };
+ 
+-  patches = [
+-    # https://github.com/wummel/patool/pull/63
+-    (fetchpatch {
+-      name = "apk-sometimes-has-mime-jar.patch";
+-      url = "https://github.com/wummel/patool/commit/a9f3ee3d639a1065be024001e89c0b153511b16b.patch";
+-      hash = "sha256-a4aWqHHc/cBs5T2QKZ08ky1K1tqKZEgqVmTmV11aTVE=";
+-    })
+-    # https://github.com/wummel/patool/pull/130
+-    (fetchpatch {
+-      name = "apk-sometimes-has-mime-android-package.patch";
+-      url = "https://github.com/wummel/patool/commit/e8a1eea1d273b278a1b6f5029d2e21cb18bc9ffd.patch";
+-      hash = "sha256-AVooVdU4FNIixUfwyrn39N2SDFHNs4CUYzS5Eey+DrU=";
+-    })
+-  ];
+-
+   postPatch = ''
+     substituteInPlace patoolib/util.py \
+       --replace "path = None" 'path = os.environ["PATH"] + ":${lib.makeBinPath compression-utilities}"'

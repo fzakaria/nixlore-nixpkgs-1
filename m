@@ -1,44 +1,71 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] frigate: drop opencv pin
-Date: Tue, 14 Nov 2023 13:02:38 +0000
-Message-ID: <267446@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] frigate: drop opencv pin
+Date: Tue, 14 Nov 2023 13:02:39 +0000
+Message-ID: <267446.patch.f345c59481bc@nixpkgs.nixlore.dev>
+In-Reply-To: <267446@nixpkgs.nixlore.dev>
+References: <267446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267446/commits/f345c59481bcb66d61adf7dabbcd46fb34960a64
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Started failing when opencv was replaced by opencv4 and caused a conflict in the python environment due to multiple instances of the same library being present.
-
-cc #260727
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Started failing when opencv was replaced by opencv4 and caused a
+conflict in the python environment due to multiple instances of the same
+library being present.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267446
-base-commit: bf744fe90419885eefced41b3e5ae442d732712d
+ pkgs/applications/video/frigate/default.nix | 25 +--------------------
+ 1 file changed, 1 insertion(+), 24 deletions(-)
+
+diff --git a/pkgs/applications/video/frigate/default.nix b/pkgs/applications/video/frigate/default.nix
+index 42d5b281bbea..5414193640f0 100644
+--- a/pkgs/applications/video/frigate/default.nix
++++ b/pkgs/applications/video/frigate/default.nix
+@@ -5,7 +5,6 @@
+ , fetchurl
+ , fetchpatch
+ , frigate
+-, opencv4
+ , nixosTests
+ }:
+ 
+@@ -26,28 +25,6 @@ let
+ 
+   python = python3.override {
+     packageOverrides = self: super: {
+-      # https://github.com/blakeblackshear/frigate/blob/v0.12.0/requirements-wheels.txt#L7
+-      opencv = super.toPythonModule ((opencv4.override {
+-        enablePython = true;
+-        pythonPackages = self;
+-      }).overrideAttrs (oldAttrs: rec {
+-        version = "4.5.5";
+-        src = fetchFromGitHub {
+-          owner = "opencv";
+-          repo = "opencv";
+-          rev = "refs/tags/${version}";
+-          hash = "sha256-TJfzEAMh4JSshZ7oEZPgB59+NBACsj6Z5TCzVOBaEP4=";
+-        };
+-        contribSrc = fetchFromGitHub {
+-          owner = "opencv";
+-          repo = "opencv_contrib";
+-          rev = "refs/tags/${version}";
+-          hash = "sha256-skuH9GYg0mivGaJjxbggXk4x/0bbQISrAawA3ZUGfCk=";
+-        };
+-        postUnpack = ''
+-          cp --no-preserve=mode -r "${contribSrc}/modules" "$NIX_BUILD_TOP/source/opencv_contrib"
+-        '';
+-      }));
+     };
+   };
+ 
+@@ -129,7 +106,7 @@ python.pkgs.buildPythonApplication rec {
+     imutils
+     matplotlib
+     numpy
+-    opencv
++    opencv4
+     openvino
+     paho-mqtt
+     peewee

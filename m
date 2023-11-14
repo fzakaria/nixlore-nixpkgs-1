@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.psygnal: 0.9.4 -> 0.9.5
-Date: Tue, 14 Nov 2023 11:34:21 +0000
-Message-ID: <267435.patch.7a837ee00b88@nixpkgs.nixlore.dev>
-In-Reply-To: <267435@nixpkgs.nixlore.dev>
-References: <267435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] config.rocmSupport: init option
+Date: Tue, 14 Nov 2023 11:40:58 +0000
+Message-ID: <267334.c1810046715@nixpkgs.nixlore.dev>
+In-Reply-To: <267334@nixpkgs.nixlore.dev>
+References: <267334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267435/commits/7a837ee00b88f06af17f1dfee3faefe016d01f89
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267334#issuecomment-1810046715
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/psygnal/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I'm all for this, but I tried to add this in #261578 and we may want to look at the potential pitfalls mentioned there. [`01bcd69` (commits)](https://github.com/NixOS/nixpkgs/commits/01bcd69ed8cb13f38c5fc7cd23a7250b5c594e49) cc @lovesegfault
 
-diff --git a/pkgs/development/python-modules/psygnal/default.nix b/pkgs/development/python-modules/psygnal/default.nix
-index f9ea8ec99dc0..36ae22a67b68 100644
---- a/pkgs/development/python-modules/psygnal/default.nix
-+++ b/pkgs/development/python-modules/psygnal/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "psygnal";
--  version = "0.9.4";
-+  version = "0.9.5";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "pyapp-kit";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-1oy0gXHDAoCIPXAitQv6MRb3p2j89zBaZvpUni6wT8A=";
-+    hash = "sha256-eDfGWmTKJrkkzRy1I3wl3WYPCxtPHSRzqAoOiO7QQ9Y=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+Making cuda and rocm mutually exclusive is not something I want to get into.

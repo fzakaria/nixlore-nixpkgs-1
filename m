@@ -1,17 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "narang99" <narang99@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.gekko: init at 1.0.6
-Date: Tue, 14 Nov 2023 18:13:16 +0000
-Message-ID: <267470.r1730414687@nixpkgs.nixlore.dev>
-In-Reply-To: <267470@nixpkgs.nixlore.dev>
-References: <267470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] remove cov-core, nose-cov and fix their dependencies
+Date: Tue, 14 Nov 2023 18:14:09 +0000
+Message-ID: <267495.c1810863643@nixpkgs.nixlore.dev>
+In-Reply-To: <267495@nixpkgs.nixlore.dev>
+References: <267495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267470#pullrequestreview-1730414687
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267495#issuecomment-1810863643
+X-GitHub-Login: narang99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Hey, currently your package isn't included anywhere, and thus won't be build. You must add it to `pkgs/top-level/python-packages.nix`.
+I had created the PR as draft and it did not ping anyone, can you help me here @mweinelt ? I don't know who to tag, thanks! :)

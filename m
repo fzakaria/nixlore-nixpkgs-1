@@ -1,21 +1,24 @@
-From: "Krutonium" <Krutonium@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11: 530.41.03 -> 545.29.02
-Date: Tue, 14 Nov 2023 00:14:04 +0000
-Message-ID: <264614.c1809335809@nixpkgs.nixlore.dev>
-In-Reply-To: <264614@nixpkgs.nixlore.dev>
-References: <264614@nixpkgs.nixlore.dev>
+Subject: Re: services.kubo: state-related "cannot connect to the api" error
+Date: Tue, 14 Nov 2023 00:25:22 +0000
+Message-ID: <265048.c1809345536@nixpkgs.nixlore.dev>
+In-Reply-To: <265048@nixpkgs.nixlore.dev>
+References: <265048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264614#issuecomment-1809335809
-X-GitHub-Login: Krutonium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265048#issuecomment-1809345536
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > maximum number of X display failures reached: check X server log for errors
-> 
-> I suspect you'll need to look for those log files for further information.
+@alciono  I did something like:
 
-Having done so; Xorg doesn't write any. I explicitly told it to log to `/home/krutonium/xorg.log`, then `/var/log/xorg.log` just in case it couldn't for permissions reasons; Xorg doesn't seem to run long enough to even create a log file.
+```bash
+$ sudo systemctl stop ipfs
+$ sudo rsync /var/lib/ipfs/ ~/ipfs.backup/ -aP
+$ sudo rm -rf /var/lib/ipfs/
+$ sudo systemctl start ipfs
+```
 
-On the other hand, SDDM and LightDM both work just fine. Only GDM seems to be killed by this driver.
+If you should have further questions, I recommend that you write in [https://matrix.to/#/#nix:nixos.org](https://matrix.to/#/%23nix%3Anixos.org?via=someonex.net&via=matrix.org&via=tchncs.de&via=snug.si). Also feel free ping me there! If you find a way to reproduce the failure again though, please do follow up in the current issue. Thank you!

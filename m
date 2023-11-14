@@ -1,15 +1,22 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_martin:_0.9.1_=E2=86=92_1.4.0?=
-Date: Tue, 14 Nov 2023 07:52:46 +0000
-Message-ID: <267315.c1809697291@nixpkgs.nixlore.dev>
-In-Reply-To: <267315@nixpkgs.nixlore.dev>
-References: <267315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.duo-client: disable failing tests
+Date: Tue, 14 Nov 2023 07:53:46 +0000
+Message-ID: <267391.c1809698414@nixpkgs.nixlore.dev>
+In-Reply-To: <267391@nixpkgs.nixlore.dev>
+References: <267391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267315#issuecomment-1809697291
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267391#issuecomment-1809698414
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's a very interesting tool. I didn't know about it. Thanks for packaging !
+Result of `nixpkgs-review pr 267391` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python310Packages.duo-client
+- python310Packages.duo-client.dist
+- python311Packages.duo-client
+- python311Packages.duo-client.dist

@@ -1,34 +1,57 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Otavio Salvador" <otavio@ossystems.com.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] nodejs_21: 21.2.0 -> 21.3.0
-Date: Tue, 14 Nov 2023 04:23:43 +0000
-Message-ID: <267356.patch.825f9bd3f4b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] rio: 0.0.27 -> 0.0.28
+Date: Tue, 14 Nov 2023 04:23:44 +0000
+Message-ID: <267356.patch.9ef43e9a2dde@nixpkgs.nixlore.dev>
 In-Reply-To: <267356@nixpkgs.nixlore.dev>
 References: <267356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267356/commits/825f9bd3f4b5e9cf072d5b979505e79039d71a02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267356/commits/9ef43e9a2ddecd0d4992c44d1fd8f6eeaa1c3d0a
 X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/nodejs/node/releases/tag/v21.3.0
+Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
 ---
- pkgs/development/web/nodejs/v21.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/terminal-emulators.nix                   | 2 +-
+ pkgs/applications/terminal-emulators/rio/default.nix | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/v21.nix b/pkgs/development/web/nodejs/v21.nix
-index af3af652fb71..ddcbc75cd24f 100644
---- a/pkgs/development/web/nodejs/v21.nix
-+++ b/pkgs/development/web/nodejs/v21.nix
-@@ -8,8 +8,8 @@ let
+diff --git a/nixos/tests/terminal-emulators.nix b/nixos/tests/terminal-emulators.nix
+index b52801c898eb..2306c03c18e7 100644
+--- a/nixos/tests/terminal-emulators.nix
++++ b/nixos/tests/terminal-emulators.nix
+@@ -76,7 +76,7 @@ let tests = {
+ 
+       rio.pkg = p: p.rio;
+       rio.cmd = "rio -e $command";
+-      rio.pinkValue = "#FF1261";
++      rio.colourTest = false; # the rendering is changing too much so colors change every release.
+ 
+       roxterm.pkg = p: p.roxterm;
+       roxterm.cmd = "roxterm -e $command";
+diff --git a/pkgs/applications/terminal-emulators/rio/default.nix b/pkgs/applications/terminal-emulators/rio/default.nix
+index 6ebd8f6f521d..0aeed26fb5be 100644
+--- a/pkgs/applications/terminal-emulators/rio/default.nix
++++ b/pkgs/applications/terminal-emulators/rio/default.nix
+@@ -49,16 +49,16 @@ let
  in
- buildNodejs {
-   inherit enableNpm;
--  version = "21.2.0";
--  sha256 = "sha256-1Xyc6jlHZPodmvUeUsdEn3EZPp1ExKgfvt7GU+yCdwc=";
-+  version = "21.3.0";
-+  sha256 = "sha256-q0Fy7IJ/dwxsO0tvMIJBBBN+2kdISOhNVe1Vs0HmdyU=";
-   patches = [
-     ./revert-arm64-pointer-auth.patch
-     ./disable-darwin-v8-system-instrumentation-node19.patch
+ rustPlatform.buildRustPackage rec {
+   pname = "rio";
+-  version = "0.0.27";
++  version = "0.0.28";
+ 
+   src = fetchFromGitHub {
+     owner = "raphamorim";
+     repo = "rio";
+     rev = "v${version}";
+-    hash = "sha256-q3Wq7jIYE4g1uPAlpzNWvwUvMy9eN6NQNmPNC4cFmYg=";
++    hash = "sha256-OkJYGX/yWOUb4cDwacDgDRgzc/fkAnNcCzUrHimiVgM=";
+   };
+ 
+-  cargoHash = "sha256-SP85se+H4jL/cXyvfbFS2lxpNSjuptAIPs3/htcrMcw=";
++  cargoHash = "sha256-vcIv3EGM8LEdg//FM/d+gDLLQFWukEE1/wfLVTXqN9w=";
+ 
+   nativeBuildInputs = [
+     ncurses

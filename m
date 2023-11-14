@@ -1,52 +1,86 @@
-From: "narang99" <narang99@users.noreply.github.com>
+From: "Hariom Narang" <hariom.2711@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] remove cov-core, nose-cov and fix their dependencies
-Date: Tue, 14 Nov 2023 17:50:07 +0000
-Message-ID: <267495@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Package.nose-cov: removed because outdated
+Date: Tue, 14 Nov 2023 17:50:08 +0000
+Message-ID: <267495.patch.caeffae40a04@nixpkgs.nixlore.dev>
+In-Reply-To: <267495@nixpkgs.nixlore.dev>
+References: <267495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267495/commits/caeffae40a04926f57349c0a7d13916d0b4c31a3
 X-GitHub-Login: narang99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-was meant to be a patch for: https://github.com/NixOS/nixpkgs/issues/245383
-
-- removed cov-core since its outdated
-- removed nose-cov since its outdated
-- removed them as deps in dyn and pylti
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Extra stuff:
-- Tested by installing both cov-core and covCore in local nix-env using my local repository
-- Ran this command `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`
-   - got inside a nix shell
-   - ran python and `import cov_core`
-   - `core_core.__file__` looks like this: `/nix/store/2g0dkhywpawpnbqw5aijxpik6si3wq4f-python3.11-cov-core-1.15.0/lib/python3.11/site-packages/cov_core.py`
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267495
-base-commit: db3bd72ed27a5b2b96c3e6cca463117d27bb052b
+ .../python-modules/cov-core/default.nix       |  2 +-
+ .../python-modules/nose-cov/default.nix       | 21 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 --
+ 4 files changed, 2 insertions(+), 24 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/nose-cov/default.nix
+
+diff --git a/pkgs/development/python-modules/cov-core/default.nix b/pkgs/development/python-modules/cov-core/default.nix
+index 6a4610fc447c..73a690410036 100644
+--- a/pkgs/development/python-modules/cov-core/default.nix
++++ b/pkgs/development/python-modules/cov-core/default.nix
+@@ -13,6 +13,6 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [ coverage ];
+ 
+   meta = with lib; {
+-    description = "Plugin core for use by pytest-cov, nose-cov and nose2-cov";
++    description = "Plugin core for use by pytest-cov and nose2-cov";
+   };
+ }
+diff --git a/pkgs/development/python-modules/nose-cov/default.nix b/pkgs/development/python-modules/nose-cov/default.nix
+deleted file mode 100644
+index c9bc139c77bf..000000000000
+--- a/pkgs/development/python-modules/nose-cov/default.nix
++++ /dev/null
+@@ -1,21 +0,0 @@
+-{ buildPythonPackage, fetchPypi, lib, nose, covCore }:
+-
+-buildPythonPackage rec {
+-  pname = "nose-cov";
+-  version = "1.6";
+-  format = "setuptools";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "04j4fw01bv648gimqqj4z88606lcczbm1k326agcc74gb4sh7v4b";
+-  };
+-
+-  propagatedBuildInputs = [ nose covCore ];
+-
+-  meta = with lib; {
+-    homepage = "https://pypi.org/project/nose-cov/";
+-    license = licenses.mit;
+-    description = "This plugin produces coverage reports. It also supports coverage of subprocesses.";
+-    maintainers = with maintainers; [ ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 4cced0da0d14..04fa37576f30 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -253,6 +253,7 @@ mapAliases ({
+   net2grid = gridnet; # add 2022-04-22
+   nghttp2 = throw "in 1.52.0 removed deprecated python bindings."; # added 2023-06-08
+   ninja-python = ninja; # add 2022-08-03
++  nose-cov = throw "nose-cov has been removed because it was outdated"; # added 2023-12-10
+   nose-cover3 = throw "nose-cover3 has been removed, it was using setuptools 2to3 translation feature, which has been removed in setuptools 58"; # added 2022-02-16
+   nose_progressive = throw "nose_progressive has been removed, it was using setuptools 2to3 translation feature, which has been removed in setuptools 58"; #added 2023-02-21
+   notifymuch = throw "notifymuch has been promoted to a top-level attribute"; # added 2022-10-02
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6929933a5089..6539b255c145 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8318,8 +8318,6 @@ self: super: with self; {
+ 
+   nose3 = callPackage ../development/python-modules/nose3 { };
+ 
+-  nose-cov = callPackage ../development/python-modules/nose-cov { };
+-
+   nose-cprof = callPackage ../development/python-modules/nose-cprof { };
+ 
+   nose-exclude = callPackage ../development/python-modules/nose-exclude { };

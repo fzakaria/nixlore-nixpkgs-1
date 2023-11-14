@@ -1,31 +1,38 @@
-From: "Soner Sayakci" <s.sayakci@shopware.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] nixos/opensearch: check plugins directory exists before checking content
-Date: Tue, 14 Nov 2023 04:22:49 +0000
-Message-ID: <267356.patch.c3f96ec56b5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] gtkmm4: fix cross compilation
+Date: Tue, 14 Nov 2023 04:22:50 +0000
+Message-ID: <267356.patch.dd360ff877aa@nixpkgs.nixlore.dev>
 In-Reply-To: <267356@nixpkgs.nixlore.dev>
 References: <267356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267356/commits/c3f96ec56b5d71ee9bac7b922fef58b32f4d1218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267356/commits/dd360ff877aabac429ab8d5f27bc7bef62bdf6a0
 X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/search/opensearch.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/gtkmm/4.x.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/modules/services/search/opensearch.nix b/nixos/modules/services/search/opensearch.nix
-index 67a8f7af3873..3c054b6d7caa 100644
---- a/nixos/modules/services/search/opensearch.nix
-+++ b/nixos/modules/services/search/opensearch.nix
-@@ -200,7 +200,7 @@ in
-               # Install plugins
+diff --git a/pkgs/development/libraries/gtkmm/4.x.nix b/pkgs/development/libraries/gtkmm/4.x.nix
+index c2c1f37dbfb0..21bfdd858c29 100644
+--- a/pkgs/development/libraries/gtkmm/4.x.nix
++++ b/pkgs/development/libraries/gtkmm/4.x.nix
+@@ -6,6 +6,7 @@
+ , ninja
+ , python3
+ , gtk4
++, glib
+ , glibmm_2_68
+ , cairomm_1_16
+ , pangomm_2_48
+@@ -31,6 +32,7 @@ stdenv.mkDerivation rec {
+     meson
+     ninja
+     python3
++    glib # glib-compile-resources
+   ];
  
-               # remove plugins directory if it is empty.
--              if [ -z "$(ls -A ${cfg.dataDir}/plugins)" ]; then
-+              if [[ -d ${cfg.dataDir}/plugins && -z "$(ls -A ${cfg.dataDir}/plugins)" ]]; then
-                 rm -r "${cfg.dataDir}/plugins"
-               fi
- 
+   buildInputs = [

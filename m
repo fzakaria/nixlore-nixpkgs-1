@@ -1,61 +1,62 @@
-From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
+From: "fundon" <fundon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bitwarden: fix copying on Wayland
-Date: Tue, 14 Nov 2023 18:51:01 +0000
-Message-ID: <267509.patch.1032d6b82143@nixpkgs.nixlore.dev>
-In-Reply-To: <267509@nixpkgs.nixlore.dev>
-References: <267509@nixpkgs.nixlore.dev>
+Subject: Build failure: apple-source-releases/Libsystem on macOS
+Date: Tue, 14 Nov 2023 18:51:25 +0000
+Message-ID: <267510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267509/commits/1032d6b8214341649c01888bc7103824441d4397
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267510
+X-GitHub-Login: fundon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Broken since 2023.10.0
+### Steps To Reproduce
 
-https://github.com/bitwarden/clients/issues/6812#issuecomment-1806830091
+Steps to reproduce the behavior:
+
+1. `curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install`
+2. `nix build .\#darwinConfigurations.r2d2.system --show-trace`
+
+### Build log
+```
+warning: The interpretation of store paths arguments ending in `.drv` recently changed. If this command is now failing try again with '/nix/store/wivpd84dpjghm0zfg2dj96wgjnxyb2ka-source.drv^*'
+
+trying https://github.com/darlinghq/darling/archive/d2cc5fa748003aaa70ad4180fff0a9a85dc65e9b.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+^M100 2065k    0 2065k    0     0  1576k      0 --:--:--  0:00:01 --:--:-- 1576k^M100 9936k    0 9936k    0     0  4305k      0 --:--:--  0:00:02 --:--:-- 7878k^M100 12.5M    0 12.5M    0     0  4788k      0 --:--:--  0:00:02 --:--:-- 7836k
+unpacking source archive /private/tmp/nix-build-source.drv-0/d2cc5fa748003aaa70ad4180fff0a9a85dc65e9b.tar.gz
+mv: inter-device move failed: '/private/tmp/nix-build-source.drv-0/unpack/darling-d2cc5fa748003aaa70ad4180fff0a9a85dc65e9b/src/opendirectory' to '/nix/store/a18g6gvfs8xbw33a9hq9nh3g3sl8r83p-source/src/opendirectory'; unable to remove target: Directory not empty
+```
+### Additional context
+
+1. We can not set `NIX_INSTALLER_CASE_SENSITIVE=true` for  [nix-installer](https://github.com/DeterminateSystems/nix-installer), because it currently does not parse it.
+2. `/nix`'s file system type is `apfs` and it is not `Case-sensitive`;
+```
+Volume Name:               Nix Store
+Mounted:                   Yes
+Mount Point:               /nix
+File System Personality:   APFS
+Type (Bundle):             apfs
+Name (User Visible):       APFS
+```
+https://github.com/NixOS/nixpkgs/assets/27926/69cd1efd-51c3-48ed-8e0e-e078f229e754
+
+### Notify maintainers
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 23.1.0, macOS 14.1.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/Users/fundon/.nix-defexpr/channels/nixpkgs`
+```
+
 ---
- pkgs/tools/security/bitwarden/default.nix | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/security/bitwarden/default.nix b/pkgs/tools/security/bitwarden/default.nix
-index d2068241a19c..2add249ed821 100644
---- a/pkgs/tools/security/bitwarden/default.nix
-+++ b/pkgs/tools/security/bitwarden/default.nix
-@@ -5,6 +5,7 @@
- , dbus
- , electron_25
- , fetchFromGitHub
-+, fetchpatch2
- , glib
- , gnome
- , gtk3
-@@ -36,6 +37,14 @@ in buildNpmPackage rec {
-     hash = "sha256-cwSIMN40d1ySUSxBl8jXLVndnJJvPnLiTxkYnA3Pqws=";
-   };
- 
-+  patches = [
-+    (fetchpatch2 {
-+      # https://github.com/bitwarden/clients/issues/6812#issuecomment-1806830091
-+      url = "https://github.com/solopasha/bitwarden_flatpak/raw/daec07b067b9cec5e260b44a53216fc65866ba1d/wayland-clipboard.patch";
-+      hash = "sha256-hcaRa9Nl7MYaTNwmB5Qdm65Mtufv3z+IPwLDPiO3pcw=";
-+    })
-+  ];
-+
-   nodejs = nodejs_18;
- 
-   makeCacheWritable = true;
-@@ -44,9 +53,10 @@ in buildNpmPackage rec {
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     name = "${pname}-${version}";
--    inherit src;
-+    inherit patches src;
-+    patchFlags = [ "-p4" ];
-     sourceRoot = "${src.name}/${cargoRoot}";
--    hash = "sha256-Qv4Tq0s+Pmr+ZEqbmbPfaPn/4qKVdzsHoI4wC8x6O48=";
-+    hash = "sha256-AmtdmOR3aZJTZiFbkwRXjeTOJdcN40bTmWx4Ss3JNJ8=";
-   };
-   cargoRoot = "apps/desktop/desktop_native";
- 
+GitHub: https://github.com/NixOS/nixpkgs/issues/267510

@@ -1,46 +1,42 @@
-From: "Herwig Hochleitner" <herwig@bendlas.net>
+From: "cu1ch3n" <cu1ch3n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] nixos/state: wording
-Date: Tue, 14 Nov 2023 05:13:36 +0000
-Message-ID: <267365.patch.76b146fb53fd@nixpkgs.nixlore.dev>
-In-Reply-To: <267365@nixpkgs.nixlore.dev>
-References: <267365@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] qq: fix update script; 3.2.1-17412 -> 3.2.2-18394
+Date: Tue, 14 Nov 2023 05:13:42 +0000
+Message-ID: <267366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267365/commits/76b146fb53fd1d59f879cf2f4b95e3e0d71b2113
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267366
+X-GitHub-Login: cu1ch3n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/state/requirements.md | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/nixos/state/requirements.md b/nixos/state/requirements.md
-index 1a52888fa626..67af19b2200d 100644
---- a/nixos/state/requirements.md
-+++ b/nixos/state/requirements.md
-@@ -9,20 +9,20 @@
- There are various cases for the deployment descriptor to talk about
- the state of one of its instances at a given point in time:
- 
--### Instance needs to move along with environment updates
-+### Instance wants to move along with environment updates
- e.g.
- - Schema update for new database version
- - Restore state from backup location
- - Apply novelty in dependency order
- - Generate secrets for new services
- 
--### Update process needs to include a check whether new version will apply to current state
-+### Update process wants to predict how new version will apply to current state
- e.g.
- - database folder version <= database service version
- - username <-> uid assignment in new version matches /etc/passwd
- - running kernel supports required features (in case of switch)
- 
--### Update process needs to offer resolution steps for errors and warnings
-+### Update process wants to offer resolution steps in case of errors and warnings
- e.g.
- - data format from compatibility check
- - with executable resolution steps
+fix update script, bump version
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267366
+base-commit: 7eddbf56907e20b14a2996597cfc6619d1c18aed

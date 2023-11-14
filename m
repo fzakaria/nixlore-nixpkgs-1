@@ -1,17 +1,16 @@
-From: "zzywysm" <zzywysm@users.noreply.github.com>
+From: "zzywysm" <51676322+zzywysm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] initrd/autofs4: remove legacy references to autofs4 kernel module
-Date: Tue, 14 Nov 2023 20:40:48 +0000
-Message-ID: <267526@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] initrd/autofs4: remove legacy references to autofs4 kernel module
+Date: Tue, 14 Nov 2023 20:40:49 +0000
+Message-ID: <267526.patch.3f4c802d2639@nixpkgs.nixlore.dev>
+In-Reply-To: <267526@nixpkgs.nixlore.dev>
+References: <267526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267526/commits/3f4c802d263989eb0a0327243a100ad3643be98e
 X-GitHub-Login: zzywysm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-
-## Description of changes
 
 Back in 2018, the kernel decided to remove the autofs4 module.
 
@@ -26,30 +25,34 @@ Earlier this year, in July 2023, the kernel got tired of people not adapting to 
 https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=1f2190d6b7112d22d3f8dfeca16a2f6a2f51444e
 
 This commit reflects the post-2018 reality by changing the remaining autofs4 references to autofs. Since this change initially happened in kernel 4.18 and we no longer support 4.x kernels, we don't need any backwards-compatibility tweaks.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267526
-base-commit: 4ba912e33dd7f9db3b81ad47bad1844a08de1b0f
+ nixos/modules/services/misc/autofs.nix       | 2 +-
+ nixos/modules/system/boot/systemd/initrd.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/misc/autofs.nix b/nixos/modules/services/misc/autofs.nix
+index 55ab15ff003d..723b67e8bb6b 100644
+--- a/nixos/modules/services/misc/autofs.nix
++++ b/nixos/modules/services/misc/autofs.nix
+@@ -74,7 +74,7 @@ in
+ 
+   config = mkIf cfg.enable {
+ 
+-    boot.kernelModules = [ "autofs4" ];
++    boot.kernelModules = [ "autofs" ];
+ 
+     systemd.services.autofs =
+       { description = "Automounts filesystems on demand";
+diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
+index e223451652b2..0e7d59b32075 100644
+--- a/nixos/modules/system/boot/systemd/initrd.nix
++++ b/nixos/modules/system/boot/systemd/initrd.nix
+@@ -370,7 +370,7 @@ in {
+ 
+     boot.initrd.availableKernelModules = [
+       # systemd needs this for some features
+-      "autofs4"
++      "autofs"
+       # systemd-cryptenroll
+     ] ++ lib.optional cfg.enableTpm2 "tpm-tis"
+     ++ lib.optional (cfg.enableTpm2 && !(pkgs.stdenv.hostPlatform.isRiscV64 || pkgs.stdenv.hostPlatform.isArmv7)) "tpm-crb";

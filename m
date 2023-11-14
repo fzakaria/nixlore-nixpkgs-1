@@ -1,45 +1,87 @@
-From: "Trundle" <Trundle@users.noreply.github.com>
+From: =?utf-8?q?Andreas_St=C3=BChrk?= <andy@yaxi.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fakeroot: 1.29 -> 1.32.2
-Date: Tue, 14 Nov 2023 22:44:15 +0000
-Message-ID: <267546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fakeroot: 1.29 -> 1.32.2
+Date: Tue, 14 Nov 2023 22:44:16 +0000
+Message-ID: <267546.patch.ced8c9865475@nixpkgs.nixlore.dev>
+In-Reply-To: <267546@nixpkgs.nixlore.dev>
+References: <267546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267546/commits/ced8c9865475bb562c9c6427a2259b444c15887e
 X-GitHub-Login: Trundle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-* New upstream release
-* Change the source to upstream's GitLab. Previously, it pointed to Debian's package pool, which purges old packages (e.g. the current source results in a 404)
-
-Supersedes #251145
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267546
-base-commit: 3298a053090d4bc6a7315588f786b6c96114970f
+ pkgs/tools/system/fakeroot/default.nix | 29 ++++++++++++++++----------
+ 1 file changed, 18 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/tools/system/fakeroot/default.nix b/pkgs/tools/system/fakeroot/default.nix
+index dd6ab9868aa8..3638ce6052ae 100644
+--- a/pkgs/tools/system/fakeroot/default.nix
++++ b/pkgs/tools/system/fakeroot/default.nix
+@@ -1,31 +1,31 @@
+ { lib
+ , coreutils
+ , stdenv
+-, fetchurl
++, fetchFromGitLab
+ , fetchpatch
+ , getopt
+ , libcap
+ , gnused
+ , nixosTests
+ , testers
++, autoreconfHook
++, po4a
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+-  version = "1.29";
++  version = "1.32.2";
+   pname = "fakeroot";
+ 
+-  src = fetchurl {
+-    url = "http://http.debian.net/debian/pool/main/f/fakeroot/fakeroot_${finalAttrs.version}.orig.tar.gz";
+-    sha256 = "sha256-j7uvt4DJFz46zkoEr7wdkA8zfzIWiDk59cfbNDG+fCA=";
++  src = fetchFromGitLab {
++    owner = "clint";
++    repo = "fakeroot";
++    rev = "upstream/${finalAttrs.version}";
++    domain = "salsa.debian.org";
++    hash = "sha256-j1qSMPNCtAxClqYqWkRNQmtxkitYi7g/9KtQ5XqcX3w=";
+   };
+ 
+   patches = lib.optionals stdenv.isLinux [
+     ./einval.patch
+-    (fetchpatch {
+-      name = "also-wrap-stat-library-call.patch";
+-      url = "https://sources.debian.org/data/main/f/fakeroot/1.29-1/debian/patches/also-wrap-stat-library-call.patch";
+-      sha256 = "0p7lq6m31k3rqsnjbi06a8ykdqa3cp4y5ngsjyk3q1269gx59x8b";
+-    })
+ 
+     # patches needed for musl libc, borrowed from alpine packaging.
+     # it is applied regardless of the environment to prevent patchrot
+@@ -41,6 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
+     })
+   ];
+ 
++  nativeBuildInputs = [ autoreconfHook po4a ];
+   buildInputs = lib.optional (!stdenv.isDarwin) libcap;
+ 
+   postUnpack = ''
+@@ -50,7 +51,13 @@ stdenv.mkDerivation (finalAttrs: {
+       -e 's@kill@${coreutils}/bin/kill@g' \
+       -e 's@/bin/ls@${coreutils}/bin/ls@g' \
+       -e 's@cut@${coreutils}/bin/cut@g' \
+-      fakeroot-${finalAttrs.version}/scripts/fakeroot.in
++      source/scripts/fakeroot.in
++  '';
++
++  postConfigure = ''
++    pushd doc
++    po4a -k 0 --variable "srcdir=../doc/" po4a/po4a.cfg
++    popd
+   '';
+ 
+   passthru = {

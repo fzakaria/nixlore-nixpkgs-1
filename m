@@ -1,43 +1,39 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [23.05] python3Packages.pyarrow: add patch for CVE-2023-47248
-Date: Tue, 14 Nov 2023 00:45:29 +0000
-Message-ID: <267333@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyarrow: add patch for CVE-2023-47248
+Date: Tue, 14 Nov 2023 00:45:30 +0000
+Message-ID: <267333.patch.8fe4cd5a1f31@nixpkgs.nixlore.dev>
+In-Reply-To: <267333@nixpkgs.nixlore.dev>
+References: <267333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267333/commits/8fe4cd5a1f31b1c5e9b6f1ebe4cae94a9507fb02
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://nvd.nist.gov/vuln/detail/CVE-2023-47248
-
-See #266814 for unstable
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267333
-base-commit: 5e68ba52abc572bd570b80503cdca5b137b5a594
+ pkgs/development/python-modules/pyarrow/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/development/python-modules/pyarrow/default.nix b/pkgs/development/python-modules/pyarrow/default.nix
+index 90fae9e2722c..203a097e70ee 100644
+--- a/pkgs/development/python-modules/pyarrow/default.nix
++++ b/pkgs/development/python-modules/pyarrow/default.nix
+@@ -33,6 +33,16 @@ buildPythonPackage rec {
+ 
+   sourceRoot = "apache-arrow-${version}/python";
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2023-47248.patch";
++      url = "https://github.com/apache/arrow/commit/f14170976372436ec1d03a724d8d3f3925484ecf.patch";
++      includes = [ "pyarrow/types.pxi" ];
++      stripLen = 1;
++      hash = "sha256-+4Fa+X7xylWiBCX9lh4PQ0zIIr3BAIV1VTzcXspBjWU=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     cmake
+     cython

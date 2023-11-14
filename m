@@ -1,87 +1,40 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: todoist-electron: pname seems wrong
-Date: Tue, 14 Nov 2023 18:50:08 +0000
-Message-ID: <267508@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bitwarden: 2023.10.0 -> 2023.10.1; fix copying on Wayland
+Date: Tue, 14 Nov 2023 18:50:59 +0000
+Message-ID: <267509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267508
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267509
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-todoist-electron is unfree, so I have `"todoist-electron"` in my `allowUnfreePredicate`. However, I recently cannot evaluate my configuration regardless:
-```
-$ home-manager --flake .#default -b old build
-error:
-       … while calling the 'derivationStrict' builtin
+## Description of changes
 
-         at /builtin/derivation.nix:9:12: (source not available)
+## Things done
 
-       … while evaluating derivation 'home-manager-generation'
-         whose name attribute is located at /nix/store/0y446mjvwzrhv723jh0lpkaz9gw8jzbq-source/pkgs/stdenv/generic/make-derivation.nix:311:7
-
-       … while evaluating attribute 'buildCommand' of derivation 'home-manager-generation'
-
-         at /nix/store/0y446mjvwzrhv723jh0lpkaz9gw8jzbq-source/pkgs/build-support/trivial-builders/default.nix:87:14:
-
-           86|       enableParallelBuilding = true;
-           87|       inherit buildCommand name;
-             |              ^
-           88|       passAsFile = [ "buildCommand" ]
-
-       (stack trace truncated; use '--show-trace' to show the full trace)
-
-       error: Package ‘todoist-electron-8.9.3’ in /nix/store/0y446mjvwzrhv723jh0lpkaz9gw8jzbq-source/pkgs/applications/misc/todoist-electron/default.nix:40 has an unfree license (‘unfree’), refusing to evaluate.
-
-       a) To temporarily allow unfree packages, you can use an environment variable
-          for a single invocation of the nix tools.
-
-            $ export NIXPKGS_ALLOW_UNFREE=1
-
-          Note: When using `nix shell`, `nix build`, `nix develop`, etc with a flake,
-                then pass `--impure` in order to allow use of environment variables.
-
-       b) For `nixos-rebuild` you can set
-         { nixpkgs.config.allowUnfree = true; }
-       in configuration.nix to override this.
-
-       Alternatively you can configure a predicate to allow specific packages:
-         { nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
-             "todoist-electron-8.9.3"
-           ];
-         }
-
-       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-         { allowUnfree = true; }
-       to ~/.config/nixpkgs/config.nix.
-```
-From the fact it says I should include `"todoist-electron-8.9.3"` in my `allowUnfreePredicate`, I assume that #264333 has somehow caused the (p)name of the package to change. Or the newly-added appimage machinery is mangling things somehow?
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Run `nix run nixpkgs/nixos-unstable#todoist-electron`
-2. See `error: Package ‘todoist-electron-8.9.3’ in /nix/store/0y446mjvwzrhv723jh0lpkaz9gw8jzbq-source/pkgs/applications/misc/todoist-electron/default.nix:40 has an unfree license (‘unfree’), refusing to evaluate.`
-
-### Expected behavior
-todoist-electron should already be allowed by my configuration, without having to hardcode the version number (or do shenanigans to allow any package matching `todoist-electron-*` or whatever).
-
-### Notify maintainers
-
-@kylesferrazza @pokon548
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.0, NixOS, 23.11 (Tapir), 23.11.20231104.85f1ba3`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.17.1`
- - nixpkgs: `/etc/nixpkgs/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/267508
+GitHub: https://github.com/NixOS/nixpkgs/pull/267509
+base-commit: a9b36a5fb3afa8b52fe8d82d86a922dc185cb03a

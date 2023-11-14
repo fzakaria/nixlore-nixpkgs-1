@@ -1,48 +1,40 @@
-From: "Chen" <i@cuichen.cc>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] abella: 2.0.7 -> 2.0.8
-Date: Tue, 14 Nov 2023 05:39:59 +0000
-Message-ID: <267372.patch.109bef7af3c6@nixpkgs.nixlore.dev>
-In-Reply-To: <267372@nixpkgs.nixlore.dev>
-References: <267372@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libgnome-games-support: support cross compilation
+Date: Tue, 14 Nov 2023 05:40:10 +0000
+Message-ID: <267373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267372/commits/109bef7af3c691d0bcc04da638241e4572f5a029
-X-GitHub-Login: cu1ch3n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267373
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/abella/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/science/logic/abella/default.nix b/pkgs/applications/science/logic/abella/default.nix
-index 1d0c72359cfc..7e4cfad72ed1 100644
---- a/pkgs/applications/science/logic/abella/default.nix
-+++ b/pkgs/applications/science/logic/abella/default.nix
-@@ -2,20 +2,21 @@
- 
- stdenv.mkDerivation rec {
-   pname = "abella";
--  version = "2.0.7";
-+  version = "2.0.8";
- 
-   src = fetchurl {
-     url = "http://abella-prover.org/distributions/${pname}-${version}.tar.gz";
--    sha256 = "sha256-/eOiebMFHgrurtrSHPlgZO3xmmxBOUmyAzswXZLd3Yc=";
-+    sha256 = "sha256-80b/RUpE3KRY0Qu8eeTxAbk6mwGG6jVTPOP0qFjyj2M=";
-   };
- 
-   strictDeps = true;
- 
--  nativeBuildInputs = [ rsync ] ++ (with ocamlPackages; [ ocaml ocamlbuild findlib ]);
-+  nativeBuildInputs = [ rsync ] ++ (with ocamlPackages; [ ocaml dune_3 menhir findlib ]);
-+  buildInputs = with ocamlPackages; [ cmdliner yojson ];
- 
-   installPhase = ''
-     mkdir -p $out/bin
--    rsync -av abella    $out/bin/
-+    rsync -av _build/default/src/abella.exe    $out/bin/abella
- 
-     mkdir -p $out/share/emacs/site-lisp/abella/
-     rsync -av emacs/    $out/share/emacs/site-lisp/abella/
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267373
+base-commit: 2387a37fa0c686f4541838843d07ae1104e180d7

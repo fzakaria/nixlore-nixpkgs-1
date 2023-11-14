@@ -1,38 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doxygen_gui: 1.9.7 -> 1.9.8
-Date: Tue, 14 Nov 2023 08:28:47 +0000
-Message-ID: <267398.patch.16d8035b62cf@nixpkgs.nixlore.dev>
-In-Reply-To: <267398@nixpkgs.nixlore.dev>
-References: <267398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.towncrier: 23.6.0 -> 23.11.0
+Date: Tue, 14 Nov 2023 08:30:45 +0000
+Message-ID: <267397.c1809745573@nixpkgs.nixlore.dev>
+In-Reply-To: <267397@nixpkgs.nixlore.dev>
+References: <267397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267398/commits/16d8035b62cfaac8b12daee0d35700569b7776df
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267397#issuecomment-1809745573
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/documentation/doxygen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 267397` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/documentation/doxygen/default.nix b/pkgs/development/tools/documentation/doxygen/default.nix
-index d735637cb53d..3b1a1fa0aa1f 100644
---- a/pkgs/development/tools/documentation/doxygen/default.nix
-+++ b/pkgs/development/tools/documentation/doxygen/default.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "doxygen";
--  version = "1.9.7";
-+  version = "1.9.8";
- 
-   src = fetchFromGitHub {
-     owner = "doxygen";
-     repo = "doxygen";
-     rev = "Release_${lib.replaceStrings [ "." ] [ "_" ] version}";
--    sha256 = "sha256-ezeMQk+Vyi9qNsYwbaRRruaIYGY8stFf71W7GonXqco=";
-+    sha256 = "sha256-uQ1Fl2kmY7qmzy34NOmZCgPxVGwmqRqDvV6yEab5P4w=";
-   };
- 
-   nativeBuildInputs = [
+  4 packages built:
+
+- python310Packages.towncrier
+- python310Packages.towncrier.dist
+- python311Packages.towncrier
+- python311Packages.towncrier.dist

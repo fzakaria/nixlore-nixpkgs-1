@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqlcl: 23.2.0.178.1027 -> 23.3.0.270.1251
-Date: Tue, 14 Nov 2023 03:26:43 +0000
-Message-ID: <267347.patch.da18e482dc7d@nixpkgs.nixlore.dev>
-In-Reply-To: <267347@nixpkgs.nixlore.dev>
-References: <267347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib: init ansi module
+Date: Tue, 14 Nov 2023 03:27:15 +0000
+Message-ID: <267189.rc1391942758@nixpkgs.nixlore.dev>
+In-Reply-To: <267189.patch.d7304f5d866e@nixpkgs.nixlore.dev>
+References: <267189@nixpkgs.nixlore.dev> <267189.patch.d7304f5d866e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267347/commits/da18e482dc7da664ff22c90d419b829bd5ed7644
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267189#discussion_r1391942758
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/database/sqlcl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/lib/ansi.nix b/lib/ansi.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    fg = builtins.mapAttrs (name: value: "${esc}[3${toString value}m") colorCode;
+> +    bg = builtins.mapAttrs (name: value: "${esc}[4${toString value}m") colorCode;
+> +  };
+> +  stylize =
+> +    # List of ANSI style attributes.
+> +    styles:
+> +    # Text to encapsulate by style.
+> +    text:
 
-diff --git a/pkgs/development/tools/database/sqlcl/default.nix b/pkgs/development/tools/database/sqlcl/default.nix
-index cc68d8b93bbe..324270ee7c23 100644
---- a/pkgs/development/tools/database/sqlcl/default.nix
-+++ b/pkgs/development/tools/database/sqlcl/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sqlcl";
--  version = "23.2.0.178.1027";
-+  version = "23.3.0.270.1251";
- 
-   src = fetchurl {
-     url = "https://download.oracle.com/otn_software/java/sqldeveloper/sqlcl-${finalAttrs.version}.zip";
--    hash = "sha256-wGqLlV88yYJrVblKzeG6VerfsEgCi1JQd49ONZmUB4Y=";
-+    hash = "sha256-TkQkMtCTKUdfVx9sfAJVJP4nAaQmG4SDcduwaFfAEGs=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper unzip ];
+This function would be better in a separate PR to keep the scope smaller.

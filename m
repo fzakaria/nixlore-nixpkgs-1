@@ -1,15 +1,17 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Atry" <Atry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hercules-ci-agents: rewrite
-Date: Tue, 14 Nov 2023 17:53:39 +0000
-Message-ID: <266468.c1810826228@nixpkgs.nixlore.dev>
-In-Reply-To: <266468@nixpkgs.nixlore.dev>
-References: <266468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] waagent: enable provisioning
+Date: Tue, 14 Nov 2023 18:44:27 +0000
+Message-ID: <266381.c1810931068@nixpkgs.nixlore.dev>
+In-Reply-To: <266381@nixpkgs.nixlore.dev>
+References: <266381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266468#issuecomment-1810826228
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266381#issuecomment-1810931068
+X-GitHub-Login: Atry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure how to go about putting this into nixpkgs as this is a complete rewrite and would break previous uses. Also need to put this into the hercules-ci-agent repo itself.
+@AkechiShiro @Mic92 Any updates?
+
+If you don't have time to manually test it on Azure, do you trust me enough to merge this PR, given that it works for me.

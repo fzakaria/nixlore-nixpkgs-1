@@ -1,42 +1,42 @@
-From: "Anders Kaseorg" <andersk@mit.edu>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_microcodeIntel:_20230808_=E2=86=92_20231114?=
-Date: Tue, 14 Nov 2023 23:07:37 +0000
-Message-ID: <267549.patch.3ed7c3262236@nixpkgs.nixlore.dev>
-In-Reply-To: <267549@nixpkgs.nixlore.dev>
-References: <267549@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vala: look for files in `targetOffset`
+Date: Tue, 14 Nov 2023 23:07:44 +0000
+Message-ID: <267550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267549/commits/3ed7c326223637d9b0bdfee6fa8a1d24478979d7
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267550
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Security updates for INTEL-SA-00950:
-https://www.intel.com/content/www/us/en/security-center/advisory/intel-sa-00950.html
+when vala is in `nativeBuildInputs`, look for files in `buildInputs`.
 
-Signed-off-by: Anders Kaseorg <andersk@mit.edu>
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/os-specific/linux/microcode/intel.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/microcode/intel.nix b/pkgs/os-specific/linux/microcode/intel.nix
-index c489e746886f..a4ccab347e1c 100644
---- a/pkgs/os-specific/linux/microcode/intel.nix
-+++ b/pkgs/os-specific/linux/microcode/intel.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "microcode-intel";
--  version = "20230808";
-+  version = "20231114";
- 
-   src = fetchFromGitHub {
-     owner = "intel";
-     repo = "Intel-Linux-Processor-Microcode-Data-Files";
-     rev = "microcode-${version}";
--    hash = "sha256-xyb4FUV7vG2YSuN4H6eBaf8c4At70NZiUuepbgg2HNg=";
-+    hash = "sha256-cZ7APDjwjarPCzk1HWxqIXdGwNOl6HG0KSCtffmEhx0=";
-   };
- 
-   nativeBuildInputs = [ iucode-tool libarchive ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/267550
+base-commit: 79027ec35d8db60f1768a522e1ed77c3114c41e5

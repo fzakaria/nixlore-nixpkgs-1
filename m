@@ -1,22 +1,22 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lngen: init at unstable-2023-10-17
-Date: Tue, 14 Nov 2023 09:28:26 +0000
-Message-ID: <267400.rc1392269946@nixpkgs.nixlore.dev>
-In-Reply-To: <267400@nixpkgs.nixlore.dev>
-References: <267400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mitmproxy: fix macos build
+Date: Tue, 14 Nov 2023 09:28:57 +0000
+Message-ID: <267280.rc1392270686@nixpkgs.nixlore.dev>
+In-Reply-To: <267280.patch.0dd2238ac7fb@nixpkgs.nixlore.dev>
+References: <267280@nixpkgs.nixlore.dev> <267280.patch.0dd2238ac7fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267400#discussion_r1392269946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267280#discussion_r1392270686
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -9991,6 +9991,8 @@ with pkgs;
->  
->    lnch = callPackage ../tools/misc/lnch { };
->  
-> +  lngen = callPackage ../applications/science/logic/lngen {};
+> diff --git a/pkgs/development/python-modules/mitmproxy-macos/default.nix b/pkgs/development/python-modules/mitmproxy-macos/default.nix
+> @@ -0,0 +1,32 @@
+> +{  buildPythonPackage
 
-Please move the package to `pkgs/by-name/ln/lngen/package.nix` and remove this line, thanks.
+```suggestion
+{ lib
+, buildPythonPackage
+```

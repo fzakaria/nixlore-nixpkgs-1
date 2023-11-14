@@ -1,43 +1,76 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.duo-client: disable failing tests
-Date: Tue, 14 Nov 2023 07:48:16 +0000
-Message-ID: <267391@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.duo-client: disable failing tests
+Date: Tue, 14 Nov 2023 07:48:17 +0000
+Message-ID: <267391.patch.e1113395d276@nixpkgs.nixlore.dev>
+In-Reply-To: <267391@nixpkgs.nixlore.dev>
+References: <267391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267391/commits/e1113395d27668875f910f9ea487d36c358a30a1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fix build (https://hydra.nixos.org/build/238947796)
-
-ZHF: #265948
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267391
-base-commit: 599fefe03acaed5bfe6e2e76e03590546014b295
+ .../python-modules/duo-client/default.nix     | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/duo-client/default.nix b/pkgs/development/python-modules/duo-client/default.nix
+index 05f9f0c9a406..129ec14cd0a7 100644
+--- a/pkgs/development/python-modules/duo-client/default.nix
++++ b/pkgs/development/python-modules/duo-client/default.nix
+@@ -3,7 +3,8 @@
+ , fetchFromGitHub
+ , freezegun
+ , mock
+-, nose2
++, pytestCheckHook
++, pythonOlder
+ , pytz
+ , setuptools
+ , six
+@@ -12,6 +13,9 @@
+ buildPythonPackage rec {
+   pname = "duo-client";
+   version = "5.0.1";
++  pyproject = true;
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "duosecurity";
+@@ -26,15 +30,18 @@ buildPythonPackage rec {
+       --replace "flake8" ""
+   '';
+ 
+-  propagatedBuildInputs = [
++  nativeBuildInputs = [
+     setuptools
++  ];
++
++  propagatedBuildInputs = [
+     six
+   ];
+ 
+   nativeCheckInputs = [
+     freezegun
+     mock
+-    nose2
++    pytestCheckHook
+     pytz
+   ];
+ 
+@@ -42,6 +49,12 @@ buildPythonPackage rec {
+     "duo_client"
+   ];
+ 
++  disabledTests = [
++    # Tests require network access
++    "test_server_hostname"
++    "test_server_hostname_with_port"
++  ];
++
+   meta = with lib; {
+     description = "Python library for interacting with the Duo Auth, Admin, and Accounts APIs";
+     homepage = "https://github.com/duosecurity/duo_client_python";

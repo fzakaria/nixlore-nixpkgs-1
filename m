@@ -1,61 +1,59 @@
-From: "stephen-huan" <stephen-huan@users.noreply.github.com>
+From: "Stephen Huan" <stephen03.huan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] backintime: fix backintime-qt_polkit
-Date: Tue, 14 Nov 2023 10:52:42 +0000
-Message-ID: <267426@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] backintime: fix backintime-qt_polkit
+Date: Tue, 14 Nov 2023 10:52:43 +0000
+Message-ID: <267426.patch.91fe6824ecf6@nixpkgs.nixlore.dev>
+In-Reply-To: <267426@nixpkgs.nixlore.dev>
+References: <267426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267426/commits/91fe6824ecf60179af6a8dc219f05ea74df82d01
 X-GitHub-Login: stephen-huan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fix running `backintime-qt_polkit`, which is necessary if one wants to back up their entire system, e.g.
-(and should be slightly more secure than directly running `sudo backintime-qt`).
-
-Most changes are straightforward substitutions of hardcoded paths.
-
-Note that `polkit` is necessary since `backintime-qt_polkit` is just a thin wrapper which uses `pkexec`, i.e.
-```shell
-#!/nix/store/lf0wpjrj8yx4gsmw2s3xfl58ixmqk8qa-bash-5.2-p15/bin/sh
-
-if [ "x$XDG_SESSION_TYPE" = "xwayland" ]; then
-    PREFIX="env QT_QPA_PLATFORM=wayland-egl XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR"
-else
-    PREFIX=""
-fi
-
-pkexec --disable-internal-agent $PREFIX "/usr/bin/backintime-qt" "$@"
-```
-Also note that the application sometimes segfaults on close, this is a known [upstream issue](https://github.com/bit-team/backintime/issues/1095).
-
-@bjornfor
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267426
-base-commit: bf744fe90419885eefced41b3e5ae442d732712d
+ .../networking/sync/backintime/qt.nix         | 27 +++++++++++++++++--
+ 1 file changed, 25 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/sync/backintime/qt.nix b/pkgs/applications/networking/sync/backintime/qt.nix
+index 419fabc9348f..bd571b1aed35 100644
+--- a/pkgs/applications/networking/sync/backintime/qt.nix
++++ b/pkgs/applications/networking/sync/backintime/qt.nix
+@@ -1,4 +1,4 @@
+-{ mkDerivation, backintime-common, python3 }:
++{ lib, mkDerivation, backintime-common, python3, polkit, which, su, coreutils, util-linux }:
+ 
+ let
+   python' = python3.withPackages (ps: with ps; [ pyqt5 backintime-common packaging ]);
+@@ -21,6 +21,29 @@ mkDerivation {
+ 
+   preFixup = ''
+     wrapQtApp "$out/bin/backintime-qt" \
+-      --prefix PATH : "${backintime-common}/bin:$PATH"
++      --prefix PATH : "${lib.getBin backintime-common}/bin:$PATH"
++
++    substituteInPlace "$out/share/polkit-1/actions/net.launchpad.backintime.policy" \
++      --replace "/usr/bin/backintime-qt" "$out/bin/backintime-qt"
++
++    substituteInPlace "$out/share/applications/backintime-qt-root.desktop" \
++      --replace "/usr/bin/backintime-qt" "backintime-qt"
++
++    substituteInPlace "$out/share/backintime/qt/serviceHelper.py" \
++      --replace "'which'" "'${lib.getBin which}/bin/which'" \
++      --replace "/bin/su" "${lib.getBin su}/bin/su" \
++      --replace "/usr/bin/backintime" "${lib.getBin backintime-common}/bin/backintime" \
++      --replace "/usr/bin/nice" "${lib.getBin coreutils}/bin/nice" \
++      --replace "/usr/bin/ionice" "${lib.getBin util-linux}/bin/ionice"
++
++    substituteInPlace "$out/share/dbus-1/system-services/net.launchpad.backintime.serviceHelper.service" \
++      --replace "/usr/bin/python3" "${lib.getBin python'}/bin/python3" \
++      --replace "/usr/share/backintime" "$out/share/backintime"
++
++    substituteInPlace "$out/bin/backintime-qt_polkit" \
++      --replace "/usr/bin/backintime-qt" "$out/bin/backintime-qt"
++
++    wrapProgram "$out/bin/backintime-qt_polkit" \
++      --prefix PATH : "${lib.getBin polkit}/bin:$PATH"
+   '';
+ }

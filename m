@@ -1,15 +1,15 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "thilobillerbeck" <thilobillerbeck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/acme: do not eat Let's Encrypt's request limits if misconfigured on first try
-Date: Tue, 14 Nov 2023 19:29:50 +0000
-Message-ID: <266155.merged.1699990190@nixpkgs.nixlore.dev>
-In-Reply-To: <266155@nixpkgs.nixlore.dev>
-References: <266155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocketbase: add passthru.updateScript
+Date: Tue, 14 Nov 2023 21:03:49 +0000
+Message-ID: <266464.c1811294998@nixpkgs.nixlore.dev>
+In-Reply-To: <266464@nixpkgs.nixlore.dev>
+References: <266464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266155
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266464#issuecomment-1811294998
+X-GitHub-Login: thilobillerbeck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1c25de57b225245433fb95fd995cb7293ed6af6.
+@dit7ya did you already get the chance to look at the changes?

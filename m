@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libhugetlbfs: fix cross compile
-Date: Tue, 14 Nov 2023 09:57:31 +0000
-Message-ID: <266529.merged.1699955851@nixpkgs.nixlore.dev>
-In-Reply-To: <266529@nixpkgs.nixlore.dev>
-References: <266529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildNpmPackage: allow passing npmDeps
+Date: Tue, 14 Nov 2023 10:02:05 +0000
+Message-ID: <266497.c1809895326@nixpkgs.nixlore.dev>
+In-Reply-To: <266497@nixpkgs.nixlore.dev>
+References: <266497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266529
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266497#issuecomment-1809895326
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 985a9490935c647fa268cb1b9d928443aeeaaf9e.
+@lilyinstarlight what do you think ?
+I don't think this generates any rebuild.
+if that is okay with everyone, I would like to merge this in a couple of days.

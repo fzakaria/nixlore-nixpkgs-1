@@ -1,35 +1,22 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minizincide: 2.5.5 -> 2.7.6
-Date: Tue, 14 Nov 2023 18:54:54 +0000
-Message-ID: <265073.rc1393103365@nixpkgs.nixlore.dev>
-In-Reply-To: <265073.patch.2bec093c4683@nixpkgs.nixlore.dev>
-References: <265073@nixpkgs.nixlore.dev> <265073.patch.2bec093c4683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-boot: add option to boot from systemd-stub
+Date: Tue, 14 Nov 2023 22:24:52 +0000
+Message-ID: <265273.rc1393384309@nixpkgs.nixlore.dev>
+In-Reply-To: <265273.patch.f39a6394104f@nixpkgs.nixlore.dev>
+References: <265273@nixpkgs.nixlore.dev> <265273.patch.f39a6394104f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265073#discussion_r1393103365
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265273#discussion_r1393384309
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/minizinc/ide.nix b/pkgs/development/tools/minizinc/ide.nix
-> @@ -2,13 +2,13 @@
-> [...]
-> +  version = "2.7.6";
+> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
+> @@ -7,13 +7,21 @@ let
 >  
->    src = fetchFromGitHub {
->      owner = "MiniZinc";
->      repo = "MiniZincIDE";
->      rev = version;
-> -    sha256 = "sha256-0U3KFRDam8psbCaEOcrwqzICAy1oBgo8SFEiR/PMqZk=";
-> +    sha256 = "sha256-NUGQmOkdnEZq+wr/VhjSR/IBwF565U4QlTkmpjOYJes=";
+>    efi = config.boot.loader.efi;
+>  
+> +  systemdUkify = pkgs.systemdMinimal.override {
 
-Applied against master and building, I get this error (after enabling NIXPKGS_ALLOW_INSECURE due to QtWebKit):
-
-```
-source> removing `.git'...
-error: hash mismatch in fixed-output derivation '/nix/store/fv24ifwcsw9cc3gawr4wfzanlhbi8v7f-source.drv':
-         specified: sha256-NUGQmOkdnEZq+wr/VhjSR/IBwF565U4QlTkmpjOYJes=
-            got:    sha256-Fwt4zuIKwurCx0EriwSOea4zAJ7Bmr8Stt0dQ8Ux0cs=
-error: 1 dependencies of derivation '/nix/store/z1wqw3gy3d6cfqs80lzv0pjqsdw8njqz-minizinc-ide-2.7.6.drv' failed to build
-```
+Could we instead use objcopy like [this](https://wiki.archlinux.org/title/Unified_kernel_image#Manually) to prevent another systemd variant from being built? #264163 aims to remove the `systemdMinimal` variant and changing the systemd derivation to set `useUkify = true` adds a little under 1GiB to the systemd closure by pulling in python.

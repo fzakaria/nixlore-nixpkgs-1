@@ -1,39 +1,26 @@
-From: "Hariom Narang" <hariom.2711@gmail.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.pylti: removed cov-core dependency
-Date: Tue, 14 Nov 2023 17:50:10 +0000
-Message-ID: <267495.patch.3b8886faa409@nixpkgs.nixlore.dev>
-In-Reply-To: <267495@nixpkgs.nixlore.dev>
-References: <267495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildNpmPackages: add missing deependencies
+Date: Tue, 14 Nov 2023 17:50:11 +0000
+Message-ID: <267489.rc1393008627@nixpkgs.nixlore.dev>
+In-Reply-To: <267489.patch.5de7fa529cba@nixpkgs.nixlore.dev>
+References: <267489@nixpkgs.nixlore.dev> <267489.patch.5de7fa529cba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267495/commits/3b8886faa409244f4c1f17315557cb8fdc4c32b5
-X-GitHub-Login: narang99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267489#discussion_r1393008627
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pylti/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/node/build-npm-package/default.nix b/pkgs/build-support/node/build-npm-package/default.nix
+> @@ -1,4 +1,11 @@
+> -{ lib, stdenv, fetchNpmDeps, buildPackages, nodejs } @ topLevelArgs:
+> +{ lib
+> +, stdenv
+> +, fetchNpmDeps
+> +, buildPackages
+> +, nodejs
+> +, cctools
+> +, python3
 
-diff --git a/pkgs/development/python-modules/pylti/default.nix b/pkgs/development/python-modules/pylti/default.nix
-index e4368ec1ac3c..023347c6ad7b 100644
---- a/pkgs/development/python-modules/pylti/default.nix
-+++ b/pkgs/development/python-modules/pylti/default.nix
-@@ -12,7 +12,6 @@
- , pytest
- , pytestcache
- , pytest-cov
--, covCore
- , pytest-flakes
- , sphinx
- , mock
-@@ -34,7 +33,7 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [ httplib2 oauth oauth2 semantic-version ];
-   nativeCheckInputs = [
--    flask httpretty oauthlib pyflakes pytest pytestcache pytest-cov covCore
-+    flask httpretty oauthlib pyflakes pytest pytestcache pytest-cov 
-     pytest-flakes sphinx mock chalice
-   ];
- 
+I wonder if we should use `nodejs.python` instead of accepting python3 as a callPackage argument to ensure it's always using the same python as the node-gyp from nodejs?

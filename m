@@ -1,8 +1,8 @@
 From: "cu1ch3n" <cu1ch3n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] abella: add chen as maintainer
-Date: Tue, 14 Nov 2023 07:22:59 +0000
-Message-ID: <266947.closed.1699946579@nixpkgs.nixlore.dev>
+Date: Tue, 14 Nov 2023 07:26:23 +0000
+Message-ID: <266947.reopened.1699946783@nixpkgs.nixlore.dev>
 In-Reply-To: <266947@nixpkgs.nixlore.dev>
 References: <266947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

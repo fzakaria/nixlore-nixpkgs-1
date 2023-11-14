@@ -1,15 +1,42 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "KUD-00" <KUD-00@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs/hooks/qt-4: remove
-Date: Tue, 14 Nov 2023 14:23:32 +0000
-Message-ID: <267449.merged.1699971812@nixpkgs.nixlore.dev>
-In-Reply-To: <267449@nixpkgs.nixlore.dev>
-References: <267449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] marcel: init at 0.22.2
+Date: Tue, 14 Nov 2023 14:25:56 +0000
+Message-ID: <267461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267449
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267461
+X-GitHub-Login: KUD-00
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3461a8c9bd7276825b74236885ee6a7fa889d172.
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+It's my first time to contribute. I apologize first for any mistakes in the codes. I have tested the binary in /result/bin(in `nix-shell - A marcel` environment), but not sure if it is executable when installing it on any system. I tried `$ nix-env -f . -iA marcel` but it said it can't find `lib` and many other parameters. I'm not sure is it good to use `/run/current-system/sw/bin/bash`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267461
+base-commit: a50d1e506d9c0db7096435997decd4ee86f2f849

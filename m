@@ -1,40 +1,42 @@
-From: "Yang, Bo" <bo@preemo.io>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nvidia: load `nvidia-uvm` kernel module via `softdep`
-Date: Tue, 14 Nov 2023 01:02:00 +0000
-Message-ID: <267335.patch.04e0afde58d1@nixpkgs.nixlore.dev>
-In-Reply-To: <267335@nixpkgs.nixlore.dev>
-References: <267335@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] git-credential-manager: fix update script; 2.3.2 -> 2.4.1
+Date: Tue, 14 Nov 2023 01:03:06 +0000
+Message-ID: <267336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267335/commits/04e0afde58d19a3743cd33ef9fa83084aef09bb4
-X-GitHub-Login: Atry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267336
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/hardware/video/nvidia.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-index c36775dd24bb..c76883b656d4 100644
---- a/nixos/modules/hardware/video/nvidia.nix
-+++ b/nixos/modules/hardware/video/nvidia.nix
-@@ -261,7 +261,16 @@ in {
-         ];
-         boot = {
-           blacklistedKernelModules = ["nouveau" "nvidiafb"];
--          kernelModules = [ "nvidia-uvm" ];
-+
-+          # Don't add `nvidia-uvm` to `kernelModules`, because we want
-+          # `nvidia-uvm` be loaded only after `udev` rules for `nvidia` kernel
-+          # module are applied.
-+          #
-+          # Instead, we use `softdep` to lazily load `nvidia-uvm` kernel module
-+          # after `nvidia` kernel module is loaded and `udev` rules are applied.
-+          extraModprobeConfig = ''
-+            softdep nvidia post: nvidia-uvm
-+          '';
-         };
-         systemd.tmpfiles.rules =
-           lib.optional config.virtualisation.docker.enableNvidia
+fix update script, bump version
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267336
+base-commit: 5d6c73222280b7f69109dfa5c9572f4b74c3453c

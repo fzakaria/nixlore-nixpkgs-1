@@ -1,44 +1,78 @@
-From: "Lilacious" <Lilacious@users.noreply.github.com>
+From: "Yuchen He" <yuchenhe126@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fcitx5-catppuccin: Init at 2022-10-05
-Date: Tue, 14 Nov 2023 01:57:37 +0000
-Message-ID: <267341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fcitx5-catppuccin: Init at 2022-10-05
+Date: Tue, 14 Nov 2023 01:57:38 +0000
+Message-ID: <267341.patch.382c36a9b495@nixpkgs.nixlore.dev>
+In-Reply-To: <267341@nixpkgs.nixlore.dev>
+References: <267341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267341/commits/382c36a9b4950e76c02ceea06cce11ca112114b7
 X-GitHub-Login: Lilacious
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add the Catppuccin theme for fcitx5.
-
-[https://github.com/catppuccin/fcitx5](https://github.com/catppuccin/fcitx5)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Yuchen He <yuchenhe126@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267341
-base-commit: 5d6c73222280b7f69109dfa5c9572f4b74c3453c
+ maintainers/maintainer-list.nix               |  6 ++++
+ pkgs/by-name/fc/fcitx5-catppuccin/package.nix | 34 +++++++++++++++++++
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/fc/fcitx5-catppuccin/package.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a45a827946c5..d9c33998f110 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10207,6 +10207,12 @@
+       fingerprint = "92D8 A09D 03DD B774 AABD 53B9 E136 2F07 D750 DB5C";
+     }];
+   };
++  lilacious = {
++    email = "yuchenhe126@gmail.com";
++    github = "Lilacious";
++    githubId = 101508537;
++    name = "Yuchen He";
++  };
+   lillycham = {
+     email = "lillycat332@gmail.com";
+     github = "lillycat332";
+diff --git a/pkgs/by-name/fc/fcitx5-catppuccin/package.nix b/pkgs/by-name/fc/fcitx5-catppuccin/package.nix
+new file mode 100644
+index 000000000000..bc71b8d8394f
+--- /dev/null
++++ b/pkgs/by-name/fc/fcitx5-catppuccin/package.nix
+@@ -0,0 +1,34 @@
++{ stdenvNoCC
++, fetchFromGitHub
++, lib
++}:
++
++stdenvNoCC.mkDerivation {
++  pname = "fcitx5-catppuccin";
++  version = "2022-10-05";
++
++  src = fetchFromGitHub {
++    owner = "catppuccin";
++    repo = "fcitx5";
++    rev = "ce244cfdf43a648d984719fdfd1d60aab09f5c97";
++    hash = "sha256-uFaCbyrEjv4oiKUzLVFzw+UY54/h7wh2cntqeyYwGps=";
++  };
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -pv $out/share/fcitx5/themes/
++    cp -rv src/catppuccin-{frappe,latte,macchiato,mocha} \
++      $out/share/fcitx5/themes/
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Soothing pastel themes for Fcitx5";
++    homepage = "https://github.com/catppuccin/fcitx5";
++    license = licenses.mit;
++    maintainers = with maintainers; [ lilacious ];
++    platforms = platforms.all;
++  };
++}

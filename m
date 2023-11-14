@@ -1,18 +1,16 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wordlists: refactor
-Date: Tue, 14 Nov 2023 23:29:45 +0000
-Message-ID: <267555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wordlists: refactor
+Date: Tue, 14 Nov 2023 23:29:46 +0000
+Message-ID: <267555.patch.198106a3d78c@nixpkgs.nixlore.dev>
+In-Reply-To: <267555@nixpkgs.nixlore.dev>
+References: <267555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267555/commits/198106a3d78ceae9d097bbcd0aceb4852e839e15
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-## Description of changes
-
-Ref #260240
 
 - Remove version tag
 - Filter out non-wordlist content from wordlist packages
@@ -20,29 +18,96 @@ Ref #260240
 - Reorder package inputs to be in the order which they are used
 - Add h7x4 as maintainer
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Peder Bergebakken Sundt <pbsds@hotmail.com>
+Co-authored-by: Janik H. <janik@aq0.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267555
-base-commit: bea932e00a092efe7be61f7bcbebf4a18241a07b
+ pkgs/by-name/wo/wordlists/package.nix | 57 ++++++++++++++-------------
+ 1 file changed, 30 insertions(+), 27 deletions(-)
+
+diff --git a/pkgs/by-name/wo/wordlists/package.nix b/pkgs/by-name/wo/wordlists/package.nix
+index 16106707fd96..5edd1f5ece4e 100644
+--- a/pkgs/by-name/wo/wordlists/package.nix
++++ b/pkgs/by-name/wo/wordlists/package.nix
+@@ -1,11 +1,8 @@
+ { lib
+-, callPackage
++, symlinkJoin
+ , nmap
+ , rockyou
+-, runtimeShell
+ , seclists
+-, symlinkJoin
+-, tree
+ , wfuzz
+ , lists ? [
+     nmap
+@@ -13,33 +10,39 @@
+     seclists
+     wfuzz
+   ]
++, writeShellScriptBin
++, tree
+ }:
++let
++  wordlistsCollection = symlinkJoin {
++    name = "wordlists-collection";
++    paths = lists;
+ 
+-symlinkJoin rec {
+-  pname = "wordlists";
+-  version = "unstable-2023-10-10";
+-
+-  name = "${pname}-${version}";
+-  paths = lists;
++    postBuild = ''
++      shopt -s extglob
++      rm -rf $out/!(share)
++      rm -rf $out/share/!(wordlists)
++      shopt -u extglob
++    '';
++  };
+ 
+-  postBuild = ''
+-    mkdir -p $out/bin
++  # A command to show the location of the links.
++  wordlistsBin = writeShellScriptBin "wordlists" ''
++    ${lib.getExe tree} ${wordlistsCollection}/share/wordlists
++  '';
++  # A command for easy access to the wordlists.
++  wordlistsPathBin = writeShellScriptBin "wordlists_path" ''
++    printf "${wordlistsCollection}/share/wordlists\n"
++  '';
+ 
+-    # Create a command to show the location of the links.
+-    cat >> $out/bin/wordlists << __EOF__
+-    #!${runtimeShell}
+-    ${tree}/bin/tree ${placeholder "out"}/share/wordlists
+-    __EOF__
+-    chmod +x $out/bin/wordlists
++in symlinkJoin {
++  name = "wordlists";
+ 
+-    # Create a handy command for easy access to the wordlists.
+-    # e.g.: `cat "$(wordlists_path)/rockyou.txt"`, or `ls "$(wordlists_path)/dirbuster"`
+-    cat >> $out/bin/wordlists_path << __EOF__
+-    #!${runtimeShell}
+-    printf "${placeholder "out"}/share/wordlists\n"
+-    __EOF__
+-    chmod +x $out/bin/wordlists_path
+-  '';
++  paths = [
++    wordlistsCollection
++    wordlistsBin
++    wordlistsPathBin
++  ];
+ 
+   meta = with lib; {
+     description = "A collection of wordlists useful for security testing";
+@@ -65,6 +68,6 @@ symlinkJoin rec {
+       If you want to add a new package that provides wordlist/s the convention
+       is to copy it to {file}`$out/share/wordlists/myNewWordlist`.
+     '';
+-    maintainers = with maintainers; [ janik pamplemousse ];
++    maintainers = with maintainers; [ janik pamplemousse h7x4 ];
+   };
+ }

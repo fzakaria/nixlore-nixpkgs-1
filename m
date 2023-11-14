@@ -1,42 +1,95 @@
-From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
+From: "Dee Anzorge" <d.anzorge@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.livestreamer{,-curses}: drop
-Date: Tue, 14 Nov 2023 13:40:12 +0000
-Message-ID: <267456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.livestreamer: drop
+Date: Tue, 14 Nov 2023 13:40:13 +0000
+Message-ID: <267456.patch.b551d2c4c4f2@nixpkgs.nixlore.dev>
+In-Reply-To: <267456@nixpkgs.nixlore.dev>
+References: <267456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267456/commits/b551d2c4c4f2c02d8873769fa5c3f483b4a2c096
 X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-[Upstream project](https://github.com/chrippa/livestreamer) appears unmaintained. Last upstream release was on 2015-05-02, and their last commit was on 2016-02-02.
+Project appears unmaintained. Last upstream release was on 2015-05-02,
+and their last commit was on 2016-02-02.
 
-We package `streamlink` at the top level, which is a currently maintained fork of livestreamer. livestreamer currently fails under `python311Packages` and even if it built, it's not likely to be useful, as it targets a number of websites, and has to be kept up to date to work with them properly. 
-
-## Things done
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Nixpkgs includes 'streamlink' in the top level, which is a currently
+maintained fork of livestreamer.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267456
-base-commit: 04236bd707e1d273affe4d96e5730837c3de3c30
+ .../python-modules/livestreamer/default.nix   | 38 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 40 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/livestreamer/default.nix
+
+diff --git a/pkgs/development/python-modules/livestreamer/default.nix b/pkgs/development/python-modules/livestreamer/default.nix
+deleted file mode 100644
+index c7c4b06a9746..000000000000
+--- a/pkgs/development/python-modules/livestreamer/default.nix
++++ /dev/null
+@@ -1,38 +0,0 @@
+-{ lib
+-, buildPythonPackage
+-, fetchFromGitHub
+-, isPyPy
+-, makeWrapper
+-, rtmpdump
+-, pycrypto
+-, requests
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "livestreamer";
+-  version = "1.12.2";
+-  disabled = isPyPy;
+-
+-  src = fetchFromGitHub {
+-    owner = "chrippa";
+-    repo = "livestreamer";
+-    rev = "v${version}";
+-    hash = "sha256-PqqyBh+oMmu7Ynly3fqx/+6mQYX+6SpI0Okj2O+YLz0=";
+-  };
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-
+-  propagatedBuildInputs = [ rtmpdump pycrypto requests ];
+-
+-  postInstall = ''
+-    wrapProgram $out/bin/livestreamer --prefix PATH : ${lib.makeBinPath [ rtmpdump ]}
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "http://livestreamer.tanuki.se";
+-    description = "Livestreamer is CLI program that extracts streams from various services and pipes them into a video player of choice";
+-    license = licenses.bsd2;
+-    maintainers = with maintainers; [ ];
+-  };
+-
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 24ffa5b35136..f8d238bd7457 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -224,6 +224,7 @@ mapAliases ({
+   lazy_imports = lazy-imports; # added 2023-10-13
+   lektor = throw "lektor has been promoted to a top-level attribute"; # added 2023-08-01
+   line_profiler = line-profiler; # added 2023-11-04
++  livestreamer = throw "'livestreamer' has been removed, as it unmaintained. A currently maintained fork is 'streamlink'."; # added 2023-11-14
+   logilab_astng = throw "logilab-astng has not been released since 2013 and is unmaintained"; # added 2022-11-29
+   logilab_common = logilab-common; # added 2022-11-21
+   loo-py = loopy; # added 2022-05-03
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 313c9687e354..0d9cbbfee845 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6376,8 +6376,6 @@ self: super: with self; {
+ 
+   livereload = callPackage ../development/python-modules/livereload { };
+ 
+-  livestreamer = callPackage ../development/python-modules/livestreamer { };
+-
+   livestreamer-curses = callPackage ../development/python-modules/livestreamer-curses { };
+ 
+   lizard = callPackage ../development/python-modules/lizard { };

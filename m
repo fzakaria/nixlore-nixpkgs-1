@@ -1,52 +1,66 @@
-From: "sgonzalezoyuela" <sgonzalezoyuela@users.noreply.github.com>
+From: "shadyalfred" <shadyalfred@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos gocd-agent module uses wrong bootstrap jar path in startup script
-Date: Tue, 14 Nov 2023 22:40:03 +0000
-Message-ID: <267544@nixpkgs.nixlore.dev>
+Subject: Re: bumblebee not working
+Date: Tue, 14 Nov 2023 22:42:41 +0000
+Message-ID: <267540.c1811508753@nixpkgs.nixlore.dev>
+In-Reply-To: <267540@nixpkgs.nixlore.dev>
+References: <267540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267544
-X-GitHub-Login: sgonzalezoyuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267540#issuecomment-1811508753
+X-GitHub-Login: shadyalfred
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When defining a gocd-agent service in Nixos, the service fails to start because the -jar option passed to the java command refers to `{store-path}/go-agent/agent-bootstrapper.jar` .  The file is actually found in the lib folder inside /go-agent 
+I’ve ran `sudo mount /nix/store -o remount,rw` and changed `xorg.conf.nvidia` into
+```conf
+Section "ServerLayout"
+    Identifier  "Layout0"
+    Option      "AutoAddDevices" "false"
+    Option      "AutoAddGPU" "false"
+EndSection
 
-### Steps To Reproduce
-1. Define a gocd-agent service in  your Nixos configuration.
-2. Rebuild switch
-3. The service fails to start
+Section "Screen"
+    Identifier "Default Screen"
+    Device "DiscreteNvidia"
+EndSection
 
-`Error: Unable to access jarfile /nix/store/ddlhmlsn4l2h8gcajsfcfq0mrslgi480-gocd-agent-23.1.0/go-agent/agent-bootstrapper.jar`
+Section "Device"
+    Identifier  "DiscreteNvidia"
+    Driver      "nvidia"
+    VendorName  "NVIDIA Corporation"
 
-### Expected behavior
-The service should start correctly
+#   If the X server does not automatically detect your VGA device,
+#   you can manually set it here.
+#   To get the BusID prop, run `lspci | egrep 'VGA|3D'` and input the data
+#   as you see in the commented example.
+#   This Setting may be needed in some platforms with more than one
+#   nvidia card, which may confuse the proprietary driver (e.g.,
+#   trying to take ownership of the wrong device). Also needed on Ubuntu 13.04.
+    BusID "PCI:01:00:0"
 
-### Screenshots
-```console
-nov 14 19:15:54 emcb gocd-agent-start[1792]: Error: Unable to access jarfile /nix/store/ddlhmlsn4l2h8gcajsfcfq0mrslgi480-gocd-agent-23.1.0/go-agent/agent-bootstrapper.jar
-nov 14 19:15:54 emcb systemd[1]: gocd-agent.service: Main process exited, code=exited, status=1/FAILURE
-nov 14 19:15:54 emcb systemd[1]: gocd-agent.service: Failed with result 'exit-code'.
+#   Setting ProbeAllGpus to false prevents the new proprietary driver
+#   instance spawned to try to control the integrated graphics card,
+#   which is already being managed outside bumblebee.
+#   This option doesn't hurt and it is required on platforms running
+#   more than one nvidia graphics card with the proprietary driver.
+#   (E.g. Macbook Pro pre-2010 with nVidia 9400M + 9600M GT).
+#   If this option is not set, the new Xorg may blacken the screen and
+#   render it unusable (unless you have some way to run killall Xorg).
+    Option "ProbeAllGpus" "false"
+
+    Option "NoLogo" "true"
+
+# Disable display device
+Option "UseEDID" "false"
+Option "UseDisplayDevice" "none"
+
+EndSection
 ```
-
-### Additional context
-Server service scripts includes lib folder and starts without issues.
-
-### Notify maintainers
-
-
-### Metadata
-
+as described in the comment I’ve linked to, then restarted my pc. It didn’t solve anything, same error message
 ```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.61, NixOS, 23.05 (Stoat), 23.05.20231105.aeefe20`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.6`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+optirun glxgears
+[  612.660668] [ERROR]Cannot access secondary GPU - error: [XORG] (EE) Failed to load module "mouse" (module does not exist, 0)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/267544
+[  612.660697] [ERROR]Aborting because fallback start is disabled.
+```

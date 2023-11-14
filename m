@@ -1,19 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "andrevmatos" <andrevmatos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.gekko: init at 1.0.6
-Date: Tue, 14 Nov 2023 20:01:09 +0000
-Message-ID: <267470.rc1393198923@nixpkgs.nixlore.dev>
-In-Reply-To: <267470.rc1393042934@nixpkgs.nixlore.dev>
-References: <267470@nixpkgs.nixlore.dev> <267470.rc1393042934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5: fix mistake
+Date: Tue, 14 Nov 2023 20:03:20 +0000
+Message-ID: <267503.c1811141137@nixpkgs.nixlore.dev>
+In-Reply-To: <267503@nixpkgs.nixlore.dev>
+References: <267503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267470#discussion_r1393198923
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267503#issuecomment-1811141137
+X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gekko/default.nix b/pkgs/development/python-modules/gekko/default.nix
-> @@ -0,0 +1,26 @@
-> +{
-
-nevermind, I was reviewing on mobile and misread the path of the file. :)
+Hmm, may be something weird on my flake setup then, or with some change on master but not yet on unstable-small (had to bump lock to apply this). Either way, it now works for me. Thanks

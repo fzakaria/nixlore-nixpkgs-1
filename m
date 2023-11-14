@@ -1,44 +1,37 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell-modules/generic-builder.nix: work around int conversion errors
-Date: Tue, 14 Nov 2023 03:39:01 +0000
-Message-ID: <267349@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell-modules/generic-builder.nix: work around int conversion errors
+Date: Tue, 14 Nov 2023 03:39:02 +0000
+Message-ID: <267349.patch.251c69af0e45@nixpkgs.nixlore.dev>
+In-Reply-To: <267349@nixpkgs.nixlore.dev>
+References: <267349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267349/commits/251c69af0e45936c39e363f9d7ae1eefd8095b3b
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Work around https://gitlab.haskell.org/ghc/ghc/-/issues/23456. Implicit pointer to integer conversions have been an error since clang 15.
-
-If this goes to staging-next #263535, #266878 should probably go as well.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Work around https://gitlab.haskell.org/ghc/ghc/-/issues/23456. Implicit
+pointer to integer conversions have been an error since clang 15.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267349
-base-commit: 772c3bbbf56dfe9a6ae720d1d5349573cdaf2300
+ pkgs/development/haskell-modules/generic-builder.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index 6cfd92fb4307..c840215f9178 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -812,6 +812,12 @@ stdenv.mkDerivation ({
+ // optionalAttrs (postPhases != [])              { inherit postPhases; }
+ // optionalAttrs (stdenv.buildPlatform.libc == "glibc"){ LOCALE_ARCHIVE = "${glibcLocales}/lib/locale/locale-archive"; }
+ 
++# Implicit pointer to integer conversions are errors by default since clang 15.
++# Works around https://gitlab.haskell.org/ghc/ghc/-/issues/23456.
++// lib.optionalAttrs stdenv.cc.isClang {
++  NIX_CFLAGS_COMPILE = "-Wno-error=int-conversion";
++}
++
+ # Ensure libc++abi is linked even when clang is invoked as just `clang` or `cc`.
+ # Works around https://github.com/NixOS/nixpkgs/issues/166205.
+ # This can be dropped once a fix has been committed to cc-wrapper.

@@ -1,42 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snarkos: 2.2.1 -> 2.2.4
-Date: Tue, 14 Nov 2023 21:45:13 +0000
-Message-ID: <267537.patch.9dd2d5eb999e@nixpkgs.nixlore.dev>
-In-Reply-To: <267537@nixpkgs.nixlore.dev>
-References: <267537@nixpkgs.nixlore.dev>
+Subject: Re: prismlauncher: LWJGL fails to locate libGL.so
+Date: Tue, 14 Nov 2023 21:49:15 +0000
+Message-ID: <267463.c1811378298@nixpkgs.nixlore.dev>
+In-Reply-To: <267463@nixpkgs.nixlore.dev>
+References: <267463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267537/commits/9dd2d5eb999e8af1c67a879f702eba3bcf8a9df0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267463#issuecomment-1811378298
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/snarkos/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Could you confirm that the java binary used by the game is a _good_ one by auto-detecting it in the settings again? Note that the Java binary path will be outdated, every time there is a major rebuild of Nixpkgs that'd cause java to rebuild.
 
-diff --git a/pkgs/applications/blockchains/snarkos/default.nix b/pkgs/applications/blockchains/snarkos/default.nix
-index 000c1ace4a4c..f3ea89a73f01 100644
---- a/pkgs/applications/blockchains/snarkos/default.nix
-+++ b/pkgs/applications/blockchains/snarkos/default.nix
-@@ -10,16 +10,16 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "snarkos";
--  version = "2.2.1";
-+  version = "2.2.4";
- 
-   src = fetchFromGitHub {
-     owner = "AleoHQ";
-     repo = "snarkOS";
-     rev = "v${version}";
--    sha256 = "sha256-vEoEnjVjxVnjZ3Lya1qO2kOypNu07aYSlrSya5NJZzs=";
-+    sha256 = "sha256-sq99lJqSJ436wdSjdOlooGD2PysZzbyb7hTfJ9OUg/U=";
-   };
- 
--  cargoHash = "sha256-CVHvBqfcTqWBtLFcEcs9y/LmQ4gXjX+dfqqZSxN+33A=";
-+  cargoHash = "sha256-0x/YKPLh5yf3y/CjrQF18yDfPJ8IlArVVczgyVPzpEI=";
- 
-   # buildAndTestSubdir = "cli";
- 
+Good call, that seems to have been the issue. Thanks!
+Although I must admit that I don't fully understand why the old version of prismlauncher works with the old java when I'm still using the same drivers in both cases. Now I'm wondering whether there is a way to skip having to redetect java every now and then..

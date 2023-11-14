@@ -1,64 +1,47 @@
-From: "Tony Zorman" <soliditsallgood@mailbox.org>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.kmonad: unbreak
-Date: Tue, 14 Nov 2023 13:13:43 +0000
-Message-ID: <267450.patch.d0e0f0778cf5@nixpkgs.nixlore.dev>
-In-Reply-To: <267450@nixpkgs.nixlore.dev>
-References: <267450@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.typing-extensions: 4.7.1 -> 4.8.0
+Date: Tue, 14 Nov 2023 13:14:08 +0000
+Message-ID: <267451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267450/commits/d0e0f0778cf5bf22b61a8143d508e9ff4c26e7c5
-X-GitHub-Login: slotThe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267451
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version 0.4.2 was released on hackage, which builds correctly.
+Diff: https://github.com/python/typing_extensions/compare/4.7.1...4.8.0
 
-Closes: https://github.com/NixOS/nixpkgs/issues/266186
-Closes: https://github.com/NixOS/nixpkgs/issues/224190
+Changelog: https://github.com/python/typing_extensions/blob/4.8.0/CHANGELOG.md
+
+I tried to build mypy, which failed to build before, and there are no problems.
+https://github.com/NixOS/nixpkgs/pull/243861#issuecomment-1641755257
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/haskell-modules/configuration-common.nix    | 5 +++++
- .../haskell-modules/configuration-hackage2nix/broken.yaml    | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix        | 2 --
- 3 files changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index e9b8cbf5e135..92e793c27a4f 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2691,4 +2691,9 @@ self: super: {
-   sdl2-gfx = overrideCabal { __propagatePkgConfigDepends = false; } super.sdl2-gfx;
-   sdl2-ttf = overrideCabal { __onlyPropagateKnownPkgConfigModules = true; } super.sdl2-ttf;
- 
-+  # Needs git for compile-time insertion of commit hash into --version string.
-+  kmonad = overrideCabal (drv: {
-+    libraryToolDepends = (drv.libraryToolDepends or []) ++ [pkgs.buildPackages.git];
-+  }) super.kmonad;
-+
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index ebf411e27784..0a5dc26a8b24 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -3050,7 +3050,6 @@ broken-packages:
-   - kind-integer # failure in job https://hydra.nixos.org/build/233250066 at 2023-09-02
-   - kleene-list # failure in job https://hydra.nixos.org/build/233237651 at 2023-09-02
-   - kmn-programming # failure in job https://hydra.nixos.org/build/233258328 at 2023-09-02
--  - kmonad # failure in job https://hydra.nixos.org/build/233239997 at 2023-09-02
-   - kmp-dfa # failure in job https://hydra.nixos.org/build/233237266 at 2023-09-02
-   - knots # failure in job https://hydra.nixos.org/build/233209153 at 2023-09-02
-   - koellner-phonetic # failure in job https://hydra.nixos.org/build/233217750 at 2023-09-02
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index a21de62ceeaf..5bff86424539 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -179904,9 +179904,7 @@ self: {
-        testToolDepends = [ hspec-discover ];
-        description = "Advanced keyboard remapping utility";
-        license = lib.licenses.mit;
--       hydraPlatforms = lib.platforms.none;
-        mainProgram = "kmonad";
--       broken = true;
-      }) {};
- 
-   "kmp-dfa" = callPackage
+GitHub: https://github.com/NixOS/nixpkgs/pull/267451
+base-commit: fead80de0eb554548ff5c7f81881f0f7f770cb1c

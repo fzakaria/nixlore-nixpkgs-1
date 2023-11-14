@@ -1,17 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.05] npmHooks.npmInstallHook: avoid script output in npm pack command
-Date: Mon, 13 Nov 2023 23:57:51 +0000
-Message-ID: <267310.r1728466991@nixpkgs.nixlore.dev>
-In-Reply-To: <267310@nixpkgs.nixlore.dev>
-References: <267310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sing-box: 1.6.3 -> 1.6.4
+Date: Tue, 14 Nov 2023 00:00:53 +0000
+Message-ID: <267317.merged.1699920053@nixpkgs.nixlore.dev>
+In-Reply-To: <267317@nixpkgs.nixlore.dev>
+References: <267317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267310#pullrequestreview-1728466991
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267317
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
+Merged into master as 541745f7740cf3dc842e1db91dcbe52703c3f3f4.

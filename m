@@ -1,63 +1,44 @@
-From: "RTUnreal" <unreal@rtinf.net>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] improve documentation of new options
-Date: Tue, 14 Nov 2023 13:01:06 +0000
-Message-ID: <267445.patch.decdfde0114b@nixpkgs.nixlore.dev>
-In-Reply-To: <267445@nixpkgs.nixlore.dev>
-References: <267445@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] frigate: drop opencv pin
+Date: Tue, 14 Nov 2023 13:02:38 +0000
+Message-ID: <267446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267445/commits/decdfde0114b12928cf1791836524cff49a60780
-X-GitHub-Login: RTUnreal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267446
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/games/factorio.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+Started failing when opencv was replaced by opencv4 and caused a conflict in the python environment due to multiple instances of the same library being present.
 
-diff --git a/nixos/modules/services/games/factorio.nix b/nixos/modules/services/games/factorio.nix
-index c72282d78c81..e6c4522d5d1d 100644
---- a/nixos/modules/services/games/factorio.nix
-+++ b/nixos/modules/services/games/factorio.nix
-@@ -124,6 +124,13 @@ in
-           startup.
- 
-           This option should be used for credentials.
-+
-+          For example a settings file could contain:
-+          ```json
-+          {
-+            "game-password": "hunter1"
-+          }
-+          ```
-         '';
-       };
-       stateDirName = mkOption {
-@@ -198,7 +205,7 @@ in
-         description = lib.mdDoc ''
-           Your factorio.com login credentials. Required for games with visibility public.
- 
--          This option is unsecure. Use extraSettingsFile instead.
-+          This option is insecure. Use extraSettingsFile instead.
-         '';
-       };
-       package = mkOption {
-@@ -216,7 +223,7 @@ in
-         description = lib.mdDoc ''
-           Your factorio.com login credentials. Required for games with visibility public.
- 
--          This option is unsecure. Use extraSettingsFile instead.
-+          This option is insecure. Use extraSettingsFile instead.
-         '';
-       };
-       token = mkOption {
-@@ -232,7 +239,7 @@ in
-         description = lib.mdDoc ''
-           Game password.
- 
--          This option is unsecure. Use extraSettingsFile instead.
-+          This option is insecure. Use extraSettingsFile instead.
-         '';
-       };
-       requireUserVerification = mkOption {
+cc #260727
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267446
+base-commit: bf744fe90419885eefced41b3e5ae442d732712d

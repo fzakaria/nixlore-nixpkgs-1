@@ -1,15 +1,15 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-osd: init at unstable-2023-11-15
-Date: Tue, 14 Nov 2023 22:55:32 +0000
-Message-ID: <266323.r1730951611@nixpkgs.nixlore.dev>
-In-Reply-To: <266323@nixpkgs.nixlore.dev>
-References: <266323@nixpkgs.nixlore.dev>
+Subject: Re: Anyone working towards a Plasma 6 alpha overlay/flake?
+Date: Tue, 14 Nov 2023 23:04:39 +0000
+Message-ID: <266465.c1811531869@nixpkgs.nixlore.dev>
+In-Reply-To: <266465@nixpkgs.nixlore.dev>
+References: <266465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266323#pullrequestreview-1730951611
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266465#issuecomment-1811531869
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff looks good to me and it seems to build, but I needed the following change to get it to run correctly, since they currently hardcode the path of the polkit helper
+It is not very usable yet. Some Gear stuff you can build and run with `nix run gitlab:K900/kde2nix#gear.kate`, but a lot of it will currently just fail for whatever weird reason.

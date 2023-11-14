@@ -1,33 +1,42 @@
-From: "multiplealiases" <conflictvegetable@protonmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] the-powder-toy: only install .desktop on Linux
-Date: Tue, 14 Nov 2023 23:19:40 +0000
-Message-ID: <267552.patch.d608797dd310@nixpkgs.nixlore.dev>
-In-Reply-To: <267552@nixpkgs.nixlore.dev>
-References: <267552@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs_21: 21.1.0 -> 21.2.0
+Date: Tue, 14 Nov 2023 23:20:46 +0000
+Message-ID: <267553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267552/commits/d608797dd3105fdcb97cc6020cd9e2a28996226e
-X-GitHub-Login: multiplealiases
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267553
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/the-powder-toy/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Changelog: https://github.com/nodejs/node/releases/tag/v21.2.0
 
-diff --git a/pkgs/games/the-powder-toy/default.nix b/pkgs/games/the-powder-toy/default.nix
-index df8158bf30f4..c1c9415b90df 100644
---- a/pkgs/games/the-powder-toy/default.nix
-+++ b/pkgs/games/the-powder-toy/default.nix
-@@ -38,8 +38,9 @@ stdenv.mkDerivation rec {
-     install -Dm 755 powder $out/bin/powder
- 
-     mkdir -p $out/share/applications
--    mv ./resources/powder.desktop $out/share/applications
-     mv ../resources $out/share
-+  '' + lib.optionalString stdenv.isLinux ''
-+    mv ./resources/powder.desktop $out/share/applications
-   '';
- 
-   meta = with lib; {
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267553
+base-commit: 3ecd815c23516757701d89505863c6d76e6059ae

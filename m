@@ -1,33 +1,44 @@
-From: "MayNiklas" <info@niklas-steffen.de>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ctranslate2: withCUDA sets stdenv = gcc11Stdenv
-Date: Tue, 14 Nov 2023 18:25:01 +0000
-Message-ID: <267501.patch.8c99b6455633@nixpkgs.nixlore.dev>
-In-Reply-To: <267501@nixpkgs.nixlore.dev>
-References: <267501@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] ncspot: install desktop file and add `updateScript`
+Date: Tue, 14 Nov 2023 18:27:48 +0000
+Message-ID: <267502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267501/commits/8c99b64556336b89c7bde7fabcd9cb4142c28f18
-X-GitHub-Login: MayNiklas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267502
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fb085c1fb66e..30cfada14328 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20912,8 +20912,8 @@ with pkgs;
- 
-   cpp-jwt = callPackage ../development/libraries/cpp-jwt { };
- 
--  ctranslate2 = callPackage ../development/libraries/ctranslate2 {
--    stdenv = if pkgs.config.cudaSupport then gcc11Stdenv else stdenv;
-+  ctranslate2 = callPackage ../development/libraries/ctranslate2 rec {
-+    stdenv = if withCUDA then gcc11Stdenv else pkgs.stdenv;
-     withCUDA = pkgs.config.cudaSupport;
-     withCuDNN = pkgs.config.cudaSupport;
-   };
+Upstream provides a [desktop file](https://github.com/hrkfdn/ncspot/tree/main/misc) and an [SVG logo](https://github.com/hrkfdn/ncspot/blob/main/images/logo.svg), so we might just as well make use of them.
+
+Also added an update script and a very simple test for helping with automatic updates.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267502
+base-commit: 045b51a3ae66f673ed44b5bbd1f4a341d96703bf

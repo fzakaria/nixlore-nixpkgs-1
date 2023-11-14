@@ -1,27 +1,23 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: dbeaver: dependencies can no longer be fetched
-Date: Tue, 14 Nov 2023 09:15:24 +0000
-Message-ID: <267405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.trackpy: disable failing tests
+Date: Tue, 14 Nov 2023 09:15:31 +0000
+Message-ID: <267396.rc1392245607@nixpkgs.nixlore.dev>
+In-Reply-To: <267396.patch.3c2e6137efe1@nixpkgs.nixlore.dev>
+References: <267396@nixpkgs.nixlore.dev> <267396.patch.3c2e6137efe1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267405
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267396#discussion_r1392245607
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+> diff --git a/pkgs/development/python-modules/trackpy/default.nix b/pkgs/development/python-modules/trackpy/default.nix
+> @@ -52,6 +57,14 @@ buildPythonPackage rec {
+>      "trackpy"
+>    ];
+>  
+> +  disabledTests = [
+> +    # AttributeError, IndexError
 
-The dbeaver build uses `buildMavenPackage`, which keeps the maven dependencies in a Fixed-Output Derivation (FOD). Building this FOD tries to fetch dependencies from https://dbeaver.io/eclipse-repo , which is now 404. This is obscured by the fact that the FOD is in the binary cache, but means the package cannot be rebuilt.
-
-### Steps To Reproduce
-
-* remove the `mvnHash` from `pkgs/applications/misc/dbeaver/default.nix b/pkgs/applications/misc/dbeaver/default.nix`
-* `nix build .#dbeaver`
-
-### Notify maintainers
-
-@jojosch @mkg20001
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/267405
+I'm not familiar with this package, but according to the error logs, I guess this package is not compatible with pandas 2.0 at all.

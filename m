@@ -1,39 +1,59 @@
-From: "fr33zing" <fr33zing@none.none>
+From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] kodiPackages.osmc-skin: 18.0.0 -> 20.1.0
-Date: Tue, 14 Nov 2023 04:22:38 +0000
-Message-ID: <267356.patch.4e9d72bfaaaa@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] spotdl: 4.2.1 -> 4.2.2
+Date: Tue, 14 Nov 2023 04:22:39 +0000
+Message-ID: <267356.patch.7f5346faabb2@nixpkgs.nixlore.dev>
 In-Reply-To: <267356@nixpkgs.nixlore.dev>
 References: <267356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267356/commits/4e9d72bfaaaabf30c4e5cbdfe4a9b4e26aa236df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267356/commits/7f5346faabb2c84cb05201445c6710c0802fc7cc
 X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/kodi/addons/osmc-skin/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/audio/spotdl/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/video/kodi/addons/osmc-skin/default.nix b/pkgs/applications/video/kodi/addons/osmc-skin/default.nix
-index 7bbb62029bba..901d1d65716c 100644
---- a/pkgs/applications/video/kodi/addons/osmc-skin/default.nix
-+++ b/pkgs/applications/video/kodi/addons/osmc-skin/default.nix
-@@ -2,13 +2,13 @@
- buildKodiAddon rec {
-   pname = "osmc-skin";
-   namespace = "skin.osmc";
--  version = "18.0.0";
-+  version = "20.1.0";
+diff --git a/pkgs/tools/audio/spotdl/default.nix b/pkgs/tools/audio/spotdl/default.nix
+index 6b7a75bfb61e..9bbceae0b688 100644
+--- a/pkgs/tools/audio/spotdl/default.nix
++++ b/pkgs/tools/audio/spotdl/default.nix
+@@ -9,15 +9,14 @@ let
+   python = python3;
+ in python.pkgs.buildPythonApplication rec {
+   pname = "spotdl";
+-  version = "4.2.1";
+-
+-  format = "pyproject";
++  version = "4.2.2";
++  pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "osmc";
-     repo = namespace;
--    rev = "40a6c318641e2cbeac58fb0e7dde9c2beac737a0";
--    sha256 = "1l7hyfj5zvjxjdm94y325bmy1naak455b9l8952sb0gllzrcwj6s";
-+    rev = "v20.1.0-August-update";
-+    sha256 = "E/+gC7NlVRMaymeYMBO39/+rs0blDjr2zIROr24ekzQ=";
+     owner = "spotDL";
+     repo = "spotify-downloader";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-xKas3WO3uigY1iFfxIN3+d+5U31vM7cLv08oMef8trc=";
++    hash = "sha256-pJr0OGUI3OcFsmvn9eqkvpFeF1EkHDdNoWc91s8h9O8=";
    };
  
-   meta = with lib; {
+   nativeBuildInputs = with python.pkgs; [
+@@ -66,6 +65,9 @@ in python.pkgs.buildPythonApplication rec {
+     # require networking
+     "tests/test_init.py"
+     "tests/test_matching.py"
++    "tests/providers/lyrics"
++    "tests/types"
++    "tests/utils/test_github.py"
+     "tests/utils/test_m3u.py"
+     "tests/utils/test_metadata.py"
+     "tests/utils/test_search.py"
+@@ -73,7 +75,6 @@ in python.pkgs.buildPythonApplication rec {
+ 
+   disabledTests = [
+     # require networking
+-    "test_album_from_url"
+     "test_convert"
+     "test_download_ffmpeg"
+     "test_download_song"

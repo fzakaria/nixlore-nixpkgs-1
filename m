@@ -1,8 +1,8 @@
 From: "korrat" <korrat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: TOML format generation double escapes
-Date: Tue, 14 Nov 2023 17:46:42 +0000
-Message-ID: <267491.closed.1699984002@nixpkgs.nixlore.dev>
+Date: Tue, 14 Nov 2023 17:47:06 +0000
+Message-ID: <267491.closed.1699984026@nixpkgs.nixlore.dev>
 In-Reply-To: <267491@nixpkgs.nixlore.dev>
 References: <267491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.

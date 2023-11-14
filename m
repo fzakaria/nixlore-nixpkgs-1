@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freecad: 0.21.1 -> 0.21.2
-Date: Tue, 14 Nov 2023 09:03:05 +0000
-Message-ID: <267403.patch.b378bf6a8b40@nixpkgs.nixlore.dev>
-In-Reply-To: <267403@nixpkgs.nixlore.dev>
-References: <267403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.towncrier: 23.6.0 -> 23.11.0
+Date: Tue, 14 Nov 2023 09:09:31 +0000
+Message-ID: <267397.rc1392237084@nixpkgs.nixlore.dev>
+In-Reply-To: <267397.patch.85f67350b174@nixpkgs.nixlore.dev>
+References: <267397@nixpkgs.nixlore.dev> <267397.patch.85f67350b174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267403/commits/b378bf6a8b40f44f59ce11b0395a807f3d5e7bb4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267397#discussion_r1392237084
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/freecad/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/towncrier/default.nix b/pkgs/development/python-modules/towncrier/default.nix
+> @@ -1,38 +1,52 @@
+> [...]
+> +
+>    propagatedBuildInputs = [
+>      click
+>      click-default-group
+>      incremental
+>      jinja2
+> -    toml
+>      setuptools
 
-diff --git a/pkgs/applications/graphics/freecad/default.nix b/pkgs/applications/graphics/freecad/default.nix
-index 857365cd66d5..1ef114c9c496 100644
---- a/pkgs/applications/graphics/freecad/default.nix
-+++ b/pkgs/applications/graphics/freecad/default.nix
-@@ -51,13 +51,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "freecad";
--  version = "0.21.1";
-+  version = "0.21.2";
- 
-   src = fetchFromGitHub {
-     owner = "FreeCAD";
-     repo = "FreeCAD";
-     rev = finalAttrs.version;
--    hash = "sha256-rwt81Z+Bp8uZlR4iuGQEDKBu/Dr9Rqg7d9SsCdofTUU=";
-+    hash = "sha256-OX4s9rbGsAhH7tLJkUJYyq2A2vCdkq/73iqYo9adogs=";
-   };
- 
-   nativeBuildInputs = [
+We don't need `setuptools` and `click-default-group` either, do we?
+https://github.com/twisted/towncrier/blob/503b499a1ddb13d6c526e5d5511767e53d809e68/pyproject.toml#L31-L37

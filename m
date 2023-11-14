@@ -1,15 +1,31 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: zstd
+Subject: [PATCH 1/2] ucx: use 'config.rocmSupport'
 Date: Tue, 14 Nov 2023 14:46:12 +0000
-Message-ID: <267458.c1810365147@nixpkgs.nixlore.dev>
-In-Reply-To: <267458@nixpkgs.nixlore.dev>
-References: <267458@nixpkgs.nixlore.dev>
+Message-ID: <267464.patch.242544ca1716@nixpkgs.nixlore.dev>
+In-Reply-To: <267464@nixpkgs.nixlore.dev>
+References: <267464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267458#issuecomment-1810365147
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267464/commits/242544ca1716350725294bbb347d3bd039d1a0e8
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please fix the PR title.
+---
+ pkgs/development/libraries/ucx/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/ucx/default.nix b/pkgs/development/libraries/ucx/default.nix
+index 4c2855185b0c..627cac56bb73 100644
+--- a/pkgs/development/libraries/ucx/default.nix
++++ b/pkgs/development/libraries/ucx/default.nix
+@@ -3,7 +3,7 @@
+ , config
+ , enableCuda ? config.cudaSupport
+ , cudatoolkit
+-, enableRocm ? false
++, enableRocm ? config.rocmSupport
+ , rocmPackages
+ }:
+ 

@@ -1,53 +1,67 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Anna Lee" <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xbps: 0.59.1 -> 0.59.2; fix build
-Date: Tue, 14 Nov 2023 06:56:32 +0000
-Message-ID: <267383@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xbps: 0.59.1 -> 0.59.2; fix build
+Date: Tue, 14 Nov 2023 06:56:33 +0000
+Message-ID: <267383.patch.8da26616fd2d@nixpkgs.nixlore.dev>
+In-Reply-To: <267383@nixpkgs.nixlore.dev>
+References: <267383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267383/commits/8da26616fd2d83d6359e3f3e9917fd578b3007de
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-treat all warnings as warnings to prevent compile failure due to openssl depereciated api other cpp warnings which broke the [build](https://hydra.nixos.org/log/jqs2gwq2sfmg6g26n2dwi1ixvrjl21mb-xbps-0.59.1.drv)
+treat all warnings as warnings to prevent compile failure due to openssl
+depereciated api
+
 changelog: https://github.com/void-linux/xbps/releases/tag/0.59.2
-https://github.com/void-linux/xbps/compare/0.59.1...0.59.2
-
-ZHF:  #265948
-https://hydra.nixos.org/build/239089674
-
-Result of `nixpkgs-review pr 267383` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- xbps
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267383
-base-commit: 01449869edf361edf8d2e406a4990b46ba603622
+ pkgs/tools/package-management/xbps/default.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/tools/package-management/xbps/default.nix b/pkgs/tools/package-management/xbps/default.nix
+index c948c66b47f1..07aa1a7accc1 100644
+--- a/pkgs/tools/package-management/xbps/default.nix
++++ b/pkgs/tools/package-management/xbps/default.nix
+@@ -1,14 +1,14 @@
+-{ lib, stdenv, fetchFromGitHub, fetchpatch, pkg-config, which, zlib, openssl, libarchive }:
++{ lib, stdenv, fetchFromGitHub, pkg-config, which, zlib, openssl, libarchive }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "xbps";
+-  version = "0.59.1";
++  version = "0.59.2";
+ 
+   src = fetchFromGitHub {
+     owner = "void-linux";
+     repo = "xbps";
+     rev = version;
+-    sha256 = "0pab3xf97y4wqlyrb92zxd3cfsrbnlx6pssbw4brgwcxccw9jrhy";
++    hash = "sha256-3+LzFLDZ1zfRPBETMlpEn66zsfHRHQLlgeZPdMtmA14=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config which ];
+@@ -17,16 +17,17 @@ stdenv.mkDerivation rec {
+ 
+   patches = [
+     ./cert-paths.patch
+-    # fix openssl 3
+-    (fetchpatch {
+-      url = "https://github.com/void-linux/xbps/commit/db1766986c4389eb7e17c0e0076971b711617ef9.patch";
+-      hash = "sha256-CmyZdsHStPsELdEgeJBWIbXIuVeBhv7VYb2uGYxzUWQ=";
+-    })
+   ];
+ 
+   env.NIX_CFLAGS_COMPILE = "-Wno-error=unused-result -Wno-error=deprecated-declarations";
+ 
+   postPatch = ''
++    # _BSD_SOURCE causes cpp warning
++    # https://github.com/void-linux/xbps/issues/576
++    substituteInPlace bin/xbps-fbulk/main.c lib/util.c lib/external/dewey.c lib/external/fexec.c \
++      --replace 'define _BSD_SOURCE' 'define _DEFAULT_SOURCE' \
++      --replace '# define _BSD_SOURCE' '#define _DEFAULT_SOURCE'
++
+     # fix unprefixed ranlib (needed on cross)
+     substituteInPlace lib/Makefile \
+       --replace 'SILENT}ranlib ' 'SILENT}$(RANLIB) '

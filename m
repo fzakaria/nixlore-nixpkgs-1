@@ -1,103 +1,83 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] python311Packages.tuf: init at 3.1.0
-Date: Tue, 14 Nov 2023 04:23:08 +0000
-Message-ID: <267356.patch.3a0259d1af7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] python311Packages.sigstore-rekor-types: init 0.0.11
+Date: Tue, 14 Nov 2023 04:23:09 +0000
+Message-ID: <267356.patch.27ef46821068@nixpkgs.nixlore.dev>
 In-Reply-To: <267356@nixpkgs.nixlore.dev>
 References: <267356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267356/commits/3a0259d1af7d40d2aea348b1ed45f02deb8782b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267356/commits/27ef46821068e80b600cb8e4962346ac6e639578
 X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python reference implementation of The Update Framework (TUF)
+Python models for Rekor's API types
 
-https://github.com/theupdateframework/python-tuf
+https://github.com/trailofbits/sigstore-rekor-types
 ---
- .../python-modules/tuf/default.nix            | 61 +++++++++++++++++++
+ .../sigstore-rekor-types/default.nix          | 41 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 63 insertions(+)
- create mode 100644 pkgs/development/python-modules/tuf/default.nix
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sigstore-rekor-types/default.nix
 
-diff --git a/pkgs/development/python-modules/tuf/default.nix b/pkgs/development/python-modules/tuf/default.nix
+diff --git a/pkgs/development/python-modules/sigstore-rekor-types/default.nix b/pkgs/development/python-modules/sigstore-rekor-types/default.nix
 new file mode 100644
-index 000000000000..b6965a7f42e2
+index 000000000000..a58595ed19a9
 --- /dev/null
-+++ b/pkgs/development/python-modules/tuf/default.nix
-@@ -0,0 +1,61 @@
++++ b/pkgs/development/python-modules/sigstore-rekor-types/default.nix
+@@ -0,0 +1,41 @@
 +{ lib
-+, buildPythonPackage
-+, ed25519
-+, fetchFromGitHub
-+, hatchling
-+, pytestCheckHook
 +, pythonOlder
-+, requests
-+, securesystemslib
++, pydantic
++, flit-core
++, fetchFromGitHub
++, buildPythonPackage
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "tuf";
-+  version = "3.1.0";
++  pname = "sigstore-rekor-types";
++  version = "0.0.11";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.8";
 +
 +  src = fetchFromGitHub {
-+    owner = "theupdateframework";
-+    repo = "python-tuf";
++    owner = "trailofbits";
++    repo = "sigstore-rekor-types";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-IGF/8RdX7Oxl6gdqPGN1w/6q4zaei+MnYXBZepB4KUA=";
++    hash = "sha256-oOFdRiDp9USc3A+aaPExprEO2i/RERNahiyi2kVpkns=";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace "hatchling==" "hatchling>="
-+  '';
-+
 +  nativeBuildInputs = [
-+    hatchling
++    flit-core
 +  ];
 +
 +  propagatedBuildInputs = [
-+    requests
-+    securesystemslib
-+  ] ++ securesystemslib.optional-dependencies.pynacl
-+  ++ securesystemslib.optional-dependencies.crypto;
++    pydantic
++  ] ++ pydantic.optional-dependencies.email;
 +
-+  nativeCheckInputs = [
-+    ed25519
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "tuf"
-+  ];
-+
-+  preCheck = ''
-+    cd tests
-+  '';
++  # Module has no tests
++  doCheck = false;
 +
 +  meta = with lib; {
-+    description = "Python reference implementation of The Update Framework (TUF)";
-+    homepage = "https://github.com/theupdateframework/python-tuf";
-+    changelog = "https://github.com/theupdateframework/python-tuf/blob/v${version}/docs/CHANGELOG.md";
-+    license = with licenses; [ asl20 mit ];
++    description = "Python models for Rekor's API types";
++    homepage = "https://github.com/trailofbits/sigstore-rekor-types";
++    changelog = "https://github.com/trailofbits/sigstore-rekor-types/releases/tag/v${version}";
++    license = licenses.asl20;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d77247bb54ef..be9abf636e02 100644
+index be9abf636e02..17c68f99d57b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14349,6 +14349,8 @@ self: super: with self; {
+@@ -12931,6 +12931,8 @@ self: super: with self; {
  
-   tubes = callPackage ../development/python-modules/tubes { };
+   sigrok = callPackage ../development/python-modules/sigrok { };
  
-+  tuf = callPackage ../development/python-modules/tuf { };
++  sigstore-rekor-types = callPackage ../development/python-modules/sigstore-rekor-types { };
 +
-   tunigo = callPackage ../development/python-modules/tunigo { };
+   sigtools = callPackage ../development/python-modules/sigtools { };
  
-   tubeup = callPackage ../development/python-modules/tubeup { };
+   simanneal = callPackage ../development/python-modules/simanneal { };

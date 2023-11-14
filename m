@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "kbdharun" <kbdharun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samba: 4.19.1 -> 4.19.2
-Date: Tue, 14 Nov 2023 13:11:21 +0000
-Message-ID: <265816.merged.1699967481@nixpkgs.nixlore.dev>
-In-Reply-To: <265816@nixpkgs.nixlore.dev>
-References: <265816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tlrc: init at 1.7.1
+Date: Tue, 14 Nov 2023 14:04:33 +0000
+Message-ID: <265908.r1729807398@nixpkgs.nixlore.dev>
+In-Reply-To: <265908@nixpkgs.nixlore.dev>
+References: <265908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265816
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265908#pullrequestreview-1729807398
+X-GitHub-Login: kbdharun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e9a2ff801356c4afbe86ddfcb6336633aafbec8.
+Approved.
+
+Reviewed-by: kbdharun <kbdharun@users.noreply.github.com>

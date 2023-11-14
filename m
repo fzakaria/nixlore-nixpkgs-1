@@ -1,15 +1,29 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Jackaed" <Jackaed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] suitesparse: fix build on x86_64-darwin
-Date: Tue, 14 Nov 2023 15:18:14 +0000
-Message-ID: <267214.merged.1699975094@nixpkgs.nixlore.dev>
-In-Reply-To: <267214@nixpkgs.nixlore.dev>
-References: <267214@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_rustpython_0.2.0_=E2=86=92_0.3.0?=
+Date: Tue, 14 Nov 2023 15:19:35 +0000
+Message-ID: <267469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267214
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267469
+X-GitHub-Login: Jackaed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 0523b2e6c2ea7730352fa32e8a921ec331569571.
+- Package name: rustpython
+- Latest released version: 0.3.0
+
+- Current version on the unstable channel: 0.2.0
+- Current version on the stable/release channel: 0.2.0
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@prusnak
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/267469

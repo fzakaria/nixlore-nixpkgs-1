@@ -1,21 +1,25 @@
-From: "dotemup" <dotemup@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wsjtx: unvendor hamlib
-Date: Mon, 13 Nov 2023 23:47:06 +0000
-Message-ID: <266355.c1809312502@nixpkgs.nixlore.dev>
-In-Reply-To: <266355@nixpkgs.nixlore.dev>
-References: <266355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/postgresql: deprecate ensurePermissions, fix ensureUsers for postgresql15
+Date: Tue, 14 Nov 2023 00:01:48 +0000
+Message-ID: <266270.rc1391828344@nixpkgs.nixlore.dev>
+In-Reply-To: <266270.rc1391676352@nixpkgs.nixlore.dev>
+References: <266270@nixpkgs.nixlore.dev> <266270.rc1391676352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266355#issuecomment-1809312502
-X-GitHub-Login: dotemup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266270#discussion_r1391828344
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't know what fetchgit is.... I just use plain ol' git.... 
+> diff --git a/nixos/modules/services/misc/sourcehut/service.nix b/nixos/modules/services/misc/sourcehut/service.nix
+> @@ -162,7 +162,7 @@ in
+>      postgresql = {
+>        database = mkOption {
+>          type = types.str;
+> -        default = "${srv}.sr.ht";
+> +        default = srvsrht;
 
-It's a nix specific thing, no worries :)
+Making this a map is a possibility. But we'd also run a high risk of just perpetuating the failure that `ensure*` is, if we start designing new DSL without proper thought going into its design.
 
-> fetchgit can also take a git hash, see e.g. hydra_unstable.
-
-Thanks @Mindavi I'll try that in my hacked branch.
+Maybe better to fix this for now by `ensureDBOwnership = false;` and setting the owner ourselves in `preStart` or whatnot.

@@ -1,66 +1,44 @@
-From: "shadyalfred" <shadyalfred@users.noreply.github.com>
+From: "traxys" <traxys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bumblebee not working
-Date: Tue, 14 Nov 2023 22:42:41 +0000
-Message-ID: <267540.c1811508753@nixpkgs.nixlore.dev>
-In-Reply-To: <267540@nixpkgs.nixlore.dev>
-References: <267540@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fit-trackee: pin flask-sqlalchemy to 3.0.5
+Date: Tue, 14 Nov 2023 22:44:03 +0000
+Message-ID: <267545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267540#issuecomment-1811508753
-X-GitHub-Login: shadyalfred
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267545
+X-GitHub-Login: traxys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’ve ran `sudo mount /nix/store -o remount,rw` and changed `xorg.conf.nvidia` into
-```conf
-Section "ServerLayout"
-    Identifier  "Layout0"
-    Option      "AutoAddDevices" "false"
-    Option      "AutoAddGPU" "false"
-EndSection
+FitTrackee currently requires SQLAlchemy 1.4.49 (upstream has plans to upgrade). The commit `e3c822682230` updated flask-sqlalchemy to 3.1.1, and that version dropped support for pre 2.0 SQLAlchemy.
 
-Section "Screen"
-    Identifier "Default Screen"
-    Device "DiscreteNvidia"
-EndSection
+As such we pin the flask-sqlalchemy dependency to the last version supporting the required SQLAlchemy version.
 
-Section "Device"
-    Identifier  "DiscreteNvidia"
-    Driver      "nvidia"
-    VendorName  "NVIDIA Corporation"
+## Description of changes
 
-#   If the X server does not automatically detect your VGA device,
-#   you can manually set it here.
-#   To get the BusID prop, run `lspci | egrep 'VGA|3D'` and input the data
-#   as you see in the commented example.
-#   This Setting may be needed in some platforms with more than one
-#   nvidia card, which may confuse the proprietary driver (e.g.,
-#   trying to take ownership of the wrong device). Also needed on Ubuntu 13.04.
-    BusID "PCI:01:00:0"
+## Things done
 
-#   Setting ProbeAllGpus to false prevents the new proprietary driver
-#   instance spawned to try to control the integrated graphics card,
-#   which is already being managed outside bumblebee.
-#   This option doesn't hurt and it is required on platforms running
-#   more than one nvidia graphics card with the proprietary driver.
-#   (E.g. Macbook Pro pre-2010 with nVidia 9400M + 9600M GT).
-#   If this option is not set, the new Xorg may blacken the screen and
-#   render it unusable (unless you have some way to run killall Xorg).
-    Option "ProbeAllGpus" "false"
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-    Option "NoLogo" "true"
-
-# Disable display device
-Option "UseEDID" "false"
-Option "UseDisplayDevice" "none"
-
-EndSection
-```
-as described in the comment I’ve linked to, then restarted my pc. It didn’t solve anything, same error message
-```console
-optirun glxgears
-[  612.660668] [ERROR]Cannot access secondary GPU - error: [XORG] (EE) Failed to load module "mouse" (module does not exist, 0)
-
-[  612.660697] [ERROR]Aborting because fallback start is disabled.
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267545
+base-commit: 3298a053090d4bc6a7315588f786b6c96114970f

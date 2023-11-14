@@ -1,87 +1,30 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant: update disabled tests
-Date: Tue, 14 Nov 2023 14:57:48 +0000
-Message-ID: <267465.patch.d653ad690280@nixpkgs.nixlore.dev>
-In-Reply-To: <267465@nixpkgs.nixlore.dev>
-References: <267465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openai-triton-llvm: fix aarch64 and cross-compilation
+Date: Tue, 14 Nov 2023 15:02:15 +0000
+Message-ID: <267209.rc1392738187@nixpkgs.nixlore.dev>
+In-Reply-To: <267209.rc1391241177@nixpkgs.nixlore.dev>
+References: <267209@nixpkgs.nixlore.dev> <267209.rc1391241177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267465/commits/d653ad6902808836643b957c70d46c8f72eb6375
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267209#discussion_r1392738187
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test on sma has been failing since the 2023.10.0 release.
+> diff --git a/pkgs/by-name/op/openai-triton-llvm/package.nix b/pkgs/by-name/op/openai-triton-llvm/package.nix
+> @@ -69,57 +93,83 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    (lib.cmakeBool "SPHINX_OUTPUT_MAN" buildMan)
+> +    (lib.cmakeBool "SPHINX_WARNINGS_AS_ERRORS" false)
+> +    (lib.cmakeBool "LLVM_INCLUDE_TESTS" buildTests)
+> +    (lib.cmakeBool "MLIR_INCLUDE_TESTS" buildTests)
+> +    (lib.cmakeBool "LLVM_BUILD_TESTS" buildTests)
+> +  ] ++ lib.optionals (!isNative) (let
+> +    nativeToolchainFlags = let
+> +      nativeCC = pkgsBuildBuild.targetPackages.stdenv.cc;
 
-The telegram_bot tests have had a failing dependency since we updated
-urllib3>=2.0 and it's too much of a hassle to override this dependency.
----
- pkgs/servers/home-assistant/default.nix | 29 -------------------------
- pkgs/servers/home-assistant/tests.nix   |  6 +++++
- 2 files changed, 6 insertions(+), 29 deletions(-)
-
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 08d005313915..119c9af546f2 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -279,35 +279,6 @@ let
-         };
-       });
- 
--      python-telegram-bot = super.python-telegram-bot.overridePythonAttrs (oldAttrs: rec {
--        version = "13.15";
--        src = fetchFromGitHub {
--          owner = "python-telegram-bot";
--          repo = "python-telegram-bot";
--          rev = "v${version}";
--          hash = "sha256-EViSjr/nnuJIDTwV8j/O50hJkWV3M5aTNnWyzrinoyg=";
--        };
--        propagatedBuildInputs = [
--          self.apscheduler
--          self.cachetools
--          self.certifi
--          self.cryptography
--          self.decorator
--          self.future
--          self.tornado
--          self.urllib3
--        ];
--        setupPyGlobalFlags = [ "--with-upstream-urllib3" ];
--        postPatch = ''
--          rm -r telegram/vendor
--          substituteInPlace requirements.txt \
--            --replace "APScheduler==3.6.3" "APScheduler" \
--            --replace "cachetools==4.2.2" "cachetools" \
--            --replace "tornado==6.1" "tornado"
--        '';
--        doCheck = false;
--      });
--
-       # Pinned due to API changes ~1.0
-       vultr = super.vultr.overridePythonAttrs (oldAttrs: rec {
-         version = "0.1.2";
-diff --git a/pkgs/servers/home-assistant/tests.nix b/pkgs/servers/home-assistant/tests.nix
-index e4561cdcc3ed..63cd9558a69d 100644
---- a/pkgs/servers/home-assistant/tests.nix
-+++ b/pkgs/servers/home-assistant/tests.nix
-@@ -49,6 +49,10 @@ let
-       # tries to retrieve file from github
-       "test_non_text_stdout_capture"
-     ];
-+    sma = [
-+      # missing operating_status attribute in entity
-+      "test_sensor_entities"
-+    ];
-     vesync = [
-       # homeassistant.components.vesync:config_validation.py:863 The 'vesync' option has been removed, please remove it from your configuration
-       "test_async_get_config_entry_diagnostics__single_humidifier"
-@@ -128,6 +132,8 @@ in lib.listToAttrs (map (component: lib.nameValuePair component (
- 
-     meta = old.meta // {
-       broken = lib.elem component [
-+        # pinned version incompatible with urllib3>=2.0
-+        "telegram_bot"
-       ];
-       # upstream only tests on Linux, so do we.
-       platforms = lib.platforms.linux;
+I somehow managed to not even look at the code this comment is on.
+Okay, I think I understand why you asked this now.
+The last comment still stands, and AFAIK this (``pkgsBuildBuild.targetPackages``) should be correct usage.
+I wonder if it might be a legacy thing, shouldn't ``pkgsBuildTarget`` work just as well?

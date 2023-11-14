@@ -1,40 +1,85 @@
-From: "ifurther" <ifurther@users.noreply.github.com>
+From: "ifurther" <55025025+ifurther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] p3x-onenote: 2023.4.117 -> 2023.10.243 and change the name to pname
-Date: Tue, 14 Nov 2023 16:27:50 +0000
-Message-ID: <267480@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] p3x-onenote: 2023.4.117 -> 2023.10.243 and change the name to pname
+Date: Tue, 14 Nov 2023 16:27:51 +0000
+Message-ID: <267480.patch.fe3adb343a8d@nixpkgs.nixlore.dev>
+In-Reply-To: <267480@nixpkgs.nixlore.dev>
+References: <267480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267480/commits/fe3adb343a8d4210b56687747c7c429a9ababae5
 X-GitHub-Login: ifurther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267480
-base-commit: c2892b3fc93bd5cce8f72d2aa97287a870fa05d2
+ .../office/p3x-onenote/default.nix            | 35 +++++++++++--------
+ 1 file changed, 20 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/applications/office/p3x-onenote/default.nix b/pkgs/applications/office/p3x-onenote/default.nix
+index 29e4f90a957f..72bf0c596f2f 100644
+--- a/pkgs/applications/office/p3x-onenote/default.nix
++++ b/pkgs/applications/office/p3x-onenote/default.nix
+@@ -1,8 +1,8 @@
+-{ lib, stdenv, appimageTools, desktop-file-utils, fetchurl }:
++{ lib, stdenv, appimageTools, desktop-file-utils, fetchurl, imagemagick}:
+ 
+ let
+-  version = "2023.4.117";
+-  name = "p3x-onenote-${version}";
++  pname = "p3x-onenote";
++  version = "2023.10.243";
+ 
+   plat = {
+     aarch64-linux = "-arm64";
+@@ -11,9 +11,9 @@ let
+   }.${stdenv.hostPlatform.system};
+ 
+   sha256 = {
+-    aarch64-linux = "0plpwymm1bgzbzwk2689lw1fadxdwxzzn5dmayk1ayxz1k3pj9wi";
++    aarch64-linux = "sha256-ojd9r6Ax57pEoB7wnhgbCZT5ejRk0nvVDR8sNj36Yjs=";
+     armv7l-linux = "1pvr8f1ccl4nyfmshn3v3jfaa5x519rsy57g4pdapffj10vpbkb8";
+-    x86_64-linux = "sha256-hr/mPOrliP8Dej3DVE2+wYkb1J789WCkkY3xe9EcM44=";
++    x86_64-linux = "sha256-xoBBq+JRUhVfnGJQDolQiZ6YrJpr87Y2EtLo3Lm5CzI=";
+   }.${stdenv.hostPlatform.system};
+ 
+   src = fetchurl {
+@@ -22,23 +22,28 @@ let
+   };
+ 
+   appimageContents = appimageTools.extractType2 {
+-    inherit name src;
++    inherit pname version src;
+   };
+ in
+ appimageTools.wrapType2 rec {
+-  inherit name src;
++  inherit pname version src;
+ 
+   extraInstallCommands = ''
+-    mkdir -p $out/share/pixmaps $out/share/licenses/p3x-onenote
+-    cp ${appimageContents}/p3x-onenote.png $out/share/pixmaps/
+-    cp ${appimageContents}/p3x-onenote.desktop $out
+-    cp ${appimageContents}/LICENSE.electron.txt $out/share/licenses/p3x-onenote/LICENSE
+-    mv $out/bin/${name} $out/bin/p3x-onenote
++    mkdir -p $out/share/pixmaps $out/share/licenses/${pname}
++    cp ${appimageContents}/${pname}.png $out/share/pixmaps/
++    cp ${appimageContents}/LICENSE.electron.txt $out/share/licenses/${pname}/LICENSE
++    mv $out/bin/${pname}-${version} $out/bin/${pname}
++
++    for size in 16 32 48 64 72 96 128 192 256 512 1024; do
++      mkdir -p $out/share/icons/hicolor/"$size"x"$size"/apps
++      ${imagemagick}/bin/convert -resize "$size"x"$size" ${appimageContents}/p3x-onenote.png $out/share/icons/hicolor/"$size"x"$size"/apps/${pname}.png
++    done
+ 
+     ${desktop-file-utils}/bin/desktop-file-install --dir $out/share/applications \
+-      --set-key Exec --set-value $out/bin/p3x-onenote \
+-      --set-key Comment --set-value "P3X OneNote Linux" \
+-      --delete-original $out/p3x-onenote.desktop
++      --set-key Exec --set-value $out/bin/${pname} \
++      --set-key Icon --set-value p3x-onenote \
++      --set-key Comment --set-value "${meta.description}" \
++       ${appimageContents}/p3x-onenote.desktop
+   '';
+ 
+   meta = with lib; {

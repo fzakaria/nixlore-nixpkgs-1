@@ -1,62 +1,44 @@
-From: "fundon" <fundon@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: apple-source-releases/Libsystem on macOS
-Date: Tue, 14 Nov 2023 18:51:25 +0000
-Message-ID: <267510@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] blender: 3.6.5 -> 4.0.1
+Date: Tue, 14 Nov 2023 18:54:02 +0000
+Message-ID: <267511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267510
-X-GitHub-Login: fundon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267511
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
+As noted in comment, Blender is now using private libdecor APIs not in the headers, so need to patch to build against it. I think it probably works when Blender does dynamic loading at runtime since it uses the fn defs it defines in that case, but we don’t want to do that, it seems (as we already set `-DWITH_GHOST_WAYLAND_DYNLOAD=OFF`).
 
-1. `curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install`
-2. `nix build .\#darwinConfigurations.r2d2.system --show-trace`
+## Things done
 
-### Build log
-```
-warning: The interpretation of store paths arguments ending in `.drv` recently changed. If this command is now failing try again with '/nix/store/wivpd84dpjghm0zfg2dj96wgjnxyb2ka-source.drv^*'
+Tested pkg tests, basic UI functionality, CUDA build and OptiX render.
 
-trying https://github.com/darlinghq/darling/archive/d2cc5fa748003aaa70ad4180fff0a9a85dc65e9b.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-^M100 2065k    0 2065k    0     0  1576k      0 --:--:--  0:00:01 --:--:-- 1576k^M100 9936k    0 9936k    0     0  4305k      0 --:--:--  0:00:02 --:--:-- 7878k^M100 12.5M    0 12.5M    0     0  4788k      0 --:--:--  0:00:02 --:--:-- 7836k
-unpacking source archive /private/tmp/nix-build-source.drv-0/d2cc5fa748003aaa70ad4180fff0a9a85dc65e9b.tar.gz
-mv: inter-device move failed: '/private/tmp/nix-build-source.drv-0/unpack/darling-d2cc5fa748003aaa70ad4180fff0a9a85dc65e9b/src/opendirectory' to '/nix/store/a18g6gvfs8xbw33a9hq9nh3g3sl8r83p-source/src/opendirectory'; unable to remove target: Directory not empty
-```
-### Additional context
-
-1. We can not set `NIX_INSTALLER_CASE_SENSITIVE=true` for  [nix-installer](https://github.com/DeterminateSystems/nix-installer), because it currently does not parse it.
-2. `/nix`'s file system type is `apfs` and it is not `Case-sensitive`;
-```
-Volume Name:               Nix Store
-Mounted:                   Yes
-Mount Point:               /nix
-File System Personality:   APFS
-Type (Bundle):             apfs
-Name (User Visible):       APFS
-```
-https://github.com/NixOS/nixpkgs/assets/27926/69cd1efd-51c3-48ed-8e0e-e078f229e754
-
-### Notify maintainers
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-darwin"`
- - host os: `Darwin 23.1.0, macOS 14.1.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.18.1`
- - nixpkgs: `/Users/fundon/.nix-defexpr/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/267510
+GitHub: https://github.com/NixOS/nixpkgs/pull/267511
+base-commit: 64782b0571238f00df529af417da354ab157c9be

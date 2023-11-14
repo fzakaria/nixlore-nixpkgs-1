@@ -1,27 +1,42 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "paveloom" <paveloom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_libsForQt5:_fix_using_`pkgsCross.aarch64-multip?= =?utf-8?q?latform.pkgsBuildTarge=E2=80=A6?=
-Date: Tue, 14 Nov 2023 18:40:16 +0000
-Message-ID: <267323.rc1393075611@nixpkgs.nixlore.dev>
-In-Reply-To: <267323.rc1393073243@nixpkgs.nixlore.dev>
-References: <267323@nixpkgs.nixlore.dev> <267323.rc1393073243@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] build-fhs-userenv-bubblewrap: Bind symlinks as symlinks in `/etc`
+Date: Tue, 14 Nov 2023 18:41:41 +0000
+Message-ID: <267504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267323#discussion_r1393075611
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267504
+X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/qt5-packages.nix b/pkgs/top-level/qt5-packages.nix
-> @@ -10,11 +10,15 @@
-> [...]
->  
->  let
->    pkgs = __splicedPackages;
-> -  qt5 = __splicedPackages.qt5;
-> +  # qt5 set should not be pre-spliced to prevent spliced packages being a part of an unspliced set
-> +  # 'pkgsCross.aarch64-multiplatform.pkgsBuildTarget.targetPackages.libsForQt5.qtbase' should not have a `__spliced` but if qt5 is pre-spliced then it will have one.
-> +  # pkgsBuildHost == pkgs
-> +  qt5 = pkgsBuildHost.qt5;
+## Description of changes
 
-https://github.com/NixOS/nixpkgs/pull/267503
+Bind symbolic links in `/etc` via `--symlink`, too, as done below. This is a small extension to https://github.com/NixOS/nixpkgs/pull/183874. Fixes https://github.com/NixOS/nixpkgs/issues/224410.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/267504
+base-commit: e1cb1dc257d2f6760d302ebaf1de8d1054a6785c

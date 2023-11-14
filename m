@@ -1,39 +1,65 @@
-From: "camelpunch" <camelpunch@users.noreply.github.com>
+From: "Andrew Bruce" <me@andrewbruce.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] s3proxy: init
-Date: Tue, 14 Nov 2023 10:27:52 +0000
-Message-ID: <267421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] s3proxy: init
+Date: Tue, 14 Nov 2023 10:27:53 +0000
+Message-ID: <267421.patch.6add9650436e@nixpkgs.nixlore.dev>
+In-Reply-To: <267421@nixpkgs.nixlore.dev>
+References: <267421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267421/commits/6add9650436e4976300c2a57ce5c290b798b18e6
 X-GitHub-Login: camelpunch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-S3Proxy allows you to access various storage backends using the AWS S3 API. It's very useful for nix users who want to use non-S3-compatible blobstores as a binary cache.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267421
-base-commit: 0d85d9037999364788d0ea8e89354b59f0957d88
+ pkgs/by-name/s3/s3proxy/package.nix | 40 +++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/s3/s3proxy/package.nix
+
+diff --git a/pkgs/by-name/s3/s3proxy/package.nix b/pkgs/by-name/s3/s3proxy/package.nix
+new file mode 100644
+index 000000000000..91f39747774b
+--- /dev/null
++++ b/pkgs/by-name/s3/s3proxy/package.nix
+@@ -0,0 +1,40 @@
++{ lib
++, fetchFromGitHub
++, jre
++, makeWrapper
++, maven
++}:
++
++let
++  pname = "s3proxy";
++  version = "2.1.0";
++in
++maven.buildMavenPackage {
++  inherit pname version;
++  mvnHash = "sha256-85mE/pZ0DXkzOKvTAqBXGatAt8gc4VPRCxmEyIlyVGI=";
++
++  src = fetchFromGitHub {
++    owner = "gaul";
++    repo = pname;
++    rev = "s3proxy-${version}";
++    hash = "sha256-GhZPvo8wlXInHwg8rSmpwMMkZVw5SMpnZyKqFUYLbrE=";
++  };
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  installPhase = ''
++    install -D --mode=644 --target-directory=$out/share/s3proxy target/s3proxy-${version}-jar-with-dependencies.jar
++
++    makeWrapper ${jre}/bin/java $out/bin/s3proxy \
++      --add-flags "-jar $out/share/s3proxy/s3proxy-${version}-jar-with-dependencies.jar"
++  '';
++
++  meta = with lib; {
++    description = "Access other storage backends via the S3 API";
++    homepage = "https://github.com/gaul/s3proxy";
++    changelog = "https://github.com/gaul/s3proxy/releases/tag/s3proxy-${version}";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ camelpunch ];
++  };
++}
++

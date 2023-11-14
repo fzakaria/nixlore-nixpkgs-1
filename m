@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spicy-parser-generator: 1.8.1 -> 1.9.0
-Date: Tue, 14 Nov 2023 03:07:23 +0000
-Message-ID: <267345.patch.6276c26abf05@nixpkgs.nixlore.dev>
-In-Reply-To: <267345@nixpkgs.nixlore.dev>
-References: <267345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib: init ansi module
+Date: Tue, 14 Nov 2023 03:23:12 +0000
+Message-ID: <267189.rc1391940963@nixpkgs.nixlore.dev>
+In-Reply-To: <267189.patch.d7304f5d866e@nixpkgs.nixlore.dev>
+References: <267189@nixpkgs.nixlore.dev> <267189.patch.d7304f5d866e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267345/commits/6276c26abf05fd95776f633878d3cc001125c7b0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267189#discussion_r1391940963
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/parsing/spicy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/lib/ansi.nix b/lib/ansi.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +    magenta = 5;
+> +    cyan = 6;
+> +    white = 7;
+> +  };
+> +  color = {
+> +    fg = builtins.mapAttrs (name: value: "${esc}[3${toString value}m") colorCode;
+> +    bg = builtins.mapAttrs (name: value: "${esc}[4${toString value}m") colorCode;
+> +  };
 
-diff --git a/pkgs/development/tools/parsing/spicy/default.nix b/pkgs/development/tools/parsing/spicy/default.nix
-index bd7c8c4db0ae..4b6db0adb731 100644
---- a/pkgs/development/tools/parsing/spicy/default.nix
-+++ b/pkgs/development/tools/parsing/spicy/default.nix
-@@ -11,7 +11,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "spicy";
--  version = "1.8.1";
-+  version = "1.9.0";
- 
-   strictDeps = true;
- 
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
-     owner = "zeek";
-     repo = "spicy";
-     rev = "v${version}";
--    hash = "sha256-Cb+HYUObL3So3ZcG4Iy276rdO0TC9rholwEBIYA5BNU=";
-+    hash = "sha256-nVHm0JJsFXGnYlBBlcR5zBS46PZuALle3ik3GMTPYTQ=";
-     fetchSubmodules = true;
-   };
- 
+I think setting the background color is useless enough that we might not even want to have it, even just for completeness.

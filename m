@@ -1,48 +1,113 @@
-From: "RTUnreal" <RTUnreal@users.noreply.github.com>
+From: "RTUnreal" <unreal@rtinf.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] factorio: add dynamic game-password and login credentials loading
-Date: Tue, 14 Nov 2023 13:01:03 +0000
-Message-ID: <267445@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] factorio: add dynamic server-settings loading
+Date: Tue, 14 Nov 2023 13:01:04 +0000
+Message-ID: <267445.patch.20e9267cbb4b@nixpkgs.nixlore.dev>
+In-Reply-To: <267445@nixpkgs.nixlore.dev>
+References: <267445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267445/commits/20e9267cbb4b145906380b918c08c7904c31fc6f
 X-GitHub-Login: RTUnreal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds options for loading game-password and login credentials at startup of service.
-This is useful for people who publish their nixos configurations online.
-
-I have tested it in my own setup, but will not use login credentials.
-https://github.com/RTUnreal/nixconfig/commit/50e23ced2b38b36c52a757085406dca7cff425c7
-
-@Baughn @elitak @erictapen @priegger @lukegb @leifhelm
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267445
-base-commit: d3561c7dca8d0d46803107843dcdc15449f78f08
+ nixos/modules/services/games/factorio.nix | 39 +++++++++++++++++++----
+ 1 file changed, 32 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/modules/services/games/factorio.nix b/nixos/modules/services/games/factorio.nix
+index b349ffa2375f..dcbd50ef05ef 100644
+--- a/nixos/modules/services/games/factorio.nix
++++ b/nixos/modules/services/games/factorio.nix
+@@ -37,7 +37,8 @@ let
+     autosave_only_on_server = true;
+     non_blocking_saving = cfg.nonBlockingSaving;
+   } // cfg.extraSettings;
+-  serverSettingsFile = pkgs.writeText "server-settings.json" (builtins.toJSON (filterAttrsRecursive (n: v: v != null) serverSettings));
++  serverSettingsString = builtins.toJSON (filterAttrsRecursive (n: v: v != null) serverSettings);
++  serverSettingsFile = pkgs.writeText "server-settings.json";
+   serverAdminsFile = pkgs.writeText "server-adminlist.json" (builtins.toJSON cfg.admins);
+   modDir = pkgs.factorio-utils.mkModDirDrv cfg.mods cfg.mods-dat;
+ in
+@@ -115,6 +116,16 @@ in
+           customizations.
+         '';
+       };
++      extraSettingsFile = mkOption {
++        type = types.nullOr types.path;
++        default = null;
++        description = lib.mdDoc ''
++          File, which is dynamically applied to server-settings.json before
++          startup.
++
++          This option should be used for credentials.
++        '';
++      };
+       stateDirName = mkOption {
+         type = types.str;
+         default = "factorio";
+@@ -186,6 +197,8 @@ in
+         default = null;
+         description = lib.mdDoc ''
+           Your factorio.com login credentials. Required for games with visibility public.
++
++          This option is unsecure. Use extraSettingsFile instead.
+         '';
+       };
+       package = mkOption {
+@@ -202,6 +215,8 @@ in
+         default = null;
+         description = lib.mdDoc ''
+           Your factorio.com login credentials. Required for games with visibility public.
++
++          This option is unsecure. Use extraSettingsFile instead.
+         '';
+       };
+       token = mkOption {
+@@ -216,6 +231,8 @@ in
+         default = null;
+         description = lib.mdDoc ''
+           Game password.
++
++          This option is unsecure. Use extraSettingsFile instead.
+         '';
+       };
+       requireUserVerification = mkOption {
+@@ -251,14 +268,18 @@ in
+       wantedBy      = [ "multi-user.target" ];
+       after         = [ "network.target" ];
+ 
+-      preStart = toString [
+-        "test -e ${stateDir}/saves/${cfg.saveName}.zip"
+-        "||"
+-        "${cfg.package}/bin/factorio"
++      preStart =
++        toString [
++          "test -e ${stateDir}/saves/${cfg.saveName}.zip"
++          "||"
++          "${cfg.package}/bin/factorio"
+           "--config=${cfg.configFile}"
+           "--create=${mkSavePath cfg.saveName}"
+           (optionalString (cfg.mods != []) "--mod-directory=${modDir}")
+-      ];
++        ]
++        + (optionalString hasExtraSettings ("\necho ${lib.strings.escapeShellArgs serverSettingsString}"
++          + " \"$(cat ${cfg.extraSettingsFile})\" | ${lib.getExe pkgs.jq} -s add"
++          + " > ${stateDir}/server-settings.json"));
+ 
+       serviceConfig = {
+         Restart = "always";
+@@ -272,7 +293,11 @@ in
+           "--port=${toString cfg.port}"
+           "--bind=${cfg.bind}"
+           (optionalString (!cfg.loadLatestSave) "--start-server=${mkSavePath cfg.saveName}")
+-          "--server-settings=${serverSettingsFile}"
++          "--server-settings=${
++            if hasExtraSettings
++            then "${stateDir}/server-settings.json"
++            else serverSettingsFile
++          }"
+           (optionalString cfg.loadLatestSave "--start-server-load-latest")
+           (optionalString (cfg.mods != []) "--mod-directory=${modDir}")
+           (optionalString (cfg.admins != []) "--server-adminlist=${serverAdminsFile}")

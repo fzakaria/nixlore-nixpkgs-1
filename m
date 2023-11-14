@@ -1,17 +1,30 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "igo95862" <igo95862@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [Backport 23.05] zellij: 0.36.0 -> 0.39.0
-Date: Tue, 14 Nov 2023 11:07:22 +0000
-Message-ID: <267401.c1809999775@nixpkgs.nixlore.dev>
-In-Reply-To: <267401@nixpkgs.nixlore.dev>
-References: <267401@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_cfs-zen-tweaks_1.2.0_=E2=86=92_1.3.0?=
+Date: Tue, 14 Nov 2023 11:11:30 +0000
+Message-ID: <267429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267401#issuecomment-1809999775
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267429
+X-GitHub-Login: igo95862
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Shouldn't we be waiting for #267174 ?
+- Package name: cfs-zen-tweaks
+- Latest released version: 1.3.0
 
-If that PR is merged before this one, I'll gladly cherry-pick the commit to this PR as well!
+- Current version on the unstable channel:  1.2.0
+- Current version on the stable/release channel:  1.2.0
+
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@mkg20001
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/267429

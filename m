@@ -1,17 +1,27 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.writerside: init at 232.10165
-Date: Tue, 14 Nov 2023 19:23:18 +0000
-Message-ID: <265628.r1730590724@nixpkgs.nixlore.dev>
-In-Reply-To: <265628@nixpkgs.nixlore.dev>
-References: <265628@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_dorion:_5.0.1_=E2=86=92_6.7.1;_dorion:_build_fr?= =?utf-8?q?om_source?=
+Date: Tue, 14 Nov 2023 21:12:13 +0000
+Message-ID: <265771.rc1393296784@nixpkgs.nixlore.dev>
+In-Reply-To: <265771.rc1391078533@nixpkgs.nixlore.dev>
+References: <265771@nixpkgs.nixlore.dev> <265771.rc1391078533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265628#pullrequestreview-1730590724
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265771#discussion_r1393296784
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/do/dorion/package.nix b/pkgs/by-name/do/dorion/package.nix
+> @@ -1,65 +1,190 @@
+> [...]
+> +        tauri.conf.json
+> 
+> -    runHook postInstall
+> +
+> +        substituteInPlace src/util/helpers.rs \
+> +          --replace '"shelter.js"' '"browser.js"'
+> +
+> +        (cd $cargoDepsCopy/tauri-utils-* && patch -p3 <${./tauri-env-resource-dir.patch})
 
-Reviewed-by: liff <liff@users.noreply.github.com>
+Is this ready to merge?

@@ -1,42 +1,66 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] git-credential-manager: fix update script; 2.3.2 -> 2.4.1
-Date: Tue, 14 Nov 2023 01:03:06 +0000
-Message-ID: <267336@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] git-credential-manager: fix update script
+Date: Tue, 14 Nov 2023 01:03:07 +0000
+Message-ID: <267336.patch.703e27175c9a@nixpkgs.nixlore.dev>
+In-Reply-To: <267336@nixpkgs.nixlore.dev>
+References: <267336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267336/commits/703e27175c9a524ae7ac8dc1e0a765f1ec7239cd
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+copied the majority of the script from discordchatexporter-cli.
+current script fails with:
 
-fix update script, bump version
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+```
+at /nix/store/c7h4qb73ghvx2bgbm1dk6lyh7vnb8icc-nix-prefetch-0.4.1/lib/nix-prefetch/prelude.nix:3:46:
+...
+error: experimental Nix feature 'flakes' is disabled; use '--extra-experimental-features flakes' to override
+```
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267336
-base-commit: 5d6c73222280b7f69109dfa5c9572f4b74c3453c
+ .../git-credential-manager/update.sh          | 32 +++++++------------
+ 1 file changed, 12 insertions(+), 20 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-credential-manager/update.sh b/pkgs/applications/version-management/git-credential-manager/update.sh
+index e87352a36521..fc9ef4199678 100755
+--- a/pkgs/applications/version-management/git-credential-manager/update.sh
++++ b/pkgs/applications/version-management/git-credential-manager/update.sh
+@@ -1,23 +1,15 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p curl jq nix-prefetch nix coreutils gnused
+-
+-cd "$(dirname "$0")"
+-
+-set -euo pipefail
+-
+-latestVersion="$(curl -s "https://api.github.com/repos/git-ecosystem/git-credential-manager/releases?per_page=1" | jq -r ".[0].tag_name" | sed 's/^v//')"
+-currentVersion="$(nix-instantiate --eval -E "with import ../../../.. {}; git-credential-manager.version" | tr -d '"')"
+-
+-if [[ "$latestVersion" == "$currentVersion" ]]; then
+-    echo "up to date"
+-    exit 0
++#!nix-shell -I nixpkgs=./. -i bash -p curl jq common-updater-scripts
++set -eo pipefail
++cd "$(dirname "${BASH_SOURCE[0]}")"
++
++new_version="$(curl -s "https://api.github.com/repos/git-ecosystem/git-credential-manager/releases?per_page=1" | jq -r '.[0].name' | sed 's|^GCM ||')"
++old_version="$(sed -nE 's/\s*version = "(.*)".*/\1/p' ./default.nix)"
++if [[ "$new_version" == "$old_version" ]]; then
++  echo "Up to date"
++  exit 0
+ fi
+ 
+-echo "updating $currentVersion -> $latestVersion"
+-
+-sed -i -e "s/version = \"${currentVersion}\"/version = \"${latestVersion}\"/" default.nix
+-hash="$(nix-prefetch -f "$(pwd)/../../../.." git-credential-manager)"
+-sed -i -Ee "s/hash = \"sha256-[A-Za-z0-9/+=]{44}\"/hash = \"${hash}\"/" default.nix
+-
+-
+-$(nix-build ../../../.. -A git-credential-manager.fetch-deps --no-out-link)
++cd ../../../..
++update-source-version git-credential-manager "$new_version"
++$(nix-build -A git-credential-manager.fetch-deps --no-out-link)

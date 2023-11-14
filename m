@@ -1,93 +1,89 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] python311Packages.id: init at 1.1.0
-Date: Tue, 14 Nov 2023 04:23:05 +0000
-Message-ID: <267356.patch.6531239bbd1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] python311Packages.pyspx: init at 0.5.2
+Date: Tue, 14 Nov 2023 04:23:06 +0000
+Message-ID: <267356.patch.32b23d16d8b0@nixpkgs.nixlore.dev>
 In-Reply-To: <267356@nixpkgs.nixlore.dev>
 References: <267356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267356/commits/6531239bbd1d2a3f9ed4c7d1d870fa8d7f7ac719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267356/commits/32b23d16d8b0ee9aae479d67cb6adf6dfb12e726
 X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A tool for generating OIDC identities
+Python bindings for SPHINCS
 
-https://github.com/di/id
+https://github.com/sphincs/pyspx
 ---
- .../development/python-modules/id/default.nix | 51 +++++++++++++++++++
+ .../python-modules/pyspx/default.nix          | 47 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/id/default.nix
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyspx/default.nix
 
-diff --git a/pkgs/development/python-modules/id/default.nix b/pkgs/development/python-modules/id/default.nix
+diff --git a/pkgs/development/python-modules/pyspx/default.nix b/pkgs/development/python-modules/pyspx/default.nix
 new file mode 100644
-index 000000000000..c4b59268b4bc
+index 000000000000..b8e3cb49df6f
 --- /dev/null
-+++ b/pkgs/development/python-modules/id/default.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/development/python-modules/pyspx/default.nix
+@@ -0,0 +1,47 @@
 +{ lib
 +, buildPythonPackage
++, cffi
 +, fetchFromGitHub
-+, flit-core
-+, pretend
-+, pydantic
 +, pytestCheckHook
 +, pythonOlder
-+, requests
++, setuptools
++, wheel
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "id";
-+  version = "1.1.0";
++  pname = "pyspx";
++  version = "0.5.2";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "di";
-+    repo = "id";
++    owner = "sphincs";
++    repo = "pyspx";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-T3p13EnXU1Efysnu1RQw5st1BgHyZNdrKtkzQSguRtM=";
++    hash = "sha256-hMZ7JZoo5RdUwQYpGjtZznH/O6rBUXv+svfOAI0cjqs=";
++    fetchSubmodules = true;
 +  };
 +
 +  nativeBuildInputs = [
-+    flit-core
-+  ];
-+
-+  propagatedBuildInputs = [
-+    pydantic
-+    requests
++    cffi
++    setuptools
++    wheel
 +  ];
 +
 +  nativeCheckInputs = [
-+    pretend
 +    pytestCheckHook
 +  ];
 +
 +  pythonImportsCheck = [
-+    "id"
++    "pyspx"
 +  ];
 +
 +  meta = with lib; {
-+    description = "A tool for generating OIDC identities";
-+    homepage = "https://github.com/di/id";
-+    changelog = "https://github.com/di/id/blob/${version}/CHANGELOG.md";
-+    license = licenses.asl20;
++    description = "Python bindings for SPHINCS";
++    homepage = "https://github.com/sphincs/pyspx";
++    changelog = "https://github.com/sphincs/pyspx/releases/tag/v${version}";
++    license = licenses.cc0;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9b903c10aa5d..ff9578aaf486 100644
+index ff9578aaf486..bb519effb71c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5292,6 +5292,8 @@ self: super: with self; {
+@@ -11102,6 +11102,8 @@ self: super: with self; {
  
-   icontract = callPackage ../development/python-modules/icontract { };
+   pysptk = callPackage ../development/python-modules/pysptk { };
  
-+  id = callPackage ../development/python-modules/id { };
++  pyspx = callPackage ../development/python-modules/pyspx { };
 +
-   identify = callPackage ../development/python-modules/identify { };
- 
-   idna = callPackage ../development/python-modules/idna { };
+   pysqlcipher3 = callPackage ../development/python-modules/pysqlcipher3 {
+     inherit (pkgs) sqlcipher;
+   };

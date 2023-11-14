@@ -1,31 +1,18 @@
-From: "Ben Orchard" <thefirstmuffinman@gmail.com>
+From: "franciscod" <franciscod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] haskellPackages.ghc96.th-desugar: update reference 1.15 -> 1.16
-Date: Tue, 14 Nov 2023 15:53:24 +0000
-Message-ID: <267477.patch.c504b4d46bd9@nixpkgs.nixlore.dev>
-In-Reply-To: <267477@nixpkgs.nixlore.dev>
-References: <267477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tweak: extend platforms (linux -> unix)
+Date: Tue, 14 Nov 2023 15:55:02 +0000
+Message-ID: <267476.c1810507834@nixpkgs.nixlore.dev>
+In-Reply-To: <267476@nixpkgs.nixlore.dev>
+References: <267476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267477/commits/c504b4d46bd9fd268cda7febad354560b375826c
-X-GitHub-Login: raehik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267476#issuecomment-1810507834
+X-GitHub-Login: franciscod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Hmm. I just noticed the opposite commit, it was failing to build back on 2016:
+ https://github.com/NixOS/nixpkgs/commit/ce537c98dede1740986e00c6ffd568cf6bb6718b
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-index 578dc6451bd3..d1ff2f03f37f 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-@@ -69,7 +69,7 @@ self: super: {
-   http-api-data = doDistribute self.http-api-data_0_6; # allows base >= 4.18
-   some = doDistribute self.some_1_0_5;
-   th-abstraction = doDistribute self.th-abstraction_0_6_0_0;
--  th-desugar = doDistribute self.th-desugar_1_15;
-+  th-desugar = doDistribute self.th-desugar_1_16;
-   semigroupoids = doDistribute self.semigroupoids_6_0_0_1;
-   bifunctors = doDistribute self.bifunctors_5_6_1;
-   base-compat = doDistribute self.base-compat_0_13_1;
+Seems like gcc was also missing back then: https://hydra.nixos.org/build/38316344/nixlog/1

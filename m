@@ -1,56 +1,64 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "paumr" <paum@bdisk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] fetchfossil: support SRI hashes
-Date: Tue, 14 Nov 2023 04:23:26 +0000
-Message-ID: <267356.patch.1bd3a30eecc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] archi: add automatic updates
+Date: Tue, 14 Nov 2023 04:23:27 +0000
+Message-ID: <267356.patch.6201551ff205@nixpkgs.nixlore.dev>
 In-Reply-To: <267356@nixpkgs.nixlore.dev>
 References: <267356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267356/commits/1bd3a30eecc4e2695de5e0a6c8731e4b677a3e69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267356/commits/6201551ff2057ec451ddba647b858f8f4b03746c
 X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/fetchfossil/default.nix | 19 ++++++++++++++++---
- 1 file changed, 16 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/archi/default.nix |  2 ++
+ pkgs/tools/misc/archi/update.sh   | 25 +++++++++++++++++++++++++
+ 2 files changed, 27 insertions(+)
+ create mode 100755 pkgs/tools/misc/archi/update.sh
 
-diff --git a/pkgs/build-support/fetchfossil/default.nix b/pkgs/build-support/fetchfossil/default.nix
-index 7866c403ec42..3f3bf69db047 100644
---- a/pkgs/build-support/fetchfossil/default.nix
-+++ b/pkgs/build-support/fetchfossil/default.nix
-@@ -1,7 +1,15 @@
- {stdenv, lib, fossil, cacert}:
+diff --git a/pkgs/tools/misc/archi/default.nix b/pkgs/tools/misc/archi/default.nix
+index d0f1a39a397e..cbd22971dfcc 100644
+--- a/pkgs/tools/misc/archi/default.nix
++++ b/pkgs/tools/misc/archi/default.nix
+@@ -65,6 +65,8 @@ stdenv.mkDerivation rec {
+         mv Archi.app "$out/Applications/"
+       '';
  
--{name ? null, url, rev, sha256}:
-+{ name ? null
-+, url
-+, rev
-+, sha256 ? ""
-+, hash ? ""
-+}:
++  passthru.updateScript = ./update.sh;
++
+   passthru.tests = { inherit (nixosTests) archi; };
  
-+if hash != "" && sha256 != "" then
-+  throw "Only one of sha256 or hash can be set"
-+else
- stdenv.mkDerivation {
-   name = "fossil-archive" + (lib.optionalString (name != null) "-${name}");
-   builder = ./builder.sh;
-@@ -11,9 +19,14 @@ stdenv.mkDerivation {
-   # https://www.fossil-scm.org/index.html/doc/trunk/www/env-opts.md
-   impureEnvVars = [ "http_proxy" ];
- 
--  outputHashAlgo = "sha256";
-+  outputHashAlgo = if hash != "" then null else "sha256";
-   outputHashMode = "recursive";
--  outputHash = sha256;
-+  outputHash = if hash != "" then
-+    hash
-+  else if sha256 != "" then
-+    sha256
-+  else
-+    lib.fakeSha256;
- 
-   inherit url rev;
-   preferLocalBuild = true;
+   meta = with lib; {
+diff --git a/pkgs/tools/misc/archi/update.sh b/pkgs/tools/misc/archi/update.sh
+new file mode 100755
+index 000000000000..dbdf876a2a4f
+--- /dev/null
++++ b/pkgs/tools/misc/archi/update.sh
+@@ -0,0 +1,25 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl jq coreutils common-updater-scripts
++
++latestVersion=$(curl "https://api.github.com/repos/archimatetool/archi/tags" | jq -r '.[0].name' | tail -c +9)
++currentVersion=$(nix-instantiate --eval -E "with import ./. {}; archi.version or (lib.getVersion archi)" | tr -d '"')
++
++echo "latest  version: $latestVersion"
++echo "current version: $currentVersion"
++
++if [[ "$latestVersion" == "$currentVersion" ]]; then
++    echo "package is up-to-date"
++    exit 0
++fi
++
++hash_aarch64_darwin=$(nix-prefetch-url https://www.archimatetool.com/downloads/archi_5.php?/$latestVersion/Archi-Mac-Silicon-$latestVersion.dmg)
++hash_x86_64_darwin=$(nix-prefetch-url https://www.archimatetool.com/downloads/archi_5.php?/$latestVersion/Archi-Mac-$latestVersion.dmg)
++hash_x86_64_linux=$(nix-prefetch-url https://www.archimatetool.com/downloads/archi_5.php?/$latestVersion/Archi-Linux64-$latestVersion.tgz)
++
++update-source-version archi 0 "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" --system=aarch64-darwin
++update-source-version archi $latestVersion $hash_aarch64_darwin --system=aarch64-darwin
++update-source-version archi 0 "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" --system=x86_64-darwin
++update-source-version archi $latestVersion $hash_x86_64_darwin --system=x86_64-darwin
++update-source-version archi 0 "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" --system=x86_64-linux
++update-source-version archi $latestVersion $hash_x86_64_linux --system=x86_64-linux
++

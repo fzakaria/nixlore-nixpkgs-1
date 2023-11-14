@@ -1,27 +1,27 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "eryngion" <eryngion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.xdg: fetch from PyPI instead of GitHub
-Date: Tue, 14 Nov 2023 21:35:02 +0000
-Message-ID: <267436.rc1393325817@nixpkgs.nixlore.dev>
-In-Reply-To: <267436.patch.7565e18097c7@nixpkgs.nixlore.dev>
-References: <267436@nixpkgs.nixlore.dev> <267436.patch.7565e18097c7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] qt5: cross compile with a clean separation of build and host binaries
+Date: Tue, 14 Nov 2023 21:36:30 +0000
+Message-ID: <267311.rc1393327280@nixpkgs.nixlore.dev>
+In-Reply-To: <267311.patch.e5549185d139@nixpkgs.nixlore.dev>
+References: <267311@nixpkgs.nixlore.dev> <267311.patch.e5549185d139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267436#discussion_r1393325817
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267311#discussion_r1393327280
+X-GitHub-Login: eryngion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/xdg/default.nix b/pkgs/development/python-modules/xdg/default.nix
-> @@ -1,20 +1,23 @@
+> diff --git a/pkgs/development/libraries/qt-5/modules/qttools.nix b/pkgs/development/libraries/qt-5/modules/qttools.nix
+> @@ -1,9 +1,20 @@
 > [...]
-> -  src = fetchFromGitHub {
-> -    owner = "srstevenson";
-> -    repo = pname;
-> -    rev = "refs/tags/${version}";
-> -    hash = "sha256-yVuruSKv99IZGNCpY9cKwAe6gJNAWjL+Lol2D1/0hiI=";
-> +  # the github source uses `xdg_base_dirs`, but pypi's sdist maintains `xdg` for compatibility.
-> +  # there are actually breaking changes in xdg_base_dirs,
-> +  # and libraries that want to support python 3.10 and below need to use xdg.
+> +let
+> +  isCrossBuild = stdenv.buildPlatform != stdenv.hostPlatform;
+> +in
+>  
+>  qtModule {
+>    pname = "qttools";
+> -  propagatedBuildInputs = [ qtbase qtdeclarative ];
+> -  outputs = [ "out" "dev" "bin" ];
 
-Nitpick, but I think you mean Python 3.9 and below. `xdg-base-dirs` claims to work with Python 3.10.
+Maybe I shouldn't change the order here?

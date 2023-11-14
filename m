@@ -1,12 +1,12 @@
 From: "Ben Orchard" <thefirstmuffinman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] haskellPackages.ghc96.fgl: update reference 5.8.1.1 -> 5.8.2.0
-Date: Tue, 14 Nov 2023 15:53:23 +0000
-Message-ID: <267477.patch.e15afd6e349e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] haskellPackages.ghc96.th-desugar: update reference 1.15 -> 1.16
+Date: Tue, 14 Nov 2023 15:53:24 +0000
+Message-ID: <267477.patch.c504b4d46bd9@nixpkgs.nixlore.dev>
 In-Reply-To: <267477@nixpkgs.nixlore.dev>
 References: <267477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267477/commits/e15afd6e349e8755f951b92292760aaec7f7bbc9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267477/commits/c504b4d46bd9fd268cda7febad354560b375826c
 X-GitHub-Login: raehik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-index 24e722a9913e..578dc6451bd3 100644
+index 578dc6451bd3..d1ff2f03f37f 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-@@ -74,7 +74,7 @@ self: super: {
+@@ -69,7 +69,7 @@ self: super: {
+   http-api-data = doDistribute self.http-api-data_0_6; # allows base >= 4.18
+   some = doDistribute self.some_1_0_5;
+   th-abstraction = doDistribute self.th-abstraction_0_6_0_0;
+-  th-desugar = doDistribute self.th-desugar_1_15;
++  th-desugar = doDistribute self.th-desugar_1_16;
+   semigroupoids = doDistribute self.semigroupoids_6_0_0_1;
    bifunctors = doDistribute self.bifunctors_5_6_1;
    base-compat = doDistribute self.base-compat_0_13_1;
-   base-compat-batteries = doDistribute self.base-compat-batteries_0_13_1;
--  fgl = doDistribute self.fgl_5_8_1_1;
-+  fgl = doDistribute self.fgl_5_8_2_0;
- 
-   # Because we bumped the version of th-abstraction above.^
-   aeson = doJailbreak super.aeson;

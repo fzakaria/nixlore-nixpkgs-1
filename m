@@ -1,43 +1,207 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] usql: 0.15.2 -> 0.16.0
-Date: Tue, 14 Nov 2023 10:29:07 +0000
-Message-ID: <267422@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] usql: move to by-name
+Date: Tue, 14 Nov 2023 10:29:08 +0000
+Message-ID: <267422.patch.bffc19bd18be@nixpkgs.nixlore.dev>
+In-Reply-To: <267422@nixpkgs.nixlore.dev>
+References: <267422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267422/commits/bffc19bd18bebcba12e06bc8eba820f16bfe7bb2
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/xo/usql/releases/tag/v0.16.0
-https://github.com/xo/usql/compare/v0.15.2...v0.16.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [23.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) (or backporting [23.05 Release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md))
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/267422
-base-commit: 0275858672353b561b6d30827290e31c7f97bc0e
+ pkgs/applications/misc/usql/default.nix | 80 -------------------------
+ pkgs/by-name/us/usql/package.nix        | 80 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 -
+ 3 files changed, 80 insertions(+), 82 deletions(-)
+ delete mode 100644 pkgs/applications/misc/usql/default.nix
+ create mode 100644 pkgs/by-name/us/usql/package.nix
+
+diff --git a/pkgs/applications/misc/usql/default.nix b/pkgs/applications/misc/usql/default.nix
+deleted file mode 100644
+index 780be25a33b5..000000000000
+--- a/pkgs/applications/misc/usql/default.nix
++++ /dev/null
+@@ -1,80 +0,0 @@
+-{ lib
+-, fetchFromGitHub
+-, buildGoModule
+-, unixODBC
+-, icu
+-, nix-update-script
+-, testers
+-, usql
+-}:
+-
+-buildGoModule rec {
+-  pname = "usql";
+-  version = "0.15.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "xo";
+-    repo = "usql";
+-    rev = "v${version}";
+-    hash = "sha256-SJypezOTQr+TiG/rePXxgjrspeErqj6qw9TBen41e4Q=";
+-  };
+-
+-  buildInputs = [ unixODBC icu ];
+-
+-  vendorHash = "sha256-i2lH6ajRmfJHsh7nzCjt7mi3issA4kSBdG42w67pOC4=";
+-  proxyVendor = true;
+-
+-  # Exclude broken genji, hive & impala drivers (bad group)
+-  # These drivers break too often and are not used.
+-  #
+-  # See https://github.com/xo/usql/pull/347
+-  #
+-  excludedPackages = [
+-    "genji"
+-    "hive"
+-    "impala"
+-  ];
+-
+-  # These tags and flags are copied from build-release.sh
+-  tags = [
+-    "most"
+-    "sqlite_app_armor"
+-    "sqlite_fts5"
+-    "sqlite_introspect"
+-    "sqlite_json1"
+-    "sqlite_math_functions"
+-    "sqlite_stat4"
+-    "sqlite_userauth"
+-    "sqlite_vtable"
+-    "sqlite_icu"
+-    "no_adodb"
+-  ];
+-
+-  ldflags = [
+-    "-s"
+-    "-w"
+-    "-X github.com/xo/usql/text.CommandVersion=${version}"
+-  ];
+-
+-  # All the checks currently require docker instances to run the databases.
+-  doCheck = false;
+-
+-  passthru = {
+-    updateScript = nix-update-script { };
+-    tests.version = testers.testVersion {
+-      inherit version;
+-      package = usql;
+-      command = "usql --version";
+-    };
+-  };
+-
+-  meta = with lib; {
+-    description = "Universal command-line interface for SQL databases";
+-    homepage = "https://github.com/xo/usql";
+-    changelog = "https://github.com/xo/usql/releases/tag/v${version}";
+-    license = licenses.mit;
+-    mainProgram = "usql";
+-    maintainers = with maintainers; [ georgyo anthonyroussel ];
+-    platforms = with platforms; linux ++ darwin;
+-  };
+-}
+diff --git a/pkgs/by-name/us/usql/package.nix b/pkgs/by-name/us/usql/package.nix
+new file mode 100644
+index 000000000000..780be25a33b5
+--- /dev/null
++++ b/pkgs/by-name/us/usql/package.nix
+@@ -0,0 +1,80 @@
++{ lib
++, fetchFromGitHub
++, buildGoModule
++, unixODBC
++, icu
++, nix-update-script
++, testers
++, usql
++}:
++
++buildGoModule rec {
++  pname = "usql";
++  version = "0.15.2";
++
++  src = fetchFromGitHub {
++    owner = "xo";
++    repo = "usql";
++    rev = "v${version}";
++    hash = "sha256-SJypezOTQr+TiG/rePXxgjrspeErqj6qw9TBen41e4Q=";
++  };
++
++  buildInputs = [ unixODBC icu ];
++
++  vendorHash = "sha256-i2lH6ajRmfJHsh7nzCjt7mi3issA4kSBdG42w67pOC4=";
++  proxyVendor = true;
++
++  # Exclude broken genji, hive & impala drivers (bad group)
++  # These drivers break too often and are not used.
++  #
++  # See https://github.com/xo/usql/pull/347
++  #
++  excludedPackages = [
++    "genji"
++    "hive"
++    "impala"
++  ];
++
++  # These tags and flags are copied from build-release.sh
++  tags = [
++    "most"
++    "sqlite_app_armor"
++    "sqlite_fts5"
++    "sqlite_introspect"
++    "sqlite_json1"
++    "sqlite_math_functions"
++    "sqlite_stat4"
++    "sqlite_userauth"
++    "sqlite_vtable"
++    "sqlite_icu"
++    "no_adodb"
++  ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/xo/usql/text.CommandVersion=${version}"
++  ];
++
++  # All the checks currently require docker instances to run the databases.
++  doCheck = false;
++
++  passthru = {
++    updateScript = nix-update-script { };
++    tests.version = testers.testVersion {
++      inherit version;
++      package = usql;
++      command = "usql --version";
++    };
++  };
++
++  meta = with lib; {
++    description = "Universal command-line interface for SQL databases";
++    homepage = "https://github.com/xo/usql";
++    changelog = "https://github.com/xo/usql/releases/tag/v${version}";
++    license = licenses.mit;
++    mainProgram = "usql";
++    maintainers = with maintainers; [ georgyo anthonyroussel ];
++    platforms = with platforms; linux ++ darwin;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e389fb3d9338..a4f1277e0e5e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -41232,8 +41232,6 @@ with pkgs;
+ 
+   usb-reset = callPackage ../applications/misc/usb-reset { };
+ 
+-  usql = callPackage ../applications/misc/usql { };
+-
+   utf8cpp = callPackage ../development/libraries/utf8cpp { };
+ 
+   utf8proc = callPackage ../development/libraries/utf8proc { };
